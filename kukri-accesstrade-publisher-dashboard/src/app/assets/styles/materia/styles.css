@@ -1,0 +1,54 @@
+/*----------------------------------------
+
+	Materia - Responsive Design Template
+	
+----------------------------------------*/
+
+/*
+	Import bootstrap styles. 
+*/
+@import "bootstrap/bootstrap.min.css";
+
+/*
+	Import UI Style firstly to override bootstrap.
+	
+	Don't edit bootstrap !
+	Please override bootstrap in `ui` folder instead.
+*/
+@import "ui/ui.css";
+
+/*
+	Import sections styles. 
+*/
+@import "sections/layout.css";
+@import "sections/header.css";
+@import "sections/nav.css";
+@import "sections/nav-horizontal.css";
+@import "sections/off-canvas.css";
+@import "sections/page.css";
+@import "sections/settings.css";
+@import "sections/themes.css";
+
+/* 
+	Import email styles.
+*/
+@import "email/inbox.css";
+
+/* 
+	Import extra form styles. 
+*/
+@import "forms/wizard.css";
+
+/*
+	Import pages styles.
+*/
+@import "pages/auth.css";
+@import "pages/err.css";
+@import "pages/invoice.css";
+@import "pages/timeline.css";
+@import "pages/dashboard.css";
+
+/* 
+	Import material styles.
+*/
+@import "material/material.css";

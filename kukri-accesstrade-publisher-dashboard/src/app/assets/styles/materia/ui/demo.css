@@ -1,0 +1,127 @@
+/** Only for presentation, buttons **/
+.page-ui-buttons .btn-group button {
+  margin-right: 0;
+}
+.page-ui-buttons .btn-group-vertical button {
+  margin-bottom: 0;
+}
+.no-mr {
+  margin-right: 0 !important;
+}
+.btn-gap {
+  margin: 6px;
+}
+.btn-gap-v,
+.page-ui-buttons button {
+  margin: 0 0 12px;
+}
+.btn-gap-h,
+.page-ui-buttons button,
+.page-ui-buttons .btn-group {
+  margin-right: 6px;
+}
+.no-btn-gap-v {
+  margin: 0!important;
+}
+.no-btn-gap-h {
+  magin-right: 0!important;
+}
+.page-ui-icons .icons-list li {
+  display: inline-block;
+  -webkit-transition: 0.2s;
+  -o-transition: 0.2s;
+  transition: 0.2s;
+  cursor: pointer;
+}
+.page-ui-icons .icons-list li span.text {
+  margin-left: 10px;
+  display: inline-block;
+  -webkit-transform: translate(0, -1px);
+  -ms-transform: translate(0, -1px);
+  -o-transform: translate(0, -1px);
+  transform: translate(0, -1px);
+}
+.page-ui-icons .icons-list li:hover > .group {
+  background: #3f51b5;
+  color: #fff;
+  -webkit-transform: scale(1.1);
+  -ms-transform: scale(1.1);
+  -o-transform: scale(1.1);
+  transform: scale(1.1);
+}
+.page-ui-icons .icons-list li .group {
+  margin-bottom: 5px;
+  display: inline-block;
+  padding: 8px 15px;
+  -webkit-transition: 0.2s;
+  -o-transition: 0.2s;
+  transition: 0.2s;
+}
+.page-icons .fontawesome-icon-list {
+  margin: 15px 5px;
+}
+.page-icons .fontawesome-icon-list > div {
+  -webkit-transition: 0.25s;
+  -o-transition: 0.25s;
+  transition: 0.25s;
+  padding: 10px 15px;
+}
+.page-icons .fontawesome-icon-list > div:hover {
+  background: #4CAF50;
+  color: #fff;
+}
+.page-icons .icon-name {
+  margin-left: 35px;
+}
+.page-ui-treeview .tree-api {
+  background: #f7f7f7;
+  padding: 30px;
+  border: 1px solid #eeeeee;
+}
+.page-ui-treeview .tree-view {
+  border: 1px solid #eeeeee;
+  padding: 15px;
+  background: #fff;
+}
+.page-forms-uploader .dropzone {
+  border: 2px dashed #e2e2e2;
+  background: #fff;
+  height: 350px;
+  cursor: pointer;
+  padding: 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+.page-forms-uploader .dropzone .drop-info {
+  text-align: center;
+  margin-top: -20px;
+  -webkit-transform: translate(0, -50%);
+  -ms-transform: translate(0, -50%);
+  transform: translate(0, -50%);
+  top: 50%;
+  position: relative;
+}
+.page-forms-uploader .dropzone .drop-info i.ion {
+  font-size: 72px;
+  line-height: 1;
+}
+.page-forms-imagecrop .cropArea {
+  background: #eeeeee;
+  overflow: hidden;
+  float: left;
+  height: 350px;
+  border: 8px solid #fff;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+.page-forms-imagecrop .croppedImage {
+  border: 8px solid #fff;
+  background: #eeeeee;
+  height: 200px;
+  width: 200px;
+  float: left;
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .page-forms-imagecrop .croppedImage {
+    margin-left: 15px;
+  }
+}

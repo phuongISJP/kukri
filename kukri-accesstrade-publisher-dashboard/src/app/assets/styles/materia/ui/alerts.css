@@ -1,0 +1,13 @@
+.alert {
+  padding: 10px 15px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+.alert .close {
+  right: 0;
+  font-weight: normal;
+  top: 0;
+}
+.alert p {
+  margin-bottom: 0;
+}

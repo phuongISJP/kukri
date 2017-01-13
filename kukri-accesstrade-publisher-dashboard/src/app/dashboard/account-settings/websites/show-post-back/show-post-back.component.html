@@ -1,0 +1,47 @@
+<!-- Basic Table -->
+<div class="col-md-12">
+    <div class="panel mb20 table-responsive">
+        <div class="panel-heading">
+            <h4 class="mb5 left">Post Back Setting > Detail</h4>
+        </div>
+        <div class="panel-body">
+            <hr>
+            <form role="form" class="form-horizontal ng-pristine ng-valid">
+                <div class="row">
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">Post back URL</label>
+                        <div class="col-md-7 control-label text-left">
+                            <pre class="text-left"><code>http://click.accesstrade.vn/adv.php?rk=xxxxxx&amp;sub_id_1=test1&amp;sub_id_2=test2&amp;sub_id_3=test3&amp;sub_id_4=test4&amp;sub_id_5=test5</code></pre>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-2 control-label">Parameters</label>
+                    <div class="col-md-7">
+                        <ul class="text-left">
+                            <li>sub_id_1=test1 (fixed)</li>
+                            <li>sub_id_2=test2 (fixed)</li>
+                            <li>sub_id_3=test3 (fixed)</li>
+                            <li>sub_id_4=test4 (fixed)</li>
+                            <li>sub_id_5=test5 (fixed)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label class="col-md-2 control-label">Affiliate Link Preview</label>
+                        <div class="col-md-7 control-label text-left">
+                            <pre class="text-left"><code>http://click.accesstrade.vn/adv.php?rk=xxxxxx&amp;sub_id_1=test1&amp;sub_id_2=test2&amp;sub_id_3=test3&amp;sub_id_4=test4&amp;sub_id_5=test5</code></pre>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-9 control-label">
+                        <button class="btn btn-primary" routerLink="/dashboard/account-settings/websites/list" type="button">Back</button>
+                        <button class="btn btn-success" routerLink="/dashboard/account-settings/websites/post-back/show" type="button">Edit</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

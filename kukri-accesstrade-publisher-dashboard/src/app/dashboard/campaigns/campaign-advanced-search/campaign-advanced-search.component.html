@@ -1,0 +1,167 @@
+<!-- Basic Table -->
+<div class="col-md-12">
+	<div class="panel mb20 table-responsive">
+		<div class="panel-heading">
+			<h4 class="mb5 left">Advanced Search</h4>
+		</div>
+		<div class="panel-body">
+			<hr>
+			<form role="form" class="form-horizontal ng-pristine ng-valid">
+				<div class="row">
+					<!-- form horizontal acts as a row -->
+					<div class="form-group">
+						<label class="col-md-1 control-label">Category</label>
+						<div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
+							<div
+								class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown form-control"
+								multiple="multiple" tabindex="0" aria-invalid="false">
+								<span class="ui-select-match"> <!-- ngRepeat: $item in $select.selected -->
+									<span class="ng-scope"> <span style="margin-right: 3px;"
+										class="ui-select-match-item btn btn-default btn-xs"
+										tabindex="-1" type="button" role="button"> <span
+											class="close ui-select-match-close" role="button"
+											tabindex="0">&nbsp;×</span> <span> <span
+												class="ng-binding ng-scope">Adrian test</span>
+										</span>
+									</span>
+								</span>
+								</span> <input type="text" autocomplete="off" spellcheck="false"
+									class="ui-select-search input-xs ng-pristine" placeholder=""
+									data-toggle="dropdown" tabindex="0">
+								<ul
+									class="ui-select-choices ui-select-choices-content dropdown-menu"
+									role="menu" aria-labelledby="dLabel">
+									<div *ngFor="let categoryGroup of categories">
+										<li class="ui-select-choices-group ng-scope">
+											<div class="divider"></div>
+											<div class="ui-select-choices-group-label dropdown-header">{{categoryGroup.key}}</div>
+										</li>
+										<div class="ui-select-choices-row" role="button" tabindex="0"
+											*ngFor="let category of categoryGroup.value">
+											<a href="javascript:void(0)"
+												class="ui-select-choices-row-inner">
+												<div>{{category.name}}</div>
+											</a>
+										</div>
+									</div>
+								</ul>
+							</div>
+						</div>
+						<label class="col-md-1 control-label">Reward</label>
+						<div class="col-md-4 control-label">
+							<div class="ui-checkbox ui-checkbox-success text-left">
+								<label class="ui-checkbox-inline"> <input
+									type="checkbox" checked=""> <span>CPC</span>
+								</label> <label class="ui-checkbox-inline"> <input
+									type="checkbox"> <span>CPL</span>
+								</label> <label class="ui-checkbox-inline"> <input
+									type="checkbox" checked=""> <span>CPA</span>
+								</label>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="form-group">
+						<label class="col-md-1 control-label">Keyword</label>
+						<div class="col-md-4">
+							<input type="text" class="form-control" aria-invalid="false">
+						</div>
+						<label class="col-md-1 control-label">Status</label>
+						<div class="col-md-4 control-label">
+							<div class="ui-checkbox ui-checkbox-success text-left">
+								<label class="ui-checkbox-inline"> <input
+									type="checkbox" checked=""> <span>New!</span>
+								</label> <label class="ui-checkbox-inline"> <input
+									type="checkbox"> <span>Applied</span>
+								</label> <label class="ui-checkbox-inline"> <input
+									type="checkbox" checked=""> <span>Affiliated</span>
+								</label> <label class="ui-checkbox-inline"> <input
+									type="checkbox" checked=""> <span>Rejected</span>
+								</label>
+							</div>
+						</div>
+						<div class="col-md-1 control-label">
+							<button class="btn btn-success" type="submit">Search</button>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+		<div class="panel-body">
+			<table class="table table-hover">
+				<thead>
+					<tr>
+						<th class="col-lg-1"><button class="btn btn-success"
+								type="button">Apply</button></th>
+						<th>Campaign</th>
+						<th class="hidden-xs">Name</th>
+						<th class="hidden-xs">Status</th>
+						<th class="hidden-xs">Ads</th>
+						<th class="hidden-xs">Reward</th>
+						<th class="hidden-xs">Categories</th>
+						<th class="hidden-xs">Approval Conditions</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr *ngFor="let campaign of campaigns">
+						<td>
+							<div [class.hidden]="campaign.isApplied || campaign.isAffiliated"
+								class="ui-checkbox ui-checkbox-success ml5">
+								<label> <input type="checkbox"> <span></span>
+								</label>
+							</div>
+						</td>
+						<td><span class="imgCont"> <img
+								src="{{campaign.logoUrl}}">
+						</span></td>
+						<td class="hidden-xs">{{campaign.name}}</td>
+						<td class="hidden-xs">
+							<button type="button"
+								class="btn btn-info ion ion-checkmark btn-icon-circle icon"
+								[class.hidden]="!campaign.isAffiliated" title="Affiliated"></button>
+							<button type="button"
+								class="btn btn-primary ion ion-ios-clock icon btn-icon-circle icon"
+								[class.hidden]="!campaign.isApplied" title="Applied"></button>
+							<button type="button"
+								class="btn btn-danger ion ion-close icon btn-icon-circle icon"
+								[class.hidden]="!campaign.isRejected" title="Rejected"></button>
+							<button type="button"
+								class="btn btn-success ion ion-star icon btn-icon-circle icon"
+								[class.hidden]="campaign.isAffiliated || campaign.isApplied || campaign.isRejected"
+								title="New!"></button>
+						</td>
+						<td class="hidden-xs">
+							<h3 [class.hidden]="!campaign.isAffiliated">
+								<button type="button" class="btn btn-primary fa fa-photo icon"
+									[class.hidden]="campaign.hasBannerLink" title="Banner Link"></button>
+								<button type="button" class="btn btn-danger fa fa-pencil icon"
+									[class.hidden]="campaign.hasTextLink" title="Text Link"></button>
+								<button type="button" class="btn btn-success fa fa-gears icon"
+									[class.hidden]="campaign.hasCustomLink" title="Custom Link"></button>
+								<button type="button" class="btn btn-info fa fa-gift icon"
+									[class.hidden]="campaign.hasProductFeed" title="Product Feed"></button>
+								<button type="button" class="btn btn-warning fa fa-search icon"
+									[class.hidden]="campaign.hasSeoContent" title="SEO Content"></button>
+							</h3>
+						</td>
+						<td class="hidden-xs">{{campaign.reward}}</td>
+						<td class="hidden-xs">{{campaign.category}}</td>
+						<td class="hidden-xs"><label class="label mr5"
+							[class.label-danger]="!campaign.isPointSiteAllowed"
+							[class.label-info]="campaign.isPointSiteAllowed"> <i
+								class="fa" [class.fa-check]="campaign.isPointSiteAllowed"
+								[class.fa-close]="!campaign.isPointSiteAllowed"></i> Reward Site
+						</label><br> <label class="label mr5"
+							[class.label-danger]="!campaign.isSelfConversionAllowed"
+							[class.label-info]="campaign.isSelfConversionAllowed"> <i
+								class="fa" [class.fa-check]="campaign.isSelfConversionAllowed"
+								[class.fa-close]="!campaign.isSelfConversionAllowed"></i> Self
+								Conversion
+						</label></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>

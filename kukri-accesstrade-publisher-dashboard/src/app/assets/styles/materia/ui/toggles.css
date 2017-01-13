@@ -1,0 +1,160 @@
+.ui-toggle label.ui-toggle-inline {
+  margin-right: 8px;
+}
+.ui-toggle label {
+  font-weight: normal;
+  cursor: pointer;
+  margin-bottom: 0;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  position: static;
+}
+.ui-toggle label > input {
+  display: none;
+}
+.ui-toggle label > input[disabled] + span,
+.ui-toggle label > input[readonly] + span,
+.ui-toggle label > input[disabled] + i,
+.ui-toggle label > input[readonly] + i {
+  opacity: .6;
+  cursor: not-allowed;
+}
+.ui-toggle label > input + span,
+.ui-toggle label > input + i {
+  display: inline-block;
+  position: relative;
+  width: 48px;
+  height: 30px;
+  background-color: #333333;
+  border-radius: 30px;
+  pointer-events: none;
+}
+.ui-toggle label > input + span:after,
+.ui-toggle label > input + i:after,
+.ui-toggle label > input + span:before,
+.ui-toggle label > input + i:before {
+  content: "";
+  position: absolute;
+  display: block;
+}
+.ui-toggle label > input + span:after,
+.ui-toggle label > input + i:after {
+  left: -1px;
+  top: 2px;
+  width: 26px;
+  height: 26px;
+  background: #fff;
+  border-radius: 26px;
+  box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.1);
+  transition: transform 0.25s cubic-bezier(1, -0.5, 0.5, 1);
+}
+.ui-toggle label > input + span:before,
+.ui-toggle label > input + i:before {
+  left: 0;
+  top: 0;
+  width: 48px;
+  height: 30px;
+  background: #fff;
+  border-radius: 30px;
+  box-shadow: 0 0 0 1px #c8c8c8;
+  transform: scale3d(1, 1, 1);
+  -webkit-transition: transform 0.33s cubic-bezier(1, 1.5, 0, 0.5);
+  -o-transition: transform 0.33s cubic-bezier(1, 1.5, 0, 0.5);
+  transition: transform 0.33s cubic-bezier(1, 1.5, 0, 0.5);
+}
+.ui-toggle label > input:checked + span:before,
+.ui-toggle label > input:checked + i:before {
+  transform: scale3d(0, 0, 0);
+}
+.ui-toggle label > input:checked + span:after,
+.ui-toggle label > input:checked + i:after {
+  box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  -webkit-transform: translate3d(22px, 0, 0);
+  transform: translate3d(22px, 0, 0);
+}
+.ui-toggle-xs label > input + span,
+.ui-toggle-xs label > input + i {
+  width: 31.33333333px;
+  height: 20px;
+}
+.ui-toggle-xs label > input + span:before,
+.ui-toggle-xs label > input + i:before {
+  width: 31.33333333px;
+  height: 20px;
+}
+.ui-toggle-xs label > input + span:after,
+.ui-toggle-xs label > input + i:after {
+  width: 16.66666667px;
+  height: 16.66666667px;
+}
+.ui-toggle-xs label > input:checked + span:after,
+.ui-toggle-xs label > input:checked + i:after {
+  -webkit-transform: translate3d(14.66666667px, 0, 0);
+  transform: translate3d(14.66666667px, 0, 0);
+}
+.ui-toggle-sm label > input + span,
+.ui-toggle-sm label > input + i {
+  width: 39.66666667px;
+  height: 25px;
+}
+.ui-toggle-sm label > input + span:before,
+.ui-toggle-sm label > input + i:before {
+  width: 39.66666667px;
+  height: 25px;
+}
+.ui-toggle-sm label > input + span:after,
+.ui-toggle-sm label > input + i:after {
+  width: 21.83333333px;
+  height: 21.83333333px;
+}
+.ui-toggle-sm label > input:checked + span:after,
+.ui-toggle-sm label > input:checked + i:after {
+  -webkit-transform: translate3d(17.83333333px, 0, 0);
+  transform: translate3d(17.83333333px, 0, 0);
+}
+.ui-toggle-lg label > input + span,
+.ui-toggle-lg label > input + i {
+  width: 56.33333333px;
+  height: 35px;
+}
+.ui-toggle-lg label > input + span:before,
+.ui-toggle-lg label > input + i:before {
+  width: 56.33333333px;
+  height: 35px;
+}
+.ui-toggle-lg label > input + span:after,
+.ui-toggle-lg label > input + i:after {
+  width: 30.16666667px;
+  height: 30.16666667px;
+}
+.ui-toggle-lg label > input:checked + span:after,
+.ui-toggle-lg label > input:checked + i:after {
+  -webkit-transform: translate3d(26.16666667px, 0, 0);
+  transform: translate3d(26.16666667px, 0, 0);
+}
+.ui-toggle-primary label > input + span,
+.ui-toggle-primary label > input + i {
+  background-color: #3f51b5;
+}
+.ui-toggle-success label > input + span,
+.ui-toggle-success label > input + i {
+  background-color: #4CAF50;
+}
+.ui-toggle-warning label > input + span,
+.ui-toggle-warning label > input + i {
+  background-color: #FFEB3B;
+}
+.ui-toggle-info label > input + span,
+.ui-toggle-info label > input + i {
+  background-color: #2196F3;
+}
+.ui-toggle-danger label > input + span,
+.ui-toggle-danger label > input + i {
+  background-color: #F44336;
+}
+.ui-toggle-pink label > input + span,
+.ui-toggle-pink label > input + i {
+  background-color: #E91E63;
+}

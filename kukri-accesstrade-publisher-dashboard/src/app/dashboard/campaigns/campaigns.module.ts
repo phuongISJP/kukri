@@ -1,0 +1,27 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+
+import { CampaignsComponent } from './campaigns.component';
+import { NewCampaignsModule } from './new-campaigns/new-campaigns.module';
+import { AffiliatedCampaignsModule } from './affiliated-campaigns/affiliated-campaigns.module';
+import { AppliedCampaignsModule } from './applied-campaigns/applied-campaigns.module';
+import { RejectedCampaignsModule } from './rejected-campaigns/rejected-campaigns.module';
+import { CampaignAdvancedSearchModule } from './campaign-advanced-search/campaign-advanced-search.module';
+
+
+@NgModule({
+    imports: [
+        CommonModule,
+        RouterModule,
+        NewCampaignsModule,
+        AffiliatedCampaignsModule,
+        AppliedCampaignsModule,
+        RejectedCampaignsModule,
+        CampaignAdvancedSearchModule
+    ],
+    declarations: [CampaignsComponent],
+    exports: [CampaignsComponent]
+})
+
+export class CampaignsModule { }
