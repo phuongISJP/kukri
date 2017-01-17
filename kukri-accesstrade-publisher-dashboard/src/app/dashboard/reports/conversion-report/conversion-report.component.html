@@ -1,0 +1,217 @@
+<!-- Basic Table -->
+<div class="col-md-12">
+	<div class="panel mb20 table-responsive">
+		<div class="panel-heading">
+			<h4 class="mb5 left">Conversion</h4>
+		</div>
+		<div class="panel-body">
+			<hr>
+			<form role="form" class="form-horizontal ng-pristine ng-valid">
+				<div class="row">
+					<div class="form-group">
+						<label class="col-md-1 control-label">Period</label>
+						<div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+							<div class="input-group">
+								<input type="text" class="form-control datepicker" tabindex="0"
+									required="required" aria-required="false" aria-invalid="true">
+								<span class="input-group-btn">
+									<button type="button" class="btn btn-default ion ion-calendar"
+										tabindex="0"></button>
+								</span>
+							</div>
+						</div>
+						<label class="col-md-2 control-label">Period based on conversion</label>
+						<div class="col-md-4 control-label">
+							<div class="ui-radio ui-radio-success text-left">
+								<label class="ui-radio-inline"> <input type="radio"
+									name="radioEg"> <span>Occurred date</span>
+								</label> <label class="ui-radio-inline"> <input type="radio"
+									name="radioEg"> <span>Approved date</span>
+								</label>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="form-group">
+						<label class="col-md-1 control-label">Campaign</label>
+						<div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+							<div
+								class="ui-select-container ui-select-bootstrap dropdown ng-valid"
+								tabindex="0" aria-invalid="false">
+								<div class="ui-select-match" aria-hidden="false">
+									<button type="button"
+										class="btn btn-default btn-block ui-select-toggle"
+										tabindex="-1" data-toggle="dropdown">
+										<span class="ui-select-placeholder text-muted ng-binding"
+											aria-hidden="false">Select a campaign</span> <span
+											class="ui-select-match-text ng-hide" aria-hidden="true"><span
+											class="ng-binding ng-scope"></span></span> <i
+											class="caret pull-right" role="button" tabindex="0"></i>
+									</button>
+									<ul
+										class="ui-select-choices ui-select-choices-content dropdown-menu"
+										role="menu" aria-labelledby="dLabel" aria-hidden="false">
+										<li class="ui-select-choices-group"><div class="divider"
+												aria-hidden="true"></div>
+											<div
+												class="ui-select-choices-group-label dropdown-header ng-binding"></div>
+											<div class="ui-select-choices-row" tabindex="0">
+												<a href="javascript:void(0)"
+													class="ui-select-choices-row-inner">
+													<div>Adayroi</div>
+												</a>
+												<a href="javascript:void(0)"
+													class="ui-select-choices-row-inner">
+													<div>Zalora</div>
+												</a>
+												<a href="javascript:void(0)"
+													class="ui-select-choices-row-inner">
+													<div>Lazada</div>
+												</a>
+											</div></li>
+									</ul>
+									<input type="text" autocomplete="off" tabindex="-1"
+										class="form-control ui-select-search ng-pristine ng-valid hidden"
+										placeholder="Select a person" aria-hidden="true"
+										aria-invalid="false"> <input
+										class="ui-select-focusser ui-select-offscreen ng-scope hidden"
+										type="text" aria-haspopup="true" role="button">
+								</div>
+							</div>
+						</div>
+						<label class="col-md-2 control-label">Conversion Status</label>
+						<div class="col-md-4 control-label">
+							<div class="ui-checkbox ui-checkbox-success text-left">
+								<label class="ui-checkbox-inline"> <input
+									type="checkbox" checked=""> <span>Approved</span>
+								</label> <label class="ui-checkbox-inline"> <input
+									type="checkbox"> <span>Pending</span>
+								</label> <label class="ui-checkbox-inline"> <input
+									type="checkbox" checked=""> <span>Rejected</span>
+								</label>
+							</div>
+						</div>
+						<div class="col-md-1 control-label">
+							<button class="btn btn-success" type="submit">Show
+								Report</button>
+						</div>
+					</div>
+				</div>
+			</form>
+			</div>
+			<div class="panel-body">
+			<table class="table table-bordered table-striped table-condensed">
+				<thead>
+					<tr role="row">
+						<th class="verTop sorting_asc" tabindex="0"
+							aria-controls="example" rowspan="1" colspan="1"
+							aria-label="Month: activate to sort column descending"
+							style="width: 75px;" aria-sort="ascending">Campaign</th>
+						<th class="verTop sorting_asc" tabindex="0"
+							aria-controls="example" rowspan="1" colspan="1"
+							aria-label="Month: activate to sort column descending"
+							style="width: 75px;" aria-sort="ascending">Transaction ID</th>
+						<th class="sorting_asc" rowspan="1" colspan="1"
+							aria-label="Device" style="width: 79px;">Click Time</th>
+						<th class="align-right sorting_asc" rowspan="1" colspan="1"
+							aria-label="IMP" style="width: 51px;">Conversion Time</th>
+						<th class="align-right sorting_disabled" rowspan="1" colspan="1"
+							aria-label="Click" style="width: 63px;">Confirmation Time</th>
+						<th class="align-right sorting_disabled" rowspan="1" colspan="1"
+							aria-label="CTR" style="width: 55px;">Reward</th>
+						<th class="align-right sorting_disabled" rowspan="1" colspan="1"
+							aria-label="Conversion" style="width: 122px;">Status</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr role="row" class="odd">
+						<td class="verTop sorting_1 sorting_2" rowspan="1">LAZADA</td>
+						<td class="sorting_3">LAZADA12345</td>
+						<td class="sorting_3">Dec 25,2016 11:25:43</td>
+						<td class="align-right sorting_3">Dec 25,2016 11:30:43</td>
+						<td class=" align-right">Dec 31,2016 19:30:43</td>
+						<td class=" align-right">2800</td>
+						<td class=" align-right text-info">Approved</td>
+					</tr>
+					<tr role="row" class="even">
+						<td class="verTop sorting_1 sorting_2" rowspan="1">LAZADA</td>
+						<td class="sorting_3">LAZADA12346</td>
+						<td class="sorting_3">Dec 25,2016 11:25:43</td>
+						<td class="align-right sorting_3">Dec 25,2016 11:30:43</td>
+						<td class=" align-right">Dec 31,2016 19:30:43</td>
+						<td class=" align-right">3200</td>
+						<td class=" align-right text-primary">Pending</td>
+					</tr>
+					<tr role="row" class="odd">
+						<td class="verTop sorting_1 sorting_2" rowspan="1">ZALORA</td>
+						<td class="sorting_3">ZALORA12345</td>
+						<td class="sorting_3">Dec 25,2016 11:25:43</td>
+						<td class="align-right sorting_3" rowspan="1">Dec 25,2016 11:30:43</td>
+						<td class=" align-right">Dec 31,2016 19:30:43</td>
+						<td class=" align-right">7500</td>
+						<td class=" align-right text-danger">Rejected</td>
+					</tr>
+				</tbody>
+			</table>
+			<div class="panel-footer clearfix">
+				<p class="left mt15 small ng-binding">Showing 29 to 35 of 100
+					entries</p>
+				<ul
+					class="pagination-sm right pagination ng-isolate-scope ng-valid ng-dirty ng-valid-parse"
+					boundary-links="true" total-items="filteredData.length"
+					ng-model="currentPage" max-size="5" ng-change="select(currentPage)"
+					items-per-page="numPerPage" rotate="false" previous-text="遯ｶ�ｽｹ"
+					next-text="遯ｶ�ｽｺ" first-text="�ｾゑｽｫ" last-text="�ｾゑｽｻ" tabindex="0"
+					aria-invalid="false">
+					<!-- ngIf: boundaryLinks -->
+					<li ng-if="boundaryLinks" ng-class="{disabled: noPrevious()}"
+						class="ng-scope"><a href="" ng-click="selectPage(1)"
+						class="ng-binding" tabindex="0">�ｾゑｽｫ</a></li>
+					<!-- end ngIf: boundaryLinks -->
+					<!-- ngIf: directionLinks -->
+					<li ng-if="directionLinks" ng-class="{disabled: noPrevious()}"
+						class="ng-scope"><a href="" ng-click="selectPage(page - 1)"
+						class="ng-binding" tabindex="0">遯ｶ�ｽｹ</a></li>
+					<!-- end ngIf: directionLinks -->
+					<!-- ngRepeat: page in pages track by $index -->
+					<li ng-repeat="page in pages track by $index"
+						ng-class="{active: page.active}" class="ng-scope"><a href=""
+						ng-click="selectPage(page.number)" class="ng-binding" tabindex="0">1</a></li>
+					<!-- end ngRepeat: page in pages track by $index -->
+					<li ng-repeat="page in pages track by $index"
+						ng-class="{active: page.active}" class="ng-scope"><a href=""
+						ng-click="selectPage(page.number)" class="ng-binding" tabindex="0">2</a></li>
+					<!-- end ngRepeat: page in pages track by $index -->
+					<li ng-repeat="page in pages track by $index"
+						ng-class="{active: page.active}" class="ng-scope"><a href=""
+						ng-click="selectPage(page.number)" class="ng-binding" tabindex="0">3</a></li>
+					<!-- end ngRepeat: page in pages track by $index -->
+					<li ng-repeat="page in pages track by $index"
+						ng-class="{active: page.active}" class="ng-scope"><a href=""
+						ng-click="selectPage(page.number)" class="ng-binding" tabindex="0">4</a></li>
+					<!-- end ngRepeat: page in pages track by $index -->
+					<li ng-repeat="page in pages track by $index"
+						ng-class="{active: page.active}" class="ng-scope active"><a
+						href="" ng-click="selectPage(page.number)" class="ng-binding"
+						tabindex="0">5</a></li>
+					<!-- end ngRepeat: page in pages track by $index -->
+					<li ng-repeat="page in pages track by $index"
+						ng-class="{active: page.active}" class="ng-scope"><a href=""
+						ng-click="selectPage(page.number)" class="ng-binding" tabindex="0">...</a></li>
+					<!-- end ngRepeat: page in pages track by $index -->
+					<!-- ngIf: directionLinks -->
+					<li ng-if="directionLinks" ng-class="{disabled: noNext()}"
+						class="ng-scope"><a href="" ng-click="selectPage(page + 1)"
+						class="ng-binding" tabindex="0">遯ｶ�ｽｺ</a></li>
+					<!-- end ngIf: directionLinks -->
+					<!-- ngIf: boundaryLinks -->
+					<li ng-if="boundaryLinks" ng-class="{disabled: noNext()}"
+						class="ng-scope"><a href="" ng-click="selectPage(totalPages)"
+						class="ng-binding" tabindex="0">�ｾゑｽｻ</a></li>
+					<!-- end ngIf: boundaryLinks -->
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>

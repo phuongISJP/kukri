@@ -1,0 +1,30 @@
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { APP_BASE_HREF } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { AppComponent } from './app.component';
+import { routes } from './app.routes';
+
+import { SignInModule } from './sign-in/sign-in.module';
+import { SignUpModule } from './sign-up/sign-up.module';
+import { DashboardModule } from './dashboard/dashboard.module';
+
+@NgModule({
+    imports: [
+        BrowserModule,
+        RouterModule.forRoot(routes),
+        SignInModule,
+        SignUpModule,
+        DashboardModule
+    ],
+    declarations: [
+        AppComponent
+    ],
+    exports: [AppComponent],
+    providers: [{
+        provide: APP_BASE_HREF,
+        useValue: '/'
+    }],
+    bootstrap: [AppComponent]
+})
+export class AppModule { }

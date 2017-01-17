@@ -1,0 +1,68 @@
+.list-inline > li:first-child {
+  padding-left: 0;
+}
+blockquote {
+  border-left: 4px solid #eeeeee;
+}
+.blockquote-reverse,
+blockquote.pull-right {
+  border-right: 4px solid #eeeeee;
+}
+h5,
+h6 {
+  font-weight: 500;
+}
+.text-light {
+  font-weight: 300;
+}
+.text-bold {
+  font-weight: bold;
+}
+.text-primary {
+  color: #3f51b5;
+}
+a.text-primary:hover {
+  color: #32408f;
+}
+.text-warning {
+  color: #FFEB3B;
+}
+a.text-warning:hover {
+  color: #ffe608;
+}
+.text-success {
+  color: #4CAF50;
+}
+a.text-success:hover {
+  color: #3d8b40;
+}
+.text-info {
+  color: #2196F3;
+}
+a.text-info:hover {
+  color: #0c7cd5;
+}
+.text-danger {
+  color: #F44336;
+}
+a.text-danger:hover {
+  color: #ea1c0d;
+}
+.text-pink {
+  color: #E91E63;
+}
+a.text-pink:hover {
+  color: #c1134e;
+}
+.text-purple {
+  color: #673AB7;
+}
+a.text-purple:hover {
+  color: #512e90;
+}
+.list-unstyled {
+  margin-bottom: 0;
+}
+.xsmall {
+  font-size: 10px;
+}
