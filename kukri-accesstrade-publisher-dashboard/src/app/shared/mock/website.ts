@@ -1,4 +1,4 @@
-import { Website } from './model/website.model';
+import { Website } from '../model/website.model';
 export const WEBSITES: Website[] = [
     {
         "id": 2,
@@ -11,11 +11,5 @@ export const WEBSITES: Website[] = [
         "name": "test site",
         "url": "http://example.test.com/",
         "status": "REVIEWING"
-    },
-    {
-        "id": 10,
-        "name": "Csaba's Rock n' Roll Blog",
-        "url": "http://example.test.com/",
-        "status": "REJECTED"
     }
 ];

@@ -3,7 +3,7 @@
     {
       "root": "src",
       "outDir": "dist",
-      "assets": "assets",
+      "assets": "shared/assets",
       "index": "index.html",
       "main": "main.ts",
       "test": "test.ts",
@@ -14,15 +14,15 @@
         "../node_modules/font-awesome/css/font-awesome.css",
         "../node_modules/ionicons/css/ionicons.css",
         "../node_modules/perfect-scrollbar/src/perfect-scrollbar.css",
-        "app/assets/styles/materia/styles.css",
-        "app/assets/styles/customized/styles.css",
-        "app/assets/styles/customized/multiselect.css"
+        "app/shared/assets/styles/materia/styles.css",
+        "app/shared/assets/styles/customized/styles.css",
+        "app/shared/assets/styles/customized/multiselect.css"
       ],
       "scripts": [
         "../node_modules/jquery/dist/jquery.js",
         "../node_modules/bootstrap/dist/js/bootstrap.js",
         "../node_modules/perfect-scrollbar/src/perfect-scrollbar.js",
-        "app/assets/scripts/customized/init.js"
+        "app/shared/assets/scripts/customized/init.js"
       ],
       "environments": {
         "source": "environments/environment.ts",

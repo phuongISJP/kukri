@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { WEBSITES } from "../../../shared/mock-websites";
-import { WEBSITE_STATUS } from "../../../shared/constants";
+import { WEBSITES } from "../../../../shared/mock/websites";
+import { WEBSITE_STATUS } from "../../../../shared/constants";
 
 /**
 *	This class represents the lazy loaded HomeComponent.
