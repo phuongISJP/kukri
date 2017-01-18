@@ -1,4 +1,4 @@
-import { Dashboard } from './model/dashboard.model';
+import { Dashboard } from '../model/dashboard.model';
 export const DASHBOARDS: Dashboard[] = [
   {id: 1, name: 'Bombasto'},
   {id: 2, name: 'Tornado'},

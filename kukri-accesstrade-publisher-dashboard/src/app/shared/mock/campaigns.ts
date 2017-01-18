@@ -1,4 +1,4 @@
-import { Campaign } from './model/campaign.model';
+import { Campaign } from '../model/campaign.model';
 export const CAMPAIGNS: Campaign[] = [
     {
         id: 1,

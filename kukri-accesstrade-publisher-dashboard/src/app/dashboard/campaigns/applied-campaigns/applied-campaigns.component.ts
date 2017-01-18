@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import {CAMPAIGNS} from '../../shared/mock-campaigns';
+import {CAMPAIGNS} from '../../../shared/mock/campaigns';
 
 /**
 *	This class represents the lazy loaded HomeComponent.

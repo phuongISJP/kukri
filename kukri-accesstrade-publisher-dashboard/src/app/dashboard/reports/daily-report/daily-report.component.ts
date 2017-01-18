@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { DAILY_REPORT } from '../../shared/mock-report-daily';
-import { GOOGLE_CHART_LINE_CHART_OPTIONS, GOOGLE_CHART_TABLE_OPTIONS } from '../../shared/constants';
+import { DAILY_REPORT } from '../../../shared/mock/report-daily';
+import { GOOGLE_CHART_LINE_CHART_OPTIONS, GOOGLE_CHART_TABLE_OPTIONS } from '../../../shared/constants';
 
 @Component( {
     templateUrl: 'daily-report.component.html'
