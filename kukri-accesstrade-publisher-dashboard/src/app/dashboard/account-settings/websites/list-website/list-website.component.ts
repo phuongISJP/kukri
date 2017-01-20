@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { WEBSITES } from "../../../../shared/mock/websites";
+import { WEBSITES } from "../../../../shared/mocks/websites";
 import { websiteStatus } from "../../../../shared/constants";
 
 /**

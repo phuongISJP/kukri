@@ -1,5 +1,5 @@
-import { Category } from '../model/category.model';
-import { CategoryGroup } from '../model/category.model';
+import { Category } from '../models/category.model';
+import { CategoryGroup } from '../models/category.model';
 
 export const CATEGORIES: CategoryGroup[] = [
     {
