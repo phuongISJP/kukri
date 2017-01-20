@@ -1,18 +1,20 @@
-export const WEBSITE_STATUS =
-    {
-        "APPROVED": {
-            "iconClass": "ion-checkmark btn-success"
-        },
-        "REVIEWING": {
-            "iconClass": "ion-ios-clock btn-primary"
-        },
-        "REJECTED": {
-            "iconClass": "ion-close btn-danger"
-        }
-    };
+import { TRANSLATIONS_FORMAT} from '@angular/core';
 
+export const i18nOptionsBase: Object[] = [{ provide: TRANSLATIONS_FORMAT, useValue: 'xlf' }];
 
-export const GOOGLE_CHART_LINE_CHART_OPTIONS: any = {
+export const websiteStatus = {
+    "APPROVED": {
+        "iconClass": "ion-checkmark btn-success"
+    },
+    "REVIEWING": {
+        "iconClass": "ion-ios-clock btn-primary"
+    },
+    "REJECTED": {
+        "iconClass": "ion-close btn-danger"
+    }
+};
+
+export const googleChartLineChartOptions: any = {
     chartType: 'LineChart',
     dataTable: [],
     options: {
@@ -33,7 +35,7 @@ export const GOOGLE_CHART_LINE_CHART_OPTIONS: any = {
     }
 };
 
-export const GOOGLE_CHART_TABLE_OPTIONS: any = {
+export const googleChartTableOptions: any = {
     chartType: 'Table',
     dataTable: [],
     options: { 'width': '100%', 'height': '100%', 'page': 'enable' },
