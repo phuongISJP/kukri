@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { DAILY_REPORT } from '../../../shared/mock/report-daily';
-import { GOOGLE_CHART_LINE_CHART_OPTIONS, GOOGLE_CHART_TABLE_OPTIONS } from '../../../shared/constants';
+import { googleChartLineChartOptions, googleChartTableOptions } from '../../../shared/constants';
 
 @Component( {
     templateUrl: 'daily-report.component.html'
@@ -57,10 +57,10 @@ export class DailyReportComponent {
             dataTableForChart[i + 1].push( this.dailyReportJsonArray[i]['click'] );
         };
 
-        this.lineChartOptions = GOOGLE_CHART_LINE_CHART_OPTIONS;
+        this.lineChartOptions = googleChartLineChartOptions;
         this.lineChartOptions.dataTable = dataTableForChart;
 
-        this.tableOptions = GOOGLE_CHART_TABLE_OPTIONS;
+        this.tableOptions = googleChartTableOptions;
         this.tableOptions.dataTable = dataTableForTable;
     }
 }

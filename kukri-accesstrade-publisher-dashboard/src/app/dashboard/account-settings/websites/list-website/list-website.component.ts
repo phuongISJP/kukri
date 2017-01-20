@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { WEBSITES } from "../../../../shared/mock/websites";
-import { WEBSITE_STATUS } from "../../../../shared/constants";
+import { websiteStatus } from "../../../../shared/constants";
 
 /**
 *	This class represents the lazy loaded HomeComponent.
@@ -12,5 +12,5 @@ import { WEBSITE_STATUS } from "../../../../shared/constants";
 
 export class ListWebsiteComponent {
     websites = WEBSITES;
-    websiteStatus = WEBSITE_STATUS;
+    websiteStatus = websiteStatus;
 }
