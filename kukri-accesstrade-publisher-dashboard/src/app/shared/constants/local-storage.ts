@@ -1,4 +1,5 @@
-export const localStorageUserUid: string = 'userUid';
-export const localStorageSecretKey: string = 'secretKey';
-export const localStorageAccountId: string = 'accountId';
-export const localStorageLocale: string = 'locale';
+export module localStorageName {
+    export const token: string = 'token';
+    export const accountId: string = 'accountId';
+    export const locale: string = 'locale';
+};
