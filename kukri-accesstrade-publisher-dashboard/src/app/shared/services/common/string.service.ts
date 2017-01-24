@@ -1,0 +1,105 @@
+import { Injectable } from '@angular/core';
+import { Md5 } from "ts-md5/dist/md5";
+import { subtleCrypto } from "../../constants";
+
+@Injectable()
+export class StringService {
+
+    constructor() {
+
+    }
+
+    /**
+     * Encode a string to base64.
+     * @param {string} A string.
+     * @return {string} A base64 encoded string.
+     */
+    encodeBase64( str: string ): string {
+        return btoa( str ).replace( /\//g, "_" ).replace( /=/g, "" );
+    }
+
+    /**
+     * Generate a md5 hash of a string.
+     * @param {string} A string.
+     * @return {string} A md5 hash.
+     */
+    hashMd5( str: string ): string {
+        return Md5.hashStr( str ).toString();
+    }
+
+    /**
+     * Generate a sha256 hash of a string.
+     * @param {string} A string.
+     * @return {string} A sha256 hash.
+     */
+    hashSha256( str: string ): string {
+        let arrayBuffer: ArrayBuffer = this.stringToArrayBuffer( str );
+        crypto.subtle.digest( subtleCrypto.digest.algorithm.sha256, arrayBuffer ).then( function( hash ) {
+            return hex( hash );
+        });
+        
+        return null;
+    }
+
+    /**
+     * Convert an unit8 array to a string.
+     * @return {Uint8Array} An unit8 array.
+     * @param {string} A string.
+     */
+    uint8ArrayToString( uint8Array: Uint8Array ): string {
+        return String.fromCharCode.apply( null, uint8Array );
+    }
+
+    /**
+     * Convert a string to an unit8 array.
+     * @param {string} A string.
+     * @return {Uint8Array} An unit8 array.
+     */
+    stringToUint8Array( str: string ): Uint8Array {
+        let uint8Array: Uint8Array = new Uint8Array( str.length );
+
+        for ( let i: number = 0; i < str.length; i++ ) {
+            uint8Array[i] = str.charCodeAt( i );
+        }
+
+        return uint8Array;
+    }
+
+    /**
+     * Convert a string to an array buffer.
+     * @param {string} A string.
+     * @return {ArrayBuffer} An array array.
+     */
+    stringToArrayBuffer( str: string ): ArrayBuffer {
+        let arrayBuffer: ArrayBuffer = new ArrayBuffer( str.length );
+
+        for ( let i: number = 0; i < str.length; i++ ) {
+            arrayBuffer[i] = str.charCodeAt( i );
+        }
+
+        return arrayBuffer;
+    }
+}
+
+/**
+ * Convert an array buffer to a hex code string.
+ * @return {ArrayBuffer} An array buffer.
+ * @param {string} A string.
+ */
+function hex( arrayBuffer: ArrayBuffer ): string {
+    const bytesProcessEachTime: number = 4;
+    const decimal: number = 16;
+    const hexPadding: string = '00000000';
+
+    let hexCodes: string[] = [];
+    let dataView: DataView = new DataView( arrayBuffer );
+
+    for ( let i: number = 0; i < dataView.byteLength; i += bytesProcessEachTime ) {
+        let hexCode: string = dataView.getUint32( i ).toString( decimal );
+        let hexCodePadded = ( hexPadding + hexCode ).slice( -hexPadding.length );
+
+        hexCodes.push( hexCodePadded );
+    }
+
+    return hexCodes.join( "" );
+}
