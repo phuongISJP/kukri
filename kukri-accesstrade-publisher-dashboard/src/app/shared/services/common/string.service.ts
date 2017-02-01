@@ -32,13 +32,11 @@ export class StringService {
      * @param {string} A string.
      * @return {string} A sha256 hash.
      */
-    hashSha256( str: string ): string {
-        let arrayBuffer: ArrayBuffer = this.stringToArrayBuffer( str );
-        crypto.subtle.digest( subtleCrypto.digest.algorithm.sha256, arrayBuffer ).then( function( hash ) {
+    hashSha256( str: string ): PromiseLike<string> {
+        let uint8Array: Uint8Array = this.stringToUint8Array( str );
+        return crypto.subtle.digest( subtleCrypto.digest.algorithm.sha256, uint8Array.buffer ).then( function( hash ) {
             return hex( hash );
         });
-        
-        return null;
     }
 
     /**
@@ -47,7 +45,7 @@ export class StringService {
      * @param {string} A string.
      */
     uint8ArrayToString( uint8Array: Uint8Array ): string {
-        return String.fromCharCode.apply( null, uint8Array );
+        return String.fromCharCode.apply(String, uint8Array );
     }
 
     /**
