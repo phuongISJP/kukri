@@ -1,0 +1,40 @@
+import { Injectable } from '@angular/core';
+import { Http, Headers, Response } from '@angular/http';
+import { Observable } from 'rxjs';
+import 'rxjs/add/operator/map'
+import { localStorageName } from '../../constants';
+import { StringService } from './string.service';
+import { env } from '../../../../environments/environment';
+
+@Injectable()
+export class AuthService {
+
+    constructor( private http: Http, private stringService: StringService ) { }
+
+    signIn( id: string, authorization: string ): Observable<any> {
+        let headerList: Headers = new Headers();
+        headerList.append( 'Authorization', authorization );
+
+        return this.http.get( env.apiUrl + `/auth/${id}`, { headers: headerList })
+            .map(( response: Response ) => {
+                let responseJson = response.json();
+    
+                localStorage.setItem( localStorageName.accountId, responseJson.accountId );
+                localStorage.setItem( localStorageName.userUid, responseJson.userUid );
+                localStorage.setItem( localStorageName.secretKey, responseJson.secretKey );
+                
+                return;
+            })
+            .catch( this.handleSignInError );
+    }
+
+    signOut(): void {
+        localStorage.removeItem( localStorageName.accountId );
+        localStorage.removeItem( localStorageName.userUid );
+        localStorage.removeItem( localStorageName.secretKey );
+    }
+    
+    private handleSignInError(error: Response | any) {
+        return Observable.throw(null);
+    }
+}

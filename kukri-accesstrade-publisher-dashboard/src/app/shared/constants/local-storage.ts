@@ -1,5 +1,6 @@
 export module localStorageName {
-    export const token: string = 'token';
     export const accountId: string = 'accountId';
+    export const userUid: string = 'userUid';
+    export const secretKey: string = 'secretKey';
     export const locale: string = 'locale';
 };
