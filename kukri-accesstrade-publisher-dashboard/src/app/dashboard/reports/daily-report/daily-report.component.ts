@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { DAILY_REPORT } from '../../../shared/mock/report-daily';
+import { DAILY_REPORT } from '../../../shared/mocks/report-daily';
 import { googleChartLineChartOptions, googleChartTableOptions } from '../../../shared/constants';
 
 @Component( {

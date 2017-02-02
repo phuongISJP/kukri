@@ -1,20 +1,4 @@
-import { TRANSLATIONS_FORMAT} from '@angular/core';
-
-export const i18nOptionsBase: Object[] = [{ provide: TRANSLATIONS_FORMAT, useValue: 'xlf' }];
-
-export const websiteStatus = {
-    "APPROVED": {
-        "iconClass": "ion-checkmark btn-success"
-    },
-    "REVIEWING": {
-        "iconClass": "ion-ios-clock btn-primary"
-    },
-    "REJECTED": {
-        "iconClass": "ion-close btn-danger"
-    }
-};
-
-export const googleChartLineChartOptions: any = {
+export const googleChartLineChartOptions: Object = {
     chartType: 'LineChart',
     dataTable: [],
     options: {
@@ -35,7 +19,7 @@ export const googleChartLineChartOptions: any = {
     }
 };
 
-export const googleChartTableOptions: any = {
+export const googleChartTableOptions: Object = {
     chartType: 'Table',
     dataTable: [],
     options: { 'width': '100%', 'height': '100%', 'page': 'enable' },

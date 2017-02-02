@@ -1,4 +1,4 @@
-import { Website } from '../model/website.model';
+import { Website } from '../models/website.model';
 export const WEBSITES: Website[] = [
     {
         "id": 2,
