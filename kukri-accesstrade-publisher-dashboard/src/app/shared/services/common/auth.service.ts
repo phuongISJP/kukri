@@ -11,6 +11,12 @@ export class AuthService {
 
     constructor( private http: Http, private stringService: StringService ) { }
 
+    /**
+     * Save user auth info.
+     * @param {string} User id.
+     * @param {string} User password.
+     * @return {Observable<any>}
+     */
     signIn( id: string, password: string ): Observable<any> {
         return this.stringService.hashSha256( id + ':' + this.stringService.hashMd5( password ) )
             .flatMap(( authorization: string ) => {
@@ -25,12 +31,20 @@ export class AuthService {
             });
     }
 
+    /**
+     * Delete user auth info.
+     * @return {void}
+     */
     signOut(): void {
         localStorage.removeItem( localStorageName.accountId );
         localStorage.removeItem( localStorageName.userUid );
         localStorage.removeItem( localStorageName.secretKey );
     }
 
+    /**
+     * Check if user auth info is available or not.
+     * @return {boolean} Whether user auth info is available or not.
+     */
     isSignedIn(): boolean {
         return localStorage.getItem( localStorageName.accountId ) != null
             && localStorage.getItem( localStorageName.userUid ) != null

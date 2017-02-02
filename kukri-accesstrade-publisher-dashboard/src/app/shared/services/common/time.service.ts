@@ -4,10 +4,12 @@ import { Injectable } from '@angular/core';
 export class TimeService {
     public epochTimeInSeconds: number;
 
-    constructor() {
-        
-    }
+    constructor() { }
 
+    /**
+     * Generate a number of epoch time in seconds.
+     * @return {number} A number of epoch time in seconds.
+     */
     getEpochTimeInSeconds(): number {
         return Math.round( new Date().getTime() / 1000 );
     }    

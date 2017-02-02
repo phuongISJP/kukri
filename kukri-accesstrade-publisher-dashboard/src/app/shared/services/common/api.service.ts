@@ -14,6 +14,11 @@ export class ApiService {
 
     constructor( private http: Http, private router: Router, private stringService: StringService, private timeService: TimeService, private jwtService: JwtService ) { }
 
+    /**
+     * Send request by GET method and parse response to json.
+     * @param {string} API url path.
+     * @return {Observable<any>}
+     */
     getData( path: string ): Observable<any> {
         return this.jwtService.generateAuthorization().flatMap(( authorization: string ) => {
             

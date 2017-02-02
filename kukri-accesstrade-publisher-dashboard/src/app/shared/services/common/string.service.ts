@@ -31,7 +31,7 @@ export class StringService {
     /**
      * Generate a sha256 hash of a string.
      * @param {string} A string.
-     * @return {string} A sha256 hash.
+     * @return {Observable<string>} A sha256 hash.
      */
     hashSha256( str: string ): Observable<string> {
         let uint8Array: Uint8Array = this.stringToUint8Array( str );
