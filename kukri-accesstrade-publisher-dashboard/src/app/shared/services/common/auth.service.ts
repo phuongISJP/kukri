@@ -34,6 +34,12 @@ export class AuthService {
         localStorage.removeItem( localStorageName.secretKey );
     }
     
+    isSignedIn(): boolean {
+        return localStorage.getItem( localStorageName.accountId ) != null 
+            && localStorage.getItem( localStorageName.userUid ) != null 
+            && localStorage.getItem( localStorageName.secretKey ) != null;
+    }
+    
     private handleSignInError(error: Response | any) {
         return Observable.throw(null);
     }
