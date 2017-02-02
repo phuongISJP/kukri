@@ -7,7 +7,7 @@ import { CampaignsModule } from './campaigns/campaigns.module';
 import { ReportsModule } from './reports/reports.module';
 import { AccountSettingsModule } from './account-settings/account-settings.module';
 import { TopModule } from './top/top.module';
-import { GuardService } from '../shared/services';
+import { GuardService, ApiService, TimeService, JwtService } from '../shared/services';
 
 @NgModule({
     imports: [
@@ -18,7 +18,7 @@ import { GuardService } from '../shared/services';
         AccountSettingsModule,
         TopModule
     ],
-    providers: [GuardService],
+    providers: [GuardService, ApiService, TimeService, JwtService],
     declarations: [DashboardComponent],
     exports: [DashboardComponent]
 })

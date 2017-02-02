@@ -16,10 +16,11 @@ export class ApiService {
 
     getData( path: string ): Observable<any> {
         return this.jwtService.generateAuthorization().flatMap(( authorization: string ) => {
+            
             let headerList: Headers = new Headers();
             headerList.append( 'Authorization', authorization );
             headerList.append( 'Content-Type', apiRequestHeader.contentType );
-
+            
             return this.http.get( env.apiUrl + path, { headers: headerList })
                 .map( this.extractData )
                 .catch( this.handleError );
@@ -27,11 +28,11 @@ export class ApiService {
     }
 
     private extractData( response: Response ) {
-        return response.json() || {};
+        return response.json();
     }
 
     private handleError( response: Response | any ) {
-
+        
         if ( response.status == 400 ) {
             this.router.navigate( ['/sign-in'] );
         }
