@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 import { Md5 } from "ts-md5/dist/md5";
 import { subtleCrypto } from "../../constants";
 
@@ -32,11 +33,14 @@ export class StringService {
      * @param {string} A string.
      * @return {string} A sha256 hash.
      */
-    hashSha256( str: string ): PromiseLike<string> {
+    hashSha256( str: string ): Observable<string> {
         let uint8Array: Uint8Array = this.stringToUint8Array( str );
-        return crypto.subtle.digest( subtleCrypto.digest.algorithm.sha256, uint8Array.buffer ).then( function( hash ) {
-            return hex( hash );
-        });
+        let promise: Promise<string> = Promise.resolve(
+            crypto.subtle.digest( subtleCrypto.digest.algorithm.sha256, uint8Array.buffer )
+                .then(( hash: ArrayBuffer ) => { return this.hex( hash ); })
+        );
+
+        return Observable.fromPromise( promise );
     }
 
     /**
@@ -45,7 +49,7 @@ export class StringService {
      * @param {string} A string.
      */
     uint8ArrayToString( uint8Array: Uint8Array ): string {
-        return String.fromCharCode.apply(String, uint8Array );
+        return String.fromCharCode.apply( String, uint8Array );
     }
 
     /**
@@ -77,27 +81,27 @@ export class StringService {
 
         return arrayBuffer;
     }
-}
 
-/**
- * Convert an array buffer to a hex code string.
- * @return {ArrayBuffer} An array buffer.
- * @param {string} A string.
- */
-function hex( arrayBuffer: ArrayBuffer ): string {
-    const bytesProcessEachTime: number = 4;
-    const decimal: number = 16;
-    const hexPadding: string = '00000000';
+    /**
+     * Convert an array buffer to a hex code string.
+     * @return {ArrayBuffer} An array buffer.
+     * @param {string} A string.
+     */
+    hex( arrayBuffer: ArrayBuffer ): string {
+        const bytesProcessEachTime: number = 4;
+        const decimal: number = 16;
+        const hexPadding: string = '00000000';
 
-    let hexCodes: string[] = [];
-    let dataView: DataView = new DataView( arrayBuffer );
+        let hexCodes: string[] = [];
+        let dataView: DataView = new DataView( arrayBuffer );
 
-    for ( let i: number = 0; i < dataView.byteLength; i += bytesProcessEachTime ) {
-        let hexCode: string = dataView.getUint32( i ).toString( decimal );
-        let hexCodePadded = ( hexPadding + hexCode ).slice( -hexPadding.length );
+        for ( let i: number = 0; i < dataView.byteLength; i += bytesProcessEachTime ) {
+            let hexCode: string = dataView.getUint32( i ).toString( decimal );
+            let hexCodePadded = ( hexPadding + hexCode ).slice( -hexPadding.length );
 
-        hexCodes.push( hexCodePadded );
+            hexCodes.push( hexCodePadded );
+        }
+
+        return hexCodes.join( "" );
     }
-
-    return hexCodes.join( "" );
 }
