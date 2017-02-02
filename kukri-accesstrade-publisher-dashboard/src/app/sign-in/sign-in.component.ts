@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Http, Headers } from '@angular/http';
+import { Router } from '@angular/router';
 import { StringService, AuthService } from '../shared/services';
 import { Account } from '../shared/models';
 
@@ -13,7 +14,7 @@ export class SignInComponent {
     isLoading: boolean = false;
     isAccountAuthFailed: boolean = false;
 
-    constructor( private http: Http, private stringService: StringService, private authService: AuthService ) { }
+    constructor( private http: Http, private stringService: StringService, private authService: AuthService, private router: Router ) { }
 
     ngOnInit() {
         this.authService.signOut();
@@ -35,7 +36,7 @@ export class SignInComponent {
                 
                 this.authService.signIn(this.account.id, authorization).subscribe(
                         success => {
-                            console.log('signed in !');
+                            this.router.navigate( ['/dashboard'] );
                         },
                         error => {
                             this.isAccountAuthFailed = true;
