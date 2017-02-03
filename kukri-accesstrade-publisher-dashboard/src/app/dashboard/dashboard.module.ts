@@ -6,6 +6,8 @@ import { DashboardComponent } from './dashboard.component';
 import { CampaignsModule } from './campaigns/campaigns.module';
 import { ReportsModule } from './reports/reports.module';
 import { AccountSettingsModule } from './account-settings/account-settings.module';
+import { TopModule } from './top/top.module';
+import { GuardService, ApiService, TimeService, JwtService } from '../shared/services';
 
 @NgModule({
     imports: [
@@ -13,8 +15,10 @@ import { AccountSettingsModule } from './account-settings/account-settings.modul
         RouterModule,
         CampaignsModule,
         ReportsModule,
-        AccountSettingsModule
+        AccountSettingsModule,
+        TopModule
     ],
+    providers: [GuardService, ApiService, TimeService, JwtService],
     declarations: [DashboardComponent],
     exports: [DashboardComponent]
 })
