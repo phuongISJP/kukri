@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { WBESITE_TYPES } from "../../../../shared/mocks/website-type"
-import { CATEGORIES } from '../../../../shared/mocks/categories';
+import { categoryGroups, maxCategoryNumber, websiteTypes } from '../../../../shared/constants';
+import { ItemGroup, Item, Website } from '../../../../shared/models';
 
 /**
 *	This class represents the lazy loaded HomeComponent.
@@ -11,6 +11,13 @@ import { CATEGORIES } from '../../../../shared/mocks/categories';
 })
 
 export class CreateWebsiteComponent {
-    websiteTypes = WBESITE_TYPES;
-    categories = CATEGORIES;
+    categoryGroups: ItemGroup[] = categoryGroups;
+    maxCategoryNumber: number = maxCategoryNumber;
+    websiteTypeGroups: ItemGroup[] = websiteTypes;
+    website: Website = new Website();
+
+    constructor() { }
+    
+    create() {
+    }
 }
