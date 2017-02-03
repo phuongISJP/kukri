@@ -1,10 +1,10 @@
 export class Item {
-  value: number;
-  name: string;
+    value: number;
+    name: string;
 }
 
 export class ItemGroup {
-    value: number;
+    value: ( number | string );
     name: string;
     items: Item[];
 }
