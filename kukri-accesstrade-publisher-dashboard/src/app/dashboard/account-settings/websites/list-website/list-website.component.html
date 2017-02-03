@@ -1,39 +1,40 @@
 <!-- Basic Table -->
 <div class="col-md-12">
-    <div class="panel mb20 table-responsive">
-        <div class="panel-heading">
-            <h4 class="mb5 left">Websites</h4>
-        </div>
-        <div class="panel-body">
-            <hr>
-            <div class="panel-body">
-                <table class="table table-bordered table-striped table-condensed">
-                    <thead>
-                        <tr role="row">
-                            <th class="sorting_asc" rowspan="1" colspan="1">Site Name</th>
-                            <th class="sorting_asc" rowspan="1" colspan="1">Status</th>
-                            <th class="sorting_asc" rowspan="1" colspan="2">Tracking setting</th>
-                            <th class="sorting_asc" rowspan="1" colspan="1"></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let site of websites" role="row">
-                            <td colspan="1"><a href="javascript:;" routerLink="/dashboard/account-settings/websites/show">{{site.name}}</a></td>
-                            <td colspan="1">
-                                <button type="button" class="btn ion btn-icon-circle icon {{websiteStatus[site.status].iconClass}}" title="{{site.status}}"></button>
-                            </td>
-                            <td colspan="1"><a href="javascript:;" routerLink="/dashboard/account-settings/websites/sub-id/show">Sub IDs</a></td>
-                            <td colspan="1"><a href="javascript:;" routerLink="/dashboard/account-settings/websites/post-back/show">Post Back</a></td>
-                            <td colspan="1">
-                                <button type="button" class="btn btn-primary fa fa-pencil icon" title="Edit" routerLink="/dashboard/account-settings/websites/edit"></button>
-                                <button type="button" class="btn btn-danger ion ion-trash-b icon" title="Delete"></button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-                <div class="form-group">
-                    <button class="btn btn-success" routerLink="/dashboard/account-settings/websites/new" type="button">New Site</button>
-                </div>
-            </div>
-        </div>
+  <div class="panel mb20 table-responsive">
+    <div class="panel-heading">
+      <h4 class="mb5 left">Websites</h4>
     </div>
+    <div class="panel-body">
+      <hr>
+      <div class="panel-body">
+        <table class="table table-bordered table-striped table-condensed">
+          <thead>
+            <tr role="row">
+              <th rowspan="1" colspan="1">Site Name</th>
+              <th rowspan="1" colspan="1">Status</th>
+              <th rowspan="1" colspan="2">Tracking setting</th>
+              <th rowspan="1" colspan="1"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let site of websites" role="row">
+              <td colspan="1"><a href="javascript:;" routerLink="/dashboard/account-settings/websites/show">{{site.name}}</a></td>
+              <td colspan="1">
+                <button type="button" class="btn ion btn-icon-circle icon {{websiteStatus[site.status].iconClass}}" title="{{site.status}}"></button>
+              </td>
+              <td colspan="1"><a href="javascript:;" routerLink="/dashboard/account-settings/websites/sub-id/show">Sub IDs</a></td>
+              <td colspan="1"><a href="javascript:;" routerLink="/dashboard/account-settings/websites/post-back/show">Post Back</a></td>
+              <td colspan="1">
+                <button type="button" class="btn btn-primary fa fa-pencil icon" title="Edit" routerLink="/dashboard/account-settings/websites/edit"></button>
+                <button type="button" class="btn btn-danger ion ion-trash-b icon" title="Delete"></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="form-group">
+          <button class="btn btn-success" routerLink="/dashboard/account-settings/websites/new" type="button">New Site</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

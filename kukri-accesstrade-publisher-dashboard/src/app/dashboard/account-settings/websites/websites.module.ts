@@ -12,6 +12,8 @@ import { ShowSubIdModule } from './show-sub-id/show-sub-id.module';
 import { UpdatePostBackModule } from './update-post-back/update-post-back.module';
 import { ShowPostBackModule } from './show-post-back/show-post-back.module';
 
+import { WebsiteService } from '../../../shared/services';
+
 @NgModule( {
     imports: [
         CommonModule,
@@ -25,6 +27,7 @@ import { ShowPostBackModule } from './show-post-back/show-post-back.module';
         UpdatePostBackModule,
         ShowPostBackModule
     ],
+    providers: [WebsiteService],
     declarations: [WebsitesComponent],
     exports: [WebsitesComponent]
 })
