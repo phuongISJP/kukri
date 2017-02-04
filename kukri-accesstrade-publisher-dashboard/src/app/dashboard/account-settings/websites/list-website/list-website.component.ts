@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { WEBSITES } from "../../../../shared/mocks/websites";
 import { websiteStatus } from "../../../../shared/constants";
 import { Website } from "../../../../shared/models";
-import { ApiService, WebsiteService } from '../../../../shared/services';
+import { WebsiteService } from '../../../../shared/services';
 
 /**
 *   This class represents the lazy loaded HomeComponent.
@@ -18,10 +18,10 @@ export class ListWebsiteComponent {
     websiteStatus = websiteStatus;
     isFailed: boolean = false;
     
-    constructor( private apiService: ApiService, private websiteService: WebsiteService ) { }
+    constructor( private websiteService: WebsiteService ) { }
     
     ngOnInit() {
-        this.websiteService.getWebsites().subscribe(
+        this.websiteService.listWebsite().subscribe(
                 websites => this.websites = websites,
                 error => this.isFailed = true
         );

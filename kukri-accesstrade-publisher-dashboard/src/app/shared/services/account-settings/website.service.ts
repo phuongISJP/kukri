@@ -10,7 +10,11 @@ import { Website } from '../../models';
 export class WebsiteService {
     constructor( private http: Http, private apiService: ApiService) { }
  
-    getWebsites(): Observable<Website[]> {
+    listWebsite(): Observable<Website[]> {
         return this.apiService.getData('/v1/publishers/me/sites');
+    }
+    
+    createWebsite(website: Website): Observable<any> {
+        return this.apiService.postData('/v1/publishers/me/sites', website);
     }
 }

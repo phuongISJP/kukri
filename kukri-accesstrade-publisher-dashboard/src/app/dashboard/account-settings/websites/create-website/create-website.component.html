@@ -7,6 +7,7 @@
         <div class="panel-body">
             <hr>
             <form role="form" class="form-horizontal">
+            	<div *ngIf="isFailed" class="alert alert-danger">Failed to create a website. Please try again.</div>
                 <div class="form-group">
                     <label class="col-md-2 control-label">Site Name</label>
                     <div class="col-md-4">
@@ -25,14 +26,14 @@
                 <div class="form-group">
                     <label class="col-md-2 control-label">Type</label>
                     <div class="col-md-4">
-                        <single-selector name="siteType" [selectedItem]="website.siteType" [itemGroups]="websiteTypeGroups"></single-selector>
+                        <single-selector name="siteType" [selectedItem]="selectedType" [itemGroups]="websiteTypeGroups"></single-selector>
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="col-md-2 control-label">Category</label>
                     <div class="col-md-4">
-                        <multi-selector name="siteCategory" [selectedItemGroup]="website.siteCategory" [itemGroups]="categoryGroups" [maxItemNumber]="maxCategoryNumber"></multi-selector>
-                        <p *ngIf="website.siteCategory.length == 0" class="text-danger text-right xmedium">Required (up to 2 categories)</p>
+                        <multi-selector name="siteCategory" [selectedItemGroup]="selectedCategories" [itemGroups]="categoryGroups" [maxItemNumber]="websiteCategoryLimit"></multi-selector>
+                        <p *ngIf="selectedCategories.length == 0" class="text-danger text-right xmedium">Required (up to {{websiteCategoryLimit}} categories)</p>
                     </div>
                 </div>
                 <div class="form-group">
@@ -44,7 +45,7 @@
                 <div class="form-group">
                     <div class="col-md-6 control-label">
                         <button class="btn btn-danger" routerLink="/dashboard/account-settings/websites/list" type="button">Cancel</button>
-                        <button class="btn btn-success" [disabled]="name.errors || url.errors || website.siteCategory.length == 0" type="button" (click)="create()">Create</button>
+                        <button class="btn btn-success" [disabled]="name.errors || url.errors || selectedCategories.length == 0" type="button" (click)="create()">Create</button>
                     </div>
                 </div>
             </form>

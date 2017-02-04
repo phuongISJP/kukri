@@ -1,7 +1,7 @@
 import { Item } from '../models/item.model';
 import { ItemGroup } from '../models/item.model';
 
-export const maxCategoryNumber: number = 2;
+export const websiteCategoryLimit: number = 2;
 
 export const categoryGroups: ItemGroup[] = [
     {

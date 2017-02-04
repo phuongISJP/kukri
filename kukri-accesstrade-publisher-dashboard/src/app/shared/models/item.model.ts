@@ -4,7 +4,7 @@ export class Item {
 }
 
 export class ItemGroup {
-    value: ( number | string );
+    value: number;
     name: string;
     items: Item[];
 }

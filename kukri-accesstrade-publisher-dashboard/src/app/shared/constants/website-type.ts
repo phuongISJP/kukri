@@ -4,42 +4,42 @@ import { ItemGroup } from '../models/item.model';
 export const websiteTypes: ItemGroup[] = [
     {
         name: "PORTAL",
-        value: "PORTAL",
+        value: 0,
         items: []
     },
     {
         name: "BLOG",
-        value: "BLOG",
+        value: 1,
         items: []
     },
     {
         name: "POINT",
-        value: "POINT",
+        value: 2,
         items: []
     },
     {
         name: "SEARCH_ENGINE",
-        value: "SEARCH_ENGINE",
+        value: 3,
         items: []
     },
     {
         name: "COMMUNITY",
-        value: "COMMUNITY",
+        value: 4,
         items: []
     },
     {
         name: "SOCIAL_NETWORKING",
-        value: "SOCIAL_NETWORKING",
+        value: 5,
         items: []
     },
     {
         name: "FORUM_SITE",
-        value: "FORUM_SITE",
+        value: 6,
         items: []
     },
     {
         name: "VOUCHER_SITE",
-        value: "VOUCHER_SITE",
+        value: 7,
         items: []
     }
 ];
