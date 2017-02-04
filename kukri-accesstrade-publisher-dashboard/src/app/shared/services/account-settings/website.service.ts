@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
-import { Http, Headers, RequestOptions, Response } from '@angular/http';
+import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
-import 'rxjs/add/operator/map'
  
 import { ApiService } from '../common';
 import { Website, SubId, SubIdGroup } from '../../models';

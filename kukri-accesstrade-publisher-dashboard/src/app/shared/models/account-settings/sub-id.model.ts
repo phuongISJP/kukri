@@ -1,5 +1,3 @@
-import { websiteSubIdLimit } from '../../constants';
-
 export class SubId {
     public value: string = '';
     public name: string = '';
