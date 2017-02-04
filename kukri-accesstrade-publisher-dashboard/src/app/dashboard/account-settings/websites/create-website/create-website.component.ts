@@ -3,10 +3,6 @@ import { categoryGroups, websiteCategoryLimit, websiteTypes } from '../../../../
 import { ItemGroup, Website } from '../../../../shared/models';
 import { WebsiteService } from '../../../../shared/services';
 
-/**
-*	This class represents the lazy loaded HomeComponent.
-*/
-
 @Component( {
     templateUrl: 'create-website.component.html'
 })

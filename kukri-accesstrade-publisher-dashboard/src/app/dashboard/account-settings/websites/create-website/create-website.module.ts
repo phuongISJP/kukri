@@ -4,17 +4,20 @@ import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CustomFormsModule } from 'ng2-validation'
 
+import { SingleSelectorModule, MultiSelectorModule } from '../../../../shared/modules';
 import { CreateWebsiteComponent } from './create-website.component';
-import { MultiSelectorComponent, SingleSelectorComponent } from '../../../../shared/components';
+// import { SingleSelectorComponent, MultiSelectorComponent } from '../../../../shared/components';
 
 @NgModule( {
     imports: [
         CommonModule,
         RouterModule,
         FormsModule,
-        CustomFormsModule
+        CustomFormsModule,
+        SingleSelectorModule, 
+        MultiSelectorModule
     ],
-    declarations: [CreateWebsiteComponent, MultiSelectorComponent, SingleSelectorComponent],
+    declarations: [CreateWebsiteComponent],
     exports: [CreateWebsiteComponent]
 })
 
