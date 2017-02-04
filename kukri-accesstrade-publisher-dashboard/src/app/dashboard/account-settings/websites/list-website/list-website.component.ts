@@ -50,7 +50,7 @@ export class ListWebsiteComponent {
         this.isLoading = true;
         
         this.websiteService.deleteWebsite(this.websiteToDelete.id).subscribe(
-                isDeleted => {this.ngOnInit()},
+                (isDeleted: boolean) => {this.ngOnInit()},
                 error => {this.isFailed = true; this.isLoading = false;}
         );
     }

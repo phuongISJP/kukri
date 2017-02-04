@@ -30,7 +30,7 @@ export class CreateWebsiteComponent {
         }
         
         this.websiteService.createWebsite(this.website).subscribe(
-                createdWebsite => console.log(createdWebsite.siteId),
+                (createdWebsite: Website) => console.log(createdWebsite.id),
                 error => {this.isFailed = true; this.isLoading = false;}
         );
     }

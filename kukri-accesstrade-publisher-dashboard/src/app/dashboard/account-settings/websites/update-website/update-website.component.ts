@@ -26,7 +26,7 @@ export class UpdateWebsiteComponent {
         this.route.params.subscribe(params => {
             this.website.id = parseInt(params['id']);
             this.websiteService.getWebsite(this.website.id).subscribe(
-                    website => {this.website = website; this.isLoading = false;},
+                    (website: Website) => {this.website = website; this.isLoading = false;},
                     error => {this.isFailed = true; this.isLoading = false;}
             );
          });
@@ -43,7 +43,7 @@ export class UpdateWebsiteComponent {
         }
         
         this.websiteService.updateWebsite(this.website).subscribe(
-                updatedWebsite => console.log(updatedWebsite.siteId),
+                (isUpdated: boolean) => console.log(isUpdated),
                 error => {this.isFailed = true; this.isLoading = false;}
         );
     }

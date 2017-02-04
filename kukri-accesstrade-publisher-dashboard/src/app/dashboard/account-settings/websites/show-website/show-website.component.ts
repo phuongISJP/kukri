@@ -21,7 +21,7 @@ export class ShowWebsiteComponent {
         this.route.params.subscribe( params => {
             this.website.id = parseInt( params['id'] );
             this.websiteService.getWebsite( this.website.id ).subscribe(
-                website => { 
+                (website: Website) => { 
                     this.website = website; 
                     
                     for (let i:number = 0; i < this.website.categories.length; i++) {

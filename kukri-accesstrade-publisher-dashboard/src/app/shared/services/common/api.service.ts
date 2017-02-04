@@ -33,7 +33,7 @@ export class ApiService {
      * @param {string} API url path.
      * @return {Observable<any>}
      */
-    postData( path: string, data: any ): Observable<any> {
+    postDataAndExtractData( path: string, data: any ): Observable<any> {
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
             
             return this.http.post( env.apiUrl + path, JSON.stringify(data), requestOptions)
@@ -43,11 +43,25 @@ export class ApiService {
     }
     
     /**
+     * Send request by POST method and parse response to json.
+     * @param {string} API url path.
+     * @return {Observable<any>}
+     */
+    postDataAndExtractResult( path: string, data: any ): Observable<boolean> {
+        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+            
+            return this.http.post( env.apiUrl + path, JSON.stringify(data), requestOptions)
+                .map( this.extractResult )
+                .catch( this.handleError );
+        });
+    }
+    
+    /**
      * Send request by DELETE method and parse response to json.
      * @param {string} API url path.
      * @return {Observable<any>}
      */
-    deleteData( path: string ): Observable<any> {
+    deleteData( path: string ): Observable<boolean> {
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
             
             return this.http.delete( env.apiUrl + path, requestOptions)

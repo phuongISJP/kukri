@@ -19,11 +19,11 @@ export class WebsiteService {
     }
     
     createWebsite(website: Website): Observable<any> {
-        return this.apiService.postData('/v1/publishers/me/sites', website);
+        return this.apiService.postDataAndExtractData('/v1/publishers/me/sites', website);
     }
     
-    updateWebsite(website: Website): Observable<any> {
-        return this.apiService.postData('/v1/publishers/me/sites', website);
+    updateWebsite(website: Website): Observable<boolean> {
+        return this.apiService.postDataAndExtractResult('/v1/publishers/me/sites', website);
     }
     
     deleteWebsite(id: number): Observable<boolean> {
