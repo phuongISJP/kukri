@@ -31,7 +31,7 @@ export const WebsitesRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: 'show',
+                path: 'show/:id',
                 component: ShowWebsiteComponent,
                 pathMatch: 'full'
             },

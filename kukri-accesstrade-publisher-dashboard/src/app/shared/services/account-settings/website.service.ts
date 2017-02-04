@@ -15,7 +15,7 @@ export class WebsiteService {
     }
     
     getWebsite(id: number): Observable<Website> {
-        return this.apiService.getData('/v1/publishers/me/sites/' + id.toString());
+        return this.apiService.getData('/v1/publishers/me/sites/' + id.toString() + '/postback');
     }
     
     createWebsite(website: Website): Observable<any> {

@@ -18,7 +18,7 @@
           </thead>
           <tbody>
             <tr *ngFor="let site of websites" role="row">
-              <td colspan="1"><a href="javascript:;" routerLink="/dashboard/account-settings/websites/show">{{site.name}}</a></td>
+              <td colspan="1"><a href="javascript:;" [routerLink]="['/dashboard/account-settings/websites/show', site.id]">{{site.name}}</a></td>
               <td colspan="1">
                 <button type="button" class="btn ion btn-icon-circle icon {{websiteStatus[site.status].iconClass}}" title="{{site.status}}"></button>
               </td>

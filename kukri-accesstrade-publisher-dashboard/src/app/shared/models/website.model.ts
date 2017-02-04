@@ -1,4 +1,5 @@
 import { websiteTypes } from '../constants';
+import { Item } from './item.model';
 
 export class Website {
 
@@ -7,7 +8,7 @@ export class Website {
     public url: string;
     public status?: string;
     public type?: string;
-    public categories?: number[] = [];
+    public categories?: Item[] = [];
     public description?;
 
     constructor() { }

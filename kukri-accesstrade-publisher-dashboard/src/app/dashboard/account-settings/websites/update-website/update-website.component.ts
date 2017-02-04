@@ -21,11 +21,13 @@ export class UpdateWebsiteComponent {
     constructor(private route: ActivatedRoute, private websiteService: WebsiteService) { }
     
     ngOnInit() {
+        this.isLoading = true;
+        
         this.route.params.subscribe(params => {
             this.website.id = parseInt(params['id']);
             this.websiteService.getWebsite(this.website.id).subscribe(
-                    website => this.website = website,
-                    error => this.isFailed = true
+                    website => {this.website = website; this.isLoading = false;},
+                    error => {this.isFailed = true; this.isLoading = false;}
             );
          });
     }
@@ -37,7 +39,7 @@ export class UpdateWebsiteComponent {
         this.website.type = this.selectedType.name;
         this.website.categories = [];
         for (let i:number = 0; i < this.selectedCategories.length; i++) {
-            this.website.categories.push(this.selectedCategories[i].value);
+            this.website.categories.push(this.selectedCategories[i]);
         }
         
         this.websiteService.updateWebsite(this.website).subscribe(

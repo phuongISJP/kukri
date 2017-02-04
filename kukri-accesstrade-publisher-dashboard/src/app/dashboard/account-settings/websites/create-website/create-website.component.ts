@@ -26,7 +26,7 @@ export class CreateWebsiteComponent {
         this.website.type = this.selectedType.name;
         this.website.categories = [];
         for (let i:number = 0; i < this.selectedCategories.length; i++) {
-            this.website.categories.push(this.selectedCategories[i].value);
+            this.website.categories.push(this.selectedCategories[i]);
         }
         
         this.websiteService.createWebsite(this.website).subscribe(
