@@ -25,7 +25,7 @@
               <td colspan="1"><a href="javascript:;" routerLink="/dashboard/account-settings/websites/sub-id/show">Sub IDs</a></td>
               <td colspan="1"><a href="javascript:;" routerLink="/dashboard/account-settings/websites/post-back/show">Post Back</a></td>
               <td colspan="1">
-                <button type="button" class="btn btn-primary fa fa-pencil icon" title="Edit" routerLink="/dashboard/account-settings/websites/edit"></button>
+                <button type="button" class="btn btn-primary fa fa-pencil icon" title="Edit" [routerLink]="['/dashboard/account-settings/websites/edit', site.id]"></button>
                 <button type="button" class="btn btn-danger ion ion-trash-b icon" title="Delete"></button>
               </td>
             </tr>
@@ -38,3 +38,4 @@
     </div>
   </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>
