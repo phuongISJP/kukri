@@ -1,5 +1,5 @@
-import { websiteTypes } from '../constants';
-import { Item } from './item.model';
+import { websiteTypes } from '../../constants';
+import { Item } from '../item.model';
 
 export class Website {
 

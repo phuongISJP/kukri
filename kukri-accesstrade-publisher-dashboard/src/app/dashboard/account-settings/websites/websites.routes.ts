@@ -26,12 +26,12 @@ export const WebsitesRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: 'edit/:id',
+                path: 'edit/:websiteId',
                 component: UpdateWebsiteComponent,
                 pathMatch: 'full'
             },
             {
-                path: 'show/:id',
+                path: 'show/:websiteId',
                 component: ShowWebsiteComponent,
                 pathMatch: 'full'
             },
@@ -41,22 +41,22 @@ export const WebsitesRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: 'sub-id/edit',
+                path: 'sub-id/edit/:websiteId',
                 component: UpdateSubIdComponent,
                 pathMatch: 'full'
             },
             {
-                path: 'sub-id/show',
+                path: 'sub-id/show/:websiteId',
                 component: ShowSubIdComponent,
                 pathMatch: 'full'
             },
             {
-                path: 'post-back/edit',
+                path: 'post-back/edit/:websiteId',
                 component: UpdatePostBackComponent,
                 pathMatch: 'full'
             },
             {
-                path: 'post-back/show',
+                path: 'post-back/show/:websiteId',
                 component: ShowPostBackComponent,
                 pathMatch: 'full'
             }

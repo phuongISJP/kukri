@@ -19,7 +19,7 @@ export class ShowWebsiteComponent {
         this.isLoading = true;
 
         this.route.params.subscribe( params => {
-            this.website.id = parseInt( params['id'] );
+            this.website.id = parseInt( params['websiteId'] );
             this.websiteService.getWebsite( this.website.id ).subscribe(
                 (website: Website) => { 
                     this.website = website; 

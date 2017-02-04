@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import 'rxjs/add/operator/map'
  
 import { ApiService } from '../common';
-import { Website } from '../../models';
+import { Website, SubId, SubIdGroup } from '../../models';
  
 @Injectable()
 export class WebsiteService {
@@ -14,8 +14,8 @@ export class WebsiteService {
         return this.apiService.getData('/v1/publishers/me/sites');
     }
     
-    getWebsite(id: number): Observable<Website> {
-        return this.apiService.getData('/v1/publishers/me/sites/' + id.toString());
+    getWebsite(websiteId: number): Observable<Website> {
+        return this.apiService.getData(`/v1/publishers/me/sites/${websiteId}`);
     }
     
     createWebsite(website: Website): Observable<any> {
@@ -26,7 +26,11 @@ export class WebsiteService {
         return this.apiService.postDataAndExtractResult('/v1/publishers/me/sites', website);
     }
     
-    deleteWebsite(id: number): Observable<boolean> {
-        return this.apiService.deleteData('/v1/publishers/me/sites/' + id.toString());
+    deleteWebsite(websiteId: number): Observable<boolean> {
+        return this.apiService.deleteData(`/v1/publishers/me/sites/${websiteId}`);
+    }
+    
+    listSubId(websiteId: number): Observable<SubIdGroup> {
+        return this.apiService.getData(`/v1/publishers/me/sites/${websiteId}/subids`);
     }
 }
