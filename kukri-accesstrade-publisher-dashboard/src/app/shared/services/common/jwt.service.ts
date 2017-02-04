@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
+import { Headers, RequestOptions } from '@angular/http';
 import { Observable } from 'rxjs';
-import { localStorageName, jwt, subtleCrypto } from '../../constants';
+import { localStorageName, jwt, subtleCrypto, apiRequestHeader } from '../../constants';
 import { TimeService } from '../../services/common/time.service';
 import { StringService } from '../../services/common/string.service';
 
@@ -13,15 +14,21 @@ export class JwtService {
     constructor(private timeService: TimeService, private stringService: StringService) { }
 
     /**
-     * Generate a crypto key by a secret key.
+     * Generate request options with auth info by a secret key.
      * @param {string} A secret key string.
-     * @return {Observable<string>} A crypto key.
+     * @return {Observable<RequestOptions>} Request options.
      */
-    generateAuthorization(): Observable<string> {
+    generateRequestOptions(): Observable<RequestOptions> {
         return Observable.fromPromise(
             this.generateCryptoKey(this.secretKey)
                 .then((cryptoKey: CryptoKey) => { return this.generateToken(this.accountId, this.userUid, this.timeService.getEpochTimeInSeconds(), cryptoKey) })
-                .then((token: string) => { return 'Bearer ' + token; })
+                .then((token: string) => { 
+                    let headerList: Headers = new Headers();
+                    headerList.append( 'Authorization', 'Bearer ' + token );
+                    headerList.append( 'Content-Type', apiRequestHeader.contentType );
+                
+                    return new RequestOptions({ headers: headerList });
+            })
         );
     }
 

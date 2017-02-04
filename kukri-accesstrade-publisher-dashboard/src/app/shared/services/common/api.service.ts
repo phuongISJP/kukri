@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Http, Headers, Response } from '@angular/http';
+import { Http, RequestOptions, Response } from '@angular/http';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import 'rxjs/add/operator/map'
@@ -20,13 +20,23 @@ export class ApiService {
      * @return {Observable<any>}
      */
     getData( path: string ): Observable<any> {
-        return this.jwtService.generateAuthorization().flatMap(( authorization: string ) => {
+        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
             
-            let headerList: Headers = new Headers();
-            headerList.append( 'Authorization', authorization );
-            headerList.append( 'Content-Type', apiRequestHeader.contentType );
+            return this.http.get( env.apiUrl + path, requestOptions)
+                .map( this.extractData )
+                .catch( this.handleError );
+        });
+    }
+    
+    /**
+     * Send request by POST method and parse response to json.
+     * @param {string} API url path.
+     * @return {Observable<any>}
+     */
+    postData( path: string, data: any ): Observable<any> {
+        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
             
-            return this.http.get( env.apiUrl + path, { headers: headerList })
+            return this.http.post( env.apiUrl + path, JSON.stringify(data), requestOptions)
                 .map( this.extractData )
                 .catch( this.handleError );
         });
