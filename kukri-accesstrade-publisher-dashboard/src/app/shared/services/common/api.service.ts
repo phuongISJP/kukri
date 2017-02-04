@@ -41,7 +41,25 @@ export class ApiService {
                 .catch( this.handleError );
         });
     }
+    
+    /**
+     * Send request by DELETE method and parse response to json.
+     * @param {string} API url path.
+     * @return {Observable<any>}
+     */
+    deleteData( path: string ): Observable<any> {
+        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+            
+            return this.http.delete( env.apiUrl + path, requestOptions)
+                .map( this.extractResult )
+                .catch( this.handleError );
+        });
+    }
 
+    private extractResult( response: Response ) {
+        return response.status == 200;
+    }
+    
     private extractData( response: Response ) {
         return response.json();
     }

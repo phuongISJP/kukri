@@ -15,7 +15,7 @@ export class WebsiteService {
     }
     
     getWebsite(id: number): Observable<Website> {
-        return this.apiService.getData('/v1/publishers/me/sites/' + id.toString() + '/postback');
+        return this.apiService.getData('/v1/publishers/me/sites/' + id.toString());
     }
     
     createWebsite(website: Website): Observable<any> {
@@ -24,5 +24,9 @@ export class WebsiteService {
     
     updateWebsite(website: Website): Observable<any> {
         return this.apiService.postData('/v1/publishers/me/sites', website);
+    }
+    
+    deleteWebsite(id: number): Observable<boolean> {
+        return this.apiService.deleteData('/v1/publishers/me/sites/' + id.toString());
     }
 }
