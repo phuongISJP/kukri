@@ -4,6 +4,7 @@ import { RouterModule } from '@angular/router';
 
 import { BankAccountComponent } from './bank-account.component';
 import { ShowBankAccountModule } from './show-bank-account/show-bank-account.module';
+import { UpdateBankAccountModule } from './update-bank-account/update-bank-account.module';
 
 import { BankAccountService } from '../../../shared/services';
 
@@ -11,7 +12,8 @@ import { BankAccountService } from '../../../shared/services';
     imports: [
         CommonModule,
         RouterModule,
-        ShowBankAccountModule
+        ShowBankAccountModule,
+        UpdateBankAccountModule
     ],
     providers: [BankAccountService],
     declarations: [BankAccountComponent],
