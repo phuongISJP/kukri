@@ -4,9 +4,8 @@ import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CustomFormsModule } from 'ng2-validation'
 
-import { SingleSelectorModule, MultiSelectorModule } from '../../../../shared/modules';
+import { SingleSelectorModule, MultiSelectorModule, LoaderModule } from '../../../../shared/modules';
 import { CreateWebsiteComponent } from './create-website.component';
-// import { SingleSelectorComponent, MultiSelectorComponent } from '../../../../shared/components';
 
 @NgModule( {
     imports: [
@@ -15,7 +14,8 @@ import { CreateWebsiteComponent } from './create-website.component';
         FormsModule,
         CustomFormsModule,
         SingleSelectorModule, 
-        MultiSelectorModule
+        MultiSelectorModule,
+        LoaderModule
     ],
     declarations: [CreateWebsiteComponent],
     exports: [CreateWebsiteComponent]

@@ -14,21 +14,24 @@ export class CreateWebsiteComponent {
     websiteTypeGroups: ItemGroup[] = websiteTypes;
     selectedType: ItemGroup = websiteTypes[0];
     website: Website = new Website();
+    isLoading: boolean = false;
     isFailed: boolean = false;
 
     constructor(private websiteService: WebsiteService) { }
     
     create() {
+        this.isLoading = true;
         this.isFailed = false;
         
         this.website.type = this.selectedType.name;
+        this.website.categories = [];
         for (let i:number = 0; i < this.selectedCategories.length; i++) {
             this.website.categories.push(this.selectedCategories[i].value);
         }
         
         this.websiteService.createWebsite(this.website).subscribe(
                 createdWebsite => console.log(createdWebsite.siteId),
-                error => this.isFailed = true
+                error => {this.isFailed = true; this.isLoading = false;}
         );
     }
 }
