@@ -26,7 +26,7 @@ export const WebsitesRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: 'edit',
+                path: 'edit/:id',
                 component: UpdateWebsiteComponent,
                 pathMatch: 'full'
             },

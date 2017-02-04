@@ -1,16 +1,48 @@
 import { Component } from '@angular/core';
-import { WBESITE_TYPES } from "../../../../shared/mocks/website-type"
-import { CATEGORIES } from '../../../../shared/mocks/categories';
-
-/**
-*	This class represents the lazy loaded HomeComponent.
-*/
+import { ActivatedRoute } from '@angular/router';
+import { categoryGroups, websiteCategoryLimit, websiteTypes } from '../../../../shared/constants';
+import { ItemGroup, Website } from '../../../../shared/models';
+import { WebsiteService } from '../../../../shared/services';
 
 @Component( {
     templateUrl: 'update-website.component.html'
 })
 
 export class UpdateWebsiteComponent {
-    websiteTypes = WBESITE_TYPES;
-    categories = CATEGORIES;
+    categoryGroups: ItemGroup[] = categoryGroups;    
+    selectedCategories: ItemGroup[] = [];
+    websiteCategoryLimit: number = websiteCategoryLimit;
+    websiteTypeGroups: ItemGroup[] = websiteTypes;
+    selectedType: ItemGroup = websiteTypes[0];
+    website: Website = new Website();
+    isLoading: boolean = false;
+    isFailed: boolean = false;
+
+    constructor(private route: ActivatedRoute, private websiteService: WebsiteService) { }
+    
+    ngOnInit() {
+        this.route.params.subscribe(params => {
+            this.website.id = parseInt(params['id']);
+            this.websiteService.getWebsite(this.website.id).subscribe(
+                    website => this.website = website,
+                    error => this.isFailed = true
+            );
+         });
+    }
+    
+    update() {
+        this.isLoading = true;
+        this.isFailed = false;
+        
+        this.website.type = this.selectedType.name;
+        this.website.categories = [];
+        for (let i:number = 0; i < this.selectedCategories.length; i++) {
+            this.website.categories.push(this.selectedCategories[i].value);
+        }
+        
+        this.websiteService.updateWebsite(this.website).subscribe(
+                updatedWebsite => console.log(updatedWebsite.siteId),
+                error => {this.isFailed = true; this.isLoading = false;}
+        );
+    }
 }

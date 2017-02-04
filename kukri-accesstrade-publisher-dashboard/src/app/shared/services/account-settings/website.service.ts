@@ -14,7 +14,15 @@ export class WebsiteService {
         return this.apiService.getData('/v1/publishers/me/sites');
     }
     
+    getWebsite(id: number): Observable<Website> {
+        return this.apiService.getData('/v1/publishers/me/sites/' + id.toString());
+    }
+    
     createWebsite(website: Website): Observable<any> {
+        return this.apiService.postData('/v1/publishers/me/sites', website);
+    }
+    
+    updateWebsite(website: Website): Observable<any> {
         return this.apiService.postData('/v1/publishers/me/sites', website);
     }
 }
