@@ -6,17 +6,18 @@ import { FormsModule } from '@angular/forms';
 import { StringService, AuthService } from '../shared/services';
 import { ForgotPasswordModule } from './forgot-password/forgot-password.module';
 import { SignInComponent } from './sign-in.component';
-import { LoadingComponent } from '../shared/components';
+import { LoaderModule } from '../shared/modules';
 
 @NgModule({
     imports: [
         CommonModule,
         RouterModule,
         FormsModule,
-        ForgotPasswordModule
+        ForgotPasswordModule,
+        LoaderModule
     ],
     providers: [StringService, AuthService],
-    declarations: [SignInComponent, LoadingComponent],
+    declarations: [SignInComponent],
     exports: [SignInComponent]
 })
 

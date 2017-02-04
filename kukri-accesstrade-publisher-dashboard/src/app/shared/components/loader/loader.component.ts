@@ -2,9 +2,9 @@ import { Component, Input } from "@angular/core";
 
 @Component({
     selector: "loader",
-    templateUrl: 'loading.component.html'
+    templateUrl: 'loader.component.html'
 })
 
-export class LoadingComponent {
+export class LoaderComponent {
     @Input() isLoaderVisible: boolean;
 }
