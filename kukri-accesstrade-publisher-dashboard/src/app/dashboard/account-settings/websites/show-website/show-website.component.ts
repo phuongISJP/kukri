@@ -19,18 +19,22 @@ export class ShowWebsiteComponent {
         this.isLoading = true;
 
         this.route.params.subscribe( params => {
-            this.website.id = parseInt( params['websiteId'] );
-            this.websiteService.getWebsite( this.website.id ).subscribe(
+            let websiteId: number = parseInt( params['websiteId'] );
+            this.websiteService.getWebsite( websiteId ).subscribe(
                 (website: Website) => { 
-                    this.website = website; 
+                    this.website = website;
+                    this.website.id = websiteId;
                     
                     for (let i:number = 0; i < this.website.categories.length; i++) {
-                        this.websiteCategories.push[this.website.categories[i].name];
+                        this.websiteCategories.push(this.website.categories[i].name);
                     }
                     
                     this.isLoading = false; 
                 },
-                error => { this.isFailed = true; this.isLoading = false; }
+                error => { 
+                    this.isFailed = true; 
+                    this.isLoading = false; 
+                }
             );
         });
     }
