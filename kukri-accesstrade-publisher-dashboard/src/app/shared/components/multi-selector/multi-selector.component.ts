@@ -10,6 +10,7 @@ export class MultiSelectorComponent {
     @Input() itemGroups: ItemGroup[];
     @Input() selectedItemGroup: Item[];
     @Input() maxItemNumber: number;
+    @Input() hasGroups: boolean;
     
     select(selectedItem: Item) {
         for (let i:number = 0; i < this.selectedItemGroup.length; i++) {

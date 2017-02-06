@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { categoryGroups, websiteCategoryLimit, websiteTypes } from '../../../../shared/constants';
+import { categoryGroups, hasCategoryGroups, websiteCategoryLimit, websiteTypes, hasWebsiteTypeGroups } from '../../../../shared/constants';
 import { ItemGroup, Item, Website } from '../../../../shared/models';
 import { WebsiteService } from '../../../../shared/services';
 
@@ -9,11 +9,15 @@ import { WebsiteService } from '../../../../shared/services';
 })
 
 export class UpdateWebsiteComponent {
-    categoryGroups: ItemGroup[] = categoryGroups;    
+    categoryGroups: ItemGroup[] = categoryGroups;
+    hasCategoryGroups: boolean = hasCategoryGroups;    
     selectedCategories: ItemGroup[] = [];
     websiteCategoryLimit: number = websiteCategoryLimit;
+
     websiteTypeGroups: ItemGroup[] = websiteTypes;
+    hasWebsiteTypeGroups: boolean = hasWebsiteTypeGroups;
     selectedType: ItemGroup = websiteTypes[0];
+
     website: Website = new Website();
     isLoading: boolean = false;
     isFailed: boolean = false;

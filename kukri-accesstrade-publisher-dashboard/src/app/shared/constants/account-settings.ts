@@ -44,6 +44,8 @@ export const websiteTypes: ItemGroup[] = [
     }
 ];
 
+export const hasWebsiteTypeGroups: boolean = false;
+
 export const websiteStatus = {
     "APPROVED": {
         "iconClass": "ion-checkmark btn-success"
