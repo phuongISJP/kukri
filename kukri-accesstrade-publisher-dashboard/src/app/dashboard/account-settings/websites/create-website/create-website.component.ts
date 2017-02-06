@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { categoryGroups, websiteCategoryLimit, websiteTypes } from '../../../../shared/constants';
-import { ItemGroup, Website } from '../../../../shared/models';
+import { ItemGroup, Item, Website } from '../../../../shared/models';
 import { WebsiteService } from '../../../../shared/services';
 
 @Component( {
@@ -26,7 +26,8 @@ export class CreateWebsiteComponent {
         this.website.type = this.selectedType.name;
         this.website.categories = [];
         for (let i:number = 0; i < this.selectedCategories.length; i++) {
-            this.website.categories.push(this.selectedCategories[i]);
+            let item: Item = new Item(this.selectedCategories[i].name, this.selectedCategories[i].value);
+            this.website.categories.push(item);
         }
         
         this.websiteService.createWebsite(this.website).subscribe(
