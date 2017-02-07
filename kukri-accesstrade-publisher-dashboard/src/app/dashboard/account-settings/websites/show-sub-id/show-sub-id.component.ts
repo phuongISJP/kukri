@@ -24,12 +24,7 @@ export class ShowSubIdComponent {
             this.websiteService.listSubId( this.websiteId ).subscribe(
                 ( subIdGroup: SubIdGroup ) => {
                     this.subIdGroup = subIdGroup;
-                    this.trackingUrl = this.subIdGroup.baseTrackingUrl;
-                    
-                    for (let i:number = 0; i < this.subIdGroup.subIds.length; i++) {
-                        this.trackingUrl = this.trackingUrl + `&amp;${subIdGroup.subIds[i].name}=${subIdGroup.subIds[i].value}`;
-                    }
-                    
+                    this.trackingUrl = this.websiteService.generateTrackingUrl(this.subIdGroup.subIds, this.subIdGroup.baseTrackingUrl);
                     this.isLoading = false;
                 },
                 error => { this.isFailed = true; this.isLoading = false; }

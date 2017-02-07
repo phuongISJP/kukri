@@ -5,13 +5,13 @@
         </div>
         <div class="panel-body">
             <hr>
-            <form role="form" class="form-horizontal ng-pristine ng-valid">
+            <form role="form" class="form-horizontal">
                 <div class="row">
                     <div class="form-group">
                         <label class="col-md-2 control-label">Sub IDs</label>
                         <div class="col-md-5 control-label">
                             <ul class="text-left" *ngFor="let subId of subIdGroup.subIds">
-                                <li>{{subId.name}}={{subId.value}}</li>
+                                <li *ngIf="subId" >{{subId.name}}={{subId.value}}</li>
                             </ul>
                         </div>
                     </div>
@@ -27,7 +27,7 @@
                 <div class="form-group">
                     <div class="col-md-7 control-label">
                         <button class="btn btn-primary" routerLink="/dashboard/account-settings/websites/list" type="button">Back</button>
-                        <button class="btn btn-success" routerLink="/dashboard/account-settings/websites/sub-id/edit" type="button">Edit</button>
+                        <button class="btn btn-success" [routerLink]="['/dashboard/account-settings/websites/sub-id/edit', websiteId]" type="button">Edit</button>
                     </div>
                 </div>
             </form>
