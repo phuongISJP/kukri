@@ -58,4 +58,4 @@ export const websiteStatus = {
     }
 };
 
-export const websiteSubIdLimit: number = 5;
+export const websiteSubIdLimit: number = 8;
