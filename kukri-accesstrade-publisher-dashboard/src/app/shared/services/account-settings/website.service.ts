@@ -32,4 +32,20 @@ export class WebsiteService {
     listSubId(websiteId: number): Observable<SubIdGroup> {
         return this.apiService.getData(`/v1/publishers/me/sites/${websiteId}/subids`);
     }
+    
+    updateSubId(websiteId: number, subIdGroup: SubIdGroup): Observable<boolean> {
+        return this.apiService.putDataAndExtractResult(`/v1/publishers/me/sites/${websiteId}/subids`, subIdGroup);
+    }
+    
+    generateTrackingUrl(subIds: SubId[], baseTrackingUrl: string): string {
+        let trackingUrl: string = baseTrackingUrl;
+        
+        for ( let i: number = 0; i < subIds.length; i++ ) {
+            if (subIds[i].name) {
+                trackingUrl = trackingUrl + `&${subIds[i].name}=${subIds[i].value ? subIds[i].value : ''}`;
+            }
+        }
+        
+        return trackingUrl
+    }
 }

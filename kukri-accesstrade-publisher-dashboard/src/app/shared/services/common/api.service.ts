@@ -43,7 +43,7 @@ export class ApiService {
     }
     
     /**
-     * Send request by POST method and parse response to json.
+     * Send request by POST method and check response status.
      * @param {string} API url path.
      * @return {Observable<any>}
      */
@@ -51,6 +51,20 @@ export class ApiService {
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
             
             return this.http.post( env.apiUrl + path, JSON.stringify(data), requestOptions)
+                .map( this.extractResult )
+                .catch( this.handleError );
+        });
+    }
+    
+    /**
+     * Send request by PUT method and check response status.
+     * @param {string} API url path.
+     * @return {Observable<any>}
+     */
+    putDataAndExtractResult( path: string, data: any ): Observable<boolean> {
+        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+            
+            return this.http.put( env.apiUrl + path, JSON.stringify(data), requestOptions)
                 .map( this.extractResult )
                 .catch( this.handleError );
         });
