@@ -15,8 +15,8 @@ export class StringService {
      * @param {string} A string.
      * @return {string} A base64 encoded string.
      */
-    encodeBase64( str: string ): string {
-        return btoa( str ).replace( /\//g, "_" ).replace( /=/g, "" );
+    encodeBase64( plainText: string ): string {
+        return btoa( plainText ).replace( /\//g, "_" ).replace( /=/g, "" );
     }
 
     /**
@@ -24,8 +24,8 @@ export class StringService {
      * @param {string} A string.
      * @return {string} A md5 hash.
      */
-    hashMd5( str: string ): string {
-        return Md5.hashStr( str ).toString();
+    hashMd5( plainText: string ): string {
+        return Md5.hashStr( plainText ).toString();
     }
 
     /**
@@ -33,8 +33,8 @@ export class StringService {
      * @param {string} A string.
      * @return {Observable<string>} A sha256 hash.
      */
-    hashSha256( str: string ): Observable<string> {
-        let uint8Array: Uint8Array = this.stringToUint8Array( str );
+    hashSha256( plainText: string ): Observable<string> {
+        let uint8Array: Uint8Array = this.stringToUint8Array( plainText );
         let promise: Promise<string> = Promise.resolve(
             crypto.subtle.digest( subtleCrypto.digest.algorithm.sha256, uint8Array.buffer )
                 .then(( hash: ArrayBuffer ) => { return this.hex( hash ); })
@@ -44,8 +44,8 @@ export class StringService {
     }
 
     /**
-     * Convert an unit8 array to a string.
-     * @return {Uint8Array} An unit8 array.
+     * Convert an uint8 array to a string.
+     * @return {Uint8Array} An uint8 array.
      * @param {string} A string.
      */
     uint8ArrayToString( uint8Array: Uint8Array ): string {
@@ -53,9 +53,9 @@ export class StringService {
     }
 
     /**
-     * Convert a string to an unit8 array.
+     * Convert a string to an uint8 array.
      * @param {string} A string.
-     * @return {Uint8Array} An unit8 array.
+     * @return {Uint8Array} An uint8 array.
      */
     stringToUint8Array( str: string ): Uint8Array {
         let uint8Array: Uint8Array = new Uint8Array( str.length );
