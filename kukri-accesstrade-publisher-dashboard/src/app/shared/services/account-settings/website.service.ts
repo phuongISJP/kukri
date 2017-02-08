@@ -17,12 +17,12 @@ export class WebsiteService {
         return this.apiService.getData(`/v1/publishers/me/sites/${websiteId}`);
     }
     
-    createWebsite(website: Website): Observable<any> {
-        return this.apiService.postDataAndExtractData('/v1/publishers/me/sites', website);
+    createWebsite(website: Website): Observable<Website> {
+        return this.apiService.putDataAndExtractData('/v1/publishers/me/sites', website);
     }
     
-    updateWebsite(website: Website): Observable<boolean> {
-        return this.apiService.postDataAndExtractResult('/v1/publishers/me/sites', website);
+    updateWebsite(website: Website): Observable<Website> {
+        return this.apiService.putDataAndExtractData('/v1/publishers/me/sites', website);
     }
     
     deleteWebsite(websiteId: number): Observable<boolean> {

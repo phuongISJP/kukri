@@ -57,6 +57,20 @@ export class ApiService {
     }
     
     /**
+     * Send request by PUT method and parse response to json.
+     * @param {string} API url path.
+     * @return {Observable<any>}
+     */
+    putDataAndExtractData( path: string, data: any ): Observable<any> {
+        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+            
+            return this.http.put( env.apiUrl + path, JSON.stringify(data), requestOptions)
+                .map( this.extractData )
+                .catch( this.handleError );
+        });
+    }
+    
+    /**
      * Send request by PUT method and check response status.
      * @param {string} API url path.
      * @return {Observable<any>}
