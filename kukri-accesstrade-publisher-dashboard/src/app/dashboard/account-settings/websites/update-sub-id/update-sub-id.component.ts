@@ -61,7 +61,8 @@ export class UpdateSubIdComponent {
                 if (isUpdated) {
                     this.router.navigate(['/dashboard/account-settings/websites/sub-id/show', this.websiteId]);
                 } else {
-                    this.isFailed = true;
+                    this.isFailed = true; 
+                    this.isLoading = false; 
                 }
             },
             error => { 

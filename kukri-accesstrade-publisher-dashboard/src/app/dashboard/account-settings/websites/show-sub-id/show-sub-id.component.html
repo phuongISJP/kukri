@@ -6,6 +6,7 @@
         <div class="panel-body">
             <hr>
             <form role="form" class="form-horizontal">
+                <div *ngIf="isFailed" class="alert alert-danger">Failed to show Sub IDs. Please try again.</div>
                 <div class="row">
                     <div class="form-group">
                         <label class="col-md-2 control-label">Sub IDs</label>
