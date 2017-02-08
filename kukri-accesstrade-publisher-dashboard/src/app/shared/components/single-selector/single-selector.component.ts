@@ -1,4 +1,4 @@
-import { Component, Input } from "@angular/core";
+import { Component, Input, Output, EventEmitter } from "@angular/core";
 import { ItemGroup, Item } from "../../models"
 
 @Component({
@@ -10,8 +10,10 @@ export class SingleSelectorComponent {
     @Input() itemGroups: ItemGroup[];
     @Input() selectedItem: Item;
     @Input() hasGroups: boolean;
+    @Output() onItemChanged: EventEmitter<Item> = new EventEmitter<Item>();
     
-    select(selectedItem: Item) {
+    select(selectedItem: Item): void {
         this.selectedItem = selectedItem;
+        this.onItemChanged.emit(this.selectedItem);
     }
 }
