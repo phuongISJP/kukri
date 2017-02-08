@@ -23,12 +23,12 @@ export class SignInComponent {
         this.isAccountAuthFailed = false;
         this.isLoading = true;
 
-        if ( !this.account.id || !this.account.password ) {
+        if ( !this.account.signInName || !this.account.password ) {
             this.isLoading = false;
             return;
         }
 
-        this.authService.signIn( this.account.id, this.account.password ).subscribe(
+        this.authService.signIn( this.account.signInName, this.account.password ).subscribe(
             success => {
                 this.router.navigate( ['/dashboard'] );
             },
