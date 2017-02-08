@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { categoryGroups, hasCategoryGroups, websiteCategoryLimit, websiteTypes, hasWebsiteTypeGroups } from '../../../../shared/constants';
 import { ItemGroup, Item, Website } from '../../../../shared/models';
 import { WebsiteService } from '../../../../shared/services';
@@ -21,7 +22,15 @@ export class CreateWebsiteComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
 
-    constructor(private websiteService: WebsiteService) { }
+    constructor(private router: Router, private websiteService: WebsiteService) { }
+    
+    onTypeChanged(selectedType: ItemGroup) {
+        this.selectedType = selectedType;
+    }
+    
+    onCategoryChanged(selectedCategories: ItemGroup[]) {
+        this.selectedCategories = selectedCategories;
+    }
     
     create() {
         this.isLoading = true;
@@ -35,8 +44,18 @@ export class CreateWebsiteComponent {
         }
         
         this.websiteService.createWebsite(this.website).subscribe(
-                (createdWebsite: Website) => console.log(createdWebsite.id),
-                error => {this.isFailed = true; this.isLoading = false;}
+                (createdWebsite: Website) => {
+                    if (createdWebsite && createdWebsite.id > 0) {
+                        this.router.navigate(['/dashboard/account-settings/websites/show', createdWebsite.id]);
+                    } else {
+                        this.isFailed = true; 
+                        this.isLoading = false;
+                    }
+                },
+                error => { 
+                    this.isFailed = true; 
+                    this.isLoading = false; 
+                }
         );
     }
 }
