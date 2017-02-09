@@ -6,6 +6,7 @@
         <div class="panel-body">
             <hr>
             <form role="form" class="form-horizontal ng-pristine ng-valid">
+                <div *ngIf="isFailed" class="alert alert-danger">Failed to show the bank account. Please try again.</div>
                 <div class="form-group">
                     <label class="col-md-2 control-label">Bank Name</label>
                     <div class="col-md-4 control-label">
