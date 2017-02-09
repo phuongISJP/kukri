@@ -10,7 +10,7 @@ export class MultiSelectorComponent {
     @Input() itemGroups: ItemGroup[];
     @Input() selectedItemGroup: Item[];
     @Input() maxItemNumber: number;
-    @Input() hasGroups: boolean;
+    @Input() hasChildren: boolean;
     @Output() onItemChanged: EventEmitter<Item[]> = new EventEmitter<Item[]>();
     
     select(selectedItem: Item): void {

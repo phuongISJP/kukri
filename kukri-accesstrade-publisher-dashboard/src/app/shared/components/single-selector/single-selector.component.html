@@ -5,7 +5,7 @@
     </span>
     <i class="caret pull-right" role="button" tabindex="0"></i>
   </button>
-  <ul *ngIf="hasGroups" class="ui-select-choices ui-select-choices-content dropdown-menu" role="menu">
+  <ul *ngIf="hasChildren" class="ui-select-choices ui-select-choices-content dropdown-menu" role="menu">
     <div *ngFor="let itemGroup of itemGroups">
       <li class="ui-select-choices-group">
         <div class="divider"></div>
@@ -20,7 +20,7 @@
       </div>
     </div>
   </ul>
-  <ul *ngIf="!hasGroups" class="ui-select-choices ui-select-choices-content dropdown-menu" role="menu">
+  <ul *ngIf="!hasChildren" class="ui-select-choices ui-select-choices-content dropdown-menu" role="menu">
     <div class="ui-select-choices-row" role="button" tabindex="0" *ngFor="let itemGroup of itemGroups">
       <a href="javascript:void(0)" class="ui-select-choices-row-inner" (click)="select(itemGroup)"> {{itemGroup.name}} </a>
     </div>

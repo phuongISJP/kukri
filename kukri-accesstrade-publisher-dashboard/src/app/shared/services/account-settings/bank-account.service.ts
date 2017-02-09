@@ -3,7 +3,7 @@ import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
  
 import { ApiService } from '../common';
-import { BankAccount } from '../../models';
+import { BankAccount, Item } from '../../models';
  
 @Injectable()
 export class BankAccountService {
@@ -14,6 +14,10 @@ export class BankAccountService {
     }
     
     updateBankAccount(bankAccount: BankAccount): Observable<boolean> {
-        return this.apiService.postDataAndExtractResult('/v1/publishers/me/bankaccount', bankAccount);
+        return this.apiService.putDataAndExtractResult('/v1/publishers/me/bankaccount', bankAccount);
+    }
+    
+    listBank(): Observable<Item[]> {
+        return this.apiService.getData('/v1/banks');
     }
 }

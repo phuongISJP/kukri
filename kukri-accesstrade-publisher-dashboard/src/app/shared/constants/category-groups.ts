@@ -77,4 +77,4 @@ export const categoryGroups: ItemGroup[] = [
     }
 ];
 
-export const hasCategoryGroups: boolean = true;
+export const hasCategoryChildren: boolean = true;

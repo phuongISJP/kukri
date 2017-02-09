@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Http, Headers, Response } from '@angular/http';
 import { Observable } from 'rxjs';
-import 'rxjs/add/operator/map'
+import 'rxjs/add/operator/map';
 import { localStorageName, apiRequestHeader } from '../../constants';
 import { StringService } from './string.service';
 import { env } from '../../../../environments/environment';

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { categoryGroups, hasCategoryGroups, websiteCategoryLimit, websiteTypes, hasWebsiteTypeGroups } from '../../../../shared/constants';
+import { categoryGroups, hasCategoryChildren, websiteCategoryLimit, websiteTypes, hasWebsiteTypeChildren } from '../../../../shared/constants';
 import { ItemGroup, Item, Website } from '../../../../shared/models';
 import { WebsiteService } from '../../../../shared/services';
 
@@ -10,12 +10,12 @@ import { WebsiteService } from '../../../../shared/services';
 
 export class CreateWebsiteComponent {
     categoryGroups: ItemGroup[] = categoryGroups;
-    hasCategoryGroups: boolean = hasCategoryGroups;
+    hasCategoryChildren: boolean = hasCategoryChildren;
     selectedCategories: ItemGroup[] = [];
     websiteCategoryLimit: number = websiteCategoryLimit;
     
     websiteTypeGroups: ItemGroup[] = websiteTypes;
-    hasWebsiteTypeGroups: boolean = hasWebsiteTypeGroups;
+    hasWebsiteTypeChildren: boolean = hasWebsiteTypeChildren;
     selectedType: ItemGroup = websiteTypes[0];
 
     website: Website = new Website();

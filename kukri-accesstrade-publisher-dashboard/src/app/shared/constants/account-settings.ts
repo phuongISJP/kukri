@@ -44,7 +44,7 @@ export const websiteTypes: ItemGroup[] = [
     }
 ];
 
-export const hasWebsiteTypeGroups: boolean = false;
+export const hasWebsiteTypeChildren: boolean = false;
 
 export const websiteStatus = {
     "APPROVED": {
@@ -59,3 +59,19 @@ export const websiteStatus = {
 };
 
 export const websiteSubIdLimit: number = 8;
+
+export const bankAccountTypes: ItemGroup[] = [
+        {
+            name: "CURRENT",
+            value: 1,
+            items: []
+        },
+        {
+            name: "SAVINGS",
+            value: 2,
+            items: []
+        },
+    ];
+
+export const hasBankAccountTypeChildren: boolean = false;
+export const hasBankChildren: boolean = false;
