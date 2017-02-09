@@ -51,7 +51,21 @@ export class ListWebsiteComponent {
         this.isLoading = true;
         
         this.websiteService.deleteWebsite(this.websiteToDelete.id).subscribe(
-                (isDeleted: boolean) => {this.ngOnInit()},
+                (isDeleted: boolean) => {
+                    this.isLoading = true;
+                    this.isFailed = false;
+                    this.isDeletionFailed = false;
+                    
+                    for (let i: number = 0; i < this.websites.length; i++) {
+                        if (this.websites[i].id == this.websiteToDelete.id) {
+                            this.websites.splice(i, 1);
+                            break;
+                        }
+                    }
+                    
+                    this.initWebsiteToDelete();
+                    this.isLoading = false;
+                },
                 error => {this.isDeletionFailed = true; this.isLoading = false;}
         );
     }
