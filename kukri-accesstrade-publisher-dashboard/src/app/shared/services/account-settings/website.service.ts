@@ -29,11 +29,11 @@ export class WebsiteService {
         return this.apiService.deleteData( `/v1/publishers/me/sites/${websiteId}` );
     }
 
-    listSubId( websiteId: number ): Observable<SubIdGroup> {
+    listSubIds( websiteId: number ): Observable<SubIdGroup> {
         return this.apiService.getData( `/v1/publishers/me/sites/${websiteId}/subids` );
     }
 
-    updateSubId( websiteId: number, subIdGroup: SubIdGroup ): Observable<boolean> {
+    updateSubIds( websiteId: number, subIdGroup: SubIdGroup ): Observable<boolean> {
         return this.apiService.putDataAndExtractResult( `/v1/publishers/me/sites/${websiteId}/subids`, subIdGroup );
     }
 

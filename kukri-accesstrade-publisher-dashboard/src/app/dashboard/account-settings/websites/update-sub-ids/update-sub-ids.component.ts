@@ -5,10 +5,10 @@ import { WebsiteService } from '../../../../shared/services';
 import { websiteSubIdLimit } from '../../../../shared/constants';
 
 @Component( {
-    templateUrl: 'update-sub-id.component.html'
+    templateUrl: 'update-sub-ids.component.html'
 })
 
-export class UpdateSubIdComponent {
+export class UpdateSubIdsComponent {
     websiteId: number;
     subIdGroup: SubIdGroup = new SubIdGroup();
     trackingUrl: string;
@@ -22,7 +22,7 @@ export class UpdateSubIdComponent {
 
         this.route.params.subscribe( params => {
             this.websiteId = parseInt( params['websiteId'] );
-            this.websiteService.listSubId( this.websiteId ).subscribe(
+            this.websiteService.listSubIds( this.websiteId ).subscribe(
                 ( subIdGroup: SubIdGroup ) => {
                     
                     for ( let i: number = 0; i < websiteSubIdLimit; i++ ) {
@@ -56,10 +56,10 @@ export class UpdateSubIdComponent {
             }
         }
 
-        this.websiteService.updateSubId( this.websiteId, subIdGroup).subscribe(
+        this.websiteService.updateSubIds( this.websiteId, subIdGroup).subscribe(
             ( isUpdated: boolean ) => {
                 if (isUpdated) {
-                    this.router.navigate(['/dashboard/account-settings/websites/sub-id/show', this.websiteId]);
+                    this.router.navigate(['/dashboard/account-settings/websites/sub-ids/show', this.websiteId]);
                 } else {
                     this.isFailed = true; 
                     this.isLoading = false; 

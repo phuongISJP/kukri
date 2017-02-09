@@ -2,15 +2,15 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
-import { ShowSubIdComponent } from './show-sub-id.component';
+import { ShowSubIdsComponent } from './show-sub-ids.component';
 
 @NgModule( {
     imports: [
         CommonModule,
         RouterModule
     ],
-    declarations: [ShowSubIdComponent],
-    exports: [ShowSubIdComponent]
+    declarations: [ShowSubIdsComponent],
+    exports: [ShowSubIdsComponent]
 })
 
-export class ShowSubIdModule { }
+export class ShowSubIdsModule { }

@@ -4,7 +4,7 @@ import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CustomFormsModule } from 'ng2-validation'
 
-import { UpdateSubIdComponent } from './update-sub-id.component';
+import { UpdateSubIdsComponent } from './update-sub-ids.component';
 
 @NgModule( {
     imports: [
@@ -13,8 +13,8 @@ import { UpdateSubIdComponent } from './update-sub-id.component';
         FormsModule,
         CustomFormsModule
     ],
-    declarations: [UpdateSubIdComponent],
-    exports: [UpdateSubIdComponent]
+    declarations: [UpdateSubIdsComponent],
+    exports: [UpdateSubIdsComponent]
 })
 
-export class UpdateSubIdModule { }
+export class UpdateSubIdsModule { }

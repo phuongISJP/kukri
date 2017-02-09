@@ -7,8 +7,8 @@ import { CreateWebsiteModule } from './create-website/create-website.module';
 import { UpdateWebsiteModule } from './update-website/update-website.module';
 import { ShowWebsiteModule } from './show-website/show-website.module';
 import { ListWebsiteModule } from './list-website/list-website.module';
-import { UpdateSubIdModule } from './update-sub-id/update-sub-id.module';
-import { ShowSubIdModule } from './show-sub-id/show-sub-id.module';
+import { UpdateSubIdsModule } from './update-sub-ids/update-sub-ids.module';
+import { ShowSubIdsModule } from './show-sub-ids/show-sub-ids.module';
 import { UpdatePostbackModule } from './update-postback/update-postback.module';
 import { ShowPostbackModule } from './show-postback/show-postback.module';
 
@@ -22,8 +22,8 @@ import { WebsiteService } from '../../../shared/services';
         UpdateWebsiteModule,
         ShowWebsiteModule,
         ListWebsiteModule,
-        UpdateSubIdModule,
-        ShowSubIdModule,
+        UpdateSubIdsModule,
+        ShowSubIdsModule,
         UpdatePostbackModule,
         ShowPostbackModule
     ],

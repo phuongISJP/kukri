@@ -4,8 +4,8 @@ import { CreateWebsiteComponent } from './create-website/create-website.componen
 import { UpdateWebsiteComponent } from './update-website/update-website.component';
 import { ShowWebsiteComponent } from './show-website/show-website.component';
 import { ListWebsiteComponent } from './list-website/list-website.component';
-import { UpdateSubIdComponent } from './update-sub-id/update-sub-id.component';
-import { ShowSubIdComponent } from './show-sub-id/show-sub-id.component';
+import { UpdateSubIdsComponent } from './update-sub-ids/update-sub-ids.component';
+import { ShowSubIdsComponent } from './show-sub-ids/show-sub-ids.component';
 import { UpdatePostbackComponent } from './update-postback/update-postback.component';
 import { ShowPostbackComponent } from './show-postback/show-postback.component';
 
@@ -41,13 +41,13 @@ export const WebsitesRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: 'sub-id/edit/:websiteId',
-                component: UpdateSubIdComponent,
+                path: 'sub-ids/edit/:websiteId',
+                component: UpdateSubIdsComponent,
                 pathMatch: 'full'
             },
             {
-                path: 'sub-id/show/:websiteId',
-                component: ShowSubIdComponent,
+                path: 'sub-ids/show/:websiteId',
+                component: ShowSubIdsComponent,
                 pathMatch: 'full'
             },
             {

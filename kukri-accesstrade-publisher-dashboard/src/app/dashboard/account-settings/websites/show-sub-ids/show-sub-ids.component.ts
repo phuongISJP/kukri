@@ -4,10 +4,10 @@ import { SubId, SubIdGroup } from '../../../../shared/models';
 import { WebsiteService } from '../../../../shared/services';
 
 @Component( {
-    templateUrl: 'show-sub-id.component.html'
+    templateUrl: 'show-sub-ids.component.html'
 })
 
-export class ShowSubIdComponent {
+export class ShowSubIdsComponent {
     websiteId: number;
     subIdGroup: SubIdGroup = new SubIdGroup();
     trackingUrl: string;
@@ -21,7 +21,7 @@ export class ShowSubIdComponent {
 
         this.route.params.subscribe( params => {
             this.websiteId = parseInt( params['websiteId'] );
-            this.websiteService.listSubId( this.websiteId ).subscribe(
+            this.websiteService.listSubIds( this.websiteId ).subscribe(
                 ( subIdGroup: SubIdGroup ) => {
                     this.subIdGroup = subIdGroup;
                     this.trackingUrl = this.websiteService.generateTrackingUrl(this.subIdGroup.subIds, this.subIdGroup.baseTrackingUrl);
