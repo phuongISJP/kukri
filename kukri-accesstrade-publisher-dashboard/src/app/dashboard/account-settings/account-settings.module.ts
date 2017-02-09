@@ -3,14 +3,14 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 import { AccountSettingsComponent } from './account-settings.component';
-import { WebsitesModule} from './websites/websites.module';
+import { SitesModule} from './sites/sites.module';
 import { BankAccountModule} from './bank-account/bank-account.module';
 
 @NgModule( {
     imports: [
         CommonModule,
         RouterModule,
-        WebsitesModule,
+        SitesModule,
         BankAccountModule
     ],
     declarations: [AccountSettingsComponent],

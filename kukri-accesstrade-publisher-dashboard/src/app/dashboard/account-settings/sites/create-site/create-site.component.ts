@@ -1,0 +1,61 @@
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { categoryGroups, hasCategoryChildren, siteCategoryLimit, siteTypes, hasSiteTypeChildren } from '../../../../shared/constants';
+import { ItemGroup, Item, Site } from '../../../../shared/models';
+import { SiteService } from '../../../../shared/services';
+
+@Component( {
+    templateUrl: 'create-site.component.html'
+})
+
+export class CreateSiteComponent {
+    categoryGroups: ItemGroup[] = categoryGroups;
+    hasCategoryChildren: boolean = hasCategoryChildren;
+    selectedCategories: ItemGroup[] = [];
+    siteCategoryLimit: number = siteCategoryLimit;
+    
+    siteTypeGroups: ItemGroup[] = siteTypes;
+    hasSiteTypeChildren: boolean = hasSiteTypeChildren;
+    selectedType: ItemGroup = siteTypes[0];
+
+    site: Site = new Site();
+    isLoading: boolean = false;
+    isFailed: boolean = false;
+
+    constructor(private router: Router, private siteService: SiteService) { }
+    
+    onTypeChanged(selectedType: ItemGroup) {
+        this.selectedType = selectedType;
+    }
+    
+    onCategoryChanged(selectedCategories: ItemGroup[]) {
+        this.selectedCategories = selectedCategories;
+    }
+    
+    create() {
+        this.isLoading = true;
+        this.isFailed = false;
+        
+        this.site.type = this.selectedType.name;
+        this.site.categories = [];
+        for (let i:number = 0; i < this.selectedCategories.length; i++) {
+            let item: Item = new Item(this.selectedCategories[i].name, this.selectedCategories[i].value);
+            this.site.categories.push(item);
+        }
+        
+        this.siteService.createSite(this.site).subscribe(
+                (createdSite: Site) => {
+                    if (createdSite && createdSite.id > 0) {
+                        this.router.navigate(['/dashboard/account-settings/sites/show', createdSite.id]);
+                    } else {
+                        this.isFailed = true; 
+                        this.isLoading = false;
+                    }
+                },
+                error => { 
+                    this.isFailed = true; 
+                    this.isLoading = false; 
+                }
+        );
+    }
+}

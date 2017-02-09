@@ -1,7 +1,7 @@
 import { Item } from '../models/item.model';
 import { ItemGroup } from '../models/item.model';
 
-export const websiteTypes: ItemGroup[] = [
+export const siteTypes: ItemGroup[] = [
     {
         name: "PORTAL",
         value: 0,
@@ -44,9 +44,9 @@ export const websiteTypes: ItemGroup[] = [
     }
 ];
 
-export const hasWebsiteTypeChildren: boolean = false;
+export const hasSiteTypeChildren: boolean = false;
 
-export const websiteStatus = {
+export const siteStatus = {
     "APPROVED": {
         "iconClass": "ion-checkmark btn-success"
     },
@@ -58,7 +58,7 @@ export const websiteStatus = {
     }
 };
 
-export const websiteSubIdLimit: number = 8;
+export const siteSubIdLimit: number = 8;
 
 export const bankAccountTypes: ItemGroup[] = [
         {

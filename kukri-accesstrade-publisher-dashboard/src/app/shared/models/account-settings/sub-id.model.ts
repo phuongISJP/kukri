@@ -1,4 +1,4 @@
-import { websiteSubIdLimit } from '../../constants';
+import { siteSubIdLimit } from '../../constants';
 
 export class SubId {
     public value: string = '';
