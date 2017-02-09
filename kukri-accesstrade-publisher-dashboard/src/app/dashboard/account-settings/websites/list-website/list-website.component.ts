@@ -12,6 +12,7 @@ export class ListWebsiteComponent {
     websiteStatus = websiteStatus;
     isLoading: boolean;
     isFailed: boolean;
+    isDeletionFailed: boolean;
     isDeletionModalVisible = false;
     websiteToDelete: Website = new Website();
     
@@ -20,6 +21,7 @@ export class ListWebsiteComponent {
     ngOnInit() {
         this.isLoading = true;
         this.isFailed = false;
+        this.isDeletionFailed = false;
         
         this.initWebsiteToDelete();
         this.websiteService.listWebsite().subscribe(
@@ -50,7 +52,7 @@ export class ListWebsiteComponent {
         
         this.websiteService.deleteWebsite(this.websiteToDelete.id).subscribe(
                 (isDeleted: boolean) => {this.ngOnInit()},
-                error => {this.isFailed = true; this.isLoading = false;}
+                error => {this.isDeletionFailed = true; this.isLoading = false;}
         );
     }
     

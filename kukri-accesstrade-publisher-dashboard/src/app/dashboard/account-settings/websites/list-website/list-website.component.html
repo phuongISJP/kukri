@@ -8,7 +8,8 @@
 			<hr>
 			<div class="panel-body">
         <div *ngIf="isFailed" class="alert alert-danger">Failed to show websites. Please try again.</div>        
-				<table class="table table-bordered table-striped table-condensed">
+				<div *ngIf="isDeletionFailed" class="alert alert-danger">Failed to delete a website. Please try again.</div>        
+        <table class="table table-bordered table-striped table-condensed">
 					<thead>
 						<tr role="row">
 							<th rowspan="1" colspan="1">Site Name</th>
