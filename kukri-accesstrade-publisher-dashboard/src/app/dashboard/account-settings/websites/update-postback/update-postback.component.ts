@@ -5,8 +5,8 @@ import { Component } from '@angular/core';
 */
 
 @Component( {
-    templateUrl: 'show-post-back.component.html'
+    templateUrl: 'update-postback.component.html'
 })
 
-export class ShowPostBackComponent {
+export class UpdatePostbackComponent {
 }

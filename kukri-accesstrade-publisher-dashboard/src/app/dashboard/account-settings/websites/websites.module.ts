@@ -9,8 +9,8 @@ import { ShowWebsiteModule } from './show-website/show-website.module';
 import { ListWebsiteModule } from './list-website/list-website.module';
 import { UpdateSubIdModule } from './update-sub-id/update-sub-id.module';
 import { ShowSubIdModule } from './show-sub-id/show-sub-id.module';
-import { UpdatePostBackModule } from './update-post-back/update-post-back.module';
-import { ShowPostBackModule } from './show-post-back/show-post-back.module';
+import { UpdatePostbackModule } from './update-postback/update-postback.module';
+import { ShowPostbackModule } from './show-postback/show-postback.module';
 
 import { WebsiteService } from '../../../shared/services';
 
@@ -24,8 +24,8 @@ import { WebsiteService } from '../../../shared/services';
         ListWebsiteModule,
         UpdateSubIdModule,
         ShowSubIdModule,
-        UpdatePostBackModule,
-        ShowPostBackModule
+        UpdatePostbackModule,
+        ShowPostbackModule
     ],
     providers: [WebsiteService],
     declarations: [WebsitesComponent],

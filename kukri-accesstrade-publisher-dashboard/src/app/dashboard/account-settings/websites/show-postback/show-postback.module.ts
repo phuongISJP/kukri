@@ -2,15 +2,15 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
-import { UpdatePostBackComponent } from './update-post-back.component';
+import { ShowPostbackComponent } from './show-postback.component';
 
 @NgModule( {
     imports: [
         CommonModule,
         RouterModule
     ],
-    declarations: [UpdatePostBackComponent],
-    exports: [UpdatePostBackComponent]
+    declarations: [ShowPostbackComponent],
+    exports: [ShowPostbackComponent]
 })
 
-export class UpdatePostBackModule { }
+export class ShowPostbackModule { }

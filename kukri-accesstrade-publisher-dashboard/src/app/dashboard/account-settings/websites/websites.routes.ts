@@ -6,8 +6,8 @@ import { ShowWebsiteComponent } from './show-website/show-website.component';
 import { ListWebsiteComponent } from './list-website/list-website.component';
 import { UpdateSubIdComponent } from './update-sub-id/update-sub-id.component';
 import { ShowSubIdComponent } from './show-sub-id/show-sub-id.component';
-import { UpdatePostBackComponent } from './update-post-back/update-post-back.component';
-import { ShowPostBackComponent } from './show-post-back/show-post-back.component';
+import { UpdatePostbackComponent } from './update-postback/update-postback.component';
+import { ShowPostbackComponent } from './show-postback/show-postback.component';
 
 
 export const WebsitesRoutes: Routes = [
@@ -51,13 +51,13 @@ export const WebsitesRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: 'post-back/edit/:websiteId',
-                component: UpdatePostBackComponent,
+                path: 'postback/edit/:websiteId',
+                component: UpdatePostbackComponent,
                 pathMatch: 'full'
             },
             {
-                path: 'post-back/show/:websiteId',
-                component: ShowPostBackComponent,
+                path: 'postback/show/:websiteId',
+                component: ShowPostbackComponent,
                 pathMatch: 'full'
             }
         ]
