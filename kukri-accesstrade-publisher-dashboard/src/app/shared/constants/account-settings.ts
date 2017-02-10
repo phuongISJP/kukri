@@ -1,6 +1,10 @@
 import { Item } from '../models/item.model';
 import { ItemGroup } from '../models/item.model';
 
+
+/**
+ *  SITE 
+ */
 export const siteTypes: ItemGroup[] = [
     {
         name: "PORTAL",
@@ -43,9 +47,7 @@ export const siteTypes: ItemGroup[] = [
         items: []
     }
 ];
-
 export const hasSiteTypeChildren: boolean = false;
-
 export const siteStatus = {
     "APPROVED": {
         "iconClass": "ion-checkmark btn-success"
@@ -58,20 +60,52 @@ export const siteStatus = {
     }
 };
 
+
+/**
+ *  SUB ID 
+ */
 export const siteSubIdLimit: number = 8;
 
-export const bankAccountTypes: ItemGroup[] = [
-        {
-            name: "CURRENT",
-            value: 1,
-            items: []
-        },
-        {
-            name: "SAVINGS",
-            value: 2,
-            items: []
-        },
-    ];
 
+/**
+ *  POSTBACK 
+ */
+export const postbackParameterTypeFixed: number = 1;
+export const postbackParameterTypeSubIdData: number = 2;
+export const postbackParameterTypeConversionData: number = 3;
+export const postbackParameterTypes: Item[] = [
+    {
+        name: "FIXED",
+        value: postbackParameterTypeFixed
+    },
+    {
+        name: "CONVERSION_PARAMETER",
+        value: postbackParameterTypeSubIdData
+    },
+    {
+        name: "CONVERSION_DATA",
+        value: postbackParameterTypeConversionData
+    }
+];
+export const hasPostbackParameterTypeChildren: boolean = false;
+export const hasPostbackConversionDataTypeChildren: boolean = false;
+export const hasPostbackSubIdDataChildren: boolean = false;
+
+
+/**
+ *  BANK ACCOUNT 
+ */
+export const bankAccountTypes: ItemGroup[] = [
+    {
+        name: "CURRENT",
+        value: 1,
+        items: []
+    },
+    {
+        name: "SAVINGS",
+        value: 2,
+        items: []
+    },
+];
 export const hasBankAccountTypeChildren: boolean = false;
 export const hasBankChildren: boolean = false;
