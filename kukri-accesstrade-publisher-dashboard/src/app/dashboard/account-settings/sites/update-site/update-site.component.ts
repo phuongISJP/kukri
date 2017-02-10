@@ -1,0 +1,92 @@
+import { Component } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
+import { categoryGroups, hasCategoryChildren, siteCategoryLimit, siteTypes, hasSiteTypeChildren } from '../../../../shared/constants';
+import { ItemGroup, Item, Site } from '../../../../shared/models';
+import { SiteService } from '../../../../shared/services';
+
+@Component( {
+    templateUrl: 'update-site.component.html'
+})
+
+export class UpdateSiteComponent {
+    categoryGroups: ItemGroup[] = categoryGroups;
+    hasCategoryChildren: boolean = hasCategoryChildren;
+    selectedCategories: ItemGroup[] = [];
+    siteCategoryLimit: number = siteCategoryLimit;
+
+    siteTypeGroups: ItemGroup[] = siteTypes;
+    hasSiteTypeChildren: boolean = hasSiteTypeChildren;
+    selectedType: ItemGroup = siteTypes[0];
+
+    site: Site = new Site();
+    isLoading: boolean = false;
+    isFailed: boolean = false;
+
+    constructor( private router: Router, private route: ActivatedRoute, private siteService: SiteService ) { }
+
+    ngOnInit() {
+        this.isLoading = true;
+
+        this.route.params.subscribe( params => {
+            let siteId: number = parseInt( params['siteId'] );
+            this.siteService.getSite( siteId ).subscribe(
+                ( site: Site ) => {
+                    this.site = site;
+                    this.site.id = siteId;
+                    
+                    for ( let i: number = 0; i < siteTypes.length; i++ ) {
+                        if (this.site.type == siteTypes[i].name) {
+                            this.selectedType = siteTypes[i];
+                        }
+                    }
+                    
+                    for ( let i: number = 0; i < this.site.categories.length; i++ ) {
+                        let itemGroup: ItemGroup = new ItemGroup( this.site.categories[i].name, this.site.categories[i].value );
+                        this.selectedCategories.push( itemGroup );
+                    }
+
+                    this.isLoading = false;
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
+            );
+        });
+    }
+    
+    onTypeChanged(selectedType: ItemGroup) {
+        this.selectedType = selectedType;
+    }
+    
+    onCategoryChanged(selectedCategories: ItemGroup[]) {
+        this.selectedCategories = selectedCategories;
+    }
+
+    update() {
+        this.isLoading = true;
+        this.isFailed = false;
+        
+        this.site.type = this.selectedType.name;
+        this.site.categories = [];
+        for ( let i: number = 0; i < this.selectedCategories.length; i++ ) {
+            let item: Item = new Item( this.selectedCategories[i].name, this.selectedCategories[i].value );
+            this.site.categories.push( item );
+        }
+
+        this.siteService.updateSite( this.site ).subscribe(
+            ( updatedSite: Site ) => {
+                if (updatedSite && updatedSite.id > 0) {
+                    this.router.navigate(['/dashboard/account-settings/sites/show', updatedSite.id]);
+                } else {
+                    this.isFailed = true; 
+                    this.isLoading = false;
+                }
+            },
+            error => { 
+                this.isFailed = true; 
+                this.isLoading = false; 
+            }
+        );
+    }
+}

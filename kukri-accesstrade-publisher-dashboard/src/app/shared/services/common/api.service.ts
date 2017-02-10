@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Http, Headers, Response } from '@angular/http';
+import { Http, RequestOptions, Response } from '@angular/http';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import 'rxjs/add/operator/map'
@@ -20,18 +20,88 @@ export class ApiService {
      * @return {Observable<any>}
      */
     getData( path: string ): Observable<any> {
-        return this.jwtService.generateAuthorization().flatMap(( authorization: string ) => {
+        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
             
-            let headerList: Headers = new Headers();
-            headerList.append( 'Authorization', authorization );
-            headerList.append( 'Content-Type', apiRequestHeader.contentType );
-            
-            return this.http.get( env.apiUrl + path, { headers: headerList })
+            return this.http.get( env.apiUrl + path, requestOptions)
                 .map( this.extractData )
                 .catch( this.handleError );
         });
     }
+    
+    /**
+     * Send request by POST method and parse response to json.
+     * @param {string} API url path.
+     * @return {Observable<any>}
+     */
+    postDataAndExtractData( path: string, data: any ): Observable<any> {
+        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+            
+            return this.http.post( env.apiUrl + path, JSON.stringify(data), requestOptions)
+                .map( this.extractData )
+                .catch( this.handleError );
+        });
+    }
+    
+    /**
+     * Send request by POST method and check response status.
+     * @param {string} API url path.
+     * @return {Observable<any>}
+     */
+    postDataAndExtractResult( path: string, data: any ): Observable<boolean> {
+        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+            
+            return this.http.post( env.apiUrl + path, JSON.stringify(data), requestOptions)
+                .map( this.extractResult )
+                .catch( this.handleError );
+        });
+    }
+    
+    /**
+     * Send request by PUT method and parse response to json.
+     * @param {string} API url path.
+     * @return {Observable<any>}
+     */
+    putDataAndExtractData( path: string, data: any ): Observable<any> {
+        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+            
+            return this.http.put( env.apiUrl + path, JSON.stringify(data), requestOptions)
+                .map( this.extractData )
+                .catch( this.handleError );
+        });
+    }
+    
+    /**
+     * Send request by PUT method and check response status.
+     * @param {string} API url path.
+     * @return {Observable<any>}
+     */
+    putDataAndExtractResult( path: string, data: any ): Observable<boolean> {
+        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+            
+            return this.http.put( env.apiUrl + path, JSON.stringify(data), requestOptions)
+                .map( this.extractResult )
+                .catch( this.handleError );
+        });
+    }
+    
+    /**
+     * Send request by DELETE method and parse response to json.
+     * @param {string} API url path.
+     * @return {Observable<any>}
+     */
+    deleteData( path: string ): Observable<boolean> {
+        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+            
+            return this.http.delete( env.apiUrl + path, requestOptions)
+                .map( this.extractResult )
+                .catch( this.handleError );
+        });
+    }
 
+    private extractResult( response: Response ) {
+        return response.status == 200;
+    }
+    
     private extractData( response: Response ) {
         return response.json();
     }
