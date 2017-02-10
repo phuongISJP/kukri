@@ -8,22 +8,22 @@
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                 <div *ngIf="isFailed" class="alert alert-danger">Failed to update the bank account. Please try again.</div>
                 <div class="form-group">
-                    <label class="col-md-2 control-label">Bank</label>
+                    <label class="col-md-2 control-label">Bank Name</label>
                     <div class="col-md-4">
                         <single-selector name="bank" [hasChildren]="hasBankChildren" [selectedItem]="selectedBank" [itemGroups]="banks4Selector" (onItemChanged)="onBankChanged($event)"></single-selector>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="col-md-2 control-label">Bank</label>
+                    <label class="col-md-2 control-label">Branch Name</label>
                     <div class="col-md-4">
-                        <single-selector name="bank" [hasChildren]="hasBankAccountTypeChildren" [selectedItem]="selectedBankAccountType" [itemGroups]="bankAccountTypes4Selector" (onItemChanged)="onBankAccountTypeChanged($event)"></single-selector>
+                        <input type="text" class="form-control" name="branchName" [(ngModel)]="bankAccount.branchName" #branchName="ngModel" required>
+                        <p *ngIf="branchName.errors?.required" class="text-danger text-right xmedium">Required</p>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="col-md-2 control-label">Branch Name</label>
+                    <label class="col-md-2 control-label">Account Type</label>
                     <div class="col-md-4">
-                        <input type="url" class="form-control" name="branchName" [(ngModel)]="bankAccount.branchName" #branchName="ngModel" required>
-                        <p *ngIf="branchName.errors?.required" class="text-danger text-right xmedium">Required</p>
+                        <single-selector name="bank" [hasChildren]="hasBankAccountTypeChildren" [selectedItem]="selectedBankAccountType" [itemGroups]="bankAccountTypes4Selector" (onItemChanged)="onBankAccountTypeChanged($event)"></single-selector>
                     </div>
                 </div>
                 <div class="form-group">
