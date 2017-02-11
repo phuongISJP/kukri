@@ -14,6 +14,7 @@ export class UpdateSubIdsComponent {
     trackingUrl: string;
     isLoading: boolean = false;
     isFailed: boolean = false;
+    hasInvalidSubId: boolean = false;
 
     constructor( private route: ActivatedRoute, private router: Router, private siteService: SiteService ) { }
 
@@ -35,6 +36,7 @@ export class UpdateSubIdsComponent {
                     
                     this.subIdGroup.baseTrackingUrl = subIdGroup.baseTrackingUrl;
                     this.generateTrackingUrl();
+                    this.validateSubIds();
                     this.isLoading = false;
                 },
                 error => { 
@@ -51,7 +53,7 @@ export class UpdateSubIdsComponent {
 
         let subIdGroup: SubIdGroup = new SubIdGroup();
         for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
-            if (this.subIdGroup.subIds[i] && this.subIdGroup.subIds[i].name.length > 0) {
+            if (this.subIdGroup.subIds[i] && this.subIdGroup.subIds[i].name && this.subIdGroup.subIds[i].value) {
                 subIdGroup.subIds.push(this.subIdGroup.subIds[i]);
             }
         }
@@ -70,6 +72,24 @@ export class UpdateSubIdsComponent {
                 this.isLoading = false; 
             }
         );
+    }
+    
+    onSubIdChanged() :void {
+        this.validateSubIds();
+        this.generateTrackingUrl();
+    }
+    
+    validateSubIds(): void {
+        for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
+            if (!this.subIdGroup.subIds[i].name && this.subIdGroup.subIds[i].value 
+                            || this.subIdGroup.subIds[i].name && !this.subIdGroup.subIds[i].value) {
+                this.hasInvalidSubId = true;
+                
+                return;
+            }
+        }
+        
+        this.hasInvalidSubId = false;
     }
     
     generateTrackingUrl(): void {

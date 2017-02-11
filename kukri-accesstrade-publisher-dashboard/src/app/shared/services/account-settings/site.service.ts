@@ -53,7 +53,7 @@ export class SiteService {
         let postbackUrl: string = basePostbackUrl;
 
         for ( let i: number = 0; i < postbackParameters.length; i++ ) {
-            if ( postbackParameters[i].name ) {
+            if ( postbackParameters[i].name && postbackParameters[i].value ) {
                 postbackUrl = this.updateQueryStringParameter(postbackUrl, postbackParameters[i].name, postbackParameters[i].value);
             }
         }
@@ -65,7 +65,7 @@ export class SiteService {
         let trackingUrl: string = baseTrackingUrl;
 
         for ( let i: number = 0; i < subIds.length; i++ ) {
-            if ( subIds[i].name ) {
+            if ( subIds[i].name && subIds[i].value ) {
                 trackingUrl = this.updateQueryStringParameter(trackingUrl, subIds[i].name, subIds[i].value);
             }
         }
