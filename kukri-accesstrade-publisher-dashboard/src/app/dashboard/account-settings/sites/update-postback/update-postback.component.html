@@ -6,9 +6,10 @@
         <div class="panel-body">
             <hr>
             <form role="form" class="form-horizontal">
+                <div *ngIf="isFailed" class="alert alert-danger">Failed to update postback settings. Please try again.</div>
                 <div class="row">
                     <div class="form-group">
-                        <label class="col-md-2 control-label">Postback URL</label>
+                        <label class="col-md-2 control-label">URL</label>
                         <div class="col-md-7 control-label text-left">
                           <input type="url" placeholder="Postback URL" class="form-control" name="basePostbackUrl" [(ngModel)]="postback.basePostbackUrl" #basePostbackUrl="ngModel" (keyup)="generatePostbackUrl()" url required>
                           <p *ngIf="basePostbackUrl.errors?.required" class="text-danger text-right xmedium">Required</p>
@@ -48,16 +49,44 @@
                 </div>            
                 <div class="row">
                     <div class="form-group">
-                        <label class="col-md-2 control-label">Postback URL Preview</label>
+                        <label class="col-md-2 control-label">Preview</label>
                         <div class="col-md-7 control-label text-left">
                             <pre *ngIf="postback.basePostbackUrl" class="text-left"><code>{{postbackUrl}}</code></pre>
                         </div>
                     </div>
                 </div>
+                <div class="row">
+                    <div class="form-group">
+                    	<label class="col-md-2 control-label">Option</label>
+                    	<div class="col-md-7 control-label text-left">
+                    		<div class="ui-checkbox ui-checkbox-primary">
+                    			<label class="left">
+									<input type="checkbox" name="postbackWhenConversionApproved" [(ngModel)]="postback.postbackWhenConversionApproved" #postbackWhenConversionApproved="ngModel"> 
+									<span>Postback again if conversion status changed</span>
+								</label>
+							</div>
+                    	</div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                    	<label class="col-md-2 control-label">Postback</label>
+                    	<div class="col-md-7 control-label text-left">
+	                    	<div class="ui-radio ui-radio-primary">
+		                    	<label class="left">
+									<input type="radio" name="postbackEnabled" [value]="true" [checked]="postback.postbackEnabled == true"> 
+									<span (click)="postback.postbackEnabled = true">Enable</span>
+									<input type="radio" name="postbackEnabled" [value]="false" [checked]="postback.postbackEnabled == false"> 
+									<span (click)="postback.postbackEnabled = false">Disable</span>
+								</label>
+							</div>
+                    	</div>
+                    </div>
+                </div>
                 <div class="form-group">
                     <div class="col-md-9 control-label">
-                        <button class="btn btn-danger" [routerLink]="['/dashboard/account-settings/sites/postback/show', siteId]" type="button">Cancel</button>
-                        <button class="btn btn-success" routerLink="update()" type="button">Update</button>
+                        <button type="button" class="btn btn-danger" [routerLink]="['/dashboard/account-settings/sites/postback/show', siteId]">Cancel</button>
+                        <button type="button" class="btn btn-success" [disabled]="basePostbackUrl.errors" (click)="update()">Update</button>
                     </div>
                 </div>
             </form>
