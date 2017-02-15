@@ -1,95 +1,103 @@
 <div class="col-md-12">
-    <div class="panel mb20 table-responsive">
-        <div class="panel-heading">
-            <h4 class="mb5 left">Postback Settings > Edit</h4>
-        </div>
-        <div class="panel-body">
-            <hr>
-            <form role="form" class="form-horizontal">
-                <div *ngIf="isFailed" class="alert alert-danger">Failed to update postback settings. Please try again.</div>
-                <div class="row">
-                    <div class="form-group">
-                        <label class="col-md-2 control-label">URL</label>
-                        <div class="col-md-7 control-label text-left">
-                          <input type="url" placeholder="Postback URL" class="form-control" name="basePostbackUrl" [(ngModel)]="postback.basePostbackUrl" #basePostbackUrl="ngModel" (keyup)="generatePostbackUrl()" url required>
-                          <p *ngIf="basePostbackUrl.errors?.required" class="text-danger text-right xmedium">Required</p>
-                          <p *ngIf="basePostbackUrl.errors?.url" class="text-danger text-right xmedium">Url is not correct</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="col-md-2 control-label">Parameters</label> 
-                    <div class="col-md-2">
-                        <single-selector name="postbackParameterType" [hasChildren]="hasPostbackParameterTypeChildren" [selectedItem]="selectedPostbackParameterType" [itemGroups]="postbackParameterTypes4Selector" (onItemChanged)="onPostbackParameterTypeChanged($event)"></single-selector>
-                    </div>
-                    <div class="col-md-2">
-                        <input type="text" placeholder="name" class="form-control" name="name" [(ngModel)]="postbackParameter.name" #name="ngModel" required>
-                    </div>
-                    <div *ngIf="isPostbackParameterTypeFixedSelected" class="col-md-2">
-                        <input type="text" placeholder="value" class="form-control" name="value" [(ngModel)]="postbackParameter.value" #value="ngModel" required>
-                    </div>
-                    <div *ngIf="isPostbackParameterTypeSubIdDataSelected" class="col-md-2">
-                        <single-selector name="postbackSubIdData" [hasChildren]="hasPostbackSubIdDataChildren" [selectedItem]="selectedPostbackSubIdData" [itemGroups]="postbackSubIdDataList4Selector" (onItemChanged)="onPostbackSubIdDataChanged($event)"></single-selector>
-                    </div>
-                    <div *ngIf="isPostbackParameterTypeConversionDataSelected" class="col-md-2">
-                        <single-selector name="postbackConversionDataType" [hasChildren]="hasPostbackConversionDataTypeChildren" [selectedItem]="selectedPostbackConversionDataType" [itemGroups]="postbackConversionDataTypes4Selector" (onItemChanged)="onPostbackConversionDataTypeChanged($event)"></single-selector>
-                    </div>
-                    <div class="col-md-1">
-                        <button type="button" class="btn btn-primary fa fa-plus icon small" title="Add" [disabled]="!postbackParameter.name || isPostbackParameterTypeFixedSelected && !postbackParameter.value" (click)="upsertPostbackParameter()"></button>
-                    </div>
-                </div>
-                <div *ngFor="let parameter of postback.postbackParameters; let i = index;" class="form-group">
-                    <label class="col-md-2 control-label"></label>
-                    <div class="col-md-2">{{parameter.type}}</div>
-                    <div class="col-md-2">{{parameter.name}}</div>
-                    <div class="col-md-2">{{parameter.value}}</div>
-                    <div class="col-md-1">
-                        <button type="button" class="btn btn-danger fa fa-minus icon small" title="Remove" (click)="deletePostbackParameter(parameter.name)"></button>
-                    </div>
-                </div>            
-                <div class="row">
-                    <div class="form-group">
-                        <label class="col-md-2 control-label">Preview</label>
-                        <div class="col-md-7 control-label text-left">
-                            <pre *ngIf="postback.basePostbackUrl" class="text-left"><code>{{postbackUrl}}</code></pre>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="form-group">
-                    	<label class="col-md-2 control-label">Option</label>
-                    	<div class="col-md-7 control-label text-left">
-                    		<div class="ui-checkbox ui-checkbox-primary">
-                    			<label class="left">
-									<input type="checkbox" name="postbackWhenConversionApproved" [(ngModel)]="postback.postbackWhenConversionApproved" #postbackWhenConversionApproved="ngModel"> 
-									<span>Postback again if conversion status changed</span>
-								</label>
-							</div>
-                    	</div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="form-group">
-                    	<label class="col-md-2 control-label">Postback</label>
-                    	<div class="col-md-7 control-label text-left">
-	                    	<div class="ui-radio ui-radio-primary">
-		                    	<label class="left">
-									<input type="radio" name="postbackEnabled" [value]="true" [checked]="postback.postbackEnabled == true"> 
-									<span (click)="postback.postbackEnabled = true">Enable</span>
-									<input type="radio" name="postbackEnabled" [value]="false" [checked]="postback.postbackEnabled == false"> 
-									<span (click)="postback.postbackEnabled = false">Disable</span>
-								</label>
-							</div>
-                    	</div>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <div class="col-md-9 control-label">
-                        <button type="button" class="btn btn-danger" [routerLink]="['/dashboard/account-settings/sites/postback/show', siteId]">Cancel</button>
-                        <button type="button" class="btn btn-success" [disabled]="basePostbackUrl.errors" (click)="update()">Update</button>
-                    </div>
-                </div>
-            </form>
-        </div>
+  <div class="panel mb20 table-responsive">
+    <div class="panel-heading">
+      <h4 class="mb5 left">Postback Settings > Edit</h4>
     </div>
+    <div class="panel-body">
+      <hr>
+      <form role="form" class="form-horizontal">
+        <div *ngIf="isFailed" class="alert alert-danger">Failed to update postback settings. Please try again.</div>
+        <div class="row">
+          <div class="form-group">
+            <label class="col-md-2 control-label">URL</label>
+            <div class="col-md-7 control-label text-left">
+              <input type="url" placeholder="Postback URL" class="form-control" name="basePostbackUrl" [(ngModel)]="postback.basePostbackUrl" #basePostbackUrl="ngModel" (keyup)="generatePostbackUrl()" url required>
+              <p *ngIf="basePostbackUrl.errors?.required" class="text-danger text-right xmedium">Required</p>
+              <p *ngIf="basePostbackUrl.errors?.url" class="text-danger text-right xmedium">Url is not correct</p>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <label class="col-md-2 control-label">Parameters</label>
+            <div class="col-md-2">
+              <single-selector name="postbackParameterType" [hasChildren]="hasParameterTypeChildren" [selectedItem]="selectedParameterType" [itemGroups]="parameterTypesForSelector"
+                (onItemChanged)="onPostbackParameterTypeChanged($event)"></single-selector>
+            </div>
+            <div class="col-md-2">
+              <input type="text" placeholder="name" class="form-control" name="name" [(ngModel)]="postbackParameter.name" #name="ngModel" required>
+              <p *ngIf="!postbackParameter.name" class="text-danger text-right xmedium">Required</p>
+            </div>
+            <div *ngIf="isParameterTypeFixedSelected" class="col-md-2">
+              <input type="text" placeholder="value" class="form-control" name="value" [(ngModel)]="postbackParameter.value" #value="ngModel" required>
+              <p *ngIf="isParameterTypeFixedSelected && !postbackParameter.value" class="text-danger text-right xmedium">Required</p>
+            </div>
+            <div *ngIf="isParameterTypeSubIdDataSelected" class="col-md-2">
+              <single-selector name="postbackSubIdData" [hasChildren]="hasSubIdDataChildren" [selectedItem]="selectedSubIdData" [itemGroups]="subIdDataListForSelector" (onItemChanged)="onPostbackSubIdDataChanged($event)"></single-selector>
+            </div>
+            <div *ngIf="isParameterTypeConversionDataSelected" class="col-md-2">
+              <single-selector name="postbackConversionDataType" [hasChildren]="hasConversionDataTypeChildren" [selectedItem]="selectedConversionDataType" [itemGroups]="conversionDataTypesForSelector"
+                (onItemChanged)="onPostbackConversionDataTypeChanged($event)"></single-selector>
+            </div>
+            <div class="col-md-1">
+              <button type="button" class="btn btn-primary fa fa-plus icon small" title="Add" [disabled]="!postbackParameter.name || isParameterTypeFixedSelected && !postbackParameter.value" (click)="upsertPostbackParameter()"></button>
+            </div>
+          </div>
+          <div *ngFor="let parameter of postback.postbackParameters; let i = index;" class="form-group">
+            <label class="col-md-2 control-label"></label>
+            <div class="col-md-2">{{parameter.type}}</div>
+            <div class="col-md-2">{{parameter.name}}</div>
+            <div class="col-md-2">{{parameter.value}}</div>
+            <div class="col-md-1">
+              <button type="button" class="btn btn-danger fa fa-minus icon small" title="Remove" (click)="deletePostbackParameter(parameter.name)"></button>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <label class="col-md-2 control-label">Optional</label>
+            <div class="col-md-7 control-label text-left">
+              <div class="ui-checkbox ui-checkbox-primary">
+                <label class="left">
+                  <input type="checkbox" name="postbackWhenConversionApproved" [(ngModel)]="postback.postbackWhenConversionApproved" #postbackWhenConversionApproved="ngModel">
+                  <span>Postback again if conversion status changed</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <label class="col-md-2 control-label">Postback</label>
+            <div class="col-md-7 control-label text-left">
+              <div class="ui-radio ui-radio-primary">
+                <label class="left">
+                  <input type="radio" name="postbackEnabled" [value]="true" [checked]="postback.postbackEnabled == true">
+                  <span (click)="postback.postbackEnabled = true">Enable</span>
+                  <input type="radio" name="postbackEnabled" [value]="false" [checked]="postback.postbackEnabled == false">
+                  <span (click)="postback.postbackEnabled = false">Disable</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <label class="col-md-2 control-label">Preview</label>
+            <div class="col-md-7 control-label text-left">
+              <pre *ngIf="postback.basePostbackUrl" class="text-left"><code>{{postbackUrl}}</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <div class="col-md-9 control-label">
+              <button type="button" class="btn btn-danger" [routerLink]="['/dashboard/account-settings/sites/postback/show', siteId]">Cancel</button>
+              <button type="button" class="btn btn-success" [disabled]="basePostbackUrl.errors" (click)="update()">Update</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
 </div>

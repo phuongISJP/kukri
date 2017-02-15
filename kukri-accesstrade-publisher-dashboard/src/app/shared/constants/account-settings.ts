@@ -87,9 +87,6 @@ export const postbackParameterTypes: Item[] = [
         value: postbackParameterTypeConversionData
     }
 ];
-export const hasPostbackParameterTypeChildren: boolean = false;
-export const hasPostbackConversionDataTypeChildren: boolean = false;
-export const hasPostbackSubIdDataChildren: boolean = false;
 
 
 /**
@@ -107,5 +104,3 @@ export const bankAccountTypes: ItemGroup[] = [
         items: []
     },
 ];
-export const hasBankAccountTypeChildren: boolean = false;
-export const hasBankChildren: boolean = false;
