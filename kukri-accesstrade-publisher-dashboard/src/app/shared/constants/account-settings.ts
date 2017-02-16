@@ -70,21 +70,23 @@ export const siteSubIdLimit: number = 8;
 /**
  *  POSTBACK 
  */
-export const postbackParameterTypeFixed: number = 1;
-export const postbackParameterTypeSubIdData: number = 2;
-export const postbackParameterTypeConversionData: number = 3;
+export const enum postbackParameterTypeValue {
+    fixed = 1,
+    subIdData = 2,
+    conversionData = 3
+};
 export const postbackParameterTypes: Item[] = [
     {
         name: "FIXED",
-        value: postbackParameterTypeFixed
+        value: postbackParameterTypeValue.fixed
     },
     {
         name: "CONVERSION_PARAMETER",
-        value: postbackParameterTypeSubIdData
+        value: postbackParameterTypeValue.subIdData
     },
     {
         name: "CONVERSION_DATA",
-        value: postbackParameterTypeConversionData
+        value: postbackParameterTypeValue.conversionData
     }
 ];
 

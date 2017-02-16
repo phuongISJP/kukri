@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Postback, PostbackParameter, ItemGroup, Value, SubIdGroup } from '../../../../shared/models';
 import { SiteService } from '../../../../shared/services';
-import { postbackParameterTypes, postbackParameterTypeFixed, postbackParameterTypeSubIdData, postbackParameterTypeConversionData } from '../../../../shared/constants';
+import { postbackParameterTypes, postbackParameterTypeValue } from '../../../../shared/constants';
 
 @Component( {
     templateUrl: 'update-postback.component.html'
@@ -71,7 +71,7 @@ export class UpdatePostbackComponent {
                     // Parameter types selector
                     for ( let parameterType of postbackParameterTypes ) {
                         if ( this.subIdDataListForSelector.length == 0
-                            && parameterType.value == postbackParameterTypeSubIdData ) {
+                            && parameterType.value == postbackParameterTypeValue.subIdData ) {
                             continue;
                         }
 
@@ -154,13 +154,13 @@ export class UpdatePostbackComponent {
         this.selectedParameterType = selectedParameterType;
 
         switch ( this.selectedParameterType.value ) {
-            case postbackParameterTypeSubIdData:
+            case postbackParameterTypeValue.subIdData:
                 this.postbackParameter.value = this.selectedSubIdData.name;
                 this.isParameterTypeFixedSelected = false;
                 this.isParameterTypeSubIdDataSelected = true;
                 this.isParameterTypeConversionDataSelected = false;
                 break;
-            case postbackParameterTypeConversionData:
+            case postbackParameterTypeValue.conversionData:
                 this.postbackParameter.value = this.selectedConversionDataType.name;
                 this.isParameterTypeFixedSelected = false;
                 this.isParameterTypeSubIdDataSelected = false;
