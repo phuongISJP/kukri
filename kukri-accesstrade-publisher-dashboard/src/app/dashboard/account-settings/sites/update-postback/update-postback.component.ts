@@ -191,8 +191,19 @@ export class UpdatePostbackComponent {
     
     resetParameterInput(): void {
         this.postbackParameter.name = '';
-        this.postbackParameter.value = '';
-        this.selectedConversionDataType = this.conversionDataTypesForSelector[0];
-        this.selectedSubIdData = this.subIdDataListForSelector[0];
+        
+        switch ( this.selectedParameterType.value ) {
+            case postbackParameterTypeValue.subIdData:
+                this.selectedSubIdData = this.subIdDataListForSelector[0];
+                this.postbackParameter.value = this.selectedSubIdData.name;
+                break;
+            case postbackParameterTypeValue.conversionData:
+                this.selectedConversionDataType = this.conversionDataTypesForSelector[0];
+                this.postbackParameter.value = this.selectedConversionDataType.name;
+                break;
+            default:
+                this.postbackParameter.value = '';
+                break;
+        }
     }
 }
