@@ -1,42 +1,72 @@
 <div class="col-md-12">
-    <div class="panel mb20 table-responsive">
-        <div class="panel-heading">
-            <h4 class="mb5 left">Postback Settings > Details</h4>
-        </div>
-        <div class="panel-body">
-            <hr>
-            <form role="form" class="form-horizontal">
-                <div class="row">
-                    <div class="form-group">
-                        <label class="col-md-2 control-label">Postback URL</label>
-                        <div class="col-md-7 control-label text-left">
-                            <pre *ngIf="postback.basePostbackUrl" class="text-left"><code>{{postback.basePostbackUrl}}</code></pre>
-                        </div>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="col-md-2 control-label">Parameters</label>
-                    <div class="col-md-7">
-                        <ul *ngFor="let parameter of postback.postbackParameters" class="text-left">
-                            <li>{{parameter.name}}={{parameter.value}} ({{parameter.type}})</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="form-group">
-                        <label class="col-md-2 control-label">Postback URL Preview</label>
-                        <div class="col-md-7 control-label text-left">
-                            <pre *ngIf="postback.basePostbackUrl" class="text-left"><code>{{postbackUrl}}</code></pre>
-                        </div>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <div class="col-md-9 control-label">
-                        <button class="btn btn-primary" routerLink="/dashboard/account-settings/sites/list" type="button">Back</button>
-                        <button class="btn btn-success" [routerLink]="['/dashboard/account-settings/sites/postback/edit', siteId]" type="button">Edit</button>
-                    </div>
-                </div>
-            </form>
-        </div>
+  <div class="panel mb20 table-responsive">
+    <div class="panel-heading">
+      <h4 class="mb5 left">Postback Settings > Details</h4>
     </div>
+    <div class="panel-body">
+      <hr>
+      <form role="form" class="form-horizontal">
+        <div *ngIf="isFailed" class="alert alert-danger">Failed to show postback settings. Please try again.</div>
+        <div class="row">
+          <div class="form-group">
+            <label class="col-md-2 control-label">URL</label>
+            <div class="col-md-7 control-label text-left">
+              <pre *ngIf="postback.basePostbackUrl" class="text-left"><code>{{postback.basePostbackUrl}}</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <label class="col-md-2 control-label">Parameters</label>
+            <div class="col-md-7">
+              <ul *ngFor="let parameter of postback.postbackParameters" class="text-left">
+                <li>{{parameter.name}}={{parameter.value}} ({{parameter.type}})</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <label class="col-md-2 control-label">Optional</label>
+            <div class="col-md-7 control-label text-left">
+              <label class="left">
+                <span>
+                  <i *ngIf="postback.postbackWhenConversionApproved" class="ion ion-checkmark"></i>
+                  <i *ngIf="!postback.postbackWhenConversionApproved" class="ion ion-close"></i>
+                  &nbsp;Postback again if conversion status changed
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <label class="col-md-2 control-label">Postback</label>
+            <div class="col-md-7 control-label text-left">
+              <label class="left">
+                <span *ngIf="postback.basePostbackUrl" class="badge badge-success">Enabled</span>
+                <span *ngIf="!postback.basePostbackUrl" class="badge badge-danger">Disabled</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <label class="col-md-2 control-label">Preview</label>
+            <div class="col-md-7 control-label text-left">
+              <pre *ngIf="postback.basePostbackUrl" class="text-left"><code>{{postbackUrl}}</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <div class="col-md-9 control-label">
+              <button class="btn btn-primary" routerLink="/dashboard/account-settings/sites/list" type="button">Back</button>
+              <button class="btn btn-success" [routerLink]="['/dashboard/account-settings/sites/postback/edit', siteId]" type="button">Edit</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
 </div>

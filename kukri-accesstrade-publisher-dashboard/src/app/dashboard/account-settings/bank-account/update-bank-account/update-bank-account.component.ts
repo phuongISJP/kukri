@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { BankAccount, ItemGroup, Item } from '../../../../shared/models';
 import { BankAccountService } from '../../../../shared/services';
-import { bankAccountTypes, hasBankChildren, hasBankAccountTypeChildren } from '../../../../shared/constants';
+import { bankAccountTypes } from '../../../../shared/constants';
 
 @Component( {
     templateUrl: 'update-bank-account.component.html'
@@ -12,11 +12,11 @@ export class UpdateBankAccountComponent {
     bankAccount: BankAccount = new BankAccount();
     
     banks4Selector: ItemGroup[] = [];
-    hasBankChildren: boolean = hasBankChildren;
+    hasBankChildren: boolean = false;
     selectedBank: ItemGroup = new ItemGroup();
     
     bankAccountTypes4Selector: ItemGroup[] = bankAccountTypes;
-    hasBankAccountTyeChildren: boolean = hasBankAccountTypeChildren;
+    hasBankAccountTyeChildren: boolean = false;
     selectedBankAccountType: ItemGroup = new ItemGroup();
     
     isLoading: boolean = false;

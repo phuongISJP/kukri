@@ -3,7 +3,7 @@ import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
 import { ApiService } from '../common';
-import { Site, SubId, SubIdGroup, Postback, PostbackParameter } from '../../models';
+import { Site, SubId, SubIdGroup, Postback, PostbackParameter, Value } from '../../models';
 
 @Injectable()
 export class SiteService {
@@ -44,12 +44,16 @@ export class SiteService {
     updatePostback( siteId: number, postback: Postback ): Observable<boolean> {
         return this.apiService.putDataAndExtractResult( `/v1/publishers/me/sites/${siteId}/postback`, postback );
     }
+    
+    listPostbackConversionDataTypes(): Observable<Value[]> {
+        return this.apiService.getData( `/v1/postback/conversiondata/types` );
+    }
 
     generatePostbackUrl( postbackParameters: PostbackParameter[], basePostbackUrl: string ): string {
         let postbackUrl: string = basePostbackUrl;
 
         for ( let i: number = 0; i < postbackParameters.length; i++ ) {
-            if ( postbackParameters[i].name ) {
+            if ( postbackParameters[i].name && postbackParameters[i].value ) {
                 postbackUrl = this.updateQueryStringParameter(postbackUrl, postbackParameters[i].name, postbackParameters[i].value);
             }
         }
@@ -61,7 +65,7 @@ export class SiteService {
         let trackingUrl: string = baseTrackingUrl;
 
         for ( let i: number = 0; i < subIds.length; i++ ) {
-            if ( subIds[i].name ) {
+            if ( subIds[i].name && subIds[i].value ) {
                 trackingUrl = this.updateQueryStringParameter(trackingUrl, subIds[i].name, subIds[i].value);
             }
         }
