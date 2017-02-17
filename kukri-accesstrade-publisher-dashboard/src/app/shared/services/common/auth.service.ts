@@ -50,6 +50,15 @@ export class AuthService {
     signUpIndividual( account: SignUpIndividual ): Observable<boolean> {
         return this.apiService.postDataAndExtractResultWithoutJwt( '/signup/individual', account );
     }
+    
+    /**
+     * Activate an publisher account.
+     * @param {string} An activation code.
+     * @return {Observable<boolean>}
+     */
+    activate( activationCode: string ): Observable<boolean> {
+        return this.apiService.postDataAndExtractResultWithoutJwt('/activateaccount', { 'activationCode': activationCode });
+    }
 
     /**
      * Delete user auth info.

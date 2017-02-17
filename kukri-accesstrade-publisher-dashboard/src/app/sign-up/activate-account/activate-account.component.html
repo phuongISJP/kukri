@@ -1,0 +1,36 @@
+<div class="main-container clearfix">
+    <div class="page page-auth">
+        <div class="auth-container">
+            <div class="form-head mb20">
+                <h1 class="site-logo h2 mb5 mt5 text-center text-uppercase text-bold">
+                    <a routerLink="/">ACCESSTRADE</a>
+                </h1>
+                <h5 class="text-normal h5 text-center">Activate Publisher Account</h5>
+                <div class="form-container">
+                    <form *ngIf="!isActivated" class="form-horizontal">
+                        <div *ngIf="isFailed" class="alert alert-danger">
+                          Activation code is not correct or expired.
+                        </div>
+                        <div class="form-group form-group-lg">
+                            <label class="control-label medium">Activation Code</label>
+                            <input type="password" class="form-control" name="activationCode" [(ngModel)]="activationCode" required>
+                        </div>
+                        <div class="btn-group btn-group-justified mb15">
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-success" [disabled]="!activationCode" (click)="activate()">Activate</button>
+                            </div>
+                        </div>
+                    </form>
+                    <form *ngIf="isActivated" class="form-horizontal">
+                      <div class="clearfix text-center medium">
+                        <h3>
+                          Your account is activated !<br/>
+                          <a routerLink="/sign-in">Sign in now</a>
+                        </h3>
+                      </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
