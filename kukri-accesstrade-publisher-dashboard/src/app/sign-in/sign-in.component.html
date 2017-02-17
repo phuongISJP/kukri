@@ -9,7 +9,7 @@
         <div class="form-container">
           <form class="form-horizontal">
             <div class="form-group form-group-lg">
-              <div *ngIf="isAccountAuthFailed" class="alert alert-danger">Email or password is not correct</div>
+              <div *ngIf="isAccountAuthFailed" class="alert alert-danger">Email or password is not correct.</div>
               <label class="control-label medium" >Email</label>
               <input type="text" class="form-control" name="name" [(ngModel)]="account.name" required>
               <label class="control-label medium" >Password</label>
@@ -30,11 +30,11 @@
             </div>
             <div class="clearfix text-center medium">
               <p>
-                Don't have an account ?
+                Don't have an account?
                 <a routerLink="/sign-up" i18n>Sign up now</a>
               </p>
               <p>
-                <span class="text-danger" >Forget your password ?</span>
+                <span class="text-danger" >Forgot your password?</span>
                 <a routerLink="/sign-in/forgot-password" >Reset now</a>
               </p>
             </div>

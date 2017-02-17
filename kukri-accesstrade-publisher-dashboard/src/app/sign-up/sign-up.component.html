@@ -8,7 +8,7 @@
         <p class="medium">
           Already have an account ?
           <a routerLink="/sign-in">Sign in now</a>
-          <br /> Already have an activation code ?
+          <br /> Already have an activation code?
           <a routerLink="/sign-up/activate-account">Activate now</a>
         </p>
       </div>
@@ -25,7 +25,7 @@
           <div class="tab-pane active" id="tab-vertical-individual">
             <form class="form-horizontal">
               <div *ngIf="isFailed" class="alert alert-danger">
-                Site Url or Email has been used. <br /> Please try another one.<br /> Forget your password ?
+                Site Url or Email is already in use. <br /> Please try another one.<br /> Forgot your password?
                 <a routerLink="/sign-in/forgot-password">Reset now</a>
               </div>
               <div class="form-group form-group-lg">

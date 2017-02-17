@@ -19,7 +19,7 @@ export class SignUpComponent {
     email: string = '';
     password: string = '';
     passwordConfirmation: string = '';
-    isAgreed: boolean = false;
+    isAgreed: boolean = true;
     publisherTosUrl: string = `${tosUrl}ACCESSTRADE_${env.countryCode}_TOS_FOR_PUBLISHER.pdf`;
 
     isLoading: boolean = false;
