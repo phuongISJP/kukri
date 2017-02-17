@@ -1,6 +1,6 @@
-export class Account {
+export class SignIn {
 
-  public signInName: string = '';
+  public name: string = '';
   public password: string = '';
     
   constructor(

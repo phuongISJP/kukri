@@ -11,7 +11,7 @@
             <div class="form-group form-group-lg">
               <div *ngIf="isAccountAuthFailed" class="alert alert-danger">Email or password is not correct</div>
               <label class="control-label medium" >Email</label>
-              <input type="text" class="form-control" name="signInName" [(ngModel)]="account.signInName" required>
+              <input type="text" class="form-control" name="name" [(ngModel)]="account.name" required>
               <label class="control-label medium" >Password</label>
               <input type="password" class="form-control" name="password" [(ngModel)]="account.password" required>
             </div>

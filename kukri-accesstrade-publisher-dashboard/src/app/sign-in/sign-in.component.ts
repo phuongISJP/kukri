@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { StringService, AuthService } from '../shared/services';
-import { Account } from '../shared/models';
+import { SignIn } from '../shared/models';
 
 @Component( {
     templateUrl: 'sign-in.component.html'
@@ -9,7 +9,7 @@ import { Account } from '../shared/models';
 
 export class SignInComponent {
 
-    account: Account = new Account();
+    account: SignIn = new SignIn();
     isLoading: boolean = false;
     isAccountAuthFailed: boolean = false;
 
@@ -23,12 +23,12 @@ export class SignInComponent {
         this.isAccountAuthFailed = false;
         this.isLoading = true;
 
-        if ( !this.account.signInName || !this.account.password ) {
+        if ( !this.account.name || !this.account.password ) {
             this.isLoading = false;
             return;
         }
 
-        this.authService.signIn( this.account.signInName, this.account.password ).subscribe(
+        this.authService.signIn( this.account.name, this.account.password ).subscribe(
             success => {
                 this.router.navigate( ['/dashboard'] );
             },
