@@ -28,9 +28,12 @@
         "app/shared/assets/scripts/customized/init.js"
       ],
       "environments": {
-        "source": "environments/environment.ts",
-        "dev": "environments/environment.ts",
-        "prod": "environments/environment.prod.ts"
+        "test.th": "environments/environment.test.th.ts",
+        "test.id": "environments/environment.test.id.ts",
+        "test.vn": "environments/environment.test.vn.ts",
+        "prod.th": "environments/environment.prod.th.ts",
+        "prod.id": "environments/environment.prod.id.ts",
+        "prod.vn": "environments/environment.prod.vn.ts"
       }
     }
   ],
