@@ -33,7 +33,8 @@
         "test.vn": "environments/environment.test.vn.ts",
         "prod.th": "environments/environment.prod.th.ts",
         "prod.id": "environments/environment.prod.id.ts",
-        "prod.vn": "environments/environment.prod.vn.ts"
+        "prod.vn": "environments/environment.prod.vn.ts",
+        "source": "environments/environment.ts"
       }
     }
   ],
