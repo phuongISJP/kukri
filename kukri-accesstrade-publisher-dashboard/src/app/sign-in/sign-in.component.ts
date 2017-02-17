@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { StringService, AuthService } from '../shared/services';
+import { localStorageName } from '../shared/constants';
 import { SignIn } from '../shared/models';
 
 @Component( {
@@ -12,11 +13,18 @@ export class SignInComponent {
     account: SignIn = new SignIn();
     isLoading: boolean = false;
     isAccountAuthFailed: boolean = false;
+    isRemembered : boolean = false;
 
     constructor( private stringService: StringService, private authService: AuthService, private router: Router ) { }
 
     ngOnInit() {
         this.authService.signOut();
+        
+        let accountName: string = localStorage.getItem( localStorageName.accountName );
+        if ( accountName != null) {
+            this.account.name = accountName;
+            this.isRemembered = true;
+        }
     }
 
     signIn() {
@@ -26,6 +34,12 @@ export class SignInComponent {
         if ( !this.account.name || !this.account.password ) {
             this.isLoading = false;
             return;
+        }
+        
+        if (this.isRemembered) {
+            localStorage.setItem( localStorageName.accountName, this.account.name );
+        } else {
+            localStorage.removeItem( localStorageName.accountName );
         }
 
         this.authService.signIn( this.account.name, this.account.password ).subscribe(
