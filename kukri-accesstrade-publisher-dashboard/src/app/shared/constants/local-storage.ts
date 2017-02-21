@@ -3,4 +3,5 @@ export module localStorageName {
     export const userUid: string = 'userUid';
     export const secretKey: string = 'secretKey';
     export const locale: string = 'locale';
+    export const currentSiteId: string = 'currentSiteId';
 };

@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 
 import { ApiService } from '../common';
 import { Site, SubId, SubIdGroup, Postback, PostbackParameter, Value } from '../../models';
+import { localStorageName } from '../../constants';
 
 @Injectable()
 export class SiteService {
@@ -27,6 +28,16 @@ export class SiteService {
 
     deleteSite( siteId: number ): Observable<boolean> {
         return this.apiService.deleteData( `/v1/publishers/me/sites/${siteId}` );
+    }
+    
+    getCurrentSiteId(): number {
+        let currentSiteId: string = localStorage.getItem( localStorageName.currentSiteId );
+    
+        return Number(currentSiteId);
+    }
+    
+    setCurrentSiteId(currentSiteId: number): void {
+        localStorage.setItem( localStorageName.currentSiteId, currentSiteId.toString() );
     }
 
     listSubIds( siteId: number ): Observable<SubIdGroup> {
