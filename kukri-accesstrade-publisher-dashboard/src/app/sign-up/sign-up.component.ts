@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 
-import { tosUrl } from '../shared/constants';
+import { termsOfServiceUrl } from '../shared/constants';
 import { SignUpIndividual, SignUpCorporation } from '../shared/models';
 import { AuthService, StringService} from '../shared/services';
 import { env } from '../../environments/environment';
@@ -20,7 +20,7 @@ export class SignUpComponent {
     password: string = '';
     passwordConfirmation: string = '';
     isAgreed: boolean = true;
-    publisherTosUrl: string = `${tosUrl}ACCESSTRADE_${env.countryCode}_TOS_FOR_PUBLISHER.pdf`;
+    publisherTermsOfServiceUrl: string = `${termsOfServiceUrl}ACCESSTRADE_${env.countryCode}_TOS_FOR_PUBLISHER.pdf`;
 
     isLoading: boolean = false;
     isFailed: boolean = false;
