@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { siteStatus } from "../shared/constants";
 import { Site } from "../shared/models";
 import { SiteService } from '../shared/services';
 
@@ -14,7 +15,8 @@ import { SiteService } from '../shared/services';
 export class DashboardComponent {
     isLoading: boolean;
     isFailed: boolean;
-    isNavExpanded: true;
+    isNavExpanded: boolean = true;
+    hasApprovedSite: boolean = false;
 
     constructor( private siteService: SiteService ) {
         this.isNavExpanded = true;
@@ -22,12 +24,20 @@ export class DashboardComponent {
 
     ngOnInit() {
         if ( this.siteService.getCurrentSiteId() ) {
+            this.hasApprovedSite = true;
+            this.isLoading = false;
             return;
         }
 
         this.siteService.listSites().subscribe(
             ( sites: Site[] ) => {
-                this.siteService.setCurrentSiteId( sites[0].id );
+                for ( let i: number = 0; i < sites.length; i++ ) {
+                    if ( sites[i].status == siteStatus.approved ) {
+                        this.siteService.setCurrentSiteId( sites[i].id );
+                        this.hasApprovedSite = true;
+                    }
+                }
+                
                 this.isLoading = false;
             },
             error => {
