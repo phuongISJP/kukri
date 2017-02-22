@@ -14,7 +14,7 @@ import { DashboardModule } from './dashboard/dashboard.module';
     imports: [
         HttpModule,
         BrowserModule,
-        RouterModule.forRoot(routes),
+        RouterModule.forRoot(routes, { useHash: true }),
         SignInModule,
         SignUpModule,
         DashboardModule
