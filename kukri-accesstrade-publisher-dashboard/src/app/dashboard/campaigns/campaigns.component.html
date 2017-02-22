@@ -1,27 +1,25 @@
 <div class="page page-dashboard ng-scope">
-	<div class="row">
-		<!-- dashboard header -->
-		<div class="col-md-12">
-			<div class="dash-head clearfix mt15 mb20">
-				<div class="left">
-					<h5 class="mb5 hidden-xs">Campaigns</h5>
-				</div>
-				<div class="right">
-						<div class="dropdown">
-							<button class="btn btn-pink"
-								data-toggle="dropdown" type="button" aria-haspopup="true"
-								aria-expanded="false" >
-								@ Csaba's Japan Life Blog <span
-									class="caret"></span>
-							</button>
-							<ul class="dropdown-menu">
-								<li><a href="javascript:;">Csaba's Japan Life Blog</a></li>
-								<li><a href="javascript:;">Csaba's Rock N Roll Blog</a></li>
-							</ul>
-						</div>
-				</div>
-			</div>
-		</div>
-		<router-outlet></router-outlet>
-	</div>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="dash-head clearfix mt15 mb20">
+        <div class="left">
+          <h5 class="mb5 hidden-xs">Campaigns</h5>
+        </div>
+        <div class="right">
+          <div class="dropdown">
+            <button *ngIf="currentSite" class="btn btn-pink btn-block" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+              {{currentSite.name}}
+              <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu">
+              <li *ngFor="let site of sites">
+                <a (click)="selectSite(site.id)">{{site.name}}</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <router-outlet></router-outlet>
+  </div>
 </div>
