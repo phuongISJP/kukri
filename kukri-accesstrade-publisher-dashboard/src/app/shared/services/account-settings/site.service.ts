@@ -3,7 +3,7 @@ import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
 import { ApiService } from '../common';
-import { Site, SubId, SubIdGroup, Postback, PostbackParameter, Value } from '../../models';
+import { Site, SubId, SubIdGroup, Postback, PostbackParameter, Item } from '../../models';
 import { localStorageName } from '../../constants';
 
 @Injectable()
@@ -56,7 +56,7 @@ export class SiteService {
         return this.apiService.putDataAndExtractResult( `/v1/publishers/me/sites/${siteId}/postback`, postback );
     }
     
-    listPostbackConversionDataTypes(): Observable<Value[]> {
+    listPostbackConversionDataTypes(): Observable<Item[]> {
         return this.apiService.getData( `/v1/postback/conversiondata/types` );
     }
 
