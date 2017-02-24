@@ -5,7 +5,7 @@ export class Campaign {
     id: number;
     name: string;
     imageUrl: string;
-    reward: Reward[];
+    defaultRewards: Reward[];
     categories: Item[];
     pointBack: boolean;
     selfConversion: boolean;

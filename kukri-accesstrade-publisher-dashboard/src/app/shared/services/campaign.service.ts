@@ -1,0 +1,15 @@
+import { Injectable } from '@angular/core';
+import { Http } from '@angular/http';
+import { Observable } from 'rxjs';
+
+import { ApiService } from './common';
+import { Campaign } from '../models';
+
+@Injectable()
+export class CampaignService {
+    constructor( private http: Http, private apiService: ApiService ) { }
+
+    listAppliedCampaigns(siteId: number): Observable<any> {
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/applied` );
+    }
+}

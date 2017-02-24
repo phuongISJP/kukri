@@ -5,8 +5,7 @@
             <h4 class="mb5 left">Applied Campaigns</h4>
 			<div
 				class="form-horizontal right col-lg-4 ng-valid ng-dirty ng-valid-parse hidden-xs">
-				<input type="text" class="form-control" placeholder="Search"
-					aria-invalid="false">
+				<input name="keyword" type="text" class="form-control" placeholder="Search" aria-invalid="false" [(ngModel)]="keyword">
 			</div>
         </div>
         <div class="panel-body">
@@ -23,24 +22,28 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let campaign of campaigns">
+                <tr *ngFor="let campaign of campaigns | campaignFilter :keyword">
                     <td><span class="imgCont">
-                            <img src="{{campaign.logoUrl}}">
+                            <img src="http://ventureburn.sndytsvoxozgokstuvcm.netdna-cdn.com/wp-content/uploads/2013/08/Lazado-Logo.jpg">
                         </span></td>
                     <td class="hidden-xs">{{campaign.name}}</td>
-                    <td class="hidden-xs">{{campaign.reward}}</td>
-                    <td class="hidden-xs">{{campaign.category}}</td>
-                    <td class="hidden-xs"><label class="label mr5" [class.label-danger]="!campaign.isPointSiteAllowed" [class.label-info]="campaign.isPointSiteAllowed">
-                            <i class="fa" [class.fa-check]="campaign.isPointSiteAllowed" [class.fa-close]="!campaign.isPointSiteAllowed"></i>
+                    <td class="hidden-xs">{{campaign.defaultRewards | rewards}}</td>
+                    <td class="hidden-xs">{{campaign.categories | itemNames}}</td>
+                    <td class="hidden-xs"><label class="label mr5" [class.label-danger]="!campaign.pointBack" [class.label-info]="campaign.pointBack">
+                            <i class="fa" [class.fa-check]="campaign.pointBack" [class.fa-close]="!campaign.pointBack"></i>
                             Reward Site
-                        </label><br> <label class="label mr5" [class.label-danger]="!campaign.isSelfConversionAllowed" [class.label-info]="campaign.isSelfConversionAllowed">
-                            <i class="fa" [class.fa-check]="campaign.isSelfConversionAllowed" [class.fa-close]="!campaign.isSelfConversionAllowed"></i>
+                        </label><br> <label class="label mr5" [class.label-danger]="!campaign.selfConversion" [class.label-info]="campaign.selfConversion">
+                            <i class="fa" [class.fa-check]="campaign.selfConversion" [class.fa-close]="!campaign.selfConversion"></i>
                             Self Conversion
                         </label></td>
-                    <td>{{campaign.appliedAt | date}}</td>
+                    <td>{{campaign.appliedDate | date}}</td>
+                </tr>
+                <tr *ngIf="campaigns.length == 0">
+                  <td colspan="6">No applied campaign is in review now.</td>
                 </tr>
             </tbody>
         </table>
         </div>
     </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>
