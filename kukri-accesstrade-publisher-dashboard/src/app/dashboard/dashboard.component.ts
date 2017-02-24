@@ -1,5 +1,8 @@
 import { Component } from '@angular/core';
 
+import { AuthService } from '../shared/services';
+import { Router } from '@angular/router';
+
 /**
 *   This class represents the lazy loaded DashboardComponent.
 */
@@ -12,7 +15,12 @@ import { Component } from '@angular/core';
 export class DashboardComponent {
     isNavExpanded: true;
     
-    constructor() {
+    constructor(private authService:AuthService, private router:Router) {
         this.isNavExpanded = true;
+    }
+    
+    signOut() {
+        this.authService.signOut();
+        this.router.navigate( ['/sign-in'] );
     }
 }
