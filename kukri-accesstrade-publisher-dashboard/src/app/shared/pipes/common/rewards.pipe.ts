@@ -17,6 +17,6 @@ export class RewardsPipe implements PipeTransform {
             }
             
             return reward.name + `(${reward.reward}${env.currencyCode})`;
-        }).join( ',' );
+        }).join( ', ' );
     }
 }

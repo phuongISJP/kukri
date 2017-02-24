@@ -11,6 +11,6 @@ export class ItemNamesPipe implements PipeTransform {
     transform(items: Item[]): string {
         return items.map( function( item: Item ) {
             return item.name;
-        }).join( ',' );
+        }).join( ', ' );
     }
 }
