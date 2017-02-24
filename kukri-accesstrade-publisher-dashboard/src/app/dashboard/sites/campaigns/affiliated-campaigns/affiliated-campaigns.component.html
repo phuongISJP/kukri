@@ -3,11 +3,12 @@
     <div class="panel-heading">
       <h4 class="mb5 left">Affiliated Campaigns</h4>
       <div class="form-horizontal right col-lg-4 ng-valid ng-dirty ng-valid-parse hidden-xs">
-        <input type="text" class="form-control" placeholder="Search" aria-invalid="false">
+        <input name="keyword" type="text" class="form-control" placeholder="Search" aria-invalid="false" [(ngModel)]="keyword">
       </div>
     </div>
     <div class="panel-body">
       <hr>
+      <div *ngIf="isFailed" class="alert alert-danger">Failed to show affiliated campaigns. Please try again.</div>
       <table class="table table-hover">
         <thead>
           <tr>
@@ -21,7 +22,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let campaign of campaigns">
+          <tr *ngFor="let campaign of campaigns | campaignFilter :keyword">
             <td><span class="imgCont">
                 <img src="http://ventureburn.sndytsvoxozgokstuvcm.netdna-cdn.com/wp-content/uploads/2013/08/Lazado-Logo.jpg">
               </span></td>
@@ -45,6 +46,9 @@
                 Self Conversion
               </label></td>
             <td class="hidden-xs">{{campaign.affiliatedDate | date}}</td>
+          </tr>
+          <tr *ngIf="campaigns.length == 0">
+            <td colspan="6">No affiliated campaign.</td>
           </tr>
         </tbody>
       </table>
