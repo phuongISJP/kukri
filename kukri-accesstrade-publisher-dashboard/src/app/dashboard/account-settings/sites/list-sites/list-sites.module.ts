@@ -3,16 +3,16 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 import { ListSiteComponent } from './list-sites.component';
-import { LoaderModule } from '../../../../shared/modules';
-import { SiteStatusIconClassPipe } from '../../../../shared/pipes';
+import { LoaderModule, PipesModule } from '../../../../shared/modules';
 
 @NgModule( {
     imports: [
         CommonModule,
         RouterModule,
-        LoaderModule
+        LoaderModule,
+        PipesModule
     ],
-    declarations: [ListSiteComponent, SiteStatusIconClassPipe],
+    declarations: [ListSiteComponent],
     exports: [ListSiteComponent]
 })
 

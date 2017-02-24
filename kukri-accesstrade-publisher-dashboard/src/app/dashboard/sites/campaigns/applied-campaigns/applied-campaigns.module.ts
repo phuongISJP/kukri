@@ -3,18 +3,18 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
-import { LoaderModule } from '../../../../shared/modules';
+import { LoaderModule, PipesModule } from '../../../../shared/modules';
 import { AppliedCampaignsComponent } from './applied-campaigns.component';
-import { ItemNamesPipe, RewardsPipe, CampaignFilterPipe } from '../../../../shared/pipes';
 
 @NgModule({
     imports: [
         CommonModule,
         RouterModule,
         FormsModule,
-        LoaderModule
+        LoaderModule,
+        PipesModule
     ],
-    declarations: [AppliedCampaignsComponent, ItemNamesPipe, RewardsPipe, CampaignFilterPipe],
+    declarations: [AppliedCampaignsComponent],
     exports: [AppliedCampaignsComponent]
 })
 
