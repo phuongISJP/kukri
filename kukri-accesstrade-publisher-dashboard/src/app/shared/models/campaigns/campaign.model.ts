@@ -14,7 +14,7 @@ export class Campaign {
     hasCustomLink: boolean;
     hasProductFeed: boolean;
     hasSeoContent: boolean;
-    affiliatedAt: Date;
+    affiliatedDate: Date;
     appliedDate: Date;
     rejectedAt: Date;
     isAffiliated: boolean;
