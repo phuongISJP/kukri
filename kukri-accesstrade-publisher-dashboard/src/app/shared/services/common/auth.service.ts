@@ -3,13 +3,15 @@ import { Http, Headers, Response } from '@angular/http';
 import { Observable } from 'rxjs';
 import 'rxjs/add/operator/map';
 import { localStorageName, apiRequestHeader } from '../../constants';
+import { SignUpIndividual, SignUpCorporation } from '../../models';
 import { StringService } from './string.service';
+import { ApiService } from './api.service';
 import { env } from '../../../../environments/environment';
 
 @Injectable()
 export class AuthService {
 
-    constructor( private http: Http, private stringService: StringService ) { }
+    constructor( private http: Http, private apiService: ApiService, private stringService: StringService ) { }
 
     /**
      * Save user auth info.
@@ -29,6 +31,33 @@ export class AuthService {
                     .map( this.saveAuthInfo )
                     .catch( this.handleError );
             });
+    }
+    
+    /**
+     * Sign up a corporation account.
+     * @param {SignUpCorporation} Sign up info.
+     * @return {Observable<boolean>}
+     */
+    signUpCorporation( account: SignUpCorporation ): Observable<boolean> {
+        return this.apiService.postDataAndExtractResultWithoutJwt( '/signup/corporation', account );
+    }
+    
+    /**
+     * Sign up an individual account.
+     * @param {SignUpIndividual} Sign up info.
+     * @return {Observable<boolean>}
+     */
+    signUpIndividual( account: SignUpIndividual ): Observable<boolean> {
+        return this.apiService.postDataAndExtractResultWithoutJwt( '/signup/individual', account );
+    }
+    
+    /**
+     * Activate an publisher account.
+     * @param {string} An activation code.
+     * @return {Observable<boolean>}
+     */
+    activate( activationCode: string ): Observable<boolean> {
+        return this.apiService.postDataAndExtractResultWithoutJwt('/activateaccount', { 'activationCode': activationCode });
     }
 
     /**
