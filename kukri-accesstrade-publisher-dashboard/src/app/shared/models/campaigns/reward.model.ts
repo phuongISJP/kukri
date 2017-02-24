@@ -1,5 +1,5 @@
 export class Reward {
     name: string;
-    reward: string;
+    reward: number;
     type: string;
 }
