@@ -1,53 +1,57 @@
-<!-- Basic Table -->
 <div class="col-md-12">
-    <div class="panel panel-hovered mb20 table-responsive">
-        <div class="panel-heading">
-            <h4 class="mb5 left">Rejected Campaigns</h4>
-            <div class="form-horizontal right col-lg-4 ng-valid ng-dirty ng-valid-parse hidden-xs">
-                <input type="text" class="form-control" placeholder="Search" aria-invalid="false">
-            </div>
-        </div>
-        <div class="panel-body">
-		<hr>
-        <table class="table table-hover">
-            <thead>
-                <tr>
-                    <th class="col-lg-1"><button class="btn btn-success" type="button">Apply Again</button></th>
-                    <th>Campaign</th>
-                    <th class="hidden-xs">Name</th>
-                    <th class="hidden-xs">Reward</th>
-                    <th class="hidden-xs">Categories</th>
-                    <th class="hidden-xs">Approval Conditions</th>
-                    <th class="hidden-xs">Rejected On</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let campaign of campaigns">
-                    <td>
-                        <div class="ui-checkbox ui-checkbox-success ml5">
-                            <label>
-                                <input type="checkbox">
-                                <span></span>
-                            </label>
-                        </div>
-                    </td>
-                    <td><span class="imgCont">
-                            <img src="{{campaign.logoUrl}}">
-                        </span></td>
-                    <td class="hidden-xs">{{campaign.name}}</td>
-                    <td class="hidden-xs">{{campaign.reward}}</td>
-                    <td class="hidden-xs">{{campaign.category}}</td>
-                    <td class="hidden-xs"><label class="label mr5" [class.label-danger]="!campaign.isPointSiteAllowed" [class.label-info]="campaign.isPointSiteAllowed">
-                            <i class="fa" [class.fa-check]="campaign.isPointSiteAllowed" [class.fa-close]="!campaign.isPointSiteAllowed"></i>
-                            Reward Site
-                        </label><br> <label class="label mr5" [class.label-danger]="!campaign.isSelfConversionAllowed" [class.label-info]="campaign.isSelfConversionAllowed">
-                            <i class="fa" [class.fa-check]="campaign.isSelfConversionAllowed" [class.fa-close]="!campaign.isSelfConversionAllowed"></i>
-                            Self Conversion
-                        </label></td>
-                    <td class="hidden-xs">{{campaign.rejectedAt | date}}</td>
-                </tr>
-            </tbody>
-        </table>
+  <div class="panel panel-hovered mb20 table-responsive">
+    <div class="panel-heading">
+      <h4 class="mb5 left">Rejected Campaigns</h4>
+      <div class="form-horizontal right col-lg-4 ng-valid ng-dirty ng-valid-parse hidden-xs">
+        <input name="keyword" type="text" class="form-control" placeholder="Search" aria-invalid="false" [(ngModel)]="keyword">
+      </div>
     </div>
+    <div class="panel-body">
+      <hr>
+      <div *ngIf="isApplied" class="alert alert-success">Applied successfully.</div>
+      <div *ngIf="isFailed" class="alert alert-danger">Application is failed. Please try again.</div>
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th class="col-lg-1"><button class="btn btn-success" type="button" (click)="apply()" [disabled]="!(campaigns | campaignSelected)">Apply Again</button></th>
+            <th>Campaign</th>
+            <th class="hidden-xs">Name</th>
+            <th class="hidden-xs">Reward</th>
+            <th class="hidden-xs">Categories</th>
+            <th class="hidden-xs">Approval Conditions</th>
+            <th class="hidden-xs">Rejected On</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let campaign of campaigns | campaignFilter :keyword">
+            <td>
+              <div class="ui-checkbox ui-checkbox-success ml5">
+                <label>
+                  <input type="checkbox" name="isSelected{{campaign.id}}" [(ngModel)]="campaign.isSelected">
+                  <span></span>
+                </label>
+              </div>
+            </td>
+            <td><span class="imgCont">
+                <img src="http://ventureburn.sndytsvoxozgokstuvcm.netdna-cdn.com/wp-content/uploads/2013/08/Lazado-Logo.jpg">
+              </span></td>
+            <td class="hidden-xs">{{campaign.name}}</td>
+            <td class="hidden-xs">{{campaign.defaultRewards | rewards}}</td>
+            <td class="hidden-xs">{{campaign.categories | itemNames}}</td>
+            <td class="hidden-xs"><label class="label mr5" [class.label-danger]="!campaign.pointBack" [class.label-info]="campaign.pointBack">
+                <i class="fa" [class.fa-check]="campaign.pointBack" [class.fa-close]="!campaign.pointBack"></i>
+                Reward Site
+              </label><br> <label class="label mr5" [class.label-danger]="!campaign.selfConversion" [class.label-info]="campaign.selfConversion">
+                <i class="fa" [class.fa-check]="campaign.selfConversion" [class.fa-close]="!campaign.selfConversion"></i>
+                Self Conversion
+              </label></td>
+            <td>{{campaign.rejectedDate | date}}</td>
+          </tr>
+          <tr *ngIf="campaigns.length == 0">
+            <td colspan="6">No rejected campaign.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
+  </div>
 </div>

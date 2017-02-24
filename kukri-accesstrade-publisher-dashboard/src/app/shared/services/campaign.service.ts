@@ -12,4 +12,17 @@ export class CampaignService {
     listAppliedCampaigns(siteId: number): Observable<any> {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/applied` );
     }
+    
+    listRejectedCampaigns( siteId: number ): Observable<any> {
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/rejected` );
+    }
+
+    applyCampaigns( siteId: number, campaignIds: number[] ): Observable<boolean> {
+        return this.apiService.postDataAndExtractResult( `/v1/campaigns/affiliate`,
+            {
+                "siteId": siteId,
+                "campaignIds": campaignIds
+            }
+        );
+    }
 }

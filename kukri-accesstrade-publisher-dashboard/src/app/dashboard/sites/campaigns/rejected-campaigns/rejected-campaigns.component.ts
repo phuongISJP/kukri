@@ -1,14 +1,67 @@
 import { Component } from '@angular/core';
-import {CAMPAIGNS} from '../../../../shared/mocks/campaigns';
+import { Router, ActivatedRoute } from '@angular/router';
+import { Campaign } from '../../../../shared/models';
+import { CampaignService, SiteService, StringService } from '../../../../shared/services';
 
-/**
-*	This class represents the lazy loaded HomeComponent.
-*/
-
-@Component({
-	templateUrl: 'rejected-campaigns.component.html'
+@Component( {
+    templateUrl: 'rejected-campaigns.component.html',
+    providers: [CampaignService]
 })
 
 export class RejectedCampaignsComponent {
-    campaigns = CAMPAIGNS;
+    campaigns: Campaign[] = [];
+    keyword: string;
+    isLoading: boolean;
+    isFailed: boolean;
+    isApplied: boolean;
+
+    constructor( private router: Router, private route: ActivatedRoute, private campaignService: CampaignService, private siteService: SiteService, private stringService: StringService ) { }
+
+    ngOnInit() {
+        this.isLoading = true;
+
+        this.campaignService.listRejectedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
+            ( response: any ) => {
+                this.campaigns = response.content;
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
+    }
+
+    apply() {
+        this.isLoading = true;
+        this.isApplied = false;
+        this.isFailed = false;
+        
+        let siteId = this.siteService.getCurrentSiteId();
+        let selectedCampaignIds: number[] = [];
+
+        for ( let i: number = 0; i < this.campaigns.length; i++ ) {
+            if ( this.campaigns[i].isSelected ) {
+                selectedCampaignIds.push( this.campaigns[i].id );
+            }
+        }
+
+        this.campaignService.applyCampaigns(siteId, selectedCampaignIds).subscribe(
+            ( isApplied: boolean ) => {
+                if (isApplied) {
+                    this.isApplied = isApplied;
+                    this.ngOnInit();
+                } else {
+                    this.isFailed = true; 
+                    this.isLoading = false; 
+                }
+                
+                
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
+    }
 }

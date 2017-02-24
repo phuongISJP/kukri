@@ -16,8 +16,9 @@ export class Campaign {
     hasSeoContent: boolean;
     affiliatedAt: Date;
     appliedDate: Date;
-    rejectedAt: Date;
+    rejectedDate: Date;
     isAffiliated: boolean;
     isApplied: boolean;
     isRejected: boolean;
+    isSelected: boolean = false;
 }
