@@ -4,6 +4,7 @@ import { RouterModule } from '@angular/router';
 
 import { ListSiteComponent } from './list-sites.component';
 import { LoaderModule } from '../../../../shared/modules';
+import { SiteStatusIconClassPipe } from '../../../../shared/pipes';
 
 @NgModule( {
     imports: [
@@ -11,7 +12,7 @@ import { LoaderModule } from '../../../../shared/modules';
         RouterModule,
         LoaderModule
     ],
-    declarations: [ListSiteComponent],
+    declarations: [ListSiteComponent, SiteStatusIconClassPipe],
     exports: [ListSiteComponent]
 })
 

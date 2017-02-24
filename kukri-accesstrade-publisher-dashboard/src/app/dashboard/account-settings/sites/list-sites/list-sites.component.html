@@ -23,7 +23,7 @@
 								[routerLink]="['/dashboard/account-settings/sites/show', site.id]">{{site.name}}</a></td>
 							<td colspan="1">
 								<button type="button"
-									class="btn ion btn-icon-circle icon {{siteStatus[site.status].iconClass}}"
+									class="btn ion btn-icon-circle icon {{site.status | siteStatusIconClass}}"
 									title="{{site.status}}"></button>
 							</td>
 							<td colspan="1"><a href="javascript:;"
