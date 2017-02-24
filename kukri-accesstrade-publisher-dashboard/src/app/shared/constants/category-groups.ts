@@ -1,5 +1,4 @@
-import { Item } from '../models/item.model';
-import { ItemGroup } from '../models/item.model';
+import { Item, ItemGroup } from '../models';
 
 export const siteCategoryLimit: number = 2;
 

@@ -1,12 +1,4 @@
-export class Item {
-    value: number | string;
-    name: string;
-
-    constructor( name?: string, value?: number | string ) {
-        this.name = name;
-        this.value = value;
-    }
-}
+import { Item } from './item.model';
 
 export class ItemGroup {
     value: number | string;

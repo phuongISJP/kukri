@@ -1,4 +1,3 @@
 export * from './account-settings';
-export * from './campaign.model';
-export * from './item.model';
-export * from './account.model';
+export * from './campaigns';
+export * from './common';
