@@ -17,7 +17,7 @@
             <th class="hidden-xs">Name</th>
             <th class="hidden-xs">Reward</th>
             <th class="hidden-xs">Categories</th>
-            <th class="hidden-xs">Approval Conditions</th>
+            <th class="hidden-xs">Traffic restrictions</th>
             <th>Applied On</th>
           </tr>
         </thead>
@@ -39,7 +39,7 @@
             <td>{{campaign.appliedDate | date}}</td>
           </tr>
           <tr *ngIf="campaigns.length == 0">
-            <td colspan="6">No applied campaign is in review now.</td>
+            <td colspan="6">You don't have any campaign applications requiring a review at the moment.</td>
           </tr>
         </tbody>
       </table>
