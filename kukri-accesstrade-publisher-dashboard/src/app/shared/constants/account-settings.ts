@@ -1,5 +1,4 @@
-import { Item } from '../models/item.model';
-import { ItemGroup } from '../models/item.model';
+import { Item, ItemGroup} from '../models';
 
 
 /**
@@ -48,16 +47,10 @@ export const siteTypes: ItemGroup[] = [
     }
 ];
 export const hasSiteTypeChildren: boolean = false;
-export const siteStatus = {
-    "APPROVED": {
-        "iconClass": "ion-checkmark btn-success"
-    },
-    "REVIEWING": {
-        "iconClass": "ion-ios-clock btn-primary"
-    },
-    "REJECTED": {
-        "iconClass": "ion-close btn-danger"
-    }
+export module siteStatus {
+    export const approved: string = 'APPROVED';
+    export const reviewing: string = 'REVIEWING';
+    export const rejected: string = 'REJECTED';
 };
 
 

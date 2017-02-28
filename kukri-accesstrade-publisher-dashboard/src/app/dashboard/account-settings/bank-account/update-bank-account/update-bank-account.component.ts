@@ -68,7 +68,7 @@ export class UpdateBankAccountComponent {
         this.isLoading = true;
         this.isFailed = false;
         
-        this.bankAccount.bankId = this.selectedBank.value;
+        this.bankAccount.bankId = Number(this.selectedBank.value);
         this.bankAccount.accountType = this.selectedBankAccountType.name;
 
         this.bankAccountService.updateBankAccount( this.bankAccount ).subscribe(

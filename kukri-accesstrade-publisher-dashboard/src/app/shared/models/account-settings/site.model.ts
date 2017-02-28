@@ -1,4 +1,4 @@
-import { Item } from '../item.model';
+import { Item } from '../common/item.model';
 
 export class Site {
 

@@ -3,8 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 import { DashboardComponent } from './dashboard.component';
-import { CampaignsModule } from './campaigns/campaigns.module';
-import { ReportsModule } from './reports/reports.module';
+import { SitesModule } from './sites/sites.module';
 import { AccountSettingsModule } from './account-settings/account-settings.module';
 import { TopModule } from './top/top.module';
 import { GuardService, ApiService, TimeService, JwtService } from '../shared/services';
@@ -13,8 +12,7 @@ import { GuardService, ApiService, TimeService, JwtService } from '../shared/ser
     imports: [
         CommonModule,
         RouterModule,
-        CampaignsModule,
-        ReportsModule,
+        SitesModule,
         AccountSettingsModule,
         TopModule
     ],
