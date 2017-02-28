@@ -14,10 +14,10 @@
           <tr>
             <th class="col-md-1">Campaign</th>
             <th class="col-md-1 hidden-xs">Name</th>
-            <th class="col-md-2 hidden-xs">Ads</th>
+            <th class="col-md-2 hidden-xs">Creatives</th>
             <th class="col-md-1 hidden-xs">Reward</th>
             <th class="col-md-1 hidden-xs">Categories</th>
-            <th class="col-md-1 hidden-xs">Approval Conditions</th>
+            <th class="col-md-1 hidden-xs">Traffic restrictions</th>
             <th class="col-md-1 hidden-xs">Affiliated From</th>
           </tr>
         </thead>
@@ -29,9 +29,9 @@
             <td class="hidden-xs">{{campaign.name}}</td>
             <td class="hidden-xs">
               <h3>
-                <button type="button" class="btn btn-primary fa fa-photo icon" [class.hidden]="campaign.hasBannerLink" title="Banner Link"></button>
-                <button type="button" class="btn btn-danger fa fa-pencil icon" [class.hidden]="campaign.hasTextLink" title="Text Link"></button>
-                <button type="button" class="btn btn-success fa fa-gears icon" [class.hidden]="campaign.hasCustomLink" title="Custom Link"></button>
+                <button type="button" class="btn btn-primary fa fa-photo icon" [class.hidden]="campaign.hasBannerLink" title="Banner"></button>
+                <button type="button" class="btn btn-danger fa fa-pencil icon" [class.hidden]="campaign.hasTextLink" title="Text"></button>
+                <button type="button" class="btn btn-success fa fa-gears icon" [class.hidden]="campaign.hasCustomLink" title="Custom"></button>
                 <button type="button" class="btn btn-info fa fa-gift icon" [class.hidden]="campaign.hasProductFeed" title="Product Feed"></button>
                 <button type="button" class="btn btn-warning fa fa-search icon" [class.hidden]="campaign.hasSeoContent" title="SEO Content"></button>
               </h3>
@@ -48,7 +48,7 @@
             <td class="hidden-xs">{{campaign.affiliatedDate | date}}</td>
           </tr>
           <tr *ngIf="campaigns.length == 0">
-            <td colspan="6">No affiliated campaign.</td>
+            <td colspan="6">You don't have any affiliated campaigns at the moment.</td>
           </tr>
         </tbody>
       </table>
