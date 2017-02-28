@@ -29,11 +29,11 @@
             <td class="hidden-xs">{{campaign.name}}</td>
             <td class="hidden-xs">
               <h3>
-                <button type="button" class="btn btn-primary fa fa-photo icon" [class.hidden]="campaign.hasBannerLink" title="Banner"></button>
-                <button type="button" class="btn btn-danger fa fa-pencil icon" [class.hidden]="campaign.hasTextLink" title="Text"></button>
-                <button type="button" class="btn btn-success fa fa-gears icon" [class.hidden]="campaign.hasCustomLink" title="Custom"></button>
-                <button type="button" class="btn btn-info fa fa-gift icon" [class.hidden]="campaign.hasProductFeed" title="Product Feed"></button>
-                <button type="button" class="btn btn-warning fa fa-search icon" [class.hidden]="campaign.hasSeoContent" title="SEO Content"></button>
+                <button type="button" class="btn btn-primary fa fa-photo icon" title="Banner"></button>
+                <button type="button" class="btn btn-danger fa fa-pencil icon" title="Text"></button>
+                <button type="button" class="btn btn-success fa fa-gears icon" [class.hidden]="!campaign.customCreativesAvailable" title="Custom"></button>
+                <button type="button" class="btn btn-info fa fa-gift icon" [class.hidden]="!campaign.productFeedAvailable" title="Product Feed"></button>
+                <button type="button" class="btn btn-warning fa fa-search icon" [class.hidden]="!campaign.seoContentAvailable" title="SEO Content"></button>
               </h3>
             </td>
             <td class="hidden-xs">{{campaign.defaultRewards | rewards}}</td>
