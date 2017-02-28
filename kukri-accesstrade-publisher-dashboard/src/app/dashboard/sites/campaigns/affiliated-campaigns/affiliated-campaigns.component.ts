@@ -19,8 +19,8 @@ export class AffiliatedCampaignsComponent {
         this.isLoading = true;
 
         this.campaignService.listAffiliatedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
-            ( response: any ) => {
-                this.campaigns = response.content;
+            ( campaigns: Campaign[] ) => {
+                this.campaigns = campaigns;
                 this.isLoading = false;
             },
             error => {

@@ -13,7 +13,7 @@ export class CampaignService {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/applied` );
     }
     
-    listAffiliatedCampaigns(siteId: number): Observable<any> {
+    listAffiliatedCampaigns(siteId: number): Observable<Campaign[]> {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/affiliated` );
     }
 }
