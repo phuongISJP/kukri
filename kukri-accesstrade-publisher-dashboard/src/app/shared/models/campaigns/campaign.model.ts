@@ -9,12 +9,10 @@ export class Campaign {
     categories: Item[];
     pointBack: boolean;
     selfConversion: boolean;
-    hasBannerLink: boolean;
-    hasTextLink: boolean;
-    hasCustomLink: boolean;
-    hasProductFeed: boolean;
-    hasSeoContent: boolean;
-    affiliatedAt: Date;
+    customCreativesAvailable: boolean;
+    seoContentAvailable: boolean;
+    productFeedAvailable: boolean;
+    affiliatedDate: Date;
     appliedDate: Date;
     rejectedAt: Date;
     isAffiliated: boolean;
