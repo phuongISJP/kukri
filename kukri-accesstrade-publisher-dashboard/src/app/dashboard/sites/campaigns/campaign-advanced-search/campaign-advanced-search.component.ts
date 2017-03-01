@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { ItemGroup, Item, Campaign, Checkbox } from '../../../../shared/models';
 import { categoryGroups, hasCategoryChildren, campaignTypes, affiliationStatuses } from '../../../../shared/constants';
 import { CampaignService, SiteService, CheckboxService } from '../../../../shared/services';
+import { CheckboxFilterPipe } from '../../../../shared/pipes';
 
 @Component( {
     templateUrl: 'campaign-advanced-search.component.html',
@@ -22,7 +23,8 @@ export class CampaignAdvancedSearchComponent {
     constructor(
         private campaignService: CampaignService,
         private siteService: SiteService,
-        private checkboxService: CheckboxService ) { }
+        private checkboxService: CheckboxService,
+        private checkboxFilterPipe: CheckboxFilterPipe ) { }
 
     ngOnInit() {
         this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes );
@@ -31,13 +33,22 @@ export class CampaignAdvancedSearchComponent {
 
     search() {
         this.isLoading = true;
+        let selectedCampaignTypes: Checkbox[] = this.checkboxFilterPipe.transform( this.campaignTypes );
+        let selectedAffiliationStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.affiliationStatuses );
+
+        if ( selectedCampaignTypes.length == 0
+            && selectedAffiliationStatuses.length == 0
+            && this.selectedCategories.length == 0
+            && ( !this.keyword || this.keyword.length == 0 ) ) {
+            return;
+        }
 
         this.campaignService.searchCampaigns(
             this.siteService.getCurrentSiteId(),
             this.keyword,
             this.selectedCategories,
-            this.campaignTypes,
-            this.affiliationStatuses ).subscribe(
+            selectedCampaignTypes,
+            selectedAffiliationStatuses ).subscribe(
             ( response: any ) => {
                 this.campaigns = response.content;
                 this.isLoading = false;
