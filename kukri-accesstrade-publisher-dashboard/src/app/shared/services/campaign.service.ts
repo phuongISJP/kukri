@@ -17,7 +17,7 @@ export class CampaignService {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/affiliated` );
     }
     
-    listRejectedCampaigns( siteId: number ): Observable<any> {
+    listRejectedCampaigns( siteId: number ): Observable<Campaign[]> {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/rejected` );
     }
 
