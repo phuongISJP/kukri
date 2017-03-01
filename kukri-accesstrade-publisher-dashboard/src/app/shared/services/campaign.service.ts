@@ -30,21 +30,21 @@ export class CampaignService {
         selectedCategories: ItemGroup[],
         selectedCampaignTypes: Checkbox[],
         selectedAffiliationStatuses: Checkbox[]): Observable<any> {
-        let parameters: string[] = [`siteId=${siteId}`];
+        let parameters: string[] = [`siteId=${siteId}`, 'limit=1000&page=1'];
         
         if (selectedCategories && selectedCategories.length > 0) {
-            let category: string = this.itemValuesPipe.transform(selectedCategories, apiParamValueSeparator);
-            parameters.push(`category=${category}`);
+            let categories: string = this.itemValuesPipe.transform(selectedCategories, apiParamValueSeparator);
+            parameters.push(`categories=${categories}`);
         }
         
         if (selectedCampaignTypes && selectedCampaignTypes.length > 0) {
-            let type: string = this.checkboxNamesPipe.transform(selectedCampaignTypes, apiParamValueSeparator);
-            parameters.push(`type=${type}`);
+            let campaignTypes: string = this.checkboxNamesPipe.transform(selectedCampaignTypes, apiParamValueSeparator);
+            parameters.push(`campaignTypes=${campaignTypes}`);
         }
         
         if (selectedAffiliationStatuses && selectedAffiliationStatuses.length > 0) {
-            let affiliationStatus: string = this.checkboxNamesPipe.transform(selectedAffiliationStatuses, apiParamValueSeparator);
-            parameters.push(`affiliationStatus=${affiliationStatus}`);
+            let affiliationStatuses: string = this.checkboxNamesPipe.transform(selectedAffiliationStatuses, apiParamValueSeparator);
+            parameters.push(`affiliationStatuses=${affiliationStatuses}`);
         }
         
         if (keyword && keyword.length > 0) {
