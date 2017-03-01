@@ -10,6 +10,9 @@ import { RejectedCampaignsModule } from './rejected-campaigns/rejected-campaigns
 import { CampaignAdvancedSearchModule } from './campaign-advanced-search/campaign-advanced-search.module';
 import { LoaderModule } from '../../../shared/modules';
 
+import { CampaignService, SiteService, CheckboxService } from '../../../shared/services';
+import { CheckboxNamesPipe, ItemValuesPipe } from '../../../shared/pipes';
+
 
 @NgModule({
     imports: [
@@ -22,6 +25,7 @@ import { LoaderModule } from '../../../shared/modules';
         CampaignAdvancedSearchModule,
         LoaderModule
     ],
+    providers: [CampaignService, SiteService, CheckboxService, CheckboxNamesPipe, ItemValuesPipe],
     declarations: [CampaignsComponent],
     exports: [CampaignsComponent]
 })
