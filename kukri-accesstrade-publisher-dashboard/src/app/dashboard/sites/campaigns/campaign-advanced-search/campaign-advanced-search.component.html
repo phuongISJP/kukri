@@ -12,7 +12,7 @@
             <div class="col-md-4">
               <multi-selector name="campaignCategory" [hasChildren]="hasCategoryChildren" [selectedItemGroup]="selectedCategories.slice()" [itemGroups]="categoryGroups" [maxItemNumber]="categoryGroups.length" (onItemChanged)="onCategoryChanged($event)"></multi-selector>
             </div>
-            <label class="col-md-1 control-label">Reward</label>
+            <label class="col-md-1 control-label">Type</label>
             <div class="col-md-4 control-label">
               <div class="ui-checkbox ui-checkbox-success text-left">
                 <label *ngFor="let campaignType of campaignTypes" class="ui-checkbox-inline">
@@ -64,7 +64,7 @@
         <tbody>
           <tr *ngFor="let campaign of campaigns">
             <td>
-              <div [class.hidden]="campaign.isApplied || campaign.isAffiliated" class="ui-checkbox ui-checkbox-success ml5">
+              <div [class.hidden]="campaign.affiliationStatus == affiliationStatus.approved || campaign.affiliationStatus == affiliationStatus.applying" class="ui-checkbox ui-checkbox-success ml5">
                 <label>
                   <input type="checkbox">
                   <span></span>
@@ -76,13 +76,10 @@
               </span></td>
             <td class="hidden-xs">{{campaign.name}}</td>
             <td class="hidden-xs">
-              <button type="button" class="btn btn-info ion ion-checkmark btn-icon-circle icon" [class.hidden]="!campaign.isAffiliated" title="Affiliated"></button>
-              <button type="button" class="btn btn-primary ion ion-ios-clock icon btn-icon-circle icon" [class.hidden]="!campaign.isApplied" title="Applied"></button>
-              <button type="button" class="btn btn-danger ion ion-close icon btn-icon-circle icon" [class.hidden]="!campaign.isRejected" title="Rejected"></button>
-              <button type="button" class="btn btn-success ion ion-star icon btn-icon-circle icon" [class.hidden]="campaign.isAffiliated || campaign.isApplied || campaign.isRejected" title="New"></button>
+              <button type="button" class="btn ion btn-icon-circle icon {{campaign.affiliationStatus | affiliationStatusIconClass}}" title="{{campaign.affiliationStatus}}"></button>
             </td>
             <td class="hidden-xs">
-              <h3>
+              <h3 [class.hidden]="campaign.affiliationStatus != affiliationStatus.approved">
                 <button type="button" class="btn btn-primary fa fa-photo icon" title="Banner"></button>
                 <button type="button" class="btn btn-danger fa fa-pencil icon" title="Text"></button>
                 <button type="button" class="btn btn-success fa fa-gears icon" [class.hidden]="!campaign.customCreativesAvailable" title="Custom"></button>

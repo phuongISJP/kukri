@@ -11,7 +11,7 @@ import { CampaignAdvancedSearchModule } from './campaign-advanced-search/campaig
 import { LoaderModule } from '../../../shared/modules';
 
 import { CampaignService, SiteService, CheckboxService } from '../../../shared/services';
-import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe } from '../../../shared/pipes';
+import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe, AffiliationStatusIconClassPipe } from '../../../shared/pipes';
 
 
 @NgModule({
@@ -25,7 +25,7 @@ import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe } from '../../../
         CampaignAdvancedSearchModule,
         LoaderModule
     ],
-    providers: [CampaignService, SiteService, CheckboxService, CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe],
+    providers: [CampaignService, SiteService, CheckboxService, CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe, AffiliationStatusIconClassPipe],
     declarations: [CampaignsComponent],
     exports: [CampaignsComponent]
 })

@@ -15,7 +15,5 @@ export class Campaign {
     affiliatedDate: Date;
     appliedDate: Date;
     rejectedAt: Date;
-    isAffiliated: boolean;
-    isApplied: boolean;
-    isRejected: boolean;
+    affiliationStatus: string;
 }
