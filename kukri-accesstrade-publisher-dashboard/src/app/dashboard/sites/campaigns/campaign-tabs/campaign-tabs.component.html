@@ -1,0 +1,38 @@
+<div class="col-md-12">
+  <div class="panel mb20 table-responsive">
+    <div class="panel-heading">
+      <h4 class="mb5 left">Campaigns > Details</h4>
+    </div>
+    <div class="panel-body">
+      <hr>
+      <div class="form-container tabs-fill">
+        <ul class="nav nav-tabs nav-primary">
+          <li [class.active]="selectedCampaignTab == campaignTab.details">
+            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/details">Details</a>
+          </li>
+          <li [class.active]="selectedCampaignTab == campaignTab.banners">
+            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/banners">Banners</a>
+          </li>
+          <li [class.active]="selectedCampaignTab == campaignTab.textLinks">
+            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/text-links">Text links</a>
+          </li>
+          <li [class.active]="selectedCampaignTab == campaignTab.customCreatives">
+            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/custom-creatives">Custom creatives</a>
+          </li>
+          <li [class.active]="selectedCampaignTab == campaignTab.productFeed">
+            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/product-feed">Product Feed</a>
+          </li>
+          <li [class.active]="selectedCampaignTab == campaignTab.seoContent">
+            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/seo-content">SEO Content</a>
+          </li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane active" id="tab-vertical-individual">
+            <router-outlet></router-outlet>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

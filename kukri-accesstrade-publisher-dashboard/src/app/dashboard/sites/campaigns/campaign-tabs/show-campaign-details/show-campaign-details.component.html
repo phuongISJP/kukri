@@ -1,0 +1,10 @@
+<form role="form" class="form-horizontal ng-pristine ng-valid">
+  <div *ngIf="isFailed" class="alert alert-danger">Failed to show the campaign details. Please try again.</div>
+  <div class="form-group">
+    <label class="col-md-2 control-label">Campaign Name</label>
+    <div class="col-md-4 control-label">
+      <p class="text-left"></p>
+    </div>
+  </div>
+</form>
+<loader [isLoaderVisible]="isLoading"></loader>
