@@ -45,8 +45,8 @@ export class StringService {
 
     /**
      * Convert an uint8 array to a string.
-     * @return {Uint8Array} An uint8 array.
      * @param {string} A string.
+     * @return {Uint8Array} An uint8 array.
      */
     uint8ArrayToString( uint8Array: Uint8Array ): string {
         return String.fromCharCode.apply( String, uint8Array );
@@ -84,8 +84,8 @@ export class StringService {
 
     /**
      * Convert an array buffer to a hex code string.
-     * @return {ArrayBuffer} An array buffer.
      * @param {string} A string.
+     * @return {ArrayBuffer} An array buffer.
      */
     hex( arrayBuffer: ArrayBuffer ): string {
         const bytesProcessEachTime: number = 4;

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { Postback, PostbackParameter, ItemGroup, Value, SubIdGroup } from '../../../../shared/models';
+import { Postback, PostbackParameter, ItemGroup, Item, SubIdGroup } from '../../../../shared/models';
 import { SiteService } from '../../../../shared/services';
 import { postbackParameterTypes, postbackParameterTypeValue } from '../../../../shared/constants';
 
@@ -44,10 +44,10 @@ export class UpdatePostbackComponent {
             this.siteId = parseInt( params['siteId'] );
 
             this.siteService.listPostbackConversionDataTypes()
-                .flatMap(( postbackConversionDataTypes: Value[] ) => {
+                .flatMap(( postbackConversionDataTypes: Item[] ) => {
                     // Conversion data types selector
                     for ( let conversionDataType of postbackConversionDataTypes ) {
-                        let conversionDataTypeForSelector = new ItemGroup( conversionDataType.value );
+                        let conversionDataTypeForSelector = new ItemGroup( conversionDataType.toString() );
                         this.conversionDataTypesForSelector.push( conversionDataTypeForSelector );
                     }
                     this.selectedConversionDataType = this.conversionDataTypesForSelector[0];

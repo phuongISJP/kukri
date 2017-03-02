@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
-import { ForgotPasswordService } from '../../shared/services'
-import { Email, Recovery } from '../../shared/models' 
+import { Router } from '@angular/router';
+import { AuthService } from '../../shared/services';
+import { Email } from '../../shared/models';
 
 @Component({
     templateUrl: 'forgot-password.component.html'
@@ -8,36 +9,19 @@ import { Email, Recovery } from '../../shared/models'
 
 export class ForgotPasswordComponent {
     email: Email = new Email();
-    recovery: Recovery = new Recovery();
-    isCorrectEmail:boolean = false;
-    isShowingEmailErrorMessage:boolean = false;
-    isIncorrectRecoveryCode:boolean = false;
-    isShowingHomeTag:boolean = false;
+    isIncorrectEmail:boolean = false;
 
-    constructor(private forgotPasswordService:ForgotPasswordService) { }
+    constructor(private authService:AuthService, private router:Router) { }
 
     sendEmail() {
-        this.isShowingEmailErrorMessage = false;
+        this.isIncorrectEmail = false;
         
-        this.forgotPasswordService.sendEmail(this.email).subscribe(
+        this.authService.sendEmail(this.email).subscribe(
             success => {
-                this.isCorrectEmail = true;
+                this.router.navigate( ['/sign-in/reset-password'] );
             },
             error => {
-                this.isShowingEmailErrorMessage = true;
-            }
-        );
-    }
-    
-    sendRecoveryCode() {
-        this.isIncorrectRecoveryCode = false;
-        
-        this.forgotPasswordService.sendRecoveryCode(this.recovery).subscribe(
-            success => {
-                this.isShowingHomeTag = true;
-            },
-            error => {
-                this.isIncorrectRecoveryCode = true;
+                this.isIncorrectEmail = true;
             }
         );
     }

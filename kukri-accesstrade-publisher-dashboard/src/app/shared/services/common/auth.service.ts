@@ -3,7 +3,7 @@ import { Http, Headers, Response } from '@angular/http';
 import { Observable } from 'rxjs';
 import 'rxjs/add/operator/map';
 import { localStorageName, apiRequestHeader } from '../../constants';
-import { SignUpIndividual, SignUpCorporation } from '../../models';
+import { SignUpIndividual, SignUpCorporation, Email, Recovery } from '../../models';
 import { StringService } from './string.service';
 import { ApiService } from './api.service';
 import { env } from '../../../../environments/environment';
@@ -68,6 +68,7 @@ export class AuthService {
         localStorage.removeItem( localStorageName.accountId );
         localStorage.removeItem( localStorageName.userUid );
         localStorage.removeItem( localStorageName.secretKey );
+        localStorage.removeItem( localStorageName.currentSiteId );
     }
 
     /**
@@ -78,6 +79,17 @@ export class AuthService {
         return localStorage.getItem( localStorageName.accountId ) != null
             && localStorage.getItem( localStorageName.userUid ) != null
             && localStorage.getItem( localStorageName.secretKey ) != null;
+    }
+    
+    /**
+     * Sends recovery co to the given email address 
+     */
+    sendEmail( email:Email ) : Observable<any> {
+        return this.apiService.postDataAndExtractResultWithoutJwt('/passwordrecovery', email);
+    }
+    
+    sendRecoveryCode( recoveryCode:Recovery) : Observable<any> {
+        return this.apiService.postDataAndExtractResultWithoutJwt('/resetpassword', recoveryCode);
     }
 
     private saveAuthInfo( response: Response ) {

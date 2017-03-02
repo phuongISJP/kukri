@@ -1,0 +1,26 @@
+<div class="page page-dashboard ng-scope">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="dash-head clearfix mt15 mb20">
+        <div class="left">
+          <h5 class="mb5 hidden-xs">Sites</h5>
+        </div>
+        <div class="right">
+          <div class="dropdown">
+            <button *ngIf="currentSite" class="btn btn-pink btn-block" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+              {{currentSite.name}}
+              <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu">
+              <li *ngFor="let site of sites">
+                <a (click)="selectSite(site.id)">{{site.name}}</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <router-outlet></router-outlet>
+  </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

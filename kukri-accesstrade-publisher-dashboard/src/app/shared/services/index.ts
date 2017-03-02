@@ -1,3 +1,3 @@
 export * from './account-settings';
 export * from './common';
-export * from './forgot-password';
+export * from './campaign.service';

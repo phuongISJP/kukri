@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { ForgotPasswordComponent } from './forgot-password.component';
-import { ForgotPasswordService } from '../../shared/services'
+import { AuthService } from '../../shared/services';
 
 @NgModule({
     imports: [
@@ -11,7 +11,7 @@ import { ForgotPasswordService } from '../../shared/services'
         RouterModule,
         FormsModule
     ],
-    providers: [ForgotPasswordService],
+    providers: [AuthService],
     declarations: [ForgotPasswordComponent],
     exports: [ForgotPasswordComponent]
 })
