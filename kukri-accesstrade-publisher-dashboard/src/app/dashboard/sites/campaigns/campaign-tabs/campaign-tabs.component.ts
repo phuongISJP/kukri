@@ -13,28 +13,24 @@ export class CampaignTabsComponent {
     campaignId: number;
 
     constructor( private router: Router, private route: ActivatedRoute, private stringService: StringService ) {
-        this.route.params.subscribe( params => {
-            this.campaignId = parseInt( params['campaignId'] );
-            
-            for( let i = 0; i < campaignTabs.length; i++ ) {
-                if (this.stringService.endsWith(this.router.url, campaignTabs[i])) {
-                    this.selectedCampaignTab = campaignTabs[i];
-                    break;
-                }
-            }
+        this.router.events.subscribe( pathChanged => {
+            this.switchTab();
         });
     }
 
-    ngAfterViewInit () {
+    ngOnInit() {
         this.route.params.subscribe( params => {
             this.campaignId = parseInt( params['campaignId'] );
-            
-            for( let i = 0; i < campaignTabs.length; i++ ) {
-                if (this.stringService.endsWith(this.router.url, campaignTabs[i])) {
-                    this.selectedCampaignTab = campaignTabs[i];
-                    break;
-                }
-            }
+            this.switchTab();
         });
+    }
+
+    switchTab() {
+        for ( let i = 0; i < campaignTabs.length; i++ ) {
+            if ( this.stringService.endsWith( this.router.url, campaignTabs[i] ) ) {
+                this.selectedCampaignTab = campaignTabs[i];
+                break;
+            }
+        }
     }
 }
