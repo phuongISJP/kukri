@@ -15,9 +15,7 @@ export class ResetPasswordComponent {
     constructor(private authService:AuthService) {}
     
     sendRecoveryCode() {
-        this.isIncorrectRecoveryCode = false;
-        
-        this.authService.sendRecoveryCode(this.recovery).subscribe(
+        this.authService.resetPassword(this.recovery).subscribe(
             success => {
                 this.isShowingHomeTag = true;
             },

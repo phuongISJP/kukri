@@ -14,9 +14,7 @@ export class ForgotPasswordComponent {
     constructor(private authService:AuthService, private router:Router) { }
 
     sendEmail() {
-        this.isIncorrectEmail = false;
-        
-        this.authService.sendEmail(this.email).subscribe(
+        this.authService.sendRecoveryCodeByEmail(this.email).subscribe(
             success => {
                 this.router.navigate( ['/sign-in/reset-password'] );
             },

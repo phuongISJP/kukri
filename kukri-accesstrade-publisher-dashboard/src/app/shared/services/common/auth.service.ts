@@ -81,14 +81,11 @@ export class AuthService {
             && localStorage.getItem( localStorageName.secretKey ) != null;
     }
     
-    /**
-     * Sends recovery co to the given email address 
-     */
-    sendEmail( email:Email ) : Observable<any> {
+    sendRecoveryCodeByEmail( email:Email ) : Observable<any> {
         return this.apiService.postDataAndExtractResultWithoutJwt('/passwordrecovery', email);
     }
     
-    sendRecoveryCode( recoveryCode:Recovery) : Observable<any> {
+    resetPassword( recoveryCode:Recovery) : Observable<any> {
         return this.apiService.postDataAndExtractResultWithoutJwt('/resetpassword', recoveryCode);
     }
 

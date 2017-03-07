@@ -11,7 +11,8 @@ export const SignInRoutes: Routes = [
                 path: '',
                 component: SignInComponent
             },
-            ...ForgotPasswordRoutes, ...ResetPasswordRoutes
+            ...ForgotPasswordRoutes,
+            ...ResetPasswordRoutes
         ]
     }
 ];
