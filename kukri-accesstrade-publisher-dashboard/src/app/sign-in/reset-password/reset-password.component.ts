@@ -9,12 +9,15 @@ import { Recovery } from '../../shared/models'
 export class ResetPasswordComponent {
     
     isIncorrectRecoveryCode:boolean;
+    isShowingGuideMessage:boolean = true;
     isShowingHomeTag:boolean;
     recovery:Recovery = new Recovery();
 
     constructor(private authService:AuthService) {}
     
     sendRecoveryCode() {
+        this.isIncorrectRecoveryCode = false;
+        this.isShowingGuideMessage = false;
         this.authService.resetPassword(this.recovery).subscribe(
             success => {
                 this.isShowingHomeTag = true;
