@@ -1,0 +1,134 @@
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { IndividualAccount, CorporateAccount, ItemGroup, Item } from '../../../../shared/models';
+import { accountTypes, genderTypes } from '../../../../shared/constants';
+import { AccountDetailsService } from '../../../../shared/services';
+
+@Component({
+    templateUrl : "update-account-details.component.html"
+})
+
+export class UpdateAccountDetailsComponent {
+    individual = new IndividualAccount;
+    corporate = new CorporateAccount;
+    isLoading: boolean = true;
+    isFailed: boolean = false;
+
+    pkpImageFile: File;
+    pkpImageName: string;
+    pkpImagePath: string;
+    npwpImageFile: File;
+    npwpImageName: string;
+    npwpImagePath: string;
+    
+    genderTypes4Selector: ItemGroup[] = genderTypes;
+    selectedGenderType: ItemGroup = new ItemGroup();
+
+    accountType: accountTypes;
+    accountTypeEnum = accountTypes;
+    isIndividual: boolean;
+
+    constructor( private router: Router, private accountDetailsService: AccountDetailsService ) {}
+
+    ngOnInit() {
+        this.accountDetailsService.getAccount().subscribe(
+            account => {
+                this.isLoading = false;
+                this.accountType = account.accountType;
+                if (accountTypes.INDIVIDUAL.toFixed() == accountTypes[this.accountType]) {
+                    this.individual = account;
+                    this.isIndividual = true;
+                    for (let genderType4Selector of this.genderTypes4Selector) {
+                        if (this.individual.gender == genderType4Selector.name) {
+                            this.selectedGenderType = genderType4Selector;
+                            break;
+                        }
+                    }
+                } else {
+                    this.corporate = account;
+                    this.isIndividual = false;
+                }
+            },
+            error => {
+                this.isLoading = false;
+            }
+        );
+    }
+    
+    onGenderChanged(selectedGenderType: ItemGroup) {
+        this.selectedGenderType = selectedGenderType;
+    }
+    
+    uploadPkpImage(event) {
+        if (event.target.files && event.target.files[0]) {
+            var reader = new FileReader();
+            var file:File = event.target.files[0];
+            this.pkpImagePath = event.target.result;
+            this.pkpImageFile = file;
+            this.pkpImageName = file.name;
+            reader.onload = (event: FileReaderEvent) => {
+                this.pkpImagePath = event.target.result;
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    }
+    
+    uploadNpwpImage(event) {
+        if (event.target.files && event.target.files[0]) {
+            var reader = new FileReader();
+            var file:File = event.target.files[0];
+            this.npwpImageFile = file;
+            this.npwpImageName = file.name;
+            reader.onload = (event: FileReaderEvent) => {
+                this.npwpImagePath = event.target.result;
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    }
+
+    individualSubmit() {
+        this.isFailed = false;
+        this.individual.gender = this.selectedGenderType.name;
+        this.accountDetailsService.updateIndividual(this.individual).subscribe(
+                result => {
+                    this.router.navigate(['/dashboard/account-settings/publisher-account/show']);
+                }, error => {
+                    this.isFailed = true;
+                }
+        );
+    }
+    
+    corporateSubmit() {
+        this.isFailed = false;
+        this.accountDetailsService.updateCorporate(this.createFormData()).subscribe(
+                result => {
+                    this.router.navigate(['/dashboard/account-settings/publisher-account/show']);
+                }, error => {
+                    this.isFailed = true;
+                }
+        );
+    }
+    
+    private createFormData(): FormData {
+        let formData = new FormData;
+        formData.append('_content', JSON.stringify(this.corporate));
+        formData.append('_content_type', 'application/json');
+        if (this.pkpImageFile != undefined) {
+            formData.append('pkpImage', this.pkpImageFile, this.pkpImageName);
+        }
+        if (this.npwpImageFile != undefined) {
+            formData.append('npwpImage', this.npwpImageFile, this.npwpImageName);
+        }
+        
+        return formData;
+    }
+}
+
+interface FileReaderEventTarget extends EventTarget {
+    result:string
+}
+
+interface FileReaderEvent extends Event {
+    target: FileReaderEventTarget;
+    getMessage():string;
+}

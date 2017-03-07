@@ -1,9 +1,9 @@
 import { NgModule } from '@angular/core';
-import { RewardsPipe, CurrencyPipe, ItemNamesPipe, SiteStatusIconClassPipe, CampaignFilterPipe } from '../pipes';
+import { RewardsPipe, CurrencyPipe, ItemNamesPipe, SiteStatusIconClassPipe, CampaignFilterPipe, TaxLayerStatusIconClassPipe } from '../pipes';
 
 @NgModule( {
-    declarations: [RewardsPipe, CurrencyPipe, ItemNamesPipe, SiteStatusIconClassPipe, CampaignFilterPipe],
-    exports: [RewardsPipe, CurrencyPipe, ItemNamesPipe, SiteStatusIconClassPipe, CampaignFilterPipe]
+    declarations: [RewardsPipe, CurrencyPipe, ItemNamesPipe, SiteStatusIconClassPipe, CampaignFilterPipe, TaxLayerStatusIconClassPipe],
+    exports: [RewardsPipe, CurrencyPipe, ItemNamesPipe, SiteStatusIconClassPipe, CampaignFilterPipe, TaxLayerStatusIconClassPipe]
 })
 
 export class PipesModule { }

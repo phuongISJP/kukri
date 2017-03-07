@@ -99,3 +99,43 @@ export const bankAccountTypes: ItemGroup[] = [
         items: []
     },
 ];
+
+/**
+ * PUBLISHER ACCOUNT TYPE
+ */
+export enum accountTypes {
+    INDIVIDUAL,
+    LOCAL_COMPANY,
+    OVERSEAS_COMPANY,
+    OVERSEAS_COMPANY_COD
+}
+
+export module taxLayoutStatus {
+    export const approved: string = 'APPROVED';
+    export const checking: string = 'CHECKING';
+    export const rejected: string = 'REJECTED';
+};
+
+export module taxLayerStatusIconClass {
+    export const approved: string ='btn-success ion-checkmark';
+    export const checking: string = 'btn-info ion-load-a';
+    export const rejected: string = 'btn-danger ion-colse';
+};
+
+export const genderTypes: ItemGroup[] = [
+  {
+      name: "UNKNOWN",
+      value: 0,
+      items: []
+  },
+  {
+      name: "MALE",
+      value: 1,
+      items: []
+  },
+  {
+      name: "FEMALE",
+          value: 2,
+          items: []
+  },
+];

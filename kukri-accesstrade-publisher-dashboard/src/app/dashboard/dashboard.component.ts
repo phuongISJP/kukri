@@ -36,13 +36,14 @@ export class DashboardComponent {
 
         this.siteService.listSites().subscribe(
             ( sites: Site[] ) => {
-                for ( let i: number = 0; i < sites.length; i++ ) {
-                    if ( sites[i].status == siteStatus.approved ) {
-                        this.siteService.setCurrentSiteId( sites[i].id );
-                        this.hasApprovedSite = true;
+                if (sites != null) {
+                    for ( let i: number = 0; i < sites.length; i++ ) {
+                        if ( sites[i].status == siteStatus.approved ) {
+                            this.siteService.setCurrentSiteId( sites[i].id );
+                            this.hasApprovedSite = true;
+                        }
                     }
                 }
-                
                 this.isLoading = false;
             },
             error => {

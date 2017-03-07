@@ -45,7 +45,7 @@ export class ApiService {
     /**
      * Send request by POST method and check response status.
      * @param {string} API url path.
-     * @return {Observable<any>}
+     * @return {Observable<boolean>}
      */
     postDataAndExtractResult( path: string, data: any ): Observable<boolean> {
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
@@ -73,7 +73,7 @@ export class ApiService {
     /**
      * Send request by PUT method and check response status.
      * @param {string} API url path.
-     * @return {Observable<any>}
+     * @return {Observable<boolean>}
      */
     putDataAndExtractResult( path: string, data: any ): Observable<boolean> {
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
@@ -81,6 +81,19 @@ export class ApiService {
             return this.http.put( env.apiUrl + path, JSON.stringify( data ), requestOptions )
                 .map( this.extractResult )
                 .catch( this.handleError );
+        });
+    }
+    
+    /**
+     * Send request by PUT method of multipart/data and check response status.
+     * @param {string} API url path
+     * @param {FormData} Form data
+     * @return {Observable<boolean>}
+     */
+    putFormDataAndExtractResult(path:string, formData: FormData): Observable<boolean> {
+        return this.jwtService.generateAuthorizationHeader().flatMap(( headerList: Headers ) => {
+            
+            return this.http.put(env.apiUrl + path, formData, this.generateRequestOptionsByHeaders(headerList)).map(this.extractResult).catch(this.handleError);
         });
     }
 
@@ -104,7 +117,8 @@ export class ApiService {
      * @return {Observable<any>}
      */
     postDataAndExtractResultWithoutJwt( path: string, data: any ): Observable<boolean> {
-        return this.http.post( env.apiUrl + path, JSON.stringify( data ), this.generateRequestOptions() )
+        return this.http.post( env.apiUrl + path, JSON.stringify( data ), 
+                this.generateRequestOptions(apiRequestHeader.contentType) )
             .map( this.extractResult )
             .catch( this.handleError );
     }
@@ -126,10 +140,14 @@ export class ApiService {
         return Observable.throw( null );
     }
 
-    private generateRequestOptions(): RequestOptions {
+    private generateRequestOptions(contentType: string): RequestOptions {
         let headerList: Headers = new Headers();
-        headerList.append( 'Content-Type', apiRequestHeader.contentType );
+        headerList.append( 'Content-Type', contentType );
 
+        return new RequestOptions( { headers: headerList });
+    }
+    
+    private generateRequestOptionsByHeaders(headerList: Headers): RequestOptions {
         return new RequestOptions( { headers: headerList });
     }
 }

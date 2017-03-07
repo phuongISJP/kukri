@@ -1,0 +1,1 @@
+export * from './tax-layer-status-icon-class.pipe';
