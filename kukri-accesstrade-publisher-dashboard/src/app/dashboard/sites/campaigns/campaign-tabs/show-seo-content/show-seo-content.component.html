@@ -1,9 +1,60 @@
 <form role="form" class="form-horizontal ng-pristine ng-valid">
   <div *ngIf="isFailed" class="alert alert-danger">Failed to show the SEO content. Please try again.</div>
   <div class="form-group">
-    <label class="col-md-2 control-label">SEO Content</label>
-    <div class="col-md-4 control-label">
-      <p class="text-left"></p>
+    <label class="col-md-2 control-label">Url of the page shows the SEO contents</label>
+    <div class="col-md-6 control-label">
+      <input type="url" class="form-control" name="url" url required>
+    </div>
+    <div class="col-md-1 control-label">
+      <button class="btn btn-success" type="button">Request Approval</button>
+    </div>
+  </div>
+  <div class="form-group">
+    <label class="col-md-2 control-label">SEO Content 1</label>
+    <div class="col-md-6 control-label">
+      <pre class="text-left">
+<![CDATA[
+<table style="height: 100px;">
+  <tbody>
+    <tr>
+      <td class="align-baseline">baseline</td>
+      <td class="align-top">top</td>
+      <td class="align-middle">middle</td>
+      <td class="align-bottom">bottom</td>
+      <td class="align-text-top">text-top</td>
+      <td class="align-text-bottom">text-bottom</td>
+    </tr>
+  </tbody>
+</table>
+]]>
+      </pre>
+    </div>
+    <div class="col-md-1 control-label">
+      <button class="btn btn-info" type="button">Copy</button>
+    </div>
+  </div>
+  <div class="form-group">
+    <label class="col-md-2 control-label">SEO Content 2</label>
+    <div class="col-md-6 control-label">
+      <pre class="text-left">
+<![CDATA[
+<table style="height: 100px;">
+  <tbody>
+    <tr>
+      <td class="align-baseline">baseline</td>
+      <td class="align-top">top</td>
+      <td class="align-middle">middle</td>
+      <td class="align-bottom">bottom</td>
+      <td class="align-text-top">text-top</td>
+      <td class="align-text-bottom">text-bottom</td>
+    </tr>
+  </tbody>
+</table>
+]]>
+      </pre>
+    </div>
+    <div class="col-md-1 control-label">
+      <button class="btn btn-info" type="button">Copy</button>
     </div>
   </div>
 </form>
