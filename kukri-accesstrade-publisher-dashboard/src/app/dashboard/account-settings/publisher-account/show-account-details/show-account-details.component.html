@@ -102,7 +102,7 @@
                 <div class="col-md-3">
                   <label>NPWP</label>
                   <p class="text-left">{{corporate.npwpNumber}}</p>
-                  <p *ngIf="corporate.npwpRejectionMessage" class="text-danger xmedium">{{corporate.npwpRejectionMessage}}</p>
+                  <p *ngIf="corporate.npwpRejectionMessage && corporate.npwpStatus == 'REJECTED'" class="text-danger xmedium">{{corporate.npwpRejectionMessage}}</p>
                 </div>
                 <div class="col-md-3">
                   <br />
@@ -118,7 +118,7 @@
                 <div class="col-md-3">
                   <label>PKP</label>
                   <p class="text-left">{{corporate.pkpNumber}}</p>
-                  <p *ngIf="corporate.pkpRejectionMessage" class="text-danger xmedium">{{corporate.pkpRejectionMessage}}</p>
+                  <p *ngIf="corporate.pkpRejectionMessage && corporate.pkpStatus == 'REJECTED'" class="text-danger xmedium">{{corporate.pkpRejectionMessage}}</p>
                 </div>
                 <div class="col-md-3">
                   <br />
