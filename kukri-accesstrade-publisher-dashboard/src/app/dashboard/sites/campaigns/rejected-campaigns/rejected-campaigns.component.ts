@@ -21,8 +21,8 @@ export class RejectedCampaignsComponent {
         this.isLoading = true;
 
         this.campaignService.listRejectedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
-            ( response: any ) => {
-                this.campaigns = response.content;
+            ( campaigns: Campaign[] ) => {
+                this.campaigns = campaigns;
                 this.isLoading = false;
             },
             error => {
