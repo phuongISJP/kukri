@@ -10,20 +10,28 @@ export class ResetPasswordComponent {
     
     isIncorrectRecoveryCode:boolean;
     isShowingGuideMessage:boolean = true;
-    isShowingHomeTag:boolean;
+    isLoading: boolean = true;
+    isReset: boolean = false;
     recovery:Recovery = new Recovery();
 
     constructor(private authService:AuthService) {}
     
+    ngOnInit() {
+        this.isLoading = false;
+    }
+    
     sendRecoveryCode() {
         this.isIncorrectRecoveryCode = false;
         this.isShowingGuideMessage = false;
+        this.isLoading = true;
         this.authService.resetPassword(this.recovery).subscribe(
             success => {
-                this.isShowingHomeTag = true;
+                this.isLoading = false;
+                this.isReset = true;
             },
             error => {
                 this.isIncorrectRecoveryCode = true;
+                this.isLoading = false;
             }
         );
     }
