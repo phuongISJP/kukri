@@ -89,23 +89,27 @@ export class UpdateAccountDetailsComponent {
 
     individualSubmit() {
         this.isFailed = false;
+        this.isLoading = true;
         this.individual.gender = this.selectedGenderType.name;
         this.accountDetailsService.updateIndividual(this.individual).subscribe(
                 result => {
                     this.router.navigate(['/dashboard/account-settings/publisher-account/show']);
                 }, error => {
                     this.isFailed = true;
+                    this.isLoading = false;
                 }
         );
     }
     
     corporateSubmit() {
         this.isFailed = false;
+        this.isLoading = true;
         this.accountDetailsService.updateCorporate(this.createFormData()).subscribe(
                 result => {
                     this.router.navigate(['/dashboard/account-settings/publisher-account/show']);
                 }, error => {
                     this.isFailed = true;
+                    this.isLoading = false;
                 }
         );
     }
