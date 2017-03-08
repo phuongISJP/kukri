@@ -10,13 +10,14 @@ import { Email } from '../../shared/models';
 export class ForgotPasswordComponent {
     email: Email = new Email();
     isIncorrectEmail:boolean = false;
+    isShowingGuideMessage:boolean = true;
 
     constructor(private authService:AuthService, private router:Router) { }
 
     sendEmail() {
         this.isIncorrectEmail = false;
-        
-        this.authService.sendEmail(this.email).subscribe(
+        this.isShowingGuideMessage = false;
+        this.authService.sendRecoveryCodeByEmail(this.email).subscribe(
             success => {
                 this.router.navigate( ['/sign-in/reset-password'] );
             },
