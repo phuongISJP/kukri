@@ -10,6 +10,10 @@ import { env } from '../../../../environments/environment';
 export class CurrencyPipe implements PipeTransform {
 
     transform(amountOfMoney: number): string {
+        if (!amountOfMoney) {
+            return '';
+        }
+        
         return amountOfMoney.toString() + env.currencyCode; 
     }
 }
