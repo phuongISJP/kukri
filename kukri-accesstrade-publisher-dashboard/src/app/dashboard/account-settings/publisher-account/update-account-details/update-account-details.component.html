@@ -53,7 +53,7 @@
                   <input type="text" class="form-control" name="phoneNumber" [(ngModel)]="individual.phoneNumber">
                 </div>
               </div>
-              <div class="col-md-12">
+              <div class="col-md-12" *ngIf="countryCode == 'TH'">
                 <div class="col-md-6">
                   <label>Identity Card Number</label>
                   <input type="text" class="form-control" name="idCardNumber" [(ngModel)]="individual.idCardNumber">
@@ -94,10 +94,11 @@
                   <input type="text" class="form-control" name="address" [(ngModel)]="corporate.address">
                 </div>
               </div>
-              <div class="col-md-12">
+              <div class="col-md-12" *ngIf="countryCode == 'ID'">
                 <div class="col-md-3">
                   <label>NPWP</label>
-                  <input type="text" class="form-control" name="npwpNumber" [(ngModel)]="corporate.npwpNumber">
+                  <input type="text" class="form-control" name="npwpNumber" [(ngModel)]="corporate.npwpNumber" #npwpNumber="ngModel" [required]="npwpImagePath">
+                  <p *ngIf="npwpNumber.errors?.required && npwpImagePath" class="text-danger text-right xmedium">Required</p>
                 </div>
                 <div class="col-md-3">
                   <input type="file" (change)="uploadNpwpImage($event)" placeholder="Upload file" accept=".jpg,.jpeg,.png,.gif,.bmp">
@@ -105,12 +106,15 @@
                 </div>
                 <div class="col-md-3">
                   <img src="{{corporate.npwpImageUrl}}" *ngIf="corporate.npwpImageUrl" style="max-height:80px;cursor:pointer;" onclick="window.open(this.src)">
+                  <br />
                 </div>
               </div>
-              <div class="col-md-12">
+              <div class="col-md-12" *ngIf="countryCode == 'ID'">
                 <div class="col-md-3">
                   <label>PKP</label>
-                  <input type="text" class="form-control" name="pkpNumber" [(ngModel)]="corporate.pkpNumber">
+                  <input type="text" class="form-control" name="pkpNumber" [(ngModel)]="corporate.pkpNumber" #pkpNumber="ngModel" [required]="pkpImagePath">
+                  <p *ngIf="pkpNumber.errors?.required && pkpImagePath" class="text-danger text-right xmedium">Required</p>
+                  <br />
                 </div>
                 <div class="col-md-3">
                   <input type="file" (change)="uploadPkpImage($event)" placeholder="Upload file" accept=".jpg,.jpeg,.png,.gif,.bmp">
@@ -118,15 +122,16 @@
                 </div>
                 <div class="col-md-3">
                   <img src="{{corporate.pkpImageUrl}}" *ngIf="corporate.pkpImageUrl" style="max-height:80px;cursor:pointer;" onclick="window.open(this.src)">
+                  <br />
                 </div>
               </div>
-              <div class="col-md-12">
+              <div class="col-md-12" *ngIf="countryCode == 'TH'">
                 <div class="col-md-6">
                   <label>Commercial Registration Number</label>
                   <input type="text" class="form-control" name="commercialRegistrationNumber" [(ngModel)]="corporate.commercialRegistrationNumber">
                 </div>
               </div>
-              <div class="col-md-12">
+              <div class="col-md-12" *ngIf="countryCode == 'TH'">
                 <div class="col-md-6">
                   <label>VAT Number</label>
                   <input type="text" class="form-control" name="vatNumber" [(ngModel)]="corporate.vatNumber">

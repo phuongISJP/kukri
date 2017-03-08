@@ -4,7 +4,6 @@ import { Observable } from 'rxjs';
  
 import { ApiService } from '../common';
 import { IndividualAccount, CorporateAccount } from '../../models';
-import { } from '@angular/forms';
  
 @Injectable()
 export class AccountDetailsService {

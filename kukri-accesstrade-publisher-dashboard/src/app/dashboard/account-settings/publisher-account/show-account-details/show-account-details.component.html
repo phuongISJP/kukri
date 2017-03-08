@@ -58,7 +58,7 @@
                   <br />
                 </div>
               </div>
-              <div class="col-md-12">
+              <div class="col-md-12" *ngIf="countryCode == 'TH'">
                 <div class="col-md-6">
                   <label>Identity Card Number</label>
                   <p class="text-left">{{individual.idCardNumber}}</p>
@@ -98,7 +98,7 @@
                   <p class="text-left">{{corporate.address}}</p>
                 </div>
               </div>
-              <div class="col-md-12">
+              <div class="col-md-12" *ngIf="countryCode == 'ID'">
                 <div class="col-md-3">
                   <label>NPWP</label>
                   <p class="text-left">{{corporate.npwpNumber}}</p>
@@ -108,13 +108,13 @@
                   <br />
                   <button type="button"
                     class="btn ion btn-icon-circle icon {{corporate.npwpStatus | taxLayerStatusIconClass}}"
-                    title="{{corporate.npwpStatus}}"></button>
+                    title="{{corporate.npwpStatus}}" *ngIf="corporate.npwpStatus"></button>
                 </div>
                 <div class="col-md-3">
                   <img src="{{corporate.npwpImageUrl}}" *ngIf="corporate.npwpImageUrl" style="max-height:80px;cursor:pointer;" onclick="window.open(this.src)"/>
                 </div>
               </div>
-              <div class="col-md-12">
+              <div class="col-md-12" *ngIf="countryCode == 'ID'">
                 <div class="col-md-3">
                   <label>PKP</label>
                   <p class="text-left">{{corporate.pkpNumber}}</p>
@@ -124,19 +124,19 @@
                   <br />
                   <button type="button"
                     class="btn ion btn-icon-circle icon {{corporate.pkpStatus | taxLayerStatusIconClass}}"
-                    title="{{corporate.pkpStatus}}"></button>
+                    title="{{corporate.pkpStatus}}" *ngIf="corporate.pkpStatus"></button>
                 </div>
                 <div class="col-md-3">
                   <img src="{{corporate.pkpImageUrl}}" *ngIf="corporate.pkpImageUrl" style="max-height:80px;cursor:pointer;" onclick="window.open(this.src)"/>
                 </div>
               </div>
-              <div class="col-md-12">
+              <div class="col-md-12" *ngIf="countryCode == 'TH'">
                 <div class="col-md-6">
                   <label>Commercial Registration Number</label>
                   <p class="text-left">{{corporate.commercialRegistrationNumber}}</p>
                 </div>
               </div>
-              <div class="col-md-12">
+              <div class="col-md-12" *ngIf="countryCode == 'TH'">
                 <div class="col-md-6">
                   <label>VAT Number</label>
                   <p class="text-left">{{corporate.vatNumber}}</p>

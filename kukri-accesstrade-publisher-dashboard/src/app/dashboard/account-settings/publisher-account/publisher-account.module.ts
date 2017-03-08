@@ -7,7 +7,7 @@ import { UpdatePasswordModule } from './update-password/update-password.module';
 import { ShowAccountDetailsModule } from './show-account-details/show-account-details.module';
 import { UpdateAccountDetailsModule } from './update-account-details/update-account-details.module';
 
-import { PublisherAccountService, AccountDetailsService, JwtService } from '../../../shared/services';
+import { PublisherAccountService, AccountDetailsService } from '../../../shared/services';
 
 @NgModule( {
     imports: [
@@ -17,7 +17,7 @@ import { PublisherAccountService, AccountDetailsService, JwtService } from '../.
         ShowAccountDetailsModule,
         UpdateAccountDetailsModule,
     ],
-    providers: [PublisherAccountService, AccountDetailsService, JwtService],
+    providers: [PublisherAccountService, AccountDetailsService],
     declarations: [PublisherAccountComponent],
     exports: [PublisherAccountComponent]
 })

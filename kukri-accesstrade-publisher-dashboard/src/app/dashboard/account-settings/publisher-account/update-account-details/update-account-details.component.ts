@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { IndividualAccount, CorporateAccount, ItemGroup, Item } from '../../../../shared/models';
 import { accountTypes, genderTypes } from '../../../../shared/constants';
 import { AccountDetailsService } from '../../../../shared/services';
+import { env } from '../../../../../environments/environment';
 
 @Component({
     templateUrl : "update-account-details.component.html"
@@ -25,8 +26,8 @@ export class UpdateAccountDetailsComponent {
     selectedGenderType: ItemGroup = new ItemGroup();
 
     accountType: accountTypes;
-    accountTypeEnum = accountTypes;
     isIndividual: boolean;
+    countryCode: string = env.countryCode;
 
     constructor( private router: Router, private accountDetailsService: AccountDetailsService ) {}
 

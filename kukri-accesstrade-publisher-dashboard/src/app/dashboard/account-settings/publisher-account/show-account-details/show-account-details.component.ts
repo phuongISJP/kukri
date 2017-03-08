@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { IndividualAccount, CorporateAccount } from '../../../../shared/models';
 import { accountTypes, taxLayerStatusIconClass } from '../../../../shared/constants';
 import { AccountDetailsService } from '../../../../shared/services';
+import { env } from '../../../../../environments/environment';
 
 @Component({
     templateUrl : "show-account-details.component.html"
@@ -15,8 +16,8 @@ export class ShowAccountDetailsComponent {
     isFailed: boolean = false;
     
     accountType:accountTypes;
-    accountTypeEnum = accountTypes;
     isIndividual: boolean;
+    countryCode: string = env.countryCode;
     
     constructor( private accountDetailsService: AccountDetailsService ) {}
 
