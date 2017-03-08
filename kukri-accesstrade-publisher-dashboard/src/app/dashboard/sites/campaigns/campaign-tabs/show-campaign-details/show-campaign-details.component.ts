@@ -1,24 +1,35 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
+import { Campaign } from '../../../../../shared/models';
+import { CampaignService, SiteService, StringService } from '../../../../../shared/services';
 
 @Component( {
-    templateUrl: 'show-campaign-details.component.html'
+    templateUrl: 'show-campaign-details.component.html',
+    providers: [CampaignService]
 })
 
 export class ShowCampaignDetailsComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
     campaignId: number;
+    campaign: Campaign;
 
-    constructor( private router: Router, private route: ActivatedRoute ) { }
+    constructor( private campaignService: CampaignService, private siteService: SiteService, private router: Router, private route: ActivatedRoute ) { }
 
     ngOnInit() {
         this.isLoading = true;
-        
-        this.route.params.subscribe( params => {
-            this.campaignId = parseInt( params['campaignId'] );
-        });
 
-        this.isLoading = false;
+        this.route.parent.params
+            .flatMap( params => {
+                this.campaignId = parseInt( params['campaignId'] );
+                return this.campaignService.getCampaignDetails( this.siteService.getCurrentSiteId(), this.campaignId );
+            })
+            .subscribe(( campaign: Campaign ) => {
+                this.campaign = campaign;
+                this.isLoading = false;
+            }, error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            });
     }
 }

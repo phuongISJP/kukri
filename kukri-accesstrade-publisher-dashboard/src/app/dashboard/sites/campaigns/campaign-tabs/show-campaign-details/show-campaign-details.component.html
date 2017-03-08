@@ -1,68 +1,77 @@
-<form role="form" class="form-horizontal ng-pristine ng-valid">
-  <div *ngIf="isFailed" class="alert alert-danger">Failed to show the campaign details. Please try again.</div>
+<div *ngIf="isFailed" class="alert alert-danger">Failed to show the campaign details. Please try again.</div>
+<form *ngIf="campaign" role="form" class="form-horizontal ng-pristine ng-valid">
   <div class="form-group">
     <label class="col-md-2 control-label">Campaign Name</label>
     <div class="col-md-2 control-label">
-      <p class="text-left">Lazada</p>
+      <p class="text-left">{{campaign.name}}</p>
     </div>
     <label class="col-md-2 control-label">Url</label>
     <div class="col-md-3 control-label">
-      <p class="text-left"><a href="http://www.lazada.co.th" target="_blank">http://www.lazada.co.th</a></p>
-    </div>
-  </div>
-  <div class="form-group">
-    <label class="col-md-2 control-label">Start Date</label>
-    <div class="col-md-2 control-label">
-      <p class="text-left">Apr 1st, 2017</p>
-    </div>
-    <label class="col-md-2 control-label">End Date</label>
-    <div class="col-md-3 control-label">
-      <p class="text-left">Mar 31th, 2018</p>
+      <p class="text-left">
+        <a href="{{campaign.url}}" target="_blank">{{campaign.url}}</a>
+      </p>
     </div>
   </div>
   <div class="form-group">
     <label class="col-md-2 control-label">Categories</label>
     <div class="col-md-2 control-label">
-      <p class="text-left">EC</p>
+      <p class="text-left">{{campaign.categories | itemNames}}</p>
     </div>
     <label class="col-md-2 control-label">Traffic Restrictions</label>
     <div class="col-md-3 control-label">
-      <p class="text-left">Reward Site X</p>
+      <p class="text-left">
+        <label class="label mr5" [class.label-danger]="!campaign.pointBack" [class.label-info]="campaign.pointBack">
+          <i class="fa" [class.fa-check]="campaign.pointBack" [class.fa-close]="!campaign.pointBack"></i>
+          Reward Site
+        </label>
+        <br>
+        <label class="label mr5" [class.label-danger]="!campaign.selfConversion" [class.label-info]="campaign.selfConversion">
+          <i class="fa" [class.fa-check]="campaign.selfConversion" [class.fa-close]="!campaign.selfConversion"></i>
+          Self Conversion
+        </label>
+      </p>
     </div>
   </div>
   <div class="form-group">
-    <label class="col-md-2 control-label">Budget Type</label>
+    <label class="col-md-2 control-label">Start Date</label>
     <div class="col-md-2 control-label">
-      <p class="text-left">SALES_COUNT</p>
+      <p class="text-left">{{campaign.startDate | date }}</p>
     </div>
-    <label class="col-md-2 control-label">Budget Amount</label>
+    <label class="col-md-2 control-label">End Date</label>
     <div class="col-md-3 control-label">
-      <p class="text-left">10000</p>
-    </div>
-  </div>
-  <div class="form-group">
-    <label class="col-md-2 control-label">Description</label>
-    <div class="col-md-6 control-label">
-      <pre class="text-left">test</pre>
+      <p class="text-left">{{campaign.endDate | date }}</p>
     </div>
   </div>
   <div class="form-group">
     <label class="col-md-2 control-label">Type</label>
     <div class="col-md-2 control-label">
-      <p class="text-left">CPA</p>
+      <p class="text-left">{{campaign.type}}</p>
     </div>
-    <label class="col-md-2 control-label">Reward</label>
+    <label class="col-md-2 control-label">Rewards (by default)</label>
     <div class="col-md-3 control-label">
-      <p class="text-left">CPA_SALES(3.5%)</p>
+      <p class="text-left">{{campaign.defaultRewards | rewards}}</p>
+    </div>
+  </div>
+  <div *ngIf="campaign.categoryRewards && campaign.categoryRewards.length > 0" class="form-group">
+    <label class="col-md-2 control-label">Rewards (by categories)</label>
+    <div class="col-md-6 control-label">
+      <pre class="text-left" [innerHtml]="campaign.categoryRewards | rewards: '<br>'"></pre>
+    </div>
+  </div>
+  <div *ngIf="campaign.budgetType || campaign.budget" class="form-group">
+    <label class="col-md-2 control-label">Budget Type</label>
+    <div class="col-md-2 control-label">
+      <p class="text-left">{{campaign.budgetType}}</p>
+    </div>
+    <label class="col-md-2 control-label">Budget Cap</label>
+    <div class="col-md-3 control-label">
+      <p class="text-left">{{campaign.budget}}</p>
     </div>
   </div>
   <div class="form-group">
-    <label class="col-md-2 control-label">Reward (Category)</label>
+    <label class="col-md-2 control-label">Description</label>
     <div class="col-md-6 control-label">
-      <pre class="text-left">
-Gadget: 2%
-Fashion: 8%
-      </pre>
+      <pre class="text-left">{{campaign.description}}</pre>
     </div>
   </div>
   <div class="form-group">
