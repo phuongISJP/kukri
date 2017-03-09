@@ -3,7 +3,7 @@ import { Http, Headers, Response } from '@angular/http';
 import { Observable } from 'rxjs';
 import 'rxjs/add/operator/map';
 import { localStorageName, apiRequestHeader } from '../../constants';
-import { SignUpIndividual, SignUpCorporation } from '../../models';
+import { SignUpIndividual, SignUpCorporation, Email, Recovery } from '../../models';
 import { StringService } from './string.service';
 import { ApiService } from './api.service';
 import { env } from '../../../../environments/environment';
@@ -79,6 +79,14 @@ export class AuthService {
         return localStorage.getItem( localStorageName.accountId ) != null
             && localStorage.getItem( localStorageName.userUid ) != null
             && localStorage.getItem( localStorageName.secretKey ) != null;
+    }
+    
+    sendRecoveryCodeByEmail( email:Email ) : Observable<any> {
+        return this.apiService.postDataAndExtractResultWithoutJwt('/passwordrecovery', email);
+    }
+    
+    resetPassword( recoveryCode:Recovery) : Observable<any> {
+        return this.apiService.postDataAndExtractResultWithoutJwt('/resetpassword', recoveryCode);
     }
 
     private saveAuthInfo( response: Response ) {

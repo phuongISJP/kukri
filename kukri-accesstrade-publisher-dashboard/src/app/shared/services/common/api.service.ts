@@ -108,7 +108,7 @@ export class ApiService {
             .map( this.extractResult )
             .catch( this.handleError );
     }
-
+    
     private extractResult( response: Response ) {
         return response.status == 200;
     }

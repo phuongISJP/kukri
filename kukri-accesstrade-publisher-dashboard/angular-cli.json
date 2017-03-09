@@ -1,4 +1,8 @@
 {
+  "project": {
+    "version": "1.0.0",
+    "name": "Kukri"
+  },
   "apps": [
     {
       "root": "src",
