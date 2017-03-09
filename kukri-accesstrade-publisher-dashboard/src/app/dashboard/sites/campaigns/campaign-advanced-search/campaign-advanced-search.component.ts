@@ -38,13 +38,6 @@ export class CampaignAdvancedSearchComponent {
         let selectedCampaignTypes: Checkbox[] = this.checkboxFilterPipe.transform( this.campaignTypes );
         let selectedAffiliationStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.affiliationStatuses );
 
-        if ( selectedCampaignTypes.length == 0
-            && selectedAffiliationStatuses.length == 0
-            && this.selectedCategories.length == 0
-            && ( !this.keyword || this.keyword.length == 0 ) ) {
-            return;
-        }
-
         this.campaignService.searchCampaigns(
             this.siteService.getCurrentSiteId(),
             this.keyword,
