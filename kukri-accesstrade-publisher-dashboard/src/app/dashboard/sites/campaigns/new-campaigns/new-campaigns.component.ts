@@ -55,8 +55,6 @@ export class NewCampaignsComponent {
                     this.isFailed = true; 
                     this.isLoading = false; 
                 }
-                
-                
             },
             error => {
                 this.isFailed = true;

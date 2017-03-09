@@ -48,10 +48,12 @@
       </form>
     </div>
     <div class="panel-body">
+      <div *ngIf="isApplied" class="alert alert-success">Applied successfully.</div>
+      <div *ngIf="isFailed" class="alert alert-danger">Failed to search/apply campaigns. Please try again.</div>
       <table class="table table-hover">
         <thead>
           <tr>
-            <th class="col-lg-1"><button class="btn btn-success" type="button">Apply</button></th>
+            <th class="col-lg-1 text-center"><button class="btn btn-success" type="button" (click)="apply()" [disabled]="!(campaigns | campaignSelected)">Apply</button></th>
             <th>Campaign</th>
             <th class="hidden-xs">Name</th>
             <th class="hidden-xs">Status</th>
@@ -64,9 +66,9 @@
         <tbody>
           <tr *ngFor="let campaign of campaigns">
             <td>
-              <div [class.hidden]="campaign.affiliationStatus == affiliationStatus.approved || campaign.affiliationStatus == affiliationStatus.applying" class="ui-checkbox ui-checkbox-success ml5">
+              <div *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated" class="ui-checkbox ui-checkbox-success ui-checkbox-center">
                 <label>
-                  <input type="checkbox">
+                  <input type="checkbox" name="isSelected{{campaign.id}}" [(ngModel)]="campaign.isSelected">
                   <span></span>
                 </label>
               </div>
@@ -79,12 +81,12 @@
               <button type="button" class="btn ion btn-icon-circle icon {{campaign.affiliationStatus | affiliationStatusIconClass}}" title="{{campaign.affiliationStatus}}"></button>
             </td>
             <td class="hidden-xs">
-              <h3 [class.hidden]="campaign.affiliationStatus != affiliationStatus.approved">
-                <button type="button" class="btn btn-primary fa fa-photo icon" title="Banner"></button>
-                <button type="button" class="btn btn-danger fa fa-pencil icon" title="Text"></button>
-                <button type="button" class="btn btn-success fa fa-gears icon" [class.hidden]="!campaign.customCreativesAvailable" title="Custom"></button>
-                <button type="button" class="btn btn-info fa fa-gift icon" [class.hidden]="!campaign.productFeedAvailable" title="Product Feed"></button>
-                <button type="button" class="btn btn-warning fa fa-search icon" [class.hidden]="!campaign.seoContentAvailable" title="SEO Content"></button>
+              <h3 *ngIf="campaign.affiliationStatus == affiliationStatus.approved">
+                <button type="button" class="btn btn-primary fa fa-photo icon" title="Banner" routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/banners"></button>
+                <button type="button" class="btn btn-danger fa fa-pencil icon" title="Text" routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/text-links"></button>
+                <button type="button" class="btn btn-success fa fa-gears icon" title="Custom" routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/custom-creatives" *ngIf="campaign.customCreativesAvailable"></button>
+                <button type="button" class="btn btn-info fa fa-gift icon" title="Product Feed" routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/product-feed" *ngIf="campaign.productFeedAvailable"></button>
+                <button type="button" class="btn btn-warning fa fa-search icon" title="SEO Content" routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/seo-content" *ngIf="campaign.seoContentAvailable"></button>
               </h3>
             </td>
             <td class="hidden-xs">{{campaign.defaultRewards | rewards}}</td>
@@ -98,7 +100,7 @@
               </label></td>
           </tr>
           <tr *ngIf="campaigns.length == 0">
-            <td colspan="6">No campaign found.</td>
+            <td colspan="6">No campaigns found at the moment.</td>
           </tr>
         </tbody>
       </table>
