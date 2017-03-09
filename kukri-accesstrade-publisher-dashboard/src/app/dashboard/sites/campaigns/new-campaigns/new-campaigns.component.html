@@ -24,7 +24,7 @@
         <tbody>
           <tr *ngFor="let campaign of campaigns | campaignFilter :keyword">
             <td>
-              <div class="ui-checkbox ui-checkbox-success ml5">
+              <div class="ui-checkbox ui-checkbox-success ui-checkbox-center">
                 <label>
                   <input type="checkbox" name="isSelected{{campaign.id}}" [(ngModel)]="campaign.isSelected">
                   <span></span>
