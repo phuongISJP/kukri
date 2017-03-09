@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Campaign } from '../../../../../shared/models';
+import { affiliationStatus } from '../../../../../shared/constants';
 import { CampaignService, SiteService, StringService } from '../../../../../shared/services';
 
 @Component( {
@@ -13,6 +14,7 @@ export class ShowCampaignDetailsComponent {
     isFailed: boolean = false;
     campaignId: number;
     campaign: Campaign;
+    affiliationStatus: any = affiliationStatus;
 
     constructor( private campaignService: CampaignService, private siteService: SiteService, private router: Router, private route: ActivatedRoute ) { }
 

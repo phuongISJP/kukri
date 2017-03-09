@@ -1,6 +1,11 @@
 <div *ngIf="isFailed" class="alert alert-danger">Failed to show the campaign details. Please try again.</div>
 <form *ngIf="campaign" role="form" class="form-horizontal ng-pristine ng-valid">
   <div class="form-group">
+    <div class="col-md-5 control-label">
+      <button class="btn btn-success" type="button" (click)="apply()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">Apply Now</button>
+    </div>
+  </div>
+  <div class="form-group">
     <label class="col-md-2 control-label">Campaign Name</label>
     <div class="col-md-2 control-label">
       <p class="text-left">{{campaign.name}}</p>
@@ -49,7 +54,7 @@
     </div>
     <label class="col-md-2 control-label">Rewards (by default)</label>
     <div class="col-md-3 control-label">
-      <p class="text-left">{{campaign.defaultRewards | rewards}}</p>
+      <p class="text-left" [innerHtml]="campaign.defaultRewards | rewards: '<br>'"></p>
     </div>
   </div>
   <div *ngIf="campaign.categoryRewards && campaign.categoryRewards.length > 0" class="form-group">
@@ -75,8 +80,8 @@
     </div>
   </div>
   <div class="form-group">
-    <div class="col-md-6 control-label">
-      <button class="btn btn-success" type="button">Apply</button>
+    <div class="col-md-5 control-label">
+      <button class="btn btn-success" type="button">Apply Now</button>
     </div>
   </div>
 </form>
