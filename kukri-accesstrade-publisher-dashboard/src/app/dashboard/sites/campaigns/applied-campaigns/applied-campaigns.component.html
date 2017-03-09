@@ -27,7 +27,7 @@
                 <img src="http://ventureburn.sndytsvoxozgokstuvcm.netdna-cdn.com/wp-content/uploads/2013/08/Lazado-Logo.jpg">
               </span></td>
             <td class="hidden-xs">{{campaign.name}}</td>
-            <td class="hidden-xs">{{campaign.defaultRewards | rewards}}</td>
+            <td class="hidden-xs" [innerHtml]="campaign.defaultRewards | rewards: '<br>'"></td>
             <td class="hidden-xs">{{campaign.categories | itemNames}}</td>
             <td class="hidden-xs"><label class="label mr5" [class.label-danger]="!campaign.pointBack" [class.label-info]="campaign.pointBack">
                 <i class="fa" [class.fa-check]="campaign.pointBack" [class.fa-close]="!campaign.pointBack"></i>

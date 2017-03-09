@@ -36,7 +36,7 @@
                 <button type="button" class="btn btn-warning fa fa-search icon" title="SEO Content" routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/seo-content" [class.hidden]="!campaign.seoContentAvailable"></button>
               </h3>
             </td>
-            <td class="hidden-xs">{{campaign.defaultRewards | rewards}}</td>
+            <td class="hidden-xs"  [innerHtml]="campaign.defaultRewards | rewards: '<br>'"></td>
             <td class="hidden-xs">{{campaign.categories | itemNames}}</td>
             <td class="hidden-xs"><label class="label mr5" [class.label-danger]="!campaign.pointBack" [class.label-info]="campaign.pointBack">
                 <i class="fa" [class.fa-check]="campaign.pointBack" [class.fa-close]="!campaign.pointBack"></i>
