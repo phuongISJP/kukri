@@ -24,4 +24,5 @@ export class Campaign {
     customCreativesAvailable: boolean;
     seoContentAvailable: boolean;
     productFeedAvailable: boolean;
+    isSelected: boolean = false;
 }

@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 
 import { StringService, AuthService } from '../shared/services';
 import { ForgotPasswordModule } from './forgot-password/forgot-password.module';
+import { ResetPasswordModule } from './reset-password/reset-password.module';
 import { SignInComponent } from './sign-in.component';
 import { LoaderModule } from '../shared/modules';
 
@@ -14,6 +15,7 @@ import { LoaderModule } from '../shared/modules';
         RouterModule,
         FormsModule,
         ForgotPasswordModule,
+        ResetPasswordModule,
         LoaderModule
     ],
     providers: [StringService, AuthService],
