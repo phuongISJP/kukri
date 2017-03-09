@@ -1,0 +1,26 @@
+<div *ngIf="isFailed" class="alert alert-danger">Failed to show the text links. Please try again.</div>
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th class="col-md-1">Preview</th>
+      <th class="col-md-1">Name</th>
+      <th class="col-md-1">Html Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>lazada</td>
+      <td>Lazada site name</td>
+      <td>
+        <h3>
+          <button class="btn btn-info fa fa-copy icon" title="Copy" type="button"></button>
+          <button class="btn btn-success fa fa-gears icon" title="customize" type="button"></button>
+        </h3>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="3">There are no text links available at the moment.</td>
+    </tr>
+  </tbody>
+</table>
+<loader [isLoaderVisible]="isLoading"></loader>

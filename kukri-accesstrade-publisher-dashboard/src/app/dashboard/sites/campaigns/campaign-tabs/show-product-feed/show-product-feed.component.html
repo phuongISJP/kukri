@@ -1,0 +1,26 @@
+<div *ngIf="isFailed" class="alert alert-danger">Failed to show the product feed. Please try again.</div>
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th class="col-md-1">Url</th>
+      <th class="col-md-1">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        https://member.accesstrade.in.th/api/p/site/1/campaign/40/product/search/all/9da96d7b65588378e9a634cff0e971b8?
+      </td>
+      <td>
+        <h3>
+          <button class="btn btn-info fa fa-copy icon" title="Copy" type="button"></button>
+          <button class="btn btn-success fa fa-download icon" title="download" type="button"></button>
+        </h3>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="3">There is no product feed available at the moment.</td>
+    </tr>
+  </tbody>
+</table>
+<loader [isLoaderVisible]="isLoading"></loader>

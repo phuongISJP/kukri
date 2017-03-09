@@ -14,8 +14,9 @@ export class Campaign {
     productFeedAvailable: boolean;
     affiliatedDate: Date;
     appliedDate: Date;
-    rejectedAt: Date;
+    rejectedDate: Date;
     isAffiliated: boolean;
     isApplied: boolean;
     isRejected: boolean;
+    isSelected: boolean = false;
 }

@@ -5,6 +5,7 @@ import { AffiliatedCampaignsComponent } from './affiliated-campaigns/affiliated-
 import { AppliedCampaignsComponent } from './applied-campaigns/applied-campaigns.component';
 import { RejectedCampaignsComponent } from './rejected-campaigns/rejected-campaigns.component';
 import { CampaignAdvancedSearchComponent } from './campaign-advanced-search/campaign-advanced-search.component';
+import { CampaignTabsRoutes } from './campaign-tabs/campaign-tabs.routes';
 
 export const CampaignsRoutes: Routes = [
     {
@@ -40,7 +41,8 @@ export const CampaignsRoutes: Routes = [
                 path: 'search',
                 component: CampaignAdvancedSearchComponent,
                 pathMatch: 'full'
-            }
+            },
+            ...CampaignTabsRoutes
         ]
     }
 ];

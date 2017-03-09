@@ -87,8 +87,8 @@ export class StringService {
 
     /**
      * Convert an array buffer to a hex code string.
-     * @param {string} A string.
-     * @return {ArrayBuffer} An array buffer.
+     * @param {ArrayBuffer} An array buffer.
+     * @return {string} A hex code string.
      */
     hex( arrayBuffer: ArrayBuffer ): string {
         const bytesProcessEachTime: number = 4;
@@ -107,4 +107,34 @@ export class StringService {
 
         return hexCodes.join( "" );
     }
+    
+    /**
+     * Check if the string contains the keyword or not.
+     * @param {string} A string.
+     * @param {string} A keyword.
+     * @return {boolean} Whether the string contains the keyword or not.
+     */
+    contains(str: string, keyword: string): boolean {
+        return str.indexOf(keyword) >= 0;
+    };
+
+    /**
+     * Check if the string starts with the prefix or not.
+     * @param {string} A string.
+     * @param {string} A prefix.
+     * @return {boolean} Whether the string starts with the prefix or not.
+     */
+    startsWith(str: string, prefix: string): boolean  {
+        return str.indexOf(prefix) === 0;
+    };
+
+    /**
+     * Check if the string ends with the suffix or not.
+     * @param {string} A string.
+     * @param {string} A suffix.
+     * @return {boolean} Whether the string ends with the suffix or not.
+     */
+    endsWith(str: string, suffix: string): boolean  {
+        return str.indexOf(suffix, str.length - suffix.length) >= 0;
+    };
 }

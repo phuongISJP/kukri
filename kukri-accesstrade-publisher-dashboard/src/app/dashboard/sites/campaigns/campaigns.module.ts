@@ -8,6 +8,7 @@ import { AffiliatedCampaignsModule } from './affiliated-campaigns/affiliated-cam
 import { AppliedCampaignsModule } from './applied-campaigns/applied-campaigns.module';
 import { RejectedCampaignsModule } from './rejected-campaigns/rejected-campaigns.module';
 import { CampaignAdvancedSearchModule } from './campaign-advanced-search/campaign-advanced-search.module';
+import { CampaignTabsModule } from './campaign-tabs/campaign-tabs.module';
 import { LoaderModule } from '../../../shared/modules';
 
 
@@ -20,6 +21,7 @@ import { LoaderModule } from '../../../shared/modules';
         AppliedCampaignsModule,
         RejectedCampaignsModule,
         CampaignAdvancedSearchModule,
+        CampaignTabsModule,
         LoaderModule
     ],
     declarations: [CampaignsComponent],
