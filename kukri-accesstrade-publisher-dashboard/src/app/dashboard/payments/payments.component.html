@@ -1,0 +1,59 @@
+<div class="page page-dashboard ng-scope">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-default panel-hovered panel-stacked mb20">
+                <div class="panel-heading">
+                  <h3>Payments</h3>
+                </div>
+                <div class="panel-body">
+                  <form>
+                    <div class="form-group">
+                      <div class="col-md-12">
+                        The minimum amount for Payout request is 500 THB
+                        <br />
+                        Monthly Commission From:<input type="date">
+                        To:<input type="date">
+                      </div>
+                      <div class="col-md-12">
+                        <button type="submit" class="btn btn-primary">Report</button>
+                      </div>
+                      <div class="col-md-12">
+                        <div class="col-md-8">
+                          <h4><strong>Commission and payment history from ooo to ooo</strong></h4>
+                        </div>
+                        <div class="col-md-4 align-right">
+                          download
+                        </div>
+                      </div>
+                    </div>
+                    <table class="table table-boredered table-striped">
+                      <thead>
+                        <tr>
+                          <th>Month</th>
+                          <th>Monthly Commission</th>
+                          <th>Unpaid Amount</th>
+                          <th>Paid Amount</th>
+                          <th>Status</th>
+                          <th>Paid Month</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let payment of payments">
+                          <td>{{payment.rewardApprovedMonth}}</td>
+                          <td>{{payment.amount}}</td>
+                          <td>{{payment.unpaidAmount}}</td>
+                          <td>{{payment.paidAmount}}</td>
+                          <td>{{payment.status}}</td>
+                          <td>{{payment.paymentMonth}}</td>
+                          <td></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

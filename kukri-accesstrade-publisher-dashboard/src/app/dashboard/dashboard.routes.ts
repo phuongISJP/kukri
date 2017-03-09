@@ -1,5 +1,6 @@
 import { Route } from '@angular/router';
 
+import { PaymentsRoutes } from './payments/payments.routes';
 import { SitesRoutes } from './sites/sites.routes';
 import { AccountSettingsRoutes } from './account-settings/account-settings.routes';
 import { TopRoutes } from './top/top.routes';
@@ -13,7 +14,8 @@ export const DashboardRoutes: Route[] = [
         children: [
             ...SitesRoutes,
             ...AccountSettingsRoutes,
-            ...TopRoutes
+            ...TopRoutes,
+            ...PaymentsRoutes
         ],
         canActivate: [GuardService]
     }
