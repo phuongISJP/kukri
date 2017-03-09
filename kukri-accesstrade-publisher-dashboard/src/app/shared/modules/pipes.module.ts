@@ -8,7 +8,8 @@ import {
     AffiliationStatusIconClassPipe,
     CampaignFilterPipe,
     CheckboxFilterPipe,
-    CheckboxNamesPipe
+    CheckboxNamesPipe,
+    CampaignSelectedPipe
 } from '../pipes';
 
 @NgModule( {
@@ -21,7 +22,8 @@ import {
         AffiliationStatusIconClassPipe,
         CampaignFilterPipe,
         CheckboxFilterPipe,
-        CheckboxNamesPipe],
+        CheckboxNamesPipe,
+        CampaignSelectedPipe],
     exports: [
         RewardsPipe,
         CurrencyPipe,
@@ -31,7 +33,8 @@ import {
         AffiliationStatusIconClassPipe,
         CampaignFilterPipe,
         CheckboxFilterPipe,
-        CheckboxNamesPipe],
+        CheckboxNamesPipe,
+        CampaignSelectedPipe]
 })
 
 export class PipesModule { }

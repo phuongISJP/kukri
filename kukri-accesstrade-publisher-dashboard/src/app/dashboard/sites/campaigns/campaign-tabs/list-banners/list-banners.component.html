@@ -1,0 +1,31 @@
+<div *ngIf="isFailed" class="alert alert-danger">Failed to show the banners. Please try again.</div>
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th class="col-md-1">Preview</th>
+      <th class="col-md-1">Name</th>
+      <th class="col-md-1">Copy Html Code</th>
+      <th class="col-md-1">Customize Html Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="imgCont">
+          <img src="http://ventureburn.sndytsvoxozgokstuvcm.netdna-cdn.com/wp-content/uploads/2013/08/Lazado-Logo.jpg">
+        </span></td>
+      <td>Lazada logo</td>
+      <td>
+        <label class="label mr5 label-info">120 x 80</label><br> 
+        <label class="label mr5 label-info">240 x 160</label>
+      </td>
+      <td>
+        <label class="label mr5 label-success">120 x 80</label><br> 
+        <label class="label mr5 label-success">240 x 160</label>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="4">There are no banners available at the moment.</td>
+    </tr>
+  </tbody>
+</table>
+<loader [isLoaderVisible]="isLoading"></loader>

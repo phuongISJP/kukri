@@ -3,6 +3,9 @@ import { siteStatus } from "../shared/constants";
 import { Site } from "../shared/models";
 import { SiteService } from '../shared/services';
 
+import { AuthService } from '../shared/services';
+import { Router } from '@angular/router';
+
 /**
 *   This class represents the lazy loaded DashboardComponent.
 */
@@ -13,12 +16,14 @@ import { SiteService } from '../shared/services';
 })
 
 export class DashboardComponent {
+
     isLoading: boolean;
     isFailed: boolean;
     isNavExpanded: boolean = true;
     hasApprovedSite: boolean = false;
 
-    constructor( private siteService: SiteService ) {
+    constructor( private siteService: SiteService, private authService: AuthService,
+            private router:Router ) {
         this.isNavExpanded = true;
     }
 
@@ -45,5 +50,10 @@ export class DashboardComponent {
                 this.isLoading = false;
             }
         );
+    }
+    
+    signOut() {
+        this.authService.signOut();
+        this.router.navigate( ['/sign-in'] );
     }
 }
