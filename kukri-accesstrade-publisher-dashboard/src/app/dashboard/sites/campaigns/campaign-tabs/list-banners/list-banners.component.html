@@ -1,27 +1,24 @@
-<div *ngIf="isFailed" class="alert alert-danger">Failed to show the banners. Please try again.</div>
-<table class="table table-hover">
+<div *ngIf="isFailed" class="alert alert-danger">Failed to show/copy the banners. Please try again.</div>
+<div *ngIf="isCopied" class="alert alert-success">Html code of banner "{{copiedBanner.name}} {{copiedBanner.width}} x {{copiedBanner.height}}" ({{copiedBanner.id}}) is copied.</div>
+<table class="table table-hover table-condensed">
   <thead>
     <tr>
-      <th class="col-md-1">Preview</th>
       <th class="col-md-1">Name</th>
+      <th class="col-md-1">Banner</th>
+      <th class="col-md-1">Description</th>
       <th class="col-md-1">Copy Html Code</th>
       <th class="col-md-1">Customize Html Code</th>
     </tr>
   </thead>
   <tbody>
-    <tr>
+    <tr *ngFor="let bannerGroup of bannerGroups">
+      <td>{{bannerGroup.name}}</td>
       <td><span class="imgCont">
-          <img src="http://ventureburn.sndytsvoxozgokstuvcm.netdna-cdn.com/wp-content/uploads/2013/08/Lazado-Logo.jpg">
+          <img src="{{bannerGroup.imageUrl}}">
         </span></td>
-      <td>Lazada logo</td>
-      <td>
-        <label class="label mr5 label-info">120 x 80</label><br> 
-        <label class="label mr5 label-info">240 x 160</label>
-      </td>
-      <td>
-        <label class="label mr5 label-success">120 x 80</label><br> 
-        <label class="label mr5 label-success">240 x 160</label>
-      </td>
+      <td>{{bannerGroup.description}}</td>
+      <td><label *ngFor="let banner of bannerGroup.creatives" class="label mr5 label-info" [clip]="banner.imageLink" (onClip)="onCopy($event, banner)">{{banner.width}} x {{banner.height}}</label><br></td>
+      <td><label *ngFor="let banner of bannerGroup.creatives" class="label mr5 label-success">{{banner.width}} x {{banner.height}}</label><br></td>
     </tr>
     <tr>
       <td colspan="4">There are no banners available at the moment.</td>

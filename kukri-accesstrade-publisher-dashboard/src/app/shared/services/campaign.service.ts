@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 import { ApiService } from './common';
 import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe } from '../pipes';
-import { Campaign, ItemGroup, Checkbox, TextLink } from '../models';
+import { Campaign, ItemGroup, Checkbox, TextLink, BannerGroup } from '../models';
 import { apiParamValueSeparator, apiParamSeparator } from '../constants';
 
 @Injectable()
@@ -77,5 +77,9 @@ export class CampaignService {
     
     listTextLinks( siteId: number, campaignId: number ): Observable<TextLink[]> {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/text` );
+    }
+    
+    listBanners( siteId: number, campaignId: number ): Observable<BannerGroup[]> {
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/image` );
     }
 }

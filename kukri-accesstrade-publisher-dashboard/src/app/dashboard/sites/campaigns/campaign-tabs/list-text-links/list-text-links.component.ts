@@ -4,8 +4,7 @@ import { CampaignService, SiteService } from '../../../../../shared/services';
 import { TextLink } from '../../../../../shared/models';
 
 @Component( {
-    templateUrl: 'list-text-links.component.html',
-    providers: [CampaignService]
+    templateUrl: 'list-text-links.component.html'
 })
 
 export class ListTextLinksComponent {
