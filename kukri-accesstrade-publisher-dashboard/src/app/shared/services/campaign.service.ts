@@ -3,7 +3,7 @@ import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
 import { ApiService } from './common';
-import { Campaign } from '../models';
+import { Campaign, TextLink } from '../models';
 
 @Injectable()
 export class CampaignService {
@@ -36,5 +36,9 @@ export class CampaignService {
 
     getCampaignDetails( siteId: number, campaignId: number ): Observable<Campaign> {
         return this.apiService.getData( `/v1/campaigns/${campaignId}?siteId=${siteId}` );
+    }
+    
+    listTextLinks( siteId: number, campaignId: number ): Observable<TextLink[]> {
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/text` );
     }
 }
