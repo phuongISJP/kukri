@@ -16,14 +16,14 @@ export const campaignTypes: string[] = ['CPC', 'CPL', 'CPA', 'CPS']
  *  Affiliation statues
  */
 export module affiliationStatus {
-    export const unaffiliated: string ='NEW';
+    export const unaffiliated: string = 'NEW';
     export const approved: string = 'APPROVED';
     export const applying: string = 'APPLYING';
     export const rejected: string = 'REJECTED';
 };
 export const affiliationStatuses: string[] = [affiliationStatus.unaffiliated, affiliationStatus.approved, affiliationStatus.applying, affiliationStatus.rejected];
 export module affiliationStatusIconClass {
-    export const unaffiliated: string ='btn-success ion ion-star';
+    export const unaffiliated: string = 'btn-success ion ion-star';
     export const applying: string = 'btn-primary ion-ios-clock';
     export const approved: string = 'btn-info ion-checkmark';
     export const rejected: string = 'btn-danger ion-close';
@@ -48,3 +48,12 @@ export const campaignTabs: string[] = [
     campaignTab.productFeed,
     campaignTab.seoContent
 ];
+
+/**
+ *  Self conversion restrictions
+ */
+export module selfConversionRestriction {
+    export const allowed: string = 'ALLOWED';
+    export const allowedOnce: string = 'ALLOWED_ONCE';
+    export const notAllowed: string = 'NOT_ALLOWED';
+};

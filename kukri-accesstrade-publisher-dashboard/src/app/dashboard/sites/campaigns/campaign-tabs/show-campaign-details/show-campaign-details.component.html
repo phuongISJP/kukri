@@ -25,15 +25,23 @@
     </div>
     <label class="col-md-2 control-label">Traffic Restrictions</label>
     <div class="col-md-3 control-label">
-      <p class="text-left">
-        <label class="label mr5" [class.label-danger]="!campaign.pointBack" [class.label-info]="campaign.pointBack">
+      <p class="text-left" [ngSwitch]="campaign.selfConversion">
+        <label *ngSwitchCase="selfConversionRestriction.notAllowed" class="label mr5 label-danger">
+          <i class="fa fa-close"></i>
+          Self Conversion
+        </label> 
+        <label *ngSwitchCase="selfConversionRestriction.allowed" class="label mr5 label-success">
+          <i class="fa fa-check"></i>
+          Self Conversion
+        </label> 
+        <label *ngSwitchCase="selfConversionRestriction.allowedOnce" class="label mr5 label-info">
+          <i class="fa fa-check"></i>
+          Self Conversion (only once)
+        </label> 
+        <br> 
+        <label class="label mr5" [class.label-danger]="!campaign.pointBack" [class.label-success]="campaign.pointBack">
           <i class="fa" [class.fa-check]="campaign.pointBack" [class.fa-close]="!campaign.pointBack"></i>
           Reward Site
-        </label>
-        <br>
-        <label class="label mr5" [class.label-danger]="!campaign.selfConversion" [class.label-info]="campaign.selfConversion">
-          <i class="fa" [class.fa-check]="campaign.selfConversion" [class.fa-close]="!campaign.selfConversion"></i>
-          Self Conversion
         </label>
       </p>
     </div>
