@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Campaign } from '../../../../shared/models';
-import { CampaignService, SiteService, StringService } from '../../../../shared/services';
+import { CampaignService, SiteService } from '../../../../shared/services';
 
 @Component( {
     templateUrl: 'affiliated-campaigns.component.html',
@@ -13,7 +13,7 @@ export class AffiliatedCampaignsComponent {
     isLoading: boolean;
     isFailed: boolean;
 
-    constructor( private campaignService: CampaignService, private siteService: SiteService, private stringService: StringService ) { }
+    constructor( private campaignService: CampaignService, private siteService: SiteService ) { }
 
     ngOnInit() {
         this.isLoading = true;

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Campaign } from '../../../../shared/models';
-import { CampaignService, SiteService, StringService } from '../../../../shared/services';
+import { CampaignService, SiteService } from '../../../../shared/services';
 
 @Component( {
     templateUrl: 'rejected-campaigns.component.html',
@@ -15,7 +15,7 @@ export class RejectedCampaignsComponent {
     isFailed: boolean;
     isApplied: boolean;
 
-    constructor( private router: Router, private route: ActivatedRoute, private campaignService: CampaignService, private siteService: SiteService, private stringService: StringService ) { }
+    constructor( private router: Router, private route: ActivatedRoute, private campaignService: CampaignService, private siteService: SiteService ) { }
 
     ngOnInit() {
         this.isLoading = true;
