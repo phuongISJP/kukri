@@ -1,4 +1,4 @@
-import { Component, trigger, state, style, transition, animate } from '@angular/core';
+import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CampaignService, SiteService } from '../../../../../shared/services';
 import { TextLink } from '../../../../../shared/models';
@@ -36,6 +36,9 @@ export class ListTextLinksComponent {
     }
 
     onCopy( isCopied: boolean, copiedTextLink: TextLink ) {
+        this.isFailed = false;
+        this.isCopied = false;
+        
         if ( isCopied ) {
             this.copiedTextLink = copiedTextLink;
             this.isCopied = true;
