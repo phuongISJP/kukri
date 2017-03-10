@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform, Injectable } from '@angular/core';
-import { Item, Campaign } from '../../models'
+import { Campaign } from '../../models'
 
 /**
  * Filter campaigns by a keyword.

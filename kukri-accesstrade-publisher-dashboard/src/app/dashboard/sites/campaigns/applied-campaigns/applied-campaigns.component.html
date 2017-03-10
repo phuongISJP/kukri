@@ -17,7 +17,7 @@
             <th class="hidden-xs">Name</th>
             <th class="hidden-xs">Reward</th>
             <th class="hidden-xs">Categories</th>
-            <th class="hidden-xs">Traffic restrictions</th>
+            <th class="hidden-xs">Traffic Restrictions</th>
             <th>Applied On</th>
           </tr>
         </thead>
@@ -28,7 +28,7 @@
               </span></td>
             <td class="hidden-xs">{{campaign.name}}</td>
             <td class="hidden-xs">{{campaign.defaultRewards | rewards}}</td>
-            <td class="hidden-xs">{{campaign.categories | itemNames}}</td>
+            <td class="hidden-xs">{{campaign.categories | itemNames: ', '}}</td>
             <td class="hidden-xs"><label class="label mr5" [class.label-danger]="!campaign.pointBack" [class.label-info]="campaign.pointBack">
                 <i class="fa" [class.fa-check]="campaign.pointBack" [class.fa-close]="!campaign.pointBack"></i>
                 Reward Site
