@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Campaign } from '../../../../shared/models';
+import { CampaignService, SiteService } from '../../../../shared/services';
 import { selfConversionRestriction } from '../../../../shared/constants';
-import { CampaignService, SiteService, StringService } from '../../../../shared/services';
 
 @Component( {
     templateUrl: 'applied-campaigns.component.html'
@@ -14,7 +14,7 @@ export class AppliedCampaignsComponent {
     isLoading: boolean;
     isFailed: boolean;
 
-    constructor( private campaignService: CampaignService, private siteService: SiteService, private stringService: StringService ) { }
+    constructor( private campaignService: CampaignService, private siteService: SiteService ) { }
 
     ngOnInit() {
         this.isLoading = true;

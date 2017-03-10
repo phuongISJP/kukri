@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Campaign } from '../../../../../shared/models';
+import { affiliationStatus } from '../../../../../shared/constants';
+import { CampaignService, SiteService } from '../../../../../shared/services';
 import { affiliationStatus, selfConversionRestriction, budgetType } from '../../../../../shared/constants';
-import { CampaignService, SiteService, StringService } from '../../../../../shared/services';
 
 @Component( {
-    templateUrl: 'show-campaign-details.component.html',
-    providers: [CampaignService]
+    templateUrl: 'show-campaign-details.component.html'
 })
 
 export class ShowCampaignDetailsComponent {
