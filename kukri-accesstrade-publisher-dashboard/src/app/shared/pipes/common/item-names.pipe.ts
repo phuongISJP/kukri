@@ -9,10 +9,10 @@ import { Item } from '../../models'
 export class ItemNamesPipe implements PipeTransform {
 
     transform( items: Item[], separator: string = ', ' ): string {
-        if (!items) {
+        if ( !items ) {
             return '';
         }
-        
+
         return items.map( function( item: Item ) {
             return item.name;
         }).join( separator );

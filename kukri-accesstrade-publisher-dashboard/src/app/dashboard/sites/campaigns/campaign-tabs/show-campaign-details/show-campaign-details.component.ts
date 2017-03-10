@@ -3,10 +3,10 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { Campaign } from '../../../../../shared/models';
 import { affiliationStatus } from '../../../../../shared/constants';
 import { CampaignService, SiteService } from '../../../../../shared/services';
+import { affiliationStatus, selfConversionRestriction, budgetType } from '../../../../../shared/constants';
 
 @Component( {
-    templateUrl: 'show-campaign-details.component.html',
-    providers: [CampaignService]
+    templateUrl: 'show-campaign-details.component.html'
 })
 
 export class ShowCampaignDetailsComponent {
@@ -16,6 +16,8 @@ export class ShowCampaignDetailsComponent {
     campaignId: number;
     campaign: Campaign;
     affiliationStatus: any = affiliationStatus;
+    selfConversionRestriction: any = selfConversionRestriction;
+    budgetType: any = budgetType;
 
     constructor( private campaignService: CampaignService, private siteService: SiteService, private router: Router, private route: ActivatedRoute ) { }
 

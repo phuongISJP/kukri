@@ -17,25 +17,39 @@
             <th class="hidden-xs">Name</th>
             <th class="hidden-xs">Reward</th>
             <th class="hidden-xs">Categories</th>
-            <th class="hidden-xs">Traffic restrictions</th>
+            <th class="hidden-xs">Traffic Restrictions</th>
             <th>Applied On</th>
           </tr>
         </thead>
         <tbody>
           <tr *ngFor="let campaign of campaigns | campaignFilter :keyword">
             <td><span class="imgCont">
-                <img src="http://ventureburn.sndytsvoxozgokstuvcm.netdna-cdn.com/wp-content/uploads/2013/08/Lazado-Logo.jpg">
+                <a routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/details">
+                  <img src="http://ventureburn.sndytsvoxozgokstuvcm.netdna-cdn.com/wp-content/uploads/2013/08/Lazado-Logo.jpg">
+                </a>
               </span></td>
             <td class="hidden-xs"><a routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/details">{{campaign.name}}</a></td>
             <td class="hidden-xs" [innerHtml]="campaign.defaultRewards | rewards: '<br>'"></td>
             <td class="hidden-xs">{{campaign.categories | itemNames}}</td>
-            <td class="hidden-xs"><label class="label mr5" [class.label-danger]="!campaign.pointBack" [class.label-info]="campaign.pointBack">
+            <td class="hidden-xs" [ngSwitch]="campaign.selfConversion">
+              <label *ngSwitchCase="selfConversionRestriction.notAllowed" class="label mr5 label-danger">
+                <i class="fa fa-close"></i>
+                Self Conversion
+              </label> 
+              <label *ngSwitchCase="selfConversionRestriction.allowed" class="label mr5 label-success">
+                <i class="fa fa-check"></i>
+                Self Conversion
+              </label> 
+              <label *ngSwitchCase="selfConversionRestriction.allowedOnce" class="label mr5 label-info">
+                <i class="fa fa-check"></i>
+                Self Conversion (only once)
+              </label> 
+              <br> 
+              <label class="label mr5" [class.label-danger]="!campaign.pointBack" [class.label-success]="campaign.pointBack">
                 <i class="fa" [class.fa-check]="campaign.pointBack" [class.fa-close]="!campaign.pointBack"></i>
                 Reward Site
-              </label><br> <label class="label mr5" [class.label-danger]="!campaign.selfConversion" [class.label-info]="campaign.selfConversion">
-                <i class="fa" [class.fa-check]="campaign.selfConversion" [class.fa-close]="!campaign.selfConversion"></i>
-                Self Conversion
-              </label></td>
+              </label>
+            </td>
             <td>{{campaign.appliedDate | date}}</td>
           </tr>
           <tr *ngIf="campaigns.length == 0">

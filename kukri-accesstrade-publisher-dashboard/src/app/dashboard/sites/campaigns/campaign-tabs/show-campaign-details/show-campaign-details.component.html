@@ -1,12 +1,12 @@
 <div *ngIf="isFailed" class="alert alert-danger">Failed to show/apply a campaign. Please try again.</div>
 <div *ngIf="isApplied" class="alert alert-success">Applied successfully.</div>
 <form *ngIf="campaign" role="form" class="form-horizontal ng-pristine ng-valid">
-  <div class="form-group">
+  <div class="form-group display-only">
     <div class="col-md-5 control-label">
       <button class="btn btn-success" type="button" (click)="apply()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">Apply Now</button>
     </div>
   </div>
-  <div class="form-group">
+  <div class="form-group display-only">
     <label class="col-md-2 control-label">Campaign Name</label>
     <div class="col-md-2 control-label">
       <p class="text-left">{{campaign.name}}</p>
@@ -18,37 +18,45 @@
       </p>
     </div>
   </div>
-  <div class="form-group">
+  <div class="form-group display-only">
     <label class="col-md-2 control-label">Categories</label>
     <div class="col-md-2 control-label">
       <p class="text-left">{{campaign.categories | itemNames}}</p>
     </div>
     <label class="col-md-2 control-label">Traffic Restrictions</label>
     <div class="col-md-3 control-label">
-      <p class="text-left">
-        <label class="label mr5" [class.label-danger]="!campaign.pointBack" [class.label-info]="campaign.pointBack">
+      <p class="text-left" [ngSwitch]="campaign.selfConversion">
+        <label *ngSwitchCase="selfConversionRestriction.notAllowed" class="label mr5 label-danger">
+          <i class="fa fa-close"></i>
+          Self Conversion
+        </label> 
+        <label *ngSwitchCase="selfConversionRestriction.allowed" class="label mr5 label-success">
+          <i class="fa fa-check"></i>
+          Self Conversion
+        </label> 
+        <label *ngSwitchCase="selfConversionRestriction.allowedOnce" class="label mr5 label-info">
+          <i class="fa fa-check"></i>
+          Self Conversion (only once)
+        </label> 
+        <br> 
+        <label class="label mr5" [class.label-danger]="!campaign.pointBack" [class.label-success]="campaign.pointBack">
           <i class="fa" [class.fa-check]="campaign.pointBack" [class.fa-close]="!campaign.pointBack"></i>
           Reward Site
-        </label>
-        <br>
-        <label class="label mr5" [class.label-danger]="!campaign.selfConversion" [class.label-info]="campaign.selfConversion">
-          <i class="fa" [class.fa-check]="campaign.selfConversion" [class.fa-close]="!campaign.selfConversion"></i>
-          Self Conversion
         </label>
       </p>
     </div>
   </div>
-  <div class="form-group">
+  <div class="form-group display-only">
     <label class="col-md-2 control-label">Start Date</label>
     <div class="col-md-2 control-label">
-      <p class="text-left">{{campaign.startDate | date }}</p>
+      <p class="text-left">{{campaign.startDate ? (campaign.startDate | date) : '-' }}</p>
     </div>
     <label class="col-md-2 control-label">End Date</label>
     <div class="col-md-3 control-label">
-      <p class="text-left">{{campaign.endDate | date }}</p>
+      <p class="text-left">{{campaign.endDate ? (campaign.endDate | date) : '-' }}</p>
     </div>
   </div>
-  <div class="form-group">
+  <div class="form-group display-only">
     <label class="col-md-2 control-label">Type</label>
     <div class="col-md-2 control-label">
       <p class="text-left">{{campaign.type}}</p>
@@ -58,29 +66,30 @@
       <p class="text-left" [innerHtml]="campaign.defaultRewards | rewards: '<br>'"></p>
     </div>
   </div>
-  <div *ngIf="campaign.categoryRewards && campaign.categoryRewards.length > 0" class="form-group">
+  <div *ngIf="campaign.categoryRewards && campaign.categoryRewards.length > 0" class="form-group display-only">
     <label class="col-md-2 control-label">Rewards (by categories)</label>
     <div class="col-md-6 control-label">
       <pre class="text-left" [innerHtml]="campaign.categoryRewards | rewards: '<br>'"></pre>
     </div>
   </div>
-  <div *ngIf="campaign.budgetType || campaign.budget" class="form-group">
+  <div class="form-group display-only">
     <label class="col-md-2 control-label">Budget Type</label>
     <div class="col-md-2 control-label">
-      <p class="text-left">{{campaign.budgetType}}</p>
+      <p class="text-left">{{campaign.budgetType ? campaign.budgetType : '-' }}</p>
     </div>
     <label class="col-md-2 control-label">Budget Cap</label>
     <div class="col-md-3 control-label">
-      <p class="text-left">{{campaign.budget}}</p>
+      <p *ngIf="campaign.budgetType == budgetType.salesReward || campaign.budgetType == budgetType.clickReward" class="text-left">{{campaign.budget | currency }}</p>
+      <p *ngIf="campaign.budgetType != budgetType.salesReward && campaign.budgetType != budgetType.clickReward" class="text-left">{{campaign.budget ? campaign.budget : '-' }}</p>
     </div>
   </div>
-  <div class="form-group">
+  <div class="form-group display-only">
     <label class="col-md-2 control-label">Description</label>
     <div class="col-md-6 control-label">
       <pre class="text-left">{{campaign.description}}</pre>
     </div>
   </div>
-  <div class="form-group">
+  <div class="form-group display-only">
     <div class="col-md-5 control-label">
       <button class="btn btn-success" type="button" (click)="apply()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">Apply Now</button>
     </div>

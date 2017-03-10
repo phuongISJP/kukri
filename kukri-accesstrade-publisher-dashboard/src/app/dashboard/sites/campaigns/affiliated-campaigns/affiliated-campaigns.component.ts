@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
 import { Campaign } from '../../../../shared/models';
 import { CampaignService, SiteService } from '../../../../shared/services';
+import { selfConversionRestriction } from '../../../../shared/constants';
 
 @Component( {
-    templateUrl: 'affiliated-campaigns.component.html',
-    providers: [CampaignService]
+    templateUrl: 'affiliated-campaigns.component.html'
 })
 
 export class AffiliatedCampaignsComponent {
+    selfConversionRestriction: any = selfConversionRestriction;
     campaigns: Campaign[] = [];
     keyword: string;
     isLoading: boolean;
