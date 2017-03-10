@@ -3,8 +3,7 @@ import { Campaign } from '../../../../shared/models';
 import { CampaignService, SiteService, StringService } from '../../../../shared/services';
 
 @Component( {
-    templateUrl: 'applied-campaigns.component.html',
-    providers: [CampaignService]
+    templateUrl: 'applied-campaigns.component.html'
 })
 
 export class AppliedCampaignsComponent {
