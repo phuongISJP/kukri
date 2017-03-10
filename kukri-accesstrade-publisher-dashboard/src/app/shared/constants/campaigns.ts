@@ -57,3 +57,14 @@ export module selfConversionRestriction {
     export const allowedOnce: string = 'ALLOWED_ONCE';
     export const notAllowed: string = 'NOT_ALLOWED';
 };
+
+/**
+ *  Budget types
+ */
+export module budgetType {
+    export const salesCount: string = 'SALES_COUNT';
+    export const salesReward: string = 'SALES_REWARD';
+    export const clickCount: string = 'CLICK_COUNT';
+    export const clickReward: string = 'CLICK_REWARD';
+    export const dailySalesCount: string = 'DAILY_SALES_COUNT';
+}

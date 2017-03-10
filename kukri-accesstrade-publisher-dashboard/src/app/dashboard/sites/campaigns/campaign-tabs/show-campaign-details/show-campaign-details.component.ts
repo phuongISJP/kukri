@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Campaign } from '../../../../../shared/models';
-import { affiliationStatus, selfConversionRestriction } from '../../../../../shared/constants';
+import { affiliationStatus, selfConversionRestriction, budgetType } from '../../../../../shared/constants';
 import { CampaignService, SiteService, StringService } from '../../../../../shared/services';
 
 @Component( {
@@ -17,6 +17,7 @@ export class ShowCampaignDetailsComponent {
     campaign: Campaign;
     affiliationStatus: any = affiliationStatus;
     selfConversionRestriction: any = selfConversionRestriction;
+    budgetType: any = budgetType;
 
     constructor( private campaignService: CampaignService, private siteService: SiteService, private router: Router, private route: ActivatedRoute ) { }
 
