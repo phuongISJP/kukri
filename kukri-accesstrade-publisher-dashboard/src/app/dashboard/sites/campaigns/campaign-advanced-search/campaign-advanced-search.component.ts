@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ItemGroup, Item, Campaign, Checkbox } from '../../../../shared/models';
-import { categoryGroups, hasCategoryChildren, campaignTypes, affiliationStatuses, affiliationStatus } from '../../../../shared/constants';
+import { categoryGroups, hasCategoryChildren, campaignTypes, affiliationStatuses, affiliationStatus, selfConversionRestriction } from '../../../../shared/constants';
 import { CampaignService, SiteService, CheckboxService } from '../../../../shared/services';
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
 
@@ -12,6 +12,7 @@ export class CampaignAdvancedSearchComponent {
     campaignTypes: Checkbox[] = [];
     affiliationStatus: any = affiliationStatus;
     affiliationStatuses: Checkbox[] = [];
+    selfConversionRestriction: any = selfConversionRestriction;
     keyword: string;
     categoryGroups: ItemGroup[] = categoryGroups;
     hasCategoryChildren: boolean = hasCategoryChildren;

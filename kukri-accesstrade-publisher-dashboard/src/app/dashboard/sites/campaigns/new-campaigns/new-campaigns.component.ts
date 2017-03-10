@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Campaign } from '../../../../shared/models';
+import { selfConversionRestriction } from '../../../../shared/constants';
 import { CampaignService, SiteService, StringService } from '../../../../shared/services';
 
 @Component( {
@@ -8,6 +9,7 @@ import { CampaignService, SiteService, StringService } from '../../../../shared/
 })
 
 export class NewCampaignsComponent {
+    selfConversionRestriction: any = selfConversionRestriction;
     campaigns: Campaign[] = [];
     keyword: string;
     isLoading: boolean;
