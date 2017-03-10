@@ -190,3 +190,11 @@
 .dropdown ul.dropdown-menu {
   min-width: 100%;
 }
+
+
+/*
+  Form styles
+*/
+.form-group {
+  margin-bottom: 0px;
+}
