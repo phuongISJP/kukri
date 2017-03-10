@@ -49,11 +49,11 @@
   <div class="form-group">
     <label class="col-md-2 control-label">Start Date</label>
     <div class="col-md-2 control-label">
-      <p class="text-left">{{campaign.startDate | date }}</p>
+      <p class="text-left">{{campaign.startDate ? (campaign.startDate | date) : '-' }}</p>
     </div>
     <label class="col-md-2 control-label">End Date</label>
     <div class="col-md-3 control-label">
-      <p class="text-left">{{campaign.endDate | date }}</p>
+      <p class="text-left">{{campaign.endDate ? (campaign.endDate | date) : '-' }}</p>
     </div>
   </div>
   <div class="form-group">
@@ -72,14 +72,14 @@
       <pre class="text-left" [innerHtml]="campaign.categoryRewards | rewards: '<br>'"></pre>
     </div>
   </div>
-  <div *ngIf="campaign.budgetType || campaign.budget" class="form-group">
+  <div class="form-group">
     <label class="col-md-2 control-label">Budget Type</label>
     <div class="col-md-2 control-label">
-      <p class="text-left">{{campaign.budgetType}}</p>
+      <p class="text-left">{{campaign.budgetType ? campaign.budgetType : '-' }}</p>
     </div>
     <label class="col-md-2 control-label">Budget Cap</label>
     <div class="col-md-3 control-label">
-      <p class="text-left">{{campaign.budget}}</p>
+      <p class="text-left">{{campaign.budget ? campaign.budget : '-' }}</p>
     </div>
   </div>
   <div class="form-group">
