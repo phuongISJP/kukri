@@ -33,7 +33,9 @@
               </div>
             </td>
             <td><span class="imgCont">
-                <img src="http://ventureburn.sndytsvoxozgokstuvcm.netdna-cdn.com/wp-content/uploads/2013/08/Lazado-Logo.jpg">
+                <a routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/details">
+                  <img src="http://ventureburn.sndytsvoxozgokstuvcm.netdna-cdn.com/wp-content/uploads/2013/08/Lazado-Logo.jpg">
+                </a>
               </span></td>
             <td class="hidden-xs"><a routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/details">{{campaign.name}}</a></td>
             <td class="hidden-xs">{{campaign.defaultRewards | rewards}}</td>

@@ -24,7 +24,9 @@
         <tbody>
           <tr *ngFor="let campaign of campaigns | campaignFilter :keyword">
             <td><span class="imgCont">
-                <img src="http://ventureburn.sndytsvoxozgokstuvcm.netdna-cdn.com/wp-content/uploads/2013/08/Lazado-Logo.jpg">
+                <a routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/details">
+                  <img src="http://ventureburn.sndytsvoxozgokstuvcm.netdna-cdn.com/wp-content/uploads/2013/08/Lazado-Logo.jpg">
+                </a>
               </span></td>
             <td class="hidden-xs"><a routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/details">{{campaign.name}}</a></td>
             <td class="hidden-xs">
@@ -36,7 +38,7 @@
                 <button type="button" class="btn btn-warning fa fa-search icon" title="SEO Content" routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/seo-content" *ngIf="campaign.seoContentAvailable"></button>
               </h3>
             </td>
-            <td class="hidden-xs"  [innerHtml]="campaign.defaultRewards | rewards: '<br>'"></td>
+            <td class="hidden-xs" [innerHtml]="campaign.defaultRewards | rewards: '<br>'"></td>
             <td class="hidden-xs">{{campaign.categories | itemNames}}</td>
             <td class="hidden-xs"><label class="label mr5" [class.label-danger]="!campaign.pointBack" [class.label-info]="campaign.pointBack">
                 <i class="fa" [class.fa-check]="campaign.pointBack" [class.fa-close]="!campaign.pointBack"></i>
