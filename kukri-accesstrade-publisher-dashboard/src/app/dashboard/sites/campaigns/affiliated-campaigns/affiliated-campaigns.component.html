@@ -22,13 +22,13 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let campaign of campaigns | campaignFilter :keyword">
+          <tr *ngFor="let campaign of campaigns | campaignFilter :keyword ">
             <td><span class="imgCont">
                 <a routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/details">
                   <img src="http://ventureburn.sndytsvoxozgokstuvcm.netdna-cdn.com/wp-content/uploads/2013/08/Lazado-Logo.jpg">
                 </a>
               </span></td>
-            <td class="hidden-xs"><a routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/details">{{campaign.name}}</a></td>
+            <td class="hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaignTab.details)">{{campaign.name}}</a></td>
             <td class="hidden-xs">
               <h3>
                 <button type="button" class="btn btn-primary fa fa-photo icon" title="Banner" routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/banners"></button>
