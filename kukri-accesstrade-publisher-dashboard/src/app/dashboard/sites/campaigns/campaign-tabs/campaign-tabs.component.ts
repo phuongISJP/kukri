@@ -1,36 +1,59 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild, ViewContainerRef, ComponentFactory, ComponentFactoryResolver } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { campaignTab, campaignTabs } from "../../../../shared/constants";
-import { StringService } from "../../../../shared/services";
+import { campaignTab } from "../../../../shared/constants";
+import { ShowCampaignDetailsComponent } from './show-campaign-details/show-campaign-details.component';
+import { ListBannersComponent } from './list-banners/list-banners.component';
+import { ListTextLinksComponent } from './list-text-links/list-text-links.component';
+import { ListCustomCreativesComponent } from './list-custom-creatives/list-custom-creatives.component';
+import { ShowProductFeedComponent } from './show-product-feed/show-product-feed.component';
+import { ShowSeoContentComponent } from './show-seo-content/show-seo-content.component';
+import { AppComponent } from '../../../../app.component';
 
 @Component( {
     templateUrl: 'campaign-tabs.component.html'
 })
 
 export class CampaignTabsComponent {
+    @ViewChild( 'campaignTabContent', { read: ViewContainerRef })
+    viewContainerRef: ViewContainerRef;
     campaignTab: any = campaignTab;
     selectedCampaignTab: string;
     campaignId: number;
 
-    constructor( private router: Router, private route: ActivatedRoute, private stringService: StringService ) {
-        this.router.events.subscribe( pathChanged => {
-            this.switchTab();
-        });
-    }
+    constructor( private componentFactoryResolver: ComponentFactoryResolver ) { }
 
     ngOnInit() {
-        this.route.params.subscribe( params => {
-            this.campaignId = parseInt( params['campaignId'] );
-            this.switchTab();
-        });
+        this.switchTab();
     }
 
     switchTab() {
-        for ( let i = 0; i < campaignTabs.length; i++ ) {
-            if ( this.stringService.endsWith( this.router.url, campaignTabs[i] ) ) {
-                this.selectedCampaignTab = campaignTabs[i];
+        let componentFactory: ComponentFactory<any>;
+
+        switch ( this.selectedCampaignTab ) {
+            case this.campaignTab.details:
+                componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowCampaignDetailsComponent );
                 break;
-            }
+            case this.campaignTab.banners:
+                componentFactory = this.componentFactoryResolver.resolveComponentFactory( ListBannersComponent );
+                break;
+            case this.campaignTab.textLinks:
+                componentFactory = this.componentFactoryResolver.resolveComponentFactory( ListTextLinksComponent );
+                break;
+            case this.campaignTab.customCreatives:
+                componentFactory = this.componentFactoryResolver.resolveComponentFactory( ListCustomCreativesComponent );
+                break;
+            case this.campaignTab.productFeed:
+                componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowProductFeedComponent );
+                break;
+            case this.campaignTab.seoContent:
+                componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowSeoContentComponent );
+                break;
+            default:
+                componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowCampaignDetailsComponent );
+                break;
         }
+
+        let componentRef = this.viewContainerRef.createComponent( componentFactory );
+        ( componentRef.instance ).campaignId = this.campaignId;
     }
 }

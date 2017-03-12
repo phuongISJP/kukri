@@ -1,10 +1,6 @@
-<div class="col-md-12">
+<div tabindex="-1" role="dialog" class="modal center-block">
   <div class="panel mb20 table-responsive">
-    <div class="panel-heading">
-      <h4 class="mb5 left">Campaigns > Details</h4>
-    </div>
     <div class="panel-body">
-      <hr>
       <div class="form-container tabs-fill">
         <ul class="nav nav-tabs nav-primary">
           <li [class.active]="selectedCampaignTab == campaignTab.details">
@@ -28,11 +24,12 @@
         </ul>
         <div class="tab-content">
           <div class="tab-pane active" id="tab-vertical-individual">
-            <router-outlet></router-outlet>
+			<template #campaignTabContent></template>
           </div>
         </div>
       </div>
     </div>
   </div>
 </div>
+<div class="modal-backdrop in"></div>
 <loader [isLoaderVisible]="isLoading"></loader>
