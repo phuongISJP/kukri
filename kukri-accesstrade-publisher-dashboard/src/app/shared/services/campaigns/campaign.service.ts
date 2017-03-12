@@ -2,10 +2,10 @@ import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
-import { ApiService } from './common';
-import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe } from '../pipes';
-import { Campaign, ItemGroup, Checkbox, TextLink } from '../models';
-import { apiParamValueSeparator, apiParamSeparator } from '../constants';
+import { ApiService } from '../common';
+import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe } from '../../pipes';
+import { Campaign, ItemGroup, Checkbox, TextLink } from '../../models';
+import { apiParamValueSeparator, apiParamSeparator } from '../../constants';
 
 @Injectable()
 export class CampaignService {
