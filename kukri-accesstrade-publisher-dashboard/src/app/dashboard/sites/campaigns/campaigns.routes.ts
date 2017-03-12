@@ -41,8 +41,7 @@ export const CampaignsRoutes: Routes = [
                 path: 'search',
                 component: CampaignAdvancedSearchComponent,
                 pathMatch: 'full'
-            },
-            ...CampaignTabsRoutes
+            }
         ]
     }
 ];
