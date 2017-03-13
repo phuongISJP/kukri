@@ -5,25 +5,25 @@
       <div class="form-group">
         <label class="col-md-2 control-label">Landing Page Url</label>
         <div class="col-md-5 control-label">
-          <input type="url" class="form-control" name="landingPageUrl" url required>
+          <input type="url" class="form-control" name="landingUrl" [(ngModel)]="newCustomCreative.landingUrl" url required>
         </div>
       </div>
       <div class="form-group">
-        <label class="col-md-2 control-label">Image Url (optional)</label>
+        <label class="col-md-2 control-label">Image Url</label>
         <div class="col-md-5 control-label">
-          <input type="url" class="form-control" name="bannerImageUrl" url required>
+          <input type="url" class="form-control" name="imageUrl" [(ngModel)]="newCustomCreative.imageUrl" url>
         </div>
       </div>
       <div class="form-group">
-        <label class="col-md-2 control-label">Caption (optional)</label>
+        <label class="col-md-2 control-label">Caption</label>
         <div class="col-md-5 control-label">
-          <input type="text" class="form-control" name="caption" url required>
+          <input type="text" class="form-control" name="caption" [(ngModel)]="newCustomCreative.caption" url>
         </div>
       </div>
       <div class="form-group">
-        <label class="col-md-2 control-label">Creative Name (optional)</label>
+        <label class="col-md-2 control-label">Creative Name</label>
         <div class="col-md-5 control-label">
-          <input type="text" class="form-control" name="caption" url required>
+          <input type="text" class="form-control" name="name" [(ngModel)]="newCustomCreative.name" url>
         </div>
       </div>
       <div class="form-group">
@@ -86,13 +86,10 @@
         </tr>
       </thead>
       <tbody>
-        <tr role="row">
-          <td colspan="1"><a href="javascript:;">Blog Top Banner</a></td>
+        <tr *ngFor="let customCreative of customCreatives" role="row">
+          <td colspan="1"><a href="javascript:;">{{customCreative.name}}</a></td>
         </tr>
-        <tr role="row">
-          <td colspan="1"><a href="javascript:;">Blog Side Banner</a></td>
-        </tr>
-        <tr role="row">
+        <tr *ngIf="customCreatives.length == 0" role="row">
           <td colspan="1">You don't have any custom creatives at the moment.</td>
         </tr>
       </tbody>
