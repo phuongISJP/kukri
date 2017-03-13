@@ -1,8 +1,8 @@
 <div tabindex="-1" role="dialog" class="modal modal-fullscreen center-block">
   <div class="panel mb20 table-responsive">
     <div class="panel-heading">
-      <h4 class="mb5 left">{{campaignMame}}</h4>
-      <h4 class="mb5 right">
+      <h4 class="mb5 left">{{campaignName}}</h4>
+      <h4 class="right">
         <button class="btn btn-danger" type="button" (click)="close()">Close</button>
       </h4>
     </div>
@@ -11,37 +11,37 @@
       <div class="form-container tabs-fill">
         <ul class="nav nav-tabs nav-primary">
           <li [class.active]="selectedCampaignTab == campaignTab.details">
-            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/details">
+            <a href="javascript:;" (click)="showTab(campaignTab.details)">
               <i class="fa fa-list-alt">&nbsp;</i>
               Details
             </a>
           </li>
           <li [class.active]="selectedCampaignTab == campaignTab.banners">
-            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/banners">
+            <a href="javascript:;" (click)="showTab(campaignTab.banners)">
               <i class="fa fa-photo">&nbsp;</i>
               Banners
             </a>
           </li>
           <li [class.active]="selectedCampaignTab == campaignTab.textLinks">
-            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/text-links">
+            <a href="javascript:;" (click)="showTab(campaignTab.textLinks)">
               <i class="fa fa-pencil">&nbsp;</i>
               Text Links
             </a>
           </li>
           <li [class.active]="selectedCampaignTab == campaignTab.customCreatives">
-            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/custom-creatives">
+            <a href="javascript:;" (click)="showTab(campaignTab.customCreatives)">
               <i class="fa fa-gears">&nbsp;</i>
               Custom Creatives
             </a>
           </li>
           <li [class.active]="selectedCampaignTab == campaignTab.productFeed">
-            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/product-feed">
+            <a href="javascript:;" (click)="showTab(campaignTab.productFeed)">
               <i class="fa fa-gift">&nbsp;</i>
               Product Feed
             </a>
           </li>
           <li [class.active]="selectedCampaignTab == campaignTab.seoContent">
-            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/seo-content">
+            <a href="javascript:;" (click)="showTab(campaignTab.seoContent)">
               <i class="fa fa-search">&nbsp;</i>
               SEO Contents
             </a>

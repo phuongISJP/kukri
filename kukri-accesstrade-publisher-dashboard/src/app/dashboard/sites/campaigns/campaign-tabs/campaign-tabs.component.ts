@@ -20,7 +20,7 @@ export class CampaignTabsComponent {
     campaignTab: any = campaignTab;
     selectedCampaignTab: string;
     campaignId: number;
-    campaignMame: string;
+    campaignName: string;
     isModalOpened: boolean;
 
     constructor( private componentFactoryResolver: ComponentFactoryResolver, private scrollService: ScrollService, private campaignTabService: CampaignTabService ) { }
@@ -35,8 +35,9 @@ export class CampaignTabsComponent {
     }
 
     switchTab() {
+        this.viewContainerRef.clear();
+        
         let componentFactory: ComponentFactory<any>;
-    
         switch ( this.selectedCampaignTab ) {
             case this.campaignTab.details:
                 componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowCampaignDetailsComponent );
@@ -60,9 +61,14 @@ export class CampaignTabsComponent {
                 componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowCampaignDetailsComponent );
                 break;
         }
-
+        
         let componentRef = this.viewContainerRef.createComponent( componentFactory );
         ( componentRef.instance ).campaignId = this.campaignId;
+    }
+    
+    showTab( tab: string ) {
+        this.selectedCampaignTab = tab;
+        this.switchTab();
     }
 
     close() {

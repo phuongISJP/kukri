@@ -32,7 +32,7 @@ export class AffiliatedCampaignsComponent {
         );
     }
     
-    showCampaign(id: number, tab: string) {
-        this.campaignTabService.selectCampaign(id, tab);
+    showCampaign(id: number, name: string, tab: string) {
+        this.campaignTabService.selectCampaign(id, name, tab);
     }
 }

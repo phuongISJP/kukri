@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Campaign } from '../../../../shared/models';
-import { CampaignService, SiteService } from '../../../../shared/services';
-import { selfConversionRestriction } from '../../../../shared/constants';
+import { CampaignService, SiteService, CampaignTabService } from '../../../../shared/services';
+import { selfConversionRestriction, campaignTab } from '../../../../shared/constants';
 
 @Component( {
     templateUrl: 'new-campaigns.component.html'
@@ -10,13 +10,14 @@ import { selfConversionRestriction } from '../../../../shared/constants';
 
 export class NewCampaignsComponent {
     selfConversionRestriction: any = selfConversionRestriction;
+    campaignTab: any = campaignTab;
     campaigns: Campaign[] = [];
     keyword: string;
     isLoading: boolean;
     isFailed: boolean;
     isApplied: boolean;
 
-    constructor( private router: Router, private route: ActivatedRoute, private campaignService: CampaignService, private siteService: SiteService ) { }
+    constructor( private campaignTabService: CampaignTabService, private router: Router, private route: ActivatedRoute, private campaignService: CampaignService, private siteService: SiteService ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -62,5 +63,9 @@ export class NewCampaignsComponent {
                 this.isLoading = false;
             }
         );
+    }
+    
+    showCampaign(id: number, name: string, tab: string) {
+        this.campaignTabService.selectCampaign(id, name, tab);
     }
 }

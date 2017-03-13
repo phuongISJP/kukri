@@ -31,7 +31,7 @@ export class CampaignsComponent {
         let componentFactory: ComponentFactory<any> = this.componentFactoryResolver.resolveComponentFactory( CampaignTabsComponent );
         let componentRef = this.viewContainerRef.createComponent( componentFactory );
         ( componentRef.instance ).campaignId = id;
-        ( componentRef.instance ).campaignMame = name;
+        ( componentRef.instance ).campaignName = name;
         ( componentRef.instance ).selectedCampaignTab = tab;
     }
 
