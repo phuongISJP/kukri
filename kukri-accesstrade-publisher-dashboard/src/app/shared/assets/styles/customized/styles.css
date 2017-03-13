@@ -198,3 +198,11 @@
 .form-group.display-only {
   margin-bottom: 0px;
 }
+
+/*
+  Pre TAG styles
+*/
+.pre-scrollable {
+    max-height: 200px;
+    overflow-y: scroll;
+}

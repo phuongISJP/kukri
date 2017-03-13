@@ -1,61 +1,34 @@
 <form role="form" class="form-horizontal ng-pristine ng-valid">
-  <div *ngIf="isFailed" class="alert alert-danger">Failed to show the SEO contents. Please try again.</div>
-  <div class="form-group">
+  <div *ngIf="isFailed" class="alert alert-danger">Failed to show the SEO contents or request approval. Please try again.</div>
+  <div *ngIf="isRequested" class="alert alert-success">Requested successfully.</div>
+  <div *ngIf="seoContents && seoContents.length > 0" class="form-group">
     <label class="col-md-2 control-label">Page with SEO Contents</label>
     <div class="col-md-6 control-label">
-      <input type="url" class="form-control" name="url" placeholder="http://your.site.com/page/" url required>
+      <input type="url" class="form-control" name="seoContentsUrl" placeholder="http://your.site.com/page/" [(ngModel)]="seoContentsUrl" #seoContentsUrlValidation="ngModel" url required>
+      <p *ngIf="seoContentsUrlValidation.errors?.required" class="text-danger text-right xmedium">Required</p>
+      <p *ngIf="seoContentsUrlValidation.errors?.url" class="text-danger text-right xmedium">Url is not correct</p>
     </div>
     <div class="col-md-1 control-label">
-      <button class="btn btn-success" type="button">Request Approval</button>
+      <button class="btn btn-success" type="button" (click)="requestApproval()" [disabled]="seoContentsUrlValidation.errors">Request Approval</button>
     </div>
   </div>
-  <div class="form-group">
-    <label class="col-md-2 control-label">SEO Content 1</label>
+  <div *ngFor="let seoContent of seoContents" class="form-group">
+    <div *ngIf="isCopied && seoContent.description == copiedSeoContent.description" class="row ">
+      <label class="col-md-2 control-label"></label>
+      <div class="col-md-6 alert alert-success">Html code of seo content "{{copiedSeoContent.description}}" is copied.</div>
+    </div>
+    <label class="col-md-2 control-label">{{seoContent.description}}</label>
     <div class="col-md-6 control-label">
-      <pre class="text-left">
-<![CDATA[
-<table style="height: 100px;">
-  <tbody>
-    <tr>
-      <td class="align-baseline">baseline</td>
-      <td class="align-top">top</td>
-      <td class="align-middle">middle</td>
-      <td class="align-bottom">bottom</td>
-      <td class="align-text-top">text-top</td>
-      <td class="align-text-bottom">text-bottom</td>
-    </tr>
-  </tbody>
-</table>
-]]>
+      <pre class="text-left pre-scrollable">
+        <![CDATA[{{seoContent.content}}]]>
       </pre>
     </div>
     <div class="col-md-1 control-label">
-      <button class="btn btn-info" type="button">Copy</button>
+      <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="seoContent.content" (onClip)="onCopy($event, seoContent)"></button>
     </div>
   </div>
-  <div class="form-group">
-    <label class="col-md-2 control-label">SEO Content 2</label>
-    <div class="col-md-6 control-label">
-      <pre class="text-left">
-<![CDATA[
-<table style="height: 100px;">
-  <tbody>
-    <tr>
-      <td class="align-baseline">baseline</td>
-      <td class="align-top">top</td>
-      <td class="align-middle">middle</td>
-      <td class="align-bottom">bottom</td>
-      <td class="align-text-top">text-top</td>
-      <td class="align-text-bottom">text-bottom</td>
-    </tr>
-  </tbody>
-</table>
-]]>
-      </pre>
-    </div>
-    <div class="col-md-1 control-label">
-      <button class="btn btn-info" type="button">Copy</button>
-    </div>
+  <div *ngIf="seoContents.length == 0" class="form-group">
+    There are no seo contents available at the moment.
   </div>
 </form>
 <loader [isLoaderVisible]="isLoading"></loader>

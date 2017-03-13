@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 import { ApiService } from './common';
 import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe } from '../pipes';
-import { Campaign, ItemGroup, Checkbox, TextLink } from '../models';
+import { Campaign, ItemGroup, Checkbox, TextLink, SeoContent } from '../models';
 import { apiParamValueSeparator, apiParamSeparator } from '../constants';
 
 @Injectable()
@@ -77,5 +77,17 @@ export class CampaignService {
     
     listTextLinks( siteId: number, campaignId: number ): Observable<TextLink[]> {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/text` );
+    }
+    
+    listSeoContents( siteId: number, campaignId: number ): Observable<SeoContent[]> {
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/seocontents` );
+    }
+    
+    requestSeoContentsApproval( siteId: number, campaignId: number[], url: string ): Observable<boolean> {
+        return this.apiService.postDataAndExtractResult( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/seocontents`,
+            {
+                "url": url
+            }
+        );
     }
 }
