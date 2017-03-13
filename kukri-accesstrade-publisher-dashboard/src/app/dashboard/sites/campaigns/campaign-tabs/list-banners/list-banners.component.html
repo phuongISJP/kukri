@@ -13,14 +13,14 @@
   <tbody>
     <tr *ngFor="let bannerGroup of bannerGroups">
       <td>{{bannerGroup.name}}</td>
-      <td><span class="imgCont">
+      <td><span class="image-banner">
           <img src="{{bannerGroup.imageUrl}}">
         </span></td>
       <td>{{bannerGroup.description}}</td>
-      <td><label *ngFor="let banner of bannerGroup.creatives" class="label mr5 label-info" [clip]="banner.imageLink" (onClip)="onCopy($event, banner)">{{banner.width}} x {{banner.height}}</label><br></td>
-      <td><label *ngFor="let banner of bannerGroup.creatives" class="label mr5 label-success">{{banner.width}} x {{banner.height}}</label><br></td>
+      <td><label *ngFor="let banner of bannerGroup.creatives" class="label mr5 label-info label-clickable" [clip]="banner.imageLink" (onClip)="onCopy($event, banner)">{{banner.width}} x {{banner.height}}</label><br></td>
+      <td><label *ngFor="let banner of bannerGroup.creatives" class="label mr5 label-success label-clickable">{{banner.width}} x {{banner.height}}</label><br></td>
     </tr>
-    <tr>
+    <tr *ngIf="bannerGroups.length == 0">
       <td colspan="4">There are no banners available at the moment.</td>
     </tr>
   </tbody>
