@@ -1,6 +1,7 @@
 import { Component, ViewChild, ViewContainerRef, ComponentFactory, ComponentFactoryResolver } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { campaignTab } from "../../../../shared/constants";
+import { ScrollService, CampaignTabService } from "../../../../shared/services";
 import { ShowCampaignDetailsComponent } from './show-campaign-details/show-campaign-details.component';
 import { ListBannersComponent } from './list-banners/list-banners.component';
 import { ListTextLinksComponent } from './list-text-links/list-text-links.component';
@@ -19,16 +20,23 @@ export class CampaignTabsComponent {
     campaignTab: any = campaignTab;
     selectedCampaignTab: string;
     campaignId: number;
+    campaignMame: string;
+    isModalOpened: boolean;
 
-    constructor( private componentFactoryResolver: ComponentFactoryResolver ) { }
+    constructor( private componentFactoryResolver: ComponentFactoryResolver, private scrollService: ScrollService, private campaignTabService: CampaignTabService ) { }
 
     ngOnInit() {
+        
+        // disable scrolls on background pages when modal is opened.
+        this.isModalOpened = true;
+        this.scrollService.changeScrollStyle( this.isModalOpened );
+        
         this.switchTab();
     }
 
     switchTab() {
         let componentFactory: ComponentFactory<any>;
-
+    
         switch ( this.selectedCampaignTab ) {
             case this.campaignTab.details:
                 componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowCampaignDetailsComponent );
@@ -55,5 +63,14 @@ export class CampaignTabsComponent {
 
         let componentRef = this.viewContainerRef.createComponent( componentFactory );
         ( componentRef.instance ).campaignId = this.campaignId;
+    }
+
+    close() {
+       
+        // enable scrolls on background pages when modal is closed.
+        this.isModalOpened = false;
+        this.scrollService.changeScrollStyle( this.isModalOpened );
+
+        this.campaignTabService.closeTabs();
     }
 }

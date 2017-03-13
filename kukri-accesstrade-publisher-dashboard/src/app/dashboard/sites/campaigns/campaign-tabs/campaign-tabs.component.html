@@ -1,30 +1,55 @@
-<div tabindex="-1" role="dialog" class="modal center-block">
+<div tabindex="-1" role="dialog" class="modal modal-fullscreen center-block">
   <div class="panel mb20 table-responsive">
+    <div class="panel-heading">
+      <h4 class="mb5 left">{{campaignMame}}</h4>
+      <h4 class="mb5 right">
+        <button class="btn btn-danger" type="button" (click)="close()">Close</button>
+      </h4>
+    </div>
     <div class="panel-body">
+      <hr>
       <div class="form-container tabs-fill">
         <ul class="nav nav-tabs nav-primary">
           <li [class.active]="selectedCampaignTab == campaignTab.details">
-            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/details"><i class="fa fa-list-alt">&nbsp;</i>Details</a>
+            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/details">
+              <i class="fa fa-list-alt">&nbsp;</i>
+              Details
+            </a>
           </li>
           <li [class.active]="selectedCampaignTab == campaignTab.banners">
-            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/banners"><i class="fa fa-photo">&nbsp;</i>Banners</a>
+            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/banners">
+              <i class="fa fa-photo">&nbsp;</i>
+              Banners
+            </a>
           </li>
           <li [class.active]="selectedCampaignTab == campaignTab.textLinks">
-            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/text-links"><i class="fa fa-pencil">&nbsp;</i>Text Links</a>
+            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/text-links">
+              <i class="fa fa-pencil">&nbsp;</i>
+              Text Links
+            </a>
           </li>
           <li [class.active]="selectedCampaignTab == campaignTab.customCreatives">
-            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/custom-creatives"><i class="fa fa-gears">&nbsp;</i>Custom Creatives</a>
+            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/custom-creatives">
+              <i class="fa fa-gears">&nbsp;</i>
+              Custom Creatives
+            </a>
           </li>
           <li [class.active]="selectedCampaignTab == campaignTab.productFeed">
-            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/product-feed"><i class="fa fa-gift">&nbsp;</i>Product Feed</a>
+            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/product-feed">
+              <i class="fa fa-gift">&nbsp;</i>
+              Product Feed
+            </a>
           </li>
           <li [class.active]="selectedCampaignTab == campaignTab.seoContent">
-            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/seo-content"><i class="fa fa-search">&nbsp;</i>SEO Contents</a>
+            <a routerLink="/dashboard/sites/campaigns/{{campaignId}}/tabs/seo-content">
+              <i class="fa fa-search">&nbsp;</i>
+              SEO Contents
+            </a>
           </li>
         </ul>
         <div class="tab-content">
           <div class="tab-pane active" id="tab-vertical-individual">
-			<template #campaignTabContent></template>
+            <template #campaignTabContent></template>
           </div>
         </div>
       </div>
