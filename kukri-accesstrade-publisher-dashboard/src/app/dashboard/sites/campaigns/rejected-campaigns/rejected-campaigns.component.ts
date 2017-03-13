@@ -1,21 +1,22 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Campaign } from '../../../../shared/models';
-import { CampaignService, SiteService, StringService } from '../../../../shared/services';
+import { CampaignService, SiteService } from '../../../../shared/services';
+import { selfConversionRestriction } from '../../../../shared/constants';
 
 @Component( {
-    templateUrl: 'rejected-campaigns.component.html',
-    providers: [CampaignService]
+    templateUrl: 'rejected-campaigns.component.html'
 })
 
 export class RejectedCampaignsComponent {
+    selfConversionRestriction: any = selfConversionRestriction;
     campaigns: Campaign[] = [];
     keyword: string;
     isLoading: boolean;
     isFailed: boolean;
     isApplied: boolean;
 
-    constructor( private router: Router, private route: ActivatedRoute, private campaignService: CampaignService, private siteService: SiteService, private stringService: StringService ) { }
+    constructor( private router: Router, private route: ActivatedRoute, private campaignService: CampaignService, private siteService: SiteService ) { }
 
     ngOnInit() {
         this.isLoading = true;

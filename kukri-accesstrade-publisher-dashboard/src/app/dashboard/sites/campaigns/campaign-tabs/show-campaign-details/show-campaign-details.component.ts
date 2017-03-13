@@ -1,5 +1,9 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
+import { Campaign } from '../../../../../shared/models';
+import { affiliationStatus } from '../../../../../shared/constants';
+import { CampaignService, SiteService } from '../../../../../shared/services';
+import { affiliationStatus, selfConversionRestriction, budgetType } from '../../../../../shared/constants';
 
 @Component( {
     templateUrl: 'show-campaign-details.component.html'
@@ -8,17 +12,56 @@ import { Router, ActivatedRoute } from '@angular/router';
 export class ShowCampaignDetailsComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
+    isApplied: boolean;
     campaignId: number;
+    campaign: Campaign;
+    affiliationStatus: any = affiliationStatus;
+    selfConversionRestriction: any = selfConversionRestriction;
+    budgetType: any = budgetType;
 
-    constructor( private router: Router, private route: ActivatedRoute ) { }
+    constructor( private campaignService: CampaignService, private siteService: SiteService, private router: Router, private route: ActivatedRoute ) { }
 
     ngOnInit() {
         this.isLoading = true;
-        
-        this.route.params.subscribe( params => {
-            this.campaignId = parseInt( params['campaignId'] );
-        });
 
-        this.isLoading = false;
+        this.route.parent.params
+            .flatMap( params => {
+                this.campaignId = parseInt( params['campaignId'] );
+                return this.campaignService.getCampaignDetails( this.siteService.getCurrentSiteId(), this.campaignId );
+            })
+            .subscribe(( campaign: Campaign ) => {
+                this.campaign = campaign;
+                this.isLoading = false;
+            }, error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            });
+    }
+
+    apply() {
+        this.isLoading = true;
+        this.isApplied = false;
+        this.isFailed = false;
+        
+        let siteId = this.siteService.getCurrentSiteId();
+        let selectedCampaignIds: number[] = [this.campaignId];
+
+        this.campaignService.applyCampaigns(siteId, selectedCampaignIds).subscribe(
+            ( isApplied: boolean ) => {
+                if (isApplied) {
+                    this.isApplied = isApplied;
+                    this.ngOnInit();
+                } else {
+                    this.isFailed = true; 
+                    this.isLoading = false; 
+                }
+                
+                
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
     }
 }

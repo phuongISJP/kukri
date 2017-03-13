@@ -1,9 +1,44 @@
-import { NgModule } from '@angular/core';
-import { RewardsPipe, CurrencyPipe, ItemNamesPipe, SiteStatusIconClassPipe, CampaignFilterPipe, CampaignSelectedPipe, TaxLayerStatusIconClassPipe } from '../pipes';
+import {
+    RewardsPipe,
+    CurrencyPipe,
+    ItemNamesPipe,
+    ItemValuesPipe,
+    SiteStatusIconClassPipe,
+    AffiliationStatusIconClassPipe,
+    CampaignFilterPipe,
+    CheckboxFilterPipe,
+    CheckboxNamesPipe,
+    CampaignSelectedPipe,
+    TaxLayerStatusIconClassPipe
+} from '../pipes';
 
 @NgModule( {
-    declarations: [RewardsPipe, CurrencyPipe, ItemNamesPipe, SiteStatusIconClassPipe, CampaignFilterPipe, CampaignSelectedPipe, TaxLayerStatusIconClassPipe],
-    exports: [RewardsPipe, CurrencyPipe, ItemNamesPipe, SiteStatusIconClassPipe, CampaignFilterPipe, CampaignSelectedPipe, TaxLayerStatusIconClassPipe]
+    declarations: [
+        RewardsPipe,
+        CurrencyPipe,
+        ItemNamesPipe,
+        ItemValuesPipe,
+        SiteStatusIconClassPipe,
+        AffiliationStatusIconClassPipe,
+        CampaignFilterPipe,
+        CheckboxFilterPipe,
+        CheckboxNamesPipe,
+        CampaignSelectedPipe, 
+        TaxLayerStatusIconClassPipe
+    ],
+    exports: [
+        RewardsPipe,
+        CurrencyPipe,
+        ItemNamesPipe,
+        ItemValuesPipe,
+        SiteStatusIconClassPipe,
+        AffiliationStatusIconClassPipe,
+        CampaignFilterPipe,
+        CheckboxFilterPipe,
+        CheckboxNamesPipe,
+        CampaignSelectedPipe, 
+        TaxLayerStatusIconClassPipe
+    ]
 })
 
 export class PipesModule { }
