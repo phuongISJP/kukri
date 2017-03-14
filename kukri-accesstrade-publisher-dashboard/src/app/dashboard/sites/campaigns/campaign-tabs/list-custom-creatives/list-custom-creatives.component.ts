@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CampaignService, SiteService } from '../../../../../shared/services';
-import { CustomCreative } from '../../../../../shared/models';
+import { CustomCreative, SubId, SubIdGroup } from '../../../../../shared/models';
+import { siteSubIdLimit } from '../../../../../shared/constants';
 
 @Component( {
     templateUrl: 'list-custom-creatives.component.html'
@@ -12,11 +13,13 @@ export class ListCustomCreativesComponent {
     isFailed: boolean = false;
     isCopied: boolean = false;
     isCopyFailed: boolean = false;
-    isModalOpened: boolean = false;
+    isModalVisible: boolean = false;
+    hasInvalidSubId = false;
     campaignId: number;
     siteId: number;
     newCustomCreative: CustomCreative = new CustomCreative();
     selectedCustomCreative: CustomCreative = new CustomCreative();
+    copiedLink: string;
     customCreatives: CustomCreative[] = [];
 
     constructor( private campaignService: CampaignService, private siteService: SiteService, private route: ActivatedRoute ) { }
@@ -30,20 +33,42 @@ export class ListCustomCreativesComponent {
                 this.campaignId = parseInt( params['campaignId'] );
                 return this.campaignService.listCustomCreatives( this.siteId, this.campaignId );
             })
-            .subscribe(( customCreatives: CustomCreative[] ) => {
+            .flatMap(( customCreatives: CustomCreative[] ) => {
                 this.customCreatives = customCreatives;
+                return this.siteService.listSubIds( this.siteId );
+            })
+            .subscribe(( subIdGroup: SubIdGroup ) => {
+                for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
+                    if ( subIdGroup.subIds[i] ) {
+                        this.newCustomCreative.subIds.push( subIdGroup.subIds[i] );
+                    } else {
+                        this.newCustomCreative.subIds.push( new SubId() );
+                    }
+                }
+
                 this.isLoading = false;
-            }, error => {
+            },
+            error => {
                 this.isFailed = true;
                 this.isLoading = false;
             });
     }
 
-    onCopy( isCopied: boolean, copiedCustomCreative: CustomCreative ) {
+    showModal( customCreative: CustomCreative ) {
+        this.selectedCustomCreative = customCreative;
+        this.isModalVisible = true;
+    }
+
+    closeModal() {
+        this.isModalVisible = false;
+    }
+
+    onCopy( isCopied: boolean, copiedLink: string ) {
         this.isCopyFailed = false;
         this.isCopied = false;
 
         if ( isCopied ) {
+            this.copiedLink = copiedLink;
             this.isCopied = true;
         } else {
             this.isCopyFailed = true;
@@ -52,13 +77,13 @@ export class ListCustomCreativesComponent {
 
     generate() {
         this.isLoading = true;
-        this.isModalOpened = false;
+        this.isModalVisible = false;
         this.isFailed = false;
 
         this.campaignService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative ).subscribe(
             ( generatedCustomCreative: CustomCreative ) => {
                 this.selectedCustomCreative = generatedCustomCreative;
-                this.isModalOpened = true;
+                this.isModalVisible = true;
                 this.ngOnInit();
             },
             error => {
@@ -66,5 +91,18 @@ export class ListCustomCreativesComponent {
                 this.isLoading = false;
             }
         );
+    }
+
+    validateSubIds(): void {
+        for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
+            if ( !this.newCustomCreative.subIds[i].name && this.newCustomCreative.subIds[i].value
+                || this.newCustomCreative.subIds[i].name && !this.newCustomCreative.subIds[i].value ) {
+                this.hasInvalidSubId = true;
+
+                return;
+            }
+        }
+
+        this.hasInvalidSubId = false;
     }
 }

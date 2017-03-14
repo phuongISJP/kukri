@@ -8,7 +8,7 @@ export class CustomCreative {
     affiliateLink: string;
     textLink: string; 
     imageLink: string;
-    subIds: Item[];
+    subIds: Item[] = [];
 
     constructor() { }
 }

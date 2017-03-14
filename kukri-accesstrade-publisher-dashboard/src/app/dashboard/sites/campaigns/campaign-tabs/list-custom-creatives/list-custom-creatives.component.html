@@ -1,99 +1,129 @@
 <div class="row">
-  <div class="col-md-8">
+  <div class="col-md-10">
     <form role="form" class="form-horizontal ng-pristine ng-valid">
       <div *ngIf="isFailed" class="alert alert-danger">Failed to show the custom creatives. Please try again.</div>
       <div class="form-group">
-        <label class="col-md-2 control-label">Landing Page Url</label>
-        <div class="col-md-5 control-label">
-          <input type="url" class="form-control" name="landingUrl" [(ngModel)]="newCustomCreative.landingUrl" url required>
+        <label class="col-md-2 control-label">Landing Url</label>
+        <div class="col-md-4 control-label">
+          <input type="url" class="form-control" name="landingUrl" [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" url required>
+          <p *ngIf="landingUrlValidation.errors?.required" class="text-danger text-right xmedium">Required</p>
+          <p *ngIf="landingUrlValidation.errors?.url" class="text-danger text-right xmedium">Url is not correct</p>
+        </div>
+        <label class="col-md-2 control-label">Caption</label>
+        <div class="col-md-2 control-label">
+          <input type="text" class="form-control" name="caption" [(ngModel)]="newCustomCreative.caption">
         </div>
       </div>
       <div class="form-group">
         <label class="col-md-2 control-label">Image Url</label>
-        <div class="col-md-5 control-label">
-          <input type="url" class="form-control" name="imageUrl" [(ngModel)]="newCustomCreative.imageUrl" url>
+        <div class="col-md-4 control-label">
+          <input type="url" class="form-control" name="imageUrl" [(ngModel)]="newCustomCreative.imageUrl" #imageUrlValidation="ngModel" url>
+          <p *ngIf="imageUrlValidation.errors?.url" class="text-danger text-right xmedium">Url is not correct</p>
         </div>
-      </div>
-      <div class="form-group">
-        <label class="col-md-2 control-label">Caption</label>
-        <div class="col-md-5 control-label">
-          <input type="text" class="form-control" name="caption" [(ngModel)]="newCustomCreative.caption" url>
-        </div>
-      </div>
-      <div class="form-group">
         <label class="col-md-2 control-label">Creative Name</label>
-        <div class="col-md-5 control-label">
-          <input type="text" class="form-control" name="name" [(ngModel)]="newCustomCreative.name" url>
+        <div class="col-md-2 control-label">
+          <input type="text" class="form-control" name="name" [(ngModel)]="newCustomCreative.name">
         </div>
       </div>
-      <div class="form-group">
-        <label class="col-md-2 control-label">Sub IDs</label>
+      <div class="form-group"></div>
+      <div class="form-group" *ngFor="let subId of newCustomCreative.subIds; let i = index;">
+        <label class="col-md-2 control-label">{{ i == 0 ? 'Sub IDs' : ''}}</label>
         <div class="col-md-2">
-          <input type="text" placeholder="name" class="form-control">
-        </div>
-        <div class="col-md-2">
-          <input type="text" placeholder="value" class="form-control">
-        </div>
-      </div>
-      <div class="form-group">
-        <label class="col-md-2 control-label"></label>
-        <div class="col-md-2">
-          <input type="text" placeholder="name" class="form-control">
+          <input type="text" placeholder="name" class="form-control" (keyup)="validateSubIds()" [name]="'name' + i" [(ngModel)]="newCustomCreative.subIds[i].name">
         </div>
         <div class="col-md-2">
-          <input type="text" placeholder="value" class="form-control">
-        </div>
-      </div>
-      <div class="form-group">
-        <label class="col-md-2 control-label"></label>
-        <div class="col-md-2">
-          <input type="text" placeholder="name" class="form-control">
+          <input type="text" placeholder="value" class="form-control" (keyup)="validateSubIds()" [name]="'value' + i" [(ngModel)]="newCustomCreative.subIds[i].value">
         </div>
         <div class="col-md-2">
-          <input type="text" placeholder="value" class="form-control">
+          <span *ngIf="newCustomCreative.subIds[i].name && !newCustomCreative.subIds[i].value" class="text-danger medium">Value is required</span>
+          <span *ngIf="!newCustomCreative.subIds[i].name && newCustomCreative.subIds[i].value" class="text-danger medium">Name is required</span>
         </div>
-      </div>
-      <div class="form-group">
-        <label class="col-md-2 control-label"></label>
-        <div class="col-md-2">
-          <input type="text" placeholder="name" class="form-control">
-        </div>
-        <div class="col-md-2">
-          <input type="text" placeholder="value" class="form-control">
-        </div>
-      </div>
-      <div class="form-group">
-        <label class="col-md-2 control-label"></label>
-        <div class="col-md-2">
-          <input type="text" placeholder="name" class="form-control">
-        </div>
-        <div class="col-md-2">
-          <input type="text" placeholder="value" class="form-control">
-        </div>
-      </div>
-      <div class="form-group">
-        <div class="col-md-7 control-label">
-          <button class="btn btn-success" type="button">Generate</button>
-        </div>
+        <label *ngIf="i == 0" class="col-md-2 control-label">
+          <button class="btn btn-success" type="button" (click)="generate()" [disabled]="landingUrlValidation.errors || imageUrlValidation.errors || hasInvalidSubId">Generate</button>
+        </label>
       </div>
     </form>
   </div>
-  <div class="col-md-3">
+  <div class="col-md-2">
     <table class="table table-striped table-condensed">
       <thead>
         <tr role="row">
-          <th colspan="1">My Custom Creatives</th>
+          <th colspan="2">My Custom Creatives</th>
         </tr>
       </thead>
       <tbody>
         <tr *ngFor="let customCreative of customCreatives" role="row">
-          <td colspan="1"><a href="javascript:;">{{customCreative.name}}</a></td>
+          <td colspan="2"><a href="javascript:;" (click)="showModal(customCreative)" >{{customCreative.name}}</a></td>
         </tr>
         <tr *ngIf="customCreatives.length == 0" role="row">
-          <td colspan="1">You don't have any custom creatives at the moment.</td>
+          <td colspan="2">You don't have any custom creatives at the moment.</td>
         </tr>
       </tbody>
     </table>
   </div>
 </div>
+<div tabindex="-1" role="dialog" class="modal" [class.center-block]="isModalVisible">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-style">
+        <div class="modal-header clearfix">
+          <h4 class="modal-title">{{selectedCustomCreative.name}}</h4>
+        </div>
+        <div class="modal-body">
+          <div *ngIf="isCopyFailed" class="row "> 
+            <div class="col-md-10 alert alert-danger">Failed to copy the link. Please try again.</div>
+          </div>
+          <div *ngIf="isCopied && selectedCustomCreative.affiliateLink == copiedLink" class="row ">
+            <div class="col-md-10 alert alert-success">Affiliate link is copied.</div>
+          </div>
+          <div *ngIf="isCopied && selectedCustomCreative.textLink == copiedLink" class="row ">
+            <div class="col-md-10 alert alert-success">Text link is copied.</div>
+          </div>
+          <div *ngIf="isCopied && selectedCustomCreative.imageLink == copiedLink" class="row ">
+            <div class="col-md-10 alert alert-success">Banner is copied.</div>
+          </div>
+          <div class="row form-group">
+            <div class="form-group display-only">
+              <label class="col-md-2 control-label">Affiliate Link</label>
+              <div class="col-md-7 control-label text-left">
+                <pre class="text-left"><code>{{selectedCustomCreative.affiliateLink}}</code></pre>
+              </div>
+              <label class="col-md-1 control-label">
+                <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="selectedCustomCreative.affiliateLink" (onClip)="onCopy($event, selectedCustomCreative.affiliateLink)"></button>
+              </label>
+            </div>
+          </div>
+          <div class="row form-group">
+            <div class="form-group display-only">
+              <label class="col-md-2 control-label">Text Link</label>
+              <div class="col-md-7 control-label text-left">
+                <pre class="text-left"><code>{{selectedCustomCreative.textLink}}</code></pre>
+              </div>
+              <label class="col-md-1 control-label">
+                <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="selectedCustomCreative.textLink" (onClip)="onCopy($event, selectedCustomCreative.textLink)"></button>
+              </label>
+            </div>
+          </div>
+          <div class="row form-group">
+            <div class="form-group display-only">
+              <label class="col-md-2 control-label">Banner</label>
+              <div class="col-md-7 control-label text-left">
+                <pre class="text-left"><code>{{selectedCustomCreative.imageLink}}</code></pre>
+              </div>
+              <label class="col-md-1 control-label">
+                <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="selectedCustomCreative.imageLink" (onClip)="onCopy($event, selectedCustomCreative.imageLink)"></button>
+              </label>
+            </div>
+          </div>
+          <div class="row form-group">
+            <div class="col-sm-10 text-center">
+              <button class="btn btn-primary" (click)="closeModal()">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop in" [hidden]="!isModalVisible"></div>
 <loader [isLoaderVisible]="isLoading"></loader>
