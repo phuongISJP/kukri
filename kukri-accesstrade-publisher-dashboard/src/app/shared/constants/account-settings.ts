@@ -110,13 +110,13 @@ export enum accountTypes {
     OVERSEAS_COMPANY_COD
 }
 
-export module taxLayoutStatus {
+export module CertificateApprovalStatus {
     export const approved: string = 'APPROVED';
     export const checking: string = 'CHECKING';
     export const rejected: string = 'REJECTED';
 };
 
-export module taxLayerStatusIconClass {
+export module CertificateApprovalStatusIconClass {
     export const approved: string ='btn-success ion-checkmark';
     export const checking: string = 'btn-info ion-load-c';
     export const rejected: string = 'btn-danger ion-close';

@@ -85,7 +85,7 @@ export class ApiService {
     }
     
     /**
-     * Send request by PUT method of multipart/data and check response status.
+     * Send a request with multipart/form-data by PUT method and check response status.
      * @param {string} API url path
      * @param {FormData} Form data
      * @return {Observable<boolean>}

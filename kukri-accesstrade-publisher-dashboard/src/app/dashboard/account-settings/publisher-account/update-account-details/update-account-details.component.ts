@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { IndividualAccount, CorporateAccount, ItemGroup, Item } from '../../../../shared/models';
-import { accountTypes, genderTypes } from '../../../../shared/constants';
+import { accountTypes, genderTypes, countryCodes } from '../../../../shared/constants';
 import { AccountDetailsService } from '../../../../shared/services';
 import { env } from '../../../../../environments/environment';
 
@@ -28,13 +28,14 @@ export class UpdateAccountDetailsComponent {
     accountType: accountTypes;
     isIndividual: boolean;
     countryCode: string = env.countryCode;
+    countryCodes = countryCodes;
 
     constructor( private router: Router, private accountDetailsService: AccountDetailsService ) {}
 
     ngOnInit() {
+        this.isLoading = true;
         this.accountDetailsService.getAccount().subscribe(
             account => {
-                this.isLoading = false;
                 this.accountType = account.accountType;
                 if (accountTypes.INDIVIDUAL.toFixed() == accountTypes[this.accountType]) {
                     this.individual = account;
@@ -49,6 +50,8 @@ export class UpdateAccountDetailsComponent {
                     this.corporate = account;
                     this.isIndividual = false;
                 }
+                
+                this.isLoading = false;
             },
             error => {
                 this.isLoading = false;

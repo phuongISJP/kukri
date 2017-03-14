@@ -1,187 +1,197 @@
 <div class="col-md-12">
-    <div class="panel panel-default panel-hovered panel-stacked mb20">
+    <div class="panel mb20 table-responsive">
         <div class="panel-heading">
-          Publisher Account
+          <h4 class="mb5 left">Profile</h4>
         </div>
         <div class="panel-body">
+          <hr>
           <div *ngIf="isFailed" class="alert alert-danger">Failed to show the account details. Please try again.</div>
-          <div *ngIf="isIndividual">
-            <div class="form-group">
-              <div class="col-md-12">
-                <div class="col-md-3">
-                  <label>Last Name</label>
-                  <p class="text-left">{{individual.lastName}}</p>
-                </div>
-                <div class="col-md-3">
-                  <label>First Name</label>
-                  <p class="text-left">{{individual.firstName}}</p>
-                  <br />
+            <form role="form" class="form-horizontal ng-pristine ng-valid" *ngIf="isIndividual">
+              <div class="form-group">
+                <label class="col-md-2 control-label">Last Name</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{individual.lastName}}</p>
                 </div>
               </div>
-              <div class="col-md-12">
-                <div class="col-md-3">
-                  <label>Gender</label>
-                  <p class="text-left">{{individual.gender}}</p>
-                </div>
-                <div class="col-md-3">
-                  <label>Birthday</label>
-                  <p class="text-left">{{individual.birthday}}</p>
-                  <br />
+              <div class="form-group">
+                <label class="col-md-2 control-label">First Name</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{individual.firstName}}</p>
                 </div>
               </div>
-              <div class="col-md-12">
-                <div class="col-md-3">
-                  <label>Province</label>
-                  <p class="text-left">{{individual.province}}</p>
-                </div>
-                <div class="col-md-3">
-                  <label>City</label>
-                  <p class="text-left">{{individual.city}}</p>
-                  <br />
+              <div class="form-group">
+                <label class="col-md-2 control-label">Gender</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{individual.gender}}</p>
                 </div>
               </div>
-              <div class="col-md-12">
-                <div class="col-md-6">
-                  <label>Address</label>
-                  <p class="text-left">{{individual.address}}</p>
-                  <br />
+              <div class="form-group">
+                <label class="col-md-2 control-label">Birthday</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{individual.birthday}}</p>
                 </div>
               </div>
-              <div class="col-md-12">
-                <div class="col-md-3">
-                  <label>Email</label>
-                  <p class="text-left">{{individual.email}}</p>
-                </div>
-                <div class="col-md-3">
-                  <label>Phone Number</label>
-                  <p class="text-left">{{individual.phoneNumber}}</p>
-                  <br />
+              <div class="form-group">
+                <label class="col-md-2 control-label">Province</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{individual.province}}</p>
                 </div>
               </div>
-              <div class="col-md-12" *ngIf="countryCode == 'TH'">
-                <div class="col-md-6">
-                  <label>Identity Card Number</label>
-                  <p class="text-left">{{individual.idCardNumber}}</p>
-                  <br />
+              <div class="form-group">
+                <label class="col-md-2 control-label">City</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{individual.city}}</p>
                 </div>
               </div>
-              <div class="col-md-12">
-                <div class="col-md-3">
-                  <button type="button" class="btn btn-info" [routerLink]="['/dashboard/account-settings/publisher-account/edit']">Edit</button>
+              <div class="form-group">
+                <label class="col-md-2 control-label">Address</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{individual.address}}</p>
                 </div>
               </div>
-            </div>
-          </div>
-          <div *ngIf="!isIndividual">
-            <div class="form-group">
-              <h5>Company Information</h5>
+              <div class="form-group">
+                <label class="col-md-2 control-label">Email</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{individual.email}}</p>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-md-2 control-label">Phone Number</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{individual.phoneNumber}}</p>
+                </div>
+              </div>
+              <div class="form-group" *ngIf="countryCode == countryCodes.thailand">
+                <label class="col-md-2 control-label">Identity Card Number</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{individual.idCardNumber}}</p>
+                </div>
+              </div>
+              <div class="form-group">
+                  <div class="col-md-6 control-label">
+                      <button class="btn btn-success" type="button" [routerLink]="['/dashboard/account-settings/publisher-account/edit']">Edit</button>
+                  </div>
+              </div>
+            </form>
+          <form role="form" class="form-horizontal ng-pristine ng-valid" *ngIf="!isIndividual">
+              <div class="form-group">
+                <h5 class="col-md-3">Corporate Information</h5>
+              </div>
               <hr>
-              <div class="col-md-12">
-                <div class="col-md-6">
-                  <label>Company Name</label>
-                  <p class="text-left">{{corporate.companyName}}</p>
+              <div class="form-group">
+                <label class="col-md-2 control-label">Company Name</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{corporate.companyName}}</p>
                 </div>
               </div>
-              <div class="col-md-12">
-                <div class="col-md-3">
-                  <label>Province</label>
-                  <p class="text-left">{{corporate.province}}</p>
-                </div>
-                <div class="col-md-3">
-                  <label>City</label>
-                  <p class="text-left">{{corporate.city}}</p>
+              <div class="form-group">
+                <label class="col-md-2 control-label">Province</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{corporate.province}}</p>
                 </div>
               </div>
-              <div class="col-md-12">
-                <div class="col-md-6">
-                  <label>Address</label>
-                  <p class="text-left">{{corporate.address}}</p>
+              <div class="form-group">
+                <label class="col-md-2 control-label">City</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{corporate.city}}</p>
                 </div>
               </div>
-              <div class="col-md-12" *ngIf="countryCode == 'ID'">
-                <div class="col-md-3">
-                  <label>NPWP</label>
-                  <p class="text-left">{{corporate.npwpNumber}}</p>
-                  <p *ngIf="corporate.npwpRejectionMessage && corporate.npwpStatus == 'REJECTED'" class="text-danger xmedium">{{corporate.npwpRejectionMessage}}</p>
+              <div class="form-group">
+                <label class="col-md-2 control-label">Address</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{corporate.address}}</p>
                 </div>
-                <div class="col-md-3">
-                  <br />
-                  <button type="button"
-                    class="btn ion btn-icon-circle icon {{corporate.npwpStatus | taxLayerStatusIconClass}}"
+              </div>
+              <div class="form-group" *ngIf="countryCode == countryCodes.indonesia">
+                <label class="col-md-2 control-label">NPWP</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{corporate.npwpNumber}}</p>
+                    <p *ngIf="corporate.npwpRejectionMessage && corporate.npwpStatus == certificateApprovalStatus.rejected" class="text-danger xmedium">{{corporate.npwpRejectionMessage}}</p>
+                </div>
+                <div class="col-md-1 control-label">
+                    <button type="button"
+                    class="btn ion btn-icon-circle icon {{corporate.npwpStatus | certificateApprovalStatusIconClass}}"
                     title="{{corporate.npwpStatus}}" *ngIf="corporate.npwpStatus"></button>
                 </div>
-                <div class="col-md-3">
-                  <img src="{{corporate.npwpImageUrl}}" *ngIf="corporate.npwpImageUrl" style="max-height:80px;cursor:pointer;" onclick="window.open(this.src)"/>
+                <div class="col-md-2 control-label">
+                    <img src="{{corporate.npwpImageUrl}}" *ngIf="corporate.npwpImageUrl" class="certificateImage" />
                 </div>
               </div>
-              <div class="col-md-12" *ngIf="countryCode == 'ID'">
-                <div class="col-md-3">
-                  <label>PKP</label>
-                  <p class="text-left">{{corporate.pkpNumber}}</p>
-                  <p *ngIf="corporate.pkpRejectionMessage && corporate.pkpStatus == 'REJECTED'" class="text-danger xmedium">{{corporate.pkpRejectionMessage}}</p>
+              <div class="form-group" *ngIf="countryCode == countryCodes.indonesia">
+                <label class="col-md-2 control-label">PKP</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{corporate.pkpNumber}}</p>
+                    <p *ngIf="corporate.pkpRejectionMessage && corporate.pkpStatus == certificateApprovalStatus.rejected" class="text-danger xmedium">{{corporate.pkpRejectionMessage}}</p>
                 </div>
-                <div class="col-md-3">
-                  <br />
-                  <button type="button"
-                    class="btn ion btn-icon-circle icon {{corporate.pkpStatus | taxLayerStatusIconClass}}"
-                    title="{{corporate.pkpStatus}}" *ngIf="corporate.pkpStatus"></button>
+                <div class="col-md-1 control-label">
+                    <button type="button"
+                    class="btn ion btn-icon-circle icon {{corporate.pkpStatus | certificateApprovalStatusIconClass}}"
+                    title="{{corporate.pkpStatus}}" *ngIf="corporate.npwpStatus"></button>
                 </div>
-                <div class="col-md-3">
-                  <img src="{{corporate.pkpImageUrl}}" *ngIf="corporate.pkpImageUrl" style="max-height:80px;cursor:pointer;" onclick="window.open(this.src)"/>
-                </div>
-              </div>
-              <div class="col-md-12" *ngIf="countryCode == 'TH'">
-                <div class="col-md-6">
-                  <label>Commercial Registration Number</label>
-                  <p class="text-left">{{corporate.commercialRegistrationNumber}}</p>
+                <div class="col-md-2 control-label">
+                    <img src="{{corporate.pkpImageUrl}}" *ngIf="corporate.pkpImageUrl" class="certificateImage" />
                 </div>
               </div>
-              <div class="col-md-12" *ngIf="countryCode == 'TH'">
-                <div class="col-md-6">
-                  <label>VAT Number</label>
-                  <p class="text-left">{{corporate.vatNumber}}</p>
+              <div class="form-group" *ngIf="countryCode == countryCodes.thailand">
+                <label class="col-md-2 control-label">Commercial Registration Number</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{corporate.commercialRegistrationNumber}}</p>
                 </div>
               </div>
-              <h5>Contact Information</h5>
+              <div class="form-group" *ngIf="countryCode == countryCodes.thailand">
+                <label class="col-md-2 control-label">VAT Number</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{corporate.vatNumber}}</p>
+                </div>
+              </div>
+              <br />
+              <div class="form-group">
+                <h5 class="col-md-2">Contact Information</h5>
+              </div>
               <hr>
-              <div class="col-md-12">
-                <div class="col-md-3">
-                  <label>Last Name</label>
-                  <p class="text-left">{{corporate.contactLastName}}</p>
-                </div>
-                <div class="col-md-3">
-                  <label>First Name</label>
-                  <p class="text-left">{{corporate.contactFirstName}}</p>
+              <div class="form-group">
+                <label class="col-md-2 control-label">Last Name</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{corporate.contactLastName}}</p>
                 </div>
               </div>
-              <div class="col-md-12">
-                <div class="col-md-3">
-                  <label>Department</label>
-                  <p class="text-left">{{corporate.contactDepartment}}</p>
-                </div>
-                <div class="col-md-3">
-                  <label>Position</label>
-                  <p class="text-left">{{corporate.contactPosition}}</p>
+              <div class="form-group">
+                <label class="col-md-2 control-label">First Name</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{corporate.contactFirstName}}</p>
                 </div>
               </div>
-              <div class="col-md-12">
-                <div class="col-md-3">
-                  <label>Email</label>
-                  <p class="text-left">{{corporate.contactEmail}}</p>
-                </div>
-                <div class="col-md-3">
-                  <label>Phone Number</label>
-                  <p class="text-left">{{corporate.contactPhoneNumber}}</p>
+              <div class="form-group">
+                <label class="col-md-2 control-label">Department</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{corporate.contactDepartment}}</p>
                 </div>
               </div>
-              <div class="col-md-12">
-                <div class="col-md-3">
-                  <button type="button" class="btn btn-info" [routerLink]="['/dashboard/account-settings/publisher-account/edit']">Edit</button>
+              <div class="form-group">
+                <label class="col-md-2 control-label">Position</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{corporate.contactPosition}}</p>
                 </div>
               </div>
-            </div>
+              <div class="form-group">
+                <label class="col-md-2 control-label">Email</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{corporate.contactEmail}}</p>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="col-md-2 control-label">Phone Number</label>
+                <div class="col-md-4 control-label">
+                    <p class="text-left">{{corporate.contactPhoneNumber}}</p>
+                </div>
+              </div>
+              <div class="form-group">
+                  <div class="col-md-6 control-label">
+                      <button class="btn btn-success" type="button" [routerLink]="['/dashboard/account-settings/publisher-account/edit']">Edit</button>
+                  </div>
+              </div>
+            </form>
           </div>
         </div>
-    </div>
-</div>
+      </div>
 <loader [isLoaderVisible]="isLoading"></loader>

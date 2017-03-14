@@ -12,3 +12,9 @@ export module statusIconClass {
     export const reviewing: string = "ion-ios-clock btn-primary";
     export const rejected: string = "ion-close btn-danger";
 };
+
+export module countryCodes {
+    export const thailand: string = "TH";
+    export const indonesia: string = "ID";
+    export const vietnam: string = "VN";
+}
