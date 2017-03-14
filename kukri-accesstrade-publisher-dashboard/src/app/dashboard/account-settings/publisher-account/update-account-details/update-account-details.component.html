@@ -76,9 +76,8 @@
           </form>
           
           <form (ngSubmit)="corporateSubmit()" #corporateForm="ngForm" *ngIf="!isIndividual" class="form-horizontal ng-pristine ng-valid">
-            <div class="form-group">
               <div class="form-group">
-                <h4 class="col-md-2 control-label">Corporate Information</h4>
+                <h4 class="col-md-12">Corporate Information</h4>
               </div>
               <hr>
               <div class="form-group">
@@ -146,10 +145,8 @@
                       <input type="text" class="form-control" name="vatNumber" [(ngModel)]="corporate.vatNumber">
                   </div>
               </div>
-            </div>
-            <div class="form-group">
               <div class="form-group">
-                <h4 class="col-md-2 control-label">Contract Information</h4>
+                <h4 class="col-md-12">Contract Information</h4>
               </div>
               <hr>
               <div class="form-group">
@@ -196,7 +193,6 @@
                       <button type="button" class="btn btn-danger" [routerLink]="['/dashboard/account-settings/publisher-account/show']">Cancel</button>
                   </div>
               </div>
-          </div>
         </form>
       </div>
     </div>

@@ -7,37 +7,37 @@
             <hr>
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                 <div *ngIf="isFailed" class="alert alert-danger">Failed to show the bank account. Please try again.</div>
-                <div class="form-group">
+                <div class="form-group display-only">
                     <label class="col-md-2 control-label">Bank Name</label>
                     <div class="col-md-4 control-label">
                         <p class="text-left">{{bankAccount.bankName}}</p>
                     </div>
                 </div>
-                <div class="form-group">
+                <div class="form-group display-only">
                     <label class="col-md-2 control-label">Branch Name</label>
                     <div class="col-md-4 control-label">
                         <p class="text-left">{{bankAccount.branchName}}</p>
                     </div>
                 </div>
-                <div class="form-group">
+                <div class="form-group display-only">
                     <label class="col-md-2 control-label">Account Type</label>
                     <div class="col-md-4 control-label">
                         <p class="text-left">{{bankAccount.accountType}}</p>
                     </div>
                 </div>
-                <div class="form-group">
+                <div class="form-group display-only">
                     <label class="col-md-2 control-label">Account Name</label>
                     <div class="col-md-4 control-label">
                         <p class="text-left">{{bankAccount.accountHolderName}}</p>
                     </div>
                 </div>
-                <div class="form-group">
+                <div class="form-group display-only">
                     <label class="col-md-2 control-label">Account Number</label>
                     <div class="col-md-4 control-label">
                         <p class="text-left">{{bankAccount.accountNumber}}</p>
                     </div>
                 </div>
-                <div class="form-group">
+                <div class="form-group display-only">
                     <div class="col-md-6 control-label">
                         <button class="btn btn-success" type="button" [routerLink]="['/dashboard/account-settings/bank-account/edit']">Edit</button>
                     </div>

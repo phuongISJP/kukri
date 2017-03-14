@@ -17,34 +17,48 @@
             <th class="col-md-2 hidden-xs">Creatives</th>
             <th class="col-md-1 hidden-xs">Reward</th>
             <th class="col-md-1 hidden-xs">Categories</th>
-            <th class="col-md-1 hidden-xs">Traffic restrictions</th>
+            <th class="col-md-1 hidden-xs">Traffic Restrictions</th>
             <th class="col-md-1 hidden-xs">Affiliated From</th>
           </tr>
         </thead>
         <tbody>
           <tr *ngFor="let campaign of campaigns | campaignFilter :keyword">
             <td><span class="imgCont">
-                <img src="http://ventureburn.sndytsvoxozgokstuvcm.netdna-cdn.com/wp-content/uploads/2013/08/Lazado-Logo.jpg">
+                <a routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/details">
+                  <img src="http://ventureburn.sndytsvoxozgokstuvcm.netdna-cdn.com/wp-content/uploads/2013/08/Lazado-Logo.jpg">
+                </a>
               </span></td>
-            <td class="hidden-xs">{{campaign.name}}</td>
+            <td class="hidden-xs"><a routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/details">{{campaign.name}}</a></td>
             <td class="hidden-xs">
               <h3>
-                <button type="button" class="btn btn-primary fa fa-photo icon" title="Banner"></button>
-                <button type="button" class="btn btn-danger fa fa-pencil icon" title="Text"></button>
-                <button type="button" class="btn btn-success fa fa-gears icon" [class.hidden]="!campaign.customCreativesAvailable" title="Custom"></button>
-                <button type="button" class="btn btn-info fa fa-gift icon" [class.hidden]="!campaign.productFeedAvailable" title="Product Feed"></button>
-                <button type="button" class="btn btn-warning fa fa-search icon" [class.hidden]="!campaign.seoContentAvailable" title="SEO Content"></button>
+                <button type="button" class="btn btn-primary fa fa-photo icon" title="Banner" routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/banners"></button>
+                <button type="button" class="btn btn-danger fa fa-pencil icon" title="Text" routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/text-links"></button>
+                <button type="button" class="btn btn-success fa fa-gears icon" title="Custom" routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/custom-creatives" *ngIf="campaign.customCreativesAvailable"></button>
+                <button type="button" class="btn btn-info fa fa-gift icon" title="Product Feed" routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/product-feed" *ngIf="campaign.productFeedAvailable"></button>
+                <button type="button" class="btn btn-warning fa fa-search icon" title="SEO Content" routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/seo-content" *ngIf="campaign.seoContentAvailable"></button>
               </h3>
             </td>
-            <td class="hidden-xs">{{campaign.defaultRewards | rewards}}</td>
+            <td class="hidden-xs" [innerHtml]="campaign.defaultRewards | rewards: '<br>'"></td>
             <td class="hidden-xs">{{campaign.categories | itemNames}}</td>
-            <td class="hidden-xs"><label class="label mr5" [class.label-danger]="!campaign.pointBack" [class.label-info]="campaign.pointBack">
+            <td class="hidden-xs" [ngSwitch]="campaign.selfConversion">
+              <label *ngSwitchCase="selfConversionRestriction.notAllowed" class="label mr5 label-danger">
+                <i class="fa fa-close"></i>
+                Self Conversion
+              </label> 
+              <label *ngSwitchCase="selfConversionRestriction.allowed" class="label mr5 label-success">
+                <i class="fa fa-check"></i>
+                Self Conversion
+              </label> 
+              <label *ngSwitchCase="selfConversionRestriction.allowedOnce" class="label mr5 label-info">
+                <i class="fa fa-check"></i>
+                Self Conversion (only once)
+              </label> 
+              <br> 
+              <label class="label mr5" [class.label-danger]="!campaign.pointBack" [class.label-success]="campaign.pointBack">
                 <i class="fa" [class.fa-check]="campaign.pointBack" [class.fa-close]="!campaign.pointBack"></i>
                 Reward Site
-              </label><br> <label class="label mr5" [class.label-danger]="!campaign.selfConversion" [class.label-info]="campaign.selfConversion">
-                <i class="fa" [class.fa-check]="campaign.selfConversion" [class.fa-close]="!campaign.selfConversion"></i>
-                Self Conversion
-              </label></td>
+              </label>
+            </td>
             <td class="hidden-xs">{{campaign.affiliatedDate | date}}</td>
           </tr>
           <tr *ngIf="campaigns.length == 0">

@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform, Injectable } from '@angular/core';
-import { siteStatus, statusIconClass } from '../../constants'
+import { siteStatus, siteStatusIconClass } from '../../constants'
 
 /**
  * Return icon class acorrding to site status.
@@ -11,11 +11,11 @@ export class SiteStatusIconClassPipe implements PipeTransform {
     transform( status: string ): string {
         switch ( status ) {
             case siteStatus.approved:
-                return statusIconClass.approved;
+                return siteStatusIconClass.approved;
             case siteStatus.reviewing:
-                return statusIconClass.reviewing;
+                return siteStatusIconClass.reviewing;
             case siteStatus.rejected:
-                return statusIconClass.rejected;
+                return siteStatusIconClass.rejected;
         }
     }
 }

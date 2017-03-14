@@ -1,19 +1,20 @@
 import { Component } from '@angular/core';
 import { Campaign } from '../../../../shared/models';
-import { CampaignService, SiteService, StringService } from '../../../../shared/services';
+import { CampaignService, SiteService } from '../../../../shared/services';
+import { selfConversionRestriction } from '../../../../shared/constants';
 
 @Component( {
-    templateUrl: 'applied-campaigns.component.html',
-    providers: [CampaignService]
+    templateUrl: 'applied-campaigns.component.html'
 })
 
 export class AppliedCampaignsComponent {
+    selfConversionRestriction: any = selfConversionRestriction;
     campaigns: Campaign[] = [];
     keyword: string;
     isLoading: boolean;
     isFailed: boolean;
 
-    constructor( private campaignService: CampaignService, private siteService: SiteService, private stringService: StringService ) { }
+    constructor( private campaignService: CampaignService, private siteService: SiteService ) { }
 
     ngOnInit() {
         this.isLoading = true;
