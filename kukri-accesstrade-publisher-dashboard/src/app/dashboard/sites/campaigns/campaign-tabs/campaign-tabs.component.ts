@@ -28,8 +28,7 @@ export class CampaignTabsComponent {
     ngOnInit() {
         
         // disable scrolls on background pages when modal is opened.
-        this.isModalOpened = true;
-        this.scrollService.changeScrollStyle( this.isModalOpened );
+        this.scrollService.disable();
         
         this.switchTab();
     }
@@ -74,8 +73,7 @@ export class CampaignTabsComponent {
     close() {
        
         // enable scrolls on background pages when modal is closed.
-        this.isModalOpened = false;
-        this.scrollService.changeScrollStyle( this.isModalOpened );
+        this.scrollService.enable();
 
         this.campaignTabService.closeTabs();
     }

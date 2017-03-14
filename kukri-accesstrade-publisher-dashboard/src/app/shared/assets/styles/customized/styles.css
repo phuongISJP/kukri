@@ -120,9 +120,6 @@
   left: 32px;
   right: 32px;
 }
-body.modal-open {
-  overflow: hidden;
-}
 
 
 /*

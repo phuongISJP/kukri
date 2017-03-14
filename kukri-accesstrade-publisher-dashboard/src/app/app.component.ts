@@ -12,13 +12,9 @@ export class AppComponent {
 
     constructor( 　private scrollService: ScrollService, 　private renderer: Renderer, 　private elementRef: ElementRef ) {
         this.subscription = scrollService.scroll.subscribe(
-            ( isModalOpened: boolean ) => {
-                this.changeScrollStype( isModalOpened );
+            ( isScrollAvailable: boolean ) => {
+                this.renderer.setElementClass( this.elementRef.nativeElement, 'modal-open', !isScrollAvailable );
             });
-    }
-
-    changeScrollStype( isModalOpened: boolean ) {
-        this.renderer.setElementClass( this.elementRef.nativeElement, 'modal-open', isModalOpened );
     }
 
     ngOnDestroy() {
