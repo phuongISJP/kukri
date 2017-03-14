@@ -31,6 +31,11 @@ export class JwtService {
         );
     }
     
+    /**
+     * Generate request options with auth info by a secret key without content type
+     * @param {string} A secret key string.
+     * @return {Observable<RequestOptions>} Request options.
+     */
     generateAuthorizationHeader(): Observable<Headers> {
         return Observable.fromPromise(
             this.generateCryptoKey(this.secretKey)

@@ -1,1 +1,1 @@
-export * from './tax-layer-status-icon-class.pipe';
+export * from './certificate-approval-status-icon-class.pipe';
