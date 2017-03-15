@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { IndividualAccount, CorporateAccount, ItemGroup, Item } from '../../../../shared/models';
 import { accountTypes, genderTypes, countryCodes } from '../../../../shared/constants';
-import { AccountDetailsService } from '../../../../shared/services';
+import { PublisherAccountService } from '../../../../shared/services';
 import { env } from '../../../../../environments/environment';
 
 @Component({
@@ -10,8 +10,8 @@ import { env } from '../../../../../environments/environment';
 })
 
 export class UpdateAccountDetailsComponent {
-    individual = new IndividualAccount;
-    corporate = new CorporateAccount;
+    individual = new IndividualAccount();
+    corporate = new CorporateAccount();
     isLoading: boolean = true;
     isFailed: boolean = false;
 
@@ -30,11 +30,11 @@ export class UpdateAccountDetailsComponent {
     countryCode: string = env.countryCode;
     countryCodes = countryCodes;
 
-    constructor( private router: Router, private accountDetailsService: AccountDetailsService ) {}
+    constructor( private router: Router, private publisherAccountService: PublisherAccountService ) {}
 
     ngOnInit() {
         this.isLoading = true;
-        this.accountDetailsService.getAccount().subscribe(
+        this.publisherAccountService.getAccount().subscribe(
             account => {
                 this.accountType = account.accountType;
                 if (accountTypes.INDIVIDUAL.toFixed() == accountTypes[this.accountType]) {
@@ -94,7 +94,7 @@ export class UpdateAccountDetailsComponent {
         this.isFailed = false;
         this.isLoading = true;
         this.individual.gender = this.selectedGenderType.name;
-        this.accountDetailsService.updateIndividual(this.individual).subscribe(
+        this.publisherAccountService.updateIndividual(this.individual).subscribe(
                 result => {
                     this.router.navigate(['/dashboard/account-settings/publisher-account/show']);
                 }, error => {
@@ -107,7 +107,7 @@ export class UpdateAccountDetailsComponent {
     corporateSubmit() {
         this.isFailed = false;
         this.isLoading = true;
-        this.accountDetailsService.updateCorporate(this.createFormData()).subscribe(
+        this.publisherAccountService.updateCorporate(this.createFormData()).subscribe(
                 result => {
                     this.router.navigate(['/dashboard/account-settings/publisher-account/show']);
                 }, error => {
