@@ -25,7 +25,7 @@ export class UpdateAccountDetailsComponent {
     genderTypes4Selector: ItemGroup[] = genderTypes;
     selectedGenderType: ItemGroup = new ItemGroup();
 
-    accountType: accountTypes;
+    accountType: string;
     isIndividual: boolean;
     countryCode: string = env.countryCode;
     countryCodes = countryCodes;
@@ -37,7 +37,7 @@ export class UpdateAccountDetailsComponent {
         this.publisherAccountService.getAccount().subscribe(
             account => {
                 this.accountType = account.accountType;
-                if (accountTypes.INDIVIDUAL.toFixed() == accountTypes[this.accountType]) {
+                if (accountTypes.INDIVIDUAL == accountTypes[this.accountType]) {
                     this.individual = account;
                     this.isIndividual = true;
                     for (let genderType4Selector of this.genderTypes4Selector) {

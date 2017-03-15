@@ -14,7 +14,7 @@ export class ShowAccountDetailsComponent {
     corporate = new CorporateAccount();
     isLoading: boolean = true;
     isFailed: boolean = false;
-    accountType:accountTypes;
+    accountType: string;
     isIndividual: boolean;
     countryCode: string = env.countryCode;
     countryCodes = countryCodes;
@@ -28,7 +28,7 @@ export class ShowAccountDetailsComponent {
             account => {
                 this.isFailed = false;
                 this.accountType = account.accountType; 
-                if (accountTypes.INDIVIDUAL.toFixed() == accountTypes[this.accountType]) {
+                if (accountTypes.INDIVIDUAL == accountTypes[this.accountType]) {
                     this.individual = account;
                     this.isIndividual = true;
                 } else {
