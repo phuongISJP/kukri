@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 import { CampaignsComponent } from './campaigns.component';
+import { CampaignTabsComponent } from './campaign-tabs/campaign-tabs.component';
 import { NewCampaignsModule } from './new-campaigns/new-campaigns.module';
 import { AffiliatedCampaignsModule } from './affiliated-campaigns/affiliated-campaigns.module';
 import { AppliedCampaignsModule } from './applied-campaigns/applied-campaigns.module';
@@ -11,7 +12,7 @@ import { CampaignAdvancedSearchModule } from './campaign-advanced-search/campaig
 import { CampaignTabsModule } from './campaign-tabs/campaign-tabs.module';
 import { LoaderModule } from '../../../shared/modules';
 
-import { CampaignService, SiteService, CheckboxService } from '../../../shared/services';
+import { CampaignService, CampaignTabService, SiteService, CheckboxService } from '../../../shared/services';
 import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe, AffiliationStatusIconClassPipe } from '../../../shared/pipes';
 
 
@@ -27,9 +28,10 @@ import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe, AffiliationStatu
         CampaignTabsModule,
         LoaderModule
     ],
-    providers: [CampaignService, SiteService, CheckboxService, CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe, AffiliationStatusIconClassPipe],
+    providers: [CampaignService, CampaignTabService, SiteService, CheckboxService, CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe, AffiliationStatusIconClassPipe],
     declarations: [CampaignsComponent],
-    exports: [CampaignsComponent]
+    exports: [CampaignsComponent],
+    entryComponents: [CampaignTabsComponent]
 })
 
 export class CampaignsModule { }

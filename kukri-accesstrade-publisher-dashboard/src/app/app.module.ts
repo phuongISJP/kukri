@@ -9,6 +9,7 @@ import { routes } from './app.routes';
 import { SignInModule } from './sign-in/sign-in.module';
 import { SignUpModule } from './sign-up/sign-up.module';
 import { DashboardModule } from './dashboard/dashboard.module';
+import { ScrollService } from './shared/services';
 
 @NgModule({
     imports: [
@@ -26,7 +27,8 @@ import { DashboardModule } from './dashboard/dashboard.module';
     providers: [{
         provide: APP_BASE_HREF,
         useValue: '/'
-    }],
+    },
+    ScrollService],
     bootstrap: [AppComponent]
 })
 export class AppModule { }

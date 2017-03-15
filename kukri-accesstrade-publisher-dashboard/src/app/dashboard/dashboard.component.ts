@@ -1,14 +1,9 @@
 import { Component } from '@angular/core';
-import { siteStatus } from "../shared/constants";
-import { Site } from "../shared/models";
-import { SiteService } from '../shared/services';
-
-import { AuthService } from '../shared/services';
 import { Router } from '@angular/router';
 
-/**
-*   This class represents the lazy loaded DashboardComponent.
-*/
+import { siteStatus } from "../shared/constants";
+import { Site } from "../shared/models";
+import { AuthService, SiteService } from '../shared/services';
 
 @Component( {
     selector: 'body',
