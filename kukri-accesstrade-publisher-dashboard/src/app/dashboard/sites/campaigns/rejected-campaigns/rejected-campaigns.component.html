@@ -33,11 +33,11 @@
               </div>
             </td>
             <td><span class="image-logo">
-                <a routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/details">
+                <a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">
                   <img src="http://ventureburn.sndytsvoxozgokstuvcm.netdna-cdn.com/wp-content/uploads/2013/08/Lazado-Logo.jpg">
                 </a>
               </span></td>
-            <td class="hidden-xs"><a routerLink="/dashboard/sites/campaigns/{{campaign.id}}/tabs/details">{{campaign.name}}</a></td>
+            <td class="hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">{{campaign.name}}</a></td>
             <td class="hidden-xs">{{campaign.defaultRewards | rewards}}</td>
             <td class="hidden-xs">{{campaign.categories | itemNames}}</td>
             <td class="hidden-xs" [ngSwitch]="campaign.selfConversion">
