@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 
 import { IndividualAccount, CorporateAccount } from '../../../../shared/models';
 import { accountTypes, CertificateApprovalStatusIconClass, countryCodes, CertificateApprovalStatus } from '../../../../shared/constants';
-import { AccountDetailsService } from '../../../../shared/services';
+import { PublisherAccountService } from '../../../../shared/services';
 import { env } from '../../../../../environments/environment';
 
 @Component({
@@ -10,8 +10,8 @@ import { env } from '../../../../../environments/environment';
 })
 
 export class ShowAccountDetailsComponent {
-    individual = new IndividualAccount;
-    corporate = new CorporateAccount;
+    individual = new IndividualAccount();
+    corporate = new CorporateAccount();
     isLoading: boolean = true;
     isFailed: boolean = false;
     accountType:accountTypes;
@@ -20,11 +20,11 @@ export class ShowAccountDetailsComponent {
     countryCodes = countryCodes;
     certificateApprovalStatus = CertificateApprovalStatus;
     
-    constructor( private accountDetailsService: AccountDetailsService ) {}
+    constructor( private publisherAccountService: PublisherAccountService ) {}
 
     ngOnInit() {
         this.isLoading = true;
-        this.accountDetailsService.getAccount().subscribe(
+        this.publisherAccountService.getAccount().subscribe(
             account => {
                 this.isFailed = false;
                 this.accountType = account.accountType; 

@@ -123,7 +123,7 @@ export module CertificateApprovalStatus {
 
 export module CertificateApprovalStatusIconClass {
     export const approved: string ='btn-success ion-checkmark';
-    export const checking: string = 'btn-info ion-load-c';
+    export const checking: string = 'btn-primary ion-ios-clock';
     export const rejected: string = 'btn-danger ion-close';
 };
 

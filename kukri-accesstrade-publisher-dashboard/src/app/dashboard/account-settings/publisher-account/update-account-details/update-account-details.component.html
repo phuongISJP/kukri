@@ -105,33 +105,45 @@
                       <input type="text" class="form-control" name="address" [(ngModel)]="corporate.address">
                   </div>
               </div>
-              <div class="form-group" *ngIf="countryCode == countryCodes.indonesia">
-                  <label class="col-md-2 control-label">NPWP</label>
-                  <div class="col-md-4">
-                      <input type="text" class="form-control" name="npwpNumber" [(ngModel)]="corporate.npwpNumber" #npwpNumber="ngModel" [required]="npwpImagePath">
-                      <p *ngIf="npwpNumber.errors?.required && npwpImagePath" class="text-danger text-right xmedium">Required</p>
-                  </div>
-                  <div class="col-md-2">
-                      <input type="file" (change)="uploadNpwpImage($event)" placeholder="Upload file" accept=".jpg,.jpeg,.png,.gif,.bmp">
-                      <img src="{{npwpImagePath}}" *ngIf="npwpImagePath" class="certificateImage">
-                  </div>
-                  <div class="col-md-3">
-                      <img src="{{corporate.npwpImageUrl}}" *ngIf="corporate.npwpImageUrl" class="certificateImage">
-                  </div>
-              </div>
-              <div class="form-group" *ngIf="countryCode == countryCodes.indonesia">
-                  <label class="col-md-2 control-label">PKP</label>
-                  <div class="col-md-4">
-                      <input type="text" class="form-control" name="pkpNumber" [(ngModel)]="corporate.pkpNumber" #pkpNumber="ngModel" [required]="pkpImagePath">
-                      <p *ngIf="pkpNumber.errors?.required && pkpImagePath" class="text-danger text-right xmedium">Required</p>
-                  </div>
-                  <div class="col-md-2">
-                      <input type="file" (change)="uploadPkpImage($event)" placeholder="Upload file" accept=".jpg,.jpeg,.png,.gif,.bmp">
-                      <img src="{{pkpImagePath}}" *ngIf="pkpImagePath" class="certificateImage">
-                  </div>
-                  <div class="col-md-3">
-                      <img src="{{corporate.pkpImageUrl}}" *ngIf="corporate.pkpImageUrl" class="certificateImage">
-                  </div>
+              <div *ngIf="countryCode == countryCodes.indonesia">
+                <div class="form-group">
+                    <label class="col-md-2 control-label">NPWP Number</label>
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" name="npwpNumber" [(ngModel)]="corporate.npwpNumber" #npwpNumber="ngModel" [required]="npwpImagePath">
+                        <p *ngIf="npwpNumber.errors?.required && npwpImagePath" class="text-danger text-right xmedium">Required</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-2 control-label">NPWP Photo</label>
+                    <div class="col-md-3">
+                        <input type="file" (change)="uploadNpwpImage($event)" placeholder="Upload file" accept=".jpg,.jpeg,.png,.gif,.bmp">
+                        <div *ngIf="npwpImagePath" >
+                            <img src="{{npwpImagePath}}" class="certificateImage">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <img src="{{corporate.npwpImageUrl}}" *ngIf="corporate.npwpImageUrl" class="certificateImage">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-2 control-label">PKP Number</label>
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" name="pkpNumber" [(ngModel)]="corporate.pkpNumber" #pkpNumber="ngModel" [required]="pkpImagePath">
+                        <p *ngIf="pkpNumber.errors?.required && pkpImagePath" class="text-danger text-right xmedium">Required</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-2 control-label">PKP Photo</label>
+                    <div class="col-md-3">
+                        <input type="file" (change)="uploadPkpImage($event)" placeholder="Upload file" accept=".jpg,.jpeg,.png,.gif,.bmp">
+                        <div *ngIf="pkpImagePath" >
+                            <img src="{{pkpImagePath}}" class="certificateImage">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <img src="{{corporate.pkpImageUrl}}" *ngIf="corporate.pkpImageUrl" class="certificateImage">
+                    </div>
+                </div>
               </div>
               <div class="form-group" *ngIf="countryCode == countryCodes.thailand">
                   <label class="col-md-2 control-label">Commercial Registration Number</label>

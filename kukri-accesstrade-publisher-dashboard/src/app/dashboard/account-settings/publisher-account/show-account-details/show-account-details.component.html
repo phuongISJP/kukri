@@ -102,34 +102,48 @@
                     <p class="text-left">{{corporate.address}}</p>
                 </div>
               </div>
-              <div class="form-group" *ngIf="countryCode == countryCodes.indonesia">
-                <label class="col-md-2 control-label">NPWP</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{corporate.npwpNumber}}</p>
-                    <p *ngIf="corporate.npwpRejectionMessage && corporate.npwpStatus == certificateApprovalStatus.rejected" class="text-danger xmedium">{{corporate.npwpRejectionMessage}}</p>
+              <div *ngIf="countryCode == countryCodes.indonesia">
+                <div class="form-group">
+                  <label class="col-md-2 control-label">NPWP Number</label>
+                  <div class="col-md-4 control-label">
+                      <p class="text-left">{{corporate.npwpNumber}}</p>
+                      <p *ngIf="corporate.npwpRejectionMessage && corporate.npwpStatus == certificateApprovalStatus.rejected" class="text-danger xmedium">{{corporate.npwpRejectionMessage}}</p>
+                  </div>
                 </div>
-                <div class="col-md-1 control-label">
-                    <button type="button"
-                    class="btn ion btn-icon-circle icon {{corporate.npwpStatus | certificateApprovalStatusIconClass}}"
-                    title="{{corporate.npwpStatus}}" *ngIf="corporate.npwpStatus"></button>
+                <div class="form-group">
+                  <label class="col-md-2 control-label">NPWP Photo</label>
+                  <div class="col-md-2">
+                      <img src="{{corporate.npwpImageUrl}}" *ngIf="corporate.npwpImageUrl" class="certificateImage" />
+                  </div>
                 </div>
-                <div class="col-md-2 control-label">
-                    <img src="{{corporate.npwpImageUrl}}" *ngIf="corporate.npwpImageUrl" class="certificateImage" />
+                <div class="form-group">
+                  <label class="col-md-2 control-label">NPWP Approval Status</label>
+                  <div class="col-md-1">
+                      <button type="button"
+                      class="btn ion btn-icon-circle icon {{corporate.npwpStatus | certificateApprovalStatusIconClass}}"
+                      title="{{corporate.npwpStatus}}" *ngIf="corporate.npwpStatus"></button>
+                  </div>
                 </div>
-              </div>
-              <div class="form-group" *ngIf="countryCode == countryCodes.indonesia">
-                <label class="col-md-2 control-label">PKP</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{corporate.pkpNumber}}</p>
-                    <p *ngIf="corporate.pkpRejectionMessage && corporate.pkpStatus == certificateApprovalStatus.rejected" class="text-danger xmedium">{{corporate.pkpRejectionMessage}}</p>
+                <div class="form-group">
+                  <label class="col-md-2 control-label">PKP Number</label>
+                  <div class="col-md-4 control-label">
+                      <p class="text-left">{{corporate.pkpNumber}}</p>
+                      <p *ngIf="corporate.pkpRejectionMessage && corporate.pkpStatus == certificateApprovalStatus.rejected" class="text-danger xmedium">{{corporate.pkpRejectionMessage}}</p>
+                  </div>
                 </div>
-                <div class="col-md-1 control-label">
-                    <button type="button"
-                    class="btn ion btn-icon-circle icon {{corporate.pkpStatus | certificateApprovalStatusIconClass}}"
-                    title="{{corporate.pkpStatus}}" *ngIf="corporate.npwpStatus"></button>
+                <div class="form-group">
+                  <label class="col-md-2 control-label">PKP Photo</label>
+                  <div class="col-md-2">
+                      <img src="{{corporate.pkpImageUrl}}" *ngIf="corporate.pkpImageUrl" class="certificateImage" />
+                  </div>
                 </div>
-                <div class="col-md-2 control-label">
-                    <img src="{{corporate.pkpImageUrl}}" *ngIf="corporate.pkpImageUrl" class="certificateImage" />
+                <div class="form-group">
+                  <label class="col-md-2 control-label">PKP Approval Status</label>
+                  <div class="col-md-1">
+                      <button type="button"
+                      class="btn ion btn-icon-circle icon {{corporate.pkpStatus | certificateApprovalStatusIconClass}}"
+                      title="{{corporate.pkpStatus}}" *ngIf="corporate.npwpStatus"></button>
+                  </div>
                 </div>
               </div>
               <div class="form-group" *ngIf="countryCode == countryCodes.thailand">
