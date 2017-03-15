@@ -1,0 +1,212 @@
+<div class="col-md-12">
+    <div class="panel mb20 table-responsive">
+        <div class="panel-heading">
+          <h4 class="mb5 left">Profile</h4>
+        </div>
+        <div class="panel-body">
+          <hr>
+          <div *ngIf="isFailed" class="alert alert-danger">Failed to update the account. Please try again.</div>
+          <form (ngSubmit)="individualSubmit()" *ngIf="isIndividual" class="form-horizontal ng-pristine ng-valid">
+            <div class="form-group">
+                <label class="col-md-2 control-label">Last Name</label>
+                <div class="col-md-4">
+                    <input type="text" class="form-control" name="lastName" [(ngModel)]="individual.lastName">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-md-2 control-label">First Name</label>
+                <div class="col-md-4">
+                    <input type="text" class="form-control" name="lastName" [(ngModel)]="individual.firstName">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-md-2 control-label">Gender</label>
+                <div class="col-md-4">
+                    <single-selector name="gender" [selectedItem]="selectedGenderType" [itemGroups]="genderTypes4Selector" (onItemChanged)="onGenderChanged($event)" ></single-selector>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-md-2 control-label">Birthday</label>
+                <div class="col-md-4">
+                    <input type="date" name="birthday" class="form-control" [(ngModel)]="individual.birthday">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-md-2 control-label">Province</label>
+                <div class="col-md-4">
+                    <input type="text" class="form-control" name="province" [(ngModel)]="individual.province">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-md-2 control-label">City</label>
+                <div class="col-md-4">
+                     <input type="text" class="form-control" name="city" [(ngModel)]="individual.city">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-md-2 control-label">Address</label>
+                <div class="col-md-4">
+                     <input type="text" class="form-control" name="address" [(ngModel)]="individual.address">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-md-2 control-label">Email</label>
+                <div class="col-md-4">
+                     <input type="email" class="form-control" name="email" [(ngModel)]="individual.email" readonly>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-md-2 control-label">Phone Number</label>
+                <div class="col-md-4">
+                     <input type="text" class="form-control" name="phoneNumber" [(ngModel)]="individual.phoneNumber">
+                </div>
+            </div>
+            <div class="form-group" *ngIf="countryCode == countryCodes.thailand">
+                <label class="col-md-2 control-label">Identity Card Number</label>
+                <div class="col-md-4">
+                     <input type="text" class="form-control" name="idCardNumber" [(ngModel)]="individual.idCardNumber">
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-md-6 control-label">
+                    <button type="submit" class="btn btn-success">Update</button>
+                    <button type="button" class="btn btn-danger" [routerLink]="['/dashboard/account-settings/publisher-account/show']">Cancel</button>
+                </div>
+            </div>
+          </form>
+          
+          <form (ngSubmit)="corporateSubmit()" #corporateForm="ngForm" *ngIf="!isIndividual" class="form-horizontal ng-pristine ng-valid">
+              <div class="form-group">
+                <h4 class="col-md-12">Corporate Information</h4>
+              </div>
+              <hr>
+              <div class="form-group">
+                  <label class="col-md-2 control-label">Company Name</label>
+                  <div class="col-md-4">
+                      <input type="text" class="form-control" name="companyName" [(ngModel)]="corporate.companyName" #companyName="ngModel" required>
+                  <p *ngIf="companyName.errors?.required" class="text-danger text-right xmedium">Required</p>
+                  </div>
+              </div>
+              <div class="form-group">
+                  <label class="col-md-2 control-label">Province</label>
+                  <div class="col-md-4">
+                      <input type="text" class="form-control" name="province" [(ngModel)]="corporate.province">
+                  </div>
+              </div>
+              <div class="form-group">
+                  <label class="col-md-2 control-label">City</label>
+                  <div class="col-md-4">
+                      <input type="text" class="form-control" name="city" [(ngModel)]="corporate.city">
+                  </div>
+              </div>
+              <div class="form-group">
+                  <label class="col-md-2 control-label">Address</label>
+                  <div class="col-md-4">
+                      <input type="text" class="form-control" name="address" [(ngModel)]="corporate.address">
+                  </div>
+              </div>
+              <div *ngIf="countryCode == countryCodes.indonesia">
+                <div class="form-group">
+                    <label class="col-md-2 control-label">NPWP Number</label>
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" name="npwpNumber" [(ngModel)]="corporate.npwpNumber" #npwpNumber="ngModel" [required]="npwpImagePath">
+                        <p *ngIf="npwpNumber.errors?.required && npwpImagePath" class="text-danger text-right xmedium">Required</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-2 control-label">NPWP Photo</label>
+                    <div class="col-md-3">
+                        <input type="file" (change)="uploadNpwpImage($event)" placeholder="Upload file" accept=".jpg,.jpeg,.png,.gif,.bmp">
+                        <div *ngIf="npwpImagePath" >
+                            <img src="{{npwpImagePath}}" class="certificateImage">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <img src="{{corporate.npwpImageUrl}}" *ngIf="corporate.npwpImageUrl" class="certificateImage">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-2 control-label">PKP Number</label>
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" name="pkpNumber" [(ngModel)]="corporate.pkpNumber" #pkpNumber="ngModel" [required]="pkpImagePath">
+                        <p *ngIf="pkpNumber.errors?.required && pkpImagePath" class="text-danger text-right xmedium">Required</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-2 control-label">PKP Photo</label>
+                    <div class="col-md-3">
+                        <input type="file" (change)="uploadPkpImage($event)" placeholder="Upload file" accept=".jpg,.jpeg,.png,.gif,.bmp">
+                        <div *ngIf="pkpImagePath" >
+                            <img src="{{pkpImagePath}}" class="certificateImage">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <img src="{{corporate.pkpImageUrl}}" *ngIf="corporate.pkpImageUrl" class="certificateImage">
+                    </div>
+                </div>
+              </div>
+              <div class="form-group" *ngIf="countryCode == countryCodes.thailand">
+                  <label class="col-md-2 control-label">Commercial Registration Number</label>
+                  <div class="col-md-4">
+                      <input type="text" class="form-control" name="commercialRegistrationNumber" [(ngModel)]="corporate.commercialRegistrationNumber">
+                  </div>
+              </div>
+              <div class="form-group" *ngIf="countryCode == countryCodes.thailand">
+                  <label class="col-md-2 control-label">VAT Number</label>
+                  <div class="col-md-4">
+                      <input type="text" class="form-control" name="vatNumber" [(ngModel)]="corporate.vatNumber">
+                  </div>
+              </div>
+              <div class="form-group">
+                <h4 class="col-md-12">Contract Information</h4>
+              </div>
+              <hr>
+              <div class="form-group">
+                  <label class="col-md-2 control-label">Last Name</label>
+                  <div class="col-md-4">
+                      <input type="text" class="form-control" name="contactLastName" [(ngModel)]="corporate.contactLastName" #lastName="ngModel" required>
+                      <p *ngIf="lastName.errors?.required" class="text-danger text-right xmedium">Required</p>
+                  </div>
+              </div>
+              <div class="form-group">
+                  <label class="col-md-2 control-label">First Name</label>
+                  <div class="col-md-4">
+                      <input type="text" class="form-control" name="contactFirstName" [(ngModel)]="corporate.contactFirstName" #firstName="ngModel" required>
+                      <p *ngIf="firstName.errors?.required" class="text-danger text-right xmedium">Required</p>
+                  </div>
+              </div>
+              <div class="form-group">
+                  <label class="col-md-2 control-label">Department</label>
+                  <div class="col-md-4">
+                      <input type="text" class="form-control" name="contactDepartment" [(ngModel)]="corporate.contactDepartment">
+                  </div>
+              </div>
+              <div class="form-group">
+                  <label class="col-md-2 control-label">Position</label>
+                  <div class="col-md-4">
+                      <input type="text" class="form-control" name="contactPosition" [(ngModel)]="corporate.contactPosition">
+                  </div>
+              </div>
+              <div class="form-group">
+                  <label class="col-md-2 control-label">Email</label>
+                  <div class="col-md-4">
+                      <input type="text" class="form-control" name="contactEmail" [(ngModel)]="corporate.contactEmail" readonly>
+                  </div>
+              </div>
+              <div class="form-group">
+                  <label class="col-md-2 control-label">Phone Number</label>
+                  <div class="col-md-4">
+                      <input type="text" class="form-control" name="contactPhoneNumber" [(ngModel)]="corporate.contactPhoneNumber">
+                  </div>
+              </div>
+              <div class="form-group">
+                  <div class="col-md-6 control-label">
+                      <button type="submit" class="btn btn-success" [disabled]="!corporateForm.form.valid">Update</button>
+                      <button type="button" class="btn btn-danger" [routerLink]="['/dashboard/account-settings/publisher-account/show']">Cancel</button>
+                  </div>
+              </div>
+        </form>
+      </div>
+    </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

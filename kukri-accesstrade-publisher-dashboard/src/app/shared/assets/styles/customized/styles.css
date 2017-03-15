@@ -199,10 +199,16 @@
   min-width: 100%;
 }
 
-
 /*
   Form styles
 */
 .form-group.display-only {
   margin-bottom: 0px;
+}
+
+/*
+  Corporate Account Certificate Image Styles.
+*/
+.certificateImage {
+  max-height:80px;
 }

@@ -58,6 +58,9 @@ export class StringService {
      * @return {Uint8Array} An uint8 array.
      */
     stringToUint8Array( str: string ): Uint8Array {
+        if (str == null) {
+            return null;
+        }
         let uint8Array: Uint8Array = new Uint8Array( str.length );
 
         for ( let i: number = 0; i < str.length; i++ ) {
