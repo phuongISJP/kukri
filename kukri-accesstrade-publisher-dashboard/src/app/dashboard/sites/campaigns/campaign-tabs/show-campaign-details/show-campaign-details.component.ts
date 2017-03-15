@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Campaign } from '../../../../../shared/models';
-import { affiliationStatus } from '../../../../../shared/constants';
 import { CampaignService, SiteService } from '../../../../../shared/services';
 import { affiliationStatus, selfConversionRestriction, budgetType } from '../../../../../shared/constants';
 
@@ -23,12 +22,7 @@ export class ShowCampaignDetailsComponent {
 
     ngOnInit() {
         this.isLoading = true;
-
-        this.route.parent.params
-            .flatMap( params => {
-                this.campaignId = parseInt( params['campaignId'] );
-                return this.campaignService.getCampaignDetails( this.siteService.getCurrentSiteId(), this.campaignId );
-            })
+        this.campaignService.getCampaignDetails( this.siteService.getCurrentSiteId(), this.campaignId )
             .subscribe(( campaign: Campaign ) => {
                 this.campaign = campaign;
                 this.isLoading = false;
@@ -42,21 +36,21 @@ export class ShowCampaignDetailsComponent {
         this.isLoading = true;
         this.isApplied = false;
         this.isFailed = false;
-        
+
         let siteId = this.siteService.getCurrentSiteId();
         let selectedCampaignIds: number[] = [this.campaignId];
 
-        this.campaignService.applyCampaigns(siteId, selectedCampaignIds).subscribe(
+        this.campaignService.applyCampaigns( siteId, selectedCampaignIds ).subscribe(
             ( isApplied: boolean ) => {
-                if (isApplied) {
+                if ( isApplied ) {
                     this.isApplied = isApplied;
                     this.ngOnInit();
                 } else {
-                    this.isFailed = true; 
-                    this.isLoading = false; 
+                    this.isFailed = true;
+                    this.isLoading = false;
                 }
-                
-                
+
+
             },
             error => {
                 this.isFailed = true;

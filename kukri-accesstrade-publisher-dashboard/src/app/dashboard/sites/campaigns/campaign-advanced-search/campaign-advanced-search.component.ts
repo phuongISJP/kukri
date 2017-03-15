@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { ItemGroup, Item, Campaign, Checkbox } from '../../../../shared/models';
-import { categoryGroups, hasCategoryChildren, campaignTypes, affiliationStatuses, affiliationStatus, selfConversionRestriction } from '../../../../shared/constants';
-import { CampaignService, SiteService, CheckboxService } from '../../../../shared/services';
+import { categoryGroups, hasCategoryChildren, campaignTypes, affiliationStatuses, affiliationStatus, selfConversionRestriction, campaignTab } from '../../../../shared/constants';
+import { CampaignService, SiteService, CheckboxService, CampaignTabService } from '../../../../shared/services';
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
 
 @Component( {
@@ -9,6 +9,7 @@ import { CheckboxFilterPipe } from '../../../../shared/pipes';
 })
 
 export class CampaignAdvancedSearchComponent {
+    campaignTab: any = campaignTab;
     campaignTypes: Checkbox[] = [];
     affiliationStatus: any = affiliationStatus;
     affiliationStatuses: Checkbox[] = [];
@@ -24,6 +25,7 @@ export class CampaignAdvancedSearchComponent {
     isApplied: boolean;
 
     constructor(
+        private campaignTabService: CampaignTabService,
         private campaignService: CampaignService,
         private siteService: SiteService,
         private checkboxService: CheckboxService,
@@ -89,5 +91,9 @@ export class CampaignAdvancedSearchComponent {
                 this.isLoading = false;
             }
         );
+    }
+    
+    showCampaign(id: number, name: string, tab: string) {
+        this.campaignTabService.selectCampaign(id, name, tab);
     }
 }
