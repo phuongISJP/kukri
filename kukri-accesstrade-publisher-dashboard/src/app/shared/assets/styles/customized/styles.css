@@ -204,3 +204,16 @@
 .certificateImage {
   max-height:80px;
 }
+
+/*
+  Ng2-Bootstrap datePicker Styles.
+*/
+.datePicker {
+  position: absolute;
+  min-height:290px;
+  z-index:9999;
+}
+
+.text-center {
+  text-align: center;
+}

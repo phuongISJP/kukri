@@ -6,6 +6,8 @@ export class Payment {
     public paidAmount: number;
     public status: string;
     public paymentMonth: string;
+    public isLastUnpaid: boolean;
+    public isLastPaid: boolean;
     
     constructor() { }
   

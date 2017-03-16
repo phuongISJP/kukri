@@ -2,51 +2,94 @@
     <div class="row">
         <div class="col-md-12">
             <div class="panel panel-default panel-hovered panel-stacked mb20">
-                <div class="panel-heading">
-                  <h3>Payments</h3>
-                </div>
                 <div class="panel-body">
-                  <form>
+                  <h3>Payments</h3>
+                  <hr>
+                  <div *ngIf="isSuccessed" class="alert alert-success">Successed to request the {{requestedContents}}.</div>
+                  <div *ngIf="isFailed" class="alert alert-danger">Failed to request the {{requestedContents}}. Please try again.</div>
+                  <div *ngIf="isReportedProblem" class="alert alert-danger">Reported problem on {{reportedProblemMonth}}. Please wait until it can be resolved.</div>
+                  <form role="form" class="form-horizontal ng-pristine ng-valid">
                     <div class="form-group">
-                      <div class="col-md-12">
-                        The minimum amount for Payout request is 500 THB
-                        <br />
-                        Monthly Commission From:<input type="date">
-                        To:<input type="date">
-                      </div>
-                      <div class="col-md-12">
-                        <button type="submit" class="btn btn-primary">Report</button>
-                      </div>
-                      <div class="col-md-12">
-                        <div class="col-md-8">
-                          <h4><strong>Commission and payment history from ooo to ooo</strong></h4>
+                      <label class="col-md-12">The minimum amount for Payout request is {{minimunAmount | number}} {{currencyCode}}</label>
+                    </div>
+                    <div class="form-group">
+                      <label class="col-md-2 control-label">Monthly Commission From: </label>
+                      <div class="col-md-2 ng-valid ng-dirty ng-valid-parse">
+                        <div class="input-group">
+                          <input type="text" class="form-control col-md-3" tabindex="0"
+                            required="required" aria-required="false" aria-invalid="true" value="{{fromMonth | date: 'yyyy-MM'}}" readOnly>
+                          <span class="input-group-btn">
+                            <button type="button" class="btn btn-default ion ion-calendar"
+                              tabindex="0" (click)="changeShowFromMonthPicker()"></button>
+                          </span>
                         </div>
-                        <div class="col-md-4 align-right">
-                          download
+                        <datepicker *ngIf="showFromMonthPicker" [(ngModel)]="fromMonth" [ngModelOptions]="{standalone: true}" [datepickerMode]="datePickerMode" [minMode]="datePickerMode" 
+                            class="datePicker" #fromMonthPicker></datepicker>
+                      </div>
+                      <label class="col-md-1 control-label">To: </label>
+                      <div class="col-md-2 ng-valid ng-dirty ng-valid-parse">
+                        <div class="input-group">
+                          <input type="text" class="form-control col-md-3" tabindex="0"
+                            required="required" aria-required="false" aria-invalid="true" value="{{toMonth | date: 'yyyy-MM'}}" readOnly>
+                          <span class="input-group-btn">
+                            <button type="button" class="btn btn-default ion ion-calendar"
+                              tabindex="0" (click)="changeShowToMonthPicker()"></button>
+                          </span>
                         </div>
+                        <datepicker *ngIf="showToMonthPicker" [(ngModel)]="toMonth" [ngModelOptions]="{standalone: true}" [datepickerMode]="datePickerMode" [minMode]="datePickerMode" 
+                            class="datePicker" #toMonthPicker></datepicker>
+                      </div>
+                      <div class="col-md-3 control-label">
+                        <button class="btn btn-success" type="button" (click)="searchPayments()">Show Report</button>
                       </div>
                     </div>
-                    <table class="table table-boredered table-striped">
+                    <table class="table table-striped">
                       <thead>
                         <tr>
-                          <th>Month</th>
-                          <th>Monthly Commission</th>
-                          <th>Unpaid Amount</th>
-                          <th>Paid Amount</th>
-                          <th>Status</th>
-                          <th>Paid Month</th>
-                          <th>Actions</th>
+                          <!-- <th></th> --> <!-- checkbox header for download invoice -->
+                          <th class="text-center">Month</th>
+                          <th class="text-center">Monthly Commission</th>
+                          <th class="text-center">Unpaid Amount</th>
+                          <th class="text-center">Paid Amount</th>
+                          <th class="text-center">Status</th>
+                          <th class="text-center">Paid Month</th>
+                          <th class="text-center">Actions</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr *ngFor="let payment of payments">
-                          <td>{{payment.rewardApprovedMonth}}</td>
-                          <td>{{payment.amount}}</td>
-                          <td>{{payment.unpaidAmount}}</td>
-                          <td>{{payment.paidAmount}}</td>
-                          <td>{{payment.status}}</td>
-                          <td>{{payment.paymentMonth}}</td>
-                          <td></td>
+                          <!-- td align="center">
+                            <div class="ui-checkbox ui-checkbox-success text-center">
+                              <label class="ui-checkbox-inline">
+                                <input type="checkbox">
+                                  <span></span>
+                              </label>
+                            </div>
+                          </td --> <!-- checkbox for download invoice -->
+                          <td align="center">{{payment.rewardApprovedMonth}}</td>
+                          <td align="center">{{payment.amount | number}}</td>
+                          <td align="center">{{payment.unpaidAmount | number}}</td>
+                          <td align="center">{{payment.paidAmount | number}}</td>
+                          <td align="center">
+                            <label class="label mr5 label-danger" *ngIf="payment.status == paymentStatus.unpaid">{{payment.status}}</label>
+                            <button type="button" *ngIf="payment.status != paymentStatus.unpaid" class="btn ion btn-icon-circle icon {{payment.status | paymentStatusIconClass}}" title="{{payment.status}}"></button>
+                          </td>
+                          <td align="center">
+                            <div *ngIf="payment.status == paymentStatus.paid">{{payment.paymentMonth}}</div>
+                          </td>
+                          <td align="center">
+                            <div *ngIf="!isReportedProblem">
+                              <button type="button" *ngIf="payment.status == paymentStatus.unpaid && payment.unpaidAmount >= minimunAmount && payment.isLastUnpaid" mwlConfirmationPopover [title]="'Request Payout'" 
+                                [message]="getRequestPayoutConfirmationMessage(payment)" (confirm)="requestPayments(payment.rewardApprovedMonth)" 
+                                class="btn ion btn-icon-circle icon ion-social-usd btn-primary" title="Request Payout"></button>
+                              <button type="button" *ngIf="payment.status == paymentStatus.paid && payment.isLastPaid" mwlConfirmationPopover [title]="'Request Confirm'" 
+                                [message]="getRequestConfirmConfirmationMessage(payment)" (confirm)="requestConfirm(payment.paymentMonth)"
+                                class="btn ion btn-icon-circle icon ion-android-done btn-success" title="Request Confirm" ></button>
+                              <button type="button" *ngIf="payment.status != paymentStatus.problemReported" mwlConfirmationPopover [title]="'Request Problem'"
+                                [message]="getRequestProblemConfirmationMessage(payment)" (confirm)="requestReportProblem(payment.rewardApprovedMonth)"
+                                class="btn ion btn-icon-circle icon ion-help btn-warning" title="Report Problem"></button>
+                            </div>
+                          </td>
                         </tr>
                       </tbody>
                     </table>

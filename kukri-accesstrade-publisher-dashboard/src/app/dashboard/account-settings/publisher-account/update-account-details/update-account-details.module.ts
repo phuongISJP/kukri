@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SingleSelectorModule, LoaderModule } from '../../../../shared/modules';
+import { DatepickerModule } from 'ng2-bootstrap/datepicker'
 
 import { UpdateAccountDetailsComponent } from './update-account-details.component';
 
@@ -12,7 +13,8 @@ import { UpdateAccountDetailsComponent } from './update-account-details.componen
         RouterModule,
         FormsModule,
         LoaderModule,
-        SingleSelectorModule
+        SingleSelectorModule,
+        DatepickerModule
     ],
     declarations: [UpdateAccountDetailsComponent],
     exports: [UpdateAccountDetailsComponent]

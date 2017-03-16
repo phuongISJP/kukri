@@ -7,3 +7,4 @@ export * from './mozilla-web-api';
 export * from './jwt';
 export * from './category-groups';
 export * from './api';
+export * from './payments';

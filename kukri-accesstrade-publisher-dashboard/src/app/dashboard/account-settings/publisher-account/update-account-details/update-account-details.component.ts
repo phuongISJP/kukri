@@ -4,6 +4,8 @@ import { IndividualAccount, CorporateAccount, ItemGroup, Item } from '../../../.
 import { accountTypes, genderTypes, countryCodes } from '../../../../shared/constants';
 import { PublisherAccountService } from '../../../../shared/services';
 import { env } from '../../../../../environments/environment';
+import * as moment from 'moment';
+
 
 @Component({
     templateUrl : "update-account-details.component.html"
@@ -14,6 +16,7 @@ export class UpdateAccountDetailsComponent {
     corporate = new CorporateAccount();
     isLoading: boolean = true;
     isFailed: boolean = false;
+    showBirthdayPicker: boolean = false;
 
     pkpImageFile: File;
     pkpImageName: string;
@@ -29,6 +32,7 @@ export class UpdateAccountDetailsComponent {
     isIndividual: boolean;
     countryCode: string = env.countryCode;
     countryCodes = countryCodes;
+    birthday: Date;
 
     constructor( private router: Router, private publisherAccountService: PublisherAccountService ) {}
 
@@ -39,6 +43,7 @@ export class UpdateAccountDetailsComponent {
                 this.accountType = account.accountType;
                 if (accountTypes.INDIVIDUAL == accountTypes[this.accountType]) {
                     this.individual = account;
+                    this.birthday = moment(this.individual.birthday).toDate();
                     this.isIndividual = true;
                     for (let genderType4Selector of this.genderTypes4Selector) {
                         if (this.individual.gender == genderType4Selector.name) {
@@ -94,6 +99,7 @@ export class UpdateAccountDetailsComponent {
         this.isFailed = false;
         this.isLoading = true;
         this.individual.gender = this.selectedGenderType.name;
+        this.individual.birthday = moment(this.birthday).format("YYYY-MM-DD");
         this.publisherAccountService.updateIndividual(this.individual).subscribe(
                 result => {
                     this.router.navigate(['/dashboard/account-settings/publisher-account/show']);
@@ -115,6 +121,15 @@ export class UpdateAccountDetailsComponent {
                     this.isLoading = false;
                 }
         );
+    }
+    
+    changeShowBirthdayPicker() {
+        if (this.showBirthdayPicker) {
+            this.showBirthdayPicker = false;
+        } else {
+            this.showBirthdayPicker = true;
+        }
+        
     }
     
     private createFormData(): FormData {
