@@ -12,7 +12,7 @@ import { CampaignAdvancedSearchModule } from './campaign-advanced-search/campaig
 import { CampaignTabsModule } from './campaign-tabs/campaign-tabs.module';
 import { LoaderModule } from '../../../shared/modules';
 
-import { CampaignService, CampaignTabService, SiteService, CheckboxService } from '../../../shared/services';
+import { CampaignService, CampaignTabService, CreativeService, SiteService, CheckboxService } from '../../../shared/services';
 import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe, AffiliationStatusIconClassPipe } from '../../../shared/pipes';
 
 
@@ -28,7 +28,7 @@ import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe, AffiliationStatu
         CampaignTabsModule,
         LoaderModule
     ],
-    providers: [CampaignService, CampaignTabService, SiteService, CheckboxService, CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe, AffiliationStatusIconClassPipe],
+    providers: [CampaignService, CampaignTabService, CreativeService, SiteService, CheckboxService, CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe, AffiliationStatusIconClassPipe],
     declarations: [CampaignsComponent],
     exports: [CampaignsComponent],
     entryComponents: [CampaignTabsComponent]

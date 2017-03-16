@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { CampaignService, SiteService } from '../../../../../shared/services';
+import { CreativeService, SiteService } from '../../../../../shared/services';
 import { SeoContent } from '../../../../../shared/models';
 
 @Component( {
@@ -17,16 +17,12 @@ export class ShowSeoContentComponent {
     copiedSeoContent: SeoContent = new SeoContent();
     seoContents: SeoContent[] = [];
 
-    constructor( private campaignService: CampaignService, private siteService: SiteService, private route: ActivatedRoute ) { }
+    constructor( private creativeService: CreativeService, private siteService: SiteService, private route: ActivatedRoute ) { }
 
     ngOnInit() {
         this.isLoading = true;
 
-        this.route.parent.params
-            .flatMap( params => {
-                this.campaignId = parseInt( params['campaignId'] );
-                return this.campaignService.listSeoContents( this.siteService.getCurrentSiteId(), this.campaignId );
-            })
+        this.creativeService.listSeoContents( this.siteService.getCurrentSiteId(), this.campaignId )
             .subscribe(( seoContents: SeoContent[] ) => {
                 this.seoContents = seoContents;
                 this.isLoading = false;
@@ -56,7 +52,7 @@ export class ShowSeoContentComponent {
         let siteId = this.siteService.getCurrentSiteId();
         let selectedCampaignIds: number[] = [this.campaignId];
 
-        this.campaignService.requestSeoContentsApproval(siteId, selectedCampaignIds, this.seoContentsUrl).subscribe(
+        this.creativeService.requestSeoContentsApproval(siteId, selectedCampaignIds, this.seoContentsUrl).subscribe(
             ( isRequested: boolean ) => {
                 if (isRequested) {
                     this.isRequested = isRequested;
