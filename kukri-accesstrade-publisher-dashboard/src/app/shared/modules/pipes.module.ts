@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+
 import {
     RewardsPipe,
     CurrencyPipe,
@@ -9,7 +10,8 @@ import {
     CampaignFilterPipe,
     CheckboxFilterPipe,
     CheckboxNamesPipe,
-    CampaignSelectedPipe
+    CampaignSelectedPipe,
+    CertificateApprovalStatusIconClassPipe
 } from '../pipes';
 
 @NgModule( {
@@ -23,7 +25,8 @@ import {
         CampaignFilterPipe,
         CheckboxFilterPipe,
         CheckboxNamesPipe,
-        CampaignSelectedPipe],
+        CampaignSelectedPipe,
+        CertificateApprovalStatusIconClassPipe],
     exports: [
         RewardsPipe,
         CurrencyPipe,
@@ -34,7 +37,8 @@ import {
         CampaignFilterPipe,
         CheckboxFilterPipe,
         CheckboxNamesPipe,
-        CampaignSelectedPipe]
+        CampaignSelectedPipe,
+        CertificateApprovalStatusIconClassPipe]
 })
 
 export class PipesModule { }
