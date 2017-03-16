@@ -21,6 +21,7 @@ export class ListCustomCreativesComponent {
     selectedCustomCreative: CustomCreative = new CustomCreative();
     copiedLink: string;
     customCreatives: CustomCreative[] = [];
+    subIds: SubId[] = [];
 
     constructor( private campaignService: CampaignService, private siteService: SiteService, private route: ActivatedRoute ) { }
 
@@ -40,9 +41,9 @@ export class ListCustomCreativesComponent {
             .subscribe(( subIdGroup: SubIdGroup ) => {
                 for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
                     if ( subIdGroup.subIds[i] ) {
-                        this.newCustomCreative.subIds.push( subIdGroup.subIds[i] );
+                        this.subIds.push( subIdGroup.subIds[i] );
                     } else {
-                        this.newCustomCreative.subIds.push( new SubId() );
+                        this.subIds.push( new SubId() );
                     }
                 }
 
@@ -80,6 +81,12 @@ export class ListCustomCreativesComponent {
         this.isModalVisible = false;
         this.isFailed = false;
 
+        for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
+            if (this.subIds[i] && this.subIds[i].name && this.subIds[i].value) {
+                this.newCustomCreative.subIds.push(this.subIds[i]);
+            }
+        }
+        
         this.campaignService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative ).subscribe(
             ( generatedCustomCreative: CustomCreative ) => {
                 this.selectedCustomCreative = generatedCustomCreative;
@@ -95,8 +102,8 @@ export class ListCustomCreativesComponent {
 
     validateSubIds(): void {
         for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
-            if ( !this.newCustomCreative.subIds[i].name && this.newCustomCreative.subIds[i].value
-                || this.newCustomCreative.subIds[i].name && !this.newCustomCreative.subIds[i].value ) {
+            if ( !this.subIds[i].name && this.subIds[i].value
+                || this.subIds[i].name && !this.subIds[i].value ) {
                 this.hasInvalidSubId = true;
 
                 return;
