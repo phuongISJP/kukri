@@ -1,7 +1,10 @@
 <form role="form" class="form-horizontal ng-pristine ng-valid">
   <div *ngIf="isFailed" class="alert alert-danger">Failed to show the SEO contents or request approval. Please try again.</div>
-  <div *ngIf="isRequested" class="alert alert-success">Approval requested successfully.</div>
   <div *ngIf="seoContents && seoContents.length > 0" class="form-group">
+    <div *ngIf="isRequested" class="row">
+      <label class="col-md-2 control-label"></label>
+      <div class="col-md-6 alert alert-success">Approval requested successfully.</div>
+    </div>
     <label class="col-md-2 control-label">Page with SEO Contents</label>
     <div class="col-md-6 control-label">
       <input type="url" class="form-control" name="seoContentsUrl" placeholder="http://your.site.com/page/" [(ngModel)]="seoContentsUrl" #seoContentsUrlValidation="ngModel" url required>
@@ -13,7 +16,7 @@
     </div>
   </div>
   <div *ngFor="let seoContent of seoContents" class="form-group">
-    <div *ngIf="isCopied && seoContent.description == copiedSeoContent.description" class="row ">
+    <div *ngIf="isCopied && seoContent.description == copiedSeoContent.description" class="row">
       <label class="col-md-2 control-label"></label>
       <div class="col-md-6 alert alert-success">Html code of seo content "{{copiedSeoContent.description}}" is copied.</div>
     </div>
