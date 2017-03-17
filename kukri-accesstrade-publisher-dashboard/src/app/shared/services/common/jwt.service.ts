@@ -7,11 +7,16 @@ import { StringService } from '../../services/common/string.service';
 
 @Injectable()
 export class JwtService {
-    userUid: string = localStorage.getItem(localStorageName.userUid);
-    secretKey: string = localStorage.getItem(localStorageName.secretKey);
+    userUid: string;
+    secretKey: string;
 
     constructor(private timeService: TimeService, private stringService: StringService) { }
-
+    
+    ngOnInit() {
+        this.userUid = localStorage.getItem(localStorageName.userUid);
+        this.secretKey = localStorage.getItem(localStorageName.secretKey);
+    }
+    
     /**
      * Generate request options with auth info by a secret key.
      * @param {string} A secret key string.

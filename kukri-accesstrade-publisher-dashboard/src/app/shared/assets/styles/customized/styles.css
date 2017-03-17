@@ -207,8 +207,16 @@
 }
 
 /*
-  Corporate Account Certificate Image Styles.
+  Pre TAG styles.
 */
-.certificateImage {
-  max-height:80px;
+.pre-scrollable {
+    max-height: 200px;
+    overflow-y: scroll;
+}
+
+/*
+  Corporate publisher account certificate image styles.
+*/
+.certificate-image {
+    max-height: 80px;
 }

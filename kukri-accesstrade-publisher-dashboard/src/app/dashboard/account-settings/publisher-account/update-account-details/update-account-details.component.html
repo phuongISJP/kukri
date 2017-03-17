@@ -118,11 +118,11 @@
                     <div class="col-md-3">
                         <input type="file" (change)="uploadNpwpImage($event)" placeholder="Upload file" accept=".jpg,.jpeg,.png,.gif,.bmp">
                         <div *ngIf="npwpImagePath" >
-                            <img src="{{npwpImagePath}}" class="certificateImage">
+                            <img src="{{npwpImagePath}}" class="certificate-image">
                         </div>
                     </div>
                     <div class="col-md-2">
-                        <img src="{{corporate.npwpImageUrl}}" *ngIf="corporate.npwpImageUrl" class="certificateImage">
+                        <img src="{{corporate.npwpImageUrl}}" *ngIf="corporate.npwpImageUrl" class="certificate-image">
                     </div>
                 </div>
                 <div class="form-group">
@@ -137,11 +137,11 @@
                     <div class="col-md-3">
                         <input type="file" (change)="uploadPkpImage($event)" placeholder="Upload file" accept=".jpg,.jpeg,.png,.gif,.bmp">
                         <div *ngIf="pkpImagePath" >
-                            <img src="{{pkpImagePath}}" class="certificateImage">
+                            <img src="{{pkpImagePath}}" class="certificate-image">
                         </div>
                     </div>
                     <div class="col-md-2">
-                        <img src="{{corporate.pkpImageUrl}}" *ngIf="corporate.pkpImageUrl" class="certificateImage">
+                        <img src="{{corporate.pkpImageUrl}}" *ngIf="corporate.pkpImageUrl" class="certificate-image">
                     </div>
                 </div>
               </div>
