@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { StringService, AuthService } from '../shared/services';
+import { StringService, AuthService, JwtService } from '../shared/services';
 import { localStorageName } from '../shared/constants';
 import { SignIn } from '../shared/models';
 
@@ -15,7 +15,7 @@ export class SignInComponent {
     isAccountAuthFailed: boolean = false;
     isRemembered : boolean = false;
 
-    constructor( private stringService: StringService, private authService: AuthService, private router: Router ) { }
+    constructor( private stringService: StringService, private authService: AuthService, private jwtService: JwtService, private router: Router ) { }
 
     ngOnInit() {
         this.authService.signOut();
@@ -44,6 +44,7 @@ export class SignInComponent {
 
         this.authService.signIn( this.account.name, this.account.password ).subscribe(
             success => {
+                this.jwtService.ngOnInit();
                 this.router.navigate( ['/dashboard'] );
             },
             error => {

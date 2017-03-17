@@ -207,13 +207,6 @@
 }
 
 /*
-  Corporate Account Certificate Image Styles.
-*/
-.certificateImage {
-  max-height:80px;
-}
-
-/*
   Ng2-Bootstrap datePicker Styles.
 */
 .datePicker {
@@ -224,4 +217,15 @@
 
 .text-center {
   text-align: center;
+}
+.pre-scrollable {
+    max-height: 200px;
+    overflow-y: scroll;
+}
+
+/*
+  Corporate publisher account certificate image styles.
+*/
+.certificate-image {
+    max-height: 80px;
 }
