@@ -61,43 +61,6 @@ export class PaymentsComponent {
         )
     }
     
-    getCheckedStatusPayment(payments: Payment[]): Payment[] {
-        this.isReportedProblem = false;
-        let existsLastUnpaid: boolean = false;
-        let paidMonths: Array<string> = new Array<string>();
-        let lastMonth = moment().add(-1, 'month').format('YYYY-MM');
-    
-        for (let i = payments.length - 1; i >= 0; i--) {
-            let payment: Payment = payments[i];
-            let paymentStatus: string = payment.status;
-        
-            // check last unpaid payment for setting button.
-            if (PaymentStatus.unpaid == paymentStatus && !existsLastUnpaid && lastMonth == payment.rewardApprovedMonth) {
-                
-                //TODO include checking monthly closing on last month.
-                existsLastUnpaid = true;
-                payments[i].isLastUnpaid = true;
-                
-             // check last each paid month for setting button.
-            } else if (PaymentStatus.paid == paymentStatus) {
-                if (paidMonths.lastIndexOf(payment.paymentMonth) < 0) {
-                    payments[i].isLastPaid = true;
-                    paidMonths.push(payment.paymentMonth);
-                } else {
-                    continue;
-                }
-                
-             // if problem reported, don't show any action button.
-            } else if (PaymentStatus.problemReported == paymentStatus) {
-                this.isReportedProblem = true;
-                this.reportedProblemMonth = payments[i].rewardApprovedMonth;
-                break;
-            }
-        }
-        
-        return payments;
-    }
-    
     changeShowFromMonthPicker() {
         if (this.showFromMonthPicker == true) {
             this.showFromMonthPicker = false;
@@ -183,4 +146,38 @@ export class PaymentsComponent {
     getRequestProblemConfirmationMessage(payment: Payment): string {
         return `Are you sure you'd like to report a problem for the payment of ${payment.rewardApprovedMonth}?`;
     }
+    
+    private getCheckedStatusPayment(payments: Payment[]): Payment[] {
+            this.isReportedProblem = false;
+            let existsLastUnpaid: boolean = false;
+            let paidMonths: Array<string> = new Array<string>();
+        
+            for (let i = payments.length - 1; i >= 0; i--) {
+                let payment: Payment = payments[i];
+                let paymentStatus: string = payment.status;
+            
+                // check last unpaid payment for setting button.
+                if (PaymentStatus.unpaid == paymentStatus && !existsLastUnpaid) {
+                    existsLastUnpaid = true;
+                    payments[i].isLastUnpaid = true;
+                    
+                 // check last each paid month for setting button.
+                } else if (PaymentStatus.paid == paymentStatus) {
+                    if (paidMonths.lastIndexOf(payment.paymentMonth) < 0) {
+                        payments[i].isLastPaid = true;
+                        paidMonths.push(payment.paymentMonth);
+                    } else {
+                        continue;
+                    }
+                    
+                 // if problem reported, don't show any action button.
+                } else if (PaymentStatus.problemReported == paymentStatus) {
+                    this.isReportedProblem = true;
+                    this.reportedProblemMonth = payments[i].rewardApprovedMonth;
+                    break;
+                }
+            }
+            
+            return payments;
+        }
 }
