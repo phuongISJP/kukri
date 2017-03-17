@@ -11,6 +11,10 @@ import { DailyReportModule } from './daily-report/daily-report.module';
 import { MonthlyReportModule } from './monthly-report/monthly-report.module';
 import { CustomReportModule } from './custom-report/custom-report.module';
 import { ConversionReportModule } from './conversion-report/conversion-report.module';
+import { LoaderModule } from '../../../shared/modules';
+
+import { ReportService, GoogleChartsService, SiteService, CheckboxService } from '../../../shared/services';
+import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe, AffiliationStatusIconClassPipe } from '../../../shared/pipes';
 
 @NgModule({
     imports: [
@@ -25,6 +29,7 @@ import { ConversionReportModule } from './conversion-report/conversion-report.mo
         CustomReportModule,
         ConversionReportModule
     ],
+    providers: [ReportService, GoogleChartsService, SiteService, CheckboxService, CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe, AffiliationStatusIconClassPipe],
     declarations: [ReportsComponent],
     exports: [ReportsComponent]
 })
