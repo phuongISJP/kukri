@@ -5,12 +5,12 @@
                 <div class="panel-body">
                   <h3>Payments</h3>
                   <hr>
-                  <div *ngIf="isSuccessed" class="alert alert-success">Successed to request the {{requestedContents}}.</div>
-                  <div *ngIf="isFailed" class="alert alert-danger">Failed to request the {{requestedContents}}. Please try again.</div>
-                  <div *ngIf="isReportedProblem" class="alert alert-danger">Reported problem on {{reportedProblemMonth}}. Please wait until it can be resolved.</div>
+                  <div *ngIf="isSuccessed" class="alert alert-success">{{requestSuccessedContents}} successfully.</div>
+                  <div *ngIf="isFailed" class="alert alert-danger">Failed to {{requestFailedContents}}. Please try again.</div>
+                  <div *ngIf="isReportedProblem" class="alert alert-danger">Problem reported for the payment of {{reportedProblemMonth}}. Please wait until it is resolved.</div>
                   <form role="form" class="form-horizontal ng-pristine ng-valid">
                     <div class="form-group">
-                      <label class="col-md-12">The minimum amount for Payout request is {{minimunAmount | number}} {{currencyCode}}</label>
+                      <label class="col-md-12">The minimum amount for a payout request is {{minimunAmount | number}} {{currencyCode}}</label>
                     </div>
                     <div class="form-group">
                       <label class="col-md-2 control-label">Monthly Commission From: </label>
@@ -24,7 +24,7 @@
                           </span>
                         </div>
                         <datepicker *ngIf="showFromMonthPicker" [(ngModel)]="fromMonth" [ngModelOptions]="{standalone: true}" [datepickerMode]="datePickerMode" [minMode]="datePickerMode" 
-                            class="datePicker" #fromMonthPicker></datepicker>
+                            class="datePicker"></datepicker>
                       </div>
                       <label class="col-md-1 control-label">To: </label>
                       <div class="col-md-2 ng-valid ng-dirty ng-valid-parse">
@@ -37,7 +37,7 @@
                           </span>
                         </div>
                         <datepicker *ngIf="showToMonthPicker" [(ngModel)]="toMonth" [ngModelOptions]="{standalone: true}" [datepickerMode]="datePickerMode" [minMode]="datePickerMode" 
-                            class="datePicker" #toMonthPicker></datepicker>
+                            class="datePicker"></datepicker>
                       </div>
                       <div class="col-md-3 control-label">
                         <button class="btn btn-success" type="button" (click)="searchPayments()">Show Report</button>
@@ -78,17 +78,15 @@
                             <div *ngIf="payment.status == paymentStatus.paid">{{payment.paymentMonth}}</div>
                           </td>
                           <td align="center">
-                            <div *ngIf="!isReportedProblem">
-                              <button type="button" *ngIf="payment.status == paymentStatus.unpaid && payment.unpaidAmount >= minimunAmount && payment.isLastUnpaid" mwlConfirmationPopover [title]="'Request Payout'" 
-                                [message]="getRequestPayoutConfirmationMessage(payment)" (confirm)="requestPayments(payment.rewardApprovedMonth)" 
-                                class="btn ion btn-icon-circle icon ion-social-usd btn-primary" title="Request Payout"></button>
-                              <button type="button" *ngIf="payment.status == paymentStatus.paid && payment.isLastPaid" mwlConfirmationPopover [title]="'Request Confirm'" 
-                                [message]="getRequestConfirmConfirmationMessage(payment)" (confirm)="requestConfirm(payment.paymentMonth)"
-                                class="btn ion btn-icon-circle icon ion-android-done btn-success" title="Request Confirm" ></button>
-                              <button type="button" *ngIf="payment.status != paymentStatus.problemReported" mwlConfirmationPopover [title]="'Request Problem'"
-                                [message]="getRequestProblemConfirmationMessage(payment)" (confirm)="requestReportProblem(payment.rewardApprovedMonth)"
-                                class="btn ion btn-icon-circle icon ion-help btn-warning" title="Report Problem"></button>
-                            </div>
+                            <button type="button" *ngIf="!isReportedProblem && payment.status == paymentStatus.unpaid && payment.unpaidAmount >= minimunAmount && payment.isLastUnpaid" mwlConfirmationPopover [title]="'Request Payout'" 
+                              [message]="getRequestPayoutConfirmationMessage(payment)" (confirm)="requestPayments(payment.rewardApprovedMonth)" 
+                              class="btn ion btn-icon-circle icon ion-social-usd btn-primary" title="Request Payout"></button>
+                            <button type="button" *ngIf="!isReportedProblem && payment.status == paymentStatus.paid && payment.isLastPaid" mwlConfirmationPopover [title]="'Request Confirm'" 
+                              [message]="getRequestConfirmConfirmationMessage(payment)" (confirm)="requestConfirm(payment.paymentMonth)"
+                              class="btn ion btn-icon-circle icon ion-android-done btn-success" title="Request Confirm" ></button>
+                            <button type="button" *ngIf="payment.status != paymentStatus.problemReported" mwlConfirmationPopover [title]="'Request Problem'"
+                              [message]="getRequestProblemConfirmationMessage(payment)" (confirm)="requestReportProblem(payment.rewardApprovedMonth)"
+                              class="btn ion btn-icon-circle icon ion-help btn-warning" title="Report Problem"></button>
                           </td>
                         </tr>
                       </tbody>

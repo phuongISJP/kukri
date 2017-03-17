@@ -1,4 +1,4 @@
-import { Component/*, HostListener, ViewChild, ElementRef*/ } from '@angular/core';
+import { Component } from '@angular/core';
 
 import { PaymentsService } from '../../shared/services'
 import { Payment, Month } from '../../shared/models';
@@ -27,7 +27,8 @@ export class PaymentsComponent {
     isFailed: boolean;
     isReportedProblem: boolean;
     reportedProblemMonth: string;
-    requestedContents: string;
+    requestSuccessedContents: string;
+    requestFailedContents: string;
     
     constructor(private paymentsService: PaymentsService, private numberPipe: NumberPipe) {
     }
@@ -51,7 +52,7 @@ export class PaymentsComponent {
         
         this.paymentsService.getPayments(fromMonth, toMonth).subscribe(
             (payments: Payment[]) => {
-                this.payments = this.checkStatusPayment(payments);
+                this.payments = this.getCheckedStatusPayment(payments);
                 this.isLoading = false;
             },
             error => {
@@ -60,17 +61,20 @@ export class PaymentsComponent {
         )
     }
     
-    checkStatusPayment(payments: Payment[]): Payment[] {
+    getCheckedStatusPayment(payments: Payment[]): Payment[] {
         this.isReportedProblem = false;
         let existsLastUnpaid: boolean = false;
         let paidMonths: Array<string> = new Array<string>();
+        let lastMonth = moment().add(-1, 'month').format('YYYY-MM');
     
         for (let i = payments.length - 1; i >= 0; i--) {
             let payment: Payment = payments[i];
             let paymentStatus: string = payment.status;
         
             // check last unpaid payment for setting button.
-            if (PaymentStatus.unpaid == paymentStatus && !existsLastUnpaid) {
+            if (PaymentStatus.unpaid == paymentStatus && !existsLastUnpaid && lastMonth == payment.rewardApprovedMonth) {
+                
+                //TODO include checking monthly closing on last month.
                 existsLastUnpaid = true;
                 payments[i].isLastUnpaid = true;
                 
@@ -114,15 +118,16 @@ export class PaymentsComponent {
         this.isLoading = true;
         this.isSuccessed = false;
         this.isFailed = false;
-        this.requestedContents = "payout";
         this.requestMonth.month = rewardMonth;
         this.paymentsService.requestPayments(this.requestMonth).subscribe(
                 success => {
                     this.isSuccessed = true;
+                    this.requestSuccessedContents = 'Payout requested';
                     this.getPayments();
                 },
                 error => {
                     this.isFailed = true;
+                    this.requestFailedContents = 'request the payout';
                     this.isLoading = false;
                 }
         );
@@ -132,15 +137,16 @@ export class PaymentsComponent {
         this.isLoading = true;
         this.isSuccessed = false;
         this.isFailed = false;
-        this.requestedContents = "confirm";
         this.requestMonth.month = paidMonth;
         this.paymentsService.requestConfirm(this.requestMonth).subscribe(
                 success => {
                     this.isSuccessed = true;
+                    this.requestSuccessedContents = 'Payment confirmed';
                     this.getPayments();
                 },
                 error => {
                     this.isFailed = true;
+                    this.requestFailedContents = 'confirm the payment';
                     this.isLoading = false;
                 }
         );
@@ -150,54 +156,31 @@ export class PaymentsComponent {
         this.isLoading = true;
         this.isSuccessed = false;
         this.isFailed = false;
-        this.requestedContents = "report problem";
         this.requestMonth.month = rewardMonth;
         this.paymentsService.requestReportProblem(this.requestMonth).subscribe(
                 success => {
                     this.isSuccessed = true;
+                    this.requestSuccessedContents = 'Problem reported';
                     this.getPayments();
                 },
                 error => {
                     this.isFailed = true;
                     this.isLoading = false;
+                    this.requestFailedContents = 'report the problem';
                 }
         );
     }
     
     getRequestPayoutConfirmationMessage(payment: Payment): string {
         let unpaidAmount = this.numberPipe.transform(payment.unpaidAmount);
-        return `Are you sure request payout ${unpaidAmount} ${env.currencyCode} on ${payment.rewardApprovedMonth}`;
+        return `Are you sure you'd like to request a payout of ${unpaidAmount} ${env.currencyCode} for ${payment.rewardApprovedMonth}?`;
     }
     
     getRequestConfirmConfirmationMessage(payment: Payment): string {
-        return `Are you sure request confirm on paid month ${payment.paymentMonth}`;
+        return `Are you sure you'd like to confirm the payment for ${payment.paymentMonth}?`;
     }
     
     getRequestProblemConfirmationMessage(payment: Payment): string {
-        return `Are you sure request problem on ${payment.rewardApprovedMonth}`;
-    }
-    
-//    @HostListener('document:click', ['$event.target'])
-//    onClick(target: HTMLElement) {
-//    }
-}
-
-class Map<T> {
-    private items: { [key: string]: T };
-
-    constructor() {
-        this.items = {};
-    }
-
-    add(key: string, value: T): void {
-        this.items[key] = value;
-    }
-
-    has(key: string): boolean {
-        return key in this.items;
-    }
-
-    get(key: string): T {
-        return this.items[key];
+        return `Are you sure you'd like to report a problem for the payment of ${payment.rewardApprovedMonth}?`;
     }
 }

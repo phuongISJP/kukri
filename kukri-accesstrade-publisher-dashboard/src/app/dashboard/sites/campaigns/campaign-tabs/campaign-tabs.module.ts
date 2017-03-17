@@ -10,6 +10,12 @@ import { ListCustomCreativesModule } from './list-custom-creatives/list-custom-c
 import { ShowProductFeedModule } from './show-product-feed/show-product-feed.module';
 import { ShowSeoContentModule } from './show-seo-content/show-seo-content.module';
 import { LoaderModule } from '../../../../shared/modules';
+import { ShowCampaignDetailsComponent } from './show-campaign-details/show-campaign-details.component';
+import { ListBannersComponent } from './list-banners/list-banners.component';
+import { ListTextLinksComponent } from './list-text-links/list-text-links.component';
+import { ListCustomCreativesComponent } from './list-custom-creatives/list-custom-creatives.component';
+import { ShowProductFeedComponent } from './show-product-feed/show-product-feed.component';
+import { ShowSeoContentComponent } from './show-seo-content/show-seo-content.component';
 
 
 @NgModule({
@@ -25,7 +31,15 @@ import { LoaderModule } from '../../../../shared/modules';
         ShowSeoContentModule
     ],
     declarations: [CampaignTabsComponent],
-    exports: [CampaignTabsComponent]
+    exports: [CampaignTabsComponent],
+    entryComponents: [
+        ShowCampaignDetailsComponent,
+        ListBannersComponent,
+        ListTextLinksComponent,
+        ListCustomCreativesComponent,
+        ShowProductFeedComponent,
+        ShowSeoContentComponent
+    ]
 })
 
 export class CampaignTabsModule { }

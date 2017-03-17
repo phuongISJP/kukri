@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Campaign } from '../../../../shared/models';
-import { CampaignService, SiteService } from '../../../../shared/services';
-import { selfConversionRestriction } from '../../../../shared/constants';
+import { CampaignService, SiteService, CampaignTabService } from '../../../../shared/services';
+import { selfConversionRestriction, campaignTab } from '../../../../shared/constants';
 
 @Component( {
     templateUrl: 'affiliated-campaigns.component.html'
@@ -9,12 +9,13 @@ import { selfConversionRestriction } from '../../../../shared/constants';
 
 export class AffiliatedCampaignsComponent {
     selfConversionRestriction: any = selfConversionRestriction;
+    campaignTab: any = campaignTab;
     campaigns: Campaign[] = [];
     keyword: string;
     isLoading: boolean;
     isFailed: boolean;
 
-    constructor( private campaignService: CampaignService, private siteService: SiteService ) { }
+    constructor( private campaignService: CampaignService, private siteService: SiteService, private campaignTabService: CampaignTabService ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -29,5 +30,9 @@ export class AffiliatedCampaignsComponent {
                 this.isLoading = false;
             }
         );
+    }
+    
+    showCampaign(id: number, name: string, tab: string) {
+        this.campaignTabService.selectCampaign(id, name, tab);
     }
 }
