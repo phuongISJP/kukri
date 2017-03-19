@@ -3,53 +3,34 @@ import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
 import { ApiService } from '../common';
-import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe } from '../../pipes';
-import { CustomReports, ItemGroup, Checkbox, TextLink } from '../../models';
-import { apiParamValueSeparator, apiParamSeparator } from '../../constants';
+import { CustomReports, CustomReportConditions } from '../../models';
+import { apiParamSeparator, localStorageName } from '../../constants';
 
 @Injectable()
 export class ReportService {
     constructor(
         private http: Http,
-        private apiService: ApiService,
-        private checkboxNamesPipe: CheckboxNamesPipe,
-        private itemValuesPipe: ItemValuesPipe,
-        private checkboxFilterPipe: CheckboxFilterPipe ) { }
+        private apiService: ApiService ) { }
 
-    getCustomReport(
-        siteId = 5568,
-        campaignId = 22,
-        deviceType = 'ALL',
-        creativeId = 0,
-        conversionStatus = 'OCCURED',
-        fromDate = '2017-01-01',
-        toDate = '2017-01-31',
-        compareFromDate = '2016-01-01',
-        compareToDate = '2016-01-31' ): Observable<CustomReports> {
-        let parameters: string[] = [`siteId=${siteId}`, `fromDate=${fromDate}`, `toDate=${toDate}`];
+    getCustomReport( siteId: number, conditions: CustomReportConditions ): Observable<CustomReports> {
+        let parameters: string[] = [
+            `siteId=${siteId}`,
+            `fromDate=${conditions.fromDate}`,
+            `toDate=${conditions.toDate}`,
+            `conversionStatus=${conditions.selectedConversionStatus}`,
+            `deviceType=${conditions.selectedDeviceType}`];
 
-//        if ( campaignId && campaignId > 0 ) {
-//            parameters.push( `campaignId=${campaignId}` );
-//        }
-
-        if ( deviceType ) {
-            parameters.push( `deviceType=${deviceType}` );
+        if ( conditions.compareFromDate && conditions.compareFromDate.length > 0 && conditions.compareToDate && conditions.compareToDate.length > 0) {
+            parameters.push( `compareFromDate=${conditions.compareFromDate}` );
+            parameters.push( `compareToDate=${conditions.compareToDate}` );
         }
+        
+        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
+            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
 
-        if ( creativeId && creativeId > 0 ) {
-            parameters.push( `creativeId=${creativeId}` );
-        }
-
-        if ( conversionStatus ) {
-            parameters.push( `conversionStatus=${conversionStatus}` );
-        }
-
-        if ( compareFromDate ) {
-            parameters.push( `compareFromDate=${compareFromDate}` );
-        }
-
-        if ( compareToDate ) {
-            parameters.push( `compareToDate=${compareToDate}` );
+            if ( conditions.selectedCreativeId && Number( conditions.selectedCreativeId ) > 0 ) {
+                parameters.push( `creativeId=${conditions.selectedCreativeId}` );
+            }
         }
 
         return this.apiService.getData( `/v1/publishers/me/reports/custom?${parameters.join( apiParamSeparator )}` );

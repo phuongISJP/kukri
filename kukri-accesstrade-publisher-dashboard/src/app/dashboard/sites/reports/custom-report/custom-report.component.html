@@ -10,30 +10,36 @@
 					<div class="form-group">
 						<label class="col-md-1 control-label">Period</label>
 						<div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-							<div class="input-group">
-								<input type="text" class="form-control datepicker" tabindex="0"
-									required="required" aria-required="false" aria-invalid="true">
-								<span class="input-group-btn">
-									<button type="button" class="btn btn-default ion ion-calendar"
-										tabindex="0"></button>
-								</span>
+							<input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)"/>
+						</div>
+						<label class="col-md-2 control-label"> 
+							<span class="ui-checkbox ui-checkbox-success"> 
+								<label class="ui-checkbox-inline"> 
+									<input type="checkbox" name="isInDateRangeComparison" [(ngModel)]="isInDateRangeComparison"><span>Compare with</span>
+								</label>
+							</span>
+						</label>
+						<div [hidden]="!isInDateRangeComparison" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+							<input daterangepicker name="compareDateRangePicker" class="form-control" [options]="compareDateRangePicker.options" [ngModel]="compareDateRangePicker.range" (selected)="onCompareDateRangeSelected($event)"/>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="form-group">
+						<label class="col-md-1 control-label">Device</label>
+						<div class="col-md-3 control-label">
+							<div class="ui-radio ui-radio-success text-left">
+								<label class="ui-radio-inline"> <input type="radio" name="selectedDeviceType" value="{{deviceType.all}}" [(ngModel)]="conditions.selectedDeviceType"><span>All</span></label>
+								<label class="ui-radio-inline"> <input type="radio" name="selectedDeviceType" value="{{deviceType.desktop}}" [(ngModel)]="conditions.selectedDeviceType"><span>PC</span></label>
+								<label class="ui-radio-inline"> <input type="radio" name="selectedDeviceType" value="{{deviceType.mobile}}" [(ngModel)]="conditions.selectedDeviceType"><span>Mobile</span></label>
+								<label class="ui-radio-inline"> <input type="radio" name="selectedDeviceType" value="{{deviceType.tablet}}" [(ngModel)]="conditions.selectedDeviceType"><span>Tablet</span></label>
 							</div>
 						</div>
-						<label class="col-md-2 control-label"> <span
-							class="ui-checkbox ui-checkbox-success"> <label
-								class="ui-checkbox-inline"> <input type="checkbox"
-									checked=""> <span>Compare with</span>
-							</label>
-						</span>
-						</label>
-						<div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-							<div class="input-group">
-								<input type="text" class="form-control datepicker" tabindex="0"
-									required="required" aria-required="false" aria-invalid="true">
-								<span class="input-group-btn">
-									<button type="button" class="btn btn-default ion ion-calendar"
-										tabindex="0"></button>
-								</span>
+						<label class="col-md-2 control-label">Conversion status</label>
+						<div class="col-md-3 control-label">
+							<div class="ui-radio ui-radio-success text-left">
+								<label class="ui-radio-inline"> <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.pending}}" [(ngModel)]="conditions.selectedConversionStatus" ><span>Occurred</span></label>
+								<label class="ui-radio-inline"> <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.approved}}" [(ngModel)]="conditions.selectedConversionStatus" ><span>Approved</span></label>
 							</div>
 						</div>
 					</div>
@@ -41,134 +47,56 @@
 				<div class="row">
 					<div class="form-group">
 						<label class="col-md-1 control-label">Campaign</label>
-						<div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-							<div
-								class="ui-select-container ui-select-bootstrap dropdown ng-valid"
-								tabindex="0" aria-invalid="false">
-								<div class="ui-select-match" aria-hidden="false">
-									<button type="button"
-										class="btn btn-default btn-block ui-select-toggle"
-										tabindex="-1" data-toggle="dropdown">
-										<span class="ui-select-placeholder text-muted ng-binding"
-											aria-hidden="false">Select a campaign</span> <span
-											class="ui-select-match-text ng-hide" aria-hidden="true"><span
-											class="ng-binding ng-scope"></span></span> <i
-											class="caret pull-right" role="button" tabindex="0"></i>
-									</button>
-									<ul
-										class="ui-select-choices ui-select-choices-content dropdown-menu"
-										role="menu" aria-labelledby="dLabel" aria-hidden="false">
-										<li class="ui-select-choices-group"><div class="divider"
-												aria-hidden="true"></div>
-											<div
-												class="ui-select-choices-group-label dropdown-header ng-binding"></div>
-											<div class="ui-select-choices-row" tabindex="0">
-												<a href="javascript:void(0)"
-													class="ui-select-choices-row-inner">
-													<div>Adayroi</div>
-												</a> <a href="javascript:void(0)"
-													class="ui-select-choices-row-inner">
-													<div>Zalora</div>
-												</a> <a href="javascript:void(0)"
-													class="ui-select-choices-row-inner">
-													<div>Lazada</div>
-												</a>
-											</div></li>
-									</ul>
-									<input type="text" autocomplete="off" tabindex="-1"
-										class="form-control ui-select-search ng-pristine ng-valid hidden"
-										placeholder="Select a person" aria-hidden="true"
-										aria-invalid="false"> <input
-										class="ui-select-focusser ui-select-offscreen ng-scope hidden"
-										type="text" aria-haspopup="true" role="button">
-								</div>
-							</div>
+						<div class="col-md-3">
+							<single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="onCampaignChanged($event)"></single-autocomplete>
 						</div>
-						<label class="col-md-2 control-label">Period based on conversion</label>
-						<div class="col-md-4 control-label">
-							<div class="ui-radio ui-radio-success text-left">
-								<label class="ui-radio-inline"> <input type="radio"
-									name="radioEg"> <span>Occurred date</span>
-								</label> <label class="ui-radio-inline"> <input type="radio"
-									name="radioEg"> <span>Approved date</span>
-								</label>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="row">
-					<div class="form-group">
-						<label class="col-md-1 control-label">Creative</label>
-						<div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-							<div
-								class="ui-select-container ui-select-bootstrap dropdown ng-valid"
-								tabindex="0" aria-invalid="false">
-								<div class="ui-select-match" aria-hidden="false">
-									<button type="button"
-										class="btn btn-default btn-block ui-select-toggle"
-										tabindex="-1" data-toggle="dropdown">
-										<span class="ui-select-placeholder text-muted ng-binding"
-											aria-hidden="false">Select a creative</span> <span
-											class="ui-select-match-text ng-hide" aria-hidden="true"><span
-											class="ng-binding ng-scope"></span></span> <i
-											class="caret pull-right" role="button" tabindex="0"></i>
-									</button>
-									<ul
-										class="ui-select-choices ui-select-choices-content dropdown-menu"
-										role="menu" aria-labelledby="dLabel" aria-hidden="false">
-										<li class="ui-select-choices-group"><div class="divider"
-												aria-hidden="true"></div>
-											<div
-												class="ui-select-choices-group-label dropdown-header ng-binding"></div>
-											<div class="ui-select-choices-row" tabindex="0">
-												<a href="javascript:void(0)"
-													class="ui-select-choices-row-inner">
-													<div>Lazada Blog Left</div>
-												</a> <a href="javascript:void(0)"
-													class="ui-select-choices-row-inner">
-													<div>Zalora Blog Right</div>
-												</a> <a href="javascript:void(0)"
-													class="ui-select-choices-row-inner">
-													<div>Lazada Blog Top</div>
-												</a>
-											</div></li>
-									</ul>
-									<input type="text" autocomplete="off" tabindex="-1"
-										class="form-control ui-select-search ng-pristine ng-valid hidden"
-										placeholder="Select a person" aria-hidden="true"
-										aria-invalid="false"> <input
-										class="ui-select-focusser ui-select-offscreen ng-scope hidden"
-										type="text" aria-haspopup="true" role="button">
-								</div>
-							</div>
-						</div>
-						<label class="col-md-2 control-label">Device</label>
-						<div class="col-md-4 control-label">
-							<div class="ui-radio ui-radio-success text-left">
-								<label class="ui-radio-inline"> <input type="radio"
-									name="radioEg"> <span>All</span>
-								</label> <label class="ui-radio-inline"> <input type="radio"
-									name="radioEg"> <span>PC</span>
-								</label> <label class="ui-radio-inline"> <input type="radio"
-									name="radioEg"> <span>Mobile</span>
-								</label> <label class="ui-radio-inline"> <input type="radio"
-									name="radioEg"> <span>Tablet</span>
-								</label>
-							</div>
+						<label class="col-md-2 control-label">{{selectedCampaign ? 'Creative' : ''}}</label>
+						<div class="col-md-3">
+							<single-autocomplete *ngIf="selectedCampaign" name="campaign" [hasChildren]="hasCreativeChildren" [selectedItem]="selectedCreative" [itemGroups]="creativesForSelector" (onItemChanged)="onCreativeChanged($event)"></single-autocomplete>
 						</div>
 						<div class="col-md-1 control-label">
-							<button class="btn btn-success" type="submit">Show
-								Report</button>
+						</div>
+						<div class="col-md-1 control-label">
+							<button class="btn btn-success" type="button" (click)="report()">Show Report</button>
 						</div>
 					</div>
 				</div>
 			</form>
 		</div>
-    <div class="panel-body">
-      <google-chart *ngIf="chartOptions" [data]="chartOptions"></google-chart>
-    </div>
-    <div class="panel-body">
-      <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
-    </div>
-  </div>
+		<div class="panel-body">
+			<label class="control-label dropdown dropdown-legend">
+				<div *ngIf="tableColumnsNames">
+					<button *ngIf="chartSerie" class="btn btn-legend"
+						[class.btn-danger]="!isInDateRangeComparison"
+						[class.btn-purple]="isInDateRangeComparison"
+						data-toggle="dropdown" type="button" aria-haspopup="true"
+						aria-expanded="false">
+						{{chartSerie}} <span class="caret"></span>
+					</button>
+					<ul class="dropdown-menu">
+						<li *ngFor="let serie of tableColumnsNames"><a
+							(click)="selectSerie(serie)">{{serie}}</a></li>
+					</ul>
+				</div>
+			</label> 
+			<label *ngIf="chartOptions && !isInDateRangeComparison">VS</label> 
+			<label *ngIf="!isInDateRangeComparison" class="control-label dropdown dropdown-legend">
+				<div *ngIf="tableColumnsNames">
+					<button *ngIf="chartSerie" class="btn btn-info btn-legend"
+						data-toggle="dropdown" type="button" aria-haspopup="true"
+						aria-expanded="false">
+						{{comparisonChartSerie}} <span class="caret"></span>
+					</button>
+					<ul class="dropdown-menu">
+						<li *ngFor="let comparisonSerie of tableColumnsNames"><a
+							(click)="selectComparisonSerie(comparisonSerie)">{{comparisonSerie}}</a></li>
+					</ul>
+				</div>
+			</label>
+			<google-chart *ngIf="chartOptions" [data]="chartOptions"></google-chart>
+		</div>
+		<div class="panel-body">
+			<google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
+		</div>
+	</div>
 </div>

@@ -10,8 +10,8 @@ export class SingleAutocompleteComponent {
     @Input() itemGroups: ItemGroup[];
     @Input() selectedItem: Item;
     @Input() hasChildren: boolean;
-    @Input() keyword: string;
     @Output() onItemChanged: EventEmitter<Item> = new EventEmitter<Item>();
+    keyword: string;
     maxItemNameLength: number = 50;
     
     select(selectedItem: Item): void {

@@ -192,11 +192,18 @@
 /*
   Drop menu styles.
 */
-.dropdown {
+.dropdown-lg {
   min-width: 320px;
 }
 .dropdown ul.dropdown-menu {
   min-width: 100%;
+}
+
+/*
+  Chart styles.
+*/
+.btn-legend {
+  padding: 0px 5px;
 }
 
 /*

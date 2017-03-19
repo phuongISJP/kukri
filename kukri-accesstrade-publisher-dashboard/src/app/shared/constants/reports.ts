@@ -8,4 +8,17 @@ export module reportColumnName {
     export const transactionAmount: string = 'transactionAmount';
     export const reward: string = 'reward';
     export const earningsPerClick: string = 'earningsPerClick';
-}    
+};
+
+export module conversionStatus {
+    export const approved: string = 'APPROVED';
+    export const pending: string = 'PENDING';
+    export const rejected: string = 'REJECTED';
+};
+
+export module deviceType {
+    export const all: string = 'ALL';
+    export const desktop: string = 'DESKTOP';
+    export const mobile: string = 'MOBILE';
+    export const tablet: string = 'TABLET';
+};
