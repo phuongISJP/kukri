@@ -5,6 +5,5 @@ export * from './reports';
 export * from './google-charts';
 export * from './local-storage';
 export * from './mozilla-web-api';
-export * from './jwt';
 export * from './category-groups';
 export * from './api';
