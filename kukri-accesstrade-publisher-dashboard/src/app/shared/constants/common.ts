@@ -8,11 +8,3 @@ export module countryCodes {
     export const indonesia: string = "ID";
     export const vietnam: string = "VN";
 };
-
-export const dateFormatDisplay: string = 'MMM DD, YYYY';
-export const dateFormatApi: string = 'YYYY-MM-DD';
-export const dateRangeSeparator: string = ' ~ ';
-export const dateRangeWeek: any = 'week';
-export const dateRangeMonth: any = 'month';
-export const dateRangeDays: any = 'days';
-export const dateRangeMin: any = '01/01/2013';

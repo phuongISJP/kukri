@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Headers, RequestOptions } from '@angular/http';
 import { Observable } from 'rxjs';
 import { localStorageName, jwt, subtleCrypto, apiRequestHeader } from '../../constants';
-import { TimeService } from '../../services/common/time.service';
+import { MomentService } from '../../services/common/moment.service';
 import { StringService } from '../../services/common/string.service';
 
 @Injectable()
@@ -10,7 +10,7 @@ export class JwtService {
     userUid: string = localStorage.getItem(localStorageName.userUid);
     secretKey: string = localStorage.getItem(localStorageName.secretKey);
 
-    constructor(private timeService: TimeService, private stringService: StringService) { }
+    constructor(private momentService: MomentService, private stringService: StringService) { }
 
     /**
      * Generate request options with auth info by a secret key.
@@ -20,7 +20,7 @@ export class JwtService {
     generateRequestOptions(): Observable<RequestOptions> {
         return Observable.fromPromise(
             this.generateCryptoKey(this.secretKey)
-                .then((cryptoKey: CryptoKey) => { return this.generateToken(this.userUid, this.timeService.getEpochTimeInSeconds(), cryptoKey) })
+                .then((cryptoKey: CryptoKey) => { return this.generateToken(this.userUid, this.momentService.getUnixTimeInSeconds(), cryptoKey) })
                 .then((token: string) => { 
                     let headerList: Headers = new Headers();
                     headerList.append( 'Authorization', 'Bearer ' + token );
@@ -39,7 +39,7 @@ export class JwtService {
     generateAuthorizationHeader(): Observable<Headers> {
         return Observable.fromPromise(
             this.generateCryptoKey(this.secretKey)
-                .then((cryptoKey: CryptoKey) => { return this.generateToken(this.userUid, this.timeService.getEpochTimeInSeconds(), cryptoKey) })
+                .then((cryptoKey: CryptoKey) => { return this.generateToken(this.userUid, this.momentService.getUnixTimeInSeconds(), cryptoKey) })
                 .then((token: string) => { 
                     let headerList: Headers = new Headers();
                     headerList.append( 'Authorization', 'Bearer ' + token );

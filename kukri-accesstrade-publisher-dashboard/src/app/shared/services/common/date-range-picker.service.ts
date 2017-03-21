@@ -1,50 +1,48 @@
 import { Injectable } from '@angular/core';
-import { dateFormatDisplay, dateFormatApi, dateRangeSeparator, dateRangeMonth, dateRangeWeek, dateRangeDays, dateRangeMin } from '../../constants';
-import * as moment from 'moment';
+import { reportMinDate, dailyReportMaxDays } from '../../constants';
+import { MomentService } from '../../services/common/moment.service';
 
 @Injectable()
 export class DateRangePickerService {
 
-    generateDailyReportOptions( startDate: string, endDate: string ) {
+    constructor(private momentService: MomentService) { }
+
+    /**
+     * Generate date range picker options for daily reports.
+     * @param {string} Start date in format 'YYYY-MM-DD'. 
+     * @param {string} End date in format 'YYYY-MM-DD'.
+     * @return {any} Date range picker options
+     */
+    generateDailyReportOptions(startDate: string, endDate: string): any {
+        let momentDateToday: any = this.momentService.getMomentDateToday();
+        
         return {
             autoApply: true,
-            startDate: moment(startDate),
-            endDate: moment(endDate),
-            minDate: dateRangeMin,
-            maxDate: moment(),
+            startDate: this.momentService.getMomentDate(startDate),
+            endDate: this.momentService.getMomentDate(endDate),
+            minDate: this.momentService.getMomentDate(reportMinDate),
+            maxDate: momentDateToday,
             dateLimit: {
-                days: 184
+                days: dailyReportMaxDays
             },
             ranges: {
-                "Today": [moment(), moment()],
-                "Yesterday": [moment().subtract( 1, dateRangeDays ), moment().subtract( 1, dateRangeDays )],
-                "Last 7 Days": [moment().subtract( 6, dateRangeDays ), moment()],
-                "Last 14 Days": [moment().subtract( 13, dateRangeDays ), moment()],
-                "Last 30 Days": [moment().subtract( 29, dateRangeDays ), moment()],
-                "This Week": [moment().startOf( dateRangeWeek ), moment().endOf( dateRangeWeek )],
-                "Last Week": [moment().subtract( 1, dateRangeWeek ).startOf( dateRangeWeek ), moment().subtract( 1, dateRangeWeek ).endOf( dateRangeWeek )],
-                "This Month": [moment().startOf( dateRangeMonth ), moment().endOf( dateRangeMonth )],
-                "Last Month": [moment().subtract( 1, dateRangeMonth ).startOf( dateRangeMonth ), moment().subtract( 1, dateRangeMonth ).endOf( dateRangeMonth )],
+                "Today": [momentDateToday, momentDateToday],
+                "Yesterday": [this.momentService.getMomentDateDaysBefore(1), this.momentService.getMomentDateDaysBefore(1)],
+                "Last 7 Days": [this.momentService.getMomentDateDaysBefore(6), momentDateToday],
+                "Last 14 Days": [this.momentService.getMomentDateDaysBefore(13), momentDateToday],
+                "Last 30 Days": [this.momentService.getMomentDateDaysBefore(29), momentDateToday],
+                "This Week": [this.momentService.getMomentStartDateOfThisWeek(), this.momentService.getMomentEndDateOfThisWeek()],
+                "Last Week": [this.momentService.getMomentStartDateOfLatestWeeks(1), this.momentService.getMomentEndDateOfLatestWeeks(1)],
+                "This Month": [this.momentService.getMomentStartDateOfThisMonth(), this.momentService.getMomentEndDateOfThisMonth()],
+                "Last Month": [this.momentService.getMomentStartDateOfLatestMonths(1), this.momentService.getMomentEndDateOfLatestMonths(1)],
             },
             opens: "center",
             buttonClasses: ["btn"],
-            format: dateFormatApi,
-            separator: dateRangeSeparator,
+            format: this.momentService.defaultDateFormat,
+            separator: this.momentService.dateRangeSeparator,
             locale: {
-                format: dateFormatDisplay
+                format: this.momentService.longDateFormat
             },
         };
-    }
-
-    generateRange( startDate: string, endDate: string ) {
-        return moment( startDate ).format( dateFormatDisplay ) + dateRangeSeparator + moment( endDate ).format( dateFormatDisplay );
-    }
-
-    generateDailyReportDefaultStartDate() {
-        return moment().subtract( 29, dateRangeDays );
-    }
-    
-    generateDailyReportDefaultEndDate() {
-        return moment();
     }
 }
