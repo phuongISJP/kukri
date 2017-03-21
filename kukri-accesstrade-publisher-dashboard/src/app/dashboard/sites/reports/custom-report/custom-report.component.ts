@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
+import { Observable } from 'rxjs';
 import { DateRangePickerDirective } from 'angular2-daterangepicker';
-import * as moment from 'moment';
 import { CustomReports, CustomReport, Campaign, ItemGroup, Item, CustomReportConditions } from '../../../../shared/models';
-import { googleChartsLineChart, googleChartsTable, reportColumnName, conversionStatus, deviceType, dateRangeDays, dateFormatApi, localStorageName } from '../../../../shared/constants';
-import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, TimeService } from '../../../../shared/services';
+import { googleChartsLineChart, googleChartsTable, reportColumnName, conversionStatus, deviceType, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
+import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 
 @Component( {
     templateUrl: 'custom-report.component.html'
@@ -34,13 +34,12 @@ export class CustomReportComponent {
     tableOptions: any;
 
     // Goolge charts table
-    chartMajorAxis: string = reportColumnName.date;
-    chartSerie: string;
-    comparisonChartSerie: string;
+    chartMajorAxis: string = reportColumnName[reportColumnName.date];
+    chartSerieName: string;
+    comparisonChartSerieName: string;
     chartOptions: any;
 
     conditions: CustomReportConditions;
-    isInDateRangeComparison: boolean;
     isLoading: boolean;
     isFailed: boolean;
 
@@ -48,7 +47,7 @@ export class CustomReportComponent {
         private reportService: ReportService,
         private googleChartsService: GoogleChartsService,
         private dateRangePickerService: DateRangePickerService,
-        private timeService: TimeService,
+        private momentService: MomentService,
         private campaignService: CampaignService,
         private creativeService: CreativeService,
         private siteService: SiteService ) {
@@ -57,8 +56,8 @@ export class CustomReportComponent {
     ngOnInit() {
         this.isLoading = true;
 
-        let startDate = this.dateRangePickerService.generateDailyReportDefaultStartDate();
-        let endDate = this.dateRangePickerService.generateDailyReportDefaultEndDate();
+        let startDate: string = this.momentService.getDateToday();
+        let endDate: string = this.momentService.getDateDaysBefore( dailyReportDefaultFromDateDaysBeforeToday );
         this.initConditions( startDate, endDate );
         this.loadSavedConditions();
         this.initDateRangePicker();
@@ -69,7 +68,12 @@ export class CustomReportComponent {
                     this.campaignsForSelector.push( new ItemGroup( campaigns[i].name, campaigns[i].id ) );
                 }
 
-                return this.creativeService.listCreativesSummaries( this.siteService.getCurrentSiteId(), Number( this.conditions.selectedCampaignId ) );
+                let selectedCampaignId: number = Number( this.conditions.selectedCampaignId );
+                if ( selectedCampaignId > 0 ) {
+                    return this.creativeService.listCreativesSummaries( this.siteService.getCurrentSiteId(), selectedCampaignId );
+                } else {
+                    return Observable.of( undefined );
+                }
             })
             .subscribe(( creatives: ItemGroup[] ) => {
                 this.creativesForSelector = creatives;
@@ -81,20 +85,18 @@ export class CustomReportComponent {
             });
     }
 
-    initConditions( startDate: any, endDate: any ) {
+    initConditions( fromDate: string, toDate: string ) {
         this.conditions = new CustomReportConditions();
-        this.conditions.fromDate = startDate.format( dateFormatApi );
-        this.conditions.toDate = endDate.format( dateFormatApi );
-        this.conditions.compareFromDate = this.conditions.fromDate;
-        this.conditions.compareToDate = this.conditions.toDate;
+        this.conditions.fromDate = fromDate;
+        this.conditions.toDate = toDate;
+        this.conditions.compareFromDate = fromDate;
+        this.conditions.compareToDate = toDate;
         this.conditions.selectedConversionStatus = conversionStatus.pending;
         this.conditions.selectedDeviceType = deviceType.all;
     }
 
     loadSavedConditions() {
         let conditions: CustomReportConditions = JSON.parse( localStorage.getItem( localStorageName.customReport ) );
-        this.isInDateRangeComparison = conditions.compareFromDate && conditions.compareFromDate.length > 0 && conditions.compareToDate && conditions.compareToDate.length > 0;
-
         if ( !conditions ) {
             return;
         }
@@ -114,27 +116,27 @@ export class CustomReportComponent {
     initDateRangePicker() {
         this.dateRangePicker = {
             options: this.dateRangePickerService.generateDailyReportOptions( this.conditions.fromDate, this.conditions.toDate ),
-            range: this.dateRangePickerService.generateRange( this.conditions.fromDate, this.conditions.toDate )
+            range: this.momentService.generateDateRange( this.conditions.fromDate, this.conditions.toDate, this.momentService.longDateFormat )
         }
 
-        if ( this.isInDateRangeComparison ) {
+        if ( this.conditions.isInDateRangeComparison ) {
             this.compareDateRangePicker = {
                 options: this.dateRangePickerService.generateDailyReportOptions( this.conditions.compareFromDate, this.conditions.compareToDate ),
-                range: this.dateRangePickerService.generateRange( this.conditions.compareFromDate, this.conditions.compareToDate )
+                range: this.momentService.generateDateRange( this.conditions.compareFromDate, this.conditions.compareToDate, this.momentService.longDateFormat )
             }
         } else {
             this.compareDateRangePicker = this.dateRangePicker;
         }
     }
 
-    onDateRangeSelected( range: any ) {
-        this.conditions.fromDate = range.start.format( dateFormatApi );
-        this.conditions.toDate = range.end.format( dateFormatApi );
+    onDateRangeSelected( momentRange: any ) {
+        this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
+        this.conditions.toDate = this.momentService.formatDate( momentRange.end );
     }
 
-    onCompareDateRangeSelected( range: any ) {
-        this.conditions.compareFromDate = range.start.format( dateFormatApi );
-        this.conditions.compareToDate = range.end.format( dateFormatApi );
+    onCompareDateRangeSelected( momentRange: any ) {
+        this.conditions.compareFromDate = this.momentService.formatDate( momentRange.start );
+        this.conditions.compareToDate = this.momentService.formatDate( momentRange.end );
     }
 
     onCampaignChanged( selectedCampaign: Item ) {
@@ -156,29 +158,40 @@ export class CustomReportComponent {
                 }
             );
         } else {
+            this.conditions.selectedCampaignId = null;
+            this.conditions.selectedCampaignName = null;
             this.creativesForSelector = [];
+            this.onCreativeChanged( null );
         }
     }
 
     onCreativeChanged( selectedCreative: Item ) {
         this.selectedCreative = selectedCreative;
-        this.conditions.selectedCreativeId = selectedCreative.value.toString();
-        this.conditions.selectedCreativeName = selectedCreative.name;
+
+        if ( selectedCreative && selectedCreative.value ) {
+            this.conditions.selectedCreativeId = selectedCreative.value.toString();
+            this.conditions.selectedCreativeName = selectedCreative.name;
+        } else {
+            this.conditions.selectedCreativeId = null;
+            this.conditions.selectedCreativeName = null;
+        }
     }
 
     report() {
-        this.reportService.getCustomReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
+        this.isLoading = true;
+
+        this.reportService.getCustomReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isInDateRangeComparison ).subscribe(
             ( customReports: CustomReports ) => {
                 this.customReport = customReports.report;
                 this.tableColumnsNames = Object.getOwnPropertyNames( this.customReport[0] );
-                this.chartSerie = reportColumnName.conversions
-                this.isInDateRangeComparison = customReports.comparisonReport && customReports.comparisonReport.length > 0;
-                if ( this.isInDateRangeComparison ) {
+                this.chartSerieName = reportColumnName[reportColumnName.conversions];
+
+                if ( this.conditions.isInDateRangeComparison ) {
                     this.comparisonCustomReport = customReports.comparisonReport;
-                    this.comparisonChartSerie = reportColumnName.conversions;
+                    this.comparisonChartSerieName = reportColumnName[reportColumnName.conversions];
                 } else {
                     this.comparisonCustomReport = customReports.report;
-                    this.comparisonChartSerie = reportColumnName.clicks;
+                    this.comparisonChartSerieName = reportColumnName[reportColumnName.clicks];
                 }
 
                 this.drawChart();
@@ -194,29 +207,48 @@ export class CustomReportComponent {
         );
     }
 
+    onComparisonChartSerieChanged( selectedChartComparisonSerieName: string ) {
+        this.comparisonChartSerieName = selectedChartComparisonSerieName;
+        this.drawChart();
+    }
+
+    onChartSerieChanged( selectedChartSerieName: string ) {
+        this.chartSerieName = selectedChartSerieName;
+        this.drawChart();
+    }
+
     drawTable() {
+        let data: any[][] = this.googleChartsService.jsonArrayToDataTable( this.customReport, this.tableColumnsNames );
+        this.googleChartsService.formatToDate( data, reportColumnName.date );
+        this.googleChartsService.formatToPercentage( data, reportColumnName.clickThroughRate );
+        this.googleChartsService.formatToPercentage( data, reportColumnName.conversionRate );
+
         this.tableOptions = {
             chartType: googleChartsTable.chartType,
-            dataTable: this.googleChartsService.jsonArrayToDataTable( this.customReport, this.tableColumnsNames ),
+            dataTable: data,
             options: googleChartsTable.options
         };
     }
 
     drawChart() {
-        let chartOptions: any;
-
-        if ( this.isInDateRangeComparison ) {
-            chartOptions = this.googleChartsService.generateComparisonChartOptions(
-                this.timeService.generateDateRange( this.conditions.fromDate, this.conditions.toDate ),
-                this.timeService.generateDateRange( this.conditions.compareFromDate, this.conditions.compareToDate ) );
+        let chartSerieName: string;
+        let comparisonChartSerieName: string;
+        let isTheSameSerie: boolean = this.conditions.isInDateRangeComparison || this.chartSerieName == this.comparisonChartSerieName;
+        let data: any[][] = this.googleChartsService.jsonArraysToComparisonDataTable( this.customReport, this.comparisonCustomReport, this.chartMajorAxis, this.chartSerieName, this.comparisonChartSerieName );
+        this.googleChartsService.formatToDate( data, reportColumnName.date );
+        
+        if ( this.conditions.isInDateRangeComparison ) {
+            chartSerieName = this.momentService.generateDateRange( this.conditions.fromDate, this.conditions.toDate, this.momentService.mediumDateFormat );
+            comparisonChartSerieName = this.momentService.generateDateRange( this.conditions.compareFromDate, this.conditions.compareToDate, this.momentService.mediumDateFormat );
         } else {
-            chartOptions = this.googleChartsService.generateComparisonChartOptions( this.chartSerie, this.comparisonChartSerie );
+            chartSerieName = this.chartSerieName; 
+            comparisonChartSerieName = this.comparisonChartSerieName;
         }
-
+        
         this.chartOptions = {
             chartType: googleChartsLineChart.chartType,
-            dataTable: this.googleChartsService.jsonArraysToComparisonDataTable( this.customReport, this.comparisonCustomReport, this.chartMajorAxis, this.chartSerie, this.comparisonChartSerie ),
-            options: chartOptions
+            dataTable: data,
+            options: this.googleChartsService.generateComparisonChartOptions(chartSerieName, comparisonChartSerieName, isTheSameSerie, this.conditions.isInDateRangeComparison)
         };
     }
 }

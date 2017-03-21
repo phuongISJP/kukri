@@ -1,102 +1,119 @@
 <div class="col-md-12">
-	<div class="panel mb20 table-responsive">
-		<div class="panel-heading">
-			<h4 class="mb5 left">Custom</h4>
-		</div>
-		<div class="panel-body">
-			<hr>
-			<form role="form" class="form-horizontal ng-pristine ng-valid">
-				<div class="row">
-					<div class="form-group">
-						<label class="col-md-1 control-label">Period</label>
-						<div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-							<input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)"/>
-						</div>
-						<label class="col-md-2 control-label"> 
-							<span class="ui-checkbox ui-checkbox-success"> 
-								<label class="ui-checkbox-inline"> 
-									<input type="checkbox" name="isInDateRangeComparison" [(ngModel)]="isInDateRangeComparison"><span>Compare with</span>
-								</label>
-							</span>
-						</label>
-						<div [hidden]="!isInDateRangeComparison" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-							<input daterangepicker name="compareDateRangePicker" class="form-control" [options]="compareDateRangePicker.options" [ngModel]="compareDateRangePicker.range" (selected)="onCompareDateRangeSelected($event)"/>
-						</div>
-					</div>
-				</div>
-				<div class="row">
-					<div class="form-group">
-						<label class="col-md-1 control-label">Device</label>
-						<div class="col-md-3 control-label">
-							<div class="ui-radio ui-radio-success text-left">
-								<label class="ui-radio-inline"> <input type="radio" name="selectedDeviceType" value="{{deviceType.all}}" [(ngModel)]="conditions.selectedDeviceType"><span>All</span></label>
-								<label class="ui-radio-inline"> <input type="radio" name="selectedDeviceType" value="{{deviceType.desktop}}" [(ngModel)]="conditions.selectedDeviceType"><span>PC</span></label>
-								<label class="ui-radio-inline"> <input type="radio" name="selectedDeviceType" value="{{deviceType.mobile}}" [(ngModel)]="conditions.selectedDeviceType"><span>Mobile</span></label>
-								<label class="ui-radio-inline"> <input type="radio" name="selectedDeviceType" value="{{deviceType.tablet}}" [(ngModel)]="conditions.selectedDeviceType"><span>Tablet</span></label>
-							</div>
-						</div>
-						<label class="col-md-2 control-label">Conversion status</label>
-						<div class="col-md-3 control-label">
-							<div class="ui-radio ui-radio-success text-left">
-								<label class="ui-radio-inline"> <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.pending}}" [(ngModel)]="conditions.selectedConversionStatus" ><span>Occurred</span></label>
-								<label class="ui-radio-inline"> <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.approved}}" [(ngModel)]="conditions.selectedConversionStatus" ><span>Approved</span></label>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="row">
-					<div class="form-group">
-						<label class="col-md-1 control-label">Campaign</label>
-						<div class="col-md-3">
-							<single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="onCampaignChanged($event)"></single-autocomplete>
-						</div>
-						<label class="col-md-2 control-label">{{selectedCampaign ? 'Creative' : ''}}</label>
-						<div class="col-md-3">
-							<single-autocomplete *ngIf="selectedCampaign" name="campaign" [hasChildren]="hasCreativeChildren" [selectedItem]="selectedCreative" [itemGroups]="creativesForSelector" (onItemChanged)="onCreativeChanged($event)"></single-autocomplete>
-						</div>
-						<div class="col-md-1 control-label">
-						</div>
-						<div class="col-md-1 control-label">
-							<button class="btn btn-success" type="button" (click)="report()">Show Report</button>
-						</div>
-					</div>
-				</div>
-			</form>
-		</div>
-		<div class="panel-body">
-			<label class="control-label dropdown dropdown-legend">
-				<div *ngIf="tableColumnsNames">
-					<button *ngIf="chartSerie" class="btn btn-legend"
-						[class.btn-danger]="!isInDateRangeComparison"
-						[class.btn-purple]="isInDateRangeComparison"
-						data-toggle="dropdown" type="button" aria-haspopup="true"
-						aria-expanded="false">
-						{{chartSerie}} <span class="caret"></span>
-					</button>
-					<ul class="dropdown-menu">
-						<li *ngFor="let serie of tableColumnsNames"><a
-							(click)="selectSerie(serie)">{{serie}}</a></li>
-					</ul>
-				</div>
-			</label> 
-			<label *ngIf="chartOptions && !isInDateRangeComparison">VS</label> 
-			<label *ngIf="!isInDateRangeComparison" class="control-label dropdown dropdown-legend">
-				<div *ngIf="tableColumnsNames">
-					<button *ngIf="chartSerie" class="btn btn-info btn-legend"
-						data-toggle="dropdown" type="button" aria-haspopup="true"
-						aria-expanded="false">
-						{{comparisonChartSerie}} <span class="caret"></span>
-					</button>
-					<ul class="dropdown-menu">
-						<li *ngFor="let comparisonSerie of tableColumnsNames"><a
-							(click)="selectComparisonSerie(comparisonSerie)">{{comparisonSerie}}</a></li>
-					</ul>
-				</div>
-			</label>
-			<google-chart *ngIf="chartOptions" [data]="chartOptions"></google-chart>
-		</div>
-		<div class="panel-body">
-			<google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
-		</div>
-	</div>
+  <div class="panel mb20 table-responsive">
+    <div class="panel-heading">
+      <h4 class="mb5 left">Custom</h4>
+    </div>
+    <div class="panel-body">
+      <hr>
+      <form role="form" class="form-horizontal ng-pristine ng-valid">
+        <div class="row">
+          <div class="form-group">
+            <label class="col-md-1 control-label">Period</label>
+            <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+              <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" />
+            </div>
+            <label class="col-md-2 control-label">
+              <span class="ui-checkbox ui-checkbox-success">
+                <label class="ui-checkbox-inline">
+                  <input type="checkbox" name="isInDateRangeComparison" [(ngModel)]="conditions.isInDateRangeComparison">
+                  <span>Compare with</span>
+                </label>
+              </span>
+            </label>
+            <div [hidden]="!conditions.isInDateRangeComparison" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+              <input daterangepicker name="compareDateRangePicker" class="form-control" [options]="compareDateRangePicker.options" [ngModel]="compareDateRangePicker.range" (selected)="onCompareDateRangeSelected($event)" />
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <label class="col-md-1 control-label">Device</label>
+            <div class="col-md-3 control-label">
+              <div class="ui-radio ui-radio-success text-left">
+                <label class="ui-radio-inline">
+                  <input type="radio" name="selectedDeviceType" value="{{deviceType.all}}" [(ngModel)]="conditions.selectedDeviceType">
+                  <span>All</span>
+                </label>
+                <label class="ui-radio-inline">
+                  <input type="radio" name="selectedDeviceType" value="{{deviceType.desktop}}" [(ngModel)]="conditions.selectedDeviceType">
+                  <span>Desktop</span>
+                </label>
+                <label class="ui-radio-inline">
+                  <input type="radio" name="selectedDeviceType" value="{{deviceType.mobile}}" [(ngModel)]="conditions.selectedDeviceType">
+                  <span>Mobile</span>
+                </label>
+                <label class="ui-radio-inline">
+                  <input type="radio" name="selectedDeviceType" value="{{deviceType.tablet}}" [(ngModel)]="conditions.selectedDeviceType">
+                  <span>Tablet</span>
+                </label>
+              </div>
+            </div>
+            <label class="col-md-2 control-label">Conversion status</label>
+            <div class="col-md-3 control-label">
+              <div class="ui-radio ui-radio-success text-left">
+                <label class="ui-radio-inline">
+                  <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.pending}}" [(ngModel)]="conditions.selectedConversionStatus">
+                  <span>Occurred</span>
+                </label>
+                <label class="ui-radio-inline">
+                  <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.approved}}" [(ngModel)]="conditions.selectedConversionStatus">
+                  <span>Approved</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <label class="col-md-1 control-label">Campaign</label>
+            <div class="col-md-3">
+              <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="onCampaignChanged($event)"></single-autocomplete>
+            </div>
+            <label class="col-md-2 control-label">{{selectedCampaign ? 'Creative' : ''}}</label>
+            <div class="col-md-3">
+              <single-autocomplete *ngIf="selectedCampaign" name="campaign" [hasChildren]="hasCreativeChildren" [selectedItem]="selectedCreative" [itemGroups]="creativesForSelector" (onItemChanged)="onCreativeChanged($event)"></single-autocomplete>
+            </div>
+            <div class="col-md-1 control-label"></div>
+            <div class="col-md-1 control-label">
+              <button class="btn btn-success" type="button" (click)="report()">Show Report</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="panel-body">
+      <label class="control-label dropdown dropdown-legend">
+        <div *ngIf="tableColumnsNames">
+          <button *ngIf="chartSerieName" class="btn btn-legend" [class.btn-danger]="!conditions.isInDateRangeComparison" [class.btn-purple]="conditions.isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+            {{chartSerieName}}
+            <span class="caret"></span>
+          </button>
+          <ul class="dropdown-menu">
+            <li *ngFor="let name of tableColumnsNames">
+              <a href="javascript:;" (click)="onChartSerieChanged(name)">{{name}}</a>
+            </li>
+          </ul>
+        </div>
+      </label>
+      <label *ngIf="chartOptions && !conditions.isInDateRangeComparison">VS</label>
+      <label *ngIf="!conditions.isInDateRangeComparison" class="control-label dropdown dropdown-legend">
+        <div *ngIf="tableColumnsNames">
+          <button *ngIf="comparisonChartSerieName" class="btn btn-info btn-legend" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+            {{comparisonChartSerieName}}
+            <span class="caret"></span>
+          </button>
+          <ul class="dropdown-menu">
+            <li *ngFor="let comparisonName of tableColumnsNames">
+              <a href="javascript:;" (click)="onComparisonChartSerieChanged(comparisonName)">{{comparisonName}}</a>
+            </li>
+          </ul>
+        </div>
+      </label>
+      <google-chart *ngIf="chartOptions" [data]="chartOptions"></google-chart>
+    </div>
+    <div class="panel-body">
+      <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
+    </div>
+  </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

@@ -11,4 +11,5 @@ export class CustomReportConditions {
     public selectedCampaignName: string;
     public selectedCreativeId: string;
     public selectedCreativeName: string;
+    public isInDateRangeComparison: boolean;
 }

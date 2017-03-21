@@ -1,13 +1,13 @@
-export module reportColumnName {
-    export const date: string = 'date';
-    export const impressions: string = 'impressions';
-    export const clicks: string = 'clicks';
-    export const clickThroughRate: string = 'clickThroughRate';
-    export const conversions: string = 'conversions';
-    export const conversionRate: string = 'conversionRate';
-    export const transactionAmount: string = 'transactionAmount';
-    export const reward: string = 'reward';
-    export const earningsPerClick: string = 'earningsPerClick';
+export enum reportColumnName {
+    date,
+    impressions,
+    clicks,
+    clickThroughRate,
+    conversions,
+    conversionRate,
+    transactionAmount,
+    reward,
+    earningsPerClick
 };
 
 export module conversionStatus {
@@ -22,3 +22,7 @@ export module deviceType {
     export const mobile: string = 'MOBILE';
     export const tablet: string = 'TABLET';
 };
+
+export const dailyReportDefaultFromDateDaysBeforeToday: number = 6;
+export const dailyReportMaxDays: number = 180;
+export const reportMinDate: string = '2013-01-01';

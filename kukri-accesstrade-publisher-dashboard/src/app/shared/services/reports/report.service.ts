@@ -12,7 +12,7 @@ export class ReportService {
         private http: Http,
         private apiService: ApiService ) { }
 
-    getCustomReport( siteId: number, conditions: CustomReportConditions ): Observable<CustomReports> {
+    getCustomReport( siteId: number, conditions: CustomReportConditions, isInDateRangeComparison: boolean ): Observable<CustomReports> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=${conditions.fromDate}`,
@@ -20,7 +20,7 @@ export class ReportService {
             `conversionStatus=${conditions.selectedConversionStatus}`,
             `deviceType=${conditions.selectedDeviceType}`];
 
-        if ( conditions.compareFromDate && conditions.compareFromDate.length > 0 && conditions.compareToDate && conditions.compareToDate.length > 0) {
+        if ( isInDateRangeComparison ) {
             parameters.push( `compareFromDate=${conditions.compareFromDate}` );
             parameters.push( `compareToDate=${conditions.compareToDate}` );
         }

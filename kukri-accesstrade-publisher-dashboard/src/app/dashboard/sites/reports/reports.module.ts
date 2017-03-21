@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CommonModule, DatePipe } from '@angular/common';
+import { CommonModule, DatePipe, PercentPipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 import { ReportsComponent } from './reports.component';
@@ -29,7 +29,7 @@ import { CheckboxNamesPipe, CheckboxFilterPipe } from '../../../shared/pipes';
         CustomReportModule,
         ConversionReportModule
     ],
-    providers: [ReportService, GoogleChartsService, DateRangePickerService, SiteService, CreativeService, CheckboxService, CheckboxNamesPipe, CheckboxFilterPipe, DatePipe],
+    providers: [ReportService, GoogleChartsService, DateRangePickerService, SiteService, CreativeService, CheckboxService, CheckboxNamesPipe, CheckboxFilterPipe, DatePipe, PercentPipe],
     declarations: [ReportsComponent],
     exports: [ReportsComponent]
 })
