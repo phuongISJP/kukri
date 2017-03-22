@@ -1,4 +1,4 @@
-export enum reportColumnName {
+export enum customReportColumnName {
     date,
     impressions,
     clicks,
@@ -8,6 +8,22 @@ export enum reportColumnName {
     transactionAmount,
     reward,
     earningsPerClick
+};
+
+export module customReportColumnType {
+    export const date: number[] = [customReportColumnName.date];
+    export const number: number[] = [
+        customReportColumnName.impressions,
+        customReportColumnName.clicks,
+        customReportColumnName.conversions,
+        customReportColumnName.transactionAmount,
+        customReportColumnName.reward,
+        customReportColumnName.earningsPerClick
+    ];
+    export const percentage: number[] = [
+        customReportColumnName.clickThroughRate,
+        customReportColumnName.conversionRate
+    ];
 };
 
 export module conversionStatus {

@@ -1,4 +1,4 @@
-<div class="col-md-12">
+<div class="col-md-12" (window:resize)="drawChart()">
   <div class="panel mb20 table-responsive">
     <div class="panel-heading">
       <h4 class="mb5 left">Custom</h4>
@@ -15,12 +15,12 @@
             <label class="col-md-2 control-label">
               <span class="ui-checkbox ui-checkbox-success">
                 <label class="ui-checkbox-inline">
-                  <input type="checkbox" name="isInDateRangeComparison" [(ngModel)]="conditions.isInDateRangeComparison">
+                  <input type="checkbox" name="isInDateRangeComparison" [(ngModel)]="conditions.isDateRangeComparison">
                   <span>Compare with</span>
                 </label>
               </span>
             </label>
-            <div [hidden]="!conditions.isInDateRangeComparison" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+            <div [hidden]="!conditions.isDateRangeComparison" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
               <input daterangepicker name="compareDateRangePicker" class="form-control" [options]="compareDateRangePicker.options" [ngModel]="compareDateRangePicker.range" (selected)="onCompareDateRangeSelected($event)" />
             </div>
           </div>
@@ -67,7 +67,7 @@
           <div class="form-group">
             <label class="col-md-1 control-label">Campaign</label>
             <div class="col-md-3">
-              <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="onCampaignChanged($event)"></single-autocomplete>
+              <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="reloadCreatives($event)"></single-autocomplete>
             </div>
             <label class="col-md-2 control-label">{{selectedCampaign ? 'Creative' : ''}}</label>
             <div class="col-md-3">
@@ -82,28 +82,29 @@
       </form>
     </div>
     <div class="panel-body">
+      <div *ngIf="this.customReport && this.customReport.length == 0">There is no data avaialble for the report condition at the moment.</div>
       <label class="control-label dropdown dropdown-legend">
-        <div *ngIf="tableColumnsNames">
-          <button *ngIf="chartSerieName" class="btn btn-legend" [class.btn-danger]="!conditions.isInDateRangeComparison" [class.btn-purple]="conditions.isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+        <div *ngIf="chartSeriesNames">
+          <button *ngIf="chartSerieName" class="btn btn-legend" [class.btn-danger]="!isInDateRangeComparison" [class.btn-purple]="conditions.isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
             {{chartSerieName}}
             <span class="caret"></span>
           </button>
           <ul class="dropdown-menu">
-            <li *ngFor="let name of tableColumnsNames">
+            <li *ngFor="let name of chartSeriesNames">
               <a href="javascript:;" (click)="onChartSerieChanged(name)">{{name}}</a>
             </li>
           </ul>
         </div>
       </label>
-      <label *ngIf="chartOptions && !conditions.isInDateRangeComparison">VS</label>
-      <label *ngIf="!conditions.isInDateRangeComparison" class="control-label dropdown dropdown-legend">
-        <div *ngIf="tableColumnsNames">
+      <label *ngIf="chartOptions && !isInDateRangeComparison">VS</label>
+      <label *ngIf="!isInDateRangeComparison" class="control-label dropdown dropdown-legend">
+        <div *ngIf="chartSeriesNames">
           <button *ngIf="comparisonChartSerieName" class="btn btn-info btn-legend" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
             {{comparisonChartSerieName}}
             <span class="caret"></span>
           </button>
           <ul class="dropdown-menu">
-            <li *ngFor="let comparisonName of tableColumnsNames">
+            <li *ngFor="let comparisonName of chartSeriesNames">
               <a href="javascript:;" (click)="onComparisonChartSerieChanged(comparisonName)">{{comparisonName}}</a>
             </li>
           </ul>
