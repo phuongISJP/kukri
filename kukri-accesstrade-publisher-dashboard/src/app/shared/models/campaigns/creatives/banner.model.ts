@@ -1,7 +1,8 @@
 export class Banner {
     id: number;
+    name: string;
     width: number;
-    heigth: number;
+    height: number;
     imageUrl: string;
     imageLink: string;
 
