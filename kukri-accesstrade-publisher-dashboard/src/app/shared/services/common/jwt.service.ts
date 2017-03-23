@@ -7,11 +7,16 @@ import { StringService } from '../../services/common/string.service';
 
 @Injectable()
 export class JwtService {
-    userUid: string = localStorage.getItem(localStorageName.userUid);
-    secretKey: string = localStorage.getItem(localStorageName.secretKey);
+    userUid: string;
+    secretKey: string;
 
     constructor(private timeService: TimeService, private stringService: StringService) { }
-
+    
+    ngOnInit() {
+        this.userUid = localStorage.getItem(localStorageName.userUid);
+        this.secretKey = localStorage.getItem(localStorageName.secretKey);
+    }
+    
     /**
      * Generate request options with auth info by a secret key.
      * @param {string} A secret key string.
@@ -25,8 +30,26 @@ export class JwtService {
                     let headerList: Headers = new Headers();
                     headerList.append( 'Authorization', 'Bearer ' + token );
                     headerList.append( 'Content-Type', apiRequestHeader.contentType );
-                
+
                     return new RequestOptions({ headers: headerList });
+            })
+        );
+    }
+    
+    /**
+     * Generate request options with auth info by a secret key without content type
+     * @param {string} A secret key string.
+     * @return {Observable<RequestOptions>} Request options.
+     */
+    generateAuthorizationHeader(): Observable<Headers> {
+        return Observable.fromPromise(
+            this.generateCryptoKey(this.secretKey)
+                .then((cryptoKey: CryptoKey) => { return this.generateToken(this.userUid, this.timeService.getEpochTimeInSeconds(), cryptoKey) })
+                .then((token: string) => { 
+                    let headerList: Headers = new Headers();
+                    headerList.append( 'Authorization', 'Bearer ' + token );
+
+                    return headerList;
             })
         );
     }

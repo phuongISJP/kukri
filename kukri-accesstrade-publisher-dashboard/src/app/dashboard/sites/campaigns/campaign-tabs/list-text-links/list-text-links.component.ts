@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { CampaignService, SiteService } from '../../../../../shared/services';
+import { CreativeService, SiteService } from '../../../../../shared/services';
 import { TextLink } from '../../../../../shared/models';
 
 @Component( {
@@ -15,12 +15,12 @@ export class ListTextLinksComponent {
     campaignId: number;
     textLinks: TextLink[] = [];
 
-    constructor( private campaignService: CampaignService, private siteService: SiteService, private route: ActivatedRoute ) { }
+    constructor( private creativeService: CreativeService, private siteService: SiteService, private route: ActivatedRoute ) { }
 
     ngOnInit() {
         this.isLoading = true;
 
-        this.campaignService.listTextLinks( this.siteService.getCurrentSiteId(), this.campaignId )
+        this.creativeService.listTextLinks( this.siteService.getCurrentSiteId(), this.campaignId )
             .subscribe(( textLinks: TextLink[] ) => {
                 this.textLinks = textLinks;
                 this.isLoading = false;
