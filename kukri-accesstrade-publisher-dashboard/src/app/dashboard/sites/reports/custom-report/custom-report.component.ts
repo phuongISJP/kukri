@@ -30,13 +30,13 @@ export class CustomReportComponent {
     // Goolge charts table
     customReport: CustomReport[];
     comparisonCustomReport: CustomReport[];
-    tableColumnsNames: string[];
+    tableColumnNames: string[];
     tableOptions: any;
 
     // Goolge charts chart
     chartMajorAxis: string = customReportColumnName[customReportColumnName.date];
-    chartSerieName: string = customReportColumnName[customReportColumnName.conversions];
-    comparisonChartSerieName: string = customReportColumnName[customReportColumnName.conversions];
+    chartSeriesName: string = customReportColumnName[customReportColumnName.conversions];
+    comparisonChartSeriesName: string = customReportColumnName[customReportColumnName.conversions];
     chartSeriesNames: string[];
     chartOptions: any;
 
@@ -72,7 +72,7 @@ export class CustomReportComponent {
 
                 let selectedCampaignId: number = Number( this.conditions.selectedCampaignId );
                 if ( selectedCampaignId > 0 ) {
-                    return this.creativeService.listCreativesSummaries( this.siteService.getCurrentSiteId(), selectedCampaignId );
+                    return this.creativeService.listCreativeSummaries( this.siteService.getCurrentSiteId(), selectedCampaignId );
                 } else {
                     return Observable.of( undefined );
                 }
@@ -104,15 +104,13 @@ export class CustomReportComponent {
         }
         this.conditions = conditions;
 
-        if ( !this.conditions.selectedCampaignId || Number( this.conditions.selectedCampaignId ) == 0 ) {
-            return;
+        if ( this.conditions.selectedCampaignId && Number( this.conditions.selectedCampaignId ) != 0 ) {
+            this.selectedCampaign = new Item( this.conditions.selectedCampaignName, this.conditions.selectedCampaignId );
         }
-        this.selectedCampaign = new Item( this.conditions.selectedCampaignName, this.conditions.selectedCampaignId );
-
-        if ( !this.conditions.selectedCreativeId || Number( this.conditions.selectedCreativeId ) == 0 ) {
-            return;
+        
+        if ( this.conditions.selectedCreativeId && Number( this.conditions.selectedCreativeId ) != 0 ) {
+            this.selectedCreative = new Item( this.conditions.selectedCreativeName, this.conditions.selectedCreativeId );
         }
-        this.selectedCreative = new Item( this.conditions.selectedCreativeName, this.conditions.selectedCreativeId );
     }
 
     initDateRangePicker() {
@@ -149,7 +147,7 @@ export class CustomReportComponent {
             this.conditions.selectedCampaignId = selectedCampaign.value.toString();
             this.conditions.selectedCampaignName = selectedCampaign.name;
 
-            this.creativeService.listCreativesSummaries( this.siteService.getCurrentSiteId(), Number( this.conditions.selectedCampaignId ) ).subscribe(
+            this.creativeService.listCreativeSummaries( this.siteService.getCurrentSiteId(), Number( this.conditions.selectedCampaignId ) ).subscribe(
                 ( creatives: ItemGroup[] ) => {
                     this.creativesForSelector = creatives;
                     this.isLoading = false;
@@ -198,7 +196,7 @@ export class CustomReportComponent {
                 }
 
                 // Draw table
-                this.tableColumnsNames = Object.getOwnPropertyNames( this.customReport[0] );
+                this.tableColumnNames = Object.getOwnPropertyNames( this.customReport[0] );
                 this.drawTable();
 
                 // Draw chart
@@ -219,16 +217,16 @@ export class CustomReportComponent {
         );
     }
 
-    onComparisonChartSerieChanged( selectedChartComparisonSerieName: string ) {
-        this.comparisonChartSerieName = selectedChartComparisonSerieName;
+    onComparisonChartSeriesChanged( selectedChartComparisonSeriesName: string ) {
+        this.comparisonChartSeriesName = selectedChartComparisonSeriesName;
         this.drawChart();
     }
 
-    onChartSerieChanged( selectedChartSerieName: string ) {
-        this.chartSerieName = selectedChartSerieName;
+    onChartSeriesChanged( selectedChartSeriesName: string ) {
+        this.chartSeriesName = selectedChartSeriesName;
 
         if ( this.conditions.isDateRangeComparison ) {
-            this.comparisonChartSerieName = selectedChartSerieName;
+            this.comparisonChartSeriesName = selectedChartSeriesName;
         }
 
         this.drawChart();
@@ -237,12 +235,12 @@ export class CustomReportComponent {
     drawTable() {
 
         // Data table rows
-        let data: any[][] = this.googleChartsService.jsonArrayToDataTable( this.customReport, this.tableColumnsNames );
+        let data: any[][] = this.googleChartsService.jsonArrayToDataTable( this.customReport, this.tableColumnNames );
         this.googleChartsService.formatToDate( data, customReportColumnType.date );
         this.googleChartsService.formatToPercentageForTable( data, customReportColumnType.percentage );
 
         // Data table header
-        data.unshift( this.tableColumnsNames );
+        data.unshift( this.tableColumnNames );
 
         // Draw
         this.tableOptions = {
@@ -255,21 +253,21 @@ export class CustomReportComponent {
     drawChart() {
 
         // Init
-        let chartSerieNameDisplay: string;
-        let comparisonChartSerieNameDisplay: string;
-        let isTheSameSerie: boolean = this.conditions.isDateRangeComparison || this.chartSerieName == this.comparisonChartSerieName;
-        let columnIndex: number = customReportColumnName[this.chartSerieName];
-        let comparisonColumnIndex: number = customReportColumnName[this.comparisonChartSerieName];
+        let chartSeriesNameDisplay: string;
+        let comparisonChartSeriesNameDisplay: string;
+        let isTheSameSeries: boolean = this.conditions.isDateRangeComparison || this.chartSeriesName == this.comparisonChartSeriesName;
+        let columnIndex: number = customReportColumnName[this.chartSeriesName];
+        let comparisonColumnIndex: number = customReportColumnName[this.comparisonChartSeriesName];
         let isColumnPercentageType: boolean = customReportColumnType.percentage.indexOf( columnIndex ) >= 0;
         let isComparisonColumnPercentageType: boolean = customReportColumnType.percentage.indexOf( comparisonColumnIndex ) >= 0;
 
         // Serie name
         if ( this.conditions.isDateRangeComparison ) {
-            chartSerieNameDisplay = this.momentService.generateDateRange( this.conditions.fromDate, this.conditions.toDate, this.momentService.mediumDateFormat );
-            comparisonChartSerieNameDisplay = this.momentService.generateDateRange( this.conditions.compareFromDate, this.conditions.compareToDate, this.momentService.mediumDateFormat );
+            chartSeriesNameDisplay = this.momentService.generateDateRange( this.conditions.fromDate, this.conditions.toDate, this.momentService.mediumDateFormat );
+            comparisonChartSeriesNameDisplay = this.momentService.generateDateRange( this.conditions.compareFromDate, this.conditions.compareToDate, this.momentService.mediumDateFormat );
         } else {
-            chartSerieNameDisplay = this.chartSerieName;
-            comparisonChartSerieNameDisplay = this.comparisonChartSerieName;
+            chartSeriesNameDisplay = this.chartSeriesName;
+            comparisonChartSeriesNameDisplay = this.comparisonChartSeriesName;
         }
 
         // Data table rows
@@ -277,8 +275,8 @@ export class CustomReportComponent {
             this.customReport,
             this.comparisonCustomReport,
             this.chartMajorAxis,
-            this.chartSerieName,
-            this.comparisonChartSerieName,
+            this.chartSeriesName,
+            this.comparisonChartSeriesName,
             isColumnPercentageType,
             isComparisonColumnPercentageType );
         this.googleChartsService.formatToDate( data, [googleChartsChartColumn.majorColumn] );
@@ -295,13 +293,13 @@ export class CustomReportComponent {
             data,
             isColumnPercentageType,
             isComparisonColumnPercentageType,
-            chartSerieNameDisplay,
-            comparisonChartSerieNameDisplay,
-            isTheSameSerie,
+            chartSeriesNameDisplay,
+            comparisonChartSeriesNameDisplay,
+            isTheSameSeries,
             this.conditions.isDateRangeComparison );
 
         // Data table header
-        data.unshift( [this.chartMajorAxis, this.chartSerieName, googleChartsChartTooltipColumn, this.comparisonChartSerieName, googleChartsChartTooltipColumn] );
+        data.unshift( [this.chartMajorAxis, this.chartSeriesName, googleChartsChartTooltipColumn, this.comparisonChartSeriesName, googleChartsChartTooltipColumn] );
 
         // Draw
         this.chartOptions = {

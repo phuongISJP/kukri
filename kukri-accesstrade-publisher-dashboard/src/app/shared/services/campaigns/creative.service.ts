@@ -9,7 +9,7 @@ import { TextLink, SeoContent, ItemGroup } from '../../models';
 export class CreativeService {
     constructor( private http: Http, private apiService: ApiService ) { }
 
-    listCreativesSummaries( siteId: number, campaignId: number ): Observable<ItemGroup[]> {
+    listCreativeSummaries( siteId: number, campaignId: number ): Observable<ItemGroup[]> {
         return this.apiService.getData( `/v1/publishers/me/campaigns/${campaignId}/creatives/summaries?siteId=${siteId}` );
     }
 

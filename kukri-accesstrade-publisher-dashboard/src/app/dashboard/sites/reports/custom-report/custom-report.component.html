@@ -82,7 +82,7 @@
       </form>
     </div>
     <div class="panel-body">
-      <div *ngIf="this.customReport && this.customReport.length == 0">There is no data avaialble for the report condition at the moment.</div>
+      <div *ngIf="this.customReport && this.customReport.length == 0">No report data is available for these criteria at the moment.</div>
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartSeriesNames">
           <button *ngIf="chartSerieName" class="btn btn-legend" [class.btn-danger]="!isInDateRangeComparison" [class.btn-purple]="conditions.isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">

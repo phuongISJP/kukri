@@ -7,8 +7,8 @@ import {
     googleChartsTableEmptyValue,
     googleChartsChartColumn,
     googleChartsLineChart,
-    googleChartsChartSerieColor,
-    googleChartsChartComparisonSerieColor,
+    googleChartsChartSeriesColor,
+    googleChartsChartComparisonSeriesColor,
     googleChartsChartVAixsGridNumber,
     googleChartsChartVAixsGridlinesOptions,
     googleChartsChartPercentageFormat,
@@ -28,10 +28,8 @@ export class GoogleChartsService {
      * @return {any[][]} An array in google charts data table format.
      */
     jsonArrayToDataTable( jsonArray: any[], columnNames: string[] ): any[][] {
-        // Init
         let dataTableArray: any[][] = new Array( jsonArray.length );
 
-        // Generate data rows
         for ( let i: number = 0; i < jsonArray.length; i++ ) {
             dataTableArray[i] = [];
 
@@ -47,9 +45,11 @@ export class GoogleChartsService {
      * Combine two json arrays to an array in google charts data table format. 
      * @param {any[]} A json array of selected data.
      * @param {any[]} A json array of data for comparison.
-     * @param {string} Name of majar axis.
+     * @param {string} Name of major axis.
      * @param {string} Name of selected data.
      * @param {string} Name of data for comparison.
+     * @param {boolean} Whether the column is percentage type or not. 
+     * @param {boolean} Whether the comparison column is percentage type or not. 
      * @return {any[][]} An array in google charts data table format.
      */
     jsonArraysToComparisonDataTable(
@@ -60,8 +60,6 @@ export class GoogleChartsService {
         comparisonColumnName: string,
         isColumnPercentageType: boolean,
         isComparisonColumnPercentageType: boolean ): any[][] {
-
-        // Init
         let majorJsonArray: any[];
         if ( selectedJsonArray.length > comparisonJsonArray.length ) {
             majorJsonArray = selectedJsonArray;
@@ -70,14 +68,9 @@ export class GoogleChartsService {
         }
         let dataTableArray: any[][] = new Array( majorJsonArray.length );
 
-        // Generate data rows
         for ( let i: number = 0; i < majorJsonArray.length; i++ ) {
-            dataTableArray[i] = [];
+            dataTableArray[i] = [majorJsonArray[i][majorAxisColumnName]];
 
-            // Major axis
-            dataTableArray[i].push( majorJsonArray[i][majorAxisColumnName] );
-
-            // Selected data
             if ( i < selectedJsonArray.length ) {
                 dataTableArray[i].push( selectedJsonArray[i][columnName] );
                 dataTableArray[i].push( this.generateTooltip( selectedJsonArray[i][majorAxisColumnName], selectedJsonArray[i][columnName], isColumnPercentageType ) );
@@ -86,7 +79,6 @@ export class GoogleChartsService {
                 dataTableArray[i].push( '' );
             }
 
-            // Data for comparison
             if ( i < comparisonJsonArray.length ) {
                 dataTableArray[i].push( comparisonJsonArray[i][comparisonColumnName] );
                 dataTableArray[i].push( this.generateTooltip( comparisonJsonArray[i][majorAxisColumnName], comparisonJsonArray[i][comparisonColumnName], isColumnPercentageType ) );
@@ -102,25 +94,25 @@ export class GoogleChartsService {
     /**
      * Generate chart options for comparison chart. 
      * @param {any[][]} An array in google charts chart data format.
-     * @param {number} The column index number of a selected serie.
-     * @param {number} The column index number of a serie for comparison.
-     * @param {string} The name of a selected serie.
-     * @param {string} The name of a serie for comparison.
-     * @param {boolean} The selected serie and the serie for comparison are the same one or not.
-     * @param {boolean} Data is compared in date range comparison.
+     * @param {boolean} Whether the column is percentage type or not. 
+     * @param {boolean} Whether the comparison column is percentage type or not. 
+     * @param {string} The name of a selected series.
+     * @param {string} The name of a series for comparison.
+     * @param {boolean} Whether the selected serie and the series for comparison are the same one or not.
+     * @param {boolean} Whether data is compared in date range comparison or not.
      * @return {any} Chart options.
      */
     generateComparisonChartOptions(
         data: any[][],
         isColumnPercentageType: boolean,
         isComparisonColumnPercentageType: boolean,
-        serieNameDisplay: string,
-        comparisonSerieNameDisplay: string,
-        isTheSameSerie: boolean,
+        seriesNameDisplay: string,
+        comparisonSeriesNameDisplay: string,
+        isTheSameSeries: boolean,
         isDateRangeComparison: boolean ): any {
         let options: any = googleChartsLineChart.options;
 
-        options.vAxes = this.generateVAxesOptions( data, isColumnPercentageType, isComparisonColumnPercentageType, serieNameDisplay, comparisonSerieNameDisplay, isTheSameSerie );
+        options.vAxes = this.generateVAxesOptions( data, isColumnPercentageType, isComparisonColumnPercentageType, seriesNameDisplay, comparisonSeriesNameDisplay, isTheSameSeries );
         options.hAxis = this.generateHAxisOptions( isDateRangeComparison );
 
         return options;
@@ -175,17 +167,17 @@ export class GoogleChartsService {
         }
     }
 
-    private generateVAxesOptions( data: any[][], isColumnPercentageType: boolean, isComparisonColumnPercentageType: boolean, serieNameDisplay: string, comparisonSerieNameDisplay: string, isTheSameSerie: boolean ): any {
+    private generateVAxesOptions( data: any[][], isColumnPercentageType: boolean, isComparisonColumnPercentageType: boolean, seriesNameDisplay: string, comparisonSeriesNameDisplay: string, isTheSameSeries: boolean ): any {
         let values: number[] = this.getColumnValuesByColumnIndex( data, googleChartsChartColumn.column );
         let comparisonValues: number[] = this.getColumnValuesByColumnIndex( data, googleChartsChartColumn.comparisonColumn );
 
-        if ( isTheSameSerie ) {
+        if ( isTheSameSeries ) {
             let yAxisFormat: string = this.generateYAxisFormat( isColumnPercentageType )
             let maxYAxisValue: number = this.generateYAxisMax( [...values, ...comparisonValues], isColumnPercentageType )
 
             return [{
-                title: serieNameDisplay,
-                textStyle: { color: googleChartsChartSerieColor },
+                title: seriesNameDisplay,
+                textStyle: { color: googleChartsChartSeriesColor },
                 viewWindow: {
                     min: 0,
                     max: maxYAxisValue
@@ -194,8 +186,8 @@ export class GoogleChartsService {
                 format: yAxisFormat
             },
             {
-                title: comparisonSerieNameDisplay,
-                textStyle: { color: googleChartsChartComparisonSerieColor },
+                title: comparisonSeriesNameDisplay,
+                textStyle: { color: googleChartsChartComparisonSeriesColor },
                 viewWindow: {
                     min: 0,
                     max: maxYAxisValue
@@ -206,8 +198,8 @@ export class GoogleChartsService {
         } else {
 
             return [{
-                title: serieNameDisplay,
-                textStyle: { color: googleChartsChartSerieColor },
+                title: seriesNameDisplay,
+                textStyle: { color: googleChartsChartSeriesColor },
                 viewWindow: {
                     min: 0,
                     max: this.generateYAxisMax( values, isColumnPercentageType )
@@ -216,8 +208,8 @@ export class GoogleChartsService {
                 format: this.generateYAxisFormat( isColumnPercentageType )
             },
             {
-                title: comparisonSerieNameDisplay,
-                textStyle: { color: googleChartsChartComparisonSerieColor },
+                title: comparisonSeriesNameDisplay,
+                textStyle: { color: googleChartsChartComparisonSeriesColor },
                 viewWindow: {
                     min: 0,
                     max: this.generateYAxisMax( comparisonValues, isComparisonColumnPercentageType )
@@ -275,14 +267,13 @@ export class GoogleChartsService {
     private generateTooltip( date: string, value: number, isPercentageType ) {
         let tooltipDate: string = this.momentService.getMomentDate( date ).format( this.momentService.mediumDateFormat );
         let tooltipValue: string;
-        
-        if (isPercentageType) {
+
+        if ( isPercentageType ) {
             tooltipValue = ( value * 100 ).toFixed( googleChartsChartPercentageDecimalDigit ) + '%';
         } else {
             tooltipValue = value.toString();
         }
-    
-        
+
         return `${tooltipValue} (${tooltipDate})`;
     }
 }
