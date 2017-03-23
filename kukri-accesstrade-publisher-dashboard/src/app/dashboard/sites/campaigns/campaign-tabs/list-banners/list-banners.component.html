@@ -1,5 +1,5 @@
 <div *ngIf="isFailed" class="alert alert-danger">Failed to show/copy the banners. Please try again.</div>
-<div *ngIf="isCopied" class="alert alert-success">Html code of banner "{{copiedBanner.name}} {{copiedBanner.width}} x {{copiedBanner.height}}" ({{copiedBanner.id}}) has been copied.</div>
+<div *ngIf="isCopied" class="alert alert-success">Html code of banner "{{copiedBanner.name}} ({{copiedBanner.width}} x {{copiedBanner.height}})" has been copied.</div>
 <table class="table table-hover table-condensed">
   <thead>
     <tr>
@@ -17,7 +17,7 @@
           <img src="{{bannerGroup.imageUrl}}">
         </span></td>
       <td>{{bannerGroup.description}}</td>
-      <td><label *ngFor="let banner of bannerGroup.creatives" class="label mr5 label-info label-clickable" [clip]="banner.imageLink" (onClip)="onCopy($event, banner)">{{banner.width}} x {{banner.height}}</label><br></td>
+      <td><label *ngFor="let banner of bannerGroup.creatives" class="label mr5 label-info label-clickable" [clip]="banner.imageLink" (onClip)="onCopy($event, banner, bannerGroup)">{{banner.width}} x {{banner.height}}</label><br></td>
       <td><label *ngFor="let banner of bannerGroup.creatives" class="label mr5 label-success label-clickable">{{banner.width}} x {{banner.height}}</label><br></td>
     </tr>
     <tr *ngIf="bannerGroups.length == 0">

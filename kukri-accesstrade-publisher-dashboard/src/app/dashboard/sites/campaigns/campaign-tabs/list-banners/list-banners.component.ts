@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { CampaignService, SiteService } from '../../../../../shared/services';
+import { CreativeService, SiteService } from '../../../../../shared/services';
 import { TextLink, BannerGroup, Banner } from '../../../../../shared/models';
 
 @Component( {
@@ -15,16 +15,12 @@ export class ListBannersComponent {
     campaignId: number;
     bannerGroups: BannerGroup[] = [];
 
-    constructor( private campaignService: CampaignService, private siteService: SiteService, private route: ActivatedRoute ) { }
+    constructor( private creativeService: CreativeService, private siteService: SiteService, private route: ActivatedRoute ) { }
 
     ngOnInit() {
         this.isLoading = true;
 
-        this.route.parent.params
-            .flatMap( params => {
-                this.campaignId = parseInt( params['campaignId'] );
-                return this.campaignService.listBanners( this.siteService.getCurrentSiteId(), this.campaignId );
-            })
+        this.creativeService.listBanners( this.siteService.getCurrentSiteId(), this.campaignId )
             .subscribe(( bannerGroups: BannerGroup[] ) => {
                 this.bannerGroups = bannerGroups;
                 this.isLoading = false;
@@ -34,12 +30,14 @@ export class ListBannersComponent {
             });
     }
 
-    onCopy( isCopied: boolean, copiedBanner: Banner ) {
+    onCopy( isCopied: boolean, copiedBanner: Banner, copiedBannerGroup: BannerGroup ) {
         this.isFailed = false;
         this.isCopied = false;
 
         if ( isCopied ) {
-            this.copiedBanner = copiedBanner;
+            this.copiedBanner.name = copiedBannerGroup.name;
+            this.copiedBanner.width = copiedBanner.width;
+            this.copiedBanner.height = copiedBanner.height;
             this.isCopied = true;
         } else {
             this.isFailed = true;
