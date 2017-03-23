@@ -208,7 +208,6 @@
   min-width: 100%;
 }
 
-
 /*
   Form styles
 */
@@ -221,4 +220,19 @@
 */
 .label-clickable {
     cursor: pointer;
+}
+
+/*
+  Pre TAG styles.
+*/
+.pre-scrollable {
+    max-height: 200px;
+    overflow-y: scroll;
+}
+
+/*
+  Corporate publisher account certificate image styles.
+*/
+.certificate-image {
+    max-height: 80px;
 }
