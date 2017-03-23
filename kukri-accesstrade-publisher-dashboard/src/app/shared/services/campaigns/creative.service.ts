@@ -3,7 +3,7 @@ import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
 import { ApiService } from '../common';
-import { TextLink, SeoContent, ItemGroup } from '../../models';
+import { TextLink, SeoContent, BannerGroup, ItemGroup } from '../../models';
 
 @Injectable()
 export class CreativeService {
@@ -15,6 +15,10 @@ export class CreativeService {
 
     listTextLinks( siteId: number, campaignId: number ): Observable<TextLink[]> {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/text` );
+    }
+    
+    listBanners( siteId: number, campaignId: number ): Observable<BannerGroup[]> {
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/image` );
     }
 
     listSeoContents( siteId: number, campaignId: number ): Observable<SeoContent[]> {

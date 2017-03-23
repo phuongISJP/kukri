@@ -49,16 +49,25 @@
 /*
   Logo styles.
 */
-.table > tbody > tr > td .imgCont {
+.table > tbody > tr > td .image-logo {
   width: 120px;
   height: 72px;
   display: block;
   overflow: hidden;
 }
-.table > tbody > tr > td .imgCont img {
+.table > tbody > tr > td .image-logo img {
   max-width: 100%;
   min-width: 100%;
   max-height: 100%;
+}
+
+/*
+  Logo styles.
+*/
+.table > tbody > tr > td .image-banner img {
+  object-fit: contain;
+  width: 200px;
+  height: 200px;
 }
 
 
@@ -211,6 +220,13 @@
 */
 .form-group.display-only {
   margin-bottom: 0px;
+}
+
+/*
+  Label styles
+*/
+.label-clickable {
+    cursor: pointer;
 }
 
 /*
