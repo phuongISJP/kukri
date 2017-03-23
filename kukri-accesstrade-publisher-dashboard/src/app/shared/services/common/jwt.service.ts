@@ -13,9 +13,14 @@ export class JwtService {
     userUid: string;
     secretKey: string;
 
-    constructor( private momentService: MomentService, private stringService: StringService ) { }
+    constructor( private momentService: MomentService, private stringService: StringService ) {
+        this.loadAuthInfo();
+    }
 
-    ngOnInit() {
+    /**
+     * Load auth info from local storage.
+     */
+    loadAuthInfo() {
         this.userUid = localStorage.getItem( localStorageName.userUid );
         this.secretKey = localStorage.getItem( localStorageName.secretKey );
     }
