@@ -58,8 +58,8 @@ export class CustomReportComponent {
 
     ngOnInit() {
         this.isLoading = true;
-        let startDate: string = this.momentService.getDateToday();
-        let endDate: string = this.momentService.getDateDaysBefore( dailyReportDefaultFromDateDaysBeforeToday );
+        let startDate: string = this.momentService.getDateDaysBefore( dailyReportDefaultFromDateDaysBeforeToday );
+        let endDate: string = this.momentService.getDateToday();
         this.initConditions( startDate, endDate );
         this.loadSavedConditions();
         this.initDateRangePicker();
@@ -107,23 +107,17 @@ export class CustomReportComponent {
         if ( this.conditions.selectedCampaignId && Number( this.conditions.selectedCampaignId ) != 0 ) {
             this.selectedCampaign = new Item( this.conditions.selectedCampaignName, this.conditions.selectedCampaignId );
         }
-        
+
         if ( this.conditions.selectedCreativeId && Number( this.conditions.selectedCreativeId ) != 0 ) {
             this.selectedCreative = new Item( this.conditions.selectedCreativeName, this.conditions.selectedCreativeId );
         }
     }
 
     initDateRangePicker() {
-        this.dateRangePicker = {
-            options: this.dateRangePickerService.generateDailyReportOptions( this.conditions.fromDate, this.conditions.toDate ),
-            range: this.momentService.generateDateRange( this.conditions.fromDate, this.conditions.toDate, this.momentService.longDateFormat )
-        }
+        this.dateRangePicker = this.dateRangePickerService.generateOptions( this.conditions.fromDate, this.conditions.toDate );
 
         if ( this.conditions.isDateRangeComparison ) {
-            this.compareDateRangePicker = {
-                options: this.dateRangePickerService.generateDailyReportOptions( this.conditions.compareFromDate, this.conditions.compareToDate ),
-                range: this.momentService.generateDateRange( this.conditions.compareFromDate, this.conditions.compareToDate, this.momentService.longDateFormat )
-            }
+            this.compareDateRangePicker = this.dateRangePickerService.generateOptions( this.conditions.compareFromDate, this.conditions.compareToDate );
         } else {
             this.compareDateRangePicker = this.dateRangePicker;
         }
