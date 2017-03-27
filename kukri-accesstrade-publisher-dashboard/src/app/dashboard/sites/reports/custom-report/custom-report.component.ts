@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { DateRangePickerDirective } from 'angular2-daterangepicker';
 import { CustomReports, CustomReport, Campaign, ItemGroup, Item, CustomReportConditions } from '../../../../shared/models';
-import { googleChartsLineChart, googleChartsTable, customReportColumnName, customReportColumnType, conversionStatus, deviceType, localStorageName, dailyReportDefaultFromDateDaysBeforeToday, googleChartsChartColumn, googleChartsChartTooltipColumn } from '../../../../shared/constants';
+import { googleChartsLineChart, googleChartsTable, customReportColumnName, customReportColumnType, conversionStatus, deviceType, deviceTypes, localStorageName, dailyReportDefaultFromDateDaysBeforeToday, googleChartsChartColumn, googleChartsChartTooltipColumn } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 
 @Component( {
@@ -17,7 +17,7 @@ export class CustomReportComponent {
 
     // Radio buttons
     conversionStatus = conversionStatus;
-    deviceType = deviceType;
+    deviceTypes = deviceTypes;
 
     // Autocomplete inputs
     campaignsForSelector: ItemGroup[] = [];
@@ -93,7 +93,7 @@ export class CustomReportComponent {
         this.conditions.toDate = toDate;
         this.conditions.compareFromDate = fromDate;
         this.conditions.compareToDate = toDate;
-        this.conditions.selectedConversionStatus = conversionStatus.pending;
+        this.conditions.selectedConversionStatus = conversionStatus.all;
         this.conditions.selectedDeviceType = deviceType.all;
     }
 
@@ -181,13 +181,15 @@ export class CustomReportComponent {
                     this.isLoading = false;
                     return;
                 }
-
-                // Report data
+                
                 if ( this.conditions.isDateRangeComparison ) {
                     this.comparisonCustomReport = customReports.comparisonReport;
+                    this.comparisonChartSeriesName = customReportColumnName[customReportColumnName.conversions];
                 } else {
                     this.comparisonCustomReport = customReports.report;
+                    this.comparisonChartSeriesName = customReportColumnName[customReportColumnName.clicks];
                 }
+                this.chartSeriesName = customReportColumnName[customReportColumnName.conversions];
 
                 // Draw table
                 this.tableColumnNames = Object.getOwnPropertyNames( this.customReport[0] );

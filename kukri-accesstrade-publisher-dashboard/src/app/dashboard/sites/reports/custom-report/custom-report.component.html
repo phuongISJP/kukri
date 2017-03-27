@@ -30,21 +30,9 @@
             <label class="col-md-1 control-label">Device</label>
             <div class="col-md-3 control-label">
               <div class="ui-radio ui-radio-success text-left">
-                <label class="ui-radio-inline">
-                  <input type="radio" name="selectedDeviceType" value="{{deviceType.all}}" [(ngModel)]="conditions.selectedDeviceType">
-                  <span>All</span>
-                </label>
-                <label class="ui-radio-inline">
-                  <input type="radio" name="selectedDeviceType" value="{{deviceType.desktop}}" [(ngModel)]="conditions.selectedDeviceType">
-                  <span>Desktop</span>
-                </label>
-                <label class="ui-radio-inline">
-                  <input type="radio" name="selectedDeviceType" value="{{deviceType.mobile}}" [(ngModel)]="conditions.selectedDeviceType">
-                  <span>Mobile</span>
-                </label>
-                <label class="ui-radio-inline">
-                  <input type="radio" name="selectedDeviceType" value="{{deviceType.tablet}}" [(ngModel)]="conditions.selectedDeviceType">
-                  <span>Tablet</span>
+                <label *ngFor="let deviceType of deviceTypes" class="ui-radio-inline">
+                  <input type="radio" name="selectedDeviceType" value="{{deviceType}}" [(ngModel)]="conditions.selectedDeviceType">
+                  <span>{{deviceType}}</span>
                 </label>
               </div>
             </div>
@@ -52,7 +40,7 @@
             <div class="col-md-3 control-label">
               <div class="ui-radio ui-radio-success text-left">
                 <label class="ui-radio-inline">
-                  <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.pending}}" [(ngModel)]="conditions.selectedConversionStatus">
+                  <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.all}}" [(ngModel)]="conditions.selectedConversionStatus">
                   <span>Occurred</span>
                 </label>
                 <label class="ui-radio-inline">
@@ -91,7 +79,7 @@
           </button>
           <ul class="dropdown-menu">
             <li *ngFor="let name of chartSeriesNames">
-              <a href="javascript:;" (click)="onChartSerieChanged(name)">{{name}}</a>
+              <a href="javascript:;" (click)="onChartSeriesChanged(name)">{{name}}</a>
             </li>
           </ul>
         </div>

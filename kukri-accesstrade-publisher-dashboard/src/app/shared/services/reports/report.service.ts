@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 import { ApiService } from '../common';
 import { CustomReports, CustomReportConditions } from '../../models';
-import { apiParamSeparator, localStorageName } from '../../constants';
+import { apiParamSeparator, localStorageName, conversionStatus, deviceType } from '../../constants';
 
 @Injectable()
 export class ReportService {
@@ -16,10 +16,16 @@ export class ReportService {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=${conditions.fromDate}`,
-            `toDate=${conditions.toDate}`,
-            `conversionStatus=${conditions.selectedConversionStatus}`,
-            `deviceType=${conditions.selectedDeviceType}`];
+            `toDate=${conditions.toDate}`];
 
+        if (conditions.selectedConversionStatus != conversionStatus.all) {
+            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}`);
+        }
+        
+        if (conditions.selectedDeviceType != deviceType.all) {
+            parameters.push( `deviceType=${conditions.selectedDeviceType}`);
+        }
+    
         if ( isInDateRangeComparison ) {
             parameters.push( `compareFromDate=${conditions.compareFromDate}` );
             parameters.push( `compareToDate=${conditions.compareToDate}` );
