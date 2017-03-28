@@ -1,4 +1,4 @@
-import { Item } from '../../models';
+import { conversionStatus, deviceType } from '../../constants/reports';
 
 export class CustomReportConditions {
     public fromDate: string;
@@ -12,4 +12,13 @@ export class CustomReportConditions {
     public selectedCreativeId: string;
     public selectedCreativeName: string;
     public isDateRangeComparison: boolean;
+
+    constructor( fromDate: string, toDate: string ) {
+        this.fromDate = fromDate;
+        this.toDate = toDate;
+        this.compareFromDate = fromDate;
+        this.compareToDate = toDate;
+        this.selectedConversionStatus = conversionStatus.all;
+        this.selectedDeviceType = deviceType.all;
+    }
 }
