@@ -2,10 +2,10 @@ import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
-import { ApiService } from './common';
-import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe } from '../pipes';
-import { Campaign, ItemGroup, Checkbox, TextLink, CustomCreative } from '../models';
-import { apiParamValueSeparator, apiParamSeparator } from '../constants';
+import { ApiService } from '../common';
+import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe } from '../../pipes';
+import { Campaign, ItemGroup, Checkbox, TextLink } from '../../models';
+import { apiParamValueSeparator, apiParamSeparator } from '../../constants';
 
 @Injectable()
 export class CampaignService {
@@ -73,17 +73,5 @@ export class CampaignService {
 
     getCampaignDetails( siteId: number, campaignId: number ): Observable<Campaign> {
         return this.apiService.getData( `/v1/campaigns/${campaignId}?siteId=${siteId}` );
-    }
-
-    listTextLinks( siteId: number, campaignId: number ): Observable<TextLink[]> {
-        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/text` );
-    }
-
-    listCustomCreatives( siteId: number, campaignId: number ): Observable<CustomCreative[]> {
-        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/custom` );
-    }
-
-    generateCustomCreative( siteId: number, campaignId: number, customCreative: CustomCreative ): Observable<CustomCreative> {
-        return this.apiService.postDataAndExtractData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/custom`, customCreative );
     }
 }

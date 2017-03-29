@@ -4,6 +4,8 @@ import { RouterModule } from '@angular/router';
 
 import { PublisherAccountComponent } from './publisher-account.component';
 import { UpdatePasswordModule } from './update-password/update-password.module';
+import { ShowAccountDetailsModule } from './show-account-details/show-account-details.module';
+import { UpdateAccountDetailsModule } from './update-account-details/update-account-details.module';
 
 import { PublisherAccountService } from '../../../shared/services';
 
@@ -11,7 +13,9 @@ import { PublisherAccountService } from '../../../shared/services';
     imports: [
         CommonModule,
         RouterModule,
-        UpdatePasswordModule
+        UpdatePasswordModule,
+        ShowAccountDetailsModule,
+        UpdateAccountDetailsModule,
     ],
     providers: [PublisherAccountService],
     declarations: [PublisherAccountComponent],

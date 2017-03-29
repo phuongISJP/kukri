@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { CampaignService, SiteService } from '../../../../../shared/services';
+import { CreativeService, SiteService } from '../../../../../shared/services';
 import { CustomCreative, SubId, SubIdGroup } from '../../../../../shared/models';
 import { siteSubIdLimit } from '../../../../../shared/constants';
 
@@ -23,17 +23,13 @@ export class ListCustomCreativesComponent {
     customCreatives: CustomCreative[] = [];
     subIds: SubId[] = [];
 
-    constructor( private campaignService: CampaignService, private siteService: SiteService, private route: ActivatedRoute ) { }
+    constructor( private creativeService: CreativeService, private siteService: SiteService, private route: ActivatedRoute ) { }
 
     ngOnInit() {
         this.isLoading = true;
         this.siteId = this.siteService.getCurrentSiteId();
 
-        this.route.parent.params
-            .flatMap( params => {
-                this.campaignId = parseInt( params['campaignId'] );
-                return this.campaignService.listCustomCreatives( this.siteId, this.campaignId );
-            })
+        this.creativeService.listCustomCreatives( this.siteId, this.campaignId )
             .flatMap(( customCreatives: CustomCreative[] ) => {
                 this.customCreatives = customCreatives;
                 return this.siteService.listSubIds( this.siteId );
@@ -82,12 +78,12 @@ export class ListCustomCreativesComponent {
         this.isFailed = false;
 
         for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
-            if (this.subIds[i] && this.subIds[i].name && this.subIds[i].value) {
-                this.newCustomCreative.subIds.push(this.subIds[i]);
+            if ( this.subIds[i] && this.subIds[i].name && this.subIds[i].value ) {
+                this.newCustomCreative.subIds.push( this.subIds[i] );
             }
         }
-        
-        this.campaignService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative ).subscribe(
+
+        this.creativeService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative ).subscribe(
             ( generatedCustomCreative: CustomCreative ) => {
                 this.selectedCustomCreative = generatedCustomCreative;
                 this.isModalVisible = true;
