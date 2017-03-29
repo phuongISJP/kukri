@@ -50,6 +50,6 @@ export class DashboardComponent {
     
     signOut() {
         this.authService.signOut();
-        this.router.navigate( ['/sign-in'] );
+        location.reload();
     }
 }
