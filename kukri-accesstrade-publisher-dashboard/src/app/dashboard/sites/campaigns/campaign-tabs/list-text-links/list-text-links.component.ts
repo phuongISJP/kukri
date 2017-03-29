@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { CreativeService, SiteService } from '../../../../../shared/services';
+import { CreativeService, SiteService, CampaignTabService } from '../../../../../shared/services';
 import { TextLink } from '../../../../../shared/models';
+import { campaignTab } from '../../../../../shared/constants';
 
 @Component( {
     templateUrl: 'list-text-links.component.html'
@@ -13,9 +14,10 @@ export class ListTextLinksComponent {
     isCopied: boolean;
     copiedTextLink: TextLink = new TextLink();
     campaignId: number;
+    campaignName: string;
     textLinks: TextLink[] = [];
 
-    constructor( private creativeService: CreativeService, private siteService: SiteService, private route: ActivatedRoute ) { }
+    constructor( private creativeService: CreativeService, private siteService: SiteService, private campaignTabService: CampaignTabService, private route: ActivatedRoute ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -40,5 +42,10 @@ export class ListTextLinksComponent {
         } else {
             this.isFailed = true;
         }
+    }
+
+    customize( landingUrl: string, caption: string ) {
+        this.campaignTabService.closeTabs();
+        this.campaignTabService.selectCampaign( this.campaignId, this.campaignName, campaignTab.customCreatives, true, landingUrl, '', caption );
     }
 }

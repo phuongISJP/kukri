@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { CreativeService, SiteService } from '../../../../../shared/services';
+import { CreativeService, SiteService, CampaignTabService } from '../../../../../shared/services';
 import { TextLink, BannerGroup, Banner } from '../../../../../shared/models';
+import { campaignTab } from '../../../../../shared/constants';
 
 @Component( {
     templateUrl: 'list-banners.component.html'
@@ -13,9 +14,10 @@ export class ListBannersComponent {
     isCopied: boolean;
     copiedBanner: Banner = new Banner();
     campaignId: number;
+    campaignName: string;
     bannerGroups: BannerGroup[] = [];
 
-    constructor( private creativeService: CreativeService, private siteService: SiteService, private route: ActivatedRoute ) { }
+    constructor( private creativeService: CreativeService, private siteService: SiteService, private campaignTabService: CampaignTabService, private route: ActivatedRoute ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -42,5 +44,10 @@ export class ListBannersComponent {
         } else {
             this.isFailed = true;
         }
+    }
+    
+    customize( landingUrl: string, imageUrl: string ) {
+        this.campaignTabService.closeTabs();
+        this.campaignTabService.selectCampaign( this.campaignId, this.campaignName, campaignTab.customCreatives, true, landingUrl, imageUrl, '' );
     }
 }

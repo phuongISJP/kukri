@@ -14,7 +14,7 @@
       <td>{{textLink.text}}</td>
       <td>
           <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="textLink.textLink" (onClip)="onCopy($event, textLink)"></button>
-          <button class="btn btn-success fa fa-gears icon" title="customize" type="button"></button>
+          <button class="btn btn-success fa fa-gears icon" title="customize" type="button" (click)="customize( textLink.landingUrl, textLink.text )"></button>
       </td>
     </tr>
     <tr *ngIf="textLinks.length == 0">

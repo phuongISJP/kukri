@@ -93,7 +93,7 @@ export class CampaignAdvancedSearchComponent {
         );
     }
     
-    showCampaign(id: number, name: string, tab: string) {
-        this.campaignTabService.selectCampaign(id, name, tab);
+    showCampaign(id: number, name: string, tab: string, isAffiliated: boolean = true) {
+        this.campaignTabService.selectCampaign(id, name, tab, isAffiliated);
     }
 }

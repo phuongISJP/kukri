@@ -16,13 +16,13 @@
               Details
             </a>
           </li>
-          <li [class.active]="selectedCampaignTab == campaignTab.banners">
+          <li *ngIf="isAffiliatedCampaign" [class.active]="selectedCampaignTab == campaignTab.banners">
             <a href="javascript:;" (click)="showTab(campaignTab.banners)">
               <i class="fa fa-photo">&nbsp;</i>
               Banners
             </a>
           </li>
-          <li [class.active]="selectedCampaignTab == campaignTab.textLinks">
+          <li *ngIf="isAffiliatedCampaign" [class.active]="selectedCampaignTab == campaignTab.textLinks">
             <a href="javascript:;" (click)="showTab(campaignTab.textLinks)">
               <i class="fa fa-pencil">&nbsp;</i>
               Text Links

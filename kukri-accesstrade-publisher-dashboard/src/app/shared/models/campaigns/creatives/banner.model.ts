@@ -3,6 +3,7 @@ export class Banner {
     name: string;
     width: number;
     height: number;
+    landingUrl: string;
     imageUrl: string;
     imageLink: string;
 

@@ -25,7 +25,7 @@
           <tr *ngFor="let campaign of campaigns | campaignFilter :keyword">
             <td><span class="image-logo">
                 <a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">
-                  <img src="http://ventureburn.sndytsvoxozgokstuvcm.netdna-cdn.com/wp-content/uploads/2013/08/Lazado-Logo.jpg">
+                  <img src="{{campaign.imageUrl}}">
                 </a>
               </span></td>
             <td class="hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">{{campaign.name}}</a></td>

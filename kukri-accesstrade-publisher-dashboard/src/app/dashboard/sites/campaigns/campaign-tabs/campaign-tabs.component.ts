@@ -1,7 +1,7 @@
 import { Component, ViewChild, ViewContainerRef, ComponentFactory, ComponentFactoryResolver } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { campaignTab } from "../../../../shared/constants";
-import { Campaign } from "../../../../shared/models";
+import { Campaign, CustomCreative } from "../../../../shared/models";
 import { ScrollService, CampaignTabService, CreativeService, SiteService } from "../../../../shared/services";
 import { ShowCampaignDetailsComponent } from './show-campaign-details/show-campaign-details.component';
 import { ListBannersComponent } from './list-banners/list-banners.component';
@@ -22,6 +22,8 @@ export class CampaignTabsComponent {
     selectedCampaignTab: string;
     campaignId: number;
     campaignName: string;
+    isAffiliatedCampaign: boolean;
+    newCustomCreative: CustomCreative = new CustomCreative();
     customCreativesAvailable: boolean;
     seoContentAvailable: boolean;
     productFeedAvailable: boolean;
@@ -35,10 +37,7 @@ export class CampaignTabsComponent {
         private siteService: SiteService ) { }
 
     ngOnInit() {
-
-        // disable scrolls on background pages when modal is opened.
         this.scrollService.disable();
-
         this.creativeService.listCreativeAvailabilities( this.siteService.getCurrentSiteId(), this.campaignId )
             .subscribe(( campaign: Campaign ) => {
                 this.customCreativesAvailable = campaign.customCreativesAvailable;
@@ -47,8 +46,6 @@ export class CampaignTabsComponent {
 
                 this.switchTab();
             })
-
-
     }
 
     switchTab() {
@@ -81,6 +78,14 @@ export class CampaignTabsComponent {
 
         let componentRef = this.viewContainerRef.createComponent( componentFactory );
         ( componentRef.instance ).campaignId = this.campaignId;
+
+        if ( this.selectedCampaignTab == this.campaignTab.textLinks || this.selectedCampaignTab == this.campaignTab.banners ) {
+            ( componentRef.instance ).campaignName = this.campaignName;
+        }
+
+        if ( this.selectedCampaignTab == this.campaignTab.customCreatives ) {
+            ( componentRef.instance ).newCustomCreative = this.newCustomCreative;
+        }
     }
 
     showTab( tab: string ) {
@@ -89,10 +94,7 @@ export class CampaignTabsComponent {
     }
 
     close() {
-
-        // enable scrolls on background pages when modal is closed.
         this.scrollService.enable();
-
         this.campaignTabService.closeTabs();
     }
 }
