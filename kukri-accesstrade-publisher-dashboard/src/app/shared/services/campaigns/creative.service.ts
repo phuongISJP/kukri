@@ -3,7 +3,7 @@ import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
 import { ApiService } from '../common';
-import { TextLink, SeoContent, BannerGroup, CustomCreative, ItemGroup } from '../../models';
+import { Campaign, TextLink, SeoContent, BannerGroup, CustomCreative, ItemGroup } from '../../models';
 
 @Injectable()
 export class CreativeService {
@@ -39,5 +39,9 @@ export class CreativeService {
                 "url": url
             }
         );
+    }
+    
+    listCreativeAvailabilities( siteId: number, campaignId: number ): Observable<Campaign> {
+        return this.apiService.getData( `/v1/campaigns/${campaignId}/creatives/special/availability?siteId=${siteId}` );
     }
 }
