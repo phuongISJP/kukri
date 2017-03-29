@@ -44,7 +44,7 @@ export class SignInComponent {
 
         this.authService.signIn( this.account.name, this.account.password ).subscribe(
             success => {
-                this.jwtService.ngOnInit();
+                this.jwtService.loadAuthInfo();
                 this.router.navigate( ['/dashboard'] );
             },
             error => {

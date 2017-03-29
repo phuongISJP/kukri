@@ -1,0 +1,33 @@
+<div class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown" multiple="multiple" tabindex="0" aria-invalid="false">
+  <span *ngIf="selectedItem" class="ui-select-match">
+    <span>
+      <span style="margin-right: 3px;" class="ui-select-match-item btn btn-default btn-xs" tabindex="-1" type="button" role="button">
+        <span class="close ui-select-match-close" role="button" tabindex="0" (click)="remove()">&nbsp;x</span>
+        <span>
+          <span title="{{selectedItem.name}}">{{selectedItem.name ? selectedItem.name.substr(0, maxItemNameLength) : ''}}</span>
+        </span>
+      </span>
+    </span>
+  </span>
+  <input *ngIf="!selectedItem" type="text" autocomplete="off" spellcheck="false" class="form-control" data-toggle="dropdown" tabindex="0" [(ngModel)]="keyword">
+  <ul *ngIf="hasChildren && !selectedItem" class="ui-select-choices ui-select-choices-content dropdown-menu" role="menu">
+    <div *ngFor="let itemGroup of itemGroups">
+      <li class="ui-select-choices-group">
+        <div class="divider"></div>
+        <div class="ui-select-choices-group-label dropdown-header">
+          <a href="javascript:void(0)" (click)="select(itemGroup)"> {{itemGroup.name}} </a>
+        </div>
+      </li>
+      <div class="ui-select-choices-row" role="button" tabindex="0" *ngFor="let item of itemGroup.items | singleAutocompleteFilter :keyword">
+        <a href="javascript:void(0)" class="ui-select-choices-row-inner" (click)="select(item)">
+          <div>{{item.name}}</div>
+        </a>
+      </div>
+    </div>
+  </ul>
+  <ul *ngIf="!hasChildren && !selectedItem" class="ui-select-choices ui-select-choices-content dropdown-menu" role="menu">
+    <div class="ui-select-choices-row" role="button" tabindex="0" *ngFor="let itemGroup of itemGroups | singleAutocompleteFilter :keyword">
+      <a href="javascript:void(0)" class="ui-select-choices-row-inner" (click)="select(itemGroup)"> {{itemGroup.name}} </a>
+    </div>
+  </ul>
+</div>
