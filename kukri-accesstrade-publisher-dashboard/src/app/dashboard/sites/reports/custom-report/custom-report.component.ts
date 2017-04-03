@@ -16,13 +16,13 @@ export class CustomReportComponent extends DateBasedReportComponent {
 
     constructor(
         private reportService: ReportService,
-        private campaignService: CampaignService,
-        googleChartsService: GoogleChartsService,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
         creativeService: CreativeService,
-        siteService: SiteService ) {
-        super( googleChartsService, dateRangePickerService, momentService, creativeService, siteService );
+        siteService: SiteService,
+        campaignService: CampaignService,
+        googleChartsService: GoogleChartsService ) {
+        super( dateRangePickerService, momentService, creativeService, siteService, campaignService, googleChartsService);
 
         this.reportColumnNameEnum = customReportColumnName;
         this.chartMajorAxis = this.reportColumnNameEnum[customReportColumnName.date];
@@ -33,33 +33,10 @@ export class CustomReportComponent extends DateBasedReportComponent {
     }
 
     ngOnInit() {
-        this.isLoading = true;
-
         this.initConditions();
         this.loadConditions( localStorageName.customReport );
-        this.initDateRangePickers( this.conditions.fromDate, this.conditions.toDate );
-
-        this.campaignService.listAffiliatedCampaigns( this.siteService.getCurrentSiteId() )
-            .flatMap(( campaigns: Campaign[] ) => {
-                for ( let i = 0; i < campaigns.length; i++ ) {
-                    this.campaignsForSelector.push( new ItemGroup( campaigns[i].name, campaigns[i].id ) );
-                }
-
-                let selectedCampaignId: number = Number( this.conditions.selectedCampaignId );
-                if ( selectedCampaignId > 0 ) {
-                    return this.creativeService.listCreativeSummaries( this.siteService.getCurrentSiteId(), selectedCampaignId );
-                } else {
-                    return Observable.of( undefined );
-                }
-            })
-            .subscribe(( creatives: ItemGroup[] ) => {
-                this.creativesForSelector = creatives;
-                this.isLoading = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            });
+        this.initDateRangePickers( this.conditions.fromDate, this.conditions.toDate, this.conditions.compareFromDate, this.conditions.compareToDate );
+        this.loadCampaigns();
     }
 
     initConditions() {

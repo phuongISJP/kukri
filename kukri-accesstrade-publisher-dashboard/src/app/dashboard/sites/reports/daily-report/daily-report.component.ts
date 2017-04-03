@@ -16,13 +16,13 @@ export class DailyReportComponent extends DateBasedReportComponent {
 
     constructor(
         private reportService: ReportService,
-        private campaignService: CampaignService,
         googleChartsService: GoogleChartsService,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
         creativeService: CreativeService,
-        siteService: SiteService ) {
-        super( googleChartsService, dateRangePickerService, momentService, creativeService, siteService );
+        siteService: SiteService,
+        campaignService: CampaignService) {
+        super( dateRangePickerService, momentService, creativeService, siteService, campaignService, googleChartsService );
 
         this.reportColumnNameEnum = dailyReportColumnName;
         this.chartMajorAxis = this.reportColumnNameEnum[dailyReportColumnName.date];
@@ -33,24 +33,10 @@ export class DailyReportComponent extends DateBasedReportComponent {
     }
 
     ngOnInit() {
-        this.isLoading = true;
-
         this.initConditions();
         this.loadConditions( localStorageName.dailyReport );
-        this.initDateRangePickers( this.conditions.fromDate, this.conditions.toDate );
-
-        this.campaignService.listAffiliatedCampaigns( this.siteService.getCurrentSiteId() )
-            .subscribe(( campaigns: Campaign[] ) => {
-                for ( let i = 0; i < campaigns.length; i++ ) {
-                    this.campaignsForSelector.push( new ItemGroup( campaigns[i].name, campaigns[i].id ) );
-                }
-
-                this.isLoading = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            })
+        this.initDateRangePickers( this.conditions.fromDate, this.conditions.toDate, this.conditions.compareFromDate, this.conditions.compareToDate );
+        this.loadCampaigns();
     }
 
     initConditions() {
