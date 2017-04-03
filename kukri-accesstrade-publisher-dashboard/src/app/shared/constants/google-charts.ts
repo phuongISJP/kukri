@@ -1,7 +1,7 @@
 export const googleChartsMediumDateFormat: string = 'MMM dd';
 
 // For table
-export const googleChartsTablePercentageNumberFormat: string = '2.2-2';
+export const googleChartsTablePercentageNumberFormat: string = '.2-2';
 export const googleChartsChartPercentageDecimalDigit: number = 2;
 export const googleChartsTableEmptyValue: string = '-';
 export module googleChartsTable {

@@ -7,4 +7,5 @@ export module localStorageName {
     export const currentSiteId: string = 'currentSiteId';
     export const customReport: string = 'customReport';
     export const dailyReport: string = 'dailyReport';
+    export const monthlyReport: string = 'monthlyReport';
 };

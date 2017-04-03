@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { reportMinDate, dailyReportMaxDays } from '../../constants';
+import { reportMinDate, dailyReportMaxDays, monthlyReportMaxDays } from '../../constants';
 import { MomentService } from '../../services/common/moment.service';
 
 @Injectable()
@@ -47,6 +47,43 @@ export class DateRangePickerService {
                 alwaysShowCalendars: true
             },
             range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat )
+        };
+    }
+
+    /**
+     * Generate the month range picker options.
+     * @param {string} Start date in format 'YYYY-MM-DD'. 
+     * @param {string} End date in format 'YYYY-MM-DD'.
+     * @return {any} Date range picker settings
+     */
+    generateMonthRangePickerOptions( startDate: string, endDate: string ): any {
+        let momentDateToday: any = this.momentService.getMomentDateToday();
+
+        return {
+            options: {
+                autoApply: true,
+                startDate: this.momentService.getMomentDate( startDate ),
+                endDate: this.momentService.getMomentDate( endDate ),
+                minDate: this.momentService.getMomentDate( reportMinDate ),
+                maxDate: momentDateToday,
+                dateLimit: {
+                    days: monthlyReportMaxDays
+                },
+                ranges: {
+                    "Last 12 months": [this.momentService.getMomentStartDateOfLatestMonths( 11 ), momentDateToday],
+                    "This Year": [this.momentService.getMomentStartDateOfThisYear(), momentDateToday],
+                    "Last Year": [this.momentService.getMomentStartDateOfLatestYears( 1 ), this.momentService.getMomentEndDateOfLatestYears( 1 )],
+                },
+                opens: "center",
+                buttonClasses: ["btn"],
+                format: this.momentService.defaultMonthFormat,
+                separator: this.momentService.dateRangeSeparator,
+                locale: {
+                    format: this.momentService.longMonthFormat
+                },
+                alwaysShowCalendars: false
+            },
+            range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longMonthFormat )
         };
     }
 }

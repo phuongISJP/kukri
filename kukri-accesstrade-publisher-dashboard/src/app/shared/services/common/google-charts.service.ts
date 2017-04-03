@@ -127,9 +127,9 @@ export class GoogleChartsService {
         for ( let i: number = 0; i < data.length; i++ ) {
             for ( let columnIndex of columnIndexNumbers ) {
                 if ( Number( data[i][columnIndex] ) > 1 ) {
-                    data[i][columnIndex] = googleChartsTableEmptyValue;
+                    data[i][columnIndex] = { v: 0, f: googleChartsTableEmptyValue };
                 } else {
-                    data[i][columnIndex] = this.percentPipe.transform( data[i][columnIndex], googleChartsTablePercentageNumberFormat );
+                    data[i][columnIndex] = { v: data[i][columnIndex], f: this.percentPipe.transform( data[i][columnIndex], googleChartsTablePercentageNumberFormat )};
                 }
             }
         }
@@ -163,6 +163,23 @@ export class GoogleChartsService {
                 date = new Date( data[i][columnIndex] );
                 date.setHours( 0, 0, 0, 0 );
                 data[i][columnIndex] = date;
+            }
+        }
+    }
+
+    /**
+     * Format the data of target column to a month 
+     * @param {any[][]} A data array for data table.
+     * @param {number} The Index number of the target column. (Major colulmn index number 0 by default)
+     */
+    formatToMonth( data: any[][], columnIndexNumbers: number[] ): void {
+        let date: Date;
+
+        for ( let i: number = 0; i < data.length; i++ ) {
+            for ( let columnIndex of columnIndexNumbers ) {
+                date = new Date( data[i][columnIndex] );
+                date.setHours( 0, 0, 0, 0 );
+                data[i][columnIndex] = { v: date, f: this.momentService.getMonthOfDateWithFormat( data[i][columnIndex], this.momentService.longMonthFormat ) };
             }
         }
     }
