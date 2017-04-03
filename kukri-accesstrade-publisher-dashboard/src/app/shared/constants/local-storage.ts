@@ -6,4 +6,5 @@ export module localStorageName {
     export const locale: string = 'locale';
     export const currentSiteId: string = 'currentSiteId';
     export const customReport: string = 'customReport';
+    export const dailyReport: string = 'dailyReport';
 };
