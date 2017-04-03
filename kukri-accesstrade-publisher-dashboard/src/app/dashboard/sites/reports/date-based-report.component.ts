@@ -133,6 +133,7 @@ export class DateBasedReportComponent extends ReportBaseComponent {
             report,
             comparisonReport,
             chartMajorAxis,
+            this.momentService.longDateFormat,
             chartSeriesName,
             comparisonChartSeriesName,
             isColumnPercentageType,

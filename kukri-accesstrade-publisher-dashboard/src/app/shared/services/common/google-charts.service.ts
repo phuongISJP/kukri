@@ -13,7 +13,6 @@ import {
     googleChartsChartVAixsGridlinesOptions,
     googleChartsChartPercentageFormat,
     googleChartsChartIntegerFormat,
-    googleChartsChartTooltipSeparator,
     googleChartsChartPercentageDecimalDigit
 } from '../../constants';
 
@@ -56,6 +55,7 @@ export class GoogleChartsService {
         selectedJsonArray: any[],
         comparisonJsonArray: any[],
         majorAxisColumnName: string,
+        majorAxisColumnTooltipFormat: string,
         columnName: string,
         comparisonColumnName: string,
         isColumnPercentageType: boolean,
@@ -73,7 +73,7 @@ export class GoogleChartsService {
 
             if ( i < selectedJsonArray.length ) {
                 dataTableArray[i].push( selectedJsonArray[i][columnName] );
-                dataTableArray[i].push( this.generateTooltip( selectedJsonArray[i][majorAxisColumnName], selectedJsonArray[i][columnName], isColumnPercentageType ) );
+                dataTableArray[i].push( this.generateTooltip( selectedJsonArray[i][majorAxisColumnName], majorAxisColumnTooltipFormat, selectedJsonArray[i][columnName], isColumnPercentageType ) );
             } else {
                 dataTableArray[i].push( 0 );
                 dataTableArray[i].push( '' );
@@ -81,7 +81,7 @@ export class GoogleChartsService {
 
             if ( i < comparisonJsonArray.length ) {
                 dataTableArray[i].push( comparisonJsonArray[i][comparisonColumnName] );
-                dataTableArray[i].push( this.generateTooltip( comparisonJsonArray[i][majorAxisColumnName], comparisonJsonArray[i][comparisonColumnName], isColumnPercentageType ) );
+                dataTableArray[i].push( this.generateTooltip( comparisonJsonArray[i][majorAxisColumnName], majorAxisColumnTooltipFormat, comparisonJsonArray[i][comparisonColumnName], isColumnPercentageType ) );
             } else {
                 dataTableArray[i].push( 0 );
                 dataTableArray[i].push( '' );
@@ -281,8 +281,8 @@ export class GoogleChartsService {
         }
     }
 
-    private generateTooltip( date: string, value: number, isPercentageType ) {
-        let tooltipDate: string = this.momentService.getMomentDate( date ).format( this.momentService.mediumDateFormat );
+    private generateTooltip( date: string, dateFormat: string, value: number, isPercentageType ) {
+        let tooltipDate: string = this.momentService.getMomentDate( date ).format( dateFormat );
         let tooltipValue: string;
 
         if ( isPercentageType ) {
