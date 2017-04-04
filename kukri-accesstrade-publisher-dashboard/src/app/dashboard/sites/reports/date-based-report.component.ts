@@ -1,27 +1,16 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
+import { BaseReportComponent } from './base-report.component';
 import { DateRangePickerDirective } from 'angular2-daterangepicker';
 import { Campaign, ItemGroup, Item } from '../../../shared/models';
 import { googleChartsLineChart, googleChartsTable, conversionStatus, deviceType, deviceTypes, googleChartsChartColumn, googleChartsChartTooltipColumn } from '../../../shared/constants';
-import { CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../shared/services';
+import { CreativeService, SiteService, CampaignService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../shared/services';
 
-export class DateBasedReportComponent {
+export class DateBasedReportComponent extends BaseReportComponent {
 
     // Date range pickers
     dateRangePicker: any;
     compareDateRangePicker: any;
-
-    // Radio buttons
-    conversionStatus = conversionStatus;
-    deviceTypes = deviceTypes;
-
-    // Autocomplete inputs
-    campaignsForSelector: ItemGroup[] = [];
-    hasCampaignChildren: boolean = false;
-    selectedCampaign: Item;
-    creativesForSelector: ItemGroup[] = [];
-    hasCreativeChildren: boolean = false;
-    selectedCreative: Item;
 
     // Goolge charts table
     report: any[];
@@ -40,43 +29,21 @@ export class DateBasedReportComponent {
     reportColumnNameEnum: any;
 
     // Others
-    conditions: any;
     isInDateRangeComparison: boolean;
-    isLoading: boolean;
-    isFailed: boolean;
 
     constructor(
-        private googleChartsService: GoogleChartsService,
-        private dateRangePickerService: DateRangePickerService,
-        protected momentService: MomentService,
-        protected creativeService: CreativeService,
-        protected siteService: SiteService ) {
+        dateRangePickerService: DateRangePickerService,
+        momentService: MomentService,
+        creativeService: CreativeService,
+        siteService: SiteService,
+        campaignService: CampaignService,
+        protected googleChartsService: GoogleChartsService ) {
+        super( dateRangePickerService, momentService, creativeService, siteService, campaignService );
     }
 
-    saveConditions( localStorageName: string ) {
-        localStorage.setItem( localStorageName, JSON.stringify( this.conditions ) );
-    }
-
-    loadConditions( localStorageName: string ) {
-        let conditions: any = JSON.parse( localStorage.getItem( localStorageName ) );
-        if ( !conditions ) {
-            return;
-        }
-
-        this.conditions = conditions;
-
-        if ( this.conditions.selectedCampaignId && Number( this.conditions.selectedCampaignId ) != 0 ) {
-            this.selectedCampaign = new Item( this.conditions.selectedCampaignName, this.conditions.selectedCampaignId );
-        }
-
-        if ( this.conditions.selectedCreativeId && Number( this.conditions.selectedCreativeId ) != 0 ) {
-            this.selectedCreative = new Item( this.conditions.selectedCreativeName, this.conditions.selectedCreativeId );
-        }
-    }
-
-    initDateRangePickers( fromDate: string, toDate: string ) {
+    initDateRangePickers( fromDate: string, toDate: string, compareFromDate: string, compareToDate: string ) {
         this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate );
-        this.compareDateRangePicker = this.dateRangePicker;
+        this.compareDateRangePicker = this.dateRangePickerService.generateOptions( compareFromDate, compareToDate );
     }
 
     onDateRangeSelected( momentRange: any ) {
@@ -87,44 +54,6 @@ export class DateBasedReportComponent {
     onCompareDateRangeSelected( momentRange: any ) {
         this.conditions.compareFromDate = this.momentService.formatDate( momentRange.start );
         this.conditions.compareToDate = this.momentService.formatDate( momentRange.end );
-    }
-
-    reloadCreatives( selectedCampaign: Item ) {
-        this.selectedCampaign = selectedCampaign;
-
-        if ( selectedCampaign && selectedCampaign.value ) {
-            this.isLoading = true;
-            this.conditions.selectedCampaignId = selectedCampaign.value.toString();
-            this.conditions.selectedCampaignName = selectedCampaign.name;
-
-            this.creativeService.listCreativeSummaries( this.siteService.getCurrentSiteId(), Number( this.conditions.selectedCampaignId ) ).subscribe(
-                ( creatives: ItemGroup[] ) => {
-                    this.creativesForSelector = creatives;
-                    this.isLoading = false;
-                },
-                error => {
-                    this.isFailed = true;
-                    this.isLoading = false;
-                }
-            );
-        } else {
-            this.conditions.selectedCampaignId = null;
-            this.conditions.selectedCampaignName = null;
-            this.creativesForSelector = [];
-            this.onCreativeChanged( null );
-        }
-    }
-
-    onCreativeChanged( selectedCreative: Item ) {
-        this.selectedCreative = selectedCreative;
-
-        if ( selectedCreative && selectedCreative.value ) {
-            this.conditions.selectedCreativeId = selectedCreative.value.toString();
-            this.conditions.selectedCreativeName = selectedCreative.name;
-        } else {
-            this.conditions.selectedCreativeId = null;
-            this.conditions.selectedCreativeName = null;
-        }
     }
 
     onComparisonChartSeriesChanged( selectedChartComparisonSeriesName: string ) {
@@ -204,6 +133,7 @@ export class DateBasedReportComponent {
             report,
             comparisonReport,
             chartMajorAxis,
+            this.momentService.longDateFormat,
             chartSeriesName,
             comparisonChartSeriesName,
             isColumnPercentageType,

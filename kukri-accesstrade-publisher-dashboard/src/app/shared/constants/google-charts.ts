@@ -1,7 +1,7 @@
 export const googleChartsMediumDateFormat: string = 'MMM dd';
 
 // For table
-export const googleChartsTablePercentageNumberFormat: string = '2.2-2';
+export const googleChartsTablePercentageNumberFormat: string = '.2-2';
 export const googleChartsChartPercentageDecimalDigit: number = 2;
 export const googleChartsTableEmptyValue: string = '-';
 export module googleChartsTable {
@@ -15,7 +15,6 @@ export module googleChartsTable {
 
 // For chart
 export const googleChartsChartTooltipColumn: any = {role: 'tooltip'};
-export const googleChartsChartTooltipSeparator: string = '<br>';
 export const googleChartsChartSeriesColor: string = '#F44336';
 export const googleChartsChartComparisonSeriesColor: string = '#2196F3';
 export const googleChartsChartPercentageFormat: string = '#.#%';

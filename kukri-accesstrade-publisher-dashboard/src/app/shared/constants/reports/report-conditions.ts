@@ -17,4 +17,6 @@ export const deviceTypes: string[] = [deviceType.all, deviceType.desktop, device
 
 export const dailyReportDefaultFromDateDaysBeforeToday: number = 6;
 export const dailyReportMaxDays: number = 180;
+export const monthlyReportMaxDays: number = 365;
+export const monthlyReportDefaultFromMonthsBefore: number = 11;
 export const reportMinDate: string = '2013-01-01';
