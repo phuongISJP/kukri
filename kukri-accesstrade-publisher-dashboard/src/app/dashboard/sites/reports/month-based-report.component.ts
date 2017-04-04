@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { DateRangePickerDirective } from 'angular2-daterangepicker';
-import { ReportBaseComponent } from './report-base.component';
+import { BaseReportComponent } from './base-report.component';
 import { Campaign, ItemGroup, Item } from '../../../shared/models';
 import { googleChartsLineChart, googleChartsTable, conversionStatus, googleChartsChartColumn, googleChartsChartTooltipColumn } from '../../../shared/constants';
 import { CreativeService, SiteService, CampaignService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../shared/services';
 
-export class MonthBasedReportComponent extends ReportBaseComponent {
+export class MonthBasedReportComponent extends BaseReportComponent {
 
     // Month range pickers
     monthRangePicker: any;

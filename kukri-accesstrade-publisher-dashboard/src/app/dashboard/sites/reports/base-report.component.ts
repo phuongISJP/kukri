@@ -5,7 +5,7 @@ import { Campaign, ItemGroup, Item } from '../../../shared/models';
 import { conversionStatus, deviceTypes } from '../../../shared/constants';
 import { CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService } from '../../../shared/services';
 
-export class ReportBaseComponent {
+export class BaseReportComponent {
 
     // Date range pickers
     dateRangePicker: any;
