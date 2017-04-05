@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 import { SummaryReports } from "../../shared/models";
-import { ReportService } from '../../shared/services';
+import { ReportService, NumberService } from '../../shared/services';
 import { summaryReportDecimalFormat, summaryReportPercentageFormat } from '../../shared/constants';
 
 @Component( {
@@ -15,7 +15,7 @@ export class TopComponent {
     summaryReportDecimalFormat: string = summaryReportDecimalFormat;
     summaryReportPercentageFormat: string = summaryReportPercentageFormat;
 
-    constructor( private reportService: ReportService ) { }
+    constructor( private reportService: ReportService, private numberService: NumberService ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -30,9 +30,5 @@ export class TopComponent {
                 this.isLoading = false;
             }
         );
-    }
-
-    getSymbolOfNumber( num: number ): string {
-        return num >= 0 ? '+' : '-';
     }
 }
