@@ -1,6 +1,5 @@
 <div class="page page-dashboard ng-scope">
   <div class="row">
-    <!-- dashboard header -->
     <div class="col-md-12">
       <div class="dash-head clearfix mt15 mb20">
         <div class="left">
@@ -9,4 +8,71 @@
       </div>
     </div>
   </div>
+  <div *ngIf="summaryReports" class="row">
+    <div class="col-md-3 col-sm-6">
+      <div class="panel panel-default mb20 mini-box panel-hovered">
+        <div class="panel-body">
+          <div class="clearfix">
+            <div class="info left">
+              <h4 class="mt0 text-primary text-bold">{{summaryReports.earnings.current | number: summaryReportDecimalFormat | currency}}</h4>
+              <h5 class="text-light mb0">Earnings</h5>
+            </div>
+            <div class="right ion ion-cash icon icon-primary"></div>
+          </div>
+        </div>
+        <div class="panel-footer clearfix panel-footer-sm panel-footer-primary">
+          <p class="mt0 mb0 left">{{ getSymbolOfNumber(summaryReports.earnings.change) }}{{summaryReports.earnings.change | percent: summaryReportPercentageFormat}} change from last month</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="panel panel-default mb20 mini-box panel-hovered">
+        <div class="panel-body">
+          <div class="clearfix">
+            <div class="info left">
+              <h4 class="mt0 text-info text-bold">{{summaryReports.clicks.current}}</h4>
+              <h5 class="text-light mb0">Clicks</h5>
+            </div>
+            <div class="right ion ion-mouse icon icon-info"></div>
+          </div>
+        </div>
+        <div class="panel-footer clearfix panel-footer-sm panel-footer-info">
+          <p class="mt0 mb0 left">{{ getSymbolOfNumber(summaryReports.clicks.change) }}{{summaryReports.clicks.change | percent: summaryReportPercentageFormat}} change from last month</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="panel panel-default mb20 mini-box panel-hovered">
+        <div class="panel-body">
+          <div class="clearfix">
+            <div class="info left">
+              <h4 class="mt0 text-success text-bold">{{summaryReports.conversions.current}}</h4>
+              <h5 class="text-light mb0">Conversions</h5>
+            </div>
+            <div class="right ion ion-android-checkmark-circle icon icon-success"></div>
+          </div>
+        </div>
+        <div class="panel-footer clearfix panel-footer-sm panel-footer-success">
+          <p class="mt0 mb0 left">{{ getSymbolOfNumber(summaryReports.conversions.change) }}{{summaryReports.conversions.change | percent: summaryReportPercentageFormat}} change from last month</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+      <div class="panel panel-default mb20 mini-box panel-hovered">
+        <div class="panel-body">
+          <div class="clearfix">
+            <div class="info left">
+              <h4 class="mt0 text-pink text-bold">{{summaryReports.earningsPerClick.current | number: summaryReportDecimalFormat | currency}}</h4>
+              <h5 class="text-light mb0">EPC</h5>
+            </div>
+            <div class="right ion ion-wand icon icon-pink"></div>
+          </div>
+        </div>
+        <div class="panel-footer clearfix panel-footer-sm panel-footer-pink">
+          <p class="mt0 mb0 left">{{ getSymbolOfNumber(summaryReports.earningsPerClick.change) }}{{summaryReports.earningsPerClick.change | percent: summaryReportPercentageFormat}} change from last month</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

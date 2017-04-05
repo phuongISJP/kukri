@@ -7,3 +7,5 @@ export * from './daily-report-conditions.model';
 export * from './monthly-report.model';
 export * from './monthly-reports.model';
 export * from './monthly-report-conditions.model';
+export * from './change-report.model';
+export * from './summary-reports.model';
