@@ -1,3 +1,4 @@
+export * from './number.service';
 export * from './string.service';
 export * from './moment.service';
 export * from './auth.service';
