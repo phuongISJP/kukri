@@ -81,7 +81,7 @@
       </ol>
       <div class="carousel-inner" role="listbox">
         <div *ngFor="let promotedCampaign of promotedCampaigns; let i = index;" class="item" [class.active]="i == promotedCampaigns.length - 1">
-          <img src="{{promotedCampaign.imageUrl}}" alt="{{promotedCampaign.name}}">
+          <a routerLink="/dashboard/sites/campaigns/search/{{promotedCampaign.id}}/{{promotedCampaign.name}}"><img src="{{promotedCampaign.imageUrl}}" alt="{{promotedCampaign.name}}"></a>
         </div>
       </div>
       <a class="left carousel-control" href="#promotion" role="button" data-slide="next">

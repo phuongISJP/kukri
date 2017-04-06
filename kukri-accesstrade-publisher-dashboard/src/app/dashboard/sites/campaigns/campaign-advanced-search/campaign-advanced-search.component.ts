@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { ItemGroup, Item, Campaign, Checkbox } from '../../../../shared/models';
 import { categoryGroups, hasCategoryChildren, campaignTypes, affiliationStatuses, affiliationStatus, selfConversionRestriction, campaignTab } from '../../../../shared/constants';
 import { CampaignService, SiteService, CheckboxService, CampaignTabService } from '../../../../shared/services';
@@ -25,6 +26,7 @@ export class CampaignAdvancedSearchComponent {
     isApplied: boolean;
 
     constructor(
+        private route: ActivatedRoute, 
         private campaignTabService: CampaignTabService,
         private campaignService: CampaignService,
         private siteService: SiteService,
@@ -34,6 +36,16 @@ export class CampaignAdvancedSearchComponent {
     ngOnInit() {
         this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes );
         this.affiliationStatuses = this.checkboxService.initCheckboxes( affiliationStatuses );
+        
+        this.route.params.subscribe( params => {
+            this.keyword = params['name'];
+            let campaignId: number = parseInt(params['id']);
+            
+            if (campaignId && this.keyword) {
+                this.search();
+                this.showCampaign(campaignId, this.keyword, this.campaignTab.details);
+            }
+        });
     }
 
     search() {

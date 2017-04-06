@@ -40,6 +40,11 @@ export const CampaignsRoutes: Routes = [
                 path: 'search',
                 component: CampaignAdvancedSearchComponent,
                 pathMatch: 'full'
+            },
+            {
+                path: 'search/:id/:name',
+                component: CampaignAdvancedSearchComponent,
+                pathMatch: 'full'
             }
         ]
     }
