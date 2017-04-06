@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 import { SummaryReports, Campaign } from "../../shared/models";
-import { ReportService, CampaignService } from '../../shared/services';
+import { ReportService, NumberService, CampaignService } from '../../shared/services';
 import { summaryReportDecimalFormat, summaryReportPercentageFormat } from '../../shared/constants';
 
 @Component( {
@@ -16,7 +16,7 @@ export class TopComponent {
     summaryReportPercentageFormat: string = summaryReportPercentageFormat;
     promotedCampaigns: Campaign[];
 
-    constructor( private reportService: ReportService, private campaignService: CampaignService ) { }
+    constructor( private reportService: ReportService, private numberService: NumberService, private campaignService: CampaignService ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -34,9 +34,5 @@ export class TopComponent {
                 this.isFailed = true;
                 this.isLoading = false;
             });
-    }
-
-    getSymbolOfNumber( num: number ): string {
-        return num >= 0 ? '+' : '-';
     }
 }
