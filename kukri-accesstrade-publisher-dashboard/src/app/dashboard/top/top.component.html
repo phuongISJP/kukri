@@ -92,5 +92,37 @@
       </a>
     </div>
   </div>
+  <div class="row">
+    <div class="col-md-24">
+      <div class="panel panel-hovered mb20">
+        <div class="panel-heading">
+          <h4 class="mb5 left">Notifications</h4>
+        </div>
+        <div class="panel-body">
+          <div *ngIf="notifications" class="list-group">
+            <div *ngIf="notifications.lenght == 0" class="list-group-item">
+              <h3 class="list-group-item-heading">There are not any notifications currently.</h3>
+            </div>
+            <div *ngFor="let notification of notifications" class="list-group-item">
+              <div class="row">
+                <div class="col-md-1 text-center hidden-sm hidden-xs">
+                  <button *ngIf="notification.type == notificationType.event" type="button" class="btn-xs btn ion btn-icon-circle icon btn-success ion ion-calendar"></button>
+                  <button *ngIf="notification.type == notificationType.information" type="button" class="btn-xs btn ion btn-icon-circle icon btn-info ion ion-android-notifications"></button>
+                </div>
+                <div class="col-md-11">
+                  <h4 class="list-group-item-heading">
+                    <span class="badge left visible-sm visible-xs" [class.badge-info]="notification.type == notificationType.information" [class.badge-success]="notification.type == notificationType.event">{{notification.type}}</span>
+                    &nbsp;
+                    {{notification.subject}}
+                  </h4>
+                  <p class="list-group-item-text">{{notification.description}}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>
