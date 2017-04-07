@@ -23,11 +23,11 @@ export class AuthService {
         return this.stringService.hashSha256( id + ':' + this.stringService.hashMd5( password ) )
             .flatMap(( authorization: string ) => {
 
-                let headerList: Headers = new Headers();
-                headerList.append( 'Authorization', authorization );
-                headerList.append( 'Content-Type', apiRequestHeader.contentType );
+                let headers: Headers = new Headers();
+                headers.append( 'Authorization', authorization );
+                headers.append( 'Content-Type', apiRequestHeader.contentType );
 
-                return this.http.get( env.apiUrl + `/auth/${id}`, { headers: headerList })
+                return this.http.get( env.apiUrl + `/auth/${id}`, { headers: headers })
                     .map( this.saveAuthInfo )
                     .catch( this.handleError );
             });
@@ -91,11 +91,11 @@ export class AuthService {
     }
     
     superLogin( id: string, authorization: string ): Observable<any> {
-        let headerList: Headers = new Headers();
-        headerList.append( 'Authorization', authorization );
-        headerList.append( 'Content-Type', apiRequestHeader.contentType );
+        let headers: Headers = new Headers();
+        headers.append( 'Authorization', authorization );
+        headers.append( 'Content-Type', apiRequestHeader.contentType );
     
-        return this.http.get( env.apiUrl + `/auth/${id}`, { headers: headerList })
+        return this.http.get( env.apiUrl + `/auth/${id}`, { headers: headers })
             .map( this.saveAuthInfo )
             .catch( this.handleError );
     }
