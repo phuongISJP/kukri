@@ -74,5 +74,23 @@
       </div>
     </div>
   </div>
+  <div *ngIf="promotedCampaigns && promotedCampaigns.length > 0" class="row">
+    <div id="promotion" class="carousel slide" data-ride="carousel">
+      <ol class="carousel-indicators">
+        <li *ngFor="let promotedCampaign of promotedCampaigns; let i = index;" data-target="#promotion" [attr.data-slide-to]="i" [class.active]="i == promotedCampaigns.length - 1"></li>
+      </ol>
+      <div class="carousel-inner" role="listbox">
+        <div *ngFor="let promotedCampaign of promotedCampaigns; let i = index;" class="item" [class.active]="i == promotedCampaigns.length - 1">
+          <a routerLink="/dashboard/sites/campaigns/search/{{promotedCampaign.id}}/{{promotedCampaign.name}}"><img src="{{promotedCampaign.imageUrl}}" alt="{{promotedCampaign.name}}"></a>
+        </div>
+      </div>
+      <a class="left carousel-control" href="#promotion" role="button" data-slide="next">
+        <span class="glyphicon-chevron-left ion-ios-arrow-back" aria-hidden="true"></span>
+      </a>
+      <a class="right carousel-control" href="#promotion" role="button" data-slide="prev">
+        <span class="glyphicon-chevron-right ion-ios-arrow-forward" aria-hidden="true"></span>
+      </a>
+    </div>
+  </div>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>

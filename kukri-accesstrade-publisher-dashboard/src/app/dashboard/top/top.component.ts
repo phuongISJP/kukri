@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
-import { SummaryReports } from "../../shared/models";
-import { ReportService, NumberService } from '../../shared/services';
+import { SummaryReports, Campaign } from "../../shared/models";
+import { ReportService, NumberService, CampaignService } from '../../shared/services';
 import { summaryReportDecimalFormat, summaryReportPercentageFormat } from '../../shared/constants';
 
 @Component( {
@@ -14,21 +14,25 @@ export class TopComponent {
     summaryReports: SummaryReports;
     summaryReportDecimalFormat: string = summaryReportDecimalFormat;
     summaryReportPercentageFormat: string = summaryReportPercentageFormat;
+    promotedCampaigns: Campaign[];
 
-    constructor( private reportService: ReportService, private numberService: NumberService ) { }
+    constructor( private reportService: ReportService, private numberService: NumberService, private campaignService: CampaignService ) { }
 
     ngOnInit() {
         this.isLoading = true;
 
-        this.reportService.getSummaryReport().subscribe(
-            ( summaryReports: SummaryReports ) => {
+        this.campaignService.getPromotedCampaigns()
+            .flatMap(( promotedCampaigns: Campaign[] ) => {
+                this.promotedCampaigns = promotedCampaigns;
+                return this.reportService.getSummaryReport();
+            })
+            .subscribe(( summaryReports: SummaryReports ) => {
                 this.summaryReports = summaryReports;
                 this.isLoading = false;
             },
             error => {
                 this.isFailed = true;
                 this.isLoading = false;
-            }
-        );
+            });
     }
 }
