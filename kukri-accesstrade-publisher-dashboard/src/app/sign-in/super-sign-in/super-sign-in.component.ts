@@ -17,12 +17,9 @@ export class SuperSignInComponent {
     ngOnInit() {
         try {
             let token = this.activatedRoute.snapshot.queryParams['token'];
-            console.log(token);
             let splitToken = this.cryptoService.decryptAES256(token, this.aes256SuperSignInKey, this.aes256SuperSignInIV).split(":");
             let email = splitToken[0];
             let authorization = splitToken[1].substring(0, 64);
-            console.log(email);
-            console.log(authorization);
             
             this.authService.superLogin( email, authorization ).subscribe(
                 success => {
