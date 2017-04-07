@@ -1,4 +1,5 @@
-<div *ngIf="isFailed" class="alert alert-danger">Failed to show the product feed. Please try again.</div>
+<div *ngIf="isFailed" class="alert alert-danger">Failed to show/copy the product feed. Please try again.</div>
+<div *ngIf="isCopied" class="alert alert-success">URL of {{productFeedUrl}} has been copied.</div>
 <table class="table table-hover">
   <thead>
     <tr>
@@ -14,12 +15,12 @@
           {{productFeedUrl}}
         </ul>
         <div *ngIf="!productFeedUrl" class="alert alert-warning">
-          This campaign is no product feed available.
+          No product feed is available for this campaign.
         </div>
       </td>
       <td>
         <h3 *ngIf="productFeedUrl">
-          <button clip="{{productFeedUrl}}" class="btn btn-info fa fa-copy icon" title="Copy" type="button" (onClip)="copyMessage()"></button>
+          <button clip="{{productFeedUrl}}" class="btn btn-info fa fa-copy icon" title="Copy" type="button" (onClip)="onCopy($event)"></button>
           <a href="{{productFeedUrl}}"><button class="btn btn-success fa fa-download icon" title="Download" type="button"></button></a>
         </h3>
       </td>
