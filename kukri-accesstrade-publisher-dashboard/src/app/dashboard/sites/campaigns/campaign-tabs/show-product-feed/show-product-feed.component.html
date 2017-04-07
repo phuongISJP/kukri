@@ -9,27 +9,6 @@
   <tbody>
     <tr>
       <td>
-        <ul *ngIf="isProductCategory">
-        <li>Category1</li>
-        <select name="category1" (change)="onChangeProductCategory1($event.target.value)" class="form-control">
-          <option *ngFor="let category of productCategoryArray1; let i = index" [attr.value]="i">
-            {{category.name}}
-          </option>
-        </select>
-        <li>Category2</li>
-        <select name="category2" (change)="onChangeProductCategory2($event.target.value)" class="form-control">
-          <option *ngFor="let category of productCategoryArray2; let i = index" [attr.value]="i">
-            {{category.name}}
-          </option>
-        </select>
-        <li>Category3</li>
-        <select name="category3" (change)="onChangeProductCategory3($event.target.value)" class="form-control">
-          <option *ngFor="let category of productCategoryArray3; let i = index" [attr.value]="i">
-            {{category.name}}
-          </option>
-        </select>
-        <br />
-        </ul>
         <ul *ngIf="productFeedUrl">
           <li>Product Feed Url</li>
           {{productFeedUrl}}
