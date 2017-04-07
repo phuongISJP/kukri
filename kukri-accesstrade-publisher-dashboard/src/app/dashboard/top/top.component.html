@@ -1,13 +1,4 @@
 <div class="page page-dashboard ng-scope">
-  <div class="row">
-    <div class="col-md-12">
-      <div class="dash-head clearfix mt15 mb20">
-        <div class="left">
-          <h5 class="mb5 hidden-xs">Welcome to publisher dashboard !</h5>
-        </div>
-      </div>
-    </div>
-  </div>
   <div *ngIf="summaryReports" class="row">
     <div class="col-md-3 col-sm-6">
       <div class="panel panel-default mb20 mini-box panel-hovered">
@@ -93,7 +84,7 @@
     </div>
   </div>
   <div class="row">
-    <div class="col-md-24">
+    <div class="col-md-12">
       <div class="panel panel-hovered mb20">
         <div class="panel-heading">
           <h4 class="mb5 left">Notifications</h4>
@@ -101,7 +92,7 @@
         <div class="panel-body">
           <div *ngIf="notifications" class="list-group">
             <div *ngIf="notifications.lenght == 0" class="list-group-item">
-              <h3 class="list-group-item-heading">There are not any notifications currently.</h3>
+              <h3 class="list-group-item-heading">No notifications are available at the moment.</h3>
             </div>
             <div *ngFor="let notification of notifications" class="list-group-item">
               <div class="row">
@@ -118,6 +109,38 @@
                   <p class="list-group-item-text">{{notification.description}}</p>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="panel panel-hovered mb20">
+        <div class="panel-heading">
+          <h4 class="mb5 left">New campaigns</h4>
+        </div>
+        <div class="panel-body">
+          <div *ngIf="latestCampaigns" class="list-group">
+            <div *ngIf="latestCampaigns.lenght == 0" class="list-group-item">
+              <h3 class="list-group-item-heading">There are no new campaigns available at the moment.</h3>
+            </div>
+            <div *ngFor="let latestCampaign of latestCampaigns" class="list-group-item">
+              <a routerLink="/dashboard/sites/campaigns/new/{{latestCampaign.id}}/{{latestCampaign.name}}">
+                <div class="row">
+                  <div class="col-md-3 col-lg-2 text-center">
+                    <span class="image-logo">
+                      <img src="{{latestCampaign.imageUrl}}">
+                    </span>
+                  </div>
+                  <div class="col-md-9 col-lg-10">
+                    <h4 class="list-group-item-heading">&nbsp;</h4>
+                    <h4 class="list-group-item-heading">{{latestCampaign.name}}</h4>
+                    <p>{{latestCampaign.startDate | date: 'MMM dd'}} ~</p>
+                  </div>
+                </div>
+              </a>
             </div>
           </div>
         </div>
