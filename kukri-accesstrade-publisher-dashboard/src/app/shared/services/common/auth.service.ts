@@ -89,6 +89,16 @@ export class AuthService {
     resetPassword( recoveryCode:Recovery) : Observable<any> {
         return this.apiService.postDataAndExtractResultWithoutJwt('/resetpassword', recoveryCode);
     }
+    
+    superLogin( id: string, authorization: string ): Observable<any> {
+        let headerList: Headers = new Headers();
+        headerList.append( 'Authorization', authorization );
+        headerList.append( 'Content-Type', apiRequestHeader.contentType );
+    
+        return this.http.get( env.apiUrl + `/auth/${id}`, { headers: headerList })
+            .map( this.saveAuthInfo )
+            .catch( this.handleError );
+    }
 
     private saveAuthInfo( response: Response ) {
         let responseJson = response.json();
