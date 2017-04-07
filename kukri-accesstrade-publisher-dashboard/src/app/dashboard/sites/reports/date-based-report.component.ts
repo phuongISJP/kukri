@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { BaseReportComponent } from './base-report.component';
 import { DateRangePickerDirective } from 'angular2-daterangepicker';
 import { Campaign, ItemGroup, Item } from '../../../shared/models';
-import { googleChartsLineChart, googleChartsTable, conversionStatus, deviceType, deviceTypes, googleChartsChartColumn, googleChartsChartTooltipColumn } from '../../../shared/constants';
+import { googleChartsLineChart, googleChartsBarChart, googleChartsTable, conversionStatus, deviceType, deviceTypes, googleChartsChartColumn, googleChartsChartTooltipColumn } from '../../../shared/constants';
 import { CreativeService, SiteService, CampaignService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../shared/services';
 
 export class DateBasedReportComponent extends BaseReportComponent {
@@ -58,7 +58,7 @@ export class DateBasedReportComponent extends BaseReportComponent {
 
     onComparisonChartSeriesChanged( selectedChartComparisonSeriesName: string ) {
         this.comparisonChartSeriesName = selectedChartComparisonSeriesName;
-        this.drawChart();
+        this.drawComparisonChart();
     }
 
     onChartSeriesChanged( selectedChartSeriesName: string ) {
@@ -68,7 +68,7 @@ export class DateBasedReportComponent extends BaseReportComponent {
             this.comparisonChartSeriesName = selectedChartSeriesName;
         }
 
-        this.drawChart();
+        this.drawComparisonChart();
     }
 
     drawTable() {
@@ -85,13 +85,13 @@ export class DateBasedReportComponent extends BaseReportComponent {
         };
     }
 
-    drawChart() {
+    drawComparisonChart() {
         let columnIndex: number = this.reportColumnNameEnum[this.chartSeriesName];
         let comparisonColumnIndex: number = this.reportColumnNameEnum[this.comparisonChartSeriesName];
         let isColumnPercentageType: boolean = this.percentageTypeReportColumns.indexOf( columnIndex ) >= 0;
         let isComparisonColumnPercentageType: boolean = this.percentageTypeReportColumns.indexOf( comparisonColumnIndex ) >= 0;
 
-        let data: any[][] = this.generateChartData(
+        let data: any[][] = this.generateComparisonChartData(
             this.report,
             this.comparisonReport,
             this.chartMajorAxis,
@@ -100,7 +100,7 @@ export class DateBasedReportComponent extends BaseReportComponent {
             isColumnPercentageType,
             isComparisonColumnPercentageType );
 
-        let options: any = this.generateChartOptions(
+        let options: any = this.generateComparisonChartOptions(
             data,
             this.conditions.fromDate,
             this.conditions.toDate,
@@ -121,7 +121,7 @@ export class DateBasedReportComponent extends BaseReportComponent {
         };
     }
 
-    generateChartData(
+    generateComparisonChartData(
         report: any[],
         comparisonReport: any[],
         chartMajorAxis: string,
@@ -129,7 +129,7 @@ export class DateBasedReportComponent extends BaseReportComponent {
         comparisonChartSeriesName: string,
         isColumnPercentageType: boolean,
         isComparisonColumnPercentageType: boolean ) {
-        let data: any[][] = this.googleChartsService.jsonArraysToComparisonDataTable(
+        let data: any[][] = this.googleChartsService.jsonArraysToDataTableForComparisonChart(
             report,
             comparisonReport,
             chartMajorAxis,
@@ -150,7 +150,7 @@ export class DateBasedReportComponent extends BaseReportComponent {
         return data;
     }
 
-    generateChartOptions(
+    generateComparisonChartOptions(
         data: any[][],
         fromDate: string,
         toDate: string,
@@ -181,5 +181,60 @@ export class DateBasedReportComponent extends BaseReportComponent {
             comparisonChartSeriesNameDisplay,
             isTheSameSeries,
             isDateRangeComparison );
+    }
+
+    drawBarChart() {
+        let columnIndex: number = this.reportColumnNameEnum[this.chartSeriesName];
+        let isColumnPercentageType: boolean = this.percentageTypeReportColumns.indexOf( columnIndex ) >= 0;
+
+        let data: any[][] = this.generateChartData(
+            this.report,
+            this.chartMajorAxis,
+            this.chartSeriesName,
+            isColumnPercentageType );
+
+        let options: any = this.generateBarChartOptions(
+            data,
+            this.conditions.fromDate,
+            this.conditions.toDate,
+            this.chartSeriesName,
+            isColumnPercentageType )
+
+        data.unshift( [this.chartMajorAxis, this.chartSeriesName] );
+
+        this.chartOptions = {
+            chartType: googleChartsBarChart.chartType,
+            dataTable: data,
+            options: options
+        };
+    }
+
+    generateChartData(
+        report: any[],
+        chartMajorAxis: string,
+        chartSeriesName: string,
+        isColumnPercentageType: boolean ) {
+        let data: any[][] = this.googleChartsService.jsonArraysToDataTableForChart(
+            report,
+            chartMajorAxis,
+            this.momentService.longDateFormat,
+            chartSeriesName,
+            isColumnPercentageType );
+
+        if ( isColumnPercentageType ) {
+            this.googleChartsService.formatToPercentageForChart( data, [googleChartsChartColumn.column] );
+        }
+
+        return data;
+    }
+
+    generateBarChartOptions(
+        data: any[][],
+        fromDate: string,
+        toDate: string,
+        chartSeriesName: string,
+        isColumnPercentageType: boolean ): any {
+
+        return this.googleChartsService.generateBarChartOptions( isColumnPercentageType );
     }
 }

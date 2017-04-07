@@ -70,7 +70,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
                 this.tableColumnNames = Object.getOwnPropertyNames( this.report[0] );
 
                 this.drawTable();
-                this.drawChart();
+                this.drawComparisonChart();
 
                 this.saveConditions( localStorageName.customReport );
                 this.isLoading = false;

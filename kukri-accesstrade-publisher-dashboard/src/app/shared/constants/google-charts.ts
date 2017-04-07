@@ -58,4 +58,25 @@ export module googleChartsLineChart {
         }
     };
 };
+export module googleChartsBarChart {
+    export const chartType: string = 'BarChart';
+    export const options: any = {
+        animation: {
+            startup: true,
+            duration: 300
+        },
+        hAxis: '',
+        legend: {
+            position: 'none'
+        },
+        chartArea: {
+            top: 20,
+            bottom: 40,
+            left: 150,
+            right: 100,
+            width: "100%",
+            height: "100%"
+        }
+    };
+};
 
