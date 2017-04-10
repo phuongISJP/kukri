@@ -51,6 +51,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
         this.reportService.getCustomReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
             ( customReports: CustomReports ) => {
                 this.report = customReports.report;
+                this.saveConditions( localStorageName.customReport );
                 if ( !this.report || this.report.length == 0 ) {
                     this.isLoading = false;
                     return;
@@ -72,7 +73,6 @@ export class CustomReportComponent extends DateBasedReportComponent {
                 this.drawTable();
                 this.drawComparisonChart();
 
-                this.saveConditions( localStorageName.customReport );
                 this.isLoading = false;
             },
             error => {

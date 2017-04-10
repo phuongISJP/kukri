@@ -54,6 +54,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         this.reportService.getCreativeReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
             ( creativeReports: CreativeReport[] ) => {
                 this.report = creativeReports;
+                this.saveConditions( localStorageName.creativeReport );
                 if ( !this.report || this.report.length == 0 ) {
                     this.isLoading = false;
                     return;
@@ -66,7 +67,6 @@ export class CreativeReportComponent extends DateBasedReportComponent {
                 this.drawTable();
                 this.drawBarChart();
 
-                this.saveConditions( localStorageName.creativeReport );
                 this.isLoading = false;
             },
             error => {
