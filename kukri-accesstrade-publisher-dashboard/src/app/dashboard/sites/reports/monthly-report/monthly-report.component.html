@@ -1,4 +1,4 @@
-<div class="col-md-12" (window:resize)="drawChart()">
+<div class="col-md-12">
   <div class="panel mb20 table-responsive">
     <div class="panel-heading">
       <h4 class="mb5 left">Monthly Report</h4>
@@ -81,7 +81,7 @@
           </ul>
         </div>
       </label>
-      <google-chart *ngIf="chartOptions" [data]="chartOptions"></google-chart>
+      <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawComparisonChart()"></google-chart>
     </div>
     <div class="panel-body">
       <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
