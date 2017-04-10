@@ -9,7 +9,7 @@
         <div class="row">
           <div class="form-group">
             <label class="col-md-1 control-label">Period</label>
-            <div class="col-md-8 ng-valid ng-dirty ng-valid-parse">
+            <div class="col-md-3">
               <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" />
             </div>
           </div>
@@ -41,8 +41,8 @@
         </div>
       </form>
     </div>
-    <div class="panel-body">
-      <div *ngIf="this.report && this.report.length == 0">No report data is available for these criteria at the moment.</div>
+    <div *ngIf="this.report && this.report.length == 0" class="panel-body">No report data is available for these criteria at the moment.</div>
+    <div *ngIf="this.report && this.report.length > 0" class="panel-body">
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartSeriesNames">
           <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-danger]="!isInDateRangeComparison" [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
@@ -58,7 +58,7 @@
       </label>
       <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawBarChart()"></google-chart>
     </div>
-    <div class="panel-body">
+    <div *ngIf="this.report && this.report.length > 0" class="panel-body">
       <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
     </div>
   </div>
