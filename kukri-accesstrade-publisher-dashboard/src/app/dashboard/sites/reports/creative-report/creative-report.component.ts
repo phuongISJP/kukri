@@ -41,11 +41,6 @@ export class CreativeReportComponent extends BaseBarChartReportComponent {
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new DailyReportConditions( fromDate, toDate );
     }
-    
-    onChartSeriesChanged( selectedChartSeriesName: string ) {
-        this.chartSeriesName = selectedChartSeriesName;
-        this.drawBarChart();
-    }
 
     showReport() {
         this.isLoading = true;

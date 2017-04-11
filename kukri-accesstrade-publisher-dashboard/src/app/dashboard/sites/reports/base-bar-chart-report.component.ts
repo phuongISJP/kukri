@@ -44,6 +44,11 @@ export class BaseBarChartReportComponent extends BaseReportComponent {
         this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
         this.conditions.toDate = this.momentService.formatDate( momentRange.end );
     }
+    
+    onChartSeriesChanged( selectedChartSeriesName: string ) {
+        this.chartSeriesName = selectedChartSeriesName;
+        this.drawBarChart();
+    }
 
     showFullChart() {
         this.isFullChartShown = true;
