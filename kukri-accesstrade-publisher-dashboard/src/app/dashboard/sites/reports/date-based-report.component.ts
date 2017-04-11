@@ -28,10 +28,9 @@ export class DateBasedReportComponent extends BaseReportComponent {
     chartOptions: any;
     reportColumnNameEnum: any;
     defaultRowNumber: number = googleChartsBarChart.defaultBarNumber;
-    maxRowNumber: number = googleChartsBarChart.defaultBarNumber;
     rowNumberOptionNames: any = googleChartsBarChart.rowNumberOptions;
-    rowNumberOptionName: string = googleChartsBarChart.rowNumberOptions.top;
- 
+    isFullChartShown: boolean = false;
+
     // Others
     isInDateRangeComparison: boolean;
 
@@ -74,10 +73,9 @@ export class DateBasedReportComponent extends BaseReportComponent {
 
         this.drawComparisonChart();
     }
-    
-    onBarChartMaxRowNumberChanged( maxRowNumber: number, optionName: string ) {
-        this.maxRowNumber = maxRowNumber;
-        this.rowNumberOptionName = optionName;
+
+    showFullChart( isFullChartShown: boolean ) {
+        this.isFullChartShown = isFullChartShown;
         
         this.drawBarChart();
     }
@@ -203,14 +201,18 @@ export class DateBasedReportComponent extends BaseReportComponent {
             this.chartMajorAxis,
             this.chartSeriesName,
             isColumnPercentageType );
-        this.googleChartsService.sortData( data, googleChartsChartColumn.column );
-        let options: any = this.googleChartsService.generateBarChartOptions( this.maxRowNumber, isColumnPercentageType );
+        let maxRowNumber = Math.min(this.defaultRowNumber, data.length);
+        if (this.isFullChartShown) {
+            maxRowNumber = data.length;
+        }
         
+        this.googleChartsService.sortDataDescending( data, googleChartsChartColumn.column );
+        let options: any = this.googleChartsService.generateBarChartOptions( maxRowNumber, isColumnPercentageType );
         data.unshift( [this.chartMajorAxis, this.chartSeriesName] );
 
         this.chartOptions = {
             chartType: googleChartsBarChart.chartType,
-            dataTable: data.slice(0, this.maxRowNumber + 1),
+            dataTable: data.slice( 0, maxRowNumber + 1 ),
             options: options
         };
     }

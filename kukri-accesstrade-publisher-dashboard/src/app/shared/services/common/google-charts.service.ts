@@ -232,21 +232,14 @@ export class GoogleChartsService {
     }
 
     /**
-     * Sort data by values of specific column
+     * Sort data by descending values of specific column
      * @param {any[][]} A data array.
      * @param {number} Index of the specific column.
-     * @param {boolean} Sort by descent or not.
      */
-    sortData( data: any[][], columnIndex: number, isSortedByDescent: boolean = true ): void {
-        if ( isSortedByDescent ) {
-            data.sort( function( a, b ) {
-                return ( a[columnIndex] < b[columnIndex] ? 1 : ( a[columnIndex] > b[columnIndex] ? -1 : 0 ) );
-            });
-        } else {
-            data.sort( function( a, b ) {
-                return ( a[columnIndex] < b[columnIndex] ? -1 : ( a[columnIndex] > b[columnIndex] ? 1 : 0 ) );
-            });
-        }
+    sortDataDescending( data: any[][], columnIndex: number ): void {
+        data.sort( function( a, b ) {
+            return ( a[columnIndex] < b[columnIndex] ? 1 : ( a[columnIndex] > b[columnIndex] ? -1 : 0 ) );
+        });
     }
 
     private generateVAxesOptionsForComparisonChart( data: any[][], isColumnPercentageType: boolean, isComparisonColumnPercentageType: boolean, seriesNameDisplay: string, comparisonSeriesNameDisplay: string, isTheSameSeries: boolean ): any {

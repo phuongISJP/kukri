@@ -46,12 +46,12 @@
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartSeriesNames">
           <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-danger]="!isInDateRangeComparison" [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
-            {{rowNumberOptionName}}
+            {{isFullChartShown ? rowNumberOptionNames.all : rowNumberOptionNames.top}}
             <span class="caret"></span>
           </button>
           <ul class="dropdown-menu">
-            <li><a href="javascript:;" (click)="onBarChartMaxRowNumberChanged(defaultRowNumber, rowNumberOptionNames.top)">{{rowNumberOptionNames.top}}</a></li>
-            <li><a href="javascript:;" (click)="onBarChartMaxRowNumberChanged(this.report.length, rowNumberOptionNames.all)">{{rowNumberOptionNames.all}}</a></li>
+            <li><a href="javascript:;" (click)="showFullChart(false)">{{rowNumberOptionNames.top}}</a></li>
+            <li><a href="javascript:;" (click)="showFullChart(true)">{{rowNumberOptionNames.all}}</a></li>
           </ul>
         </div>
       </label>

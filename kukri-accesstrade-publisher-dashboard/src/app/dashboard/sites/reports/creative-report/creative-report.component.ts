@@ -60,7 +60,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
                     return;
                 }
 
-                this.chartSeriesName = creativeReportColumnName[creativeReportColumnName.impressions];
+                this.chartSeriesName = creativeReportColumnName[creativeReportColumnName.conversions];
                 this.chartSeriesNames = creativeReportChartSeriesNames;
                 this.tableColumnNames = creativeReportTableColumnNames;
 
