@@ -152,13 +152,15 @@ export class GoogleChartsService {
      * @param {string} The name of a selected series.
      * @return {any} Chart options.
      */
-    generateBarChartOptions( isColumnPercentageType: boolean ): any {
+    generateBarChartOptions( barNumber: number, isColumnPercentageType: boolean ): any {
         let options: any = googleChartsBarChart.options;
 
         options.hAxis = {
             minValue: 0,
             format: this.generateYAxisFormat( isColumnPercentageType )
         };
+
+        options.height = barNumber * googleChartsBarChart.barWidth;
 
         return options;
     }
@@ -226,6 +228,24 @@ export class GoogleChartsService {
                 date.setHours( 0, 0, 0, 0 );
                 data[i][columnIndex] = { v: date, f: this.momentService.getMonthOfDateWithFormat( data[i][columnIndex], this.momentService.longMonthFormat ) };
             }
+        }
+    }
+
+    /**
+     * Sort data by values of specific column
+     * @param {any[][]} A data array.
+     * @param {number} Index of the specific column.
+     * @param {boolean} Sort by descent or not.
+     */
+    sortData( data: any[][], columnIndex: number, isSortedByDescent: boolean = true ): void {
+        if ( isSortedByDescent ) {
+            data.sort( function( a, b ) {
+                return ( a[columnIndex] < b[columnIndex] ? 1 : ( a[columnIndex] > b[columnIndex] ? -1 : 0 ) );
+            });
+        } else {
+            data.sort( function( a, b ) {
+                return ( a[columnIndex] < b[columnIndex] ? -1 : ( a[columnIndex] > b[columnIndex] ? 1 : 0 ) );
+            });
         }
     }
 

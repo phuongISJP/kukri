@@ -14,7 +14,7 @@ export module googleChartsTable {
 };
 
 // For chart
-export const googleChartsChartTooltipColumn: any = {role: 'tooltip'};
+export const googleChartsChartTooltipColumn: any = { role: 'tooltip' };
 export const googleChartsChartSeriesColor: string = '#F44336';
 export const googleChartsChartComparisonSeriesColor: string = '#2196F3';
 export const googleChartsChartPercentageFormat: string = '#.#%';
@@ -60,15 +60,27 @@ export module googleChartsLineChart {
 };
 export module googleChartsBarChart {
     export const chartType: string = 'BarChart';
+    export const barWidth: number = 24;
+    export const defaultBarNumber: number = 10;
+    export const rowNumberOptions: any = {
+        top: 'Top 10',
+        all: 'All'
+    };
     export const options: any = {
         animation: {
             startup: true,
             duration: 300
         },
         hAxis: '',
+        vAxis: {
+            textStyle: {
+                fontSize: 14
+            }
+        },
         legend: {
             position: 'none'
         },
+        height: 0,
         chartArea: {
             top: 20,
             bottom: 40,

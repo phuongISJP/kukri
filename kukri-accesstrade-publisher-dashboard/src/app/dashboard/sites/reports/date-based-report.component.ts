@@ -27,7 +27,11 @@ export class DateBasedReportComponent extends BaseReportComponent {
     chartSeriesNames: string[];
     chartOptions: any;
     reportColumnNameEnum: any;
-
+    defaultRowNumber: number = googleChartsBarChart.defaultBarNumber;
+    maxRowNumber: number = googleChartsBarChart.defaultBarNumber;
+    rowNumberOptionNames: any = googleChartsBarChart.rowNumberOptions;
+    rowNumberOptionName: string = googleChartsBarChart.rowNumberOptions.top;
+ 
     // Others
     isInDateRangeComparison: boolean;
 
@@ -69,6 +73,13 @@ export class DateBasedReportComponent extends BaseReportComponent {
         }
 
         this.drawComparisonChart();
+    }
+    
+    onBarChartMaxRowNumberChanged( maxRowNumber: number, optionName: string ) {
+        this.maxRowNumber = maxRowNumber;
+        this.rowNumberOptionName = optionName;
+        
+        this.drawBarChart();
     }
 
     drawTable() {
@@ -192,19 +203,14 @@ export class DateBasedReportComponent extends BaseReportComponent {
             this.chartMajorAxis,
             this.chartSeriesName,
             isColumnPercentageType );
-
-        let options: any = this.generateBarChartOptions(
-            data,
-            this.conditions.fromDate,
-            this.conditions.toDate,
-            this.chartSeriesName,
-            isColumnPercentageType )
-
+        this.googleChartsService.sortData( data, googleChartsChartColumn.column );
+        let options: any = this.googleChartsService.generateBarChartOptions( this.maxRowNumber, isColumnPercentageType );
+        
         data.unshift( [this.chartMajorAxis, this.chartSeriesName] );
 
         this.chartOptions = {
             chartType: googleChartsBarChart.chartType,
-            dataTable: data,
+            dataTable: data.slice(0, this.maxRowNumber + 1),
             options: options
         };
     }
@@ -226,15 +232,5 @@ export class DateBasedReportComponent extends BaseReportComponent {
         }
 
         return data;
-    }
-
-    generateBarChartOptions(
-        data: any[][],
-        fromDate: string,
-        toDate: string,
-        chartSeriesName: string,
-        isColumnPercentageType: boolean ): any {
-
-        return this.googleChartsService.generateBarChartOptions( isColumnPercentageType );
     }
 }
