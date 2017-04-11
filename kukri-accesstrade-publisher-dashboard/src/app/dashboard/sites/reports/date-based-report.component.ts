@@ -2,8 +2,7 @@ import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { BaseReportComponent } from './base-report.component';
 import { DateRangePickerDirective } from 'angular2-daterangepicker';
-import { Campaign, ItemGroup, Item } from '../../../shared/models';
-import { googleChartsLineChart, googleChartsBarChart, googleChartsTable, conversionStatus, deviceType, deviceTypes, googleChartsChartColumn, googleChartsChartTooltipColumn } from '../../../shared/constants';
+import { googleChartsLineChart, googleChartsTable, conversionStatus, deviceType, deviceTypes, googleChartsChartColumn, googleChartsChartTooltipColumn } from '../../../shared/constants';
 import { CreativeService, SiteService, CampaignService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../shared/services';
 
 export class DateBasedReportComponent extends BaseReportComponent {
@@ -27,9 +26,6 @@ export class DateBasedReportComponent extends BaseReportComponent {
     chartSeriesNames: string[];
     chartOptions: any;
     reportColumnNameEnum: any;
-    defaultRowNumber: number = googleChartsBarChart.defaultBarNumber;
-    rowNumberOptionNames: any = googleChartsBarChart.rowNumberOptions;
-    isFullChartShown: boolean = false;
 
     // Others
     isInDateRangeComparison: boolean;
@@ -72,12 +68,6 @@ export class DateBasedReportComponent extends BaseReportComponent {
         }
 
         this.drawComparisonChart();
-    }
-
-    showFullChart( isFullChartShown: boolean ) {
-        this.isFullChartShown = isFullChartShown;
-        
-        this.drawBarChart();
     }
 
     drawTable() {
@@ -190,49 +180,5 @@ export class DateBasedReportComponent extends BaseReportComponent {
             comparisonChartSeriesNameDisplay,
             isTheSameSeries,
             isDateRangeComparison );
-    }
-
-    drawBarChart() {
-        let columnIndex: number = this.reportColumnNameEnum[this.chartSeriesName];
-        let isColumnPercentageType: boolean = this.percentageTypeReportColumns.indexOf( columnIndex ) >= 0;
-
-        let data: any[][] = this.generateChartData(
-            this.report,
-            this.chartMajorAxis,
-            this.chartSeriesName,
-            isColumnPercentageType );
-        let maxRowNumber = Math.min(this.defaultRowNumber, data.length);
-        if (this.isFullChartShown) {
-            maxRowNumber = data.length;
-        }
-        
-        this.googleChartsService.sortDataDescending( data, googleChartsChartColumn.column );
-        let options: any = this.googleChartsService.generateBarChartOptions( maxRowNumber, isColumnPercentageType );
-        data.unshift( [this.chartMajorAxis, this.chartSeriesName] );
-
-        this.chartOptions = {
-            chartType: googleChartsBarChart.chartType,
-            dataTable: data.slice( 0, maxRowNumber + 1 ),
-            options: options
-        };
-    }
-
-    generateChartData(
-        report: any[],
-        chartMajorAxis: string,
-        chartSeriesName: string,
-        isColumnPercentageType: boolean ) {
-        let data: any[][] = this.googleChartsService.jsonArraysToDataTableForChart(
-            report,
-            chartMajorAxis,
-            this.momentService.longDateFormat,
-            chartSeriesName,
-            isColumnPercentageType );
-
-        if ( isColumnPercentageType ) {
-            this.googleChartsService.formatToPercentageForChart( data, [googleChartsChartColumn.column] );
-        }
-
-        return data;
     }
 }

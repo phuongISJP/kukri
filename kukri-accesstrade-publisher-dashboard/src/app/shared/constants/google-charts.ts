@@ -58,8 +58,13 @@ export module googleChartsLineChart {
         }
     };
 };
+export enum googleChartsBarChartColumn {
+    majorColumn,
+    column
+}
 export module googleChartsBarChart {
     export const chartType: string = 'BarChart';
+    export const minHeight: number = 64;
     export const barWidth: number = 24;
     export const defaultBarNumber: number = 10;
     export const rowNumberOptions: any = {

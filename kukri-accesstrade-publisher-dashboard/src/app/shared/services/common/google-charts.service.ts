@@ -160,7 +160,7 @@ export class GoogleChartsService {
             format: this.generateYAxisFormat( isColumnPercentageType )
         };
 
-        options.height = barNumber * googleChartsBarChart.barWidth;
+        options.height = barNumber * googleChartsBarChart.barWidth + googleChartsBarChart.minHeight;
 
         return options;
     }

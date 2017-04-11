@@ -3,13 +3,13 @@ import { Observable } from 'rxjs';
 import { CreativeReport, Campaign, ItemGroup, DailyReportConditions } from '../../../../shared/models';
 import { creativeReportColumnName, creativeReportColumnType, creativeReportChartSeriesNames, creativeReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
-import { DateBasedReportComponent } from '../date-based-report.component';
+import { BaseBarChartReportComponent } from '../base-bar-chart-report.component';
 
 @Component( {
     templateUrl: 'creative-report.component.html'
 })
 
-export class CreativeReportComponent extends DateBasedReportComponent {
+export class CreativeReportComponent extends BaseBarChartReportComponent {
     conditions: DailyReportConditions;
     report: CreativeReport[];
 
@@ -27,7 +27,6 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         this.chartMajorAxis = this.reportColumnNameEnum[creativeReportColumnName.creativeName];
         this.chartSeriesName = this.reportColumnNameEnum[creativeReportColumnName.impressions];
         this.percentageTypeReportColumns = creativeReportColumnType.percentage;
-        this.dateTypeReportColumns = creativeReportColumnType.date;
     }
 
     ngOnInit() {

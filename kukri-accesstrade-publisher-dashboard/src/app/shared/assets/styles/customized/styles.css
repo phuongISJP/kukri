@@ -44,6 +44,9 @@
 .site-head ul.left-elems > li > .nav-trigger {
   margin-left: 5px;
 }
+.panel {
+  min-height: 600px;
+}
 
 
 /*
