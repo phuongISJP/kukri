@@ -50,7 +50,7 @@ export module googleChartsLineChart {
         },
         chartArea: {
             top: 20,
-            bottom: 40,
+            bottom: 20,
             left: 100,
             right: 100,
             width: "100%",
@@ -64,8 +64,8 @@ export enum googleChartsBarChartColumn {
 }
 export module googleChartsBarChart {
     export const chartType: string = 'BarChart';
-    export const minHeight: number = 64;
-    export const barWidth: number = 24;
+    export const minHeight: number = 48;
+    export const barWidth: number = 18;
     export const defaultBarNumber: number = 10;
     export const rowNumberOptions: any = {
         top: 'Top 10',
@@ -88,7 +88,7 @@ export module googleChartsBarChart {
         height: 0,
         chartArea: {
             top: 20,
-            bottom: 40,
+            bottom: 20,
             left: 150,
             right: 100,
             width: "100%",
