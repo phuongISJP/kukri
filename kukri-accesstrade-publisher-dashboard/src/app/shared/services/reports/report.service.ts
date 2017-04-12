@@ -3,7 +3,7 @@ import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
 import { ApiService } from '../common';
-import { SummaryReports, CustomReports, CustomReportConditions, DailyReports, DailyReportConditions, MonthlyReports, MonthlyReportConditions } from '../../models';
+import { SummaryReports, CustomReports, CustomReportConditions, DailyReports, DailyReportConditions, MonthlyReports, MonthlyReportConditions, CreativeReport } from '../../models';
 import { apiParamSeparator, localStorageName, conversionStatus, deviceType } from '../../constants';
 
 @Injectable()
@@ -88,5 +88,27 @@ export class ReportService {
 
     getSummaryReport(): Observable<SummaryReports> {
         return this.apiService.getData( `/v1/publishers/me/reports/summary` );
+    }
+
+    getCreativeReport( siteId: number, conditions: DailyReportConditions, isInDateRangeComparison: boolean ): Observable<CreativeReport[]> {
+        let parameters: string[] = [
+            `siteId=${siteId}`,
+            `fromDate=${conditions.fromDate}`,
+            `toDate=${conditions.toDate}`];
+
+        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
+            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        }
+
+        if ( isInDateRangeComparison ) {
+            parameters.push( `compareFromDate=${conditions.compareFromDate}` );
+            parameters.push( `compareToDate=${conditions.compareToDate}` );
+        }
+
+        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
+            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
+        }
+
+        return this.apiService.getData( `/v1/publishers/me/reports/creative?${parameters.join( apiParamSeparator )}` );
     }
 }

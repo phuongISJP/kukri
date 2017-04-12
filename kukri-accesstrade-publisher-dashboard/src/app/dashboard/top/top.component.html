@@ -12,7 +12,7 @@
           </div>
         </div>
         <div class="panel-footer clearfix panel-footer-sm panel-footer-primary">
-          <p class="mt0 mb0 left">{{ numberService.getSignumOf(summaryReports.earnings.change) }}{{summaryReports.earnings.change | percent: summaryReportPercentageFormat}} change from last month</p>
+          <p class="mt0 mb0 left">{{ numberService.getSignumOf(summaryReports.earnings.change) }}{{ numberService.getAbsoluteValueOf(summaryReports.earnings.change) | percent: summaryReportPercentageFormat }} change from last month</p>
         </div>
       </div>
     </div>
@@ -28,7 +28,7 @@
           </div>
         </div>
         <div class="panel-footer clearfix panel-footer-sm panel-footer-info">
-          <p class="mt0 mb0 left">{{ numberService.getSignumOf(summaryReports.clicks.change) }}{{summaryReports.clicks.change | percent: summaryReportPercentageFormat}} change from last month</p>
+          <p class="mt0 mb0 left">{{ numberService.getSignumOf(summaryReports.clicks.change) }}{{ numberService.getAbsoluteValueOf(summaryReports.clicks.change) | percent: summaryReportPercentageFormat}} change from last month</p>
         </div>
       </div>
     </div>
@@ -44,7 +44,7 @@
           </div>
         </div>
         <div class="panel-footer clearfix panel-footer-sm panel-footer-success">
-          <p class="mt0 mb0 left">{{ numberService.getSignumOf(summaryReports.conversions.change) }}{{summaryReports.conversions.change | percent: summaryReportPercentageFormat}} change from last month</p>
+          <p class="mt0 mb0 left">{{ numberService.getSignumOf(summaryReports.conversions.change) }}{{ numberService.getAbsoluteValueOf(summaryReports.conversions.change) | percent: summaryReportPercentageFormat}} change from last month</p>
         </div>
       </div>
     </div>
@@ -60,7 +60,7 @@
           </div>
         </div>
         <div class="panel-footer clearfix panel-footer-sm panel-footer-pink">
-          <p class="mt0 mb0 left">{{ numberService.getSignumOf(summaryReports.earningsPerClick.change) }}{{summaryReports.earningsPerClick.change | percent: summaryReportPercentageFormat}} change from last month</p>
+          <p class="mt0 mb0 left">{{ numberService.getSignumOf(summaryReports.earningsPerClick.change) }}{{ numberService.getAbsoluteValueOf(summaryReports.earningsPerClick.change) | percent: summaryReportPercentageFormat}} change from last month</p>
         </div>
       </div>
     </div>
