@@ -78,4 +78,8 @@ export class CampaignService {
     getPromotedCampaigns(): Observable<Campaign[]> {
         return this.apiService.getData( `/v1/campaigns/promoted` );
     }
+    
+    getLatestCampaigns(): Observable<Campaign[]> {
+        return this.apiService.getData( `/v1/campaigns/latest` );
+    }
 }
