@@ -91,8 +91,8 @@
         </div>
         <div class="panel-body">
           <div *ngIf="notifications" class="list-group">
-            <div *ngIf="notifications.lenght == 0" class="list-group-item">
-              <h3 class="list-group-item-heading">No notifications are available at the moment.</h3>
+            <div *ngIf="notifications.length == 0" class="list-group-item">
+              <h4>No notifications are available at the moment.</h4>
             </div>
             <div *ngFor="let notification of notifications" class="list-group-item">
               <div class="row">
@@ -123,8 +123,8 @@
         </div>
         <div class="panel-body">
           <div *ngIf="latestCampaigns" class="list-group">
-            <div *ngIf="latestCampaigns.lenght == 0" class="list-group-item">
-              <h3 class="list-group-item-heading">There are no new campaigns available at the moment.</h3>
+            <div *ngIf="latestCampaigns.length == 0" class="list-group-item">
+              <h4>There are no new campaigns available at the moment.</h4>
             </div>
             <div *ngFor="let latestCampaign of latestCampaigns" class="list-group-item">
               <a routerLink="/dashboard/sites/campaigns/new/{{latestCampaign.id}}/{{latestCampaign.name}}">
