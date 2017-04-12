@@ -47,6 +47,9 @@
 .panel {
   min-height: 600px;
 }
+.panel.mini-box {
+  min-height: 100%;
+}
 
 
 /*
