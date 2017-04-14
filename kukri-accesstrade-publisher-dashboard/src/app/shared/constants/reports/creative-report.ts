@@ -39,6 +39,7 @@ export const creativeReportChartSeriesNames: string[] = [
 
 export module creativeReportColumnType {
     export const date: number[] = [];
+    export const month: number[] = [];
     export const number: number[] = [
         creativeReportColumnName.creativeId,
         creativeReportColumnName.impressions,

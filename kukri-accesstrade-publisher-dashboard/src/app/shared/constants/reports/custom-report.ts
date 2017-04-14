@@ -10,8 +10,32 @@ export enum customReportColumnName {
     earningsPerClick
 };
 
+export const customReportTableColumnNames: string[] = [
+    customReportColumnName[customReportColumnName.date],
+    customReportColumnName[customReportColumnName.impressions],
+    customReportColumnName[customReportColumnName.clicks],
+    customReportColumnName[customReportColumnName.clickThroughRate],
+    customReportColumnName[customReportColumnName.conversions],
+    customReportColumnName[customReportColumnName.conversionRate],
+    customReportColumnName[customReportColumnName.transactionAmount],
+    customReportColumnName[customReportColumnName.reward],
+    customReportColumnName[customReportColumnName.earningsPerClick]
+];
+
+export const customReportChartSeriesNames: string[] = [
+    customReportColumnName[customReportColumnName.impressions],
+    customReportColumnName[customReportColumnName.clicks],
+    customReportColumnName[customReportColumnName.clickThroughRate],
+    customReportColumnName[customReportColumnName.conversions],
+    customReportColumnName[customReportColumnName.conversionRate],
+    customReportColumnName[customReportColumnName.transactionAmount],
+    customReportColumnName[customReportColumnName.reward],
+    customReportColumnName[customReportColumnName.earningsPerClick]
+];
+
 export module customReportColumnType {
     export const date: number[] = [customReportColumnName.date];
+    export const month: number[] = [];
     export const number: number[] = [
         customReportColumnName.impressions,
         customReportColumnName.clicks,

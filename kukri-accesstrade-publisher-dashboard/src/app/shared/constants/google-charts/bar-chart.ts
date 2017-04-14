@@ -7,7 +7,7 @@ export module googleChartsBarChart {
     export const minHeight: number = 48;
     export const barWidth: number = 18;
     export const defaultBarNumber: number = 10;
-    export const rowNumberOptions: any = {
+    export const barNumberOption: any = {
         top: 'Top 10',
         all: 'All'
     };

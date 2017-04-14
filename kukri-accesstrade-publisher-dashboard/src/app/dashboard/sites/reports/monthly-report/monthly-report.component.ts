@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
-import { MonthlyReports, MonthlyReport, MonthlyReportConditions, Campaign, ItemGroup } from '../../../../shared/models';
-import { monthlyReportColumnName, monthlyReportColumnType, localStorageName, monthlyReportDefaultFromMonthsBefore } from '../../../../shared/constants';
+import { MonthlyReports, MonthlyReport, MonthlyReportConditions } from '../../../../shared/models';
+import { googleChartsTable, monthlyReportColumnName, monthlyReportColumnType, monthlyReportTableColumnNames, monthlyReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore } from '../../../../shared/constants';
 import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
 
@@ -11,25 +11,33 @@ import { MonthBasedReportComponent } from '../month-based-report.component';
 
 export class MonthlyReportComponent extends MonthBasedReportComponent {
     conditions: MonthlyReportConditions;
+
+    // Goolge charts table
     report: MonthlyReport[];
     comparisonReport: MonthlyReport[];
+    tableOptions: any;
+
+    // Goolge charts chart
+    chartMajorAxis: string;
+    chartSeriesName: string;
+    chartSeriesNames: string[];
+    comparisonChartSeriesName: string;
+    chartOptions: any;
 
     constructor(
         private reportService: ReportService,
-        googleChartsService: GoogleChartsService,
-        dateRangePickerService: DateRangePickerService,
-        momentService: MomentService,
+        private googleChartsService: GoogleChartsService,
         creativeService: CreativeService,
         siteService: SiteService,
-        campaignService: CampaignService ) {
-        super( dateRangePickerService, momentService, creativeService, siteService, campaignService, googleChartsService );
+        campaignService: CampaignService,
+        dateRangePickerService: DateRangePickerService,
+        momentService: MomentService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
-        this.reportColumnNameEnum = monthlyReportColumnName;
-        this.chartMajorAxis = this.reportColumnNameEnum[monthlyReportColumnName.month];
-        this.chartSeriesName = this.reportColumnNameEnum[monthlyReportColumnName.conversions];
-        this.comparisonChartSeriesName = this.reportColumnNameEnum[monthlyReportColumnName.conversions];
-        this.percentageTypeReportColumns = monthlyReportColumnType.percentage;
-        this.monthTypeReportColumns = monthlyReportColumnType.date;
+        this.chartMajorAxis = monthlyReportColumnName[monthlyReportColumnName.month];
+        this.chartSeriesName = monthlyReportColumnName[monthlyReportColumnName.conversions];
+        this.comparisonChartSeriesName = monthlyReportColumnName[monthlyReportColumnName.conversions];
+        this.chartSeriesNames = monthlyReportChartSeriesNames;
     }
 
     ngOnInit() {
@@ -43,6 +51,21 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         let fromDate: string = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
         let toDate: string = this.momentService.getMonthToday();
         this.conditions = new MonthlyReportConditions( fromDate, toDate );
+    }
+
+    onComparisonChartSeriesChanged( selectedChartComparisonSeriesName: string ) {
+        this.comparisonChartSeriesName = selectedChartComparisonSeriesName;
+        this.drawComparisonChart();
+    }
+
+    onChartSeriesChanged( selectedChartSeriesName: string ) {
+        this.chartSeriesName = selectedChartSeriesName;
+
+        if ( this.conditions.isMonthRangeComparison ) {
+            this.comparisonChartSeriesName = selectedChartSeriesName;
+        }
+
+        this.drawComparisonChart();
     }
 
     showReport() {
@@ -65,10 +88,6 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
                     this.comparisonReport = monthlyReports.report;
                     this.comparisonChartSeriesName = monthlyReportColumnName[monthlyReportColumnName.clicks];
                 }
-                this.chartSeriesName = monthlyReportColumnName[monthlyReportColumnName.conversions];
-                this.chartSeriesNames = Object.getOwnPropertyNames( this.report[0] );
-                this.chartSeriesNames.splice( monthlyReportColumnName.month, 1 );
-                this.tableColumnNames = Object.getOwnPropertyNames( this.report[0] );
 
                 this.drawTable();
                 this.drawComparisonChart();
@@ -80,5 +99,28 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
                 this.isLoading = false;
             }
         );
+    }
+
+    drawTable() {
+        this.tableOptions = this.googleChartsService.getTableOptions( this.report, monthlyReportTableColumnNames, monthlyReportColumnType.percentage, monthlyReportColumnType.date, monthlyReportColumnType.month );
+    }
+
+    drawComparisonChart() {
+        let isColumnPercentageType: boolean = monthlyReportColumnType.percentage.indexOf( monthlyReportColumnName[this.chartSeriesName] ) >= 0;
+        let isComparisonColumnPercentageType: boolean = monthlyReportColumnType.percentage.indexOf( monthlyReportColumnName[this.comparisonChartSeriesName] ) >= 0;
+        this.chartOptions = this.googleChartsService.getComparisonChartOptions(
+            this.report,
+            this.conditions.fromMonth,
+            this.conditions.toMonth,
+            this.conditions.compareFromMonth,
+            this.conditions.compareToMonth,
+            this.momentService.longMonthFormat,
+            this.comparisonReport,
+            this.chartMajorAxis,
+            this.chartSeriesName,
+            this.comparisonChartSeriesName,
+            isColumnPercentageType,
+            isComparisonColumnPercentageType,
+            this.isInMonthRangeComparison )
     }
 }

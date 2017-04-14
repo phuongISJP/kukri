@@ -1,15 +1,10 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
-import { DateRangePickerDirective } from 'angular2-daterangepicker';
 import { Campaign, ItemGroup, Item } from '../../../shared/models';
 import { conversionStatus, deviceTypes } from '../../../shared/constants';
-import { CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService } from '../../../shared/services';
+import { CreativeService, SiteService, CampaignService } from '../../../shared/services';
 
 export class BaseReportComponent {
-
-    // Date range pickers
-    dateRangePicker: any;
-    compareDateRangePicker: any;
 
     // Radio buttons
     conversionStatus = conversionStatus;
@@ -29,8 +24,6 @@ export class BaseReportComponent {
     isFailed: boolean;
 
     constructor(
-        protected dateRangePickerService: DateRangePickerService,
-        protected momentService: MomentService,
         protected creativeService: CreativeService,
         protected siteService: SiteService,
         protected campaignService: CampaignService ) {

@@ -1,32 +1,42 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
-import { CreativeReport, Campaign, ItemGroup, DailyReportConditions } from '../../../../shared/models';
-import { creativeReportColumnName, creativeReportColumnType, creativeReportChartSeriesNames, creativeReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
+import { CreativeReport, DailyReportConditions } from '../../../../shared/models';
+import { googleChartsBarChartColumn, googleChartsBarChart, googleChartsTable, creativeReportColumnName, creativeReportColumnType, creativeReportChartSeriesNames, creativeReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
-import { BaseBarChartReportComponent } from '../base-bar-chart-report.component';
+import { DateBasedReportComponent } from '../date-based-report.component';
 
 @Component( {
     templateUrl: 'creative-report.component.html'
 })
 
-export class CreativeReportComponent extends BaseBarChartReportComponent {
+export class CreativeReportComponent extends DateBasedReportComponent {
     conditions: DailyReportConditions;
+
+    // Goolge charts table
     report: CreativeReport[];
+    tableOptions: any;
+
+    // Goolge charts chart
+    chartMajorAxis: string;
+    chartSeriesName: string;
+    chartSeriesNames: string[];
+    chartOptions: any;
+    barNumberOption: any = googleChartsBarChart.barNumberOption;
+    isFullChartShown: boolean = false;
 
     constructor(
         private reportService: ReportService,
-        googleChartsService: GoogleChartsService,
+        private googleChartsService: GoogleChartsService,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService ) {
-        super( dateRangePickerService, momentService, creativeService, siteService, campaignService, googleChartsService );
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
-        this.reportColumnNameEnum = creativeReportColumnName;
-        this.chartMajorAxis = this.reportColumnNameEnum[creativeReportColumnName.creativeName];
-        this.chartSeriesName = this.reportColumnNameEnum[creativeReportColumnName.impressions];
-        this.percentageTypeReportColumns = creativeReportColumnType.percentage;
+        this.chartMajorAxis = creativeReportColumnName[creativeReportColumnName.creativeName];
+        this.chartSeriesName = creativeReportColumnName[creativeReportColumnName.conversions];
+        this.chartSeriesNames = creativeReportChartSeriesNames;
     }
 
     ngOnInit() {
@@ -42,6 +52,21 @@ export class CreativeReportComponent extends BaseBarChartReportComponent {
         this.conditions = new DailyReportConditions( fromDate, toDate );
     }
 
+    onChartSeriesChanged( selectedChartSeriesName: string ) {
+        this.chartSeriesName = selectedChartSeriesName;
+        this.drawBarChart();
+    }
+
+    showFullChart() {
+        this.isFullChartShown = true;
+        this.drawBarChart();
+    }
+
+    showTopChart() {
+        this.isFullChartShown = false;
+        this.drawBarChart();
+    }
+
     showReport() {
         this.isLoading = true;
 
@@ -54,13 +79,8 @@ export class CreativeReportComponent extends BaseBarChartReportComponent {
                     return;
                 }
 
-                this.chartSeriesName = creativeReportColumnName[creativeReportColumnName.conversions];
-                this.chartSeriesNames = creativeReportChartSeriesNames;
-                this.tableColumnNames = creativeReportTableColumnNames;
-
                 this.drawTable();
                 this.drawBarChart();
-
                 this.isLoading = false;
             },
             error => {
@@ -68,5 +88,20 @@ export class CreativeReportComponent extends BaseBarChartReportComponent {
                 this.isLoading = false;
             }
         );
+    }
+    
+    drawTable() {
+        this.tableOptions = this.googleChartsService.getTableOptions( this.report, creativeReportTableColumnNames, creativeReportColumnType.percentage, creativeReportColumnType.date, creativeReportColumnType.month );
+    }
+
+    drawBarChart() {
+        let isColumnPercentageType: boolean = creativeReportColumnType.percentage.indexOf( creativeReportColumnName[this.chartSeriesName] ) >= 0;
+
+        let maxBarNumber = Math.min( googleChartsBarChart.defaultBarNumber, this.report.length );
+        if ( this.isFullChartShown ) {
+            maxBarNumber = this.report.length;
+        }
+
+        this.chartOptions = this.googleChartsService.getBarChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName, isColumnPercentageType, maxBarNumber )
     }
 }
