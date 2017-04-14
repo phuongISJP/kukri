@@ -22,6 +22,11 @@ export const CampaignsRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
+                path: 'new/:id/:name',
+                component: NewCampaignsComponent,
+                pathMatch: 'full'
+            },
+            {
                 path: 'affiliated',
                 component: AffiliatedCampaignsComponent,
                 pathMatch: 'full'

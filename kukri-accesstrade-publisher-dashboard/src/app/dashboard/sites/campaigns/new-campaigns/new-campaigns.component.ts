@@ -22,23 +22,33 @@ export class NewCampaignsComponent {
     ngOnInit() {
         this.isLoading = true;
 
-        this.campaignService.listUnaffiliatedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
-            ( response: any ) => {
-                this.campaigns = response.content;
-                this.isLoading = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            }
-        );
+        this.route.params.subscribe( params => {
+            let campaignId: number = parseInt( params['id'] );
+            let keyword = params['name'];
+            
+            this.campaignService.listUnaffiliatedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
+                ( response: any ) => {
+                    this.campaigns = response.content;
+                    
+                    if ( campaignId && keyword ) {
+                        this.showCampaign( campaignId, keyword, this.campaignTab.details );
+                    }
+                    
+                    this.isLoading = false;
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
+            );
+        });
     }
 
     apply() {
         this.isLoading = true;
         this.isApplied = false;
         this.isFailed = false;
-        
+
         let siteId = this.siteService.getCurrentSiteId();
         let selectedCampaignIds: number[] = [];
 
@@ -48,14 +58,14 @@ export class NewCampaignsComponent {
             }
         }
 
-        this.campaignService.applyCampaigns(siteId, selectedCampaignIds).subscribe(
+        this.campaignService.applyCampaigns( siteId, selectedCampaignIds ).subscribe(
             ( isApplied: boolean ) => {
-                if (isApplied) {
+                if ( isApplied ) {
                     this.isApplied = isApplied;
                     this.ngOnInit();
                 } else {
-                    this.isFailed = true; 
-                    this.isLoading = false; 
+                    this.isFailed = true;
+                    this.isLoading = false;
                 }
             },
             error => {
@@ -64,8 +74,8 @@ export class NewCampaignsComponent {
             }
         );
     }
-    
-    showCampaign(id: number, name: string, tab: string) {
-        this.campaignTabService.selectCampaign(id, name, tab);
+
+    showCampaign( id: number, name: string, tab: string ) {
+        this.campaignTabService.selectCampaign( id, name, tab );
     }
 }

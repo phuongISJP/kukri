@@ -57,8 +57,9 @@
 			</form>
 			</div>
             <div class="panel-body">
+              <div *ngIf="!isFailed && this.conversionReports && this.conversionReports.length == 0">No report data is available for these criteria at the moment.</div>
               <div *ngIf="isFailed" class="alert alert-danger">Failed to show conversion report. Please try again.</div>
-              <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
+              <google-chart *ngIf="tableOptions && this.conversionReports && this.conversionReports.length > 0" [data]="tableOptions"></google-chart>
             </div>
 	</div>
 </div>

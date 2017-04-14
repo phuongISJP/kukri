@@ -58,7 +58,7 @@ export class MonthBasedReportComponent extends BaseReportComponent {
 
     onComparisonChartSeriesChanged( selectedChartComparisonSeriesName: string ) {
         this.comparisonChartSeriesName = selectedChartComparisonSeriesName;
-        this.drawChart();
+        this.drawComparisonChart();
     }
 
     onChartSeriesChanged( selectedChartSeriesName: string ) {
@@ -68,7 +68,7 @@ export class MonthBasedReportComponent extends BaseReportComponent {
             this.comparisonChartSeriesName = selectedChartSeriesName;
         }
 
-        this.drawChart();
+        this.drawComparisonChart();
     }
 
     drawTable() {
@@ -85,13 +85,13 @@ export class MonthBasedReportComponent extends BaseReportComponent {
         };
     }
 
-    drawChart() {
+    drawComparisonChart() {
         let columnIndex: number = this.reportColumnNameEnum[this.chartSeriesName];
         let comparisonColumnIndex: number = this.reportColumnNameEnum[this.comparisonChartSeriesName];
         let isColumnPercentageType: boolean = this.percentageTypeReportColumns.indexOf( columnIndex ) >= 0;
         let isComparisonColumnPercentageType: boolean = this.percentageTypeReportColumns.indexOf( comparisonColumnIndex ) >= 0;
 
-        let data: any[][] = this.generateChartData(
+        let data: any[][] = this.generateComparisonChartData(
             this.report,
             this.comparisonReport,
             this.chartMajorAxis,
@@ -100,7 +100,7 @@ export class MonthBasedReportComponent extends BaseReportComponent {
             isColumnPercentageType,
             isComparisonColumnPercentageType );
 
-        let options: any = this.generateChartOptions(
+        let options: any = this.generateComparisonChartOptions(
             data,
             this.conditions.fromMonth,
             this.conditions.toMonth,
@@ -121,7 +121,7 @@ export class MonthBasedReportComponent extends BaseReportComponent {
         };
     }
 
-    generateChartData(
+    generateComparisonChartData(
         report: any[],
         comparisonReport: any[],
         chartMajorAxis: string,
@@ -129,7 +129,7 @@ export class MonthBasedReportComponent extends BaseReportComponent {
         comparisonChartSeriesName: string,
         isColumnPercentageType: boolean,
         isComparisonColumnPercentageType: boolean ) {
-        let data: any[][] = this.googleChartsService.jsonArraysToComparisonDataTable(
+        let data: any[][] = this.googleChartsService.jsonArraysToDataTableForComparisonChart(
             report,
             comparisonReport,
             chartMajorAxis,
@@ -150,7 +150,7 @@ export class MonthBasedReportComponent extends BaseReportComponent {
         return data;
     }
 
-    generateChartOptions(
+    generateComparisonChartOptions(
         data: any[][],
         fromMonth: string,
         toMonth: string,

@@ -13,4 +13,13 @@ export class NumberService {
     getSignumOf( num: number ): string {
         return num >= 0 ? '+' : '-';
     }
+    
+    /**
+     * Get the absolute value of a number.
+     * @param {number} A number.
+     * @return {number} The absolute value of a number.
+     */
+    getAbsoluteValueOf( num: number ): number {
+        return Math.abs(num);
+    }
 }

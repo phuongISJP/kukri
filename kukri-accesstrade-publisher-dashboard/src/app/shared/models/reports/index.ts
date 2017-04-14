@@ -11,3 +11,4 @@ export * from './change-report.model';
 export * from './summary-reports.model';
 export * from './conversion-report.model';
 export * from './conversion-report-conditions.model';
+export * from './creative-report.model';

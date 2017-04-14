@@ -7,6 +7,7 @@ import {
     googleChartsTableEmptyValue,
     googleChartsChartColumn,
     googleChartsLineChart,
+    googleChartsBarChart,
     googleChartsChartSeriesColor,
     googleChartsChartComparisonSeriesColor,
     googleChartsChartVAixsGridNumber,
@@ -56,17 +57,18 @@ export class GoogleChartsService {
     }
 
     /**
-     * Combine two json arrays to an array in google charts data table format. 
+     * Combine two json arrays to an array in google charts data table format for comparison chart. 
      * @param {any[]} A json array of selected data.
      * @param {any[]} A json array of data for comparison.
      * @param {string} Name of major axis.
+     * @param {string} Format of column tooltip.
      * @param {string} Name of selected data.
      * @param {string} Name of data for comparison.
      * @param {boolean} Whether the column is percentage type or not. 
      * @param {boolean} Whether the comparison column is percentage type or not. 
      * @return {any[][]} An array in google charts data table format.
      */
-    jsonArraysToComparisonDataTable(
+    jsonArraysToDataTableForComparisonChart(
         selectedJsonArray: any[],
         comparisonJsonArray: any[],
         majorAxisColumnName: string,
@@ -107,6 +109,31 @@ export class GoogleChartsService {
     }
 
     /**
+     * Transform a json array to an array in google charts data table format for chart. 
+     * @param {any[]} A json array of selected data.
+     * @param {string} Name of major axis.
+     * @param {string} Format of column tooltip.
+     * @param {string} Name of selected data.
+     * @param {boolean} Whether the column is percentage type or not. 
+     * @return {any[][]} An array in google charts data table format for chart.
+     */
+    jsonArraysToDataTableForChart(
+        jsonArray: any[],
+        axisColumnName: string,
+        axisColumnTooltipFormat: string,
+        columnName: string,
+        isColumnPercentageType: boolean ): any[][] {
+        let dataTableArray: any[][] = new Array( jsonArray.length );
+
+        for ( let i: number = 0; i < dataTableArray.length; i++ ) {
+            dataTableArray[i] = [jsonArray[i][axisColumnName]];
+            dataTableArray[i].push( jsonArray[i][columnName] );
+        };
+
+        return dataTableArray;
+    }
+
+    /**
      * Generate chart options for comparison chart. 
      * @param {any[][]} An array in google charts chart data format.
      * @param {boolean} Whether the column is percentage type or not. 
@@ -127,8 +154,28 @@ export class GoogleChartsService {
         isDateRangeComparison: boolean ): any {
         let options: any = googleChartsLineChart.options;
 
-        options.vAxes = this.generateVAxesOptions( data, isColumnPercentageType, isComparisonColumnPercentageType, seriesNameDisplay, comparisonSeriesNameDisplay, isTheSameSeries );
-        options.hAxis = this.generateHAxisOptions( isDateRangeComparison );
+        options.vAxes = this.generateVAxesOptionsForComparisonChart( data, isColumnPercentageType, isComparisonColumnPercentageType, seriesNameDisplay, comparisonSeriesNameDisplay, isTheSameSeries );
+        options.hAxis = this.generateHAxisOptionsForComparisonChart( isDateRangeComparison );
+
+        return options;
+    }
+
+    /**
+     * Generate chart options. 
+     * @param {any[][]} An array in google charts chart data format.
+     * @param {boolean} Whether the column is percentage type or not.
+     * @param {string} The name of a selected series.
+     * @return {any} Chart options.
+     */
+    generateBarChartOptions( barNumber: number, isColumnPercentageType: boolean ): any {
+        let options: any = googleChartsBarChart.options;
+
+        options.hAxis = {
+            minValue: 0,
+            format: this.generateYAxisFormat( isColumnPercentageType )
+        };
+
+        options.height = barNumber * googleChartsBarChart.barWidth + googleChartsBarChart.minHeight;
 
         return options;
     }
@@ -144,7 +191,7 @@ export class GoogleChartsService {
                 if ( Number( data[i][columnIndex] ) > 1 ) {
                     data[i][columnIndex] = { v: 0, f: googleChartsTableEmptyValue };
                 } else {
-                    data[i][columnIndex] = { v: data[i][columnIndex], f: this.percentPipe.transform( data[i][columnIndex], googleChartsTablePercentageNumberFormat )};
+                    data[i][columnIndex] = { v: data[i][columnIndex], f: this.percentPipe.transform( data[i][columnIndex], googleChartsTablePercentageNumberFormat ) };
                 }
             }
         }
@@ -199,7 +246,18 @@ export class GoogleChartsService {
         }
     }
 
-    private generateVAxesOptions( data: any[][], isColumnPercentageType: boolean, isComparisonColumnPercentageType: boolean, seriesNameDisplay: string, comparisonSeriesNameDisplay: string, isTheSameSeries: boolean ): any {
+    /**
+     * Sort data by descending values of specific column
+     * @param {any[][]} A data array.
+     * @param {number} Index of the specific column.
+     */
+    sortDataDescending( data: any[][], columnIndex: number ): void {
+        data.sort( function( a, b ) {
+            return ( a[columnIndex] < b[columnIndex] ? 1 : ( a[columnIndex] > b[columnIndex] ? -1 : 0 ) );
+        });
+    }
+
+    private generateVAxesOptionsForComparisonChart( data: any[][], isColumnPercentageType: boolean, isComparisonColumnPercentageType: boolean, seriesNameDisplay: string, comparisonSeriesNameDisplay: string, isTheSameSeries: boolean ): any {
         let values: number[] = this.getColumnValuesByColumnIndex( data, googleChartsChartColumn.column );
         let comparisonValues: number[] = this.getColumnValuesByColumnIndex( data, googleChartsChartColumn.comparisonColumn );
 
@@ -252,6 +310,21 @@ export class GoogleChartsService {
         }
     }
 
+    private generateVAxesOptions( data: any[][], isColumnPercentageType: boolean, seriesNameDisplay: string ): any {
+        let values: number[] = this.getColumnValuesByColumnIndex( data, googleChartsChartColumn.column );
+
+        return [{
+            title: seriesNameDisplay,
+            textStyle: { color: googleChartsChartSeriesColor },
+            viewWindow: {
+                min: 0,
+                max: this.generateYAxisMax( values, isColumnPercentageType )
+            },
+            gridlines: googleChartsChartVAixsGridlinesOptions,
+            format: this.generateYAxisFormat( isColumnPercentageType )
+        }];
+    }
+
     private getColumnValuesByColumnIndex( data: any[][], columnIndex: number ): number[] {
         let columnValues: number[] = new Array( data.length );
 
@@ -262,7 +335,7 @@ export class GoogleChartsService {
         return columnValues;
     }
 
-    private generateHAxisOptions( isDateRangeComparison: boolean ): any {
+    private generateHAxisOptionsForComparisonChart( isDateRangeComparison: boolean ): any {
         if ( isDateRangeComparison ) {
             return {
                 textPosition: 'none'

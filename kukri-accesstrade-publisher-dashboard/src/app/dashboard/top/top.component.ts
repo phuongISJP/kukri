@@ -15,6 +15,7 @@ export class TopComponent {
     summaryReportDecimalFormat: string = summaryReportDecimalFormat;
     summaryReportPercentageFormat: string = summaryReportPercentageFormat;
     promotedCampaigns: Campaign[];
+    latestCampaigns: Campaign[];
     notifications: Notification[];
     notificationType: any = notificationType;
 
@@ -30,6 +31,10 @@ export class TopComponent {
         this.notificationService.listNotifications()
             .flatMap(( notifications: Notification[] ) => {
                 this.notifications = notifications;
+                return this.campaignService.getLatestCampaigns();
+            })
+            .flatMap(( latestCampaigns: Campaign[] ) => {
+                this.latestCampaigns = latestCampaigns;
                 return this.campaignService.getPromotedCampaigns();
             })
             .flatMap(( promotedCampaigns: Campaign[] ) => {

@@ -51,6 +51,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
         this.reportService.getDailyReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
             ( dailyReports: DailyReports ) => {
                 this.report = dailyReports.report;
+                this.saveConditions( localStorageName.dailyReport );
                 if ( !this.report || this.report.length == 0 ) {
                     this.isLoading = false;
                     return;
@@ -70,9 +71,8 @@ export class DailyReportComponent extends DateBasedReportComponent {
                 this.tableColumnNames = Object.getOwnPropertyNames( this.report[0] );
 
                 this.drawTable();
-                this.drawChart();
+                this.drawComparisonChart();
 
-                this.saveConditions( localStorageName.dailyReport );
                 this.isLoading = false;
             },
             error => {

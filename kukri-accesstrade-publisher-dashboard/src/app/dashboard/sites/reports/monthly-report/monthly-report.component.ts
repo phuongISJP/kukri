@@ -51,6 +51,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         this.reportService.getMonthlyReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isMonthRangeComparison ).subscribe(
             ( monthlyReports: MonthlyReports ) => {
                 this.report = monthlyReports.report;
+                this.saveConditions( localStorageName.monthlyReport );
                 if ( !this.report || this.report.length == 0 ) {
                     this.isLoading = false;
                     return;
@@ -70,9 +71,8 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
                 this.tableColumnNames = Object.getOwnPropertyNames( this.report[0] );
 
                 this.drawTable();
-                this.drawChart();
+                this.drawComparisonChart();
 
-                this.saveConditions( localStorageName.monthlyReport );
                 this.isLoading = false;
             },
             error => {
