@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CAMPAIGNS } from '../../../../shared/mocks/campaigns';
 import { CATEGORIES } from '../../../../shared/mocks/categories';
-import { conversionReportColumnName, conversionReportColumnType, localStorageName, dailyReportDefaultFromDateDaysBeforeToday, periodBase, conversionStatus, googleChartsTable } from '../../../../shared/constants';
+import { conversionReportColumnName, conversionReportColumnType,  dailyReportDefaultFromDateDaysBeforeToday, periodBase, conversionStatus, googleChartsTable } from '../../../../shared/constants';
 import { ReportService, CampaignService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { Campaign, ItemGroup, Item, ConversionReportConditions, ConversionReport } from '../../../../shared/models'
 
@@ -84,6 +84,7 @@ export class ConversionReportComponent {
     
     showReport() {
         this.isLoading = true;
+        this.isFailed = false;
         this.reportService.getConversionReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
             ( conversionReports: ConversionReport[] ) => {
                 this.conversionReports = conversionReports;

@@ -57,7 +57,9 @@
 			</form>
 			</div>
             <div class="panel-body">
+              <div *ngIf="isFailed" class="alert alert-danger">Failed to show conversion report. Please try again.</div>
               <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
             </div>
 	</div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>
