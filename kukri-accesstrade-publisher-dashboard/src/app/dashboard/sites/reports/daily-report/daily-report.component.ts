@@ -115,12 +115,12 @@ export class DailyReportComponent extends DateBasedReportComponent {
         let isComparisonColumnPercentageType: boolean = dailyReportColumnType.percentage.indexOf( dailyReportColumnName[this.comparisonChartSeriesName] ) >= 0;
         this.chartOptions = this.googleChartsService.getComparisonChartOptions(
             this.report,
+            this.comparisonReport,
             this.conditions.fromDate,
             this.conditions.toDate,
             this.conditions.compareFromDate,
             this.conditions.compareToDate,
             this.momentService.longMonthFormat,
-            this.comparisonReport,
             this.chartMajorAxis,
             this.chartSeriesName,
             this.comparisonChartSeriesName,

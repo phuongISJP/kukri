@@ -4,3 +4,4 @@ export * from './custom-report';
 export * from './report-conditions';
 export * from './summary-report';
 export * from './creative-report';
+export * from './device-report';

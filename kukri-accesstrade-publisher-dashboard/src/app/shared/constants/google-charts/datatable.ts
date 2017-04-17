@@ -6,6 +6,7 @@ export module googleChartsTable {
     export const options: any = {
         width: '100%',
         height: '100%',
-        page: 'enable'
+        page: 'enable',
+        pageSize: 10
     };
 };

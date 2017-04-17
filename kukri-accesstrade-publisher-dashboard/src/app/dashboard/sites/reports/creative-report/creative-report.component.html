@@ -58,7 +58,7 @@
       <label *ngIf="chartOptions && !isInDateRangeComparison">creatives sorted by</label>
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && chartSeriesNames">
-          <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-danger]="!isInDateRangeComparison" [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+          <button *ngIf="chartSeriesName" class="btn btn-legend btn-danger" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
             {{chartSeriesName}}
             <span class="caret"></span>
           </button>

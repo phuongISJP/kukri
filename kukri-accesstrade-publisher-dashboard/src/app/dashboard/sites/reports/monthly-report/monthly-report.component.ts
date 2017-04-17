@@ -110,12 +110,12 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         let isComparisonColumnPercentageType: boolean = monthlyReportColumnType.percentage.indexOf( monthlyReportColumnName[this.comparisonChartSeriesName] ) >= 0;
         this.chartOptions = this.googleChartsService.getComparisonChartOptions(
             this.report,
+            this.comparisonReport,
             this.conditions.fromMonth,
             this.conditions.toMonth,
             this.conditions.compareFromMonth,
             this.conditions.compareToMonth,
             this.momentService.longMonthFormat,
-            this.comparisonReport,
             this.chartMajorAxis,
             this.chartSeriesName,
             this.comparisonChartSeriesName,
