@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MonthlyDeviceReport, MonthlyReportConditions } from '../../../../shared/models';
-import { googleChartsTable, monthlyDeviceReportColumnName, monthlyDeviceReportColumnType, monthlyDeviceReportTableColumnNames, monthlyDeviceReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore } from '../../../../shared/constants';
+import { googleChartsTable, monthlyDeviceReportColumnName, monthlyDeviceReportTableColumnNames, monthlyDeviceReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore } from '../../../../shared/constants';
 import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
 

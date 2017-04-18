@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CustomReports, CustomReport, Campaign, ItemGroup, CustomReportConditions } from '../../../../shared/models';
-import { customReportChartSeriesNames, customReportColumnName, customReportColumnType, customReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
+import { customReportChartSeriesNames, customReportColumnName, reportColumnType, customReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 
@@ -16,7 +16,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
     report: CustomReport[];
     comparisonReport: CustomReport[];
     tableOptions: any;
-    
+
     // Goolge charts chart
     chartMajorAxis: string;
     chartSeriesName: string;
@@ -24,7 +24,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
     comparisonChartSeriesName: string;
     chartOptions: any;
 
-constructor(
+    constructor(
         private reportService: ReportService,
         private googleChartsService: GoogleChartsService,
         creativeService: CreativeService,
@@ -102,17 +102,12 @@ constructor(
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getTableOptions(
-            this.report,
-            customReportTableColumnNames,
-            customReportColumnType.percentage,
-            customReportColumnType.date,
-            customReportColumnType.month );
+        this.tableOptions = this.googleChartsService.getTableOptions( this.report, customReportTableColumnNames, customReportColumnName );
     }
 
     drawComparisonChart() {
-        let isColumnPercentageType: boolean = customReportColumnType.percentage.indexOf( customReportColumnName[this.chartSeriesName] ) >= 0;
-        let isComparisonColumnPercentageType: boolean = customReportColumnType.percentage.indexOf( customReportColumnName[this.comparisonChartSeriesName] ) >= 0;
+        let isColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.chartSeriesName ) >= 0;
+        let isComparisonColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.comparisonChartSeriesName ) >= 0;
         this.chartOptions = this.googleChartsService.getComparisonChartOptions(
             this.report,
             this.comparisonReport,

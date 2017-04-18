@@ -36,21 +36,3 @@ export const creativeReportChartSeriesNames: string[] = [
     creativeReportColumnName[creativeReportColumnName.reward],
     creativeReportColumnName[creativeReportColumnName.earningsPerClick]
 ];
-
-export module creativeReportColumnType {
-    export const date: number[] = [];
-    export const month: number[] = [];
-    export const number: number[] = [
-        creativeReportColumnName.creativeId,
-        creativeReportColumnName.impressions,
-        creativeReportColumnName.clicks,
-        creativeReportColumnName.conversions,
-        creativeReportColumnName.transactionAmount,
-        creativeReportColumnName.reward,
-        creativeReportColumnName.earningsPerClick
-    ];
-    export const percentage: number[] = [
-        creativeReportColumnName.clickThroughRate,
-        creativeReportColumnName.conversionRate
-    ];
-};

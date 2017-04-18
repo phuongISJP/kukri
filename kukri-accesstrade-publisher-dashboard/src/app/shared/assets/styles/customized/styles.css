@@ -305,6 +305,6 @@
 /*
   Google charts styles
 */
-google-chart {
+google-chart.multiple-charts {
   display: inline-block;
 }

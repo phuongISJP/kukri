@@ -32,20 +32,3 @@ export const dailyReportChartSeriesNames: string[] = [
     dailyReportColumnName[dailyReportColumnName.reward],
     dailyReportColumnName[dailyReportColumnName.earningsPerClick]
 ];
-
-export module dailyReportColumnType {
-    export const date: number[] = [dailyReportColumnName.date];
-    export const month: number[] = [];
-    export const number: number[] = [
-        dailyReportColumnName.impressions,
-        dailyReportColumnName.clicks,
-        dailyReportColumnName.conversions,
-        dailyReportColumnName.transactionAmount,
-        dailyReportColumnName.reward,
-        dailyReportColumnName.earningsPerClick
-    ];
-    export const percentage: number[] = [
-        dailyReportColumnName.clickThroughRate,
-        dailyReportColumnName.conversionRate
-    ];
-};

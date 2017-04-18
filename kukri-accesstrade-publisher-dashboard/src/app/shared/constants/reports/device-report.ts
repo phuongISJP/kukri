@@ -32,23 +32,6 @@ export const monthlyDeviceReportChartSeriesNames: string[] = [
     monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.reward]
 ];
 
-export module monthlyDeviceReportColumnType {
-    export const date: number[] = [];
-    export const month: number[] = [monthlyDeviceReportColumnName.month];
-    export const number: number[] = [
-        monthlyDeviceReportColumnName.impressions,
-        monthlyDeviceReportColumnName.clicks,
-        monthlyDeviceReportColumnName.conversions,
-        monthlyDeviceReportColumnName.transactionAmount,
-        monthlyDeviceReportColumnName.reward,
-        monthlyDeviceReportColumnName.earningsPerClick
-    ];
-    export const percentage: number[] = [
-        monthlyDeviceReportColumnName.clickThroughRate,
-        monthlyDeviceReportColumnName.conversionRate
-    ];
-};
-
 export module deviceReportDeviceType {
     export const unknown: string = 'UNKNOWN';
     export const desktop: string = 'DESKTOP';

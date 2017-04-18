@@ -32,20 +32,3 @@ export const customReportChartSeriesNames: string[] = [
     customReportColumnName[customReportColumnName.reward],
     customReportColumnName[customReportColumnName.earningsPerClick]
 ];
-
-export module customReportColumnType {
-    export const date: number[] = [customReportColumnName.date];
-    export const month: number[] = [];
-    export const number: number[] = [
-        customReportColumnName.impressions,
-        customReportColumnName.clicks,
-        customReportColumnName.conversions,
-        customReportColumnName.transactionAmount,
-        customReportColumnName.reward,
-        customReportColumnName.earningsPerClick
-    ];
-    export const percentage: number[] = [
-        customReportColumnName.clickThroughRate,
-        customReportColumnName.conversionRate
-    ];
-};

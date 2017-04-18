@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CreativeReport, DailyReportConditions } from '../../../../shared/models';
-import { googleChartsBarChartColumn, googleChartsBarChart, googleChartsTable, creativeReportColumnName, creativeReportColumnType, creativeReportChartSeriesNames, creativeReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
+import { googleChartsBarChartColumn, googleChartsBarChart, googleChartsTable, reportColumnType, creativeReportColumnName, creativeReportChartSeriesNames, creativeReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 
@@ -89,13 +89,13 @@ export class CreativeReportComponent extends DateBasedReportComponent {
             }
         );
     }
-    
+
     drawTable() {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.report, creativeReportTableColumnNames, creativeReportColumnType.percentage, creativeReportColumnType.date, creativeReportColumnType.month );
+        this.tableOptions = this.googleChartsService.getTableOptions( this.report, creativeReportTableColumnNames, creativeReportColumnName );
     }
 
     drawBarChart() {
-        let isColumnPercentageType: boolean = creativeReportColumnType.percentage.indexOf( creativeReportColumnName[this.chartSeriesName] ) >= 0;
+        let isColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.chartSeriesName ) >= 0;
 
         let maxBarNumber = Math.min( googleChartsBarChart.defaultBarNumber, this.report.length );
         if ( this.isFullChartShown ) {

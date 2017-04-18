@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MonthlyReports, MonthlyReport, MonthlyReportConditions } from '../../../../shared/models';
-import { googleChartsTable, monthlyReportColumnName, monthlyReportColumnType, monthlyReportTableColumnNames, monthlyReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore } from '../../../../shared/constants';
+import { googleChartsTable, monthlyReportColumnName, reportColumnType, monthlyReportTableColumnNames, monthlyReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore } from '../../../../shared/constants';
 import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
 
@@ -102,12 +102,12 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.report, monthlyReportTableColumnNames, monthlyReportColumnType.percentage, monthlyReportColumnType.date, monthlyReportColumnType.month );
+        this.tableOptions = this.googleChartsService.getTableOptions( this.report, monthlyReportTableColumnNames, monthlyReportColumnName );
     }
 
     drawComparisonChart() {
-        let isColumnPercentageType: boolean = monthlyReportColumnType.percentage.indexOf( monthlyReportColumnName[this.chartSeriesName] ) >= 0;
-        let isComparisonColumnPercentageType: boolean = monthlyReportColumnType.percentage.indexOf( monthlyReportColumnName[this.comparisonChartSeriesName] ) >= 0;
+        let isColumnPercentageType: boolean = reportColumnType.percentage.indexOf( monthlyReportColumnName[this.chartSeriesName] ) >= 0;
+        let isComparisonColumnPercentageType: boolean = reportColumnType.percentage.indexOf( monthlyReportColumnName[this.comparisonChartSeriesName] ) >= 0;
         this.chartOptions = this.googleChartsService.getComparisonChartOptions(
             this.report,
             this.comparisonReport,

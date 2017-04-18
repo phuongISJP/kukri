@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { DailyReports, DailyReport, Campaign, ItemGroup, DailyReportConditions } from '../../../../shared/models';
-import { dailyReportChartSeriesNames, dailyReportColumnName, dailyReportColumnType, dailyReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
+import { dailyReportChartSeriesNames, dailyReportColumnName, reportColumnType, dailyReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 
@@ -102,17 +102,12 @@ export class DailyReportComponent extends DateBasedReportComponent {
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getTableOptions(
-            this.report,
-            dailyReportTableColumnNames,
-            dailyReportColumnType.percentage,
-            dailyReportColumnType.date,
-            dailyReportColumnType.month );
+        this.tableOptions = this.googleChartsService.getTableOptions( this.report, dailyReportTableColumnNames, dailyReportColumnName );
     }
 
     drawComparisonChart() {
-        let isColumnPercentageType: boolean = dailyReportColumnType.percentage.indexOf( dailyReportColumnName[this.chartSeriesName] ) >= 0;
-        let isComparisonColumnPercentageType: boolean = dailyReportColumnType.percentage.indexOf( dailyReportColumnName[this.comparisonChartSeriesName] ) >= 0;
+        let isColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.chartSeriesName ) >= 0;
+        let isComparisonColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.comparisonChartSeriesName ) >= 0;
         this.chartOptions = this.googleChartsService.getComparisonChartOptions(
             this.report,
             this.comparisonReport,
