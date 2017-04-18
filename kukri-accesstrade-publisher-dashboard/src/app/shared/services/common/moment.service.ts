@@ -54,6 +54,15 @@ export class MomentService {
     }
 
     /**
+     * Get the date of first day of a month in default format.
+     * @param {string} Month in default month format.
+     * @return {string} First day of a month in default date format.
+     */
+    getStartDateOfMonth( month: string ): string {
+        return month + '-01';
+    }
+
+    /**
      * Get the date of today in default format.
      * @return {any} Date of today in default format.
      */
@@ -145,6 +154,15 @@ export class MomentService {
      */
     getMomentEndDateOfThisMonth(): any {
         return moment().endOf( this.month );
+    }
+
+    /**
+     * Get the end date of month which is the month of given date.
+     * @param {string} Date of a day in default format.
+     * @return {string} Date of a day in default format.
+     */
+    getEndDateOfMonthByGivenDate( date: string ): string {
+        return this.formatDate( moment( date ).endOf( 'month' ) );
     }
 
     /**

@@ -5,6 +5,11 @@ export const monthlyDeviceReportTableColumnNames: string[] = ( [
     reportColumnName[reportColumnName.deviceType]
 ] ).concat( reportTableColumnNames );
 
+export const dailyDeviceReportTableColumnNames: string[] = ( [
+    reportColumnName[reportColumnName.date],
+    reportColumnName[reportColumnName.deviceType]
+] ).concat( reportTableColumnNames );
+
 export const monthlyDeviceReportChartSeriesNames: string[] = [
     reportColumnName[reportColumnName.impressions],
     reportColumnName[reportColumnName.clicks],
@@ -12,6 +17,8 @@ export const monthlyDeviceReportChartSeriesNames: string[] = [
     reportColumnName[reportColumnName.transactionAmount],
     reportColumnName[reportColumnName.reward]
 ];
+
+export const dailyDeviceReportChartSeriesNames: string[] = reportChartSeriesNames;
 
 export module deviceReportDeviceType {
     export const unknown: string = 'UNKNOWN';
@@ -31,4 +38,4 @@ export const deviceReportDeviceTypes: string[] = [
     deviceReportDeviceType.ipad
 ];
 
-export const monthlyDeviceReportPageSize: number = deviceReportDeviceTypes.length * 2;
+export const deviceReportPageSize: number = deviceReportDeviceTypes.length * 2;
