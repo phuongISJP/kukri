@@ -79,7 +79,7 @@ export class GoogleChartsService {
             this.formatToPercentageForChart( data, [googleChartsChartColumn.column] );
         }
         if ( isComparisonColumnPercentageType ) {
-            this.formatToPercentageForChart( data, [googleChartsChartColumn.column] );
+            this.formatToPercentageForChart( data, [googleChartsChartColumn.comparisonColumn] );
         }
 
         let isTheSameSeries: boolean = isRangeComparison || chartSeriesName == comparisonChartSeriesName;
