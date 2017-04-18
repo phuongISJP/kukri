@@ -27,3 +27,14 @@ export module reportColumnType {
         reportColumnName[reportColumnName.conversionRate]
     ];
 };
+
+export const reportChartSeriesNames: string[] = [
+    reportColumnName[reportColumnName.impressions],
+    reportColumnName[reportColumnName.clicks],
+    reportColumnName[reportColumnName.clickThroughRate],
+    reportColumnName[reportColumnName.conversions],
+    reportColumnName[reportColumnName.conversionRate],
+    reportColumnName[reportColumnName.transactionAmount],
+    reportColumnName[reportColumnName.reward],
+    reportColumnName[reportColumnName.earningsPerClick]
+];

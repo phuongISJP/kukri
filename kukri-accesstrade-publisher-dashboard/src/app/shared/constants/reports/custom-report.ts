@@ -1,3 +1,5 @@
+import { reportChartSeriesNames } from './report-columns';
+
 export enum customReportColumnName {
     date,
     impressions,
@@ -22,13 +24,4 @@ export const customReportTableColumnNames: string[] = [
     customReportColumnName[customReportColumnName.earningsPerClick]
 ];
 
-export const customReportChartSeriesNames: string[] = [
-    customReportColumnName[customReportColumnName.impressions],
-    customReportColumnName[customReportColumnName.clicks],
-    customReportColumnName[customReportColumnName.clickThroughRate],
-    customReportColumnName[customReportColumnName.conversions],
-    customReportColumnName[customReportColumnName.conversionRate],
-    customReportColumnName[customReportColumnName.transactionAmount],
-    customReportColumnName[customReportColumnName.reward],
-    customReportColumnName[customReportColumnName.earningsPerClick]
-];
+export const customReportChartSeriesNames: string[] = reportChartSeriesNames;

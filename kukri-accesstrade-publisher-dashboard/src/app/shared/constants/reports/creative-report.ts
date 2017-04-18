@@ -1,3 +1,5 @@
+import { reportChartSeriesNames } from './report-columns';
+
 export enum creativeReportColumnName {
     creativeId,
     creativeName,
@@ -26,13 +28,4 @@ export const creativeReportTableColumnNames: string[] = [
     creativeReportColumnName[creativeReportColumnName.earningsPerClick]
 ];
 
-export const creativeReportChartSeriesNames: string[] = [
-    creativeReportColumnName[creativeReportColumnName.impressions],
-    creativeReportColumnName[creativeReportColumnName.clicks],
-    creativeReportColumnName[creativeReportColumnName.clickThroughRate],
-    creativeReportColumnName[creativeReportColumnName.conversions],
-    creativeReportColumnName[creativeReportColumnName.conversionRate],
-    creativeReportColumnName[creativeReportColumnName.transactionAmount],
-    creativeReportColumnName[creativeReportColumnName.reward],
-    creativeReportColumnName[creativeReportColumnName.earningsPerClick]
-];
+export const creativeReportChartSeriesNames: string[] = reportChartSeriesNames;
