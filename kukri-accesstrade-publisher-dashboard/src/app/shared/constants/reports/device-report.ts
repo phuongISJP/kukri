@@ -1,35 +1,16 @@
-export enum monthlyDeviceReportColumnName {
-    month,
-    deviceType,
-    impressions,
-    clicks,
-    clickThroughRate,
-    conversions,
-    conversionRate,
-    transactionAmount,
-    reward,
-    earningsPerClick
-};
+import { reportColumnName, reportTableColumnNames, reportChartSeriesNames } from './report-columns';
 
-export const monthlyDeviceReportTableColumnNames: string[] = [
-    monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.month],
-    monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.deviceType],
-    monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.impressions],
-    monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.clicks],
-    monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.clickThroughRate],
-    monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.conversions],
-    monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.conversionRate],
-    monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.transactionAmount],
-    monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.reward],
-    monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.earningsPerClick]
-];
+export const monthlyDeviceReportTableColumnNames: string[] = ( [
+    reportColumnName[reportColumnName.month],
+    reportColumnName[reportColumnName.deviceType]
+] ).concat( reportTableColumnNames );
 
 export const monthlyDeviceReportChartSeriesNames: string[] = [
-    monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.impressions],
-    monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.clicks],
-    monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.conversions],
-    monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.transactionAmount],
-    monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.reward]
+    reportColumnName[reportColumnName.impressions],
+    reportColumnName[reportColumnName.clicks],
+    reportColumnName[reportColumnName.conversions],
+    reportColumnName[reportColumnName.transactionAmount],
+    reportColumnName[reportColumnName.reward]
 ];
 
 export module deviceReportDeviceType {

@@ -1,27 +1,7 @@
-import { reportChartSeriesNames } from './report-columns';
+import { reportColumnName, reportTableColumnNames, reportChartSeriesNames } from './report-columns';
 
-export enum dailyReportColumnName {
-    date,
-    impressions,
-    clicks,
-    clickThroughRate,
-    conversions,
-    conversionRate,
-    transactionAmount,
-    reward,
-    earningsPerClick
-};
-
-export const dailyReportTableColumnNames: string[] = [
-    dailyReportColumnName[dailyReportColumnName.date],
-    dailyReportColumnName[dailyReportColumnName.impressions],
-    dailyReportColumnName[dailyReportColumnName.clicks],
-    dailyReportColumnName[dailyReportColumnName.clickThroughRate],
-    dailyReportColumnName[dailyReportColumnName.conversions],
-    dailyReportColumnName[dailyReportColumnName.conversionRate],
-    dailyReportColumnName[dailyReportColumnName.transactionAmount],
-    dailyReportColumnName[dailyReportColumnName.reward],
-    dailyReportColumnName[dailyReportColumnName.earningsPerClick]
-];
+export const dailyReportTableColumnNames: string[] = ( [
+    reportColumnName[reportColumnName.date]
+] ).concat( reportTableColumnNames );
 
 export const dailyReportChartSeriesNames: string[] = reportChartSeriesNames;

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MonthlyReports, MonthlyReport, MonthlyReportConditions } from '../../../../shared/models';
-import { googleChartsTable, monthlyReportColumnName, reportColumnType, monthlyReportTableColumnNames, monthlyReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore } from '../../../../shared/constants';
+import { googleChartsTable, reportColumnName, reportColumnType, monthlyReportTableColumnNames, monthlyReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore } from '../../../../shared/constants';
 import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
 
@@ -34,9 +34,9 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         momentService: MomentService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
-        this.chartMajorAxis = monthlyReportColumnName[monthlyReportColumnName.month];
-        this.chartSeriesName = monthlyReportColumnName[monthlyReportColumnName.conversions];
-        this.comparisonChartSeriesName = monthlyReportColumnName[monthlyReportColumnName.conversions];
+        this.chartMajorAxis = reportColumnName[reportColumnName.month];
+        this.chartSeriesName = reportColumnName[reportColumnName.conversions];
+        this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
         this.chartSeriesNames = monthlyReportChartSeriesNames;
     }
 
@@ -83,10 +83,10 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
                 this.isInMonthRangeComparison = this.conditions.isMonthRangeComparison;
                 if ( this.isInMonthRangeComparison ) {
                     this.comparisonReport = monthlyReports.comparisonReport;
-                    this.comparisonChartSeriesName = monthlyReportColumnName[monthlyReportColumnName.conversions];
+                    this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
                 } else {
                     this.comparisonReport = monthlyReports.report;
-                    this.comparisonChartSeriesName = monthlyReportColumnName[monthlyReportColumnName.clicks];
+                    this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
                 }
 
                 this.drawTable();
@@ -102,12 +102,12 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.report, monthlyReportTableColumnNames, monthlyReportColumnName );
+        this.tableOptions = this.googleChartsService.getTableOptions( this.report, monthlyReportTableColumnNames );
     }
 
     drawComparisonChart() {
-        let isColumnPercentageType: boolean = reportColumnType.percentage.indexOf( monthlyReportColumnName[this.chartSeriesName] ) >= 0;
-        let isComparisonColumnPercentageType: boolean = reportColumnType.percentage.indexOf( monthlyReportColumnName[this.comparisonChartSeriesName] ) >= 0;
+        let isColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.chartSeriesName ) >= 0;
+        let isComparisonColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.comparisonChartSeriesName ) >= 0;
         this.chartOptions = this.googleChartsService.getComparisonChartOptions(
             this.report,
             this.comparisonReport,

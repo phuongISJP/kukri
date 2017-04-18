@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MonthlyDeviceReport, MonthlyReportConditions } from '../../../../shared/models';
-import { googleChartsTable, monthlyDeviceReportColumnName, monthlyDeviceReportTableColumnNames, monthlyDeviceReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore } from '../../../../shared/constants';
+import { googleChartsTable, reportColumnName, monthlyDeviceReportTableColumnNames, monthlyDeviceReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore } from '../../../../shared/constants';
 import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
 
@@ -34,9 +34,9 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         momentService: MomentService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
-        this.chartMajorAxis = monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.month];
-        this.chartSeriesName = monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.impressions];
-        this.comparisonChartSeriesName = monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.clicks];
+        this.chartMajorAxis = reportColumnName[reportColumnName.month];
+        this.chartSeriesName = reportColumnName[reportColumnName.impressions];
+        this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
         this.chartSeriesNames = monthlyDeviceReportChartSeriesNames;
     }
 

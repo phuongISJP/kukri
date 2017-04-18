@@ -1,31 +1,9 @@
-import { reportChartSeriesNames } from './report-columns';
+import { reportColumnName, reportTableColumnNames, reportChartSeriesNames } from './report-columns';
 
-export enum creativeReportColumnName {
-    creativeId,
-    creativeName,
-    campaignName,
-    impressions,
-    clicks,
-    clickThroughRate,
-    conversions,
-    conversionRate,
-    transactionAmount,
-    reward,
-    earningsPerClick
-};
-
-export const creativeReportTableColumnNames: string[] = [
-    creativeReportColumnName[creativeReportColumnName.creativeId],
-    creativeReportColumnName[creativeReportColumnName.creativeName],
-    creativeReportColumnName[creativeReportColumnName.campaignName],
-    creativeReportColumnName[creativeReportColumnName.impressions],
-    creativeReportColumnName[creativeReportColumnName.clicks],
-    creativeReportColumnName[creativeReportColumnName.clickThroughRate],
-    creativeReportColumnName[creativeReportColumnName.conversions],
-    creativeReportColumnName[creativeReportColumnName.conversionRate],
-    creativeReportColumnName[creativeReportColumnName.transactionAmount],
-    creativeReportColumnName[creativeReportColumnName.reward],
-    creativeReportColumnName[creativeReportColumnName.earningsPerClick]
-];
+export const creativeReportTableColumnNames: string[] = ( [
+    reportColumnName[reportColumnName.creativeId],
+    reportColumnName[reportColumnName.creativeName],
+    reportColumnName[reportColumnName.campaignName]
+] ).concat( reportTableColumnNames );
 
 export const creativeReportChartSeriesNames: string[] = reportChartSeriesNames;

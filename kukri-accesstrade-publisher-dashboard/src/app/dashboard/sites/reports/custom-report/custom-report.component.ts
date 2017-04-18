@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CustomReports, CustomReport, Campaign, ItemGroup, CustomReportConditions } from '../../../../shared/models';
-import { customReportChartSeriesNames, customReportColumnName, reportColumnType, customReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
+import { customReportChartSeriesNames, reportColumnName, reportColumnType, customReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 
@@ -34,9 +34,9 @@ export class CustomReportComponent extends DateBasedReportComponent {
         momentService: MomentService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
-        this.chartMajorAxis = customReportColumnName[customReportColumnName.date];
-        this.chartSeriesName = customReportColumnName[customReportColumnName.conversions];
-        this.comparisonChartSeriesName = customReportColumnName[customReportColumnName.conversions];
+        this.chartMajorAxis = reportColumnName[reportColumnName.date];
+        this.chartSeriesName = reportColumnName[reportColumnName.conversions];
+        this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
         this.chartSeriesNames = customReportChartSeriesNames;
     }
 
@@ -83,10 +83,10 @@ export class CustomReportComponent extends DateBasedReportComponent {
                 this.isInDateRangeComparison = this.conditions.isDateRangeComparison;
                 if ( this.isInDateRangeComparison ) {
                     this.comparisonReport = customReports.comparisonReport;
-                    this.comparisonChartSeriesName = customReportColumnName[customReportColumnName.conversions];
+                    this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
                 } else {
                     this.comparisonReport = customReports.report;
-                    this.comparisonChartSeriesName = customReportColumnName[customReportColumnName.clicks];
+                    this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
                 }
 
                 this.drawTable();
@@ -102,7 +102,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.report, customReportTableColumnNames, customReportColumnName );
+        this.tableOptions = this.googleChartsService.getTableOptions( this.report, customReportTableColumnNames );
     }
 
     drawComparisonChart() {

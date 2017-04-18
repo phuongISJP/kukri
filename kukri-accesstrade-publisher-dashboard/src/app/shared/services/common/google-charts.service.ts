@@ -21,7 +21,7 @@ import {
     googleChartsChartIntegerFormat,
     googleChartsChartPercentageDecimalDigit,
     googleChartsChartTooltipColumn,
-    monthlyDeviceReportColumnName,
+    reportColumnName,
     monthlyDeviceReportTableColumnNames,
     deviceReportDeviceType,
     deviceReportDeviceTypes,
@@ -63,7 +63,7 @@ export class GoogleChartsService {
         comparisonChartSeriesName: string,
         isColumnPercentageType: boolean,
         isComparisonColumnPercentageType: boolean,
-        isRangeComparison: boolean) {
+        isRangeComparison: boolean ) {
 
         let data: any[][] = this.jsonArraysToDataTableForComparisonChart(
             report,
@@ -116,26 +116,26 @@ export class GoogleChartsService {
      * @param {enum} The column columns definition.
      * @return {Object} Generated google charts table options.
      */
-    getTableOptions( report: any[], columnNames: string[], reportColumnName: any ): Object {
+    getTableOptions( report: any[], columnNames: string[] ): Object {
         let data: any[][] = this.jsonArrayToDataTable( report, columnNames );
         let dateColumnIndexNumbers: number[] = [];
         let monthColumnIndexNumbers: number[] = [];
         let percentageColumnIndexNumbers: number[] = [];
-        
-        for ( let j: number = 0; j < columnNames.length; j++ ) {
-            if ( reportColumnType.date.indexOf( columnNames[j] ) >= 0 ) {
-                dateColumnIndexNumbers.push( reportColumnName[columnNames[j]] );
-            } else if ( reportColumnType.month.indexOf( columnNames[j] ) >= 0 ) {
-                monthColumnIndexNumbers.push( reportColumnName[columnNames[j]] );
-            } else if ( reportColumnType.percentage.indexOf( columnNames[j] ) >= 0 ) {
-                percentageColumnIndexNumbers.push( reportColumnName[columnNames[j]] );
+
+        for ( let i: number = 0; i < columnNames.length; i++ ) {
+            if ( reportColumnType.date.indexOf( columnNames[i] ) >= 0 ) {
+                dateColumnIndexNumbers.push( i );
+            } else if ( reportColumnType.month.indexOf( columnNames[i] ) >= 0 ) {
+                monthColumnIndexNumbers.push( i );
+            } else if ( reportColumnType.percentage.indexOf( columnNames[i] ) >= 0 ) {
+                percentageColumnIndexNumbers.push( i );
             }
         }
-        
+
         this.formatToDate( data, dateColumnIndexNumbers );
         this.formatToMonth( data, monthColumnIndexNumbers );
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
-        
+
         data.unshift( columnNames );
 
         return {
@@ -152,15 +152,15 @@ export class GoogleChartsService {
      */
     getMonthlyDeviceTableOptions( reports: MonthlyDeviceReport[] ): Object {
         let data: any[][] = this.jsonArrayToMonthlyDeviceDataTable( reports );
-    
+
         let percentageColumnIndexNumbers: number[] = [];
-        for ( let j: number = 0; j < monthlyDeviceReportTableColumnNames.length; j++ ) {
-            if ( reportColumnType.percentage.indexOf( monthlyDeviceReportTableColumnNames[j] ) >= 0 ) {
-                percentageColumnIndexNumbers.push( monthlyDeviceReportColumnName[monthlyDeviceReportTableColumnNames[j]] );
+        for ( let i: number = 0; i < monthlyDeviceReportTableColumnNames.length; i++ ) {
+            if ( reportColumnType.percentage.indexOf( monthlyDeviceReportTableColumnNames[i] ) >= 0 ) {
+                percentageColumnIndexNumbers.push( i );
             }
         }
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
-        
+
         data.unshift( monthlyDeviceReportTableColumnNames );
 
         let options: any = googleChartsTable.options;
@@ -270,7 +270,7 @@ export class GoogleChartsService {
                 let month: Object = { v: monthlyDeviceReports[i].month, f: this.momentService.getMonthOfDateWithFormat( monthlyDeviceReports[i].month.toString(), this.momentService.longMonthFormat ) };
 
                 for ( let columnName of monthlyDeviceReportTableColumnNames ) {
-                    if ( columnName == monthlyDeviceReportTableColumnNames[monthlyDeviceReportColumnName.month] ) {
+                    if ( columnName == reportColumnName[reportColumnName.month] ) {
                         dataTableArray[i * deviceReportDeviceTypes.length + j].push( month );
                     } else {
                         dataTableArray[i * deviceReportDeviceTypes.length + j].push( monthlyDeviceReports[i].report[j][columnName] );
@@ -278,7 +278,7 @@ export class GoogleChartsService {
                 }
             }
         };
-
+        
         return dataTableArray;
     }
 

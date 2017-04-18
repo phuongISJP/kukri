@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CreativeReport, DailyReportConditions } from '../../../../shared/models';
-import { googleChartsBarChartColumn, googleChartsBarChart, googleChartsTable, reportColumnType, creativeReportColumnName, creativeReportChartSeriesNames, creativeReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
+import { googleChartsBarChartColumn, googleChartsBarChart, googleChartsTable, reportColumnType, reportColumnName, creativeReportChartSeriesNames, creativeReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 
@@ -34,8 +34,8 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         campaignService: CampaignService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
-        this.chartMajorAxis = creativeReportColumnName[creativeReportColumnName.creativeName];
-        this.chartSeriesName = creativeReportColumnName[creativeReportColumnName.conversions];
+        this.chartMajorAxis = reportColumnName[reportColumnName.creativeName];
+        this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         this.chartSeriesNames = creativeReportChartSeriesNames;
     }
 
@@ -91,7 +91,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.report, creativeReportTableColumnNames, creativeReportColumnName );
+        this.tableOptions = this.googleChartsService.getTableOptions( this.report, creativeReportTableColumnNames );
     }
 
     drawBarChart() {

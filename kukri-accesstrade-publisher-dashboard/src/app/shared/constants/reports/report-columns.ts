@@ -8,8 +8,23 @@ export enum reportColumnName {
     conversionRate,
     transactionAmount,
     reward,
-    earningsPerClick
+    earningsPerClick,
+    creativeId,
+    creativeName,
+    campaignName,
+    deviceType
 };
+
+export const reportTableColumnNames: string[] = [
+    reportColumnName[reportColumnName.impressions],
+    reportColumnName[reportColumnName.clicks],
+    reportColumnName[reportColumnName.clickThroughRate],
+    reportColumnName[reportColumnName.conversions],
+    reportColumnName[reportColumnName.conversionRate],
+    reportColumnName[reportColumnName.transactionAmount],
+    reportColumnName[reportColumnName.reward],
+    reportColumnName[reportColumnName.earningsPerClick]
+];
 
 export module reportColumnType {
     export const date: string[] = [reportColumnName[reportColumnName.date]];
@@ -20,7 +35,8 @@ export module reportColumnType {
         reportColumnName[reportColumnName.conversions],
         reportColumnName[reportColumnName.transactionAmount],
         reportColumnName[reportColumnName.reward],
-        reportColumnName[reportColumnName.earningsPerClick]
+        reportColumnName[reportColumnName.earningsPerClick],
+        reportColumnName[reportColumnName.creativeId]
     ];
     export const percentage: string[] = [
         reportColumnName[reportColumnName.clickThroughRate],
