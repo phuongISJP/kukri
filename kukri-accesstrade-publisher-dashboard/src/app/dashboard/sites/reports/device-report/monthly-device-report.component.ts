@@ -19,8 +19,10 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     // Goolge charts chart
     chartMajorAxis: string;
     chartSeriesName: string;
+    comparisonChartSeriesName: string;
     chartSeriesNames: string[];
     chartOptions: any;
+    comparisonChartOptions: any;
 
     constructor(
         private reportService: ReportService,
@@ -33,7 +35,8 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.month];
-        this.chartSeriesName = monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.clicks];
+        this.chartSeriesName = monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.impressions];
+        this.comparisonChartSeriesName = monthlyDeviceReportColumnName[monthlyDeviceReportColumnName.clicks];
         this.chartSeriesNames = monthlyDeviceReportChartSeriesNames;
     }
 
@@ -55,6 +58,11 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         this.drawPieChart();
     }
 
+    onComparisonChartSeriesChanged( selectedChartComparisonSeriesName: string ) {
+        this.comparisonChartSeriesName = selectedChartComparisonSeriesName;
+        this.drawComparisonPieChart();
+    }
+
     showReport() {
         this.isLoading = true;
 
@@ -69,6 +77,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
 
                 this.drawTable();
                 this.drawPieChart();
+                this.drawComparisonPieChart();
 
                 this.isLoading = false;
             },
@@ -85,5 +94,9 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
 
     drawPieChart() {
         this.chartOptions = this.googleChartsService.getMonthlyDevicePieChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName );
+    }
+
+    drawComparisonPieChart() {
+        this.comparisonChartOptions = this.googleChartsService.getMonthlyDevicePieChartOptions( this.report, this.chartMajorAxis, this.comparisonChartSeriesName );
     }
 }

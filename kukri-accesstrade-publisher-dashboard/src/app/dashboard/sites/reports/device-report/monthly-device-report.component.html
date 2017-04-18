@@ -56,7 +56,7 @@
       <div *ngIf="this.customReport && this.customReport.length == 0">No report data is available for these criteria at the moment.</div>
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && chartSeriesNames">
-          <button *ngIf="chartSeriesName" class="btn btn-legend btn-danger" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+          <button *ngIf="chartSeriesName" class="btn btn-legend btn-pink" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
             {{chartSeriesName}}
             <span class="caret"></span>
           </button>
@@ -67,7 +67,24 @@
           </ul>
         </div>
       </label>
-      <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawPieChart()"></google-chart>
+      <label *ngIf="chartOptions && comparisonChartOptions">VS</label>
+      <label class="control-label dropdown dropdown-legend">
+        <div *ngIf="chartOptions && chartSeriesNames">
+          <button *ngIf="comparisonChartSeriesName" class="btn btn-legend btn-pink" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+            {{comparisonChartSeriesName}}
+            <span class="caret"></span>
+          </button>
+          <ul class="dropdown-menu">
+            <li *ngFor="let comparisonName of chartSeriesNames">
+              <a href="javascript:;" (click)="onComparisonChartSeriesChanged(comparisonName)">{{comparisonName}}</a>
+            </li>
+          </ul>
+        </div>
+      </label>
+      <div>
+        <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawPieChart()"></google-chart>
+        <google-chart *ngIf="comparisonChartOptions" [data]="comparisonChartOptions" (window:resize)="drawComparisonPieChart()"></google-chart>
+      </div>
     </div>
     <div class="panel-body">
       <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>

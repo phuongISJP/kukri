@@ -12,12 +12,12 @@ export module googleChartsPieChart {
         chartArea: {
             top: 20,
             bottom: 20,
-            left: 150,
-            right: 100,
+            left: 50,
+            right: 50,
             width: "100%",
             height: "100%"
         },
-        is3D: true,
+        is3D: true
     };
 };
 

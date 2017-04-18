@@ -69,7 +69,9 @@
           </ul>
         </div>
       </label>
-      <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawBarChart()"></google-chart>
+      <div>
+        <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawBarChart()"></google-chart>
+      </div>
     </div>
     <div *ngIf="this.report && this.report.length > 0" class="panel-body">
       <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>

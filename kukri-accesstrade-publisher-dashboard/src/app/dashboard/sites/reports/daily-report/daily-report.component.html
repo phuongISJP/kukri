@@ -81,7 +81,9 @@
           </ul>
         </div>
       </label>
-      <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawComparisonChart()"></google-chart>
+      <div>
+        <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawComparisonChart()"></google-chart>
+      </div>
     </div>
     <div class="panel-body">
       <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
