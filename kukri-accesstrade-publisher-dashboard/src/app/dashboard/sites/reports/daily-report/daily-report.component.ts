@@ -43,7 +43,8 @@ export class DailyReportComponent extends DateBasedReportComponent {
     ngOnInit() {
         this.initConditions();
         this.loadConditions( localStorageName.dailyReport );
-        this.initDateRangePickers( this.conditions.fromDate, this.conditions.toDate, this.conditions.compareFromDate, this.conditions.compareToDate );
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
+        this.initComparisonDateRangePicker( this.conditions.compareFromDate, this.conditions.compareToDate );
         this.loadCampaigns();
     }
 

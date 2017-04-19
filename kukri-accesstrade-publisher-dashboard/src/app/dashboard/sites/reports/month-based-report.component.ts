@@ -16,8 +16,11 @@ export class MonthBasedReportComponent extends BaseReportComponent {
         super( creativeService, siteService, campaignService );
     }
 
-    initMonthRangePickers( fromMonth: string, toMonth: string, compareFromMonth: string, compareToMonth: string ) {
+    initMonthRangePicker( fromMonth: string, toMonth: string ) {
         this.monthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( fromMonth, toMonth );
+    }
+    
+    initComparisonMonthRangePicker( compareFromMonth: string, compareToMonth: string ) {
         this.compareMonthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( compareFromMonth, compareToMonth );
     }
 
