@@ -47,13 +47,14 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
             let month: string = params['month'];
 
             if ( month ) {
+                this.loadConditions( localStorageName.monthlyDeviceReport );
                 this.conditions.fromDate = this.momentService.getStartDateOfMonth( month );
                 this.conditions.toDate = this.momentService.getEndDateOfMonthByGivenDate( this.conditions.fromDate );
-                this.initDateRangePickers( this.conditions.fromDate, this.conditions.toDate, this.conditions.compareFromDate, this.conditions.compareToDate );
+                this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
                 this.showReport();
             } else {
                 this.loadConditions( localStorageName.dailyDeviceReport );
-                this.initDateRangePickers( this.conditions.fromDate, this.conditions.toDate, this.conditions.compareFromDate, this.conditions.compareToDate );
+                this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
             }
         });
     }
