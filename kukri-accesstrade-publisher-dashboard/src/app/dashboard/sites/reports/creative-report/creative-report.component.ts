@@ -42,7 +42,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     ngOnInit() {
         this.initConditions();
         this.loadConditions( localStorageName.creativeReport );
-        this.initDateRangePickers( this.conditions.fromDate, this.conditions.toDate, this.conditions.compareFromDate, this.conditions.compareToDate );
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.loadCampaigns();
     }
 

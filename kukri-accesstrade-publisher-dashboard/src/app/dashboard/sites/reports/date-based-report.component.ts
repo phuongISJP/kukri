@@ -15,9 +15,12 @@ export class DateBasedReportComponent extends BaseReportComponent {
         protected momentService: MomentService ) {
         super( creativeService, siteService, campaignService );
     }
-
-    initDateRangePickers( fromDate: string, toDate: string, compareFromDate: string, compareToDate: string ) {
+    
+    initDateRangePicker( fromDate: string, toDate: string ) {
         this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate );
+    }
+
+    initComparisonDateRangePicker( compareFromDate: string, compareToDate: string ) {
         this.compareDateRangePicker = this.dateRangePickerService.generateOptions( compareFromDate, compareToDate );
     }
 

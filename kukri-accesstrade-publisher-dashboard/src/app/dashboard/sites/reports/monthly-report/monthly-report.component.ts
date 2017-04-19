@@ -43,7 +43,8 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     ngOnInit() {
         this.initConditions();
         this.loadConditions( localStorageName.monthlyReport );
-        this.initMonthRangePickers( this.conditions.fromMonth, this.conditions.toMonth, this.conditions.compareFromMonth, this.conditions.compareToMonth );
+        this.initMonthRangePicker( this.conditions.fromMonth, this.conditions.toMonth );
+        this.initComparisonMonthRangePicker( this.conditions.compareFromMonth, this.conditions.compareToMonth );
         this.loadCampaigns();
     }
 
