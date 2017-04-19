@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CustomReports, CustomReport, Campaign, ItemGroup, CustomReportConditions } from '../../../../shared/models';
-import { customReportColumnName, customReportColumnType, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
+import { customReportChartSeriesNames, reportColumnName, reportColumnType, customReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 
@@ -11,31 +11,40 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 
 export class CustomReportComponent extends DateBasedReportComponent {
     conditions: CustomReportConditions;
+
+    // Goolge charts table
     report: CustomReport[];
     comparisonReport: CustomReport[];
+    tableOptions: any;
+
+    // Goolge charts chart
+    chartMajorAxis: string;
+    chartSeriesName: string;
+    chartSeriesNames: string[];
+    comparisonChartSeriesName: string;
+    chartOptions: any;
 
     constructor(
         private reportService: ReportService,
-        dateRangePickerService: DateRangePickerService,
-        momentService: MomentService,
+        private googleChartsService: GoogleChartsService,
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService,
-        googleChartsService: GoogleChartsService ) {
-        super( dateRangePickerService, momentService, creativeService, siteService, campaignService, googleChartsService);
+        dateRangePickerService: DateRangePickerService,
+        momentService: MomentService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
-        this.reportColumnNameEnum = customReportColumnName;
-        this.chartMajorAxis = this.reportColumnNameEnum[customReportColumnName.date];
-        this.chartSeriesName = this.reportColumnNameEnum[customReportColumnName.conversions];
-        this.comparisonChartSeriesName = this.reportColumnNameEnum[customReportColumnName.conversions];
-        this.percentageTypeReportColumns = customReportColumnType.percentage;
-        this.dateTypeReportColumns = customReportColumnType.date;
+        this.chartMajorAxis = reportColumnName[reportColumnName.date];
+        this.chartSeriesName = reportColumnName[reportColumnName.conversions];
+        this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
+        this.chartSeriesNames = customReportChartSeriesNames;
     }
 
     ngOnInit() {
         this.initConditions();
         this.loadConditions( localStorageName.customReport );
-        this.initDateRangePickers( this.conditions.fromDate, this.conditions.toDate, this.conditions.compareFromDate, this.conditions.compareToDate );
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
+        this.initComparisonDateRangePicker( this.conditions.compareFromDate, this.conditions.compareToDate );
         this.loadCampaigns();
     }
 
@@ -43,6 +52,21 @@ export class CustomReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.getDateDaysBefore( dailyReportDefaultFromDateDaysBeforeToday );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new CustomReportConditions( fromDate, toDate );
+    }
+
+    onComparisonChartSeriesChanged( selectedChartComparisonSeriesName: string ) {
+        this.comparisonChartSeriesName = selectedChartComparisonSeriesName;
+        this.drawComparisonChart();
+    }
+
+    onChartSeriesChanged( selectedChartSeriesName: string ) {
+        this.chartSeriesName = selectedChartSeriesName;
+
+        if ( this.conditions.isDateRangeComparison ) {
+            this.comparisonChartSeriesName = selectedChartSeriesName;
+        }
+
+        this.drawComparisonChart();
     }
 
     showReport() {
@@ -60,15 +84,11 @@ export class CustomReportComponent extends DateBasedReportComponent {
                 this.isInDateRangeComparison = this.conditions.isDateRangeComparison;
                 if ( this.isInDateRangeComparison ) {
                     this.comparisonReport = customReports.comparisonReport;
-                    this.comparisonChartSeriesName = customReportColumnName[customReportColumnName.conversions];
+                    this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
                 } else {
                     this.comparisonReport = customReports.report;
-                    this.comparisonChartSeriesName = customReportColumnName[customReportColumnName.clicks];
+                    this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
                 }
-                this.chartSeriesName = customReportColumnName[customReportColumnName.conversions];
-                this.chartSeriesNames = Object.getOwnPropertyNames( this.report[0] );
-                this.chartSeriesNames.splice( customReportColumnName.date, 1 );
-                this.tableColumnNames = Object.getOwnPropertyNames( this.report[0] );
 
                 this.drawTable();
                 this.drawComparisonChart();
@@ -80,5 +100,28 @@ export class CustomReportComponent extends DateBasedReportComponent {
                 this.isLoading = false;
             }
         );
+    }
+
+    drawTable() {
+        this.tableOptions = this.googleChartsService.getTableOptions( this.report, customReportTableColumnNames );
+    }
+
+    drawComparisonChart() {
+        let isColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.chartSeriesName ) >= 0;
+        let isComparisonColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.comparisonChartSeriesName ) >= 0;
+        this.chartOptions = this.googleChartsService.getComparisonChartOptions(
+            this.report,
+            this.comparisonReport,
+            this.conditions.fromDate,
+            this.conditions.toDate,
+            this.conditions.compareFromDate,
+            this.conditions.compareToDate,
+            this.momentService.longMonthFormat,
+            this.chartMajorAxis,
+            this.chartSeriesName,
+            this.comparisonChartSeriesName,
+            isColumnPercentageType,
+            isComparisonColumnPercentageType,
+            this.isInDateRangeComparison )
     }
 }

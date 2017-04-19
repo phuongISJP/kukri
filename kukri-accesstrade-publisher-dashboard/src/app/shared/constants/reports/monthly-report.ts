@@ -1,27 +1,7 @@
-export enum monthlyReportColumnName {
-    month,
-    impressions,
-    clicks,
-    clickThroughRate,
-    conversions,
-    conversionRate,
-    transactionAmount,
-    reward,
-    earningsPerClick
-};
+import { reportColumnName, reportTableColumnNames, reportChartSeriesNames } from './report-columns';
 
-export module monthlyReportColumnType {
-    export const date: number[] = [monthlyReportColumnName.month];
-    export const number: number[] = [
-        monthlyReportColumnName.impressions,
-        monthlyReportColumnName.clicks,
-        monthlyReportColumnName.conversions,
-        monthlyReportColumnName.transactionAmount,
-        monthlyReportColumnName.reward,
-        monthlyReportColumnName.earningsPerClick
-    ];
-    export const percentage: number[] = [
-        monthlyReportColumnName.clickThroughRate,
-        monthlyReportColumnName.conversionRate
-    ];
-};
+export const monthlyReportTableColumnNames: string[] = ( [
+    reportColumnName[reportColumnName.month]
+] ).concat( reportTableColumnNames );
+
+export const monthlyReportChartSeriesNames: string[] = reportChartSeriesNames;

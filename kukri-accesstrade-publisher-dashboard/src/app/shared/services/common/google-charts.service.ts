@@ -1,25 +1,239 @@
 import { Injectable } from '@angular/core';
 import { PercentPipe, DatePipe } from '@angular/common';
 import { MomentService } from './moment.service';
+import { MonthlyDeviceReport } from '../../models';
 import {
     googleChartsMediumDateFormat,
+    googleChartsTable,
     googleChartsTablePercentageNumberFormat,
     googleChartsTableEmptyValue,
     googleChartsChartColumn,
     googleChartsLineChart,
+    googleChartsBarChartColumn,
     googleChartsBarChart,
+    googleChartsPieChart,
+    googleChartsPieChartColumn,
     googleChartsChartSeriesColor,
     googleChartsChartComparisonSeriesColor,
     googleChartsChartVAixsGridNumber,
     googleChartsChartVAixsGridlinesOptions,
     googleChartsChartPercentageFormat,
     googleChartsChartIntegerFormat,
-    googleChartsChartPercentageDecimalDigit
+    googleChartsChartPercentageDecimalDigit,
+    googleChartsChartTooltipColumn,
+    reportColumnName,
+    monthlyDeviceReportTableColumnNames,
+    deviceReportDeviceType,
+    deviceReportDeviceTypes,
+    monthlyDeviceReportPageSize,
+    reportColumnType
 } from '../../constants';
 
 @Injectable()
 export class GoogleChartsService {
     constructor( private percentPipe: PercentPipe, private datePipe: DatePipe, private momentService: MomentService ) { }
+
+    /**
+     * Get google charts bar chart options. 
+     * @param {any[]} A json array.
+     * @param {any[]} A json array fro comparison.
+     * @param {string} Start date.
+     * @param {string} End date.
+     * @param {string} Start date for comparison.
+     * @param {string} End date for comparison.
+     * @param {string} Date format of start/end date.
+     * @param {string} The column name of major axis.
+     * @param {string} The series name.
+     * @param {string} The series name for comparison.
+     * @param {boolean} Whether the column will be shown in percentage or not.
+     * @param {boolean} Whether the column for comparison will be shown in percentage or not.
+     * @param {boolean} Whether the reports are in date range comparison or not.
+     * @return {Object} Generated google charts bar chart options.
+     */
+    getComparisonChartOptions(
+        report: any[],
+        comparisonReport: any[],
+        from: string,
+        to: string,
+        compareFrom: string,
+        compareTo: string,
+        dateFormat: string,
+        chartMajorAxis: string,
+        chartSeriesName: string,
+        comparisonChartSeriesName: string,
+        isColumnPercentageType: boolean,
+        isComparisonColumnPercentageType: boolean,
+        isRangeComparison: boolean ) {
+
+        let data: any[][] = this.jsonArraysToDataTableForComparisonChart(
+            report,
+            comparisonReport,
+            chartMajorAxis,
+            this.momentService.longMonthFormat,
+            chartSeriesName,
+            comparisonChartSeriesName,
+            isColumnPercentageType,
+            isComparisonColumnPercentageType );
+        this.formatToDate( data, [googleChartsChartColumn.majorColumn] );
+        if ( isColumnPercentageType ) {
+            this.formatToPercentageForChart( data, [googleChartsChartColumn.column] );
+        }
+        if ( isComparisonColumnPercentageType ) {
+            this.formatToPercentageForChart( data, [googleChartsChartColumn.comparisonColumn] );
+        }
+
+        let isTheSameSeries: boolean = isRangeComparison || chartSeriesName == comparisonChartSeriesName;
+        let chartSeriesNameDisplay: string;
+        let comparisonChartSeriesNameDisplay: string;
+        if ( isRangeComparison ) {
+            chartSeriesNameDisplay = this.momentService.generateDateRange( from, to, dateFormat );
+            comparisonChartSeriesNameDisplay = this.momentService.generateDateRange( compareFrom, compareTo, dateFormat );
+        } else {
+            chartSeriesNameDisplay = chartSeriesName;
+            comparisonChartSeriesNameDisplay = comparisonChartSeriesName;
+        }
+
+        data.unshift( [chartMajorAxis, chartSeriesName, googleChartsChartTooltipColumn, comparisonChartSeriesName, googleChartsChartTooltipColumn] );
+
+        return {
+            chartType: googleChartsLineChart.chartType,
+            dataTable: data,
+            options: this.generateComparisonChartOptions(
+                data,
+                isColumnPercentageType,
+                isComparisonColumnPercentageType,
+                chartSeriesNameDisplay,
+                comparisonChartSeriesNameDisplay,
+                isTheSameSeries,
+                isRangeComparison )
+        };
+    }
+
+    /**
+     * Get google charts table options. 
+     * @param {any[]} A json array.
+     * @param {string[]} The column names of the table.
+     * @param {enum} The column columns definition.
+     * @return {Object} Generated google charts table options.
+     */
+    getTableOptions( report: any[], columnNames: string[] ): Object {
+        let data: any[][] = this.jsonArrayToDataTable( report, columnNames );
+        let dateColumnIndexNumbers: number[] = [];
+        let monthColumnIndexNumbers: number[] = [];
+        let percentageColumnIndexNumbers: number[] = [];
+
+        for ( let i: number = 0; i < columnNames.length; i++ ) {
+            if ( reportColumnType.date.indexOf( columnNames[i] ) >= 0 ) {
+                dateColumnIndexNumbers.push( i );
+            } else if ( reportColumnType.month.indexOf( columnNames[i] ) >= 0 ) {
+                monthColumnIndexNumbers.push( i );
+            } else if ( reportColumnType.percentage.indexOf( columnNames[i] ) >= 0 ) {
+                percentageColumnIndexNumbers.push( i );
+            }
+        }
+
+        this.formatToDate( data, dateColumnIndexNumbers );
+        this.formatToMonth( data, monthColumnIndexNumbers );
+        this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
+
+        data.unshift( columnNames );
+
+        return {
+            chartType: googleChartsTable.chartType,
+            dataTable: data,
+            options: googleChartsTable.options
+        };
+    }
+
+    /**
+     * Get google charts monthly device table options. 
+     * @param {MonthlyDeviceReport[]} A json array.
+     * @return {Object} Generated google charts monthly device table options.
+     */
+    getMonthlyDeviceTableOptions( reports: MonthlyDeviceReport[] ): Object {
+        let data: any[][] = this.jsonArrayToMonthlyDeviceDataTable( reports );
+
+        let percentageColumnIndexNumbers: number[] = [];
+        for ( let i: number = 0; i < monthlyDeviceReportTableColumnNames.length; i++ ) {
+            if ( reportColumnType.percentage.indexOf( monthlyDeviceReportTableColumnNames[i] ) >= 0 ) {
+                percentageColumnIndexNumbers.push( i );
+            }
+        }
+        this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
+
+        data.unshift( monthlyDeviceReportTableColumnNames );
+
+        let options: any = googleChartsTable.options;
+        options.pageSize = monthlyDeviceReportPageSize;
+
+        return {
+            chartType: googleChartsTable.chartType,
+            dataTable: data,
+            options: options
+        };
+    }
+
+    /**
+     * Get google charts bar chart options. 
+     * @param {any[]} A json array.
+     * @param {string} The column name of major axis.
+     * @param {string} The series name.
+     * @param {boolean} Whether the column will be shown in percentage or not.
+     * @param {number} The max number of bars to show.
+     * @return {Object} Generated google charts bar chart options.
+     */
+    getBarChartOptions( report: any[], chartMajorAxis: string, chartSeriesName: string, isColumnPercentageType: boolean, maxBarNumber: number ): Object {
+        let data: any[][] = this.jsonArraysToDataTableForChart(
+            report,
+            chartMajorAxis,
+            this.momentService.longDateFormat,
+            chartSeriesName,
+            isColumnPercentageType );
+
+        if ( isColumnPercentageType ) {
+            this.formatToPercentageForChart( data, [googleChartsBarChartColumn.column] );
+        }
+
+        this.sortDataDescending( data, googleChartsBarChartColumn.column );
+        data.unshift( [chartMajorAxis, chartSeriesName] );
+
+        return {
+            chartType: googleChartsBarChart.chartType,
+            dataTable: data.slice( 0, maxBarNumber + 1 ),
+            options: this.generateBarChartOptions( maxBarNumber, isColumnPercentageType )
+        };
+    }
+
+    /**
+     * Get google charts pie chart options. 
+     * @param {any[]} A json array.
+     * @param {string} The column name of major axis.
+     * @param {string} The series name.
+     * @return {Object} Generated google charts pie chart options.
+     */
+    getMonthlyDevicePieChartOptions( reports: MonthlyDeviceReport[], chartMajorAxis: string, chartSeriesName: string ): Object {
+        let data: any[][] = new Array( deviceReportDeviceTypes.length );
+
+        for ( let i = 0; i < deviceReportDeviceTypes.length; i++ ) {
+            data[i] = [deviceReportDeviceTypes[i], 0];
+
+            for ( let j = 0; j < reports.length; j++ ) {
+                for ( let k = 0; k < reports[j].report.length; k++ ) {
+                    if ( reports[j].report[k].deviceType == deviceReportDeviceTypes[i] ) {
+                        data[i][googleChartsPieChartColumn.column] = data[i][googleChartsPieChartColumn.column] + reports[j].report[k][chartSeriesName]
+                    }
+                }
+            }
+        }
+
+        data.unshift( [chartMajorAxis, chartSeriesName] );
+
+        return {
+            chartType: googleChartsPieChart.chartType,
+            dataTable: data,
+            options: googleChartsPieChart.options
+        };
+    }
 
     /**
      * Transform a json array to an array in google charts data table format. 
@@ -38,6 +252,33 @@ export class GoogleChartsService {
             }
         };
 
+        return dataTableArray;
+    }
+
+    /**
+     * Transform a json array to an array in google charts data table format for monthly device report. 
+     * @param {MonthlyDeviceReport[]} A json array.
+     * @return {any[][]} An array in google charts data table format.
+     */
+    jsonArrayToMonthlyDeviceDataTable( monthlyDeviceReports: MonthlyDeviceReport[] ): any[][] {
+        let dataTableArray: any[][] = new Array( monthlyDeviceReports.length * deviceReportDeviceTypes.length );
+
+        for ( let i: number = 0; i < monthlyDeviceReports.length; i++ ) {
+
+            for ( let j: number = 0; j < deviceReportDeviceTypes.length; j++ ) {
+                dataTableArray[i * deviceReportDeviceTypes.length + j] = [];
+                let month: Object = { v: monthlyDeviceReports[i].month, f: this.momentService.getMonthOfDateWithFormat( monthlyDeviceReports[i].month.toString(), this.momentService.longMonthFormat ) };
+
+                for ( let columnName of monthlyDeviceReportTableColumnNames ) {
+                    if ( columnName == reportColumnName[reportColumnName.month] ) {
+                        dataTableArray[i * deviceReportDeviceTypes.length + j].push( month );
+                    } else {
+                        dataTableArray[i * deviceReportDeviceTypes.length + j].push( monthlyDeviceReports[i].report[j][columnName] );
+                    }
+                }
+            }
+        };
+        
         return dataTableArray;
     }
 
@@ -146,11 +387,11 @@ export class GoogleChartsService {
     }
 
     /**
-     * Generate chart options. 
+     * Generate chart options for bar chart. 
      * @param {any[][]} An array in google charts chart data format.
      * @param {boolean} Whether the column is percentage type or not.
      * @param {string} The name of a selected series.
-     * @return {any} Chart options.
+     * @return {any} Chart options for bar chart.
      */
     generateBarChartOptions( barNumber: number, isColumnPercentageType: boolean ): any {
         let options: any = googleChartsBarChart.options;
@@ -168,7 +409,7 @@ export class GoogleChartsService {
     /**
      * Format the data of target column to a percentage of a number . 
      * @param {any[][]} A data array for data table.
-     * @param {number} The Index number of the target column.
+     * @param {number[]} The index numbers of the target column.
      */
     formatToPercentageForTable( data: any[][], columnIndexNumbers: number[] ): void {
         for ( let i: number = 0; i < data.length; i++ ) {
@@ -185,7 +426,7 @@ export class GoogleChartsService {
     /**
      * Format the data of target column to a percentage of a number . 
      * @param {any[][]} A data array for data table.
-     * @param {number} The Index number of the target column.
+     * @param {number[]} The Index numbers of the target column.
      */
     formatToPercentageForChart( data: any[][], columnIndexNumbers: number[] ): void {
         for ( let i: number = 0; i < data.length; i++ ) {
@@ -200,7 +441,7 @@ export class GoogleChartsService {
     /**
      * Format the data of target column to a date 
      * @param {any[][]} A data array for data table.
-     * @param {number} The Index number of the target column. (Major colulmn index number 0 by default)
+     * @param {number[]} The Index numbers of the target column.
      */
     formatToDate( data: any[][], columnIndexNumbers: number[] ): void {
         let date: Date;
@@ -217,7 +458,7 @@ export class GoogleChartsService {
     /**
      * Format the data of target column to a month 
      * @param {any[][]} A data array for data table.
-     * @param {number} The Index number of the target column. (Major colulmn index number 0 by default)
+     * @param {number[]} The Index numbers of the target column.
      */
     formatToMonth( data: any[][], columnIndexNumbers: number[] ): void {
         let date: Date;
