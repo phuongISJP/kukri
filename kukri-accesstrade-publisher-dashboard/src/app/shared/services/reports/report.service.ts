@@ -3,7 +3,7 @@ import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
 import { ApiService } from '../common';
-import { SummaryReports, CustomReports, CustomReportConditions, DailyReports, DailyReportConditions, MonthlyReports, MonthlyReportConditions, CreativeReport, MonthlyDeviceReport } from '../../models';
+import { SummaryReports, CustomReports, CustomReportConditions, DailyReports, DailyReportConditions, MonthlyReports, MonthlyReportConditions, CreativeReport, MonthlyDeviceReport, DailyDeviceReport } from '../../models';
 import { apiParamSeparator, localStorageName, conversionStatus, deviceType } from '../../constants';
 
 @Injectable()
@@ -127,5 +127,22 @@ export class ReportService {
         }
 
         return this.apiService.getData( `/v1/publishers/me/reports/monthly/device?${parameters.join( apiParamSeparator )}` );
+    }
+    
+    getDailyDeviceReport( siteId: number, conditions: DailyReportConditions ): Observable<DailyDeviceReport[]> {
+        let parameters: string[] = [
+            `siteId=${siteId}`,
+            `fromDate=${conditions.fromDate}`,
+            `toDate=${conditions.toDate}`];
+
+        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
+            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        }
+
+        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
+            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
+        }
+
+        return this.apiService.getData( `/v1/publishers/me/reports/daily/device?${parameters.join( apiParamSeparator )}` );
     }
 }

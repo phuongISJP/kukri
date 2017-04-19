@@ -3,8 +3,8 @@ import { CommonModule, DatePipe, PercentPipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 import { ReportsComponent } from './reports.component';
+import { DailyDeviceReportModule } from './device-report/daily-device-report.module';
 import { MonthlyDeviceReportModule } from './device-report/monthly-device-report.module';
-import { DeviceDailyReportModule } from './device-report/device-daily-report.module';
 import { CreativeReportModule } from './creative-report/creative-report.module';
 import { CreativeDailyReportModule } from './creative-report/creative-daily-report.module';
 import { DailyReportModule } from './daily-report/daily-report.module';
@@ -20,8 +20,8 @@ import { CheckboxNamesPipe, CheckboxFilterPipe } from '../../../shared/pipes';
     imports: [
         CommonModule,
         RouterModule,
+        DailyDeviceReportModule,
         MonthlyDeviceReportModule,
-        DeviceDailyReportModule,
         CreativeReportModule,
         CreativeDailyReportModule,
         DailyReportModule,

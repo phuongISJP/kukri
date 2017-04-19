@@ -7,6 +7,7 @@ export module googleChartsTable {
         width: '100%',
         height: '100%',
         page: 'enable',
-        pageSize: 10
+        pageSize: 10,
+        allowHtml: true
     };
 };

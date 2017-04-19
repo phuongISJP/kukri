@@ -1,0 +1,68 @@
+<div class="col-md-12">
+  <div class="panel background mb20 table-responsive">
+    <div class="panel-heading">
+      <h4 class="mb5 left">Daily Device Report</h4>
+    </div>
+    <div class="panel-body">
+      <hr>
+      <form role="form" class="form-horizontal ng-pristine ng-valid">
+        <div class="row">
+          <div class="form-group">
+            <label class="col-md-1 control-label">Period</label>
+            <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+              <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" />
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <label class="col-md-1 control-label">Campaign</label>
+            <div class="col-md-3">
+              <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="loadCreatives($event)"></single-autocomplete>
+            </div>
+            <label class="col-md-2 control-label">Conversion status</label>
+            <div class="col-md-3 control-label">
+              <div class="ui-radio ui-radio-success text-left">
+                <label class="ui-radio-inline">
+                  <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.all}}" [(ngModel)]="conditions.selectedConversionStatus">
+                  <span>Occurred</span>
+                </label>
+                <label class="ui-radio-inline">
+                  <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.approved}}" [(ngModel)]="conditions.selectedConversionStatus">
+                  <span>Approved</span>
+                </label>
+              </div>
+            </div>
+            <div class="col-md-1 control-label"></div>
+            <div class="col-md-1 control-label">
+              <button class="btn btn-success" type="button" (click)="showReport()">Show Report</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="panel-body">
+      <div *ngIf="this.report && this.report.length == 0">No report data is available for these criteria at the moment.</div>
+      <label class="control-label dropdown dropdown-legend">
+        <div *ngIf="chartOptions && chartSeriesNames">
+          <button *ngIf="chartSeriesName" class="btn btn-legend btn-pink" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+            {{chartSeriesName}}
+            <span class="caret"></span>
+          </button>
+          <ul class="dropdown-menu">
+            <li *ngFor="let name of chartSeriesNames">
+              <a href="javascript:;" (click)="onChartSeriesChanged(name)">{{name}}</a>
+            </li>
+          </ul>
+        </div>
+      </label>
+      <div>
+        <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawLineChart()"></google-chart>
+      </div>
+    </div>
+    <div class="panel-body">
+      <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
+    </div>
+  </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

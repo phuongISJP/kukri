@@ -12,3 +12,4 @@ export * from './summary-reports.model';
 export * from './creative-report.model';
 export * from './device-report.model';
 export * from './monthly-device-report.model';
+export * from './daily-device-report.model';
