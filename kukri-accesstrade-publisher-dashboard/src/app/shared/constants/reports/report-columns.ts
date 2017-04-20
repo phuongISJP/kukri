@@ -1,0 +1,56 @@
+export enum reportColumnName {
+    date,
+    month,
+    impressions,
+    clicks,
+    clickThroughRate,
+    conversions,
+    conversionRate,
+    transactionAmount,
+    reward,
+    earningsPerClick,
+    creativeId,
+    creativeName,
+    campaignName,
+    deviceType
+};
+
+export const reportTableColumnNames: string[] = [
+    reportColumnName[reportColumnName.impressions],
+    reportColumnName[reportColumnName.clicks],
+    reportColumnName[reportColumnName.clickThroughRate],
+    reportColumnName[reportColumnName.conversions],
+    reportColumnName[reportColumnName.conversionRate],
+    reportColumnName[reportColumnName.transactionAmount],
+    reportColumnName[reportColumnName.reward],
+    reportColumnName[reportColumnName.earningsPerClick]
+];
+
+export module reportColumnType {
+    export const date: string[] = [reportColumnName[reportColumnName.date]];
+    export const month: string[] = [reportColumnName[reportColumnName.month]];
+    export const number: string[] = [
+        reportColumnName[reportColumnName.impressions],
+        reportColumnName[reportColumnName.clicks],
+        reportColumnName[reportColumnName.conversions],
+        reportColumnName[reportColumnName.transactionAmount],
+        reportColumnName[reportColumnName.reward],
+        reportColumnName[reportColumnName.earningsPerClick],
+        reportColumnName[reportColumnName.creativeId]
+    ];
+    export const percentage: string[] = [
+        reportColumnName[reportColumnName.clickThroughRate],
+        reportColumnName[reportColumnName.conversionRate]
+    ];
+};
+
+export const reportChartSeriesNames: string[] = [
+    reportColumnName[reportColumnName.impressions],
+    reportColumnName[reportColumnName.clicks],
+    reportColumnName[reportColumnName.clickThroughRate],
+    reportColumnName[reportColumnName.conversions],
+    reportColumnName[reportColumnName.conversionRate],
+    reportColumnName[reportColumnName.transactionAmount],
+    reportColumnName[reportColumnName.reward],
+    reportColumnName[reportColumnName.earningsPerClick]
+];

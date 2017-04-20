@@ -1,0 +1,9 @@
+import { reportColumnName, reportTableColumnNames, reportChartSeriesNames } from './report-columns';
+
+export const creativeReportTableColumnNames: string[] = ( [
+    reportColumnName[reportColumnName.creativeId],
+    reportColumnName[reportColumnName.creativeName],
+    reportColumnName[reportColumnName.campaignName]
+] ).concat( reportTableColumnNames );
+
+export const creativeReportChartSeriesNames: string[] = reportChartSeriesNames;

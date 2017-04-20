@@ -3,12 +3,15 @@ import * as moment from 'moment';
 
 @Injectable()
 export class MomentService {
+    readonly days: any = 'days';
     readonly week: any = 'week';
     readonly month: any = 'month';
-    readonly days: any = 'days';
+    readonly year: any = 'year';
     readonly longDateFormat: string = 'MMM DD, YYYY';
     readonly mediumDateFormat: string = 'MMM DD';
     readonly defaultDateFormat: string = 'YYYY-MM-DD';
+    readonly longMonthFormat: string = 'MMM YYYY';
+    readonly defaultMonthFormat: string = 'YYYY-MM';
     readonly dateRangeSeparator: string = ' ~ ';
 
     /**
@@ -37,8 +40,17 @@ export class MomentService {
      * @param {any} Date with type 'moment'.
      * @return {any} Date of a day in default format.
      */
-    formatDate( momentDate: any ): string {
-        return momentDate.format( this.defaultDateFormat );
+    formatDate( momentDate: any, dateFormat: string = this.defaultDateFormat ): string {
+        return momentDate.format( dateFormat );
+    }
+
+    /**
+     * Format the month by default format.
+     * @param {any} Date with type 'moment'.
+     * @return {any} Month of a day in default format.
+     */
+    formatMonth( momentDate: any, monthFormat: string = this.defaultMonthFormat ): string {
+        return momentDate.format( monthFormat );
     }
 
     /**
@@ -71,7 +83,7 @@ export class MomentService {
      * @param {string} Date in default format.
      * @return {any} Date of a day with type 'moment'.
      */
-    getMomentDate( date ): any {
+    getMomentDate( date: string ): any {
         return moment( date );
     }
 
@@ -151,6 +163,65 @@ export class MomentService {
      */
     getMomentEndDateOfLatestMonths( numberOfLatestMonths: number ): any {
         return moment().subtract( numberOfLatestMonths, this.month ).endOf( this.month );
+    }
+
+    /**
+     * Get the start date of this year with type 'moment'.
+     * @return {any} Date of a day with type 'moment'.
+     */
+    getMomentStartDateOfThisYear(): any {
+        return moment().startOf( this.year );
+    }
+
+    /**
+     * Get the end date of this year with type 'moment'.
+     * @return {any} Date of a day with type 'moment'.
+     */
+    getMomentEndDateOfThisYear(): any {
+        return moment().endOf( this.year );
+    }
+
+    /**
+     * Get the start date of latest years with type 'moment'.
+     * @param {string} Number of the latest years.
+     * @return {any} Date of a day with type 'moment'.
+     */
+    getMomentStartDateOfLatestYears( numberOfLatestYears: number ): any {
+        return moment().subtract( numberOfLatestYears, this.year ).startOf( this.year );
+    }
+
+    /**
+     * Get the end date of latest years with type 'moment'.
+     * @param {string} Number of the latest years.
+     * @return {any} Date of a day with type 'moment'.
+     */
+    getMomentEndDateOfLatestYears( numberOfLatestYears: number ): any {
+        return moment().subtract( numberOfLatestYears, this.year ).endOf( this.year );
+    }
+
+    /**
+     * Get the month n months before in default format.
+     * @param {string} Number of the months before.
+     * @return {any} Month in default format.
+     */
+    getMonthMonthsBefore( numberOfMonthsBefore: number ): string {
+        return this.formatMonth( this.getMomentStartDateOfLatestMonths( numberOfMonthsBefore ) );
+    }
+
+    /**
+     * Get the month of today in default format.
+     * @return {any} Month of today in default format.
+     */
+    getMonthToday(): string {
+        return this.formatMonth( this.getMomentDateToday() );
+    }
+
+    /**
+     * Get the month of date in specified format.
+     * @return {any} Month of date in specified format.
+     */
+    getMonthOfDateWithFormat( date: string, monthFormat: string ): string {
+        return this.formatMonth( this.getMomentDate( date ), monthFormat );
     }
 }
 

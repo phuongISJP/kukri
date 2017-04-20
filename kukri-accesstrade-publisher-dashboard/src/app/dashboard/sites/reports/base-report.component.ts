@@ -1,0 +1,116 @@
+import { Component } from '@angular/core';
+import { Observable } from 'rxjs';
+import { Campaign, ItemGroup, Item } from '../../../shared/models';
+import { conversionStatus, deviceTypes } from '../../../shared/constants';
+import { CreativeService, SiteService, CampaignService } from '../../../shared/services';
+
+export class BaseReportComponent {
+
+    // Radio buttons
+    conversionStatus = conversionStatus;
+    deviceTypes = deviceTypes;
+
+    // Autocomplete inputs
+    campaignsForSelector: ItemGroup[] = [];
+    hasCampaignChildren: boolean = false;
+    selectedCampaign: Item;
+    creativesForSelector: ItemGroup[] = [];
+    hasCreativeChildren: boolean = false;
+    selectedCreative: Item;
+
+    // Others
+    conditions: any;
+    isLoading: boolean;
+    isFailed: boolean;
+
+    constructor(
+        protected creativeService: CreativeService,
+        protected siteService: SiteService,
+        protected campaignService: CampaignService ) {
+    }
+
+    saveConditions( localStorageName: string ) {
+        localStorage.setItem( localStorageName, JSON.stringify( this.conditions ) );
+    }
+
+    loadConditions( localStorageName: string ) {
+        let conditions: any = JSON.parse( localStorage.getItem( localStorageName ) );
+        if ( !conditions ) {
+            return;
+        }
+
+        this.conditions = conditions;
+
+        if ( this.conditions.selectedCampaignId && Number( this.conditions.selectedCampaignId ) != 0 ) {
+            this.selectedCampaign = new Item( this.conditions.selectedCampaignName, this.conditions.selectedCampaignId );
+        }
+
+        if ( this.conditions.selectedCreativeId && Number( this.conditions.selectedCreativeId ) != 0 ) {
+            this.selectedCreative = new Item( this.conditions.selectedCreativeName, this.conditions.selectedCreativeId );
+        }
+    }
+
+    loadCampaigns() {
+        this.isLoading = true;
+
+        this.campaignService.listAffiliatedCampaigns( this.siteService.getCurrentSiteId() )
+            .flatMap(( campaigns: Campaign[] ) => {
+                for ( let i = 0; i < campaigns.length; i++ ) {
+                    this.campaignsForSelector.push( new ItemGroup( campaigns[i].name, campaigns[i].id ) );
+                }
+
+                let selectedCampaignId: number = Number( this.conditions.selectedCampaignId );
+                if ( selectedCampaignId > 0 ) {
+                    return this.creativeService.listCreativeSummaries( this.siteService.getCurrentSiteId(), selectedCampaignId );
+                } else {
+                    return Observable.of( undefined );
+                }
+            })
+            .subscribe(( creatives: ItemGroup[] ) => {
+                this.creativesForSelector = creatives;
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            });
+    }
+
+    loadCreatives( selectedCampaign: Item ) {
+        this.selectedCampaign = selectedCampaign;
+
+        if ( selectedCampaign && selectedCampaign.value ) {
+            this.isLoading = true;
+            this.conditions.selectedCampaignId = selectedCampaign.value.toString();
+            this.conditions.selectedCampaignName = selectedCampaign.name;
+
+            this.creativeService.listCreativeSummaries( this.siteService.getCurrentSiteId(), Number( this.conditions.selectedCampaignId ) ).subscribe(
+                ( creatives: ItemGroup[] ) => {
+                    this.creativesForSelector = creatives;
+                    this.isLoading = false;
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
+            );
+        } else {
+            this.conditions.selectedCampaignId = null;
+            this.conditions.selectedCampaignName = null;
+            this.creativesForSelector = [];
+            this.onCreativeChanged( null );
+        }
+    }
+
+    onCreativeChanged( selectedCreative: Item ) {
+        this.selectedCreative = selectedCreative;
+
+        if ( selectedCreative && selectedCreative.value ) {
+            this.conditions.selectedCreativeId = selectedCreative.value.toString();
+            this.conditions.selectedCreativeName = selectedCreative.name;
+        } else {
+            this.conditions.selectedCreativeId = null;
+            this.conditions.selectedCreativeName = null;
+        }
+    }
+}

@@ -1,31 +1,3 @@
-export enum customReportColumnName {
-    date,
-    impressions,
-    clicks,
-    clickThroughRate,
-    conversions,
-    conversionRate,
-    transactionAmount,
-    reward,
-    earningsPerClick
-};
-
-export module customReportColumnType {
-    export const date: number[] = [customReportColumnName.date];
-    export const number: number[] = [
-        customReportColumnName.impressions,
-        customReportColumnName.clicks,
-        customReportColumnName.conversions,
-        customReportColumnName.transactionAmount,
-        customReportColumnName.reward,
-        customReportColumnName.earningsPerClick
-    ];
-    export const percentage: number[] = [
-        customReportColumnName.clickThroughRate,
-        customReportColumnName.conversionRate
-    ];
-};
-
 export module conversionStatus {
     export const all: string = 'ALL';
     export const approved: string = 'APPROVED';
@@ -45,4 +17,6 @@ export const deviceTypes: string[] = [deviceType.all, deviceType.desktop, device
 
 export const dailyReportDefaultFromDateDaysBeforeToday: number = 6;
 export const dailyReportMaxDays: number = 180;
+export const monthlyReportMaxDays: number = 365;
+export const monthlyReportDefaultFromMonthsBefore: number = 11;
 export const reportMinDate: string = '2013-01-01';

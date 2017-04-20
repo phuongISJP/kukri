@@ -1,21 +1,5 @@
 export const googleChartsMediumDateFormat: string = 'MMM dd';
-
-// For table
-export const googleChartsTablePercentageNumberFormat: string = '2.2-2';
-export const googleChartsChartPercentageDecimalDigit: number = 2;
-export const googleChartsTableEmptyValue: string = '-';
-export module googleChartsTable {
-    export const chartType: string = 'Table';
-    export const options: any = {
-        width: '100%',
-        height: '100%',
-        page: 'enable'
-    };
-};
-
-// For chart
-export const googleChartsChartTooltipColumn: any = {role: 'tooltip'};
-export const googleChartsChartTooltipSeparator: string = '<br>';
+export const googleChartsChartTooltipColumn: any = { role: 'tooltip' };
 export const googleChartsChartSeriesColor: string = '#F44336';
 export const googleChartsChartComparisonSeriesColor: string = '#2196F3';
 export const googleChartsChartPercentageFormat: string = '#.#%';
@@ -31,7 +15,7 @@ export enum googleChartsChartColumn {
     tooltip,
     comparisonColumn,
     comparisonTooltip
-}
+};
 export module googleChartsLineChart {
     export const chartType: string = 'LineChart';
     export const options: any = {
@@ -51,7 +35,7 @@ export module googleChartsLineChart {
         },
         chartArea: {
             top: 20,
-            bottom: 40,
+            bottom: 20,
             left: 100,
             right: 100,
             width: "100%",
@@ -59,4 +43,3 @@ export module googleChartsLineChart {
         }
     };
 };
-

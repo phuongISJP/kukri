@@ -44,6 +44,9 @@
 .site-head ul.left-elems > li > .nav-trigger {
   margin-left: 5px;
 }
+.panel.background {
+  min-height: 600px;
+}
 
 
 /*
@@ -112,6 +115,18 @@
 }
 .btn-icon-circle:hover {
 	cursor: default;
+}
+.icon-primary {
+  color: #3f51b5;
+}
+.icon-success {
+  color: #4CAF50;
+}
+.icon-info {
+  color: #2196F3;
+}
+.icon-pink {
+  color: #E91E63;
 }
 
 
@@ -242,4 +257,54 @@
 */
 .certificate-image {
     max-height: 80px;
+}
+
+/*
+  Carousel styles.
+*/
+.carousel {
+  margin: 5px 10px;
+}
+.carousel-inner > .item > img, 
+.carousel-inner > .item > a > img{
+  margin: auto;
+}
+.carousel img {
+  max-height: 240px;
+  height: auto;
+  max-width: 800px;
+  width: auto;
+}
+.carousel-indicators {
+  width: auto;
+  margin-left: 0;
+  transform: translateX(-50%);
+}
+.carousel-indicators li {
+  float: right;
+  margin: 1px 4px;
+}
+.carousel-indicators .active {
+  margin: 0 3px;
+}
+@media all and (transform-3d), (-webkit-transform-3d) {
+  .carousel-inner > .item.next,
+  .carousel-inner > .item.active.right {
+    left: 0;
+    -webkit-transform: translate3d(100%, 0, 0);
+    transform: translate3d(100%, 0, 0);
+  }
+  .carousel-inner > .item.prev,
+  .carousel-inner > .item.active.left {
+    left: 0;
+    -webkit-transform: translate3d(-100%, 0, 0);
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+/*
+  Google charts styles
+*/
+google-chart.multiple-charts {
+  display: inline-block;
 }

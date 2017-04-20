@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CustomReports, CustomReport, Campaign, ItemGroup, CustomReportConditions } from '../../../../shared/models';
-import { customReportColumnName, customReportColumnType, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
+import { customReportChartSeriesNames, reportColumnName, reportColumnType, customReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 
@@ -11,55 +11,41 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 
 export class CustomReportComponent extends DateBasedReportComponent {
     conditions: CustomReportConditions;
+
+    // Goolge charts table
     report: CustomReport[];
     comparisonReport: CustomReport[];
+    tableOptions: any;
+
+    // Goolge charts chart
+    chartMajorAxis: string;
+    chartSeriesName: string;
+    chartSeriesNames: string[];
+    comparisonChartSeriesName: string;
+    chartOptions: any;
 
     constructor(
         private reportService: ReportService,
-        private campaignService: CampaignService,
-        googleChartsService: GoogleChartsService,
-        dateRangePickerService: DateRangePickerService,
-        momentService: MomentService,
+        private googleChartsService: GoogleChartsService,
         creativeService: CreativeService,
-        siteService: SiteService ) {
-        super( googleChartsService, dateRangePickerService, momentService, creativeService, siteService );
+        siteService: SiteService,
+        campaignService: CampaignService,
+        dateRangePickerService: DateRangePickerService,
+        momentService: MomentService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
-        this.reportColumnNameEnum = customReportColumnName;
-        this.chartMajorAxis = this.reportColumnNameEnum[customReportColumnName.date];
-        this.chartSeriesName = this.reportColumnNameEnum[customReportColumnName.conversions];
-        this.comparisonChartSeriesName = this.reportColumnNameEnum[customReportColumnName.conversions];
-        this.percentageTypeReportColumns = customReportColumnType.percentage;
-        this.dateTypeReportColumns = customReportColumnType.date;
+        this.chartMajorAxis = reportColumnName[reportColumnName.date];
+        this.chartSeriesName = reportColumnName[reportColumnName.conversions];
+        this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
+        this.chartSeriesNames = customReportChartSeriesNames;
     }
 
     ngOnInit() {
-        this.isLoading = true;
-
         this.initConditions();
         this.loadConditions( localStorageName.customReport );
-        this.initDateRangePickers( this.conditions.fromDate, this.conditions.toDate );
-
-        this.campaignService.listAffiliatedCampaigns( this.siteService.getCurrentSiteId() )
-            .flatMap(( campaigns: Campaign[] ) => {
-                for ( let i = 0; i < campaigns.length; i++ ) {
-                    this.campaignsForSelector.push( new ItemGroup( campaigns[i].name, campaigns[i].id ) );
-                }
-
-                let selectedCampaignId: number = Number( this.conditions.selectedCampaignId );
-                if ( selectedCampaignId > 0 ) {
-                    return this.creativeService.listCreativeSummaries( this.siteService.getCurrentSiteId(), selectedCampaignId );
-                } else {
-                    return Observable.of( undefined );
-                }
-            })
-            .subscribe(( creatives: ItemGroup[] ) => {
-                this.creativesForSelector = creatives;
-                this.isLoading = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            });
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
+        this.initComparisonDateRangePicker( this.conditions.compareFromDate, this.conditions.compareToDate );
+        this.loadCampaigns();
     }
 
     initConditions() {
@@ -68,12 +54,28 @@ export class CustomReportComponent extends DateBasedReportComponent {
         this.conditions = new CustomReportConditions( fromDate, toDate );
     }
 
+    onComparisonChartSeriesChanged( selectedChartComparisonSeriesName: string ) {
+        this.comparisonChartSeriesName = selectedChartComparisonSeriesName;
+        this.drawComparisonChart();
+    }
+
+    onChartSeriesChanged( selectedChartSeriesName: string ) {
+        this.chartSeriesName = selectedChartSeriesName;
+
+        if ( this.conditions.isDateRangeComparison ) {
+            this.comparisonChartSeriesName = selectedChartSeriesName;
+        }
+
+        this.drawComparisonChart();
+    }
+
     showReport() {
         this.isLoading = true;
 
         this.reportService.getCustomReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
             ( customReports: CustomReports ) => {
                 this.report = customReports.report;
+                this.saveConditions( localStorageName.customReport );
                 if ( !this.report || this.report.length == 0 ) {
                     this.isLoading = false;
                     return;
@@ -82,20 +84,15 @@ export class CustomReportComponent extends DateBasedReportComponent {
                 this.isInDateRangeComparison = this.conditions.isDateRangeComparison;
                 if ( this.isInDateRangeComparison ) {
                     this.comparisonReport = customReports.comparisonReport;
-                    this.comparisonChartSeriesName = customReportColumnName[customReportColumnName.conversions];
+                    this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
                 } else {
                     this.comparisonReport = customReports.report;
-                    this.comparisonChartSeriesName = customReportColumnName[customReportColumnName.clicks];
+                    this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
                 }
-                this.chartSeriesName = customReportColumnName[customReportColumnName.conversions];
-                this.chartSeriesNames = Object.getOwnPropertyNames( this.report[0] );
-                this.chartSeriesNames.splice( customReportColumnName.date, 1 );
-                this.tableColumnNames = Object.getOwnPropertyNames( this.report[0] );
 
                 this.drawTable();
-                this.drawChart();
+                this.drawComparisonChart();
 
-                this.saveConditions( localStorageName.customReport );
                 this.isLoading = false;
             },
             error => {
@@ -103,5 +100,28 @@ export class CustomReportComponent extends DateBasedReportComponent {
                 this.isLoading = false;
             }
         );
+    }
+
+    drawTable() {
+        this.tableOptions = this.googleChartsService.getTableOptions( this.report, customReportTableColumnNames );
+    }
+
+    drawComparisonChart() {
+        let isColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.chartSeriesName ) >= 0;
+        let isComparisonColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.comparisonChartSeriesName ) >= 0;
+        this.chartOptions = this.googleChartsService.getComparisonChartOptions(
+            this.report,
+            this.comparisonReport,
+            this.conditions.fromDate,
+            this.conditions.toDate,
+            this.conditions.compareFromDate,
+            this.conditions.compareToDate,
+            this.momentService.longMonthFormat,
+            this.chartMajorAxis,
+            this.chartSeriesName,
+            this.comparisonChartSeriesName,
+            isColumnPercentageType,
+            isComparisonColumnPercentageType,
+            this.isInDateRangeComparison )
     }
 }

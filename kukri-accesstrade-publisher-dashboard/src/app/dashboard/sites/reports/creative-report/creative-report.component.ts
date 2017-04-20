@@ -1,16 +1,107 @@
 import { Component } from '@angular/core';
-import { CAMPAIGNS } from '../../../../shared/mocks/campaigns';
-import { CATEGORIES } from '../../../../shared/mocks/categories';
-
-/**
-*	This class represents the lazy loaded HomeComponent.
-*/
+import { Observable } from 'rxjs';
+import { CreativeReport, DailyReportConditions } from '../../../../shared/models';
+import { googleChartsBarChartColumn, googleChartsBarChart, googleChartsTable, reportColumnType, reportColumnName, creativeReportChartSeriesNames, creativeReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
+import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
+import { DateBasedReportComponent } from '../date-based-report.component';
 
 @Component( {
     templateUrl: 'creative-report.component.html'
 })
 
-export class CreativeReportComponent {
-    campaigns = CAMPAIGNS;
-    categories = CATEGORIES;
+export class CreativeReportComponent extends DateBasedReportComponent {
+    conditions: DailyReportConditions;
+
+    // Goolge charts table
+    report: CreativeReport[];
+    tableOptions: any;
+
+    // Goolge charts chart
+    chartMajorAxis: string;
+    chartSeriesName: string;
+    chartSeriesNames: string[];
+    chartOptions: any;
+    barNumberOption: any = googleChartsBarChart.barNumberOption;
+    isFullChartShown: boolean = false;
+
+    constructor(
+        private reportService: ReportService,
+        private googleChartsService: GoogleChartsService,
+        dateRangePickerService: DateRangePickerService,
+        momentService: MomentService,
+        creativeService: CreativeService,
+        siteService: SiteService,
+        campaignService: CampaignService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+
+        this.chartMajorAxis = reportColumnName[reportColumnName.creativeName];
+        this.chartSeriesName = reportColumnName[reportColumnName.conversions];
+        this.chartSeriesNames = creativeReportChartSeriesNames;
+    }
+
+    ngOnInit() {
+        this.initConditions();
+        this.loadConditions( localStorageName.creativeReport );
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
+        this.loadCampaigns();
+    }
+
+    initConditions() {
+        let fromDate: string = this.momentService.getDateDaysBefore( dailyReportDefaultFromDateDaysBeforeToday );
+        let toDate: string = this.momentService.getDateToday();
+        this.conditions = new DailyReportConditions( fromDate, toDate );
+    }
+
+    onChartSeriesChanged( selectedChartSeriesName: string ) {
+        this.chartSeriesName = selectedChartSeriesName;
+        this.drawBarChart();
+    }
+
+    showFullChart() {
+        this.isFullChartShown = true;
+        this.drawBarChart();
+    }
+
+    showTopChart() {
+        this.isFullChartShown = false;
+        this.drawBarChart();
+    }
+
+    showReport() {
+        this.isLoading = true;
+
+        this.reportService.getCreativeReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
+            ( creativeReports: CreativeReport[] ) => {
+                this.report = creativeReports;
+                this.saveConditions( localStorageName.creativeReport );
+                if ( !this.report || this.report.length == 0 ) {
+                    this.isLoading = false;
+                    return;
+                }
+
+                this.drawTable();
+                this.drawBarChart();
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
+    }
+
+    drawTable() {
+        this.tableOptions = this.googleChartsService.getTableOptions( this.report, creativeReportTableColumnNames );
+    }
+
+    drawBarChart() {
+        let isColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.chartSeriesName ) >= 0;
+
+        let maxBarNumber = Math.min( googleChartsBarChart.defaultBarNumber, this.report.length );
+        if ( this.isFullChartShown ) {
+            maxBarNumber = this.report.length;
+        }
+
+        this.chartOptions = this.googleChartsService.getBarChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName, isColumnPercentageType, maxBarNumber )
+    }
 }
