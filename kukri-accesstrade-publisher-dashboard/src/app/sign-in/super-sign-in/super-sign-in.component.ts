@@ -20,8 +20,9 @@ export class SuperSignInComponent {
             let splitToken = this.cryptoService.decryptAES256(token, this.aes256SuperSignInKey, this.aes256SuperSignInIV).split(":");
             let email = splitToken[0];
             let authorization = splitToken[1].substring(0, 64);
-            
-            this.authService.superLogin( email, authorization ).subscribe(
+           
+            this.authService.signOut();
+            this.authService.authenticate( email, authorization ).subscribe(
                 success => {
                     this.jwtService.loadAuthInfo();
                     this.router.navigate( ['/dashboard'] );
