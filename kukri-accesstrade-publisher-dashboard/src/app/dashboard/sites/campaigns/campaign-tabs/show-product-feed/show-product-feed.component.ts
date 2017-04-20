@@ -39,8 +39,4 @@ export class ShowProductFeedComponent {
             this.isFailed = true;
         }
     }
-    
-    copyMessage() {
-        alert("Copy Success");
-    }
 }
