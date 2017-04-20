@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
-import { CustomReports, CustomReport, Campaign, ItemGroup, CustomReportConditions } from '../../../../shared/models';
+import { CustomReports, CustomReport, CustomReportConditions } from '../../../../shared/models';
 import { customReportChartSeriesNames, reportColumnName, reportColumnType, customReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
@@ -116,7 +116,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
             this.conditions.toDate,
             this.conditions.compareFromDate,
             this.conditions.compareToDate,
-            this.momentService.longMonthFormat,
+            this.momentService.mediumDateFormat,
             this.chartMajorAxis,
             this.chartSeriesName,
             this.comparisonChartSeriesName,

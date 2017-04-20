@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
-import { CreativeReport, DailyReportConditions } from '../../../../shared/models';
+import { CreativeReport, CreativeReportConditions } from '../../../../shared/models';
 import { googleChartsBarChartColumn, googleChartsBarChart, googleChartsTable, reportColumnType, reportColumnName, creativeReportChartSeriesNames, creativeReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
@@ -10,7 +10,7 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 })
 
 export class CreativeReportComponent extends DateBasedReportComponent {
-    conditions: DailyReportConditions;
+    conditions: CreativeReportConditions;
 
     // Goolge charts table
     report: CreativeReport[];
@@ -49,7 +49,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     initConditions() {
         let fromDate: string = this.momentService.getDateDaysBefore( dailyReportDefaultFromDateDaysBeforeToday );
         let toDate: string = this.momentService.getDateToday();
-        this.conditions = new DailyReportConditions( fromDate, toDate );
+        this.conditions = new CreativeReportConditions( fromDate, toDate );
     }
 
     onChartSeriesChanged( selectedChartSeriesName: string ) {

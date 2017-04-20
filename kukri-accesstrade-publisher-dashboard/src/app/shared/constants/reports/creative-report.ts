@@ -7,3 +7,9 @@ export const creativeReportTableColumnNames: string[] = ( [
 ] ).concat( reportTableColumnNames );
 
 export const creativeReportChartSeriesNames: string[] = reportChartSeriesNames;
+
+export const dailyCreativeReportTableColumnNames: string[] = ( [
+    reportColumnName[reportColumnName.date]
+] ).concat( reportTableColumnNames );
+
+export const dailyCreativeReportChartSeriesNames: string[] = reportChartSeriesNames;
