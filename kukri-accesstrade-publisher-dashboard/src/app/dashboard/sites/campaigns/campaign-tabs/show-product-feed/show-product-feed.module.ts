@@ -2,6 +2,8 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { LoaderModule } from '../../../../../shared/modules';
+import { ClipModule } from 'ng2-clip';
+import { FormsModule } from '@angular/forms';
 
 import { ShowProductFeedComponent } from './show-product-feed.component';
 
@@ -9,7 +11,9 @@ import { ShowProductFeedComponent } from './show-product-feed.component';
     imports: [
         CommonModule,
         RouterModule,
-        LoaderModule
+        LoaderModule,
+        ClipModule,
+        FormsModule
     ],
     declarations: [ShowProductFeedComponent],
     exports: [ShowProductFeedComponent]

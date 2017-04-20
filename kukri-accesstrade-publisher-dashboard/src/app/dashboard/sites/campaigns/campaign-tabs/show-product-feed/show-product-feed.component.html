@@ -1,4 +1,5 @@
-<div *ngIf="isFailed" class="alert alert-danger">Failed to show the product feed. Please try again.</div>
+<div *ngIf="isFailed" class="alert alert-danger">Failed to show/copy the product feed. Please try again.</div>
+<div *ngIf="isCopied" class="alert alert-success">URL of {{productFeedUrl}} has been copied.</div>
 <table class="table table-hover">
   <thead>
     <tr>
@@ -9,17 +10,20 @@
   <tbody>
     <tr>
       <td>
-        https://member.accesstrade.in.th/api/p/site/1/campaign/40/product/search/all/9da96d7b65588378e9a634cff0e971b8?
+        <ul *ngIf="productFeedUrl">
+          <li>Product Feed Url</li>
+          {{productFeedUrl}}
+        </ul>
+        <div *ngIf="!productFeedUrl" class="alert alert-warning">
+          No product feed is available for this campaign.
+        </div>
       </td>
       <td>
-        <h3>
-          <button class="btn btn-info fa fa-copy icon" title="Copy" type="button"></button>
-          <button class="btn btn-success fa fa-download icon" title="download" type="button"></button>
+        <h3 *ngIf="productFeedUrl">
+          <button clip="{{productFeedUrl}}" class="btn btn-info fa fa-copy icon" title="Copy" type="button" (onClip)="onCopy($event)"></button>
+          <a href="{{productFeedUrl}}"><button class="btn btn-success fa fa-download icon" title="Download" type="button"></button></a>
         </h3>
       </td>
-    </tr>
-    <tr>
-      <td colspan="3">There is no product feed available at the moment.</td>
     </tr>
   </tbody>
 </table>
