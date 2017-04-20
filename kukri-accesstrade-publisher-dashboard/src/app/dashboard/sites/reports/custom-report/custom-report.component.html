@@ -27,14 +27,9 @@
         </div>
         <div class="row">
           <div class="form-group">
-            <label class="col-md-1 control-label">Device</label>
-            <div class="col-md-3 control-label">
-              <div class="ui-radio ui-radio-success text-left">
-                <label *ngFor="let deviceType of deviceTypes" class="ui-radio-inline">
-                  <input type="radio" name="selectedDeviceType" value="{{deviceType}}" [(ngModel)]="conditions.selectedDeviceType">
-                  <span>{{deviceType}}</span>
-                </label>
-              </div>
+            <label class="col-md-1 control-label">Campaign</label>
+            <div class="col-md-3">
+              <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="loadCreatives($event)"></single-autocomplete>
             </div>
             <label class="col-md-2 control-label">Conversion status</label>
             <div class="col-md-3 control-label">
@@ -53,13 +48,18 @@
         </div>
         <div class="row">
           <div class="form-group">
-            <label class="col-md-1 control-label">Campaign</label>
-            <div class="col-md-3">
-              <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="loadCreatives($event)"></single-autocomplete>
-            </div>
-            <label class="col-md-2 control-label">Creative</label>
+            <label class="col-md-1 control-label">Creative</label>
             <div class="col-md-3">
               <single-autocomplete name="campaign" [hasChildren]="hasCreativeChildren" [selectedItem]="selectedCreative" [itemGroups]="creativesForSelector" (onItemChanged)="onCreativeChanged($event)"></single-autocomplete>
+            </div>
+            <label class="col-md-2 control-label">Device</label>
+            <div class="col-md-3 control-label">
+              <div class="ui-radio ui-radio-success text-left">
+                <label *ngFor="let deviceType of deviceTypes" class="ui-radio-inline">
+                  <input type="radio" name="selectedDeviceType" value="{{deviceType}}" [(ngModel)]="conditions.selectedDeviceType">
+                  <span>{{deviceType}}</span>
+                </label>
+              </div>
             </div>
             <div class="col-md-1 control-label"></div>
             <div class="col-md-1 control-label">

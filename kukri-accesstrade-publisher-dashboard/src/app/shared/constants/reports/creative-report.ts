@@ -3,6 +3,7 @@ import { reportColumnName, reportTableColumnNames, reportChartSeriesNames } from
 export const creativeReportTableColumnNames: string[] = ( [
     reportColumnName[reportColumnName.creativeId],
     reportColumnName[reportColumnName.creativeName],
+    reportColumnName[reportColumnName.campaignId],
     reportColumnName[reportColumnName.campaignName]
 ] ).concat( reportTableColumnNames );
 

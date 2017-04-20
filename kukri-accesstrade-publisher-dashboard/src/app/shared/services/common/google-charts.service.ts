@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { PercentPipe, DatePipe } from '@angular/common';
 import { MomentService } from './moment.service';
-import { MonthlyDeviceReport, DailyDeviceReport } from '../../models';
+import { MonthlyDeviceReport, DailyDeviceReport, CreativeReport } from '../../models';
 import {
     googleChartsMediumDateFormat,
     googleChartsTable,
@@ -26,6 +26,7 @@ import {
     reportColumnName,
     monthlyDeviceReportTableColumnNames,
     dailyDeviceReportTableColumnNames,
+    creativeReportTableColumnNames,
     deviceReportDeviceType,
     deviceReportDeviceTypes,
     deviceReportPageSize,
@@ -145,6 +146,34 @@ export class GoogleChartsService {
             chartType: googleChartsTable.chartType,
             dataTable: data,
             options: googleChartsTable.options
+        };
+    }
+    
+    /**
+     * Get google charts creative table options. 
+     * @param {CreativeReport[]} A json array.
+     * @return {Object} Generated google charts creative table options.
+     */
+    getCreativeTableOptions( reports: CreativeReport[] ): Object {
+        let data: any[][] = this.jsonArrayToCreativeDataTable( reports );
+
+        let percentageColumnIndexNumbers: number[] = [];
+        for ( let i: number = 0; i < creativeReportTableColumnNames.length; i++ ) {
+            if ( reportColumnType.percentage.indexOf( creativeReportTableColumnNames[i] ) >= 0 ) {
+                percentageColumnIndexNumbers.push( i );
+            }
+        }
+        this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
+
+        data.unshift( creativeReportTableColumnNames );
+
+        let options: any = googleChartsTable.options;
+        options.pageSize = deviceReportPageSize;
+
+        return {
+            chartType: googleChartsTable.chartType,
+            dataTable: data,
+            options: options
         };
     }
 
@@ -330,6 +359,33 @@ export class GoogleChartsService {
             }
         };
 
+        return dataTableArray;
+    }
+    
+    /**
+     * Transform a json array to an array in google charts data table format for creative report. 
+     * @param {CreativeReport[]} A json array.
+     * @return {any[][]} An array in google charts data table format.
+     */
+    jsonArrayToCreativeDataTable( creativeReports: CreativeReport[] ): any[][] {
+        let dataTableArray: any[][] = new Array( creativeReports.length );
+
+        for ( let i: number = 0; i < dataTableArray.length; i++ ) {
+            dataTableArray[i] = [];
+
+            for ( let columnName of creativeReportTableColumnNames ) {
+                
+                if (columnName == reportColumnName[reportColumnName.creativeId] || columnName == reportColumnName[reportColumnName.creativeName]) {
+                    dataTableArray[i].push( { 
+                        v: creativeReports[i][columnName], 
+                        f: `<a href="/#/dashboard/sites/reports/creative/daily/${creativeReports[i].campaignId}/${creativeReports[i].campaignName}/${creativeReports[i].creativeId}/${creativeReports[i].creativeName}">${creativeReports[i][columnName]}</a>`
+                    });
+                } else {
+                    dataTableArray[i].push( creativeReports[i][columnName] );
+                }
+            }
+        };
+        
         return dataTableArray;
     }
 

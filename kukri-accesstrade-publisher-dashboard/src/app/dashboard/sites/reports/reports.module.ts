@@ -6,7 +6,7 @@ import { ReportsComponent } from './reports.component';
 import { DailyDeviceReportModule } from './device-report/daily-device-report.module';
 import { MonthlyDeviceReportModule } from './device-report/monthly-device-report.module';
 import { CreativeReportModule } from './creative-report/creative-report.module';
-import { CreativeDailyReportModule } from './creative-report/creative-daily-report.module';
+import { DailyCreativeReportModule } from './creative-report/daily-creative-report.module';
 import { DailyReportModule } from './daily-report/daily-report.module';
 import { MonthlyReportModule } from './monthly-report/monthly-report.module';
 import { CustomReportModule } from './custom-report/custom-report.module';
@@ -23,7 +23,7 @@ import { CheckboxNamesPipe, CheckboxFilterPipe } from '../../../shared/pipes';
         DailyDeviceReportModule,
         MonthlyDeviceReportModule,
         CreativeReportModule,
-        CreativeDailyReportModule,
+        DailyCreativeReportModule,
         DailyReportModule,
         MonthlyReportModule,
         CustomReportModule,

@@ -41,8 +41,8 @@
         </div>
       </form>
     </div>
-    <div *ngIf="this.report && this.report.length == 0" class="panel-body">No report data is available for these criteria at the moment.</div>
-    <div *ngIf="this.report && this.report.length > 0" class="panel-body">
+    <div *ngIf="report && report.length == 0" class="panel-body">No report data is available for these criteria at the moment.</div>
+    <div *ngIf="report && report.length > 0" class="panel-body">
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && barNumberOption">
           <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-danger]="!isInDateRangeComparison" [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
@@ -73,7 +73,7 @@
         <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawBarChart()"></google-chart>
       </div>
     </div>
-    <div *ngIf="this.report && this.report.length > 0" class="panel-body">
+    <div class="panel-body">
       <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
     </div>
   </div>

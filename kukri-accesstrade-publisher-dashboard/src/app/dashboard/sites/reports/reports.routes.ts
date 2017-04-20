@@ -3,7 +3,7 @@ import { ReportsComponent } from './reports.component';
 import { MonthlyDeviceReportComponent } from './device-report/monthly-device-report.component';
 import { DailyDeviceReportComponent } from './device-report/daily-device-report.component';
 import { CreativeReportComponent } from './creative-report/creative-report.component';
-import { CreativeDailyReportComponent } from './creative-report/creative-daily-report.component';
+import { DailyCreativeReportComponent } from './creative-report/daily-creative-report.component';
 import { DailyReportComponent } from './daily-report/daily-report.component';
 import { MonthlyReportComponent } from './monthly-report/monthly-report.component';
 import { CustomReportComponent } from './custom-report/custom-report.component';
@@ -39,8 +39,8 @@ export const ReportsRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: 'creative/daily',
-                component: CreativeDailyReportComponent,
+                path: 'creative/daily/:campaignId/:campaignName/:creativeId/:creativeName',
+                component: DailyCreativeReportComponent,
                 pathMatch: 'full'
             },
             {

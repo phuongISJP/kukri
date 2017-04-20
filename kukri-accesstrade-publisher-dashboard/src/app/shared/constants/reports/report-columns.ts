@@ -11,6 +11,7 @@ export enum reportColumnName {
     earningsPerClick,
     creativeId,
     creativeName,
+    campaignId,
     campaignName,
     deviceType
 };

@@ -91,7 +91,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.report, creativeReportTableColumnNames );
+        this.tableOptions = this.googleChartsService.getCreativeTableOptions( this.report );
     }
 
     drawBarChart() {
@@ -102,6 +102,6 @@ export class CreativeReportComponent extends DateBasedReportComponent {
             maxBarNumber = this.report.length;
         }
 
-        this.chartOptions = this.googleChartsService.getBarChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName, isColumnPercentageType, maxBarNumber )
+        this.chartOptions = this.googleChartsService.getBarChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName, isColumnPercentageType, maxBarNumber );
     }
 }
