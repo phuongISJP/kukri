@@ -6,6 +6,7 @@ export class ConversionReportConditions {
     public selectedPeriodBase: string;
     public selectedConversionStatus = new Array<string>();
     public selectedCampaignId: number;
+    public selectedCampaignName: string;
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;

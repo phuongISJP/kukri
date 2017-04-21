@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CAMPAIGNS } from '../../../../shared/mocks/campaigns';
 import { CATEGORIES } from '../../../../shared/mocks/categories';
-import { conversionReportColumnName, conversionReportColumnType,  dailyReportDefaultFromDateDaysBeforeToday, periodBase, conversionStatus, googleChartsTable } from '../../../../shared/constants';
+import { conversionReportColumnName, conversionReportColumnType, localStorageName, dailyReportDefaultFromDateDaysBeforeToday, periodBase, conversionStatus, googleChartsTable } from '../../../../shared/constants';
 import { ReportService, CampaignService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { Campaign, ItemGroup, Item, ConversionReportConditions, ConversionReport } from '../../../../shared/models'
 
@@ -24,8 +24,6 @@ export class ConversionReportComponent {
     selectedCampaign: Item;
     hasCampaignChildren: boolean = false;
     campaignsForSelector: ItemGroup[] = [];
-    campaigns = CAMPAIGNS;
-    categories = CATEGORIES;
     conversionReports: ConversionReport[];
     tableOptions: any;
     conversionReportColumnName = conversionReportColumnName;
@@ -43,6 +41,8 @@ export class ConversionReportComponent {
     ngOnInit() {
         this.initColumnNames();
         this.initConditions();
+        this.loadConditions( localStorageName.conversionReport );
+        this.dateRangePicker = this.dateRangePickerService.generateOptions( this.conditions.fromDate, this.conditions.toDate );
         this.loadCampaigns();
     }
     
@@ -58,8 +58,20 @@ export class ConversionReportComponent {
     initConditions() {
         let fromDate: string = this.momentService.getDateDaysBefore( dailyReportDefaultFromDateDaysBeforeToday );
         let toDate: string = this.momentService.getDateToday();
-        this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate );
         this.conditions = new ConversionReportConditions( fromDate, toDate );
+    }
+    
+    loadConditions( localStorageName: string ) {
+        let conditions: any = JSON.parse( localStorage.getItem( localStorageName ) );
+        if ( !conditions ) {
+            return;
+        }
+
+        this.conditions = conditions;
+
+        if ( this.conditions.selectedCampaignId && Number( this.conditions.selectedCampaignId ) != 0 ) {
+            this.selectedCampaign = new Item( this.conditions.selectedCampaignName, this.conditions.selectedCampaignId );
+        }
     }
     
     loadCampaigns() {
@@ -87,6 +99,7 @@ export class ConversionReportComponent {
         this.isFailed = false;
         this.reportService.getConversionReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
             ( conversionReports: ConversionReport[] ) => {
+                localStorage.setItem( localStorageName.conversionReport, JSON.stringify( this.conditions ) );
                 this.conversionReports = conversionReports;
                 this.drawTable();
                 this.isLoading = false;
@@ -113,8 +126,10 @@ export class ConversionReportComponent {
         this.selectedCampaign = selectedCampaign;
         if (selectedCampaign != null) {
             this.conditions.selectedCampaignId = Number( selectedCampaign.value );
+            this.conditions.selectedCampaignName = selectedCampaign.name;
         } else {
             this.conditions.selectedCampaignId = null;
+            this.conditions.selectedCampaignName = null;
         }
     }
     

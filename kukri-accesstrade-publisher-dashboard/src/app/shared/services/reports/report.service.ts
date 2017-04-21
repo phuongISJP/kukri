@@ -98,7 +98,7 @@ export class ReportService {
                                     `periodBase=${conditions.selectedPeriodBase}`];
     
         if ( conditions.selectedConversionStatus.length > 0 ) {
-            parameters.push( `conversionStatus=${conditions.selectedConversionStatus.join("|")}` );
+            parameters.push( `conversionStatuses=${conditions.selectedConversionStatus.join("|")}` );
         }
         
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {

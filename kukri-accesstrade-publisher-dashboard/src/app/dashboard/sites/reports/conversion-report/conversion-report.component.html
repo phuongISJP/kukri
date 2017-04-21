@@ -38,13 +38,13 @@
                         <div class="col-md-4 control-label">
                             <div class="ui-checkbox ui-checkbox-success text-left">
                                 <label class="ui-checkbox-inline">
-                                  <input type="checkbox" name="selectedConversionStatus" value="{{conversionStatus.approved}}" (change)="selectConversionStatus($event)">
+                                  <input type="checkbox" name="selectedConversionStatus" value="{{conversionStatus.approved}}" (change)="selectConversionStatus($event)" [checked]="conditions.selectedConversionStatus.indexOf(conversionStatus.approved, 0) > 0">
                                   <span>Approved</span>
                                 </label> <label class="ui-checkbox-inline"> 
-                                  <input type="checkbox" name="selectedConversionStatus" value="{{conversionStatus.pending}}" (change)="selectConversionStatus($event)">
+                                  <input type="checkbox" name="selectedConversionStatus" value="{{conversionStatus.pending}}" (change)="selectConversionStatus($event)" [checked]="conditions.selectedConversionStatus.indexOf(conversionStatus.pending, 0) > 0">
                                   <span>Pending</span>
                                 </label> <label class="ui-checkbox-inline"> 
-                                  <input type="checkbox" name="selectedConversionStatus" value="{{conversionStatus.rejected}}" (change)="selectConversionStatus($event)">
+                                  <input type="checkbox" name="selectedConversionStatus" value="{{conversionStatus.rejected}}" (change)="selectConversionStatus($event)" [checked]="conditions.selectedConversionStatus.indexOf(conversionStatus.rejected, 0) > 0">
                                   <span>Rejected</span>
                                 </label>
                             </div>
