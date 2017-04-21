@@ -96,7 +96,6 @@ export class DateRangePickerService {
         return {
             options: {
                 singleDatePicker: true,
-                showDropdowns: true,
                 startDate: this.momentService.getMomentDate( date ),
                 endDate: this.momentService.getMomentDate( date ),
                 locale: {
