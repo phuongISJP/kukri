@@ -1,0 +1,36 @@
+import { Component } from '@angular/core';
+import { BaseReportComponent } from './base-report.component';
+import { CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService } from '../../../shared/services';
+
+export class DateBasedReportComponent extends BaseReportComponent {
+    dateRangePicker: any;
+    compareDateRangePicker: any;
+    isInDateRangeComparison: boolean;
+
+    constructor(
+        creativeService: CreativeService,
+        siteService: SiteService,
+        campaignService: CampaignService,
+        protected dateRangePickerService: DateRangePickerService,
+        protected momentService: MomentService ) {
+        super( creativeService, siteService, campaignService );
+    }
+    
+    initDateRangePicker( fromDate: string, toDate: string ) {
+        this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate );
+    }
+
+    initComparisonDateRangePicker( compareFromDate: string, compareToDate: string ) {
+        this.compareDateRangePicker = this.dateRangePickerService.generateOptions( compareFromDate, compareToDate );
+    }
+
+    onDateRangeSelected( momentRange: any ) {
+        this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
+        this.conditions.toDate = this.momentService.formatDate( momentRange.end );
+    }
+
+    onCompareDateRangeSelected( momentRange: any ) {
+        this.conditions.compareFromDate = this.momentService.formatDate( momentRange.start );
+        this.conditions.compareToDate = this.momentService.formatDate( momentRange.end );
+    }
+}

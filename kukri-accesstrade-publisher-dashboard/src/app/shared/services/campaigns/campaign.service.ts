@@ -74,4 +74,12 @@ export class CampaignService {
     getCampaignDetails( siteId: number, campaignId: number ): Observable<Campaign> {
         return this.apiService.getData( `/v1/campaigns/${campaignId}?siteId=${siteId}` );
     }
+
+    getPromotedCampaigns(): Observable<Campaign[]> {
+        return this.apiService.getData( `/v1/campaigns/promoted` );
+    }
+    
+    getLatestCampaigns(): Observable<Campaign[]> {
+        return this.apiService.getData( `/v1/campaigns/latest` );
+    }
 }

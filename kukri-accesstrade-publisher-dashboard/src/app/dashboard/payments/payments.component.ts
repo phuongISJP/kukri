@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 
-import { PaymentsService } from '../../shared/services'
+import { PaymentsService, MomentService, DateRangePickerService } from '../../shared/services'
 import { Payment, Month } from '../../shared/models';
 import { NumberPipe } from '../../shared/pipes'
 import { env } from '../../../environments/environment';
-import { PaymentStatus } from '../../shared/constants'
+import { PaymentStatus, monthlyReportDefaultFromMonthsBefore } from '../../shared/constants'
 import * as moment from 'moment';
 
 @Component( {
@@ -12,13 +12,8 @@ import * as moment from 'moment';
 })
 
 export class PaymentsComponent {
-    fromMonth: Date;
-    toMonth: Date;
     isLoading: boolean = true;
     payments: Payment[];
-    datePickerMode: string = "month";
-    showFromMonthPicker: boolean = false;
-    showToMonthPicker: boolean = false;
     minimunAmount: number = env.minimumAmount;
     currencyCode: string = env.currencyCode;
     paymentStatus = PaymentStatus;
@@ -29,13 +24,18 @@ export class PaymentsComponent {
     reportedProblemMonth: string;
     requestSuccessedContents: string;
     requestFailedContents: string;
+    monthRangePicker: any;
+    fromMonth: string;
+    toMonth: string;
     
-    constructor(private paymentsService: PaymentsService, private numberPipe: NumberPipe) {
+    constructor(private paymentsService: PaymentsService,
+            private numberPipe: NumberPipe,
+            private momentService: MomentService,
+            private dateRangePickerService: DateRangePickerService) {
     }
     
     ngOnInit() {
-        this.fromMonth = moment(new Date()).add(-1, 'year').toDate();
-        this.toMonth = new Date();
+        this.initMonthRangePicker();
         this.getPayments();
     }
     
@@ -43,6 +43,17 @@ export class PaymentsComponent {
         this.isSuccessed = false;
         this.isFailed = false;
         this.getPayments();
+    }
+    
+    initMonthRangePicker() {
+        this.fromMonth = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
+        this.toMonth = this.momentService.getMonthToday();
+        this.monthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( this.fromMonth, this.toMonth );
+    }
+    
+    onMonthRangeSelected( momentRange: any ) {
+        this.fromMonth = this.momentService.formatMonth( momentRange.start );
+        this.toMonth = this.momentService.formatMonth( momentRange.end );
     }
     
     getPayments() {
@@ -59,22 +70,6 @@ export class PaymentsComponent {
                 this.isLoading = false;
             }
         )
-    }
-    
-    changeShowFromMonthPicker() {
-        if (this.showFromMonthPicker == true) {
-            this.showFromMonthPicker = false;
-        } else {
-            this.showFromMonthPicker = true;
-        }
-    }
-    
-    changeShowToMonthPicker() {
-        if (this.showToMonthPicker == true) {
-            this.showToMonthPicker = false;
-        } else {
-            this.showToMonthPicker = true;
-        }
     }
     
     requestPayments(rewardMonth) {
@@ -134,17 +129,26 @@ export class PaymentsComponent {
         );
     }
     
-    getRequestPayoutConfirmationMessage(payment: Payment): string {
+    payoutConfirmation(payment: Payment) {
         let unpaidAmount = this.numberPipe.transform(payment.unpaidAmount);
-        return `Are you sure you'd like to request a payout of ${unpaidAmount} ${env.currencyCode} for ${payment.rewardApprovedMonth}?`;
+        let result = confirm(`Are you sure you'd like to request a payout of ${unpaidAmount} ${env.currencyCode} for ${payment.rewardApprovedMonth}?`);
+        if (result) {
+            this.requestPayments(payment.rewardApprovedMonth);
+        }
     }
     
-    getRequestConfirmConfirmationMessage(payment: Payment): string {
-        return `Are you sure you'd like to confirm the payment for ${payment.paymentMonth}?`;
+    confirmConfirmation(payment: Payment) {
+        let result = confirm(`Are you sure you'd like to confirm the payment for ${payment.paymentMonth}?`);
+        if (result) {
+            this.requestConfirm(payment.paymentMonth);
+        }
     }
     
-    getRequestProblemConfirmationMessage(payment: Payment): string {
-        return `Are you sure you'd like to report a problem for the payment of ${payment.rewardApprovedMonth}?`;
+    problemConfirmation(payment: Payment) {
+        let result = confirm(`Are you sure you'd like to report a problem for the payment of ${payment.rewardApprovedMonth}?`);
+        if (result) {
+            this.requestReportProblem(payment.rewardApprovedMonth);
+        }
     }
     
     private getCheckedStatusPayment(payments: Payment[]): Payment[] {

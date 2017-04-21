@@ -13,31 +13,15 @@
                       <label class="col-md-12">The minimum amount for a payout request is {{minimunAmount | number}} {{currencyCode}}</label>
                     </div>
                     <div class="form-group">
-                      <label class="col-md-2 control-label">Monthly Commission From: </label>
+                      <label class="col-md-2 control-label">Monthly Commission : </label>
                       <div class="col-md-2 ng-valid ng-dirty ng-valid-parse">
                         <div class="input-group">
-                          <input type="text" class="form-control col-md-3" tabindex="0"
-                            required="required" aria-required="false" aria-invalid="true" value="{{fromMonth | date: 'yyyy-MM'}}" readOnly>
+                          <input daterangepicker name="monthRangePicker" class="form-control" [options]="monthRangePicker.options" [ngModel]="monthRangePicker.range" (selected)="onMonthRangeSelected($event)" />
                           <span class="input-group-btn">
                             <button type="button" class="btn btn-default ion ion-calendar"
                               tabindex="0" (click)="changeShowFromMonthPicker()"></button>
                           </span>
                         </div>
-                        <datepicker *ngIf="showFromMonthPicker" [(ngModel)]="fromMonth" [ngModelOptions]="{standalone: true}" [datepickerMode]="datePickerMode" [minMode]="datePickerMode" 
-                            class="datePicker"></datepicker>
-                      </div>
-                      <label class="col-md-1 control-label">To: </label>
-                      <div class="col-md-2 ng-valid ng-dirty ng-valid-parse">
-                        <div class="input-group">
-                          <input type="text" class="form-control col-md-3" tabindex="0"
-                            required="required" aria-required="false" aria-invalid="true" value="{{toMonth | date: 'yyyy-MM'}}" readOnly>
-                          <span class="input-group-btn">
-                            <button type="button" class="btn btn-default ion ion-calendar"
-                              tabindex="0" (click)="changeShowToMonthPicker()"></button>
-                          </span>
-                        </div>
-                        <datepicker *ngIf="showToMonthPicker" [(ngModel)]="toMonth" [ngModelOptions]="{standalone: true}" [datepickerMode]="datePickerMode" [minMode]="datePickerMode" 
-                            class="datePicker"></datepicker>
                       </div>
                       <div class="col-md-3 control-label">
                         <button class="btn btn-success" type="button" (click)="searchPayments()">Show Report</button>
@@ -78,15 +62,12 @@
                             <div *ngIf="payment.status == paymentStatus.paid">{{payment.paymentMonth}}</div>
                           </td>
                           <td align="center">
-                            <button type="button" *ngIf="!isReportedProblem && payment.status == paymentStatus.unpaid && payment.unpaidAmount >= minimunAmount && payment.isLastUnpaid" mwlConfirmationPopover [title]="'Request Payout'" 
-                              [message]="getRequestPayoutConfirmationMessage(payment)" (confirm)="requestPayments(payment.rewardApprovedMonth)" 
-                              class="btn ion btn-icon-circle icon ion-social-usd btn-primary" title="Request Payout"></button>
-                            <button type="button" *ngIf="!isReportedProblem && payment.status == paymentStatus.paid && payment.isLastPaid" mwlConfirmationPopover [title]="'Request Confirm'" 
-                              [message]="getRequestConfirmConfirmationMessage(payment)" (confirm)="requestConfirm(payment.paymentMonth)"
-                              class="btn ion btn-icon-circle icon ion-android-done btn-success" title="Request Confirm" ></button>
-                            <button type="button" *ngIf="payment.status != paymentStatus.problemReported" mwlConfirmationPopover [title]="'Request Problem'"
-                              [message]="getRequestProblemConfirmationMessage(payment)" (confirm)="requestReportProblem(payment.rewardApprovedMonth)"
-                              class="btn ion btn-icon-circle icon ion-help btn-warning" title="Report Problem"></button>
+                            <button type="button" *ngIf="!isReportedProblem && payment.status == paymentStatus.unpaid && payment.unpaidAmount >= minimunAmount && payment.isLastUnpaid"
+                              class="btn ion btn-icon-circle icon ion-social-usd btn-primary" title="Request Payout" (click)="payoutConfirmation(payment)"></button>
+                            <button type="button" *ngIf="!isReportedProblem && payment.status == paymentStatus.paid && payment.isLastPaid"
+                              class="btn ion btn-icon-circle icon ion-android-done btn-success" title="Request Confirm" (click)="confirmConfirmation(payment)"></button>
+                            <button type="button" *ngIf="payment.status != paymentStatus.problemReported" 
+                              class="btn ion btn-icon-circle icon ion-help btn-warning" title="Report Problem" (click)="problemConfirmation(payment)"></button>
                           </td>
                         </tr>
                       </tbody>

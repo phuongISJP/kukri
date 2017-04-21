@@ -5,14 +5,13 @@ import { Observable } from 'rxjs';
 import 'rxjs/add/operator/map'
 import { localStorageName, apiRequestHeader } from '../../constants';
 import { StringService } from './string.service';
-import { TimeService } from './time.service';
 import { JwtService } from './jwt.service';
 import { env } from '../../../../environments/environment';
 
 @Injectable()
 export class ApiService {
 
-    constructor( private http: Http, private router: Router, private stringService: StringService, private timeService: TimeService, private jwtService: JwtService ) { }
+    constructor( private http: Http, private router: Router, private stringService: StringService, private jwtService: JwtService ) { }
 
     /**
      * Send request by GET method and parse response to json.
@@ -21,7 +20,6 @@ export class ApiService {
      */
     getData( path: string ): Observable<any> {
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
-
             return this.http.get( env.apiUrl + path, requestOptions )
                 .map( this.extractData )
                 .catch( this.handleError );

@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { IndividualAccount, CorporateAccount, ItemGroup, Item } from '../../../../shared/models';
 import { accountTypes, genderTypes, countryCodes } from '../../../../shared/constants';
-import { PublisherAccountService } from '../../../../shared/services';
+import { PublisherAccountService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { env } from '../../../../../environments/environment';
 import * as moment from 'moment';
 
@@ -16,7 +16,6 @@ export class UpdateAccountDetailsComponent {
     corporate = new CorporateAccount();
     isLoading: boolean = true;
     isFailed: boolean = false;
-    showBirthdayPicker: boolean = false;
 
     pkpImageFile: File;
     pkpImageName: string;
@@ -32,9 +31,14 @@ export class UpdateAccountDetailsComponent {
     isIndividual: boolean;
     countryCode: string = env.countryCode;
     countryCodes = countryCodes;
-    birthday: Date;
+    birthday: string;
+    
+    datePicker: any;
 
-    constructor( private router: Router, private publisherAccountService: PublisherAccountService ) {}
+    constructor( private router: Router,
+            private publisherAccountService: PublisherAccountService,
+            private momentService: MomentService,
+            private dateRangePickerService: DateRangePickerService ) {}
 
     ngOnInit() {
         this.isLoading = true;
@@ -43,8 +47,9 @@ export class UpdateAccountDetailsComponent {
                 this.accountType = account.accountType;
                 if (accountTypes.INDIVIDUAL == accountTypes[this.accountType]) {
                     this.individual = account;
-                    this.birthday = moment(this.individual.birthday).toDate();
+                    this.birthday = this.individual.birthday;
                     this.isIndividual = true;
+                    this.initDatePicker();
                     for (let genderType4Selector of this.genderTypes4Selector) {
                         if (this.individual.gender == genderType4Selector.name) {
                             this.selectedGenderType = genderType4Selector;
@@ -62,6 +67,13 @@ export class UpdateAccountDetailsComponent {
                 this.isLoading = false;
             }
         );
+    }
+    
+    initDatePicker() {
+        if (this.birthday == null) {
+            this.birthday = this.momentService.getDateToday();
+        }
+        this.datePicker = this.dateRangePickerService.generateDateSinglePickerOptions(this.birthday);
     }
     
     onGenderChanged(selectedGenderType: ItemGroup) {
@@ -123,13 +135,8 @@ export class UpdateAccountDetailsComponent {
         );
     }
     
-    changeShowBirthdayPicker() {
-        if (this.showBirthdayPicker) {
-            this.showBirthdayPicker = false;
-        } else {
-            this.showBirthdayPicker = true;
-        }
-        
+    onDateSelected( date ) {
+        this.birthday = this.momentService.formatDate(date.start);
     }
     
     private createFormData(): FormData {

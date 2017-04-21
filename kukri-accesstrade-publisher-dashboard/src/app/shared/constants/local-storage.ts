@@ -5,4 +5,10 @@ export module localStorageName {
     export const secretKey: string = 'secretKey';
     export const locale: string = 'locale';
     export const currentSiteId: string = 'currentSiteId';
+    export const customReport: string = 'customReport';
+    export const dailyReport: string = 'dailyReport';
+    export const monthlyReport: string = 'monthlyReport';
+    export const creativeReport: string = 'creativeReport';
+    export const monthlyDeviceReport: string = 'monthlyDeviceReport';
+    export const dailyDeviceReport: string ='dailyDeviceReport';
 };

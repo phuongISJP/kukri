@@ -29,15 +29,12 @@
                 <label class="col-md-2 control-label">Birthday</label>
                 <div class="col-md-4">
                     <div class="input-group">
-                      <input type="text" class="form-control datepicker col-md-3" tabindex="0"
-                              required="required" aria-required="false" aria-invalid="true" value="{{birthday | date: 'yyyy-MM-dd'}}" readOnly>
+                      <input daterangepicker name="datePicker" class="form-control" [options]="datePicker.options" [ngModel]="datePicker.date" (selected)="onDateSelected($event)" />
                       <span class="input-group-btn">
                         <button type="button" class="btn btn-default ion ion-calendar"
-                          tabindex="0" (click)="changeShowBirthdayPicker()"></button>
+                          tabindex="0" ></button>
                       </span>
                     </div>
-                    <datepicker *ngIf="showBirthdayPicker" [(ngModel)]="birthday" [ngModelOptions]="{standalone: true}" 
-                            class="datePicker"></datepicker>
                 </div>
             </div>
             <div class="form-group">
