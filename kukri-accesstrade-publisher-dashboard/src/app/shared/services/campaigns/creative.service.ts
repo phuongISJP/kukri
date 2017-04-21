@@ -3,7 +3,7 @@ import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
 import { ApiService } from '../common';
-import { Campaign, TextLink, SeoContent, BannerGroup, CustomCreative, ItemGroup } from '../../models';
+import { Campaign, TextLink, SeoContent, BannerGroup, CustomCreative, ItemGroup, AcceptedUrls } from '../../models';
 
 @Injectable()
 export class CreativeService {
@@ -27,6 +27,10 @@ export class CreativeService {
 
     generateCustomCreative( siteId: number, campaignId: number, customCreative: CustomCreative ): Observable<CustomCreative> {
         return this.apiService.postDataAndExtractData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/custom`, customCreative );
+    }
+    
+    getCustomCreativeAcceptedUrls( siteId: number, campaignId: number ): Observable<AcceptedUrls> {
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/custom/acceptedurls`);
     }
 
     listSeoContents( siteId: number, campaignId: number ): Observable<SeoContent[]> {

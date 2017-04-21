@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CreativeService, SiteService } from '../../../../../shared/services';
-import { CustomCreative, SubId, SubIdGroup } from '../../../../../shared/models';
+import { CustomCreative, SubId, SubIdGroup, AcceptedUrls } from '../../../../../shared/models';
 import { siteSubIdLimit } from '../../../../../shared/constants';
 
 @Component( {
@@ -22,6 +22,7 @@ export class ListCustomCreativesComponent {
     copiedLink: string;
     customCreatives: CustomCreative[] = [];
     subIds: SubId[] = [];
+    acceptedUrls: AcceptedUrls;
 
     constructor( private creativeService: CreativeService, private siteService: SiteService, private route: ActivatedRoute ) { }
 
@@ -32,6 +33,9 @@ export class ListCustomCreativesComponent {
         this.creativeService.listCustomCreatives( this.siteId, this.campaignId )
             .flatMap(( customCreatives: CustomCreative[] ) => {
                 this.customCreatives = customCreatives;
+                return this.creativeService.getCustomCreativeAcceptedUrls( this.siteId, this.campaignId );
+            }).flatMap(( acceptedUrls: AcceptedUrls ) => {
+                this.acceptedUrls = acceptedUrls;
                 return this.siteService.listSubIds( this.siteId );
             })
             .subscribe(( subIdGroup: SubIdGroup ) => {
