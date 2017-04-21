@@ -44,21 +44,21 @@
     <div *ngIf="this.report && this.report.length == 0" class="panel-body">No report data is available for these criteria at the moment.</div>
     <div *ngIf="this.report && this.report.length > 0" class="panel-body">
       <label class="control-label dropdown dropdown-legend">
-        <div *ngIf="chartSeriesNames">
+        <div *ngIf="chartOptions && barNumberOption">
           <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-danger]="!isInDateRangeComparison" [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
-            {{isFullChartShown ? rowNumberOptionNames.all : rowNumberOptionNames.top}}
+            {{isFullChartShown ? barNumberOption.all : barNumberOption.top}}
             <span class="caret"></span>
           </button>
           <ul class="dropdown-menu">
-            <li><a href="javascript:;" (click)="showTopChart()">{{rowNumberOptionNames.top}}</a></li>
-            <li><a href="javascript:;" (click)="showFullChart()">{{rowNumberOptionNames.all}}</a></li>
+            <li><a href="javascript:;" (click)="showTopChart()">{{barNumberOption.top}}</a></li>
+            <li><a href="javascript:;" (click)="showFullChart()">{{barNumberOption.all}}</a></li>
           </ul>
         </div>
       </label>
       <label *ngIf="chartOptions && !isInDateRangeComparison">creatives sorted by</label>
       <label class="control-label dropdown dropdown-legend">
-        <div *ngIf="chartSeriesNames">
-          <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-danger]="!isInDateRangeComparison" [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+        <div *ngIf="chartOptions && chartSeriesNames">
+          <button *ngIf="chartSeriesName" class="btn btn-legend btn-danger" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
             {{chartSeriesName}}
             <span class="caret"></span>
           </button>
@@ -69,7 +69,9 @@
           </ul>
         </div>
       </label>
-      <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawBarChart()"></google-chart>
+      <div>
+        <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawBarChart()"></google-chart>
+      </div>
     </div>
     <div *ngIf="this.report && this.report.length > 0" class="panel-body">
       <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>

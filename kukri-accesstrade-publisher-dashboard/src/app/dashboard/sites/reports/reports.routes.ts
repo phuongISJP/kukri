@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { ReportsComponent } from './reports.component';
-import { DeviceReportComponent } from './device-report/device-report.component';
-import { DeviceDailyReportComponent } from './device-report/device-daily-report.component';
+import { MonthlyDeviceReportComponent } from './device-report/monthly-device-report.component';
+import { DailyDeviceReportComponent } from './device-report/daily-device-report.component';
 import { CreativeReportComponent } from './creative-report/creative-report.component';
 import { CreativeDailyReportComponent } from './creative-report/creative-daily-report.component';
 import { DailyReportComponent } from './daily-report/daily-report.component';
@@ -19,13 +19,18 @@ export const ReportsRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: 'device',
-                component: DeviceReportComponent,
+                path: 'device/monthly',
+                component: MonthlyDeviceReportComponent,
                 pathMatch: 'full'
             },
             {
                 path: 'device/daily',
-                component: DeviceDailyReportComponent,
+                component: DailyDeviceReportComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'device/daily/:month',
+                component: DailyDeviceReportComponent,
                 pathMatch: 'full'
             },
             {
