@@ -1,31 +1,34 @@
 import { Injectable } from '@angular/core';
 import { PercentPipe, DatePipe } from '@angular/common';
 import { MomentService } from './moment.service';
-import { MonthlyDeviceReport } from '../../models';
+import { MonthlyDeviceReport, DailyDeviceReport } from '../../models';
 import {
     googleChartsMediumDateFormat,
     googleChartsTable,
     googleChartsTablePercentageNumberFormat,
     googleChartsTableEmptyValue,
-    googleChartsChartColumn,
-    googleChartsLineChart,
-    googleChartsBarChartColumn,
+    googleChartsComboChart,
+    googleChartsComboChartColumn,
     googleChartsBarChart,
+    googleChartsBarChartColumn,
     googleChartsPieChart,
     googleChartsPieChartColumn,
-    googleChartsChartSeriesColor,
-    googleChartsChartComparisonSeriesColor,
-    googleChartsChartVAixsGridNumber,
-    googleChartsChartVAixsGridlinesOptions,
+    googleChartsLineChart,
+    googleChartsLineChartColumn,
+    googleChartsComboChartSeriesColor,
+    googleChartsComboChartComparisonSeriesColor,
+    googleChartsComboChartVAixsGridNumber,
+    googleChartsComboChartVAixsGridlinesOptions,
     googleChartsChartPercentageFormat,
     googleChartsChartIntegerFormat,
     googleChartsChartPercentageDecimalDigit,
     googleChartsChartTooltipColumn,
     reportColumnName,
     monthlyDeviceReportTableColumnNames,
+    dailyDeviceReportTableColumnNames,
     deviceReportDeviceType,
     deviceReportDeviceTypes,
-    monthlyDeviceReportPageSize,
+    deviceReportPageSize,
     reportColumnType
 } from '../../constants';
 
@@ -74,12 +77,12 @@ export class GoogleChartsService {
             comparisonChartSeriesName,
             isColumnPercentageType,
             isComparisonColumnPercentageType );
-        this.formatToDate( data, [googleChartsChartColumn.majorColumn] );
+        this.formatToDate( data, [googleChartsComboChartColumn.majorColumn] );
         if ( isColumnPercentageType ) {
-            this.formatToPercentageForChart( data, [googleChartsChartColumn.column] );
+            this.formatToPercentageForChart( data, [googleChartsComboChartColumn.column] );
         }
         if ( isComparisonColumnPercentageType ) {
-            this.formatToPercentageForChart( data, [googleChartsChartColumn.comparisonColumn] );
+            this.formatToPercentageForChart( data, [googleChartsComboChartColumn.comparisonColumn] );
         }
 
         let isTheSameSeries: boolean = isRangeComparison || chartSeriesName == comparisonChartSeriesName;
@@ -96,7 +99,7 @@ export class GoogleChartsService {
         data.unshift( [chartMajorAxis, chartSeriesName, googleChartsChartTooltipColumn, comparisonChartSeriesName, googleChartsChartTooltipColumn] );
 
         return {
-            chartType: googleChartsLineChart.chartType,
+            chartType: googleChartsComboChart.chartType,
             dataTable: data,
             options: this.generateComparisonChartOptions(
                 data,
@@ -164,7 +167,35 @@ export class GoogleChartsService {
         data.unshift( monthlyDeviceReportTableColumnNames );
 
         let options: any = googleChartsTable.options;
-        options.pageSize = monthlyDeviceReportPageSize;
+        options.pageSize = deviceReportPageSize;
+
+        return {
+            chartType: googleChartsTable.chartType,
+            dataTable: data,
+            options: options
+        };
+    }
+
+    /**
+     * Get google charts daily device table options. 
+     * @param {DailyDeviceReport[]} A json array.
+     * @return {Object} Generated google charts daily device table options.
+     */
+    getDailyDeviceTableOptions( reports: DailyDeviceReport[] ): Object {
+        let data: any[][] = this.jsonArrayToDailyDeviceDataTable( reports );
+
+        let percentageColumnIndexNumbers: number[] = [];
+        for ( let i: number = 0; i < dailyDeviceReportTableColumnNames.length; i++ ) {
+            if ( reportColumnType.percentage.indexOf( dailyDeviceReportTableColumnNames[i] ) >= 0 ) {
+                percentageColumnIndexNumbers.push( i );
+            }
+        }
+        this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
+
+        data.unshift( dailyDeviceReportTableColumnNames );
+
+        let options: any = googleChartsTable.options;
+        options.pageSize = deviceReportPageSize;
 
         return {
             chartType: googleChartsTable.chartType,
@@ -205,7 +236,7 @@ export class GoogleChartsService {
     }
 
     /**
-     * Get google charts pie chart options. 
+     * Get google charts pie chart options for monthly device report. 
      * @param {any[]} A json array.
      * @param {string} The column name of major axis.
      * @param {string} The series name.
@@ -225,13 +256,60 @@ export class GoogleChartsService {
                 }
             }
         }
-
+        
         data.unshift( [chartMajorAxis, chartSeriesName] );
 
         return {
             chartType: googleChartsPieChart.chartType,
             dataTable: data,
             options: googleChartsPieChart.options
+        };
+    }
+
+    /**
+     * Get google charts line chart options for daily device report. 
+     * @param {any[]} A json array.
+     * @param {string} The column name of major axis.
+     * @param {string} The series name.
+     * @return {Object} Generated google charts pie chart options.
+     */
+    getDailyDeviceLineChartOptions( reports: DailyDeviceReport[], chartMajorAxis: string, chartSeriesName: string ): Object {
+        let isColumnPercentageType: boolean = reportColumnType.percentage.indexOf( chartSeriesName ) >= 0;
+        let data: any[][] = new Array( reports.length );
+        let options: any = googleChartsLineChart.options;
+        
+        for ( let i = 0; i < reports.length; i++ ) {
+            data[i] = [reports[i].date];
+            
+            for ( let j = 0; j < deviceReportDeviceTypes.length; j++ ) {    
+                for ( let k = 0; k < reports[i].report.length; k++ ) {
+                    if ( reports[i].report[k].deviceType == deviceReportDeviceTypes[j] ) {
+                        let value: number = reports[i].report[k][chartSeriesName];
+                        
+                        if ( isColumnPercentageType && Number( value ) > 1 ) {
+                            value = 1;
+                        }
+                        
+                        data[i].push( value );
+                    }
+                }
+            }
+        }
+
+        this.formatToDate( data, [googleChartsLineChartColumn.majorColumn] );
+        
+        let percentageColumnIndexes: number[] = [];
+        if ( isColumnPercentageType ) {
+            percentageColumnIndexes = Array.from(new Array(deviceReportDeviceTypes.length)).map((v,i)=> i + googleChartsLineChartColumn.column1);
+        }
+        options.vAxes = this.generateVAxesOptions( data, isColumnPercentageType, percentageColumnIndexes );
+        
+        data.unshift( ([chartMajorAxis]).concat(deviceReportDeviceTypes) );
+        
+        return {
+            chartType: googleChartsLineChart.chartType,
+            dataTable: data,
+            options: options
         };
     }
 
@@ -267,7 +345,14 @@ export class GoogleChartsService {
 
             for ( let j: number = 0; j < deviceReportDeviceTypes.length; j++ ) {
                 dataTableArray[i * deviceReportDeviceTypes.length + j] = [];
-                let month: Object = { v: monthlyDeviceReports[i].month, f: this.momentService.getMonthOfDateWithFormat( monthlyDeviceReports[i].month.toString(), this.momentService.longMonthFormat ) };
+                
+                let monthInDefaultFormat: string = monthlyDeviceReports[i].month.toString();
+                let monthInLongFormat: string = this.momentService.getMonthOfDateWithFormat( monthInDefaultFormat, this.momentService.longMonthFormat );
+                
+                let month: Object = { 
+                        v: monthlyDeviceReports[i].month, 
+                        f: `<a href="/#/dashboard/sites/reports/device/daily/${monthInDefaultFormat}">${monthInLongFormat}</a>`
+                };
 
                 for ( let columnName of monthlyDeviceReportTableColumnNames ) {
                     if ( columnName == reportColumnName[reportColumnName.month] ) {
@@ -278,7 +363,34 @@ export class GoogleChartsService {
                 }
             }
         };
-        
+
+        return dataTableArray;
+    }
+
+    /**
+     * Transform a json array to an array in google charts data table format for daily device report. 
+     * @param {DailyDeviceReport[]} A json array.
+     * @return {any[][]} An array in google charts data table format.
+     */
+    jsonArrayToDailyDeviceDataTable( dailyDeviceReports: DailyDeviceReport[] ): any[][] {
+        let dataTableArray: any[][] = new Array( dailyDeviceReports.length * deviceReportDeviceTypes.length );
+
+        for ( let i: number = 0; i < dailyDeviceReports.length; i++ ) {
+
+            for ( let j: number = 0; j < deviceReportDeviceTypes.length; j++ ) {
+                dataTableArray[i * deviceReportDeviceTypes.length + j] = [];
+                let date: Object = { v: dailyDeviceReports[i].date, f: this.momentService.formatDate( this.momentService.getMomentDate(dailyDeviceReports[i].date.toString()), this.momentService.mediumDateFormat ) };
+
+                for ( let columnName of dailyDeviceReportTableColumnNames ) {
+                    if ( columnName == reportColumnName[reportColumnName.date] ) {
+                        dataTableArray[i * deviceReportDeviceTypes.length + j].push( date );
+                    } else {
+                        dataTableArray[i * deviceReportDeviceTypes.length + j].push( dailyDeviceReports[i].report[j][columnName] );
+                    }
+                }
+            }
+        };
+
         return dataTableArray;
     }
 
@@ -378,7 +490,7 @@ export class GoogleChartsService {
         comparisonSeriesNameDisplay: string,
         isTheSameSeries: boolean,
         isDateRangeComparison: boolean ): any {
-        let options: any = googleChartsLineChart.options;
+        let options: any = googleChartsComboChart.options;
 
         options.vAxes = this.generateVAxesOptionsForComparisonChart( data, isColumnPercentageType, isComparisonColumnPercentageType, seriesNameDisplay, comparisonSeriesNameDisplay, isTheSameSeries );
         options.hAxis = this.generateHAxisOptionsForComparisonChart( isDateRangeComparison );
@@ -484,8 +596,8 @@ export class GoogleChartsService {
     }
 
     private generateVAxesOptionsForComparisonChart( data: any[][], isColumnPercentageType: boolean, isComparisonColumnPercentageType: boolean, seriesNameDisplay: string, comparisonSeriesNameDisplay: string, isTheSameSeries: boolean ): any {
-        let values: number[] = this.getColumnValuesByColumnIndex( data, googleChartsChartColumn.column );
-        let comparisonValues: number[] = this.getColumnValuesByColumnIndex( data, googleChartsChartColumn.comparisonColumn );
+        let values: number[] = this.getColumnValuesByColumnIndex( data, [googleChartsComboChartColumn.column] );
+        let comparisonValues: number[] = this.getColumnValuesByColumnIndex( data, [googleChartsComboChartColumn.comparisonColumn] );
 
         if ( isTheSameSeries ) {
             let yAxisFormat: string = this.generateYAxisFormat( isColumnPercentageType )
@@ -493,69 +605,69 @@ export class GoogleChartsService {
 
             return [{
                 title: seriesNameDisplay,
-                textStyle: { color: googleChartsChartSeriesColor },
+                textStyle: { color: googleChartsComboChartSeriesColor },
                 viewWindow: {
                     min: 0,
                     max: maxYAxisValue
                 },
-                gridlines: googleChartsChartVAixsGridlinesOptions,
+                gridlines: googleChartsComboChartVAixsGridlinesOptions,
                 format: yAxisFormat
             },
             {
                 title: comparisonSeriesNameDisplay,
-                textStyle: { color: googleChartsChartComparisonSeriesColor },
+                textStyle: { color: googleChartsComboChartComparisonSeriesColor },
                 viewWindow: {
                     min: 0,
                     max: maxYAxisValue
                 },
-                gridlines: googleChartsChartVAixsGridlinesOptions,
+                gridlines: googleChartsComboChartVAixsGridlinesOptions,
                 format: yAxisFormat
             }];
         } else {
 
             return [{
                 title: seriesNameDisplay,
-                textStyle: { color: googleChartsChartSeriesColor },
+                textStyle: { color: googleChartsComboChartSeriesColor },
                 viewWindow: {
                     min: 0,
                     max: this.generateYAxisMax( values, isColumnPercentageType )
                 },
-                gridlines: googleChartsChartVAixsGridlinesOptions,
+                gridlines: googleChartsComboChartVAixsGridlinesOptions,
                 format: this.generateYAxisFormat( isColumnPercentageType )
             },
             {
                 title: comparisonSeriesNameDisplay,
-                textStyle: { color: googleChartsChartComparisonSeriesColor },
+                textStyle: { color: googleChartsComboChartComparisonSeriesColor },
                 viewWindow: {
                     min: 0,
                     max: this.generateYAxisMax( comparisonValues, isComparisonColumnPercentageType )
                 },
-                gridlines: googleChartsChartVAixsGridlinesOptions,
+                gridlines: googleChartsComboChartVAixsGridlinesOptions,
                 format: this.generateYAxisFormat( isComparisonColumnPercentageType )
             }];
         }
     }
 
-    private generateVAxesOptions( data: any[][], isColumnPercentageType: boolean, seriesNameDisplay: string ): any {
-        let values: number[] = this.getColumnValuesByColumnIndex( data, googleChartsChartColumn.column );
+    private generateVAxesOptions( data: any[][], isColumnPercentageType: boolean, columnIndexes: number[] ): any {
+        let values: number[] = this.getColumnValuesByColumnIndex( data, columnIndexes );
 
         return [{
-            title: seriesNameDisplay,
-            textStyle: { color: googleChartsChartSeriesColor },
             viewWindow: {
                 min: 0,
                 max: this.generateYAxisMax( values, isColumnPercentageType )
             },
-            gridlines: googleChartsChartVAixsGridlinesOptions,
+            gridlines: googleChartsComboChartVAixsGridlinesOptions,
             format: this.generateYAxisFormat( isColumnPercentageType )
         }];
     }
 
-    private getColumnValuesByColumnIndex( data: any[][], columnIndex: number ): number[] {
+    private getColumnValuesByColumnIndex( data: any[][], columnIndexes: number[] ): number[] {
         let columnValues: number[] = new Array( data.length );
 
         for ( let i: number = 0; i < data.length; i++ ) {
-            columnValues[i] = data[i][columnIndex];
+            for ( let columnIndex of columnIndexes) {
+                columnValues[i] = data[i][columnIndex];
+            }
         }
 
         return columnValues;
@@ -575,7 +687,7 @@ export class GoogleChartsService {
 
     private generateYAxisMax( values: number[], isPercentageType: boolean ): number {
         if ( !isPercentageType ) {
-            values.push( googleChartsChartVAixsGridNumber );
+            values.push( googleChartsComboChartVAixsGridNumber );
         }
 
         let maxValue = Math.max.apply( null, values );

@@ -42,7 +42,7 @@
       </form>
     </div>
     <div class="panel-body">
-      <div *ngIf="this.customReport && this.customReport.length == 0">No report data is available for these criteria at the moment.</div>
+      <div *ngIf="this.report && this.report.length == 0">No report data is available for these criteria at the moment.</div>
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && chartSeriesNames">
           <button *ngIf="chartSeriesName" class="btn btn-legend btn-pink" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">

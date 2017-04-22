@@ -20,7 +20,6 @@ export class ApiService {
      */
     getData( path: string ): Observable<any> {
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
-
             return this.http.get( env.apiUrl + path, requestOptions )
                 .map(( response: Response ) => this.extractData( response ))
                 .catch( this.handleError );
