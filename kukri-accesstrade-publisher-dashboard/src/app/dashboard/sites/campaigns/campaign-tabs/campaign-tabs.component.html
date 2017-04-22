@@ -28,19 +28,19 @@
               Text Links
             </a>
           </li>
-          <li *ngIf="customCreativesAvailable" [class.active]="selectedCampaignTab == campaignTab.customCreatives">
+          <li *ngIf="isCustomCreativeAvailable" [class.active]="selectedCampaignTab == campaignTab.customCreatives">
             <a href="javascript:;" (click)="showTab(campaignTab.customCreatives)">
               <i class="fa fa-gears">&nbsp;</i>
               Custom Creatives
             </a>
           </li>
-          <li *ngIf="productFeedAvailable" [class.active]="selectedCampaignTab == campaignTab.productFeed">
+          <li *ngIf="isProductFeedAvailable" [class.active]="selectedCampaignTab == campaignTab.productFeed">
             <a href="javascript:;" (click)="showTab(campaignTab.productFeed)">
               <i class="fa fa-gift">&nbsp;</i>
               Product Feed
             </a>
           </li>
-          <li *ngIf="seoContentAvailable" [class.active]="selectedCampaignTab == campaignTab.seoContent">
+          <li *ngIf="isSeoContentAvailable" [class.active]="selectedCampaignTab == campaignTab.seoContent">
             <a href="javascript:;" (click)="showTab(campaignTab.seoContent)">
               <i class="fa fa-search">&nbsp;</i>
               SEO Contents

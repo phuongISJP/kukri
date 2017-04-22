@@ -24,9 +24,9 @@ export class CampaignTabsComponent {
     campaignName: string;
     isAffiliatedCampaign: boolean;
     newCustomCreative: CustomCreative = new CustomCreative();
-    customCreativesAvailable: boolean;
-    seoContentAvailable: boolean;
-    productFeedAvailable: boolean;
+    isCustomCreativeAvailable: boolean;
+    isSeoContentAvailable: boolean;
+    isProductFeedAvailable: boolean;
     isModalOpened: boolean;
 
     constructor(
@@ -40,9 +40,9 @@ export class CampaignTabsComponent {
         this.scrollService.disable();
         this.creativeService.listCreativeAvailabilities( this.siteService.getCurrentSiteId(), this.campaignId )
             .subscribe(( campaign: Campaign ) => {
-                this.customCreativesAvailable = campaign.customCreativesAvailable;
-                this.seoContentAvailable = campaign.seoContentAvailable;
-                this.productFeedAvailable = campaign.productFeedAvailable;
+                this.isCustomCreativeAvailable = campaign.customCreativesAvailable;
+                this.isSeoContentAvailable = campaign.seoContentAvailable;
+                this.isProductFeedAvailable = campaign.productFeedAvailable;
 
                 this.switchTab();
             })
@@ -81,6 +81,7 @@ export class CampaignTabsComponent {
 
         if ( this.selectedCampaignTab == this.campaignTab.textLinks || this.selectedCampaignTab == this.campaignTab.banners ) {
             ( componentRef.instance ).campaignName = this.campaignName;
+            ( componentRef.instance ).isCustomCreativeAvailable = this.isCustomCreativeAvailable;
         }
 
         if ( this.selectedCampaignTab == this.campaignTab.customCreatives ) {

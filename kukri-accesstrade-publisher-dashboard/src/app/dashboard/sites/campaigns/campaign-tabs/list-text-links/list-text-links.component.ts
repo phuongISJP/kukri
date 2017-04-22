@@ -16,6 +16,7 @@ export class ListTextLinksComponent {
     campaignId: number;
     campaignName: string;
     textLinks: TextLink[] = [];
+    isCustomCreativeAvailable: boolean = false;
 
     constructor( private creativeService: CreativeService, private siteService: SiteService, private campaignTabService: CampaignTabService, private route: ActivatedRoute ) { }
 

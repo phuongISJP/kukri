@@ -16,6 +16,7 @@ export class ListBannersComponent {
     campaignId: number;
     campaignName: string;
     bannerGroups: BannerGroup[] = [];
+    isCustomCreativeAvailable: boolean = false;
 
     constructor( private creativeService: CreativeService, private siteService: SiteService, private campaignTabService: CampaignTabService, private route: ActivatedRoute ) { }
 

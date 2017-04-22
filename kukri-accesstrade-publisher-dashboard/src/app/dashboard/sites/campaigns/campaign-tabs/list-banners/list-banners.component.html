@@ -6,8 +6,7 @@
       <th class="col-md-1">Name</th>
       <th class="col-md-1">Banner</th>
       <th class="col-md-1">Description</th>
-      <th class="col-md-1">Copy Html Code</th>
-      <th class="col-md-1">Customize Html Code</th>
+      <th class="col-md-1">Html Code</th>
     </tr>
   </thead>
   <tbody>
@@ -17,8 +16,14 @@
           <img src="{{bannerGroup.imageUrl}}">
         </span></td>
       <td>{{bannerGroup.description}}</td>
-      <td><label *ngFor="let banner of bannerGroup.creatives" class="label mr5 label-info label-clickable" [clip]="banner.imageLink" (onClip)="onCopy($event, banner, bannerGroup)">{{banner.width}} x {{banner.height}}</label><br></td>
-      <td><label *ngFor="let banner of bannerGroup.creatives" class="label mr5 label-success label-clickable" (click)="customize( banner.landingUrl, banner.imageUrl )">{{banner.width}} x {{banner.height}}</label><br></td>
+      <td>
+        <p>Copy:<br>
+          <label *ngFor="let banner of bannerGroup.creatives" class="label mr5 label-info label-clickable" [clip]="banner.imageLink" (onClip)="onCopy($event, banner, bannerGroup)">{{banner.width}} x {{banner.height}}</label>
+        </p>
+        <p *ngIf="isCustomCreativeAvailable">Custom:<br>
+          <label *ngFor="let banner of bannerGroup.creatives" class="label mr5 label-success label-clickable" (click)="customize( banner.landingUrl, banner.imageUrl )">{{banner.width}} x {{banner.height}}</label>
+      	</p>
+      </td>
     </tr>
     <tr *ngIf="bannerGroups.length == 0">
       <td colspan="4">There are no banners available at the moment.</td>
