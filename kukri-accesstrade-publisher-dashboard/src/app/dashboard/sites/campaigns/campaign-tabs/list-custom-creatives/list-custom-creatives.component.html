@@ -4,19 +4,22 @@
       <div *ngIf="isFailed" class="alert alert-danger">Failed to show the custom creatives. Please try again.</div>
       <div class="form-group">
         <label class="col-md-2 control-label">
-          Landing Url
-          <span class="help-tip">
-            <a class="help-tip-icon">?</a>
-            <span *ngIf="acceptedUrls">
-              <p>Accepted url formats:</p>
-              <p *ngFor="let landingUrl of acceptedUrls.landingUrls">{{landingUrl.displayValue}}</p>
-            </span>
+          Landing Url<br>
+          <span *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0">
+	        ( Accepted Url Formats 
+	        <span class="help-tip">
+	          <a class="help-tip-icon">?</a>
+	          <span>
+	            <p *ngFor="let landingUrl of acceptedUrls.landingUrls">{{landingUrl.displayValue}}</p>
+	          </span>
+	        </span>)
           </span>
         </label>
         <div class="col-md-4 control-label">
-          <input type="url" class="form-control" name="landingUrl" [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" url required>
+          <input type="url" class="form-control" name="landingUrl" (keyup)="validateLandingUrl()" [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" url required>
           <p *ngIf="landingUrlValidation.errors?.required" class="text-danger text-right xmedium">Required</p>
           <p *ngIf="landingUrlValidation.errors?.url" class="text-danger text-right xmedium">Url is not correct</p>
+          <p *ngIf="!landingUrlValidation.errors?.url && !isValidLandingUrl" class="text-danger text-right xmedium">Url is not in accepted url formats</p>
         </div>
         <label class="col-md-2 control-label">Caption</label>
         <div class="col-md-2 control-label">
@@ -24,10 +27,22 @@
         </div>
       </div>
       <div class="form-group">
-        <label class="col-md-2 control-label">Image Url</label>
+        <label class="col-md-2 control-label">
+          Image Url<br>
+          <span *ngIf="acceptedUrls && acceptedUrls.imageUrls.length > 0">
+            ( Accepted Url Formats 
+            <span class="help-tip">
+              <a class="help-tip-icon">?</a>
+              <span>  
+                <p *ngFor="let imageUrl of acceptedUrls.imageUrls">{{imageUrl.displayValue}}</p>
+              </span>
+            </span>)
+          </span>
+        </label>
         <div class="col-md-4 control-label">
-          <input type="url" class="form-control" name="imageUrl" [(ngModel)]="newCustomCreative.imageUrl" #imageUrlValidation="ngModel" url>
+          <input type="url" class="form-control" name="imageUrl" (keyup)="validateImageUrl()" [(ngModel)]="newCustomCreative.imageUrl" #imageUrlValidation="ngModel" url>
           <p *ngIf="imageUrlValidation.errors?.url" class="text-danger text-right xmedium">Url is not correct</p>
+          <p *ngIf="!imageUrlValidation.errors?.url && !isValidImageUrl" class="text-danger text-right xmedium">Url is not in accepted url formats</p>
         </div>
         <label class="col-md-2 control-label">Creative Name</label>
         <div class="col-md-2 control-label">
@@ -49,7 +64,7 @@
           <span *ngIf="!subIds[i].name && subIds[i].value" class="text-danger medium">Name is required</span>
         </div>
         <label *ngIf="i == 0" class="col-md-2 control-label">
-          <button class="btn btn-success" type="button" (click)="generate()" [disabled]="landingUrlValidation.errors || imageUrlValidation.errors || creativeNameValidation.errors || hasInvalidSubId">Generate</button>
+          <button class="btn btn-success" type="button" (click)="generate()" [disabled]="landingUrlValidation.errors || imageUrlValidation.errors || creativeNameValidation.errors || hasInvalidSubId || !isValidLandingUrl || !isValidImageUrl">Generate</button>
         </label>
       </div>
     </form>
@@ -92,7 +107,7 @@
           <div *ngIf="isCopied && selectedCustomCreative.imageLink == copiedLink" class="row ">
             <div class="col-md-10 alert alert-success">Banner is copied.</div>
           </div>
-          <div class="row form-group">
+          <div *ngIf="selectedCustomCreative.affiliateLink" class="row form-group">
             <div class="form-group display-only">
               <label class="col-md-2 control-label">Affiliate Link</label>
               <div class="col-md-7 control-label text-left">
@@ -103,7 +118,7 @@
               </label>
             </div>
           </div>
-          <div class="row form-group">
+          <div *ngIf="selectedCustomCreative.textLink" class="row form-group">
             <div class="form-group display-only">
               <label class="col-md-2 control-label">Text Link</label>
               <div class="col-md-7 control-label text-left">
@@ -114,7 +129,7 @@
               </label>
             </div>
           </div>
-          <div class="row form-group">
+          <div *ngIf="selectedCustomCreative.imageLink" class="row form-group">
             <div class="form-group display-only">
               <label class="col-md-2 control-label">Banner</label>
               <div class="col-md-7 control-label text-left">

@@ -23,6 +23,8 @@ export class ListCustomCreativesComponent {
     customCreatives: CustomCreative[] = [];
     subIds: SubId[] = [];
     acceptedUrls: AcceptedUrls;
+    isValidLandingUrl: boolean = true;
+    isValidImageUrl: boolean = true;
 
     constructor( private creativeService: CreativeService, private siteService: SiteService, private route: ActivatedRoute ) { }
 
@@ -111,5 +113,47 @@ export class ListCustomCreativesComponent {
         }
 
         this.hasInvalidSubId = false;
+    }
+    
+    validateLandingUrl(): void {
+        if ( !this.acceptedUrls || this.acceptedUrls.landingUrls.length == 0 || !this.newCustomCreative.landingUrl || this.newCustomCreative.landingUrl.length == 0) {
+            this.isValidLandingUrl = true;
+            
+            return;
+        }
+        
+        let landingUrlRegExp: RegExp;
+        for ( let i: number = 0; i < this.acceptedUrls.landingUrls.length; i++ ) {
+            landingUrlRegExp = new RegExp( this.acceptedUrls.landingUrls[i].validationValue );
+        
+            if ( landingUrlRegExp.exec( this.newCustomCreative.landingUrl ) ) {
+                this.isValidLandingUrl = true;
+
+                return;
+            }
+        }
+        
+        this.isValidLandingUrl = false;
+    }
+    
+    validateImageUrl(): void {
+        if ( !this.acceptedUrls || this.acceptedUrls.imageUrls.length == 0 || !this.newCustomCreative.imageUrl || this.newCustomCreative.imageUrl.length == 0) {
+            this.isValidImageUrl = true;
+            
+            return;
+        }
+        
+        let imageUrlRegExp: RegExp;
+        for ( let i: number = 0; i < this.acceptedUrls.imageUrls.length; i++ ) {
+            imageUrlRegExp = new RegExp( this.acceptedUrls.imageUrls[i].validationValue );
+        
+            if ( imageUrlRegExp.exec( this.newCustomCreative.imageUrl ) ) {
+                this.isValidImageUrl = true;
+
+                return;
+            }
+        }
+        
+        this.isValidImageUrl = false;
     }
 }
