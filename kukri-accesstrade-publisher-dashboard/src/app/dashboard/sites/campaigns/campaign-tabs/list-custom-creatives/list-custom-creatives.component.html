@@ -90,11 +90,14 @@
 <div tabindex="-1" role="dialog" class="modal" [class.center-block]="isModalVisible">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
-      <div class="modal-style">
+      <div *ngIf="selectedCustomCreative" class="modal-style">
         <div class="modal-header clearfix">
           <h4 class="modal-title">{{selectedCustomCreative.name}}</h4>
         </div>
         <div class="modal-body">
+          <div *ngIf="!isSelectedCustomCreativeAvailable" class="row"> 
+            <div class="col-md-10 alert alert-warning">The creatives below will be available in 3 minutes.</div>
+          </div>
           <div *ngIf="isCopyFailed" class="row "> 
             <div class="col-md-10 alert alert-danger">Failed to copy the link. Please try again.</div>
           </div>

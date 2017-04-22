@@ -18,6 +18,7 @@ export class ListCustomCreativesComponent {
     campaignId: number;
     siteId: number;
     newCustomCreative: CustomCreative = new CustomCreative();
+    isSelectedCustomCreativeAvailable: boolean = true; 
     selectedCustomCreative: CustomCreative = new CustomCreative();
     copiedLink: string;
     customCreatives: CustomCreative[] = [];
@@ -59,6 +60,7 @@ export class ListCustomCreativesComponent {
 
     showModal( customCreative: CustomCreative ) {
         this.selectedCustomCreative = customCreative;
+        this.isSelectedCustomCreativeAvailable = true;
         this.isModalVisible = true;
     }
 
@@ -80,6 +82,7 @@ export class ListCustomCreativesComponent {
 
     generate() {
         this.isLoading = true;
+        this.isSelectedCustomCreativeAvailable = true;
         this.isModalVisible = false;
         this.isFailed = false;
 
@@ -90,8 +93,9 @@ export class ListCustomCreativesComponent {
         }
 
         this.creativeService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative ).subscribe(
-            ( generatedCustomCreative: CustomCreative ) => {
-                this.selectedCustomCreative = generatedCustomCreative;
+            ( response: { isStatusOk: boolean, data: CustomCreative } ) => {
+                this.selectedCustomCreative = response.data;
+                this.isSelectedCustomCreativeAvailable = response.isStatusOk;
                 this.isModalVisible = true;
                 this.ngOnInit();
             },

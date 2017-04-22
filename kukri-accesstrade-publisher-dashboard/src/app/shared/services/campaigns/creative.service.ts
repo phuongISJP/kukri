@@ -25,8 +25,8 @@ export class CreativeService {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/custom` );
     }
 
-    generateCustomCreative( siteId: number, campaignId: number, customCreative: CustomCreative ): Observable<CustomCreative> {
-        return this.apiService.postDataAndExtractData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/custom`, customCreative );
+    generateCustomCreative( siteId: number, campaignId: number, customCreative: CustomCreative ): Observable<{isStatusOk: boolean, data: CustomCreative}> {
+        return this.apiService.postDataAndExtractDataWithStatus( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/custom`, customCreative );
     }
     
     getCustomCreativeAcceptedUrls( siteId: number, campaignId: number ): Observable<AcceptedUrls> {

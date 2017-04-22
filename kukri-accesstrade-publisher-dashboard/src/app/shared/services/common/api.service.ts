@@ -22,7 +22,7 @@ export class ApiService {
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
 
             return this.http.get( env.apiUrl + path, requestOptions )
-                .map( this.extractData )
+                .map(( response: Response ) => this.extractData( response ))
                 .catch( this.handleError );
         });
     }
@@ -30,13 +30,29 @@ export class ApiService {
     /**
      * Send request by POST method and parse response to json.
      * @param {string} API url path.
+     * @param {any} Data.
      * @return {Observable<any>}
      */
     postDataAndExtractData( path: string, data: any ): Observable<any> {
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
 
             return this.http.post( env.apiUrl + path, JSON.stringify( data ), requestOptions )
-                .map( this.extractData )
+                .map(( response: Response ) => this.extractData( response ))
+                .catch( this.handleError );
+        });
+    }
+    
+    /**
+     * Send request by POST method and parse response to json and check status.
+     * @param {string} API url path.
+     * @param {any} Data.
+     * @return {Observable<any>}
+     */
+    postDataAndExtractDataWithStatus( path: string, data: any ): Observable<any> {
+        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+
+            return this.http.post( env.apiUrl + path, JSON.stringify( data ), requestOptions )
+                .map(( response: Response ) => this.extractDataWithStatus( response ))
                 .catch( this.handleError );
         });
     }
@@ -44,13 +60,14 @@ export class ApiService {
     /**
      * Send request by POST method and check response status.
      * @param {string} API url path.
+     * @param {any} Data.
      * @return {Observable<boolean>}
      */
     postDataAndExtractResult( path: string, data: any ): Observable<boolean> {
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
 
             return this.http.post( env.apiUrl + path, JSON.stringify( data ), requestOptions )
-                .map( this.extractResult )
+                .map(( response: Response ) => this.extractResult( response ))
                 .catch( this.handleError );
         });
     }
@@ -58,13 +75,14 @@ export class ApiService {
     /**
      * Send request by PUT method and parse response to json.
      * @param {string} API url path.
+     * @param {any} Data.
      * @return {Observable<any>}
      */
     putDataAndExtractData( path: string, data: any ): Observable<any> {
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
 
             return this.http.put( env.apiUrl + path, JSON.stringify( data ), requestOptions )
-                .map( this.extractData )
+                .map(( response: Response ) => this.extractData( response ))
                 .catch( this.handleError );
         });
     }
@@ -72,13 +90,14 @@ export class ApiService {
     /**
      * Send request by PUT method and check response status.
      * @param {string} API url path.
+     * @param {any} Data.
      * @return {Observable<boolean>}
      */
     putDataAndExtractResult( path: string, data: any ): Observable<boolean> {
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
 
             return this.http.put( env.apiUrl + path, JSON.stringify( data ), requestOptions )
-                .map( this.extractResult )
+                .map(( response: Response ) => this.extractResult( response ))
                 .catch( this.handleError );
         });
     }
@@ -105,7 +124,7 @@ export class ApiService {
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
 
             return this.http.delete( env.apiUrl + path, requestOptions )
-                .map( this.extractResult )
+                .map(( response: Response ) => this.extractResult( response ))
                 .catch( this.handleError );
         });
     }
@@ -113,12 +132,13 @@ export class ApiService {
     /**
      * Send request by POST method without JWT and check response status.
      * @param {string} API url path.
+     * @param {any} Data.
      * @return {Observable<any>}
      */
     postDataAndExtractResultWithoutJwt( path: string, data: any ): Observable<boolean> {
         return this.http.post( env.apiUrl + path, JSON.stringify( data ), 
                 this.generateRequestOptions(apiRequestHeader.contentType) )
-            .map( this.extractResult )
+            .map(( response: Response ) => this.extractResult( response ))
             .catch( this.handleError );
     }
     
@@ -130,6 +150,13 @@ export class ApiService {
         return response.json();
     }
 
+    private extractDataWithStatus( response: Response ) {
+        return {
+            data: this.extractData( response ),
+            isStatusOk: this.extractResult( response )
+        };
+    }
+    
     private handleError( response: Response | any ) {
 
         if ( response.status == 400 ) {
