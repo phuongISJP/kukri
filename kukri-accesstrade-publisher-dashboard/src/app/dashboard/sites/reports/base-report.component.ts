@@ -75,14 +75,24 @@ export class BaseReportComponent {
                 this.isLoading = false;
             });
     }
-
-    loadCreatives( selectedCampaign: Item ) {
+    
+    onCampaignChanged( selectedCampaign: Item ) {
         this.selectedCampaign = selectedCampaign;
+        
+        if (selectedCampaign != null) {
+            this.conditions.selectedCampaignId = Number( selectedCampaign.value );
+            this.conditions.selectedCampaignName = selectedCampaign.name;
+        } else {
+            this.conditions.selectedCampaignId = null;
+            this.conditions.selectedCampaignName = null;
+        }
+    }
+    
+    loadCreatives( selectedCampaign: Item ) {
+        this.onCampaignChanged( selectedCampaign );
 
         if ( selectedCampaign && selectedCampaign.value ) {
             this.isLoading = true;
-            this.conditions.selectedCampaignId = selectedCampaign.value.toString();
-            this.conditions.selectedCampaignName = selectedCampaign.name;
 
             this.creativeService.listCreativeSummaries( this.siteService.getCurrentSiteId(), Number( this.conditions.selectedCampaignId ) ).subscribe(
                 ( creatives: ItemGroup[] ) => {
@@ -95,8 +105,6 @@ export class BaseReportComponent {
                 }
             );
         } else {
-            this.conditions.selectedCampaignId = null;
-            this.conditions.selectedCampaignName = null;
             this.creativesForSelector = [];
             this.onCreativeChanged( null );
         }

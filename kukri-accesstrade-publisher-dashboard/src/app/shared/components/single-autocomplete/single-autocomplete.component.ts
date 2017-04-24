@@ -12,7 +12,7 @@ export class SingleAutocompleteComponent {
     @Input() hasChildren: boolean;
     @Output() onItemChanged: EventEmitter<Item> = new EventEmitter<Item>();
     keyword: string;
-    maxItemNameLength: number = 50;
+    maxItemNameLength: number = 32;
     
     select(selectedItem: Item): void {
         this.selectedItem = selectedItem;
