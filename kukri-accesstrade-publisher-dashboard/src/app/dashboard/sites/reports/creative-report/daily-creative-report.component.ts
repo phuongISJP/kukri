@@ -58,14 +58,12 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
             
                 this.loadConditions( localStorageName.creativeReport );
                 this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
-                this.initComparisonDateRangePicker( this.conditions.compareFromDate, this.conditions.compareToDate );
                 this.loadCreatives(selectedCampaign);
                 this.onCreativeChanged(selectedCreative);
                 this.showReport();
             } else {
                 this.loadConditions( localStorageName.dailyCreativeReport );
                 this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
-                this.initComparisonDateRangePicker( this.conditions.compareFromDate, this.conditions.compareToDate );
             }
         });
     }
@@ -102,15 +100,8 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
                     this.isLoading = false;
                     return;
                 }
-
-                this.isInDateRangeComparison = this.conditions.isDateRangeComparison;
-                if ( this.isInDateRangeComparison ) {
-                    this.comparisonReport = dailyCreativeReports.comparisonReport;
-                    this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
-                } else {
-                    this.comparisonReport = dailyCreativeReports.report;
-                    this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
-                }
+                this.comparisonReport = dailyCreativeReports.report;
+                this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
 
                 this.drawTable();
                 this.drawComparisonChart();

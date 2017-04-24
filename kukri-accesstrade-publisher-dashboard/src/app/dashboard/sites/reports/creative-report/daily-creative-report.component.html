@@ -1,7 +1,7 @@
 <div class="col-md-12">
   <div class="panel background mb20 table-responsive">
     <div class="panel-heading">
-      <h4 class="mb5 left">Daily Creative Report</h4>
+      <h4 class="mb5 left"><a href="javascript:;" routerLink="/dashboard/sites/reports/creative">Creative Report</a> > Daily</h4>
     </div>
     <div class="panel-body">
       <hr>
@@ -11,25 +11,6 @@
             <label class="col-md-1 control-label">Period</label>
             <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
               <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" />
-            </div>
-            <label class="col-md-2 control-label">
-              <span class="ui-checkbox ui-checkbox-success">
-                <label class="ui-checkbox-inline">
-                  <input type="checkbox" name="isDateRangeComparison" [(ngModel)]="conditions.isDateRangeComparison">
-                  <span>Compare with</span>
-                </label>
-              </span>
-            </label>
-            <div [hidden]="!conditions.isDateRangeComparison" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-              <input daterangepicker name="compareDateRangePicker" class="form-control" [options]="compareDateRangePicker.options" [ngModel]="compareDateRangePicker.range" (selected)="onCompareDateRangeSelected($event)" />
-            </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="form-group">
-          	<label class="col-md-1 control-label">Campaign</label>
-            <div class="col-md-3">
-              <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="loadCreatives($event)"></single-autocomplete>
             </div>
             <label class="col-md-2 control-label">Conversion status</label>
             <div class="col-md-3 control-label">
@@ -48,12 +29,15 @@
         </div>
         <div class="row">
           <div class="form-group">
-            <label class="col-md-1 control-label">Creative</label>
+            <label class="col-md-1 control-label">Campaign</label>
+            <div class="col-md-3">
+              <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="loadCreatives($event)"></single-autocomplete>
+            </div>
+            <label class="col-md-2 control-label">Creative</label>
             <div class="col-md-3">
               <single-autocomplete name="campaign" [hasChildren]="hasCreativeChildren" [selectedItem]="selectedCreative" [itemGroups]="creativesForSelector" (onItemChanged)="onCreativeChanged($event)"></single-autocomplete>
             </div>
             <label class="col-md-2 control-label"></label>
-            <div class="col-md-4 control-label"></div>
             <div class="col-md-1 control-label">
               <button class="btn btn-success" type="button" (click)="showReport()">Show Report</button>
             </div>
