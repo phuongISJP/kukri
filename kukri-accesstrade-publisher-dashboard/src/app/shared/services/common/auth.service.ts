@@ -80,6 +80,12 @@ export class AuthService {
         localStorage.removeItem( localStorageName.secretKey );
         localStorage.removeItem( localStorageName.currentSiteId );
         localStorage.removeItem( localStorageName.customReport );
+        localStorage.removeItem( localStorageName.dailyReport );
+        localStorage.removeItem( localStorageName.monthlyReport );
+        localStorage.removeItem( localStorageName.conversionReport );
+        localStorage.removeItem( localStorageName.creativeReport );
+        localStorage.removeItem( localStorageName.monthlyDeviceReport );
+        localStorage.removeItem( localStorageName.dailyDeviceReport );
     }
 
     /**
