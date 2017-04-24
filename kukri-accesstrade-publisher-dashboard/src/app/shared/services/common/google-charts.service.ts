@@ -332,6 +332,21 @@ export class GoogleChartsService {
 
         return dataTableArray;
     }
+    
+    jsonArrayToDataTableByTarget( jsonArray: any[], columnNames: string[], targets: number[]): any[][] {
+        let dataTableArray: any[][] = new Array( jsonArray.length );
+        
+        for ( let i: number = 0; i < jsonArray.length; i++) {
+            dataTableArray[i] = [];
+            
+            for ( let target of targets ) {
+                console.log(jsonArray[i][columnNames[target]] + "  " + columnNames[target]);
+                dataTableArray[i].push( jsonArray[i][columnNames[target]] );
+            } 
+        }
+    
+        return dataTableArray;
+    }
 
     /**
      * Transform a json array to an array in google charts data table format for monthly device report. 

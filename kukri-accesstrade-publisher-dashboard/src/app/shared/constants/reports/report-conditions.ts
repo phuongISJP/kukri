@@ -13,6 +13,12 @@ export module deviceType {
     export const androidTab: string = 'ANDROID_TAB';
     export const ipad: string = 'IPAD';
 };
+
+export module periodBase {
+    export const conversionDate: string = 'CONVERSION_DATE';
+    export const confirmationDate: string = 'CONFIRMATION_DATE';
+}
+
 export const deviceTypes: string[] = [deviceType.all, deviceType.desktop, deviceType.android, deviceType.iphone, deviceType.androidTab, deviceType.ipad];
 
 export const dailyReportDefaultFromDateDaysBeforeToday: number = 6;
