@@ -8,7 +8,7 @@ export module PaymentStatus {
 
 export module PaymentStatusIconClass {
     export const paid: string = "ion-social-usd btn-primary";
-    export const underProcess: string = "ion-loop btn-info";
-    export const confirmed: string = 'ion-android-done btn-success';
+    export const underProcess: string = "ion-ios-clock btn-info ";
+    export const confirmed: string = 'ion-checkmark btn-success';
     export const problemReported: string = 'ion-help btn-warning';
 };

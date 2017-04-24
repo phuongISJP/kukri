@@ -16,8 +16,7 @@ import { MomentService, DateRangePickerService } from '../../../../shared/servic
         DateRangePickerModule
     ],
     declarations: [UpdateAccountDetailsComponent],
-    exports: [UpdateAccountDetailsComponent],
-    providers: [MomentService, DateRangePickerService]
+    exports: [UpdateAccountDetailsComponent]
 })
 
 export class UpdateAccountDetailsModule { }

@@ -4,8 +4,8 @@ import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { PaymentsComponent } from './payments.component';
 import { LoaderModule, PipesModule, DateRangePickerModule } from '../../shared/modules';
-import { NumberPipe } from '../../shared/pipes'
 import { PaymentsService, MomentService, DateRangePickerService } from '../../shared/services';
+import { ThousandsSeparatorPipe, CurrencyPipe } from '../../shared/pipes'
 
 @NgModule( {
     imports: [
@@ -16,9 +16,9 @@ import { PaymentsService, MomentService, DateRangePickerService } from '../../sh
         PipesModule,
         DateRangePickerModule
     ],
-    declarations: [PaymentsComponent],
+    declarations: [PaymentsComponent, ThousandsSeparatorPipe],
     exports: [PaymentsComponent],
-    providers: [PaymentsService, NumberPipe, DateRangePickerService, MomentService]
+    providers: [PaymentsService, ThousandsSeparatorPipe]
 })
 
 export class PaymentsModule { }

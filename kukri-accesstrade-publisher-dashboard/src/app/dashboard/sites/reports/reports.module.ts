@@ -29,7 +29,7 @@ import { CheckboxNamesPipe, CheckboxFilterPipe } from '../../../shared/pipes';
         CustomReportModule,
         ConversionReportModule
     ],
-    providers: [ReportService, GoogleChartsService, DateRangePickerService, SiteService, CreativeService, CheckboxService, CheckboxNamesPipe, CheckboxFilterPipe, DatePipe, PercentPipe],
+    providers: [ReportService, GoogleChartsService, SiteService, CreativeService, CheckboxService, CheckboxNamesPipe, CheckboxFilterPipe, DatePipe, PercentPipe],
     declarations: [ReportsComponent],
     exports: [ReportsComponent]
 })

@@ -1,187 +1,176 @@
 import { Component } from '@angular/core';
 
-import { PaymentsService, MomentService, DateRangePickerService } from '../../shared/services'
-import { Payment, Month } from '../../shared/models';
-import { NumberPipe } from '../../shared/pipes'
+import { CreativeService, SiteService, PaymentsService, CampaignService, MomentService, DateRangePickerService } from '../../shared/services'
+import { Payment, Month, MonthlyReportConditions } from '../../shared/models';
+import { ThousandsSeparatorPipe } from '../../shared/pipes';
 import { env } from '../../../environments/environment';
-import { PaymentStatus, monthlyReportDefaultFromMonthsBefore } from '../../shared/constants'
-import * as moment from 'moment';
+import { PaymentStatus, monthlyReportDefaultFromMonthsBefore, localStorageName, datePipeMonthFormat } from '../../shared/constants'
+import { MonthBasedReportComponent } from '../sites/reports/month-based-report.component';
 
 @Component( {
     templateUrl: 'payments.component.html'
 })
 
-export class PaymentsComponent {
-    isLoading: boolean = true;
+export class PaymentsComponent extends MonthBasedReportComponent {
+    conditions: MonthlyReportConditions;
+
     payments: Payment[];
     minimunAmount: number = env.minimumAmount;
-    currencyCode: string = env.currencyCode;
     paymentStatus = PaymentStatus;
-    requestMonth = new Month();
-    isSuccessed: boolean;
-    isFailed: boolean;
-    isReportedProblem: boolean;
+    isProblemReported: boolean;
+    isPaymentRequested: boolean;
+    isPaymentConfirmed: boolean;
+    hasReportedProblem: boolean;
     reportedProblemMonth: string;
-    requestSuccessedContents: string;
-    requestFailedContents: string;
-    monthRangePicker: any;
-    fromMonth: string;
-    toMonth: string;
+    datePipeMonthFormat: string = datePipeMonthFormat;
     
-    constructor(private paymentsService: PaymentsService,
-            private numberPipe: NumberPipe,
-            private momentService: MomentService,
-            private dateRangePickerService: DateRangePickerService) {
+    constructor( 
+        private paymentsService: PaymentsService,
+        private thousandsSeparatorPipe: ThousandsSeparatorPipe,
+        creativeService: CreativeService,
+        siteService: SiteService,
+        campaignService: CampaignService,
+        dateRangePickerService: DateRangePickerService,
+        momentService: MomentService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
     }
     
     ngOnInit() {
-        this.initMonthRangePicker();
-        this.getPayments();
+        this.initConditions();
+        this.loadConditions( localStorageName.paymentReport );
+        this.initMonthRangePicker( this.conditions.fromMonth, this.conditions.toMonth );
+        this.searchPayments();
+    }
+    
+    initConditions() {
+        let fromDate: string = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
+        let toDate: string = this.momentService.getMonthToday();
+        this.conditions = new MonthlyReportConditions( fromDate, toDate );
     }
     
     searchPayments() {
-        this.isSuccessed = false;
-        this.isFailed = false;
-        this.getPayments();
-    }
-    
-    initMonthRangePicker() {
-        this.fromMonth = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
-        this.toMonth = this.momentService.getMonthToday();
-        this.monthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( this.fromMonth, this.toMonth );
-    }
-    
-    onMonthRangeSelected( momentRange: any ) {
-        this.fromMonth = this.momentService.formatMonth( momentRange.start );
-        this.toMonth = this.momentService.formatMonth( momentRange.end );
-    }
-    
-    getPayments() {
         this.isLoading = true;
-        let fromMonth: string = moment(this.fromMonth).format("YYYY-MM");
-        let toMonth: string = moment(this.toMonth).format("YYYY-MM");
+        this.isFailed = false;
+        this.saveConditions( localStorageName.paymentReport );
         
-        this.paymentsService.getPayments(fromMonth, toMonth).subscribe(
+        this.paymentsService.getPayments(this.conditions.fromMonth, this.conditions.toMonth).subscribe(
             (payments: Payment[]) => {
-                this.payments = this.getCheckedStatusPayment(payments);
+                this.payments = payments;
+                this.setPaymentFlags(this.payments);
                 this.isLoading = false;
             },
             error => {
+                this.isFailed = true;
                 this.isLoading = false;
             }
         )
     }
     
-    requestPayments(rewardMonth) {
-        this.isLoading = true;
-        this.isSuccessed = false;
-        this.isFailed = false;
-        this.requestMonth.month = rewardMonth;
-        this.paymentsService.requestPayments(this.requestMonth).subscribe(
-                success => {
-                    this.isSuccessed = true;
-                    this.requestSuccessedContents = 'Payout requested';
-                    this.getPayments();
-                },
-                error => {
-                    this.isFailed = true;
-                    this.requestFailedContents = 'request the payout';
-                    this.isLoading = false;
-                }
-        );
-    }
-    
-    requestConfirm(paidMonth) {
-        this.isLoading = true;
-        this.isSuccessed = false;
-        this.isFailed = false;
-        this.requestMonth.month = paidMonth;
-        this.paymentsService.requestConfirm(this.requestMonth).subscribe(
-                success => {
-                    this.isSuccessed = true;
-                    this.requestSuccessedContents = 'Payment confirmed';
-                    this.getPayments();
-                },
-                error => {
-                    this.isFailed = true;
-                    this.requestFailedContents = 'confirm the payment';
-                    this.isLoading = false;
-                }
-        );
-    }
-    
-    requestReportProblem(rewardMonth) {
-        this.isLoading = true;
-        this.isSuccessed = false;
-        this.isFailed = false;
-        this.requestMonth.month = rewardMonth;
-        this.paymentsService.requestReportProblem(this.requestMonth).subscribe(
-                success => {
-                    this.isSuccessed = true;
-                    this.requestSuccessedContents = 'Problem reported';
-                    this.getPayments();
-                },
-                error => {
-                    this.isFailed = true;
-                    this.isLoading = false;
-                    this.requestFailedContents = 'report the problem';
-                }
-        );
-    }
-    
-    payoutConfirmation(payment: Payment) {
-        let unpaidAmount = this.numberPipe.transform(payment.unpaidAmount);
-        let result = confirm(`Are you sure you'd like to request a payout of ${unpaidAmount} ${env.currencyCode} for ${payment.rewardApprovedMonth}?`);
+    confirmPaymentsRequest(payment: Payment) {
+        let unpaidAmount = this.thousandsSeparatorPipe.transform(payment.unpaidAmount);
+        let result = confirm(`Are you sure you'd like to request a payout of ${unpaidAmount} for ${payment.rewardApprovedMonth}?`);
         if (result) {
-            this.requestPayments(payment.rewardApprovedMonth);
+            this.requestPayments( payment.rewardApprovedMonth );
         }
     }
     
-    confirmConfirmation(payment: Payment) {
+    confirmPaymentConfirmationRequest(payment: Payment) {
         let result = confirm(`Are you sure you'd like to confirm the payment for ${payment.paymentMonth}?`);
         if (result) {
-            this.requestConfirm(payment.paymentMonth);
+            this.requestPaymentConfirmation( payment.paymentMonth );
         }
     }
     
-    problemConfirmation(payment: Payment) {
+    confirmProblemReport(payment: Payment) {
         let result = confirm(`Are you sure you'd like to report a problem for the payment of ${payment.rewardApprovedMonth}?`);
         if (result) {
-            this.requestReportProblem(payment.rewardApprovedMonth);
+            this.reportProblem( payment.rewardApprovedMonth );
         }
     }
     
-    private getCheckedStatusPayment(payments: Payment[]): Payment[] {
-            this.isReportedProblem = false;
-            let existsLastUnpaid: boolean = false;
-            let paidMonths: Array<string> = new Array<string>();
+    private requestPayments( rewardMonth ) {
+        this.isLoading = true;
+        this.resetMessages();
         
-            for (let i = payments.length - 1; i >= 0; i--) {
-                let payment: Payment = payments[i];
-                let paymentStatus: string = payment.status;
+        let month = new Month( rewardMonth );
+        this.paymentsService.requestPayments( month ).subscribe(
+            success => {
+                this.isPaymentRequested= true;
+                this.searchPayments();
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
+    }
+    
+    private requestPaymentConfirmation( paidMonth ) {
+        this.isLoading = true;
+        this.resetMessages();
+        
+        let month = new Month( paidMonth );
+        this.paymentsService.requestConfirm( month ).subscribe(
+                success => {
+                    this.isPaymentConfirmed = true;
+                    this.searchPayments();
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
+        );
+    }
+    
+    private reportProblem( rewardMonth ) {
+        this.isLoading = true;
+        this.resetMessages();
+        
+        let month = new Month( rewardMonth );
+        this.paymentsService.requestReportProblem( month ).subscribe(
+                success => {
+                    this.isProblemReported = true;
+                    this.searchPayments();
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
+        );
+    }
+    
+    private setPaymentFlags( payments: Payment[] ): void {
+        this.hasReportedProblem = false;
+        let hasLastUnpaid: boolean = false;
+        let paidMonths: Array<string> = new Array<string>();
+
+        for ( let i = payments.length - 1; i >= 0 && !this.hasReportedProblem ; i-- ) {
             
-                // check last unpaid payment for setting button.
-                if (PaymentStatus.unpaid == paymentStatus && !existsLastUnpaid) {
-                    existsLastUnpaid = true;
-                    payments[i].isLastUnpaid = true;
-                    
-                 // check last each paid month for setting button.
-                } else if (PaymentStatus.paid == paymentStatus) {
-                    if (paidMonths.lastIndexOf(payment.paymentMonth) < 0) {
-                        payments[i].isLastPaid = true;
-                        paidMonths.push(payment.paymentMonth);
-                    } else {
-                        continue;
+            switch ( payments[i].status ) {
+                case PaymentStatus.unpaid:
+                    if ( !hasLastUnpaid ) {
+                        hasLastUnpaid = true;
+                        payments[i].isLastUnpaid = true;
                     }
-                    
-                 // if problem reported, don't show any action button.
-                } else if (PaymentStatus.problemReported == paymentStatus) {
-                    this.isReportedProblem = true;
+                    break;
+                case PaymentStatus.paid:
+                    if ( paidMonths.lastIndexOf( payments[i].paymentMonth ) < 0 ) {
+                        payments[i].isLastPaid = true;
+                        paidMonths.push( payments[i].paymentMonth );
+                    }
+                    break;
+                case PaymentStatus.problemReported:
+                    this.hasReportedProblem = true;
                     this.reportedProblemMonth = payments[i].rewardApprovedMonth;
                     break;
-                }
             }
-            
-            return payments;
         }
+    }
+    
+    private resetMessages() {
+        this.isFailed = false;
+        this.isProblemReported = false;
+        this.isPaymentRequested= false;
+        this.isPaymentConfirmed = false;
+    }
 }

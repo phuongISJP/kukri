@@ -5,25 +5,21 @@
                 <div class="panel-body">
                   <h3>Payments</h3>
                   <hr>
-                  <div *ngIf="isSuccessed" class="alert alert-success">{{requestSuccessedContents}} successfully.</div>
-                  <div *ngIf="isFailed" class="alert alert-danger">Failed to {{requestFailedContents}}. Please try again.</div>
-                  <div *ngIf="isReportedProblem" class="alert alert-danger">Problem reported for the payment of {{reportedProblemMonth}}. Please wait until it is resolved.</div>
+                  <div *ngIf="isProblemReported" class="alert alert-success">Thank you for your problem report. We will check and contact with you later.</div>
+                  <div *ngIf="isPaymentRequested" class="alert alert-success">Thank you for your payment request. We will transfer the reward to you on the next payment day.</div>
+                  <div *ngIf="isPaymentConfirmed" class="alert alert-success">Thank you for your confirmation of the payment.</div>
+                  <div *ngIf="isFailed" class="alert alert-danger">The action is failed. Please try again.</div>
+                  <div *ngIf="!isProblemReported && hasReportedProblem" class="alert alert-danger">There is reported problem of {{reportedProblemMonth | date: datePipeMonthFormat}} payment. We will check and contact with you later.</div>
                   <form role="form" class="form-horizontal ng-pristine ng-valid">
                     <div class="form-group">
-                      <label class="col-md-12">The minimum amount for a payout request is {{minimunAmount | number}} {{currencyCode}}</label>
+                      <label class="col-md-12">The minimum amount for a payment request is {{minimunAmount | currency}}</label>
                     </div>
                     <div class="form-group">
-                      <label class="col-md-2 control-label">Monthly Commission : </label>
-                      <div class="col-md-2 ng-valid ng-dirty ng-valid-parse">
-                        <div class="input-group">
-                          <input daterangepicker name="monthRangePicker" class="form-control" [options]="monthRangePicker.options" [ngModel]="monthRangePicker.range" (selected)="onMonthRangeSelected($event)" />
-                          <span class="input-group-btn">
-                            <button type="button" class="btn btn-default ion ion-calendar"
-                              tabindex="0" (click)="changeShowFromMonthPicker()"></button>
-                          </span>
-                        </div>
+                      <label class="col-md-1 control-label">Period</label>
+                      <div class="col-md-3">
+                        <input daterangepicker name="monthRangePicker" class="form-control" [options]="monthRangePicker.options" [ngModel]="monthRangePicker.range" (selected)="onMonthRangeSelected($event)" />
                       </div>
-                      <div class="col-md-3 control-label">
+                      <div class="col-md-1">
                         <button class="btn btn-success" type="button" (click)="searchPayments()">Show Report</button>
                       </div>
                     </div>
@@ -32,7 +28,7 @@
                         <tr>
                           <!-- <th></th> --> <!-- checkbox header for download invoice -->
                           <th class="text-center">Month</th>
-                          <th class="text-center">Monthly Commission</th>
+                          <th class="text-center">Reward</th>
                           <th class="text-center">Unpaid Amount</th>
                           <th class="text-center">Paid Amount</th>
                           <th class="text-center">Status</th>
@@ -50,24 +46,20 @@
                               </label>
                             </div>
                           </td --> <!-- checkbox for download invoice -->
-                          <td align="center">{{payment.rewardApprovedMonth}}</td>
-                          <td align="center">{{payment.amount | number}}</td>
-                          <td align="center">{{payment.unpaidAmount | number}}</td>
-                          <td align="center">{{payment.paidAmount | number}}</td>
+                          <td align="center">{{payment.rewardApprovedMonth | date: datePipeMonthFormat}}</td>
+                          <td align="right">{{payment.amount | thousandsSeparator}}</td>
+                          <td align="right">{{payment.unpaidAmount | thousandsSeparator}}</td>
+                          <td align="right">{{payment.paidAmount | thousandsSeparator}}</td>
                           <td align="center">
-                            <label class="label mr5 label-danger" *ngIf="payment.status == paymentStatus.unpaid">{{payment.status}}</label>
                             <button type="button" *ngIf="payment.status != paymentStatus.unpaid" class="btn ion btn-icon-circle icon {{payment.status | paymentStatusIconClass}}" title="{{payment.status}}"></button>
                           </td>
                           <td align="center">
-                            <div *ngIf="payment.status == paymentStatus.paid">{{payment.paymentMonth}}</div>
+                            <div *ngIf="payment.status == paymentStatus.paid">{{payment.paymentMonth | date: datePipeMonthFormat}}</div>
                           </td>
                           <td align="center">
-                            <button type="button" *ngIf="!isReportedProblem && payment.status == paymentStatus.unpaid && payment.unpaidAmount >= minimunAmount && payment.isLastUnpaid"
-                              class="btn ion btn-icon-circle icon ion-social-usd btn-primary" title="Request Payout" (click)="payoutConfirmation(payment)"></button>
-                            <button type="button" *ngIf="!isReportedProblem && payment.status == paymentStatus.paid && payment.isLastPaid"
-                              class="btn ion btn-icon-circle icon ion-android-done btn-success" title="Request Confirm" (click)="confirmConfirmation(payment)"></button>
-                            <button type="button" *ngIf="payment.status != paymentStatus.problemReported" 
-                              class="btn ion btn-icon-circle icon ion-help btn-warning" title="Report Problem" (click)="problemConfirmation(payment)"></button>
+                            <button type="button" class="btn btn-primary fa fa-usd icon" *ngIf="!hasReportedProblem && payment.status == paymentStatus.unpaid && payment.unpaidAmount >= minimunAmount && payment.isLastUnpaid" title="Request Payment" (click)="confirmPaymentsRequest(payment)"></button>
+                            <button type="button" class="btn btn-success fa fa-check icon" *ngIf="!hasReportedProblem && payment.status == paymentStatus.paid && payment.isLastPaid" title="Confirm Payment" (click)="confirmPaymentConfirmationRequest(payment)"></button>
+                            <button type="button" class="btn btn-warning fa fa-question icon" *ngIf="!hasReportedProblem && payment.status != paymentStatus.problemReported" title="Report Problem" (click)="confirmProblemReport(payment)"></button>
                           </td>
                         </tr>
                       </tbody>

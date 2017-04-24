@@ -11,4 +11,5 @@ export module localStorageName {
     export const creativeReport: string = 'creativeReport';
     export const monthlyDeviceReport: string = 'monthlyDeviceReport';
     export const dailyDeviceReport: string ='dailyDeviceReport';
+    export const paymentReport: string = 'paymentReport';
 };
