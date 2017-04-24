@@ -8,6 +8,7 @@ export module localStorageName {
     export const customReport: string = 'customReport';
     export const dailyReport: string = 'dailyReport';
     export const monthlyReport: string = 'monthlyReport';
+    export const conversionReport: string = 'conversionReport';
     export const creativeReport: string = 'creativeReport';
     export const dailyCreativeReport: string ='dailyCreativeReport';
     export const monthlyDeviceReport: string = 'monthlyDeviceReport';

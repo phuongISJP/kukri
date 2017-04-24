@@ -3,7 +3,7 @@ import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
 import { ApiService } from '../common';
-import { TextLink, SeoContent, BannerGroup, ItemGroup } from '../../models';
+import { TextLink, SeoContent, BannerGroup, ItemGroup, ProductFeed } from '../../models';
 
 @Injectable()
 export class CreativeService {
@@ -31,5 +31,9 @@ export class CreativeService {
                 "url": url
             }
         );
+    }
+    
+    getProductFeedUrl( siteId: number, campaignId: number): Observable<ProductFeed> {
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/productfeed/url` );
     }
 }

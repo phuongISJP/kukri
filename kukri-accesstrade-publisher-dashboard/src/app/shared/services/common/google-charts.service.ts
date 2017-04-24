@@ -384,8 +384,23 @@ export class GoogleChartsService {
                     dataTableArray[i].push( creativeReports[i][columnName] );
                 }
             }
-        };
+        }
         
+        return dataTableArray;
+    }
+
+    jsonArrayToDataTableByTarget( jsonArray: any[], columnNames: string[], targets: number[]): any[][] {
+        let dataTableArray: any[][] = new Array( jsonArray.length );
+        
+        for ( let i: number = 0; i < jsonArray.length; i++) {
+            dataTableArray[i] = [];
+            
+            for ( let target of targets ) {
+                console.log(jsonArray[i][columnNames[target]] + "  " + columnNames[target]);
+                dataTableArray[i].push( jsonArray[i][columnNames[target]] );
+            } 
+        }
+    
         return dataTableArray;
     }
 
