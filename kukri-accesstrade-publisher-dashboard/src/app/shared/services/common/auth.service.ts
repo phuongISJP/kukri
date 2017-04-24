@@ -23,14 +23,24 @@ export class AuthService {
         return this.stringService.hashSha256( id + ':' + this.stringService.hashMd5( password ) )
             .flatMap(( authorization: string ) => {
 
-                let headerList: Headers = new Headers();
-                headerList.append( 'Authorization', authorization );
-                headerList.append( 'Content-Type', apiRequestHeader.contentType );
-
-                return this.http.get( env.apiUrl + `/auth/${id}`, { headers: headerList })
-                    .map( this.saveAuthInfo )
-                    .catch( this.handleError );
+                return this.authenticate(id, authorization);
             });
+    }
+    
+    /**
+     * Get user auth info.
+     * @param {string} User id.
+     * @param {string} User authorization.
+     * @return {Observable<any>}
+     */
+    authenticate( id: string, authorization: string ): Observable<any> {
+        let headers: Headers = new Headers();
+        headers.append( 'Authorization', authorization );
+        headers.append( 'Content-Type', apiRequestHeader.contentType );
+    
+        return this.http.get( env.apiUrl + `/auth/${id}`, { headers: headers })
+            .map( this.saveAuthInfo )
+            .catch( this.handleError );
     }
     
     /**
@@ -89,7 +99,7 @@ export class AuthService {
     resetPassword( recoveryCode:Recovery) : Observable<any> {
         return this.apiService.postDataAndExtractResultWithoutJwt('/resetpassword', recoveryCode);
     }
-
+    
     private saveAuthInfo( response: Response ) {
         let responseJson = response.json();
 

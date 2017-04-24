@@ -9,3 +9,4 @@ export * from './checkbox.service';
 export * from './scroll.service';
 export * from './google-charts.service';
 export * from './date-range-picker.service';
+export * from './crypto.service';
