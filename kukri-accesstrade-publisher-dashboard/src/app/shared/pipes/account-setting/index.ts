@@ -1,0 +1,1 @@
+export * from './certificate-approval-status-icon-class.pipe';

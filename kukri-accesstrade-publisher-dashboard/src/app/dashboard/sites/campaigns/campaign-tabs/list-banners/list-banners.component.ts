@@ -1,0 +1,54 @@
+import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { CreativeService, SiteService, CampaignTabService } from '../../../../../shared/services';
+import { TextLink, BannerGroup, Banner } from '../../../../../shared/models';
+import { campaignTab } from '../../../../../shared/constants';
+
+@Component( {
+    templateUrl: 'list-banners.component.html'
+})
+
+export class ListBannersComponent {
+    isLoading: boolean = false;
+    isFailed: boolean = false;
+    isCopied: boolean;
+    copiedBanner: Banner = new Banner();
+    campaignId: number;
+    campaignName: string;
+    bannerGroups: BannerGroup[] = [];
+    isCustomCreativeAvailable: boolean = false;
+
+    constructor( private creativeService: CreativeService, private siteService: SiteService, private campaignTabService: CampaignTabService, private route: ActivatedRoute ) { }
+
+    ngOnInit() {
+        this.isLoading = true;
+
+        this.creativeService.listBanners( this.siteService.getCurrentSiteId(), this.campaignId )
+            .subscribe(( bannerGroups: BannerGroup[] ) => {
+                this.bannerGroups = bannerGroups;
+                this.isLoading = false;
+            }, error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            });
+    }
+
+    onCopy( isCopied: boolean, copiedBanner: Banner, copiedBannerGroup: BannerGroup ) {
+        this.isFailed = false;
+        this.isCopied = false;
+
+        if ( isCopied ) {
+            this.copiedBanner.name = copiedBannerGroup.name;
+            this.copiedBanner.width = copiedBanner.width;
+            this.copiedBanner.height = copiedBanner.height;
+            this.isCopied = true;
+        } else {
+            this.isFailed = true;
+        }
+    }
+    
+    customize( landingUrl: string, imageUrl: string ) {
+        this.campaignTabService.closeTabs();
+        this.campaignTabService.selectCampaign( this.campaignId, this.campaignName, campaignTab.customCreatives, true, landingUrl, imageUrl, '' );
+    }
+}

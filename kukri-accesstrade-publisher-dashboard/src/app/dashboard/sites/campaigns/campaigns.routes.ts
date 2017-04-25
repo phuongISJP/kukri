@@ -1,0 +1,56 @@
+import { Routes } from '@angular/router';
+import { CampaignsComponent } from './campaigns.component';
+import { NewCampaignsComponent } from './new-campaigns/new-campaigns.component';
+import { AffiliatedCampaignsComponent } from './affiliated-campaigns/affiliated-campaigns.component';
+import { AppliedCampaignsComponent } from './applied-campaigns/applied-campaigns.component';
+import { RejectedCampaignsComponent } from './rejected-campaigns/rejected-campaigns.component';
+import { CampaignAdvancedSearchComponent } from './campaign-advanced-search/campaign-advanced-search.component';
+
+export const CampaignsRoutes: Routes = [
+    {
+        path: 'campaigns',
+        component: CampaignsComponent,
+        children: [
+            {
+                path: '',
+                redirectTo: 'new',
+                pathMatch: 'full'
+            },
+            {
+                path: 'new',
+                component: NewCampaignsComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'new/:id/:name',
+                component: NewCampaignsComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'affiliated',
+                component: AffiliatedCampaignsComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'applied',
+                component: AppliedCampaignsComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'rejected',
+                component: RejectedCampaignsComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'search',
+                component: CampaignAdvancedSearchComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'search/:id/:name',
+                component: CampaignAdvancedSearchComponent,
+                pathMatch: 'full'
+            }
+        ]
+    }
+];

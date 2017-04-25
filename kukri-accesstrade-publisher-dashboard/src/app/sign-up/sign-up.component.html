@@ -1,75 +1,124 @@
 <div class="main-container clearfix">
-    <div class="page page-auth">
-        <div class="auth-container">
-            <div class="form-head mb20">
-                <h1 class="site-logo h2 mb30 mt5 text-center text-uppercase text-bold">
-                    <a routerLink="/">PUBLISHER</a>
-                </h1>
-                <p class="medium">
-                    Already have an account ? <a routerLink="/sign-in">Sign in now</a>
-                </p>
-            </div>
-            <div class="form-container tabs-fill">
-                <ul class="nav nav-tabs">
-                    <li class="active"><a href="#tab-vertical-individual" data-toggle="tab">Individual</a></li>
-                    <li><a href="#tab-vertical-corporation" data-toggle="tab">Corporation</a></li>
-                </ul>
-                <div class="tab-content">
-                    <div class="tab-pane active" id="tab-vertical-individual">
-                        <form class="form-horizontal" action="javascript:;">
-                            <div class="form-group form-group-lg">
-                                <label class="control-label">Site url</label>
-                                <input type="url" class="form-control">
-                                <label class="control-label">Email</label>
-                                <input type="email" class="form-control">
-                                <label class="control-label">Password</label>
-                                <input type="password" class="form-control">
-                                <label class="control-label">Retype password</label>
-                                <input type="password" class="form-control">
-                            </div>
-                            <div class="clearfix mt10">
-                                <div class="ui-checkbox ui-checkbox-success">
-                                    <label>
-                                        <input type="checkbox">
-                                        <span class="small">I agree to the terms and conditions.</span>
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="clearfix">
-                                <button type="submit" class="btn btn-primary right">Sign Up</button>
-                            </div>
-                        </form>
-                    </div>
-                    <div class="tab-pane" id="tab-vertical-corporation">
-                        <form class="form-horizontal" action="javascript:;">
-                            <div class="form-group form-group-lg">
-                                <label class="control-label">Corporation Name</label>
-                                <input type="text" class="form-control">
-                                <label class="control-label">Site url</label>
-                                <input type="url" class="form-control">
-                                <label class="control-label">Email</label>
-                                <input type="email" class="form-control">
-                                <label class="control-label">Password</label>
-                                <input type="password" class="form-control">
-                                <label class="control-label">Retype password</label>
-                                <input type="password" class="form-control">
-                            </div>
-                            <div class="clearfix mt10">
-                                <div class="ui-checkbox ui-checkbox-success">
-                                    <label>
-                                        <input type="checkbox">
-                                        <span class="small">I agree to the terms and conditions.</span>
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="clearfix">
-                                <button type="submit" class="btn btn-primary right">Sign Up</button>
-                            </div>
-                        </form>
-                    </div>
+  <div class="page page-auth">
+    <div class="auth-container">
+      <div class="form-head mb20">
+        <h1 class="site-logo h2 mb30 mt5 text-center text-uppercase text-bold">
+          <a routerLink="/">PUBLISHER</a>
+        </h1>
+        <p class="medium">
+          Already have an account?
+          <a routerLink="/sign-in">Sign in now</a>
+          <br /> Already have an activation code?
+          <a routerLink="/sign-up/activate-account">Activate now</a>
+        </p>
+      </div>
+      <div class="form-container tabs-fill">
+        <ul class="nav nav-tabs nav-primary">
+          <li class="active">
+            <a href="#tab-vertical-individual" data-toggle="tab">Individual</a>
+          </li>
+          <li>
+            <a href="#tab-vertical-corporation" data-toggle="tab">Corporation</a>
+          </li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane active" id="tab-vertical-individual">
+            <form class="form-horizontal">
+              <div *ngIf="isFailed" class="alert alert-danger">
+                Site Url or Email is already in use. <br /> Please try another one.<br /> Forgot your password?
+                <a routerLink="/sign-in/forgot-password">Reset now</a>
+              </div>
+              <div class="form-group form-group-lg">
+                <label class="control-label">Site Name</label>
+                <input type="text" class="form-control" name="siteName" [(ngModel)]="siteName" #siteNameValidation="ngModel" required>
+                <p *ngIf="siteNameValidation.errors?.required" class="text-danger text-right xmedium">Required</p>
+                <label class="control-label">Site Url</label>
+                <input type="url" class="form-control" name="siteUrl" [(ngModel)]="siteUrl" #siteUrlValidation="ngModel" url required>
+                <p *ngIf="siteUrlValidation.errors?.required" class="text-danger text-right xmedium">Required</p>
+                <p *ngIf="siteUrlValidation.errors?.url" class="text-danger text-right xmedium">Url is not correct</p>
+                <label class="control-label">Email</label>
+                <input type="email" class="form-control" name="email" [(ngModel)]="email" #emailValidation="ngModel" email required>
+                <p *ngIf="emailValidation.errors?.required" class="text-danger text-right xmedium">Required</p>
+                <p *ngIf="emailValidation.errors?.email" class="text-danger text-right xmedium">Email is not correct</p>
+                <label class="control-label">Password</label>
+                <input type="password" class="form-control" name="password" [(ngModel)]="password" #passwordValidation="ngModel" [rangeLength]="[6, 32]" required>
+                <p *ngIf="passwordValidation.errors?.required" class="text-danger text-right xmedium">Required</p>
+                <p *ngIf="passwordValidation.errors?.rangeLength" class="text-danger text-right xmedium">Password length should be between 6 and 32</p>
+                <label class="control-label">Retype password</label>
+                <input type="password" class="form-control" name="passwordConfirmation" [(ngModel)]="passwordConfirmation" #passwordConfirmationValidation="ngModel" [rangeLength]="[6, 32]" required>
+                <p *ngIf="passwordConfirmationValidation.errors?.required" class="text-danger text-right xmedium">Required</p>
+                <p *ngIf="passwordConfirmationValidation.errors?.rangeLength" class="text-danger text-right xmedium">Password length should be between 6 and 32</p>
+                <p *ngIf="!passwordConfirmationValidation.errors?.required && !passwordConfirmationValidation.errors?.rangeLength && passwordConfirmation != password" class="text-danger text-right xmedium">Password does not match retyped one.</p>
+              </div>
+              <div class="clearfix mt10">
+                <div class="ui-checkbox ui-checkbox-success">
+                  <label>
+                    <input type="checkbox" name="agree" [(ngModel)]="isAgreed">
+                    <span class="small">I agree to the <a [href]="publisherTermsOfServiceUrl" target="blank"><u>terms and conditions</u></a>.</span>
+                  </label>
                 </div>
-            </div>
+              </div>
+              <div class="clearfix">
+                <button type="button" class="btn btn-primary right" (click)="signUpIndividual()"
+                  [disabled]="siteNameValidation.errors || siteUrlValidation.errors || emailValidation.errors || passwordValidation.errors || passwordConfirmationValidation.errors || !isAgreed">Sign Up</button>
+              </div>
+            </form>
+          </div>
+          <div class="tab-pane" id="tab-vertical-corporation">
+            <form class="form-horizontal">
+              <div *ngIf="isFailed" class="alert alert-danger">
+                Site Url or Email is already in use. <br /> Please try another one.<br /> Forgot your password?
+                <a routerLink="/sign-in/forgot-password">Reset now</a>
+              </div>
+              <div class="form-group form-group-lg">
+                <label class="control-label">Corporate Name</label>
+                <input type="text" class="form-control" name="corporateName" [(ngModel)]="corporateName" #corporateNameValidation="ngModel" required>
+                <p *ngIf="corporateNameValidation.errors?.required" class="text-danger text-right xmedium">Required</p>
+                <label class="control-label">First Name</label>
+                <input type="text" class="form-control" name="firstName" [(ngModel)]="firstName" #firstNameValidation="ngModel" required>
+                <p *ngIf="firstNameValidation.errors?.required" class="text-danger text-right xmedium">Required</p>
+                <label class="control-label">Last Name</label>
+                <input type="text" class="form-control" name="lastName" [(ngModel)]="lastName" #lastNameValidation="ngModel" required>
+                <p *ngIf="lastNameValidation.errors?.required" class="text-danger text-right xmedium">Required</p>
+                <label class="control-label">Site Name</label>
+                <input type="text" class="form-control" name="siteName" [(ngModel)]="siteName" #siteNameValidation="ngModel" required>
+                <p *ngIf="siteNameValidation.errors?.required" class="text-danger text-right xmedium">Required</p>
+                <label class="control-label">Site Url</label>
+                <input type="url" class="form-control" name="siteUrl" [(ngModel)]="siteUrl" #siteUrlValidation="ngModel" url required>
+                <p *ngIf="siteUrlValidation.errors?.required" class="text-danger text-right xmedium">Required</p>
+                <p *ngIf="siteUrlValidation.errors?.url" class="text-danger text-right xmedium">Url is not correct</p>
+                <label class="control-label">Email</label>
+                <input type="email" class="form-control" name="email" [(ngModel)]="email" #emailValidation="ngModel" email required>
+                <p *ngIf="emailValidation.errors?.required" class="text-danger text-right xmedium">Required</p>
+                <p *ngIf="emailValidation.errors?.email" class="text-danger text-right xmedium">Email is not correct</p>
+                <label class="control-label">Password</label>
+                <input type="password" class="form-control" name="password" [(ngModel)]="password" #passwordValidation="ngModel" [rangeLength]="[6, 32]" required>
+                <p *ngIf="passwordValidation.errors?.required" class="text-danger text-right xmedium">Required</p>
+                <p *ngIf="passwordValidation.errors?.rangeLength" class="text-danger text-right xmedium">Password length should be between 6 and 32</p>
+                <label class="control-label">Retype password</label>
+                <input type="password" class="form-control" name="passwordConfirmation" [(ngModel)]="passwordConfirmation" #passwordConfirmationValidation="ngModel" [rangeLength]="[6, 32]" required>
+                <p *ngIf="passwordConfirmationValidation.errors?.required" class="text-danger text-right xmedium">Required</p>
+                <p *ngIf="passwordConfirmationValidation.errors?.rangeLength" class="text-danger text-right xmedium">Password length should be between 6 and 32</p>
+                <p *ngIf="!passwordConfirmationValidation.errors?.required && !passwordConfirmationValidation.errors?.rangeLength && passwordConfirmation != password" class="text-danger text-right xmedium">Password does not match retyped one.</p>
+              </div>
+              <div class="clearfix mt10">
+                <div class="ui-checkbox ui-checkbox-success">
+                  <label>
+                    <input type="checkbox" name="agree" [(ngModel)]="isAgreed">
+                    <span class="small">I agree to the <a [href]="publisherTermsOfServiceUrl" target="blank"><u>terms and conditions</u></a>.</span>
+                  </label>
+                </div>
+              </div>
+              <div class="clearfix">
+                <button type="button" class="btn btn-primary right" (click)="signUpCorporation()"
+                  [disabled]="corporateNameValidation.errors || firstNameValidation.errors || lastNameValidation.errors || siteNameValidation.errors || siteUrlValidation.errors || emailValidation.errors || passwordValidation.errors || passwordConfirmationValidation.errors || !isAgreed">Sign
+                  Up</button>
+              </div>
+            </form>
+          </div>
         </div>
-        <!-- #end signin-container -->
+      </div>
     </div>
+  </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

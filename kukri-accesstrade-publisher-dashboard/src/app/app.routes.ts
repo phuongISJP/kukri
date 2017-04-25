@@ -6,7 +6,7 @@ import { DashboardRoutes } from './dashboard/dashboard.routes';
 
 
 export const routes: Routes = [
-    { path: '', redirectTo: 'sign-in', pathMatch: 'full' },
+    { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
     ...SignInRoutes,
     ...SignUpRoutes,
     ...DashboardRoutes

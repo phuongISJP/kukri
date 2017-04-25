@@ -1,0 +1,53 @@
+import { Component } from '@angular/core';
+
+import { SummaryReports, Campaign, Notification } from "../../shared/models";
+import { ReportService, NumberService, CampaignService, NotificationService } from '../../shared/services';
+import { summaryReportDecimalFormat, summaryReportPercentageFormat, notificationType } from '../../shared/constants';
+
+@Component( {
+    templateUrl: 'top.component.html'
+})
+
+export class TopComponent {
+    isLoading: boolean;
+    isFailed: boolean;
+    summaryReports: SummaryReports;
+    summaryReportDecimalFormat: string = summaryReportDecimalFormat;
+    summaryReportPercentageFormat: string = summaryReportPercentageFormat;
+    promotedCampaigns: Campaign[];
+    latestCampaigns: Campaign[];
+    notifications: Notification[];
+    notificationType: any = notificationType;
+
+    constructor(
+        private reportService: ReportService,
+        private numberService: NumberService,
+        private campaignService: CampaignService,
+        private notificationService: NotificationService ) { }
+
+    ngOnInit() {
+        this.isLoading = true;
+
+        this.notificationService.listNotifications()
+            .flatMap(( notifications: Notification[] ) => {
+                this.notifications = notifications;
+                return this.campaignService.getLatestCampaigns();
+            })
+            .flatMap(( latestCampaigns: Campaign[] ) => {
+                this.latestCampaigns = latestCampaigns;
+                return this.campaignService.getPromotedCampaigns();
+            })
+            .flatMap(( promotedCampaigns: Campaign[] ) => {
+                this.promotedCampaigns = promotedCampaigns;
+                return this.reportService.getSummaryReport();
+            })
+            .subscribe(( summaryReports: SummaryReports ) => {
+                this.summaryReports = summaryReports;
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            });
+    }
+}

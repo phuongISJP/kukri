@@ -1,0 +1,111 @@
+import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ItemGroup, Item, Campaign, Checkbox } from '../../../../shared/models';
+import { categoryGroups, hasCategoryChildren, campaignTypes, affiliationStatuses, affiliationStatus, selfConversionRestriction, campaignTab } from '../../../../shared/constants';
+import { CampaignService, SiteService, CheckboxService, CampaignTabService } from '../../../../shared/services';
+import { CheckboxFilterPipe } from '../../../../shared/pipes';
+
+@Component( {
+    templateUrl: 'campaign-advanced-search.component.html',
+})
+
+export class CampaignAdvancedSearchComponent {
+    campaignTab: any = campaignTab;
+    campaignTypes: Checkbox[] = [];
+    affiliationStatus: any = affiliationStatus;
+    affiliationStatuses: Checkbox[] = [];
+    selfConversionRestriction: any = selfConversionRestriction;
+    keyword: string;
+    categoryGroups: ItemGroup[] = categoryGroups;
+    hasCategoryChildren: boolean = hasCategoryChildren;
+    selectedCategories: ItemGroup[] = [];
+
+    campaigns: Campaign[] = [];
+    isLoading: boolean;
+    isFailed: boolean;
+    isApplied: boolean;
+
+    constructor(
+        private route: ActivatedRoute, 
+        private campaignTabService: CampaignTabService,
+        private campaignService: CampaignService,
+        private siteService: SiteService,
+        private checkboxService: CheckboxService,
+        private checkboxFilterPipe: CheckboxFilterPipe ) { }
+
+    ngOnInit() {
+        this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes );
+        this.affiliationStatuses = this.checkboxService.initCheckboxes( affiliationStatuses );
+        
+        this.route.params.subscribe( params => {
+            this.keyword = params['name'];
+            let campaignId: number = parseInt(params['id']);
+            
+            if (campaignId && this.keyword) {
+                this.search();
+                this.showCampaign(campaignId, this.keyword, this.campaignTab.details);
+            }
+        });
+    }
+
+    search() {
+        this.isLoading = true;
+        let selectedCampaignTypes: Checkbox[] = this.checkboxFilterPipe.transform( this.campaignTypes );
+        let selectedAffiliationStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.affiliationStatuses );
+
+        this.campaignService.searchCampaigns(
+            this.siteService.getCurrentSiteId(),
+            this.keyword,
+            this.selectedCategories,
+            selectedCampaignTypes,
+            selectedAffiliationStatuses ).subscribe(
+            ( response: any ) => {
+                this.campaigns = response.content;
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+            );
+    }
+
+    onCategoryChanged( selectedCategories: ItemGroup[] ) {
+        this.selectedCategories = selectedCategories;
+    }
+
+    apply() {
+        this.isLoading = true;
+        this.isApplied = false;
+        this.isFailed = false;
+        
+        let siteId = this.siteService.getCurrentSiteId();
+        let selectedCampaignIds: number[] = [];
+
+        for ( let i: number = 0; i < this.campaigns.length; i++ ) {
+            if ( this.campaigns[i].isSelected ) {
+                selectedCampaignIds.push( this.campaigns[i].id );
+            }
+        }
+
+        this.campaignService.applyCampaigns(siteId, selectedCampaignIds).subscribe(
+            ( isApplied: boolean ) => {
+                if (isApplied) {
+                    this.isApplied = isApplied;
+                    this.search();
+                } else {
+                    this.isFailed = true; 
+                    this.isLoading = false; 
+                }
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
+    }
+    
+    showCampaign(id: number, name: string, tab: string, isAffiliated: boolean = true) {
+        this.campaignTabService.selectCampaign(id, name, tab, isAffiliated);
+    }
+}

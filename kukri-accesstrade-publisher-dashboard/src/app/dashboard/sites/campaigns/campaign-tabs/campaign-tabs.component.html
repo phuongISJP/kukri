@@ -1,0 +1,60 @@
+<div tabindex="-1" role="dialog" class="modal modal-fullscreen center-block">
+  <div class="panel table-responsive">
+    <div class="panel-heading">
+      <h4 class="mb5 left">{{campaignName}}</h4>
+      <h4 class="right">
+        <button class="btn btn-danger" type="button" (click)="close()">Close</button>
+      </h4>
+    </div>
+    <div class="panel-body">
+      <hr>
+      <div class="form-container tabs-fill">
+        <ul class="nav nav-tabs nav-primary">
+          <li [class.active]="selectedCampaignTab == campaignTab.details">
+            <a href="javascript:;" (click)="showTab(campaignTab.details)">
+              <i class="fa fa-list-alt">&nbsp;</i>
+              Details
+            </a>
+          </li>
+          <li *ngIf="isAffiliatedCampaign" [class.active]="selectedCampaignTab == campaignTab.banners">
+            <a href="javascript:;" (click)="showTab(campaignTab.banners)">
+              <i class="fa fa-photo">&nbsp;</i>
+              Banners
+            </a>
+          </li>
+          <li *ngIf="isAffiliatedCampaign" [class.active]="selectedCampaignTab == campaignTab.textLinks">
+            <a href="javascript:;" (click)="showTab(campaignTab.textLinks)">
+              <i class="fa fa-pencil">&nbsp;</i>
+              Text Links
+            </a>
+          </li>
+          <li *ngIf="isCustomCreativeAvailable" [class.active]="selectedCampaignTab == campaignTab.customCreatives">
+            <a href="javascript:;" (click)="showTab(campaignTab.customCreatives)">
+              <i class="fa fa-gears">&nbsp;</i>
+              Custom Creatives
+            </a>
+          </li>
+          <li *ngIf="isProductFeedAvailable" [class.active]="selectedCampaignTab == campaignTab.productFeed">
+            <a href="javascript:;" (click)="showTab(campaignTab.productFeed)">
+              <i class="fa fa-gift">&nbsp;</i>
+              Product Feed
+            </a>
+          </li>
+          <li *ngIf="isSeoContentAvailable" [class.active]="selectedCampaignTab == campaignTab.seoContent">
+            <a href="javascript:;" (click)="showTab(campaignTab.seoContent)">
+              <i class="fa fa-search">&nbsp;</i>
+              SEO Contents
+            </a>
+          </li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane active" id="tab-vertical-individual">
+            <template #campaignTabContent></template>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop in"></div>
+<loader [isLoaderVisible]="isLoading"></loader>

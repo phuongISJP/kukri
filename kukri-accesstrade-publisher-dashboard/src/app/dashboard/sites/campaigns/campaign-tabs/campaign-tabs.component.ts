@@ -1,0 +1,101 @@
+import { Component, ViewChild, ViewContainerRef, ComponentFactory, ComponentFactoryResolver } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
+import { campaignTab } from "../../../../shared/constants";
+import { Campaign, CustomCreative } from "../../../../shared/models";
+import { ScrollService, CampaignTabService, CreativeService, SiteService } from "../../../../shared/services";
+import { ShowCampaignDetailsComponent } from './show-campaign-details/show-campaign-details.component';
+import { ListBannersComponent } from './list-banners/list-banners.component';
+import { ListTextLinksComponent } from './list-text-links/list-text-links.component';
+import { ListCustomCreativesComponent } from './list-custom-creatives/list-custom-creatives.component';
+import { ShowProductFeedComponent } from './show-product-feed/show-product-feed.component';
+import { ShowSeoContentComponent } from './show-seo-content/show-seo-content.component';
+import { AppComponent } from '../../../../app.component';
+
+@Component( {
+    templateUrl: 'campaign-tabs.component.html'
+})
+
+export class CampaignTabsComponent {
+    @ViewChild( 'campaignTabContent', { read: ViewContainerRef })
+    viewContainerRef: ViewContainerRef;
+    campaignTab: any = campaignTab;
+    selectedCampaignTab: string;
+    campaignId: number;
+    campaignName: string;
+    isAffiliatedCampaign: boolean;
+    newCustomCreative: CustomCreative = new CustomCreative();
+    isCustomCreativeAvailable: boolean;
+    isSeoContentAvailable: boolean;
+    isProductFeedAvailable: boolean;
+    isModalOpened: boolean;
+
+    constructor(
+        private componentFactoryResolver: ComponentFactoryResolver,
+        private scrollService: ScrollService,
+        private campaignTabService: CampaignTabService,
+        private creativeService: CreativeService,
+        private siteService: SiteService ) { }
+
+    ngOnInit() {
+        this.scrollService.disable();
+        this.creativeService.listCreativeAvailabilities( this.siteService.getCurrentSiteId(), this.campaignId )
+            .subscribe(( campaign: Campaign ) => {
+                this.isCustomCreativeAvailable = campaign.customCreativesAvailable;
+                this.isSeoContentAvailable = campaign.seoContentAvailable;
+                this.isProductFeedAvailable = campaign.productFeedAvailable;
+
+                this.switchTab();
+            })
+    }
+
+    switchTab() {
+        this.viewContainerRef.clear();
+
+        let componentFactory: ComponentFactory<any>;
+        switch ( this.selectedCampaignTab ) {
+            case this.campaignTab.details:
+                componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowCampaignDetailsComponent );
+                break;
+            case this.campaignTab.banners:
+                componentFactory = this.componentFactoryResolver.resolveComponentFactory( ListBannersComponent );
+                break;
+            case this.campaignTab.textLinks:
+                componentFactory = this.componentFactoryResolver.resolveComponentFactory( ListTextLinksComponent );
+                break;
+            case this.campaignTab.customCreatives:
+                componentFactory = this.componentFactoryResolver.resolveComponentFactory( ListCustomCreativesComponent );
+                break;
+            case this.campaignTab.productFeed:
+                componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowProductFeedComponent );
+                break;
+            case this.campaignTab.seoContent:
+                componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowSeoContentComponent );
+                break;
+            default:
+                componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowCampaignDetailsComponent );
+                break;
+        }
+
+        let componentRef = this.viewContainerRef.createComponent( componentFactory );
+        ( componentRef.instance ).campaignId = this.campaignId;
+
+        if ( this.selectedCampaignTab == this.campaignTab.textLinks || this.selectedCampaignTab == this.campaignTab.banners ) {
+            ( componentRef.instance ).campaignName = this.campaignName;
+            ( componentRef.instance ).isCustomCreativeAvailable = this.isCustomCreativeAvailable;
+        }
+
+        if ( this.selectedCampaignTab == this.campaignTab.customCreatives ) {
+            ( componentRef.instance ).newCustomCreative = this.newCustomCreative;
+        }
+    }
+
+    showTab( tab: string ) {
+        this.selectedCampaignTab = tab;
+        this.switchTab();
+    }
+
+    close() {
+        this.scrollService.enable();
+        this.campaignTabService.closeTabs();
+    }
+}
