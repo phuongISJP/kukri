@@ -15,7 +15,7 @@ export class PaymentsComponent extends MonthBasedReportComponent {
     conditions: MonthlyReportConditions;
 
     payments: Payment[];
-    minimunAmount: number = env.minimumAmount;
+    minimumAmount: number = env.minimumAmount;
     paymentStatus = PaymentStatus;
     isProblemReported: boolean;
     isPaymentRequested: boolean;

@@ -9,10 +9,10 @@
                   <div *ngIf="isPaymentRequested" class="alert alert-success">Thank you for your payment request. We will transfer the reward to you on the next payment day.</div>
                   <div *ngIf="isPaymentConfirmed" class="alert alert-success">Thank you for your confirmation of the payment.</div>
                   <div *ngIf="isFailed" class="alert alert-danger">The action is failed. Please try again.</div>
-                  <div *ngIf="!isProblemReported && hasReportedProblem" class="alert alert-danger">There is reported problem of {{reportedProblemMonth | date: datePipeMonthFormat}} payment. We will check and contact with you later.</div>
+                  <div *ngIf="!isProblemReported && hasReportedProblem" class="alert alert-danger">A problem with the payment for {{reportedProblemMonth | date: datePipeMonthFormat}} has been reported. We will check and contact you later.</div>
                   <form role="form" class="form-horizontal ng-pristine ng-valid">
                     <div class="form-group">
-                      <label class="col-md-12">The minimum amount for a payment request is {{minimunAmount | currency}}</label>
+                      <label class="col-md-12">The minimum amount for a payment request is {{minimumAmount | currency}}</label>
                     </div>
                     <div class="form-group">
                       <label class="col-md-1 control-label">Period</label>
@@ -57,7 +57,7 @@
                             <div *ngIf="payment.status == paymentStatus.paid">{{payment.paymentMonth | date: datePipeMonthFormat}}</div>
                           </td>
                           <td align="center">
-                            <button type="button" class="btn btn-primary fa fa-usd icon" *ngIf="!hasReportedProblem && payment.status == paymentStatus.unpaid && payment.unpaidAmount >= minimunAmount && payment.isLastUnpaid" title="Request Payment" (click)="confirmPaymentsRequest(payment)"></button>
+                            <button type="button" class="btn btn-primary fa fa-usd icon" *ngIf="!hasReportedProblem && payment.status == paymentStatus.unpaid && payment.unpaidAmount >= minimumAmount && payment.isLastUnpaid" title="Request Payment" (click)="confirmPaymentsRequest(payment)"></button>
                             <button type="button" class="btn btn-success fa fa-check icon" *ngIf="!hasReportedProblem && payment.status == paymentStatus.paid && payment.isLastPaid" title="Confirm Payment" (click)="confirmPaymentConfirmationRequest(payment)"></button>
                             <button type="button" class="btn btn-warning fa fa-question icon" *ngIf="!hasReportedProblem && payment.status != paymentStatus.problemReported" title="Report Problem" (click)="confirmProblemReport(payment)"></button>
                           </td>
