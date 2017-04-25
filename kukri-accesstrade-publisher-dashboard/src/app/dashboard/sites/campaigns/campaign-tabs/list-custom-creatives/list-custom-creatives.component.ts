@@ -76,6 +76,8 @@ export class ListCustomCreativesComponent {
 
     closeModal() {
         this.isModalVisible = false;
+        this.isCopyFailed = false;
+        this.isCopied = false;
     }
 
     onCopy( isCopied: boolean, copiedLink: string ) {
