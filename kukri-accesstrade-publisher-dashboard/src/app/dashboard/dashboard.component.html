@@ -138,7 +138,7 @@
             </ul>
           </li>
           <li>
-            <a href="#/email/inbox">
+            <a (click)="$event.stopPropagation();" routerLink="/dashboard/payments">
               <i class="ion ion-social-usd"></i>
               <span class="text">Payments</span>
             </a>

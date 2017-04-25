@@ -86,4 +86,23 @@ export class DateRangePickerService {
             range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longMonthFormat )
         };
     }
+    
+    /**
+     * Generate the date picker options.
+     * @param {string} date in format 'YYYY-MM-DD'. 
+     * @return {any} Date picker settings
+     */
+    generateDateSinglePickerOptions( date: string ): any {
+        return {
+            options: {
+                singleDatePicker: true,
+                startDate: this.momentService.getMomentDate( date ),
+                endDate: this.momentService.getMomentDate( date ),
+                locale: {
+                    format: this.momentService.defaultDateFormat
+                }
+            },
+            date: date
+        };
+    }
 }

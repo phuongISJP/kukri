@@ -2,9 +2,9 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { SingleSelectorModule, LoaderModule } from '../../../../shared/modules';
-
+import { SingleSelectorModule, LoaderModule, DateRangePickerModule } from '../../../../shared/modules';
 import { UpdateAccountDetailsComponent } from './update-account-details.component';
+import { MomentService, DateRangePickerService } from '../../../../shared/services';
 
 @NgModule( {
     imports: [
@@ -12,7 +12,8 @@ import { UpdateAccountDetailsComponent } from './update-account-details.componen
         RouterModule,
         FormsModule,
         LoaderModule,
-        SingleSelectorModule
+        SingleSelectorModule,
+        DateRangePickerModule
     ],
     declarations: [UpdateAccountDetailsComponent],
     exports: [UpdateAccountDetailsComponent]

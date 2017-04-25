@@ -5,7 +5,7 @@ export class IndividualAccount {
     public firstName: string;
     public lastName: string;
     public gender: string;
-    public birthday: Date;
+    public birthday: string;
     public phoneNumber: string;
     public province: string;
     public city: string;
