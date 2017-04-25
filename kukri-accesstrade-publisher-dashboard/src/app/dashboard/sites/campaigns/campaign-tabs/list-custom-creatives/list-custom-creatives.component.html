@@ -105,10 +105,10 @@
             <div class="col-md-10 alert alert-success">Affiliate link is copied.</div>
           </div>
           <div *ngIf="isCopied && selectedCustomCreative.textLink == copiedLink" class="row ">
-            <div class="col-md-10 alert alert-success">Text link is copied.</div>
+            <div class="col-md-10 alert alert-success">Text link code is copied.</div>
           </div>
           <div *ngIf="isCopied && selectedCustomCreative.imageLink == copiedLink" class="row ">
-            <div class="col-md-10 alert alert-success">Banner is copied.</div>
+            <div class="col-md-10 alert alert-success">Banner link code is copied.</div>
           </div>
           <div *ngIf="selectedCustomCreative.affiliateLink" class="row form-group">
             <div class="form-group display-only">
@@ -123,7 +123,7 @@
           </div>
           <div *ngIf="selectedCustomCreative.textLink" class="row form-group">
             <div class="form-group display-only">
-              <label class="col-md-2 control-label">Text Link</label>
+              <label class="col-md-2 control-label">Text Link Code</label>
               <div class="col-md-7 control-label text-left">
                 <pre class="text-left"><code>{{selectedCustomCreative.textLink}}</code></pre>
               </div>
@@ -134,7 +134,7 @@
           </div>
           <div *ngIf="selectedCustomCreative.imageLink" class="row form-group">
             <div class="form-group display-only">
-              <label class="col-md-2 control-label">Banner</label>
+              <label class="col-md-2 control-label">Banner Link Code</label>
               <div class="col-md-7 control-label text-left">
                 <pre class="text-left"><code>{{selectedCustomCreative.imageLink}}</code></pre>
               </div>
