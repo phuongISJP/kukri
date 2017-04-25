@@ -1,7 +1,7 @@
 import { Component, ComponentFactoryResolver, ViewChild, ViewContainerRef, ComponentFactory } from '@angular/core';
 import { Subscription } from 'rxjs/Subscription';
-import { siteStatus } from "../../../shared/constants";
-import { Site } from "../../../shared/models";
+import { siteStatus, campaignTab } from "../../../shared/constants";
+import { Site, CustomCreative } from "../../../shared/models";
 import { SiteService, CampaignTabService } from '../../../shared/services';
 import { CampaignTabsComponent } from './campaign-tabs/campaign-tabs.component';
 
@@ -17,8 +17,8 @@ export class CampaignsComponent {
 
     constructor( private componentFactoryResolver: ComponentFactoryResolver, private campaignTabService: CampaignTabService ) {
         this.subscriptionSelectedCampaign = campaignTabService.selectedCampaign.subscribe(
-            ( selectedCampaign: { id: number, name: string, tab: string }) => {
-                this.showCampaignTabs( selectedCampaign.id, selectedCampaign.name, selectedCampaign.tab );
+            ( selectedCampaign: { id: number, name: string, tab: string, isAffiliated: boolean, landingUrl: string, imageUrl: string, caption: string }) => {
+                this.showCampaignTabs( selectedCampaign.id, selectedCampaign.name, selectedCampaign.tab, selectedCampaign.isAffiliated, selectedCampaign.landingUrl, selectedCampaign.imageUrl, selectedCampaign.caption );
             });
 
         this.subscriptionClosedTabs = campaignTabService.closedTabs.subscribe(
@@ -27,12 +27,17 @@ export class CampaignsComponent {
             });
     }
 
-    showCampaignTabs( id: number, name: string, tab: string ) {
+    showCampaignTabs( id: number, name: string, tab: string, isAffiliated: boolean, landingUrl: string, imageUrl: string, caption: string ) {
         let componentFactory: ComponentFactory<any> = this.componentFactoryResolver.resolveComponentFactory( CampaignTabsComponent );
         let componentRef = this.viewContainerRef.createComponent( componentFactory );
         ( componentRef.instance ).campaignId = id;
         ( componentRef.instance ).campaignName = name;
         ( componentRef.instance ).selectedCampaignTab = tab;
+        ( componentRef.instance ).isAffiliatedCampaign = isAffiliated;
+
+        if ( tab == campaignTab.customCreatives ) {
+            ( componentRef.instance ).newCustomCreative = new CustomCreative( landingUrl, imageUrl, caption );
+        }
     }
 
     closeCampaignTabs() {

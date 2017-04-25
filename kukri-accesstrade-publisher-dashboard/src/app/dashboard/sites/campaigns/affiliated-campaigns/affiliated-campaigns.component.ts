@@ -14,6 +14,7 @@ export class AffiliatedCampaignsComponent {
     keyword: string;
     isLoading: boolean;
     isFailed: boolean;
+    readonly isAffiliated: boolean = true;
 
     constructor( private campaignService: CampaignService, private siteService: SiteService, private campaignTabService: CampaignTabService ) { }
 
@@ -33,6 +34,6 @@ export class AffiliatedCampaignsComponent {
     }
     
     showCampaign(id: number, name: string, tab: string) {
-        this.campaignTabService.selectCampaign(id, name, tab);
+        this.campaignTabService.selectCampaign(id, name, tab, this.isAffiliated);
     }
 }

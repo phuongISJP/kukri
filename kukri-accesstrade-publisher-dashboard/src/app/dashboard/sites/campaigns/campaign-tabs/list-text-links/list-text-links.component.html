@@ -1,11 +1,11 @@
 <div *ngIf="isFailed" class="alert alert-danger">Failed to show/copy the text links. Please try again.</div>
-<div *ngIf="isCopied" class="alert alert-success">Html code of text link "{{copiedTextLink.text}}" ({{copiedTextLink.id}}) has been copied.</div>
+<div *ngIf="isCopied" class="alert alert-success">Html link code of text link "{{copiedTextLink.text}}" ({{copiedTextLink.id}}) has been copied.</div>
 <table class="table table-hover table-condensed">
   <thead>
     <tr>
       <th class="col-md-1">ID</th>
       <th class="col-md-2">Text</th>
-      <th class="col-md-1">Html Code</th>
+      <th class="col-md-1">Html Link Code</th>
     </tr>
   </thead>
   <tbody>
@@ -14,7 +14,7 @@
       <td>{{textLink.text}}</td>
       <td>
           <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="textLink.textLink" (onClip)="onCopy($event, textLink)"></button>
-          <button class="btn btn-success fa fa-gears icon" title="customize" type="button"></button>
+          <button  *ngIf="isCustomCreativeAvailable" class="btn btn-success fa fa-gears icon" title="customize" type="button" (click)="customize( textLink.landingUrl, textLink.text )"></button>
       </td>
     </tr>
     <tr *ngIf="textLinks.length == 0">
