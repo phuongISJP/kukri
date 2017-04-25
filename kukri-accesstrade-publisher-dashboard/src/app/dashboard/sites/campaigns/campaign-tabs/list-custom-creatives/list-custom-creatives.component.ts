@@ -120,24 +120,13 @@ export class ListCustomCreativesComponent {
     }
     
     validateLandingUrl(): void {
-        if ( !this.acceptedUrls || this.acceptedUrls.landingUrls.length == 0 || !this.newCustomCreative.landingUrl || this.newCustomCreative.landingUrl.length == 0) {
-            this.isValidLandingUrl = true;
-            
-            return;
-        }
+        this.isValidLandingUrl = !this.acceptedUrls || this.acceptedUrls.landingUrls.length == 0 || !this.newCustomCreative.landingUrl || this.newCustomCreative.landingUrl.length == 0;
         
         let landingUrlRegExp: RegExp;
-        for ( let i: number = 0; i < this.acceptedUrls.landingUrls.length; i++ ) {
+        for ( let i: number = 0; i < this.acceptedUrls.landingUrls.length && !this.isValidLandingUrl; i++ ) {
             landingUrlRegExp = new RegExp( this.acceptedUrls.landingUrls[i].validationValue );
-        
-            if ( landingUrlRegExp.exec( this.newCustomCreative.landingUrl ) ) {
-                this.isValidLandingUrl = true;
-
-                return;
-            }
+            this.isValidLandingUrl = landingUrlRegExp.exec( this.newCustomCreative.landingUrl ) != null;
         }
-        
-        this.isValidLandingUrl = false;
     }
     
     validateImageUrl(): void {
