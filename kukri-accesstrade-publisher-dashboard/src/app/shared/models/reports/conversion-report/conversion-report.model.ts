@@ -1,4 +1,4 @@
-import { Item } from '../common';
+import { Item } from '../../common';
 
 export class ConversionReport {
     

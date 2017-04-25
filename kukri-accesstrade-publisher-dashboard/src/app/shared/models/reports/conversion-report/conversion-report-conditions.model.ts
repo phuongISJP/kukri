@@ -1,4 +1,4 @@
-import { conversionStatus, periodBase } from '../../constants/reports';
+import { conversionStatus, periodBase } from '../../../constants/reports';
 
 export class ConversionReportConditions {
     public fromDate: string;

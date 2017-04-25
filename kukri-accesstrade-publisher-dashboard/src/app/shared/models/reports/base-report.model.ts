@@ -1,8 +1,5 @@
-export class CreativeReport {
+export class BaseReport {
     
-    public creativeId: number;
-    public creativeName: string;
-    public campaignName: string;
     public impressions: number;
     public clicks: number;
     public clickThroughRate: number;

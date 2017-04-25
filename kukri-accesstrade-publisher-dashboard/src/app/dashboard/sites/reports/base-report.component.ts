@@ -68,6 +68,7 @@ export class BaseReportComponent {
             })
             .subscribe(( creatives: ItemGroup[] ) => {
                 this.creativesForSelector = creatives;
+                this.setCreativeNamesForSelector( this.creativesForSelector );
                 this.isLoading = false;
             },
             error => {
@@ -97,6 +98,7 @@ export class BaseReportComponent {
             this.creativeService.listCreativeSummaries( this.siteService.getCurrentSiteId(), Number( this.conditions.selectedCampaignId ) ).subscribe(
                 ( creatives: ItemGroup[] ) => {
                     this.creativesForSelector = creatives;
+                    this.setCreativeNamesForSelector( this.creativesForSelector );
                     this.isLoading = false;
                 },
                 error => {
@@ -119,6 +121,18 @@ export class BaseReportComponent {
         } else {
             this.conditions.selectedCreativeId = null;
             this.conditions.selectedCreativeName = null;
+        }
+    }
+    
+    private setCreativeNamesForSelector( creatives: ItemGroup[] ) {
+        if ( !creatives ) {
+            return;
+        }
+        
+        for ( let i = 0; i < creatives.length; i++ ) {
+            if ( !creatives[i].name || creatives[i].name.length == 0 ) {
+                creatives[i].name = creatives[i].value.toString();
+            }
         }
     }
 }

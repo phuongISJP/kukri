@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
-import { CreativeReport, DailyReportConditions } from '../../../../shared/models';
+import { CreativeReport, CreativeReportConditions } from '../../../../shared/models';
 import { googleChartsBarChartColumn, googleChartsBarChart, googleChartsTable, reportColumnType, reportColumnName, creativeReportChartSeriesNames, creativeReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
@@ -10,7 +10,7 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 })
 
 export class CreativeReportComponent extends DateBasedReportComponent {
-    conditions: DailyReportConditions;
+    conditions: CreativeReportConditions;
 
     // Goolge charts table
     report: CreativeReport[];
@@ -49,7 +49,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     initConditions() {
         let fromDate: string = this.momentService.getDateDaysBefore( dailyReportDefaultFromDateDaysBeforeToday );
         let toDate: string = this.momentService.getDateToday();
-        this.conditions = new DailyReportConditions( fromDate, toDate );
+        this.conditions = new CreativeReportConditions( fromDate, toDate );
     }
 
     onChartSeriesChanged( selectedChartSeriesName: string ) {
@@ -73,6 +73,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         this.reportService.getCreativeReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
             ( creativeReports: CreativeReport[] ) => {
                 this.report = creativeReports;
+                this.setCreativeNamesForReport( this.report );
                 this.saveConditions( localStorageName.creativeReport );
                 if ( !this.report || this.report.length == 0 ) {
                     this.isLoading = false;
@@ -91,7 +92,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.report, creativeReportTableColumnNames );
+        this.tableOptions = this.googleChartsService.getCreativeTableOptions( this.report );
     }
 
     drawBarChart() {
@@ -102,6 +103,18 @@ export class CreativeReportComponent extends DateBasedReportComponent {
             maxBarNumber = this.report.length;
         }
 
-        this.chartOptions = this.googleChartsService.getBarChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName, isColumnPercentageType, maxBarNumber )
+        this.chartOptions = this.googleChartsService.getBarChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName, isColumnPercentageType, maxBarNumber );
+    }
+    
+    private setCreativeNamesForReport(creativeReports: CreativeReport[]) {
+        if ( !creativeReports ) {
+            return;
+        }
+        
+        for ( let i = 0; i < creativeReports.length; i++ ) {
+            if ( !creativeReports[i].creativeName || creativeReports[i].creativeName.length == 0 ) {
+                creativeReports[i].creativeName = creativeReports[i].creativeId.toString();
+            }
+        }
     }
 }

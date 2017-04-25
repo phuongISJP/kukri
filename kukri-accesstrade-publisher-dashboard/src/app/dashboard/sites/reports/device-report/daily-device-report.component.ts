@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
-import { DailyDeviceReport, DailyReportConditions } from '../../../../shared/models';
+import { DailyDeviceReport, DailyDeviceReportConditions } from '../../../../shared/models';
 import { googleChartsTable, reportColumnName, dailyDeviceReportTableColumnNames, dailyDeviceReportChartSeriesNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
 import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
@@ -11,7 +11,7 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 })
 
 export class DailyDeviceReportComponent extends DateBasedReportComponent {
-    conditions: DailyReportConditions;
+    conditions: DailyDeviceReportConditions;
 
     // Goolge charts table
     report: DailyDeviceReport[];
@@ -62,7 +62,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     initConditions() {
         let fromDate: string = this.momentService.getDateDaysBefore( dailyReportDefaultFromDateDaysBeforeToday );
         let toDate: string = this.momentService.getDateToday();
-        this.conditions = new DailyReportConditions( fromDate, toDate );
+        this.conditions = new DailyDeviceReportConditions( fromDate, toDate );
     }
 
     onChartSeriesChanged( selectedChartSeriesName: string ) {

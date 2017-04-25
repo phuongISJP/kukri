@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
-import { MonthlyDeviceReport, MonthlyReportConditions } from '../../../../shared/models';
+import { MonthlyDeviceReport, MonthlyDeviceReportConditions } from '../../../../shared/models';
 import { googleChartsTable, reportColumnName, monthlyDeviceReportTableColumnNames, monthlyDeviceReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore } from '../../../../shared/constants';
 import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
@@ -10,7 +10,7 @@ import { MonthBasedReportComponent } from '../month-based-report.component';
 })
 
 export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
-    conditions: MonthlyReportConditions;
+    conditions: MonthlyDeviceReportConditions;
 
     // Goolge charts table
     report: MonthlyDeviceReport[];
@@ -50,7 +50,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     initConditions() {
         let fromDate: string = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
         let toDate: string = this.momentService.getMonthToday();
-        this.conditions = new MonthlyReportConditions( fromDate, toDate );
+        this.conditions = new MonthlyDeviceReportConditions( fromDate, toDate );
     }
 
     onChartSeriesChanged( selectedChartSeriesName: string ) {
