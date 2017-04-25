@@ -11,7 +11,7 @@
           <div class="form-group">
             <label class="col-md-2 control-label">URL</label>
             <div class="col-md-7 control-label text-left">
-              <input type="url" placeholder="Postback URL" class="form-control" name="basePostbackUrl" [(ngModel)]="postback.basePostbackUrl" #basePostbackUrl="ngModel" (keyup)="generatePostbackUrl()" url required>
+              <input type="url" placeholder="Postback URL" class="form-control" name="basePostbackUrl" [(ngModel)]="postback.basePostbackUrl" #basePostbackUrl="ngModel" (ngModelChange)="generatePostbackUrl()" url required>
               <p *ngIf="basePostbackUrl.errors?.required" class="text-danger text-right xmedium">Required</p>
               <p *ngIf="basePostbackUrl.errors?.url" class="text-danger text-right xmedium">Url is not correct</p>
             </div>

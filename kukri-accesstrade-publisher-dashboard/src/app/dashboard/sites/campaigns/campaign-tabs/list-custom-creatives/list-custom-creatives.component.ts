@@ -119,23 +119,23 @@ export class ListCustomCreativesComponent {
         this.hasInvalidSubId = false;
     }
     
-    validateLandingUrl(): void {
-        this.isValidLandingUrl = !this.acceptedUrls || this.acceptedUrls.landingUrls.length == 0 || !this.newCustomCreative.landingUrl || this.newCustomCreative.landingUrl.length == 0;
+    validateLandingUrl( landingUrl: string ): void {
+        this.isValidLandingUrl = !this.acceptedUrls || this.acceptedUrls.landingUrls.length == 0 || !landingUrl || landingUrl.length == 0;
         
         let landingUrlRegExp: RegExp;
         for ( let i: number = 0; i < this.acceptedUrls.landingUrls.length && !this.isValidLandingUrl; i++ ) {
             landingUrlRegExp = new RegExp( this.acceptedUrls.landingUrls[i].validationValue );
-            this.isValidLandingUrl = landingUrlRegExp.exec( this.newCustomCreative.landingUrl ) != null;
+            this.isValidLandingUrl = landingUrlRegExp.exec( landingUrl ) != null;
         }
     }
     
-    validateImageUrl(): void {
-        this.isValidImageUrl = !this.acceptedUrls || this.acceptedUrls.imageUrls.length == 0 || !this.newCustomCreative.imageUrl || this.newCustomCreative.imageUrl.length == 0;
+    validateImageUrl( imageUrl: string ): void {
+        this.isValidImageUrl = !this.acceptedUrls || this.acceptedUrls.imageUrls.length == 0 || !imageUrl || imageUrl.length == 0;
         
         let imageUrlRegExp: RegExp;
         for ( let i: number = 0; i < this.acceptedUrls.imageUrls.length && !this.isValidImageUrl; i++ ) {
             imageUrlRegExp = new RegExp( this.acceptedUrls.imageUrls[i].validationValue );
-            this.isValidImageUrl = imageUrlRegExp.exec( this.newCustomCreative.imageUrl ) != null;
+            this.isValidImageUrl = imageUrlRegExp.exec( imageUrl ) != null;
         }
     }
 }
