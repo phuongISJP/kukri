@@ -64,7 +64,7 @@
           <span *ngIf="!subIds[i].name && subIds[i].value" class="text-danger medium">Name is required</span>
         </div>
         <label *ngIf="i == 0" class="col-md-2 control-label">
-          <button class="btn btn-success" type="button" (click)="generate()" [disabled]="landingUrlValidation.errors || imageUrlValidation.errors || creativeNameValidation.errors || hasInvalidSubId || !isValidLandingUrl || !isValidImageUrl">Generate</button>
+          <button class="btn btn-success" type="button" (click)="generate()" [disabled]="landingUrlValidation.errors || imageUrlValidation.errors || creativeNameValidation.errors || hasInvalidSubId">Generate</button>
         </label>
       </div>
     </form>
