@@ -130,23 +130,12 @@ export class ListCustomCreativesComponent {
     }
     
     validateImageUrl(): void {
-        if ( !this.acceptedUrls || this.acceptedUrls.imageUrls.length == 0 || !this.newCustomCreative.imageUrl || this.newCustomCreative.imageUrl.length == 0) {
-            this.isValidImageUrl = true;
-            
-            return;
-        }
+        this.isValidImageUrl = !this.acceptedUrls || this.acceptedUrls.imageUrls.length == 0 || !this.newCustomCreative.imageUrl || this.newCustomCreative.imageUrl.length == 0;
         
         let imageUrlRegExp: RegExp;
-        for ( let i: number = 0; i < this.acceptedUrls.imageUrls.length; i++ ) {
+        for ( let i: number = 0; i < this.acceptedUrls.imageUrls.length && !this.isValidImageUrl; i++ ) {
             imageUrlRegExp = new RegExp( this.acceptedUrls.imageUrls[i].validationValue );
-        
-            if ( imageUrlRegExp.exec( this.newCustomCreative.imageUrl ) ) {
-                this.isValidImageUrl = true;
-
-                return;
-            }
+            this.isValidImageUrl = imageUrlRegExp.exec( this.newCustomCreative.imageUrl ) != null;
         }
-        
-        this.isValidImageUrl = false;
     }
 }
