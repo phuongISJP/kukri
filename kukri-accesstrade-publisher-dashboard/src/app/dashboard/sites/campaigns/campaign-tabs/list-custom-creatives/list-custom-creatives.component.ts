@@ -24,8 +24,8 @@ export class ListCustomCreativesComponent {
     customCreatives: CustomCreative[] = [];
     subIds: SubId[] = [];
     acceptedUrls: AcceptedUrls;
-    isValidLandingUrl: boolean = true;
-    isValidImageUrl: boolean = true;
+    acceptedLandingUrlsPattern: string;
+    acceptedImageUrlsPattern: string;
 
     constructor( private creativeService: CreativeService, private siteService: SiteService, private route: ActivatedRoute ) { }
 
@@ -39,6 +39,16 @@ export class ListCustomCreativesComponent {
                 return this.creativeService.getCustomCreativeAcceptedUrls( this.siteId, this.campaignId );
             }).flatMap(( acceptedUrls: AcceptedUrls ) => {
                 this.acceptedUrls = acceptedUrls;
+                
+                let acceptedLandingUrlsPatterns: string[] = [];
+                let acceptedImageUrlsPatterns: string[] = [];
+                for ( let i: number = 0; i < this.acceptedUrls.landingUrls.length; i++ ) {
+                    acceptedLandingUrlsPatterns.push(this.acceptedUrls.landingUrls[i].validationValue);
+                    acceptedImageUrlsPatterns.push(this.acceptedUrls.imageUrls[i].validationValue);
+                }
+                this.acceptedLandingUrlsPattern = acceptedLandingUrlsPatterns.join('|');
+                this.acceptedImageUrlsPattern = acceptedImageUrlsPatterns.join('|');
+                
                 return this.siteService.listSubIds( this.siteId );
             })
             .subscribe(( subIdGroup: SubIdGroup ) => {
@@ -117,25 +127,5 @@ export class ListCustomCreativesComponent {
         }
 
         this.hasInvalidSubId = false;
-    }
-    
-    validateLandingUrl( landingUrl: string ): void {
-        this.isValidLandingUrl = !this.acceptedUrls || this.acceptedUrls.landingUrls.length == 0 || !landingUrl || landingUrl.length == 0;
-        
-        let landingUrlRegExp: RegExp;
-        for ( let i: number = 0; i < this.acceptedUrls.landingUrls.length && !this.isValidLandingUrl; i++ ) {
-            landingUrlRegExp = new RegExp( this.acceptedUrls.landingUrls[i].validationValue );
-            this.isValidLandingUrl = landingUrlRegExp.exec( landingUrl ) != null;
-        }
-    }
-    
-    validateImageUrl( imageUrl: string ): void {
-        this.isValidImageUrl = !this.acceptedUrls || this.acceptedUrls.imageUrls.length == 0 || !imageUrl || imageUrl.length == 0;
-        
-        let imageUrlRegExp: RegExp;
-        for ( let i: number = 0; i < this.acceptedUrls.imageUrls.length && !this.isValidImageUrl; i++ ) {
-            imageUrlRegExp = new RegExp( this.acceptedUrls.imageUrls[i].validationValue );
-            this.isValidImageUrl = imageUrlRegExp.exec( imageUrl ) != null;
-        }
     }
 }
