@@ -86,7 +86,7 @@ export class SiteService {
 
     private updateQueryStringParameter( uri: string, key: string, value: string ) {
         if ( !uri ) {
-            return uri;
+            return '';
         }
     
         let regExp: RegExp = new RegExp( "([?&])" + key + "=.*?(&|$)", "i" );
