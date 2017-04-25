@@ -45,12 +45,11 @@ export class CreativeService {
         );
     }
     
-<<<<<<< HEAD
     listCreativeAvailabilities( siteId: number, campaignId: number ): Observable<Campaign> {
         return this.apiService.getData( `/v1/campaigns/${campaignId}/creatives/special/availability?siteId=${siteId}` );
-=======
+    }
+    
     getProductFeedUrl( siteId: number, campaignId: number): Observable<ProductFeed> {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/productfeed/url` );
->>>>>>> refs/remotes/origin/develop
     }
 }
