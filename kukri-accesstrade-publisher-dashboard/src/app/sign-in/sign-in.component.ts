@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { TranslateService } from 'ng2-translate';
 import { StringService, AuthService, JwtService } from '../shared/services';
 import { localStorageName } from '../shared/constants';
 import { SignIn } from '../shared/models';
@@ -15,7 +16,7 @@ export class SignInComponent {
     isAccountAuthFailed: boolean = false;
     isRemembered : boolean = false;
 
-    constructor( private stringService: StringService, private authService: AuthService, private jwtService: JwtService, private router: Router ) { }
+    constructor( private stringService: StringService, private authService: AuthService, private jwtService: JwtService, private router: Router, private translate: TranslateService ) { }
 
     ngOnInit() {
         this.authService.signOut();

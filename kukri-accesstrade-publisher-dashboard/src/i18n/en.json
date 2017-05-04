@@ -1,1 +1,14 @@
-{}
+{
+  "___SIGN IN PAGE___": "sign-in.component.html",
+  "Publisher Dashboard": "Publisher Dashboard",
+  "Email or password is not correct.": "Email or password is not correct.",
+  "Email": "Email",
+  "Password": "Password",
+  "Remember me": "Remember me",
+  "Sign in": "Sign in",
+  "Don't have an account?": "Don't have an account?",
+  "Sign up now": "Sign up now",
+  "Forgot your password?": "Forgot your password?",
+  "Reset now": "Reset now"
+}
+
