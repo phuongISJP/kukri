@@ -24,6 +24,17 @@
   "Please enter the email address of your ACCESSTRADE account.": "Please enter the email address of your ACCESSTRADE account.",
   "We'll send a password recovery code to that address.": "We'll send a password recovery code to that address.",
   "No account was found for this email address.": "No account was found for this email address.",
-  "Send Email": "Send Email"
+  "Send Email": "Send Email",
+  
+  "___RESET PASSWORD___": "reset-password.component.html",
+  "We have sent the recovery code to your email address.": "We have sent the recovery code to your email address.",
+  "Please check your email and enter the recovery code here.": "Please check your email and enter the recovery code here.",
+  "Your recovery code is incorrect. Please double-check your recovery code.": "Your recovery code is incorrect. Please double-check your recovery code.",
+  "Recovery Code": "Recovery Code",
+  "Recovery code must be 32 characters": "Recovery code must be 32 characters",
+  "Send Recovery Code": "Send Recovery Code",
+  "We have reset your password and sent it to your email address.": "We have reset your password and sent it to your email address.",
+  "Please change it the next time you sign in to ACCESSTRADE.": "Please change it the next time you sign in to ACCESSTRADE.",
+  "Sign in now": "Sign in now"
 }
 

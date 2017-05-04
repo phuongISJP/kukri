@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { AuthService } from '../../shared/services'
 import { Recovery } from '../../shared/models' 
+import { TranslateService } from 'ng2-translate';
 
 @Component({
     templateUrl: 'reset-password.component.html'
@@ -14,7 +15,7 @@ export class ResetPasswordComponent {
     isReset: boolean = false;
     recovery:Recovery = new Recovery();
 
-    constructor(private authService:AuthService) {}
+    constructor(private authService:AuthService, private translate: TranslateService) {}
     
     ngOnInit() {
         this.isLoading = false;
