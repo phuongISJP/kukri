@@ -3,6 +3,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { categoryGroups, hasCategoryChildren, siteCategoryLimit, siteTypes, hasSiteTypeChildren } from '../../../../shared/constants';
 import { ItemGroup, Item, Site } from '../../../../shared/models';
 import { SiteService } from '../../../../shared/services';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'update-site.component.html'
@@ -22,7 +23,7 @@ export class UpdateSiteComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
 
-    constructor( private router: Router, private route: ActivatedRoute, private siteService: SiteService ) { }
+    constructor( private router: Router, private route: ActivatedRoute, private siteService: SiteService, private translate: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;

@@ -141,17 +141,9 @@
 
   "__UPDATE POSTBACK__": "update-postback.component.html",
   "Failed to update postback settings. Please try again.": "Failed to update postback settings. Please try again.",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": ""
+  "Enable": "Enable",
+  "Disable": "Disable",
+
+  "__UPDATE SITE__": "update-site.component.html"
 }
 
