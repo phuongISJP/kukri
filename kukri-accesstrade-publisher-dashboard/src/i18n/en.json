@@ -105,6 +105,18 @@
   "Description": "Description",
   "Create": "Create",
   "Site Name": "Site Name",
-  "Site Url": "Site Url"
+  "Site Url": "Site Url",
+
+  "__LIST SITE__": "list-sites.component.html",
+  "Failed to show sites. Please try again.": "Failed to show sites. Please try again.",
+  "Failed to delete a site. Please try again.": "Failed to delete a site. Please try again.",
+  "Status": "Status",
+  "Tracking setting": "Tracking setting",
+  "Sub IDs": "Sub IDs",
+  "Postback": "Postback",
+  "New Site": "New Site",
+  "Confirmation": "Confirmation",
+  "Delete site": "Delete site",
+  "Delete": "Delete"
 }
 
