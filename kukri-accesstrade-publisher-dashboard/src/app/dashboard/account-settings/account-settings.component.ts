@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { TranslateService } from 'ng2-translate';
 
 /**
 *	This class represents the lazy loaded HomeComponent.
@@ -9,4 +10,5 @@ import { Component } from '@angular/core';
 })
 
 export class AccountSettingsComponent {
+    constructor(private translate: TranslateService){}
 }

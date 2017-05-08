@@ -1,36 +1,36 @@
 <div class="col-md-12">
   <div class="panel mb20 table-responsive">
     <div class="panel-heading">
-      <h4 class="mb5 left">Postback Settings > Edit</h4>
+      <h4 class="mb5 left">{{"Postback Settings" | translate}} > {{"Edit" | translate}}</h4>
     </div>
     <div class="panel-body">
       <hr>
       <form role="form" class="form-horizontal">
-        <div *ngIf="isFailed" class="alert alert-danger">Failed to update postback settings. Please try again.</div>
+        <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to update postback settings. Please try again." | translate}}</div>
         <div class="row">
           <div class="form-group">
-            <label class="col-md-2 control-label">URL</label>
+            <label class="col-md-2 control-label">{{"URL" | translate}}</label>
             <div class="col-md-7 control-label text-left">
               <input type="url" placeholder="Postback URL" class="form-control" name="basePostbackUrl" [(ngModel)]="postback.basePostbackUrl" #basePostbackUrl="ngModel" (ngModelChange)="generatePostbackUrl()" url required>
-              <p *ngIf="basePostbackUrl.errors?.required" class="text-danger text-right xmedium">Required</p>
-              <p *ngIf="basePostbackUrl.errors?.url" class="text-danger text-right xmedium">Url is not correct</p>
+              <p *ngIf="basePostbackUrl.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+              <p *ngIf="basePostbackUrl.errors?.url" class="text-danger text-right xmedium">{{"Url is not correct" | translate}}</p>
             </div>
           </div>
         </div>
         <div class="row">
           <div class="form-group">
-            <label class="col-md-2 control-label">Parameters</label>
+            <label class="col-md-2 control-label">{{"Parameters" | translate}}</label>
             <div class="col-md-2">
               <single-selector name="postbackParameterType" [hasChildren]="hasParameterTypeChildren" [selectedItem]="selectedParameterType" [itemGroups]="parameterTypesForSelector"
                 (onItemChanged)="onPostbackParameterTypeChanged($event)"></single-selector>
             </div>
             <div class="col-md-2">
               <input type="text" placeholder="name" class="form-control" name="name" [(ngModel)]="postbackParameter.name" #name="ngModel" required>
-              <p *ngIf="!postbackParameter.name" class="text-danger text-right xmedium">Required</p>
+              <p *ngIf="!postbackParameter.name" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
             </div>
             <div *ngIf="isParameterTypeFixedSelected" class="col-md-2">
               <input type="text" placeholder="value" class="form-control" name="value" [(ngModel)]="postbackParameter.value" #value="ngModel" required>
-              <p *ngIf="isParameterTypeFixedSelected && !postbackParameter.value" class="text-danger text-right xmedium">Required</p>
+              <p *ngIf="isParameterTypeFixedSelected && !postbackParameter.value" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
             </div>
             <div *ngIf="isParameterTypeSubIdDataSelected" class="col-md-2">
               <single-selector name="postbackSubIdData" [hasChildren]="hasSubIdDataChildren" [selectedItem]="selectedSubIdData" [itemGroups]="subIdDataListForSelector" (onItemChanged)="onPostbackSubIdDataChanged($event)"></single-selector>
@@ -49,18 +49,18 @@
             <div class="col-md-2">{{parameter.name}}</div>
             <div class="col-md-2">{{parameter.value}}</div>
             <div class="col-md-1">
-              <button type="button" class="btn btn-danger fa fa-minus icon small" title="Remove" (click)="deletePostbackParameter(parameter.name)"></button>
+              <button type="button" class="btn btn-danger fa fa-minus icon small" title="{{'Remove' | translate}}" (click)="deletePostbackParameter(parameter.name)"></button>
             </div>
           </div>
         </div>
         <div class="row">
           <div class="form-group">
-            <label class="col-md-2 control-label">Optional</label>
+            <label class="col-md-2 control-label">{{"Optional" | translate}}</label>
             <div class="col-md-7 control-label text-left">
               <div class="ui-checkbox ui-checkbox-primary">
                 <label class="left">
                   <input type="checkbox" name="postbackWhenConversionApproved" [(ngModel)]="postback.postbackWhenConversionApproved" #postbackWhenConversionApproved="ngModel">
-                  <span>Postback again if conversion status changed</span>
+                  <span>{{"Profile" | translate}}Postback again if conversion status changed</span>
                 </label>
               </div>
             </div>
@@ -68,14 +68,14 @@
         </div>
         <div class="row">
           <div class="form-group">
-            <label class="col-md-2 control-label">Postback</label>
+            <label class="col-md-2 control-label">{{"Profile" | translate}}Postback</label>
             <div class="col-md-7 control-label text-left">
               <div class="ui-radio ui-radio-primary">
                 <label class="left">
                   <input type="radio" name="postbackEnabled" [value]="true" [checked]="postback.postbackEnabled == true">
-                  <span (click)="postback.postbackEnabled = true">Enable</span>
+                  <span (click)="postback.postbackEnabled = true">{{"Profile" | translate}}Enable</span>
                   <input type="radio" name="postbackEnabled" [value]="false" [checked]="postback.postbackEnabled == false">
-                  <span (click)="postback.postbackEnabled = false">Disable</span>
+                  <span (click)="postback.postbackEnabled = false">{{"Profile" | translate}}Disable</span>
                 </label>
               </div>
             </div>
@@ -83,7 +83,7 @@
         </div>
         <div class="row">
           <div class="form-group">
-            <label class="col-md-2 control-label">Preview</label>
+            <label class="col-md-2 control-label">{{"Profile" | translate}}Preview</label>
             <div class="col-md-7 control-label text-left">
               <pre *ngIf="postback.basePostbackUrl" class="text-left"><code>{{postbackUrl}}</code></pre>
             </div>
@@ -92,8 +92,8 @@
         <div class="row">
           <div class="form-group">
             <div class="col-md-9 control-label">
-              <button type="button" class="btn btn-danger" [routerLink]="['/dashboard/account-settings/sites/postback/show', siteId]">Cancel</button>
-              <button type="button" class="btn btn-success" [disabled]="basePostbackUrl.errors" (click)="update()">Update</button>
+              <button type="button" class="btn btn-danger" [routerLink]="['/dashboard/account-settings/sites/postback/show', siteId]">{{"Profile" | translate}}Cancel</button>
+              <button type="button" class="btn btn-success" [disabled]="basePostbackUrl.errors" (click)="update()">{{"Profile" | translate}}Update</button>
             </div>
           </div>
         </div>

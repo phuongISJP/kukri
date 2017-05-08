@@ -138,8 +138,9 @@
   "Sub ID Settings": "Sub ID Settings",
   "Failed to show Sub IDs. Please try again.": "Failed to show Sub IDs. Please try again.",
   "Affiliate Link Preview": "Affiliate Link Preview",
-  "": "",
-  "": "",
+
+  "__UPDATE POSTBACK__": "update-postback.component.html",
+  "Failed to update postback settings. Please try again.": "Failed to update postback settings. Please try again.",
   "": "",
   "": "",
   "": "",
