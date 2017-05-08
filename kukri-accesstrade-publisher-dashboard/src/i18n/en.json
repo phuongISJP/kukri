@@ -133,9 +133,11 @@
 
   "__SHOW SITE__": "show-site.component.html",
   "Category": "Category",
-  "": "",
-  "": "",
-  "": "",
+
+  "__SHOW SUB IDS__": "show-sub-ids.component.html",
+  "Sub ID Settings": "Sub ID Settings",
+  "Failed to show Sub IDs. Please try again.": "Failed to show Sub IDs. Please try again.",
+  "Affiliate Link Preview": "Affiliate Link Preview",
   "": "",
   "": "",
   "": "",
