@@ -1,50 +1,50 @@
 <div class="col-md-12">
     <div class="panel mb20 table-responsive">
         <div class="panel-heading">
-            <h4 class="mb5 left">Sites > New</h4>
+            <h4 class="mb5 left">{{"Sites" | translate}} > {{"New" | translate}}</h4>
         </div>
         <div class="panel-body">
             <hr>
             <form role="form" class="form-horizontal">
-            	<div *ngIf="isFailed" class="alert alert-danger">Failed to create a site. Please try again.</div>
+            	<div *ngIf="isFailed" class="alert alert-danger">{{"Failed to create a site. Please try again." | translate}}</div>
                 <div class="form-group">
-                    <label class="col-md-2 control-label">Site Name</label>
+                    <label class="col-md-2 control-label">{{"Site Name" | translate}}</label>
                     <div class="col-md-4">
                         <input type="text" class="form-control" name="name" [(ngModel)]="site.name" #name="ngModel" required>
-                        <p *ngIf="name.errors?.required" class="text-danger text-right xmedium">Required</p>
+                        <p *ngIf="name.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="col-md-2 control-label">Site Url</label>
+                    <label class="col-md-2 control-label">{{"Site Url" | translate}}</label>
                     <div class="col-md-4">
                         <input type="url" class="form-control" name="url" [(ngModel)]="site.url" #url="ngModel" url required>
-                        <p *ngIf="url.errors?.required" class="text-danger text-right xmedium">Required</p>
-                        <p *ngIf="url.errors?.url" class="text-danger text-right xmedium">Url is not correct</p>
+                        <p *ngIf="url.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                        <p *ngIf="url.errors?.url" class="text-danger text-right xmedium">{{"Url is not correct" | translate}}</p>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="col-md-2 control-label">Type</label>
+                    <label class="col-md-2 control-label">{{"Type" | translate}}</label>
                     <div class="col-md-4">
                         <single-selector name="siteType" [hasChildren]="hasSiteTypeChildren" [selectedItem]="selectedType" [itemGroups]="siteTypeGroups" (onItemChanged)="onTypeChanged($event)"></single-selector>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="col-md-2 control-label">Category</label>
+                    <label class="col-md-2 control-label">{{"Category" | translate}}</label>
                     <div class="col-md-4">
                         <multi-selector name="siteCategory" [hasChildren]="hasCategoryChildren"  [selectedItemGroup]="selectedCategories.slice()" [itemGroups]="categoryGroups" [maxItemNumber]="siteCategoryLimit" (onItemChanged)="onCategoryChanged($event)"></multi-selector>
-                        <p *ngIf="selectedCategories.length == 0" class="text-danger text-right xmedium">Required (up to {{siteCategoryLimit}} categories)</p>
+                        <p *ngIf="selectedCategories.length == 0" class="text-danger text-right xmedium">{{"Required" | translate}} ({{"up to" | translate}} {{siteCategoryLimit}} {{"categories" | translate}})</p>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="col-md-2 control-label">Description</label>
+                    <label class="col-md-2 control-label">{{"Description" | translate}}</label>
                     <div class="col-md-4">
                         <textarea rows="8" class="form-control resize-v" name="description" [(ngModel)]="site.description"></textarea>
                     </div>
                 </div>
                 <div class="form-group">
                     <div class="col-md-6 control-label">
-                        <button class="btn btn-danger" routerLink="/dashboard/account-settings/sites/list" type="button">Cancel</button>
-                        <button class="btn btn-success" [disabled]="name.errors || url.errors || selectedCategories.length == 0" type="button" (click)="create()">Create</button>
+                        <button class="btn btn-danger" routerLink="/dashboard/account-settings/sites/list" type="button">{{"Cancel" | translate}}</button>
+                        <button class="btn btn-success" [disabled]="name.errors || url.errors || selectedCategories.length == 0" type="button" (click)="create()">{{"Create" | translate}}</button>
                     </div>
                 </div>
             </form>

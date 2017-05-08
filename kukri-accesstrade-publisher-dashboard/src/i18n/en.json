@@ -53,7 +53,6 @@
   "__UPDATE BANK ACCOUNT__": "update-bank-account.component.html",
   "Failed to update the bank account. Please try again.": "Failed to update the bank account. Please try again.",
 
-
   "__SHOW ACCOUNT DETAIL__": "show-account-details.component.html",
   "Profile": "Profile",
   "Failed to show the account details. Please try again.": "Failed to show the account details. Please try again.",
@@ -93,6 +92,19 @@
   "Password length should be between 6 and 32": "Password length should be between 6 and 32",
   "New Password": "New Password",
   "Retype New Password": "Retype New Password",
-  "New password does not match retyped one.": "New password does not match retyped one."
+  "New password does not match retyped one.": "New password does not match retyped one.",
+
+  "__CREATE SITE__": "create-site.component.html",
+  "Sites": "Sites",
+  "New": "New",
+  "Failed to create a site. Please try again.": "Failed to create a site. Please try again.",
+  "Url is not correct": "Url is not correct",
+  "Type": "Type",
+  "up to": "up to",
+  "categories": "categories",
+  "Description": "Description",
+  "Create": "Create",
+  "Site Name": "Site Name",
+  "Site Url": "Site Url"
 }
 
