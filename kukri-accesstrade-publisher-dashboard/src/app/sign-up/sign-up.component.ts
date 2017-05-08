@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
+import { TranslateService } from 'ng2-translate';
 
 import { termsOfServiceUrl } from '../shared/constants';
 import { SignUpIndividual, SignUpCorporation } from '../shared/models';
@@ -25,7 +26,7 @@ export class SignUpComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
 
-    constructor( private router: Router, private route: ActivatedRoute, private stringService: StringService, private authService: AuthService ) { }
+    constructor( private router: Router, private route: ActivatedRoute, private stringService: StringService, private authService: AuthService, private translate: TranslateService ) { }
 
     signUpCorporation() {
         this.isLoading = true;

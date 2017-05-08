@@ -1,10 +1,13 @@
 {
   "___COMMON___": "",
   "Email": "Email",
+  "publisher": "publisher",
 
   "___VALIDATION___": "",
   "Required": "Required",
   "Email is not correct": "Email is not correct",
+  "Url is not correct": "Url is not correct",
+  
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "Publisher Dashboard",
   "Email or password is not correct.": "Email or password is not correct.",
@@ -15,6 +18,20 @@
   "Sign up now": "Sign up now",
   "Forgot your password?": "Forgot your password?",
   "Reset now": "Reset now",
+
+  "___SIGN UP___": "sign-up.component.html",
+  "Already have an account?": "Already have an account?",
+  "Sign in now": "Sign in now",
+  "Already have an activation code?": "Already have an activation code?",
+  "Activate now": "Activate now",
+  "Individual": "Individual",
+  "Corporation": "Corporation",
+  "Site Url or Email is already in use.": "Site Url or Email is already in use.",
+  "Please try another one.": "Please try another one.",
+  "Retype password": "Retype password",
+  "I agree to the terms and conditions.": "I agree to the terms and conditions.",
+  "Sign Up": "Sign Up",
+  "Corporate Name": "Corporate Name",
 
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "Account Recovery",
@@ -34,7 +51,6 @@
   "Send Recovery Code": "Send Recovery Code",
   "We have reset your password and sent it to your email address.": "We have reset your password and sent it to your email address.",
   "Please change it the next time you sign in to ACCESSTRADE.": "Please change it the next time you sign in to ACCESSTRADE.",
-  "Sign in now": "Sign in now",
 
   "__ACCOUNT SETTINGS__": "account-settings.component.html",
   "Account Settings": "Account Settings",
@@ -98,7 +114,6 @@
   "Sites": "Sites",
   "New": "New",
   "Failed to create a site. Please try again.": "Failed to create a site. Please try again.",
-  "Url is not correct": "Url is not correct",
   "Type": "Type",
   "up to": "up to",
   "categories": "categories",
@@ -150,5 +165,7 @@
   "__UPDATE SUB IDS__": "update-sub-ids.component.html",
   "Name is required": "Name is required",
   "Value is required": "Value is required"
+  
+  
 }
 
