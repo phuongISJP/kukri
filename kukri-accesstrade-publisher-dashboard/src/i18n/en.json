@@ -38,6 +38,18 @@
   "Sign in now": "Sign in now",
 
   "__ACCOUNT SETTINGS__":"account-settings.component.html",
-  "Account Settings":"Account Settings"
+  "Account Settings":"Account Settings",
+
+  "__SHOW BANK ACCOUNT__":"show-bank-account.component.html",
+  "Bank Account":"Bank Account",
+  "Details":"Details",
+  "Failed to show the bank account. Please try again.":"Failed to show the bank account. Please try again.",
+  "Bank Name":"Bank Name",
+  "Branch Name":"Branch Name",
+  "Account Type":"Account Type",
+  "Account Name":"Account Name",
+  "Account Number":"Account Number",
+  "Edit":"Edit"
+
 }
 

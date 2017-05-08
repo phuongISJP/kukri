@@ -1,45 +1,45 @@
 <div class="col-md-12">
     <div class="panel mb20 table-responsive">
         <div class="panel-heading">
-            <h4 class="mb5 left">Bank Account > Details</h4>
+            <h4 class="mb5 left">{{"Bank Account" | translate}} > {{"Details" | translate}}</h4>
         </div>
         <div class="panel-body">
             <hr>
             <form role="form" class="form-horizontal ng-pristine ng-valid">
-                <div *ngIf="isFailed" class="alert alert-danger">Failed to show the bank account. Please try again.</div>
+                <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show the bank account. Please try again." | translate}}</div>
                 <div class="form-group display-only">
-                    <label class="col-md-2 control-label">Bank Name</label>
+                    <label class="col-md-2 control-label">{{"Bank Name" | translate}}</label>
                     <div class="col-md-4 control-label">
                         <p class="text-left">{{bankAccount.bankName}}</p>
                     </div>
                 </div>
                 <div class="form-group display-only">
-                    <label class="col-md-2 control-label">Branch Name</label>
+                    <label class="col-md-2 control-label">{{"Branch Name" | translate}}</label>
                     <div class="col-md-4 control-label">
                         <p class="text-left">{{bankAccount.branchName}}</p>
                     </div>
                 </div>
                 <div class="form-group display-only">
-                    <label class="col-md-2 control-label">Account Type</label>
+                    <label class="col-md-2 control-label">{{"Account Type" | translate}}</label>
                     <div class="col-md-4 control-label">
                         <p class="text-left">{{bankAccount.accountType}}</p>
                     </div>
                 </div>
                 <div class="form-group display-only">
-                    <label class="col-md-2 control-label">Account Name</label>
+                    <label class="col-md-2 control-label">{{"Account Name" | translate}}</label>
                     <div class="col-md-4 control-label">
                         <p class="text-left">{{bankAccount.accountHolderName}}</p>
                     </div>
                 </div>
                 <div class="form-group display-only">
-                    <label class="col-md-2 control-label">Account Number</label>
+                    <label class="col-md-2 control-label">{{"Account Number" | translate}}</label>
                     <div class="col-md-4 control-label">
                         <p class="text-left">{{bankAccount.accountNumber}}</p>
                     </div>
                 </div>
                 <div class="form-group display-only">
                     <div class="col-md-6 control-label">
-                        <button class="btn btn-success" type="button" [routerLink]="['/dashboard/account-settings/bank-account/edit']">Edit</button>
+                        <button class="btn btn-success" type="button" [routerLink]="['/dashboard/account-settings/bank-account/edit']">{{"Edit" | translate}}</button>
                     </div>
                 </div>
             </form>
