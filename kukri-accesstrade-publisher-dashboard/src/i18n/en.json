@@ -50,6 +50,10 @@
   "Account Number": "Account Number",
   "Edit": "Edit",
 
+  "__UPDATE BANK ACCOUNT__": "update-bank-account.component.html",
+  "Failed to update the bank account. Please try again.": "Failed to update the bank account. Please try again.",
+
+
   "__SHOW ACCOUNT DETAIL__": "show-account-details.component.html",
   "Profile": "Profile",
   "Failed to show the account details. Please try again.": "Failed to show the account details. Please try again.",

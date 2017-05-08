@@ -1,49 +1,49 @@
 <div class="col-md-12">
     <div class="panel mb20 table-responsive">
         <div class="panel-heading">
-            <h4 class="mb5 left">Bank Account > Details</h4>
+            <h4 class="mb5 left">{{"Bank Account" | translate}} > {{"Details" | translate}}</h4>
         </div>
         <div class="panel-body">
             <hr>
             <form role="form" class="form-horizontal ng-pristine ng-valid">
-                <div *ngIf="isFailed" class="alert alert-danger">Failed to update the bank account. Please try again.</div>
+                <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to update the bank account. Please try again." | translate}}</div>
                 <div class="form-group">
-                    <label class="col-md-2 control-label">Bank Name</label>
+                    <label class="col-md-2 control-label">{{"Bank Name" | translate}}</label>
                     <div class="col-md-4">
                         <single-selector name="bank" [hasChildren]="hasBankChildren" [selectedItem]="selectedBank" [itemGroups]="banks4Selector" (onItemChanged)="onBankChanged($event)"></single-selector>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="col-md-2 control-label">Branch Name</label>
+                    <label class="col-md-2 control-label">{{"Branch Name" | translate}}</label>
                     <div class="col-md-4">
                         <input type="text" class="form-control" name="branchName" [(ngModel)]="bankAccount.branchName" #branchName="ngModel" required>
-                        <p *ngIf="branchName.errors?.required" class="text-danger text-right xmedium">Required</p>
+                        <p *ngIf="branchName.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="col-md-2 control-label">Account Type</label>
+                    <label class="col-md-2 control-label">{{"Account Type" | translate}}</label>
                     <div class="col-md-4">
                         <single-selector name="bank" [hasChildren]="hasBankAccountTypeChildren" [selectedItem]="selectedBankAccountType" [itemGroups]="bankAccountTypes4Selector" (onItemChanged)="onBankAccountTypeChanged($event)"></single-selector>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="col-md-2 control-label">Account Name</label>
+                    <label class="col-md-2 control-label">{{"Account Name" | translate}}</label>
                     <div class="col-md-4">
                         <input type="text" class="form-control" name="accountHolderName" [(ngModel)]="bankAccount.accountHolderName" #accountHolderName="ngModel" required>
-                        <p *ngIf="accountHolderName.errors?.required" class="text-danger text-right xmedium">Required</p>
+                        <p *ngIf="accountHolderName.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="col-md-2 control-label">Account Number</label>
+                    <label class="col-md-2 control-label">{{"Account Number" | translate}}</label>
                     <div class="col-md-4">
                         <input type="text" class="form-control" name="accountNumber" [(ngModel)]="bankAccount.accountNumber" #accountNumber="ngModel" required>
-                        <p *ngIf="accountNumber.errors?.required" class="text-danger text-right xmedium">Required</p>
+                        <p *ngIf="accountNumber.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                     </div>
                 </div>
                 <div class="form-group">
                     <div class="col-md-6 control-label">
-                        <button class="btn btn-danger" type="button" [routerLink]="['/dashboard/account-settings/bank-account/show']">Cancel</button>
-                        <button class="btn btn-success" type="button" (click)="update()">Update</button>
+                        <button class="btn btn-danger" type="button" [routerLink]="['/dashboard/account-settings/bank-account/show']">{{"Cancel" | translate}}</button>
+                        <button class="btn btn-success" type="button" (click)="update()">{{"Update" | translate}}</button>
                     </div>
                 </div>
             </form>
