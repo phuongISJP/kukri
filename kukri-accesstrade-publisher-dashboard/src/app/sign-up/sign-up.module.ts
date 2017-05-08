@@ -4,18 +4,16 @@ import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CustomFormsModule } from 'ng2-validation'
 
-import { LoaderModule } from '../shared/modules';
+import { BaseModule } from '../shared/modules';
 import { ActivateAccountModule } from './activate-account/activate-account.module';
 import { SignUpComponent } from './sign-up.component';
 
 
 @NgModule({
     imports: [
-        CommonModule,
-        RouterModule,
+        BaseModule,
         FormsModule,
         CustomFormsModule,
-        LoaderModule,
         ActivateAccountModule
     ],
     declarations: [SignUpComponent],
