@@ -149,6 +149,26 @@
 
   "__UPDATE SUB IDS__": "update-sub-ids.component.html",
   "Name is required": "Name is required",
-  "Value is required": "Value is required"
+  "Value is required": "Value is required",
+
+  "__PAYMENTS__": "payments.component.html",
+  "Payments": "Payments",
+  "Thank you for your problem report. We will check and contact with you later.": "Thank you for your problem report. We will check and contact with you later.",
+  "Thank you for your payment request. We will transfer the reward to you on the next payment day.": "Thank you for your payment request. We will transfer the reward to you on the next payment day.",
+  "Thank you for your confirmation of the payment.": "Thank you for your confirmation of the payment.",
+  "The action is failed. Please try again.": "The action is failed. Please try again.",
+  "transReportedProblemMonth":"A problem with the payment for {{transReportedProblemMonth}} has been reported. We will check and contact you later.",
+  "payment_minimum_amount_request": "The minimum amount for a payment request is {{payment_minimum_amount_request}}",
+  "Period": "Period",
+  "Show Report": "Show Report",
+  "Month": "Month",
+  "Reward": "Reward",
+  "Unpaid Amount": "Unpaid Amount",
+  "Paid Amount": "Paid Amount",
+  "Paid Month": "Paid Month",
+  "Actions": "Actions",
+  "Request Payment": "Request Payment",
+  "Confirm Payment": "Confirm Payment",
+  "Report Problem": "Report Problem"
 }
 
