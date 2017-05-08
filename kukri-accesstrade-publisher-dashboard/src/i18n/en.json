@@ -117,6 +117,18 @@
   "New Site": "New Site",
   "Confirmation": "Confirmation",
   "Delete site": "Delete site",
-  "Delete": "Delete"
+  "Delete": "Delete",
+
+  "__SHOW POSTBACK__": "show-postback.component.html",
+  "Postback Settings": "Postback Settings",
+  "Failed to show postback settings. Please try again.": "Failed to show postback settings. Please try again.",
+  "URL": "URL",
+  "Parameters": "Parameters",
+  "Optional": "Optional",
+  "Postback again if conversion status changed": "Postback again if conversion status changed",
+  "Enabled": "Enabled",
+  "Disabled": "Disabled",
+  "Preview": "Preview",
+  "Back": "Back"
 }
 
