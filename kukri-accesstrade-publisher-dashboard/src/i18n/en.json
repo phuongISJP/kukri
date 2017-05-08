@@ -143,7 +143,12 @@
   "Failed to update postback settings. Please try again.": "Failed to update postback settings. Please try again.",
   "Enable": "Enable",
   "Disable": "Disable",
+  "Remove": "Remove",
 
-  "__UPDATE SITE__": "update-site.component.html"
+  "__UPDATE SITE__": "update-site.component.html",
+
+  "__UPDATE SUB IDS__": "update-sub-ids.component.html",
+  "Name is required": "Name is required",
+  "Value is required": "Value is required"
 }
 
