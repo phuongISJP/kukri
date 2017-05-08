@@ -75,15 +75,10 @@
   "Contact Information": "Contact Information",
   "Department": "Department",
   "Position": "Position",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": ""
+
+  "__UPDATE ACCOUNT DETAILS__": "update-account-details.component.html",
+  "Failed to update the account. Please try again.": "Failed to update the account. Please try again.",
+  "Cancel": "Cancel",
+  "Update": "Update"
 }
 
