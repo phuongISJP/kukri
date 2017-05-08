@@ -79,6 +79,16 @@
   "__UPDATE ACCOUNT DETAILS__": "update-account-details.component.html",
   "Failed to update the account. Please try again.": "Failed to update the account. Please try again.",
   "Cancel": "Cancel",
-  "Update": "Update"
+  "Update": "Update",
+
+  "__UPDATE PASSWORD__": "update-password.component.html",
+  "Change Password": "Change Password",
+  "Current password is not correct. Please try again.": "Current password is not correct. Please try again.",
+  "Password is updated successfully.": "Password is updated successfully.",
+  "Current Password": "Current Password",
+  "Password length should be between 6 and 32": "Password length should be between 6 and 32",
+  "New Password": "New Password",
+  "Retype New Password": "Retype New Password",
+  "New password does not match retyped one.": "New password does not match retyped one."
 }
 
