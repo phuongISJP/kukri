@@ -202,6 +202,13 @@
   "Self Conversion": "Self Conversion",
   "Self Conversion (only once)": "Self Conversion (only once)",
   "Reward Site": "Reward Site",
-  "You don't have any affiliated campaigns at the moment.": "You don't have any affiliated campaigns at the moment."
+  "You don't have any affiliated campaigns at the moment.": "You don't have any affiliated campaigns at the moment.",
+
+  "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
+  "Applied Campaigns": "Applied Campaigns",
+  "Failed to show applied campaigns. Please try again.": "Failed to show applied campaigns. Please try again.",
+  "Categories": "Categories",
+  "Applied On": "Applied On",
+  "You don't have any campaign applications requiring a review at the moment.": "You don't have any campaign applications requiring a review at the moment."
 }
 
