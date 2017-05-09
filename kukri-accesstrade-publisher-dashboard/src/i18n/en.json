@@ -285,7 +285,19 @@
   "__NEW CAMPAIGNS__": "new-campaigns.component.html",
   "New Campaigns": "New Campaigns",
   "Failed to show/apply new campaigns. Please try again.": "Failed to show/apply new campaigns. Please try again.",
-  "There are no new campaigns available at the moment.": "There are no new campaigns available at the moment."
+  "There are no new campaigns available at the moment.": "There are no new campaigns available at the moment.",
+  "Conversion Report": "Conversion Report",
+
+  "__CONVERSION REPORT__": "conversion-report.component.html",
+  "Period based on conversion": "Period based on conversion",
+  "Occurred date": "Occurred date",
+  "Approved date": "Approved date",
+  "Conversion Status": "Conversion Status",
+  "Approved": "Approved",
+  "Pending": "Pending",
+  "Rejected": "Rejected",
+  "No report data is available for these criteria at the moment.": "No report data is available for these criteria at the moment.",
+  "Failed to show conversion report. Please try again.": "Failed to show conversion report. Please try again."
 
 }
 

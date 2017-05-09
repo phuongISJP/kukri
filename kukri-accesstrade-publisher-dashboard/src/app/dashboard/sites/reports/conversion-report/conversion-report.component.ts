@@ -5,6 +5,7 @@ import { conversionReportColumnName, conversionReportColumnType, localStorageNam
 import { ReportService, CreativeService, CampaignService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { Campaign, ItemGroup, Item, ConversionReportConditions, ConversionReport } from '../../../../shared/models'
 import { DateBasedReportComponent } from '../date-based-report.component';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'conversion-report.component.html'
@@ -30,7 +31,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             siteService: SiteService,
             campaignService: CampaignService,
             dateRangePickerService: DateRangePickerService,
-            momentService: MomentService) {
+            momentService: MomentService,
+            private translate: TranslateService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
     }
     

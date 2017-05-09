@@ -2,27 +2,27 @@
 <div class="col-md-12">
     <div class="panel mb20 table-responsive">
         <div class="panel-heading">
-            <h4 class="mb5 left">Conversion Report</h4>
+            <h4 class="mb5 left">{{"Conversion Report" | translate}}</h4>
         </div>
         <div class="panel-body">
             <hr>
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                 <div class="row">
                     <div class="form-group">
-                        <label class="col-md-1 control-label">Period</label>
+                        <label class="col-md-1 control-label">{{"Period" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                           <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" />
                         </div>
-                        <label class="col-md-2 control-label">Period based on conversion</label>
+                        <label class="col-md-2 control-label">{{"Period based on conversion" | translate}}</label>
                         <div class="col-md-4 control-label">
                             <div class="ui-radio ui-radio-success text-left">
                                 <label class="ui-radio-inline"> 
                                   <input type="radio" name="selectedPeriodBase" value="{{periodBase.conversionDate}}" [(ngModel)]="conditions.selectedPeriodBase">
-                                  <span>Occurred date</span>
+                                  <span>{{"Occurred date" | translate}}</span>
                                 </label> 
                                 <label class="ui-radio-inline">
                                   <input type="radio" name="selectedPeriodBase" value="{{periodBase.confirmationDate}}" [(ngModel)]="conditions.selectedPeriodBase">
-                                  <span>Approved date</span>
+                                  <span>{{"Approved date" | translate}}</span>
                                 </label>
                             </div>
                         </div>
@@ -30,35 +30,35 @@
                 </div>
                 <div class="row">
                     <div class="form-group">
-                        <label class="col-md-1 control-label">Campaign</label>
+                        <label class="col-md-1 control-label">{{"Campaign" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                             <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="onCampaignChanged($event)"></single-autocomplete>
                         </div>
-                        <label class="col-md-2 control-label">Conversion Status</label>
+                        <label class="col-md-2 control-label">{{"Conversion Status" | translate}}</label>
                         <div class="col-md-4 control-label">
                             <div class="ui-checkbox ui-checkbox-success text-left">
                                 <label class="ui-checkbox-inline">
                                   <input type="checkbox" name="selectedConversionStatus" value="{{conversionStatus.approved}}" (change)="selectConversionStatus($event)" [checked]="conditions.selectedConversionStatus.indexOf(conversionStatus.approved) >= 0">
-                                  <span>Approved</span>
+                                  <span>{{"Approved" | translate}}</span>
                                 </label> <label class="ui-checkbox-inline"> 
                                   <input type="checkbox" name="selectedConversionStatus" value="{{conversionStatus.pending}}" (change)="selectConversionStatus($event)" [checked]="conditions.selectedConversionStatus.indexOf(conversionStatus.pending) >= 0">
-                                  <span>Pending</span>
+                                  <span>{{"Pending" | translate}}</span>
                                 </label> <label class="ui-checkbox-inline"> 
                                   <input type="checkbox" name="selectedConversionStatus" value="{{conversionStatus.rejected}}" (change)="selectConversionStatus($event)" [checked]="conditions.selectedConversionStatus.indexOf(conversionStatus.rejected) >= 0">
-                                  <span>Rejected</span>
+                                  <span>{{"Rejected" | translate}}</span>
                                 </label>
                             </div>
                         </div>
                         <div class="col-md-1 control-label">
-                            <button class="btn btn-success" type="button" (click)="showReport()">Show Report</button>
+                            <button class="btn btn-success" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
                         </div>
                     </div>
                 </div>
             </form>
             </div>
             <div class="panel-body">
-              <div *ngIf="!isFailed && this.conversionReports && this.conversionReports.length == 0">No report data is available for these criteria at the moment.</div>
-              <div *ngIf="isFailed" class="alert alert-danger">Failed to show conversion report. Please try again.</div>
+              <div *ngIf="!isFailed && this.conversionReports && this.conversionReports.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
+              <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show conversion report. Please try again." | translate}}</div>
               <google-chart *ngIf="tableOptions && this.conversionReports && this.conversionReports.length > 0" [data]="tableOptions"></google-chart>
             </div>
     </div>
