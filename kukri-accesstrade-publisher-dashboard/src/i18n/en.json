@@ -248,9 +248,12 @@
   "Affiliate Link": "Affiliate Link",
   "Text Link Code": "Text Link Code",
   "Banner Link Code": "Banner Link Code",
-  "": "",
-  "": "",
-  "": ""
+
+  "__LIST TEXT LINKS__": "list-text-links.component.html",
+  "Failed to show/copy the text links. Please try again.": "Failed to show/copy the text links. Please try again.",
+  "list_text_link_alert_copied_success": "Html link code of text link {{list_text_link_copied_text}} ({{list_text_link_copied_id}}) has been copied.",
+  "ID": "ID",
+  "There are no text links available at the moment.": "There are no text links available at the moment."
 
 }
 
