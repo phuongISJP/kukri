@@ -98,4 +98,9 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             options: googleChartsTable.options
         };
     }
+    translateHeaderTable():void{
+        for (let value of this.tableColumnHeadName){
+
+        }
+    }
 }
