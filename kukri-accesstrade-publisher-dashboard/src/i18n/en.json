@@ -332,23 +332,8 @@
   "__CUSTOM REPORT__": "custom-report.component.html",
   "Custom Report": "Custom Report",
   "Compare with": "Compare with",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": ""
+
+  "__DAILY REPORT__": "daily-report.component.html",
+  "Daily Report": "Daily Report"
 }
 
