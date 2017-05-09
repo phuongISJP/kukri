@@ -337,6 +337,9 @@
   "Daily Report": "Daily Report",
 
   "__DAILY DEVICE REPORT__": "daily-device-report.component.html",
-  "Daily Device Report": "Daily Device Report"
+  "Daily Device Report": "Daily Device Report",
+
+  "__MONTHLY REPORT__": "monthly-report.component.html",
+  "Monthly Report": "Monthly Report"
 }
 
