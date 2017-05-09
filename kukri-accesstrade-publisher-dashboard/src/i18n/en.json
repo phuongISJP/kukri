@@ -334,6 +334,9 @@
   "Compare with": "Compare with",
 
   "__DAILY REPORT__": "daily-report.component.html",
-  "Daily Report": "Daily Report"
+  "Daily Report": "Daily Report",
+
+  "__DAILY DEVICE REPORT__": "daily-device-report.component.html",
+  "Daily Device Report": "Daily Device Report"
 }
 
