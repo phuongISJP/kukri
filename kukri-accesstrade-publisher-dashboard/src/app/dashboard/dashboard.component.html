@@ -42,46 +42,46 @@
         <!-- navigation -->
         <ul class="list-unstyled clearfix nav-list mb15 keep-open">
           <li>
-            <a a (click)="$event.stopPropagation();" routerLink="/dashboard">
+            <a (click)="$event.stopPropagation();" routerLink="/dashboard">
               <i class="ion ion-arrow-graph-up-right"></i>
-              <span class="text">Dashboard</span>
+              <span class="text">{{"Dashboard" | translate}}</span>
             </a>
           </li>
           <li *ngIf="hasApprovedSite" class="dropdown">
             <a href="javascript:;" data-toggle="dropdown">
               <i class="ion ion-speakerphone"></i>
-              <span class="text">Campaigns</span>
+              <span class="text">{{"Campaigns" | translate}}</span>
               <i class="arrow ion-chevron-left"></i>
             </a>
             <ul id="1" class="inner-drop list-unstyled">
               <li id="2">
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/campaigns/available">
                   <i class="ion ion-star"></i>
-                  Available Campaigns
+                  {{"Available Campaigns" | translate}}
                 </a>
               </li>
               <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/campaigns/affiliated">
                   <i class="ion ion-checkmark-circled"></i>
-                  Affiliated Campaigns
+                  {{"Affiliated Campaigns" | translate}}
                 </a>
               </li>
               <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/campaigns/applied">
                   <i class="ion ion-ios-clock-outline"></i>
-                  Applied Campaigns
+                  {{"Applied Campaigns" | translate}}
                 </a>
               </li>
               <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/campaigns/rejected">
                   <i class="ion ion-close-circled"></i>
-                  Rejected Campaigns
+                  {{"Rejected Campaigns" | translate}}
                 </a>
               </li>
               <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/campaigns/search">
                   <i class="ion ion-search"></i>
-                  Advanced Search
+                  {{"Advanced Search" | translate}}
                 </a>
               </li>
             </ul>
@@ -89,50 +89,50 @@
           <li *ngIf="hasApprovedSite" class="dropdown">
             <a href="javascript:;" data-toggle="dropdown">
               <i class="ion ion-pie-graph"></i>
-              <span class="text">Reports</span>
+              <span class="text">{{"Reports" | translate}}</span>
               <i class="arrow ion-chevron-left"></i>
             </a>
             <ul class="inner-drop list-unstyled">
               <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/conversion">
                   <i class="ion ion-android-cart"></i>
-                  Conversion
+                  {{"Conversion" | translate}}
                 </a>
               </li>
               <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/daily">
                   <i class="ion ion-android-alarm-clock"></i>
-                  Daily
+                  {{"Daily" | translate}}
                 </a>
               </li>
               <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/monthly">
                   <i class="ion ion-android-calendar"></i>
-                  Monthly
+                  {{"Monthly" | translate}}
                 </a>
               </li>
               <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/creative">
                   <i class="ion ion-image"></i>
-                  Creative
+                  {{"Creative" | translate}}
                 </a>
               </li>
               <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/device/monthly">
                   <i class="ion ion-android-phone-portrait"></i>
-                  Monthly Device
+                  {{"Monthly Device" | translate}}
                 </a>
               </li>
               <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/device/daily">
                   <i class="ion ion-android-phone-portrait"></i>
-                  Daily Device
+                  {{"Daily Device" | translate}}
                 </a>
               </li>
               <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/custom">
                   <i class="ion ion-search"></i>
-                  Custom
+                  {{"Custom" | translate}}
                 </a>
               </li>
             </ul>
@@ -140,38 +140,38 @@
           <li>
             <a (click)="$event.stopPropagation();" routerLink="/dashboard/payments">
               <i class="ion ion-social-usd"></i>
-              <span class="text">Payments</span>
+              <span class="text">{{"Payments" | translate}}</span>
             </a>
           </li>
           <li class="dropdown">
             <a href="#" data-toggle="dropdown">
               <i class="ion ion-android-settings"></i>
-              <span class="text">Account Settings</span>
+              <span class="text">{{"Account Settings" | translate}}</span>
               <i class="arrow ion-chevron-left"></i>
             </a>
             <ul class="inner-drop list-unstyled">
               <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/account-settings/publisher-account/show">
                   <i class="ion ion-android-person"></i>
-                  Profile
+                  {{"Profile" | translate}}
                 </a>
               </li>
               <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/account-settings/publisher-account/update-password">
                   <i class="ion ion-locked"></i>
-                  Change Password
+                  {{"Change Password" | translate}}
                 </a>
               </li>
               <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/account-settings/bank-account/show">
                   <i class="ion ion-card"></i>
-                  Bank Account
+                  {{"Bank Account" | translate}}
                 </a>
               </li>
               <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/account-settings/sites/list">
                   <i class="ion ion-android-bookmark"></i>
-                  Sites
+                  {{"Sites" | translate}}
                 </a>
               </li>
             </ul>
