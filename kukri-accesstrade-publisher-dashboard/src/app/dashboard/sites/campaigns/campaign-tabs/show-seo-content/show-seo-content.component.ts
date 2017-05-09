@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CreativeService, SiteService } from '../../../../../shared/services';
 import { SeoContent } from '../../../../../shared/models';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'show-seo-content.component.html'
@@ -17,7 +18,7 @@ export class ShowSeoContentComponent {
     copiedSeoContent: SeoContent = new SeoContent();
     seoContents: SeoContent[] = [];
 
-    constructor( private creativeService: CreativeService, private siteService: SiteService, private route: ActivatedRoute ) { }
+    constructor( private creativeService: CreativeService, private siteService: SiteService, private route: ActivatedRoute, private translate: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;

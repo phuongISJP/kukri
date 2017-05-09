@@ -272,10 +272,15 @@
   "show_product_feed_alert_success": "URL of {{show_product_feed_url}} has been copied.",
   "Product Feed Url": "Product Feed Url",
   "No product feed is available for this campaign.": "No product feed is available for this campaign.",
-  "Download": "Download"
+  "Download": "Download",
 
-
-
+  "__SHOW SEO CONTENT__": "show-seo-content.component.html",
+  "Failed to show the SEO contents or request approval. Please try again.": "Failed to show the SEO contents or request approval. Please try again.",
+  "Approval requested successfully.": "Approval requested successfully.",
+  "Page with SEO Contents": "Page with SEO Contents",
+  "Request Approval": "Request Approval",
+  "trans_show_seo_content_alert_success": "Html code of seo content {{trans_show_seo_content_description}} is copied.",
+  "There are no seo contents available at the moment.": "There are no seo contents available at the moment."
 
 }
 
