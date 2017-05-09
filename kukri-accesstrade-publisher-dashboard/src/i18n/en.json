@@ -340,6 +340,8 @@
   "Daily Device Report": "Daily Device Report",
 
   "__MONTHLY REPORT__": "monthly-report.component.html",
-  "Monthly Report": "Monthly Report"
+  "Monthly Report": "Monthly Report",
+
+  "__SITES__": "sites.component.html"
 }
 
