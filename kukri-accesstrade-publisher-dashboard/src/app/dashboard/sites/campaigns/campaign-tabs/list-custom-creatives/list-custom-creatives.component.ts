@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { CreativeService, SiteService } from '../../../../../shared/services';
 import { CustomCreative, SubId, SubIdGroup, AcceptedUrls } from '../../../../../shared/models';
 import { siteSubIdLimit } from '../../../../../shared/constants';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'list-custom-creatives.component.html'
@@ -27,7 +28,7 @@ export class ListCustomCreativesComponent {
     acceptedLandingUrlsPattern: string;
     acceptedImageUrlsPattern: string;
 
-    constructor( private creativeService: CreativeService, private siteService: SiteService, private route: ActivatedRoute ) { }
+    constructor( private creativeService: CreativeService, private siteService: SiteService, private route: ActivatedRoute, private translate: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;
