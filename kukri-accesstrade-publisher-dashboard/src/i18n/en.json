@@ -51,6 +51,15 @@
   "Send Recovery Code": "Send Recovery Code",
   "We have reset your password and sent it to your email address.": "We have reset your password and sent it to your email address.",
   "Please change it the next time you sign in to ACCESSTRADE.": "Please change it the next time you sign in to ACCESSTRADE.",
+  
+  "___ACTIVATE ACCOUNT___": "activate-account.component.html",
+  "Activate Publisher Account": "Activate Publisher Account",
+  "Activation code is not correct or expired.": "Activation code is not correct or expired.",
+  "An activation code has been sent to your email.": "An activation code has been sent to your email.",
+  "Please enter it in the field below.": "Please enter it in the field below.",
+  "Activation Code": "Activation Code",
+  "Activate": "Activate",
+  "Your account is activated!": "Your account is activated!",
 
   "__ACCOUNT SETTINGS__": "account-settings.component.html",
   "Account Settings": "Account Settings",
