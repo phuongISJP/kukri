@@ -297,7 +297,12 @@
   "Pending": "Pending",
   "Rejected": "Rejected",
   "No report data is available for these criteria at the moment.": "No report data is available for these criteria at the moment.",
-  "Failed to show conversion report. Please try again.": "Failed to show conversion report. Please try again."
+  "Failed to show conversion report. Please try again.": "Failed to show conversion report. Please try again.",
 
+  "__CREATIVE REPORT__": "creative-report.component.html",
+  "Creative Report": "Creative Report",
+  "Conversion status": "Conversion status",
+  "Occurred": "Occurred",
+  "creatives sorted by": "creatives sorted by"
 }
 
