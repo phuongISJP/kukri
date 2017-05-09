@@ -327,6 +327,28 @@
 
   "__DAILY CREATIVE REPORT__": "daily-creative-report.component.html",
   "Daily": "Daily",
-  "Creative": "Creative"
+  "Creative": "Creative",
+
+  "__CUSTOM REPORT__": "custom-report.component.html",
+  "Custom Report": "Custom Report",
+  "Compare with": "Compare with",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": ""
 }
 
