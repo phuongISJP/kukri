@@ -217,7 +217,23 @@
   "Search": "Search",
   "Applied successfully.": "Applied successfully.",
   "Failed to search/apply campaigns. Please try again.": "Failed to search/apply campaigns. Please try again.",
-  "Apply": "Apply"
+  "Apply": "Apply",
+
+  "__CAMPAIGNS TABS__": "campaign-tabs.component.html",
+  "Close": "Close",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": "",
+  "": ""
 
 }
 
