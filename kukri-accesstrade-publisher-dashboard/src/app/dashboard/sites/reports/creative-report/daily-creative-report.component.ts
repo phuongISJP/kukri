@@ -5,6 +5,7 @@ import { DailyCreativeReports, DailyCreativeReport, DailyCreativeReportCondition
 import { customReportChartSeriesNames, reportColumnName, reportColumnType, dailyCreativeReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'daily-creative-report.component.html'
@@ -33,7 +34,8 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
-        momentService: MomentService ) {
+        momentService: MomentService,
+        private translate: TranslateService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];

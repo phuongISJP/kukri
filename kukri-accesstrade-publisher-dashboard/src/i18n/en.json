@@ -323,6 +323,10 @@
   "Creative Report": "Creative Report",
   "Conversion status": "Conversion status",
   "Occurred": "Occurred",
-  "creatives sorted by": "creatives sorted by"
+  "creatives sorted by": "creatives sorted by",
+
+  "__DAILY CREATIVE REPORT__": "daily-creative-report.component.html",
+  "Daily": "Daily",
+  "Creative": "Creative"
 }
 
