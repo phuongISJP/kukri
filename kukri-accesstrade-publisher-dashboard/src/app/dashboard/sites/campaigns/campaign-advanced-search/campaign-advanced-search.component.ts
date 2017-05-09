@@ -4,6 +4,7 @@ import { ItemGroup, Item, Campaign, Checkbox } from '../../../../shared/models';
 import { categoryGroups, hasCategoryChildren, campaignTypes, affiliationStatuses, affiliationStatus, selfConversionRestriction, campaignTab } from '../../../../shared/constants';
 import { CampaignService, SiteService, CheckboxService, CampaignTabService } from '../../../../shared/services';
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'campaign-advanced-search.component.html',
@@ -31,7 +32,8 @@ export class CampaignAdvancedSearchComponent {
         private campaignService: CampaignService,
         private siteService: SiteService,
         private checkboxService: CheckboxService,
-        private checkboxFilterPipe: CheckboxFilterPipe ) { }
+        private checkboxFilterPipe: CheckboxFilterPipe,
+        private translate: TranslateService ) { }
 
     ngOnInit() {
         this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes );

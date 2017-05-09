@@ -209,6 +209,15 @@
   "Failed to show applied campaigns. Please try again.": "Failed to show applied campaigns. Please try again.",
   "Categories": "Categories",
   "Applied On": "Applied On",
-  "You don't have any campaign applications requiring a review at the moment.": "You don't have any campaign applications requiring a review at the moment."
+  "You don't have any campaign applications requiring a review at the moment.": "You don't have any campaign applications requiring a review at the moment.",
+
+  "__CAMPAIGNS ADVANCED SEARCH__": "campaign-advanced-search.component.html",
+  "Advanced Search": "Advanced Search",
+  "Keyword": "Keyword",
+  "Search": "Search",
+  "Applied successfully.": "Applied successfully.",
+  "Failed to search/apply campaigns. Please try again.": "Failed to search/apply campaigns. Please try again.",
+  "Apply": "Apply"
+
 }
 
