@@ -6,10 +6,10 @@ import { selfConversionRestriction, campaignTab } from '../../../../shared/const
 import { TranslateService } from 'ng2-translate';
 
 @Component( {
-    templateUrl: 'new-campaigns.component.html'
+    templateUrl: 'available-campaigns.component.html'
 })
 
-export class NewCampaignsComponent {
+export class AvailableCampaignsComponent {
     selfConversionRestriction: any = selfConversionRestriction;
     campaignTab: any = campaignTab;
     campaigns: Campaign[] = [];
