@@ -61,6 +61,17 @@
   "Activate": "Activate",
   "Your account is activated!": "Your account is activated!",
 
+  "__TOP__": "top.component.html",
+  "Earnings": "Earnings",
+  "Clicks": "Clicks",
+  "Conversions": "Conversions",
+  "Earnings Per Click": "Earnings Per Click",
+  "change from last month": "change from last month",
+  "Notifications": "Notifications",
+  "No notifications are available at the moment.": "No notifications are available at the moment.",
+  "New campaigns": "New campaigns",
+  "There are no new campaigns available at the moment.": "There are no new campaigns available at the moment.",
+
   "__ACCOUNT SETTINGS__": "account-settings.component.html",
   "Account Settings": "Account Settings",
 

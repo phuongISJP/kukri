@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { TranslateService } from 'ng2-translate';
 
 import { SummaryReports, Campaign, Notification } from "../../shared/models";
 import { ReportService, NumberService, CampaignService, NotificationService } from '../../shared/services';
@@ -23,7 +24,8 @@ export class TopComponent {
         private reportService: ReportService,
         private numberService: NumberService,
         private campaignService: CampaignService,
-        private notificationService: NotificationService ) { }
+        private notificationService: NotificationService,
+        private translate: TranslateService) { }
 
     ngOnInit() {
         this.isLoading = true;
