@@ -302,13 +302,13 @@
   "trans_show_seo_content_alert_success": "Html code of seo content {{trans_show_seo_content_description}} is copied.",
   "There are no seo contents available at the moment.": "There are no seo contents available at the moment.",
 
-  "__NEW CAMPAIGNS__": "new-campaigns.component.html",
-  "New Campaigns": "New Campaigns",
-  "Failed to show/apply new campaigns. Please try again.": "Failed to show/apply new campaigns. Please try again.",
-  "There are no new campaigns available at the moment.": "There are no new campaigns available at the moment.",
-  "Conversion Report": "Conversion Report",
+  "__AVAILABLE CAMPAIGNS__": "new-campaigns.component.html",
+  "Available Campaigns": "Available Campaigns",
+  "Failed to show/apply campaigns. Please try again.": "Failed to show/apply campaigns. Please try again.",
+  "There are no campaigns available at the moment.": "There are no campaigns available at the moment.",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
+  "Conversion Report": "Conversion Report",
   "Period based on conversion": "Period based on conversion",
   "Occurred date": "Occurred date",
   "Approved date": "Approved date",

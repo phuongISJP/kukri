@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { BaseModule , PipesModule } from '../../../../shared/modules';
-import { NewCampaignsComponent } from './new-campaigns.component';
+import { AvailableCampaignsComponent } from './available-campaigns.component';
 
 @NgModule( {
     imports: [
@@ -10,8 +10,8 @@ import { NewCampaignsComponent } from './new-campaigns.component';
         FormsModule,
         PipesModule
     ],
-    declarations: [NewCampaignsComponent],
-    exports: [NewCampaignsComponent]
+    declarations: [AvailableCampaignsComponent],
+    exports: [AvailableCampaignsComponent]
 })
 
-export class NewCampaignsModule { }
+export class AvailableCampaignsModule { }
