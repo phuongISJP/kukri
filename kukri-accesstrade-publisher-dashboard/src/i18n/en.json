@@ -184,6 +184,24 @@
   "Actions": "Actions",
   "Request Payment": "Request Payment",
   "Confirm Payment": "Confirm Payment",
-  "Report Problem": "Report Problem"
+  "Report Problem": "Report Problem",
+
+  "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
+  "Affiliated Campaigns": "Affiliated Campaigns",
+  "Failed to show affiliated campaigns. Please try again.": "Failed to show affiliated campaigns. Please try again.",
+  "Campaign": "Campaign",
+  "Name": "Name",
+  "Creatives": "Creatives",
+  "Traffic Restrictions": "Traffic Restrictions",
+  "Affiliated From": "Affiliated From",
+  "Banner": "Banner",
+  "Text": "Text",
+  "Custom": "Custom",
+  "Product Feed": "Product Feed",
+  "SEO Content": "SEO Content",
+  "Self Conversion": "Self Conversion",
+  "Self Conversion (only once)": "Self Conversion (only once)",
+  "Reward Site": "Reward Site",
+  "You don't have any affiliated campaigns at the moment.": "You don't have any affiliated campaigns at the moment."
 }
 

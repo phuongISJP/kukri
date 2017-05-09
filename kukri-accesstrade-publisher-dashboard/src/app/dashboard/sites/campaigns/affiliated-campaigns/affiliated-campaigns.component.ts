@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Campaign } from '../../../../shared/models';
 import { CampaignService, SiteService, CampaignTabService } from '../../../../shared/services';
 import { selfConversionRestriction, campaignTab } from '../../../../shared/constants';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'affiliated-campaigns.component.html'
@@ -16,7 +17,7 @@ export class AffiliatedCampaignsComponent {
     isFailed: boolean;
     readonly isAffiliated: boolean = true;
 
-    constructor( private campaignService: CampaignService, private siteService: SiteService, private campaignTabService: CampaignTabService ) { }
+    constructor( private campaignService: CampaignService, private siteService: SiteService, private campaignTabService: CampaignTabService, private translate: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;
