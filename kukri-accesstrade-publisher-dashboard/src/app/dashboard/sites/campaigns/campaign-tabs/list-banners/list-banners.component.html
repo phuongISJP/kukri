@@ -1,12 +1,12 @@
-<div *ngIf="isFailed" class="alert alert-danger">Failed to show/copy the banners. Please try again.</div>
-<div *ngIf="isCopied" class="alert alert-success">Html link code of banner "{{copiedBanner.name}} ({{copiedBanner.width}} x {{copiedBanner.height}})" has been copied.</div>
+<div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show/copy the banners. Please try again." | translate}}</div>
+<div *ngIf="isCopied" class="alert alert-success">{{"list_banners_alert_success" | translate:{list_banner_name:copiedBanner.name, list_banner_width:copiedBanner.width,list_banner_height:copiedBanner.height } }}</div>
 <table class="table table-hover table-condensed">
   <thead>
     <tr>
-      <th class="col-md-1">Name</th>
-      <th class="col-md-1">Banner</th>
-      <th class="col-md-1">Description</th>
-      <th class="col-md-1">Html Link Code</th>
+      <th class="col-md-1">{{"Name" | translate}}</th>
+      <th class="col-md-1">{{"Banner" | translate}}</th>
+      <th class="col-md-1">{{"Description" | translate}}</th>
+      <th class="col-md-1">{{"Html Link Code" | translate}}</th>
     </tr>
   </thead>
   <tbody>
@@ -17,16 +17,16 @@
         </span></td>
       <td>{{bannerGroup.description}}</td>
       <td>
-        <p>Copy:<br>
+        <p>{{"Copy" | translate}}:<br>
           <label *ngFor="let banner of bannerGroup.creatives" class="label mr5 label-info label-clickable" [clip]="banner.imageLink" (onClip)="onCopy($event, banner, bannerGroup)">{{banner.width}} x {{banner.height}}</label>
         </p>
-        <p *ngIf="isCustomCreativeAvailable">Custom:<br>
+        <p *ngIf="isCustomCreativeAvailable">{{"Custom" | translate}}:<br>
           <label *ngFor="let banner of bannerGroup.creatives" class="label mr5 label-success label-clickable" (click)="customize( banner.landingUrl, banner.imageUrl )">{{banner.width}} x {{banner.height}}</label>
       	</p>
       </td>
     </tr>
     <tr *ngIf="bannerGroups.length == 0">
-      <td colspan="4">There are no banners available at the moment.</td>
+      <td colspan="4">{{"There are no banners available at the moment." | translate}}</td>
     </tr>
   </tbody>
 </table>

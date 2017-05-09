@@ -221,11 +221,13 @@
 
   "__CAMPAIGNS TABS__": "campaign-tabs.component.html",
   "Close": "Close",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
-  "": "",
+
+  "__LIST BANNERS__": "list-banners.component.html",
+  "Failed to show/copy the banners. Please try again.": "Failed to show/copy the banners. Please try again.",
+  "list_banners_alert_success": "Html link code of banner {{list_banner_name}} ({{list_banner_width}} x {{list_banner_height}}) has been copied.",
+  "Html Link Code": "Html Link Code",
+  "There are no banners available at the moment.": "There are no banners available at the moment.",
+  "Copy": "Copy",
   "": "",
   "": "",
   "": "",

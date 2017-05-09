@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { CreativeService, SiteService, CampaignTabService } from '../../../../../shared/services';
 import { TextLink, BannerGroup, Banner } from '../../../../../shared/models';
 import { campaignTab } from '../../../../../shared/constants';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'list-banners.component.html'
@@ -18,7 +19,12 @@ export class ListBannersComponent {
     bannerGroups: BannerGroup[] = [];
     isCustomCreativeAvailable: boolean = false;
 
-    constructor( private creativeService: CreativeService, private siteService: SiteService, private campaignTabService: CampaignTabService, private route: ActivatedRoute ) { }
+    constructor(
+        private creativeService: CreativeService,
+        private siteService: SiteService,
+        private campaignTabService: CampaignTabService,
+        private route: ActivatedRoute,
+        private translate: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;
