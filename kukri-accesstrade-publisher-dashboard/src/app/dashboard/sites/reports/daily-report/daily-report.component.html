@@ -57,12 +57,12 @@
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && chartSeriesNames">
           <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-danger]="!isInDateRangeComparison" [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
-            {{chartSeriesName}}
+            {{chartSeriesName | translate}}
             <span class="caret"></span>
           </button>
           <ul class="dropdown-menu">
             <li *ngFor="let name of chartSeriesNames">
-              <a href="javascript:;" (click)="onChartSeriesChanged(name)">{{name}}</a>
+              <a href="javascript:;" (click)="onChartSeriesChanged(name)">{{ name | translate}}</a>
             </li>
           </ul>
         </div>
@@ -71,12 +71,12 @@
       <label *ngIf="!isInDateRangeComparison" class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && chartSeriesNames">
           <button *ngIf="comparisonChartSeriesName" class="btn btn-info btn-legend" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
-            {{comparisonChartSeriesName}}
+            {{comparisonChartSeriesName | translate}}
             <span class="caret"></span>
           </button>
           <ul class="dropdown-menu">
             <li *ngFor="let comparisonName of chartSeriesNames">
-              <a href="javascript:;" (click)="onComparisonChartSeriesChanged(comparisonName)">{{comparisonName}}</a>
+              <a href="javascript:;" (click)="onComparisonChartSeriesChanged(comparisonName)">{{comparisonName | translate}}</a>
             </li>
           </ul>
         </div>
