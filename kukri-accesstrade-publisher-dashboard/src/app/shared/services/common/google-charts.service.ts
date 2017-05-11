@@ -141,7 +141,6 @@ export class GoogleChartsService {
         this.formatToMonth( data, monthColumnIndexNumbers );
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         columnNames = this.loadTranslate.loadTranslate(columnNames);
-        console.log(columnNames);
         data.unshift( columnNames );
 
         return {
