@@ -2,6 +2,7 @@
   "___COMMON___": "",
   "Email": "Email",
   "publisher": "publisher",
+  "Please try again.": "Please try again.",
 
   "___VALIDATION___": "",
   "Required": "Required",
@@ -321,6 +322,12 @@
   "Request Approval": "Request Approval",
   "trans_show_seo_content_alert_success": "Html code of seo content {{trans_show_seo_content_description}} is copied.",
   "There are no seo contents available at the moment.": "There are no seo contents available at the moment.",
+
+  "__REJECT CAMPAIGNS__": "rejected-campaigns.component.html",
+  "Failed to show/apply rejected campaigns.": "Failed to show/apply rejected campaigns.",
+  "Apply Again": "Apply Again",
+  "Rejected On": "Rejected On",
+  "You don't have any rejected campaigns at the moment.": "You don't have any rejected campaigns at the moment.",
 
   "__AVAILABLE CAMPAIGNS__": "new-campaigns.component.html",
   "Available Campaigns": "Available Campaigns",
