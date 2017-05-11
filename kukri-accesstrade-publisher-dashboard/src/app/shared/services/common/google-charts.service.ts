@@ -97,9 +97,9 @@ export class GoogleChartsService {
             chartSeriesNameDisplay = chartSeriesName;
             comparisonChartSeriesNameDisplay = comparisonChartSeriesName;
         }
-
+        chartSeriesNameDisplay = this.loadTranslate.loadTranslateString(chartSeriesNameDisplay);
+        comparisonChartSeriesNameDisplay = this.loadTranslate.loadTranslateString(comparisonChartSeriesNameDisplay);
         data.unshift( [chartMajorAxis, chartSeriesName, googleChartsChartTooltipColumn, comparisonChartSeriesName, googleChartsChartTooltipColumn] );
-
         return {
             chartType: googleChartsComboChart.chartType,
             dataTable: data,
