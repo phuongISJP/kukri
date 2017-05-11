@@ -25,17 +25,17 @@
           <div class="tab-pane active" id="tab-vertical-individual">
             <form class="form-horizontal">
               <div *ngIf="isFailed" class="alert alert-danger">
-                {{"Site Url or Email is already in use." | translate}} <br /> {{"Please try another one." | translate}}<br /> {{"Forgot your password?" | translate}}
+                {{"Site URL or Email is already in use." | translate}} <br /> {{"Please try another one." | translate}}<br /> {{"Forgot your password?" | translate}}
                 <a routerLink="/sign-in/forgot-password">{{"Reset now" | translate}}</a>
               </div>
               <div class="form-group form-group-lg">
                 <label class="control-label">{{"Site Name" | translate}}</label>
                 <input type="text" class="form-control" name="siteName" [(ngModel)]="siteName" #siteNameValidation="ngModel" required>
                 <p *ngIf="siteNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                <label class="control-label">{{"Site Url" | translate}}</label>
+                <label class="control-label">{{"Site URL" | translate}}</label>
                 <input type="url" class="form-control" name="siteUrl" [(ngModel)]="siteUrl" #siteUrlValidation="ngModel" url required>
                 <p *ngIf="siteUrlValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                <p *ngIf="siteUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"Url is not correct" | translate}}</p>
+                <p *ngIf="siteUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
                 <label class="control-label">{{"Email" | translate}}</label>
                 <input type="email" class="form-control" name="email" [(ngModel)]="email" #emailValidation="ngModel" email required>
                 <p *ngIf="emailValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
@@ -67,7 +67,7 @@
           <div class="tab-pane" id="tab-vertical-corporation">
             <form class="form-horizontal">
               <div *ngIf="isFailed" class="alert alert-danger">
-                {{"Site Url or Email is already in use." | translate}} <br /> {{"Please try another one." | translate}}<br /> {{"Forgot your password?" | translate}}
+                {{"Site URL or Email is already in use." | translate}} <br /> {{"Please try another one." | translate}}<br /> {{"Forgot your password?" | translate}}
                 <a routerLink="/sign-in/forgot-password">{{"Reset now" | translate}}</a>
               </div>
               <div class="form-group form-group-lg">
@@ -83,10 +83,10 @@
                 <label class="control-label">{{"Site Name" | translate}}</label>
                 <input type="text" class="form-control" name="siteName" [(ngModel)]="siteName" #siteNameValidation="ngModel" required>
                 <p *ngIf="siteNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                <label class="control-label">{{"Site Url" | translate}}</label>
+                <label class="control-label">{{"Site URL" | translate}}</label>
                 <input type="url" class="form-control" name="siteUrl" [(ngModel)]="siteUrl" #siteUrlValidation="ngModel" url required>
                 <p *ngIf="siteUrlValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                <p *ngIf="siteUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"Url is not correct" | translate}}</p>
+                <p *ngIf="siteUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
                 <label class="control-label">{{"Email" | translate}}</label>
                 <input type="email" class="form-control" name="email" [(ngModel)]="email" #emailValidation="ngModel" email required>
                 <p *ngIf="emailValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>

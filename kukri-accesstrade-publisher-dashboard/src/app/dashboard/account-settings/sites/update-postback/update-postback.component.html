@@ -13,7 +13,7 @@
             <div class="col-md-7 control-label text-left">
               <input type="url" placeholder="Postback URL" class="form-control" name="basePostbackUrl" [(ngModel)]="postback.basePostbackUrl" #basePostbackUrl="ngModel" (ngModelChange)="generatePostbackUrl()" url required>
               <p *ngIf="basePostbackUrl.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-              <p *ngIf="basePostbackUrl.errors?.url" class="text-danger text-right xmedium">{{"Url is not correct" | translate}}</p>
+              <p *ngIf="basePostbackUrl.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
             </div>
           </div>
         </div>
