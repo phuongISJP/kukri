@@ -1,7 +1,7 @@
 <div class="row">
   <div class="col-md-10">
     <form *ngIf="newCustomCreative" role="form" class="form-horizontal ng-pristine ng-valid">
-      <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show the custom creatives. Please try again." | translate}}</div>
+      <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show the custom creatives." | translate}} {{"Please try again." | translate}}</div>
       <div class="form-group">
         <label class="col-md-2 control-label">
           {{"Landing Url" | translate}}<br>
@@ -99,7 +99,7 @@
             <div class="col-md-10 alert alert-warning">{{"The creatives below will be available in 3 minutes." | translate}}</div>
           </div>
           <div *ngIf="isCopyFailed" class="row "> 
-            <div class="col-md-10 alert alert-danger">{{"Failed to copy the link. Please try again." | translate}}</div>
+            <div class="col-md-10 alert alert-danger">{{"Failed to copy the link." | translate}} {{"Please try again." | translate}}</div>
           </div>
           <div *ngIf="isCopied && selectedCustomCreative.affiliateLink == copiedLink" class="row ">
             <div class="col-md-10 alert alert-success">{{"Affiliate link is copied." | translate}}</div>

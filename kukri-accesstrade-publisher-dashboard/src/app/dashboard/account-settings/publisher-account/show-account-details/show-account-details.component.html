@@ -5,7 +5,7 @@
         </div>
         <div class="panel-body">
           <hr>
-          <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show the account details. Please try again." | translate}}</div>
+          <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show the account details." | translate}} {{"Please try again." | translate}}</div>
             <form role="form" class="form-horizontal ng-pristine ng-valid" *ngIf="isIndividual">
               <div class="form-group">
                 <label class="col-md-2 control-label">{{"Last Name" | translate}}</label>

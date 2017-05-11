@@ -6,7 +6,7 @@
         <div class="panel-body">
             <hr>
             <form role="form" class="form-horizontal">
-                <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to update Sub IDs. Please try again." | translate}}</div>
+                <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to update Sub IDs." | translate}} {{"Please try again." | translate}}</div>
                 <div class="form-group" *ngFor="let subId of subIdGroup.subIds; let i = index;">
                     <label class="col-md-2 control-label">{{i == 0 ? ("Sub IDs" | translate) : ''}}</label>
                     <div class="col-md-2">

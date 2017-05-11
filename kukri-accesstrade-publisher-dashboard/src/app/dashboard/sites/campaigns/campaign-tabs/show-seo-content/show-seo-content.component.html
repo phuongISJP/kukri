@@ -1,5 +1,5 @@
 <form role="form" class="form-horizontal ng-pristine ng-valid">
-  <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show the SEO contents or request approval. Please try again." | translate}}</div>
+  <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show the SEO contents or request approval." | translate}} {{"Please try again." | translate}}</div>
   <div *ngIf="seoContents && seoContents.length > 0" class="form-group">
     <div *ngIf="isRequested" class="row">
       <label class="col-md-2 control-label"></label>

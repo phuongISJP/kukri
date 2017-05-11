@@ -6,7 +6,7 @@
         <div class="panel-body">
             <hr>
             <form role="form" class="form-horizontal">
-            	<div *ngIf="isFailed" class="alert alert-danger">{{"Failed to create a site. Please try again." | translate}}</div>
+            	<div *ngIf="isFailed" class="alert alert-danger">{{"Failed to create a site." | translate}} {{"Please try again." | translate}}</div>
                 <div class="form-group">
                     <label class="col-md-2 control-label">{{"Site Name" | translate}}</label>
                     <div class="col-md-4">

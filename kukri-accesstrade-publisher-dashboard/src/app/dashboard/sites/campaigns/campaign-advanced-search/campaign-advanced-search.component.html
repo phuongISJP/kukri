@@ -49,7 +49,7 @@
     </div>
     <div class="panel-body">
       <div *ngIf="isApplied" class="alert alert-success">{{"Applied successfully." | translate}}</div>
-      <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to search/apply campaigns. Please try again." | translate}}</div>
+      <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to search/apply campaigns." | translate}} {{"Please try again." | translate}}</div>
       <table class="table table-hover">
         <thead>
           <tr>

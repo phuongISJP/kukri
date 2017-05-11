@@ -8,7 +8,7 @@
                   <div *ngIf="isProblemReported" class="alert alert-success">{{"Thank you for your problem report. We will check and contact with you later." | translate}}</div>
                   <div *ngIf="isPaymentRequested" class="alert alert-success">{{"Thank you for your payment request. We will transfer the reward to you on the next payment day." | translate}}</div>
                   <div *ngIf="isPaymentConfirmed" class="alert alert-success">{{"Thank you for your confirmation of the payment." | translate}}</div>
-                  <div *ngIf="isFailed" class="alert alert-danger">{{"The action is failed. Please try again." | translate}}</div>
+                  <div *ngIf="isFailed" class="alert alert-danger">{{"The action is failed." | translate}} {{"Please try again." | translate}}</div>
                   <div *ngIf="!isProblemReported && hasReportedProblem" class="alert alert-danger" >{{"transReportedProblemMonth" | translate:{transReportedProblemMonth : (reportedProblemMonth | date: datePipeMonthForma)} }}</div>
                   <form role="form" class="form-horizontal ng-pristine ng-valid">
                     <div class="form-group">

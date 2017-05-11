@@ -6,8 +6,8 @@
 		<div class="panel-body">
 			<hr>
 			<div class="panel-body">
-        <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show sites. Please try again." | translate}}</div>
-				<div *ngIf="isDeletionFailed" class="alert alert-danger">{{"Failed to delete a site. Please try again." | translate}}</div>
+        <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show sites." | translate}} {{"Please try again." | translate}}</div>
+				<div *ngIf="isDeletionFailed" class="alert alert-danger">{{"Failed to delete a site." | translate}} {{"Please try again." | translate}}</div>
         <table class="table table-bordered table-striped table-condensed">
 					<thead>
 						<tr role="row">
