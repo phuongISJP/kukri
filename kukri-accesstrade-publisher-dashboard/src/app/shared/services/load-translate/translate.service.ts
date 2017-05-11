@@ -18,12 +18,15 @@ export class LoadTranslateService {
         }
         return StringArray;
     }
-
     loadTranslateString(String:string):string {
         this.translate.get(String).subscribe(
             (res: string) => {
                 String = res;
             });
         return String;
+    }
+    loadTranslateID(string:string):string{
+
+        return "";
     }
 }

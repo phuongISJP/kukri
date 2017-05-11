@@ -24,7 +24,6 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     chartOptions: any;
     barNumberOption: any = googleChartsBarChart.barNumberOption;
     isFullChartShown: boolean = false;
-
     constructor(
         private reportService: ReportService,
         private googleChartsService: GoogleChartsService,
@@ -33,7 +32,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService,
-        private translate: TranslateService ) {
+        private translate: TranslateService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.creativeName];
@@ -94,6 +93,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     }
 
     drawTable() {
+        console.log(this.report);
         this.tableOptions = this.googleChartsService.getCreativeTableOptions( this.report );
     }
 

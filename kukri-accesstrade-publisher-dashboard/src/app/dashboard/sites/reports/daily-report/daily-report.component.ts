@@ -3,7 +3,6 @@ import { Observable } from 'rxjs';
 import { DailyReports, DailyReport, DailyReportConditions } from '../../../../shared/models';
 import { dailyReportChartSeriesNames, reportColumnName, reportColumnType, dailyReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
-import {LoadTranslateService} from "../../../../shared/services/load-translate/translate.service"
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
 
@@ -25,7 +24,6 @@ export class DailyReportComponent extends DateBasedReportComponent {
     chartSeriesNames: string[];
     comparisonChartSeriesName: string;
     chartOptions: any;
-    tableColumnHeadName : string[];
     constructor(
         private reportService: ReportService,
         private googleChartsService: GoogleChartsService,
@@ -33,7 +31,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
-        momentService: MomentService, private translate: TranslateService, private loadTranslate: LoadTranslateService ) {
+        momentService: MomentService, private translate: TranslateService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
@@ -49,7 +47,6 @@ export class DailyReportComponent extends DateBasedReportComponent {
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.initComparisonDateRangePicker( this.conditions.compareFromDate, this.conditions.compareToDate );
         this.loadCampaigns();
-        this.tableColumnHeadName = this.loadTranslate.loadTranslate(dailyReportTableColumnNames);
     }
 
     initConditions() {
@@ -107,7 +104,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.report, this.tableColumnHeadName );
+        this.tableOptions = this.googleChartsService.getTableOptions( this.report, dailyReportTableColumnNames );
     }
 
     drawComparisonChart() {

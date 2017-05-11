@@ -46,12 +46,12 @@
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && chartSeriesNames">
           <button *ngIf="chartSeriesName" class="btn btn-legend btn-pink" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
-            {{chartSeriesName}}
+            {{chartSeriesName | translate}}
             <span class="caret"></span>
           </button>
           <ul class="dropdown-menu">
             <li *ngFor="let name of chartSeriesNames">
-              <a href="javascript:;" (click)="onChartSeriesChanged(name)">{{name}}</a>
+              <a href="javascript:;" (click)="onChartSeriesChanged(name)">{{name | translate}}</a>
             </li>
           </ul>
         </div>

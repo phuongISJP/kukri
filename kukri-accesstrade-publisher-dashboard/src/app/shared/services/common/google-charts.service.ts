@@ -32,10 +32,11 @@ import {
     deviceReportPageSize,
     reportColumnType
 } from '../../constants';
+import {  LoadTranslateService} from '../../../shared/services/load-translate/translate.service';
 
 @Injectable()
 export class GoogleChartsService {
-    constructor( private percentPipe: PercentPipe, private datePipe: DatePipe, private momentService: MomentService ) { }
+    constructor( private percentPipe: PercentPipe, private datePipe: DatePipe, private momentService: MomentService, private loadTranslate: LoadTranslateService) { }
 
     /**
      * Get google charts bar chart options. 
@@ -139,7 +140,8 @@ export class GoogleChartsService {
         this.formatToDate( data, dateColumnIndexNumbers );
         this.formatToMonth( data, monthColumnIndexNumbers );
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
-
+        columnNames = this.loadTranslate.loadTranslate(columnNames);
+        console.log(columnNames);
         data.unshift( columnNames );
 
         return {
@@ -165,7 +167,7 @@ export class GoogleChartsService {
         }
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
 
-        data.unshift( creativeReportTableColumnNames );
+        data.unshift( this.loadTranslate.loadTranslate(creativeReportTableColumnNames));
 
         let options: any = googleChartsTable.options;
         options.pageSize = deviceReportPageSize;
@@ -193,7 +195,7 @@ export class GoogleChartsService {
         }
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
 
-        data.unshift( monthlyDeviceReportTableColumnNames );
+        data.unshift( this.loadTranslate.loadTranslate(monthlyDeviceReportTableColumnNames) );
 
         let options: any = googleChartsTable.options;
         options.pageSize = deviceReportPageSize;
@@ -221,7 +223,7 @@ export class GoogleChartsService {
         }
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
 
-        data.unshift( dailyDeviceReportTableColumnNames );
+        data.unshift( this.loadTranslate.loadTranslate(dailyDeviceReportTableColumnNames) );
 
         let options: any = googleChartsTable.options;
         options.pageSize = deviceReportPageSize;
@@ -265,7 +267,7 @@ export class GoogleChartsService {
     }
 
     /**
-     * Get google charts pie chart options for monthly device report. 
+     * Get google charts pie chart options for monthly device report. et
      * @param {any[]} A json array.
      * @param {string} The column name of major axis.
      * @param {string} The series name.
