@@ -17,7 +17,6 @@
             <th class="col-md-2 hidden-xs">{{"Creatives" | translate}}</th>
             <th class="col-md-1 hidden-xs">{{"Reward" | translate}}</th>
             <th class="col-md-1 hidden-xs">{{"Categories" | translate}}</th>
-            <th class="col-md-1 hidden-xs">{{"Traffic Restrictions" | translate}}</th>
             <th class="col-md-1 hidden-xs">{{"Affiliated From" | translate}}</th>
           </tr>
         </thead>
@@ -40,25 +39,6 @@
             </td>
             <td class="hidden-xs" [innerHtml]="campaign.defaultRewards | rewards: '<br>'"></td>
             <td class="hidden-xs">{{campaign.categories | itemNames}}</td>
-            <td class="hidden-xs" [ngSwitch]="campaign.selfConversion">
-              <label *ngSwitchCase="selfConversionRestriction.notAllowed" class="label mr5 label-danger">
-                <i class="fa fa-close"></i>
-                {{"Self Conversion" | translate}}
-              </label> 
-              <label *ngSwitchCase="selfConversionRestriction.allowed" class="label mr5 label-success">
-                <i class="fa fa-check"></i>
-                {{"Self Conversion" | translate}}
-              </label> 
-              <label *ngSwitchCase="selfConversionRestriction.allowedOnce" class="label mr5 label-info">
-                <i class="fa fa-check"></i>
-                {{"Self Conversion (only once)" | translate}}
-              </label> 
-              <br> 
-              <label class="label mr5" [class.label-danger]="!campaign.pointBack" [class.label-success]="campaign.pointBack">
-                <i class="fa" [class.fa-check]="campaign.pointBack" [class.fa-close]="!campaign.pointBack"></i>
-                {{"Reward Site" | translate}}
-              </label>
-            </td>
             <td class="hidden-xs">{{campaign.affiliatedDate | date}}</td>
           </tr>
           <tr *ngIf="campaigns.length == 0">
