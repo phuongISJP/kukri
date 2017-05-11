@@ -60,7 +60,6 @@
             <th class="hidden-xs">{{"Creatives" | translate}}</th>
             <th class="hidden-xs">{{"Reward" | translate}}</th>
             <th class="hidden-xs">{{"Categories" | translate}}</th>
-            <th class="hidden-xs">{{"Traffic Restrictions" | translate}}</th>
           </tr>
         </thead>
         <tbody>
@@ -93,25 +92,6 @@
             </td>
             <td class="hidden-xs">{{campaign.defaultRewards | rewards}}</td>
             <td class="hidden-xs">{{campaign.categories | itemNames: ', '}}</td>
-            <td class="hidden-xs" [ngSwitch]="campaign.selfConversion">
-              <label *ngSwitchCase="selfConversionRestriction.notAllowed" class="label mr5 label-danger">
-                <i class="fa fa-close"></i>
-                {{"Self Conversion" | translate}}
-              </label> 
-              <label *ngSwitchCase="selfConversionRestriction.allowed" class="label mr5 label-success">
-                <i class="fa fa-check"></i>
-                {{"Self Conversion" | translate}}
-              </label> 
-              <label *ngSwitchCase="selfConversionRestriction.allowedOnce" class="label mr5 label-info">
-                <i class="fa fa-check"></i>
-                {{"Self Conversion (only once)" | translate}}
-              </label> 
-              <br> 
-              <label class="label mr5" [class.label-danger]="!campaign.pointBack" [class.label-success]="campaign.pointBack">
-                <i class="fa" [class.fa-check]="campaign.pointBack" [class.fa-close]="!campaign.pointBack"></i>
-                {{"Reward Site" | translate}}
-              </label>
-            </td>
           </tr>
           <tr *ngIf="campaigns.length == 0">
             <td colspan="6">{{"No campaigns found at the moment." | translate}}</td>
