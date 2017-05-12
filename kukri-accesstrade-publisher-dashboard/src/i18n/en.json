@@ -385,7 +385,6 @@
   "__DASHBOARD__": "dashboard.component.html",
   "Reports": "Reports",
   "Rejected Campaigns": "Rejected Campaigns",
-  "Campaigns": "Campaigns",
-  "": ""
+  "Campaigns": "Campaigns"
 }
 
