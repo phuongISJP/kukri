@@ -380,8 +380,6 @@
   "Monthly Device": "Monthly Device",
   "Monthly": "Monthly",
 
-  "__SITES__": "sites.component.html",
-
   "__DASHBOARD__": "dashboard.component.html",
   "Reports": "Reports",
   "Rejected Campaigns": "Rejected Campaigns",
