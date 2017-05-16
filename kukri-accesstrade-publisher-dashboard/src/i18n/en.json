@@ -72,7 +72,7 @@
   "Send Recovery Code": "Send Recovery Code",
   "We have reset your password and sent it to your email address.": "We have reset your password and sent it to your email address.",
   "Please change it the next time you sign in to ACCESSTRADE.": "Please change it the next time you sign in to ACCESSTRADE.",
-  
+
   "___ACTIVATE ACCOUNT___": "activate-account.component.html",
   "Activate Publisher Account": "Activate Publisher Account",
   "Activation code is not correct or expired.": "Activation code is not correct or expired.",
@@ -259,6 +259,7 @@
   "Applied successfully.": "Applied successfully.",
   "Failed to search/apply campaigns.": "Failed to search/apply campaigns.",
   "Apply": "Apply",
+  "No campaigns found at the moment.": "No campaigns found at the moment.",
 
   "__CAMPAIGNS TABS__": "campaign-tabs.component.html",
   "Close": "Close",
@@ -384,4 +385,3 @@
   "Rejected Campaigns": "Rejected Campaigns",
   "Campaigns": "Campaigns"
 }
-
