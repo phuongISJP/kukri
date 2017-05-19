@@ -5,6 +5,7 @@ import { dailyReportChartSeriesNames, reportColumnName, reportColumnType, dailyR
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
+import {LoadTranslateService} from "../../../../shared/services/load-translate/translate.service";
 
 @Component( {
     templateUrl: 'daily-report.component.html'
@@ -31,13 +32,14 @@ export class DailyReportComponent extends DateBasedReportComponent {
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
-        momentService: MomentService, private translate: TranslateService) {
+        momentService: MomentService, private translate: TranslateService, private loadTranslate:LoadTranslateService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
         this.chartSeriesNames = dailyReportChartSeriesNames;
+
 
     }
 

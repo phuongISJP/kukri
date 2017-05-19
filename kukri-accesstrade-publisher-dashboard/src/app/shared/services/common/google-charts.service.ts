@@ -140,8 +140,9 @@ export class GoogleChartsService {
         this.formatToDate( data, dateColumnIndexNumbers );
         this.formatToMonth( data, monthColumnIndexNumbers );
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
-        columnNames = this.loadTranslate.loadTranslate(columnNames);
-        data.unshift( columnNames );
+        let translatedColumnNames = columnNames.slice();
+        this.loadTranslate.loadTranslate(translatedColumnNames);
+        data.unshift( translatedColumnNames );
 
         return {
             chartType: googleChartsTable.chartType,
@@ -165,9 +166,9 @@ export class GoogleChartsService {
             }
         }
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
-
-        data.unshift( this.loadTranslate.loadTranslate(creativeReportTableColumnNames));
-
+        let translatedTableColumnNames = creativeReportTableColumnNames.slice();
+        this.loadTranslate.loadTranslate(translatedTableColumnNames);
+        data.unshift(translatedTableColumnNames);
         let options: any = googleChartsTable.options;
         options.pageSize = deviceReportPageSize;
 
@@ -193,8 +194,9 @@ export class GoogleChartsService {
             }
         }
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
-
-        data.unshift( this.loadTranslate.loadTranslate(monthlyDeviceReportTableColumnNames) );
+        let translatedTableColumnNames = monthlyDeviceReportTableColumnNames.slice();
+        this.loadTranslate.loadTranslate(translatedTableColumnNames);
+        data.unshift( translatedTableColumnNames);
 
         let options: any = googleChartsTable.options;
         options.pageSize = deviceReportPageSize;
@@ -221,8 +223,9 @@ export class GoogleChartsService {
             }
         }
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
-
-        data.unshift( this.loadTranslate.loadTranslate(dailyDeviceReportTableColumnNames) );
+        let translatedTableColumnNames = dailyDeviceReportTableColumnNames.slice();
+        this.loadTranslate.loadTranslate(translatedTableColumnNames);
+        data.unshift(translatedTableColumnNames);
 
         let options: any = googleChartsTable.options;
         options.pageSize = deviceReportPageSize;

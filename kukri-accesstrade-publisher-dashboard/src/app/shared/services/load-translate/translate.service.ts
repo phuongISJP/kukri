@@ -7,17 +7,16 @@ import {Injectable} from "@angular/core";
 @Injectable()
 export class LoadTranslateService {
 
-    constructor(private translate: TranslateService) {
-    }
+    constructor(private translate: TranslateService) {}
 
-    loadTranslate(StringArray: string[]): string[] {
+    loadTranslate(StringArray: string[]): void{
         for (let index in StringArray) {
             this.translate.get(StringArray[index]).subscribe((res: string) => {
              StringArray[index] = res;
              });
         }
-        return StringArray;
     }
+
     loadTranslateString(String:string):string {
         this.translate.get(String).subscribe(
             (res: string) => {
@@ -25,8 +24,8 @@ export class LoadTranslateService {
             });
         return String;
     }
-    loadTranslateID(string:string):string{
 
-        return "";
-    }
 }
+
+
+

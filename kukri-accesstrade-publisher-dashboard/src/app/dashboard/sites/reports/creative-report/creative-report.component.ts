@@ -93,7 +93,6 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     }
 
     drawTable() {
-        console.log(this.report);
         this.tableOptions = this.googleChartsService.getCreativeTableOptions( this.report );
     }
 
