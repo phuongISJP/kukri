@@ -90,7 +90,7 @@
   "change from last month": "Thay đổi từ tháng trước",
   "Notifications": "Thông  báo",
   "No notifications are available at the moment.": "Hiện tại không có thông báo nào mới",
-  "New campaigns": "Tạo mới campaign",
+  "New campaigns": "Campaign mới",
   "There are no new campaigns available at the moment.": "Hiện tại không có campaign nào.",
 
   "__ACCOUNT SETTINGS__": "account-settings.component.html",
