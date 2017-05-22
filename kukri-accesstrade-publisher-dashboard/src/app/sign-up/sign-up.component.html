@@ -5,12 +5,38 @@
         <h1 class="site-logo h2 mb30 mt5 text-center text-uppercase text-bold">
           <a routerLink="/">{{"publisher" | translate}}</a>
         </h1>
+        <div class="list-unstyled right-elems dropdown">
+          <li class="floating-sidebar ">
+            <a title="Change language" href="javascript:;"data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="dropdown-toggle" id="lang">
+              <i class="fa fa-globe"></i>
+              <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentLanguageName}}</span>
+            </a>
+            <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"*ngIf="langAvailable" >
+              <li>
+                <a  href="javascript:;" (click)="changeLange('jp')"  >{{langAvailable.jp}}</a>
+              </li>
+              <li>
+                <a  href="javascript:;" (click)="changeLange('en')"  >{{langAvailable.en}}</a>
+              </li>
+              <li>
+                <a  href="javascript:;" (click)="changeLange('vn')"  >{{langAvailable.vn}}</a>
+              </li>
+              <li>
+                <a  href="javascript:;" (click)="changeLange('th')"  >{{langAvailable.th}}</a>
+              </li>
+              <li>
+                <a  href="javascript:;" (click)="changeLange('id')"  >{{langAvailable.id}}</a>
+              </li>
+            </ul>
+          </li>
+        </div>
         <p class="medium">
           {{"Already have an account?" | translate}}
           <a routerLink="/sign-in">{{"Sign in now" | translate}}</a>
           <br /> {{"Already have an activation code?" | translate}}
           <a routerLink="/sign-up/activate-account">{{"Activate now" | translate}}</a>
         </p>
+
       </div>
       <div class="form-container tabs-fill">
         <ul class="nav nav-tabs nav-primary">
