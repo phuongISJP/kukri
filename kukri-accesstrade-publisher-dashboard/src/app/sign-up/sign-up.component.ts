@@ -6,6 +6,7 @@ import { termsOfServiceUrl } from '../shared/constants';
 import { SignUpIndividual, SignUpCorporation } from '../shared/models';
 import { AuthService, StringService} from '../shared/services';
 import { env } from '../../environments/environment';
+import {ChangeLang} from "../shared/services/change-lang/change-lang.service";
 
 @Component( {
     templateUrl: 'sign-up.component.html'
@@ -22,11 +23,23 @@ export class SignUpComponent {
     passwordConfirmation: string = '';
     isAgreed: boolean = true;
     publisherTermsOfServiceUrl: string = `${termsOfServiceUrl}ACCESSTRADE_${env.countryCode}_TOS_FOR_PUBLISHER.pdf`;
+    currentLanguageName: string;
+    langAvailable:{};
 
     isLoading: boolean = false;
     isFailed: boolean = false;
 
-    constructor( private router: Router, private route: ActivatedRoute, private stringService: StringService, private authService: AuthService, private translate: TranslateService ) { }
+    constructor(
+        private router: Router,
+        private route: ActivatedRoute,
+        private stringService: StringService,
+        private authService: AuthService,
+        private translate: TranslateService,
+        private changeLang: ChangeLang
+    ) {
+        this.currentLanguage();
+        this.langAvailable = this.changeLang.langAvailable;
+    }
 
     signUpCorporation() {
         this.isLoading = true;
@@ -71,5 +84,12 @@ export class SignUpComponent {
                 this.isLoading = false;
             }
         );
+    }
+    currentLanguage(){
+        this.currentLanguageName = this.changeLang.getCurrentLanguage();
+    }
+    changeLange(toLang : string):void{
+        this.changeLang.setLang(toLang);
+        this.currentLanguage();
     }
 }
