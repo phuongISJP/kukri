@@ -2,7 +2,6 @@ import { Component, Input } from '@angular/core';
 import { AuthService } from '../../shared/services'
 import { Recovery } from '../../shared/models' 
 import { TranslateService } from 'ng2-translate';
-import {ChangeLang} from "../../shared/services/change-lang/change-lang.service";
 
 @Component({
     templateUrl: 'reset-password.component.html'
@@ -15,14 +14,10 @@ export class ResetPasswordComponent {
     isLoading: boolean = true;
     isReset: boolean = false;
     recovery:Recovery = new Recovery();
-    currentLanguageName: string;
-    langAvailable:{};
 
-    constructor(private authService:AuthService, private translate: TranslateService, private changeLang: ChangeLang) {}
+    constructor(private authService:AuthService, private translate: TranslateService) {}
     
     ngOnInit() {
-        this.currentLanguage();
-        this.langAvailable = this.changeLang.langAvailable;
         this.isLoading = false;
     }
     
@@ -40,12 +35,5 @@ export class ResetPasswordComponent {
                 this.isLoading = false;
             }
         );
-    }
-    currentLanguage(){
-        this.currentLanguageName = this.changeLang.getCurrentLanguage();
-    }
-    changeLange(toLang : string):void{
-        this.changeLang.setLang(toLang);
-        this.currentLanguage();
     }
 }

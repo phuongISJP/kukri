@@ -17,35 +17,7 @@
       </li>
       <!-- #end site-logo -->
     </ul>
-
-
-
-    <ul class="list-unstyled right-elems ng-scope ">
-      <li class="floating-sidebar dropdown">
-        <a title="Change language" href="javascript:;"data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="dropdown-toggle" id="lang">
-          <i class="fa fa-globe"></i>
-          <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentLanguageName}}</span>
-        </a>
-        <ul class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"*ngIf="langAvailable" >
-          <li>
-            <a  href="javascript:;" (click)="changeLange('jp')"  >{{langAvailable.jp}}</a>
-          </li>
-          <li>
-            <a  href="javascript:;" (click)="changeLange('en')"  >{{langAvailable.en}}</a>
-          </li>
-          <li>
-            <a  href="javascript:;" (click)="changeLange('vn')"  >{{langAvailable.vn}}</a>
-          </li>
-          <li>
-            <a  href="javascript:;" (click)="changeLange('th')"  >{{langAvailable.th}}</a>
-          </li>
-          <li>
-            <a  href="javascript:;" (click)="changeLange('id')"  >{{langAvailable.id}}</a>
-          </li>
-        </ul>
-      </li>
-
-
+    <ul class="list-unstyled right-elems ng-scope">
       <li class="floating-sidebar">
         <a href="javascript:;" title="Sign out">
           <i class="ion ion-android-exit" (click)="signOut()"></i>
