@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
-import { CAMPAIGNS } from '../../../../shared/mocks/campaigns';
-import { CATEGORIES } from '../../../../shared/mocks/categories';
-import { conversionReportColumnName, conversionReportColumnType, localStorageName, dailyReportDefaultFromDateDaysBeforeToday, periodBase, conversionStatus, googleChartsTable } from '../../../../shared/constants';
-import { ReportService, CreativeService, CampaignService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
+import { localStorageName, dailyReportDefaultFromDateDaysBeforeToday, periodBase, conversionStatus } from '../../../../shared/constants';
+import { ReportService, CreativeService, CampaignService, SiteService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { Campaign, ItemGroup, Item, ConversionReportConditions, ConversionReport } from '../../../../shared/models'
+import { ThousandsSeparatorPipe } from '../../../../shared/pipes';
 import { DateBasedReportComponent } from '../date-based-report.component';
 
 @Component( {
@@ -11,21 +10,15 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 })
 
 export class ConversionReportComponent extends DateBasedReportComponent {
-
-    // Goolge charts table
     conversionReports: ConversionReport[];
-    tableOptions: any;
-    
     conditions: ConversionReportConditions;
     periodBase = periodBase;
     conversionStatus = conversionStatus;
-    conversionReportColumnName = conversionReportColumnName;
-    dataNames: string[] = [];
-    tableColumnHeadName = ['Campaign', 'Transaction ID', 'Click Time', 'Conversion Time', 'Confirmation Time', 'Reward', 'Status'];
+    selectedConversionTransactionId: string = "";
     
     constructor(
             private reportService: ReportService,
-            private googleChartsService: GoogleChartsService,
+            private thousandsSeparatorPipe: ThousandsSeparatorPipe,
             creativeService: CreativeService,
             siteService: SiteService,
             campaignService: CampaignService,
@@ -35,20 +28,10 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     }
     
     ngOnInit() {
-        this.initColumnNames();
         this.initConditions();
         this.loadConditions( localStorageName.conversionReport );
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.loadCampaigns();
-    }
-    
-    initColumnNames() {
-        for (var columnName in this.conversionReportColumnName) {
-            var isValueProperty = parseInt(columnName, 10) >= 0
-            if (isValueProperty) {
-                this.dataNames.push(this.conversionReportColumnName[columnName]);
-            }
-        }
     }
     
     initConditions() {
@@ -64,7 +47,6 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             ( conversionReports: ConversionReport[] ) => {
                 localStorage.setItem( localStorageName.conversionReport, JSON.stringify( this.conditions ) );
                 this.conversionReports = conversionReports;
-                this.drawTable();
                 this.isLoading = false;
             },
             error => {
@@ -85,15 +67,11 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         }
     }
     
-    drawTable() {
-        let data: any[][] = this.googleChartsService.jsonArrayToDataTable( this.conversionReports, this.dataNames );
-        this.googleChartsService.formatToDate( data, conversionReportColumnType.date );
-        data.unshift( this.tableColumnHeadName );
-
-        this.tableOptions = {
-            chartType: googleChartsTable.chartType,
-            dataTable: data,
-            options: googleChartsTable.options
-        };
+    selectConversion( conversionTransactionId: string ) {
+        this.selectedConversionTransactionId = conversionTransactionId;
+    }
+    
+    unselectConversion() {
+        this.selectedConversionTransactionId = "";
     }
 }

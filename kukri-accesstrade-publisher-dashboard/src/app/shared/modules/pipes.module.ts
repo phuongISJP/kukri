@@ -12,7 +12,9 @@ import {
     CheckboxNamesPipe,
     CampaignSelectedPipe,
     CertificateApprovalStatusIconClassPipe,
-    PaymentStatusIconClassPipe
+    PaymentStatusIconClassPipe,
+    ThousandsSeparatorPipe,
+    ConversionStatusIconClassPipe
 } from '../pipes';
 
 @NgModule( {
@@ -28,7 +30,9 @@ import {
         CheckboxNamesPipe,
         CampaignSelectedPipe,
         CertificateApprovalStatusIconClassPipe,
-        PaymentStatusIconClassPipe],
+        PaymentStatusIconClassPipe,
+        ThousandsSeparatorPipe,
+        ConversionStatusIconClassPipe],
     exports: [
         RewardsPipe,
         CurrencyPipe,
@@ -41,7 +45,9 @@ import {
         CheckboxNamesPipe,
         CampaignSelectedPipe,
         CertificateApprovalStatusIconClassPipe,
-        PaymentStatusIconClassPipe]
+        PaymentStatusIconClassPipe,
+        ThousandsSeparatorPipe,
+        ConversionStatusIconClassPipe]
 })
 
 export class PipesModule { }

@@ -2,8 +2,6 @@ import { Item } from '../../common';
 
 export class ConversionReport {
     
-    public conversionId: number;
-    public siteName: string;
     public campaignName: string;
     public creativeName: string;
     public verificationId: string;
