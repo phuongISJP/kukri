@@ -6,7 +6,7 @@ import {TranslateService} from "ng2-translate";
 
 @Injectable()
 export class ChangeLang{
-    langAvailable = {"jp":"日本語", "vn":"Tiếng Việt", "th":"Thailand", "id":"Indonesia", "en":"English"};
+    langAvailable = {"ja":"日本語", "vn":"Tiếng Việt", "th":"Thailand", "id":"Indonesia", "en":"English"};
     constructor(private translate: TranslateService){}
     setLang(toLang : string):void{
         localStorage['locale'] = toLang;
@@ -23,8 +23,8 @@ export class ChangeLang{
 
         let currentLangName:string;
         switch (currentLangCode){
-            case "jp":
-                currentLangName = this.langAvailable.jp;
+            case "ja":
+                currentLangName = this.langAvailable.ja;
                 break;
             case "vn":
                 currentLangName = this.langAvailable.vn;
