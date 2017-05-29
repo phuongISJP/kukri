@@ -325,7 +325,7 @@
 
   "__REJECT CAMPAIGNS__": "rejected-campaigns.component.html",
   "Failed to show/apply rejected campaigns.": "Phát sinh lỗi khi hiển thị thông tin",
-  "Apply Again": "Đăng ky lại",
+  "Apply Again": "Đăng ký lại",
   "Rejected On": "Thời điểm từ chối",
   "You don't have any rejected campaigns at the moment.": "Hiện tại bạn không có campaign nào bị từ chối",
 
