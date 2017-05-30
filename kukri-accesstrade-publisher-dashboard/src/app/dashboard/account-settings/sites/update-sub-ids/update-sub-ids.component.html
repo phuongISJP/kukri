@@ -10,10 +10,10 @@
                 <div class="form-group" *ngFor="let subId of subIdGroup.subIds; let i = index;">
                     <label class="col-md-2 control-label">{{i == 0 ? 'Sub IDs' : ''}}</label>
                     <div class="col-md-2">
-                        <input type="text" placeholder="name" class="form-control" (ngModelChange)="onSubIdChanged()" [name]="'name' + i" [(ngModel)]="subIdGroup.subIds[i].name">
+                        <input type="text" placeholder="name" class="form-control" (keyup)="onSubIdChanged()" [name]="'name' + i" [(ngModel)]="subIdGroup.subIds[i].name">
                     </div>
                     <div class="col-md-2">
-                        <input type="text" placeholder="value" class="form-control" (ngModelChange)="onSubIdChanged()" [name]="'value' + i" [(ngModel)]="subIdGroup.subIds[i].value">
+                        <input type="text" placeholder="value" class="form-control" (keyup)="onSubIdChanged()" [name]="'value' + i" [(ngModel)]="subIdGroup.subIds[i].value">
                     </div>
                     <div class="col-md-2">
                         <span *ngIf="subIdGroup.subIds[i].name && !subIdGroup.subIds[i].value" class="text-danger medium">Value is required</span><span *ngIf="!subIdGroup.subIds[i].name && subIdGroup.subIds[i].value" class="text-danger medium">Name is required</span>
