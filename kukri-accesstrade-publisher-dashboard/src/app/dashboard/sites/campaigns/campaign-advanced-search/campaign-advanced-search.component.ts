@@ -56,6 +56,13 @@ export class CampaignAdvancedSearchComponent {
 
         let selectedCampaignTypes: Checkbox[] = this.checkboxFilterPipe.transform( this.campaignTypes );
         let selectedAffiliationStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.affiliationStatuses );
+        // If search conditions include REJECTED then add CANCELED condition to search; read more #
+        if(this.isStatusChecked("REJECTED", selectedAffiliationStatuses)){
+            selectedAffiliationStatuses =this.addStatusCondition("CANCELED", selectedAffiliationStatuses);
+        }else
+        {
+            selectedAffiliationStatuses = this.removeStatusCondition("CANCELED", selectedAffiliationStatuses);
+        }
         this.campaignService.searchCampaigns(
             this.siteService.getCurrentSiteId(),
             this.keyword,
@@ -111,5 +118,32 @@ export class CampaignAdvancedSearchComponent {
     showCampaign(id: number, name: string, tab: string, isAffiliated: boolean = true) {
         this.campaignTabService.selectCampaign(id, name, tab, isAffiliated);
     }
-
+    isStatusChecked(status:string, selectedAffiliationStatuses: Checkbox[]) : boolean{
+        for (let AffiliateStatus of selectedAffiliationStatuses){
+            if (AffiliateStatus.name == status && AffiliateStatus.value == true){
+                return true;
+            }
+        }
+        return false;
+    }
+    addStatusCondition(StatusName : string, selectedAffiliationStatuses: Checkbox[]) : Checkbox[]{
+        if(!this.isStatusChecked(StatusName, selectedAffiliationStatuses))
+        {
+            let checkBoxHolder : Checkbox = new Checkbox(StatusName, true);
+            selectedAffiliationStatuses.push(checkBoxHolder);
+        }
+        return selectedAffiliationStatuses;
+    }
+    removeStatusCondition(StatusName : string, selectedAffiliationStatuses: Checkbox[]) : Checkbox[]{
+        if(this.isStatusChecked(StatusName, selectedAffiliationStatuses))
+        {
+            for (let index = 0; index < selectedAffiliationStatuses.length; index ++){
+                if(selectedAffiliationStatuses[index].name == StatusName)
+                {
+                    selectedAffiliationStatuses.splice(index,1);
+                }
+            }
+        }
+        return selectedAffiliationStatuses;
+    }
 }
