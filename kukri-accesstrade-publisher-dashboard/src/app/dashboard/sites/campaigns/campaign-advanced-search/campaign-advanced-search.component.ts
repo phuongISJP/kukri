@@ -56,13 +56,14 @@ export class CampaignAdvancedSearchComponent {
 
         let selectedCampaignTypes: Checkbox[] = this.checkboxFilterPipe.transform( this.campaignTypes );
         let selectedAffiliationStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.affiliationStatuses );
-        // If search conditions include REJECTED then add CANCELED condition to search; read more #5970
-        if(this.isStatusChecked("REJECTED", selectedAffiliationStatuses)){
-            this.addStatusCondition("CANCELED", selectedAffiliationStatuses);
-        }else
-        {
-            this.removeStatusCondition("CANCELED", selectedAffiliationStatuses);
+
+        // If not choose any affiliate status I will take all status except CANCELED; read more #5970
+        if(selectedAffiliationStatuses.length <= 0){
+            for (let affiliationStatus of this.affiliationStatuses){
+                this.addStatusCondition(affiliationStatus.name, selectedAffiliationStatuses);
+            }
         }
+
         this.campaignService.searchCampaigns(
             this.siteService.getCurrentSiteId(),
             this.keyword,
