@@ -58,10 +58,10 @@ export class CampaignAdvancedSearchComponent {
         let selectedAffiliationStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.affiliationStatuses );
         // If search conditions include REJECTED then add CANCELED condition to search; read more #5970
         if(this.isStatusChecked("REJECTED", selectedAffiliationStatuses)){
-            selectedAffiliationStatuses =this.addStatusCondition("CANCELED", selectedAffiliationStatuses);
+            this.addStatusCondition("CANCELED", selectedAffiliationStatuses);
         }else
         {
-            selectedAffiliationStatuses = this.removeStatusCondition("CANCELED", selectedAffiliationStatuses);
+            this.removeStatusCondition("CANCELED", selectedAffiliationStatuses);
         }
         this.campaignService.searchCampaigns(
             this.siteService.getCurrentSiteId(),
@@ -126,15 +126,14 @@ export class CampaignAdvancedSearchComponent {
         }
         return false;
     }
-    addStatusCondition(StatusName : string, selectedAffiliationStatuses: Checkbox[]) : Checkbox[]{
+    addStatusCondition(StatusName : string, selectedAffiliationStatuses: Checkbox[]) : void {
         if(!this.isStatusChecked(StatusName, selectedAffiliationStatuses))
         {
             let checkBoxHolder : Checkbox = new Checkbox(StatusName, true);
             selectedAffiliationStatuses.push(checkBoxHolder);
         }
-        return selectedAffiliationStatuses;
     }
-    removeStatusCondition(StatusName : string, selectedAffiliationStatuses: Checkbox[]) : Checkbox[]{
+    removeStatusCondition(StatusName : string, selectedAffiliationStatuses: Checkbox[]) : void{
         if(this.isStatusChecked(StatusName, selectedAffiliationStatuses))
         {
             for (let index = 0; index < selectedAffiliationStatuses.length; index ++){
@@ -144,6 +143,5 @@ export class CampaignAdvancedSearchComponent {
                 }
             }
         }
-        return selectedAffiliationStatuses;
     }
 }
