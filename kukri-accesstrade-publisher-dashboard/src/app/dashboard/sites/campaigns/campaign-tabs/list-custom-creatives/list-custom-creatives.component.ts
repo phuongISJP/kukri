@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CreativeService, SiteService } from '../../../../../shared/services';
 import { CustomCreative, SubId, SubIdGroup, AcceptedUrls } from '../../../../../shared/models';
-import { siteSubIdLimit } from '../../../../../shared/constants';
+import { siteSubIdLimit,regWhatever } from '../../../../../shared/constants';
 
 @Component( {
     templateUrl: 'list-custom-creatives.component.html'
@@ -50,12 +50,11 @@ export class ListCustomCreativesComponent {
 
                 this.acceptedLandingUrlsPattern = acceptedLandingUrlsPatterns.join('|');
                 this.acceptedImageUrlsPattern = acceptedImageUrlsPatterns.join('|');
-                let whatever = ".*";
                 if(!this.acceptedLandingUrlsPattern.trim()){
-                    this.acceptedLandingUrlsPattern = whatever;
+                    this.acceptedLandingUrlsPattern = regWhatever;
                 }
                 if(!this.acceptedImageUrlsPattern.trim()){
-                    this.acceptedImageUrlsPattern = whatever;
+                    this.acceptedImageUrlsPattern = regWhatever;
                 }
 
                 return this.siteService.listSubIds( this.siteId );
