@@ -46,7 +46,7 @@ export class UpdateSubIdsComponent {
             );
         });
     }
-    
+
     update() {
         this.isLoading = true;
         this.isFailed = false;
@@ -73,7 +73,9 @@ export class UpdateSubIdsComponent {
             }
         );
     }
-    
+    ngDoCheck(){
+        this.onSubIdChanged();
+    }
     onSubIdChanged() :void {
         this.validateSubIds();
         this.generateTrackingUrl();
@@ -81,11 +83,13 @@ export class UpdateSubIdsComponent {
     
     validateSubIds(): void {
         for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
-            if (!this.subIdGroup.subIds[i].name && this.subIdGroup.subIds[i].value 
-                            || this.subIdGroup.subIds[i].name && !this.subIdGroup.subIds[i].value) {
-                this.hasInvalidSubId = true;
-                
-                return;
+            if(this.subIdGroup.subIds[i]){
+                if (!this.subIdGroup.subIds[i].name && this.subIdGroup.subIds[i].value
+                    || this.subIdGroup.subIds[i].name && !this.subIdGroup.subIds[i].value) {
+                    this.hasInvalidSubId = true;
+
+                    return;
+                }
             }
         }
         
