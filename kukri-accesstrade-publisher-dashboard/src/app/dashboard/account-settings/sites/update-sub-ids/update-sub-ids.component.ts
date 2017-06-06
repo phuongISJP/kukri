@@ -73,9 +73,11 @@ export class UpdateSubIdsComponent {
             }
         );
     }
+
     ngDoCheck(){
         this.onSubIdChanged();
     }
+
     onSubIdChanged() :void {
         this.validateSubIds();
         this.generateTrackingUrl();
