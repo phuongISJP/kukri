@@ -1,7 +1,11 @@
 import { Component, Renderer, ElementRef } from '@angular/core';
+import { Router, NavigationEnd } from "@angular/router";
 import { ScrollService } from "./shared/services";
 import { Subscription } from 'rxjs/Subscription';
 import { TranslateService } from 'ng2-translate';
+import { env } from '../environments/environment';
+
+declare var ga: Function;
 
 @Component( {
     selector: 'body',
@@ -11,13 +15,21 @@ import { TranslateService } from 'ng2-translate';
 export class AppComponent {
     subscription: Subscription;
 
-    constructor( 　private scrollService: ScrollService, 　private renderer: Renderer, 　private elementRef: ElementRef, private translate: TranslateService ) {
-        
-    
-        this.subscription = scrollService.scroll.subscribe(
-            ( isScrollAvailable: boolean ) => {
-                this.renderer.setElementClass( this.elementRef.nativeElement, 'modal-open', !isScrollAvailable );
-            });
+    constructor( private scrollService: ScrollService, private renderer: Renderer, private elementRef: ElementRef, private router: Router, private translate: TranslateService ) {
+        this.subscription = scrollService.scroll.subscribe(( isScrollAvailable: boolean ) => {
+            this.renderer.setElementClass( this.elementRef.nativeElement, 'modal-open', !isScrollAvailable );
+        });
+
+        ga( 'create', env.googleAnalyticsTrackingId );
+        router.events.distinctUntilChanged(( previous: any, current: any ) => {
+            if ( current instanceof NavigationEnd ) {
+                return previous.url === current.url;
+            }
+
+            return true;
+        }).subscribe(( change: any ) => {
+            ga( 'send', 'pageview', change.url )
+        });
     }
     
     ngOnInit() {
