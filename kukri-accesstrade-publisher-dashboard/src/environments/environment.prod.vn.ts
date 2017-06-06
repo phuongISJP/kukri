@@ -4,4 +4,5 @@ export module env {
     export const countryCode: string = 'VN';
     export const currencyCode: string = 'VND';
     export const minimumAmount: number = 200000;
+    export const googleAnalyticsTrackingId: string = 'UA-99603987-3';
 };
