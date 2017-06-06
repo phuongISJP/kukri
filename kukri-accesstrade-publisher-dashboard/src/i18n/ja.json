@@ -51,7 +51,7 @@
   "Please try another one.": "違うURLまたはEメールアドレスでお試しください。",
   "Retype password": "パスワード再入力",
   "I agree to the terms and conditions.": "利用規約に同意します。",
-  "Sign Up": "アカウント登録する",
+  "Sign Up": "登録",
   "Corporate Name": "会社名",
 
   "___FORGOT PASSWORD___": "forgot-password.component.html",
@@ -87,7 +87,7 @@
   "Clicks": "クリック",
   "Conversions": "成果",
   "Earnings Per Click": "1クリックあたりの報酬額",
-  "change from last month": "先月からの変更",
+  "change from last month": "前月比",
   "Notifications": "お知らせ",
   "No notifications are available at the moment.": "お知らせはありません。",
   "New campaigns": "新しいキャンペーン",
@@ -228,7 +228,7 @@
   "Report Problem": "問題の申請",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
-  "Affiliated Campaigns": "提携中のキャンペーン",
+  "Affiliated Campaigns": "提携済みキャンペーン",
   "Failed to show affiliated campaigns.": "提携中のキャンペーンの参照に失敗しました。",
   "Campaign": "キャンペーン",
   "Name": "キャンペーン名",
@@ -246,7 +246,7 @@
   "You don't have any affiliated campaigns at the moment.": "提携中のキャンペーンがありません。",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
-  "Applied Campaigns": "提携申請中のキャンペーン",
+  "Applied Campaigns": "申請中キャンペーン",
   "Failed to show applied campaigns.": "提携申請のキャンペーンの参照に失敗しました。",
   "Categories": "カテゴリ",
   "Applied On": "申請する",
@@ -330,7 +330,7 @@
   "You don't have any rejected campaigns at the moment.": "却下されたキャンペーンはありません。",
 
   "__AVAILABLE CAMPAIGNS__": "new-campaigns.component.html",
-  "Available Campaigns": "提携可能なキャンペーン",
+  "Available Campaigns": "提携可能キャンペーン",
   "Failed to show/apply campaigns.": "キャンペーンの参照、承認に失敗しました。",
   "There are no campaigns available at the moment.": "承認中のキャンペーンがありません。",
 
@@ -382,6 +382,6 @@
 
   "__DASHBOARD__": "dashboard.component.html",
   "Reports": "レポート",
-  "Rejected Campaigns": "却下されたキャンペーン",
+  "Rejected Campaigns": "却下済みキャンペーン",
   "Campaigns": "キャンペーン"
 }
