@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../shared/services';
 import { Email } from '../../shared/models';
 import { TranslateService } from 'ng2-translate';
-import {ChangeLang} from "../../shared/services/change-lang/change-lang.service";
+import {LanguageSwitchService} from "../../shared/services/switch-lang/language-switch.service";
 
 @Component({
     templateUrl: 'forgot-password.component.html'
@@ -17,7 +17,7 @@ export class ForgotPasswordComponent {
     currentLanguageName: string;
     langAvailable:{};
 
-    constructor(private authService:AuthService, private router:Router, private translate: TranslateService, private changeLang: ChangeLang) { }
+    constructor(private authService:AuthService, private router:Router, private translate: TranslateService, private changeLang: LanguageSwitchService) { }
     
     ngOnInit() {
         this.currentLanguage();

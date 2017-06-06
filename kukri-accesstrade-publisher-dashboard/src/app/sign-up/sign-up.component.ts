@@ -6,7 +6,7 @@ import { termsOfServiceUrl } from '../shared/constants';
 import { SignUpIndividual, SignUpCorporation } from '../shared/models';
 import { AuthService, StringService} from '../shared/services';
 import { env } from '../../environments/environment';
-import {ChangeLang} from "../shared/services/change-lang/change-lang.service";
+import {LanguageSwitchService} from "../shared/services/switch-lang/language-switch.service";
 
 @Component( {
     templateUrl: 'sign-up.component.html'
@@ -35,7 +35,7 @@ export class SignUpComponent {
         private stringService: StringService,
         private authService: AuthService,
         private translate: TranslateService,
-        private changeLang: ChangeLang
+        private changeLang: LanguageSwitchService
     ) {
         this.setCurrentLanguageName();
         this.langAvailable = this.changeLang.langAvailable;

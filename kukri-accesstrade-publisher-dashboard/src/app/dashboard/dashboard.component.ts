@@ -5,7 +5,7 @@ import { siteStatus } from "../shared/constants";
 import { Site } from "../shared/models";
 import { AuthService, SiteService } from '../shared/services';
 import { TranslateService } from 'ng2-translate';
-import {ChangeLang} from "../shared/services/change-lang/change-lang.service";
+import {LanguageSwitchService} from "../shared/services/switch-lang/language-switch.service";
 
 @Component( {
     selector: 'body',
@@ -21,7 +21,7 @@ export class DashboardComponent {
     currentLanguageName: string;
     langAvailable:{};
     constructor( private siteService: SiteService, private authService: AuthService,
-            private router:Router, private translate: TranslateService, private changeLang: ChangeLang) {
+            private router:Router, private translate: TranslateService, private changeLang: LanguageSwitchService) {
         this.isNavExpanded = true;
         this.langAvailable = this.changeLang.langAvailable;
     }
