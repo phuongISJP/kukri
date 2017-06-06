@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { TranslateService } from 'ng2-translate';
 
 import { AuthService } from '../../shared/services';
-import {LanguageSwitchService} from "../../shared/services/switch-lang/language-switch.service";
 
 @Component( {
     templateUrl: 'activate-account.component.html'
@@ -14,13 +13,8 @@ export class ActivateAccountComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
     isActivated: boolean = false;
-    currentLanguageName: string;
-    langAvailable:{};
 
-    constructor( private authService: AuthService, private translate: TranslateService, private changeLang: LanguageSwitchService ) {
-        this.currentLanguage();
-        this.langAvailable = this.changeLang.langAvailable;
-    }
+    constructor( private authService: AuthService, private translate: TranslateService ) {}
 
     activate() {
         this.isLoading = true;
@@ -38,11 +32,5 @@ export class ActivateAccountComponent {
             }
         );
     }
-    currentLanguage(){
-        this.currentLanguageName = this.changeLang.getCurrentLanguage();
-    }
-    changeLange(toLang : string):void{
-        this.changeLang.setLang(toLang);
-        this.currentLanguage();
-    }
+
 }
