@@ -74,4 +74,4 @@ export module budgetType {
 /**
  * Regular expression
  */
-export const regWhatever = ".*";
+export const defaultAcceptedLandingUrlsPattern: string = ".*";
