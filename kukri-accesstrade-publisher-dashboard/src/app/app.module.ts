@@ -11,7 +11,7 @@ import { SignInModule } from './sign-in/sign-in.module';
 import { SignUpModule } from './sign-up/sign-up.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { ScrollService } from './shared/services';
-import {LanguageSwitchService} from "./shared/services/switch-lang/language-switch.service";
+import { LanguageSwitchService } from "./shared/services/switch-lang/language-switch.service";
 
 @NgModule({
     imports: [
@@ -33,8 +33,7 @@ import {LanguageSwitchService} from "./shared/services/switch-lang/language-swit
     },
     ScrollService,
     TranslateService,
-        LanguageSwitchService
-    ],
+    LanguageSwitchService],
     bootstrap: [AppComponent]
 })
 export class AppModule { }
