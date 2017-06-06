@@ -85,13 +85,11 @@ export class UpdateSubIdsComponent {
     
     validateSubIds(): void {
         for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
-            if(this.subIdGroup.subIds[i]){
-                if (!this.subIdGroup.subIds[i].name && this.subIdGroup.subIds[i].value
-                    || this.subIdGroup.subIds[i].name && !this.subIdGroup.subIds[i].value) {
-                    this.hasInvalidSubId = true;
+            if (this.subIdGroup.subIds[i] && (!this.subIdGroup.subIds[i].name && this.subIdGroup.subIds[i].value
+                || this.subIdGroup.subIds[i].name && !this.subIdGroup.subIds[i].value)) {
+                this.hasInvalidSubId = true;
 
-                    return;
-                }
+                return;
             }
         }
         
