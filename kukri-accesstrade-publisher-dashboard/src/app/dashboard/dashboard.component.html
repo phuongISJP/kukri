@@ -26,22 +26,11 @@
           <i class="fa fa-globe"></i>
           <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentLanguageName}}</span>
         </a>
-        <ul class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"*ngIf="langAvailable" >
-          <li>
-            <a  href="javascript:;" (click)="changeLange('ja')"  >{{langAvailable.ja}}</a>
+        <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang" *ngIf="langAvailable" >
+          <li  *ngFor="let index of langAvailable" >
+            <a  href="javascript:;" (click)="setLang(index.name)" >{{index.value}}</a>
           </li>
-          <li>
-            <a  href="javascript:;" (click)="changeLange('en')"  >{{langAvailable.en}}</a>
-          </li>
-          <li>
-            <a  href="javascript:;" (click)="changeLange('vn')"  >{{langAvailable.vn}}</a>
-          </li>
-          <li>
-            <a  href="javascript:;" (click)="changeLange('th')"  >{{langAvailable.th}}</a>
-          </li>
-          <li>
-            <a  href="javascript:;" (click)="changeLange('id')"  >{{langAvailable.id}}</a>
-          </li>
+
         </ul>
       </li>
 

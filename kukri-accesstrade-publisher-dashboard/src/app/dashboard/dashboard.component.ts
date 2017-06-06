@@ -60,7 +60,7 @@ export class DashboardComponent {
     currentLanguage(){
         this.currentLanguageName = this.changeLang.getCurrentLanguage();
     }
-    changeLange(toLang : string):void{
+    setLang(toLang : string):void{
         this.changeLang.setLang(toLang);
         this.currentLanguage();
     }

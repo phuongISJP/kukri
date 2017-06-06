@@ -1,6 +1,21 @@
 <div class="main-container clearfix">
   <div class="page page-auth">
     <div class="auth-container">
+      <div class="list-unstyled right-elems dropdown text-right">
+        <li class="floating-sidebar ">
+          <a title="Change language" href="javascript:;"data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="dropdown-toggle" id="lang">
+            <i class="fa fa-globe"></i>
+            <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentLanguageName}}</span>
+          </a>
+          <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang" *ngIf="langAvailable" >
+            <li  *ngFor="let index of langAvailable" >
+              <a  href="javascript:;" (click)="setLang(index.name)" >{{index.value}}</a>
+            </li>
+
+          </ul>
+        </li>
+      </div>
+
       <div class="form-head mb20">
         <h1 class="site-logo h2 mb5 mt5 text-center text-uppercase text-bold">
           <a href="/">ACCESSTRADE</a>
@@ -37,31 +52,7 @@
                 <span class="text-danger" >{{"Forgot your password?" | translate}}</span>
                 <a routerLink="/sign-in/forgot-password" >{{"Reset now" | translate}}</a>
               </p>
-              <div class="list-unstyled right-elems dropup">
-                <li class="floating-sidebar ">
-                  <a title="Change language" href="javascript:;"data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="dropdown-toggle" id="lang">
-                    <i class="fa fa-globe"></i>
-                    <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentLanguageName}}</span>
-                  </a>
-                  <ul style="width: 100%;" class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"*ngIf="langAvailable" >
-                    <li>
-                      <a  href="javascript:;" (click)="changeLange('ja')"  >{{langAvailable.ja}}</a>
-                    </li>
-                    <li>
-                      <a  href="javascript:;" (click)="changeLange('en')"  >{{langAvailable.en}}</a>
-                    </li>
-                    <li>
-                      <a  href="javascript:;" (click)="changeLange('vn')"  >{{langAvailable.vn}}</a>
-                    </li>
-                    <li>
-                      <a  href="javascript:;" (click)="changeLange('th')"  >{{langAvailable.th}}</a>
-                    </li>
-                    <li>
-                      <a  href="javascript:;" (click)="changeLange('id')"  >{{langAvailable.id}}</a>
-                    </li>
-                  </ul>
-                </li>
-              </div>
+
             </div>
           </form>
 
