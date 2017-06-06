@@ -29,7 +29,7 @@ export class SignInComponent {
 
     ngOnInit() {
         this.langAvailable = this.changeLang.langAvailable;
-        this.currentLanguage();
+        this.setCurrentLanguageName();
         this.authService.signOut();
         
         let accountName: string = localStorage.getItem( localStorageName.accountName );
@@ -65,11 +65,11 @@ export class SignInComponent {
             }
         );
     }
-    currentLanguage(){
+    setCurrentLanguageName(){
         this.currentLanguageName = this.changeLang.getCurrentLanguage();
     }
     setLang(toLang : string):void{
         this.changeLang.setLang(toLang);
-        this.currentLanguage();
+        this.setCurrentLanguageName();
     }
 }

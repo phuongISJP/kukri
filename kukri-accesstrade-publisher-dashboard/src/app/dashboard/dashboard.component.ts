@@ -27,7 +27,7 @@ export class DashboardComponent {
     }
 
     ngOnInit() {
-        this.currentLanguage();
+        this.setCurrentLanguageName();
         if ( this.siteService.getCurrentSiteId() ) {
             this.hasApprovedSite = true;
             this.isLoading = false;
@@ -57,11 +57,11 @@ export class DashboardComponent {
         this.authService.signOut();
         location.reload();
     }
-    currentLanguage(){
+    setCurrentLanguageName(){
         this.currentLanguageName = this.changeLang.getCurrentLanguage();
     }
     setLang(toLang : string):void{
         this.changeLang.setLang(toLang);
-        this.currentLanguage();
+        this.setCurrentLanguageName();
     }
 }

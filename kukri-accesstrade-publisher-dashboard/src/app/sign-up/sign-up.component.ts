@@ -37,7 +37,7 @@ export class SignUpComponent {
         private translate: TranslateService,
         private changeLang: ChangeLang
     ) {
-        this.currentLanguage();
+        this.setCurrentLanguageName();
         this.langAvailable = this.changeLang.langAvailable;
     }
 
@@ -85,11 +85,11 @@ export class SignUpComponent {
             }
         );
     }
-    currentLanguage(){
+    setCurrentLanguageName(){
         this.currentLanguageName = this.changeLang.getCurrentLanguage();
     }
     setLang(toLang : string):void{
         this.changeLang.setLang(toLang);
-        this.currentLanguage();
+        this.setCurrentLanguageName();
     }
 }
