@@ -25,7 +25,7 @@ export class CampaignAdvancedSearchComponent {
     isLoading: boolean;
     isFailed: boolean;
     isApplied: boolean;
-    affiliationStatusTran = affiliationStatusTrans;
+    affiliationStatusTrans = affiliationStatusTrans;
 
     constructor(
         private route: ActivatedRoute, 
