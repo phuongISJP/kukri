@@ -58,10 +58,10 @@ export class DashboardComponent {
         location.reload();
     }
     setCurrentLanguageName(){
-        this.currentLanguageName = this.changeLang.getCurrentLanguage();
+        this.currentLanguageName = this.changeLang.getCurrentLanguageName();
     }
-    setLang(toLang : string):void{
-        this.changeLang.setLang(toLang);
+    setLanguage(toLang : string):void{
+        this.changeLang.setLanguage(toLang);
         this.setCurrentLanguageName();
     }
 }
