@@ -3,6 +3,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { SubId, SubIdGroup } from '../../../../shared/models';
 import { SiteService } from '../../../../shared/services';
 import { siteSubIdLimit } from '../../../../shared/constants';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'update-sub-ids.component.html'
@@ -16,7 +17,7 @@ export class UpdateSubIdsComponent {
     isFailed: boolean = false;
     hasInvalidSubId: boolean = false;
 
-    constructor( private route: ActivatedRoute, private router: Router, private siteService: SiteService ) { }
+    constructor( private route: ActivatedRoute, private router: Router, private siteService: SiteService, private translate: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;

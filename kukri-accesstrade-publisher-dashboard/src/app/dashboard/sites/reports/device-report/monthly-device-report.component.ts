@@ -4,6 +4,7 @@ import { MonthlyDeviceReport, MonthlyDeviceReportConditions } from '../../../../
 import { googleChartsTable, reportColumnName, monthlyDeviceReportTableColumnNames, monthlyDeviceReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore } from '../../../../shared/constants';
 import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'monthly-device-report.component.html'
@@ -31,7 +32,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
-        momentService: MomentService ) {
+        momentService: MomentService, private translate: TranslateService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.month];

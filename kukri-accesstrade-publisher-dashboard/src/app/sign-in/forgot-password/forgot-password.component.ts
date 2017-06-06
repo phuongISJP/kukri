@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../shared/services';
 import { Email } from '../../shared/models';
+import { TranslateService } from 'ng2-translate';
 
 @Component({
     templateUrl: 'forgot-password.component.html'
@@ -13,7 +14,7 @@ export class ForgotPasswordComponent {
     isShowingGuideMessage:boolean = true;
     isLoading: boolean = true;
 
-    constructor(private authService:AuthService, private router:Router) { }
+    constructor(private authService:AuthService, private router:Router, private translate: TranslateService) { }
     
     ngOnInit() {
         this.isLoading = false;

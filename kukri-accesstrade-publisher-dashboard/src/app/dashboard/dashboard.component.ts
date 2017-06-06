@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { siteStatus } from "../shared/constants";
 import { Site } from "../shared/models";
 import { AuthService, SiteService } from '../shared/services';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     selector: 'body',
@@ -18,7 +19,7 @@ export class DashboardComponent {
     hasApprovedSite: boolean = false;
 
     constructor( private siteService: SiteService, private authService: AuthService,
-            private router:Router ) {
+            private router:Router, private translate: TranslateService ) {
         this.isNavExpanded = true;
     }
 

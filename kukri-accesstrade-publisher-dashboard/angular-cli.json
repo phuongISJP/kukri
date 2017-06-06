@@ -7,7 +7,7 @@
     {
       "root": "src",
       "outDir": "dist",
-      "assets": "shared/assets",
+      "assets": ["i18n"],
       "index": "index.html",
       "main": "main.ts",
       "test": "test.ts",

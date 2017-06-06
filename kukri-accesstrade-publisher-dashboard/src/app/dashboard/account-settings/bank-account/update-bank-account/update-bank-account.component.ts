@@ -3,6 +3,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { BankAccount, ItemGroup, Item } from '../../../../shared/models';
 import { BankAccountService } from '../../../../shared/services';
 import { bankAccountTypes } from '../../../../shared/constants';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'update-bank-account.component.html'

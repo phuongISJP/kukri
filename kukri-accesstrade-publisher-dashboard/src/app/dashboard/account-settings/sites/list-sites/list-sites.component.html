@@ -1,19 +1,19 @@
 <div class="col-md-12">
 	<div class="panel mb20 table-responsive">
 		<div class="panel-heading">
-			<h4 class="mb5 left">Sites</h4>
+			<h4 class="mb5 left">{{"Sites" | translate}}</h4>
 		</div>
 		<div class="panel-body">
 			<hr>
 			<div class="panel-body">
-        <div *ngIf="isFailed" class="alert alert-danger">Failed to show sites. Please try again.</div>        
-				<div *ngIf="isDeletionFailed" class="alert alert-danger">Failed to delete a site. Please try again.</div>        
+        <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show sites." | translate}} {{"Please try again." | translate}}</div>
+				<div *ngIf="isDeletionFailed" class="alert alert-danger">{{"Failed to delete a site." | translate}} {{"Please try again." | translate}}</div>
         <table class="table table-bordered table-striped table-condensed">
 					<thead>
 						<tr role="row">
-							<th rowspan="1" colspan="1">Site Name</th>
-							<th rowspan="1" colspan="1">Status</th>
-							<th rowspan="1" colspan="2">Tracking setting</th>
+							<th rowspan="1" colspan="1">{{"Site Name" | translate}}</th>
+							<th rowspan="1" colspan="1">{{"Status" | translate}}</th>
+							<th rowspan="1" colspan="2">{{"Tracking setting" | translate}}</th>
 							<th rowspan="1" colspan="1"></th>
 						</tr>
 					</thead>
@@ -27,10 +27,9 @@
 									title="{{site.status}}"></button>
 							</td>
 							<td colspan="1"><a href="javascript:;"
-								[routerLink]="['/dashboard/account-settings/sites/sub-ids/show', site.id]">Sub
-									IDs</a></td>
+								[routerLink]="['/dashboard/account-settings/sites/sub-ids/show', site.id]">{{"Sub IDs" | translate}}</a></td>
 							<td colspan="1"><a href="javascript:;"
-								[routerLink]="['/dashboard/account-settings/sites/postback/show', site.id]">Postback</a></td>
+								[routerLink]="['/dashboard/account-settings/sites/postback/show', site.id]">{{"Postback" | translate}}</a></td>
 							<td colspan="1">
 								<button type="button" class="btn btn-primary fa fa-pencil icon"
 									title="Edit"
@@ -45,7 +44,7 @@
 				<div class="form-group">
 					<button class="btn btn-success"
 						routerLink="/dashboard/account-settings/sites/new"
-						type="button">New Site</button>
+						type="button">{{"New Site" | translate}}</button>
 				</div>
 			</div>
 		</div>
@@ -57,18 +56,18 @@
 		<div class="modal-content">
 			<div class="modal-style">
 				<div class="modal-header clearfix">
-					<h4 class="modal-title">Confirmation</h4>
+					<h4 class="modal-title">{{"Confirmation" | translate}}</h4>
 				</div>
 				<div class="modal-body">
 					<div class="row form-group">
 						<div class="col-sm-12 text-left">
-							<p>Delete site: {{siteToDelete.name}}</p>
+							<p>{{"Delete site" | translate}}: {{siteToDelete.name}} </p>
 						</div>
 					</div>
 					<div class="row form-group">
 						<div class="col-sm-12 text-right">
-							<button class="btn btn-success" (click)="cancelDeletion()">Cancel</button>
-							<button class="btn btn-danger" (click)="processDeletion()">Delete</button>
+							<button class="btn btn-success" (click)="cancelDeletion()">{{"Cancel" | translate}}</button>
+							<button class="btn btn-danger" (click)="processDeletion()">{{"Delete" | translate}}</button>
 						</div>
 					</div>
 				</div>

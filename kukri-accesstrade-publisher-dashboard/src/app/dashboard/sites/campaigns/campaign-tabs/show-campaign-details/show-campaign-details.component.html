@@ -1,17 +1,17 @@
-<div *ngIf="isFailed" class="alert alert-danger">Failed to show/apply a campaign. Please try again.</div>
-<div *ngIf="isApplied" class="alert alert-success">Applied successfully.</div>
+<div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show/apply a campaign." | translate}} {{"Please try again." | translate}}</div>
+<div *ngIf="isApplied" class="alert alert-success">{{"Applied successfully." | translate}}</div>
 <form *ngIf="campaign" role="form" class="form-horizontal ng-pristine ng-valid">
   <div class="form-group display-only">
     <div class="col-md-5 control-label">
-      <button class="btn btn-success" type="button" (click)="apply()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">Apply Now</button>
+      <button class="btn btn-success" type="button" (click)="apply()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}</button>
     </div>
   </div>
   <div class="form-group display-only">
-    <label class="col-md-2 control-label">Campaign Name</label>
+    <label class="col-md-2 control-label">{{"Campaign Name" | translate}}</label>
     <div class="col-md-2 control-label">
       <p class="text-left">{{campaign.name}}</p>
     </div>
-    <label class="col-md-2 control-label">Url</label>
+    <label class="col-md-2 control-label">{{"URL" | translate}}</label>
     <div class="col-md-3 control-label">
       <p class="text-left">
         <a href="{{campaign.url}}" target="_blank">{{campaign.url}}</a>
@@ -19,79 +19,79 @@
     </div>
   </div>
   <div class="form-group display-only">
-    <label class="col-md-2 control-label">Categories</label>
+    <label class="col-md-2 control-label">{{"Categories" | translate}}</label>
     <div class="col-md-2 control-label">
       <p class="text-left">{{campaign.categories | itemNames}}</p>
     </div>
-    <label class="col-md-2 control-label">Traffic Restrictions</label>
+    <label class="col-md-2 control-label">{{"Traffic Restrictions" | translate}}</label>
     <div class="col-md-3 control-label">
       <p class="text-left" [ngSwitch]="campaign.selfConversion">
         <label *ngSwitchCase="selfConversionRestriction.notAllowed" class="label mr5 label-danger">
           <i class="fa fa-close"></i>
-          Self Conversion
+          {{"Self Conversion" | translate}}
         </label> 
         <label *ngSwitchCase="selfConversionRestriction.allowed" class="label mr5 label-success">
           <i class="fa fa-check"></i>
-          Self Conversion
+          {{"Self Conversion" | translate}}
         </label> 
         <label *ngSwitchCase="selfConversionRestriction.allowedOnce" class="label mr5 label-info">
           <i class="fa fa-check"></i>
-          Self Conversion (only once)
+          {{"Self Conversion (only once)" | translate}}
         </label> 
         <br> 
         <label class="label mr5" [class.label-danger]="!campaign.pointBack" [class.label-success]="campaign.pointBack">
           <i class="fa" [class.fa-check]="campaign.pointBack" [class.fa-close]="!campaign.pointBack"></i>
-          Reward Site
+          {{"Reward Site" | translate}}
         </label>
       </p>
     </div>
   </div>
   <div class="form-group display-only">
-    <label class="col-md-2 control-label">Start Date</label>
+    <label class="col-md-2 control-label">{{"Start Date" | translate}}</label>
     <div class="col-md-2 control-label">
       <p class="text-left">{{campaign.startDate ? (campaign.startDate | date) : '-' }}</p>
     </div>
-    <label class="col-md-2 control-label">End Date</label>
+    <label class="col-md-2 control-label">{{"End Date" | translate}}</label>
     <div class="col-md-3 control-label">
       <p class="text-left">{{campaign.endDate ? (campaign.endDate | date) : '-' }}</p>
     </div>
   </div>
   <div class="form-group display-only">
-    <label class="col-md-2 control-label">Type</label>
+    <label class="col-md-2 control-label">{{"Type" | translate}}</label>
     <div class="col-md-2 control-label">
       <p class="text-left">{{campaign.type}}</p>
     </div>
-    <label class="col-md-2 control-label">Rewards (by default)</label>
+    <label class="col-md-2 control-label">{{"Rewards (by default)" | translate}}</label>
     <div class="col-md-3 control-label">
       <p class="text-left" [innerHtml]="campaign.defaultRewards | rewards: '<br>'"></p>
     </div>
   </div>
   <div *ngIf="campaign.categoryRewards && campaign.categoryRewards.length > 0" class="form-group display-only">
-    <label class="col-md-2 control-label">Rewards (by categories)</label>
+    <label class="col-md-2 control-label">{{"Rewards (by categories)" | translate}}</label>
     <div class="col-md-6 control-label">
       <pre class="text-left" [innerHtml]="campaign.categoryRewards | rewards: '<br>'"></pre>
     </div>
   </div>
   <div class="form-group display-only">
-    <label class="col-md-2 control-label">Budget Type</label>
+    <label class="col-md-2 control-label">{{"Budget Type" | translate}}</label>
     <div class="col-md-2 control-label">
       <p class="text-left">{{campaign.budgetType ? campaign.budgetType : '-' }}</p>
     </div>
-    <label class="col-md-2 control-label">Budget Cap</label>
+    <label class="col-md-2 control-label">{{"Budget Cap" | translate}}</label>
     <div class="col-md-3 control-label">
       <p *ngIf="campaign.budgetType == budgetType.salesReward || campaign.budgetType == budgetType.clickReward" class="text-left">{{campaign.budget | currency }}</p>
       <p *ngIf="campaign.budgetType != budgetType.salesReward && campaign.budgetType != budgetType.clickReward" class="text-left">{{campaign.budget ? campaign.budget : '-' }}</p>
     </div>
   </div>
   <div class="form-group display-only">
-    <label class="col-md-2 control-label">Description</label>
+    <label class="col-md-2 control-label">{{"Description" | translate}}</label>
     <div class="col-md-6 control-label">
       <pre class="text-left">{{campaign.description}}</pre>
     </div>
   </div>
   <div class="form-group display-only">
     <div class="col-md-5 control-label">
-      <button class="btn btn-success" type="button" (click)="apply()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">Apply Now</button>
+      <button class="btn btn-success" type="button" (click)="apply()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}</button>
     </div>
   </div>
 </form>

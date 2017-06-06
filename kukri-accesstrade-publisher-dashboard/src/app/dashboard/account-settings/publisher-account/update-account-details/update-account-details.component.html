@@ -1,32 +1,32 @@
 <div class="col-md-12">
     <div class="panel mb20 table-responsive">
         <div class="panel-heading">
-          <h4 class="mb5 left">Profile</h4>
+          <h4 class="mb5 left">{{"Profile" | translate}}</h4>
         </div>
         <div class="panel-body">
           <hr>
-          <div *ngIf="isFailed" class="alert alert-danger">Failed to update the account. Please try again.</div>
+          <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to update the account." | translate}} {{"Please try again." | translate}}</div>
           <form (ngSubmit)="individualSubmit()" *ngIf="isIndividual" class="form-horizontal ng-pristine ng-valid">
             <div class="form-group">
-                <label class="col-md-2 control-label">Last Name</label>
+                <label class="col-md-2 control-label">{{"Last Name" | translate}}</label>
                 <div class="col-md-4">
                     <input type="text" class="form-control" name="lastName" [(ngModel)]="individual.lastName">
                 </div>
             </div>
             <div class="form-group">
-                <label class="col-md-2 control-label">First Name</label>
+                <label class="col-md-2 control-label">{{"First Name" | translate}}</label>
                 <div class="col-md-4">
                     <input type="text" class="form-control" name="firstName" [(ngModel)]="individual.firstName">
                 </div>
             </div>
             <div class="form-group">
-                <label class="col-md-2 control-label">Gender</label>
+                <label class="col-md-2 control-label">{{"Gender" | translate}}</label>
                 <div class="col-md-4">
                     <single-selector name="gender" [selectedItem]="selectedGenderType" [itemGroups]="genderTypes4Selector" (onItemChanged)="onGenderChanged($event)" ></single-selector>
                 </div>
             </div>
             <div class="form-group">
-                <label class="col-md-2 control-label">Birthday</label>
+                <label class="col-md-2 control-label">{{"Birthday" | translate}}</label>
                 <div class="col-md-4">
                     <div class="input-group">
                       <input daterangepicker name="datePicker" class="form-control" [options]="datePicker.options" [ngModel]="datePicker.date" (selected)="onDateSelected($event)" />
@@ -38,89 +38,89 @@
                 </div>
             </div>
             <div class="form-group">
-                <label class="col-md-2 control-label">Province</label>
+                <label class="col-md-2 control-label">{{"Province" | translate}}</label>
                 <div class="col-md-4">
                     <input type="text" class="form-control" name="province" [(ngModel)]="individual.province">
                 </div>
             </div>
             <div class="form-group">
-                <label class="col-md-2 control-label">City</label>
+                <label class="col-md-2 control-label">{{"City" | translate}}</label>
                 <div class="col-md-4">
                      <input type="text" class="form-control" name="city" [(ngModel)]="individual.city">
                 </div>
             </div>
             <div class="form-group">
-                <label class="col-md-2 control-label">Address</label>
+                <label class="col-md-2 control-label">{{"Address" | translate}}</label>
                 <div class="col-md-4">
                      <input type="text" class="form-control" name="address" [(ngModel)]="individual.address">
                 </div>
             </div>
             <div class="form-group">
-                <label class="col-md-2 control-label">Email</label>
+                <label class="col-md-2 control-label">{{"Email" | translate}}</label>
                 <div class="col-md-4">
                      <input type="email" class="form-control" name="email" [(ngModel)]="individual.email" readonly>
                 </div>
             </div>
             <div class="form-group">
-                <label class="col-md-2 control-label">Phone Number</label>
+                <label class="col-md-2 control-label">{{"Phone Number" | translate}}</label>
                 <div class="col-md-4">
                      <input type="text" class="form-control" name="phoneNumber" [(ngModel)]="individual.phoneNumber">
                 </div>
             </div>
             <div class="form-group" *ngIf="countryCode == countryCodes.thailand">
-                <label class="col-md-2 control-label">Identity Card Number</label>
+                <label class="col-md-2 control-label">{{"Identity Card Number" | translate}}</label>
                 <div class="col-md-4">
                      <input type="text" class="form-control" name="idCardNumber" [(ngModel)]="individual.idCardNumber">
                 </div>
             </div>
             <div class="form-group">
                 <div class="col-md-6 control-label">
-                    <button type="submit" class="btn btn-success">Update</button>
-                    <button type="button" class="btn btn-danger" [routerLink]="['/dashboard/account-settings/publisher-account/show']">Cancel</button>
+                    <button type="submit" class="btn btn-success">{{"Update" | translate}}</button>
+                    <button type="button" class="btn btn-danger" [routerLink]="['/dashboard/account-settings/publisher-account/show']">{{"Cancel" | translate}}</button>
                 </div>
             </div>
           </form>
           
           <form (ngSubmit)="corporateSubmit()" #corporateForm="ngForm" *ngIf="!isIndividual" class="form-horizontal ng-pristine ng-valid">
               <div class="form-group">
-                <h4 class="col-md-12">Corporate Information</h4>
+                <h4 class="col-md-12">{{"Corporate Information" | translate}}</h4>
               </div>
               <hr>
               <div class="form-group">
-                  <label class="col-md-2 control-label">Company Name</label>
+                  <label class="col-md-2 control-label">{{"Company Name" | translate}}</label>
                   <div class="col-md-4">
                       <input type="text" class="form-control" name="companyName" [(ngModel)]="corporate.companyName" #companyName="ngModel" required>
-                  <p *ngIf="companyName.errors?.required" class="text-danger text-right xmedium">Required</p>
+                  <p *ngIf="companyName.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                   </div>
               </div>
               <div class="form-group">
-                  <label class="col-md-2 control-label">Province</label>
+                  <label class="col-md-2 control-label">{{"Province" | translate}}</label>
                   <div class="col-md-4">
                       <input type="text" class="form-control" name="province" [(ngModel)]="corporate.province">
                   </div>
               </div>
               <div class="form-group">
-                  <label class="col-md-2 control-label">City</label>
+                  <label class="col-md-2 control-label">{{"City" | translate}}</label>
                   <div class="col-md-4">
                       <input type="text" class="form-control" name="city" [(ngModel)]="corporate.city">
                   </div>
               </div>
               <div class="form-group">
-                  <label class="col-md-2 control-label">Address</label>
+                  <label class="col-md-2 control-label">{{"Address" | translate}}</label>
                   <div class="col-md-4">
                       <input type="text" class="form-control" name="address" [(ngModel)]="corporate.address">
                   </div>
               </div>
               <div *ngIf="countryCode == countryCodes.indonesia">
                 <div class="form-group">
-                    <label class="col-md-2 control-label">NPWP Number</label>
+                    <label class="col-md-2 control-label">{{"NPWP Number" | translate}}</label>
                     <div class="col-md-4">
                         <input type="text" class="form-control" name="npwpNumber" [(ngModel)]="corporate.npwpNumber" #npwpNumber="ngModel" [required]="npwpImagePath">
-                        <p *ngIf="npwpNumber.errors?.required && npwpImagePath" class="text-danger text-right xmedium">Required</p>
+                        <p *ngIf="npwpNumber.errors?.required && npwpImagePath" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="col-md-2 control-label">NPWP Photo</label>
+                    <label class="col-md-2 control-label">{{"NPWP Photo" | translate}}</label>
                     <div class="col-md-3">
                         <input type="file" (change)="uploadNpwpImage($event)" placeholder="Upload file" accept=".jpg,.jpeg,.png,.gif,.bmp">
                         <div *ngIf="npwpImagePath" >
@@ -132,14 +132,14 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="col-md-2 control-label">PKP Number</label>
+                    <label class="col-md-2 control-label">{{"PKP Number" | translate}}</label>
                     <div class="col-md-4">
                         <input type="text" class="form-control" name="pkpNumber" [(ngModel)]="corporate.pkpNumber" #pkpNumber="ngModel" [required]="pkpImagePath">
-                        <p *ngIf="pkpNumber.errors?.required && pkpImagePath" class="text-danger text-right xmedium">Required</p>
+                        <p *ngIf="pkpNumber.errors?.required && pkpImagePath" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                     </div>
                 </div>
                 <div class="form-group">
-                    <label class="col-md-2 control-label">PKP Photo</label>
+                    <label class="col-md-2 control-label">{{"PKP Photo" | translate}}</label>
                     <div class="col-md-3">
                         <input type="file" (change)="uploadPkpImage($event)" placeholder="Upload file" accept=".jpg,.jpeg,.png,.gif,.bmp">
                         <div *ngIf="pkpImagePath" >
@@ -152,63 +152,63 @@
                 </div>
               </div>
               <div class="form-group" *ngIf="countryCode == countryCodes.thailand">
-                  <label class="col-md-2 control-label">Commercial Registration Number</label>
+                  <label class="col-md-2 control-label">{{"Commercial Registration Number" | translate}}</label>
                   <div class="col-md-4">
                       <input type="text" class="form-control" name="commercialRegistrationNumber" [(ngModel)]="corporate.commercialRegistrationNumber">
                   </div>
               </div>
               <div class="form-group" *ngIf="countryCode == countryCodes.thailand">
-                  <label class="col-md-2 control-label">VAT Number</label>
+                  <label class="col-md-2 control-label">{{"VAT Number" | translate}}</label>
                   <div class="col-md-4">
                       <input type="text" class="form-control" name="vatNumber" [(ngModel)]="corporate.vatNumber">
                   </div>
               </div>
               <div class="form-group">
-                <h4 class="col-md-12">Contract Information</h4>
+                <h4 class="col-md-12">{{"Contract Information" | translate}}</h4>
               </div>
               <hr>
               <div class="form-group">
-                  <label class="col-md-2 control-label">Last Name</label>
+                  <label class="col-md-2 control-label">{{"Last Name" | translate}}</label>
                   <div class="col-md-4">
                       <input type="text" class="form-control" name="contactLastName" [(ngModel)]="corporate.contactLastName" #lastName="ngModel" required>
-                      <p *ngIf="lastName.errors?.required" class="text-danger text-right xmedium">Required</p>
+                      <p *ngIf="lastName.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                   </div>
               </div>
               <div class="form-group">
-                  <label class="col-md-2 control-label">First Name</label>
+                  <label class="col-md-2 control-label">{{"First Name" | translate}}</label>
                   <div class="col-md-4">
                       <input type="text" class="form-control" name="contactFirstName" [(ngModel)]="corporate.contactFirstName" #firstName="ngModel" required>
-                      <p *ngIf="firstName.errors?.required" class="text-danger text-right xmedium">Required</p>
+                      <p *ngIf="firstName.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                   </div>
               </div>
               <div class="form-group">
-                  <label class="col-md-2 control-label">Department</label>
+                  <label class="col-md-2 control-label">{{"Department" | translate}}</label>
                   <div class="col-md-4">
                       <input type="text" class="form-control" name="contactDepartment" [(ngModel)]="corporate.contactDepartment">
                   </div>
               </div>
               <div class="form-group">
-                  <label class="col-md-2 control-label">Position</label>
+                  <label class="col-md-2 control-label">{{"Position" | translate}}</label>
                   <div class="col-md-4">
                       <input type="text" class="form-control" name="contactPosition" [(ngModel)]="corporate.contactPosition">
                   </div>
               </div>
               <div class="form-group">
-                  <label class="col-md-2 control-label">Email</label>
+                  <label class="col-md-2 control-label">{{"Email" | translate}}</label>
                   <div class="col-md-4">
                       <input type="text" class="form-control" name="contactEmail" [(ngModel)]="corporate.contactEmail" readonly>
                   </div>
               </div>
               <div class="form-group">
-                  <label class="col-md-2 control-label">Phone Number</label>
+                  <label class="col-md-2 control-label">{{"Phone Number" | translate}}</label>
                   <div class="col-md-4">
                       <input type="text" class="form-control" name="contactPhoneNumber" [(ngModel)]="corporate.contactPhoneNumber">
                   </div>
               </div>
               <div class="form-group">
                   <div class="col-md-6 control-label">
-                      <button type="submit" class="btn btn-success" [disabled]="!corporateForm.form.valid">Update</button>
-                      <button type="button" class="btn btn-danger" [routerLink]="['/dashboard/account-settings/publisher-account/show']">Cancel</button>
+                      <button type="submit" class="btn btn-success" [disabled]="!corporateForm.form.valid">{{"Update" | translate}}</button>
+                      <button type="button" class="btn btn-danger" [routerLink]="['/dashboard/account-settings/publisher-account/show']">{{"Cancel" | translate}}</button>
                   </div>
               </div>
         </form>
