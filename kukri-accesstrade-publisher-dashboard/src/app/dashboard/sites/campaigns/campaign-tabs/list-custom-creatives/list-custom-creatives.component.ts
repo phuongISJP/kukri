@@ -2,9 +2,8 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CreativeService, SiteService } from '../../../../../shared/services';
 import { CustomCreative, SubId, SubIdGroup, AcceptedUrls } from '../../../../../shared/models';
-import { siteSubIdLimit } from '../../../../../shared/constants';
+import { siteSubIdLimit, defaultAcceptedLandingUrlsPattern } from '../../../../../shared/constants';
 import { TranslateService } from 'ng2-translate';
-import { siteSubIdLimit,defaultAcceptedLandingUrlsPattern } from '../../../../../shared/constants';
 
 @Component( {
     templateUrl: 'list-custom-creatives.component.html'
