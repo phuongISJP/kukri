@@ -24,6 +24,7 @@ export class ShowCampaignDetailsComponent {
         this.isLoading = true;
         this.campaignService.getCampaignDetails( this.siteService.getCurrentSiteId(), this.campaignId )
             .subscribe(( campaign: Campaign ) => {
+                this.cleanCategoryReward(campaign);
                 this.campaign = campaign;
                 this.isLoading = false;
             }, error => {
@@ -32,6 +33,15 @@ export class ShowCampaignDetailsComponent {
             });
     }
 
+    cleanCategoryReward(campaign: Campaign){
+        if(campaign.categoryRewards){
+            for (let index = 0; index < campaign.categoryRewards.length; index ++){
+                if(!campaign.categoryRewards[index].name){
+                    campaign.categoryRewards.splice(index);
+                }
+            }
+        }
+    }
     apply() {
         this.isLoading = true;
         this.isApplied = false;
