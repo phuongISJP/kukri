@@ -7,15 +7,15 @@ import {Item} from "../../models/common/item.model";
 
 @Injectable()
 export class LanguageSwitchService{
-    langAvailables = {"ja":"日本語", "vn":"Tiếng Việt", "th":"Thailand", "id":"Bahasa", "en":"English"};
-    langAvailable = [];
+    availableLanguagesInit = {"en":"English", "ja":"日本語", "vn":"Tiếng Việt", "th":"Thailand", "id":"Bahasa"};
+    availableLanguagesPublic = [];
     constructor(private translate: TranslateService){
         this.makeLangAvailableToArray();
     }
     makeLangAvailableToArray(){
-        for (let key in this.langAvailables) {
-            if (this.langAvailables.hasOwnProperty(key)) {
-                this.langAvailable.push(new Item(key,this.langAvailables[key]));
+        for (let key in this.availableLanguagesInit) {
+            if (this.availableLanguagesInit.hasOwnProperty(key)) {
+                this.availableLanguagesPublic.push(new Item(key,this.availableLanguagesInit[key]));
             }
         }
     }
@@ -35,19 +35,19 @@ export class LanguageSwitchService{
         let currentLangName:string;
         switch (currentLangCode){
             case "ja":
-                currentLangName = this.langAvailables.ja;
+                currentLangName = this.availableLanguagesInit.ja;
                 break;
             case "vn":
-                currentLangName = this.langAvailables.vn;
+                currentLangName = this.availableLanguagesInit.vn;
                 break;
             case "th":
-                currentLangName = this.langAvailables.th;
+                currentLangName = this.availableLanguagesInit.th;
                 break;
             case "id":
-                currentLangName = this.langAvailables.id;
+                currentLangName = this.availableLanguagesInit.id;
                 break;
             default:
-                currentLangName = this.langAvailables.en;
+                currentLangName = this.availableLanguagesInit.en;
                 break;
 
         }

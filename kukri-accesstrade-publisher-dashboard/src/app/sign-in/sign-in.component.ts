@@ -28,7 +28,7 @@ export class SignInComponent {
     ) {}
 
     ngOnInit() {
-        this.langAvailable = this.changeLang.langAvailable;
+        this.langAvailable = this.changeLang.availableLanguagesPublic;
         this.setCurrentLanguageName();
         this.authService.signOut();
         

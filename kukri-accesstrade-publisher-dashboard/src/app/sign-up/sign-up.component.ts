@@ -38,7 +38,7 @@ export class SignUpComponent {
         private changeLang: LanguageSwitchService
     ) {
         this.setCurrentLanguageName();
-        this.langAvailable = this.changeLang.langAvailable;
+        this.langAvailable = this.changeLang.availableLanguagesPublic;
     }
 
     signUpCorporation() {

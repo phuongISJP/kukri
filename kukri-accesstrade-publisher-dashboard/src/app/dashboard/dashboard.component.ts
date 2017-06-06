@@ -23,7 +23,7 @@ export class DashboardComponent {
     constructor( private siteService: SiteService, private authService: AuthService,
             private router:Router, private translate: TranslateService, private changeLang: LanguageSwitchService) {
         this.isNavExpanded = true;
-        this.langAvailable = this.changeLang.langAvailable;
+        this.langAvailable = this.changeLang.availableLanguagesPublic;
     }
 
     ngOnInit() {
