@@ -134,15 +134,4 @@ export class CampaignAdvancedSearchComponent {
             selectedAffiliationStatuses.push(checkBoxHolder);
         }
     }
-    removeStatusCondition(StatusName : string, selectedAffiliationStatuses: Checkbox[]) : void{
-        if(this.isStatusChecked(StatusName, selectedAffiliationStatuses))
-        {
-            for (let index = 0; index < selectedAffiliationStatuses.length; index ++){
-                if(selectedAffiliationStatuses[index].name == StatusName)
-                {
-                    selectedAffiliationStatuses.splice(index,1);
-                }
-            }
-        }
-    }
 }
