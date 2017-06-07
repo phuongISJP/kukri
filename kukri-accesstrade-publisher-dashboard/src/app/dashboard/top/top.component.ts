@@ -2,8 +2,10 @@ import { Component } from '@angular/core';
 import { TranslateService } from 'ng2-translate';
 
 import { SummaryReports, Campaign, Notification } from "../../shared/models";
-import { ReportService, NumberService, CampaignService, NotificationService } from '../../shared/services';
+import { ReportService, NumberService, CampaignService, NotificationService, SiteService } from '../../shared/services';
 import { summaryReportDecimalFormat, summaryReportPercentageFormat, notificationType } from '../../shared/constants';
+import {Site} from "../../shared/models/account-settings/site.model";
+import {siteStatus} from "../../shared/constants/account-settings";
 
 @Component( {
     templateUrl: 'top.component.html'
@@ -19,13 +21,15 @@ export class TopComponent {
     latestCampaigns: Campaign[];
     notifications: Notification[];
     notificationType: any = notificationType;
+    isWithSite: boolean = false;
 
     constructor(
         private reportService: ReportService,
         private numberService: NumberService,
         private campaignService: CampaignService,
         private notificationService: NotificationService,
-        private translate: TranslateService) { }
+        private translate: TranslateService,
+        private siteService: SiteService) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -51,5 +55,23 @@ export class TopComponent {
                 this.isFailed = true;
                 this.isLoading = false;
             });
+
+        if ( this.siteService.getCurrentSiteId() ) {
+            this.isWithSite = true;
+            return;
+        }
+
+        this.siteService.listSites().subscribe(
+            ( sites: Site[] ) => {
+                if (sites != null) {
+                    for ( let i: number = 0; i < sites.length; i++ ) {
+                        if ( sites[i].status == siteStatus.approved ) {
+                            this.siteService.setCurrentSiteId( sites[i].id );
+                            this.isWithSite = true;
+                        }
+                    }
+                }
+            }
+        );
     }
 }
