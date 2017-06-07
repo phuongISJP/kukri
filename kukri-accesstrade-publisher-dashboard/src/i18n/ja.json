@@ -226,6 +226,7 @@
   "Request Payment": "支払申請",
   "Confirm Payment": "支払い確認",
   "Report Problem": "問題の申請",
+  "No payment data is available for this period.": "No payment data is available for this period.",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "提携済みキャンペーン",

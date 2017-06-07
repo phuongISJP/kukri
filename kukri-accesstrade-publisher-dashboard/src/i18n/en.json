@@ -226,6 +226,7 @@
   "Request Payment": "Request Payment",
   "Confirm Payment": "Confirm Payment",
   "Report Problem": "Report Problem",
+  "No payment data is available for this period.": "No payment data is available for this period.",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Affiliated Campaigns",
