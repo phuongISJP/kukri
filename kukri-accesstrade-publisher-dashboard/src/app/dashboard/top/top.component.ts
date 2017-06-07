@@ -21,7 +21,7 @@ export class TopComponent {
     latestCampaigns: Campaign[];
     notifications: Notification[];
     notificationType: any = notificationType;
-    isWithSite: boolean = false;
+    hasSiteApproved: boolean = false;
 
     constructor(
         private reportService: ReportService,
@@ -57,7 +57,7 @@ export class TopComponent {
             });
 
         if ( this.siteService.getCurrentSiteId() ) {
-            this.isWithSite = true;
+            this.hasSiteApproved = true;
             return;
         }
 
@@ -67,7 +67,7 @@ export class TopComponent {
                     for ( let i: number = 0; i < sites.length; i++ ) {
                         if ( sites[i].status == siteStatus.approved ) {
                             this.siteService.setCurrentSiteId( sites[i].id );
-                            this.isWithSite = true;
+                            this.hasSiteApproved = true;
                         }
                     }
                 }
