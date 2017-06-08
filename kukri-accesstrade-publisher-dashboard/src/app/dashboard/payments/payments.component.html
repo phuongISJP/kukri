@@ -22,6 +22,9 @@
                       <div class="col-md-1">
                         <button class="btn btn-success" type="button" (click)="searchPayments()">{{"Show Report" | translate}}</button>
                       </div>
+                      <div class="col-md-1">
+                        <button class="btn btn-success" type="button" (click)="downloadInvoice()">{{"Download Invoice" | translate}}</button>
+                      </div>
                     </div>
                     <table class="table table-striped">
                       <thead>
@@ -37,15 +40,16 @@
                         </tr>
                       </thead>
                       <tbody>
-                        <tr *ngFor="let payment of payments">
-                          <!-- td align="center">
+                        <tr *ngFor="let payment of payments"> 
+                           <td align="center">
                             <div class="ui-checkbox ui-checkbox-success text-center">
                               <label class="ui-checkbox-inline">
-                                <input type="checkbox">
+                                <input type="checkbox" (change)="toggleChooseDownloadInvoice(payment.rewardApprovedMonth)" >
                                   <span></span>
                               </label>
                             </div>
-                          </td --> <!-- checkbox for download invoice -->
+                          </td>
+                          <!-- checkbox for download invoice -->
                           <td align="center">{{payment.rewardApprovedMonth | date: datePipeMonthFormat}}</td>
                           <td align="right">{{payment.amount | thousandsSeparator}}</td>
                           <td align="right">{{payment.unpaidAmount | thousandsSeparator}}</td>

@@ -24,6 +24,7 @@ export class PaymentsComponent extends MonthBasedReportComponent {
     hasReportedProblem: boolean;
     reportedProblemMonth: string;
     datePipeMonthFormat: string = datePipeMonthFormat;
+    targetMonths = [];
     
     constructor( 
         private paymentsService: PaymentsService,
@@ -168,7 +169,32 @@ export class PaymentsComponent extends MonthBasedReportComponent {
             }
         }
     }
-    
+
+    toggleChooseDownloadInvoice(targetMonth: string){
+        if(this.targetMonths){
+            for(let index: number = 0; index < this.targetMonths.length; index ++)
+            {
+                if(this.targetMonths[index] === targetMonth){
+                    this.targetMonths.splice(index, 1);
+                    index --;
+                    return
+                }
+            }
+            this.targetMonths.push(targetMonth);
+        }
+        else
+        {
+            this.targetMonths.push(targetMonth);
+        }
+
+    }
+
+    downloadInvoice(){
+        if(this.targetMonths){
+            return this.paymentsService.downloadInvoice(this.targetMonths.join("|"));
+        }
+    }
+
     private resetMessages() {
         this.isFailed = false;
         this.isProblemReported = false;

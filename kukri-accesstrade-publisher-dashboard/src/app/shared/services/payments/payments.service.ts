@@ -23,4 +23,7 @@ export class PaymentsService {
     requestReportProblem(rewardMonth: Month): Observable<boolean> {
         return this.apiService.putDataAndExtractResult('/v1/publishers/me/payment/reportproblem', rewardMonth);
     }
+    downloadInvoice(targetMonths: string):any{
+        return this.apiService.getData(`/v1/publishers/me/payment/invoice?targetMonths=${targetMonths}`);
+    }
 }
