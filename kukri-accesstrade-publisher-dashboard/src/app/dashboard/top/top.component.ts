@@ -21,7 +21,6 @@ export class TopComponent {
     latestCampaigns: Campaign[];
     notifications: Notification[];
     notificationType: any = notificationType;
-    hasSiteApproved: boolean = false;
 
     constructor(
         private reportService: ReportService,
@@ -29,7 +28,8 @@ export class TopComponent {
         private campaignService: CampaignService,
         private notificationService: NotificationService,
         private translate: TranslateService,
-        private siteService: SiteService) { }
+        private siteService: SiteService) {
+    }
 
     ngOnInit() {
         this.isLoading = true;
@@ -55,10 +55,6 @@ export class TopComponent {
                 this.isFailed = true;
                 this.isLoading = false;
             });
-
-        if ( this.siteService.getCurrentSiteId() ) {
-            this.hasSiteApproved = true;
-            return;
-        }
     }
+
 }

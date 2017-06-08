@@ -33,14 +33,36 @@ export class DashboardComponent {
             this.isLoading = false;
             return;
         }
+
+        this.siteService.listSites().subscribe(
+            ( sites: Site[] ) => {
+                if (sites != null) {
+                    for ( let i: number = 0; i < sites.length; i++ ) {
+                        if ( sites[i].status == siteStatus.approved ) {
+                            this.siteService.setCurrentSiteId( sites[i].id );
+                            this.hasApprovedSite = true;
+                        }
+                    }
+                }
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
+
     }
+
     signOut() {
         this.authService.signOut();
         location.reload();
     }
+
     setCurrentLanguageName(){
         this.currentLanguageName = this.changeLang.getCurrentLanguageName();
     }
+
     setLanguage(toLang : string):void{
         this.changeLang.setLanguage(toLang);
         this.setCurrentLanguageName();

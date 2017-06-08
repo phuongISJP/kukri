@@ -1,14 +1,10 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateService } from 'ng2-translate';
-
 import { StringService, AuthService, JwtService } from '../shared/services';
 import { localStorageName } from '../shared/constants';
 import { SignIn } from '../shared/models';
 import {LanguageSwitchService} from "../shared/services/switch-lang/language-switch.service";
-import {Site} from "../shared/models/account-settings/site.model";
-import {siteStatus} from "../shared/constants/account-settings";
-import {SiteService} from "../shared/services/account-settings/site.service";
 
 @Component( {
     templateUrl: 'sign-in.component.html'
@@ -28,8 +24,7 @@ export class SignInComponent {
         private jwtService: JwtService,
         private router: Router,
         private translate: TranslateService,
-        private changeLang: LanguageSwitchService,
-        private siteService: SiteService
+        private changeLang: LanguageSwitchService
     ) {}
 
     ngOnInit() {
@@ -62,18 +57,7 @@ export class SignInComponent {
         this.authService.signIn( this.account.name, this.account.password ).subscribe(
             success => {
                 this.jwtService.loadAuthInfo();
-                this.siteService.listSites().subscribe(
-                    ( sites: Site[] ) => {
-                        if (sites != null) {
-                            for ( let i: number = 0; i < sites.length; i++ ) {
-                                if ( sites[i].status == siteStatus.approved ) {
-                                    this.siteService.setCurrentSiteId( sites[i].id );
-                                }
-                            }
-                        }
-                        this.router.navigate( ['/dashboard'] );
-                    }
-                )
+                this.router.navigate( ['/dashboard'] );
             },
             error => {
                 this.isAccountAuthFailed = true;
