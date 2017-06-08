@@ -60,18 +60,5 @@ export class TopComponent {
             this.hasSiteApproved = true;
             return;
         }
-
-        this.siteService.listSites().subscribe(
-            ( sites: Site[] ) => {
-                if (sites != null) {
-                    for ( let i: number = 0; i < sites.length; i++ ) {
-                        if ( sites[i].status == siteStatus.approved ) {
-                            this.siteService.setCurrentSiteId( sites[i].id );
-                            this.hasSiteApproved = true;
-                        }
-                    }
-                }
-            }
-        );
     }
 }
