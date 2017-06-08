@@ -35,7 +35,7 @@
                 <div class="ui-checkbox ui-checkbox-success text-left">
                   <label *ngFor="let affiliationStatus of affiliationStatuses" class="ui-checkbox-inline">
                     <input type="checkbox" name="{{affiliationStatus.name}}" [(ngModel)]="affiliationStatus.value">
-                    <span>{{affiliationStatusTran[affiliationStatus.name] | translate}}</span>
+                    <span>{{affiliationStatusLocalization[affiliationStatus.name] | translate}}</span>
                   </label>
                 </div>
               </div>

@@ -23,7 +23,7 @@ export module affiliationStatus {
     export const canceled: string = 'CANCELED';
 };
 export const affiliationStatuses: string[] = [affiliationStatus.unaffiliated, affiliationStatus.approved, affiliationStatus.applying, affiliationStatus.rejected];
-export module affiliationStatusTrans{
+export module affiliationStatusLocalization{
     export const NEW: string = 'Available Campaigns';
     export const APPROVED: string = 'Affiliated Campaigns';
     export const APPLYING: string = 'Applied Campaigns';

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ItemGroup, Item, Campaign, Checkbox } from '../../../../shared/models';
-import { categoryGroups, hasCategoryChildren, campaignTypes, affiliationStatuses, affiliationStatus, selfConversionRestriction, campaignTab, affiliationStatusTrans } from '../../../../shared/constants';
+import { categoryGroups, hasCategoryChildren, campaignTypes, affiliationStatuses, affiliationStatus, selfConversionRestriction, campaignTab, affiliationStatusLocalization } from '../../../../shared/constants';
 import { CampaignService, SiteService, CheckboxService, CampaignTabService } from '../../../../shared/services';
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
 import { TranslateService } from 'ng2-translate';
@@ -25,7 +25,7 @@ export class CampaignAdvancedSearchComponent {
     isLoading: boolean;
     isFailed: boolean;
     isApplied: boolean;
-    affiliationStatusTran = affiliationStatusTrans;
+    affiliationStatusLocalization = affiliationStatusLocalization;
 
     constructor(
         private route: ActivatedRoute, 
