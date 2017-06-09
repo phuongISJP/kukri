@@ -4,6 +4,7 @@ import { TranslateService } from 'ng2-translate';
 import { StringService, AuthService, JwtService } from '../shared/services';
 import { localStorageName } from '../shared/constants';
 import { SignIn } from '../shared/models';
+import {LanguageSwitchService} from "../shared/services/switch-lang/language-switch.service";
 
 @Component( {
     templateUrl: 'sign-in.component.html'
@@ -15,10 +16,20 @@ export class SignInComponent {
     isLoading: boolean = false;
     isAccountAuthFailed: boolean = false;
     isRemembered : boolean = false;
-
-    constructor( private stringService: StringService, private authService: AuthService, private jwtService: JwtService, private router: Router, private translate: TranslateService ) { }
+    currentLanguageName: string;
+    langAvailable:{};
+    constructor(
+        private stringService: StringService,
+        private authService: AuthService,
+        private jwtService: JwtService,
+        private router: Router,
+        private translate: TranslateService,
+        private changeLang: LanguageSwitchService
+    ) {}
 
     ngOnInit() {
+        this.langAvailable = this.changeLang.availableLanguagesPublic;
+        this.setCurrentLanguageName();
         this.authService.signOut();
         
         let accountName: string = localStorage.getItem( localStorageName.accountName );
@@ -53,5 +64,12 @@ export class SignInComponent {
                 this.isLoading = false;
             }
         );
+    }
+    setCurrentLanguageName(){
+        this.currentLanguageName = this.changeLang.getCurrentLanguageName();
+    }
+    setLanguage(toLang : string):void{
+        this.changeLang.setLanguage(toLang);
+        this.setCurrentLanguageName();
     }
 }

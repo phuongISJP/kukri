@@ -78,3 +78,8 @@ export module budgetType {
     export const clickReward: string = 'CLICK_REWARD';
     export const dailySalesCount: string = 'DAILY_SALES_COUNT';
 }
+
+/**
+ * Regular expression
+ */
+export const defaultAcceptedLandingUrlsPattern: string = ".*";
