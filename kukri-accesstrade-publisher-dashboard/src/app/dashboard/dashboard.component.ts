@@ -53,13 +53,16 @@ export class DashboardComponent {
         );
 
     }
+
     signOut() {
         this.authService.signOut();
         location.reload();
     }
+
     setCurrentLanguageName(){
         this.currentLanguageName = this.changeLang.getCurrentLanguageName();
     }
+
     setLanguage(toLang : string):void{
         this.changeLang.setLanguage(toLang);
         this.setCurrentLanguageName();
