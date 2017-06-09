@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
-import { Http, RequestOptions, Response, Headers } from '@angular/http';
+import {Http, RequestOptions, Response, Headers, ResponseContentType} from '@angular/http';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import 'rxjs/add/operator/map'
+import 'rxjs/Rx' ;
 import { localStorageName, apiRequestHeader } from '../../constants';
 import { StringService } from './string.service';
 import { JwtService } from './jwt.service';
@@ -24,6 +25,27 @@ export class ApiService {
                 .map(( response: Response ) => this.extractData( response ))
                 .catch( this.handleError );
         });
+    }
+
+    getBinaryFile(path: string){
+        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+            requestOptions.responseType = ResponseContentType.Blob;
+            return this.http.get( env.apiUrl + path, requestOptions )
+                .map(( response: Response ) => this.downloadFile(response, "Invoice"))
+                .catch( this.handleError);
+        });
+    }
+
+    downloadFile(data: Response, fileName = "NoName", fileType = "application/vnd.ms-excel"){
+        let a = document.createElement("a");
+        document.body.appendChild(a);
+        let blob = new Blob([data.blob()], { type: fileType });
+        let url = window.URL.createObjectURL(blob);
+        a.href = url;
+        a.download = fileName;
+        a.click();
+        window.URL.revokeObjectURL(url); // remove created file
+        a.remove(); // remove created link
     }
 
     /**

@@ -29,7 +29,14 @@
                     <table class="table table-striped">
                       <thead>
                         <tr>
-                          <!-- <th></th> --> <!-- checkbox header for download invoice -->
+                           <th>
+                             <span class="ui-checkbox ui-checkbox-success text-center" style="display: inline-block;">
+                             <label class="ui-checkbox-inline">
+                               <input type="checkbox"  (click)="toggleSelectAllDownloadInvoice($event)"  >
+                               <span></span>
+                             </label>
+                           </span>
+                             Invoice</th>
                           <th class="text-center">{{"Month" | translate}}</th>
                           <th class="text-center">{{"Reward" | translate}}</th>
                           <th class="text-center">{{"Unpaid Amount" | translate}}</th>
@@ -44,7 +51,7 @@
                            <td align="center">
                             <div class="ui-checkbox ui-checkbox-success text-center">
                               <label class="ui-checkbox-inline">
-                                <input type="checkbox" (change)="toggleChooseDownloadInvoice(payment.rewardApprovedMonth)" >
+                                <input type="checkbox" (change)="toggleChooseDownloadInvoice(payment.rewardApprovedMonth, $event)" [(ngModel)]="selectOptions[payment.rewardApprovedMonth]" [ngModelOptions]="{standalone: true}">
                                   <span></span>
                               </label>
                             </div>

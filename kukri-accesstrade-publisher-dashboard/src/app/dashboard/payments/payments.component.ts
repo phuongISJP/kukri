@@ -7,6 +7,7 @@ import { env } from '../../../environments/environment';
 import { PaymentStatus, monthlyReportDefaultFromMonthsBefore, localStorageName, datePipeMonthFormat } from '../../shared/constants'
 import { MonthBasedReportComponent } from '../sites/reports/month-based-report.component';
 import { TranslateService } from 'ng2-translate';
+import {forEach} from "@angular/router/src/utils/collection";
 
 @Component( {
     templateUrl: 'payments.component.html'
@@ -24,8 +25,9 @@ export class PaymentsComponent extends MonthBasedReportComponent {
     hasReportedProblem: boolean;
     reportedProblemMonth: string;
     datePipeMonthFormat: string = datePipeMonthFormat;
+    selectOptions = [];
     targetMonths = [];
-    
+
     constructor( 
         private paymentsService: PaymentsService,
         private thousandsSeparatorPipe: ThousandsSeparatorPipe,
@@ -55,7 +57,7 @@ export class PaymentsComponent extends MonthBasedReportComponent {
         this.isLoading = true;
         this.isFailed = false;
         this.saveConditions( localStorageName.paymentReport );
-        
+        this.targetMonths = []; // reset download chosen invoice options
         this.paymentsService.getPayments(this.conditions.fromMonth, this.conditions.toMonth).subscribe(
             (payments: Payment[]) => {
                 this.payments = payments;
@@ -170,27 +172,42 @@ export class PaymentsComponent extends MonthBasedReportComponent {
         }
     }
 
-    toggleChooseDownloadInvoice(targetMonth: string){
-        if(this.targetMonths){
-            for(let index: number = 0; index < this.targetMonths.length; index ++)
-            {
-                if(this.targetMonths[index] === targetMonth){
-                    this.targetMonths.splice(index, 1);
-                    index --;
-                    return
-                }
-            }
-            this.targetMonths.push(targetMonth);
-        }
-        else
+    toggleSelectAllDownloadInvoice(event){
+        for (let payment of this.payments)
         {
-            this.targetMonths.push(targetMonth);
+            this.selectOptions[payment.rewardApprovedMonth] = event.target.checked;
         }
+    }
 
+    toggleChooseDownloadInvoice(targetMonth: string, event){
+        if(this.selectOptions.hasOwnProperty(targetMonth)){
+            this.selectOptions[targetMonth] = event.target.checked;
+        }
+    }
+
+    getSelectedOptions(){
+        this.targetMonths = []; // reset
+        for(let payment of this.payments){
+           if(this.selectOptions[payment.rewardApprovedMonth]){
+               if(!this.isExistValueInTargetMonths(payment.rewardApprovedMonth)){
+                   this.targetMonths.push(payment.rewardApprovedMonth);
+               }
+           }
+        }
+    }
+
+    isExistValueInTargetMonths(value:string){
+        for (let data of this.targetMonths){
+            if(data == value){
+                return true
+            }
+        }
+        return false;
     }
 
     downloadInvoice(){
-        if(this.targetMonths){
+        this.getSelectedOptions();
+        if(this.targetMonths.length){
             return this.paymentsService.downloadInvoice(this.targetMonths.join("|"));
         }
     }

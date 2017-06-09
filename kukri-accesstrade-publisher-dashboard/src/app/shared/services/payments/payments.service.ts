@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
-import { Http } from '@angular/http';
+import { Http,Response } from '@angular/http';
 import { Observable } from 'rxjs';
+import 'rxjs/Rx' ;
 import { ApiService } from '../common';
 import { Payment, Month } from '../../models'
  
@@ -25,6 +26,12 @@ export class PaymentsService {
     }
 
     downloadInvoice(targetMonths: string):any{
-        return this.apiService.getData(`/v1/publishers/me/payment/invoice?targetMonths=${targetMonths}`);
+        return this.apiService.getBinaryFile(`/v1/publishers/me/payment/invoice?targetMonths=${targetMonths}`).subscribe(
+            (data: Response) => {
+                console.log("OK");
+            },
+            error => {console.log("failed")}
+        );
     }
+
 }
