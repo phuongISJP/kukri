@@ -86,7 +86,7 @@
   <div class="form-group display-only">
     <label class="col-md-2 control-label">{{"Description" | translate}}</label>
     <div class="col-md-6 control-label">
-      <pre class="text-left">{{campaign.description}}</pre>
+      <pre class="text-left" [innerHtml]="campaign.description"></pre>
     </div>
   </div>
   <div class="form-group display-only">

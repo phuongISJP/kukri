@@ -14,7 +14,7 @@ export class ActivateAccountComponent {
     isFailed: boolean = false;
     isActivated: boolean = false;
 
-    constructor( private authService: AuthService, private translate: TranslateService ) { }
+    constructor( private authService: AuthService, private translate: TranslateService ) {}
 
     activate() {
         this.isLoading = true;
@@ -32,4 +32,5 @@ export class ActivateAccountComponent {
             }
         );
     }
+
 }

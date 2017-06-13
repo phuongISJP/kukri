@@ -87,8 +87,8 @@
   "Clicks": "Clicks",
   "Conversions": "Conversion",
   "Earnings Per Click": "Thu nhập mỗi click",
-  "change from last month": "Thay đổi từ tháng trước",
-  "Notifications": "Thông  báo",
+  "change from last month": "So với tháng trước",
+  "Notifications": "Thông báo",
   "No notifications are available at the moment.": "Hiện tại không có thông báo nào mới",
   "New campaigns": "Campaign mới",
   "There are no new campaigns available at the moment.": "Hiện tại không có campaign nào.",
@@ -325,7 +325,7 @@
 
   "__REJECT CAMPAIGNS__": "rejected-campaigns.component.html",
   "Failed to show/apply rejected campaigns.": "Phát sinh lỗi khi hiển thị thông tin",
-  "Apply Again": "Đăng ky lại",
+  "Apply Again": "Đăng ký lại",
   "Rejected On": "Thời điểm từ chối",
   "You don't have any rejected campaigns at the moment.": "Hiện tại bạn không có campaign nào bị từ chối",
 
