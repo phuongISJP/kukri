@@ -37,15 +37,15 @@ export class ApiService {
     }
 
     downloadBinaryFile(data: Response, fileName: string = "NoName", fileType: string = "application/vnd.ms-excel"){
-        let a = document.createElement("a");
-        document.body.appendChild(a);
+        let aTag = document.createElement("a");
+        document.body.appendChild(aTag);
         let blob = new Blob([data.blob()], { type: fileType });
         let url = window.URL.createObjectURL(blob);
-        a.href = url;
-        a.download = fileName;
-        a.click();
+        aTag.href = url;
+        aTag.download = fileName;
+        aTag.click();
         window.URL.revokeObjectURL(url);
-        a.remove();
+        aTag.remove();
     }
 
     /**
