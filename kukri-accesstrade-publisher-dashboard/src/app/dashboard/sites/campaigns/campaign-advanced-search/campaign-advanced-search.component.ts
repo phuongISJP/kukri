@@ -57,8 +57,7 @@ export class CampaignAdvancedSearchComponent {
         let selectedCampaignTypes: Checkbox[] = this.checkboxFilterPipe.transform( this.campaignTypes );
         let selectedAffiliationStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.affiliationStatuses );
 
-        // If not choose any affiliate status I will take all status except CANCELED; read more #5970
-        if(selectedAffiliationStatuses.length <= 0){
+        if(selectedAffiliationStatuses.length){
             for (let affiliationStatus of this.affiliationStatuses){
                 this.addStatusCondition(affiliationStatus.name, selectedAffiliationStatuses);
             }
