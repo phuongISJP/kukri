@@ -56,7 +56,6 @@ export class PaymentsComponent extends MonthBasedReportComponent {
         this.isLoading = true;
         this.isFailed = false;
         this.saveConditions( localStorageName.paymentReport );
-        this.targetMonths = []; // reset download chosen invoice options
         this.paymentsService.getPayments(this.conditions.fromMonth, this.conditions.toMonth).subscribe(
             (payments: Payment[]) => {
                 this.payments = payments;
