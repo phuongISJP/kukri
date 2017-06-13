@@ -57,7 +57,7 @@ export class CampaignAdvancedSearchComponent {
         let selectedCampaignTypes: Checkbox[] = this.checkboxFilterPipe.transform( this.campaignTypes );
         let selectedAffiliationStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.affiliationStatuses );
 
-        if(selectedAffiliationStatuses.length){
+        if(selectedAffiliationStatuses.length == 0){
             for (let affiliationStatus of this.affiliationStatuses){
                 this.addStatusCondition(affiliationStatus.name, selectedAffiliationStatuses);
             }
