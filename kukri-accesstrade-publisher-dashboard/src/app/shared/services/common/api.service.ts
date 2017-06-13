@@ -44,8 +44,8 @@ export class ApiService {
         a.href = url;
         a.download = fileName;
         a.click();
-        window.URL.revokeObjectURL(url); // remove created file
-        a.remove(); // remove created link
+        window.URL.revokeObjectURL(url);
+        a.remove();
     }
 
     /**
