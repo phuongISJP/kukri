@@ -27,16 +27,16 @@ export class ApiService {
         });
     }
 
-    getBinaryFile(path: string){
+    getBinaryFileData(path: string, fileName:string = "NoName", fileType: string = "application/vnd.ms-excel"){
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
             requestOptions.responseType = ResponseContentType.Blob;
             return this.http.get( env.apiUrl + path, requestOptions )
-                .map(( response: Response ) => this.downloadFile(response, "Invoice"))
+                .map(( response: Response ) => this.downloadBinaryFile(response, fileName, fileType))
                 .catch( this.handleError);
         });
     }
 
-    downloadFile(data: Response, fileName = "NoName", fileType = "application/vnd.ms-excel"){
+    downloadBinaryFile(data: Response, fileName: string = "NoName", fileType: string = "application/vnd.ms-excel"){
         let a = document.createElement("a");
         document.body.appendChild(a);
         let blob = new Blob([data.blob()], { type: fileType });

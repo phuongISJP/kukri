@@ -7,7 +7,6 @@ import { env } from '../../../environments/environment';
 import { PaymentStatus, monthlyReportDefaultFromMonthsBefore, localStorageName, datePipeMonthFormat } from '../../shared/constants'
 import { MonthBasedReportComponent } from '../sites/reports/month-based-report.component';
 import { TranslateService } from 'ng2-translate';
-import {forEach} from "@angular/router/src/utils/collection";
 
 @Component( {
     templateUrl: 'payments.component.html'
@@ -172,37 +171,26 @@ export class PaymentsComponent extends MonthBasedReportComponent {
         }
     }
 
-    toggleSelectAllDownloadInvoice(event){
+    toggleSelectAll(event){
         for (let payment of this.payments)
         {
             this.selectOptions[payment.rewardApprovedMonth] = event.target.checked;
         }
     }
 
-    toggleChooseDownloadInvoice(targetMonth: string, event){
+    selectItem(targetMonth: string, event){
         if(this.selectOptions.hasOwnProperty(targetMonth)){
             this.selectOptions[targetMonth] = event.target.checked;
         }
     }
 
     getSelectedOptions(){
-        this.targetMonths = []; // reset
+        this.targetMonths = [];
         for(let payment of this.payments){
            if(this.selectOptions[payment.rewardApprovedMonth]){
-               if(!this.isExistValueInTargetMonths(payment.rewardApprovedMonth)){
-                   this.targetMonths.push(payment.rewardApprovedMonth);
-               }
+               this.targetMonths.push(payment.rewardApprovedMonth);
            }
         }
-    }
-
-    isExistValueInTargetMonths(value:string){
-        for (let data of this.targetMonths){
-            if(data == value){
-                return true
-            }
-        }
-        return false;
     }
 
     downloadInvoice(){

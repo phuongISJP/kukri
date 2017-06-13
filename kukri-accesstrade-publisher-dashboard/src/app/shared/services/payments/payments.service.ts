@@ -26,7 +26,7 @@ export class PaymentsService {
     }
 
     downloadInvoice(targetMonths: string):any{
-        return this.apiService.getBinaryFile(`/v1/publishers/me/payment/invoice?targetMonths=${targetMonths}`).subscribe(
+        return this.apiService.getBinaryFileData(`/v1/publishers/me/payment/invoice?targetMonths=${targetMonths}`, "Invoice").subscribe(
             (data: Response) => {},
             error => {console.log("failed to download file")}
         );

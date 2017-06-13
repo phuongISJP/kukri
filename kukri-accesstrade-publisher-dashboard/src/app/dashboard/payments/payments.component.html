@@ -32,7 +32,7 @@
                            <th>
                              <span class="ui-checkbox ui-checkbox-success text-center" style="display: inline-block;">
                              <label class="ui-checkbox-inline">
-                               <input type="checkbox"  (click)="toggleSelectAllDownloadInvoice($event)"  >
+                               <input type="checkbox"  (click)="toggleSelectAll($event)"  >
                                <span></span>
                              </label>
                            </span>
@@ -51,12 +51,11 @@
                            <td align="center">
                             <div class="ui-checkbox ui-checkbox-success text-center">
                               <label class="ui-checkbox-inline">
-                                <input type="checkbox" (change)="toggleChooseDownloadInvoice(payment.rewardApprovedMonth, $event)" [(ngModel)]="selectOptions[payment.rewardApprovedMonth]" [ngModelOptions]="{standalone: true}">
+                                <input type="checkbox" (change)="selectItem(payment.rewardApprovedMonth, $event)" [(ngModel)]="selectOptions[payment.rewardApprovedMonth]" [ngModelOptions]="{standalone: true}">
                                   <span></span>
                               </label>
                             </div>
                           </td>
-                          <!-- checkbox for download invoice -->
                           <td align="center">{{payment.rewardApprovedMonth | date: datePipeMonthFormat}}</td>
                           <td align="right">{{payment.amount | thousandsSeparator}}</td>
                           <td align="right">{{payment.unpaidAmount | thousandsSeparator}}</td>
