@@ -27,7 +27,7 @@ export class ApiService {
         });
     }
 
-    getBinaryFileData(path: string, fileName:string = "NoName", fileType: string = "application/vnd.ms-excel"){
+    getBinaryFileData(path: string, fileName:string, fileType: string){
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
             requestOptions.responseType = ResponseContentType.Blob;
             return this.http.get( env.apiUrl + path, requestOptions )
@@ -36,7 +36,7 @@ export class ApiService {
         });
     }
 
-    downloadBinaryFile(data: Response, fileName: string = "NoName", fileType: string = "application/vnd.ms-excel"){
+    downloadBinaryFile(data: Response, fileName: string, fileType: string){
         let aTag = document.createElement("a");
         document.body.appendChild(aTag);
         let blob = new Blob([data.blob()], { type: fileType });
