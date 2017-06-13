@@ -48,7 +48,9 @@
   min-height: 600px;
 }
 
-
+.inline-block{
+    display: inline-block;
+}
 /*
   Logo styles.
 */
