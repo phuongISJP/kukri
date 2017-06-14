@@ -9,10 +9,10 @@ export class PopupConfiguration{
     public dangerButtonName: string;
 
     constructor(){
-        this.title = "No Name";
-        this.message = "Ok?";
+        this.title = "";
+        this.message = "";
         this.dataToShow = "";
-        this.successButtonName = "Ok";
+        this.successButtonName = "";
         this.dangerButtonName = "";
     }
 
