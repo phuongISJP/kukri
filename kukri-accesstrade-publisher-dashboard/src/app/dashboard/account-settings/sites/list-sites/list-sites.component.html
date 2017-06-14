@@ -50,30 +50,5 @@
 		</div>
 	</div>
 </div>
-<div tabindex="-1" role="dialog" class="modal"
-	[class.center-block]="isDeletionModalVisible">
-	<div class="modal-dialog modal-sm">
-		<div class="modal-content">
-			<div class="modal-style">
-				<div class="modal-header clearfix">
-					<h4 class="modal-title">{{"Confirmation" | translate}}</h4>
-				</div>
-				<div class="modal-body">
-					<div class="row form-group">
-						<div class="col-sm-12 text-left">
-							<p>{{"Delete site" | translate}}: {{siteToDelete.name}} </p>
-						</div>
-					</div>
-					<div class="row form-group">
-						<div class="col-sm-12 text-right">
-							<button class="btn btn-success" (click)="cancelDeletion()">{{"Cancel" | translate}}</button>
-							<button class="btn btn-danger" (click)="processDeletion()">{{"Delete" | translate}}</button>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
-<div class="modal-backdrop in" [hidden]="!isDeletionModalVisible"></div>
+<popups [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisible"></popups>
 <loader [isLoaderVisible]="isLoading"></loader>

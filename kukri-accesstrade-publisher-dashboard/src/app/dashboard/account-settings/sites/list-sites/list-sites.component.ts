@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { siteStatus } from "../../../../shared/constants";
-import { Site } from "../../../../shared/models";
+import { Site, PopupConfiguration } from "../../../../shared/models";
 import { SiteService } from '../../../../shared/services';
 import { TranslateService } from 'ng2-translate';
 
@@ -14,9 +14,10 @@ export class ListSiteComponent {
     isLoading: boolean;
     isFailed: boolean;
     isDeletionFailed: boolean;
-    isDeletionModalVisible = false;
+    isVisible = false;
     siteToDelete: Site = new Site();
-    
+    popupConfiguration = new PopupConfiguration();
+
     constructor( private siteService: SiteService, private translate: TranslateService ) { }
     
     ngOnInit() {
@@ -30,7 +31,15 @@ export class ListSiteComponent {
                 error => {this.isFailed = true; this.isLoading = false;}
         );
     }
-    
+
+    setPopupConfiguration(){
+        this.popupConfiguration.title = "Confirmation";
+        this.popupConfiguration.message = "Delete site";
+        this.popupConfiguration.dataToShow = this.siteToDelete.name;
+        this.popupConfiguration.dangerButtonName = "Delete";
+        this.popupConfiguration.successButtonName = "Cancel";
+    }
+
     confirmDeletion(id: number) {
         for (let i:number = 0; i < this.sites.length; i++) {
             if (this.sites[i].id == id) {
@@ -38,17 +47,26 @@ export class ListSiteComponent {
                 break;
             }
         }
-        
-        this.isDeletionModalVisible = true;
+        this.isVisible = true;
+        this.setPopupConfiguration();
     }
-    
+
+    confirmPopup(decided: boolean){
+        let cancelValue: boolean = true;
+        this.isVisible = false;
+        if(cancelValue == decided){
+            this.cancelDeletion();
+        }else{
+            this.processDeletion();
+        }
+
+    }
+
     cancelDeletion() {
         this.initSiteToDelete();
-        this.isDeletionModalVisible = false;
     }
     
     processDeletion() {
-        this.isDeletionModalVisible = false;
         this.isLoading = true;
         
         this.siteService.deleteSite(this.siteToDelete.id).subscribe(
