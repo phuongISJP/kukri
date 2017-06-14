@@ -26,6 +26,7 @@ export class PaymentsComponent extends MonthBasedReportComponent {
     datePipeMonthFormat: string = datePipeMonthFormat;
     selectOptions = [];
     targetMonths = [];
+    errorMessage: string;
 
     constructor( 
         private paymentsService: PaymentsService,
@@ -193,7 +194,14 @@ export class PaymentsComponent extends MonthBasedReportComponent {
     downloadInvoice(){
         this.getSelectedOptions();
         if(this.targetMonths.length > 0){
-            return this.paymentsService.downloadInvoice(this.targetMonths.join("|"));
+            return this.paymentsService.downloadInvoice(this.targetMonths.join("|")).subscribe(
+                result => {this.errorMessage = ""},
+                error => (this.errorMessage = "Failed to download invoice")
+            );
+
+        }
+        else {
+            this.errorMessage = "Please select periods you want to download";
         }
     }
 

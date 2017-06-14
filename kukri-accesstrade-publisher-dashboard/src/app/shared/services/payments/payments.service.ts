@@ -28,10 +28,7 @@ export class PaymentsService {
 
     downloadInvoice(targetMonths: string):any{
         let fileType = "application/vnd.ms-excel";
-        return this.apiService.getBinaryFileData(`/v1/publishers/me/payment/invoice?targetMonths=${targetMonths}`, InvoiceDefaultFileName, fileType).subscribe(
-            (data: Response) => {},
-            error => {console.log("failed to download file")}
-        );
+        return this.apiService.getBinaryFileData(`/v1/publishers/me/payment/invoice?targetMonths=${targetMonths}`, InvoiceDefaultFileName, fileType);
     }
 
 }
