@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { TranslateService } from 'ng2-translate';
 
-import { SummaryReports, Campaign, Notification } from "../../shared/models";
+import { SummaryReports, Campaign, Notification, PopupConfiguration } from "../../shared/models";
 import { ReportService, NumberService, CampaignService, NotificationService, SiteService } from '../../shared/services';
 import { summaryReportDecimalFormat, summaryReportPercentageFormat, notificationType } from '../../shared/constants';
 import {Site} from "../../shared/models/account-settings/site.model";
@@ -21,6 +21,7 @@ export class TopComponent {
     latestCampaigns: Campaign[];
     notifications: Notification[];
     notificationType: any = notificationType;
+    popupConfiguration: PopupConfiguration;
 
     constructor(
         private reportService: ReportService,
@@ -33,6 +34,8 @@ export class TopComponent {
 
     ngOnInit() {
         this.isLoading = true;
+        this.popupConfiguration = new PopupConfiguration();
+        this.setPopupConfiguration();
 
         this.notificationService.listNotifications()
             .flatMap(( notifications: Notification[] ) => {
@@ -55,6 +58,13 @@ export class TopComponent {
                 this.isFailed = true;
                 this.isLoading = false;
             });
+
+    }
+
+    setPopupConfiguration(){
+        this.popupConfiguration.title = "Guideline";
+        this.popupConfiguration.message = "Your site need to be approve first!";
+        this.popupConfiguration.successButtonName = "Ok";
     }
 
 }
