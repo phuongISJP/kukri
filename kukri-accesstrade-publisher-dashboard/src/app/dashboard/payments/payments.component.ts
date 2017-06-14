@@ -178,9 +178,7 @@ export class PaymentsComponent extends MonthBasedReportComponent {
     }
 
     selectItem(targetMonth: string, event){
-        if(this.selectOptions.hasOwnProperty(targetMonth)){
-            this.selectOptions[targetMonth] = event.target.checked;
-        }
+        this.selectOptions[targetMonth] = event.target.checked;
     }
 
     getSelectedOptions(){
@@ -194,7 +192,7 @@ export class PaymentsComponent extends MonthBasedReportComponent {
 
     downloadInvoice(){
         this.getSelectedOptions();
-        if(this.targetMonths.length){
+        if(this.targetMonths.length > 0){
             return this.paymentsService.downloadInvoice(this.targetMonths.join("|"));
         }
     }
