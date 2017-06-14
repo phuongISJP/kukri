@@ -7,3 +7,4 @@ export * from './sign-up';
 export * from './forgot-password';
 export * from './payments';
 export * from './notification.model';
+export * from './popups';
