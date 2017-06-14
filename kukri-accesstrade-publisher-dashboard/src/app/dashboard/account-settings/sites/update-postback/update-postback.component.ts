@@ -48,7 +48,7 @@ export class UpdatePostbackComponent {
                 .flatMap(( postbackConversionDataTypes: Item[] ) => {
                     // Conversion data types selector
                     for ( let conversionDataType of postbackConversionDataTypes ) {
-                        let conversionDataTypeForSelector = new ItemGroup( conversionDataType.toString() );
+                        let conversionDataTypeForSelector = new ItemGroup( conversionDataType.value.toString() );
                         this.conversionDataTypesForSelector.push( conversionDataTypeForSelector );
                     }
                     this.selectedConversionDataType = this.conversionDataTypesForSelector[0];
