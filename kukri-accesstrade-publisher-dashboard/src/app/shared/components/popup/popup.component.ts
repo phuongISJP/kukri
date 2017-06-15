@@ -3,11 +3,11 @@
  */
 import {Component, EventEmitter, Input, Output} from '@angular/core';
 import { TranslateService } from 'ng2-translate';
-import { PopupConfiguration } from "../../models/popups/popup-conf.model";
+import { PopupConfiguration } from "../../models/popup/popup-configuration.model";
 
 @Component({
-    selector: "popups",
-    templateUrl: "popups.component.html",
+    selector: "popup",
+    templateUrl: "popup.component.html",
 })
 
 export class PopupComponent{
