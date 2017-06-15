@@ -350,6 +350,10 @@
   "Click Time": "Số lần Click",
   "Conversion Time": "Số lần Conversion",
   "Confirmation Time": "Số lần xác nhận",
+  "Category ID": "Category ID",
+  "Product ID": "Product ID",
+  "Quantity": "Quantity",
+  "Unit Price": "Unit Price",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "Tạo báo cáo",

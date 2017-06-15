@@ -350,6 +350,10 @@
   "Click Time": "เวลาคลิก",
   "Conversion Time": "เวลาเปลี่ยนแปลง",
   "Confirmation Time": "เวลาการอนุมัติ",
+  "Category ID": "Category ID",
+  "Product ID": "Product ID",
+  "Quantity": "Quantity",
+  "Unit Price": "Unit Price",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "รายงานครีเอทีฟ",

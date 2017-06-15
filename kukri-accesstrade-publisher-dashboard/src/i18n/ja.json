@@ -350,6 +350,10 @@
   "Click Time": "クリック日",
   "Conversion Time": "発生日",
   "Confirmation Time": "確定日",
+  "Category ID": "Category ID",
+  "Product ID": "Product ID",
+  "Quantity": "Quantity",
+  "Unit Price": "Unit Price",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "クリエイティブレポート",
