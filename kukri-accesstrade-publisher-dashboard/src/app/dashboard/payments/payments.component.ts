@@ -182,25 +182,24 @@ export class PaymentsComponent extends MonthBasedReportComponent {
         this.selectOptions[targetMonth] = event.target.checked;
     }
 
-    getSelectedOptions(){
+    getSelectedOptions() {
         this.targetMonths = [];
-        for(let payment of this.payments){
-           if(this.selectOptions[payment.rewardApprovedMonth]){
+        for (let payment of this.payments){
+           if (this.selectOptions[payment.rewardApprovedMonth]){
                this.targetMonths.push(payment.rewardApprovedMonth);
            }
         }
     }
 
-    downloadInvoice(){
+    downloadInvoice() {
         this.getSelectedOptions();
-        if(this.targetMonths.length > 0){
+        if (this.targetMonths.length > 0) {
             return this.paymentsService.downloadInvoice(this.targetMonths.join("|")).subscribe(
-                result => {this.errorMessage = ""},
-                error => (this.errorMessage = "Failed to download invoice")
+                result => {this.errorMessage = ''},
+                error => (this.errorMessage = 'Failed to download invoice')
             );
 
-        }
-        else {
+        }else {
             this.errorMessage = "Please select periods you want to download";
         }
     }

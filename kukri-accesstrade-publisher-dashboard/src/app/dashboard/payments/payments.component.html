@@ -3,9 +3,9 @@
         <div class="col-md-12">
             <div class="panel panel-default panel-hovered panel-stacked mb20">
                 <div class="panel-body">
-                  <div *ngIf="errorMessage" class="icon-pink">*{{errorMessage}}</div>
                   <h3>{{"Payments" | translate}}</h3>
                   <hr>
+                  <div *ngIf="errorMessage" class="alert alert-danger">*{{errorMessage}}</div>
                   <div *ngIf="isProblemReported" class="alert alert-success">{{"Thank you for your problem report. We will check and contact with you later." | translate}}</div>
                   <div *ngIf="isPaymentRequested" class="alert alert-success">{{"Thank you for your payment request. We will transfer the reward to you on the next payment day." | translate}}</div>
                   <div *ngIf="isPaymentConfirmed" class="alert alert-success">{{"Thank you for your confirmation of the payment." | translate}}</div>
