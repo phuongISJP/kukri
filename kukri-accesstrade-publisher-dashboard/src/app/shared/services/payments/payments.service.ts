@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
-import { Http,Response } from '@angular/http';
+import { Http, Response } from '@angular/http';
 import { Observable } from 'rxjs';
 import 'rxjs/Rx' ;
 import { ApiService } from '../common';
 import { Payment, Month } from '../../models';
-import { InvoiceDefaultFileName } from "../../constants/";
+import { InvoiceDefaultFileName, ExelFileExtension } from "../../constants/";
 
 @Injectable()
 export class PaymentsService {
@@ -26,9 +26,8 @@ export class PaymentsService {
         return this.apiService.putDataAndExtractResult('/v1/publishers/me/payment/reportproblem', rewardMonth);
     }
 
-    downloadInvoice(targetMonths: string):any{
-        let fileType = "application/vnd.ms-excel";
-        return this.apiService.getBinaryFileData(`/v1/publishers/me/payment/invoice?targetMonths=${targetMonths}`, InvoiceDefaultFileName, fileType);
+    downloadInvoice(targetMonths: string): any {
+      return this.apiService.getBinaryFileData(`/v1/publishers/me/payment/invoice?targetMonths=${targetMonths}`, InvoiceDefaultFileName, ExelFileExtension);
     }
 
 }

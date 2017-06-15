@@ -2,17 +2,18 @@ import { Injectable } from '@angular/core';
 import {Http, RequestOptions, Response, Headers, ResponseContentType} from '@angular/http';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
-import 'rxjs/add/operator/map'
+import 'rxjs/add/operator/map';
 import 'rxjs/Rx' ;
 import { localStorageName, apiRequestHeader } from '../../constants';
 import { StringService } from './string.service';
 import { JwtService } from './jwt.service';
+import { FileService } from './file.service';
 import { env } from '../../../../environments/environment';
 
 @Injectable()
 export class ApiService {
 
-    constructor( private http: Http, private router: Router, private stringService: StringService, private jwtService: JwtService ) { }
+    constructor( private http: Http, private router: Router, private stringService: StringService, private jwtService: JwtService, private fileService: FileService ) { }
 
     /**
      * Send request by GET method and parse response to json.
@@ -26,26 +27,20 @@ export class ApiService {
                 .catch( this.handleError );
         });
     }
-
+    /**
+     * Send request by GET method and get blob type data
+     * @param {string} API url path.
+     * @param {fileName} name of file when download
+     * @param {fileType} type of file when download 
+     * @return {Observable<any>}
+     */
     getBinaryFileData(path: string, fileName:string, fileType: string){
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
             requestOptions.responseType = ResponseContentType.Blob;
             return this.http.get( env.apiUrl + path, requestOptions )
-                .map(( response: Response ) => this.downloadBinaryFile(response, fileName, fileType))
+                .map(( response: Response ) => this.fileService.downloadBinaryFile(response, fileName, fileType))
                 .catch( this.handleError);
         });
-    }
-
-    downloadBinaryFile(data: Response, fileName: string, fileType: string){
-        let aTag = document.createElement("a");
-        document.body.appendChild(aTag);
-        let blob = new Blob([data.blob()], { type: fileType });
-        let url = window.URL.createObjectURL(blob);
-        aTag.href = url;
-        aTag.download = fileName;
-        aTag.click();
-        window.URL.revokeObjectURL(url);
-        aTag.remove();
     }
 
     /**
