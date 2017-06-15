@@ -1,4 +1,5 @@
 import { Item } from '../../common';
+import { ConversionProduct } from './conversion-product.model';
 
 export class ConversionReport {
     
@@ -12,5 +13,6 @@ export class ConversionReport {
     public reward: number;
     public transactionAmount: number;
     public sessionId: string;
-    public parameters: Item[];
+    public parameters: Item[] = [];
+    public products: ConversionProduct[] = [];
 }
