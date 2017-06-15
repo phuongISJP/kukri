@@ -35,18 +35,20 @@
                         </div>
                         <label class="col-md-2 control-label">{{"Conversion Status" | translate}}</label>
                         <div class="col-md-4 control-label">
-                            <div class="ui-checkbox ui-checkbox-success text-left">
-                                <label class="ui-checkbox-inline">
-                                  <input type="checkbox" name="selectedConversionStatus" value="{{conversionStatus.approved}}" (change)="selectConversionStatus($event)" [checked]="conditions.selectedConversionStatus.indexOf(conversionStatus.approved) >= 0">
-                                  <span>{{"Approved" | translate}}</span>
-                                </label> <label class="ui-checkbox-inline"> 
-                                  <input type="checkbox" name="selectedConversionStatus" value="{{conversionStatus.pending}}" (change)="selectConversionStatus($event)" [checked]="conditions.selectedConversionStatus.indexOf(conversionStatus.pending) >= 0">
-                                  <span>{{"Pending" | translate}}</span>
-                                </label> <label class="ui-checkbox-inline"> 
-                                  <input type="checkbox" name="selectedConversionStatus" value="{{conversionStatus.rejected}}" (change)="selectConversionStatus($event)" [checked]="conditions.selectedConversionStatus.indexOf(conversionStatus.rejected) >= 0">
-                                  <span>{{"Rejected" | translate}}</span>
-                                </label>
-                            </div>
+                          <div class="ui-radio ui-radio-success text-left">
+                            <label class="ui-radio-inline">
+                              <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.approved}}" [(ngModel)]="conditions.selectedConversionStatus">
+                              <span>{{"Approved" | translate}}</span>
+                            </label>
+                            <label class="ui-radio-inline">
+                              <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.pending}}" [(ngModel)]="conditions.selectedConversionStatus">
+                              <span>{{"Pending" | translate}}</span>
+                            </label>
+                            <label class="ui-radio-inline">
+                              <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.rejected}}" [(ngModel)]="conditions.selectedConversionStatus">
+                              <span>{{"Rejected" | translate}}</span>
+                            </label>
+                          </div>
                         </div>
                         <div class="col-md-1 control-label">
                             <button class="btn btn-success" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>

@@ -60,17 +60,6 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         );
     }
     
-    selectConversionStatus(event) {
-        if (event.target.checked) {
-            this.conditions.selectedConversionStatus.push(event.target.value);
-        } else {
-            let index = this.conditions.selectedConversionStatus.indexOf(event.target.value, 0);
-            if (index > -1) {
-                this.conditions.selectedConversionStatus.splice(index, 1);
-            }
-        }
-    }
-    
     toggleConversion( conversionTransactionId: string ) {
         if (this.selectedConversionTransactionId != conversionTransactionId) {
             this.selectedConversionTransactionId = conversionTransactionId;
