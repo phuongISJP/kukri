@@ -4,7 +4,7 @@ import { TranslateService } from 'ng2-translate';
 import { StringService, AuthService, JwtService } from '../shared/services';
 import { localStorageName } from '../shared/constants';
 import { SignIn } from '../shared/models';
-import {LanguageSwitchService} from "../shared/services/switch-lang/language-switch.service";
+import {LocalizationService} from "../shared/services/common/localization.service";
 
 @Component( {
     templateUrl: 'sign-in.component.html'
@@ -24,7 +24,7 @@ export class SignInComponent {
         private jwtService: JwtService,
         private router: Router,
         private translate: TranslateService,
-        private changeLang: LanguageSwitchService
+        private changeLang: LocalizationService
     ) {}
 
     ngOnInit() {

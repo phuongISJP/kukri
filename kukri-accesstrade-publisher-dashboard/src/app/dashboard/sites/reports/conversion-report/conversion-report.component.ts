@@ -7,7 +7,7 @@ import { Campaign, ItemGroup, Item, ConversionReportConditions, ConversionReport
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
 import {forEach} from "@angular/router/src/utils/collection";
-import {LoadTranslateService} from "../../../../shared/services/load-translate/translate.service";
+import {LocalizationService} from "../../../../shared/services/common/localization.service";
 
 @Component( {
     templateUrl: 'conversion-report.component.html'
@@ -34,7 +34,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             campaignService: CampaignService,
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
-            private translate: TranslateService, private  loadTranslate: LoadTranslateService) {
+            private translate: TranslateService, private  loadTranslate: LocalizationService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
     }
     
@@ -92,7 +92,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     drawTable() {
         let data: any[][] = this.googleChartsService.jsonArrayToDataTable( this.conversionReports, this.dataNames );
         this.googleChartsService.formatToDate( data, conversionReportColumnType.date );
-        this.loadTranslate.loadTranslate(this.tableColumnHeadName);
+        this.loadTranslate.loadLocalization(this.tableColumnHeadName);
         data.unshift(this.tableColumnHeadName);
 
         this.tableOptions = {

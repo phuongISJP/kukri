@@ -32,11 +32,11 @@ import {
     deviceReportPageSize,
     reportColumnType
 } from '../../constants';
-import {  LoadTranslateService} from '../../../shared/services/load-translate/translate.service';
+import {  LocalizationService} from '../../../shared/services/common/localization.service';
 
 @Injectable()
 export class GoogleChartsService {
-    constructor( private percentPipe: PercentPipe, private datePipe: DatePipe, private momentService: MomentService, private loadTranslate: LoadTranslateService) { }
+    constructor( private percentPipe: PercentPipe, private datePipe: DatePipe, private momentService: MomentService, private loadTranslate: LocalizationService) { }
 
     /**
      * Get google charts bar chart options. 
@@ -97,8 +97,8 @@ export class GoogleChartsService {
             chartSeriesNameDisplay = chartSeriesName;
             comparisonChartSeriesNameDisplay = comparisonChartSeriesName;
         }
-        chartSeriesNameDisplay = this.loadTranslate.loadTranslateString(chartSeriesNameDisplay);
-        comparisonChartSeriesNameDisplay = this.loadTranslate.loadTranslateString(comparisonChartSeriesNameDisplay);
+        chartSeriesNameDisplay = this.loadTranslate.loadLocalizationString(chartSeriesNameDisplay);
+        comparisonChartSeriesNameDisplay = this.loadTranslate.loadLocalizationString(comparisonChartSeriesNameDisplay);
         data.unshift( [chartMajorAxis, chartSeriesName, googleChartsChartTooltipColumn, comparisonChartSeriesName, googleChartsChartTooltipColumn] );
         return {
             chartType: googleChartsComboChart.chartType,
@@ -141,7 +141,7 @@ export class GoogleChartsService {
         this.formatToMonth( data, monthColumnIndexNumbers );
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let translatedColumnNames = columnNames.slice();
-        this.loadTranslate.loadTranslate(translatedColumnNames);
+        this.loadTranslate.loadLocalization(translatedColumnNames);
         data.unshift( translatedColumnNames );
 
         return {
@@ -167,7 +167,7 @@ export class GoogleChartsService {
         }
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let translatedTableColumnNames = creativeReportTableColumnNames.slice();
-        this.loadTranslate.loadTranslate(translatedTableColumnNames);
+        this.loadTranslate.loadLocalization(translatedTableColumnNames);
         data.unshift(translatedTableColumnNames);
         let options: any = googleChartsTable.options;
         options.pageSize = deviceReportPageSize;
@@ -195,7 +195,7 @@ export class GoogleChartsService {
         }
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let translatedTableColumnNames = monthlyDeviceReportTableColumnNames.slice();
-        this.loadTranslate.loadTranslate(translatedTableColumnNames);
+        this.loadTranslate.loadLocalization(translatedTableColumnNames);
         data.unshift( translatedTableColumnNames);
 
         let options: any = googleChartsTable.options;
@@ -224,7 +224,7 @@ export class GoogleChartsService {
         }
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let translatedTableColumnNames = dailyDeviceReportTableColumnNames.slice();
-        this.loadTranslate.loadTranslate(translatedTableColumnNames);
+        this.loadTranslate.loadLocalization(translatedTableColumnNames);
         data.unshift(translatedTableColumnNames);
 
         let options: any = googleChartsTable.options;
