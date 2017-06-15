@@ -37,28 +37,38 @@ export class LocalizationService {
   }
   /**
    * load translation of 1 string contains parameters
+   * @param {localizationString} the key string in json file;
+   * @param {parameters} is json type variable with key and value 
    */
-  loadLocalizationWithParam(localizationString: string, parameters = {}): Observable<string> {
+  loadLocalizationWithParameters(localizationString: string, parameters = {}): Observable<string> {
         if (Object.keys(parameters).length > 0) {
           return this.translate.get(localizationString, parameters);
         }else {
           return this.translate.get(localizationString);
         }
     }
-  
-  makeLangAvailableToArray() {
+  /**
+   * make AvailableLanguage from json type to array[Item]
+   */
+  private makeLangAvailableToArray(): void {
     for (let key in availableLanguages) {
       if (availableLanguages.hasOwnProperty(key)) {
         this.availableLanguagesPublic.push(new Item(key, availableLanguages[key]));
       }
     }
   }
-  
+  /**
+   * Switch language to other language
+   * @param{toLang} is the destination language
+   */
   setLanguage(toLang: string): void {
     localStorage['locale'] = toLang;
     this.translate.use(toLang);
   }
-  
+  /**
+   * Get current language 
+   * @return language name string
+   */
   getCurrentLanguageName(): string {
     let currentLangCode: string;
     if (!localStorage['locale']) {
