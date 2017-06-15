@@ -7,10 +7,7 @@ import { Observable } from 'rxjs';
 @Injectable()
 export class LocalizationService {
 
-  availableLanguagesPublic = [];
-  constructor(private translate: TranslateService) {
-    this.makeLangAvailableToArray();
-  }
+  constructor(private translateService: TranslateService) {}
   
   /**
    * Load translation of multiple strings at once
@@ -18,65 +15,65 @@ export class LocalizationService {
    * @result translate all elements of StringArray
    * 
    */
-  localizeArray(StringArray: string[]): void {
-    for (let index in StringArray) {
-      this.translate.get(StringArray[index]).subscribe((res: string) => {
-        StringArray[index] = res;
+  
+  localizeMultiple(messages: string[]): void {
+    for (let index in messages) {
+      this.translateService.get(messages[index]).subscribe((localizedMessage: string) => {
+        messages[index] = localizedMessage;
       });
     }
   }
+  
   /**
    * Load translation of single string at once
    */
-  localize(String: string): string {
-    this.translate.get(String).subscribe(
-      (res: string) => {
-        String = res;
+  localize(message: string): string {
+    this.translateService.get(message).subscribe(
+      (localizedMessage: string) => {
+        message = localizedMessage;
       });
-    return String;
+    return message;
   }
+  
   /**
    * load translation of 1 string contains parameters
    * @param {localizationString} the key string in json file;
    * @param {parameters} is json type variable with key and value 
    */
+  
   localizeWithParameters(localizationString: string, parameters = {}): Observable<string> {
-        if (Object.keys(parameters).length > 0) {
-          return this.translate.get(localizationString, parameters);
-        }else {
-          return this.translate.get(localizationString);
+        if ( Object.keys(parameters).length > 0 ) {
+          return this.translateService.get(localizationString, parameters);
+        } else {
+          return this.translateService.get(localizationString);
         }
     }
-  /**
-   * make AvailableLanguage from json type to array[Item]
-   */
-  private makeLangAvailableToArray(): void {
-    for (let key in availableLanguages) {
-      if (availableLanguages.hasOwnProperty(key)) {
-        this.availableLanguagesPublic.push(new Item(key, availableLanguages[key]));
-      }
-    }
-  }
+
   /**
    * Switch language to other language
    * @param{toLang} is the destination language
    */
-  setLanguage(toLang: string): void {
-    localStorage['locale'] = toLang;
-    this.translate.use(toLang);
+  setLanguage(toLanguage: string): void {
+    localStorage['locale'] = toLanguage;
+    this.translateService.use(toLanguage);
   }
+  
   /**
    * Get current language 
    * @return language name string
    */
   getCurrentLanguageName(): string {
-    let currentLangCode: string;
+    let currentLanguageCode: string;
     if (!localStorage['locale']) {
-      currentLangCode = this.translate.getDefaultLang();
+      currentLanguageCode = this.translateService.getDefaultLang();
     } else {
-      currentLangCode = localStorage['locale'];
+      currentLanguageCode = localStorage['locale'];
     }
-    return availableLanguages[currentLangCode];
+    for(let language of availableLanguages){
+      if (language.name === currentLanguageCode) {
+        return language.value;
+      }
+    }    
   }
-  
+
 }

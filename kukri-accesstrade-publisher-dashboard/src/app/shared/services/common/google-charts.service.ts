@@ -141,7 +141,7 @@ export class GoogleChartsService {
         this.formatToMonth( data, monthColumnIndexNumbers );
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let translatedColumnNames = columnNames.slice();
-        this.loadTranslate.localizeArray(translatedColumnNames);
+        this.loadTranslate.localizeMultiple(translatedColumnNames);
         data.unshift( translatedColumnNames );
 
         return {
@@ -167,7 +167,7 @@ export class GoogleChartsService {
         }
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let translatedTableColumnNames = creativeReportTableColumnNames.slice();
-        this.loadTranslate.localizeArray(translatedTableColumnNames);
+        this.loadTranslate.localizeMultiple(translatedTableColumnNames);
         data.unshift(translatedTableColumnNames);
         let options: any = googleChartsTable.options;
         options.pageSize = deviceReportPageSize;
@@ -195,7 +195,7 @@ export class GoogleChartsService {
         }
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let translatedTableColumnNames = monthlyDeviceReportTableColumnNames.slice();
-        this.loadTranslate.localizeArray(translatedTableColumnNames);
+        this.loadTranslate.localizeMultiple(translatedTableColumnNames);
         data.unshift( translatedTableColumnNames);
 
         let options: any = googleChartsTable.options;
@@ -224,7 +224,7 @@ export class GoogleChartsService {
         }
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let translatedTableColumnNames = dailyDeviceReportTableColumnNames.slice();
-        this.loadTranslate.localizeArray(translatedTableColumnNames);
+        this.loadTranslate.localizeMultiple(translatedTableColumnNames);
         data.unshift(translatedTableColumnNames);
 
         let options: any = googleChartsTable.options;

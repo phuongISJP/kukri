@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslateService } from 'ng2-translate';
 import { StringService, AuthService, JwtService } from '../shared/services';
-import { localStorageName } from '../shared/constants';
+import { localStorageName, availableLanguages } from '../shared/constants';
 import { SignIn } from '../shared/models';
 import {LocalizationService} from "../shared/services/common/localization.service";
 
@@ -28,7 +28,7 @@ export class SignInComponent {
     ) {}
 
     ngOnInit() {
-        this.langAvailable = this.changeLang.availableLanguagesPublic;
+        this.langAvailable = availableLanguages;
         this.setCurrentLanguageName();
         this.authService.signOut();
         
