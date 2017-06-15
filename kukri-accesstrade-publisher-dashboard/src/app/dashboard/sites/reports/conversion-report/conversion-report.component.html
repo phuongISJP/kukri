@@ -74,10 +74,10 @@
               </thead>
               <tbody>
                 <ng-container *ngFor="let conversionReport of conversionReports">
-                  <tr>
+                  <tr [class.clickable]="conversionReport.products.length > 0" (click)="toggleConversion(conversionReport.verificationId)">
                     <td class="text-center">
-                        <button *ngIf="conversionReport.products && conversionReport.products.length > 0 && selectedConversionTransactionId != conversionReport.verificationId" (click)="selectConversion(conversionReport.verificationId)" type="button" class="btn btn-info fa fa-plus icon small" title="Banner"></button>
-                        <button *ngIf="conversionReport.products && conversionReport.products.length > 0 && selectedConversionTransactionId == conversionReport.verificationId" (click)="unselectConversion()" type="button" class="btn btn-info fa fa-minus icon small" title="Banner"></button>
+                        <button *ngIf="conversionReport.products.length > 0 && selectedConversionTransactionId != conversionReport.verificationId" type="button" class="btn btn-info fa fa-plus icon small" title="Banner"></button>
+                        <button *ngIf="conversionReport.products.length > 0 && selectedConversionTransactionId == conversionReport.verificationId" type="button" class="btn btn-info fa fa-minus icon small" title="Banner"></button>
                     </td>
                     <td class="text-left">{{conversionReport.campaignName}}</td>
                     <td class="text-left">{{conversionReport.verificationId}}</td>
@@ -103,8 +103,8 @@
                           <td class="text-left">{{product.categoryId}}</td>
                           <td class="text-left">{{product.id}}</td>
                           <td class="text-right">{{product.quantity}}</td>
-                          <td class="text-right">{{product.unitPrice}}</td>
-                          <td class="text-right">{{product.reward}}</td>
+                          <td class="text-right">{{product.unitPrice | thousandsSeparator}}</td>
+                          <td class="text-right">{{product.reward | thousandsSeparator}}</td>
                         </tr>
                       </table>
                     </td>

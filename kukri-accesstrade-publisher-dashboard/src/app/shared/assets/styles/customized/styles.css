@@ -238,9 +238,9 @@
 }
 
 /*
-  Label styles
+  Cursor styles
 */
-.label-clickable {
+.clickable {
     cursor: pointer;
 }
 

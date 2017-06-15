@@ -71,11 +71,11 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         }
     }
     
-    selectConversion( conversionTransactionId: string ) {
-        this.selectedConversionTransactionId = conversionTransactionId;
-    }
-    
-    unselectConversion() {
-        this.selectedConversionTransactionId = "";
+    toggleConversion( conversionTransactionId: string ) {
+        if (this.selectedConversionTransactionId != conversionTransactionId) {
+            this.selectedConversionTransactionId = conversionTransactionId;
+        } else {
+            this.selectedConversionTransactionId = '';
+        }
     }
 }
