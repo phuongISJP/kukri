@@ -4,7 +4,7 @@ import { RouterModule } from '@angular/router';
 import { HttpModule } from '@angular/http';
 import { TranslateModule } from 'ng2-translate';
 import { LoaderModule } from './loader.module';
-import { PopupModule } from './popups.module';
+import { PopupModule } from './popup.module';
 
 @NgModule({
     exports: [
