@@ -12,5 +12,6 @@ export module PaymentStatusIconClass {
     export const confirmed: string = 'ion-checkmark btn-success';
     export const problemReported: string = 'ion-help btn-warning';
 };
-export const InvoiceDefaultFileName:string = "Invoice";
+export const InvoiceDefaultFileName: string = "Invoice";
+export const ExelFileExtension: string = "application/vnd.ms-excel";
 
