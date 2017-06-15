@@ -18,7 +18,7 @@ export class LocalizationService {
    * @result translate all elements of StringArray
    * 
    */
-  loadLocalization(StringArray: string[]): void {
+  localizeArray(StringArray: string[]): void {
     for (let index in StringArray) {
       this.translate.get(StringArray[index]).subscribe((res: string) => {
         StringArray[index] = res;
@@ -28,7 +28,7 @@ export class LocalizationService {
   /**
    * Load translation of single string at once
    */
-  loadLocalizationString(String: string): string {
+  localize(String: string): string {
     this.translate.get(String).subscribe(
       (res: string) => {
         String = res;
@@ -40,7 +40,7 @@ export class LocalizationService {
    * @param {localizationString} the key string in json file;
    * @param {parameters} is json type variable with key and value 
    */
-  loadLocalizationWithParameters(localizationString: string, parameters = {}): Observable<string> {
+  localizeWithParameters(localizationString: string, parameters = {}): Observable<string> {
         if (Object.keys(parameters).length > 0) {
           return this.translate.get(localizationString, parameters);
         }else {

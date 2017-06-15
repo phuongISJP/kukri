@@ -92,7 +92,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     drawTable() {
         let data: any[][] = this.googleChartsService.jsonArrayToDataTable( this.conversionReports, this.dataNames );
         this.googleChartsService.formatToDate( data, conversionReportColumnType.date );
-        this.loadTranslate.loadLocalization(this.tableColumnHeadName);
+        this.loadTranslate.localizeArray(this.tableColumnHeadName);
         data.unshift(this.tableColumnHeadName);
 
         this.tableOptions = {
