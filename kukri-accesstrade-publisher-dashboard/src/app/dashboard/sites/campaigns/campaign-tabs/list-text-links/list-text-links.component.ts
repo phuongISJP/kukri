@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { CreativeService, SiteService, CampaignTabService } from '../../../../../shared/services';
 import { TextLink } from '../../../../../shared/models';
 import { campaignTab } from '../../../../../shared/constants';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'list-text-links.component.html'
@@ -18,7 +19,12 @@ export class ListTextLinksComponent {
     textLinks: TextLink[] = [];
     isCustomCreativeAvailable: boolean = false;
 
-    constructor( private creativeService: CreativeService, private siteService: SiteService, private campaignTabService: CampaignTabService, private route: ActivatedRoute ) { }
+    constructor(
+        private creativeService: CreativeService,
+        private siteService: SiteService,
+        private campaignTabService: CampaignTabService,
+        private route: ActivatedRoute,
+        private translate: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;

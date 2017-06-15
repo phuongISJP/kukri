@@ -4,6 +4,7 @@ import { CreativeReport, CreativeReportConditions } from '../../../../shared/mod
 import { googleChartsBarChartColumn, googleChartsBarChart, googleChartsTable, reportColumnType, reportColumnName, creativeReportChartSeriesNames, creativeReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'creative-report.component.html'
@@ -23,7 +24,6 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     chartOptions: any;
     barNumberOption: any = googleChartsBarChart.barNumberOption;
     isFullChartShown: boolean = false;
-
     constructor(
         private reportService: ReportService,
         private googleChartsService: GoogleChartsService,
@@ -31,7 +31,8 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         momentService: MomentService,
         creativeService: CreativeService,
         siteService: SiteService,
-        campaignService: CampaignService ) {
+        campaignService: CampaignService,
+        private translate: TranslateService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.creativeName];

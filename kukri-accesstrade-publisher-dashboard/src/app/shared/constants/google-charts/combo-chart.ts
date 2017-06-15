@@ -31,7 +31,7 @@ export module googleChartsComboChart {
         },
         chartArea: {
             top: 20,
-            bottom: 20,
+            bottom: 25,
             left: 100,
             right: 100,
             width: "100%",

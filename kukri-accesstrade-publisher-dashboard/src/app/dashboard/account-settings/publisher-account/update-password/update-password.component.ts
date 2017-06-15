@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Password } from '../../../../shared/models';
 import { PublisherAccountService, StringService} from '../../../../shared/services';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'update-password.component.html'
@@ -16,7 +17,7 @@ export class UpdatePasswordComponent {
     isFailed: boolean = false;
     isUpdated: boolean = false;
 
-    constructor( private router: Router, private route: ActivatedRoute, private stringService: StringService, private publisherAccountService: PublisherAccountService ) { }
+    constructor( private router: Router, private route: ActivatedRoute, private stringService: StringService, private publisherAccountService: PublisherAccountService, private translate: TranslateService ) { }
     
     update() {
         this.isLoading = true;

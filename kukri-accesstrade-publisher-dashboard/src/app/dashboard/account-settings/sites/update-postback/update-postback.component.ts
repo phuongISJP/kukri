@@ -3,6 +3,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { Postback, PostbackParameter, ItemGroup, Item, SubIdGroup } from '../../../../shared/models';
 import { SiteService } from '../../../../shared/services';
 import { postbackParameterTypes, postbackParameterTypeValue } from '../../../../shared/constants';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'update-postback.component.html'
@@ -35,7 +36,7 @@ export class UpdatePostbackComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
 
-    constructor( private router: Router, private route: ActivatedRoute, private siteService: SiteService ) { }
+    constructor( private router: Router, private route: ActivatedRoute, private siteService: SiteService, private translate: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -47,7 +48,7 @@ export class UpdatePostbackComponent {
                 .flatMap(( postbackConversionDataTypes: Item[] ) => {
                     // Conversion data types selector
                     for ( let conversionDataType of postbackConversionDataTypes ) {
-                        let conversionDataTypeForSelector = new ItemGroup( conversionDataType.toString() );
+                        let conversionDataTypeForSelector = new ItemGroup( conversionDataType.value.toString() );
                         this.conversionDataTypesForSelector.push( conversionDataTypeForSelector );
                     }
                     this.selectedConversionDataType = this.conversionDataTypesForSelector[0];

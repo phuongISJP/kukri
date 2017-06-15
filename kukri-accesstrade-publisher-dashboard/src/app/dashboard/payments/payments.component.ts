@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, transition} from '@angular/core';
 
 import { CreativeService, SiteService, PaymentsService, CampaignService, MomentService, DateRangePickerService } from '../../shared/services'
 import { Payment, Month, MonthlyReportConditions } from '../../shared/models';
@@ -6,6 +6,7 @@ import { ThousandsSeparatorPipe } from '../../shared/pipes';
 import { env } from '../../../environments/environment';
 import { PaymentStatus, monthlyReportDefaultFromMonthsBefore, localStorageName, datePipeMonthFormat } from '../../shared/constants'
 import { MonthBasedReportComponent } from '../sites/reports/month-based-report.component';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'payments.component.html'
@@ -31,7 +32,8 @@ export class PaymentsComponent extends MonthBasedReportComponent {
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
-        momentService: MomentService ) {
+        momentService: MomentService,
+        private translate: TranslateService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
     }
     

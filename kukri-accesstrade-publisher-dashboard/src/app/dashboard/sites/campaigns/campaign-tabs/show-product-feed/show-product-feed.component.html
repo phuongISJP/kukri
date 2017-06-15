@@ -1,27 +1,27 @@
-<div *ngIf="isFailed" class="alert alert-danger">Failed to show/copy the product feed. Please try again.</div>
-<div *ngIf="isCopied" class="alert alert-success">URL of {{productFeedUrl}} has been copied.</div>
+<div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show/copy the product feed." | translate}} {{"Please try again." | translate}}</div>
+<div *ngIf="isCopied" class="alert alert-success">{{"show_product_feed_alert_success" | translate:{show_product_feed_url : productFeedUrl} }}</div>
 <table class="table table-hover">
   <thead>
     <tr>
-      <th class="col-md-1">Url</th>
-      <th class="col-md-1">Actions</th>
+      <th class="col-md-1">{{"URL" | translate}}</th>
+      <th class="col-md-1">{{"Actions" | translate}}</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
         <ul *ngIf="productFeedUrl">
-          <li>Product Feed Url</li>
+          <li>{{"Product Feed URL" | translate}}</li>
           {{productFeedUrl}}
         </ul>
         <div *ngIf="!productFeedUrl" class="alert alert-warning">
-          No product feed is available for this campaign.
+          {{"No product feed is available for this campaign." | translate}}
         </div>
       </td>
       <td>
         <h3 *ngIf="productFeedUrl">
-          <button clip="{{productFeedUrl}}" class="btn btn-info fa fa-copy icon" title="Copy" type="button" (onClip)="onCopy($event)"></button>
-          <a href="{{productFeedUrl}}"><button class="btn btn-success fa fa-download icon" title="Download" type="button"></button></a>
+          <button clip="{{productFeedUrl}}" class="btn btn-info fa fa-copy icon" title='{{"Copy" | translate}}' type="button" (onClip)="onCopy($event)"></button>
+          <a href="{{productFeedUrl}}"><button class="btn btn-success fa fa-download icon" title='{{"Download" | translate}}' type="button"></button></a>
         </h3>
       </td>
     </tr>

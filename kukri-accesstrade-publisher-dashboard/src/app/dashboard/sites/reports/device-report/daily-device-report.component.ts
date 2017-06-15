@@ -5,6 +5,7 @@ import { DailyDeviceReport, DailyDeviceReportConditions } from '../../../../shar
 import { googleChartsTable, reportColumnName, dailyDeviceReportTableColumnNames, dailyDeviceReportChartSeriesNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
 import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'daily-device-report.component.html'
@@ -31,7 +32,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
-        momentService: MomentService ) {
+        momentService: MomentService, private translate: TranslateService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];

@@ -5,11 +5,13 @@ import { RouterModule } from '@angular/router';
 import { HttpModule } from "@angular/http";
 import { AppComponent } from './app.component';
 import { routes } from './app.routes';
+import { TranslateService, TranslateModule } from 'ng2-translate';
 
 import { SignInModule } from './sign-in/sign-in.module';
 import { SignUpModule } from './sign-up/sign-up.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { ScrollService } from './shared/services';
+import { LanguageSwitchService } from "./shared/services/switch-lang/language-switch.service";
 
 @NgModule({
     imports: [
@@ -18,7 +20,8 @@ import { ScrollService } from './shared/services';
         RouterModule.forRoot(routes, { useHash: true }),
         SignInModule,
         SignUpModule,
-        DashboardModule
+        DashboardModule,
+        TranslateModule.forRoot()
     ],
     declarations: [
         AppComponent
@@ -28,7 +31,9 @@ import { ScrollService } from './shared/services';
         provide: APP_BASE_HREF,
         useValue: '/'
     },
-    ScrollService],
+    ScrollService,
+    TranslateService,
+    LanguageSwitchService],
     bootstrap: [AppComponent]
 })
 export class AppModule { }

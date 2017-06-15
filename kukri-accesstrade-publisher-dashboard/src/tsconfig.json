@@ -16,6 +16,5 @@
     "typeRoots": [
       "../node_modules/@types"
     ]
-  },
-  "angularCompilerOptions": { "genDir": "i18n" }
+  }
 }

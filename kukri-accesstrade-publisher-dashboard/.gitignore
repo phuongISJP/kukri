@@ -14,7 +14,7 @@
 .classpath
 *.launch
 .settings/
-
+kukri-accesstrade-publisher-dashboard.iml
 # misc
 /.sass-cache
 /connect.lock

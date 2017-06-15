@@ -1,8 +1,11 @@
 import { Component } from '@angular/core';
+import { TranslateService } from 'ng2-translate';
 
 import { SummaryReports, Campaign, Notification } from "../../shared/models";
-import { ReportService, NumberService, CampaignService, NotificationService } from '../../shared/services';
+import { ReportService, NumberService, CampaignService, NotificationService, SiteService } from '../../shared/services';
 import { summaryReportDecimalFormat, summaryReportPercentageFormat, notificationType } from '../../shared/constants';
+import {Site} from "../../shared/models/account-settings/site.model";
+import {siteStatus} from "../../shared/constants/account-settings";
 
 @Component( {
     templateUrl: 'top.component.html'
@@ -23,7 +26,10 @@ export class TopComponent {
         private reportService: ReportService,
         private numberService: NumberService,
         private campaignService: CampaignService,
-        private notificationService: NotificationService ) { }
+        private notificationService: NotificationService,
+        private translate: TranslateService,
+        private siteService: SiteService) {
+    }
 
     ngOnInit() {
         this.isLoading = true;
@@ -50,4 +56,5 @@ export class TopComponent {
                 this.isLoading = false;
             });
     }
+
 }

@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ItemGroup, Item, Campaign, Checkbox } from '../../../../shared/models';
-import { categoryGroups, hasCategoryChildren, campaignTypes, affiliationStatuses, affiliationStatus, selfConversionRestriction, campaignTab } from '../../../../shared/constants';
+import { categoryGroups, hasCategoryChildren, campaignTypes, affiliationStatuses, affiliationStatus, selfConversionRestriction, campaignTab, affiliationStatusLocalization } from '../../../../shared/constants';
 import { CampaignService, SiteService, CheckboxService, CampaignTabService } from '../../../../shared/services';
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'campaign-advanced-search.component.html',
@@ -24,6 +25,7 @@ export class CampaignAdvancedSearchComponent {
     isLoading: boolean;
     isFailed: boolean;
     isApplied: boolean;
+    affiliationStatusLocalization = affiliationStatusLocalization;
 
     constructor(
         private route: ActivatedRoute, 
@@ -31,12 +33,13 @@ export class CampaignAdvancedSearchComponent {
         private campaignService: CampaignService,
         private siteService: SiteService,
         private checkboxService: CheckboxService,
-        private checkboxFilterPipe: CheckboxFilterPipe ) { }
+        private checkboxFilterPipe: CheckboxFilterPipe,
+        private translate: TranslateService ) { }
 
     ngOnInit() {
         this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes );
         this.affiliationStatuses = this.checkboxService.initCheckboxes( affiliationStatuses );
-        
+
         this.route.params.subscribe( params => {
             this.keyword = params['name'];
             let campaignId: number = parseInt(params['id']);
@@ -50,9 +53,9 @@ export class CampaignAdvancedSearchComponent {
 
     search() {
         this.isLoading = true;
+
         let selectedCampaignTypes: Checkbox[] = this.checkboxFilterPipe.transform( this.campaignTypes );
         let selectedAffiliationStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.affiliationStatuses );
-
         this.campaignService.searchCampaigns(
             this.siteService.getCurrentSiteId(),
             this.keyword,
@@ -108,4 +111,5 @@ export class CampaignAdvancedSearchComponent {
     showCampaign(id: number, name: string, tab: string, isAffiliated: boolean = true) {
         this.campaignTabService.selectCampaign(id, name, tab, isAffiliated);
     }
+
 }

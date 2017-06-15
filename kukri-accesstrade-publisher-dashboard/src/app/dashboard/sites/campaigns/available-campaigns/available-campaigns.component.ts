@@ -3,12 +3,13 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { Campaign } from '../../../../shared/models';
 import { CampaignService, SiteService, CampaignTabService } from '../../../../shared/services';
 import { selfConversionRestriction, campaignTab } from '../../../../shared/constants';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
-    templateUrl: 'new-campaigns.component.html'
+    templateUrl: 'available-campaigns.component.html'
 })
 
-export class NewCampaignsComponent {
+export class AvailableCampaignsComponent {
     selfConversionRestriction: any = selfConversionRestriction;
     campaignTab: any = campaignTab;
     campaigns: Campaign[] = [];
@@ -17,7 +18,13 @@ export class NewCampaignsComponent {
     isFailed: boolean;
     isApplied: boolean;
 
-    constructor( private campaignTabService: CampaignTabService, private router: Router, private route: ActivatedRoute, private campaignService: CampaignService, private siteService: SiteService ) { }
+    constructor(
+        private campaignTabService: CampaignTabService,
+        private router: Router,
+        private route: ActivatedRoute,
+        private campaignService: CampaignService,
+        private siteService: SiteService,
+        private translate: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;

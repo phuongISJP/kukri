@@ -22,7 +22,15 @@ export module affiliationStatus {
     export const rejected: string = 'REJECTED';
     export const canceled: string = 'CANCELED';
 };
-export const affiliationStatuses: string[] = [affiliationStatus.unaffiliated, affiliationStatus.approved, affiliationStatus.applying, affiliationStatus.rejected, affiliationStatus.canceled];
+export const affiliationStatuses: string[] = [affiliationStatus.unaffiliated, affiliationStatus.approved, affiliationStatus.applying, affiliationStatus.rejected];
+export module affiliationStatusLocalization{
+    export const NEW: string = 'Available Campaigns';
+    export const APPROVED: string = 'Affiliated Campaigns';
+    export const APPLYING: string = 'Applied Campaigns';
+    export const REJECTED: string = 'Rejected Campaigns';
+    export const CANCELED: string = 'CANCELED';
+}
+
 export module affiliationStatusIconClass {
     export const unaffiliated: string = 'btn-success ion ion-star';
     export const applying: string = 'btn-primary ion-ios-clock';
@@ -70,3 +78,8 @@ export module budgetType {
     export const clickReward: string = 'CLICK_REWARD';
     export const dailySalesCount: string = 'DAILY_SALES_COUNT';
 }
+
+/**
+ * Regular expression
+ */
+export const defaultAcceptedLandingUrlsPattern: string = ".*";

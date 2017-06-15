@@ -1,14 +1,14 @@
 <div class="col-md-12">
   <div class="panel background mb20 table-responsive">
     <div class="panel-heading">
-      <h4 class="mb5 left">Monthly Report</h4>
+      <h4 class="mb5 left">{{"Monthly Report" | translate}}</h4>
     </div>
     <div class="panel-body">
       <hr>
       <form role="form" class="form-horizontal ng-pristine ng-valid">
         <div class="row">
           <div class="form-group">
-            <label class="col-md-1 control-label">Period</label>
+            <label class="col-md-1 control-label">{{"Period" | translate}}</label>
             <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
               <input daterangepicker name="monthRangePicker" class="form-control" [options]="monthRangePicker.options" [ngModel]="monthRangePicker.range" (selected)="onMonthRangeSelected($event)" />
             </div>
@@ -16,7 +16,7 @@
               <span class="ui-checkbox ui-checkbox-success">
                 <label class="ui-checkbox-inline">
                   <input type="checkbox" name="isMonthRangeComparison" [(ngModel)]="conditions.isMonthRangeComparison">
-                  <span>Compare with</span>
+                  <span>{{"Compare with" | translate}}</span>
                 </label>
               </span>
             </label>
@@ -27,42 +27,42 @@
         </div>
         <div class="row">
           <div class="form-group">
-            <label class="col-md-1 control-label">Campaign</label>
+            <label class="col-md-1 control-label">{{"Campaign" | translate}}</label>
             <div class="col-md-3">
               <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="loadCreatives($event)"></single-autocomplete>
             </div>
-            <label class="col-md-2 control-label">Conversion status</label>
+            <label class="col-md-2 control-label">{{"Conversion status" | translate}}</label>
             <div class="col-md-3 control-label">
               <div class="ui-radio ui-radio-success text-left">
                 <label class="ui-radio-inline">
                   <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.all}}" [(ngModel)]="conditions.selectedConversionStatus">
-                  <span>Occurred</span>
+                  <span>{{"Occurred" | translate}}</span>
                 </label>
                 <label class="ui-radio-inline">
                   <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.approved}}" [(ngModel)]="conditions.selectedConversionStatus">
-                  <span>Approved</span>
+                  <span>{{"Approved" | translate}}</span>
                 </label>
               </div>
             </div>
             <div class="col-md-1 control-label"></div>
             <div class="col-md-1 control-label">
-              <button class="btn btn-success" type="button" (click)="showReport()">Show Report</button>
+              <button class="btn btn-success" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
             </div>
           </div>
         </div>
       </form>
     </div>
     <div class="panel-body">
-      <div *ngIf="this.customReport && this.customReport.length == 0">No report data is available for these criteria at the moment.</div>
+      <div *ngIf="this.customReport && this.customReport.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && chartSeriesNames">
           <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-danger]="!isInMonthRangeComparison" [class.btn-purple]="isInMonthRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
-            {{chartSeriesName}}
+            {{chartSeriesName | translate}}
             <span class="caret"></span>
           </button>
           <ul class="dropdown-menu">
             <li *ngFor="let name of chartSeriesNames">
-              <a href="javascript:;" (click)="onChartSeriesChanged(name)">{{name}}</a>
+              <a href="javascript:;" (click)="onChartSeriesChanged(name)">{{name | translate}}</a>
             </li>
           </ul>
         </div>
@@ -71,12 +71,12 @@
       <label *ngIf="!isInMonthRangeComparison" class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && chartSeriesNames">
           <button *ngIf="comparisonChartSeriesName" class="btn btn-info btn-legend" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
-            {{comparisonChartSeriesName}}
+            {{comparisonChartSeriesName | translate}}
             <span class="caret"></span>
           </button>
           <ul class="dropdown-menu">
             <li *ngFor="let comparisonName of chartSeriesNames">
-              <a href="javascript:;" (click)="onComparisonChartSeriesChanged(comparisonName)">{{comparisonName}}</a>
+              <a href="javascript:;" (click)="onComparisonChartSeriesChanged(comparisonName)">{{comparisonName | translate}}</a>
             </li>
           </ul>
         </div>

@@ -3,37 +3,37 @@
         <div class="col-md-12">
             <div class="panel panel-default panel-hovered panel-stacked mb20">
                 <div class="panel-body">
-                  <h3>Payments</h3>
+                  <h3>{{"Payments" | translate}}</h3>
                   <hr>
-                  <div *ngIf="isProblemReported" class="alert alert-success">Thank you for your problem report. We will check and contact with you later.</div>
-                  <div *ngIf="isPaymentRequested" class="alert alert-success">Thank you for your payment request. We will transfer the reward to you on the next payment day.</div>
-                  <div *ngIf="isPaymentConfirmed" class="alert alert-success">Thank you for your confirmation of the payment.</div>
-                  <div *ngIf="isFailed" class="alert alert-danger">The action is failed. Please try again.</div>
-                  <div *ngIf="!isProblemReported && hasReportedProblem" class="alert alert-danger">A problem with the payment for {{reportedProblemMonth | date: datePipeMonthFormat}} has been reported. We will check and contact you later.</div>
+                  <div *ngIf="isProblemReported" class="alert alert-success">{{"Thank you for your problem report. We will check and contact with you later." | translate}}</div>
+                  <div *ngIf="isPaymentRequested" class="alert alert-success">{{"Thank you for your payment request. We will transfer the reward to you on the next payment day." | translate}}</div>
+                  <div *ngIf="isPaymentConfirmed" class="alert alert-success">{{"Thank you for your confirmation of the payment." | translate}}</div>
+                  <div *ngIf="isFailed" class="alert alert-danger">{{"The action is failed." | translate}} {{"Please try again." | translate}}</div>
+                  <div *ngIf="!isProblemReported && hasReportedProblem" class="alert alert-danger" >{{"transReportedProblemMonth" | translate:{transReportedProblemMonth : (reportedProblemMonth | date: datePipeMonthForma)} }}</div>
                   <form role="form" class="form-horizontal ng-pristine ng-valid">
                     <div class="form-group">
-                      <label class="col-md-12">The minimum amount for a payment request is {{minimumAmount | currency}}</label>
+                      <label class="col-md-12">{{"payment_minimum_amount_request" | translate:{payment_minimum_amount_request : (minimumAmount | currency)} }}</label>
                     </div>
                     <div class="form-group">
-                      <label class="col-md-1 control-label">Period</label>
+                      <label class="col-md-1 control-label">{{"Period" | translate}}</label>
                       <div class="col-md-3">
                         <input daterangepicker name="monthRangePicker" class="form-control" [options]="monthRangePicker.options" [ngModel]="monthRangePicker.range" (selected)="onMonthRangeSelected($event)" />
                       </div>
                       <div class="col-md-1">
-                        <button class="btn btn-success" type="button" (click)="searchPayments()">Show Report</button>
+                        <button class="btn btn-success" type="button" (click)="searchPayments()">{{"Show Report" | translate}}</button>
                       </div>
                     </div>
                     <table class="table table-striped">
                       <thead>
                         <tr>
                           <!-- <th></th> --> <!-- checkbox header for download invoice -->
-                          <th class="text-center">Month</th>
-                          <th class="text-center">Reward</th>
-                          <th class="text-center">Unpaid Amount</th>
-                          <th class="text-center">Paid Amount</th>
-                          <th class="text-center">Status</th>
-                          <th class="text-center">Paid Month</th>
-                          <th class="text-center">Actions</th>
+                          <th class="text-center">{{"Month" | translate}}</th>
+                          <th class="text-center">{{"Reward" | translate}}</th>
+                          <th class="text-center">{{"Unpaid Amount" | translate}}</th>
+                          <th class="text-center">{{"Paid Amount" | translate}}</th>
+                          <th class="text-center">{{"Status" | translate}}</th>
+                          <th class="text-center">{{"Paid Month" | translate}}</th>
+                          <th class="text-center">{{"Payments" | translate}}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -57,9 +57,9 @@
                             <div *ngIf="payment.status == paymentStatus.paid">{{payment.paymentMonth | date: datePipeMonthFormat}}</div>
                           </td>
                           <td align="center">
-                            <button type="button" class="btn btn-primary fa fa-usd icon" *ngIf="!hasReportedProblem && payment.status == paymentStatus.unpaid && payment.unpaidAmount >= minimumAmount && payment.isLastUnpaid" title="Request Payment" (click)="confirmPaymentsRequest(payment)"></button>
-                            <button type="button" class="btn btn-success fa fa-check icon" *ngIf="!hasReportedProblem && payment.status == paymentStatus.paid && payment.isLastPaid" title="Confirm Payment" (click)="confirmPaymentConfirmationRequest(payment)"></button>
-                            <button type="button" class="btn btn-warning fa fa-question icon" *ngIf="!hasReportedProblem && payment.status != paymentStatus.problemReported" title="Report Problem" (click)="confirmProblemReport(payment)"></button>
+                            <button type="button" class="btn btn-primary fa fa-usd icon" *ngIf="!hasReportedProblem && payment.status == paymentStatus.unpaid && payment.unpaidAmount >= minimumAmount && payment.isLastUnpaid" title="{{'Request Payment' | translate}}" (click)="confirmPaymentsRequest(payment)"></button>
+                            <button type="button" class="btn btn-success fa fa-check icon" *ngIf="!hasReportedProblem && payment.status == paymentStatus.paid && payment.isLastPaid" title="{{'Confirm Payment' | translate}}" (click)="confirmPaymentConfirmationRequest(payment)"></button>
+                            <button type="button" class="btn btn-warning fa fa-question icon" *ngIf="!hasReportedProblem && payment.status != paymentStatus.problemReported" title="{{'Report Problem' | translate}}" (click)="confirmProblemReport(payment)"></button>
                           </td>
                         </tr>
                       </tbody>

@@ -2,7 +2,8 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CreativeService, SiteService } from '../../../../../shared/services';
 import { CustomCreative, SubId, SubIdGroup, AcceptedUrls } from '../../../../../shared/models';
-import { siteSubIdLimit } from '../../../../../shared/constants';
+import { siteSubIdLimit, defaultAcceptedLandingUrlsPattern } from '../../../../../shared/constants';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'list-custom-creatives.component.html'
@@ -27,7 +28,7 @@ export class ListCustomCreativesComponent {
     acceptedLandingUrlsPattern: string;
     acceptedImageUrlsPattern: string;
 
-    constructor( private creativeService: CreativeService, private siteService: SiteService, private route: ActivatedRoute ) { }
+    constructor( private creativeService: CreativeService, private siteService: SiteService, private route: ActivatedRoute, private translate: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -38,6 +39,7 @@ export class ListCustomCreativesComponent {
                 this.customCreatives = customCreatives;
                 return this.creativeService.getCustomCreativeAcceptedUrls( this.siteId, this.campaignId );
             }).flatMap(( acceptedUrls: AcceptedUrls ) => {
+
                 this.acceptedUrls = acceptedUrls;
                 
                 let acceptedLandingUrlsPatterns: string[] = [];
@@ -46,9 +48,16 @@ export class ListCustomCreativesComponent {
                     acceptedLandingUrlsPatterns.push(this.acceptedUrls.landingUrls[i].validationValue);
                     acceptedImageUrlsPatterns.push(this.acceptedUrls.imageUrls[i].validationValue);
                 }
+
                 this.acceptedLandingUrlsPattern = acceptedLandingUrlsPatterns.join('|');
                 this.acceptedImageUrlsPattern = acceptedImageUrlsPatterns.join('|');
-                
+                if(!this.acceptedLandingUrlsPattern.trim()){
+                    this.acceptedLandingUrlsPattern = defaultAcceptedLandingUrlsPattern;
+                }
+                if(!this.acceptedImageUrlsPattern.trim()){
+                    this.acceptedImageUrlsPattern = defaultAcceptedLandingUrlsPattern;
+                }
+
                 return this.siteService.listSubIds( this.siteId );
             })
             .subscribe(( subIdGroup: SubIdGroup ) => {

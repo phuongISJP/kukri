@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Campaign } from '../../../../shared/models';
 import { CampaignService, SiteService, CampaignTabService } from '../../../../shared/services';
 import { selfConversionRestriction, campaignTab } from '../../../../shared/constants';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'applied-campaigns.component.html'
@@ -15,7 +16,7 @@ export class AppliedCampaignsComponent {
     isLoading: boolean;
     isFailed: boolean;
 
-    constructor( private campaignTabService: CampaignTabService, private campaignService: CampaignService, private siteService: SiteService ) { }
+    constructor( private campaignTabService: CampaignTabService, private campaignService: CampaignService, private siteService: SiteService, private translate: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { siteStatus } from "../../shared/constants";
 import { Site } from "../../shared/models";
 import { SiteService } from '../../shared/services';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'sites.component.html'
@@ -13,7 +14,7 @@ export class SitesComponent {
     isLoading: boolean = false;
     isFailed: boolean;
 
-    constructor( private siteService: SiteService ) { }
+    constructor( private siteService: SiteService, private translate: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;

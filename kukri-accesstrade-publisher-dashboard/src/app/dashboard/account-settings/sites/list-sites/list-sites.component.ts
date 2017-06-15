@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { siteStatus } from "../../../../shared/constants";
 import { Site } from "../../../../shared/models";
 import { SiteService } from '../../../../shared/services';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'list-sites.component.html'
@@ -16,7 +17,7 @@ export class ListSiteComponent {
     isDeletionModalVisible = false;
     siteToDelete: Site = new Site();
     
-    constructor( private siteService: SiteService ) { }
+    constructor( private siteService: SiteService, private translate: TranslateService ) { }
     
     ngOnInit() {
         this.isLoading = true;

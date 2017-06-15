@@ -1,17 +1,13 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
 import { ClipModule } from 'ng2-clip';
-import { LoaderModule } from '../../../../../shared/modules';
+import { BaseModule  } from '../../../../../shared/modules';
 
 import { ListBannersComponent } from './list-banners.component';
 
 @NgModule( {
     imports: [
-        CommonModule,
-        RouterModule,
+        BaseModule ,
         ClipModule,
-        LoaderModule
     ],
     declarations: [ListBannersComponent],
     exports: [ListBannersComponent]

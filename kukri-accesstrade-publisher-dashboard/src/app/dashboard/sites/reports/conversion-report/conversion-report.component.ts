@@ -4,6 +4,9 @@ import { ReportService, CreativeService, CampaignService, SiteService, DateRange
 import { Campaign, ItemGroup, Item, ConversionReportConditions, ConversionReport } from '../../../../shared/models'
 import { ThousandsSeparatorPipe } from '../../../../shared/pipes';
 import { DateBasedReportComponent } from '../date-based-report.component';
+import { TranslateService } from 'ng2-translate';
+import {forEach} from "@angular/router/src/utils/collection";
+import {LoadTranslateService} from "../../../../shared/services/load-translate/translate.service";
 
 @Component( {
     templateUrl: 'conversion-report.component.html'
@@ -23,7 +26,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             siteService: SiteService,
             campaignService: CampaignService,
             dateRangePickerService: DateRangePickerService,
-            momentService: MomentService) {
+            momentService: MomentService,
+            private translate: TranslateService, private  loadTranslate: LoadTranslateService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
     }
     

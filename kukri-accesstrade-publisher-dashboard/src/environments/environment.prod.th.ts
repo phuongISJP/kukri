@@ -4,4 +4,5 @@ export module env {
     export const countryCode: string = 'TH';
     export const currencyCode: string = 'THB';
     export const minimumAmount: number = 500;
+    export const googleAnalyticsTrackingId: string = 'UA-99603987-2';
 };

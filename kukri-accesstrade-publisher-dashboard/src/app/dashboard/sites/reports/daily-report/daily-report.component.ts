@@ -4,6 +4,8 @@ import { DailyReports, DailyReport, DailyReportConditions } from '../../../../sh
 import { dailyReportChartSeriesNames, reportColumnName, reportColumnType, dailyReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
+import { TranslateService } from 'ng2-translate';
+import {LoadTranslateService} from "../../../../shared/services/load-translate/translate.service";
 
 @Component( {
     templateUrl: 'daily-report.component.html'
@@ -23,7 +25,6 @@ export class DailyReportComponent extends DateBasedReportComponent {
     chartSeriesNames: string[];
     comparisonChartSeriesName: string;
     chartOptions: any;
-
     constructor(
         private reportService: ReportService,
         private googleChartsService: GoogleChartsService,
@@ -31,13 +32,15 @@ export class DailyReportComponent extends DateBasedReportComponent {
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
-        momentService: MomentService ) {
+        momentService: MomentService, private translate: TranslateService, private loadTranslate:LoadTranslateService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
         this.chartSeriesNames = dailyReportChartSeriesNames;
+
+
     }
 
     ngOnInit() {
@@ -122,6 +125,9 @@ export class DailyReportComponent extends DateBasedReportComponent {
             this.comparisonChartSeriesName,
             isColumnPercentageType,
             isComparisonColumnPercentageType,
-            this.isInDateRangeComparison )
+            this.isInDateRangeComparison );
+
     }
+
+
 }

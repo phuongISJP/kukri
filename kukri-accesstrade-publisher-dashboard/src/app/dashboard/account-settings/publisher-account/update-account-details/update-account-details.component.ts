@@ -5,6 +5,7 @@ import { accountTypes, genderTypes, countryCodes } from '../../../../shared/cons
 import { PublisherAccountService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { env } from '../../../../../environments/environment';
 import * as moment from 'moment';
+import { TranslateService } from 'ng2-translate';
 
 
 @Component({
@@ -38,7 +39,9 @@ export class UpdateAccountDetailsComponent {
     constructor( private router: Router,
             private publisherAccountService: PublisherAccountService,
             private momentService: MomentService,
-            private dateRangePickerService: DateRangePickerService ) {}
+            private dateRangePickerService: DateRangePickerService,
+            private translate: TranslateService
+    ) {}
 
     ngOnInit() {
         this.isLoading = true;

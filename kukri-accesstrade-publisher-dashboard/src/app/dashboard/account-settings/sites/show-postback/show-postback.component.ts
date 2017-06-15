@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Postback, PostbackParameter } from '../../../../shared/models';
 import { SiteService } from '../../../../shared/services';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'show-postback.component.html'
@@ -14,7 +15,7 @@ export class ShowPostbackComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
 
-    constructor( private route: ActivatedRoute, private siteService: SiteService ) { }
+    constructor( private route: ActivatedRoute, private siteService: SiteService, private translate: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;

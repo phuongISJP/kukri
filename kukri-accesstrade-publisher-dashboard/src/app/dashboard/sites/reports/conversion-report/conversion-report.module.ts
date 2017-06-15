@@ -1,17 +1,13 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { ConversionReportComponent } from './conversion-report.component';
-import { SingleAutocompleteModule, LoaderModule, DateRangePickerModule, PipesModule } from '../../../../shared/modules';
+import { SingleAutocompleteModule, BaseModule, DateRangePickerModule, PipesModule } from '../../../../shared/modules';
 import { ThousandsSeparatorPipe } from '../../../../shared/pipes';
 
 @NgModule({
     imports: [
-        CommonModule,
-        RouterModule,
+        BaseModule,
         DateRangePickerModule,
-        LoaderModule,
         SingleAutocompleteModule,
         FormsModule,
         PipesModule],
