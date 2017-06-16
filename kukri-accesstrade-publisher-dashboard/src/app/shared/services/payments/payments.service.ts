@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import 'rxjs/Rx' ;
 import { ApiService } from '../common';
 import { Payment, Month } from '../../models';
-import { InvoiceDefaultFileName, ExelFileExtension } from "../../constants/";
+import { invoiceDefaultFileName, excelFileMIMEType } from "../../constants/";
 
 @Injectable()
 export class PaymentsService {
@@ -27,7 +27,7 @@ export class PaymentsService {
     }
 
     downloadInvoice(targetMonths: string): any {
-      return this.apiService.getBinaryFileData(`/v1/publishers/me/payment/invoice?targetMonths=${targetMonths}`, InvoiceDefaultFileName, ExelFileExtension);
+      return this.apiService.getBinaryFileData(`/v1/publishers/me/payment/invoice?targetMonths=${targetMonths}`, invoiceDefaultFileName, excelFileMIMEType);
     }
 
 }
