@@ -56,6 +56,13 @@ export class CampaignAdvancedSearchComponent {
 
         let selectedCampaignTypes: Checkbox[] = this.checkboxFilterPipe.transform( this.campaignTypes );
         let selectedAffiliationStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.affiliationStatuses );
+
+        if(selectedAffiliationStatuses.length == 0){
+            for (let affiliationStatus of this.affiliationStatuses){
+                this.addStatusCondition(affiliationStatus.name, selectedAffiliationStatuses);
+            }
+        }
+
         this.campaignService.searchCampaigns(
             this.siteService.getCurrentSiteId(),
             this.keyword,
@@ -111,5 +118,19 @@ export class CampaignAdvancedSearchComponent {
     showCampaign(id: number, name: string, tab: string, isAffiliated: boolean = true) {
         this.campaignTabService.selectCampaign(id, name, tab, isAffiliated);
     }
-
+    isStatusChecked(status:string, selectedAffiliationStatuses: Checkbox[]) : boolean{
+        for (let AffiliateStatus of selectedAffiliationStatuses){
+            if (AffiliateStatus.name == status && AffiliateStatus.value == true){
+                return true;
+            }
+        }
+        return false;
+    }
+    addStatusCondition(StatusName : string, selectedAffiliationStatuses: Checkbox[]) : void {
+        if(!this.isStatusChecked(StatusName, selectedAffiliationStatuses))
+        {
+            let checkBoxHolder : Checkbox = new Checkbox(StatusName, true);
+            selectedAffiliationStatuses.push(checkBoxHolder);
+        }
+    }
 }
