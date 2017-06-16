@@ -148,5 +148,5 @@
     </div>
   </div>
 </div>
-<popup [popupConfiguration]="popupConfiguration" [isVisible]="siteService.getCurrentSiteId() == 0"></popup>
+<popup [popupConfiguration]="popupConfiguration" (confirmPopup)="closePopup($event)" [isVisible]="showPopup"></popup>
 <loader [isLoaderVisible]="isLoading"></loader>

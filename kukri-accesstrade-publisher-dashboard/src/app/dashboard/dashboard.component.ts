@@ -20,6 +20,7 @@ export class DashboardComponent {
     hasApprovedSite: boolean = false;
     currentLanguageName: string;
     langAvailable:{};
+    initiatePopupFlag = true;
     
     constructor( private siteService: SiteService, private authService: AuthService,
             private router:Router, private translate: TranslateService, private changeLang: LocalizationService) {
@@ -28,7 +29,9 @@ export class DashboardComponent {
     }
 
     ngOnInit() {
+
         this.setCurrentLanguageName();
+        this.setTopPagePopupFlag();
         if ( this.siteService.getCurrentSiteId() ) {
             this.hasApprovedSite = true;
             this.isLoading = false;
@@ -67,5 +70,9 @@ export class DashboardComponent {
     setLanguage(toLang : string):void{
         this.changeLang.setLanguage(toLang);
         this.setCurrentLanguageName();
+    }
+
+    setTopPagePopupFlag() {
+        localStorage['topPagePopupFlag'] = this.initiatePopupFlag;
     }
 }
