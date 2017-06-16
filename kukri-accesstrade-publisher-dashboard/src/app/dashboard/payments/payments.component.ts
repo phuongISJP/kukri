@@ -27,6 +27,7 @@ export class PaymentsComponent extends MonthBasedReportComponent {
     selectOptions: string[] = [];
     targetMonths: string[];
     errorMessage: string;
+    allowDownload: boolean = false;
 
     constructor( 
         private paymentsService: PaymentsService,
@@ -176,10 +177,12 @@ export class PaymentsComponent extends MonthBasedReportComponent {
         {
             this.selectOptions[payment.rewardApprovedMonth] = event.target.checked;
         }
+        this.isAllowDownload();
     }
 
     selectItem(targetMonth: string, event){
         this.selectOptions[targetMonth] = event.target.checked;
+        this.isAllowDownload();
     }
 
     getSelectedOptions() {
@@ -202,6 +205,18 @@ export class PaymentsComponent extends MonthBasedReportComponent {
         }else {
             this.errorMessage = "Please select periods you want to download";
         }
+    }
+
+    isAllowDownload(){
+        this.allowDownload = !this.isEmptySelected();
+    }
+
+    isEmptySelected(): boolean {
+        this.getSelectedOptions();
+        if (this.targetMonths.length > 0) {
+            return false;
+        }
+        return true;
     }
 
     private resetMessages() {

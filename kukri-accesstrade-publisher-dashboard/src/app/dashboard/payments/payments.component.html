@@ -23,17 +23,16 @@
                       <div class="col-md-1">
                         <button class="btn btn-success" type="button" (click)="searchPayments()">{{"Show Report" | translate}}</button>
                       </div>
-                      <div class="col-md-1">
-                        <button class="btn btn-success" type="button" (click)="downloadInvoice()">{{"Download Invoice" | translate}}</button>
-                      </div>
+
                     </div>
                     <table class="table table-striped">
                       <thead>
                         <tr>
                           <th class="text-center">
+                            <button class="btn btn-success" type="button" [disabled]="!allowDownload" (click)="downloadInvoice()">{{"Download" | translate}}</button>
                             <div class="ui-checkbox ui-checkbox-success">
                               <label class="ui-checkbox-inline">
-                                <input type="checkbox"  (click)="toggleSelectAll($event)">
+                                <input type="checkbox"   (click)="toggleSelectAll($event)">
                                 <span></span>
                               </label>
                             </div>
