@@ -15,7 +15,7 @@ import {} from "./../../../shared/services/";
 
 import { ReportService, GoogleChartsService, DateRangePickerService, SiteService, CreativeService, CheckboxService } from '../../../shared/services';
 import { CheckboxNamesPipe, CheckboxFilterPipe } from '../../../shared/pipes';
-import {LoadTranslateService} from "../../../shared/services/load-translate/translate.service";
+import {LocalizationService} from "../../../shared/services/common/localization.service";
 
 @NgModule({
     imports: [
@@ -30,7 +30,7 @@ import {LoadTranslateService} from "../../../shared/services/load-translate/tran
         CustomReportModule,
         ConversionReportModule
     ],
-    providers: [ReportService, GoogleChartsService, SiteService, CreativeService, CheckboxService, CheckboxNamesPipe, CheckboxFilterPipe, DatePipe, PercentPipe, LoadTranslateService],
+    providers: [ReportService, GoogleChartsService, SiteService, CreativeService, CheckboxService, CheckboxNamesPipe, CheckboxFilterPipe, DatePipe, PercentPipe, LocalizationService],
     declarations: [ReportsComponent],
     exports: [ReportsComponent]
 })
