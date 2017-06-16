@@ -24,8 +24,8 @@ export class PaymentsComponent extends MonthBasedReportComponent {
     hasReportedProblem: boolean;
     reportedProblemMonth: string;
     datePipeMonthFormat: string = datePipeMonthFormat;
-    selectOptions = [];
-    targetMonths = [];
+    selectOptions: string[] = [];
+    targetMonths: string[];
     errorMessage: string;
 
     constructor( 
