@@ -17,7 +17,7 @@ export class ApiService {
 
     /**
      * Send request by GET method and parse response to json.
-     * @param {string} API url path.
+     * @param {string} path - API url path.
      * @return {Observable<any>}
      */
     getData( path: string ): Observable<any> {
@@ -27,12 +27,13 @@ export class ApiService {
                 .catch( this.handleError );
         });
     }
+
     /**
-     * Send request by GET method and get blob type data
-     * @param {string} API url path.
-     * @param {fileName} name of file when download
-     * @param {fileType} type of file when download 
-     * @return {Observable<any>}
+     *
+     * @param {string} path - API url path.
+     * @param {string} fileName - name of file when download
+     * @param {string} fileType - type of file when download
+     * @returns {Observable<R>}
      */
     getBinaryFileData(path: string, fileName:string, fileType: string){
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
@@ -45,8 +46,8 @@ export class ApiService {
 
     /**
      * Send request by POST method and parse response to json.
-     * @param {string} API url path.
-     * @param {any} Data.
+     * @param {string} path API url path.
+     * @param {any} data.
      * @return {Observable<any>}
      */
     postDataAndExtractData( path: string, data: any ): Observable<any> {
@@ -60,8 +61,8 @@ export class ApiService {
     
     /**
      * Send request by POST method and parse response to json and check status.
-     * @param {string} API url path.
-     * @param {any} Data.
+     * @param {string} path - API url path.
+     * @param {any} data.
      * @return {Observable<any>}
      */
     postDataAndExtractDataWithStatus( path: string, data: any ): Observable<any> {
@@ -75,8 +76,8 @@ export class ApiService {
 
     /**
      * Send request by POST method and check response status.
-     * @param {string} API url path.
-     * @param {any} Data.
+     * @param {string} path - API url path.
+     * @param {any} data.
      * @return {Observable<boolean>}
      */
     postDataAndExtractResult( path: string, data: any ): Observable<boolean> {
@@ -90,8 +91,8 @@ export class ApiService {
 
     /**
      * Send request by PUT method and parse response to json.
-     * @param {string} API url path.
-     * @param {any} Data.
+     * @param {string} path - API url path.
+     * @param {any} data.
      * @return {Observable<any>}
      */
     putDataAndExtractData( path: string, data: any ): Observable<any> {
@@ -105,8 +106,8 @@ export class ApiService {
 
     /**
      * Send request by PUT method and check response status.
-     * @param {string} API url path.
-     * @param {any} Data.
+     * @param {string} path - API url path.
+     * @param {any} data.
      * @return {Observable<boolean>}
      */
     putDataAndExtractResult( path: string, data: any ): Observable<boolean> {
@@ -120,8 +121,8 @@ export class ApiService {
     
     /**
      * Send a request with multipart/form-data by PUT method and check response status.
-     * @param {string} API url path
-     * @param {FormData} Form data
+     * @param {string} path - API url path
+     * @param {FormData} formData
      * @return {Observable<boolean>}
      */
     putFormDataAndExtractResult(path:string, formData: FormData): Observable<boolean> {
@@ -133,7 +134,7 @@ export class ApiService {
 
     /**
      * Send request by DELETE method and parse response to json.
-     * @param {string} API url path.
+     * @param {string} path - API url path.
      * @return {Observable<any>}
      */
     deleteData( path: string ): Observable<boolean> {
@@ -147,8 +148,8 @@ export class ApiService {
 
     /**
      * Send request by POST method without JWT and check response status.
-     * @param {string} API url path.
-     * @param {any} Data.
+     * @param {string} path - API url path.
+     * @param {any} data.
      * @return {Observable<any>}
      */
     postDataAndExtractResultWithoutJwt( path: string, data: any ): Observable<boolean> {

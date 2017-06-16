@@ -1,13 +1,19 @@
-import { Response } from '@angular/http';
-import { Injectable } from '@angular/core';
- 
+import {Response} from '@angular/http';
+import {Injectable} from '@angular/core';
+
 @Injectable()
 export class FileService {
-      downloadBinaryFile(data: Response, fileName: string, fileType: string) {
+    /**
+     *
+     * @param {Response} data
+     * @param {string} fileName
+     * @param {string} fileType - actually it's MIME type
+     */
+    downloadBinaryFile(data: Response, fileName: string, fileType: string) {
         let aTag = document.createElement("a");
         document.body.appendChild(aTag);
-        let blob = new Blob([data.blob()], { type: fileType });
-        let url = window.URL.createObjectURL(blob);
+        let blob: Blob = new Blob([data.blob()], {type: fileType});
+        let url: string = window.URL.createObjectURL(blob);
         aTag.href = url;
         aTag.download = fileName;
         aTag.click();
