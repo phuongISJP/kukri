@@ -173,6 +173,7 @@
   "New Site": "新規作成",
   "Confirmation": "確認",
   "Delete site": "サイトを削除",
+  "Delete site {}": "{{siteToDelete}}サイトを削除",
   "Delete": "削除する",
 
   "__SHOW POSTBACK__": "show-postback.component.html",

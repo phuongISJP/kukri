@@ -173,6 +173,7 @@
   "New Site": "Site baru",
   "Confirmation": "Konfirmasi",
   "Delete site": "Hapus Site",
+  "Delete site {}": "Hapus site: {{siteToDelete}}",
   "Delete": "Hapus",
 
   "__SHOW POSTBACK__": "show-postback.component.html",

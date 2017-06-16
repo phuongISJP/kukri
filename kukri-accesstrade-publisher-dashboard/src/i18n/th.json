@@ -173,6 +173,7 @@
   "New Site": "ไซต์ใหม่",
   "Confirmation": "การยืนยัน",
   "Delete site": "ลบไซต์",
+  "Delete site {}": "ลบไซต์: {{siteToDelete}}",
   "Delete": "ลบ",
 
   "__SHOW POSTBACK__": "show-postback.component.html",

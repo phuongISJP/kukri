@@ -173,6 +173,7 @@
   "New Site": "New Site",
   "Confirmation": "Confirmation",
   "Delete site": "Delete site",
+  "Delete site {}": "Delete site: {{siteToDelete}}",
   "Delete": "Delete",
 
   "__SHOW POSTBACK__": "show-postback.component.html",
