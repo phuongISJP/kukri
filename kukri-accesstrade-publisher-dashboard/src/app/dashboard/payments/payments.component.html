@@ -30,42 +30,42 @@
                     <table class="table table-striped">
                       <thead>
                         <tr>
-                           <th>
-                             <span class="ui-checkbox ui-checkbox-success text-center inline-block" >
-                             <label class="ui-checkbox-inline">
-                               <input type="checkbox"  (click)="toggleSelectAll($event)"  >
-                               <span></span>
-                             </label>
-                           </span>
-                             {{"Invoice" | translate}}</th>
-                          <th class="text-center">{{"Month" | translate}}</th>
-                          <th class="text-center">{{"Reward" | translate}}</th>
-                          <th class="text-center">{{"Unpaid Amount" | translate}}</th>
-                          <th class="text-center">{{"Paid Amount" | translate}}</th>
-                          <th class="text-center">{{"Status" | translate}}</th>
-                          <th class="text-center">{{"Paid Month" | translate}}</th>
-                          <th class="text-center">{{"Payments" | translate}}</th>
+                          <th class="text-center">
+                            <div class="ui-checkbox ui-checkbox-success">
+                              <label class="ui-checkbox-inline">
+                                <input type="checkbox"  (click)="toggleSelectAll($event)">
+                                <span></span>
+                              </label>
+                            </div>
+                          </th>
+                          <th class="text-left">{{"Month" | translate}}</th>
+                          <th class="text-left">{{"Reward" | translate}}</th>
+                          <th class="text-left">{{"Unpaid Amount" | translate}}</th>
+                          <th class="text-left">{{"Paid Amount" | translate}}</th>
+                          <th class="text-left">{{"Paid Month" | translate}}</th>
+                          <th class="text-left">{{"Status" | translate}}</th>
+                          <th class="text-left">{{"Actions" | translate}}</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr *ngFor="let payment of payments"> 
-                           <td align="center">
-                            <div class="ui-checkbox ui-checkbox-success text-center">
+                          <td class="text-center">
+                            <div class="ui-checkbox ui-checkbox-success">
                               <label class="ui-checkbox-inline">
                                 <input type="checkbox" (change)="selectItem(payment.rewardApprovedMonth, $event)" [(ngModel)]="selectOptions[payment.rewardApprovedMonth]" [ngModelOptions]="{standalone: true}">
-                                  <span></span>
+                                <span></span>
                               </label>
                             </div>
                           </td>
-                          <td align="center">{{payment.rewardApprovedMonth | date: datePipeMonthFormat}}</td>
-                          <td align="right">{{payment.amount | thousandsSeparator}}</td>
-                          <td align="right">{{payment.unpaidAmount | thousandsSeparator}}</td>
-                          <td align="right">{{payment.paidAmount | thousandsSeparator}}</td>
-                          <td align="center">
-                            <button type="button" *ngIf="payment.status != paymentStatus.unpaid" class="btn ion btn-icon-circle icon {{payment.status | paymentStatusIconClass}}" title="{{payment.status}}"></button>
+                          <td class="text-left">{{payment.rewardApprovedMonth | date: datePipeMonthFormat}}</td>
+                          <td class="text-right">{{payment.amount | thousandsSeparator}}</td>
+                          <td class="text-right">{{payment.unpaidAmount | thousandsSeparator}}</td>
+                          <td class="text-right">{{payment.paidAmount | thousandsSeparator}}</td>
+                          <td class="text-left">
+                            <div *ngIf="payment.status == paymentStatus.paid">{{payment.paymentMonth | date: datePipeMonthFormat}}</div>
                           </td>
                           <td align="center">
-                            <div *ngIf="payment.status == paymentStatus.paid">{{payment.paymentMonth | date: datePipeMonthFormat}}</div>
+                            <button type="button" *ngIf="payment.status != paymentStatus.unpaid" class="btn ion btn-icon-circle icon {{payment.status | paymentStatusIconClass}}" title="{{payment.status}}"></button>
                           </td>
                           <td align="center">
                             <button type="button" class="btn btn-primary fa fa-usd icon" *ngIf="!hasReportedProblem && payment.status == paymentStatus.unpaid && payment.unpaidAmount >= minimumAmount && payment.isLastUnpaid" title="{{'Request Payment' | translate}}" (click)="confirmPaymentsRequest(payment)"></button>
