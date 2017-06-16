@@ -2,11 +2,11 @@ import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { TranslateService } from 'ng2-translate';
 
-import { termsOfServiceUrl } from '../shared/constants';
+import { termsOfServiceUrl, availableLanguages } from '../shared/constants';
 import { SignUpIndividual, SignUpCorporation } from '../shared/models';
 import { AuthService, StringService} from '../shared/services';
 import { env } from '../../environments/environment';
-import {LanguageSwitchService} from "../shared/services/switch-lang/language-switch.service";
+import {LocalizationService} from "../shared/services/common/localization.service";
 
 @Component( {
     templateUrl: 'sign-up.component.html'
@@ -35,10 +35,10 @@ export class SignUpComponent {
         private stringService: StringService,
         private authService: AuthService,
         private translate: TranslateService,
-        private changeLang: LanguageSwitchService
+        private changeLang: LocalizationService
     ) {
         this.setCurrentLanguageName();
-        this.langAvailable = this.changeLang.availableLanguagesPublic;
+        this.langAvailable = availableLanguages;
     }
 
     signUpCorporation() {
