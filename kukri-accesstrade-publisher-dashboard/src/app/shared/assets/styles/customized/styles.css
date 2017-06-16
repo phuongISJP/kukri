@@ -243,6 +243,9 @@
 .label-clickable {
     cursor: pointer;
 }
+.label-inline-block {
+    display: inline-block;
+}
 
 /*
   Pre TAG styles.
