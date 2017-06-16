@@ -30,12 +30,6 @@
                         <tr>
                           <th class="text-center">
                             <button class="btn btn-success" type="button" [disabled]="!allowDownload" (click)="downloadInvoice()">{{"Download" | translate}}</button>
-                            <div class="ui-checkbox ui-checkbox-success">
-                              <label class="ui-checkbox-inline">
-                                <input type="checkbox"   (click)="toggleSelectAll($event)">
-                                <span></span>
-                              </label>
-                            </div>
                           </th>
                           <th class="text-left">{{"Month" | translate}}</th>
                           <th class="text-left">{{"Reward" | translate}}</th>
