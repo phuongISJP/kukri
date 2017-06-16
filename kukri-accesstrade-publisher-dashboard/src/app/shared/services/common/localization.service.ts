@@ -1,6 +1,5 @@
 import { Injectable } from "@angular/core";
 import { TranslateService } from "ng2-translate";
-import { Item } from "../../models/common/item.model";
 import { availableLanguages } from "../../constants/common";
 import { Observable } from 'rxjs';
 
@@ -11,11 +10,8 @@ export class LocalizationService {
   
   /**
    * Load translation of multiple strings at once
-   * @params {StringArray} array of string
-   * @result translate all elements of StringArray
-   * 
+   * @param {string} messages - an array string want to be translated
    */
-  
   localizeMultiple(messages: string[]): void {
     for (let index in messages) {
       this.translateService.get(messages[index]).subscribe((localizedMessage: string) => {
@@ -23,9 +19,11 @@ export class LocalizationService {
       });
     }
   }
-  
+
   /**
    * Load translation of single string at once
+   * @param message - a string want to be translated.
+   * @returns {string}
    */
   localize(message: string): string {
     this.translateService.get(message).subscribe(
@@ -37,10 +35,10 @@ export class LocalizationService {
   
   /**
    * load translation of 1 string contains parameters
-   * @param {localizationString} the key string in json file;
-   * @param {parameters} is json type variable with key and value 
+   * @param {string} localizationString - the key in localization file (.json)
+   * @param {object} parameters
+   * @returns {Observable<string>}
    */
-  
   localizeWithParameters(localizationString: string, parameters = {}): Observable<string> {
         if ( Object.keys(parameters).length > 0 ) {
           return this.translateService.get(localizationString, parameters);
@@ -50,8 +48,8 @@ export class LocalizationService {
     }
 
   /**
-   * Switch language to other language
-   * @param{toLang} is the destination language
+   * Switch language to chosen language
+   * @param {string} toLanguage
    */
   setLanguage(toLanguage: string): void {
     localStorage['locale'] = toLanguage;
@@ -59,8 +57,8 @@ export class LocalizationService {
   }
   
   /**
-   * Get current language 
-   * @return language name string
+   * Get current language
+   * @returns {string}
    */
   getCurrentLanguageName(): string {
     let currentLanguageCode: string;
