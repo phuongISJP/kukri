@@ -38,7 +38,7 @@ export class ListSiteComponent {
     this.popupConfiguration.greenButtonName = "Cancel";
     let siteToDelete: string = this.siteToDelete.name;
     let localizationStringDeleteSite: string = "Delete site {}";
-    let message = { "siteToDelete": siteToDelete };
+    let message: {} = { "siteToDelete": siteToDelete };
     this.localizationService.localizeWithParameters(localizationStringDeleteSite, message).subscribe(
         (localizedString: string) => {this.popupConfiguration.message = localizedString}
     );
