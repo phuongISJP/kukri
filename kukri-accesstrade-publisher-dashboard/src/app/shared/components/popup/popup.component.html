@@ -4,7 +4,7 @@
         <div class="modal-content">
             <div class="modal-style">
                 <div class="modal-header clearfix">
-                    <div class="right" *ngIf="!popupConfiguration.greenButtonName && !popupConfiguration.greenButtonName"><i class="fa fa-close label-clickable"></i></div>
+                    <div class="right" *ngIf="!popupConfiguration.greenButtonName && !popupConfiguration.greenButtonName"><i class="fa fa-close label-clickable" (click)="confirmDialog(true)"></i></div>
                     <h4 class="modal-title">{{popupConfiguration.title | translate }}</h4>
                 </div>
                 <div class="modal-body">
