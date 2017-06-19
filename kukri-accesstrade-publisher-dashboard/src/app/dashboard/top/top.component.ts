@@ -68,7 +68,7 @@ export class TopComponent {
     let topPagePopupFlag: string = localStorage['topPagePopupFlag'].trim();
     if ('true' === topPagePopupFlag && (false === this.hasApprovedSite || true === this.allSitesHaveBeenRejected)) {
       this.showPopup = true;
-      this.popupConfiguration.title = "Guideline";
+      this.popupConfiguration.title = "Info";
       this.popupConfiguration.greenButtonName = "Ok";
       let popupMessage: string = "Your website is currently undergoing our approval process. When it has been approved, the campaigns that you can apply for will be displayed to you. Please wait until the approval process finishes.";
       if (true === this.allSitesHaveBeenRejected) {
