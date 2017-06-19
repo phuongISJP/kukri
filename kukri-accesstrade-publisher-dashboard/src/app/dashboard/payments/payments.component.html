@@ -11,7 +11,9 @@
                   <div *ngIf="isFailed" class="alert alert-danger">{{"The action is failed." | translate}} {{"Please try again." | translate}}</div>
                   <div *ngIf="!isProblemReported && hasReportedProblem" class="alert alert-danger" >{{"transReportedProblemMonth" | translate:{transReportedProblemMonth : (reportedProblemMonth | date: datePipeMonthForma)} }}</div>
                   <form role="form" class="form-horizontal ng-pristine ng-valid">
-                    <div class="text-right" style="color: #f33;"><span >*{{"payment_minimum_amount_request" | translate:{payment_minimum_amount_request : (minimumAmount | currency)} }}</span></div>
+                    <div class="form-group text-right">
+                      <span class="col-md-12 text-danger">*{{"payment_minimum_amount_request" | translate:{payment_minimum_amount_request : (minimumAmount | currency)} }}</span>
+                    </div>
                     <div class="form-group">
                       <label class="col-md-1 control-label">{{"Period" | translate}}</label>
                       <div class="col-md-3">
