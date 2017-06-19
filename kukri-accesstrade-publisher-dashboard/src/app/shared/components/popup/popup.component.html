@@ -4,7 +4,7 @@
         <div class="modal-content">
             <div class="modal-style">
                 <div class="modal-header clearfix">
-                    <div class="right" *ngIf="!popupConfiguration.successButtonName && !popupConfiguration.successButtonName"><i class="fa fa-close label-clickable"></i></div>
+                    <div class="right" *ngIf="!popupConfiguration.greenButtonName && !popupConfiguration.greenButtonName"><i class="fa fa-close label-clickable"></i></div>
                     <h4 class="modal-title">{{popupConfiguration.title | translate }}</h4>
                 </div>
                 <div class="modal-body">
@@ -15,8 +15,10 @@
                     </div>
                     <div class="row form-group">
                         <div class="col-sm-12 text-right">
-                            <button class="btn btn-success" *ngIf="popupConfiguration.successButtonName" (click)="confirmDialog(true)">{{popupConfiguration.successButtonName | translate }}</button>
-                            <button class="btn btn-danger" *ngIf="popupConfiguration.dangerButtonName" (click)="confirmDialog(false)">{{popupConfiguration.dangerButtonName | translate }}</button>
+                            <button class="btn btn-success" *ngIf="popupConfiguration.greenButtonName" (click)="confirmDialog(true)">{{popupConfiguration.greenButtonName
+                                | translate }}</button>
+                            <button class="btn btn-danger" *ngIf="popupConfiguration.redButtonName" (click)="confirmDialog(false)">{{popupConfiguration.redButtonName
+                                | translate }}</button>
                         </div>
                     </div>
                 </div>
