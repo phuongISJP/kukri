@@ -187,9 +187,10 @@ export class PaymentsComponent extends MonthBasedReportComponent {
     }
 
     download(): void {
+        this.isLoading = true;
         this.paymentsService.downloadInvoice(this.targetMonths.join("|")).subscribe(
-            result => {this.errorMessage = ''},
-            error => (this.errorMessage = 'Failed to download invoice')
+            result => {this.errorMessage = ''; this.isLoading = false;},
+            error => { this.errorMessage = 'Failed to download invoice'; this.isLoading = false; }
         );
     }
 
