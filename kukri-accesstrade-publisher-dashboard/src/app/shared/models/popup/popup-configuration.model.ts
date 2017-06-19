@@ -4,14 +4,14 @@
 export class PopupConfiguration{
     public title:string;
     public message: string;
-    public successButtonName: string;
-    public dangerButtonName: string;
+    public greenButtonName: string;
+    public redButtonName: string;
 
     constructor(){
         this.title = "";
         this.message = "";
-        this.successButtonName = "";
-        this.dangerButtonName = "";
+        this.greenButtonName = "";
+        this.redButtonName = "";
     }
 
 }
