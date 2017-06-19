@@ -9,7 +9,7 @@ export class FileService {
      * @param {string} fileName
      * @param {string} fileType - actually it's MIME type
      */
-    downloadBinaryFile(data: Response, fileName: string, fileType: string) {
+    downloadBinaryFile(data: Response, fileName: string, fileType: string): void {
         let aTag = document.createElement("a");
         document.body.appendChild(aTag);
         let blob: Blob = new Blob([data.blob()], {type: fileType});

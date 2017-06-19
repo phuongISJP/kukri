@@ -33,9 +33,9 @@ export class ApiService {
      * @param {string} path - API url path.
      * @param {string} fileName - name of file when download
      * @param {string} fileType - type of file when download
-     * @returns {Observable<R>}
+     * @returns {Observable<any>}
      */
-    getBinaryFileData(path: string, fileName:string, fileType: string){
+    getBinaryFileData(path: string, fileName:string, fileType: string): Observable<any>{
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
             requestOptions.responseType = ResponseContentType.Blob;
             return this.http.get( env.apiUrl + path, requestOptions )
