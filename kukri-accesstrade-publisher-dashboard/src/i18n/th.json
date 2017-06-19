@@ -226,6 +226,7 @@
   "Request Payment": "ต้องการการชำระเงิน",
   "Confirm Payment": "ยืนยันการชำระเงิน",
   "Report Problem": "แจ้งปัญหา",
+  "No payment data is available for this period.": "No payment data is available for this period.",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "แคมเปญแอฟฟิลิเอท",
