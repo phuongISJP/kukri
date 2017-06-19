@@ -31,7 +31,7 @@
                         <thead>
                         <tr>
                           <th class="text-center">
-                            <button class="btn btn-success" type="button" [disabled]="!allowDownload" (click)="downloadInvoice()">{{"Download" | translate}}</button>
+                            <button class="btn btn-success" type="button" [disabled]="!allowDownload" (click)="download()">{{"Download" | translate}}</button>
                           </th>
                           <th class="text-left">{{"Month" | translate}}</th>
                           <th class="text-left">{{"Reward" | translate}}</th>
@@ -47,7 +47,7 @@
                           <td class="text-center">
                             <div class="ui-checkbox ui-checkbox-success">
                               <label class="ui-checkbox-inline">
-                                <input type="checkbox" (change)="selectItem(payment.rewardApprovedMonth, $event)" [(ngModel)]="selectOptions[payment.rewardApprovedMonth]" [ngModelOptions]="{standalone: true}">
+                                <input type="checkbox" (change)="toggleCheckItem(payment.rewardApprovedMonth, $event)" [(ngModel)]="checkOptions[payment.rewardApprovedMonth]" [ngModelOptions]="{standalone: true}">
                                 <span></span>
                               </label>
                             </div>

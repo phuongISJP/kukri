@@ -29,7 +29,7 @@ export class PaymentsService {
     /**
      * Download invoice with chosen month periods
      * @param targetMonths - this variable format should be a string like this ("yyyy-mm|yyyy-mm|yyyy-mm")
-     * @returns {Observable<R>}
+     * @returns {Observable<any>}
      */
     downloadInvoice(targetMonths: string): Observable<any> {
       return this.apiService.getBinaryFileData(`/v1/publishers/me/payment/invoice?targetMonths=${targetMonths}`, invoiceDefaultFileName, excelFileMIMEType);

@@ -24,7 +24,7 @@ export class PaymentsComponent extends MonthBasedReportComponent {
     hasReportedProblem: boolean;
     reportedProblemMonth: string;
     datePipeMonthFormat: string = datePipeMonthFormat;
-    selectOptions: string[] = [];
+    checkOptions:  { [month: string]: boolean; } = {};
     targetMonths: string[];
     errorMessage: string;
     allowDownload: boolean = false;
@@ -172,52 +172,34 @@ export class PaymentsComponent extends MonthBasedReportComponent {
         }
     }
 
-    toggleSelectAll(event){
-        for (let payment of this.payments)
-        {
-            this.selectOptions[payment.rewardApprovedMonth] = event.target.checked;
-        }
-        this.isAllowDownload();
+
+
+    toggleCheckItem(targetMonth: string, event){
+        this.checkOptions[targetMonth] = event.target.checked;
+        this.isAnyChecked();
     }
 
-    selectItem(targetMonth: string, event){
-        this.selectOptions[targetMonth] = event.target.checked;
-        this.isAllowDownload();
-    }
-
-    getSelectedOptions() {
+    getCheckedOptions() {
         this.targetMonths = [];
         for (let payment of this.payments){
-           if (this.selectOptions[payment.rewardApprovedMonth]){
+           if (this.checkOptions[payment.rewardApprovedMonth]){
                this.targetMonths.push(payment.rewardApprovedMonth);
            }
         }
     }
 
-    downloadInvoice() {
-        this.getSelectedOptions();
-        if (this.targetMonths.length > 0) {
-            return this.paymentsService.downloadInvoice(this.targetMonths.join("|")).subscribe(
-                result => {this.errorMessage = ''},
-                error => (this.errorMessage = 'Failed to download invoice')
-            );
-
-        }else {
-            this.errorMessage = "Please select periods you want to download";
-        }
+    download() {
+        return this.paymentsService.downloadInvoice(this.targetMonths.join("|")).subscribe(
+            result => {this.errorMessage = ''},
+            error => (this.errorMessage = 'Failed to download invoice')
+        );
     }
 
-    isAllowDownload(){
-        this.allowDownload = !this.isEmptySelected();
+    isAnyChecked(): boolean {
+        this.getCheckedOptions();
+        return this.allowDownload = (this.targetMonths.length > 0);
     }
 
-    isEmptySelected(): boolean {
-        this.getSelectedOptions();
-        if (this.targetMonths.length > 0) {
-            return false;
-        }
-        return true;
-    }
 
     private resetMessages() {
         this.isFailed = false;
