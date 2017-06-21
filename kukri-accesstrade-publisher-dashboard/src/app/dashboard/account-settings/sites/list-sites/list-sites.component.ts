@@ -50,24 +50,23 @@ export class ListSiteComponent {
     processDeletion() {
         this.isDeletionModalVisible = false;
         this.isLoading = true;
-        
         this.siteService.deleteSite(this.siteToDelete.id).subscribe(
-                (isDeleted: boolean) => {
-                    this.isLoading = true;
-                    this.isFailed = false;
-                    this.isDeletionFailed = false;
-                    
-                    for (let i: number = 0; i < this.sites.length; i++) {
-                        if (this.sites[i].id == this.siteToDelete.id) {
-                            this.sites.splice(i, 1);
-                            break;
-                        }
+            (isDeleted: boolean) => {
+                this.isLoading = true;
+                this.isFailed = false;
+                this.isDeletionFailed = false;
+
+                for (let i: number = 0; i < this.sites.length; i++) {
+                    if (this.sites[i].id == this.siteToDelete.id) {
+                        this.sites.splice(i, 1);
+                        break;
                     }
-                    
-                    this.initSiteToDelete();
-                    this.isLoading = false;
-                },
-                error => {this.isDeletionFailed = true; this.isLoading = false;}
+                }
+
+                this.initSiteToDelete();
+                this.isLoading = false;
+            },
+            error => {this.isDeletionFailed = true; this.isLoading = false;}
         );
     }
     
