@@ -4,7 +4,7 @@ import {Injectable} from '@angular/core';
 @Injectable()
 export class FileService {
     /**
-     *
+     * Download a file with received blob data type
      * @param {Response} data
      * @param {string} fileName
      * @param {string} fileType - actually it's MIME type
