@@ -4,14 +4,15 @@
 export class PopupConfiguration{
     public title:string;
     public message: string;
-    public greenButtonName: string;
-    public redButtonName: string;
+    public actionConfirmationButtonName: string;
+    public actionCancellationButtonName: string;
+    public actionConfirmationPositionLeft: boolean;
 
     constructor(){
         this.title = "";
         this.message = "";
-        this.greenButtonName = "";
-        this.redButtonName = "";
+        this.actionConfirmationButtonName = "";
+        this.actionCancellationButtonName = "";
+        this.actionConfirmationPositionLeft = true;
     }
-
 }

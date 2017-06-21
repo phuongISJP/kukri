@@ -4,7 +4,7 @@
         <div class="modal-content">
             <div class="modal-style">
                 <div class="modal-header clearfix">
-                    <div class="right" *ngIf="!popupConfiguration.greenButtonName && !popupConfiguration.greenButtonName"><i class="fa fa-close label-clickable" (click)="confirmDialog(true)"></i></div>
+                    <div class="right" *ngIf="!popupConfiguration.actionConfirmationButtonName && !popupConfiguration.actionConfirmationButtonName"><i class="fa fa-close label-clickable" (click)="confirmDialog(true)"></i></div>
                     <h4 class="modal-title">{{popupConfiguration.title | translate }}</h4>
                 </div>
                 <div class="modal-body">
@@ -14,11 +14,17 @@
                         </div>
                     </div>
                     <div class="row form-group">
-                        <div class="col-sm-12 text-right">
-                            <button class="btn btn-success" *ngIf="popupConfiguration.greenButtonName" (click)="confirmDialog(true)">{{popupConfiguration.greenButtonName
-                                | translate }}</button>
-                            <button class="btn btn-danger" *ngIf="popupConfiguration.redButtonName" (click)="confirmDialog(false)">{{popupConfiguration.redButtonName
-                                | translate }}</button>
+                        <div *ngIf="popupConfiguration.actionConfirmationPositionLeft" class="col-sm-12 text-right">
+                            <button class="btn btn-success" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true)">{{popupConfiguration.actionConfirmationButtonName | translate }}
+                            </button>
+                            <button class="btn btn-danger" *ngIf="popupConfiguration.actionCancellationButtonName" (click)="confirmDialog(false)">{{popupConfiguration.actionCancellationButtonName | translate }}
+                            </button>
+                        </div>
+                        <div *ngIf="!popupConfiguration.actionConfirmationPositionLeft" class="col-sm-12 text-right">
+                            <button class="btn btn-success" *ngIf="popupConfiguration.actionCancellationButtonName" (click)="confirmDialog(false)">{{popupConfiguration.actionCancellationButtonName | translate }}
+                            </button>
+                            <button class="btn btn-danger" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true)">{{popupConfiguration.actionConfirmationButtonName | translate }}
+                            </button>
                         </div>
                     </div>
                 </div>
