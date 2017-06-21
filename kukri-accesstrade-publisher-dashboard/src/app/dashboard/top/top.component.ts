@@ -69,7 +69,7 @@ export class TopComponent {
     if ('true' === topPagePopupFlag && (false === this.hasApprovedSite || true === this.allSitesHaveBeenRejected)) {
       this.showPopup = true;
       this.popupConfiguration.title = "Info";
-      this.popupConfiguration.greenButtonName = "Ok";
+      this.popupConfiguration.actionConfirmationButtonName = "Ok";
       let popupMessage: string = "Your website is currently undergoing our approval process. When it has been approved, the campaigns that you can apply for will be displayed to you. Please wait until the approval process finishes.";
       if (true === this.allSitesHaveBeenRejected) {
         popupMessage = "Your website has been rejected by our approval process. Please make sure that your website's data is correct and register it again.";
