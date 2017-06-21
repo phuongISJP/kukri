@@ -9,4 +9,3 @@ export * from './category-groups';
 export * from './api';
 export * from './payments';
 export * from './notification';
-export * from './popup';

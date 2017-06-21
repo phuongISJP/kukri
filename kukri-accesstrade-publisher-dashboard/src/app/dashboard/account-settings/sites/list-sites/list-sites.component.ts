@@ -34,13 +34,14 @@ export class ListSiteComponent {
 
   setPopupConfiguration() {
     this.popupConfiguration.title = "Confirmation";
-    this.popupConfiguration.redButtonName = "Delete";
-    this.popupConfiguration.greenButtonName = "Cancel";
+    this.popupConfiguration.actionCancellationButtonName = "Cancel";
+    this.popupConfiguration.actionConfirmationButtonName = "Delete";
+    this.popupConfiguration.actionConfirmationPositionLeft = false;
     let siteToDelete: string = this.siteToDelete.name;
     let localizationStringDeleteSite: string = "Delete site {}";
     let message: {} = { "siteToDelete": siteToDelete };
     this.localizationService.localizeWithParameters(localizationStringDeleteSite, message).subscribe(
-        (localizedString: string) => {this.popupConfiguration.message = localizedString}
+        (localizedString: string) => {this.popupConfiguration.message = localizedString; this.isVisible = true;}
     );
   }
 
@@ -51,19 +52,16 @@ export class ListSiteComponent {
         break;
       }
     }
-    this.isVisible = true;
     this.setPopupConfiguration();
   }
 
-  confirmPopup(decided: boolean) {
-    let cancelValue: boolean = true;
+  confirmPopup(isDeletionConfirmed: boolean) {
     this.isVisible = false;
-    if (cancelValue == decided) {
-      this.cancelDeletion();
-    } else {
+    if (isDeletionConfirmed) {
       this.processDeletion();
+    } else {
+      this.cancelDeletion();
     }
-
   }
 
   cancelDeletion() {
