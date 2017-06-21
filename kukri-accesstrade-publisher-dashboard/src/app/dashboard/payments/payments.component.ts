@@ -173,7 +173,6 @@ export class PaymentsComponent extends MonthBasedReportComponent {
     }
 
     toggleCheckItem(targetMonth: string, event): void {
-        this.targetMonths = [];
         this.allowDownload = false;
         if(event.target.checked) {
             this.checkOptions[targetMonth] = event.target.checked;
@@ -197,7 +196,8 @@ export class PaymentsComponent extends MonthBasedReportComponent {
         );
     }
 
-    getCheckOptions(){
+    getCheckOptions(): void{
+        this.targetMonths = [];
         for (let payment of this.payments){
             if (this.checkOptions[payment.rewardApprovedMonth]){
                 this.targetMonths.push(payment.rewardApprovedMonth);
