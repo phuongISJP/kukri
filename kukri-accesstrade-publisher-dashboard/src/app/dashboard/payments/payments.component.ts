@@ -25,9 +25,8 @@ export class PaymentsComponent extends MonthBasedReportComponent {
     reportedProblemMonth: string;
     datePipeMonthFormat: string = datePipeMonthFormat;
     checkOptions:  { [month: string]: boolean; } = {};
-    targetMonths: string[];
     errorMessage: string;
-    allowDownload: boolean = false;
+    isDownloadAllow: boolean = false;
 
     constructor( 
         private paymentsService: PaymentsService,
@@ -173,15 +172,15 @@ export class PaymentsComponent extends MonthBasedReportComponent {
     }
 
     toggleCheckItem(targetMonth: string, event): void {
-        this.allowDownload = false;
+        this.isDownloadAllow = false;
+        this.checkOptions[targetMonth] = event.target.checked;
         if(event.target.checked) {
-            this.checkOptions[targetMonth] = event.target.checked;
-            this.allowDownload = true;
+            this.isDownloadAllow = true;
             return;
         }else
         for (let payment of this.payments){
            if (this.checkOptions[payment.rewardApprovedMonth]){
-               this.allowDownload = true;
+               this.isDownloadAllow = true;
                return;
            }
         }
@@ -189,20 +188,16 @@ export class PaymentsComponent extends MonthBasedReportComponent {
 
     download(): void {
         this.isLoading = true;
-        this.getCheckOptions();
-        this.paymentsService.downloadInvoice(this.targetMonths.join("|")).subscribe(
+        let targetMonths: string[] = [];
+        for (let payment of this.payments){
+            if (this.checkOptions[payment.rewardApprovedMonth]){
+                targetMonths.push(payment.rewardApprovedMonth);
+            }
+        }
+        this.paymentsService.downloadInvoice(targetMonths.join("|")).subscribe(
             result => { this.errorMessage = ''; this.isLoading = false; },
             error => { this.errorMessage = 'Failed to download invoice'; this.isLoading = false; }
         );
-    }
-
-    getCheckOptions(): void{
-        this.targetMonths = [];
-        for (let payment of this.payments){
-            if (this.checkOptions[payment.rewardApprovedMonth]){
-                this.targetMonths.push(payment.rewardApprovedMonth);
-            }
-        }
     }
 
     private resetMessages() {

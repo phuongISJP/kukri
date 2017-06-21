@@ -31,7 +31,7 @@
                         <thead>
                         <tr>
                           <th class="text-center">
-                            <button class="btn btn-success" type="button" [disabled]="!allowDownload" (click)="download()">{{"Download" | translate}}</button>
+                            <button class="btn btn-success" type="button" [disabled]="!isDownloadAllow" (click)="download()">{{"Download" | translate}}</button>
                           </th>
                           <th class="text-left">{{"Month" | translate}}</th>
                           <th class="text-left">{{"Reward" | translate}}</th>
