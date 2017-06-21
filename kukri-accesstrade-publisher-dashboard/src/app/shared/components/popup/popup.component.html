@@ -14,13 +14,13 @@
                         </div>
                     </div>
                     <div class="row form-group">
-                        <div *ngIf="popupConfiguration.actionConfirmationPositionLeft == true" class="col-sm-12 text-right">
+                        <div *ngIf="popupConfiguration.actionConfirmationPositionLeft" class="col-sm-12 text-right">
                             <button class="btn btn-success" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true)">{{popupConfiguration.actionConfirmationButtonName | translate }}
                             </button>
                             <button class="btn btn-danger" *ngIf="popupConfiguration.actionCancellationButtonName" (click)="confirmDialog(false)">{{popupConfiguration.actionCancellationButtonName | translate }}
                             </button>
                         </div>
-                        <div *ngIf="popupConfiguration.actionConfirmationPositionLeft != false" class="col-sm-12 text-right">
+                        <div *ngIf="!popupConfiguration.actionConfirmationPositionLeft" class="col-sm-12 text-right">
                             <button class="btn btn-success" *ngIf="popupConfiguration.actionCancellationButtonName" (click)="confirmDialog(false)">{{popupConfiguration.actionCancellationButtonName | translate }}
                             </button>
                             <button class="btn btn-danger" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true)">{{popupConfiguration.actionConfirmationButtonName | translate }}
