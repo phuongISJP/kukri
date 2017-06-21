@@ -36,7 +36,7 @@ export class ListSiteComponent {
     this.popupConfiguration.title = "Confirmation";
     this.popupConfiguration.actionCancellationButtonName = "Cancel";
     this.popupConfiguration.actionConfirmationButtonName = "Delete";
-    this.popupConfiguration.actionConfirmationPositionLeft = false;
+    this.popupConfiguration.isActionConfirmationButtonLeft = false;
     let siteToDelete: string = this.siteToDelete.name;
     let localizationStringDeleteSite: string = "Delete site {}";
     let message: {} = { "siteToDelete": siteToDelete };
