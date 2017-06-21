@@ -173,30 +173,36 @@ export class PaymentsComponent extends MonthBasedReportComponent {
     }
 
     toggleCheckItem(targetMonth: string, event): void {
-        this.checkOptions[targetMonth] = event.target.checked;
-        this.isAnyChecked();
-    }
-
-    getCheckedOptions(): void {
         this.targetMonths = [];
+        this.allowDownload = false;
+        if(event.target.checked) {
+            this.checkOptions[targetMonth] = event.target.checked;
+            this.allowDownload = true;
+            return;
+        }else
         for (let payment of this.payments){
-           if (true === this.checkOptions[payment.rewardApprovedMonth]){
-               this.targetMonths.push(payment.rewardApprovedMonth);
+           if (this.checkOptions[payment.rewardApprovedMonth]){
+               this.allowDownload = true;
+               return;
            }
         }
     }
 
     download(): void {
         this.isLoading = true;
+        this.getCheckOptions();
         this.paymentsService.downloadInvoice(this.targetMonths.join("|")).subscribe(
-            result => {this.errorMessage = ''; this.isLoading = false;},
+            result => { this.errorMessage = ''; this.isLoading = false; },
             error => { this.errorMessage = 'Failed to download invoice'; this.isLoading = false; }
         );
     }
 
-    isAnyChecked(): boolean {
-        this.getCheckedOptions();
-        return this.allowDownload = (this.targetMonths.length > 0);
+    getCheckOptions(){
+        for (let payment of this.payments){
+            if (this.checkOptions[payment.rewardApprovedMonth]){
+                this.targetMonths.push(payment.rewardApprovedMonth);
+            }
+        }
     }
 
     private resetMessages() {
@@ -204,5 +210,6 @@ export class PaymentsComponent extends MonthBasedReportComponent {
         this.isProblemReported = false;
         this.isPaymentRequested= false;
         this.isPaymentConfirmed = false;
+        this.errorMessage = "";
     }
 }
