@@ -6,13 +6,13 @@ export class PopupConfiguration{
     public message: string;
     public actionConfirmationButtonName: string;
     public actionCancellationButtonName: string;
-    public actionConfirmationPositionLeft: boolean;
+    public isActionConfirmationButtonLeft: boolean;
 
     constructor(){
         this.title = "";
         this.message = "";
         this.actionConfirmationButtonName = "";
         this.actionCancellationButtonName = "";
-        this.actionConfirmationPositionLeft = true;
+        this.isActionConfirmationButtonLeft = true;
     }
 }
