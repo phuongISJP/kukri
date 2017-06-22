@@ -19,6 +19,7 @@ export class AvailableCampaignsComponent {
     isFailed: boolean;
     isApplied: boolean;
     responseMessage: string;
+
     constructor(
         private campaignTabService: CampaignTabService,
         private router: Router,
@@ -72,7 +73,7 @@ export class AvailableCampaignsComponent {
                     this.setMessageAfterApplyCampaign(responseStatus);
                     this.ngOnInit();
                 } else {
-                    this.responseMessage = ResponseMessageAfterApplyCampaign.msgUnknownCode;
+                    this.responseMessage = ResponseMessageAfterApplyCampaign.unknown;
                     this.isFailed = true;
                     this.isLoading = false;
                 }
@@ -84,27 +85,14 @@ export class AvailableCampaignsComponent {
     }
 
     setMessageAfterApplyCampaign( status: number ): void {
-        switch (status) {
-            case ResponseStatusCodes.ok:
-                this.responseMessage = ResponseMessageAfterApplyCampaign.msg200Code;
-                this.isFailed = false;
-                this.isApplied = true;
-                break;
-            case ResponseStatusCodes.accepted:
-                this.responseMessage = ResponseMessageAfterApplyCampaign.msg202Code;
-                this.isFailed = false;
-                this.isApplied = true;
-                break;
-            case ResponseStatusCodes.badRequest:
-                this.responseMessage = ResponseMessageAfterApplyCampaign.msg400Code;
-                this.isFailed = true;
-                this.isApplied = false;
-                break;
-            default:
-                this.responseMessage = ResponseMessageAfterApplyCampaign.msgUnknownCode;
-                this.isFailed = true;
-                this.isLoading = false;
-                break;
+        this.responseMessage = ResponseMessageAfterApplyCampaign[status]? ResponseMessageAfterApplyCampaign[status] : ResponseMessageAfterApplyCampaign.unknown;
+        if( status == ResponseStatusCodes.ok || status == ResponseStatusCodes.accepted )
+        {
+            this.isFailed = false;
+            this.isApplied = true;
+        } else {
+            this.isFailed = true;
+            this.isLoading = false;
         }
     }
 
