@@ -73,8 +73,8 @@ export class CampaignService {
 
     /**
      * Apply campaigns and get response status code;
-     * @param siteId
-     * @param campaignIds
+     * @param {number} siteId
+     * @param {number[]} campaignIds
      * @returns {Observable<number>}
      */
     applyCampaignsAndGetResponseStatus(siteId: number, campaignIds: number[] ): Observable<number> {

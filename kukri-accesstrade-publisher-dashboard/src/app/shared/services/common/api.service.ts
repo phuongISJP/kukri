@@ -73,8 +73,8 @@ export class ApiService {
 
     /**
      * post data to api and get response status code.
-     * @param path - url path
-     * @param data
+     * @param {string} path - url path
+     * @param {any} data
      * @returns {Observable<number>}
      */
     postDataAndGetResponseStatus(path: string, data: any ): Observable<number> {
