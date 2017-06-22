@@ -226,6 +226,7 @@
   "Request Payment": "Yêu cầu thanh toán",
   "Confirm Payment": "Xác nhận thanh toán",
   "Report Problem": "Báo cáo lỗi",
+  "No payment data is available for this period.": "No payment data is available for this period.",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Affiliated Campaigns",
@@ -350,6 +351,10 @@
   "Click Time": "Số lần Click",
   "Conversion Time": "Số lần Conversion",
   "Confirmation Time": "Số lần xác nhận",
+  "Category ID": "Category ID",
+  "Product ID": "Product ID",
+  "Quantity": "Quantity",
+  "Unit Price": "Unit Price",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "Tạo báo cáo",

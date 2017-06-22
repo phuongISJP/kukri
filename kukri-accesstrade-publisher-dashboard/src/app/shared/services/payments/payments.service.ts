@@ -1,9 +1,11 @@
 import { Injectable } from '@angular/core';
-import { Http } from '@angular/http';
+import { Http, Response } from '@angular/http';
 import { Observable } from 'rxjs';
+import 'rxjs/Rx' ;
 import { ApiService } from '../common';
-import { Payment, Month } from '../../models'
- 
+import { Payment, Month } from '../../models';
+import { invoiceDefaultFileName, excelFileMIMEType } from "../../constants/";
+
 @Injectable()
 export class PaymentsService {
     constructor( private apiService: ApiService) { }
@@ -23,4 +25,14 @@ export class PaymentsService {
     requestReportProblem(rewardMonth: Month): Observable<boolean> {
         return this.apiService.putDataAndExtractResult('/v1/publishers/me/payment/reportproblem', rewardMonth);
     }
+
+    /**
+     * Download invoice with chosen month periods
+     * @param targetMonths - this variable format should be a string like this ("yyyy-mm|yyyy-mm|yyyy-mm")
+     * @returns {Observable<any>}
+     */
+    downloadInvoice(targetMonths: string): Observable<any> {
+      return this.apiService.getBinaryFileData(`/v1/publishers/me/payment/invoice?targetMonths=${targetMonths}`, invoiceDefaultFileName, excelFileMIMEType);
+    }
+
 }
