@@ -15,7 +15,7 @@ export class PopupComponent{
     @Input() isVisible: boolean;
     @Output() confirmPopup = new EventEmitter<boolean>();
     constructor(private translate: TranslateService){}
-    confirmDialog(confirmAction: boolean){
-        this.confirmPopup.emit(confirmAction);
+    confirmDialog(isConfirmed: boolean){
+        this.confirmPopup.emit(isConfirmed);
     }
 }
