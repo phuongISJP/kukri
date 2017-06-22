@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Ng2GoogleChartsModule } from 'ng2-google-charts';
 import { ConversionReportComponent } from './conversion-report.component';
-import { SingleAutocompleteModule, BaseModule , DateRangePickerModule } from '../../../../shared/modules';
+import { SingleAutocompleteModule, BaseModule, DateRangePickerModule, PipesModule } from '../../../../shared/modules';
+import { ThousandsSeparatorPipe } from '../../../../shared/pipes';
 
 @NgModule({
     imports: [
@@ -10,10 +10,10 @@ import { SingleAutocompleteModule, BaseModule , DateRangePickerModule } from '..
         DateRangePickerModule,
         SingleAutocompleteModule,
         FormsModule,
-        Ng2GoogleChartsModule
-        ],
+        PipesModule],
     declarations: [ConversionReportComponent],
-    exports: [ConversionReportComponent]
+    exports: [ConversionReportComponent],
+    providers: [ThousandsSeparatorPipe]
 })
 
 export class ConversionReportModule {
