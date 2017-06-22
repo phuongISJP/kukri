@@ -360,7 +360,7 @@
   "Creative Report": "クリエイティブレポート",
   "Conversion status": "成果ステータス",
   "Occurred": "発生",
-  "creatives sorted by": "",
+  "creatives sorted by": "指標: ",
 
   "__DAILY CREATIVE REPORT__": "daily-creative-report.component.html",
   "Daily": "日別",
