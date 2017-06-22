@@ -5,3 +5,4 @@ export * from './loader.module';
 export * from './pipes.module';
 export * from './date-range-picker.module';
 export * from './base.module';
+export * from './popup.module';
