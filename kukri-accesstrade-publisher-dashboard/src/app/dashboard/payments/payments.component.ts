@@ -24,7 +24,10 @@ export class PaymentsComponent extends MonthBasedReportComponent {
     hasReportedProblem: boolean;
     reportedProblemMonth: string;
     datePipeMonthFormat: string = datePipeMonthFormat;
-    
+    checkOptions:  { [month: string]: boolean; } = {};
+    errorMessage: string;
+    isDownloadAllow: boolean = false;
+
     constructor( 
         private paymentsService: PaymentsService,
         private thousandsSeparatorPipe: ThousandsSeparatorPipe,
@@ -54,7 +57,6 @@ export class PaymentsComponent extends MonthBasedReportComponent {
         this.isLoading = true;
         this.isFailed = false;
         this.saveConditions( localStorageName.paymentReport );
-        
         this.paymentsService.getPayments(this.conditions.fromMonth, this.conditions.toMonth).subscribe(
             (payments: Payment[]) => {
                 this.payments = payments;
@@ -168,11 +170,41 @@ export class PaymentsComponent extends MonthBasedReportComponent {
             }
         }
     }
-    
+
+    toggleCheckItem(targetMonth: string, event): void {
+        this.isDownloadAllow = false;
+        this.checkOptions[targetMonth] = event.target.checked;
+        if(event.target.checked) {
+            this.isDownloadAllow = true;
+            return;
+        }
+        for (let payment of this.payments){
+           if (this.checkOptions[payment.rewardApprovedMonth]){
+               this.isDownloadAllow = true;
+               return;
+           }
+        }
+    }
+
+    download(): void {
+        this.isLoading = true;
+        let targetMonths: string[] = [];
+        for (let payment of this.payments){
+            if (this.checkOptions[payment.rewardApprovedMonth]){
+                targetMonths.push(payment.rewardApprovedMonth);
+            }
+        }
+        this.paymentsService.downloadInvoice(targetMonths.join("|")).subscribe(
+            result => { this.errorMessage = ''; this.isLoading = false; },
+            error => { this.errorMessage = 'Failed to download invoice'; this.isLoading = false; }
+        );
+    }
+
     private resetMessages() {
         this.isFailed = false;
         this.isProblemReported = false;
         this.isPaymentRequested= false;
         this.isPaymentConfirmed = false;
+        this.errorMessage = "";
     }
 }

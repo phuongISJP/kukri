@@ -4,7 +4,7 @@ export class ConversionReportConditions {
     public fromDate: string;
     public toDate: string;
     public selectedPeriodBase: string;
-    public selectedConversionStatus = new Array<string>();
+    public selectedConversionStatus: string;
     public selectedCampaignId: number;
     public selectedCampaignName: string;
 
@@ -12,5 +12,6 @@ export class ConversionReportConditions {
         this.fromDate = fromDate;
         this.toDate = toDate;
         this.selectedPeriodBase = periodBase.conversionDate;
+        this.selectedConversionStatus = conversionStatus.approved;
     }
 }

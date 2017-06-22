@@ -5,14 +5,15 @@
                 <div class="panel-body">
                   <h3>{{"Payments" | translate}}</h3>
                   <hr>
+                  <div *ngIf="errorMessage" class="alert alert-danger">*{{errorMessage}}</div>
                   <div *ngIf="isProblemReported" class="alert alert-success">{{"Thank you for your problem report. We will check and contact with you later." | translate}}</div>
                   <div *ngIf="isPaymentRequested" class="alert alert-success">{{"Thank you for your payment request. We will transfer the reward to you on the next payment day." | translate}}</div>
                   <div *ngIf="isPaymentConfirmed" class="alert alert-success">{{"Thank you for your confirmation of the payment." | translate}}</div>
                   <div *ngIf="isFailed" class="alert alert-danger">{{"The action is failed." | translate}} {{"Please try again." | translate}}</div>
                   <div *ngIf="!isProblemReported && hasReportedProblem" class="alert alert-danger" >{{"transReportedProblemMonth" | translate:{transReportedProblemMonth : (reportedProblemMonth | date: datePipeMonthForma)} }}</div>
                   <form role="form" class="form-horizontal ng-pristine ng-valid">
-                    <div class="form-group">
-                      <label class="col-md-12">{{"payment_minimum_amount_request" | translate:{payment_minimum_amount_request : (minimumAmount | currency)} }}</label>
+                    <div class="form-group text-right">
+                      <span class="col-md-12 text-danger">*{{"payment_minimum_amount_request" | translate:{payment_minimum_amount_request : (minimumAmount | currency)} }}</span>
                     </div>
                     <div class="form-group">
                       <label class="col-md-1 control-label">{{"Period" | translate}}</label>
@@ -22,39 +23,44 @@
                       <div class="col-md-1">
                         <button class="btn btn-success" type="button" (click)="searchPayments()">{{"Show Report" | translate}}</button>
                       </div>
+
                     </div>
+                    <div class="panel-body">
                     <table class="table table-striped">
-                      <thead>
+
+                        <thead>
                         <tr>
-                          <!-- <th></th> --> <!-- checkbox header for download invoice -->
-                          <th class="text-center">{{"Month" | translate}}</th>
-                          <th class="text-center">{{"Reward" | translate}}</th>
-                          <th class="text-center">{{"Unpaid Amount" | translate}}</th>
-                          <th class="text-center">{{"Paid Amount" | translate}}</th>
-                          <th class="text-center">{{"Status" | translate}}</th>
-                          <th class="text-center">{{"Paid Month" | translate}}</th>
-                          <th class="text-center">{{"Payments" | translate}}</th>
+                          <th class="text-center">
+                            <button class="btn btn-success" type="button" [disabled]="!isDownloadAllow" (click)="download()">{{"Download" | translate}}</button>
+                          </th>
+                          <th class="text-left">{{"Month" | translate}}</th>
+                          <th class="text-left">{{"Reward" | translate}}</th>
+                          <th class="text-left">{{"Unpaid Amount" | translate}}</th>
+                          <th class="text-left">{{"Paid Amount" | translate}}</th>
+                          <th class="text-left">{{"Paid Month" | translate}}</th>
+                          <th class="text-left">{{"Status" | translate}}</th>
+                          <th class="text-left">{{"Actions" | translate}}</th>
                         </tr>
                       </thead>
                       <tbody>
-                        <tr *ngFor="let payment of payments">
-                          <!-- td align="center">
-                            <div class="ui-checkbox ui-checkbox-success text-center">
+                        <tr *ngFor="let payment of payments"> 
+                          <td class="text-center">
+                            <div class="ui-checkbox ui-checkbox-success">
                               <label class="ui-checkbox-inline">
-                                <input type="checkbox">
-                                  <span></span>
+                                <input type="checkbox" (change)="toggleCheckItem(payment.rewardApprovedMonth, $event)" >
+                                <span></span>
                               </label>
                             </div>
-                          </td --> <!-- checkbox for download invoice -->
-                          <td align="center">{{payment.rewardApprovedMonth | date: datePipeMonthFormat}}</td>
-                          <td align="right">{{payment.amount | thousandsSeparator}}</td>
-                          <td align="right">{{payment.unpaidAmount | thousandsSeparator}}</td>
-                          <td align="right">{{payment.paidAmount | thousandsSeparator}}</td>
-                          <td align="center">
-                            <button type="button" *ngIf="payment.status != paymentStatus.unpaid" class="btn ion btn-icon-circle icon {{payment.status | paymentStatusIconClass}}" title="{{payment.status}}"></button>
+                          </td>
+                          <td class="text-left">{{payment.rewardApprovedMonth | date: datePipeMonthFormat}}</td>
+                          <td class="text-right">{{payment.amount | thousandsSeparator}}</td>
+                          <td class="text-right">{{payment.unpaidAmount | thousandsSeparator}}</td>
+                          <td class="text-right">{{payment.paidAmount | thousandsSeparator}}</td>
+                          <td class="text-left">
+                            <div *ngIf="payment.status == paymentStatus.paid">{{payment.paymentMonth | date: datePipeMonthFormat}}</div>
                           </td>
                           <td align="center">
-                            <div *ngIf="payment.status == paymentStatus.paid">{{payment.paymentMonth | date: datePipeMonthFormat}}</div>
+                            <button type="button" *ngIf="payment.status != paymentStatus.unpaid" class="btn ion btn-icon-circle icon {{payment.status | paymentStatusIconClass}}" title="{{payment.status}}"></button>
                           </td>
                           <td align="center">
                             <button type="button" class="btn btn-primary fa fa-usd icon" *ngIf="!hasReportedProblem && payment.status == paymentStatus.unpaid && payment.unpaidAmount >= minimumAmount && payment.isLastUnpaid" title="{{'Request Payment' | translate}}" (click)="confirmPaymentsRequest(payment)"></button>
@@ -62,8 +68,14 @@
                             <button type="button" class="btn btn-warning fa fa-question icon" *ngIf="!hasReportedProblem && payment.status != paymentStatus.problemReported" title="{{'Report Problem' | translate}}" (click)="confirmProblemReport(payment)"></button>
                           </td>
                         </tr>
-                      </tbody>
+                        </tbody>
+                        <tbody *ngIf="payments?.length == 0">
+                          <tr>
+                            <td colspan="7">{{"No payment data is available for this period." | translate}}</td>
+                          </tr>
+                        </tbody>
                     </table>
+                    </div>
                   </form>
                 </div>
             </div>
