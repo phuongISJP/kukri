@@ -22,7 +22,7 @@
         </p>
         <p *ngIf="isCustomCreativeAvailable">{{"Custom" | translate}}:<br>
           <label *ngFor="let banner of bannerGroup.creatives" class="label mr5 label-success label-clickable label-inline-block" (click)="customize( banner.landingUrl, banner.imageUrl )">{{banner.width}} x {{banner.height}}</label>
-      	</p>
+        </p>
       </td>
     </tr>
     <tr *ngIf="bannerGroups.length == 0">

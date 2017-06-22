@@ -350,6 +350,10 @@
   "Click Time": "Waktu Klik",
   "Conversion Time": "Waktu Konversi",
   "Confirmation Time": "Waktu Konfirmasi",
+  "Category ID": "Category ID",
+  "Product ID": "Product ID",
+  "Quantity": "Quantity",
+  "Unit Price": "Unit Price",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "Laporan Kreasi",
@@ -384,5 +388,4 @@
   "Reports": "Laporan",
   "Rejected Campaigns": "Campaign Ditolak",
   "Campaigns": "Campaign"
-
 }
