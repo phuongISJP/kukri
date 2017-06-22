@@ -1,9 +1,8 @@
 import { Item } from '../../common';
+import { ConversionProduct } from './conversion-product.model';
 
 export class ConversionReport {
     
-    public conversionId: number;
-    public siteName: string;
     public campaignName: string;
     public creativeName: string;
     public verificationId: string;
@@ -14,5 +13,6 @@ export class ConversionReport {
     public reward: number;
     public transactionAmount: number;
     public sessionId: string;
-    public parameters: Item[];
+    public parameters: Item[] = [];
+    public products: ConversionProduct[] = [];
 }

@@ -238,10 +238,13 @@
 }
 
 /*
-  Label styles
+  Cursor styles
 */
-.label-clickable {
+.clickable {
     cursor: pointer;
+}
+.label-inline-block {
+    display: inline-block;
 }
 
 /*
