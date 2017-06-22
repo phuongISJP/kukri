@@ -1,7 +1,7 @@
 import { conversionStatus } from './report-conditions';
 
 /**
- *  Conversion statues
+ *  Conversion statuses
  */
 export const conversionStatuses: string[] = [conversionStatus.approved, conversionStatus.pending, conversionStatus.rejected];
 export module conversionStatusIconClass {
