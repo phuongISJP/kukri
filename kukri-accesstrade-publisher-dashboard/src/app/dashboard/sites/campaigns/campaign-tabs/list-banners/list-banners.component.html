@@ -20,6 +20,9 @@
         <p>{{"Copy" | translate}}:<br>
           <label *ngFor="let banner of bannerGroup.creatives" class="label mr5 label-info label-clickable label-inline-block" [clip]="banner.imageLink" (onClip)="onCopy($event, banner, bannerGroup)">{{banner.width}} x {{banner.height}}</label>
         </p>
+        <p *ngIf="isCustomCreativeAvailable">{{"Custom" | translate}}:<br>
+          <label *ngFor="let banner of bannerGroup.creatives" class="label mr5 label-success label-clickable label-inline-block" (click)="customize( banner.landingUrl, banner.imageUrl )">{{banner.width}} x {{banner.height}}</label>
+        </p>
       </td>
     </tr>
     <tr *ngIf="bannerGroups.length == 0">
