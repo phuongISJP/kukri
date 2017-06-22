@@ -42,7 +42,7 @@ export class ListSiteComponent {
     this.popupConfiguration.isActionConfirmationButtonLeft = false;
     let message: {[key:string] : string } = {};
     message[localizationDeleteSiteParameterName] = this.siteToDelete.name;
-    this.localizationService.localizeWithParameters(localizationStringDeleteSite.toString(), message).subscribe(
+    this.localizationService.localizeWithParameters(localizationStringDeleteSite, message).subscribe(
         (localizedString: string) => {this.popupConfiguration.message = localizedString; this.isVisible = true;}
     );
   }
