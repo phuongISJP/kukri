@@ -2,8 +2,9 @@ import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Campaign } from '../../../../shared/models';
 import { CampaignService, SiteService, CampaignTabService } from '../../../../shared/services';
-import { selfConversionRestriction, campaignTab } from '../../../../shared/constants';
+import { selfConversionRestriction, campaignTab, ResponseStatusCodes, ResponseMessageAfterApplyCampaign } from '../../../../shared/constants';
 import { TranslateService } from 'ng2-translate';
+import {Response} from "@angular/http";
 
 @Component( {
     templateUrl: 'available-campaigns.component.html'
@@ -17,7 +18,7 @@ export class AvailableCampaignsComponent {
     isLoading: boolean;
     isFailed: boolean;
     isApplied: boolean;
-
+    responseMessage: string;
     constructor(
         private campaignTabService: CampaignTabService,
         private router: Router,
@@ -65,21 +66,46 @@ export class AvailableCampaignsComponent {
             }
         }
 
-        this.campaignService.applyCampaigns( siteId, selectedCampaignIds ).subscribe(
-            ( isApplied: boolean ) => {
-                if ( isApplied ) {
-                    this.isApplied = isApplied;
+        this.campaignService.applyCampaignsAndGetResponseStatus( siteId, selectedCampaignIds ).subscribe(
+            ( responseStatus: number ) => {
+                if ( responseStatus ) {
+                    this.setMessageAfterApplyCampaign(responseStatus);
                     this.ngOnInit();
                 } else {
+                    this.responseMessage = ResponseMessageAfterApplyCampaign.msgUnknownCode;
                     this.isFailed = true;
                     this.isLoading = false;
                 }
             },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
+            (error: Response) => {
+                this.setMessageAfterApplyCampaign(error.status);
             }
         );
+    }
+
+    setMessageAfterApplyCampaign( status: number ): void {
+        switch (status) {
+            case ResponseStatusCodes.OK200:
+                this.responseMessage = ResponseMessageAfterApplyCampaign.msg200Code;
+                this.isFailed = false;
+                this.isApplied = true;
+                break;
+            case ResponseStatusCodes.OK202:
+                this.responseMessage = ResponseMessageAfterApplyCampaign.msg202Code;
+                this.isFailed = false;
+                this.isApplied = true;
+                break;
+            case ResponseStatusCodes.badRequest400:
+                this.responseMessage = ResponseMessageAfterApplyCampaign.msg400Code;
+                this.isFailed = true;
+                this.isApplied = false;
+                break;
+            default:
+                this.responseMessage = ResponseMessageAfterApplyCampaign.msgUnknownCode;
+                this.isFailed = true;
+                this.isLoading = false;
+                break;
+        }
     }
 
     showCampaign( id: number, name: string, tab: string ) {

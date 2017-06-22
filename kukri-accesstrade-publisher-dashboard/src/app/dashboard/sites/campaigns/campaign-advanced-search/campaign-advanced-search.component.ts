@@ -1,10 +1,22 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ItemGroup, Item, Campaign, Checkbox } from '../../../../shared/models';
-import { categoryGroups, hasCategoryChildren, campaignTypes, affiliationStatuses, affiliationStatus, selfConversionRestriction, campaignTab, affiliationStatusLocalization } from '../../../../shared/constants';
+import {
+    categoryGroups,
+    hasCategoryChildren,
+    campaignTypes,
+    affiliationStatuses,
+    affiliationStatus,
+    selfConversionRestriction,
+    campaignTab,
+    affiliationStatusLocalization,
+    ResponseMessageAfterApplyCampaign,
+    ResponseStatusCodes
+} from '../../../../shared/constants';
 import { CampaignService, SiteService, CheckboxService, CampaignTabService } from '../../../../shared/services';
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
 import { TranslateService } from 'ng2-translate';
+import { Response } from "@angular/http";
 
 @Component( {
     templateUrl: 'campaign-advanced-search.component.html',
@@ -25,6 +37,7 @@ export class CampaignAdvancedSearchComponent {
     isLoading: boolean;
     isFailed: boolean;
     isApplied: boolean;
+    responseMessage: string;
     affiliationStatusLocalization = affiliationStatusLocalization;
 
     constructor(
@@ -98,21 +111,46 @@ export class CampaignAdvancedSearchComponent {
             }
         }
 
-        this.campaignService.applyCampaigns(siteId, selectedCampaignIds).subscribe(
-            ( isApplied: boolean ) => {
-                if (isApplied) {
-                    this.isApplied = isApplied;
+        this.campaignService.applyCampaignsAndGetResponseStatus( siteId, selectedCampaignIds ).subscribe(
+            ( responseStatus: number ) => {
+                if ( responseStatus ) {
                     this.search();
+                    this.setMessageAfterApplyCampaign(responseStatus);
                 } else {
-                    this.isFailed = true; 
-                    this.isLoading = false; 
+                    this.responseMessage = ResponseMessageAfterApplyCampaign.msgUnknownCode;
+                    this.isFailed = true;
+                    this.isLoading = false;
                 }
             },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
+            (error: Response) => {
+                this.setMessageAfterApplyCampaign(error.status);
             }
         );
+    }
+
+    setMessageAfterApplyCampaign( status: number ): void {
+        switch (status) {
+            case ResponseStatusCodes.OK200:
+                this.responseMessage = ResponseMessageAfterApplyCampaign.msg200Code;
+                this.isFailed = false;
+                this.isApplied = true;
+                break;
+            case ResponseStatusCodes.OK202:
+                this.responseMessage = ResponseMessageAfterApplyCampaign.msg202Code;
+                this.isFailed = false;
+                this.isApplied = true;
+                break;
+            case ResponseStatusCodes.badRequest400:
+                this.responseMessage = ResponseMessageAfterApplyCampaign.msg400Code;
+                this.isFailed = true;
+                this.isApplied = false;
+                break;
+            default:
+                this.responseMessage = ResponseMessageAfterApplyCampaign.msgUnknownCode;
+                this.isFailed = true;
+                this.isLoading = false;
+                break;
+        }
     }
     
     showCampaign(id: number, name: string, tab: string, isAffiliated: boolean = true) {

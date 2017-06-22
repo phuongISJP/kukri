@@ -66,8 +66,22 @@ export class ApiService {
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
 
             return this.http.post( env.apiUrl + path, JSON.stringify( data ), requestOptions )
-                .map(( response: Response ) => this.extractResult( response ))
+                .map(( response: Response ) => (this.extractResult( response )))
                 .catch( this.handleError );
+        });
+    }
+
+    /**
+     * post data to api and get response status code.
+     * @param path - url path
+     * @param data
+     * @returns {Observable<number>}
+     */
+    postDataAndGetResponseStatus(path: string, data: any ): Observable<number> {
+        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+
+            return this.http.post( env.apiUrl + path, JSON.stringify( data ), requestOptions )
+                .map(( response: Response ) => ( response.status))
         });
     }
 
@@ -109,8 +123,9 @@ export class ApiService {
      */
     putFormDataAndExtractResult(path:string, formData: FormData): Observable<boolean> {
         return this.jwtService.generateAuthorizationHeader().flatMap(( headerList: Headers ) => {
-            
-            return this.http.put(env.apiUrl + path, formData, this.generateRequestOptionsByHeaders(headerList)).map(this.extractResult).catch(this.handleError);
+            return this.http.put(env.apiUrl + path, formData, this.generateRequestOptionsByHeaders(headerList))
+                .map(this.extractResult)
+                .catch(this.handleError);
         });
     }
 
