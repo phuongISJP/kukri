@@ -1,13 +1,15 @@
 import { Component } from '@angular/core';
-import { siteStatus } from "../../../../shared/constants";
+import { siteStatus, defaultPopupActionsButtonName } from "../../../../shared/constants";
 import { Site, PopupConfiguration } from "../../../../shared/models";
 import { SiteService, LocalizationService } from '../../../../shared/services';
 import { TranslateService } from 'ng2-translate';
 
-@Component({
-  templateUrl: 'list-sites.component.html'
-})
+const localizationStringDeleteSite: string = "Delete site {}";
+const localizationDeleteSiteParameterName: string = "siteToDelete";
 
+@Component({
+templateUrl: 'list-sites.component.html'
+})
 export class ListSiteComponent {
   sites: Site[];
   siteStatus = siteStatus;
@@ -17,6 +19,7 @@ export class ListSiteComponent {
   isVisible = false;
   siteToDelete: Site = new Site();
   popupConfiguration = new PopupConfiguration();
+
 
   constructor(private siteService: SiteService, private translate: TranslateService, private localizationService: LocalizationService) { }
 
@@ -34,13 +37,12 @@ export class ListSiteComponent {
 
   setPopupConfiguration() {
     this.popupConfiguration.title = "Confirmation";
-    this.popupConfiguration.actionCancellationButtonName = "Cancel";
-    this.popupConfiguration.actionConfirmationButtonName = "Delete";
+    this.popupConfiguration.actionCancellationButtonName = defaultPopupActionsButtonName.cancellation;
+    this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.deletion;
     this.popupConfiguration.isActionConfirmationButtonLeft = false;
-    let siteToDelete: string = this.siteToDelete.name;
-    let localizationStringDeleteSite: string = "Delete site {}";
-    let message: {} = { "siteToDelete": siteToDelete };
-    this.localizationService.localizeWithParameters(localizationStringDeleteSite, message).subscribe(
+    let message: {[key:string] : string } = {};
+    message[localizationDeleteSiteParameterName] = this.siteToDelete.name;
+    this.localizationService.localizeWithParameters(localizationStringDeleteSite.toString(), message).subscribe(
         (localizedString: string) => {this.popupConfiguration.message = localizedString; this.isVisible = true;}
     );
   }

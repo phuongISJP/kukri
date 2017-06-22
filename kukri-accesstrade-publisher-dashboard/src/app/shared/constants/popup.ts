@@ -5,4 +5,5 @@
 export module defaultPopupActionsButtonName{
     export const confirmation: string = "OK";
     export const cancellation: string = "Cancel";
+    export const deletion: string = "Delete";
 }
