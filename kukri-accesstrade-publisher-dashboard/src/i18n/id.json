@@ -226,6 +226,7 @@
   "Request Payment": "Permohonan pembayaran komisi",
   "Confirm Payment": "Konfirmasi Pembayaran Komisi",
   "Report Problem": "Lapor Masalah",
+  "No payment data is available for this period.": "No payment data is available for this period.",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Campaign Afiliasi",
@@ -387,5 +388,4 @@
   "Reports": "Laporan",
   "Rejected Campaigns": "Campaign Ditolak",
   "Campaigns": "Campaign"
-
 }
