@@ -75,17 +75,17 @@ export class RejectedCampaignsComponent {
 
     setMessageAfterApplyCampaign( status: number ): void {
         switch (status) {
-            case ResponseStatusCodes.OK200:
+            case ResponseStatusCodes.ok:
                 this.responseMessage = ResponseMessageAfterApplyCampaign.msg200Code;
                 this.isFailed = false;
                 this.isApplied = true;
                 break;
-            case ResponseStatusCodes.OK202:
+            case ResponseStatusCodes.accepted:
                 this.responseMessage = ResponseMessageAfterApplyCampaign.msg202Code;
                 this.isFailed = false;
                 this.isApplied = true;
                 break;
-            case ResponseStatusCodes.badRequest400:
+            case ResponseStatusCodes.badRequest:
                 this.responseMessage = ResponseMessageAfterApplyCampaign.msg400Code;
                 this.isFailed = true;
                 this.isApplied = false;

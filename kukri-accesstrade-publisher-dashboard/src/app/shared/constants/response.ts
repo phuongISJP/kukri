@@ -2,10 +2,10 @@
  * Created by n_ngo on 2017/06/19.
  */
 export module ResponseStatusCodes{
-    export const OK200 = 200;
-    export const OK202 = 202;
-    export const badRequest400 = 400;
-    export const notFound404 = 404;
+    export const ok = 200;
+    export const accepted = 202;
+    export const badRequest = 400;
+    export const notFound = 404;
 }
 
 export module ResponseMessageAfterApplyCampaign{
