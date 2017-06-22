@@ -177,7 +177,7 @@ export class PaymentsComponent extends MonthBasedReportComponent {
         if(event.target.checked) {
             this.isDownloadAllow = true;
             return;
-        }else
+        }
         for (let payment of this.payments){
            if (this.checkOptions[payment.rewardApprovedMonth]){
                this.isDownloadAllow = true;
