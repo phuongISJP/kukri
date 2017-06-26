@@ -94,11 +94,7 @@
             </button>
             <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"  >
               <li>
-                <a  href="javascript:;" class="clickable" (click)="setChartPageSize(10)">10</a>
-                <a  href="javascript:;" class="clickable" (click)="setChartPageSize(20)">20</a>
-                <a  href="javascript:;" class="clickable" (click)="setChartPageSize(30)">30</a>
-                <a  href="javascript:;" class="clickable" (click)="setChartPageSize(50)">50</a>
-                <a  href="javascript:;" class="clickable" (click)="setChartPageSize(100)">100</a>
+                <a *ngFor="let size of tableChartSizes" href="javascript:;" class="clickable" (click)="setChartPageSize(size)">{{size}}</a>
               </li>
             </ul>
           </li>
