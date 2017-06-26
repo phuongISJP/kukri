@@ -85,9 +85,33 @@
         <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawComparisonChart()"></google-chart>
       </div>
     </div>
-    <div class="panel-body">
+    <div class="row" *ngIf="tableOptions">
+      <div class="col-xs-12 col-sm-2 text-right">
+        <ul class="list-unstyled right-elems ng-scope label-inline-block ">
+          <li *ngIf="tableOptions" class="floating-sidebar dropdown bg-info">
+            <button title="Change language" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="btn btn-info btn-legend dropdown-toggle">
+              {{"Select page size:" | translate}} <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentTablePageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
+            </button>
+            <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"  >
+              <li>
+                <a  href="javascript:;" class="clickable" (click)="setChartPageSize(10)">10</a>
+                <a  href="javascript:;" class="clickable" (click)="setChartPageSize(20)">20</a>
+                <a  href="javascript:;" class="clickable" (click)="setChartPageSize(30)">30</a>
+                <a  href="javascript:;" class="clickable" (click)="setChartPageSize(50)">50</a>
+                <a  href="javascript:;" class="clickable" (click)="setChartPageSize(100)">100</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="col-xs-12 col-sm-offset-8 col-sm-2 ">
+        <button class="btn btn-success" type="button" (click)="exportTableChartToCSV()">{{"Export" | translate}}</button>
+      </div>
+    </div>
+    <div class="col-xs-12 panel-body">
       <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
     </div>
+
   </div>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>
