@@ -27,7 +27,6 @@ import {
     monthlyDeviceReportTableColumnNames,
     dailyDeviceReportTableColumnNames,
     creativeReportTableColumnNames,
-    deviceReportDeviceType,
     deviceReportDeviceTypes,
     deviceReportPageSize,
     reportColumnType
@@ -143,7 +142,7 @@ export class GoogleChartsService {
         let translatedColumnNames = columnNames.slice();
         this.loadTranslate.localizeMultiple(translatedColumnNames);
         data.unshift( translatedColumnNames );
-
+        console.log(googleChartsTable.options);
         return {
             chartType: googleChartsTable.chartType,
             dataTable: data,
@@ -227,13 +226,10 @@ export class GoogleChartsService {
         this.loadTranslate.localizeMultiple(translatedTableColumnNames);
         data.unshift(translatedTableColumnNames);
 
-        let options: any = googleChartsTable.options;
-        options.pageSize = deviceReportPageSize;
-
         return {
             chartType: googleChartsTable.chartType,
             dataTable: data,
-            options: options
+            options: googleChartsTable.options
         };
     }
 

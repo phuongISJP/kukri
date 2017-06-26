@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
 import { DailyDeviceReport, DailyDeviceReportConditions } from '../../../../shared/models';
-import { googleChartsTable, reportColumnName, dailyDeviceReportTableColumnNames, dailyDeviceReportChartSeriesNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
-import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
+import { googleChartsTable, reportColumnName, dailyDeviceReportTableColumnNames, dailyDeviceReportChartSeriesNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday, tableChartSizes } from '../../../../shared/constants';
+import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService, FileService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
 
@@ -23,6 +23,8 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     chartSeriesName: string;
     chartSeriesNames: string[];
     chartOptions: any;
+    currentTablePageSize: number;
+    tableChartSizes = tableChartSizes;
 
     constructor(
         private reportService: ReportService,
@@ -32,7 +34,9 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
-        momentService: MomentService, private translate: TranslateService ) {
+        momentService: MomentService,
+        private translate: TranslateService,
+        private fileService: FileService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
@@ -97,9 +101,21 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
 
     drawTable() {
         this.tableOptions = this.googleChartsService.getDailyDeviceTableOptions( this.report );
+        this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 
     drawLineChart() {
         this.chartOptions = this.googleChartsService.getDailyDeviceLineChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName );
     }
+
+    setChartPageSize(size: number): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
+    }
+
+    exportTableChartToCSV(): void {
+        let fileName = "DailyDeviceReport" + this.conditions.fromDate + "-" + this.conditions.toDate + ".csv";
+        this.fileService.exportToCSVFile(this.tableOptions.dataTable, fileName);
+    }
+
 }
