@@ -20,7 +20,7 @@ export class DashboardComponent {
     hasApprovedSite: boolean = false;
     currentLanguageName: string;
     langAvailable:{};
-    initiatePopupFlag = true;
+    initiatePopupFlag = 1;
     
     constructor( private siteService: SiteService, private authService: AuthService,
             private router:Router, private translate: TranslateService, private changeLang: LocalizationService) {

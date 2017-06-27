@@ -24,7 +24,7 @@ export class TopComponent {
   popupConfiguration: PopupConfiguration;
   hasApprovedSite: boolean = false;
   allSitesHaveBeenRejected: boolean = true;
-  showPopup: boolean = false;
+  showPopup: number = 0;
 
 
   constructor(
@@ -65,13 +65,13 @@ export class TopComponent {
   }
 
   setPopupConfiguration() {
-    let topPagePopupFlag: string = localStorage['topPagePopupFlag'].trim();
-    if ('true' === topPagePopupFlag && (false === this.hasApprovedSite || true === this.allSitesHaveBeenRejected)) {
-      this.showPopup = true;
+    let topPagePopupFlag: number = parseInt(localStorage['topPagePopupFlag']);
+    if (topPagePopupFlag && (this.hasApprovedSite || this.allSitesHaveBeenRejected)) {
+      this.showPopup = 1;
       this.popupConfiguration.title = "Info";
       this.popupConfiguration.actionConfirmationButtonName = "Ok";
       let popupMessage: string = "Your website is currently undergoing our approval process. When it has been approved, the campaigns that you can apply for will be displayed to you. Please wait until the approval process finishes.";
-      if (true === this.allSitesHaveBeenRejected) {
+      if (this.allSitesHaveBeenRejected) {
         popupMessage = "Your website has been rejected by our approval process. Please make sure that your website's data is correct and register it again.";
       }
       this.popupConfiguration.message = popupMessage;
@@ -105,8 +105,9 @@ export class TopComponent {
   }
 
   closePopup() {
-    this.showPopup = false;
+    this.showPopup = 0;
     localStorage['topPagePopupFlag'] = this.showPopup;
   }
 
 }
+
