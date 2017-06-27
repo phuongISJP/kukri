@@ -140,11 +140,6 @@ export class CampaignAdvancedSearchComponent {
         }
     }
 
-    closeMessage(){
-        this.isFailed = false;
-        this.isApplied = false;
-    }
-
     showCampaign(id: number, name: string, tab: string, isAffiliated: boolean = true) {
         this.campaignTabService.selectCampaign(id, name, tab, isAffiliated);
     }
