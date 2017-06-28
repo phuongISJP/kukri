@@ -60,12 +60,12 @@
         <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawLineChart()"></google-chart>
       </div>
     </div>
-    <div class="row" *ngIf="tableOptions">
-      <div class="col-xs-12 col-sm-2 text-right">
+    <div class="report-controller-container" *ngIf="tableOptions">
+      <div class="page-size-controller">
         <ul class="list-unstyled right-elems ng-scope label-inline-block ">
-          <li *ngIf="tableOptions" class="floating-sidebar dropdown bg-info">
-            <button title="Change language" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="btn btn-info btn-legend dropdown-toggle">
-              {{"Select page size:" | translate}} <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentTablePageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
+          <li  class="floating-sidebar dropdown">
+            <button title="Change language" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="btn dropdown-toggle">
+              {{"Select page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentTablePageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
             </button>
             <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"  >
               <li>
@@ -75,8 +75,8 @@
           </li>
         </ul>
       </div>
-      <div class="col-xs-12 col-sm-offset-8 col-sm-2 ">
-        <button class="btn btn-success" type="button" (click)="exportTableChartToCSV()">{{"Export" | translate}}</button>
+      <div class="download-btn-container">
+        <button class="btn" type="button" (click)="exportTableChartToCSV()">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
       </div>
     </div>
     <div class="panel-body">
