@@ -104,7 +104,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     }
 
     exportTableChartToCSV(): void {
-        let fileName = "MonthlyDeviceReport" + this.conditions.fromMonth + "-" + this.conditions.toMonth + ".csv";
+        let fileName = "MonthlyDeviceReport" + this.conditions.fromMonth + "-" + this.conditions.toMonth;
         this.fileService.exportToCSVFile(this.tableOptions.dataTable, fileName);
     }
 
