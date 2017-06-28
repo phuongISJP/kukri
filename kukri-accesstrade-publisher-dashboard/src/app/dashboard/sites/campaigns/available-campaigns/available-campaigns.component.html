@@ -8,8 +8,8 @@
     </div>
     <div class="panel-body">
       <hr>
-      <div *ngIf="isApplied" class="alert alert-success">{{"Applied successfully." | translate}}</div>
-      <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show/apply campaigns." | translate}} {{"Please try again." | translate}}</div>
+      <div *ngIf="isApplied" class="alert alert-success">{{responseMessage | translate}}</div>
+      <div *ngIf="isFailed" class="alert alert-danger">{{responseMessage | translate}} {{"Please try again." | translate}}</div>
       <table class="table table-hover">
         <thead>
           <tr>
