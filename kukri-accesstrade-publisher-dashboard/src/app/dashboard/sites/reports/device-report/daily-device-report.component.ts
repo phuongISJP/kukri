@@ -114,7 +114,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     }
 
     exportTableChartToCSV(): void {
-        let fileName = "DailyDeviceReport" + this.conditions.fromDate + "-" + this.conditions.toDate + ".csv";
+        let fileName = "DailyDeviceReport" + this.conditions.fromDate + "-" + this.conditions.toDate;
         this.fileService.exportToCSVFile(this.tableOptions.dataTable, fileName);
     }
 
