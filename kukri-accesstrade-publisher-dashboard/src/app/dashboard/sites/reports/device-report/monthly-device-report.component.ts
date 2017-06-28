@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MonthlyDeviceReport, MonthlyDeviceReportConditions } from '../../../../shared/models';
-import { googleChartsTable, reportColumnName, monthlyDeviceReportTableColumnNames, monthlyDeviceReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore } from '../../../../shared/constants';
-import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
+import { googleChartsTable, reportColumnName, monthlyDeviceReportTableColumnNames, monthlyDeviceReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore, tableChartSizes } from '../../../../shared/constants';
+import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService, FileService } from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
 import { TranslateService } from 'ng2-translate';
 
@@ -24,6 +24,8 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     chartSeriesNames: string[];
     chartOptions: any;
     comparisonChartOptions: any;
+    currentTablePageSize: number;
+    tableChartSizes = tableChartSizes;
 
     constructor(
         private reportService: ReportService,
@@ -32,7 +34,9 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
-        momentService: MomentService, private translate: TranslateService ) {
+        momentService: MomentService,
+        private translate: TranslateService,
+        private fileService: FileService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.month];
@@ -91,6 +95,17 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
 
     drawTable() {
         this.tableOptions = this.googleChartsService.getMonthlyDeviceTableOptions( this.report );
+        this.currentTablePageSize = this.tableOptions.options.pageSize;
+    }
+
+    setChartPageSize(size: number): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
+    }
+
+    exportTableChartToCSV(): void {
+        let fileName = "MonthlyDeviceReport" + this.conditions.fromMonth + "-" + this.conditions.toMonth + ".csv";
+        this.fileService.exportToCSVFile(this.tableOptions.dataTable, fileName);
     }
 
     drawPieChart() {
@@ -100,4 +115,5 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     drawComparisonPieChart() {
         this.comparisonChartOptions = this.googleChartsService.getMonthlyDevicePieChartOptions( this.report, this.chartMajorAxis, this.comparisonChartSeriesName );
     }
+
 }

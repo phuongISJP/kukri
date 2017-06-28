@@ -198,13 +198,10 @@ export class GoogleChartsService {
         this.loadTranslate.localizeMultiple(translatedTableColumnNames);
         data.unshift( translatedTableColumnNames);
 
-        let options: any = googleChartsTable.options;
-        options.pageSize = deviceReportPageSize;
-
         return {
             chartType: googleChartsTable.chartType,
             dataTable: data,
-            options: options
+            options: googleChartsTable.options
         };
     }
 
