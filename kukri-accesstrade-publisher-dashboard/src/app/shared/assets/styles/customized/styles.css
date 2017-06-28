@@ -376,3 +376,20 @@ google-chart.multiple-charts {
   0% { opacity:0; }
   100% { opacity:100%; }
 }
+
+/**
+    Alert Message styles
+ */
+.alert {
+    animation-fill-mode: forwards;
+    visibility: hidden;
+    animation: 5s fadeOut;
+}
+@keyframes fadeOut {
+    0% {
+        visibility: visible;
+    }
+    100% {
+        visibility: hidden;
+    }
+}

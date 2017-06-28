@@ -326,7 +326,7 @@
 
   "__REJECT CAMPAIGNS__": "rejected-campaigns.component.html",
   "Failed to show/apply rejected campaigns.": "却下されたキャンペーンの表示または適用に失敗しました。",
-  "Apply Again": "やり直す",
+  "Apply Again": "再度提携申請",
   "Rejected On": "却下日",
   "You don't have any rejected campaigns at the moment.": "却下されたキャンペーンはありません。",
 

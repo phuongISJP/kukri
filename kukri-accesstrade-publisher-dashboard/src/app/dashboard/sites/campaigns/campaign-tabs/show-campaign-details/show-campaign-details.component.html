@@ -1,5 +1,5 @@
-<div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show/apply a campaign." | translate}} {{"Please try again." | translate}}</div>
-<div *ngIf="isApplied" class="alert alert-success">{{"Applied successfully." | translate}}</div>
+<div *ngIf="isFailed" class="alert alert-danger">{{responseMessage | translate}} {{"Please try again." | translate}}</div>
+<div *ngIf="isApplied" class="alert alert-success">{{responseMessage | translate}}</div>
 <form *ngIf="campaign" role="form" class="form-horizontal ng-pristine ng-valid">
   <div class="form-group display-only">
     <div class="col-md-5 control-label">
