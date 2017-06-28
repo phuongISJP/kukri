@@ -378,14 +378,13 @@ google-chart.multiple-charts {
 }
 
 /**
-    auto hide alert delay
+    Alert Message styles
  */
 .alert {
     animation-fill-mode: forwards;
     visibility: hidden;
-    animation: 10s fadeOut;
+    animation: 5s fadeOut;
 }
-
 @keyframes fadeOut {
     0% {
         visibility: visible;
