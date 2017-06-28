@@ -2,8 +2,9 @@ import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Campaign } from '../../../../shared/models';
 import { CampaignService, SiteService, CampaignTabService } from '../../../../shared/services';
-import { selfConversionRestriction, campaignTab } from '../../../../shared/constants';
+import { selfConversionRestriction, campaignTab, ResponseStatusCodes, ResponseMessageAfterApplyCampaign } from '../../../../shared/constants';
 import { TranslateService } from 'ng2-translate';
+import { Response } from "@angular/http";
 
 @Component( {
     templateUrl: 'rejected-campaigns.component.html'
@@ -17,6 +18,7 @@ export class RejectedCampaignsComponent {
     isLoading: boolean;
     isFailed: boolean;
     isApplied: boolean;
+    responseMessage: string;
 
     constructor( private campaignTabService: CampaignTabService,
                  private router: Router,
@@ -54,25 +56,35 @@ export class RejectedCampaignsComponent {
             }
         }
 
-        this.campaignService.applyCampaigns(siteId, selectedCampaignIds).subscribe(
-            ( isApplied: boolean ) => {
-                if (isApplied) {
-                    this.isApplied = isApplied;
+        this.campaignService.applyCampaignsAndGetResponseStatus( siteId, selectedCampaignIds ).subscribe(
+            ( responseStatus: number ) => {
+                if ( responseStatus ) {
+                    this.setMessageAfterApplyCampaign(responseStatus);
                     this.ngOnInit();
                 } else {
-                    this.isFailed = true; 
-                    this.isLoading = false; 
+                    this.responseMessage = ResponseMessageAfterApplyCampaign.unknown;
+                    this.isFailed = true;
+                    this.isLoading = false;
                 }
-                
-                
             },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
+            (error: Response) => {
+                this.setMessageAfterApplyCampaign(error.status);
             }
         );
     }
-    
+
+    setMessageAfterApplyCampaign( status: number ): void {
+        this.responseMessage = ResponseMessageAfterApplyCampaign[status]? ResponseMessageAfterApplyCampaign[status] : ResponseMessageAfterApplyCampaign.unknown;
+        if( status == ResponseStatusCodes.ok || status == ResponseStatusCodes.accepted )
+        {
+            this.isFailed = false;
+            this.isApplied = true;
+        } else {
+            this.isFailed = true;
+            this.isLoading = false;
+        }
+    }
+
     showCampaign(id: number, name: string, tab: string) {
         this.campaignTabService.selectCampaign(id, name, tab);
     }
