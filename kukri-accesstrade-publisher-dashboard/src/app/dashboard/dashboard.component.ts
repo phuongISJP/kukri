@@ -20,7 +20,7 @@ export class DashboardComponent {
     hasApprovedSite: boolean = false;
     currentLanguageName: string;
     langAvailable:{};
-    initiatePopupFlag = 1;
+    initiatePopupFlag: boolean = true;
     
     constructor( private siteService: SiteService, private authService: AuthService,
             private router:Router, private translate: TranslateService, private changeLang: LocalizationService) {
@@ -73,6 +73,6 @@ export class DashboardComponent {
     }
 
     setTopPagePopupFlag() {
-        localStorage['topPagePopupFlag'] = this.initiatePopupFlag;
+        localStorage['topPagePopupFlag'] = Number(this.initiatePopupFlag);
     }
 }

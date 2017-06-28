@@ -24,7 +24,7 @@ export class TopComponent {
   popupConfiguration: PopupConfiguration;
   hasApprovedSite: boolean = false;
   allSitesHaveBeenRejected: boolean = true;
-  showPopup: number = 0;
+  isShowPopupAllow: boolean = false;
 
 
   constructor(
@@ -65,9 +65,9 @@ export class TopComponent {
   }
 
   setPopupConfiguration() {
-    let topPagePopupFlag: number = parseInt(localStorage['topPagePopupFlag']);
-    if (topPagePopupFlag && (this.hasApprovedSite || this.allSitesHaveBeenRejected)) {
-      this.showPopup = 1;
+    let topPagePopupFlag: boolean = Boolean(Number(localStorage['topPagePopupFlag']));
+    if (topPagePopupFlag && (!this.hasApprovedSite || this.allSitesHaveBeenRejected)) {
+      this.isShowPopupAllow = true;
       this.popupConfiguration.title = "Info";
       this.popupConfiguration.actionConfirmationButtonName = "Ok";
       let popupMessage: string = "Your website is currently undergoing our approval process. When it has been approved, the campaigns that you can apply for will be displayed to you. Please wait until the approval process finishes.";
@@ -87,7 +87,8 @@ export class TopComponent {
 
     this.siteService.listSites().subscribe(
       (sites: Site[]) => {
-        if (sites != null) {
+        if (sites.length) {
+          console.log(sites);
           for (let i: number = 0; i < sites.length; i++) {
             if (sites[i].status != siteStatus.rejected) {
               this.allSitesHaveBeenRejected = false;
@@ -105,8 +106,8 @@ export class TopComponent {
   }
 
   closePopup() {
-    this.showPopup = 0;
-    localStorage['topPagePopupFlag'] = this.showPopup;
+    this.isShowPopupAllow = false;
+    localStorage['topPagePopupFlag'] = Number(this.isShowPopupAllow);
   }
 
 }
