@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Http } from '@angular/http';
+import {Http, Response} from '@angular/http';
 import { Observable } from 'rxjs';
 
 import { ApiService } from '../common';
@@ -71,6 +71,21 @@ export class CampaignService {
         );
     }
 
+    /**
+     * Apply campaigns and get response status code;
+     * @param {number} siteId
+     * @param {number[]} campaignIds
+     * @returns {Observable<number>}
+     */
+    applyCampaignsAndGetResponseStatus(siteId: number, campaignIds: number[] ): Observable<number> {
+        return this.apiService.postDataAndGetResponseStatus( `/v1/campaigns/affiliate`,
+            {
+                "siteId": siteId,
+                "campaignIds": campaignIds
+            }
+        );
+    }
+
     getCampaignDetails( siteId: number, campaignId: number ): Observable<Campaign> {
         return this.apiService.getData( `/v1/campaigns/${campaignId}?siteId=${siteId}` );
     }
@@ -82,4 +97,5 @@ export class CampaignService {
     getLatestCampaigns(): Observable<Campaign[]> {
         return this.apiService.getData( `/v1/campaigns/latest` );
     }
+
 }
