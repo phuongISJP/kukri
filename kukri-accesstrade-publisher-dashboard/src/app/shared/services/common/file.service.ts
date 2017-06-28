@@ -1,6 +1,6 @@
 import {Response} from '@angular/http';
 import {Injectable} from '@angular/core';
-import { Angular2Csv } from 'angular2-csv/Angular2-csv';
+import {Angular2Csv} from 'angular2-csv/Angular2-csv';
 @Injectable()
 export class FileService {
 
@@ -24,18 +24,17 @@ export class FileService {
         new Angular2Csv(data, fileName);
     }
 
-    private checkAndRemoveObject(data: any[][]): void{
-        for(let index1 in data){
-            for(let index2 in data[index1]){
-                if (data[index1][index2] instanceof Object){
+    private checkAndRemoveObject(data: any[][]): void {
+        for (let index1 in data) {
+            for (let index2 in data[index1]) {
+                if (data[index1][index2] instanceof Object) {
                     data[index1][index2] = data[index1][index2].f ? data[index1][index2].f : data[index1][index2];
                 }
             }
         }
     }
 
-    private downloadFile(data: any, fileName: string, fileType: string)
-    {
+    private downloadFile(data: any, fileName: string, fileType: string) {
         data = new Blob([data], {type: fileType});
         let url = window.URL.createObjectURL(data);
         let aTag: HTMLElement = document.createElement("a");
