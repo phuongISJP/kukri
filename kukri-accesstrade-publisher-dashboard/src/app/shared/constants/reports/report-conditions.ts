@@ -27,18 +27,4 @@ export const monthlyReportMaxDays: number = 365;
 export const monthlyReportDefaultFromMonthsBefore: number = 11;
 export const reportMinDate: string = '2013-01-01';
 
-export module tableChartSizesModule {
-    export const size1: number = 10;
-    export const size2: number = 20;
-    export const size3: number = 30;
-    export const size4: number = 50;
-    export const size5: number = 100;
-}
-
-export const tableChartSizes:number[] = [
-    tableChartSizesModule.size1,
-    tableChartSizesModule.size2,
-    tableChartSizesModule.size3,
-    tableChartSizesModule.size4,
-    tableChartSizesModule.size5
-];
+export const tableChartSizes:number[] = [10, 20, 30, 50, 100];

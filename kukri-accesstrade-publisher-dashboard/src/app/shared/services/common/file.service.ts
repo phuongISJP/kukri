@@ -1,11 +1,8 @@
 import {Response} from '@angular/http';
 import {Injectable} from '@angular/core';
-
+import { Angular2Csv } from 'angular2-csv/Angular2-csv';
 @Injectable()
 export class FileService {
-    fileName: string;
-    fileType: string;
-    data: any;
 
     /**
      * Download a file with received blob data type
@@ -14,10 +11,7 @@ export class FileService {
      * @param {string} fileType - actually it's MIME type
      */
     downloadBinaryFile(data: Response, fileName: string, fileType: string): void {
-        this.data = data.blob();
-        this.fileType = fileType;
-        this.fileName = fileName;
-        this.downloadFile();
+        this.downloadFile(data.blob(), fileName, fileType);
     }
 
     /**
@@ -26,15 +20,8 @@ export class FileService {
      * @param fileName - should contain ".csv" extension
      */
     exportToCSVFile(data: string[][], fileName: string): void {
-        this.fileType = 'text/csv';
-        let dataString: string = "";
         this.checkAndRemoveObject(data);
-        for (let index in data){
-            dataString += data[index].join(",")+"\n";
-        }
-        this.data = dataString;
-        this.fileName = fileName;
-        this.downloadFile();
+        new Angular2Csv(data, fileName);
     }
 
     private checkAndRemoveObject(data: any[][]): void{
@@ -47,14 +34,14 @@ export class FileService {
         }
     }
 
-    private downloadFile()
+    private downloadFile(data: any, fileName: string, fileType: string)
     {
-        this.data = new Blob([this.data], {type: this.fileType});
-        let url = window.URL.createObjectURL(this.data);
-        let aTag:HTMLElement = document.createElement("a");
+        data = new Blob([data], {type: fileType});
+        let url = window.URL.createObjectURL(data);
+        let aTag: HTMLElement = document.createElement("a");
         document.body.appendChild(aTag);
         aTag.setAttribute("href", url);
-        aTag.setAttribute("download", this.fileName);
+        aTag.setAttribute("download", fileName);
         aTag.click();
         window.URL.revokeObjectURL(url);
         aTag.remove();
