@@ -1,8 +1,18 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CreativeReport, CreativeReportConditions } from '../../../../shared/models';
-import { googleChartsBarChartColumn, googleChartsBarChart, googleChartsTable, reportColumnType, reportColumnName, creativeReportChartSeriesNames, creativeReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
-import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
+import { googleChartsBarChartColumn,
+googleChartsBarChart,
+googleChartsTable,
+reportColumnType,
+reportColumnName,
+creativeReportChartSeriesNames,
+creativeReportTableColumnNames,
+localStorageName,
+dailyReportDefaultFromDateDaysBeforeToday,
+tableChartSizes
+} from '../../../../shared/constants';
+import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService, FileService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
 
@@ -24,6 +34,9 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     chartOptions: any;
     barNumberOption: any = googleChartsBarChart.barNumberOption;
     isFullChartShown: boolean = false;
+    currentTablePageSize: number;
+    tableChartSizes = tableChartSizes;
+
     constructor(
         private reportService: ReportService,
         private googleChartsService: GoogleChartsService,
@@ -32,7 +45,8 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService,
-        private translate: TranslateService) {
+        private translate: TranslateService,
+        private fileService: FileService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.creativeName];
@@ -94,7 +108,19 @@ export class CreativeReportComponent extends DateBasedReportComponent {
 
     drawTable() {
         this.tableOptions = this.googleChartsService.getCreativeTableOptions( this.report );
+        this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
+
+    setChartPageSize(size: number): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
+    }
+
+    exportTableChartToCSV(): void {
+        let fileName = "CreateReport" + this.conditions.fromDate + "-" + this.conditions.toDate;
+        this.fileService.exportToCSVFile(this.tableOptions.dataTable, fileName);
+    }
+
 
     drawBarChart() {
         let isColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.chartSeriesName ) >= 0;
