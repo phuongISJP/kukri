@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
 import { DailyDeviceReport, DailyDeviceReportConditions } from '../../../../shared/models';
-import { googleChartsTable, reportColumnName, dailyDeviceReportTableColumnNames, dailyDeviceReportChartSeriesNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday, tableChartSizes } from '../../../../shared/constants';
+import { googleChartsTable, reportColumnName, dailyDeviceReportTableColumnNames, dailyDeviceReportChartSeriesNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday, tablePageSizes } from '../../../../shared/constants';
 import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService, FileService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
@@ -24,7 +24,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     chartSeriesNames: string[];
     chartOptions: any;
     currentTablePageSize: number;
-    tableChartSizes = tableChartSizes;
+    tablePageSizes = tablePageSizes;
 
     constructor(
         private reportService: ReportService,
@@ -108,7 +108,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
         this.chartOptions = this.googleChartsService.getDailyDeviceLineChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName );
     }
 
-    setChartPageSize(size: number): void {
+    setTablePageSize(size: number): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
     }
