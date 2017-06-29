@@ -90,11 +90,11 @@
         <ul class="list-unstyled right-elems ng-scope label-inline-block ">
           <li *ngIf="tableOptions" class="floating-sidebar dropdown bg-info">
             <button title="Change language" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="btn btn-info btn-legend dropdown-toggle">
-              {{"Select page size:" | translate}} <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentTablePageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
+              {{"Page size:" | translate}} <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentTablePageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
             </button>
             <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"  >
               <li>
-                <a *ngFor="let size of tableChartSizes" href="javascript:;" class="clickable" (click)="setChartPageSize(size)">{{size}}</a>
+                <a *ngFor="let size of tablePageSizes" href="javascript:;" class="clickable" (click)="setTablePageSize(size)">{{size}}</a>
               </li>
             </ul>
           </li>

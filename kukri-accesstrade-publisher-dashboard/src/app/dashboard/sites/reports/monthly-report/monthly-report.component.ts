@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MonthlyReports, MonthlyReport, MonthlyReportConditions } from '../../../../shared/models';
-import { googleChartsTable, reportColumnName, reportColumnType, monthlyReportTableColumnNames, monthlyReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore, tableChartSizes } from '../../../../shared/constants';
+import { googleChartsTable, reportColumnName, reportColumnType, monthlyReportTableColumnNames, monthlyReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore, tablePageSizes } from '../../../../shared/constants';
 import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService, FileService } from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
 import { TranslateService } from 'ng2-translate';
@@ -25,7 +25,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     comparisonChartSeriesName: string;
     chartOptions: any;
     currentTablePageSize: number;
-    tableChartSizes = tableChartSizes;
+    tablePageSizes = tablePageSizes;
 
     constructor(
         private reportService: ReportService,
@@ -131,7 +131,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
             this.isInMonthRangeComparison )
     }
 
-    setChartPageSize(size: number): void {
+    setTablePageSize(size: number): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
     }
