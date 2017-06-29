@@ -98,7 +98,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 
-    setChartPageSize(size: number): void {
+    setTablePageSize(size: number): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
     }
