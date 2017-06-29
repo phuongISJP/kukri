@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CustomReports, CustomReport, CustomReportConditions } from '../../../../shared/models';
-import { customReportChartSeriesNames, reportColumnName, reportColumnType, customReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday, tableChartSizes } from '../../../../shared/constants';
+import { customReportChartSeriesNames, reportColumnName, reportColumnType, customReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday, tablePageSizes } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService, FileService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
@@ -25,7 +25,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
     comparisonChartSeriesName: string;
     chartOptions: any;
     currentTablePageSize: number;
-    tableChartSizes = tableChartSizes;
+    tablePageSizes = tablePageSizes;
 
     constructor(
         private reportService: ReportService,
@@ -112,12 +112,12 @@ export class CustomReportComponent extends DateBasedReportComponent {
         this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 
-    setChartPageSize(size: number): void {
+    setTablePageSize(size: number): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
     }
 
-    exportTableChartToCSV(): void {
+    exportTableToCSV(): void {
         let fileName = "CustomReport" + this.conditions.fromDate + "-" + this.conditions.toDate;
         this.fileService.exportToCSVFile(this.tableOptions.dataTable, fileName);
     }
