@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
 import { localStorageName, dailyReportDefaultFromDateDaysBeforeToday, periodBase, conversionStatus } from '../../../../shared/constants';
-import { ReportService, CreativeService, CampaignService, SiteService, DateRangePickerService, MomentService } from '../../../../shared/services';
+import { ReportService, CreativeService, CampaignService, SiteService, DateRangePickerService, MomentService, LocalizationService, FileService } from '../../../../shared/services';
 import { Campaign, ItemGroup, Item, ConversionReportConditions, ConversionReport } from '../../../../shared/models'
 import { ThousandsSeparatorPipe } from '../../../../shared/pipes';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
 import {forEach} from "@angular/router/src/utils/collection";
-import {LocalizationService} from "../../../../shared/services/common/localization.service";
 
 @Component( {
     templateUrl: 'conversion-report.component.html'
@@ -18,8 +17,9 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     periodBase = periodBase;
     conversionStatus = conversionStatus;
     selectedConversionTransactionId: string = "";
-    
-    constructor(
+    exportHeader = {siteName : "Site",	campaignName : "Campaign Name",	status : "Status", clickTime : "Click Date",	conversionTime : "Occur Date", confirmationTime : "Approved Date", creativeId : "Creative Id", reward : "Reward Amount", transactionAmount : "Total Price", seqNo : "seqNo", sessionId : "Session ID",	click_url : "click_url", click_user_agent : "click_user_agent", utm_content : "utm_content", utm_source : "utm_source", utm_tool : "utm_tool"}
+
+        constructor(
             private reportService: ReportService,
             private thousandsSeparatorPipe: ThousandsSeparatorPipe,
             creativeService: CreativeService,
@@ -27,7 +27,9 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             campaignService: CampaignService,
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
-            private translate: TranslateService, private  loadTranslate: LocalizationService) {
+            private translate: TranslateService,
+            private  loadTranslate: LocalizationService,
+            private fileService: FileService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
     }
     
@@ -67,4 +69,69 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             this.selectedConversionTransactionId = '';
         }
     }
+
+    flattenConversionReportData() {
+        let flatData = [];
+        let index: number = 0;
+        for(let dataReport of this.conversionReports){
+            flatData[index] = {};
+            for (let i in dataReport){
+                if(i == "parameters"){
+                    for (let parameter of dataReport.parameters){
+                        flatData[index][parameter.name] = parameter.value;
+                    }
+                }else {
+                    flatData[index][i] = dataReport[i] ? dataReport[i] : null;
+                }
+            }
+            let flatDataRecord: any[] = flatData[index];
+            let newRecord: any[] = [];
+            if(flatDataRecord['products'].length){
+                for (let product of flatDataRecord['products']){
+                    newRecord[index] = [];
+                    for (let newIndex in flatDataRecord ){
+                        if(newIndex != "products"){
+                            newRecord[index][newIndex] = flatDataRecord[newIndex];
+                        }
+                    }
+                    for(let productIndex in product){
+                        newRecord[index][productIndex] = product[productIndex];
+                    }
+                    flatData[index] = newRecord[index];
+                    index++;
+                }
+            }
+            else {
+                index++;
+            }
+        }
+        return flatData;
+    }
+
+    translateExportHeader(): void{
+        for (let index in this.exportHeader){
+            this.exportHeader[index] = this.loadTranslate.localize(this.exportHeader[index]);
+        }
+    }
+
+    reArrangeConversionReportData(): any[][]{
+        let data: any[] = [];
+        data.push(this.exportHeader);
+        let index: number = 1;
+        for (let value of this.flattenConversionReportData()){
+            data[index] = [];
+           for(let headerIndex in this.exportHeader){
+               data[index][headerIndex] = value[headerIndex] ? value[headerIndex]: "- empty -" ;
+           }
+           index++;
+        }
+        return data;
+    }
+
+    exportConversionReportDataToCSV(){
+        this.translateExportHeader();
+        this.fileService.exportToCSVFile(this.reArrangeConversionReportData(), "ConversionReport");
+    }
+
+
 }
