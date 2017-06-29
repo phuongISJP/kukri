@@ -88,7 +88,6 @@ export class TopComponent {
     this.siteService.listSites().subscribe(
       (sites: Site[]) => {
         if (sites.length) {
-          console.log(sites);
           for (let i: number = 0; i < sites.length; i++) {
             if (sites[i].status != siteStatus.rejected) {
               this.allSitesHaveBeenRejected = false;
