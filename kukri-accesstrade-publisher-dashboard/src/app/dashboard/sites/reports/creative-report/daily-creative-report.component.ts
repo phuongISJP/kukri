@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
 import { DailyCreativeReports, DailyCreativeReport, DailyCreativeReportConditions, Item } from '../../../../shared/models';
-import { customReportChartSeriesNames, reportColumnName, reportColumnType, dailyCreativeReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday, tableChartSizes } from '../../../../shared/constants';
+import { customReportChartSeriesNames, reportColumnName, reportColumnType, dailyCreativeReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday, tablePageSizes } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService, FileService  } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
@@ -26,7 +26,7 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
     comparisonChartSeriesName: string;
     chartOptions: any;
     currentTablePageSize: number;
-    tableChartSizes = tableChartSizes;
+    tablePageSizes = tablePageSizes;
 
     constructor(
         private reportService: ReportService,
@@ -125,12 +125,12 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
         this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 
-    setChartPageSize(size: number): void {
+    setTablePageSize(size: number): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
     }
 
-    exportTableChartToCSV(): void {
+    exportTableToCSV(): void {
         let fileName = "DailyCreateReport" + this.conditions.fromDate + "-" + this.conditions.toDate;
         this.fileService.exportToCSVFile(this.tableOptions.dataTable, fileName);
     }

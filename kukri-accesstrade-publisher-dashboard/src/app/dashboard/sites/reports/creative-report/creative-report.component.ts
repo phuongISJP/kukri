@@ -10,7 +10,7 @@ creativeReportChartSeriesNames,
 creativeReportTableColumnNames,
 localStorageName,
 dailyReportDefaultFromDateDaysBeforeToday,
-tableChartSizes
+tablePageSizes
 } from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService, FileService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
@@ -35,7 +35,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     barNumberOption: any = googleChartsBarChart.barNumberOption;
     isFullChartShown: boolean = false;
     currentTablePageSize: number;
-    tableChartSizes = tableChartSizes;
+    tablePageSizes = tablePageSizes;
 
     constructor(
         private reportService: ReportService,
@@ -111,12 +111,12 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 
-    setChartPageSize(size: number): void {
+    setTablePageSize(size: number): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
     }
 
-    exportTableChartToCSV(): void {
+    exportTableToCSV(): void {
         let fileName = "CreateReport" + this.conditions.fromDate + "-" + this.conditions.toDate;
         this.fileService.exportToCSVFile(this.tableOptions.dataTable, fileName);
     }
