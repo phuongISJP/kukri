@@ -1,8 +1,19 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MonthlyReports, MonthlyReport, MonthlyReportConditions } from '../../../../shared/models';
-import { googleChartsTable, reportColumnName, reportColumnType, monthlyReportTableColumnNames, monthlyReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore, tablePageSizes } from '../../../../shared/constants';
-import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService, FileService } from '../../../../shared/services';
+import {
+googleChartsTable,
+reportColumnName,
+reportColumnType,
+monthlyReportTableColumnNames,
+monthlyReportChartSeriesNames,
+localStorageName,
+monthlyReportDefaultFromMonthsBefore,
+tablePageSizes,
+exportFileLocalizationNames,
+periodExportLocalizationNames
+} from '../../../../shared/constants';
+import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService, FileService, LocalizationService } from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
 import { TranslateService } from 'ng2-translate';
 
@@ -36,7 +47,8 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
         private translate: TranslateService,
-        private fileService: FileService ) {
+        private fileService: FileService,
+        private localizationService: LocalizationService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.month];
@@ -136,8 +148,14 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         this.drawTable();
     }
 
-    exportTableChartToCSV(): void {
-        let fileName = "MonthlyReport" + this.conditions.fromMonth + "-" + this.conditions.toMonth;
-        this.fileService.exportToCSVFile(this.tableOptions.dataTable, fileName);
+   exportTableToCSV(): void {
+        let localizationParameters: {[key:string] : string } = {};
+        localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromMonth;
+        localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toMonth;
+        this.localizationService.localizeWithParameters(exportFileLocalizationNames.monthlyReport, localizationParameters).subscribe(
+            fileName => {
+                this.fileService.exportToCSVFile(this.tableOptions.dataTable, fileName);
+            });
     }
+
 }
