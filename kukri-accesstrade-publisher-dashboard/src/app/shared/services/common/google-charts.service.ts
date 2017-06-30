@@ -143,7 +143,6 @@ export class GoogleChartsService {
         let translatedColumnNames = columnNames.slice();
         this.loadTranslate.localizeMultiple(translatedColumnNames);
         data.unshift( translatedColumnNames );
-
         return {
             chartType: googleChartsTable.chartType,
             dataTable: data,
@@ -632,7 +631,6 @@ export class GoogleChartsService {
      */
     formatToDate( data: any[][], columnIndexNumbers: number[] ): void {
         let date: Date;
-
         for ( let i: number = 0; i < data.length; i++ ) {
             for ( let columnIndex of columnIndexNumbers ) {
                 date = new Date( data[i][columnIndex] );
@@ -640,6 +638,25 @@ export class GoogleChartsService {
                 data[i][columnIndex] = date;
             }
         }
+    }
+
+    /**
+     * Re-format Date Format to YYYY/MM/DD
+     * @param {any[][]}  data
+     * @param {number[]} columnIndexNumbers - that need to be changed
+     */
+    reFormatToDate( oldData: any[][], columnIndexNumbers: number[] ): any[][] {
+        let newData: any[][] = oldData.slice();
+        for ( let i: number = 0; i < newData.length; i++ ) {
+            for ( let columnIndex of columnIndexNumbers ) {
+                let dateReset: Date = newData[i][columnIndex];
+                if(dateReset instanceof Date){
+                    newData[i][columnIndex] = `${dateReset.getFullYear()}/${dateReset.getMonth()}/${dateReset.getDate()}`;
+                }
+
+            }
+        }
+        return newData;
     }
 
     /**
@@ -655,6 +672,23 @@ export class GoogleChartsService {
                 date = new Date( data[i][columnIndex] );
                 date.setHours( 0, 0, 0, 0 );
                 data[i][columnIndex] = { v: date, f: this.momentService.getMonthOfDateWithFormat( data[i][columnIndex], this.momentService.longMonthFormat ) };
+            }
+        }
+    }
+
+    /**
+     * Re-format Date Format to YYYY/MM
+     * @param {any[][]} data
+     * @param {number[]} columnIndexNumbers - that need to be changed
+     */
+    reFormatToMonth( data: any[][], columnIndexNumbers: number[] ): void {
+        for ( let i: number = 0; i < data.length; i++ ) {
+            for ( let columnIndex of columnIndexNumbers ) {
+                let dateReset: Date = data[i][columnIndex];
+                if(dateReset instanceof Date){
+                    data[i][columnIndex] = `${dateReset.getFullYear()}/${dateReset.getMonth()}`;
+                }
+
             }
         }
     }

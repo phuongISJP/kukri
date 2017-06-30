@@ -4,6 +4,15 @@
   "publisher": "publisher",
   "Please try again.": "Please try again.",
 
+  "__CONSTANT__": "",
+  "DailyReport {}": "Daily Report {{periodFrom}}-{{periodTo}}",
+  "MonthlyReport {}": "Monthly Report {{periodFrom}}-{{periodTo}}",
+  "DailyDeviceReport {}": "Daily Device Report {{periodFrom}}-{{periodTo}}",
+  "MonthlyDeviceReport {}": "Monthly Device Report {{periodFrom}}-{{periodTo}}",
+  "CreativeReport {}": "Creative Report {{periodFrom}}-{{periodTo}}",
+  "CustomReport {}": "Custom Report {{periodFrom}}-{{periodTo}}",
+  "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}",
+
   "___VALIDATION___": "",
   "Required": "Required",
   "Email is not correct": "Email is not correct",
