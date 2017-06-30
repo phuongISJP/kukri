@@ -1,7 +1,17 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { DailyReports, DailyReport, DailyReportConditions } from '../../../../shared/models';
-import { dailyReportChartSeriesNames, reportColumnName, reportColumnType, dailyReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday, tablePageSizes } from '../../../../shared/constants';
+import {
+    dailyReportChartSeriesNames,
+    reportColumnName,
+    reportColumnType,
+    dailyReportTableColumnNames,
+    localStorageName,
+    dailyReportDefaultFromDateDaysBeforeToday,
+    tablePageSizes,
+    exportFileLocalizationNames,
+    periodExportLocalizationNames
+} from '../../../../shared/constants';
 import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService, LocalizationService, FileService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
@@ -36,7 +46,8 @@ export class DailyReportComponent extends DateBasedReportComponent {
         momentService: MomentService,
         private translate: TranslateService,
         private loadTranslate:LocalizationService,
-        private fileService: FileService ) {
+        private fileService: FileService,
+        private localizationService: LocalizationService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
@@ -120,8 +131,14 @@ export class DailyReportComponent extends DateBasedReportComponent {
     }
 
     exportTableToCSV(): void {
-        let fileName = "DailyReport" + this.conditions.fromDate + "-" + this.conditions.toDate;
-        this.fileService.exportToCSVFile(this.tableOptions.dataTable, fileName);
+        let newDataTable: any[][] = this.googleChartsService.reFormatToDate(this.tableOptions.dataTable, [0]);
+        let localizationParameters: {[key:string] : string } = {};
+        localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
+        localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toDate;
+        this.localizationService.localizeWithParameters(exportFileLocalizationNames.dailyReport, localizationParameters).subscribe(
+            fileName => {
+                this.fileService.exportToCSVFile(newDataTable, fileName);
+            });
     }
 
     drawComparisonChart() {
