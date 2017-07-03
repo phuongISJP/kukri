@@ -3,7 +3,7 @@ import { TranslateService } from 'ng2-translate';
 
 import { SummaryReports, Campaign, Notification, PopupConfiguration } from "../../shared/models";
 import { ReportService, NumberService, CampaignService, NotificationService, SiteService } from '../../shared/services';
-import { summaryReportDecimalFormat, summaryReportPercentageFormat, notificationType } from '../../shared/constants';
+import { summaryReportDecimalFormat, summaryReportPercentageFormat, notificationType, localStorageName } from '../../shared/constants';
 import { Site } from "../../shared/models/account-settings/site.model";
 import { siteStatus } from "../../shared/constants/account-settings";
 
@@ -65,7 +65,7 @@ export class TopComponent {
   }
 
   setPopupConfiguration() {
-    let topPagePopupFlag: boolean = Boolean(Number(localStorage['topPagePopupFlag']));
+    let topPagePopupFlag: boolean = Boolean(Number(localStorage[localStorageName.isNewSessionPopupAllowed]));
     if (topPagePopupFlag && (!this.hasApprovedSite || this.allSitesHaveBeenRejected)) {
       this.isShowPopupAllow = true;
       this.popupConfiguration.title = "Info";
@@ -106,7 +106,7 @@ export class TopComponent {
 
   closePopup() {
     this.isShowPopupAllow = false;
-    localStorage['topPagePopupFlag'] = Number(this.isShowPopupAllow);
+    localStorage[localStorageName.isNewSessionPopupAllowed] = Number(this.isShowPopupAllow);
   }
 
 }

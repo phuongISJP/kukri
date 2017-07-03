@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 
-import { siteStatus, availableLanguages } from "../shared/constants";
+import { siteStatus, availableLanguages, localStorageName } from "../shared/constants";
 import { Site } from "../shared/models";
 import { AuthService, SiteService } from '../shared/services';
 import { TranslateService } from 'ng2-translate';
@@ -20,10 +20,9 @@ export class DashboardComponent {
     hasApprovedSite: boolean = false;
     currentLanguageName: string;
     langAvailable:{};
-    initiatePopupFlag: boolean = true;
-    
+
     constructor( private siteService: SiteService, private authService: AuthService,
-            private router:Router, private translate: TranslateService, private changeLang: LocalizationService) {
+        private router:Router, private translate: TranslateService, private changeLang: LocalizationService) {
         this.isNavExpanded = true;
         this.langAvailable = availableLanguages;
     }
@@ -31,7 +30,7 @@ export class DashboardComponent {
     ngOnInit() {
 
         this.setCurrentLanguageName();
-        this.setTopPagePopupFlag();
+        localStorage[localStorageName.isNewSessionPopupAllowed] = Number(true);
         if ( this.siteService.getCurrentSiteId() ) {
             this.hasApprovedSite = true;
             this.isLoading = false;
@@ -72,7 +71,4 @@ export class DashboardComponent {
         this.setCurrentLanguageName();
     }
 
-    setTopPagePopupFlag() {
-        localStorage['topPagePopupFlag'] = Number(this.initiatePopupFlag);
-    }
 }
