@@ -28,7 +28,6 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
             private translate: TranslateService,
-            private  loadTranslate: LocalizationService,
             private fileService: FileService,
             private localizationService: LocalizationService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
@@ -72,12 +71,12 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     }
 
     flattenConversionReportData() {
-        let flatData = [];
+        let flatData: any[] = [];
         let index: number = 0;
         for(let dataReport of this.conversionReports){
             flatData[index] = {};
             for (let i in dataReport){
-                if(i == "parameters"){
+                if("parameters" == i){
                     for (let parameter of dataReport.parameters){
                         flatData[index][parameter.name] = parameter.value;
                     }
@@ -111,7 +110,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
     translateExportHeader(): void{
         for (let index in this.exportHeader){
-            this.exportHeader[index] = this.loadTranslate.localize(this.exportHeader[index]);
+            this.exportHeader[index] = this.localizationService.localize(this.exportHeader[index]);
         }
     }
 
