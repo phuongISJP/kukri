@@ -10,6 +10,7 @@ export class MomentService {
     readonly longDateFormat: string = 'MMM DD, YYYY';
     readonly mediumDateFormat: string = 'MMM DD';
     readonly defaultDateFormat: string = 'YYYY-MM-DD';
+    readonly slashDateFormat: string = 'YYYY/MM/DD';
     readonly longMonthFormat: string = 'MMM YYYY';
     readonly defaultMonthFormat: string = 'YYYY-MM';
     readonly dateRangeSeparator: string = ' ~ ';

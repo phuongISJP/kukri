@@ -107,9 +107,9 @@ export class DailyReportComponent extends DateBasedReportComponent {
                     this.comparisonReport = dailyReports.report;
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
                 }
-
                 this.drawTable();
                 this.drawComparisonChart();
+                this.googleChartsService.reFormatToDate(this.tableOptions.dataTable, [0]);
 
                 this.isLoading = false;
             },
