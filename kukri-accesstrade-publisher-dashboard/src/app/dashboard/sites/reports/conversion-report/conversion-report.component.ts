@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { localStorageName, dailyReportDefaultFromDateDaysBeforeToday, periodBase, conversionStatus } from '../../../../shared/constants';
+import { localStorageName, dailyReportDefaultFromDateDaysBeforeToday, periodBase, conversionStatus, exportFileLocalizationNames, periodExportLocalizationNames } from '../../../../shared/constants';
 import { ReportService, CreativeService, CampaignService, SiteService, DateRangePickerService, MomentService, LocalizationService, FileService } from '../../../../shared/services';
 import { Campaign, ItemGroup, Item, ConversionReportConditions, ConversionReport } from '../../../../shared/models'
 import { ThousandsSeparatorPipe } from '../../../../shared/pipes';
@@ -17,7 +17,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     periodBase = periodBase;
     conversionStatus = conversionStatus;
     selectedConversionTransactionId: string = "";
-    exportHeader = {siteName : "Site",	campaignName : "Campaign Name",	status : "Status", clickTime : "Click Date",	conversionTime : "Occur Date", confirmationTime : "Approved Date", creativeId : "Creative Id", reward : "Reward Amount", transactionAmount : "Total Price", seqNo : "seqNo", sessionId : "Session ID",	click_url : "click_url", click_user_agent : "click_user_agent", utm_content : "utm_content", utm_source : "utm_source", utm_tool : "utm_tool"}
+    exportHeader = {siteName : "Site",	campaignName : "Campaign Name",	status : "Status", clickTime : "Click Date",	conversionTime : "Occur Date", confirmationTime : "Approved Date", creativeId : "Creative Id", reward : "Reward Amount", transactionAmount : "Total Price", conversionId : "seqNo", sessionId : "Session ID",	click_url : "click_url", click_user_agent : "click_user_agent", utm_content : "utm_content", utm_source : "utm_source", utm_tool : "utm_tool"}
 
         constructor(
             private reportService: ReportService,
@@ -29,7 +29,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             momentService: MomentService,
             private translate: TranslateService,
             private  loadTranslate: LocalizationService,
-            private fileService: FileService) {
+            private fileService: FileService,
+            private localizationService: LocalizationService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
     }
     
@@ -121,7 +122,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         for (let value of this.flattenConversionReportData()){
             data[index] = [];
            for(let headerIndex in this.exportHeader){
-               data[index][headerIndex] = value[headerIndex] ? value[headerIndex]: "- empty -" ;
+               data[index][headerIndex] = value[headerIndex] ? value[headerIndex]: " -- " ;
            }
            index++;
         }
@@ -130,8 +131,16 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
     exportConversionReportDataToCSV(){
         this.translateExportHeader();
-        this.fileService.exportToCSVFile(this.reArrangeConversionReportData(), "ConversionReport");
-    }
+        let dataForExport: any[][] = this.reArrangeConversionReportData();
 
+        let localizationParameters: {[key:string] : string } = {};
+        localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
+        localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toDate;
+
+        this.localizationService.localizeWithParameters(exportFileLocalizationNames.conversionReport, localizationParameters).subscribe(
+            fileName => {
+                this.fileService.exportToCSVFile(dataForExport, fileName);
+            });
+    }
 
 }
