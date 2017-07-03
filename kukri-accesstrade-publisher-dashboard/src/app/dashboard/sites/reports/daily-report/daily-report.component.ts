@@ -45,7 +45,6 @@ export class DailyReportComponent extends DateBasedReportComponent {
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
         private translate: TranslateService,
-        private loadTranslate:LocalizationService,
         private fileService: FileService,
         private localizationService: LocalizationService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
@@ -107,7 +106,6 @@ export class DailyReportComponent extends DateBasedReportComponent {
                     this.comparisonReport = dailyReports.report;
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
                 }
-
                 this.drawTable();
                 this.drawComparisonChart();
 
@@ -131,13 +129,19 @@ export class DailyReportComponent extends DateBasedReportComponent {
     }
 
     exportTableToCSV(): void {
-        let newDataTable: any[][] = this.googleChartsService.reFormatToDate(this.tableOptions.dataTable, [0]);
+        let dataTableHeader: any[]  = dailyReportTableColumnNames.slice();
+        let dataAddedPercentage: any[][] = this.googleChartsService.formatToPercentageBaseOnColumnNames(this.report, [reportColumnName[reportColumnName.clickThroughRate], reportColumnName[reportColumnName.conversionRate]]);
+        let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(dataAddedPercentage, dailyReportTableColumnNames);
+        this.localizationService.localizeMultiple(dataTableHeader);
+        dataArrayTableToExport.unshift(dataTableHeader);
+
         let localizationParameters: {[key:string] : string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
         localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toDate;
+
         this.localizationService.localizeWithParameters(exportFileLocalizationNames.dailyReport, localizationParameters).subscribe(
             fileName => {
-                this.fileService.exportToCSVFile(newDataTable, fileName);
+                this.fileService.exportToCSVFile(dataArrayTableToExport, fileName);
             });
     }
 

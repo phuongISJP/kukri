@@ -19,19 +19,8 @@ export class FileService {
      * @param data - 2 dimensions string array
      * @param fileName - should contain ".csv" extension
      */
-    exportToCSVFile(data: string[][], fileName: string): void {
-        this.checkAndRemoveObject(data);
+    exportToCSVFile(data: (string[][] | {}), fileName: string): void {
         new Angular2Csv(data, fileName);
-    }
-
-    private checkAndRemoveObject(data: any[][]): void {
-        for (let index1 in data) {
-            for (let index2 in data[index1]) {
-                if (data[index1][index2] instanceof Object) {
-                    data[index1][index2] = data[index1][index2].f ? data[index1][index2].f : data[index1][index2];
-                }
-            }
-        }
     }
 
     private downloadFile(data: any, fileName: string, fileType: string) {
