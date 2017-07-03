@@ -4,6 +4,15 @@
   "publisher": "パートナー",
   "Please try again.": "再度試してください。",
 
+  "__CONSTANT__": "",
+  "DailyReport {}": "日別レポート {{periodFrom}}-{{periodTo}}",
+  "MonthlyReport {}": "月別レポート {{periodFrom}}-{{periodTo}}",
+  "DailyDeviceReport {}": "日別デバイスレポート {{periodFrom}}-{{periodTo}}",
+  "MonthlyDeviceReport {}": "月別デバイスレポート {{periodFrom}}-{{periodTo}}",
+  "CreativeReport {}": "クリエイティブレポート {{periodFrom}}-{{periodTo}}",
+  "CustomReport {}": "カスタムレポート {{periodFrom}}-{{periodTo}}",
+  "ConversionReport {}": "成果レポート {{periodFrom}}-{{periodTo}}",
+
   "___VALIDATION___": "",
   "Required": "必須",
   "Email is not correct": "Eメールアドレスが正しくありません。",

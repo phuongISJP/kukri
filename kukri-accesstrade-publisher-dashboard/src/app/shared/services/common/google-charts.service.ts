@@ -143,7 +143,6 @@ export class GoogleChartsService {
         let translatedColumnNames = columnNames.slice();
         this.loadTranslate.localizeMultiple(translatedColumnNames);
         data.unshift( translatedColumnNames );
-
         return {
             chartType: googleChartsTable.chartType,
             dataTable: data,
@@ -611,6 +610,22 @@ export class GoogleChartsService {
     }
 
     /**
+     * Format the data of target column to a percentage of a number .
+     * @param {any[][]} oldData A data array for data table.
+     * @param {number[]} columnNames The name of column that should be formatted.
+     */
+    formatToPercentageBaseOnColumnNames(oldData: any[], columnNames: string[] ): any[] {
+        let data: any[] = oldData.slice();
+        for(let index in data){
+            for (let columnName of columnNames)
+            {
+                data[index][columnName] = this.percentPipe.transform( data[index][columnName], googleChartsTablePercentageNumberFormat );
+            }
+        }
+        return data;
+    }
+
+    /**
      * Format the data of target column to a percentage of a number . 
      * @param {any[][]} A data array for data table.
      * @param {number[]} The Index numbers of the target column.
@@ -632,7 +647,6 @@ export class GoogleChartsService {
      */
     formatToDate( data: any[][], columnIndexNumbers: number[] ): void {
         let date: Date;
-
         for ( let i: number = 0; i < data.length; i++ ) {
             for ( let columnIndex of columnIndexNumbers ) {
                 date = new Date( data[i][columnIndex] );

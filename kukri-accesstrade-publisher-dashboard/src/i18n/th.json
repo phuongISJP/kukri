@@ -4,6 +4,15 @@
   "publisher": "พับลิชเชอร์",
   "Please try again.": "โปรดลองอีกครั้ง",
 
+  "__CONSTANT__": "",
+  "DailyReport {}": "Daily Report {{periodFrom}}-{{periodTo}}",
+  "MonthlyReport {}": "Monthly Report {{periodFrom}}-{{periodTo}}",
+  "DailyDeviceReport {}": "Daily Device Report {{periodFrom}}-{{periodTo}}",
+  "MonthlyDeviceReport {}": "Monthly Device Report {{periodFrom}}-{{periodTo}}",
+  "CreativeReport {}": "Creative Report {{periodFrom}}-{{periodTo}}",
+  "CustomReport {}": "Custom Report {{periodFrom}}-{{periodTo}}",
+  "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}",
+
   "___VALIDATION___": "",
   "Required": "ต้องการ",
   "Email is not correct": "อีเมล์ไม่ถูกต้อง",
