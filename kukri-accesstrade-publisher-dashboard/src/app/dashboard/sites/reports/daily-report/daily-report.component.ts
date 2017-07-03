@@ -45,7 +45,6 @@ export class DailyReportComponent extends DateBasedReportComponent {
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
         private translate: TranslateService,
-        private loadTranslate:LocalizationService,
         private fileService: FileService,
         private localizationService: LocalizationService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
@@ -133,7 +132,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
         let dataTableHeader  = dailyReportTableColumnNames.slice();
         let dataForExport = this.googleChartsService.formatToPercentageBaseOnColumnNames(this.report, [reportColumnName[reportColumnName.clickThroughRate], reportColumnName[reportColumnName.conversionRate]]);
         dataForExport = this.googleChartsService.jsonArrayToDataTable(dataForExport, dailyReportTableColumnNames);
-        this.loadTranslate.localizeMultiple(dataTableHeader);
+        this.localizationService.localizeMultiple(dataTableHeader);
         dataForExport.unshift(dataTableHeader);
 
         let localizationParameters: {[key:string] : string } = {};
