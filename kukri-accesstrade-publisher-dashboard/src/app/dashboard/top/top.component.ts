@@ -3,7 +3,7 @@ import { TranslateService } from 'ng2-translate';
 
 import { SummaryReports, Campaign, Notification, PopupConfiguration } from "../../shared/models";
 import { ReportService, NumberService, CampaignService, NotificationService, SiteService } from '../../shared/services';
-import { summaryReportDecimalFormat, summaryReportPercentageFormat, notificationType, localStorageName } from '../../shared/constants';
+import { summaryReportDecimalFormat, summaryReportPercentageFormat, notificationType, localStorageName, defaultNewSessionPopup } from '../../shared/constants';
 import { Site } from "../../shared/models/account-settings/site.model";
 import { siteStatus } from "../../shared/constants/account-settings";
 
@@ -65,11 +65,11 @@ export class TopComponent {
   }
 
   setPopupConfiguration() {
-    let topPagePopupFlag: boolean = Boolean(Number(localStorage[localStorageName.isNewSessionPopupAllowed]));
-    if (topPagePopupFlag && (!this.hasApprovedSite || this.allSitesHaveBeenRejected)) {
+    let newSessionPopupFlag: boolean = Boolean(Number(localStorage[localStorageName.isNewSessionPopupAllowed]));
+    if (newSessionPopupFlag && (!this.hasApprovedSite || this.allSitesHaveBeenRejected)) {
       this.isShowPopupAllow = true;
-      this.popupConfiguration.title = "Info";
-      this.popupConfiguration.actionConfirmationButtonName = "Ok";
+      this.popupConfiguration.title = defaultNewSessionPopup.title;
+      this.popupConfiguration.actionConfirmationButtonName = defaultNewSessionPopup.actionConfirmationButtonName;
       let popupMessage: string = "Your website is currently undergoing our approval process. When it has been approved, the campaigns that you can apply for will be displayed to you. Please wait until the approval process finishes.";
       if (this.allSitesHaveBeenRejected) {
         popupMessage = "Your website has been rejected by our approval process. Please make sure that your website's data is correct and register it again.";
