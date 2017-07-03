@@ -85,19 +85,17 @@ export class ConversionReportComponent extends DateBasedReportComponent {
                 }
             }
             let flatDataRecord: any[] = flatData[index];
-            let newRecord: any[] = [];
             if(flatDataRecord['products'].length){
                 for (let product of flatDataRecord['products']){
-                    newRecord[index] = [];
+                    flatData[index] = {};
                     for (let newIndex in flatDataRecord ){
-                        if(newIndex != "products"){
-                            newRecord[index][newIndex] = flatDataRecord[newIndex];
+                        if("products" != newIndex){
+                            flatData[index][newIndex] = flatDataRecord[newIndex];
                         }
                     }
                     for(let productIndex in product){
-                        newRecord[index][productIndex] = product[productIndex];
+                        flatData[index][productIndex] = product[productIndex];
                     }
-                    flatData[index] = newRecord[index];
                     index++;
                 }
             }
