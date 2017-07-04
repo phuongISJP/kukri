@@ -122,7 +122,6 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         return currentIndex;
     }
 
-
     translateExportHeader(): void{
         for (let index in this.exportHeader){
             this.exportHeader[index] = this.localizationService.localize(this.exportHeader[index]);
