@@ -15,7 +15,7 @@ export class FileService {
     }
 
     /**
-     * dowload a CSV file
+     * download a CSV file
      * @param data - 2 dimensions string array
      * @param fileName - should contain ".csv" extension
      */
