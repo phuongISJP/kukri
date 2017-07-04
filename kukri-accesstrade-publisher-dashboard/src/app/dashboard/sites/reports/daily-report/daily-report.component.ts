@@ -1,11 +1,20 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { DailyReports, DailyReport, DailyReportConditions } from '../../../../shared/models';
-import { dailyReportChartSeriesNames, reportColumnName, reportColumnType, dailyReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
-import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
+import {
+    dailyReportChartSeriesNames,
+    reportColumnName,
+    reportColumnType,
+    dailyReportTableColumnNames,
+    localStorageName,
+    dailyReportDefaultFromDateDaysBeforeToday,
+    tablePageSizes,
+    exportFileLocalizationNames,
+    periodExportLocalizationNames
+} from '../../../../shared/constants';
+import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService, LocalizationService, FileService } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
-import {LocalizationService} from "../../../../shared/services/common/localization.service";
 
 @Component( {
     templateUrl: 'daily-report.component.html'
@@ -25,6 +34,8 @@ export class DailyReportComponent extends DateBasedReportComponent {
     chartSeriesNames: string[];
     comparisonChartSeriesName: string;
     chartOptions: any;
+    currentTablePageSize: number;
+    tablePageSizes = tablePageSizes;
     constructor(
         private reportService: ReportService,
         private googleChartsService: GoogleChartsService,
@@ -32,7 +43,10 @@ export class DailyReportComponent extends DateBasedReportComponent {
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
-        momentService: MomentService, private translate: TranslateService, private loadTranslate:LocalizationService ) {
+        momentService: MomentService,
+        private translate: TranslateService,
+        private fileService: FileService,
+        private localizationService: LocalizationService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
@@ -92,7 +106,6 @@ export class DailyReportComponent extends DateBasedReportComponent {
                     this.comparisonReport = dailyReports.report;
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
                 }
-
                 this.drawTable();
                 this.drawComparisonChart();
 
@@ -107,6 +120,28 @@ export class DailyReportComponent extends DateBasedReportComponent {
 
     drawTable() {
         this.tableOptions = this.googleChartsService.getTableOptions( this.report, dailyReportTableColumnNames );
+        this.currentTablePageSize = this.tableOptions.options.pageSize;
+    }
+
+    setTablePageSize(size: number): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
+    }
+
+    exportTableToCSV(): void {
+        let dataTableHeader: string[]  = dailyReportTableColumnNames.slice();
+        let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, dailyReportTableColumnNames);
+        this.localizationService.localizeMultiple(dataTableHeader);
+        dataArrayTableToExport.unshift(dataTableHeader);
+
+        let localizationParameters: {[key:string] : string } = {};
+        localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
+        localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toDate;
+
+        this.localizationService.localizeWithParameters(exportFileLocalizationNames.dailyReport, localizationParameters).subscribe(
+            fileName => {
+                this.fileService.downloadCSVFile(dataArrayTableToExport, fileName);
+            });
     }
 
     drawComparisonChart() {

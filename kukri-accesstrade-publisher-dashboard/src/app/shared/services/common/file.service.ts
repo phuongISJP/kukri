@@ -1,8 +1,9 @@
 import {Response} from '@angular/http';
 import {Injectable} from '@angular/core';
-
+import {Angular2Csv} from 'angular2-csv/Angular2-csv';
 @Injectable()
 export class FileService {
+
     /**
      * Download a file with received blob data type
      * @param {Response} data
@@ -10,12 +11,25 @@ export class FileService {
      * @param {string} fileType - actually it's MIME type
      */
     downloadBinaryFile(data: Response, fileName: string, fileType: string): void {
-        let aTag = document.createElement("a");
+        this.downloadFile(data.blob(), fileName, fileType);
+    }
+
+    /**
+     * download a CSV file
+     * @param data - 2 dimensions string array
+     * @param fileName - should contain ".csv" extension
+     */
+    downloadCSVFile(data: (string[][] | {}), fileName: string): void {
+        new Angular2Csv(data, fileName);
+    }
+
+    private downloadFile(data: any, fileName: string, fileType: string) {
+        data = new Blob([data], {type: fileType});
+        let url = window.URL.createObjectURL(data);
+        let aTag: HTMLElement = document.createElement("a");
         document.body.appendChild(aTag);
-        let blob: Blob = new Blob([data.blob()], {type: fileType});
-        let url: string = window.URL.createObjectURL(blob);
-        aTag.href = url;
-        aTag.download = fileName;
+        aTag.setAttribute("href", url);
+        aTag.setAttribute("download", fileName);
         aTag.click();
         window.URL.revokeObjectURL(url);
         aTag.remove();

@@ -143,7 +143,6 @@ export class GoogleChartsService {
         let translatedColumnNames = columnNames.slice();
         this.loadTranslate.localizeMultiple(translatedColumnNames);
         data.unshift( translatedColumnNames );
-
         return {
             chartType: googleChartsTable.chartType,
             dataTable: data,
@@ -632,7 +631,6 @@ export class GoogleChartsService {
      */
     formatToDate( data: any[][], columnIndexNumbers: number[] ): void {
         let date: Date;
-
         for ( let i: number = 0; i < data.length; i++ ) {
             for ( let columnIndex of columnIndexNumbers ) {
                 date = new Date( data[i][columnIndex] );
