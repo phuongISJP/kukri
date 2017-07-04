@@ -130,8 +130,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
 
     exportTableToCSV(): void {
         let dataTableHeader: any[]  = dailyReportTableColumnNames.slice();
-        let dataAddedPercentage: any[][] = this.googleChartsService.formatToPercentageBaseOnColumnNames(this.report, [reportColumnName[reportColumnName.clickThroughRate], reportColumnName[reportColumnName.conversionRate]]);
-        let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(dataAddedPercentage, dailyReportTableColumnNames);
+        let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, dailyReportTableColumnNames);
         this.localizationService.localizeMultiple(dataTableHeader);
         dataArrayTableToExport.unshift(dataTableHeader);
 

@@ -610,22 +610,6 @@ export class GoogleChartsService {
     }
 
     /**
-     * Format the data of target column to a percentage of a number .
-     * @param {any[][]} oldData A data array for data table.
-     * @param {number[]} columnNames The name of column that should be formatted.
-     */
-    formatToPercentageBaseOnColumnNames(oldData: any[], columnNames: string[] ): any[] {
-        let data: any[] = oldData.slice();
-        for(let index in data){
-            for (let columnName of columnNames)
-            {
-                data[index][columnName] = this.percentPipe.transform( data[index][columnName], googleChartsTablePercentageNumberFormat );
-            }
-        }
-        return data;
-    }
-
-    /**
      * Format the data of target column to a percentage of a number . 
      * @param {any[][]} A data array for data table.
      * @param {number[]} The Index numbers of the target column.
