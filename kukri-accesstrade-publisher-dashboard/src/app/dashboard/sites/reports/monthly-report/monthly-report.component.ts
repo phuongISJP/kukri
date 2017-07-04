@@ -148,13 +148,19 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         this.drawTable();
     }
 
-   exportTableToCSV(): void {
+    exportTableToCSV(): void {
+        let dataTableHeader: string[]  = monthlyReportTableColumnNames.slice();
+        let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, monthlyReportTableColumnNames);
+        this.localizationService.localizeMultiple(dataTableHeader);
+        dataArrayTableToExport.unshift(dataTableHeader);
+
         let localizationParameters: {[key:string] : string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromMonth;
         localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toMonth;
+
         this.localizationService.localizeWithParameters(exportFileLocalizationNames.monthlyReport, localizationParameters).subscribe(
             fileName => {
-                this.fileService.exportToCSVFile(this.tableOptions.dataTable, fileName);
+                this.fileService.downloadCSVFile(dataArrayTableToExport, fileName);
             });
     }
 
