@@ -8,5 +8,5 @@ export module defaultPopupActionsButtonName{
 }
 export module defaultNewSessionPopup{
     export const title: string = "Info";
-    export const actionConfirmationButtonName: string = "Info";
+    export const actionConfirmationButtonName: string = "Ok";
 }
