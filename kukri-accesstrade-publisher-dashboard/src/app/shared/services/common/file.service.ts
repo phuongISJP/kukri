@@ -15,11 +15,11 @@ export class FileService {
     }
 
     /**
-     * dowload a CSV file
+     * download a CSV file
      * @param data - 2 dimensions string array
      * @param fileName - should contain ".csv" extension
      */
-    exportToCSVFile(data: (string[][] | {}), fileName: string): void {
+    downloadCSVFile(data: (string[][] | {}), fileName: string): void {
         new Angular2Csv(data, fileName);
     }
 
