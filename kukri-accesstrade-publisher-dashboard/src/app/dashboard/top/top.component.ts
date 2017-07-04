@@ -65,7 +65,7 @@ export class TopComponent {
   }
 
   setPopupConfiguration() {
-    let newSessionPopupFlag: boolean = Boolean(Number(localStorage[localStorageName.isNewSessionPopupAllowed]));
+    let newSessionPopupFlag: boolean = Boolean(Number(localStorage[localStorageName.canShowNoActiveSitePopup]));
     if (newSessionPopupFlag && (!this.hasApprovedSite || this.allSitesHaveBeenRejected)) {
       this.isShowPopupAllow = true;
       this.popupConfiguration.title = defaultNewSessionPopup.title;
@@ -106,7 +106,7 @@ export class TopComponent {
 
   closePopup() {
     this.isShowPopupAllow = false;
-    localStorage[localStorageName.isNewSessionPopupAllowed] = Number(this.isShowPopupAllow);
+    localStorage[localStorageName.canShowNoActiveSitePopup] = Number(this.isShowPopupAllow);
   }
 
 }

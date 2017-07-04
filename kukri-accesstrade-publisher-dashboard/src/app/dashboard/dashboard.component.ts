@@ -30,7 +30,7 @@ export class DashboardComponent {
     ngOnInit() {
 
         this.setCurrentLanguageName();
-        localStorage[localStorageName.isNewSessionPopupAllowed] = Number(true);
+        localStorage[localStorageName.canShowNoActiveSitePopup] = Number(true);
         if ( this.siteService.getCurrentSiteId() ) {
             this.hasApprovedSite = true;
             this.isLoading = false;
