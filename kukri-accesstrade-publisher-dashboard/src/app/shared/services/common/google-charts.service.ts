@@ -213,7 +213,6 @@ export class GoogleChartsService {
      */
     getDailyDeviceTableOptions( reports: DailyDeviceReport[] ): Object {
         let data: any[][] = this.jsonArrayToDailyDeviceDataTable( reports );
-
         let percentageColumnIndexNumbers: number[] = [];
         for ( let i: number = 0; i < dailyDeviceReportTableColumnNames.length; i++ ) {
             if ( reportColumnType.percentage.indexOf( dailyDeviceReportTableColumnNames[i] ) >= 0 ) {
@@ -224,7 +223,6 @@ export class GoogleChartsService {
         let translatedTableColumnNames = dailyDeviceReportTableColumnNames.slice();
         this.loadTranslate.localizeMultiple(translatedTableColumnNames);
         data.unshift(translatedTableColumnNames);
-
         return {
             chartType: googleChartsTable.chartType,
             dataTable: data,

@@ -2,8 +2,29 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
 import { DailyDeviceReport, DailyDeviceReportConditions } from '../../../../shared/models';
-import { googleChartsTable, reportColumnName, dailyDeviceReportTableColumnNames, dailyDeviceReportChartSeriesNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday, tablePageSizes } from '../../../../shared/constants';
-import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService, FileService } from '../../../../shared/services';
+import {
+    googleChartsTable,
+    reportColumnName,
+    dailyDeviceReportTableColumnNames,
+    dailyDeviceReportChartSeriesNames,
+    localStorageName,
+    dailyReportDefaultFromDateDaysBeforeToday,
+    tablePageSizes,
+    periodExportLocalizationNames,
+    exportFileLocalizationNames
+} from '../../../../shared/constants';
+import {
+    ReportService,
+    CampaignService,
+    SiteService,
+    CreativeService,
+    GoogleChartsService,
+    DateRangePickerService,
+    MomentService,
+    FileService,
+    LocalizationService,
+    ObjectOperationsService
+} from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
 
@@ -36,7 +57,9 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
         private translate: TranslateService,
-        private fileService: FileService ) {
+        private fileService: FileService,
+        private localizationService: LocalizationService,
+        private objectOperationService: ObjectOperationsService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
@@ -114,8 +137,18 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     }
 
     exportTableToCSV(): void {
-        let fileName = "DailyDeviceReport" + this.conditions.fromDate + "-" + this.conditions.toDate;
-        this.fileService.exportToCSVFile(this.tableOptions.dataTable, fileName);
+        let dataReportCopy: Object = this.objectOperationService.clone(this.report);
+        console.log(dataReportCopy);
+        let flattenData: Object = this.reportService.flattenObjectBaseOnColumnName(dataReportCopy, "report");
+        let dataForExport: any[][] = this.reportService.reArrangeDataHeaderArray(flattenData, dailyDeviceReportTableColumnNames.slice() );
+        let localizationParameters: {[key:string] : string } = {};
+        localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
+        localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toDate;
+
+        this.localizationService.localizeWithParameters(exportFileLocalizationNames.dailyDeviceReport, localizationParameters).subscribe(
+            fileName => {
+                this.fileService.downloadCSVFile(dataForExport, fileName);
+            });
     }
 
 }
