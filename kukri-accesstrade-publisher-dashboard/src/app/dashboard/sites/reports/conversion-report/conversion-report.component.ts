@@ -80,7 +80,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.translateExportHeader();
         let dataWithFlattenParams: Object = this.reportService.flattenObjectNamePointValue(this.conversionReports);
         let flattenData: Object = this.reportService.flattenObjectBaseOnColumnName(dataWithFlattenParams, "products");
-        let dataForExport: any[][] = this.reportService.reArrangeConversionReportData(flattenData, this.exportHeader);
+        let dataForExport: any[][] = this.reportService.reArrangeDataWithHeaderObject(flattenData, this.exportHeader);
 
         let localizationParameters: {[key:string] : string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
