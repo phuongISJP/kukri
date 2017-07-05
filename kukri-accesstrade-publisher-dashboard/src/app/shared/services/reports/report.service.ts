@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
-import { ApiService } from '../common';
+import { ApiService, LocalizationService } from '../common';
 import { SummaryReports, CustomReports, CustomReportConditions, DailyReports, DailyReportConditions, MonthlyReports, MonthlyReportConditions, ConversionReport, ConversionReportConditions, CreativeReport, MonthlyDeviceReport, DailyDeviceReport, DailyCreativeReportConditions, DailyCreativeReports } from '../../models';
 import { apiParamSeparator, localStorageName, conversionStatus, deviceType } from '../../constants';
 
@@ -9,7 +9,8 @@ import { apiParamSeparator, localStorageName, conversionStatus, deviceType } fro
 export class ReportService {
     constructor(
         private http: Http,
-        private apiService: ApiService ) { }
+        private apiService: ApiService,
+        private localizationService: LocalizationService) { }
 
     getDailyReport( siteId: number, conditions: DailyReportConditions, isInDateRangeComparison: boolean ): Observable<DailyReports> {
         let parameters: string[] = [
@@ -252,28 +253,65 @@ export class ReportService {
     /**
      * Re-arrange data follow exportHeader index
      * @param flattenData
-     * @param exportHeader
+     * @param exportHeader - Object type
      * @returns {any[]}
      */
-    reArrangeConversionReportData(flattenData: Object, exportHeader: (any[] | Object)): any[][]{
+    reArrangeDataWithHeaderObject(flattenData: Object, exportHeader: Object): any[][]{
         let data: any[] = [];
         let index: number = 1;
-        data.push(exportHeader);
-
+        let localizedExportHeader: Object = this.localizeExportHeaderObject(exportHeader);
+        data.push(localizedExportHeader);
         for (let dataIndex in flattenData){
             data[index] = [];
-            if(exportHeader instanceof Object){
-                for(let headerIndex in exportHeader){
-                    data[index][headerIndex] = flattenData[dataIndex][headerIndex] ? flattenData[dataIndex][headerIndex]: " -- " ;
-                }
-            } else {
-                for(let headerValue of exportHeader){
-                    data[index][headerValue] = flattenData[dataIndex][headerValue] ? flattenData[dataIndex][headerValue]: " -- " ;
-                }
+            for(let headerIndex in exportHeader){
+                data[index][headerIndex] = flattenData[dataIndex][headerIndex] || flattenData[dataIndex][headerIndex] == 0  ? flattenData[dataIndex][headerIndex]: " -- " ;
             }
             index++;
         }
         return data;
     }
+
+    /**
+     * Re-arrange data follow exportHeader index
+     * @param flattenData
+     * @param exportHeader - string array type
+     * @returns {any[]}
+     */
+    reArrangeDataHeaderArray(flattenData: Object, exportHeader: string[]): string[][]{
+        let data: any[] = [];
+        let index: number = 1;
+        let headerDataIndex: string[] = exportHeader.slice();
+        this.localizeExportHeaderArray(exportHeader);
+        data.push(exportHeader);
+        for (let dataIndex in flattenData){
+            data[index] = [];
+            for(let headerValue of headerDataIndex){
+                data[index][headerValue] = flattenData[dataIndex][headerValue] || flattenData[dataIndex][headerValue] == 0 ? flattenData[dataIndex][headerValue]: " -- " ;
+            }
+            index++;
+        }
+        return data;
+    }
+
+
+    /**
+     * localize export header title
+     * @param exportHeader - Object type
+     */
+    localizeExportHeaderObject(exportHeader: (Object)): (Object){
+        for (let index in exportHeader){
+            exportHeader[index] = this.localizationService.localize(exportHeader[index]);
+        }
+        return exportHeader;
+    }
+
+    /**
+     * Localize export header title
+     * @param exportHeader - string array type
+     */
+    localizeExportHeaderArray(exportHeader: string[]): void {
+       this.localizationService.localizeMultiple(exportHeader);
+    }
+
 
 }
