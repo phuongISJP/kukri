@@ -249,4 +249,31 @@ export class ReportService {
         return flattenData;
     }
 
+    /**
+     * Re-arrange data follow exportHeader index
+     * @param flattenData
+     * @param exportHeader
+     * @returns {any[]}
+     */
+    reArrangeConversionReportData(flattenData: Object, exportHeader: (any[] | Object)): any[][]{
+        let data: any[] = [];
+        let index: number = 1;
+        data.push(exportHeader);
+
+        for (let dataIndex in flattenData){
+            data[index] = [];
+            if(exportHeader instanceof Object){
+                for(let headerIndex in exportHeader){
+                    data[index][headerIndex] = flattenData[dataIndex][headerIndex] ? flattenData[dataIndex][headerIndex]: " -- " ;
+                }
+            } else {
+                for(let headerValue of exportHeader){
+                    data[index][headerValue] = flattenData[dataIndex][headerValue] ? flattenData[dataIndex][headerValue]: " -- " ;
+                }
+            }
+            index++;
+        }
+        return data;
+    }
+
 }
