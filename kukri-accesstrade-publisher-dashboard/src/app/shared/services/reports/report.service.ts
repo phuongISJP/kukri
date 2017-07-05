@@ -191,8 +191,8 @@ export class ReportService {
      * @param data - an Object with element look like this: {foo: { 0: {name: name1, value: value1}, 1: {name: name2, value: value2}} }
      * @returns {Object} - format look like this {name1: value1, name2: value2}
      */
-    flattenObjectNamePointValue(data: Object): Object{
-        let namePointValueData: Object = {};
+    flattenObjectNamePointValue(data: Object): any[]{
+        let namePointValueData: any[] = [];
         let currentIndex = 0;
         for(let recordData in data){
             let tmpData: Object = Object();
@@ -222,7 +222,7 @@ export class ReportService {
      * @param columnName - should be key of un-flatten element, this exp case it should be "foo"
      * @returns {any[]} - Will make a new record with duplicate index:valuex and 1 un-flatten element like { {index1: value1, index2: value2, index3: value3, indexn: valuex}, {index1: value4, index2: value5, index3: value6, indexn: valuex} }
      */
-    flattenObjectBaseOnColumnName(data: Object, columnName: string): Object{
+    flattenObjectBaseOnColumnName(data: Object, columnName: string): any[]{
         let flattenData: any[] = [];
         let currentIndex = 0;
         for(let index in data )
