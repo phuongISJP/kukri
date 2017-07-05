@@ -5,7 +5,7 @@ import { SitesModule } from './sites/sites.module';
 import { AccountSettingsModule } from './account-settings/account-settings.module';
 import { TopModule } from './top/top.module';
 import { PaymentsModule } from './payments/payments.module';
-import { GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, DateRangePickerService, FileService } from '../shared/services';
+import { GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, DateRangePickerService, FileService, ObjectOperationsService } from '../shared/services';
 import { BaseModule } from '../shared/modules';
 
 @NgModule({
@@ -16,7 +16,7 @@ import { BaseModule } from '../shared/modules';
         TopModule,
         PaymentsModule
     ],
-    providers: [GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, DateRangePickerService, FileService],
+    providers: [GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, DateRangePickerService, FileService, ObjectOperationsService],
     declarations: [DashboardComponent],
     exports: [DashboardComponent]
 })
