@@ -2,8 +2,28 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
 import { DailyCreativeReports, DailyCreativeReport, DailyCreativeReportConditions, Item } from '../../../../shared/models';
-import { customReportChartSeriesNames, reportColumnName, reportColumnType, dailyCreativeReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday, tablePageSizes } from '../../../../shared/constants';
-import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService, FileService  } from '../../../../shared/services';
+import {
+    customReportChartSeriesNames,
+    reportColumnName,
+    reportColumnType,
+    dailyCreativeReportTableColumnNames,
+    localStorageName,
+    dailyReportDefaultFromDateDaysBeforeToday,
+    tablePageSizes,
+    exportFileLocalizationNames,
+    periodExportLocalizationNames
+} from '../../../../shared/constants';
+import {
+    ReportService,
+    CampaignService,
+    CreativeService,
+    SiteService,
+    GoogleChartsService,
+    DateRangePickerService,
+    MomentService,
+    FileService,
+    LocalizationService
+} from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
 
@@ -38,7 +58,8 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
         private translate: TranslateService,
-        private fileService: FileService) {
+        private fileService: FileService,
+        private localizationService: LocalizationService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
@@ -131,8 +152,19 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
     }
 
     exportTableToCSV(): void {
-        let fileName = "DailyCreateReport" + this.conditions.fromDate + "-" + this.conditions.toDate;
-        this.fileService.exportToCSVFile(this.tableOptions.dataTable, fileName);
+        let dataTableHeader: string[]  = dailyCreativeReportTableColumnNames.slice();
+        let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, dailyCreativeReportTableColumnNames);
+        this.localizationService.localizeMultiple(dataTableHeader);
+        dataArrayTableToExport.unshift(dataTableHeader);
+
+        let localizationParameters: {[key:string] : string } = {};
+        localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
+        localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toDate;
+
+        this.localizationService.localizeWithParameters(exportFileLocalizationNames.creativeDailyReport, localizationParameters).subscribe(
+            fileName => {
+                this.fileService.downloadCSVFile(dataArrayTableToExport, fileName);
+            });
     }
 
     drawComparisonChart() {
