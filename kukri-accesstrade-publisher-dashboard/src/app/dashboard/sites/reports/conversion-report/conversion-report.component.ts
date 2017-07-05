@@ -70,32 +70,11 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         }
     }
 
-    translateExportHeader(): void{
-        for (let index in this.exportHeader){
-            this.exportHeader[index] = this.localizationService.localize(this.exportHeader[index]);
-        }
-    }
-
-    reArrangeConversionReportData(flattenData: Object): any[][]{
-        let data: any[] = [];
-        let index: number = 1;
-        data.push(this.exportHeader);
-
-        for (let dataIndex in flattenData){
-            data[index] = [];
-           for(let headerIndex in this.exportHeader){
-               data[index][headerIndex] = flattenData[dataIndex][headerIndex] ? flattenData[dataIndex][headerIndex]: " -- " ;
-           }
-           index++;
-        }
-        return data;
-    }
 
     exportConversionReportDataToCSV(){
-        this.translateExportHeader();
         let dataWithFlattenParams: Object = this.reportService.flattenObjectNamePointValue(this.conversionReports);
         let flattenData: Object = this.reportService.flattenObjectBaseOnColumnName(dataWithFlattenParams, "products");
-        let dataForExport: any[][] = this.reArrangeConversionReportData(flattenData);
+        let dataForExport: any[][] = this.reportService.reArrangeDataWithHeaderObject(flattenData, this.exportHeader);
 
         let localizationParameters: {[key:string] : string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;

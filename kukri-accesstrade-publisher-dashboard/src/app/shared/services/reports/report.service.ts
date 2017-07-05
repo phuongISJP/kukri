@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
-import { ApiService } from '../common';
+import { ApiService, LocalizationService } from '../common';
 import { SummaryReports, CustomReports, CustomReportConditions, DailyReports, DailyReportConditions, MonthlyReports, MonthlyReportConditions, ConversionReport, ConversionReportConditions, CreativeReport, MonthlyDeviceReport, DailyDeviceReport, DailyCreativeReportConditions, DailyCreativeReports } from '../../models';
 import { apiParamSeparator, localStorageName, conversionStatus, deviceType } from '../../constants';
 
@@ -9,7 +9,8 @@ import { apiParamSeparator, localStorageName, conversionStatus, deviceType } fro
 export class ReportService {
     constructor(
         private http: Http,
-        private apiService: ApiService ) { }
+        private apiService: ApiService,
+        private localizationService: LocalizationService) { }
 
     getDailyReport( siteId: number, conditions: DailyReportConditions, isInDateRangeComparison: boolean ): Observable<DailyReports> {
         let parameters: string[] = [
@@ -222,22 +223,22 @@ export class ReportService {
      * @param columnName - should be key of un-flatten element, this exp case it should be "foo"
      * @returns {any[]} - Will make a new record with duplicate index:valuex and 1 un-flatten element like { {index1: value1, index2: value2, index3: value3, indexn: valuex}, {index1: value4, index2: value5, index3: value6, indexn: valuex} }
      */
-    flattenObjectBaseOnColumnName(data: Object, columnName: string): any[]{
-        let flattenData: any[] = [];
+    flattenObjectBaseOnColumnName(data: Object, columnName: string): Object{
+        let flattenData = {};
         let currentIndex = 0;
         for(let index in data )
         {
             flattenData[currentIndex] = {};
             let tmpRecord: Object = {};
-            if(data[index][columnName] && data[index][columnName].length){
-                for (let record of data[index][columnName]){
+            if(data[index][columnName]){
+                for (let record in data[index][columnName]){
                     for (let columnNameIndex in data[index] ){
                         if(columnName != columnNameIndex){
                             tmpRecord[columnNameIndex] = data[index][columnNameIndex];
                         }
                     }
-                    for(let recordIndex in record){
-                        tmpRecord[recordIndex] = record[recordIndex];
+                    for(let recordIndex in data[index][columnName][record]){
+                        tmpRecord[recordIndex] = data[index][columnName][record][recordIndex];
                     }
                     flattenData[currentIndex++] = tmpRecord;
                 }
@@ -248,5 +249,69 @@ export class ReportService {
         }
         return flattenData;
     }
+
+    /**
+     * Re-arrange data follow exportHeader index
+     * @param flattenData
+     * @param exportHeader - Object type
+     * @returns {any[]}
+     */
+    reArrangeDataWithHeaderObject(flattenData: Object, exportHeader: Object): any[][]{
+        let data: any[] = [];
+        let index: number = 1;
+        let localizedExportHeader: Object = this.localizeExportHeaderObject(exportHeader);
+        data.push(localizedExportHeader);
+        for (let dataIndex in flattenData){
+            data[index] = [];
+            for(let headerIndex in exportHeader){
+                data[index][headerIndex] = flattenData[dataIndex][headerIndex] || flattenData[dataIndex][headerIndex] == 0  ? flattenData[dataIndex][headerIndex]: " -- " ;
+            }
+            index++;
+        }
+        return data;
+    }
+
+    /**
+     * Re-arrange data follow exportHeader index
+     * @param flattenData
+     * @param exportHeader - string array type
+     * @returns {any[]}
+     */
+    reArrangeDataHeaderArray(flattenData: Object, exportHeader: string[]): string[][]{
+        let data: any[] = [];
+        let index: number = 1;
+        let headerDataIndex: string[] = exportHeader.slice();
+        this.localizeExportHeaderArray(headerDataIndex);
+        data.push(headerDataIndex);
+        for (let dataIndex in flattenData){
+            data[index] = [];
+            for(let headerValue of exportHeader){
+                data[index][headerValue] = flattenData[dataIndex][headerValue] || flattenData[dataIndex][headerValue] == 0 ? flattenData[dataIndex][headerValue]: " -- " ;
+            }
+            index++;
+        }
+        return data;
+    }
+
+
+    /**
+     * localize export header title
+     * @param exportHeader - Object type
+     */
+    localizeExportHeaderObject(exportHeader: (Object)): (Object){
+        for (let index in exportHeader){
+            exportHeader[index] = this.localizationService.localize(exportHeader[index]);
+        }
+        return exportHeader;
+    }
+
+    /**
+     * Localize export header title
+     * @param exportHeader - string array type
+     */
+    localizeExportHeaderArray(exportHeader: string[]): void {
+       this.localizationService.localizeMultiple(exportHeader);
+    }
+
 
 }
