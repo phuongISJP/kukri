@@ -57,6 +57,11 @@
                 </div>
             </form>
         </div>
+        <div class="report-controller-container" *ngIf="conversionReports && conversionReports.length > 0" >
+            <div class="download-btn-container">
+                <button class="btn" type="button" (click)="exportConversionReportDataToCSV()">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
+            </div>
+        </div>
         <div class="panel-body">
           <div *ngIf="!isFailed && this.conversionReports && this.conversionReports.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
           <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
