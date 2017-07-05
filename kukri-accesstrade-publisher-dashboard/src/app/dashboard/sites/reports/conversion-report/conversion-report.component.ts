@@ -32,20 +32,20 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             private localizationService: LocalizationService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
     }
-    
+
     ngOnInit() {
         this.initConditions();
         this.loadConditions( localStorageName.conversionReport );
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.loadCampaigns();
     }
-    
+
     initConditions() {
         let fromDate: string = this.momentService.getDateDaysBefore( dailyReportDefaultFromDateDaysBeforeToday );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new ConversionReportConditions( fromDate, toDate );
     }
-    
+
     showReport() {
         this.isLoading = true;
         this.isFailed = false;
@@ -61,7 +61,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             }
         );
     }
-    
+
     toggleConversion( conversionTransactionId: string ) {
         if (this.selectedConversionTransactionId != conversionTransactionId) {
             this.selectedConversionTransactionId = conversionTransactionId;
@@ -70,72 +70,21 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         }
     }
 
-    flattenConversionReportData() {
-        let flatData: any[] = [];
-        let index: number = 0;
-        for(let dataReport of this.conversionReports){
-            flatData[index] = {};
-            flatData[index] = this.flattenObjectNamePointValue(dataReport);
-            index = this.flattenObjectBaseOnColumnName(flatData, "products", index);
-        }
-        return flatData;
-    }
-
-    flattenObjectNamePointValue(data: Object): Object{
-        let tmpData: Object = Object();
-        for(let index1 in data){
-            if(data[index1] instanceof Object){
-                for (let index2 in data[index1]){
-                    if(data[index1][index2].name && data[index1][index2].value){
-                        tmpData[data[index1][index2].name] = data[index1][index2].value;
-                    } else {
-                        tmpData[index1] = data[index1];
-                    }
-                }
-            }else {
-                tmpData[index1] = data[index1];
-            }
-        }
-        return tmpData;
-    }
-
-    flattenObjectBaseOnColumnName(data: Object, columnName: string, currentIndex: number): number{
-        let flatDataRecord: any[] = data[currentIndex];
-        if(flatDataRecord[columnName] && flatDataRecord[columnName].length){
-            for (let record of flatDataRecord[columnName]){
-                data[currentIndex] = {};
-                for (let index in flatDataRecord ){
-                    if(columnName != index){
-                        data[currentIndex][index] = flatDataRecord[index];
-                    }
-                }
-                for(let recordIndex in record){
-                    data[currentIndex][recordIndex] = record[recordIndex];
-                }
-
-                currentIndex++;
-            }
-        }
-        else {
-            currentIndex++;
-        }
-        return currentIndex;
-    }
-
     translateExportHeader(): void{
         for (let index in this.exportHeader){
             this.exportHeader[index] = this.localizationService.localize(this.exportHeader[index]);
         }
     }
 
-    reArrangeConversionReportData(): any[][]{
+    reArrangeConversionReportData(flattenData: Object): any[][]{
         let data: any[] = [];
-        data.push(this.exportHeader);
         let index: number = 1;
-        for (let value of this.flattenConversionReportData()){
+        data.push(this.exportHeader);
+
+        for (let dataIndex in flattenData){
             data[index] = [];
            for(let headerIndex in this.exportHeader){
-               data[index][headerIndex] = value[headerIndex] ? value[headerIndex]: " -- " ;
+               data[index][headerIndex] = flattenData[dataIndex][headerIndex] ? flattenData[dataIndex][headerIndex]: " -- " ;
            }
            index++;
         }
@@ -144,7 +93,9 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
     exportConversionReportDataToCSV(){
         this.translateExportHeader();
-        let dataForExport: any[][] = this.reArrangeConversionReportData();
+        let dataWithFlattenParams: Object = this.reportService.flattenObjectNamePointValue(this.conversionReports);
+        let flattenData: Object = this.reportService.flattenObjectBaseOnColumnName(dataWithFlattenParams, "products");
+        let dataForExport: any[][] = this.reArrangeConversionReportData(flattenData);
 
         let localizationParameters: {[key:string] : string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;

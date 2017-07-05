@@ -185,4 +185,68 @@ export class ReportService {
 
         return this.apiService.getData( `/v1/publishers/me/reports/custom?${parameters.join( apiParamSeparator )}` );
     }
+
+    /**
+     * Make data flatten
+     * @param data - an Object with element look like this: {foo: { 0: {name: name1, value: value1}, 1: {name: name2, value: value2}} }
+     * @returns {Object} - format look like this {name1: value1, name2: value2}
+     */
+    flattenObjectNamePointValue(data: Object): Object{
+        let namePointValueData: Object = {};
+        let currentIndex = 0;
+        for(let recordData in data){
+            let tmpData: Object = Object();
+            for(let columnName in data[recordData]){
+                if(data[recordData][columnName] instanceof Object){
+                    for (let index in data[recordData][columnName]){
+                        if(data[recordData][columnName][index].name && data[recordData][columnName][index].value){
+                            tmpData[data[recordData][columnName][index].name] = data[recordData][columnName][index].value;
+                        } else {
+                            tmpData[columnName] = data[recordData][columnName];
+                        }
+                    }
+                }else {
+                    tmpData[columnName] = data[recordData][columnName];
+                }
+            }
+            namePointValueData[currentIndex++] = tmpData;
+        }
+        return namePointValueData;
+    }
+
+    /**
+     * Make flatten data every
+     * @param data - an Object with element look like this: {foo: { 0: {index1: value1, index2: value2, index3: value3}, 1: {index1: value4, index2: value5, index3: value6}}, indexn: valuex ... }
+     * index:valuex are flatten Object elements
+     * 0: {index1: value1, index2: value2, index3: value3} and 1: {index1: value4, index2: value5, index3: value6} are un-flatten elements
+     * @param columnName - should be key of un-flatten element, this exp case it should be "foo"
+     * @returns {any[]} - Will make a new record with duplicate index:valuex and 1 un-flatten element like { {index1: value1, index2: value2, index3: value3, indexn: valuex}, {index1: value4, index2: value5, index3: value6, indexn: valuex} }
+     */
+    flattenObjectBaseOnColumnName(data: Object, columnName: string): Object{
+        let flattenData: any[] = [];
+        let currentIndex = 0;
+        for(let index in data )
+        {
+            flattenData[currentIndex] = {};
+            let tmpRecord: Object = {};
+            if(data[index][columnName] && data[index][columnName].length){
+                for (let record of data[index][columnName]){
+                    for (let columnNameIndex in data[index] ){
+                        if(columnName != columnNameIndex){
+                            tmpRecord[columnNameIndex] = data[index][columnNameIndex];
+                        }
+                    }
+                    for(let recordIndex in record){
+                        tmpRecord[recordIndex] = record[recordIndex];
+                    }
+                    flattenData[currentIndex++] = tmpRecord;
+                }
+            }
+            else{
+                flattenData[currentIndex++] = data[index];
+            }
+        }
+        return flattenData;
+    }
+
 }
