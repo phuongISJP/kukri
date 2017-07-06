@@ -35,18 +35,17 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     conversionStatus = conversionStatus;
     selectedConversionTransactionId: string = "";
 
-        constructor(
-            private reportService: ReportService,
-            private thousandsSeparatorPipe: ThousandsSeparatorPipe,
-            creativeService: CreativeService,
-            siteService: SiteService,
-            campaignService: CampaignService,
-            dateRangePickerService: DateRangePickerService,
-            momentService: MomentService,
-            private translate: TranslateService,
-            private fileService: FileService,
-            private localizationService: LocalizationService) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+    constructor(private reportService: ReportService,
+             private thousandsSeparatorPipe: ThousandsSeparatorPipe,
+             creativeService: CreativeService,
+             siteService: SiteService,
+             campaignService: CampaignService,
+             dateRangePickerService: DateRangePickerService,
+             momentService: MomentService,
+             private translate: TranslateService,
+             private fileService: FileService,
+             private localizationService: LocalizationService) {
+        super(creativeService, siteService, campaignService, dateRangePickerService, momentService);
     }
 
     ngOnInit() {
