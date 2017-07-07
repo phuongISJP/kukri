@@ -92,7 +92,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         let dataWithFlattenedParameters: { [index: number]: Object } = this.flattenParametersOf(this.conversionReports);
         this.addAllParametersNameToHeader(dataWithFlattenedParameters);
         let flattenData: { [index: number]: Object } = this.flattenBasedOnColumnName(dataWithFlattenedParameters, "products");
-        let dataForExport: { [index: number]: Object } = this.reArrangeDataWithHeaderObject(flattenData, this.exportHeaders);
+        let dataForExport: { [index: number]: Object } = this.reArrangeDataWithHeader(flattenData, this.exportHeaders);
 
         let localizationParameters: { [key: string]: string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
@@ -154,10 +154,10 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         return flattenData;
     }
 
-    reArrangeDataWithHeaderObject(flattenData: { [index: number]: Object }, exportHeader: { [key: string]: string }): { [index: number]: Object } {
+    reArrangeDataWithHeader(flattenData: { [index: number]: Object }, exportHeader: { [key: string]: string }): { [index: number]: Object } {
         let data: { [index: number]: Object } = [];
         let index: number = 1;
-        data[0] = this.localizeExportHeaderObject(exportHeader);
+        data[0] = this.localizeExportHeader(exportHeader);
 
         for (let dataIndex in flattenData) {
             data[index] = [];
@@ -169,7 +169,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         return data;
     }
 
-    localizeExportHeaderObject(exportHeader: { [key: string]: string }): { [key: string]: string } {
+    localizeExportHeader(exportHeader: { [key: string]: string }): { [key: string]: string } {
         for (let index in exportHeader) {
             exportHeader[index] = this.localizationService.localize(exportHeader[index]);
         }
