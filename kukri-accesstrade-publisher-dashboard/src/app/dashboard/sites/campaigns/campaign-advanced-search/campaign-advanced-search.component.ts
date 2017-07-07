@@ -1,19 +1,20 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ItemGroup, Item, Campaign, Checkbox } from '../../../../shared/models';
+import { ItemGroup, Item, Campaign, Checkbox, PopupConfiguration } from '../../../../shared/models';
 import {
     categoryGroups,
     hasCategoryChildren,
     campaignTypes,
     affiliationStatuses,
     affiliationStatus,
-    selfConversionRestriction,
     campaignTab,
     affiliationStatusLocalization,
     ResponseMessageAfterApplyCampaign,
-    ResponseStatusCodes
+    ResponseStatusCodes,
+    defaultPopupActionsButtonName,
+    defaultPopupOptions
 } from '../../../../shared/constants';
-import { CampaignService, SiteService, CheckboxService, CampaignTabService } from '../../../../shared/services';
+import { CampaignService, SiteService, CheckboxService, CampaignTabService, LocalizationService } from '../../../../shared/services';
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
 import { TranslateService } from 'ng2-translate';
 import { Response } from "@angular/http";
@@ -27,7 +28,6 @@ export class CampaignAdvancedSearchComponent {
     campaignTypes: Checkbox[] = [];
     affiliationStatus: any = affiliationStatus;
     affiliationStatuses: Checkbox[] = [];
-    selfConversionRestriction: any = selfConversionRestriction;
     keyword: string;
     categoryGroups: ItemGroup[] = categoryGroups;
     hasCategoryChildren: boolean = hasCategoryChildren;
@@ -39,6 +39,8 @@ export class CampaignAdvancedSearchComponent {
     isApplied: boolean;
     responseMessage: string;
     affiliationStatusLocalization = affiliationStatusLocalization;
+    isPopupPopupAllowed: boolean;
+    popupConfiguration: PopupConfiguration;
 
     constructor(
         private route: ActivatedRoute, 
@@ -47,9 +49,12 @@ export class CampaignAdvancedSearchComponent {
         private siteService: SiteService,
         private checkboxService: CheckboxService,
         private checkboxFilterPipe: CheckboxFilterPipe,
-        private translate: TranslateService ) { }
+        private translate: TranslateService,
+        private localizationService: LocalizationService) { }
 
     ngOnInit() {
+        this.isPopupPopupAllowed = false;
+        this.popupConfiguration = new PopupConfiguration();
         this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes );
         this.affiliationStatuses = this.checkboxService.initCheckboxes( affiliationStatuses );
 
@@ -158,4 +163,22 @@ export class CampaignAdvancedSearchComponent {
             selectedAffiliationStatuses.push(checkBoxHolder);
         }
     }
+
+    showConfirmBeforeApplying(): void{
+        let message: string = "I have read and accepted all promoting conditions of selected campaigns.";
+        this.popupConfiguration = new PopupConfiguration();
+        this.popupConfiguration.title = this.localizationService.localize(defaultPopupOptions.confirmTitle);
+        this.popupConfiguration.message = this.localizationService.localize(message);
+        this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.agree;
+        this.popupConfiguration.actionCancellationButtonName = defaultPopupActionsButtonName.deny;
+        this.isPopupPopupAllowed = true;
+    }
+
+    popupConfirmResult(isConfirmed: boolean){
+        this.isPopupPopupAllowed = false;
+        if(isConfirmed){
+            this.apply();
+        }
+    }
+
 }

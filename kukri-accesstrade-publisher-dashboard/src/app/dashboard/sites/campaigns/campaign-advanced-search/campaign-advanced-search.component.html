@@ -53,7 +53,7 @@
       <table class="table table-hover">
         <thead>
           <tr>
-            <th class="col-lg-1 text-center"><button class="btn btn-success" type="button" (click)="apply()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button></th>
+            <th class="col-lg-1 text-center"><button class="btn btn-success" type="button" (click)="showConfirmBeforeApplying()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button></th>
             <th>{{"Campaign" | translate}}</th>
             <th class="hidden-xs">{{"Name" | translate}}</th>
             <th class="hidden-xs">{{"Status" | translate}}</th>
@@ -101,3 +101,5 @@
     </div>
   </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>
+<popup [popupConfiguration]="popupConfiguration" (confirmPopup)="popupConfirmResult($event)" [isVisible]="isPopupPopupAllowed"></popup>

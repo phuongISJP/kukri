@@ -1,9 +1,17 @@
 import { Response } from "@angular/http";
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { Campaign } from '../../../../../shared/models';
-import { CampaignService, SiteService } from '../../../../../shared/services';
-import { affiliationStatus, selfConversionRestriction, budgetType, ResponseMessageAfterApplyCampaign, ResponseStatusCodes } from '../../../../../shared/constants';
+import { Campaign, PopupConfiguration } from '../../../../../shared/models';
+import { CampaignService, SiteService, LocalizationService } from '../../../../../shared/services';
+import {
+    affiliationStatus,
+    selfConversionRestriction,
+    budgetType,
+    ResponseMessageAfterApplyCampaign,
+    ResponseStatusCodes,
+    defaultPopupActionsButtonName,
+    defaultPopupOptions
+} from '../../../../../shared/constants';
 import { TranslateService } from 'ng2-translate';
 
 @Component( {
@@ -20,12 +28,16 @@ export class ShowCampaignDetailsComponent {
     selfConversionRestriction: any = selfConversionRestriction;
     budgetType: any = budgetType;
     responseMessage: string;
+    isPopupPopupAllowed: boolean;
+    popupConfiguration: PopupConfiguration;
 
-    constructor(private campaignService: CampaignService, private siteService: SiteService, private router: Router, private route: ActivatedRoute, private translate: TranslateService) {
+    constructor(private campaignService: CampaignService, private siteService: SiteService, private router: Router, private route: ActivatedRoute, private translate: TranslateService, private localizationService: LocalizationService) {
     }
 
     ngOnInit() {
         this.isLoading = true;
+        this.isPopupPopupAllowed = false;
+        this.popupConfiguration = new PopupConfiguration();
         this.campaignService.getCampaignDetails(this.siteService.getCurrentSiteId(), this.campaignId)
             .subscribe((campaign: Campaign) => {
                 this.campaign = campaign;
@@ -84,4 +96,22 @@ export class ShowCampaignDetailsComponent {
             this.isLoading = false;
         }
     }
+
+    showConfirmBeforeApplying(): void{
+        let message: string = "I have read and accepted all promoting conditions of selected campaigns.";
+        this.popupConfiguration = new PopupConfiguration();
+        this.popupConfiguration.title = this.localizationService.localize(defaultPopupOptions.confirmTitle);
+        this.popupConfiguration.message = this.localizationService.localize(message);
+        this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.agree;
+        this.popupConfiguration.actionCancellationButtonName = defaultPopupActionsButtonName.deny;
+        this.isPopupPopupAllowed = true;
+    }
+
+    popupConfirmResult(isConfirmed: boolean){
+        this.isPopupPopupAllowed = false;
+        if(isConfirmed){
+            this.apply();
+        }
+    }
+
 }

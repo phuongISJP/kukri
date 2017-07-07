@@ -1,8 +1,20 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { Campaign } from '../../../../shared/models';
-import { CampaignService, SiteService, CampaignTabService } from '../../../../shared/services';
-import { selfConversionRestriction, campaignTab, ResponseStatusCodes, ResponseMessageAfterApplyCampaign } from '../../../../shared/constants';
+import { Campaign, PopupConfiguration } from '../../../../shared/models';
+import {
+    CampaignService,
+    SiteService,
+    CampaignTabService,
+    LocalizationService
+} from '../../../../shared/services';
+import {
+    selfConversionRestriction,
+    campaignTab,
+    ResponseStatusCodes,
+    ResponseMessageAfterApplyCampaign,
+    defaultPopupOptions,
+    defaultPopupActionsButtonName
+} from '../../../../shared/constants';
 import { TranslateService } from 'ng2-translate';
 import { Response } from "@angular/http";
 
@@ -19,17 +31,21 @@ export class RejectedCampaignsComponent {
     isFailed: boolean;
     isApplied: boolean;
     responseMessage: string;
+    isPopupPopupAllowed: boolean;
+    popupConfiguration: PopupConfiguration;
 
     constructor( private campaignTabService: CampaignTabService,
                  private router: Router,
                  private route: ActivatedRoute,
                  private campaignService: CampaignService,
                  private siteService: SiteService,
-                 private translate: TranslateService ) { }
+                 private translate: TranslateService,
+                 private localizationService: LocalizationService) { }
 
     ngOnInit() {
         this.isLoading = true;
-
+        this.isPopupPopupAllowed = false;
+        this.popupConfiguration = new PopupConfiguration();
         this.campaignService.listRejectedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
             ( campaigns: Campaign[] ) => {
                 this.campaigns = campaigns;
@@ -88,4 +104,22 @@ export class RejectedCampaignsComponent {
     showCampaign(id: number, name: string, tab: string) {
         this.campaignTabService.selectCampaign(id, name, tab);
     }
+
+    showConfirmBeforeApplying(): void{
+        let message: string = "I have read and accepted all promoting conditions of selected campaigns.";
+        this.popupConfiguration = new PopupConfiguration();
+        this.popupConfiguration.title = this.localizationService.localize(defaultPopupOptions.confirmTitle);
+        this.popupConfiguration.message = this.localizationService.localize(message);
+        this.popupConfiguration.actionConfirmationButtonName = this.localizationService.localize(defaultPopupActionsButtonName.agree);
+        this.popupConfiguration.actionCancellationButtonName = this.localizationService.localize(defaultPopupActionsButtonName.deny);
+        this.isPopupPopupAllowed = true;
+    }
+
+    popupConfirmResult(isConfirmed: boolean){
+        this.isPopupPopupAllowed = false;
+        if(isConfirmed){
+            this.apply();
+        }
+    }
+
 }
