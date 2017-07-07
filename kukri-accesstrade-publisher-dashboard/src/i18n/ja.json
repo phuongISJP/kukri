@@ -308,7 +308,7 @@
   "There are no text links available at the moment.": "テキストリンクはありません。",
 
   "__SHOW CAMPAIGN DETAILS__": "show-campaign-details.component.html",
-  "Failed to show/apply a campaign.": "キャンペーンの参照または適用に失敗しました。",
+  "Failed to show/apply a campaign.": "キャンペーンの参照または申請に失敗しました。",
   "Campaign Name": "キャンペーン名",
   "Start Date": "開始日",
   "End Date": "終了日",
@@ -334,10 +334,10 @@
   "There are no seo contents available at the moment.": "利用できるSEOコンテンツがありません。",
 
   "__REJECT CAMPAIGNS__": "rejected-campaigns.component.html",
-  "Failed to show/apply rejected campaigns.": "却下されたキャンペーンの表示または適用に失敗しました。",
+  "Failed to show/apply rejected campaigns.": "却下済みのキャンペーンの表示または申請に失敗しました。",
   "Apply Again": "再度提携申請",
   "Rejected On": "却下日",
-  "You don't have any rejected campaigns at the moment.": "却下されたキャンペーンはありません。",
+  "You don't have any rejected campaigns at the moment.": "却下済みのキャンペーンはありません。",
 
   "__AVAILABLE CAMPAIGNS__": "new-campaigns.component.html",
   "Available Campaigns": "提携可能",
