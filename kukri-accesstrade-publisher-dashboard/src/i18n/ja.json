@@ -260,7 +260,7 @@
   "Failed to show applied campaigns.": "提携申請のキャンペーンの参照に失敗しました。",
   "Categories": "カテゴリ",
   "Applied On": "申請日",
-  "You don't have any campaign applications requiring a review at the moment.": "提携申請しているキャンペーンはありません。",
+  "You don't have any campaign applications requiring a review at the moment.": "申請中のキャンペーンはありません。",
 
   "__CAMPAIGNS ADVANCED SEARCH__": "campaign-advanced-search.component.html",
   "Advanced Search": "詳細な検索",
