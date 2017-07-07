@@ -9,26 +9,26 @@
     <div class="panel-body">
       <hr>
       <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show affiliated campaigns." | translate}} {{"Please try again." | translate}}</div>
-      <table class="table table-hover">
+      <table *ngIf="campaigns.length > 0" class="table table-hover table-fixed-header">
         <thead>
           <tr>
-            <th class="col-md-1">{{"Campaign" | translate}}</th>
-            <th class="col-md-1 hidden-xs">{{"Name" | translate}}</th>
+            <th class="col-md-2">{{"Campaign" | translate}}</th>
+            <th class="col-md-2 hidden-xs">{{"Name" | translate}}</th>
             <th class="col-md-2 hidden-xs">{{"Creatives" | translate}}</th>
-            <th class="col-md-1 hidden-xs">{{"Reward" | translate}}</th>
-            <th class="col-md-1 hidden-xs">{{"Categories" | translate}}</th>
-            <th class="col-md-1 hidden-xs">{{"Affiliated From" | translate}}</th>
+            <th class="col-md-2 hidden-xs">{{"Reward" | translate}}</th>
+            <th class="col-md-2 hidden-xs">{{"Categories" | translate}}</th>
+            <th class="col-md-2 hidden-xs">{{"Affiliated From" | translate}}</th>
           </tr>
         </thead>
         <tbody>
           <tr *ngFor="let campaign of campaigns | campaignFilter :keyword">
-            <td><span class="image-logo">
+            <td class="col-md-2"><span class="image-logo">
                 <a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">
                   <img src="{{campaign.imageUrl}}">
                 </a>
               </span></td>
-            <td class="hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">{{campaign.name}}</a></td>
-            <td class="hidden-xs">
+            <td class="col-md-2 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">{{campaign.name}}</a></td>
+            <td class="col-md-2 hidden-xs">
               <h3>
                 <button type="button" class="btn btn-primary fa fa-photo icon" title='{{"Banner" | translate}}'  (click)="showCampaign(campaign.id, campaign.name, campaignTab.banners)"></button>
                 <button type="button" class="btn btn-danger fa fa-pencil icon" title='{{"Text" | translate}}' (click)="showCampaign(campaign.id, campaign.name, campaignTab.textLinks)"></button>
@@ -37,14 +37,18 @@
                 <button type="button" class="btn btn-warning fa fa-search icon" title='{{"SEO Content" | translate}}' (click)="showCampaign(campaign.id, campaign.name, campaignTab.seoContent)" *ngIf="campaign.seoContentAvailable"></button>
               </h3>
             </td>
-            <td class="hidden-xs">{{campaign.defaultRewards | rewards}}</td>
-            <td class="hidden-xs">{{campaign.categories | itemNames}}</td>
-            <td class="hidden-xs">{{campaign.affiliatedDate | date}}</td>
-          </tr>
-          <tr *ngIf="campaigns.length == 0">
-            <td colspan="6">{{"You don't have any affiliated campaigns at the moment." | translate}}</td>
+            <td class="col-md-2 hidden-xs" [innerHtml]="campaign.defaultRewards | rewards"></td>
+            <td class="col-md-2 hidden-xs">{{campaign.categories | itemNames}}</td>
+            <td class="col-md-2 hidden-xs">{{campaign.affiliatedDate | date}}</td>
           </tr>
         </tbody>
+      </table>
+      <table *ngIf="campaigns.length == 0" class="table">
+        <thead>
+          <tr>
+            <th class="col-md-12">{{"You don't have any affiliated campaigns at the moment." | translate}}</th>
+          </tr>
+        </thead>
       </table>
     </div>
   </div>

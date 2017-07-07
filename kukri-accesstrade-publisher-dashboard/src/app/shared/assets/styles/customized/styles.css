@@ -456,5 +456,6 @@ table.table-fixed-header thead th {
     float: left;
 }
 table.table-fixed-header th {
-    height: 72px;
+    min-height: 72px;
+    height: 100%;
 }
