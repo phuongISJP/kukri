@@ -35,7 +35,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     periodBase = periodBase;
     conversionStatus = conversionStatus;
     selectedConversionTransactionId: string = "";
-    exportCurrentHeaderFields = exportFixedHeader;
+    exportHeaders = exportFixedHeader;
 
     constructor(
             private reportService: ReportService,
@@ -89,10 +89,10 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
 
     exportConversionReportDataToCSV() {
-        let dataWithFlattenParams: { [index: number]: Object } = this.flattenObjectForParamsElement(this.conversionReports);
-        this.addAllParamsNameToHeader(dataWithFlattenParams);
-        let flattenData: { [index: number]: Object } = this.flattenObjectBaseOnColumnName(dataWithFlattenParams, "products");
-        let dataForExport: { [index: number]: Object } = this.reArrangeDataWithHeaderObject(flattenData, this.exportCurrentHeaderFields);
+        let dataWithFlattenedParameters: { [index: number]: Object } = this.flattenParametersOf(this.conversionReports);
+        this.addAllParametersNameToHeader(dataWithFlattenedParameters);
+        let flattenData: { [index: number]: Object } = this.flattenBasedOnColumnName(dataWithFlattenedParameters, "products");
+        let dataForExport: { [index: number]: Object } = this.reArrangeDataWithHeaderObject(flattenData, this.exportHeaders);
 
         let localizationParameters: { [key: string]: string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
@@ -105,30 +105,30 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     }
 
 
-    flattenObjectForParamsElement(data: ConversionReport[]): { [index: number]: Object } {
-        let namePointValueData: { [index: number]: Object } = [];
+    flattenParametersOf(data: ConversionReport[]): { [index: number]: Object } {
+        let flattenedParametersData: { [index: number]: Object } = [];
         let currentIndex: number = 0;
         for (let recordData in data) {
-            let tmpData: Object = Object();
+            let flattenedRecord: Object = Object();
             for (let columnName in data[recordData]) {
                 if (data[recordData][columnName] instanceof Object) {
                     for (let index in data[recordData][columnName]) {
                         if (data[recordData][columnName][index].name && data[recordData][columnName][index].value) {
-                            tmpData[data[recordData][columnName][index].name] = data[recordData][columnName][index].value;
+                            flattenedRecord[data[recordData][columnName][index].name] = data[recordData][columnName][index].value;
                         } else {
-                            tmpData[columnName] = data[recordData][columnName];
+                            flattenedRecord[columnName] = data[recordData][columnName];
                         }
                     }
                 } else {
-                    tmpData[columnName] = data[recordData][columnName];
+                    flattenedRecord[columnName] = data[recordData][columnName];
                 }
             }
-            namePointValueData[currentIndex++] = tmpData;
+            flattenedParametersData[currentIndex++] = flattenedRecord;
         }
-        return namePointValueData;
+        return flattenedParametersData;
     }
 
-    flattenObjectBaseOnColumnName(data: { [index: number]: Object }, columnName: string): { [index: number]: Object } {
+    flattenBasedOnColumnName(data: { [index: number]: Object }, columnName: string): { [index: number]: Object } {
         let flattenData: { [index: number]: Object } = {};
         let currentIndex: number = 0;
         for (let index in data) {
@@ -176,18 +176,18 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         return exportHeader;
     }
 
-    addAllParamsNameToHeader(data:{ [index: number]: Object }): void {
+    addAllParametersNameToHeader(data:{ [index: number]: Object }): void {
         for (let index in data) {
             for (let fieldName in data[index]) {
                 let isSame = false;
-                for (let currentHeaderName in this.exportCurrentHeaderFields) {
-                    if (this.exportCurrentHeaderFields[currentHeaderName] == fieldName) {
+                for (let currentHeaderName in this.exportHeaders) {
+                    if (this.exportHeaders[currentHeaderName] == fieldName) {
                         isSame = true;
                         break;
                     }
                 }
                 if(!isSame){
-                    this.exportCurrentHeaderFields[fieldName] = fieldName;
+                    this.exportHeaders[fieldName] = fieldName;
                 }
             }
         }
