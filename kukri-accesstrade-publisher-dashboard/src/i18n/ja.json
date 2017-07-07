@@ -342,7 +342,7 @@
   "__AVAILABLE CAMPAIGNS__": "new-campaigns.component.html",
   "Available Campaigns": "提携可能",
   "Failed to show/apply campaigns.": "キャンペーンの参照、承認に失敗しました。",
-  "There are no campaigns available at the moment.": "承認中のキャンペーンがありません。",
+  "There are no campaigns available at the moment.": "提携可能のキャンペーンがありません。",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "成果レポート",
