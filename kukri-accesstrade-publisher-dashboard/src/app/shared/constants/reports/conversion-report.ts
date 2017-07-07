@@ -9,7 +9,7 @@ export module conversionStatusIconClass {
     export const pending: string = 'btn-primary ion-ios-clock';
     export const rejected: string = 'btn-danger ion-close';
 };
-export const exportFixedHeader: {[key: string]: string} = {
+export const fixedExportHeaders: {[key: string]: string} = {
     siteName: "Site",
     campaignName: "Campaign Name",
     status: "Status",

@@ -6,7 +6,7 @@ import {
     conversionStatus,
     exportFileLocalizationNames,
     periodExportLocalizationNames,
-    exportFixedHeader
+    fixedExportHeaders
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -35,7 +35,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     periodBase = periodBase;
     conversionStatus = conversionStatus;
     selectedConversionTransactionId: string = "";
-    exportHeaders = exportFixedHeader;
+    exportHeaders = fixedExportHeaders;
 
     constructor(
             private reportService: ReportService,
