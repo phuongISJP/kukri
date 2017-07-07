@@ -445,6 +445,9 @@ table.table-fixed-header tbody {
     height: 48vh;
     overflow-y: scroll;
 }
+table.table-fixed-header tbody.tbody-sm {
+    height: 36vh;
+}
 table.table-fixed-header thead {
     fallback
     width: 97%;
