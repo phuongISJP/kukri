@@ -36,7 +36,7 @@
                 </a>
               </span></td>
             <td class="col-md-4 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">{{campaign.name}}</a></td>
-            <td class="col-md-2 hidden-xs">{{campaign.defaultRewards | rewards}}</td>
+            <td class="col-md-2 hidden-xs" [innerHtml]="campaign.defaultRewards | rewards"></td>
             <td class="col-md-2 hidden-xs">{{campaign.categories | itemNames}}</td>
           </tr>
         </tbody>

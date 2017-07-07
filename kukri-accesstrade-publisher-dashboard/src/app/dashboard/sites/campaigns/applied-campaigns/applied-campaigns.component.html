@@ -27,7 +27,7 @@
                 </a>
               </span></td>
             <td class="hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">{{campaign.name}}</a></td>
-            <td class="hidden-xs">{{campaign.defaultRewards | rewards}}</td>
+            <td class="hidden-xs" [innerHtml]="campaign.defaultRewards | rewards"></td>
             <td class="hidden-xs">{{campaign.categories | itemNames}}</td>
             <td>{{campaign.appliedDate | date}}</td>
           </tr>

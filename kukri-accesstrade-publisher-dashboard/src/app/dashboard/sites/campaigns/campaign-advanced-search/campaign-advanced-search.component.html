@@ -90,7 +90,7 @@
                 <button type="button" class="btn btn-warning fa fa-search icon" title="SEO Content" (click)="showCampaign(campaign.id, campaign.name, campaignTab.seoContent)" *ngIf="campaign.seoContentAvailable"></button>
               </h3>
             </td>
-            <td class="hidden-xs">{{campaign.defaultRewards | rewards}}</td>
+            <td class="hidden-xs" [innerHtml]="campaign.defaultRewards | rewards"></td>
             <td class="hidden-xs">{{campaign.categories | itemNames: ', '}}</td>
           </tr>
           <tr *ngIf="campaigns.length == 0">
