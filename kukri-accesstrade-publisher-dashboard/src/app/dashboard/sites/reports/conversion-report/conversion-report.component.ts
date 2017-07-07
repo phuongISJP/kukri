@@ -90,7 +90,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
     exportConversionReportDataToCSV() {
         let dataWithFlattenedParameters: { [index: number]: Object } = this.flattenParametersOf(this.conversionReports);
-        this.addAllParametersNameToHeader(dataWithFlattenedParameters);
+        this.addAllParametersNameToHeader(dataWithFlattenedParameters, ["products"]);
         let flattenData: { [index: number]: Object } = this.flattenBasedOnColumnName(dataWithFlattenedParameters, "products");
         let dataForExport: { [index: number]: Object } = this.addHeadersToExportData(flattenData, this.exportHeaders);
 
@@ -106,7 +106,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
 
     flattenParametersOf(data: ConversionReport[]): { [index: number]: Object } {
-        let flattenedParametersData: { [index: number]: Object } = [];
+        let flattenedParameters: { [index: number]: Object } = [];
         let currentIndex: number = 0;
         for (let recordData in data) {
             let flattenedRecord: Object = Object();
@@ -123,9 +123,9 @@ export class ConversionReportComponent extends DateBasedReportComponent {
                     flattenedRecord[columnName] = data[recordData][columnName];
                 }
             }
-            flattenedParametersData[currentIndex++] = flattenedRecord;
+            flattenedParameters[currentIndex++] = flattenedRecord;
         }
-        return flattenedParametersData;
+        return flattenedParameters;
     }
 
     flattenBasedOnColumnName(data: { [index: number]: Object }, columnName: string): { [index: number]: Object } {
@@ -176,12 +176,18 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         return exportHeader;
     }
 
-    addAllParametersNameToHeader(data:{ [index: number]: Object }): void {
+    addAllParametersNameToHeader(data:{ [index: number]: Object }, exceptFieldNames: string[]): void {
         for (let index in data) {
             for (let fieldName in data[index]) {
                 let isSame = false;
                 for (let currentHeaderName in this.exportHeaders) {
                     if (this.exportHeaders[currentHeaderName] == fieldName) {
+                        isSame = true;
+                        break;
+                    }
+                }
+                for (let exceptFieldName of exceptFieldNames){
+                    if(fieldName == exceptFieldName){
                         isSame = true;
                         break;
                     }
