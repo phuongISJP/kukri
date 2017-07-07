@@ -442,7 +442,7 @@ table.table-fixed-header tr:after {
     clear: both;
 }
 table.table-fixed-header tbody {
-    height: 480px;
+    height: 48vh;
     overflow-y: scroll;
 }
 table.table-fixed-header thead {
