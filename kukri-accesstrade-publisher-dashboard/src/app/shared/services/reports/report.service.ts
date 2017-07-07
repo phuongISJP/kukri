@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
-import { ApiService, LocalizationService } from '../common';
+import { ApiService } from '../common';
 import { SummaryReports, CustomReports, CustomReportConditions, DailyReports, DailyReportConditions, MonthlyReports, MonthlyReportConditions, ConversionReport, ConversionReportConditions, CreativeReport, MonthlyDeviceReport, DailyDeviceReport, DailyCreativeReportConditions, DailyCreativeReports } from '../../models';
 import { apiParamSeparator, localStorageName, conversionStatus, deviceType } from '../../constants';
 
@@ -9,8 +9,7 @@ import { apiParamSeparator, localStorageName, conversionStatus, deviceType } fro
 export class ReportService {
     constructor(
         private http: Http,
-        private apiService: ApiService,
-        private localizationService: LocalizationService) { }
+        private apiService: ApiService) { }
 
     getDailyReport( siteId: number, conditions: DailyReportConditions, isInDateRangeComparison: boolean ): Observable<DailyReports> {
         let parameters: string[] = [

@@ -6,7 +6,7 @@ import {
     conversionStatus,
     exportFileLocalizationNames,
     periodExportLocalizationNames,
-    exportHeader
+    exportFixedHeader
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -19,16 +19,11 @@ import {
     FileService
 } from '../../../../shared/services';
 import {
-    Campaign,
-    ItemGroup,
-    Item,
     ConversionReportConditions,
     ConversionReport
 } from '../../../../shared/models'
-import {ThousandsSeparatorPipe} from '../../../../shared/pipes';
 import {DateBasedReportComponent} from '../date-based-report.component';
 import {TranslateService} from 'ng2-translate';
-import {forEach} from "@angular/router/src/utils/collection";
 
 @Component({
     templateUrl: 'conversion-report.component.html'
@@ -40,10 +35,10 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     periodBase = periodBase;
     conversionStatus = conversionStatus;
     selectedConversionTransactionId: string = "";
+    exportCurrentHeaderFields = exportFixedHeader;
 
     constructor(
             private reportService: ReportService,
-            private thousandsSeparatorPipe: ThousandsSeparatorPipe,
             creativeService: CreativeService,
             siteService: SiteService,
             campaignService: CampaignService,
@@ -95,8 +90,9 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
     exportConversionReportDataToCSV() {
         let dataWithFlattenParams: { [index: number]: Object } = this.flattenObjectForParamsElement(this.conversionReports);
+        this.addAllParamsNameToHeader(dataWithFlattenParams);
         let flattenData: { [index: number]: Object } = this.flattenObjectBaseOnColumnName(dataWithFlattenParams, "products");
-        let dataForExport: { [index: number]: Object } = this.reArrangeDataWithHeaderObject(flattenData, exportHeader);
+        let dataForExport: { [index: number]: Object } = this.reArrangeDataWithHeaderObject(flattenData, this.exportCurrentHeaderFields);
 
         let localizationParameters: { [key: string]: string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
@@ -178,6 +174,23 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             exportHeader[index] = this.localizationService.localize(exportHeader[index]);
         }
         return exportHeader;
+    }
+
+    addAllParamsNameToHeader(data:{ [index: number]: Object }): void {
+        for (let index in data) {
+            for (let fieldName in data[index]) {
+                let isSame = false;
+                for (let currentHeaderName in this.exportCurrentHeaderFields) {
+                    if (this.exportCurrentHeaderFields[currentHeaderName] == fieldName) {
+                        isSame = true;
+                        break;
+                    }
+                }
+                if(!isSame){
+                    this.exportCurrentHeaderFields[fieldName] = fieldName;
+                }
+            }
+        }
     }
 
 }

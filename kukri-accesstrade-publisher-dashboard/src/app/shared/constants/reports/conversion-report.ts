@@ -9,7 +9,7 @@ export module conversionStatusIconClass {
     export const pending: string = 'btn-primary ion-ios-clock';
     export const rejected: string = 'btn-danger ion-close';
 };
-export const exportHeader: {[key: string]: string} = {
+export const exportFixedHeader: {[key: string]: string} = {
     siteName: "Site",
     campaignName: "Campaign Name",
     status: "Status",
@@ -21,10 +21,4 @@ export const exportHeader: {[key: string]: string} = {
     transactionAmount: "Total Price",
     conversionId: "seqNo",
     sessionId: "Session ID",
-    click_referer: "click_referer",
-    click_url: "click_url",
-    click_user_agent: "click_user_agent",
-    utm_content: "utm_content",
-    utm_source: "utm_source",
-    utm_tool: "utm_tool"
-}
+};
