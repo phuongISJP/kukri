@@ -9,7 +9,7 @@
     <div class="panel-body">
       <hr>
       <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show affiliated campaigns." | translate}} {{"Please try again." | translate}}</div>
-      <table *ngIf="campaigns.length > 0" class="table table-hover table-fixed-header">
+      <table *ngIf="campaigns?.length > 0" class="table table-hover table-fixed-header">
         <thead>
           <tr>
             <th class="col-md-2">{{"Campaign" | translate}}</th>
@@ -43,7 +43,7 @@
           </tr>
         </tbody>
       </table>
-      <table *ngIf="campaigns.length == 0" class="table">
+      <table *ngIf="campaigns?.length == 0" class="table">
         <thead>
           <tr>
             <th class="col-md-12">{{"You don't have any affiliated campaigns at the moment." | translate}}</th>

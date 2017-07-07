@@ -50,7 +50,7 @@
     <div class="panel-body">
       <div *ngIf="isApplied" class="alert alert-success">{{responseMessage | translate}}</div>
       <div *ngIf="isFailed" class="alert alert-danger">{{responseMessage | translate}} {{"Please try again." | translate}}</div>
-      <table *ngIf="campaigns.length > 0" class="table table-hover table-fixed-header">
+      <table *ngIf="campaigns?.length > 0" class="table table-hover table-fixed-header">
         <thead>
           <tr>
             <th class="col-md-2 text-center"><button class="btn btn-success" type="button" (click)="apply()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button></th>
@@ -85,7 +85,7 @@
           </tr>
         </tbody>
       </table>
-      <table *ngIf="campaigns.length == 0" class="table">
+      <table *ngIf="campaigns?.length == 0" class="table">
         <thead>
           <tr>
             <th class="col-md-12">{{"No campaigns found at the moment." | translate}}</th>
