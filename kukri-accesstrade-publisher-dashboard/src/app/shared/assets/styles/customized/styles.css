@@ -412,6 +412,9 @@ google-chart.multiple-charts {
     Alert Message styles
  */
 .alert {
+    padding: 10px 15px;
+    font-size: 12px;
+    margin-bottom: 10px;
     animation-fill-mode: forwards;
     visibility: hidden;
     animation: 5s fadeOut;
@@ -423,6 +426,11 @@ google-chart.multiple-charts {
     100% {
         visibility: hidden;
     }
+}
+.alert-constant {
+    padding: 10px 15px;
+    font-size: 12px;
+    margin-bottom: 10px;
 }
 
 /**

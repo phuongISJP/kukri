@@ -1,22 +1,22 @@
-<div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show/copy the banners." | translate}} {{"Please try again." | translate}}</div>
-<div *ngIf="isCopied" class="alert alert-success">{{"list_banners_alert_success" | translate:{list_banner_name:copiedBanner.name, list_banner_width:copiedBanner.width,list_banner_height:copiedBanner.height } }}</div>
-<table class="table table-hover table-condensed">
+<div *ngIf="isFailed" class="alert-constant alert-danger">{{"Failed to show/copy the banners." | translate}} {{"Please try again." | translate}}</div>
+<div *ngIf="isCopied" class="alert-constant alert-success">{{"list_banners_alert_success" | translate:{list_banner_name:copiedBanner.name, list_banner_width:copiedBanner.width,list_banner_height:copiedBanner.height } }}</div>
+<table class="table table-hover table-condensed table-fixed-header">
   <thead>
     <tr>
-      <th class="col-md-1">{{"Name" | translate}}</th>
-      <th class="col-md-1">{{"Banner" | translate}}</th>
-      <th class="col-md-1">{{"Description" | translate}}</th>
-      <th class="col-md-1">{{"Html Link Code" | translate}}</th>
+      <th class="col-md-2">{{"Name" | translate}}</th>
+      <th class="col-md-4">{{"Banner" | translate}}</th>
+      <th class="col-md-4">{{"Description" | translate}}</th>
+      <th class="col-md-2">{{"Html Link Code" | translate}}</th>
     </tr>
   </thead>
   <tbody>
     <tr *ngFor="let bannerGroup of bannerGroups">
-      <td>{{bannerGroup.name}}</td>
-      <td><span class="image-banner">
+      <td class="col-md-2">{{bannerGroup.name}}</td>
+      <td class="col-md-4"><span class="image-banner">
           <img src="{{bannerGroup.imageUrl}}">
         </span></td>
-      <td>{{bannerGroup.description}}</td>
-      <td>
+      <td class="col-md-4">{{bannerGroup.description}}</td>
+      <td class="col-md-2">
         <p>{{"Copy" | translate}}:<br>
           <label *ngFor="let banner of bannerGroup.creatives" class="label mr5 label-info label-clickable label-inline-block" [clip]="banner.imageLink" (onClip)="onCopy($event, banner, bannerGroup)">{{banner.width}} x {{banner.height}}</label>
         </p>
@@ -25,7 +25,7 @@
         </p>
       </td>
     </tr>
-    <tr *ngIf="bannerGroups.length == 0">
+    <tr *ngIf="bannerGroups?.length == 0">
       <td colspan="4">{{"There are no banners available at the moment." | translate}}</td>
     </tr>
   </tbody>
