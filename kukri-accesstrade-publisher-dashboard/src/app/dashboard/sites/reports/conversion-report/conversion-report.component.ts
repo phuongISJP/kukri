@@ -162,7 +162,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         for (let dataIndex in flattenData) {
             data[index] = [];
             for (let headerIndex in exportHeader) {
-                data[index][headerIndex] = flattenData[dataIndex][headerIndex] || flattenData[dataIndex][headerIndex] == 0 ? flattenData[dataIndex][headerIndex] : " -- ";
+                data[index][headerIndex] = flattenData[dataIndex][headerIndex] != null ? flattenData[dataIndex][headerIndex] : " -- ";
             }
             index++;
         }
