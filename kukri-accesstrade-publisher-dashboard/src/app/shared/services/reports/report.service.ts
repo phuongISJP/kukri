@@ -185,4 +185,48 @@ export class ReportService {
 
         return this.apiService.getData( `/v1/publishers/me/reports/custom?${parameters.join( apiParamSeparator )}` );
     }
+    
+     /**
+     * Make flatten data every
+     * @param data - an Object with element look like this: {foo: { 0: {index1: value1, index2: value2, index3: value3}, 1: {index1: value4, index2: value5, index3: value6}}, indexn: valuex ... }
+     * index:valuex are flatten Object elements
+     * 0: {index1: value1, index2: value2, index3: value3} and 1: {index1: value4, index2: value5, index3: value6} are un-flatten elements
+     * @param columnName - should be key of un-flatten element, this exp case it should be "foo"
+     * @returns {any[]} - Will make a new record with duplicate index:valuex and 1 un-flatten element like { {index1: value1, index2: value2, index3: value3, indexn: valuex}, {index1: value4, index2: value5, index3: value6, indexn: valuex} }
+     */
+    flattenPropertyOfReport(originalReport: { [index: number]: Object }, propertyToFlatten: string): { [index: number]: Object } {
+          let reportWithFlattenedProperty: { [index: number]: Object } = {};
+          let currentIndex: number = 0;
+          for (let originalReportIndex in originalReport) {
+              let originalReportItem: Object = originalReport[originalReportIndex];
+              let originalPropertyToFlatten: Object = originalReportItem[propertyToFlatten];
+              reportWithFlattenedProperty[currentIndex] = {};
+              if (originalPropertyToFlatten) {
+                for (let recordIndex in originalPropertyToFlatten) {
+                  reportWithFlattenedProperty[currentIndex++] = this.getFlattenedProperties(originalPropertyToFlatten[recordIndex], originalReportItem, propertyToFlatten);
+                 }
+              }
+              else {
+                  reportWithFlattenedProperty[currentIndex++] = originalReportItem;
+              }
+          }
+          return reportWithFlattenedProperty;
+      }
+      
+      getFlattenedProperties(originalPropertyToFlattenRecord: Object, originalReportItem: Object, propertyToFlatten: string){
+        let reportItemWithFlattenedProperty: Object = {};
+          for (let originalReportPropertyName in originalReportItem) {
+              if (propertyToFlatten != originalReportPropertyName) {
+                  reportItemWithFlattenedProperty[originalReportPropertyName] = originalReportItem[originalReportPropertyName];
+              }
+          }
+          for (let innerProperty in originalPropertyToFlattenRecord) {
+              reportItemWithFlattenedProperty[innerProperty] = originalPropertyToFlattenRecord[innerProperty];
+          }
+          return reportItemWithFlattenedProperty;
+      }
+  
+
 }
+
+ 
