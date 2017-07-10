@@ -39,7 +39,7 @@ export class CampaignAdvancedSearchComponent {
     isApplied: boolean;
     responseMessage: string;
     affiliationStatusLocalization = affiliationStatusLocalization;
-    isPopupPopupAllowed: boolean;
+    isPopupAllowed: boolean;
     popupConfiguration: PopupConfiguration;
 
     constructor(
@@ -53,7 +53,7 @@ export class CampaignAdvancedSearchComponent {
         private localizationService: LocalizationService) { }
 
     ngOnInit() {
-        this.isPopupPopupAllowed = false;
+        this.isPopupAllowed = false;
         this.popupConfiguration = new PopupConfiguration();
         this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes );
         this.affiliationStatuses = this.checkboxService.initCheckboxes( affiliationStatuses );
@@ -171,11 +171,11 @@ export class CampaignAdvancedSearchComponent {
         this.popupConfiguration.message = this.localizationService.localize(message);
         this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.agree;
         this.popupConfiguration.actionCancellationButtonName = defaultPopupActionsButtonName.deny;
-        this.isPopupPopupAllowed = true;
+        this.isPopupAllowed = true;
     }
 
     popupConfirmResult(isConfirmed: boolean){
-        this.isPopupPopupAllowed = false;
+        this.isPopupAllowed = false;
         if(isConfirmed){
             this.apply();
         }

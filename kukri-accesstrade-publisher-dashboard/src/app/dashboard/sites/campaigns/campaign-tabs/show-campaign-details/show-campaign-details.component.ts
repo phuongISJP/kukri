@@ -28,7 +28,7 @@ export class ShowCampaignDetailsComponent {
     selfConversionRestriction: any = selfConversionRestriction;
     budgetType: any = budgetType;
     responseMessage: string;
-    isPopupPopupAllowed: boolean;
+    isPopupAllowed: boolean;
     popupConfiguration: PopupConfiguration;
 
     constructor(private campaignService: CampaignService, private siteService: SiteService, private router: Router, private route: ActivatedRoute, private translate: TranslateService, private localizationService: LocalizationService) {
@@ -36,7 +36,7 @@ export class ShowCampaignDetailsComponent {
 
     ngOnInit() {
         this.isLoading = true;
-        this.isPopupPopupAllowed = false;
+        this.isPopupAllowed = false;
         this.popupConfiguration = new PopupConfiguration();
         this.campaignService.getCampaignDetails(this.siteService.getCurrentSiteId(), this.campaignId)
             .subscribe((campaign: Campaign) => {
@@ -104,11 +104,11 @@ export class ShowCampaignDetailsComponent {
         this.popupConfiguration.message = this.localizationService.localize(message);
         this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.agree;
         this.popupConfiguration.actionCancellationButtonName = defaultPopupActionsButtonName.deny;
-        this.isPopupPopupAllowed = true;
+        this.isPopupAllowed = true;
     }
 
     popupConfirmResult(isConfirmed: boolean){
-        this.isPopupPopupAllowed = false;
+        this.isPopupAllowed = false;
         if(isConfirmed){
             this.apply();
         }

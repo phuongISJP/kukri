@@ -31,7 +31,7 @@ export class RejectedCampaignsComponent {
     isFailed: boolean;
     isApplied: boolean;
     responseMessage: string;
-    isPopupPopupAllowed: boolean;
+    isPopupAllowed: boolean;
     popupConfiguration: PopupConfiguration;
 
     constructor( private campaignTabService: CampaignTabService,
@@ -44,7 +44,7 @@ export class RejectedCampaignsComponent {
 
     ngOnInit() {
         this.isLoading = true;
-        this.isPopupPopupAllowed = false;
+        this.isPopupAllowed = false;
         this.popupConfiguration = new PopupConfiguration();
         this.campaignService.listRejectedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
             ( campaigns: Campaign[] ) => {
@@ -112,11 +112,11 @@ export class RejectedCampaignsComponent {
         this.popupConfiguration.message = this.localizationService.localize(message);
         this.popupConfiguration.actionConfirmationButtonName = this.localizationService.localize(defaultPopupActionsButtonName.agree);
         this.popupConfiguration.actionCancellationButtonName = this.localizationService.localize(defaultPopupActionsButtonName.deny);
-        this.isPopupPopupAllowed = true;
+        this.isPopupAllowed = true;
     }
 
     popupConfirmResult(isConfirmed: boolean){
-        this.isPopupPopupAllowed = false;
+        this.isPopupAllowed = false;
         if(isConfirmed){
             this.apply();
         }

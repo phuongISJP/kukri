@@ -26,7 +26,7 @@ export class AvailableCampaignsComponent {
     isFailed: boolean;
     isApplied: boolean;
     responseMessage: string;
-    isPopupPopupAllowed: boolean;
+    isPopupAllowed: boolean;
     popupConfiguration: PopupConfiguration;
 
     constructor(
@@ -40,7 +40,7 @@ export class AvailableCampaignsComponent {
 
     ngOnInit() {
         this.isLoading = true;
-        this.isPopupPopupAllowed = false;
+        this.isPopupAllowed = false;
         this.popupConfiguration = new PopupConfiguration();
         this.route.params.subscribe( params => {
             let campaignId: number = parseInt( params['id'] );
@@ -118,11 +118,11 @@ export class AvailableCampaignsComponent {
         this.popupConfiguration.message = this.localizationService.localize(message);
         this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.agree;
         this.popupConfiguration.actionCancellationButtonName = defaultPopupActionsButtonName.deny;
-        this.isPopupPopupAllowed = true;
+        this.isPopupAllowed = true;
     }
 
     popupConfirmResult(isConfirmed: boolean){
-        this.isPopupPopupAllowed = false;
+        this.isPopupAllowed = false;
         if(isConfirmed){
             this.apply();
         }
