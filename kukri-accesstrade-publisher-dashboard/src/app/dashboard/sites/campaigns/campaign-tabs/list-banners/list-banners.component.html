@@ -1,7 +1,7 @@
 <div *ngIf="isFailed" class="alert-constant alert-danger">{{"Failed to show/copy the banners." | translate}} {{"Please try again." | translate}}</div>
 <div *ngIf="isCopied" class="alert-constant alert-success">{{"list_banners_alert_success" | translate:{list_banner_name:copiedBanner.name, list_banner_width:copiedBanner.width,list_banner_height:copiedBanner.height } }}</div>
 <table class="table table-hover table-condensed table-fixed-header">
-  <thead>
+  <thead class="thead-sm">
     <tr>
       <th class="col-md-2">{{"Name" | translate}}</th>
       <th class="col-md-4">{{"Banner" | translate}}</th>

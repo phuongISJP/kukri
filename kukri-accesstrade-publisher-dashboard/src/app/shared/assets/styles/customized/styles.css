@@ -459,14 +459,17 @@ table.table-fixed-header tbody.tbody-sm {
 table.table-fixed-header thead {
     fallback
     width: 97%;
-    minus scroll bar width
     width: calc(100% - 17px);
 }
 table.table-fixed-header tbody td,
 table.table-fixed-header thead th {
     float: left;
 }
-table.table-fixed-header th {
+table.table-fixed-header thead th {
     min-height: 72px;
+    height: 100%;
+}
+table.table-fixed-header thead.thead-sm th {
+    min-height: 36px;
     height: 100%;
 }

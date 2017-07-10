@@ -1,7 +1,7 @@
 <div *ngIf="isFailed" class="alert-constant alert-danger">{{"Failed to show/copy the text links." | translate}} {{"Please try again." | translate}}</div>
 <div *ngIf="isCopied" class="alert-constant alert-success">{{"list_text_link_alert_copied_success" | translate:{list_text_link_copied_text:copiedTextLink.text, list_text_link_copied_id: copiedTextLink.id} }}</div>
 <table class="table table-hover table-condensed table-fixed-header">
-  <thead>
+  <thead class="thead-sm">
     <tr>
       <th class="col-md-2">{{"ID" | translate}}</th>
       <th class="col-md-8">{{"Text" | translate}}</th>

@@ -10,7 +10,7 @@
       <hr>
       <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show applied campaigns." | translate}} {{"Please try again." | translate}}</div>
       <table *ngIf="campaigns?.length > 0" class="table table-hover table-fixed-header">
-        <thead>
+        <thead class="thead-sm">
           <tr>
             <th class="col-md-2">{{"Campaign" | translate}}</th>
             <th class="col-md-4 hidden-xs">{{"Name" | translate}}</th>
