@@ -113,8 +113,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             for (let columnName in data[recordData]) {
                 if (data[recordData][columnName] instanceof Object) {
                     for (let index in data[recordData][columnName]) {
-                        if (data[recordData][columnName][index].name && data[recordData][columnName][index].value) {
-                            flattenedRecord[data[recordData][columnName][index].name] = data[recordData][columnName][index].value;
+                        if (data[recordData][columnName][index].name) {
+                            flattenedRecord[data[recordData][columnName][index].name] = data[recordData][columnName][index].value ? data[recordData][columnName][index].value: "-empty-parameter-";
                         } else {
                             flattenedRecord[columnName] = data[recordData][columnName];
                         }
