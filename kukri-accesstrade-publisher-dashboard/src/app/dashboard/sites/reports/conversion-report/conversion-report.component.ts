@@ -52,15 +52,15 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
     ngOnInit() {
         this.initConditions();
-        this.loadConditions(localStorageName.conversionReport);
-        this.initDateRangePicker(this.conditions.fromDate, this.conditions.toDate);
+        this.loadConditions( localStorageName.conversionReport );
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.loadCampaigns();
     }
 
     initConditions() {
-        let fromDate: string = this.momentService.getDateDaysBefore(dailyReportDefaultFromDateDaysBeforeToday);
+        let fromDate: string = this.momentService.getDateDaysBefore( dailyReportDefaultFromDateDaysBeforeToday );
         let toDate: string = this.momentService.getDateToday();
-        this.conditions = new ConversionReportConditions(fromDate, toDate);
+        this.conditions = new ConversionReportConditions( fromDate, toDate );
     }
 
     showReport() {
@@ -79,7 +79,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         );
     }
 
-    toggleConversion(conversionTransactionId: string) {
+    toggleConversion( conversionTransactionId: string ) {
         if (this.selectedConversionTransactionId != conversionTransactionId) {
             this.selectedConversionTransactionId = conversionTransactionId;
         } else {
@@ -155,18 +155,18 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     }
 
     addHeadersToExportData(flattenData: { [index: number]: Object }, exportHeader: { [key: string]: string }): { [index: number]: Object } {
-        let data: { [index: number]: Object } = [];
-        let index: number = 1;
-        data[0] = this.localizeExportHeader(exportHeader);
+        let exportData: { [index: number]: Object } = [];
+        let exportDataIndex: number = 1;
+        exportData[0] = this.localizeExportHeader(exportHeader);
 
-        for (let dataIndex in flattenData) {
-            data[index] = [];
+        for (let flattenedDataIndex in flattenData) {
+            exportData[exportDataIndex] = [];
             for (let headerIndex in exportHeader) {
-                data[index][headerIndex] = flattenData[dataIndex][headerIndex] != null ? flattenData[dataIndex][headerIndex] : " -- ";
+                exportData[exportDataIndex][headerIndex] = flattenData[flattenedDataIndex][headerIndex] != null ? flattenData[flattenedDataIndex][headerIndex] : " -- ";
             }
-            index++;
+            exportDataIndex++;
         }
-        return data;
+        return exportData;
     }
 
     localizeExportHeader(exportHeader: { [key: string]: string }): { [key: string]: string } {

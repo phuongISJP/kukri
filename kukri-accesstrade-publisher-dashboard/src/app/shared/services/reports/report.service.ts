@@ -9,7 +9,7 @@ import { apiParamSeparator, localStorageName, conversionStatus, deviceType } fro
 export class ReportService {
     constructor(
         private http: Http,
-        private apiService: ApiService) { }
+        private apiService: ApiService ) { }
 
     getDailyReport( siteId: number, conditions: DailyReportConditions, isInDateRangeComparison: boolean ): Observable<DailyReports> {
         let parameters: string[] = [
