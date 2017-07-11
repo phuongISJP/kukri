@@ -218,9 +218,9 @@ export class ReportService {
      *        "reward": 150
      *    }
      *]
-     * @param {Object} data - an Object
-     * @param columnName - should be key of un-flatten element, this exp case it should be "products"
-     * @returns {any[]} 
+     * @param {Object} originalReport - an Object has structure like example above
+     * @param {string} columnName - should be key of un-flattened element, this exp case it should be "products"
+     * @returns {any[]} every element of Object columName will be attached with originalReport element to make a new record, then return a set of these records
      */
     flattenPropertyOfReport(originalReport: { [index: number]: Object }, propertyToFlatten: string): { [index: number]: Object } {
           let reportWithFlattenedProperty: { [index: number]: Object } = {};
@@ -242,11 +242,11 @@ export class ReportService {
       }
   
       /**
-       * Get all properties from  originalPropertyToFlattenRecord and all properties from originalReportItem except originalPropertyToFlattenRecord 
-       * @param {Object} originalPropertyToFlattenRecord
-       * @param {Object} originalReportItem
-       * @param {string} propertyToFlatten
-       * @return {Object}
+       * Get all properties from  originalPropertyToFlatten and all properties from originalReportItem except originalPropertyToFlattenRecord 
+       * @param {Object} originalPropertyToFlattenRecord - 1 record of un-flattened data; 
+       * @param {Object} originalReportItem - 1 record of Report data
+       * @param {string} propertyToFlatten - un-flattened property name 
+       * @return {Object} - return a flattened record
        */
       getFlattenedProperties(originalPropertyToFlatten: Object, originalReportItem: Object, propertyToFlatten: string){
         let reportItemWithFlattenedProperty: Object = {};
