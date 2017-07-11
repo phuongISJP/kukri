@@ -164,7 +164,7 @@ export class CampaignAdvancedSearchComponent {
         }
     }
 
-    showConfirmBeforeApplying(): void{
+    showConfirmBeforeApplying(): void {
         let message: string = "I have read and accepted all promoting conditions of selected campaigns.";
         this.popupConfiguration = new PopupConfiguration();
         this.popupConfiguration.title = this.localizationService.localize(defaultPopupOptions.confirmTitle);
@@ -174,7 +174,7 @@ export class CampaignAdvancedSearchComponent {
         this.isPopupAllowed = true;
     }
 
-    popupConfirmResult(isConfirmed: boolean){
+    popupConfirmResult(isConfirmed: boolean): void{
         this.isPopupAllowed = false;
         if(isConfirmed){
             this.apply();
