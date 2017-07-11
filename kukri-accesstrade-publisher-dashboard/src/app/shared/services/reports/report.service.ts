@@ -187,12 +187,40 @@ export class ReportService {
     }
     
      /**
-     * Make flatten data every
-     * @param data - an Object with element look like this: {foo: { 0: {index1: value1, index2: value2, index3: value3}, 1: {index1: value4, index2: value5, index3: value6}}, indexn: valuex ... }
-     * index:valuex are flatten Object elements
-     * 0: {index1: value1, index2: value2, index3: value3} and 1: {index1: value4, index2: value5, index3: value6} are un-flatten elements
-     * @param columnName - should be key of un-flatten element, this exp case it should be "foo"
-     * @returns {any[]} - Will make a new record with duplicate index:valuex and 1 un-flatten element like { {index1: value1, index2: value2, index3: value3, indexn: valuex}, {index1: value4, index2: value5, index3: value6, indexn: valuex} }
+     * Flattens propertyToFlatten in originalReport. For example:
+     *[
+     *    {
+     *        "conversionId": 123456,
+     *        "products": [
+     *            {
+     *                "id": "someProductId",
+     *                "reward": 15
+     *            },
+     *            {
+     *                "id": "someOtherProductId",
+     *                "reward": 150
+     *            }
+     *        ]
+     *    }
+     *]
+     *
+     * Will become
+     *
+     *[
+     *    {
+     *        "conversionId": 123456,
+     *        "id": "someProductId",
+     *        "reward": 15
+     *    },
+     *    {
+     *        "conversionId": 123456,
+     *        "id": "someOtherProductId",
+     *        "reward": 150
+     *    }
+     *]
+     * @param {Object} data - an Object
+     * @param columnName - should be key of un-flatten element, this exp case it should be "products"
+     * @returns {any[]} 
      */
     flattenPropertyOfReport(originalReport: { [index: number]: Object }, propertyToFlatten: string): { [index: number]: Object } {
           let reportWithFlattenedProperty: { [index: number]: Object } = {};
