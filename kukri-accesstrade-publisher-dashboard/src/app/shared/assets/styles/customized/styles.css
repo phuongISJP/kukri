@@ -450,14 +450,13 @@ table.table-fixed-header tr:after {
     clear: both;
 }
 table.table-fixed-header tbody {
-    height: 48vh;
+    height: calc(100vh - 370px);
     overflow-y: scroll;
 }
 table.table-fixed-header tbody.tbody-sm {
-    height: 36vh;
+    height: calc(100vh - 580px);
 }
 table.table-fixed-header thead {
-    fallback
     width: 97%;
     width: calc(100% - 17px);
 }
