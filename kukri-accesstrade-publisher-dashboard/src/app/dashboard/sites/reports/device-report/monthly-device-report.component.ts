@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MonthlyDeviceReport, MonthlyDeviceReportConditions } from '../../../../shared/models';
-import { googleChartsTable, reportColumnName, monthlyDeviceReportTableColumnNames, monthlyDeviceReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore } from '../../../../shared/constants';
-import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
+import { googleChartsTable, reportColumnName, monthlyDeviceReportTableColumnNames, monthlyDeviceReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore, periodExportLocalizationNames, exportFileLocalizationNames, tablePageSizes } from '../../../../shared/constants';
+import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService, LocalizationService, FileService } from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
 import { TranslateService } from 'ng2-translate';
 
@@ -24,6 +24,8 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     chartSeriesNames: string[];
     chartOptions: any;
     comparisonChartOptions: any;
+    currentTablePageSize: number;
+    tablePageSizes = tablePageSizes;
 
     constructor(
         private reportService: ReportService,
@@ -32,7 +34,10 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
-        momentService: MomentService, private translate: TranslateService ) {
+        momentService: MomentService, 
+        private translate: TranslateService,
+        private localizationService: LocalizationService,
+        private fileService: FileService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.month];
@@ -91,6 +96,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
 
     drawTable() {
         this.tableOptions = this.googleChartsService.getMonthlyDeviceTableOptions( this.report );
+        this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 
     drawPieChart() {
@@ -100,4 +106,47 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     drawComparisonPieChart() {
         this.comparisonChartOptions = this.googleChartsService.getMonthlyDevicePieChartOptions( this.report, this.chartMajorAxis, this.comparisonChartSeriesName );
     }
+  
+  
+    
+    setTablePageSize(size: number): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
+    }
+    
+    exportTableToCSV(): void {
+        let flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(this.report, "report");
+        let dataForExport: {[key: number]: Object} = this.addHeadersToExportData(flattenData, monthlyDeviceReportTableColumnNames.slice());
+        let localizationParameters: {[key:string] : string } = {};
+        localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromMonth;
+        localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toMonth;
+
+        this.localizationService.localizeWithParameters(exportFileLocalizationNames.dailyDeviceReport, localizationParameters).subscribe(
+            fileName => {
+                this.fileService.downloadCSVFile(dataForExport, fileName);
+            });
+    }
+    
+    addHeadersToExportData(flattenedData: { [index: number]: Object }, exportHeader: string[]): string[][] {
+        let exportData: string[][] = [];
+        let exportDataIndex: number = 1;
+        let localizedExportHeader: string[] = this.localizeExportHeader(exportHeader.slice());
+        exportData.push(localizedExportHeader); 
+        for(let flattenedDataIndex in flattenedData) {
+          exportData[exportDataIndex] = [];
+          for(let headerKey of exportHeader) {
+            exportData[exportDataIndex][headerKey] = flattenedData[flattenedDataIndex][headerKey] != null ? flattenedData[flattenedDataIndex][headerKey] : "--"; 
+          }
+          exportDataIndex++;
+        }
+        return exportData;
+    }
+    
+    localizeExportHeader(exportHeader: string[]): string[] {
+        for (let index in exportHeader) {
+            exportHeader[index] = this.localizationService.localize(exportHeader[index]);
+        }
+        return exportHeader;
+    }
+  
 }
