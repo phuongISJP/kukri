@@ -1,13 +1,32 @@
-import { Component } from '@angular/core';
-import { localStorageName, dailyReportDefaultFromDateDaysBeforeToday, periodBase, conversionStatus, exportFileLocalizationNames, periodExportLocalizationNames } from '../../../../shared/constants';
-import { ReportService, CreativeService, CampaignService, SiteService, DateRangePickerService, MomentService, LocalizationService, FileService } from '../../../../shared/services';
-import { Campaign, ItemGroup, Item, ConversionReportConditions, ConversionReport } from '../../../../shared/models'
-import { ThousandsSeparatorPipe } from '../../../../shared/pipes';
-import { DateBasedReportComponent } from '../date-based-report.component';
-import { TranslateService } from 'ng2-translate';
-import {forEach} from "@angular/router/src/utils/collection";
+import {Component} from '@angular/core';
+import {
+    localStorageName,
+    dailyReportDefaultFromDateDaysBeforeToday,
+    periodBase,
+    conversionStatus,
+    exportFileLocalizationNames,
+    periodExportLocalizationNames,
+    fixedExportHeaders
+} from '../../../../shared/constants';
+import {
+    ReportService,
+    CreativeService,
+    CampaignService,
+    SiteService,
+    DateRangePickerService,
+    MomentService,
+    LocalizationService,
+    FileService
+} from '../../../../shared/services';
+import {
+    ConversionReportConditions,
+    ConversionReport,
+    Item
+} from '../../../../shared/models'
+import {DateBasedReportComponent} from '../date-based-report.component';
+import {TranslateService} from 'ng2-translate';
 
-@Component( {
+@Component({
     templateUrl: 'conversion-report.component.html'
 })
 
@@ -17,11 +36,10 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     periodBase = periodBase;
     conversionStatus = conversionStatus;
     selectedConversionTransactionId: string = "";
-    exportHeader = {siteName : "Site",	campaignName : "Campaign Name",	status : "Status", clickTime : "Click Date",	conversionTime : "Occur Date", confirmationTime : "Approved Date", creativeId : "Creative Id", reward : "Reward Amount", transactionAmount : "Total Price", conversionId : "seqNo", sessionId : "Session ID", click_referer: "click_referer" ,	click_url : "click_url", click_user_agent : "click_user_agent", utm_content : "utm_content", utm_source : "utm_source", utm_tool : "utm_tool"}
+    exportHeaders = fixedExportHeaders;
 
-        constructor(
+    constructor(
             private reportService: ReportService,
-            private thousandsSeparatorPipe: ThousandsSeparatorPipe,
             creativeService: CreativeService,
             siteService: SiteService,
             campaignService: CampaignService,
@@ -30,7 +48,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             private translate: TranslateService,
             private fileService: FileService,
             private localizationService: LocalizationService) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+        super(creativeService, siteService, campaignService, dateRangePickerService, momentService);
     }
 
     ngOnInit() {
@@ -49,9 +67,9 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     showReport() {
         this.isLoading = true;
         this.isFailed = false;
-        this.reportService.getConversionReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
-            ( conversionReports: ConversionReport[] ) => {
-                localStorage.setItem( localStorageName.conversionReport, JSON.stringify( this.conditions ) );
+        this.reportService.getConversionReport(this.siteService.getCurrentSiteId(), this.conditions).subscribe(
+            (conversionReports: ConversionReport[]) => {
+                localStorage.setItem(localStorageName.conversionReport, JSON.stringify(this.conditions));
                 this.conversionReports = conversionReports;
                 this.isLoading = false;
             },
@@ -70,19 +88,14 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         }
     }
 
-    translateExportHeader(): void{
-        for (let index in this.exportHeader){
-            this.exportHeader[index] = this.localizationService.localize(this.exportHeader[index]);
-        }
-    }
 
-    exportConversionReportDataToCSV(){
-        this.translateExportHeader();
-        let dataWithFlattenParams: Object = this.reportService.flattenObjectNamePointValue(this.conversionReports);
-        let flattenData: Object = this.reportService.flattenObjectBaseOnColumnName(dataWithFlattenParams, "products");
-        let dataForExport: any[][] = this.reportService.reArrangeDataWithHeaderObject(flattenData, this.exportHeader);
+    exportConversionReportDataToCSV() {
+        this.addAllParametersNameToHeader(this.conversionReports);
+        let dataWithFlattenedParameters: { [index: number]: Object } = this.flattenParametersOf(this.conversionReports);
+        let flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(dataWithFlattenedParameters, "products");
+        let dataForExport: { [index: number]: Object } = this.addHeadersToExportData(flattenData, this.exportHeaders);
 
-        let localizationParameters: {[key:string] : string } = {};
+        let localizationParameters: { [key: string]: string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
         localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toDate;
 
@@ -90,6 +103,70 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             fileName => {
                 this.fileService.downloadCSVFile(dataForExport, fileName);
             });
+    }
+
+
+    flattenParametersOf(conversionReportWithFlattenedParameters: ConversionReport[]): { [index: number]: Object } {
+        let flattenedParameters: { [index: number]: Object } = [];
+        let currentIndex: number = 0;
+        for (let conversionReportItem in conversionReportWithFlattenedParameters) {
+            let flattenedConversionReportItem: Object = Object();
+            for (let columnName in conversionReportWithFlattenedParameters[conversionReportItem]) {
+                if (conversionReportWithFlattenedParameters[conversionReportItem][columnName] instanceof Object) {
+                    for (let index in conversionReportWithFlattenedParameters[conversionReportItem][columnName]) {
+                        if (conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].name) {
+                            flattenedConversionReportItem[conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].name] = conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].value ? conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].value: "-empty-parameter-";
+                        } else {
+                            flattenedConversionReportItem[columnName] = conversionReportWithFlattenedParameters[conversionReportItem][columnName];
+                        }
+                    }
+                } else {
+                    flattenedConversionReportItem[columnName] = conversionReportWithFlattenedParameters[conversionReportItem][columnName];
+                }
+            }
+            flattenedParameters[currentIndex++] = flattenedConversionReportItem;
+        }
+        return flattenedParameters;
+    }
+
+    addHeadersToExportData(flattenedData: { [index: number]: Object }, exportHeader: { [key: string]: string }): { [index: number]: Object } {
+        let exportData: { [index: number]: Object } = [];
+        let exportDataIndex: number = 1;
+        exportData[0] = this.localizeExportHeader(exportHeader);
+
+        for (let flattenedDataIndex in flattenedData) {
+            exportData[exportDataIndex] = [];
+            for (let headerIndex in exportHeader) {
+                exportData[exportDataIndex][headerIndex] = flattenedData[flattenedDataIndex][headerIndex] != null ? flattenedData[flattenedDataIndex][headerIndex] : " -- ";
+            }
+            exportDataIndex++;
+        }
+        return exportData;
+    }
+
+    localizeExportHeader(exportHeader: { [key: string]: string }): { [key: string]: string } {
+        for (let index in exportHeader) {
+            exportHeader[index] = this.localizationService.localize(exportHeader[index]);
+        }
+        return exportHeader;
+    }
+
+    addAllParametersNameToHeader(conversionReport: ConversionReport[]): void {
+        for (let index in conversionReport) {
+            for (let parameterIndex in conversionReport[index]["parameters"]) {
+              let parameterItem: Item = conversionReport[index]["parameters"][parameterIndex];
+              let isParameterNameNotInExportHeadersYet: boolean = true;
+                for (let currentHeaderName in this.exportHeaders) {
+                    if (this.exportHeaders[currentHeaderName] == parameterItem.name) {
+                        isParameterNameNotInExportHeadersYet = false;
+                        break;
+                    }
+                }
+                if(isParameterNameNotInExportHeadersYet){
+                    this.exportHeaders[parameterItem.name] = parameterItem.name;
+                } 
+            }
+        }
     }
 
 }

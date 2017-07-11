@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
-import { ApiService, LocalizationService } from '../common';
+import { ApiService } from '../common';
 import { SummaryReports, CustomReports, CustomReportConditions, DailyReports, DailyReportConditions, MonthlyReports, MonthlyReportConditions, ConversionReport, ConversionReportConditions, CreativeReport, MonthlyDeviceReport, DailyDeviceReport, DailyCreativeReportConditions, DailyCreativeReports } from '../../models';
 import { apiParamSeparator, localStorageName, conversionStatus, deviceType } from '../../constants';
 
@@ -9,8 +9,7 @@ import { apiParamSeparator, localStorageName, conversionStatus, deviceType } fro
 export class ReportService {
     constructor(
         private http: Http,
-        private apiService: ApiService,
-        private localizationService: LocalizationService) { }
+        private apiService: ApiService ) { }
 
     getDailyReport( siteId: number, conditions: DailyReportConditions, isInDateRangeComparison: boolean ): Observable<DailyReports> {
         let parameters: string[] = [
@@ -186,132 +185,83 @@ export class ReportService {
 
         return this.apiService.getData( `/v1/publishers/me/reports/custom?${parameters.join( apiParamSeparator )}` );
     }
-
-    /**
-     * Make data flatten
-     * @param data - an Object with element look like this: {foo: { 0: {name: name1, value: value1}, 1: {name: name2, value: value2}} }
-     * @returns {Object} - format look like this {name1: value1, name2: value2}
+    
+     /**
+     * Flattens propertyToFlatten in originalReport. For example:
+     *[
+     *    {
+     *        "conversionId": 123456,
+     *        "products": [
+     *            {
+     *                "id": "someProductId",
+     *                "reward": 15
+     *            },
+     *            {
+     *                "id": "someOtherProductId",
+     *                "reward": 150
+     *            }
+     *        ]
+     *    }
+     *]
+     *
+     * Will become
+     *
+     *[
+     *    {
+     *        "conversionId": 123456,
+     *        "id": "someProductId",
+     *        "reward": 15
+     *    },
+     *    {
+     *        "conversionId": 123456,
+     *        "id": "someOtherProductId",
+     *        "reward": 150
+     *    }
+     *]
+     * @param {Object} originalReport - an Object has structure like example above
+     * @param {string} propertyToFlatten - should be key of un-flattened element, this exp case it should be "products"
+     * @returns {any[]} every element of Object propertyToFlatten will be attached with originalReport element to make a new record, then return a set of these records
      */
-    flattenObjectNamePointValue(data: Object): any[]{
-        let namePointValueData: any[] = [];
-        let currentIndex = 0;
-        for(let recordData in data){
-            let tmpData: Object = Object();
-            for(let columnName in data[recordData]){
-                if(data[recordData][columnName] instanceof Object){
-                    for (let index in data[recordData][columnName]){
-                        if(data[recordData][columnName][index].name && data[recordData][columnName][index].value){
-                            tmpData[data[recordData][columnName][index].name] = data[recordData][columnName][index].value;
-                        } else {
-                            tmpData[columnName] = data[recordData][columnName];
-                        }
-                    }
-                }else {
-                    tmpData[columnName] = data[recordData][columnName];
-                }
-            }
-            namePointValueData[currentIndex++] = tmpData;
-        }
-        return namePointValueData;
-    }
-
-    /**
-     * Make flatten data every
-     * @param data - an Object with element look like this: {foo: { 0: {index1: value1, index2: value2, index3: value3}, 1: {index1: value4, index2: value5, index3: value6}}, indexn: valuex ... }
-     * index:valuex are flatten Object elements
-     * 0: {index1: value1, index2: value2, index3: value3} and 1: {index1: value4, index2: value5, index3: value6} are un-flatten elements
-     * @param columnName - should be key of un-flatten element, this exp case it should be "foo"
-     * @returns {any[]} - Will make a new record with duplicate index:valuex and 1 un-flatten element like { {index1: value1, index2: value2, index3: value3, indexn: valuex}, {index1: value4, index2: value5, index3: value6, indexn: valuex} }
-     */
-    flattenObjectBaseOnColumnName(data: Object, columnName: string): Object{
-        let flattenData = {};
-        let currentIndex = 0;
-        for(let index in data )
-        {
-            flattenData[currentIndex] = {};
-            let tmpRecord: Object = {};
-            if(data[index][columnName]){
-                for (let record in data[index][columnName]){
-                    for (let columnNameIndex in data[index] ){
-                        if(columnName != columnNameIndex){
-                            tmpRecord[columnNameIndex] = data[index][columnNameIndex];
-                        }
-                    }
-                    for(let recordIndex in data[index][columnName][record]){
-                        tmpRecord[recordIndex] = data[index][columnName][record][recordIndex];
-                    }
-                    flattenData[currentIndex++] = tmpRecord;
-                }
-            }
-            else{
-                flattenData[currentIndex++] = data[index];
-            }
-        }
-        return flattenData;
-    }
-
-    /**
-     * Re-arrange data follow exportHeader index
-     * @param flattenData
-     * @param exportHeader - Object type
-     * @returns {any[]}
-     */
-    reArrangeDataWithHeaderObject(flattenData: Object, exportHeader: Object): any[][]{
-        let data: any[] = [];
-        let index: number = 1;
-        let localizedExportHeader: Object = this.localizeExportHeaderObject(exportHeader);
-        data.push(localizedExportHeader);
-        for (let dataIndex in flattenData){
-            data[index] = [];
-            for(let headerIndex in exportHeader){
-                data[index][headerIndex] = flattenData[dataIndex][headerIndex] || flattenData[dataIndex][headerIndex] == 0  ? flattenData[dataIndex][headerIndex]: " -- " ;
-            }
-            index++;
-        }
-        return data;
-    }
-
-    /**
-     * Re-arrange data follow exportHeader index
-     * @param flattenData
-     * @param exportHeader - string array type
-     * @returns {any[]}
-     */
-    reArrangeDataHeaderArray(flattenData: Object, exportHeader: string[]): string[][]{
-        let data: any[] = [];
-        let index: number = 1;
-        let headerDataIndex: string[] = exportHeader.slice();
-        this.localizeExportHeaderArray(headerDataIndex);
-        data.push(headerDataIndex);
-        for (let dataIndex in flattenData){
-            data[index] = [];
-            for(let headerValue of exportHeader){
-                data[index][headerValue] = flattenData[dataIndex][headerValue] || flattenData[dataIndex][headerValue] == 0 ? flattenData[dataIndex][headerValue]: " -- " ;
-            }
-            index++;
-        }
-        return data;
-    }
-
-
-    /**
-     * localize export header title
-     * @param exportHeader - Object type
-     */
-    localizeExportHeaderObject(exportHeader: (Object)): (Object){
-        for (let index in exportHeader){
-            exportHeader[index] = this.localizationService.localize(exportHeader[index]);
-        }
-        return exportHeader;
-    }
-
-    /**
-     * Localize export header title
-     * @param exportHeader - string array type
-     */
-    localizeExportHeaderArray(exportHeader: string[]): void {
-       this.localizationService.localizeMultiple(exportHeader);
-    }
-
+    flattenPropertyOfReport(originalReport: { [index: number]: Object }, propertyToFlatten: string): { [index: number]: Object } {
+          let reportWithFlattenedProperty: { [index: number]: Object } = {};
+          let currentIndex: number = 0;
+          for (let originalReportIndex in originalReport) {
+              let originalReportItem: Object = originalReport[originalReportIndex];
+              let originalPropertyToFlatten: Object = originalReportItem[propertyToFlatten];
+              reportWithFlattenedProperty[currentIndex] = {};
+              if (originalPropertyToFlatten) {
+                for (let recordIndex in originalPropertyToFlatten) {
+                  reportWithFlattenedProperty[currentIndex++] = this.getFlattenedProperties(originalPropertyToFlatten[recordIndex], originalReportItem, propertyToFlatten);
+                 }
+              }
+              else {
+                  reportWithFlattenedProperty[currentIndex++] = originalReportItem;
+              }
+          }
+          return reportWithFlattenedProperty;
+      }
+  
+      /**
+       * Get all properties from  originalPropertyToFlatten and all properties from originalReportItem except originalPropertyToFlattenRecord 
+       * @param {Object} originalPropertyToFlattenRecord - 1 record of un-flattened data; 
+       * @param {Object} originalReportItem - 1 record of Report data
+       * @param {string} propertyToFlatten - un-flattened property name 
+       * @return {Object} - return a flattened record
+       */
+      getFlattenedProperties(originalPropertyToFlatten: Object, originalReportItem: Object, propertyToFlatten: string){
+        let reportItemWithFlattenedProperty: Object = {};
+          for (let originalReportPropertyName in originalReportItem) {
+              if (propertyToFlatten != originalReportPropertyName) {
+                  reportItemWithFlattenedProperty[originalReportPropertyName] = originalReportItem[originalReportPropertyName];
+              }
+          }
+          for (let innerProperty in originalPropertyToFlatten) {
+              reportItemWithFlattenedProperty[innerProperty] = originalPropertyToFlatten[innerProperty];
+          }
+          return reportItemWithFlattenedProperty;
+      }
+  
 
 }
+
+ 
