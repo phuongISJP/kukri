@@ -23,7 +23,6 @@ import {
     MomentService,
     FileService,
     LocalizationService,
-    ObjectOperationsService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
@@ -58,8 +57,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
         momentService: MomentService,
         private translate: TranslateService,
         private fileService: FileService,
-        private localizationService: LocalizationService,
-        private objectOperationService: ObjectOperationsService) {
+        private localizationService: LocalizationService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
@@ -137,10 +135,8 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     }
 
     exportTableToCSV(): void {
-        let dataReportCopy: Object = this.objectOperationService.clone(this.report);
-        console.log(dataReportCopy);
-        let flattenData: Object = this.reportService.flattenObjectBaseOnColumnName(dataReportCopy, "report");
-        let dataForExport: any[][] = this.reportService.reArrangeDataHeaderArray(flattenData, dailyDeviceReportTableColumnNames.slice() );
+        let flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(this.report, "report");
+        let dataForExport: string[][] = this.addHeadersToExportData(flattenData, dailyDeviceReportTableColumnNames.slice());
         let localizationParameters: {[key:string] : string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
         localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toDate;
@@ -150,5 +146,29 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
                 this.fileService.downloadCSVFile(dataForExport, fileName);
             });
     }
+    
+    addHeadersToExportData(flattenedData: { [index: number]: Object }, exportHeader: string[]): string[][] {
+        let exportData: string[][] = [];
+        let exportDataIndex: number = 1;
+        let localizedExportHeader: string[] = this.localizeExportHeader(exportHeader.slice());
+        exportData.push(localizedExportHeader); 
+        for(let flattenedDataIndex in flattenedData) {
+          exportData[exportDataIndex] = [];
+          for(let headerKey of exportHeader) {
+            exportData[exportDataIndex][headerKey] = flattenedData[flattenedDataIndex][headerKey] != null ? flattenedData[flattenedDataIndex][headerKey] : "--"; 
+          }
+          exportDataIndex++;
+        }
+        return exportData;
+    }
+    
+    localizeExportHeader(exportHeader: string[]): string[] {
+        for (let index in exportHeader) {
+            exportHeader[index] = this.localizationService.localize(exportHeader[index]);
+        }
+        return exportHeader;
+    }
+  
+  
 
 }
