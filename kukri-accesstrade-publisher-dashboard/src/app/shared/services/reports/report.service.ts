@@ -212,6 +212,7 @@ export class ReportService {
           }
           return reportWithFlattenedProperty;
       }
+  
       /**
        * Get all properties from  originalPropertyToFlattenRecord and all properties from originalReportItem except originalPropertyToFlattenRecord 
        * @param {Object} originalPropertyToFlattenRecord
@@ -219,15 +220,15 @@ export class ReportService {
        * @param {string} propertyToFlatten
        * @return {Object}
        */
-      getFlattenedProperties(originalPropertyToFlattenRecord: Object, originalReportItem: Object, propertyToFlatten: string){
+      getFlattenedProperties(originalPropertyToFlatten: Object, originalReportItem: Object, propertyToFlatten: string){
         let reportItemWithFlattenedProperty: Object = {};
           for (let originalReportPropertyName in originalReportItem) {
               if (propertyToFlatten != originalReportPropertyName) {
                   reportItemWithFlattenedProperty[originalReportPropertyName] = originalReportItem[originalReportPropertyName];
               }
           }
-          for (let innerProperty in originalPropertyToFlattenRecord) {
-              reportItemWithFlattenedProperty[innerProperty] = originalPropertyToFlattenRecord[innerProperty];
+          for (let innerProperty in originalPropertyToFlatten) {
+              reportItemWithFlattenedProperty[innerProperty] = originalPropertyToFlatten[innerProperty];
           }
           return reportItemWithFlattenedProperty;
       }
