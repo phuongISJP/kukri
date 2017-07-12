@@ -10,7 +10,7 @@ import { env } from '../../../../environments/environment';
 @Injectable()
 export class RewardsPipe implements PipeTransform {
     
-    transform( rewards: Reward[], separator: string = ', '): string {
+    transform( rewards: Reward[], separator: string = '<br/>'): string {
         if (!rewards) {
             return '';
         }
