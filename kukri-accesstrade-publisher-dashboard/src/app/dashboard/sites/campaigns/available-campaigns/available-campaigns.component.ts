@@ -13,7 +13,7 @@ import {Response} from "@angular/http";
 export class AvailableCampaignsComponent {
     selfConversionRestriction: any = selfConversionRestriction;
     campaignTab: any = campaignTab;
-    campaigns: Campaign[] = [];
+    campaigns: Campaign[];
     keyword: string;
     isLoading: boolean;
     isFailed: boolean;

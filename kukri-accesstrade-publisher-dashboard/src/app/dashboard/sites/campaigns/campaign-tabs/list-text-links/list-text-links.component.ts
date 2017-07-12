@@ -12,11 +12,11 @@ import { TranslateService } from 'ng2-translate';
 export class ListTextLinksComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
-    isCopied: boolean;
+    isCopied: boolean = false;
     copiedTextLink: TextLink = new TextLink();
     campaignId: number;
     campaignName: string;
-    textLinks: TextLink[] = [];
+    textLinks: TextLink[];
     isCustomCreativeAvailable: boolean = false;
 
     constructor(
