@@ -76,6 +76,10 @@ export class ListCustomCreativesComponent {
                 this.isLoading = false;
             });
     }
+    
+    ngDoCheck(){
+        this.validateSubIds();
+    }
 
     showModal( customCreative: CustomCreative ) {
         this.selectedCustomCreative = customCreative;
@@ -129,10 +133,13 @@ export class ListCustomCreativesComponent {
 
     validateSubIds(): void {
         for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
+            if (!this.subIds[i]) {
+                continue;
+            }
+            
             if ( !this.subIds[i].name && this.subIds[i].value
                 || this.subIds[i].name && !this.subIds[i].value ) {
                 this.hasInvalidSubId = true;
-
                 return;
             }
         }
