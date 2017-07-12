@@ -148,4 +148,5 @@
     </div>
   </div>
 </div>
+<popup [popupConfiguration]="popupConfiguration" (confirmPopup)="closePopup($event)" [isVisible]="isShowPopupAllow"></popup>
 <loader [isLoaderVisible]="isLoading"></loader>
