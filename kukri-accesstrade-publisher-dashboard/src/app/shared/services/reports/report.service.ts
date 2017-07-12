@@ -186,7 +186,6 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/reports/custom?${parameters.join( apiParamSeparator )}` );
     }
 
-    
      /**
      * Flattens propertyToFlatten in originalReport. For example:
      *[
