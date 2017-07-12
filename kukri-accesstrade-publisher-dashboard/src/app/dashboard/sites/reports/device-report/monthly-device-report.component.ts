@@ -119,7 +119,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromMonth;
         localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toMonth;
 
-        this.localizationService.localizeWithParameters(exportFileLocalizationNames.dailyDeviceReport, localizationParameters).subscribe(
+        this.localizationService.localizeWithParameters(exportFileLocalizationNames.monthlyDeviceReport, localizationParameters).subscribe(
             fileName => {
                 this.fileService.downloadCSVFile(dataForExport, fileName);
             });
