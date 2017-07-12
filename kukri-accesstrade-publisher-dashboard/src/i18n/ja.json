@@ -165,7 +165,7 @@
   "Sites": "WEBサイト",
   "New": "新規",
   "Failed to create a site.": "WEBサイトを作成するのに失敗しました。",
-  "Type": "サイトタイプ",
+  "Type": "タイプ",
   "up to": "こちらまで",
   "categories": "カテゴリ",
   "Description": "説明",
@@ -254,14 +254,14 @@
   "Self Conversion": "自己購入",
   "Self Conversion (only once)": "自己購入（一度だけ）",
   "Reward Site": "ポイントサイト",
-  "You don't have any affiliated campaigns at the moment.": "提携中のキャンペーンがありません。",
+  "You don't have any affiliated campaigns at the moment.": "提携済みのキャンペーンがありません。",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "申請中",
   "Failed to show applied campaigns.": "提携申請のキャンペーンの参照に失敗しました。",
   "Categories": "カテゴリ",
   "Applied On": "申請日",
-  "You don't have any campaign applications requiring a review at the moment.": "提携申請しているキャンペーンはありません。",
+  "You don't have any campaign applications requiring a review at the moment.": "申請中のキャンペーンはありません。",
 
   "__CAMPAIGNS ADVANCED SEARCH__": "campaign-advanced-search.component.html",
   "Advanced Search": "詳細な検索",
@@ -309,7 +309,7 @@
   "There are no text links available at the moment.": "テキストリンクはありません。",
 
   "__SHOW CAMPAIGN DETAILS__": "show-campaign-details.component.html",
-  "Failed to show/apply a campaign.": "キャンペーンの参照または適用に失敗しました。",
+  "Failed to show/apply a campaign.": "キャンペーンの参照または申請に失敗しました。",
   "Campaign Name": "キャンペーン名",
   "Start Date": "開始日",
   "End Date": "終了日",
@@ -335,15 +335,15 @@
   "There are no seo contents available at the moment.": "利用できるSEOコンテンツがありません。",
 
   "__REJECT CAMPAIGNS__": "rejected-campaigns.component.html",
-  "Failed to show/apply rejected campaigns.": "却下されたキャンペーンの表示または適用に失敗しました。",
+  "Failed to show/apply rejected campaigns.": "却下済みのキャンペーンの表示または申請に失敗しました。",
   "Apply Again": "再度提携申請",
   "Rejected On": "却下日",
-  "You don't have any rejected campaigns at the moment.": "却下されたキャンペーンはありません。",
+  "You don't have any rejected campaigns at the moment.": "却下済みのキャンペーンはありません。",
 
   "__AVAILABLE CAMPAIGNS__": "new-campaigns.component.html",
   "Available Campaigns": "提携可能",
   "Failed to show/apply campaigns.": "キャンペーンの参照、承認に失敗しました。",
-  "There are no campaigns available at the moment.": "承認中のキャンペーンがありません。",
+  "There are no campaigns available at the moment.": "提携可能のキャンペーンがありません。",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "成果レポート",
