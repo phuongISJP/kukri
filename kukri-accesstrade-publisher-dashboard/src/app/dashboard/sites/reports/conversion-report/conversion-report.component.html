@@ -67,7 +67,7 @@
           <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
           <table *ngIf="conversionReports && conversionReports.length > 0" class="table table-hover">
               <thead>
-                <tr>
+                <tr class="top-border-grey">
                   <th class="text-left"></th>
                   <th class="text-left">{{"Campaign" | translate}}</th>
                   <th class="text-left">{{"Transaction ID" | translate}}</th>

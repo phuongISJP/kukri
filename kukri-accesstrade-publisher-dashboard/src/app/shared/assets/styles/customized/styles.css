@@ -307,6 +307,12 @@
     transform: translate3d(-100%, 0, 0);
   }
 }
+/*
+    border styles
+ */
+.top-border-grey{
+    border-top: 1px solid #eeeeee;
+}
 
 /*
   Google charts styles
