@@ -120,7 +120,6 @@ export class DailyReportComponent extends DateBasedReportComponent {
 
     drawTable() {
         this.tableOptions = this.googleChartsService.getTableOptions( this.report, dailyReportTableColumnNames );
-        console.log(this.tableOptions.options.pageSize);
         this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 
