@@ -107,8 +107,6 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         this.comparisonChartOptions = this.googleChartsService.getMonthlyDevicePieChartOptions( this.report, this.chartMajorAxis, this.comparisonChartSeriesName );
     }
   
-  
-    
     setTablePageSize(size: number): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
@@ -116,8 +114,8 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     
     exportTableToCSV(): void {
         let flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(this.report, "report");
-        let dataForExport: {[key: number]: Object} = this.addHeadersToExportData(flattenData, monthlyDeviceReportTableColumnNames.slice());
-        let localizationParameters: {[key:string] : string } = {};
+        let dataForExport: { [key: number]: Object } = this.addHeadersToExportData(flattenData, monthlyDeviceReportTableColumnNames.slice());
+        let localizationParameters: { [key:string] : string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromMonth;
         localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toMonth;
 
