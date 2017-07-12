@@ -361,6 +361,7 @@ google-chart.multiple-charts {
   top: -40px;
   left: 0;
 }
+
 /**
     export controller
  */
@@ -377,7 +378,6 @@ google-chart.multiple-charts {
     display: inline-block;
     padding: 0 10px;
 }
-
 .report-controller-container .page-size-controller .btn,
 .report-controller-container .download-btn-container .btn{
     border: none;
@@ -388,10 +388,10 @@ google-chart.multiple-charts {
     font-size: 10pt;
     background: #e4e9f4 linear-gradient(to bottom,rgba(255,255,255,0.8) 0%,rgba(255,255,255,0.7) 30%,rgba(255,255,255,0.5) 60%,rgba(255,255,255,0) 100%);
 }
+
 /**
     export controller end
  */
-
 @-webkit-keyframes helpTipFadeIn {
   0% { 
     opacity:0; 
@@ -412,6 +412,9 @@ google-chart.multiple-charts {
     Alert Message styles
  */
 .alert {
+    padding: 10px 15px;
+    font-size: 12px;
+    margin-bottom: 10px;
     animation-fill-mode: forwards;
     visibility: hidden;
     animation: 5s fadeOut;
@@ -423,4 +426,49 @@ google-chart.multiple-charts {
     100% {
         visibility: hidden;
     }
+}
+.alert-constant {
+    padding: 10px 15px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+/**
+    Table styles with fixed header
+*/
+table.table-fixed-header thead,
+table.table-fixed-header tbody,
+table.table-fixed-header tr,
+table.table-fixed-header td,
+table.table-fixed-header th {
+    display: block;
+}
+table.table-fixed-header tr:after {
+    content: ' ';
+    display: block;
+    visibility: hidden;
+    clear: both;
+}
+table.table-fixed-header tbody {
+    height: calc(100vh - 370px);
+    overflow-y: scroll;
+}
+table.table-fixed-header tbody.tbody-sm {
+    height: calc(100vh - 580px);
+}
+table.table-fixed-header thead {
+    width: 97%;
+    width: calc(100% - 17px);
+}
+table.table-fixed-header tbody td,
+table.table-fixed-header thead th {
+    float: left;
+}
+table.table-fixed-header thead th {
+    min-height: 72px;
+    height: 100%;
+}
+table.table-fixed-header thead.thead-sm th {
+    min-height: 36px;
+    height: 100%;
 }

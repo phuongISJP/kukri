@@ -33,7 +33,7 @@ export class CampaignAdvancedSearchComponent {
     hasCategoryChildren: boolean = hasCategoryChildren;
     selectedCategories: ItemGroup[] = [];
 
-    campaigns: Campaign[] = [];
+    campaigns: Campaign[];
     isLoading: boolean;
     isFailed: boolean;
     isApplied: boolean;
