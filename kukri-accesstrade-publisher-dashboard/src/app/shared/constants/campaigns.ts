@@ -24,10 +24,10 @@ export module affiliationStatus {
 };
 export const affiliationStatuses: string[] = [affiliationStatus.unaffiliated, affiliationStatus.approved, affiliationStatus.applying, affiliationStatus.rejected];
 export module affiliationStatusLocalization{
-    export const NEW: string = 'Available Campaigns';
-    export const APPROVED: string = 'Affiliated Campaigns';
-    export const APPLYING: string = 'Applied Campaigns';
-    export const REJECTED: string = 'Rejected Campaigns';
+    export const NEW: string = 'Available';
+    export const APPROVED: string = 'Affiliated';
+    export const APPLYING: string = 'Applied';
+    export const REJECTED: string = 'Rejected';
     export const CANCELED: string = 'CANCELED';
 }
 

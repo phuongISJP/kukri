@@ -7,3 +7,7 @@ export module defaultPopupActionsButtonName{
     export const cancellation: string = "Cancel";
     export const deletion: string = "Delete";
 }
+
+export module defaultPopupOptions{
+    export const infoTitle: string = "Info";
+}
