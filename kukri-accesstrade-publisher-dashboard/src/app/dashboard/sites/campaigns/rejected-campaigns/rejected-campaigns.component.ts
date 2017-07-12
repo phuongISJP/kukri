@@ -25,7 +25,7 @@ import { Response } from "@angular/http";
 export class RejectedCampaignsComponent {
     selfConversionRestriction: any = selfConversionRestriction;
     campaignTab: any = campaignTab;
-    campaigns: Campaign[] = [];
+    campaigns: Campaign[];
     keyword: string;
     isLoading: boolean;
     isFailed: boolean;

@@ -12,11 +12,11 @@ import { TranslateService } from 'ng2-translate';
 export class ListBannersComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
-    isCopied: boolean;
+    isCopied: boolean = false;
     copiedBanner: Banner = new Banner();
     campaignId: number;
     campaignName: string;
-    bannerGroups: BannerGroup[] = [];
+    bannerGroups: BannerGroup[];
     isCustomCreativeAvailable: boolean = false;
 
     constructor(
