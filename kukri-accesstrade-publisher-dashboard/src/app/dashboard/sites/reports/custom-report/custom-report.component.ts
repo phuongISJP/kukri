@@ -139,11 +139,12 @@ export class CustomReportComponent extends DateBasedReportComponent {
     }
 
     exportTableToCSV(): void {
-        console.log( this.conditions);
         let dataTableHeader: string[]  = customReportTableColumnNames.slice();
-        let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, customReportTableColumnNames);
+        let dataForExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, customReportTableColumnNames);
+        let numberOfDigitsAfterDot: number = 4;
+        this.reportService.fixNumberOfDigitsAfterDot(dataForExport, numberOfDigitsAfterDot);
         this.localizationService.localizeMultiple(dataTableHeader);
-        dataArrayTableToExport.unshift(dataTableHeader);
+        dataForExport.unshift(dataTableHeader);
 
         let localizationParameters: {[key:string] : string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
@@ -151,7 +152,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
 
         this.localizationService.localizeWithParameters(exportFileLocalizationNames.customReport, localizationParameters).subscribe(
             fileName => {
-                this.fileService.downloadCSVFile(dataArrayTableToExport, fileName);
+                this.fileService.downloadCSVFile(dataForExport, fileName);
             });
     }
 
