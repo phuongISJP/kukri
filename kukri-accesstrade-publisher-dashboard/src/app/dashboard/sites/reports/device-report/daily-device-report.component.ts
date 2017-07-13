@@ -137,6 +137,8 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     exportTableToCSV(): void {
         let flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(this.report, "report");
         let dataForExport: string[][] = this.addHeadersToExportData(flattenData, dailyDeviceReportTableColumnNames.slice());
+        let numberOfDigitsAfterDot: number = 4;
+        this.reportService.fixNumberOfDigitsAfterDot(dataForExport, numberOfDigitsAfterDot);
         let localizationParameters: {[key:string] : string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
         localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toDate;
