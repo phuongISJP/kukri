@@ -12,5 +12,5 @@ export module defaultPopupActionsButtonName{
 
 export module defaultPopupOptions{
     export const infoTitle: string = "Info";
-    export const confirmTitle: string = "Confirm";
+    export const confirmationTitle: string = "Confirmation";
 }

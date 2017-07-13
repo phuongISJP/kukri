@@ -167,7 +167,7 @@ export class CampaignAdvancedSearchComponent {
     showConfirmationBeforeApplying(): void {
         let message: string = "I have read and accepted all promoting conditions of selected campaigns.";
         this.popupConfiguration = new PopupConfiguration();
-        this.popupConfiguration.title = this.localizationService.localize(defaultPopupOptions.confirmTitle);
+        this.popupConfiguration.title = this.localizationService.localize(defaultPopupOptions.confirmationTitle);
         this.popupConfiguration.message = this.localizationService.localize(message);
         this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.agree;
         this.popupConfiguration.actionCancellationButtonName = defaultPopupActionsButtonName.deny;
