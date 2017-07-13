@@ -115,6 +115,8 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     exportTableToCSV(): void {
         let flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(this.report, "report");
         let dataForExport: { [key: number]: Object } = this.addHeadersToExportData(flattenData, monthlyDeviceReportTableColumnNames.slice());
+        let numberOfDigitsAfterDot: number = 4;
+        this.reportService.fixNumberOfDigitsAfterDot(dataForExport, numberOfDigitsAfterDot);
         let localizationParameters: { [key:string] : string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromMonth;
         localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toMonth;
