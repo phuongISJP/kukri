@@ -111,7 +111,7 @@ export class AvailableCampaignsComponent {
         this.campaignTabService.selectCampaign( id, name, tab );
     }
 
-    showConfirmBeforeApplying(): void {
+    showConfirmationBeforeApplying(): void {
         let message: string = "I have read and accepted all promoting conditions of selected campaigns.";
         this.popupConfiguration = new PopupConfiguration();
         this.popupConfiguration.title = this.localizationService.localize(defaultPopupOptions.confirmTitle);

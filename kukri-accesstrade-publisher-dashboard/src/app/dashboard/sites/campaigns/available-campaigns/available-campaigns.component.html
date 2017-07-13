@@ -13,7 +13,7 @@
       <table *ngIf="campaigns?.length > 0" class="table table-hover table-fixed-header">
         <thead >
           <tr>
-            <th class="col-md-2 text-center"><button class="btn btn-success" type="button" (click)="showConfirmBeforeApplying()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button></th>
+            <th class="col-md-2 text-center"><button class="btn btn-success" type="button" (click)="showConfirmationBeforeApplying()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button></th>
             <th class="col-md-2">{{"Campaign" | translate}}</th>
             <th class="col-md-4 hidden-xs">{{"Name" | translate}}</th>
             <th class="col-md-2 hidden-xs">{{"Reward" | translate}}</th>

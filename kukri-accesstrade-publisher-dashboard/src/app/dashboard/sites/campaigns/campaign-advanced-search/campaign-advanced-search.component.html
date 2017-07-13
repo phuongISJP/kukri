@@ -53,7 +53,7 @@
       <table *ngIf="campaigns?.length > 0" class="table table-hover table-fixed-header">
         <thead>
           <tr>
-            <th class="col-md-2 text-center"><button class="btn btn-success" type="button" (click)="showConfirmBeforeApplying()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button></th>
+            <th class="col-md-2 text-center"><button class="btn btn-success" type="button" (click)="showConfirmationBeforeApplying()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button></th>
             <th class="col-md-2">{{"Campaign" | translate}}</th>
             <th class="col-md-2 hidden-xs">{{"Name" | translate}}</th>
             <th class="col-md-2 hidden-xs">{{"Status" | translate}}</th>
@@ -95,9 +95,5 @@
     </div>
   </div>
 </div>
-<<<<<<< HEAD
 <loader [isLoaderVisible]="isLoading"></loader>
 <popup [popupConfiguration]="popupConfiguration" (confirmPopup)="popupConfirmResult($event)" [isVisible]="isPopupAllowed"></popup>
-=======
-<loader [isLoaderVisible]="isLoading"></loader>
->>>>>>> develop
