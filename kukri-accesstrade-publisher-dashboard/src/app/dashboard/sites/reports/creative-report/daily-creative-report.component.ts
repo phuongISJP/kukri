@@ -154,6 +154,8 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
     exportTableToCSV(): void {
         let dataTableHeader: string[]  = dailyCreativeReportTableColumnNames.slice();
         let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, dailyCreativeReportTableColumnNames);
+        let numberOfDigitsAfterDot: number = 4;
+        this.reportService.fixNumberOfDigitsAfterDot(dataArrayTableToExport, numberOfDigitsAfterDot);
         this.localizationService.localizeMultiple(dataTableHeader);
         dataArrayTableToExport.unshift(dataTableHeader);
 
