@@ -96,4 +96,4 @@
   </div>
 </form>
 <loader [isLoaderVisible]="isLoading"></loader>
-<popup [popupConfiguration]="popupConfiguration" (confirmPopup)="popupConfirmResult($event)" [isVisible]="isPopupAllowed"></popup>
+<popup [popupConfiguration]="popupConfirmationApplicationConfiguration" (confirmPopup)="popupConfirmationApplicationResult($event)" [isVisible]="isPopupConfirmationApplicationAllowed"></popup>

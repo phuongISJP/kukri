@@ -31,8 +31,8 @@ export class RejectedCampaignsComponent {
     isFailed: boolean;
     isApplied: boolean;
     responseMessage: string;
-    isPopupAllowed: boolean;
-    popupConfiguration: PopupConfiguration;
+    isPopupConfirmationApplicationAllowed: boolean;
+    popupConfirmationApplicationConfiguration: PopupConfiguration;
 
     constructor( private campaignTabService: CampaignTabService,
                  private router: Router,
@@ -44,8 +44,8 @@ export class RejectedCampaignsComponent {
 
     ngOnInit() {
         this.isLoading = true;
-        this.isPopupAllowed = false;
-        this.popupConfiguration = new PopupConfiguration();
+        this.isPopupConfirmationApplicationAllowed = false;
+        this.popupConfirmationApplicationConfiguration = new PopupConfiguration();
         this.campaignService.listRejectedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
             ( campaigns: Campaign[] ) => {
                 this.campaigns = campaigns;
@@ -106,17 +106,16 @@ export class RejectedCampaignsComponent {
     }
 
     showConfirmationBeforeApplying(): void {
-        let message: string = "I have read and accepted all promoting conditions of selected campaigns.";
-        this.popupConfiguration = new PopupConfiguration();
-        this.popupConfiguration.title = this.localizationService.localize(defaultPopupOptions.confirmationTitle);
-        this.popupConfiguration.message = this.localizationService.localize(message);
-        this.popupConfiguration.actionConfirmationButtonName = this.localizationService.localize(defaultPopupActionsButtonName.agree);
-        this.popupConfiguration.actionCancellationButtonName = this.localizationService.localize(defaultPopupActionsButtonName.deny);
-        this.isPopupAllowed = true;
+        this.popupConfirmationApplicationConfiguration = new PopupConfiguration();
+        this.popupConfirmationApplicationConfiguration.title = defaultPopupOptions.confirmationTitle;
+        this.popupConfirmationApplicationConfiguration.message = defaultPopupOptions.confirmationCampaignApplicationMessage;
+        this.popupConfirmationApplicationConfiguration.actionConfirmationButtonName = "yes";
+        this.popupConfirmationApplicationConfiguration.actionCancellationButtonName = "no";
+        this.isPopupConfirmationApplicationAllowed = true;
     }
 
-    popupConfirmResult(isConfirmed: boolean): void {
-        this.isPopupAllowed = false;
+    popupConfirmationApplicationResult(isConfirmed: boolean): void {
+        this.isPopupConfirmationApplicationAllowed = false;
         if(isConfirmed){
             this.apply();
         }
