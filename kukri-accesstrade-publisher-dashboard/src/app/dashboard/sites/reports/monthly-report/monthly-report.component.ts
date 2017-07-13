@@ -2,18 +2,28 @@ import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MonthlyReports, MonthlyReport, MonthlyReportConditions } from '../../../../shared/models';
 import {
-googleChartsTable,
-reportColumnName,
-reportColumnType,
-monthlyReportTableColumnNames,
-monthlyReportChartSeriesNames,
-localStorageName,
-monthlyReportDefaultFromMonthsBefore,
-tablePageSizes,
-exportFileLocalizationNames,
-periodExportLocalizationNames
+    googleChartsTable,
+    reportColumnName,
+    reportColumnType,
+    monthlyReportTableColumnNames,
+    monthlyReportChartSeriesNames,
+    localStorageName,
+    monthlyReportDefaultFromMonthsBefore,
+    tablePageSizes,
+    exportFileLocalizationNames,
+    periodExportLocalizationNames
 } from '../../../../shared/constants';
-import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService, FileService, LocalizationService } from '../../../../shared/services';
+import {
+    ReportService,
+    CampaignService,
+    SiteService,
+    CreativeService,
+    GoogleChartsService,
+    DateRangePickerService,
+    MomentService,
+    FileService,
+    LocalizationService
+} from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
 import { TranslateService } from 'ng2-translate';
 
