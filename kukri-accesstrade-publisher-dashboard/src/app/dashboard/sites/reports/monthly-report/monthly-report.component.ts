@@ -161,8 +161,8 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     exportTableToCSV(): void {
         let dataTableHeader: string[]  = monthlyReportTableColumnNames.slice();
         let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, monthlyReportTableColumnNames);
-        let numberOfDigitsAfterDot: number = 4;
-        this.reportService.fixNumberOfDigitsAfterDot(dataArrayTableToExport, numberOfDigitsAfterDot);
+        let fractionalDigitsWantToKeep: number = 4;
+        this.reportService.fractionalDigitCount(dataArrayTableToExport, fractionalDigitsWantToKeep);
         this.localizationService.localizeMultiple(dataTableHeader);
         dataArrayTableToExport.unshift(dataTableHeader);
 
