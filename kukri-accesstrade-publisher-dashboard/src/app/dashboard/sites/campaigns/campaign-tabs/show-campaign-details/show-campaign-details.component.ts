@@ -2,15 +2,13 @@ import { Response } from "@angular/http";
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Campaign, PopupConfiguration } from '../../../../../shared/models';
-import { CampaignService, SiteService, LocalizationService } from '../../../../../shared/services';
+import { CampaignService, SiteService } from '../../../../../shared/services';
 import {
     affiliationStatus,
     selfConversionRestriction,
     budgetType,
     ResponseMessageAfterApplyCampaign,
     ResponseStatusCodes,
-    defaultPopupActionsButtonName,
-    defaultPopupOptions
 } from '../../../../../shared/constants';
 import { TranslateService } from 'ng2-translate';
 
@@ -31,7 +29,7 @@ export class ShowCampaignDetailsComponent {
     isApplicationConfirmationPopupAllowed: boolean;
     applicationConfirmationPopupConfiguration: PopupConfiguration;
 
-    constructor(private campaignService: CampaignService, private siteService: SiteService, private router: Router, private route: ActivatedRoute, private translate: TranslateService, private localizationService: LocalizationService) {
+    constructor(private campaignService: CampaignService, private siteService: SiteService, private router: Router, private route: ActivatedRoute, private translate: TranslateService) {
     }
 
     ngOnInit() {
@@ -98,15 +96,11 @@ export class ShowCampaignDetailsComponent {
     }
 
     showConfirmationBeforeApplying(): void {
-        this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
-        this.applicationConfirmationPopupConfiguration.title = defaultPopupOptions.confirmationTitle;
-        this.applicationConfirmationPopupConfiguration.message = defaultPopupOptions.affiliateApplicationConfirmationMessage;
-        this.applicationConfirmationPopupConfiguration.actionConfirmationButtonName = "yes";
-        this.applicationConfirmationPopupConfiguration.actionCancellationButtonName = "no";
+        this.applicationConfirmationPopupConfiguration = this.campaignService.getPopupConfigurationBeforeApplying();
         this.isApplicationConfirmationPopupAllowed = true;
     }
 
-    applicationConfirmationPopupResult(isConfirmed: boolean): void {
+    handleApplicationConfirmationPopupResult(isConfirmed: boolean): void {
         this.isApplicationConfirmationPopupAllowed = false;
         if(isConfirmed){
             this.apply();

@@ -11,10 +11,8 @@ import {
     affiliationStatusLocalization,
     ResponseMessageAfterApplyCampaign,
     ResponseStatusCodes,
-    defaultPopupActionsButtonName,
-    defaultPopupOptions
 } from '../../../../shared/constants';
-import { CampaignService, SiteService, CheckboxService, CampaignTabService, LocalizationService } from '../../../../shared/services';
+import { CampaignService, SiteService, CheckboxService, CampaignTabService } from '../../../../shared/services';
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
 import { TranslateService } from 'ng2-translate';
 import { Response } from "@angular/http";
@@ -39,7 +37,7 @@ export class CampaignAdvancedSearchComponent {
     isApplied: boolean;
     responseMessage: string;
     affiliationStatusLocalization = affiliationStatusLocalization;
-    applicationConfirmationPopupAllowed: boolean;
+    isApplicationConfirmationPopupAllowed: boolean;
     applicationConfirmationPopupConfiguration: PopupConfiguration;
 
     constructor(
@@ -49,11 +47,10 @@ export class CampaignAdvancedSearchComponent {
         private siteService: SiteService,
         private checkboxService: CheckboxService,
         private checkboxFilterPipe: CheckboxFilterPipe,
-        private translate: TranslateService,
-        private localizationService: LocalizationService) { }
+        private translate: TranslateService) { }
 
     ngOnInit() {
-        this.applicationConfirmationPopupAllowed = false;
+        this.isApplicationConfirmationPopupAllowed = false;
         this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
         this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes );
         this.affiliationStatuses = this.checkboxService.initCheckboxes( affiliationStatuses );
@@ -165,16 +162,12 @@ export class CampaignAdvancedSearchComponent {
     }
 
     showConfirmationBeforeApplying(): void {
-        this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
-        this.applicationConfirmationPopupConfiguration.title = defaultPopupOptions.confirmationTitle;
-        this.applicationConfirmationPopupConfiguration.message = defaultPopupOptions.affiliateApplicationConfirmationMessage;
-        this.applicationConfirmationPopupConfiguration.actionConfirmationButtonName = "yes";
-        this.applicationConfirmationPopupConfiguration.actionCancellationButtonName = "no";
-        this.applicationConfirmationPopupAllowed = true;
+        this.applicationConfirmationPopupConfiguration = this.campaignService.getPopupConfigurationBeforeApplying();
+        this.isApplicationConfirmationPopupAllowed = true;
     }
 
-    applicationConfirmationPopupResult(isConfirmed: boolean): void{
-        this.applicationConfirmationPopupAllowed = false;
+    handleApplicationConfirmationPopupResult(isConfirmed: boolean): void{
+        this.isApplicationConfirmationPopupAllowed = false;
         if(isConfirmed){
             this.apply();
         }

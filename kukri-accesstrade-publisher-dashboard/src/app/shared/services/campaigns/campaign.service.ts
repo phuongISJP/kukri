@@ -6,9 +6,12 @@ import { ApiService } from '../common';
 import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe } from '../../pipes';
 import { Campaign, ItemGroup, Checkbox, TextLink } from '../../models';
 import { apiParamValueSeparator, apiParamSeparator } from '../../constants';
+import {PopupConfiguration} from "../../models/popup/popup-configuration.model";
+import {defaultPopupOptions} from "../../constants/popup";
 
 @Injectable()
 export class CampaignService {
+    private applicationConfirmationPopupConfiguration: PopupConfiguration = new PopupConfiguration();
     constructor(
         private http: Http,
         private apiService: ApiService,
@@ -97,5 +100,19 @@ export class CampaignService {
     getLatestCampaigns(): Observable<Campaign[]> {
         return this.apiService.getData( `/v1/campaigns/latest` );
     }
+
+    /**
+     *  Create and initiate PopupConfiguration instance for showing affiliate application confirmation popup;
+     * @returns {PopupConfiguration}
+     */
+    getPopupConfigurationBeforeApplying(): PopupConfiguration {
+        this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
+        this.applicationConfirmationPopupConfiguration.title = defaultPopupOptions.confirmationTitle;
+        this.applicationConfirmationPopupConfiguration.message = defaultPopupOptions.affiliateApplicationConfirmationMessage;
+        this.applicationConfirmationPopupConfiguration.actionConfirmationButtonName = "yes";
+        this.applicationConfirmationPopupConfiguration.actionCancellationButtonName = "no";
+        return this.applicationConfirmationPopupConfiguration;
+    }
+
 
 }
