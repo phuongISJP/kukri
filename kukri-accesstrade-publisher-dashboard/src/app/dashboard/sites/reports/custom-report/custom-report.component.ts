@@ -141,8 +141,8 @@ export class CustomReportComponent extends DateBasedReportComponent {
     exportTableToCSV(): void {
         let dataTableHeader: string[]  = customReportTableColumnNames.slice();
         let dataForExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, customReportTableColumnNames);
-        let numberOfDigitsAfterDot: number = 4;
-        this.reportService.fixNumberOfDigitsAfterDot(dataForExport, numberOfDigitsAfterDot);
+        let fractionalDigitWantToKeep: number = 4;
+        this.reportService.fractionalDigitCount(dataForExport, fractionalDigitWantToKeep);
         this.localizationService.localizeMultiple(dataTableHeader);
         dataForExport.unshift(dataTableHeader);
 
