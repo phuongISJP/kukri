@@ -1,8 +1,28 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MonthlyDeviceReport, MonthlyDeviceReportConditions } from '../../../../shared/models';
-import { googleChartsTable, reportColumnName, monthlyDeviceReportTableColumnNames, monthlyDeviceReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore, periodExportLocalizationNames, exportFileLocalizationNames, tablePageSizes } from '../../../../shared/constants';
-import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService, LocalizationService, FileService } from '../../../../shared/services';
+import {
+    googleChartsTable,
+    reportColumnName,
+    monthlyDeviceReportTableColumnNames,
+    monthlyDeviceReportChartSeriesNames,
+    localStorageName,
+    monthlyReportDefaultFromMonthsBefore,
+    periodExportLocalizationNames,
+    exportFileLocalizationNames,
+    tablePageSizes
+} from '../../../../shared/constants';
+import {
+    ReportService,
+    CampaignService,
+    SiteService,
+    CreativeService,
+    GoogleChartsService,
+    DateRangePickerService,
+    MomentService,
+    LocalizationService,
+    FileService
+} from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
 import { TranslateService } from 'ng2-translate';
 
@@ -115,8 +135,8 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     exportTableToCSV(): void {
         let flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(this.report, "report");
         let dataForExport: { [key: number]: Object } = this.addHeadersToExportData(flattenData, monthlyDeviceReportTableColumnNames.slice());
-        let numberOfDigitsAfterDot: number = 4;
-        this.reportService.fixNumberOfDigitsAfterDot(dataForExport, numberOfDigitsAfterDot);
+        let fractionalDigitWantToKeep: number = 4;
+        this.reportService.fractionalDigitCount(dataForExport, fractionalDigitWantToKeep);
         let localizationParameters: { [key:string] : string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromMonth;
         localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toMonth;
