@@ -103,7 +103,7 @@ export class RejectedCampaignsComponent {
     }
 
     showConfirmationBeforeApplying(): void {
-        this.applicationConfirmationPopupConfiguration = this.campaignService.getPopupConfigurationBeforeApplying();
+        this.applicationConfirmationPopupConfiguration = this.campaignService.getApplicationConfirmationPopupConfiguration();
         this.isApplicationConfirmationPopupAllowed = true;
     }
 

@@ -105,7 +105,7 @@ export class CampaignService {
      *  Create and initiate PopupConfiguration instance for showing affiliate application confirmation popup;
      * @returns {PopupConfiguration}
      */
-    getPopupConfigurationBeforeApplying(): PopupConfiguration {
+    getApplicationConfirmationPopupConfiguration(): PopupConfiguration {
         this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
         this.applicationConfirmationPopupConfiguration.title = defaultPopupOptions.confirmationTitle;
         this.applicationConfirmationPopupConfiguration.message = defaultPopupOptions.affiliateApplicationConfirmationMessage;
