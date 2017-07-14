@@ -133,8 +133,8 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     exportTableToCSV(): void {
         let dataTableHeader: string[]  = creativeReportTableColumnNames.slice();
         let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, creativeReportTableColumnNames);
-        let numberOfDigitsAfterDot: number = 4;
-        this.reportService.fixNumberOfDigitsAfterDot(dataArrayTableToExport, numberOfDigitsAfterDot);
+        let fractionalDigitWantToKeep: number = 4;
+        this.reportService.fractionalDigitCount(dataArrayTableToExport, fractionalDigitWantToKeep);
         this.localizationService.localizeMultiple(dataTableHeader);
         dataArrayTableToExport.unshift(dataTableHeader);
 

@@ -223,7 +223,6 @@ export class ReportService {
      * @returns {any[]} every element of Object propertyToFlatten will be attached with originalReport element to make a new record, then return a set of these records
      */
     flattenPropertyOfReport(originalReport: { [index: number]: Object }, propertyToFlatten: string): { [index: number]: Object } {
-          this.fixNumberOfDigitsAfterDot(originalReport, 4);
           let reportWithFlattenedProperty: { [index: number]: Object } = {};
           let currentIndex: number = 0;
           for (let originalReportIndex in originalReport) {
@@ -267,7 +266,7 @@ export class ReportService {
      * @param {({[index: number]: Object } | any[][])} dataReport
      * @param {number} numberOfDigitsAfterDot - the number of number want to round
      */
-    fixNumberOfDigitsAfterDot(dataReport: ({[index: number]: Object } | any[][]), numberOfDigitsAfterDot: number){
+    fractionalDigitCount(dataReport: ({[index: number]: Object } | any[][]), numberOfDigitsAfterDot: number){
           for (let index1 in dataReport){
               for (let index2 in dataReport[index1]){
                   dataReport[index1][index2] = typeof dataReport[index1][index2] === "number" && !Number.isInteger(dataReport[index1][index2]) ? dataReport[index1][index2].toFixed(numberOfDigitsAfterDot) : dataReport[index1][index2];
