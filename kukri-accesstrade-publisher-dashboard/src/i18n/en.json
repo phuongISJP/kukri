@@ -250,6 +250,7 @@
   "Text": "Text",
   "Custom": "Custom",
   "Product Feed": "Product Feed",
+  "Quick Link": "Quick Link",
   "SEO Content": "SEO Content",
   "Self Conversion": "Self Conversion",
   "Self Conversion (only once)": "Self Conversion (only once)",
@@ -325,6 +326,12 @@
   "Product Feed URL": "Product Feed URL",
   "No product feed is available for this campaign.": "No product feed is available for this campaign.",
   "Download": "Download",
+  
+  "__SHOW QUICK LINK__": "show-quick-link.component.html",
+  "Failed to show/copy the quick link.": "Failed to show/copy the quick link.",
+  "show_quick_link_alert_success": "URL of {{show_quick_link_url}} has been copied.",
+  "Quick Link URL": "Quick Link URL",
+  "No quick link is available for this campaign.": "No quick link is available for this campaign.",
 
   "__SHOW SEO CONTENT__": "show-seo-content.component.html",
   "Failed to show the SEO contents or request approval.": "Failed to show the SEO contents or request approval.",

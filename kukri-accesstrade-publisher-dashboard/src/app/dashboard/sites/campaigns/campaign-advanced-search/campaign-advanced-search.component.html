@@ -83,11 +83,7 @@
             </td>
             <td class="hidden-xs">
               <h3 *ngIf="campaign.affiliationStatus == affiliationStatus.approved">
-                <button type="button" class="btn btn-primary fa fa-photo icon" title="Banner" (click)="showCampaign(campaign.id, campaign.name, campaignTab.banners)"></button>
-                <button type="button" class="btn btn-danger fa fa-pencil icon" title="Text" (click)="showCampaign(campaign.id, campaign.name, campaignTab.textLinks)"></button>
-                <button type="button" class="btn btn-success fa fa-gears icon" title="Custom" (click)="showCampaign(campaign.id, campaign.name, campaignTab.customCreatives)" *ngIf="campaign.customCreativesAvailable"></button>
-                <button type="button" class="btn btn-info fa fa-gift icon" title="Product Feed" (click)="showCampaign(campaign.id, campaign.name, campaignTab.productFeed)" *ngIf="campaign.productFeedAvailable"></button>
-                <button type="button" class="btn btn-warning fa fa-search icon" title="SEO Content" (click)="showCampaign(campaign.id, campaign.name, campaignTab.seoContent)" *ngIf="campaign.seoContentAvailable"></button>
+                <button type="button" class="btn btn-primary fa fa-link icon" title='{{"Quick Link" | translate}}'  (click)="showCampaign(campaign.id, campaign.name, campaignTab.quickLink)"></button>
               </h3>
             </td>
             <td class="hidden-xs">{{campaign.defaultRewards | rewards}}</td>
