@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { IndividualAccount, CorporateAccount, ItemGroup, Item } from '../../../../shared/models';
+import { IndividualAccount, CorporateAccount, ItemGroup, Item, ImageFileModel } from '../../../../shared/models';
 import { accountTypes, genderTypes, countryCodes } from '../../../../shared/constants';
 import { PublisherAccountService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { env } from '../../../../../environments/environment';
@@ -24,7 +24,10 @@ export class UpdateAccountDetailsComponent {
     npwpImageFile: File;
     npwpImageName: string;
     npwpImagePath: string;
-    
+
+    idCardImage: ImageFileModel;
+    passbookImage: ImageFileModel;
+
     genderTypes4Selector: ItemGroup[] = genderTypes;
     selectedGenderType: ItemGroup = new ItemGroup();
 
@@ -45,6 +48,8 @@ export class UpdateAccountDetailsComponent {
 
     ngOnInit() {
         this.isLoading = true;
+        this.idCardImage = new ImageFileModel();
+        this.passbookImage = new ImageFileModel();
         this.publisherAccountService.getAccount().subscribe(
             account => {
                 this.accountType = account.accountType;
@@ -110,12 +115,37 @@ export class UpdateAccountDetailsComponent {
         }
     }
 
+    uploadPassbookImage(event) {
+        if (event.target.files && event.target.files[0]) {
+            let reader = new FileReader();
+            this.passbookImage.imageEncodedData = event.target.result;
+            this.passbookImage.fileDetail = event.target.files[0];
+            reader.onload = (event: FileReaderEvent) => {
+                this.passbookImage.imageEncodedData = event.target.result;
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    }
+
+    uploadIDCardImage(event) {
+        if (event.target.files && event.target.files[0]) {
+            let reader = new FileReader();
+            this.idCardImage.imageEncodedData = event.target.result;
+            this.idCardImage.fileDetail = event.target.files[0];
+            reader.onload = (event: FileReaderEvent) => {
+                this.idCardImage.imageEncodedData = event.target.result;
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    }
+
+
     individualSubmit() {
         this.isFailed = false;
         this.isLoading = true;
         this.individual.gender = this.selectedGenderType.name;
         this.individual.birthday = moment(this.birthday).format("YYYY-MM-DD");
-        this.publisherAccountService.updateIndividual(this.individual).subscribe(
+        this.publisherAccountService.updateIndividual(this.createIndividualFormData()).subscribe(
                 result => {
                     this.router.navigate(['/dashboard/account-settings/publisher-account/show']);
                 }, error => {
@@ -152,9 +182,22 @@ export class UpdateAccountDetailsComponent {
         if (this.npwpImageFile != undefined) {
             formData.append('npwpImage', this.npwpImageFile, this.npwpImageName);
         }
-        
         return formData;
     }
+
+    private createIndividualFormData(): FormData{
+        let formData: FormData = new FormData();
+        formData.append('_content', JSON.stringify(this.individual));
+        formData.append('_content_type', 'application/json');
+        if (this.idCardImage.fileDetail != undefined){
+            formData.append("idCardImage", this.idCardImage.fileDetail, this.idCardImage.fileDetail.name);
+        }
+        if (this.passbookImage.fileDetail != undefined){
+            formData.append("passbookImage", this.passbookImage.fileDetail, this.passbookImage.fileDetail.name);
+        }
+        return formData;
+    }
+
 }
 
 interface FileReaderEventTarget extends EventTarget {

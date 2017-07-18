@@ -149,6 +149,8 @@
   "Failed to update the account.": "Phát sinh lỗi khi cập nhật tài khoản.",
   "Cancel": "Hủy",
   "Update": "Cập nhật",
+  "Passbook Photo": "Ảnh Passbook",
+  "Identity Card Photo": "Ảnh thẻ ID",
 
   "__UPDATE PASSWORD__": "update-password.component.html",
   "Change Password": "Thay đổi mật khẩu",

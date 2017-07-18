@@ -149,6 +149,8 @@
   "Failed to update the account.": "การอัพเดทล้มเหลว",
   "Cancel": "ยกเลิก",
   "Update": "อัพเดท",
+  "Passbook Photo": "Passbook Photo",
+  "Identity Card Photo": "Identity Card Photo",
 
   "__UPDATE PASSWORD__": "update-password.component.html",
   "Change Password": "เปลี่ยนรหัสผ่าน",

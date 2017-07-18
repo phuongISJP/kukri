@@ -149,6 +149,8 @@
   "Failed to update the account.": "アカウントの編集に失敗しました。",
   "Cancel": "キャンセル",
   "Update": "更新",
+  "Passbook Photo": "Passbook Photo",
+  "Identity Card Photo": "Identity Card Photo",
 
   "__UPDATE PASSWORD__": "update-password.component.html",
   "Change Password": "パスワード変更",
