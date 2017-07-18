@@ -182,6 +182,7 @@ export class UpdateAccountDetailsComponent {
         if (this.npwpImageFile != undefined) {
             formData.append('npwpImage', this.npwpImageFile, this.npwpImageName);
         }
+
         return formData;
     }
 
