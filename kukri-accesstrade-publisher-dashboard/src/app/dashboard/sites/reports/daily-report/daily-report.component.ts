@@ -132,7 +132,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
         let dataTableHeader: string[]  = dailyReportTableColumnNames.slice();
         let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, dailyReportTableColumnNames);
         let fractionalDigitWantToKeep: number = 4;
-        this.reportService.fractionalDigitCount(dataArrayTableToExport, fractionalDigitWantToKeep);
+        this.reportService.roundNumericReportData(dataArrayTableToExport, fractionalDigitWantToKeep);
         this.localizationService.localizeMultiple(dataTableHeader);
         dataArrayTableToExport.unshift(dataTableHeader);
 

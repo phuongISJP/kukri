@@ -24,7 +24,7 @@ import {
     LocalizationService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService, LangChangeEvent } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'custom-report.component.html'
@@ -72,6 +72,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.initComparisonDateRangePicker( this.conditions.compareFromDate, this.conditions.compareToDate );
         this.loadCampaigns();
+        this.onLangChanged();
     }
 
     initConditions() {
@@ -142,7 +143,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
         let dataTableHeader: string[]  = customReportTableColumnNames.slice();
         let dataForExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, customReportTableColumnNames);
         let fractionalDigitWantToKeep: number = 4;
-        this.reportService.fractionalDigitCount(dataForExport, fractionalDigitWantToKeep);
+        this.reportService.roundNumericReportData(dataForExport, fractionalDigitWantToKeep);
         this.localizationService.localizeMultiple(dataTableHeader);
         dataForExport.unshift(dataTableHeader);
 
@@ -174,4 +175,14 @@ export class CustomReportComponent extends DateBasedReportComponent {
             isComparisonColumnPercentageType,
             this.isInDateRangeComparison )
     }
+
+    onLangChanged(){
+        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
+            if(this.tableOptions){
+                this.drawTable();
+                this.drawComparisonChart();
+            }
+        });
+    }
+
 }
