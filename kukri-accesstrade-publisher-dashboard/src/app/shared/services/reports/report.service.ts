@@ -264,12 +264,12 @@ export class ReportService {
     /**
      * Use toFixed function to round number
      * @param {({[index: number]: Object } | any[][])} dataReport
-     * @param {number} numberOfDigitsAfterDot - the number of number want to round
+     * @param {number} fractionalDigitCount - the number of number want to round
      */
-    fractionalDigitCount(dataReport: ({[index: number]: Object } | any[][]), numberOfDigitsAfterDot: number){
+    roundNumericReportData(dataReport: ({[index: number]: Object } | any[][]), fractionalDigitCount: number){
           for (let index1 in dataReport){
               for (let index2 in dataReport[index1]){
-                  dataReport[index1][index2] = typeof dataReport[index1][index2] === "number" && !Number.isInteger(dataReport[index1][index2]) ? dataReport[index1][index2].toFixed(numberOfDigitsAfterDot) : dataReport[index1][index2];
+                  dataReport[index1][index2] = typeof dataReport[index1][index2] === "number" && !Number.isInteger(dataReport[index1][index2]) ? dataReport[index1][index2].toFixed(fractionalDigitCount) : dataReport[index1][index2];
               }
           }
       }
