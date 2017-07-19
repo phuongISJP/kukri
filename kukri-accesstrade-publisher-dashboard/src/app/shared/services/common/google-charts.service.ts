@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { PercentPipe, DatePipe } from '@angular/common';
 import { MomentService } from './moment.service';
-import { TranslateService, LangChangeEvent } from 'ng2-translate';
 import { MonthlyDeviceReport, DailyDeviceReport, CreativeReport } from '../../models';
 import {
     googleChartsMediumDateFormat,
@@ -37,7 +36,7 @@ import {  LocalizationService} from '../../../shared/services/common/localizatio
 
 @Injectable()
 export class GoogleChartsService {
-    constructor( private percentPipe: PercentPipe, private datePipe: DatePipe, private momentService: MomentService, private translate: TranslateService, private loadTranslate: LocalizationService) { }
+    constructor( private percentPipe: PercentPipe, private datePipe: DatePipe, private momentService: MomentService, private loadTranslate: LocalizationService) { }
 
     /**
      * Get google charts bar chart options. 
