@@ -24,7 +24,7 @@ import {
     FileService
 } from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService, LangChangeEvent } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'monthly-device-report.component.html'
@@ -71,6 +71,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         this.loadConditions( localStorageName.monthlyDeviceReport );
         this.initMonthRangePicker( this.conditions.fromMonth, this.conditions.toMonth );
         this.loadCampaigns();
+        this.onLangChanged();
     }
 
     initConditions() {
@@ -136,7 +137,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         let flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(this.report, "report");
         let dataForExport: { [key: number]: Object } = this.addHeadersToExportData(flattenData, monthlyDeviceReportTableColumnNames.slice());
         let fractionalDigitWantToKeep: number = 4;
-        this.reportService.fractionalDigitCount(dataForExport, fractionalDigitWantToKeep);
+        this.reportService.roundNumericReportData(dataForExport, fractionalDigitWantToKeep);
         let localizationParameters: { [key:string] : string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromMonth;
         localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toMonth;
@@ -168,5 +169,15 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         }
         return exportHeader;
     }
-  
+
+    onLangChanged(){
+        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
+            if(this.tableOptions){
+                this.drawTable();
+                this.drawPieChart();
+                this.drawComparisonPieChart();
+            }
+        });
+    }
+
 }
