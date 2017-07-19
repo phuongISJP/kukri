@@ -1,10 +1,31 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MonthlyReports, MonthlyReport, MonthlyReportConditions } from '../../../../shared/models';
-import { googleChartsTable, reportColumnName, reportColumnType, monthlyReportTableColumnNames, monthlyReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore } from '../../../../shared/constants';
-import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
+import {
+    googleChartsTable,
+    reportColumnName,
+    reportColumnType,
+    monthlyReportTableColumnNames,
+    monthlyReportChartSeriesNames,
+    localStorageName,
+    monthlyReportDefaultFromMonthsBefore,
+    tablePageSizes,
+    exportFileLocalizationNames,
+    periodExportLocalizationNames
+} from '../../../../shared/constants';
+import {
+    ReportService,
+    CampaignService,
+    SiteService,
+    CreativeService,
+    GoogleChartsService,
+    DateRangePickerService,
+    MomentService,
+    FileService,
+    LocalizationService
+} from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService, LangChangeEvent } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'monthly-report.component.html'
@@ -24,6 +45,8 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     chartSeriesNames: string[];
     comparisonChartSeriesName: string;
     chartOptions: any;
+    currentTablePageSize: number;
+    tablePageSizes = tablePageSizes;
 
     constructor(
         private reportService: ReportService,
@@ -32,7 +55,10 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
-        momentService: MomentService, private translate: TranslateService ) {
+        momentService: MomentService,
+        private translate: TranslateService,
+        private fileService: FileService,
+        private localizationService: LocalizationService) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.month];
@@ -47,6 +73,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         this.initMonthRangePicker( this.conditions.fromMonth, this.conditions.toMonth );
         this.initComparisonMonthRangePicker( this.conditions.compareFromMonth, this.conditions.compareToMonth );
         this.loadCampaigns();
+        this.onLangChanged();
     }
 
     initConditions() {
@@ -105,6 +132,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
 
     drawTable() {
         this.tableOptions = this.googleChartsService.getTableOptions( this.report, monthlyReportTableColumnNames );
+        this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 
     drawComparisonChart() {
@@ -125,4 +153,37 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
             isComparisonColumnPercentageType,
             this.isInMonthRangeComparison )
     }
+
+    setTablePageSize(size: number): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
+    }
+
+    exportTableToCSV(): void {
+        let dataTableHeader: string[]  = monthlyReportTableColumnNames.slice();
+        let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, monthlyReportTableColumnNames);
+        let fractionalDigitsWantToKeep: number = 4;
+        this.reportService.roundNumericReportData(dataArrayTableToExport, fractionalDigitsWantToKeep);
+        this.localizationService.localizeMultiple(dataTableHeader);
+        dataArrayTableToExport.unshift(dataTableHeader);
+
+        let localizationParameters: {[key:string] : string } = {};
+        localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromMonth;
+        localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toMonth;
+
+        this.localizationService.localizeWithParameters(exportFileLocalizationNames.monthlyReport, localizationParameters).subscribe(
+            fileName => {
+                this.fileService.downloadCSVFile(dataArrayTableToExport, fileName);
+            });
+    }
+
+    onLangChanged(){
+        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
+            if(this.tableOptions){
+                this.drawTable();
+                this.drawComparisonChart();
+            }
+        });
+    }
+
 }

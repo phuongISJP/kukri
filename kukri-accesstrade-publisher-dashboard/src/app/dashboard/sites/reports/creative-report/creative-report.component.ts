@@ -27,7 +27,7 @@ import {
     LocalizationService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService, LangChangeEvent } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'creative-report.component.html'
@@ -73,6 +73,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         this.loadConditions( localStorageName.creativeReport );
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.loadCampaigns();
+        this.onLangChanged();
     }
 
     initConditions() {
@@ -134,7 +135,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         let dataTableHeader: string[]  = creativeReportTableColumnNames.slice();
         let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, creativeReportTableColumnNames);
         let fractionalDigitWantToKeep: number = 4;
-        this.reportService.fractionalDigitCount(dataArrayTableToExport, fractionalDigitWantToKeep);
+        this.reportService.roundNumericReportData(dataArrayTableToExport, fractionalDigitWantToKeep);
         this.localizationService.localizeMultiple(dataTableHeader);
         dataArrayTableToExport.unshift(dataTableHeader);
 
@@ -171,4 +172,14 @@ export class CreativeReportComponent extends DateBasedReportComponent {
             }
         }
     }
+
+    onLangChanged(){
+        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
+            if(this.tableOptions){
+                this.drawTable();
+                this.drawBarChart();
+            }
+        });
+    }
+
 }
