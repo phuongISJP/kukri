@@ -25,7 +25,7 @@ import {
     LocalizationService
 } from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService, LangChangeEvent } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'monthly-report.component.html'
@@ -73,6 +73,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         this.initMonthRangePicker( this.conditions.fromMonth, this.conditions.toMonth );
         this.initComparisonMonthRangePicker( this.conditions.compareFromMonth, this.conditions.compareToMonth );
         this.loadCampaigns();
+        this.onLangChanged();
     }
 
     initConditions() {
@@ -174,6 +175,15 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
             fileName => {
                 this.fileService.downloadCSVFile(dataArrayTableToExport, fileName);
             });
+    }
+
+    onLangChanged(){
+        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
+            if(this.tableOptions){
+                this.drawTable();
+                this.drawComparisonChart();
+            }
+        });
     }
 
 }
