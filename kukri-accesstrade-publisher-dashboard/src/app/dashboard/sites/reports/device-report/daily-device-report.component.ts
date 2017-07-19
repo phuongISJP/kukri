@@ -25,7 +25,7 @@ import {
     LocalizationService,
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService, LangChangeEvent } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'daily-device-report.component.html'
@@ -68,6 +68,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     ngOnInit() {
         this.initConditions();
         this.loadCampaigns();
+        this.onLangChanged();
 
         this.route.params.subscribe( params => {
             let month: string = params['month'];
@@ -138,7 +139,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
         let flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(this.report, "report");
         let dataForExport: string[][] = this.addHeadersToExportData(flattenData, dailyDeviceReportTableColumnNames.slice());
         let fractionalDigitWantToKeep: number = 4;
-        this.reportService.fractionalDigitCount(dataForExport, fractionalDigitWantToKeep);
+        this.reportService.roundNumericReportData(dataForExport, fractionalDigitWantToKeep);
         let localizationParameters: {[key:string] : string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
         localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toDate;
@@ -170,7 +171,14 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
         }
         return exportHeader;
     }
-  
-  
+
+    onLangChanged(){
+        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
+            if(this.tableOptions){
+                this.drawTable();
+                this.drawLineChart();
+            }
+        });
+    }
 
 }
