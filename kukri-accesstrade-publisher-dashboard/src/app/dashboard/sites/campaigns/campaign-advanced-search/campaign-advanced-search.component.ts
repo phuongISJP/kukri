@@ -110,6 +110,7 @@ export class CampaignAdvancedSearchComponent extends CampaignsBaseComponent{
                 selectedCampaignIds.push( this.campaigns[i].id );
             }
         }
+
         this.campaignService.applyCampaignsAndGetResponseStatus( siteId, selectedCampaignIds ).subscribe(
             ( responseStatus: number ) => {
                 if ( responseStatus ) {

@@ -33,6 +33,7 @@ export class AvailableCampaignsComponent extends CampaignsBaseComponent{
 
     ngOnInit() {
         this.isLoading = true;
+
         this.isApplicationConfirmationPopupAllowed = false;
         this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
         this.route.params.subscribe( params => {

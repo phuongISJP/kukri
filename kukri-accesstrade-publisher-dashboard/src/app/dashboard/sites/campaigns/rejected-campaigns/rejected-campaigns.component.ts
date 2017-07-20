@@ -8,7 +8,6 @@ import {
 } from '../../../../shared/services';
 import {
     selfConversionRestriction,
-    campaignTab,
 } from '../../../../shared/constants';
 import { TranslateService } from 'ng2-translate';
 import { CampaignsBaseComponent } from "../campaign-base/campaign-base.component";
@@ -19,15 +18,7 @@ import { CampaignsBaseComponent } from "../campaign-base/campaign-base.component
 
 export class RejectedCampaignsComponent extends CampaignsBaseComponent{
     selfConversionRestriction: any = selfConversionRestriction;
-    campaignTab: any = campaignTab;
-    campaigns: Campaign[];
     keyword: string;
-    isLoading: boolean;
-    isFailed: boolean;
-    isApplied: boolean;
-    responseMessage: string;
-    isApplicationConfirmationPopupAllowed: boolean;
-    applicationConfirmationPopupConfiguration: PopupConfiguration;
 
     constructor(
         protected campaignTabService: CampaignTabService,
@@ -40,6 +31,7 @@ export class RejectedCampaignsComponent extends CampaignsBaseComponent{
 
     ngOnInit() {
         this.isLoading = true;
+
         this.isApplicationConfirmationPopupAllowed = false;
         this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
         this.campaignService.listRejectedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
