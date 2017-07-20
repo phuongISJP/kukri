@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { IndividualAccount, CorporateAccount, ItemGroup, Item, ImageFileModel } from '../../../../shared/models';
+import { IndividualAccount, CorporateAccount, ItemGroup, ImageFileModel } from '../../../../shared/models';
 import { accountTypes, genderTypes, countryCodes } from '../../../../shared/constants';
 import { PublisherAccountService, DateRangePickerService, MomentService } from '../../../../shared/services';
 import { env } from '../../../../../environments/environment';
@@ -18,13 +18,8 @@ export class UpdateAccountDetailsComponent {
     isLoading: boolean = true;
     isFailed: boolean = false;
 
-    pkpImageFile: File;
-    pkpImageName: string;
-    pkpImagePath: string;
-    npwpImageFile: File;
-    npwpImageName: string;
-    npwpImagePath: string;
-
+    pkpImage: ImageFileModel;
+    npwpImage: ImageFileModel;
     idCardImage: ImageFileModel;
     passbookImage: ImageFileModel;
 
@@ -50,6 +45,9 @@ export class UpdateAccountDetailsComponent {
         this.isLoading = true;
         this.idCardImage = new ImageFileModel();
         this.passbookImage = new ImageFileModel();
+        this.pkpImage = new ImageFileModel();
+        this.npwpImage = new ImageFileModel();
+
         this.publisherAccountService.getAccount().subscribe(
             account => {
                 this.accountType = account.accountType;
@@ -88,64 +86,24 @@ export class UpdateAccountDetailsComponent {
         this.selectedGenderType = selectedGenderType;
     }
     
-    uploadPkpImage(event) {
-        if (event.target.files && event.target.files[0]) {
-            var reader = new FileReader();
-            var file:File = event.target.files[0];
-            this.pkpImagePath = event.target.result;
-            this.pkpImageFile = file;
-            this.pkpImageName = file.name;
-            reader.onload = (event: FileReaderEvent) => {
-                this.pkpImagePath = event.target.result;
-            }
-            reader.readAsDataURL(event.target.files[0]);
-        }
-    }
-    
-    uploadNpwpImage(event) {
-        if (event.target.files && event.target.files[0]) {
-            var reader = new FileReader();
-            var file:File = event.target.files[0];
-            this.npwpImageFile = file;
-            this.npwpImageName = file.name;
-            reader.onload = (event: FileReaderEvent) => {
-                this.npwpImagePath = event.target.result;
-            }
-            reader.readAsDataURL(event.target.files[0]);
-        }
-    }
-
-    uploadPassbookImage(event) {
+    uploadImage( event, imageFile: ImageFileModel) {
         if (event.target.files && event.target.files[0]) {
             let reader = new FileReader();
-            this.passbookImage.imageEncodedData = event.target.result;
-            this.passbookImage.fileDetail = event.target.files[0];
+            imageFile.imageEncodedData = event.target.result;
+            imageFile.fileDetail = event.target.files[0];
             reader.onload = (event: FileReaderEvent) => {
-                this.passbookImage.imageEncodedData = event.target.result;
+                imageFile.imageEncodedData = event.target.result;
             };
             reader.readAsDataURL(event.target.files[0]);
         }
     }
-
-    uploadIDCardImage(event) {
-        if (event.target.files && event.target.files[0]) {
-            let reader = new FileReader();
-            this.idCardImage.imageEncodedData = event.target.result;
-            this.idCardImage.fileDetail = event.target.files[0];
-            reader.onload = (event: FileReaderEvent) => {
-                this.idCardImage.imageEncodedData = event.target.result;
-            };
-            reader.readAsDataURL(event.target.files[0]);
-        }
-    }
-
 
     individualSubmit() {
         this.isFailed = false;
         this.isLoading = true;
         this.individual.gender = this.selectedGenderType.name;
         this.individual.birthday = moment(this.birthday).format("YYYY-MM-DD");
-        this.publisherAccountService.updateIndividual(this.createIndividualFormData()).subscribe(
+        this.publisherAccountService.updateIndividual(this.createAccountFormData(this.individual)).subscribe(
                 result => {
                     this.router.navigate(['/dashboard/account-settings/publisher-account/show']);
                 }, error => {
@@ -158,7 +116,7 @@ export class UpdateAccountDetailsComponent {
     corporateSubmit() {
         this.isFailed = false;
         this.isLoading = true;
-        this.publisherAccountService.updateCorporate(this.createFormData()).subscribe(
+        this.publisherAccountService.updateCorporate(this.createAccountFormData(this.corporate)).subscribe(
                 result => {
                     this.router.navigate(['/dashboard/account-settings/publisher-account/show']);
                 }, error => {
@@ -171,25 +129,17 @@ export class UpdateAccountDetailsComponent {
     onDateSelected( date ) {
         this.birthday = this.momentService.formatDate(date.start);
     }
-    
-    private createFormData(): FormData {
-        let formData = new FormData;
-        formData.append('_content', JSON.stringify(this.corporate));
-        formData.append('_content_type', 'application/json');
-        if (this.pkpImageFile != undefined) {
-            formData.append('pkpImage', this.pkpImageFile, this.pkpImageName);
-        }
-        if (this.npwpImageFile != undefined) {
-            formData.append('npwpImage', this.npwpImageFile, this.npwpImageName);
-        }
 
-        return formData;
-    }
-
-    private createIndividualFormData(): FormData{
+    private createAccountFormData(data: Object): FormData{
         let formData: FormData = new FormData();
-        formData.append('_content', JSON.stringify(this.individual));
+        formData.append('_content', JSON.stringify(data));
         formData.append('_content_type', 'application/json');
+        if (this.pkpImage.imageEncodedData != undefined) {
+            formData.append('pkpImage', this.pkpImage.fileDetail, this.pkpImage.fileDetail.name);
+        }
+        if (this.npwpImage.imageEncodedData != undefined) {
+            formData.append('npwpImage', this.npwpImage.fileDetail, this.npwpImage.fileDetail.name);
+        }
         if (this.idCardImage.fileDetail != undefined){
             formData.append("idCardImage", this.idCardImage.fileDetail, this.idCardImage.fileDetail.name);
         }

@@ -17,11 +17,13 @@ export class PublisherAccountService {
         return this.apiService.getData('/v1/publishers/me/account');
     }
     
-    updateIndividual(individualFormData: FormData): Observable<boolean> {
-        return this.apiService.putFormDataAndExtractResult('/v1/publishers/me/account/individual', individualFormData);
+    updateIndividual(formData: FormData): Observable<boolean> {
+        return this.apiService.putFormDataAndExtractResult('/v1/publishers/me/account/individual', formData);
     }
     
     updateCorporate(formData: FormData): Observable<boolean> {
         return this.apiService.putFormDataAndExtractResult('/v1/publishers/me/account/corporate', formData);
     }
+
+
 }
