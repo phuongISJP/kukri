@@ -11,7 +11,8 @@ import {
     monthlyReportDefaultFromMonthsBefore,
     tablePageSizes,
     exportFileLocalizationNames,
-    periodExportLocalizationNames
+    periodExportLocalizationNames,
+    fractionalDigitCountInExportedReport
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -73,7 +74,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         this.initMonthRangePicker( this.conditions.fromMonth, this.conditions.toMonth );
         this.initComparisonMonthRangePicker( this.conditions.compareFromMonth, this.conditions.compareToMonth );
         this.loadCampaigns();
-        this.onLangChanged();
+        this.updateReportTableAndChartOnLanguageChange();
     }
 
     initConditions() {
@@ -160,12 +161,11 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     }
 
     exportTableToCSV(): void {
-        let dataTableHeader: string[]  = monthlyReportTableColumnNames.slice();
+        let reportHeader: string[]  = monthlyReportTableColumnNames.slice();
         let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, monthlyReportTableColumnNames);
-        let fractionalDigitsWantToKeep: number = 4;
-        this.reportService.roundNumericReportData(dataArrayTableToExport, fractionalDigitsWantToKeep);
-        this.localizationService.localizeMultiple(dataTableHeader);
-        dataArrayTableToExport.unshift(dataTableHeader);
+        this.reportService.roundNumericReportData(dataArrayTableToExport, fractionalDigitCountInExportedReport);
+        this.localizationService.localizeMultiple(reportHeader);
+        dataArrayTableToExport.unshift(reportHeader);
 
         let localizationParameters: {[key:string] : string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromMonth;
@@ -177,7 +177,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
             });
     }
 
-    onLangChanged(){
+    updateReportTableAndChartOnLanguageChange(){
         this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
             if(this.tableOptions){
                 this.drawTable();
