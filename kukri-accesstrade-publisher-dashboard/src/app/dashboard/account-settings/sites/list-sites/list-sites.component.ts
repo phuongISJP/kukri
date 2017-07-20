@@ -99,19 +99,13 @@ export class ListSiteComponent {
 
   private refreshCurrentSiteIdAfterDeleted(){
     localStorage.removeItem(localStorageName.currentSiteId);
-    this.siteService.listSites().subscribe(
-        ( sites: Site[] ) => {
-          if (sites != null) {
-            for ( let i: number = 0; i < sites.length; i++ ) {
-              if ( sites[i].status == siteStatus.approved ) {
-                this.siteService.setCurrentSiteId( sites[i].id );
-              }
-            }
-          }
-        },
-        error => {
-          this.isDeletionFailed = true
+    if (this.sites.length > 0) {
+      for ( let i: number = 0; i < this.sites.length; i++ ) {
+        if ( this.sites[i].status == this.siteStatus.approved ) {
+          this.siteService.setCurrentSiteId( this.sites[i].id );
         }
-    )
+      }
+    }
   }
+
 }
