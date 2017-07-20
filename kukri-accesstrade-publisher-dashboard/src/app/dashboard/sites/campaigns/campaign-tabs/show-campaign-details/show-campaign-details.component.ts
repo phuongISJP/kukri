@@ -22,9 +22,6 @@ export class ShowCampaignDetailsComponent extends CampaignsBaseComponent{
     affiliationStatus: any = affiliationStatus;
     selfConversionRestriction: any = selfConversionRestriction;
     budgetType: any = budgetType;
-    responseMessage: string;
-    isApplicationConfirmationPopupAllowed: boolean;
-    applicationConfirmationPopupConfiguration: PopupConfiguration;
 
     constructor(
         protected campaignService: CampaignService,

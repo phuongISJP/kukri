@@ -29,9 +29,6 @@ export class CampaignsBaseComponent {
 	constructor( protected siteService: SiteService, protected  campaignService: CampaignService, protected campaignTabService: CampaignTabService ) {
 	}
 
-	ngOnInit() {
-	}
-
 	apply() {
 		this.isLoading = true;
 		this.isApplied = false;

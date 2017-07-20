@@ -1,18 +1,21 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ItemGroup, Item, Campaign, Checkbox, PopupConfiguration } from '../../../../shared/models';
+import { ItemGroup, Checkbox, PopupConfiguration } from '../../../../shared/models';
 import {
     categoryGroups,
     hasCategoryChildren,
     campaignTypes,
     affiliationStatuses,
     affiliationStatus,
-    campaignTab,
     affiliationStatusLocalization,
     ResponseMessageAfterApplyCampaign,
-    ResponseStatusCodes,
 } from '../../../../shared/constants';
-import { CampaignService, SiteService, CheckboxService, CampaignTabService } from '../../../../shared/services';
+import {
+    CampaignService,
+    SiteService,
+    CheckboxService,
+    CampaignTabService
+} from '../../../../shared/services';
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
 import { TranslateService } from 'ng2-translate';
 import { Response } from "@angular/http";
@@ -23,7 +26,6 @@ import { CampaignsBaseComponent } from "../campaign-base/campaign-base.component
 })
 
 export class CampaignAdvancedSearchComponent extends CampaignsBaseComponent{
-    campaignTab: any = campaignTab;
     campaignTypes: Checkbox[] = [];
     affiliationStatus: any = affiliationStatus;
     affiliationStatuses: Checkbox[] = [];
@@ -31,10 +33,7 @@ export class CampaignAdvancedSearchComponent extends CampaignsBaseComponent{
     categoryGroups: ItemGroup[] = categoryGroups;
     hasCategoryChildren: boolean = hasCategoryChildren;
     selectedCategories: ItemGroup[] = [];
-
     affiliationStatusLocalization = affiliationStatusLocalization;
-    isApplicationConfirmationPopupAllowed: boolean;
-    applicationConfirmationPopupConfiguration: PopupConfiguration;
 
     constructor(
         protected route: ActivatedRoute,
@@ -44,7 +43,7 @@ export class CampaignAdvancedSearchComponent extends CampaignsBaseComponent{
         protected checkboxService: CheckboxService,
         protected checkboxFilterPipe: CheckboxFilterPipe,
         protected translate: TranslateService) {
-        super(siteService, campaignService, campaignTabService);
+        super( siteService, campaignService, campaignTabService );
     }
 
     ngOnInit() {

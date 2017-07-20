@@ -1,11 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Campaign, PopupConfiguration } from '../../../../shared/models';
+import { PopupConfiguration } from '../../../../shared/models';
 import { CampaignService, SiteService, CampaignTabService } from '../../../../shared/services';
-import {
-    selfConversionRestriction,
-    campaignTab,
-} from '../../../../shared/constants';
 import { TranslateService } from 'ng2-translate';
 import { CampaignsBaseComponent } from "../campaign-base/campaign-base.component";
 
@@ -14,13 +10,7 @@ import { CampaignsBaseComponent } from "../campaign-base/campaign-base.component
 })
 
 export class AvailableCampaignsComponent extends CampaignsBaseComponent{
-    selfConversionRestriction: any = selfConversionRestriction;
-    campaignTab: any = campaignTab;
-    campaigns: Campaign[];
     keyword: string;
-    responseMessage: string;
-    isApplicationConfirmationPopupAllowed: boolean;
-    applicationConfirmationPopupConfiguration: PopupConfiguration;
 
     constructor(
         protected route: ActivatedRoute,

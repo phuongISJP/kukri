@@ -6,9 +6,6 @@ import {
     SiteService,
     CampaignTabService,
 } from '../../../../shared/services';
-import {
-    selfConversionRestriction,
-} from '../../../../shared/constants';
 import { TranslateService } from 'ng2-translate';
 import { CampaignsBaseComponent } from "../campaign-base/campaign-base.component";
 
@@ -17,7 +14,6 @@ import { CampaignsBaseComponent } from "../campaign-base/campaign-base.component
 })
 
 export class RejectedCampaignsComponent extends CampaignsBaseComponent{
-    selfConversionRestriction: any = selfConversionRestriction;
     keyword: string;
 
     constructor(
