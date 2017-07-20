@@ -16,12 +16,13 @@ import { CampaignService, SiteService, CheckboxService, CampaignTabService } fro
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
 import { TranslateService } from 'ng2-translate';
 import { Response } from "@angular/http";
+import { CampaignsBaseComponent } from "../campaign-base/campaign-base.component";
 
 @Component( {
     templateUrl: 'campaign-advanced-search.component.html',
 })
 
-export class CampaignAdvancedSearchComponent {
+export class CampaignAdvancedSearchComponent extends CampaignsBaseComponent{
     campaignTab: any = campaignTab;
     campaignTypes: Checkbox[] = [];
     affiliationStatus: any = affiliationStatus;
@@ -31,23 +32,20 @@ export class CampaignAdvancedSearchComponent {
     hasCategoryChildren: boolean = hasCategoryChildren;
     selectedCategories: ItemGroup[] = [];
 
-    campaigns: Campaign[];
-    isLoading: boolean;
-    isFailed: boolean;
-    isApplied: boolean;
-    responseMessage: string;
     affiliationStatusLocalization = affiliationStatusLocalization;
     isApplicationConfirmationPopupAllowed: boolean;
     applicationConfirmationPopupConfiguration: PopupConfiguration;
 
     constructor(
-        private route: ActivatedRoute, 
-        private campaignTabService: CampaignTabService,
-        private campaignService: CampaignService,
-        private siteService: SiteService,
-        private checkboxService: CheckboxService,
-        private checkboxFilterPipe: CheckboxFilterPipe,
-        private translate: TranslateService) { }
+        protected route: ActivatedRoute,
+        protected campaignTabService: CampaignTabService,
+        protected campaignService: CampaignService,
+        protected siteService: SiteService,
+        protected checkboxService: CheckboxService,
+        protected checkboxFilterPipe: CheckboxFilterPipe,
+        protected translate: TranslateService) {
+        super(siteService, campaignService, campaignTabService);
+    }
 
     ngOnInit() {
         this.isApplicationConfirmationPopupAllowed = false;
@@ -112,7 +110,6 @@ export class CampaignAdvancedSearchComponent {
                 selectedCampaignIds.push( this.campaigns[i].id );
             }
         }
-
         this.campaignService.applyCampaignsAndGetResponseStatus( siteId, selectedCampaignIds ).subscribe(
             ( responseStatus: number ) => {
                 if ( responseStatus ) {
@@ -130,21 +127,7 @@ export class CampaignAdvancedSearchComponent {
         );
     }
 
-    setMessageAfterApplyCampaign( status: number ): void {
-        this.responseMessage = ResponseMessageAfterApplyCampaign[status]? ResponseMessageAfterApplyCampaign[status] : ResponseMessageAfterApplyCampaign.unknown;
-        if( status == ResponseStatusCodes.ok || status == ResponseStatusCodes.accepted )
-        {
-            this.isFailed = false;
-            this.isApplied = true;
-        } else {
-            this.isFailed = true;
-            this.isLoading = false;
-        }
-    }
 
-    showCampaign(id: number, name: string, tab: string, isAffiliated: boolean = true) {
-        this.campaignTabService.selectCampaign(id, name, tab, isAffiliated);
-    }
     isStatusChecked(status:string, selectedAffiliationStatuses: Checkbox[]) : boolean{
         for (let AffiliateStatus of selectedAffiliationStatuses){
             if (AffiliateStatus.name == status && AffiliateStatus.value == true){
@@ -161,16 +144,6 @@ export class CampaignAdvancedSearchComponent {
         }
     }
 
-    showConfirmationBeforeApplying(): void {
-        this.applicationConfirmationPopupConfiguration = this.campaignService.getApplicationConfirmationPopupConfiguration();
-        this.isApplicationConfirmationPopupAllowed = true;
-    }
 
-    handleApplicationConfirmationPopupResult(isConfirmed: boolean): void{
-        this.isApplicationConfirmationPopupAllowed = false;
-        if(isConfirmed){
-            this.apply();
-        }
-    }
 
 }

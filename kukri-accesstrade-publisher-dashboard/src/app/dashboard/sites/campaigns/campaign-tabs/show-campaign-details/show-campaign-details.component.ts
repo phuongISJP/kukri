@@ -1,25 +1,22 @@
-import { Response } from "@angular/http";
 import { Component } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Response } from "@angular/http";
+import { ActivatedRoute } from '@angular/router';
 import { Campaign, PopupConfiguration } from '../../../../../shared/models';
-import { CampaignService, SiteService } from '../../../../../shared/services';
+import { CampaignService, SiteService, CampaignTabService } from '../../../../../shared/services';
 import {
     affiliationStatus,
     selfConversionRestriction,
     budgetType,
-    ResponseMessageAfterApplyCampaign,
-    ResponseStatusCodes,
+    ResponseMessageAfterApplyCampaign
 } from '../../../../../shared/constants';
 import { TranslateService } from 'ng2-translate';
+import { CampaignsBaseComponent } from "../../campaign-base/campaign-base.component";
 
 @Component( {
     templateUrl: 'show-campaign-details.component.html'
 })
 
-export class ShowCampaignDetailsComponent {
-    isLoading: boolean = false;
-    isFailed: boolean = false;
-    isApplied: boolean;
+export class ShowCampaignDetailsComponent extends CampaignsBaseComponent{
     campaignId: number;
     campaign: Campaign;
     affiliationStatus: any = affiliationStatus;
@@ -29,7 +26,13 @@ export class ShowCampaignDetailsComponent {
     isApplicationConfirmationPopupAllowed: boolean;
     applicationConfirmationPopupConfiguration: PopupConfiguration;
 
-    constructor(private campaignService: CampaignService, private siteService: SiteService, private router: Router, private route: ActivatedRoute, private translate: TranslateService) {
+    constructor(
+        protected campaignService: CampaignService,
+        protected siteService: SiteService,
+        protected route: ActivatedRoute,
+        protected translate: TranslateService,
+        protected campaignTabService: CampaignTabService) {
+        super(siteService, campaignService, campaignTabService);
     }
 
     ngOnInit() {
@@ -82,29 +85,4 @@ export class ShowCampaignDetailsComponent {
             }
         );
     }
-
-    setMessageAfterApplyCampaign( status: number ): void {
-        this.responseMessage = ResponseMessageAfterApplyCampaign[status]? ResponseMessageAfterApplyCampaign[status] : ResponseMessageAfterApplyCampaign.unknown;
-        if( status == ResponseStatusCodes.ok || status == ResponseStatusCodes.accepted )
-        {
-            this.isFailed = false;
-            this.isApplied = true;
-        } else {
-            this.isFailed = true;
-            this.isLoading = false;
-        }
-    }
-
-    showConfirmationBeforeApplying(): void {
-        this.applicationConfirmationPopupConfiguration = this.campaignService.getApplicationConfirmationPopupConfiguration();
-        this.isApplicationConfirmationPopupAllowed = true;
-    }
-
-    handleApplicationConfirmationPopupResult(isConfirmed: boolean): void {
-        this.isApplicationConfirmationPopupAllowed = false;
-        if(isConfirmed){
-            this.apply();
-        }
-    }
-
 }
