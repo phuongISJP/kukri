@@ -10,9 +10,20 @@ import {
     dailyReportDefaultFromDateDaysBeforeToday,
     tablePageSizes,
     exportFileLocalizationNames,
-    periodExportLocalizationNames
+    periodExportLocalizationNames,
+    fractionalDigitCountInExportedReport
 } from '../../../../shared/constants';
-import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService, LocalizationService, FileService } from '../../../../shared/services';
+import {
+    ReportService,
+    CampaignService,
+    CreativeService,
+    SiteService,
+    GoogleChartsService,
+    DateRangePickerService,
+    MomentService,
+    LocalizationService,
+    FileService
+} from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
 
@@ -131,6 +142,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
     exportTableToCSV(): void {
         let dataTableHeader: string[]  = dailyReportTableColumnNames.slice();
         let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, dailyReportTableColumnNames);
+        this.reportService.roundNumericReportData(dataArrayTableToExport, fractionalDigitCountInExportedReport);
         this.localizationService.localizeMultiple(dataTableHeader);
         dataArrayTableToExport.unshift(dataTableHeader);
 

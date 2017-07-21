@@ -260,7 +260,19 @@ export class ReportService {
           }
           return reportItemWithFlattenedProperty;
       }
-  
+
+    /**
+     * Use toFixed function to round number
+     * @param {({[index: number]: Object } | any[][])} report
+     * @param {number} fractionalDigitCount - the number of number want to round
+     */
+    roundNumericReportData(report: ({[index: number]: Object } | any[][]), fractionalDigitCount: number){
+          for (let index1 in report){
+              for (let index2 in report[index1]){
+                  report[index1][index2] = typeof report[index1][index2] === "number" && !Number.isInteger(report[index1][index2]) ? report[index1][index2].toFixed(fractionalDigitCount) : report[index1][index2];
+              }
+          }
+      }
 
 }
 
