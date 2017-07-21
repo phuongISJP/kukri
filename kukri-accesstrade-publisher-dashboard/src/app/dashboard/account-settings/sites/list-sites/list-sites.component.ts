@@ -103,6 +103,7 @@ export class ListSiteComponent {
       for ( let i: number = 0; i < this.sites.length; i++ ) {
         if ( this.sites[i].status == this.siteStatus.approved ) {
           this.siteService.setCurrentSiteId( this.sites[i].id );
+          break;
         }
       }
     }
