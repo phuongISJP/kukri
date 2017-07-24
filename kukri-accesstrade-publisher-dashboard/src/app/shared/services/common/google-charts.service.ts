@@ -36,23 +36,23 @@ import {  LocalizationService} from '../../../shared/services/common/localizatio
 
 @Injectable()
 export class GoogleChartsService {
-    constructor( private percentPipe: PercentPipe, private datePipe: DatePipe, private momentService: MomentService, private loadTranslate: LocalizationService) { }
+    constructor( private percentPipe: PercentPipe, private datePipe: DatePipe, private momentService: MomentService, private localizationService: LocalizationService) { }
 
     /**
      * Get google charts bar chart options. 
-     * @param {any[]} A json array.
-     * @param {any[]} A json array fro comparison.
-     * @param {string} Start date.
-     * @param {string} End date.
-     * @param {string} Start date for comparison.
-     * @param {string} End date for comparison.
-     * @param {string} Date format of start/end date.
-     * @param {string} The column name of major axis.
-     * @param {string} The series name.
-     * @param {string} The series name for comparison.
-     * @param {boolean} Whether the column will be shown in percentage or not.
-     * @param {boolean} Whether the column for comparison will be shown in percentage or not.
-     * @param {boolean} Whether the reports are in date range comparison or not.
+     * @param {any[]} report - A json array.
+     * @param {any[]} comparisonReport - A json array fro comparison.
+     * @param {string} from - Start date.
+     * @param {string} to - End date.
+     * @param {string} compareFrom - Start date for comparison.
+     * @param {string} compareTo - End date for comparison.
+     * @param {string} dateFormat - Date format of start/end date.
+     * @param {string} chartMajorAxis - The column name of major axis.
+     * @param {string} chartSeriesName - The series name.
+     * @param {string} comparisonChartSeriesName - The series name for comparison.
+     * @param {boolean} isColumnPercentageType - Whether the column will be shown in percentage or not.
+     * @param {boolean} isComparisonColumnPercentageType - Whether the column for comparison will be shown in percentage or not.
+     * @param {boolean} isRangeComparison - Whether the reports are in date range comparison or not.
      * @return {Object} Generated google charts bar chart options.
      */
     getComparisonChartOptions(
@@ -97,8 +97,8 @@ export class GoogleChartsService {
             chartSeriesNameDisplay = chartSeriesName;
             comparisonChartSeriesNameDisplay = comparisonChartSeriesName;
         }
-        chartSeriesNameDisplay = this.loadTranslate.localize(chartSeriesNameDisplay);
-        comparisonChartSeriesNameDisplay = this.loadTranslate.localize(comparisonChartSeriesNameDisplay);
+        chartSeriesNameDisplay = this.localizationService.localize(chartSeriesNameDisplay);
+        comparisonChartSeriesNameDisplay = this.localizationService.localize(comparisonChartSeriesNameDisplay);
         data.unshift( [chartMajorAxis, chartSeriesName, googleChartsChartTooltipColumn, comparisonChartSeriesName, googleChartsChartTooltipColumn] );
         return {
             chartType: googleChartsComboChart.chartType,
@@ -141,7 +141,7 @@ export class GoogleChartsService {
         this.formatToMonth( data, monthColumnIndexNumbers );
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let translatedColumnNames = columnNames.slice();
-        this.loadTranslate.localizeMultiple(translatedColumnNames);
+        this.localizationService.localizeMultiple(translatedColumnNames);
         data.unshift( translatedColumnNames );
         return {
             chartType: googleChartsTable.chartType,
@@ -166,7 +166,7 @@ export class GoogleChartsService {
         }
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let translatedTableColumnNames = creativeReportTableColumnNames.slice();
-        this.loadTranslate.localizeMultiple(translatedTableColumnNames);
+        this.localizationService.localizeMultiple(translatedTableColumnNames);
         data.unshift(translatedTableColumnNames);
         let options: any = googleChartsTable.options;
         options.pageSize = deviceReportPageSize;
@@ -194,7 +194,7 @@ export class GoogleChartsService {
         }
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let translatedTableColumnNames = monthlyDeviceReportTableColumnNames.slice();
-        this.loadTranslate.localizeMultiple(translatedTableColumnNames);
+        this.localizationService.localizeMultiple(translatedTableColumnNames);
         data.unshift( translatedTableColumnNames);
 
         return {
@@ -220,7 +220,7 @@ export class GoogleChartsService {
         }
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let translatedTableColumnNames = dailyDeviceReportTableColumnNames.slice();
-        this.loadTranslate.localizeMultiple(translatedTableColumnNames);
+        this.localizationService.localizeMultiple(translatedTableColumnNames);
         data.unshift(translatedTableColumnNames);
 
         let options: any = googleChartsTable.options;
