@@ -20,7 +20,6 @@ export module affiliationStatus {
     export const approved: string = 'APPROVED';
     export const applying: string = 'APPLYING';
     export const rejected: string = 'REJECTED';
-    export const canceled: string = 'CANCELED';
 };
 export const affiliationStatuses: string[] = [affiliationStatus.unaffiliated, affiliationStatus.approved, affiliationStatus.applying, affiliationStatus.rejected];
 export module affiliationStatusLocalization{
@@ -28,7 +27,6 @@ export module affiliationStatusLocalization{
     export const APPROVED: string = 'Affiliated';
     export const APPLYING: string = 'Applied';
     export const REJECTED: string = 'Rejected';
-    export const CANCELED: string = 'CANCELED';
 }
 
 export module affiliationStatusIconClass {
