@@ -24,6 +24,4 @@ export class PublisherAccountService {
     updateCorporate(formData: FormData): Observable<boolean> {
         return this.apiService.putFormDataAndExtractResult('/v1/publishers/me/account/corporate', formData);
     }
-
-
 }

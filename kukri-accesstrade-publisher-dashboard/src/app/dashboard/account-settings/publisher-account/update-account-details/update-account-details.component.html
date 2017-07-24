@@ -75,15 +75,12 @@
             </div>
               <div *ngIf="countryCode == countryCodes.thailand">
                   <div class="form-group" >
-                      <label class="col-md-2 control-label">{{"Passbook Photo" | translate}}</label>
+                      <label class="col-md-2 control-label">{{"Bank Passbook Photo" | translate}}</label>
                       <div class="col-md-3">
-                          <input type="file" (change)="uploadImage($event, passbookImage)" accept=".jpg,.jpeg,.png,.gif,.bmp">
-                          <div *ngIf="passbookImage?.imageEncodedData" >
-                              <img src="{{passbookImage.imageEncodedData}}" class="certificate-image">
+                          <input type="file" (change)="uploadImage($event, bankPassbookImage)" accept=".jpg,.jpeg,.png,.gif,.bmp">
+                          <div *ngIf="bankPassbookImage?.imageEncodedData" >
+                              <img src="{{bankPassbookImage.imageEncodedData}}" class="certificate-image">
                           </div>
-                      </div>
-                      <div class="col-md-2">
-                          <img src="{{individual.passbookImageUrl}}" *ngIf="individual.passbookImageUrl" class="certificate-image">
                       </div>
                   </div>
                   <div class="form-group">
@@ -94,9 +91,6 @@
                               <img src="{{idCardImage.imageEncodedData}}" class="certificate-image">
                           </div>
                       </div>
-                  </div>
-                  <div class="col-md-2">
-                      <img src="{{individual.idCardImageUrl}}" *ngIf="individual.idCardImageUrl" class="certificate-image">
                   </div>
               </div>
             <div class="form-group">

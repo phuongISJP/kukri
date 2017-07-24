@@ -21,7 +21,7 @@ export class UpdateAccountDetailsComponent {
     pkpImage: ImageFileModel;
     npwpImage: ImageFileModel;
     idCardImage: ImageFileModel;
-    passbookImage: ImageFileModel;
+    bankPassbookImage: ImageFileModel;
 
     genderTypes4Selector: ItemGroup[] = genderTypes;
     selectedGenderType: ItemGroup = new ItemGroup();
@@ -44,7 +44,7 @@ export class UpdateAccountDetailsComponent {
     ngOnInit() {
         this.isLoading = true;
         this.idCardImage = new ImageFileModel();
-        this.passbookImage = new ImageFileModel();
+        this.bankPassbookImage = new ImageFileModel();
         this.pkpImage = new ImageFileModel();
         this.npwpImage = new ImageFileModel();
 
@@ -130,7 +130,7 @@ export class UpdateAccountDetailsComponent {
         this.birthday = this.momentService.formatDate(date.start);
     }
 
-    private createAccountFormData(data: Object): FormData{
+    private createAccountFormData(data: (CorporateAccount | IndividualAccount)): FormData{
         let formData: FormData = new FormData();
         formData.append('_content', JSON.stringify(data));
         formData.append('_content_type', 'application/json');
@@ -143,8 +143,8 @@ export class UpdateAccountDetailsComponent {
         if (this.idCardImage.fileDetail != undefined){
             formData.append("idCardImage", this.idCardImage.fileDetail, this.idCardImage.fileDetail.name);
         }
-        if (this.passbookImage.fileDetail != undefined){
-            formData.append("passbookImage", this.passbookImage.fileDetail, this.passbookImage.fileDetail.name);
+        if (this.bankPassbookImage.fileDetail != undefined){
+            formData.append("bankPassbookImage", this.bankPassbookImage.fileDetail, this.bankPassbookImage.fileDetail.name);
         }
         return formData;
     }
