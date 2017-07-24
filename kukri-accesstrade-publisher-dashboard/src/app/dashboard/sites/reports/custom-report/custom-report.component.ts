@@ -10,7 +10,8 @@ import {
     dailyReportDefaultFromDateDaysBeforeToday,
     tablePageSizes,
     exportFileLocalizationNames,
-    periodExportLocalizationNames
+    periodExportLocalizationNames,
+    fractionalDigitCountInExportedReport
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -142,8 +143,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
     exportTableToCSV(): void {
         let dataTableHeader: string[]  = customReportTableColumnNames.slice();
         let dataForExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, customReportTableColumnNames);
-        let fractionalDigitWantToKeep: number = 4;
-        this.reportService.roundNumericReportData(dataForExport, fractionalDigitWantToKeep);
+        this.reportService.roundNumericReportData(dataForExport, fractionalDigitCountInExportedReport);
         this.localizationService.localizeMultiple(dataTableHeader);
         dataForExport.unshift(dataTableHeader);
 
