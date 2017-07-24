@@ -11,7 +11,8 @@ import {
     dailyReportDefaultFromDateDaysBeforeToday,
     tablePageSizes,
     periodExportLocalizationNames,
-    exportFileLocalizationNames
+    exportFileLocalizationNames,
+    fractionalDigitCountInExportedReport
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -138,8 +139,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     exportTableToCSV(): void {
         let flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(this.report, "report");
         let dataForExport: string[][] = this.addHeadersToExportData(flattenData, dailyDeviceReportTableColumnNames.slice());
-        let fractionalDigitWantToKeep: number = 4;
-        this.reportService.roundNumericReportData(dataForExport, fractionalDigitWantToKeep);
+        this.reportService.roundNumericReportData(dataForExport, fractionalDigitCountInExportedReport);
         let localizationParameters: {[key:string] : string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
         localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toDate;
