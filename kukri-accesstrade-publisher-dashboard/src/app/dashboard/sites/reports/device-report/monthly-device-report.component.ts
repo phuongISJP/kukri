@@ -71,7 +71,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         this.loadConditions( localStorageName.monthlyDeviceReport );
         this.initMonthRangePicker( this.conditions.fromMonth, this.conditions.toMonth );
         this.loadCampaigns();
-        this.onLangChanged();
+        this.updateReportTableAndChartOnLanguageChange();
     }
 
     initConditions() {
@@ -170,11 +170,10 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         return exportHeader;
     }
 
-    onLangChanged(){
+    updateReportTableAndChartOnLanguageChange(){
         this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
             if(this.tableOptions){
                 this.drawTable();
-                this.drawPieChart();
                 this.drawComparisonPieChart();
             }
         });
