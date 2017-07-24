@@ -73,7 +73,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         this.loadConditions( localStorageName.creativeReport );
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.loadCampaigns();
-        this.onLangChanged();
+        this.updateReportTableAndChartOnLanguageChange();
     }
 
     initConditions() {
@@ -173,7 +173,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         }
     }
 
-    onLangChanged(){
+    updateReportTableAndChartOnLanguageChange(){
         this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
             if(this.tableOptions){
                 this.drawTable();
