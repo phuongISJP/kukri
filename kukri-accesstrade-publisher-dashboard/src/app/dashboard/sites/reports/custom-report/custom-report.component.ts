@@ -72,7 +72,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.initComparisonDateRangePicker( this.conditions.compareFromDate, this.conditions.compareToDate );
         this.loadCampaigns();
-        this.onLangChanged();
+        this.updateReportTableAndChartOnLanguageChange();
     }
 
     initConditions() {
@@ -176,7 +176,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
             this.isInDateRangeComparison )
     }
 
-    onLangChanged(){
+    updateReportTableAndChartOnLanguageChange(){
         this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
             if(this.tableOptions){
                 this.drawTable();
