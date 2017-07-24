@@ -68,7 +68,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     ngOnInit() {
         this.initConditions();
         this.loadCampaigns();
-        this.onLangChanged();
+        this.updateReportTableAndChartOnLanguageChange();
 
         this.route.params.subscribe( params => {
             let month: string = params['month'];
@@ -172,7 +172,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
         return exportHeader;
     }
 
-    onLangChanged(){
+    updateReportTableAndChartOnLanguageChange(){
         this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
             if(this.tableOptions){
                 this.drawTable();

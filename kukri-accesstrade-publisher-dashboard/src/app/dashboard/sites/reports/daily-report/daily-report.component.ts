@@ -25,7 +25,7 @@ import {
     FileService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { TranslateService } from 'ng2-translate';
+import { LangChangeEvent, TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'daily-report.component.html'
@@ -74,6 +74,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.initComparisonDateRangePicker( this.conditions.compareFromDate, this.conditions.compareToDate );
         this.loadCampaigns();
+        this.updateReportTableAndChartOnLanguageChange();
     }
 
     initConditions() {
@@ -175,6 +176,16 @@ export class DailyReportComponent extends DateBasedReportComponent {
             this.isInDateRangeComparison );
 
     }
+
+    updateReportTableAndChartOnLanguageChange(){
+        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
+            if(this.tableOptions){
+                this.drawTable();
+                this.drawComparisonChart();
+            }
+        });
+    }
+
 
 
 }
