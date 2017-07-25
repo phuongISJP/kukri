@@ -135,8 +135,8 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     }
     
     exportTableToCSV(): void {
-        let flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(this.report, "report");
-        let dataForExport: { [key: number]: Object } = this.addHeadersToExportData(flattenData, monthlyDeviceReportTableColumnNames.slice());
+        let flattenedData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(this.report, "report");
+        let dataForExport: { [key: number]: Object } = this.addHeadersToExportData(flattenedData, monthlyDeviceReportTableColumnNames.slice());
         this.reportService.roundNumericReportData(dataForExport, fractionalDigitCountInExportedReport);
         let localizationParameters: { [key:string] : string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromMonth;
