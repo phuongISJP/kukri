@@ -162,10 +162,10 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
 
     exportTableToCSV(): void {
         let reportHeader: string[]  = monthlyReportTableColumnNames.slice();
-        let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, monthlyReportTableColumnNames);
-        this.reportService.roundNumericReportData(dataArrayTableToExport, fractionalDigitCountInExportedReport);
+        let reportToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, monthlyReportTableColumnNames);
+        this.reportService.roundNumericReportData(reportToExport, fractionalDigitCountInExportedReport);
         this.localizationService.localizeMultiple(reportHeader);
-        dataArrayTableToExport.unshift(reportHeader);
+        reportToExport.unshift(reportHeader);
 
         let localizationParameters: {[key:string] : string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromMonth;
@@ -173,7 +173,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
 
         this.localizationService.localizeWithParameters(exportFileLocalizationNames.monthlyReport, localizationParameters).subscribe(
             fileName => {
-                this.fileService.downloadCSVFile(dataArrayTableToExport, fileName);
+                this.fileService.downloadCSVFile(reportToExport, fileName);
             });
     }
 
