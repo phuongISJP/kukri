@@ -1,9 +1,7 @@
-import { Component } from '@angular/core';
 import { Response } from "@angular/http";
 import {
-	campaignTab,
 	ResponseMessageAfterApplyCampaign,
-	ResponseStatusCodes
+	ResponseStatusCodes,
 } from "../../../../shared/constants";
 import { Campaign, PopupConfiguration } from "../../../../shared/models";
 import {
@@ -12,13 +10,8 @@ import {
 	CampaignService
 } from '../../../../shared/services';
 
-@Component( {
-	templateUrl: 'campaign-base.component.html'
-} )
-
-export class CampaignsBaseComponent {
+export class CampaignsBaseOperations {
 	campaigns: Campaign[];
-	campaignTab: any = campaignTab;
 	responseMessage: string;
 	isLoading: boolean = false;
 	isApplied: boolean;
@@ -28,6 +21,8 @@ export class CampaignsBaseComponent {
 
 	constructor( protected siteService: SiteService, protected  campaignService: CampaignService, protected campaignTabService: CampaignTabService ) {
 	}
+
+	ngOnInit(){};
 
 	apply() {
 		this.isLoading = true;

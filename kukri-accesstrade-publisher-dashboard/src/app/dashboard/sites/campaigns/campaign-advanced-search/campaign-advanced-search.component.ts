@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ItemGroup, Checkbox, PopupConfiguration } from '../../../../shared/models';
 import {
+    campaignTab,
     categoryGroups,
     hasCategoryChildren,
     campaignTypes,
@@ -19,13 +20,13 @@ import {
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
 import { TranslateService } from 'ng2-translate';
 import { Response } from "@angular/http";
-import { CampaignsBaseComponent } from "../campaign-base/campaign-base.component";
+import { CampaignsBaseOperations } from "../campaign-base/campaign-base.component";
 
 @Component( {
     templateUrl: 'campaign-advanced-search.component.html',
 })
 
-export class CampaignAdvancedSearchComponent extends CampaignsBaseComponent{
+export class CampaignAdvancedSearchComponent extends CampaignsBaseOperations{
     campaignTypes: Checkbox[] = [];
     affiliationStatus: any = affiliationStatus;
     affiliationStatuses: Checkbox[] = [];
@@ -34,6 +35,7 @@ export class CampaignAdvancedSearchComponent extends CampaignsBaseComponent{
     hasCategoryChildren: boolean = hasCategoryChildren;
     selectedCategories: ItemGroup[] = [];
     affiliationStatusLocalization = affiliationStatusLocalization;
+    campaignTab: any = campaignTab;
 
     constructor(
         protected route: ActivatedRoute,
@@ -55,7 +57,7 @@ export class CampaignAdvancedSearchComponent extends CampaignsBaseComponent{
         this.route.params.subscribe( params => {
             this.keyword = params['name'];
             let campaignId: number = parseInt(params['id']);
-            
+
             if (campaignId && this.keyword) {
                 this.search();
                 this.showCampaign(campaignId, this.keyword, this.campaignTab.details);
@@ -100,7 +102,7 @@ export class CampaignAdvancedSearchComponent extends CampaignsBaseComponent{
         this.isLoading = true;
         this.isApplied = false;
         this.isFailed = false;
-        
+
         let siteId = this.siteService.getCurrentSiteId();
         let selectedCampaignIds: number[] = [];
 

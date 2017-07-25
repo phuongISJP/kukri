@@ -3,15 +3,16 @@ import { ActivatedRoute } from '@angular/router';
 import { PopupConfiguration } from '../../../../shared/models';
 import { CampaignService, SiteService, CampaignTabService } from '../../../../shared/services';
 import { TranslateService } from 'ng2-translate';
-import { CampaignsBaseComponent } from "../campaign-base/campaign-base.component";
+import { CampaignsBaseOperations } from "../campaign-base/campaign-base.component";
+import { campaignTab } from "../../../../shared/constants/campaigns";
 
 @Component( {
     templateUrl: 'available-campaigns.component.html'
 })
 
-export class AvailableCampaignsComponent extends CampaignsBaseComponent{
+export class AvailableCampaignsComponent extends CampaignsBaseOperations{
     keyword: string;
-
+    campaignTab: any = campaignTab;
     constructor(
         protected route: ActivatedRoute,
         protected campaignService: CampaignService,

@@ -7,13 +7,13 @@ import {
     CampaignTabService,
 } from '../../../../shared/services';
 import { TranslateService } from 'ng2-translate';
-import { CampaignsBaseComponent } from "../campaign-base/campaign-base.component";
+import { CampaignsBaseOperations } from "../campaign-base/campaign-base.component";
 
 @Component( {
     templateUrl: 'rejected-campaigns.component.html'
 })
 
-export class RejectedCampaignsComponent extends CampaignsBaseComponent{
+export class RejectedCampaignsComponent extends CampaignsBaseOperations{
     keyword: string;
 
     constructor(
