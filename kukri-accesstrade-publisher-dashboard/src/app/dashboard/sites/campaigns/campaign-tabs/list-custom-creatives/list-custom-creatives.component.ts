@@ -76,6 +76,10 @@ export class ListCustomCreativesComponent {
                 this.isLoading = false;
             });
     }
+    
+    ngDoCheck(){
+        this.validateSubIds();
+    }
 
     showModal( customCreative: CustomCreative ) {
         this.selectedCustomCreative = customCreative;
@@ -106,33 +110,39 @@ export class ListCustomCreativesComponent {
         this.isSelectedCustomCreativeAvailable = true;
         this.isModalVisible = false;
         this.isFailed = false;
-
+        this.newCustomCreative.subIds = [];
+        
         for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
             if ( this.subIds[i] && this.subIds[i].name && this.subIds[i].value ) {
                 this.newCustomCreative.subIds.push( this.subIds[i] );
             }
         }
 
-        this.creativeService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative ).subscribe(
-            ( response: { isStatusOk: boolean, data: CustomCreative } ) => {
+        this.creativeService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative )
+            .flatMap(( response: { isStatusOk: boolean, data: CustomCreative } ) => {
                 this.selectedCustomCreative = response.data;
                 this.isSelectedCustomCreativeAvailable = response.isStatusOk;
                 this.isModalVisible = true;
-                this.ngOnInit();
+                return this.creativeService.listCustomCreatives( this.siteId, this.campaignId );
+            }).subscribe(( customCreatives: CustomCreative[] ) => {
+                this.customCreatives = customCreatives;
+                this.isLoading = false;
             },
             error => {
                 this.isFailed = true;
                 this.isLoading = false;
-            }
-        );
+            });
     }
 
     validateSubIds(): void {
         for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
+            if (!this.subIds[i]) {
+                continue;
+            }
+            
             if ( !this.subIds[i].name && this.subIds[i].value
                 || this.subIds[i].name && !this.subIds[i].value ) {
                 this.hasInvalidSubId = true;
-
                 return;
             }
         }
