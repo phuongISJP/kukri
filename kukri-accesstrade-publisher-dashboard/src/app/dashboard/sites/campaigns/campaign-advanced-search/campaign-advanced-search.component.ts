@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ItemGroup, Item, Campaign, Checkbox } from '../../../../shared/models';
 import {
-    categoryGroups,
     hasCategoryChildren,
     campaignTypes,
     affiliationStatuses,
@@ -29,7 +28,7 @@ export class CampaignAdvancedSearchComponent {
     affiliationStatuses: Checkbox[] = [];
     selfConversionRestriction: any = selfConversionRestriction;
     keyword: string;
-    categoryGroups: ItemGroup[] = categoryGroups;
+    categoryGroups: ItemGroup[] = [];
     hasCategoryChildren: boolean = hasCategoryChildren;
     selectedCategories: ItemGroup[] = [];
 
@@ -52,6 +51,10 @@ export class CampaignAdvancedSearchComponent {
     ngOnInit() {
         this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes );
         this.affiliationStatuses = this.checkboxService.initCheckboxes( affiliationStatuses );
+
+        this.siteService.getRawSiteCategories().subscribe( rawCategories => {
+            this.categoryGroups = this.siteService.modifyStructureToGetWellWithMultiSelector( rawCategories )
+        } );
 
         this.route.params.subscribe( params => {
             this.keyword = params['name'];
@@ -143,6 +146,7 @@ export class CampaignAdvancedSearchComponent {
     showCampaign(id: number, name: string, tab: string, isAffiliated: boolean = true) {
         this.campaignTabService.selectCampaign(id, name, tab, isAffiliated);
     }
+
     isStatusChecked(status:string, selectedAffiliationStatuses: Checkbox[]) : boolean{
         for (let AffiliateStatus of selectedAffiliationStatuses){
             if (AffiliateStatus.name == status && AffiliateStatus.value == true){
@@ -151,6 +155,7 @@ export class CampaignAdvancedSearchComponent {
         }
         return false;
     }
+
     addStatusCondition(StatusName : string, selectedAffiliationStatuses: Checkbox[]) : void {
         if(!this.isStatusChecked(StatusName, selectedAffiliationStatuses))
         {

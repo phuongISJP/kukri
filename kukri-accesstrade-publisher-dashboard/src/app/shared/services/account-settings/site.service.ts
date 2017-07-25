@@ -3,8 +3,9 @@ import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
 import { ApiService } from '../common';
-import { Site, SubId, SubIdGroup, Postback, PostbackParameter, Item } from '../../models';
-import { localStorageName } from '../../constants';
+import { Site, SubId, SubIdGroup, Postback, PostbackParameter, Item, ItemGroup } from '../../models';
+import { localStorageName, siteCategoriesPath } from '../../constants';
+import { Subscription } from "rxjs/Subscription";
 
 @Injectable()
 export class SiteService {
@@ -98,4 +99,34 @@ export class SiteService {
             return uri + separator + key + "=" + value;
         }
     }
+
+    /**
+     * Get site categories from Gurkha API
+     * @returns {Observable<any>}
+     */
+    getRawSiteCategories(): Observable<any> {
+        return this.apiService.getData( siteCategoriesPath );
+    }
+
+    /**
+     *  modify siteCategories structure that get from API to new structure that fit with multiple selector component
+     * @param rawSiteCategories
+     * @returns {ItemGroup[]}
+     */
+    modifyStructureToGetWellWithMultiSelector( rawSiteCategories: Object ): ItemGroup[] {
+        let siteCategories: ItemGroup[] = [];
+        for ( let siteCategoryKey in rawSiteCategories ) {
+            siteCategories[ siteCategoryKey ] = new ItemGroup;
+            siteCategories[ siteCategoryKey ].value = rawSiteCategories[ siteCategoryKey ][ "id" ];
+            siteCategories[ siteCategoryKey ].name = rawSiteCategories[ siteCategoryKey ][ "name" ];
+            siteCategories[ siteCategoryKey ].items = [];
+            for ( let subCategoriesKey in rawSiteCategories[ siteCategoryKey ][ "subCategories" ] ) {
+                siteCategories[ siteCategoryKey ].items[ subCategoriesKey ] = new Item;
+                siteCategories[ siteCategoryKey ].items[ subCategoriesKey ].value = rawSiteCategories[ siteCategoryKey ][ "subCategories" ][ subCategoriesKey ][ "id" ];
+                siteCategories[ siteCategoryKey ].items[ subCategoriesKey ].name = rawSiteCategories[ siteCategoryKey ][ "subCategories" ][ subCategoriesKey ][ "name" ];
+            }
+        }
+        return siteCategories;
+    }
+
 }

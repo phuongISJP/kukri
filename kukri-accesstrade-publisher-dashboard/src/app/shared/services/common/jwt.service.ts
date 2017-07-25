@@ -44,23 +44,6 @@ export class JwtService {
         );
     }
 
-  generateV1RequestOptions(): Observable<RequestOptions> {
-    return Observable.fromPromise(
-        this.generateCryptoKey( this.secretKey )
-						.then(( cryptoKey: CryptoKey ) => { return this.generateToken( this.userUid, this.momentService.getUnixTimeInSeconds(), cryptoKey ) })
-						.then(( token: string ) => {
-              let headerList: Headers = new Headers();
-              headerList.append( 'Authorization', 'Bearer ' + token );
-              headerList.append( 'Content-Type', apiRequestHeader.contentType );
-              headerList.append( 'alg', "HS256" );
-              headerList.append( 'sub', this.userUid );
-              headerList.append( 'iat', this.momentService.getUnixTimeInSeconds().toString());
-
-              return new RequestOptions( { headers: headerList });
-            })
-    );
-  }
-
     /**
      * Generate request options with auth info by a secret key without content type
      * @param {string} A secret key string.

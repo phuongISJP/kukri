@@ -28,15 +28,6 @@ export class ApiService {
         });
     }
 
-    getCategories( path: string ): Observable<any> {
-        return this.jwtService.generateV1RequestOptions().flatMap((requestOptions: RequestOptions ) => {
-            return this.http.get( env.apiUrl + path, requestOptions )
-								.map(( response: Response ) => this.extractData( response ))
-								.catch( this.handleError );
-        });
-    }
-
-
     /**
      *
      * @param {string} path - API url path.
