@@ -5,7 +5,6 @@ import { Observable } from 'rxjs';
 import { ApiService } from '../common';
 import { Site, SubId, SubIdGroup, Postback, PostbackParameter, Item, ItemGroup } from '../../models';
 import { localStorageName, siteCategoriesPath } from '../../constants';
-import { Subscription } from "rxjs/Subscription";
 
 @Injectable()
 export class SiteService {
