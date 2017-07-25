@@ -1,6 +1,7 @@
 import { Component, Renderer, ElementRef } from '@angular/core';
 import { Router, NavigationEnd } from "@angular/router";
 import { ScrollService } from "./shared/services";
+import { languageCodeSeparator } from "./shared/constants";
 import { Subscription } from 'rxjs/Subscription';
 import { TranslateService } from 'ng2-translate';
 import { env } from '../environments/environment';
@@ -34,7 +35,7 @@ export class AppComponent {
     
     ngOnInit() {
         if ( !localStorage['locale'] ) {
-            localStorage['locale'] = navigator.language;
+            localStorage['locale'] = navigator.language.split(languageCodeSeparator)[0];
         }
         
         this.translate.use(localStorage['locale']);
