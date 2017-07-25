@@ -1,9 +1,21 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { IndividualAccount, CorporateAccount, ItemGroup, ImageFileModel } from '../../../../shared/models';
-import { accountTypes, genderTypes, countryCodes } from '../../../../shared/constants';
-import { PublisherAccountService, DateRangePickerService, MomentService } from '../../../../shared/services';
-import { env } from '../../../../../environments/environment';
+import {
+    IndividualAccount,
+    CorporateAccount,
+    ItemGroup,
+    ImageFileModel
+} from '../../../../shared/models';
+import {
+    accountTypes,
+    genderTypes,
+    currentCountry
+} from '../../../../shared/constants';
+import {
+    PublisherAccountService,
+    DateRangePickerService,
+    MomentService
+} from '../../../../shared/services';
 import * as moment from 'moment';
 import { TranslateService } from 'ng2-translate';
 
@@ -28,8 +40,7 @@ export class UpdateAccountDetailsComponent {
 
     accountType: string;
     isIndividual: boolean;
-    countryCode: string = env.countryCode;
-    countryCodes = countryCodes;
+    currentCountry = currentCountry;
     birthday: string;
     
     datePicker: any;
@@ -130,9 +141,9 @@ export class UpdateAccountDetailsComponent {
         this.birthday = this.momentService.formatDate(date.start);
     }
 
-    private createAccountFormData(data: (CorporateAccount | IndividualAccount)): FormData{
+    private createAccountFormData(account: (CorporateAccount | IndividualAccount)): FormData{
         let formData: FormData = new FormData();
-        formData.append('_content', JSON.stringify(data));
+        formData.append('_content', JSON.stringify(account));
         formData.append('_content_type', 'application/json');
         if (this.pkpImage.imageEncodedData != undefined) {
             formData.append('pkpImage', this.pkpImage.fileDetail, this.pkpImage.fileDetail.name);

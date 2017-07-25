@@ -11,6 +11,4 @@ export class IndividualAccount {
     public city: string;
     public address: string;
     public idCardNumber: string;
-    public idCardImageUrl: string;
-    public passbookImageUrl: string;
 }
