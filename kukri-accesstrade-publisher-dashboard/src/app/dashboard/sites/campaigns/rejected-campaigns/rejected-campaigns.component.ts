@@ -1,19 +1,19 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Campaign, PopupConfiguration } from '../../../../shared/models';
+import { Campaign } from '../../../../shared/models';
 import {
     CampaignService,
     SiteService,
     CampaignTabService,
 } from '../../../../shared/services';
 import { TranslateService } from 'ng2-translate';
-import { CampaignsBaseOperations } from "../campaign-base/campaign-base.component";
+import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campaign-application.component";
 
 @Component( {
     templateUrl: 'rejected-campaigns.component.html'
 })
 
-export class RejectedCampaignsComponent extends CampaignsBaseOperations{
+export class RejectedCampaignsComponent extends MultiCampaignApplicationComponent{
     keyword: string;
 
     constructor(
@@ -27,9 +27,6 @@ export class RejectedCampaignsComponent extends CampaignsBaseOperations{
 
     ngOnInit() {
         this.isLoading = true;
-
-        this.isApplicationConfirmationPopupAllowed = false;
-        this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
         this.campaignService.listRejectedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
             ( campaigns: Campaign[] ) => {
                 this.campaigns = campaigns;

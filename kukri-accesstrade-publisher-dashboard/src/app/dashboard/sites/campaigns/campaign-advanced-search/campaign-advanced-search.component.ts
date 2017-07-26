@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ItemGroup, Checkbox, PopupConfiguration } from '../../../../shared/models';
+import { ItemGroup, Checkbox } from '../../../../shared/models';
 import {
     campaignTab,
     categoryGroups,
@@ -20,13 +20,13 @@ import {
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
 import { TranslateService } from 'ng2-translate';
 import { Response } from "@angular/http";
-import { CampaignsBaseOperations } from "../campaign-base/campaign-base.component";
+import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campaign-application.component";
 
 @Component( {
     templateUrl: 'campaign-advanced-search.component.html',
 })
 
-export class CampaignAdvancedSearchComponent extends CampaignsBaseOperations{
+export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationComponent{
     campaignTypes: Checkbox[] = [];
     affiliationStatus: any = affiliationStatus;
     affiliationStatuses: Checkbox[] = [];
@@ -49,8 +49,6 @@ export class CampaignAdvancedSearchComponent extends CampaignsBaseOperations{
     }
 
     ngOnInit() {
-        this.isApplicationConfirmationPopupAllowed = false;
-        this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
         this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes );
         this.affiliationStatuses = this.checkboxService.initCheckboxes( affiliationStatuses );
 

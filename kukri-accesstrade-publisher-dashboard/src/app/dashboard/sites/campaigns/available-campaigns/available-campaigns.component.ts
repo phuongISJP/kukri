@@ -1,16 +1,17 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { PopupConfiguration } from '../../../../shared/models';
 import { CampaignService, SiteService, CampaignTabService } from '../../../../shared/services';
 import { TranslateService } from 'ng2-translate';
-import { CampaignsBaseOperations } from "../campaign-base/campaign-base.component";
+
+
 import { campaignTab } from "../../../../shared/constants/campaigns";
+import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campaign-application.component";
 
 @Component( {
     templateUrl: 'available-campaigns.component.html'
 })
 
-export class AvailableCampaignsComponent extends CampaignsBaseOperations{
+export class AvailableCampaignsComponent extends MultiCampaignApplicationComponent{
     keyword: string;
     campaignTab: any = campaignTab;
     constructor(
@@ -24,9 +25,6 @@ export class AvailableCampaignsComponent extends CampaignsBaseOperations{
 
     ngOnInit() {
         this.isLoading = true;
-
-        this.isApplicationConfirmationPopupAllowed = false;
-        this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
         this.route.params.subscribe( params => {
             let campaignId: number = parseInt( params['id'] );
             let keyword = params['name'];

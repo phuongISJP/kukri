@@ -10,7 +10,7 @@ import {
 	CampaignService
 } from '../../../../shared/services';
 
-export class CampaignsBaseOperations {
+export class MultiCampaignApplicationComponent {
 	campaigns: Campaign[];
 	responseMessage: string;
 	isLoading: boolean = false;
@@ -20,6 +20,8 @@ export class CampaignsBaseOperations {
 	applicationConfirmationPopupConfiguration: PopupConfiguration;
 
 	constructor( protected siteService: SiteService, protected  campaignService: CampaignService, protected campaignTabService: CampaignTabService ) {
+		this.isApplicationConfirmationPopupAllowed = false;
+		this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
 	}
 
 	ngOnInit(){};
