@@ -225,7 +225,8 @@
   "Actions": "アクション",
   "Request Payment": "支払申請",
   "Confirm Payment": "支払い確認",
-  "Report Problem": "問題の申請",
+  "Report Problem": "問題報告",
+  "No payment data is available for this period.": "この期間に支払いデータはありません。",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "提携済みキャンペーン",
@@ -367,6 +368,7 @@
 
   "__DAILY REPORT__": "daily-report.component.html",
   "Daily Report": "日別レポート",
+  "Invoice": "Biên lai",
 
   "__DAILY DEVICE REPORT__": "daily-device-report.component.html",
   "Daily Device Report": "日別デバイスレポート",

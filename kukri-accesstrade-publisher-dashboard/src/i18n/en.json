@@ -367,6 +367,7 @@
 
   "__DAILY REPORT__": "daily-report.component.html",
   "Daily Report": "Daily Report",
+  "Invoice": "Invoice",
 
   "__DAILY DEVICE REPORT__": "daily-device-report.component.html",
   "Daily Device Report": "Daily Device Report",

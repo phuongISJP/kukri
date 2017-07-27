@@ -4,6 +4,15 @@
   "publisher": "Publisher",
   "Please try again.": "Silahkan Coba Lagi",
 
+  "__CONSTANT__": "",
+  "DailyReport {}": "Daily Report {{periodFrom}}-{{periodTo}}",
+  "MonthlyReport {}": "Monthly Report {{periodFrom}}-{{periodTo}}",
+  "DailyDeviceReport {}": "Daily Device Report {{periodFrom}}-{{periodTo}}",
+  "MonthlyDeviceReport {}": "Monthly Device Report {{periodFrom}}-{{periodTo}}",
+  "CreativeReport {}": "Creative Report {{periodFrom}}-{{periodTo}}",
+  "CustomReport {}": "Custom Report {{periodFrom}}-{{periodTo}}",
+  "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}",
+
   "___VALIDATION___": "",
   "Required": "Diharuskan",
   "Email is not correct": "Alamat email salah",
@@ -140,6 +149,8 @@
   "Failed to update the account.": "Update akun tidak berhasil",
   "Cancel": "Batal",
   "Update": "Update",
+  "Passbook Photo": "Passbook Photo",
+  "Identity Card Photo": "Identity Card Photo",
 
   "__UPDATE PASSWORD__": "update-password.component.html",
   "Change Password": "Ubah Password",
@@ -226,6 +237,7 @@
   "Request Payment": "Permohonan pembayaran komisi",
   "Confirm Payment": "Konfirmasi Pembayaran Komisi",
   "Report Problem": "Lapor Masalah",
+  "No payment data is available for this period.": "Data tentang pembayaran belum tersedia saat ini",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Campaign Afiliasi",
@@ -349,6 +361,10 @@
   "Click Time": "Waktu Klik",
   "Conversion Time": "Waktu Konversi",
   "Confirmation Time": "Waktu Konfirmasi",
+  "Category ID": "Category ID",
+  "Product ID": "Product ID",
+  "Quantity": "Quantity",
+  "Unit Price": "Unit Price",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "Laporan Kreasi",
@@ -363,6 +379,7 @@
   "__CUSTOM REPORT__": "custom-report.component.html",
   "Custom Report": "Laporan Custom",
   "Compare with": "Bandingkan dengan",
+  "Invoice": "Biên lai",
 
   "__DAILY REPORT__": "daily-report.component.html",
   "Daily Report": "Laporan Harian",
@@ -383,5 +400,4 @@
   "Reports": "Laporan",
   "Rejected Campaigns": "Campaign Ditolak",
   "Campaigns": "Campaign"
-
 }

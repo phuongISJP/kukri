@@ -4,6 +4,15 @@
   "publisher": "พับลิชเชอร์",
   "Please try again.": "โปรดลองอีกครั้ง",
 
+  "__CONSTANT__": "",
+  "DailyReport {}": "Daily Report {{periodFrom}}-{{periodTo}}",
+  "MonthlyReport {}": "Monthly Report {{periodFrom}}-{{periodTo}}",
+  "DailyDeviceReport {}": "Daily Device Report {{periodFrom}}-{{periodTo}}",
+  "MonthlyDeviceReport {}": "Monthly Device Report {{periodFrom}}-{{periodTo}}",
+  "CreativeReport {}": "Creative Report {{periodFrom}}-{{periodTo}}",
+  "CustomReport {}": "Custom Report {{periodFrom}}-{{periodTo}}",
+  "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}",
+
   "___VALIDATION___": "",
   "Required": "ต้องการ",
   "Email is not correct": "อีเมล์ไม่ถูกต้อง",
@@ -140,6 +149,8 @@
   "Failed to update the account.": "การอัพเดทล้มเหลว",
   "Cancel": "ยกเลิก",
   "Update": "อัพเดท",
+  "Passbook Photo": "Passbook Photo",
+  "Identity Card Photo": "Identity Card Photo",
 
   "__UPDATE PASSWORD__": "update-password.component.html",
   "Change Password": "เปลี่ยนรหัสผ่าน",
@@ -226,6 +237,7 @@
   "Request Payment": "ต้องการการชำระเงิน",
   "Confirm Payment": "ยืนยันการชำระเงิน",
   "Report Problem": "แจ้งปัญหา",
+  "No payment data is available for this period.": "ไม่พบข้อมูลการชำระเงินในช่วงเวลานี้",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "แคมเปญแอฟฟิลิเอท",
@@ -350,6 +362,10 @@
   "Click Time": "เวลาคลิก",
   "Conversion Time": "เวลาเปลี่ยนแปลง",
   "Confirmation Time": "เวลาการอนุมัติ",
+  "Category ID": "Category ID",
+  "Product ID": "Product ID",
+  "Quantity": "Quantity",
+  "Unit Price": "Unit Price",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "รายงานครีเอทีฟ",
@@ -364,6 +380,7 @@
   "__CUSTOM REPORT__": "custom-report.component.html",
   "Custom Report": "รายงานที่กำหนดเอง",
   "Compare with": "เปรียบเทียบกับ",
+  "Invoice": "Biên lai",
 
   "__DAILY REPORT__": "daily-report.component.html",
   "Daily Report": "รายงานรายวัน",
