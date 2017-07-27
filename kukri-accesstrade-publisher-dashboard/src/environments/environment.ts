@@ -6,3 +6,7 @@ export module env {
     export const minimumAmount: number = 0;
     export const googleAnalyticsTrackingId: string = '';
 };
+export module countrySpecificConfiguration{
+    export const isBankPassbookEnabled: boolean = false;
+    export const isIdCardEnabled: boolean = false;
+}

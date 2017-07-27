@@ -18,10 +18,3 @@ export module countryCodes {
     export const indonesia: string = "ID";
     export const vietnam: string = "VN";
 };
-
-export module currentCountry{
-    export const isThaiLand: boolean = env.countryCode == countryCodes.thailand;
-    export const isIndonesia: boolean = env.countryCode == countryCodes.indonesia;
-    export const isVietnam: boolean = env.countryCode == countryCodes.vietnam;
-}
-

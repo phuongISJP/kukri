@@ -67,14 +67,14 @@
                      <input type="text" class="form-control" name="phoneNumber" [(ngModel)]="individual.phoneNumber">
                 </div>
             </div>
-            <div class="form-group" *ngIf="env.isIdCardEnabled">
+            <div class="form-group" *ngIf="countrySpecificConfiguration.isIdCardEnabled">
                 <label class="col-md-2 control-label">{{"Identity Card Number" | translate}}</label>
                 <div class="col-md-4">
                      <input type="text" class="form-control" name="idCardNumber" [(ngModel)]="individual.idCardNumber">
                 </div>
             </div>
 
-              <div class="form-group"  *ngIf="env.isBankPassbookEnabled">
+              <div class="form-group"  *ngIf="countrySpecificConfiguration.isBankPassbookEnabled">
                   <label class="col-md-2 control-label">{{"Bank Passbook Photo" | translate}}</label>
                   <div class="col-md-3">
                       <input type="file" (change)="uploadImage($event, bankPassbookImage)" accept=".jpg,.jpeg,.png,.gif,.bmp">
@@ -83,7 +83,7 @@
                       </div>
                   </div>
               </div>
-              <div class="form-group" *ngIf="env.isIdCardEnabled">
+              <div class="form-group" *ngIf="countrySpecificConfiguration.isIdCardEnabled">
                   <label class="col-md-2 control-label">{{"Identity Card Photo" | translate}}</label>
                   <div class="col-md-3">
                       <input type="file" (change)="uploadImage($event, idCardImage)"  accept=".jpg,.jpeg,.png,.gif,.bmp">
@@ -131,7 +131,7 @@
                       <input type="text" class="form-control" name="address" [(ngModel)]="corporate.address">
                   </div>
               </div>
-              <div *ngIf="currentCountry.isIndonesia">
+              <div *ngIf="countryCode == countryCodes.indonesia">
                 <div class="form-group">
                     <label class="col-md-2 control-label">{{"NPWP Number" | translate}}</label>
                     <div class="col-md-4">
@@ -171,13 +171,13 @@
                     </div>
                 </div>
               </div>
-              <div class="form-group" *ngIf="currentCountry.isThaiLand">
+              <div class="form-group" *ngIf="countryCode == countryCodes.thailand">
                   <label class="col-md-2 control-label">{{"Commercial Registration Number" | translate}}</label>
                   <div class="col-md-4">
                       <input type="text" class="form-control" name="commercialRegistrationNumber" [(ngModel)]="corporate.commercialRegistrationNumber">
                   </div>
               </div>
-              <div class="form-group" *ngIf="currentCountry.isThaiLand">
+              <div class="form-group" *ngIf="countryCode == countryCodes.thailand">
                   <label class="col-md-2 control-label">{{"VAT Number" | translate}}</label>
                   <div class="col-md-4">
                       <input type="text" class="form-control" name="vatNumber" [(ngModel)]="corporate.vatNumber">

@@ -6,11 +6,7 @@ import {
     ItemGroup,
     ImageFileModel
 } from '../../../../shared/models';
-import {
-    accountTypes,
-    genderTypes,
-    currentCountry
-} from '../../../../shared/constants';
+import { accountTypes, genderTypes, countryCodes } from '../../../../shared/constants';
 import {
     PublisherAccountService,
     DateRangePickerService,
@@ -18,6 +14,7 @@ import {
 } from '../../../../shared/services';
 import * as moment from 'moment';
 import { TranslateService } from 'ng2-translate';
+import { env, countrySpecificConfiguration } from "../../../../../environments/environment";
 
 
 @Component({
@@ -40,7 +37,9 @@ export class UpdateAccountDetailsComponent {
 
     accountType: string;
     isIndividual: boolean;
-    currentCountry = currentCountry;
+    countryCode: string = env.countryCode;
+    countryCodes = countryCodes;
+    countrySpecificConfiguration = countrySpecificConfiguration;
     birthday: string;
     
     datePicker: any;
