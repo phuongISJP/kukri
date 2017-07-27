@@ -10,8 +10,6 @@ import {
     dailyReportDefaultFromDateDaysBeforeToday,
     tablePageSizes,
     exportFileLocalizationNames,
-    periodExportLocalizationNames,
-    fractionalDigitCountInExportedReport
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -141,23 +139,6 @@ export class DailyReportComponent extends DateBasedReportComponent {
         this.drawTable();
     }
 
-    exportTableToCSV(): void {
-        let dataTableHeader: string[]  = dailyReportTableColumnNames.slice();
-        let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, dailyReportTableColumnNames);
-        this.reportService.roundNumericReportData(dataArrayTableToExport, fractionalDigitCountInExportedReport);
-        this.localizationService.localizeMultiple(dataTableHeader);
-        dataArrayTableToExport.unshift(dataTableHeader);
-
-        let localizationParameters: {[key:string] : string } = {};
-        localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
-        localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toDate;
-
-        this.localizationService.localizeWithParameters(exportFileLocalizationNames.dailyReport, localizationParameters).subscribe(
-            fileName => {
-                this.fileService.downloadCSVFile(dataArrayTableToExport, fileName);
-            });
-    }
-
     drawComparisonChart() {
         let isColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.chartSeriesName ) >= 0;
         let isComparisonColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.comparisonChartSeriesName ) >= 0;
@@ -186,7 +167,4 @@ export class DailyReportComponent extends DateBasedReportComponent {
             }
         });
     }
-
-
-
 }

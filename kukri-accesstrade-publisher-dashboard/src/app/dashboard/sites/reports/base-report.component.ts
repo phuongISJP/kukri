@@ -5,7 +5,8 @@ import {
     conversionStatus,
     deviceTypes,
     fractionalDigitCountInExportedReport,
-    periodExportLocalizationNames
+    periodExportLocalizationNames,
+    tablePageSizes
 } from '../../../shared/constants';
 import {
     CreativeService,
@@ -30,6 +31,7 @@ export class BaseReportComponent {
     creativesForSelector: ItemGroup[] = [];
     hasCreativeChildren: boolean = false;
     selectedCreative: Item;
+
 
     // Others
     conditions: any;
@@ -156,14 +158,16 @@ export class BaseReportComponent {
 
     exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string, isNeedToBeFlatten: boolean = false, needToBeFlattenedPropertyName: string = "" ): void {
         let reportHeaderClone: string[] = reportHeader.slice();
-        let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable( report, reportHeader );
+        let dataArrayTableToExport: string[][] = [];
         if(isNeedToBeFlatten && needToBeFlattenedPropertyName){
-            let flattenedData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(dataArrayTableToExport, needToBeFlattenedPropertyName);
+            let flattenedData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(report, needToBeFlattenedPropertyName);
             dataArrayTableToExport = this.reportService.addHeadersToExportData(flattenedData, reportHeader.slice());
+        }else{
+            dataArrayTableToExport = this.googleChartsService.jsonArrayToDataTable( report, reportHeader.slice() )
+            this.localizationService.localizeMultiple( reportHeaderClone );
+            dataArrayTableToExport.unshift( reportHeaderClone );
         }
         this.reportService.roundNumericReportData( dataArrayTableToExport, fractionalDigitCountInExportedReport );
-        this.localizationService.localizeMultiple( reportHeaderClone );
-        dataArrayTableToExport.unshift( reportHeaderClone );
 
         let localizationParameters: { [key: string]: string } = {};
         localizationParameters [ periodExportLocalizationNames.periodFrom ] = periodFrom;

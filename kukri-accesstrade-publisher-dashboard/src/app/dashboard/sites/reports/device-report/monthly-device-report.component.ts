@@ -3,14 +3,12 @@ import { Observable } from 'rxjs';
 import { MonthlyDeviceReport, MonthlyDeviceReportConditions } from '../../../../shared/models';
 import {
     reportColumnName,
+    localStorageName,
+    tablePageSizes,
+    exportFileLocalizationNames,
     monthlyDeviceReportTableColumnNames,
     monthlyDeviceReportChartSeriesNames,
-    localStorageName,
-    monthlyReportDefaultFromMonthsBefore,
-    periodExportLocalizationNames,
-    exportFileLocalizationNames,
-    tablePageSizes,
-    fractionalDigitCountInExportedReport
+    monthlyReportDefaultFromMonthsBefore
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -47,6 +45,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     currentTablePageSize: number;
     tablePageSizes = tablePageSizes;
     monthlyDeviceReportTableColumnNames = monthlyDeviceReportTableColumnNames;
+    exportFileLocalizationNames = exportFileLocalizationNames;
 
     constructor(
         creativeService: CreativeService,

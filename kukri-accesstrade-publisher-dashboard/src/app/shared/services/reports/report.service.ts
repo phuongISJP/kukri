@@ -298,6 +298,19 @@ export class ReportService {
         return exportData;
     }
 
+    /**
+     * Localize Export Header
+     * @param exportHeader
+     * @returns {string[]}
+     */
+    localizeExportHeader(exportHeader: string[]): string[] {
+        for (let index in exportHeader) {
+            exportHeader[index] = this.localizationService.localize(exportHeader[index]);
+        }
+        return exportHeader;
+    }
+
+
 }
 
  

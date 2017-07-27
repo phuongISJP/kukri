@@ -1,4 +1,4 @@
-import {Component, transition} from '@angular/core';
+import { Component } from '@angular/core';
 
 import {
     CreativeService,

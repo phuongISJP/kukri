@@ -3,11 +3,13 @@ import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
 import { DailyDeviceReport, DailyDeviceReportConditions } from '../../../../shared/models';
 import {
+    tablePageSizes,
     reportColumnName,
-    dailyDeviceReportChartSeriesNames,
     localStorageName,
-    dailyReportDefaultFromDateDaysBeforeToday,
-    tablePageSizes
+    exportFileLocalizationNames,
+    dailyDeviceReportChartSeriesNames,
+    dailyDeviceReportTableColumnNames,
+    dailyReportDefaultFromDateDaysBeforeToday
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -41,6 +43,8 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     chartOptions: any;
     currentTablePageSize: number;
     tablePageSizes = tablePageSizes;
+    dailyDeviceReportTableColumnNames = dailyDeviceReportTableColumnNames;
+    exportFileLocalizationNames = exportFileLocalizationNames;
 
     constructor(
         private route: ActivatedRoute,
