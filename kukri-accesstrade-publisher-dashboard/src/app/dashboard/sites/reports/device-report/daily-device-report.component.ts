@@ -2,10 +2,25 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
 import { DailyDeviceReport, DailyDeviceReportConditions } from '../../../../shared/models';
-import { googleChartsTable, reportColumnName, dailyDeviceReportTableColumnNames, dailyDeviceReportChartSeriesNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
-import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
+import {
+    reportColumnName,
+    dailyDeviceReportChartSeriesNames,
+    localStorageName,
+    dailyReportDefaultFromDateDaysBeforeToday,
+} from '../../../../shared/constants';
+import {
+    ReportService,
+    CampaignService,
+    SiteService,
+    CreativeService,
+    GoogleChartsService,
+    DateRangePickerService,
+    MomentService,
+    FileService,
+    LocalizationService,
+} from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { TranslateService } from 'ng2-translate';
+import { LangChangeEvent, TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'daily-device-report.component.html'
@@ -25,15 +40,18 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     chartOptions: any;
 
     constructor(
-        private reportService: ReportService,
-        private googleChartsService: GoogleChartsService,
         private route: ActivatedRoute,
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
-        momentService: MomentService, private translate: TranslateService ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+        momentService: MomentService,
+        private translate: TranslateService,
+		protected googleChartsService: GoogleChartsService,
+		protected reportService: ReportService,
+		protected localizationService: LocalizationService,
+		protected fileService: FileService ) {
+		super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.clicks];
@@ -102,4 +120,41 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     drawLineChart() {
         this.chartOptions = this.googleChartsService.getDailyDeviceLineChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName );
     }
+
+    setTablePageSize(size: number): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
+    }
+
+    addHeadersToExportData(flattenedData: { [index: number]: Object }, exportHeader: string[]): string[][] {
+        let exportData: string[][] = [];
+        let exportDataIndex: number = 1;
+        let localizedExportHeader: string[] = this.localizeExportHeader(exportHeader.slice());
+        exportData.push(localizedExportHeader);
+        for(let flattenedDataIndex in flattenedData) {
+          exportData[exportDataIndex] = [];
+          for(let headerKey of exportHeader) {
+            exportData[exportDataIndex][headerKey] = flattenedData[flattenedDataIndex][headerKey] != null ? flattenedData[flattenedDataIndex][headerKey] : "--";
+          }
+          exportDataIndex++;
+        }
+        return exportData;
+    }
+
+    localizeExportHeader(exportHeader: string[]): string[] {
+        for (let index in exportHeader) {
+            exportHeader[index] = this.localizationService.localize(exportHeader[index]);
+        }
+        return exportHeader;
+    }
+
+    updateReportTableAndChartOnLanguageChange(){
+        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
+            if(this.tableOptions){
+                this.drawTable();
+                this.drawLineChart();
+            }
+        });
+    }
+
 }

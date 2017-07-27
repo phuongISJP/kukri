@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MonthlyDeviceReport, MonthlyDeviceReportConditions } from '../../../../shared/models';
 import {
-    googleChartsTable,
     reportColumnName,
     monthlyDeviceReportTableColumnNames,
     monthlyDeviceReportChartSeriesNames,
@@ -47,19 +46,20 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     comparisonChartOptions: any;
     currentTablePageSize: number;
     tablePageSizes = tablePageSizes;
+    monthlyDeviceReportTableColumnNames = monthlyDeviceReportTableColumnNames;
 
     constructor(
-        private reportService: ReportService,
-        private googleChartsService: GoogleChartsService,
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService, 
         private translate: TranslateService,
-        private localizationService: LocalizationService,
-        private fileService: FileService ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+        protected googleChartsService: GoogleChartsService,
+        protected reportService: ReportService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.month];
         this.chartSeriesName = reportColumnName[reportColumnName.impressions];
@@ -136,7 +136,9 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     
     exportTableToCSV(): void {
         let flattenedData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(this.report, "report");
-        let dataForExport: { [key: number]: Object } = this.addHeadersToExportData(flattenedData, monthlyDeviceReportTableColumnNames.slice());
+        console.log(flattenedData);
+        let dataForExport: { [key: number]: Object } = this.reportService.addHeadersToExportData(flattenedData, monthlyDeviceReportTableColumnNames.slice());
+        console.log(dataForExport);
         this.reportService.roundNumericReportData(dataForExport, fractionalDigitCountInExportedReport);
         let localizationParameters: { [key:string] : string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromMonth;
@@ -146,28 +148,6 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
             fileName => {
                 this.fileService.downloadCSVFile(dataForExport, fileName);
             });
-    }
-    
-    addHeadersToExportData(flattenedData: { [index: number]: Object }, exportHeader: string[]): string[][] {
-        let exportData: string[][] = [];
-        let exportDataIndex: number = 1;
-        let localizedExportHeader: string[] = this.localizeExportHeader(exportHeader.slice());
-        exportData.push(localizedExportHeader); 
-        for(let flattenedDataIndex in flattenedData) {
-          exportData[exportDataIndex] = [];
-          for(let headerKey of exportHeader) {
-            exportData[exportDataIndex][headerKey] = flattenedData[flattenedDataIndex][headerKey] != null ? flattenedData[flattenedDataIndex][headerKey] : "--"; 
-          }
-          exportDataIndex++;
-        }
-        return exportData;
-    }
-    
-    localizeExportHeader(exportHeader: string[]): string[] {
-        for (let index in exportHeader) {
-            exportHeader[index] = this.localizationService.localize(exportHeader[index]);
-        }
-        return exportHeader;
     }
 
     updateReportTableAndChartOnLanguageChange(){
