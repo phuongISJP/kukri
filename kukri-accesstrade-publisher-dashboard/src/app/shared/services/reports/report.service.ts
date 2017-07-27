@@ -4,12 +4,14 @@ import { Observable } from 'rxjs';
 import { ApiService } from '../common';
 import { SummaryReports, CustomReports, CustomReportConditions, DailyReports, DailyReportConditions, MonthlyReports, MonthlyReportConditions, ConversionReport, ConversionReportConditions, CreativeReport, MonthlyDeviceReport, DailyDeviceReport, DailyCreativeReportConditions, DailyCreativeReports } from '../../models';
 import { apiParamSeparator, localStorageName, conversionStatus, deviceType } from '../../constants';
+import { LocalizationService } from "../common/localization.service";
 
 @Injectable()
 export class ReportService {
     constructor(
         private http: Http,
-        private apiService: ApiService ) { }
+        private apiService: ApiService,
+        private localizationService: LocalizationService ) { }
 
     getDailyReport( siteId: number, conditions: DailyReportConditions, isInDateRangeComparison: boolean ): Observable<DailyReports> {
         let parameters: string[] = [
@@ -273,6 +275,28 @@ export class ReportService {
               }
           }
       }
+
+    /**
+     *  Add headers to Export Data and base on headers to get suitable data;
+     * @param flattenedData
+     * @param exportHeader
+     * @returns {string[][]}
+     */
+    addHeadersToExportData(flattenedData: { [index: number]: Object }, exportHeader: string[]): string[][] {
+        let exportData: string[][] = [];
+        let exportDataIndex: number = 1;
+        let localizedExportHeader: string[] = exportHeader.slice();
+        this.localizationService.localizeMultiple(localizedExportHeader);
+        exportData.push(localizedExportHeader);
+        for(let flattenedDataIndex in flattenedData) {
+            exportData[exportDataIndex] = [];
+            for(let headerKey of exportHeader) {
+                exportData[exportDataIndex][headerKey] = flattenedData[flattenedDataIndex][headerKey] != null ? flattenedData[flattenedDataIndex][headerKey] : "--";
+            }
+            exportDataIndex++;
+        }
+        return exportData;
+    }
 
 }
 

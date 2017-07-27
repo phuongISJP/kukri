@@ -1,8 +1,21 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Campaign, ItemGroup, Item } from '../../../shared/models';
-import { conversionStatus, deviceTypes } from '../../../shared/constants';
-import { CreativeService, SiteService, CampaignService } from '../../../shared/services';
+import {
+    conversionStatus,
+    deviceTypes,
+    fractionalDigitCountInExportedReport,
+    periodExportLocalizationNames
+} from '../../../shared/constants';
+import {
+    CreativeService,
+    SiteService,
+    CampaignService,
+    GoogleChartsService,
+    ReportService,
+    LocalizationService,
+    FileService
+} from '../../../shared/services';
 
 export class BaseReportComponent {
 
@@ -26,7 +39,12 @@ export class BaseReportComponent {
     constructor(
         protected creativeService: CreativeService,
         protected siteService: SiteService,
-        protected campaignService: CampaignService ) {
+        protected campaignService: CampaignService,
+        protected googleChartsService: GoogleChartsService,
+        protected reportService: ReportService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService,
+    ) {
     }
 
     saveConditions( localStorageName: string ) {
@@ -135,4 +153,26 @@ export class BaseReportComponent {
             }
         }
     }
+
+    exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string, isNeedToBeFlatten: boolean = false, needToBeFlattenedPropertyName: string = "" ): void {
+        let reportHeaderClone: string[] = reportHeader.slice();
+        let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable( report, reportHeader );
+        if(isNeedToBeFlatten && needToBeFlattenedPropertyName){
+            let flattenedData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(dataArrayTableToExport, needToBeFlattenedPropertyName);
+            dataArrayTableToExport = this.reportService.addHeadersToExportData(flattenedData, reportHeader.slice());
+        }
+        this.reportService.roundNumericReportData( dataArrayTableToExport, fractionalDigitCountInExportedReport );
+        this.localizationService.localizeMultiple( reportHeaderClone );
+        dataArrayTableToExport.unshift( reportHeaderClone );
+
+        let localizationParameters: { [key: string]: string } = {};
+        localizationParameters [ periodExportLocalizationNames.periodFrom ] = periodFrom;
+        localizationParameters [ periodExportLocalizationNames.periodTo ] = periodTo;
+
+        this.localizationService.localizeWithParameters( exportFileName, localizationParameters ).subscribe(
+            fileName => {
+                this.fileService.downloadCSVFile( dataArrayTableToExport, fileName );
+            } );
+    }
+
 }

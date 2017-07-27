@@ -50,17 +50,17 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     tablePageSizes = tablePageSizes;
 
     constructor(
-        private reportService: ReportService,
-        private googleChartsService: GoogleChartsService,
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
         private translate: TranslateService,
-        private fileService: FileService,
-        private localizationService: LocalizationService) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+        protected googleChartsService: GoogleChartsService,
+        protected reportService: ReportService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.month];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];

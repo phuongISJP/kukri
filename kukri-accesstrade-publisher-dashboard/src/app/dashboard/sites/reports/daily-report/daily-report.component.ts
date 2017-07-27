@@ -33,7 +33,8 @@ import { LangChangeEvent, TranslateService } from 'ng2-translate';
 
 export class DailyReportComponent extends DateBasedReportComponent {
     conditions: DailyReportConditions;
-
+    dailyReportTableColumnNames = dailyReportTableColumnNames;
+    exportFileLocalizationNames = exportFileLocalizationNames;
     // Goolge charts table
     report: DailyReport[];
     comparisonReport: DailyReport[];
@@ -48,17 +49,17 @@ export class DailyReportComponent extends DateBasedReportComponent {
     currentTablePageSize: number;
     tablePageSizes = tablePageSizes;
     constructor(
-        private reportService: ReportService,
-        private googleChartsService: GoogleChartsService,
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
         private translate: TranslateService,
-        private fileService: FileService,
-        private localizationService: LocalizationService) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+        protected googleChartsService: GoogleChartsService,
+        protected reportService: ReportService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];

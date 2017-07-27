@@ -1,6 +1,17 @@
 import {Component, transition} from '@angular/core';
 
-import { CreativeService, SiteService, PaymentsService, CampaignService, MomentService, DateRangePickerService } from '../../shared/services'
+import {
+    CreativeService,
+    SiteService,
+    PaymentsService,
+    CampaignService,
+    MomentService,
+    DateRangePickerService,
+    GoogleChartsService,
+    ReportService,
+    LocalizationService,
+    FileService
+} from '../../shared/services';
 import { Payment, Month, MonthlyReportConditions } from '../../shared/models';
 import { ThousandsSeparatorPipe } from '../../shared/pipes';
 import { env } from '../../../environments/environment';
@@ -36,8 +47,12 @@ export class PaymentsComponent extends MonthBasedReportComponent {
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
-        private translate: TranslateService) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+        private translate: TranslateService,
+        protected googleChartsService: GoogleChartsService,
+        protected reportService: ReportService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
     }
     
     ngOnInit() {
