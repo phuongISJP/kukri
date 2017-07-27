@@ -26,7 +26,7 @@ import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campai
     templateUrl: 'campaign-advanced-search.component.html',
 })
 
-export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationComponent{
+export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationComponent {
     campaignTypes: Checkbox[] = [];
     affiliationStatus: any = affiliationStatus;
     affiliationStatuses: Checkbox[] = [];

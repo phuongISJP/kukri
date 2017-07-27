@@ -13,7 +13,7 @@ import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campai
     templateUrl: 'rejected-campaigns.component.html'
 })
 
-export class RejectedCampaignsComponent extends MultiCampaignApplicationComponent{
+export class RejectedCampaignsComponent extends MultiCampaignApplicationComponent {
     keyword: string;
 
     constructor(
