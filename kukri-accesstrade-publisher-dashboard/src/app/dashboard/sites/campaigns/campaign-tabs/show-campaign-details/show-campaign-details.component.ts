@@ -1,9 +1,15 @@
-import { Response } from "@angular/http";
 import { Component } from '@angular/core';
+import { Response } from "@angular/http";
 import { Router, ActivatedRoute } from '@angular/router';
-import { Campaign } from '../../../../../shared/models';
+import { Campaign, PopupConfiguration } from '../../../../../shared/models';
 import { CampaignService, SiteService } from '../../../../../shared/services';
-import { affiliationStatus, selfConversionRestriction, budgetType, ResponseMessageAfterApplyCampaign, ResponseStatusCodes } from '../../../../../shared/constants';
+import {
+    affiliationStatus,
+    selfConversionRestriction,
+    budgetType,
+    ResponseMessageAfterApplyCampaign,
+    ResponseStatusCodes
+} from '../../../../../shared/constants';
 import { TranslateService } from 'ng2-translate';
 
 @Component( {
@@ -20,12 +26,16 @@ export class ShowCampaignDetailsComponent {
     selfConversionRestriction: any = selfConversionRestriction;
     budgetType: any = budgetType;
     responseMessage: string;
+    isApplicationConfirmationPopupAllowed: boolean;
+    applicationConfirmationPopupConfiguration: PopupConfiguration;
 
     constructor(private campaignService: CampaignService, private siteService: SiteService, private router: Router, private route: ActivatedRoute, private translate: TranslateService) {
     }
 
     ngOnInit() {
         this.isLoading = true;
+        this.isApplicationConfirmationPopupAllowed = false;
+        this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
         this.campaignService.getCampaignDetails(this.siteService.getCurrentSiteId(), this.campaignId)
             .subscribe((campaign: Campaign) => {
                 this.campaign = campaign;
@@ -82,6 +92,18 @@ export class ShowCampaignDetailsComponent {
         } else {
             this.isFailed = true;
             this.isLoading = false;
+        }
+    }
+
+    showConfirmationBeforeApplying(): void {
+        this.applicationConfirmationPopupConfiguration = this.campaignService.getApplicationConfirmationPopupConfiguration();
+        this.isApplicationConfirmationPopupAllowed = true;
+    }
+
+    handleApplicationConfirmationPopupResult( isConfirmed: boolean ): void {
+        this.isApplicationConfirmationPopupAllowed = false;
+        if ( isConfirmed ) {
+            this.apply();
         }
     }
 }

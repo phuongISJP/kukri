@@ -50,21 +50,21 @@
     <div class="panel-body">
       <div *ngIf="isApplied" class="alert alert-success">{{responseMessage | translate}}</div>
       <div *ngIf="isFailed" class="alert alert-danger">{{responseMessage | translate}} {{"Please try again." | translate}}</div>
-      <table class="table table-hover">
+      <table *ngIf="campaigns?.length > 0" class="table table-hover table-fixed-header">
         <thead>
           <tr>
-            <th class="col-lg-1 text-center"><button class="btn btn-success" type="button" (click)="apply()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button></th>
-            <th>{{"Campaign" | translate}}</th>
-            <th class="hidden-xs">{{"Name" | translate}}</th>
-            <th class="hidden-xs">{{"Status" | translate}}</th>
-            <th class="hidden-xs">{{"Creatives" | translate}}</th>
-            <th class="hidden-xs">{{"Reward" | translate}}</th>
-            <th class="hidden-xs">{{"Categories" | translate}}</th>
+            <th class="col-md-2 text-center"><button class="btn btn-success" type="button" (click)="showConfirmationBeforeApplying()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button></th>
+            <th class="col-md-2">{{"Campaign" | translate}}</th>
+            <th class="col-md-2 hidden-xs">{{"Name" | translate}}</th>
+            <th class="col-md-1 hidden-xs">{{"Status" | translate}}</th>
+            <th class="col-md-1 hidden-xs">{{"Creatives" | translate}}</th>
+            <th class="col-md-2 hidden-xs">{{"Reward" | translate}}</th>
+            <th class="col-md-2 hidden-xs">{{"Categories" | translate}}</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody class="tbody-sm">
           <tr *ngFor="let campaign of campaigns">
-            <td>
+            <td class="col-md-2">
               <div *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated" class="ui-checkbox ui-checkbox-success ui-checkbox-center">
                 <label>
                   <input type="checkbox" name="isSelected{{campaign.id}}" [(ngModel)]="campaign.isSelected">
@@ -72,28 +72,37 @@
                 </label>
               </div>
             </td>
-            <td><span class="image-logo">
+            <td class="col-md-2"><span class="image-logo">
                 <a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, campaign.affiliationStatus == affiliationStatus.approved)">
                   <img src="{{campaign.imageUrl}}">
                 </a>
               </span></td>
-            <td class="hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, campaign.affiliationStatus == affiliationStatus.approved)">{{campaign.name}}</a></td>
-            <td class="hidden-xs">
+            <td class="col-md-2 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, campaign.affiliationStatus == affiliationStatus.approved)">{{campaign.name}}</a></td>
+            <td class="col-md-1 hidden-xs">
               <button type="button" class="btn ion btn-icon-circle icon {{campaign.affiliationStatus | affiliationStatusIconClass}}" title="{{campaign.affiliationStatus}}"></button>
             </td>
-            <td class="hidden-xs">
+            <td class="col-md-1 hidden-xs">
               <h3 *ngIf="campaign.affiliationStatus == affiliationStatus.approved">
                 <button type="button" class="btn btn-primary fa fa-link icon" title='{{"Quick Link" | translate}}'  (click)="showCampaign(campaign.id, campaign.name, campaignTab.quickLink)"></button>
               </h3>
             </td>
-            <td class="hidden-xs">{{campaign.defaultRewards | rewards}}</td>
-            <td class="hidden-xs">{{campaign.categories | itemNames: ', '}}</td>
+            <td class="col-md-2 hidden-xs">{{campaign.defaultRewards | rewards}}</td>
+            <td class="col-md-2 hidden-xs">{{campaign.categories | itemNames: ', '}}</td>
           </tr>
           <tr *ngIf="campaigns.length == 0">
             <td colspan="6">{{"No campaigns found at the moment." | translate}}</td>
           </tr>
         </tbody>
       </table>
+      <table *ngIf="campaigns?.length == 0" class="table">
+        <thead>
+          <tr>
+            <th class="col-md-12">{{"No campaigns found at the moment." | translate}}</th>
+          </tr>
+        </thead>
+      </table>
     </div>
   </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>
+<popup [popupConfiguration]="applicationConfirmationPopupConfiguration" (confirmPopup)="handleApplicationConfirmationPopupResult($event)" [isVisible]="isApplicationConfirmationPopupAllowed"></popup>

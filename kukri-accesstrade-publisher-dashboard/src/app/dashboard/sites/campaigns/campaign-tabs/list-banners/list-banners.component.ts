@@ -12,11 +12,12 @@ import { TranslateService } from 'ng2-translate';
 export class ListBannersComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
-    isCopied: boolean;
+    isCopied: boolean = false;
     copiedBanner: Banner = new Banner();
     campaignId: number;
     campaignName: string;
-    bannerGroups: BannerGroup[] = [];
+    bannerGroups: BannerGroup[];
+    selectedBanners: Banner[];
     isCustomCreativeAvailable: boolean = false;
 
     constructor(
@@ -32,6 +33,14 @@ export class ListBannersComponent {
         this.creativeService.listBanners( this.siteService.getCurrentSiteId(), this.campaignId )
             .subscribe(( bannerGroups: BannerGroup[] ) => {
                 this.bannerGroups = bannerGroups;
+                this.selectedBanners = new Array(this.bannerGroups.length);
+             
+                for ( let i: number = 0; i < this.bannerGroups.length; i++ ) {
+                    if ( this.bannerGroups[i].creatives && this.bannerGroups[i].creatives.length > 0 ) {
+                        this.selectedBanners[i] = this.bannerGroups[i].creatives[0];
+                    }
+                }
+                
                 this.isLoading = false;
             }, error => {
                 this.isFailed = true;

@@ -1,10 +1,29 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MonthlyReports, MonthlyReport, MonthlyReportConditions } from '../../../../shared/models';
-import { googleChartsTable, reportColumnName, reportColumnType, monthlyReportTableColumnNames, monthlyReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore } from '../../../../shared/constants';
-import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
+import {
+    reportColumnName,
+    reportColumnType,
+    monthlyReportTableColumnNames,
+    monthlyReportChartSeriesNames,
+    localStorageName,
+    monthlyReportDefaultFromMonthsBefore,
+    tablePageSizes,
+    exportFileLocalizationNames,
+} from '../../../../shared/constants';
+import {
+    ReportService,
+    CampaignService,
+    SiteService,
+    CreativeService,
+    GoogleChartsService,
+    DateRangePickerService,
+    MomentService,
+    FileService,
+    LocalizationService
+} from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService, LangChangeEvent } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'monthly-report.component.html'
@@ -24,16 +43,23 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     chartSeriesNames: string[];
     comparisonChartSeriesName: string;
     chartOptions: any;
+    currentTablePageSize: number;
+    tablePageSizes = tablePageSizes;
+    exportFileLocalizationNames = exportFileLocalizationNames;
+    monthlyReportTableColumnNames = monthlyReportTableColumnNames;
 
     constructor(
-        private reportService: ReportService,
-        private googleChartsService: GoogleChartsService,
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
-        momentService: MomentService, private translate: TranslateService ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+        momentService: MomentService,
+        private translate: TranslateService,
+        protected googleChartsService: GoogleChartsService,
+        protected reportService: ReportService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.month];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
@@ -47,6 +73,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         this.initMonthRangePicker( this.conditions.fromMonth, this.conditions.toMonth );
         this.initComparisonMonthRangePicker( this.conditions.compareFromMonth, this.conditions.compareToMonth );
         this.loadCampaigns();
+        this.updateReportTableAndChartOnLanguageChange();
     }
 
     initConditions() {
@@ -105,6 +132,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
 
     drawTable() {
         this.tableOptions = this.googleChartsService.getTableOptions( this.report, monthlyReportTableColumnNames );
+        this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 
     drawComparisonChart() {
@@ -125,4 +153,19 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
             isComparisonColumnPercentageType,
             this.isInMonthRangeComparison )
     }
+
+    setTablePageSize(size: number): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
+    }
+
+    updateReportTableAndChartOnLanguageChange(){
+        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
+            if(this.tableOptions){
+                this.drawTable();
+                this.drawComparisonChart();
+            }
+        });
+    }
+
 }
