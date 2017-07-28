@@ -1,5 +1,3 @@
-import { Item } from '../../common';
-
 export class QuickLink {
     affiliateLink: string;
 
