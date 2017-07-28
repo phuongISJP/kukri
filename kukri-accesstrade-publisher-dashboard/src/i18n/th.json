@@ -12,6 +12,8 @@
   "CreativeReport {}": "Creative Report {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "Custom Report {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}",
+  "yes-dialog": "",
+  "no-dialog": "",
 
   "___VALIDATION___": "",
   "Required": "ต้องการ",
@@ -101,6 +103,9 @@
   "No notifications are available at the moment.": "ไม่มีการแจ้งเตือนในขณะนี้",
   "New campaigns": "แคมเปญใหม่",
   "There are no new campaigns available at the moment.": "ไม่มีแคมเปญใหม่ในขณะนี้",
+  "Your website is currently undergoing our approval process. When it has been approved, the campaigns that you can apply for will be displayed to you. Please wait until the approval process finishes.": "Trang web của bạn đang được xét duyệt, khi xét duyệt xong thì những campaign mà bạn có thể đăng ký sẽ hiện ra cho bạn chọn, từ giờ đến khi đó vui lòng đợi giây lát.",
+  "Your website has been rejected by our approval process. Please make sure that your website's data is correct and register it again.": "Hiện tại không có campaign nào.",
+  "Inform": "Thông báo",
 
   "__ACCOUNT SETTINGS__": "account-settings.component.html",
   "Account Settings": "การตั้งค่าบัญชี",
@@ -149,11 +154,8 @@
   "Failed to update the account.": "การอัพเดทล้มเหลว",
   "Cancel": "ยกเลิก",
   "Update": "อัพเดท",
-<<<<<<< HEAD
   "Passbook Photo": "Passbook Photo",
   "Identity Card Photo": "Identity Card Photo",
-=======
->>>>>>> develop
 
   "__UPDATE PASSWORD__": "update-password.component.html",
   "Change Password": "เปลี่ยนรหัสผ่าน",
@@ -299,6 +301,9 @@
   "Failed to search/apply campaigns.": "การค้นหา/สมัครแคมเปญล้มเหลว",
   "Apply": "สมัคร",
   "No campaigns found at the moment.": "ไม่พบแคมเปญที่คุณเลือก",
+  "Available": "Available",
+  "Affiliated": "Affiliated",
+  "Applied": "Applied",
 
   "__CAMPAIGNS TABS__": "campaign-tabs.component.html",
   "Close": "ปิด",
@@ -309,6 +314,7 @@
   "Html Link Code": "โค้ดลิงค์ Html ",
   "There are no banners available at the moment.": "ไม่พบแบนเนอร์ที่พร้อมใช้ในขณะนี้",
   "Copy": "คัดลอก",
+  "Size": "Kích cỡ",
 
   "__LIST CUSTOM CREATIVE__": "list-custom-creatives.component.html",
   "Failed to show the custom creatives.": "การแสดง custom creatives ล้มเหลว",
@@ -329,12 +335,20 @@
   "Affiliate Link": "ลิงค์แอฟฟิลิเอท",
   "Text Link Code": "โค้ดลิงค์ตัวอักษร",
   "Banner Link Code": "โค้ดลิงค์แบนเนอร์",
+  "Custom Creatives": "Tùy chỉnh",
+  "Text Links": "Đường dẫn",
+  "Banners": "Banners",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "การแสดง/คัดลอกลิงค์ข้อความล้มเหลว",
   "list_text_link_alert_copied_success": "ลิงค์โค้ด Html ของลิงค์ข้อความ {{list_text_link_copied_text}} ({{list_text_link_copied_id}}) ได้ถูกคัดลอกแล้ว",
   "ID": "ไอดี",
   "There are no text links available at the moment.": "ไม่พบลิงค์ข้อความที่พร้อมใช้ในขณะนี้",
+  "Quick Link": "Link nhanh",
+  "Failed to show/copy the quick link.": "Sao chép link thất bại",
+  "show_quick_link_alert_success:": "Đã copy link  {{show_quick_link_url}}",
+  "Quick Link URL": "Link nhanh URL",
+  "No quick link is available for this campaign.": "Không có Link nhanh nào cho Campaign này.",
 
   "__SHOW CAMPAIGN DETAILS__": "show-campaign-details.component.html",
   "Failed to show/apply a campaign.": "การแสดง/สมัครแคมเปญล้มเหลว",
@@ -361,6 +375,7 @@
   "Request Approval": "การอนุุมัติคำขอ",
   "trans_show_seo_content_alert_success": "โค้ด Html ของเนื้อหา seo {{trans_show_seo_content_description}} ได้ถูกคัดลอกแล้ว",
   "There are no seo contents available at the moment.": "ไม่พบเนื้อหา seo ที่พร้อมใช้ในขณะนี้",
+  "SEO Contents": "Nội dung SEO",
 
   "__REJECT CAMPAIGNS__": "rejected-campaigns.component.html",
   "Failed to show/apply rejected campaigns.": "การแสดง/สมัครแคมเปญที่ถูกปฏิเสธล้มเหลว",
@@ -372,6 +387,10 @@
   "Available Campaigns": "แคมเปญที่พร้อมใช้",
   "Failed to show/apply campaigns.": "การแสดง/สมัครแคมเปญล้มเหลว",
   "There are no campaigns available at the moment.": "ไม่พบแคมเปญที่พร้อมใช้ในขณะนี้",
+  "You have successfully applied for an affiliation with the selected campaigns.": "Đăng ký afilliation thành công với những campaign đã chọn.",
+  "You have successfully applied for an affiliation with the selected campaigns. The creatives of the campaigns that were approved automatically will be available for your use in 10 minutes.": "Đăng ký afilliation thành công với những campaign đã chọn, những Campaign có chế độ tự động chấp nhận đăng ký, sẽ cho phép bạn sử dụng Creative của nó khoảng 10' phút kể từ khi được chấp nhận.",
+  "Some of the selected campaigns were invalid. Please double-check the campaigns you have selected and resend the application request.": "Một trong những campaign được chọn không được phép đăng ký, vui lòng kiểm tra và đăng ký lại.",
+  "Failed to apply for an affiliation with the selected campaigns.": "Đăng ký affiliation thất bại với những campaign đã chọn.",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "รายงานการเปลี่ยนแปลง",
@@ -399,6 +418,15 @@
   "Conversion status": "สถานะการเปลี่ยนแปลง",
   "Occurred": "ที่เกิดขึ้น",
   "creatives sorted by": "ครีเอทีฟจาก",
+  "Page size": "Kích thước trang",
+  "Click Date": "",
+  "Occur Date": "",
+  "Approved Date": "",
+  "Creative Id": "",
+  "Reward Amount": "",
+  "Total Price": "",
+  "seqNo": "",
+  "Session ID": "",
 
   "__DAILY CREATIVE REPORT__": "daily-creative-report.component.html",
   "Daily": "รายวัน",
