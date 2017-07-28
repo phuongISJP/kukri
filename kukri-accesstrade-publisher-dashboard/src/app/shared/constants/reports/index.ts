@@ -7,3 +7,4 @@ export * from './summary-report';
 export * from './conversion-report';
 export * from './creative-report';
 export * from './device-report';
+export * from './common-report';

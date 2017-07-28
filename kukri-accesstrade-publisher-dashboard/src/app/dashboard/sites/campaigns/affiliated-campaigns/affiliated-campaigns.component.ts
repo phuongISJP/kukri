@@ -11,7 +11,7 @@ import { TranslateService } from 'ng2-translate';
 export class AffiliatedCampaignsComponent {
     selfConversionRestriction: any = selfConversionRestriction;
     campaignTab: any = campaignTab;
-    campaigns: Campaign[] = [];
+    campaigns: Campaign[];
     keyword: string;
     isLoading: boolean;
     isFailed: boolean;

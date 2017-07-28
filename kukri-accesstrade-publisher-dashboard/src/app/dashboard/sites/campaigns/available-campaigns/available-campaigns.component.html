@@ -8,21 +8,21 @@
     </div>
     <div class="panel-body">
       <hr>
-      <div *ngIf="isApplied" class="alert alert-success">{{"Applied successfully." | translate}}</div>
-      <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show/apply campaigns." | translate}} {{"Please try again." | translate}}</div>
-      <table class="table table-hover">
-        <thead>
+      <div *ngIf="isApplied" class="alert alert-success">{{responseMessage | translate}}</div>
+      <div *ngIf="isFailed" class="alert alert-danger">{{responseMessage | translate}} {{"Please try again." | translate}}</div>
+      <table *ngIf="campaigns?.length > 0" class="table table-hover table-fixed-header">
+        <thead >
           <tr>
-            <th class="col-lg-1 text-center"><button class="btn btn-success" type="button" (click)="apply()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button></th>
-            <th>Campaign</th>
-            <th class="hidden-xs">{{"Name" | translate}}</th>
-            <th class="hidden-xs">{{"Reward" | translate}}</th>
-            <th class="hidden-xs">{{"Categories" | translate}}</th>
+            <th class="col-md-2 text-center"><button class="btn btn-success" type="button" (click)="apply()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button></th>
+            <th class="col-md-2">{{"Campaign" | translate}}</th>
+            <th class="col-md-4 hidden-xs">{{"Name" | translate}}</th>
+            <th class="col-md-2 hidden-xs">{{"Reward" | translate}}</th>
+            <th class="col-md-2 hidden-xs">{{"Categories" | translate}}</th>
           </tr>
         </thead>
         <tbody>
           <tr *ngFor="let campaign of campaigns | campaignFilter :keyword">
-            <td>
+            <td class="col-md-2">
               <div class="ui-checkbox ui-checkbox-success ui-checkbox-center">
                 <label>
                   <input type="checkbox" name="isSelected{{campaign.id}}" [(ngModel)]="campaign.isSelected">
@@ -30,19 +30,23 @@
                 </label>
               </div>
             </td>
-            <td><span class="image-logo">
+            <td class="col-md-2"><span class="image-logo">
                 <a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">
                   <img src="{{campaign.imageUrl}}">
                 </a>
               </span></td>
-            <td class="hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">{{campaign.name}}</a></td>
-            <td class="hidden-xs">{{campaign.defaultRewards | rewards}}</td>
-            <td class="hidden-xs">{{campaign.categories | itemNames}}</td>
-          </tr>
-          <tr *ngIf="campaigns.length == 0">
-            <td colspan="6">{{"There are no campaigns available at the moment." | translate}}</td>
+            <td class="col-md-4 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">{{campaign.name}}</a></td>
+            <td class="col-md-2 hidden-xs" [innerHtml]="campaign.defaultRewards | rewards"></td>
+            <td class="col-md-2 hidden-xs">{{campaign.categories | itemNames}}</td>
           </tr>
         </tbody>
+      </table>
+      <table *ngIf="campaigns?.length == 0" class="table">
+        <thead>
+          <tr>
+            <th class="col-md-12">{{"There are no campaigns available at the moment." | translate}}</th>
+          </tr>
+        </thead>
       </table>
     </div>
   </div>

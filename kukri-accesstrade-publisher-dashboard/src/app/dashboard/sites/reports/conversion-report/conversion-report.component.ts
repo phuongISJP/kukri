@@ -1,74 +1,76 @@
-import { Component } from '@angular/core';
-import { CAMPAIGNS } from '../../../../shared/mocks/campaigns';
-import { CATEGORIES } from '../../../../shared/mocks/categories';
-import { conversionReportColumnName, conversionReportColumnType, localStorageName, dailyReportDefaultFromDateDaysBeforeToday, periodBase, conversionStatus, googleChartsTable } from '../../../../shared/constants';
-import { ReportService, CreativeService, CampaignService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
-import { Campaign, ItemGroup, Item, ConversionReportConditions, ConversionReport } from '../../../../shared/models'
-import { DateBasedReportComponent } from '../date-based-report.component';
-import { TranslateService } from 'ng2-translate';
-import {forEach} from "@angular/router/src/utils/collection";
-import {LoadTranslateService} from "../../../../shared/services/load-translate/translate.service";
+import {Component} from '@angular/core';
+import {
+    localStorageName,
+    dailyReportDefaultFromDateDaysBeforeToday,
+    periodBase,
+    conversionStatus,
+    exportFileLocalizationNames,
+    periodExportLocalizationNames,
+    fixedExportHeaders
+} from '../../../../shared/constants';
+import {
+    ReportService,
+    CreativeService,
+    CampaignService,
+    SiteService,
+    DateRangePickerService,
+    MomentService,
+    LocalizationService,
+    FileService
+} from '../../../../shared/services';
+import {
+    ConversionReportConditions,
+    ConversionReport,
+    Item
+} from '../../../../shared/models'
+import {DateBasedReportComponent} from '../date-based-report.component';
+import {TranslateService} from 'ng2-translate';
 
-@Component( {
+@Component({
     templateUrl: 'conversion-report.component.html'
 })
 
 export class ConversionReportComponent extends DateBasedReportComponent {
-
-    // Goolge charts table
     conversionReports: ConversionReport[];
-    tableOptions: any;
-    
     conditions: ConversionReportConditions;
     periodBase = periodBase;
     conversionStatus = conversionStatus;
-    conversionReportColumnName = conversionReportColumnName;
-    dataNames: string[] = [];
-    tableColumnHeadName = ['Campaign', 'Transaction ID', 'Click Time', 'Conversion Time', 'Confirmation Time', 'Reward', 'Status'];
-    
+    selectedConversionTransactionId: string = "";
+    exportHeaders = fixedExportHeaders;
+
     constructor(
             private reportService: ReportService,
-            private googleChartsService: GoogleChartsService,
             creativeService: CreativeService,
             siteService: SiteService,
             campaignService: CampaignService,
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
-            private translate: TranslateService, private  loadTranslate: LoadTranslateService) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+            private translate: TranslateService,
+            private fileService: FileService,
+            private localizationService: LocalizationService) {
+        super(creativeService, siteService, campaignService, dateRangePickerService, momentService);
     }
-    
+
     ngOnInit() {
-        this.initColumnNames();
         this.initConditions();
         this.loadConditions( localStorageName.conversionReport );
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.loadCampaigns();
     }
-    
-    initColumnNames() {
-        for (var columnName in this.conversionReportColumnName) {
-            var isValueProperty = parseInt(columnName, 10) >= 0
-            if (isValueProperty) {
-                this.dataNames.push(this.conversionReportColumnName[columnName]);
-            }
-        }
-    }
-    
+
     initConditions() {
         let fromDate: string = this.momentService.getDateDaysBefore( dailyReportDefaultFromDateDaysBeforeToday );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new ConversionReportConditions( fromDate, toDate );
     }
-    
+
     showReport() {
         this.isLoading = true;
         this.isFailed = false;
-        this.reportService.getConversionReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
-            ( conversionReports: ConversionReport[] ) => {
-                localStorage.setItem( localStorageName.conversionReport, JSON.stringify( this.conditions ) );
+        this.reportService.getConversionReport(this.siteService.getCurrentSiteId(), this.conditions).subscribe(
+            (conversionReports: ConversionReport[]) => {
+                localStorage.setItem(localStorageName.conversionReport, JSON.stringify(this.conditions));
                 this.conversionReports = conversionReports;
-                this.drawTable();
                 this.isLoading = false;
             },
             error => {
@@ -77,29 +79,94 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             }
         );
     }
-    
-    selectConversionStatus(event) {
-        if (event.target.checked) {
-            this.conditions.selectedConversionStatus.push(event.target.value);
+
+    toggleConversion( conversionTransactionId: string ) {
+        if (this.selectedConversionTransactionId != conversionTransactionId) {
+            this.selectedConversionTransactionId = conversionTransactionId;
         } else {
-            let index = this.conditions.selectedConversionStatus.indexOf(event.target.value, 0);
-            if (index > -1) {
-                this.conditions.selectedConversionStatus.splice(index, 1);
-            }
+            this.selectedConversionTransactionId = '';
         }
     }
-    
-    drawTable() {
-        let data: any[][] = this.googleChartsService.jsonArrayToDataTable( this.conversionReports, this.dataNames );
-        this.googleChartsService.formatToDate( data, conversionReportColumnType.date );
-        this.loadTranslate.loadTranslate(this.tableColumnHeadName);
-        data.unshift(this.tableColumnHeadName);
 
-        this.tableOptions = {
-            chartType: googleChartsTable.chartType,
-            dataTable: data,
-            options: googleChartsTable.options
-        };
+
+    exportConversionReportDataToCSV() {
+        this.addAllParametersNameToHeader(this.conversionReports);
+        let dataWithFlattenedParameters: { [index: number]: Object } = this.flattenParametersOf(this.conversionReports);
+        let flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(dataWithFlattenedParameters, "products");
+        let dataForExport: { [index: number]: Object } = this.addHeadersToExportData(flattenData, this.exportHeaders);
+
+        let localizationParameters: { [key: string]: string } = {};
+        localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
+        localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toDate;
+
+        this.localizationService.localizeWithParameters(exportFileLocalizationNames.conversionReport, localizationParameters).subscribe(
+            fileName => {
+                this.fileService.downloadCSVFile(dataForExport, fileName);
+            });
+    }
+
+
+    flattenParametersOf(conversionReportWithFlattenedParameters: ConversionReport[]): { [index: number]: Object } {
+        let flattenedParameters: { [index: number]: Object } = [];
+        let currentIndex: number = 0;
+        for (let conversionReportItem in conversionReportWithFlattenedParameters) {
+            let flattenedConversionReportItem: Object = Object();
+            for (let columnName in conversionReportWithFlattenedParameters[conversionReportItem]) {
+                if (conversionReportWithFlattenedParameters[conversionReportItem][columnName] instanceof Object) {
+                    for (let index in conversionReportWithFlattenedParameters[conversionReportItem][columnName]) {
+                        if (conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].name) {
+                            flattenedConversionReportItem[conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].name] = conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].value ? conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].value: "-empty-parameter-";
+                        } else {
+                            flattenedConversionReportItem[columnName] = conversionReportWithFlattenedParameters[conversionReportItem][columnName];
+                        }
+                    }
+                } else {
+                    flattenedConversionReportItem[columnName] = conversionReportWithFlattenedParameters[conversionReportItem][columnName];
+                }
+            }
+            flattenedParameters[currentIndex++] = flattenedConversionReportItem;
+        }
+        return flattenedParameters;
+    }
+
+    addHeadersToExportData(flattenedData: { [index: number]: Object }, exportHeader: { [key: string]: string }): { [index: number]: Object } {
+        let exportData: { [index: number]: Object } = [];
+        let exportDataIndex: number = 1;
+        exportData[0] = this.localizeExportHeader(exportHeader);
+
+        for (let flattenedDataIndex in flattenedData) {
+            exportData[exportDataIndex] = [];
+            for (let headerIndex in exportHeader) {
+                exportData[exportDataIndex][headerIndex] = flattenedData[flattenedDataIndex][headerIndex] != null ? flattenedData[flattenedDataIndex][headerIndex] : " -- ";
+            }
+            exportDataIndex++;
+        }
+        return exportData;
+    }
+
+    localizeExportHeader(exportHeader: { [key: string]: string }): { [key: string]: string } {
+        for (let index in exportHeader) {
+            exportHeader[index] = this.localizationService.localize(exportHeader[index]);
+        }
+        return exportHeader;
+    }
+
+    addAllParametersNameToHeader(conversionReport: ConversionReport[]): void {
+        for (let index in conversionReport) {
+            for (let parameterIndex in conversionReport[index]["parameters"]) {
+              let parameterItem: Item = conversionReport[index]["parameters"][parameterIndex];
+              let isParameterNameNotInExportHeadersYet: boolean = true;
+                for (let currentHeaderName in this.exportHeaders) {
+                    if (this.exportHeaders[currentHeaderName] == parameterItem.name) {
+                        isParameterNameNotInExportHeadersYet = false;
+                        break;
+                    }
+                }
+                if(isParameterNameNotInExportHeadersYet){
+                    this.exportHeaders[parameterItem.name] = parameterItem.name;
+                } 
+            }
+        }
     }
 
 }

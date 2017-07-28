@@ -149,8 +149,11 @@
   "Failed to update the account.": "การอัพเดทล้มเหลว",
   "Cancel": "ยกเลิก",
   "Update": "อัพเดท",
+<<<<<<< HEAD
   "Passbook Photo": "Passbook Photo",
   "Identity Card Photo": "Identity Card Photo",
+=======
+>>>>>>> develop
 
   "__UPDATE PASSWORD__": "update-password.component.html",
   "Change Password": "เปลี่ยนรหัสผ่าน",
@@ -198,6 +201,26 @@
   "Preview": "แสดง",
   "Back": "ย้อนกลับ",
 
+  "__UPDATE POST BACK__": "update-postback.component.html",
+  "FIXED": "",
+  "CONVERSION_DATA": "",
+  "CONVERSION_PARAMTERS": "",
+  "BANNER_ID": "",
+  "CLICK_DATE": "",
+  "GOODS_ID": "",
+  "MERCHANT_CAMPAIGN_NAME": "",
+  "MERCHANT_CAMPAIGN_NO": "",
+  "PARTNER_SITE_NAME": "",
+  "PARTNER_SITE_NO": "",
+  "REFERER": "",
+  "SALES_DATE": "",
+  "SALES_LOG_STATUS": "",
+  "SALES_REWARD": "",
+  "SEQ_NO": "",
+  "TOTAL_PRICE": "",
+  "TOTAL_PRICE_REWARD": "",
+  "USER_AGENT": "",
+
   "__SHOW SITE__": "show-site.component.html",
   "Category": "ประเภท",
   "Failed to show a site.": "การแสดงไซต์ล้มเหลว",
@@ -237,7 +260,11 @@
   "Request Payment": "ต้องการการชำระเงิน",
   "Confirm Payment": "ยืนยันการชำระเงิน",
   "Report Problem": "แจ้งปัญหา",
+<<<<<<< HEAD
   "No payment data is available for this period.": "ไม่พบข้อมูลการชำระเงินในช่วงเวลานี้",
+=======
+  "No payment data is available for this period.": "No payment data is available for this period.",
+>>>>>>> develop
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "แคมเปญแอฟฟิลิเอท",
@@ -381,6 +408,9 @@
   "Custom Report": "รายงานที่กำหนดเอง",
   "Compare with": "เปรียบเทียบกับ",
   "Invoice": "Biên lai",
+  "Download Invoice": "Tải biên lai",
+  "Failed to download invoice": "Gặp lỗi khi tải.",
+  "Please select periods you want to download": "Vui lòng chọn khoảng thời gian muốn tải",
 
   "__DAILY REPORT__": "daily-report.component.html",
   "Daily Report": "รายงานรายวัน",

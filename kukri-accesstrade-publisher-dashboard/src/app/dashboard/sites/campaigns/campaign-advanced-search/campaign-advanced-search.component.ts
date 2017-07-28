@@ -1,10 +1,22 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ItemGroup, Item, Campaign, Checkbox } from '../../../../shared/models';
-import { categoryGroups, hasCategoryChildren, campaignTypes, affiliationStatuses, affiliationStatus, selfConversionRestriction, campaignTab, affiliationStatusLocalization } from '../../../../shared/constants';
+import {
+    categoryGroups,
+    hasCategoryChildren,
+    campaignTypes,
+    affiliationStatuses,
+    affiliationStatus,
+    selfConversionRestriction,
+    campaignTab,
+    affiliationStatusLocalization,
+    ResponseMessageAfterApplyCampaign,
+    ResponseStatusCodes
+} from '../../../../shared/constants';
 import { CampaignService, SiteService, CheckboxService, CampaignTabService } from '../../../../shared/services';
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
 import { TranslateService } from 'ng2-translate';
+import { Response } from "@angular/http";
 
 @Component( {
     templateUrl: 'campaign-advanced-search.component.html',
@@ -21,10 +33,11 @@ export class CampaignAdvancedSearchComponent {
     hasCategoryChildren: boolean = hasCategoryChildren;
     selectedCategories: ItemGroup[] = [];
 
-    campaigns: Campaign[] = [];
+    campaigns: Campaign[];
     isLoading: boolean;
     isFailed: boolean;
     isApplied: boolean;
+    responseMessage: string;
     affiliationStatusLocalization = affiliationStatusLocalization;
 
     constructor(
@@ -56,6 +69,13 @@ export class CampaignAdvancedSearchComponent {
 
         let selectedCampaignTypes: Checkbox[] = this.checkboxFilterPipe.transform( this.campaignTypes );
         let selectedAffiliationStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.affiliationStatuses );
+
+        if(selectedAffiliationStatuses.length == 0){
+            for (let affiliationStatus of this.affiliationStatuses){
+                this.addStatusCondition(affiliationStatus.name, selectedAffiliationStatuses);
+            }
+        }
+
         this.campaignService.searchCampaigns(
             this.siteService.getCurrentSiteId(),
             this.keyword,
@@ -91,25 +111,51 @@ export class CampaignAdvancedSearchComponent {
             }
         }
 
-        this.campaignService.applyCampaigns(siteId, selectedCampaignIds).subscribe(
-            ( isApplied: boolean ) => {
-                if (isApplied) {
-                    this.isApplied = isApplied;
+        this.campaignService.applyCampaignsAndGetResponseStatus( siteId, selectedCampaignIds ).subscribe(
+            ( responseStatus: number ) => {
+                if ( responseStatus ) {
+                    this.setMessageAfterApplyCampaign(responseStatus);
                     this.search();
                 } else {
-                    this.isFailed = true; 
-                    this.isLoading = false; 
+                    this.responseMessage = ResponseMessageAfterApplyCampaign.unknown;
+                    this.isFailed = true;
+                    this.isLoading = false;
                 }
             },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
+            (error: Response) => {
+                this.setMessageAfterApplyCampaign(error.status);
             }
         );
     }
-    
+
+    setMessageAfterApplyCampaign( status: number ): void {
+        this.responseMessage = ResponseMessageAfterApplyCampaign[status]? ResponseMessageAfterApplyCampaign[status] : ResponseMessageAfterApplyCampaign.unknown;
+        if( status == ResponseStatusCodes.ok || status == ResponseStatusCodes.accepted )
+        {
+            this.isFailed = false;
+            this.isApplied = true;
+        } else {
+            this.isFailed = true;
+            this.isLoading = false;
+        }
+    }
+
     showCampaign(id: number, name: string, tab: string, isAffiliated: boolean = true) {
         this.campaignTabService.selectCampaign(id, name, tab, isAffiliated);
     }
-
+    isStatusChecked(status:string, selectedAffiliationStatuses: Checkbox[]) : boolean{
+        for (let AffiliateStatus of selectedAffiliationStatuses){
+            if (AffiliateStatus.name == status && AffiliateStatus.value == true){
+                return true;
+            }
+        }
+        return false;
+    }
+    addStatusCondition(StatusName : string, selectedAffiliationStatuses: Checkbox[]) : void {
+        if(!this.isStatusChecked(StatusName, selectedAffiliationStatuses))
+        {
+            let checkBoxHolder : Checkbox = new Checkbox(StatusName, true);
+            selectedAffiliationStatuses.push(checkBoxHolder);
+        }
+    }
 }

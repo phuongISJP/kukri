@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 
-import { siteStatus } from "../shared/constants";
+import { siteStatus, availableLanguages, localStorageName } from "../shared/constants";
 import { Site } from "../shared/models";
 import { AuthService, SiteService } from '../shared/services';
 import { TranslateService } from 'ng2-translate';
-import {LanguageSwitchService} from "../shared/services/switch-lang/language-switch.service";
+import {LocalizationService} from "../shared/services/common/localization.service";
 
 @Component( {
     selector: 'body',
@@ -20,14 +20,17 @@ export class DashboardComponent {
     hasApprovedSite: boolean = false;
     currentLanguageName: string;
     langAvailable:{};
+
     constructor( private siteService: SiteService, private authService: AuthService,
-            private router:Router, private translate: TranslateService, private changeLang: LanguageSwitchService) {
+        private router:Router, private translate: TranslateService, private changeLang: LocalizationService) {
         this.isNavExpanded = true;
-        this.langAvailable = this.changeLang.availableLanguagesPublic;
+        this.langAvailable = availableLanguages;
     }
 
     ngOnInit() {
+
         this.setCurrentLanguageName();
+        localStorage[localStorageName.canShowNoActiveSitePopup] = Number(true);
         if ( this.siteService.getCurrentSiteId() ) {
             this.hasApprovedSite = true;
             this.isLoading = false;
@@ -67,4 +70,5 @@ export class DashboardComponent {
         this.changeLang.setLanguage(toLang);
         this.setCurrentLanguageName();
     }
+
 }
