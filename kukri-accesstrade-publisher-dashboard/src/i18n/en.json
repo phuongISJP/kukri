@@ -286,6 +286,7 @@
   "Html Link Code": "Html Link Code",
   "There are no banners available at the moment.": "There are no banners available at the moment.",
   "Copy": "Copy",
+  "Size": "Size",
 
   "__LIST CUSTOM CREATIVE__": "list-custom-creatives.component.html",
   "Failed to show the custom creatives.": "Failed to show the custom creatives.",

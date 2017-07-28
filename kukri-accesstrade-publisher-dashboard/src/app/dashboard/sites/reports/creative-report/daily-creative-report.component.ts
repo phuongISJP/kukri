@@ -1,7 +1,12 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
-import { DailyCreativeReports, DailyCreativeReport, DailyCreativeReportConditions, Item } from '../../../../shared/models';
+import {
+    DailyCreativeReports,
+    DailyCreativeReport,
+    DailyCreativeReportConditions,
+    Item
+} from '../../../../shared/models';
 import {
     customReportChartSeriesNames,
     reportColumnName,
@@ -9,9 +14,7 @@ import {
     dailyCreativeReportTableColumnNames,
     localStorageName,
     dailyReportDefaultFromDateDaysBeforeToday,
-    tablePageSizes,
-    exportFileLocalizationNames,
-    periodExportLocalizationNames
+    exportFileLocalizationNames
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -21,8 +24,8 @@ import {
     GoogleChartsService,
     DateRangePickerService,
     MomentService,
-    FileService,
-    LocalizationService
+    LocalizationService,
+    FileService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
@@ -46,11 +49,10 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
     comparisonChartSeriesName: string;
     chartOptions: any;
     currentTablePageSize: number;
-    tablePageSizes = tablePageSizes;
+    dailyCreativeReportTableColumnNames = dailyCreativeReportTableColumnNames;
+    exportFileLocalizationNames = exportFileLocalizationNames;
 
     constructor(
-        private reportService: ReportService,
-        private googleChartsService: GoogleChartsService,
         private route: ActivatedRoute,
         creativeService: CreativeService,
         siteService: SiteService,
@@ -58,9 +60,11 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
         private translate: TranslateService,
-        private fileService: FileService,
-        private localizationService: LocalizationService) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+        protected googleChartsService: GoogleChartsService,
+        protected reportService: ReportService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
@@ -149,24 +153,6 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
     setTablePageSize(size: number): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
-    }
-
-    exportTableToCSV(): void {
-        let dataTableHeader: string[]  = dailyCreativeReportTableColumnNames.slice();
-        let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, dailyCreativeReportTableColumnNames);
-        let numberOfDigitsAfterDot: number = 4;
-        this.reportService.fixNumberOfDigitsAfterDot(dataArrayTableToExport, numberOfDigitsAfterDot);
-        this.localizationService.localizeMultiple(dataTableHeader);
-        dataArrayTableToExport.unshift(dataTableHeader);
-
-        let localizationParameters: {[key:string] : string } = {};
-        localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
-        localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toDate;
-
-        this.localizationService.localizeWithParameters(exportFileLocalizationNames.creativeDailyReport, localizationParameters).subscribe(
-            fileName => {
-                this.fileService.downloadCSVFile(dataArrayTableToExport, fileName);
-            });
     }
 
     drawComparisonChart() {

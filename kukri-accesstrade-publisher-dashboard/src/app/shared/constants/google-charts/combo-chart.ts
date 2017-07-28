@@ -24,7 +24,7 @@ export module googleChartsComboChart {
         seriesType: 'line',
         series: {
             0: { targetAxisIndex: 0, color: googleChartsComboChartSeriesColor },
-            1: { targetAxisIndex: 1, color: googleChartsComboChartComparisonSeriesColor, type: 'bars' }
+            1: { targetAxisIndex: 1, color: googleChartsComboChartComparisonSeriesColor, type: 'line' }
         },
         legend: {
             position: 'none'

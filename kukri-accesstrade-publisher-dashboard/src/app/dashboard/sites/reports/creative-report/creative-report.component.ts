@@ -2,19 +2,14 @@ import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CreativeReport, CreativeReportConditions } from '../../../../shared/models';
 import {
-    googleChartsBarChartColumn,
     googleChartsBarChart,
-    googleChartsTable,
     reportColumnType,
     reportColumnName,
     creativeReportChartSeriesNames,
-    creativeReportTableColumnNames,
     localStorageName,
     dailyReportDefaultFromDateDaysBeforeToday,
-    tablePageSizes,
-    periodExportLocalizationNames,
     exportFileLocalizationNames,
-    fractionalDigitCountInExportedReport
+    creativeReportTableColumnNames
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -24,8 +19,8 @@ import {
     GoogleChartsService,
     DateRangePickerService,
     MomentService,
-    FileService,
-    LocalizationService
+    LocalizationService,
+    FileService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService, LangChangeEvent } from 'ng2-translate';
@@ -49,20 +44,21 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     barNumberOption: any = googleChartsBarChart.barNumberOption;
     isFullChartShown: boolean = false;
     currentTablePageSize: number;
-    tablePageSizes = tablePageSizes;
+    exportFileLocalizationNames = exportFileLocalizationNames;
+    creativeReportTableColumnNames = creativeReportTableColumnNames;
 
     constructor(
-        private reportService: ReportService,
-        private googleChartsService: GoogleChartsService,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService,
         private translate: TranslateService,
-        private fileService: FileService,
-        private localizationService: LocalizationService) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+        protected googleChartsService: GoogleChartsService,
+        protected reportService: ReportService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.creativeName];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
@@ -131,24 +127,6 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
     }
-
-    exportTableToCSV(): void {
-        let dataTableHeader: string[]  = creativeReportTableColumnNames.slice();
-        let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, creativeReportTableColumnNames);
-        this.reportService.roundNumericReportData(dataArrayTableToExport, fractionalDigitCountInExportedReport);
-        this.localizationService.localizeMultiple(dataTableHeader);
-        dataArrayTableToExport.unshift(dataTableHeader);
-
-        let localizationParameters: {[key:string] : string } = {};
-        localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
-        localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toDate;
-
-        this.localizationService.localizeWithParameters(exportFileLocalizationNames.creativeReport, localizationParameters).subscribe(
-            fileName => {
-                this.fileService.downloadCSVFile(dataArrayTableToExport, fileName);
-            });
-    }
-
 
     drawBarChart() {
         let isColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.chartSeriesName ) >= 0;
