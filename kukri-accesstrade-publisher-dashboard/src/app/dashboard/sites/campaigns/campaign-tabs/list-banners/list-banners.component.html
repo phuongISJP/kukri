@@ -24,7 +24,7 @@
       </td>
       <td class="col-md-2">
 		<button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="selectedBanners[i].imageLink" (onClip)="onCopy($event, selectedBanners[i], bannerGroup)"></button>
-		<button *ngIf="isCustomCreativeAvailable" class="btn btn-success fa fa-gears icon" title="customize" type="button" (click)="customize( selectedBanners[i].landingUrl, selectedBanners[i].imageUrl )"></button>
+		<button *ngIf="isCustomCreativeAvailable" class="btn btn-success fa fa-gears icon" title="{{'customize' | translate}}" type="button" (click)="customize( selectedBanners[i].landingUrl, selectedBanners[i].imageUrl )"></button>
       </td>
     </tr>
     <tr *ngIf="bannerGroups?.length == 0">
