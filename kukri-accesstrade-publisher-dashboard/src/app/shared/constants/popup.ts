@@ -11,5 +11,5 @@ export module defaultPopupActionsButtonName{
 export module defaultPopupOptions{
     export const infoTitle: string = "Info";
     export const confirmationTitle: string = "Confirmation";
-    export const affiliateApplicationConfirmationMessage: string = "I have read and accepted all promoting conditions of selected campaigns";
+    export const affiliateApplicationConfirmationMessage: string = "I have read and accepted all promoting conditions of the selected campaigns";
 }
