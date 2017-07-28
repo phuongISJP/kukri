@@ -301,6 +301,7 @@
   "Available": "Có thể đăng ký",
   "Affiliated": "Đã chấp nhận",
   "Applied": "Đã đăng ký",
+  "I have read and accepted all promoting conditions of the selected campaigns": "Tôi đã đọc và chấp nhận các điều kiện tham gia của campaign đã chọn.",
 
   "__CAMPAIGNS TABS__": "campaign-tabs.component.html",
   "Close": "Đóng",
@@ -316,6 +317,7 @@
   "show_quick_link_alert_success:": "Đã copy link  {{show_quick_link_url}}",
   "Quick Link URL": "Link nhanh URL",
   "No quick link is available for this campaign.": "Không có Link nhanh nào cho Campaign này.",
+  "customize": "Tùy chỉnh",
 
   "__LIST CUSTOM CREATIVE__": "list-custom-creatives.component.html",
   "Failed to show the custom creatives.": "Phát sinh lỗi hiển thị tùy chỉnh Creatives",
@@ -336,7 +338,7 @@
   "Affiliate Link": "Đường dẫn Affiliate",
   "Text Link Code": "Mã đường dẫn",
   "Banner Link Code": "Mã đường dẫn Banner",
-  "Custom Creatives": "Tùy chỉnh",
+  "Custom Creatives": "Tùy chỉnh Creative",
   "Text Links": "Đường dẫn",
   "Banners": "Banners",
   "Size": "Kích cỡ",
