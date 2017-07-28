@@ -15,7 +15,11 @@ export class ShowQuickLinkComponent {
     campaignId: number;
     quickLinkUrl: string;
 
-    constructor( private route: ActivatedRoute, private creativeService: CreativeService, private siteService: SiteService, private translate: TranslateService ) { }
+    constructor( 
+            private route: ActivatedRoute, 
+            private creativeService: CreativeService, 
+            private siteService: SiteService, 
+            private translate: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;
