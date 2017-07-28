@@ -34,7 +34,6 @@ export module affiliationStatusIconClass {
     export const applying: string = 'btn-primary ion-ios-clock';
     export const approved: string = 'btn-info ion-checkmark';
     export const rejected: string = 'btn-danger ion-close';
-    export const canceled: string = 'btn-danger ion-close';
 };
 
 /**
