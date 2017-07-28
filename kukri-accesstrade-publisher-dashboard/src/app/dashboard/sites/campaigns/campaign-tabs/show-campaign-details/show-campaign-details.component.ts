@@ -34,6 +34,7 @@ export class ShowCampaignDetailsComponent {
 
     ngOnInit() {
         this.isLoading = true;
+        this.isApplicationConfirmationPopupAllowed = false;
         this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
         this.campaignService.getCampaignDetails(this.siteService.getCurrentSiteId(), this.campaignId)
             .subscribe((campaign: Campaign) => {
