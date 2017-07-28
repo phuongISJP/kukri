@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MonthlyReports, MonthlyReport, MonthlyReportConditions } from '../../../../shared/models';
 import {
-    googleChartsTable,
     reportColumnName,
     reportColumnType,
     monthlyReportTableColumnNames,
@@ -11,8 +10,6 @@ import {
     monthlyReportDefaultFromMonthsBefore,
     tablePageSizes,
     exportFileLocalizationNames,
-    periodExportLocalizationNames,
-    fractionalDigitCountInExportedReport
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -48,19 +45,21 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     chartOptions: any;
     currentTablePageSize: number;
     tablePageSizes = tablePageSizes;
+    exportFileLocalizationNames = exportFileLocalizationNames;
+    monthlyReportTableColumnNames = monthlyReportTableColumnNames;
 
     constructor(
-        private reportService: ReportService,
-        private googleChartsService: GoogleChartsService,
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
         private translate: TranslateService,
-        private fileService: FileService,
-        private localizationService: LocalizationService) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+        protected googleChartsService: GoogleChartsService,
+        protected reportService: ReportService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.month];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
@@ -158,23 +157,6 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     setTablePageSize(size: number): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
-    }
-
-    exportTableToCSV(): void {
-        let reportHeader: string[]  = monthlyReportTableColumnNames.slice();
-        let reportToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, monthlyReportTableColumnNames);
-        this.reportService.roundNumericReportData(reportToExport, fractionalDigitCountInExportedReport);
-        this.localizationService.localizeMultiple(reportHeader);
-        reportToExport.unshift(reportHeader);
-
-        let localizationParameters: {[key:string] : string } = {};
-        localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromMonth;
-        localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toMonth;
-
-        this.localizationService.localizeWithParameters(exportFileLocalizationNames.monthlyReport, localizationParameters).subscribe(
-            fileName => {
-                this.fileService.downloadCSVFile(reportToExport, fileName);
-            });
     }
 
     updateReportTableAndChartOnLanguageChange(){

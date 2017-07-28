@@ -2,16 +2,13 @@ import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MonthlyDeviceReport, MonthlyDeviceReportConditions } from '../../../../shared/models';
 import {
-    googleChartsTable,
     reportColumnName,
+    localStorageName,
+    tablePageSizes,
+    exportFileLocalizationNames,
     monthlyDeviceReportTableColumnNames,
     monthlyDeviceReportChartSeriesNames,
-    localStorageName,
-    monthlyReportDefaultFromMonthsBefore,
-    periodExportLocalizationNames,
-    exportFileLocalizationNames,
-    tablePageSizes,
-    fractionalDigitCountInExportedReport
+    monthlyReportDefaultFromMonthsBefore
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -33,7 +30,7 @@ import { TranslateService, LangChangeEvent } from 'ng2-translate';
 
 export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     conditions: MonthlyDeviceReportConditions;
-
+    needToBeFlattenedReportPropertyName: string = "report";
     // Goolge charts table
     report: MonthlyDeviceReport[];
     tableOptions: any;
@@ -47,19 +44,21 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     comparisonChartOptions: any;
     currentTablePageSize: number;
     tablePageSizes = tablePageSizes;
+    monthlyDeviceReportTableColumnNames = monthlyDeviceReportTableColumnNames;
+    exportFileLocalizationNames = exportFileLocalizationNames;
 
     constructor(
-        private reportService: ReportService,
-        private googleChartsService: GoogleChartsService,
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService, 
         private translate: TranslateService,
-        private localizationService: LocalizationService,
-        private fileService: FileService ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+        protected googleChartsService: GoogleChartsService,
+        protected reportService: ReportService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.month];
         this.chartSeriesName = reportColumnName[reportColumnName.impressions];
@@ -134,42 +133,6 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         this.drawTable();
     }
     
-    exportTableToCSV(): void {
-        let flattenedData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(this.report, "report");
-        let dataForExport: { [key: number]: Object } = this.addHeadersToExportData(flattenedData, monthlyDeviceReportTableColumnNames.slice());
-        this.reportService.roundNumericReportData(dataForExport, fractionalDigitCountInExportedReport);
-        let localizationParameters: { [key:string] : string } = {};
-        localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromMonth;
-        localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toMonth;
-
-        this.localizationService.localizeWithParameters(exportFileLocalizationNames.monthlyDeviceReport, localizationParameters).subscribe(
-            fileName => {
-                this.fileService.downloadCSVFile(dataForExport, fileName);
-            });
-    }
-    
-    addHeadersToExportData(flattenedData: { [index: number]: Object }, exportHeader: string[]): string[][] {
-        let exportData: string[][] = [];
-        let exportDataIndex: number = 1;
-        let localizedExportHeader: string[] = this.localizeExportHeader(exportHeader.slice());
-        exportData.push(localizedExportHeader); 
-        for(let flattenedDataIndex in flattenedData) {
-          exportData[exportDataIndex] = [];
-          for(let headerKey of exportHeader) {
-            exportData[exportDataIndex][headerKey] = flattenedData[flattenedDataIndex][headerKey] != null ? flattenedData[flattenedDataIndex][headerKey] : "--"; 
-          }
-          exportDataIndex++;
-        }
-        return exportData;
-    }
-    
-    localizeExportHeader(exportHeader: string[]): string[] {
-        for (let index in exportHeader) {
-            exportHeader[index] = this.localizationService.localize(exportHeader[index]);
-        }
-        return exportHeader;
-    }
-
     updateReportTableAndChartOnLanguageChange(){
         this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
             if(this.tableOptions){

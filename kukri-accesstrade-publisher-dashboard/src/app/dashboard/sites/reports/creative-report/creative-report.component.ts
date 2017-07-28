@@ -1,8 +1,25 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CreativeReport, CreativeReportConditions } from '../../../../shared/models';
-import { googleChartsBarChartColumn, googleChartsBarChart, googleChartsTable, reportColumnType, reportColumnName, creativeReportChartSeriesNames, creativeReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
-import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
+import {
+    googleChartsBarChart,
+    reportColumnType,
+    reportColumnName,
+    creativeReportChartSeriesNames,
+    localStorageName,
+    dailyReportDefaultFromDateDaysBeforeToday
+} from '../../../../shared/constants';
+import {
+    ReportService,
+    CampaignService,
+    CreativeService,
+    SiteService,
+    GoogleChartsService,
+    DateRangePickerService,
+    MomentService,
+    LocalizationService,
+    FileService
+} from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
 
@@ -25,15 +42,17 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     barNumberOption: any = googleChartsBarChart.barNumberOption;
     isFullChartShown: boolean = false;
     constructor(
-        private reportService: ReportService,
-        private googleChartsService: GoogleChartsService,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService,
-        private translate: TranslateService) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+        private translate: TranslateService,
+        protected googleChartsService: GoogleChartsService,
+        protected reportService: ReportService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.creativeName];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
