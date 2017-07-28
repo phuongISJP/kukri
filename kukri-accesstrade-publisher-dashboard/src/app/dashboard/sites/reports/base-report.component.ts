@@ -156,18 +156,18 @@ export class BaseReportComponent {
         }
     }
 
-    exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string, isNeedToBeFlatten: boolean = false, needToBeFlattenedReportPropertyName: string = "" ): void {
+    exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string, reportPropertyNameToFlatten: string = "" ): void {
         let reportHeaderClone: string[] = reportHeader.slice();
-        let dataArrayTableToExport: string[][] = [];
-        if(isNeedToBeFlatten && needToBeFlattenedReportPropertyName){
-            let flattenedData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(report, needToBeFlattenedReportPropertyName);
-            dataArrayTableToExport = this.reportService.addHeadersToExportData(flattenedData, reportHeader.slice());
-        }else{
-            dataArrayTableToExport = this.googleChartsService.jsonArrayToDataTable( report, reportHeader.slice() )
+        let reportToExport: string[][] = [];
+        if ( reportPropertyNameToFlatten ) {
+            let flattenedData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport( report, reportPropertyNameToFlatten );
+            reportToExport = this.reportService.addHeadersToExportData( flattenedData, reportHeader.slice() );
+        } else {
+            reportToExport = this.googleChartsService.jsonArrayToDataTable( report, reportHeader.slice() );
             this.localizationService.localizeMultiple( reportHeaderClone );
-            dataArrayTableToExport.unshift( reportHeaderClone );
+            reportToExport.unshift( reportHeaderClone );
         }
-        this.reportService.roundNumericReportData( dataArrayTableToExport, fractionalDigitCountInExportedReport );
+        this.reportService.roundNumericReportData( reportToExport, fractionalDigitCountInExportedReport );
 
         let localizationParameters: { [key: string]: string } = {};
         localizationParameters [ periodExportLocalizationNames.periodFrom ] = periodFrom;
@@ -175,7 +175,7 @@ export class BaseReportComponent {
 
         this.localizationService.localizeWithParameters( exportFileName, localizationParameters ).subscribe(
             fileName => {
-                this.fileService.downloadCSVFile( dataArrayTableToExport, fileName );
+                this.fileService.downloadCSVFile( reportToExport, fileName );
             } );
     }
 

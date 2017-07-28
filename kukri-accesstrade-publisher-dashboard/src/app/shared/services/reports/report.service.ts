@@ -278,38 +278,25 @@ export class ReportService {
 
     /**
      *  Add headers to Export Data and base on headers to get suitable data;
-     * @param flattenedData
+     * @param rawReport
      * @param exportHeader
      * @returns {string[][]}
      */
-    addHeadersToExportData(flattenedData: { [index: number]: Object }, exportHeader: string[]): string[][] {
+    addHeadersToExportData(rawReport: { [index: number]: Object }, exportHeader: string[]): string[][] {
         let exportData: string[][] = [];
         let exportDataIndex: number = 1;
         let localizedExportHeader: string[] = exportHeader.slice();
         this.localizationService.localizeMultiple(localizedExportHeader);
         exportData.push(localizedExportHeader);
-        for(let flattenedDataIndex in flattenedData) {
+        for(let rawReportIndex in rawReport) {
             exportData[exportDataIndex] = [];
             for(let headerKey of exportHeader) {
-                exportData[exportDataIndex][headerKey] = flattenedData[flattenedDataIndex][headerKey] != null ? flattenedData[flattenedDataIndex][headerKey] : "--";
+                exportData[exportDataIndex][headerKey] = rawReport[rawReportIndex][headerKey] != null ? rawReport[rawReportIndex][headerKey] : "--";
             }
             exportDataIndex++;
         }
         return exportData;
     }
-
-    /**
-     * Localize Export Header
-     * @param exportHeader
-     * @returns {string[]}
-     */
-    localizeExportHeader(exportHeader: string[]): string[] {
-        for (let index in exportHeader) {
-            exportHeader[index] = this.localizationService.localize(exportHeader[index]);
-        }
-        return exportHeader;
-    }
-
 
 }
 
