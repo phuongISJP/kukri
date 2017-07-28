@@ -25,6 +25,7 @@ import {
 } from '../../../../shared/models'
 import {DateBasedReportComponent} from '../date-based-report.component';
 import {TranslateService} from 'ng2-translate';
+import { GoogleChartsService } from "../../../../shared/services/common/google-charts.service";
 
 @Component({
     templateUrl: 'conversion-report.component.html'
@@ -39,16 +40,17 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     exportHeaders = fixedExportHeaders;
 
     constructor(
-            private reportService: ReportService,
             creativeService: CreativeService,
             siteService: SiteService,
             campaignService: CampaignService,
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
             private translate: TranslateService,
-            private fileService: FileService,
-            private localizationService: LocalizationService) {
-        super(creativeService, siteService, campaignService, dateRangePickerService, momentService);
+            protected googleChartsService: GoogleChartsService,
+            protected reportService: ReportService,
+            protected localizationService: LocalizationService,
+            protected fileService: FileService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
     }
 
     ngOnInit() {
