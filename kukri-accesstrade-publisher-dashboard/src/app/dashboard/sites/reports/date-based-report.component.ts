@@ -1,6 +1,9 @@
-import { Component } from '@angular/core';
 import { BaseReportComponent } from './base-report.component';
 import { CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService } from '../../../shared/services';
+import { GoogleChartsService } from "../../../shared/services/common/google-charts.service";
+import { ReportService } from "../../../shared/services/reports/report.service";
+import { LocalizationService } from "../../../shared/services/common/localization.service";
+import { FileService } from "../../../shared/services/common/file.service";
 
 export class DateBasedReportComponent extends BaseReportComponent {
     dateRangePicker: any;
@@ -12,8 +15,12 @@ export class DateBasedReportComponent extends BaseReportComponent {
         siteService: SiteService,
         campaignService: CampaignService,
         protected dateRangePickerService: DateRangePickerService,
-        protected momentService: MomentService ) {
-        super( creativeService, siteService, campaignService );
+        protected momentService: MomentService,
+        protected googleChartsService: GoogleChartsService,
+        protected reportService: ReportService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService) {
+        super( creativeService, siteService, campaignService, googleChartsService, reportService, localizationService, fileService );
     }
     
     initDateRangePicker( fromDate: string, toDate: string ) {
