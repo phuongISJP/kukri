@@ -30,7 +30,8 @@ import { TranslateService, LangChangeEvent } from 'ng2-translate';
 
 export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     conditions: MonthlyDeviceReportConditions;
-
+    isNeedToBeFlatten: boolean = true;
+    needToBeFlattenedReportPropertyName: string = "report";
     // Goolge charts table
     report: MonthlyDeviceReport[];
     tableOptions: any;

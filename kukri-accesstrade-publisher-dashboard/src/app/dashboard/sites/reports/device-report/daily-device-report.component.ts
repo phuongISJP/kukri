@@ -45,6 +45,8 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     tablePageSizes = tablePageSizes;
     dailyDeviceReportTableColumnNames = dailyDeviceReportTableColumnNames;
     exportFileLocalizationNames = exportFileLocalizationNames;
+    isNeedToBeFlatten: boolean = true;
+    needToBeFlattenedReportPropertyName: string = "report";
 
     constructor(
         private route: ActivatedRoute,

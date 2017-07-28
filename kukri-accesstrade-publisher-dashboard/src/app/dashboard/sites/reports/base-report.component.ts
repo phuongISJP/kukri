@@ -156,11 +156,11 @@ export class BaseReportComponent {
         }
     }
 
-    exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string, isNeedToBeFlatten: boolean = false, needToBeFlattenedPropertyName: string = "" ): void {
+    exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string, isNeedToBeFlatten: boolean = false, needToBeFlattenedReportPropertyName: string = "" ): void {
         let reportHeaderClone: string[] = reportHeader.slice();
         let dataArrayTableToExport: string[][] = [];
-        if(isNeedToBeFlatten && needToBeFlattenedPropertyName){
-            let flattenedData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(report, needToBeFlattenedPropertyName);
+        if(isNeedToBeFlatten && needToBeFlattenedReportPropertyName){
+            let flattenedData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(report, needToBeFlattenedReportPropertyName);
             dataArrayTableToExport = this.reportService.addHeadersToExportData(flattenedData, reportHeader.slice());
         }else{
             dataArrayTableToExport = this.googleChartsService.jsonArrayToDataTable( report, reportHeader.slice() )
