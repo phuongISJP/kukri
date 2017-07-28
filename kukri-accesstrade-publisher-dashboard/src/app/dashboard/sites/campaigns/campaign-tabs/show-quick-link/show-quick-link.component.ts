@@ -22,7 +22,7 @@ export class ShowQuickLinkComponent {
         
         this.creativeService.getQuickLink(this.siteService.getCurrentSiteId(), Number( this.campaignId ))
             .subscribe(( quickLink: QuickLink ) => {
-                this.quickLinkUrl = quickLink.affiliateLink
+                this.quickLinkUrl = quickLink.affiliateLink;
                 this.isLoading = false;
             }, error => {
                 this.isFailed = true;
