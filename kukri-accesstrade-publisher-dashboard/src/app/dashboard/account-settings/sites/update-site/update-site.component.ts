@@ -25,7 +25,7 @@ export class UpdateSiteComponent {
 
     constructor( private router: Router, private route: ActivatedRoute, private siteService: SiteService, private translate: TranslateService ) {
         this.siteService.getRawSiteCategories().subscribe( rawCategories => {
-            this.categoryGroups = this.siteService.modifyStructureToGetWellWithMultiSelector( rawCategories )
+            this.categoryGroups = this.siteService.modifyToItemGroupStructure( rawCategories )
         } );
 
     }

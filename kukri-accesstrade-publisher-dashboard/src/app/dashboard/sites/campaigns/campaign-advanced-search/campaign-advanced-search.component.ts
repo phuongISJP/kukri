@@ -53,7 +53,7 @@ export class CampaignAdvancedSearchComponent {
         this.affiliationStatuses = this.checkboxService.initCheckboxes( affiliationStatuses );
 
         this.siteService.getRawSiteCategories().subscribe( rawCategories => {
-            this.categoryGroups = this.siteService.modifyStructureToGetWellWithMultiSelector( rawCategories )
+            this.categoryGroups = this.siteService.modifyToItemGroupStructure( rawCategories )
         } );
 
         this.route.params.subscribe( params => {

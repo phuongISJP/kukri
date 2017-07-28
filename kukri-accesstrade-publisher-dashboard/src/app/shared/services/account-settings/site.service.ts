@@ -112,7 +112,7 @@ export class SiteService {
      * @param rawSiteCategories
      * @returns {ItemGroup[]}
      */
-    modifyStructureToGetWellWithMultiSelector( rawSiteCategories: Object ): ItemGroup[] {
+    modifyToItemGroupStructure( rawSiteCategories: Object ): ItemGroup[] {
         let siteCategories: ItemGroup[] = [];
         for ( let siteCategoryKey in rawSiteCategories ) {
             siteCategories[ siteCategoryKey ] = new ItemGroup;
