@@ -17,6 +17,7 @@ export class ListBannersComponent {
     campaignId: number;
     campaignName: string;
     bannerGroups: BannerGroup[];
+    selectedBanners: Banner[];
     isCustomCreativeAvailable: boolean = false;
 
     constructor(
@@ -32,6 +33,14 @@ export class ListBannersComponent {
         this.creativeService.listBanners( this.siteService.getCurrentSiteId(), this.campaignId )
             .subscribe(( bannerGroups: BannerGroup[] ) => {
                 this.bannerGroups = bannerGroups;
+                this.selectedBanners = new Array(this.bannerGroups.length);
+             
+                for ( let i: number = 0; i < this.bannerGroups.length; i++ ) {
+                    if ( this.bannerGroups[i].creatives && this.bannerGroups[i].creatives.length > 0 ) {
+                        this.selectedBanners[i] = this.bannerGroups[i].creatives[0];
+                    }
+                }
+                
                 this.isLoading = false;
             }, error => {
                 this.isFailed = true;
