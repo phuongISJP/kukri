@@ -56,7 +56,8 @@
             <th class="col-md-2 text-center"><button class="btn btn-success" type="button" (click)="showConfirmationBeforeApplying()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button></th>
             <th class="col-md-2">{{"Campaign" | translate}}</th>
             <th class="col-md-2 hidden-xs">{{"Name" | translate}}</th>
-            <th class="col-md-2 hidden-xs">{{"Status" | translate}}</th>
+            <th class="col-md-1 hidden-xs">{{"Status" | translate}}</th>
+            <th class="col-md-1 hidden-xs">{{"Creatives" | translate}}</th>
             <th class="col-md-2 hidden-xs">{{"Reward" | translate}}</th>
             <th class="col-md-2 hidden-xs">{{"Categories" | translate}}</th>
           </tr>
@@ -77,11 +78,19 @@
                 </a>
               </span></td>
             <td class="col-md-2 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, campaign.affiliationStatus == affiliationStatus.approved)">{{campaign.name}}</a></td>
-            <td class="col-md-2 hidden-xs">
+            <td class="col-md-1 hidden-xs">
               <button type="button" class="btn ion btn-icon-circle icon {{campaign.affiliationStatus | affiliationStatusIconClass}}" title="{{campaign.affiliationStatus}}"></button>
             </td>
-            <td class="col-md-2 hidden-xs" [innerHtml]="campaign.defaultRewards | rewards"></td>
+            <td class="col-md-1 hidden-xs">
+              <h3 *ngIf="campaign.affiliationStatus == affiliationStatus.approved">
+                <button type="button" class="btn btn-primary fa fa-link icon" title='{{"Quick Link" | translate}}'  (click)="showCampaign(campaign.id, campaign.name, campaignTab.quickLink)"></button>
+              </h3>
+            </td>
+            <td class="col-md-2 hidden-xs">{{campaign.defaultRewards | rewards}}</td>
             <td class="col-md-2 hidden-xs">{{campaign.categories | itemNames: ', '}}</td>
+          </tr>
+          <tr *ngIf="campaigns.length == 0">
+            <td colspan="6">{{"No campaigns found at the moment." | translate}}</td>
           </tr>
         </tbody>
       </table>

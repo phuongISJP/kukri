@@ -3,7 +3,16 @@ import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
 import { ApiService } from '../common';
-import { Campaign, TextLink, SeoContent, BannerGroup, CustomCreative, ItemGroup, AcceptedUrls, ProductFeed } from '../../models';
+import { 
+    Campaign, 
+    TextLink, 
+    SeoContent, 
+    BannerGroup, 
+    CustomCreative, 
+    ItemGroup, 
+    AcceptedUrls, 
+    ProductFeed,
+    QuickLink } from '../../models';
 
 @Injectable()
 export class CreativeService {
@@ -49,7 +58,11 @@ export class CreativeService {
         return this.apiService.getData( `/v1/campaigns/${campaignId}/creatives/special/availability?siteId=${siteId}` );
     }
     
-    getProductFeedUrl( siteId: number, campaignId: number): Observable<ProductFeed> {
+    getProductFeedUrl( siteId: number, campaignId: number ): Observable<ProductFeed> {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/productfeed/url` );
+    }
+    
+    getQuickLink( siteId: number, campaignId: number ): Observable<QuickLink> {
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/quicklink` );
     }
 }

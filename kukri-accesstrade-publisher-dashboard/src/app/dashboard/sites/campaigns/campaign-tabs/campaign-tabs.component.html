@@ -13,37 +13,43 @@
           <li [class.active]="selectedCampaignTab == campaignTab.details">
             <a href="javascript:;" (click)="showTab(campaignTab.details)">
               <i class="fa fa-list-alt">&nbsp;</i>
-              Details
+              {{"Details" | translate}}
+            </a>
+          </li>
+          <li *ngIf="isAffiliatedCampaign" [class.active]="selectedCampaignTab == campaignTab.quickLink">
+            <a href="javascript:;" (click)="showTab(campaignTab.quickLink)">
+              <i class="fa fa-flash">&nbsp;</i>
+              {{"Quick Link" | translate}}
             </a>
           </li>
           <li *ngIf="isAffiliatedCampaign" [class.active]="selectedCampaignTab == campaignTab.banners">
             <a href="javascript:;" (click)="showTab(campaignTab.banners)">
               <i class="fa fa-photo">&nbsp;</i>
-              Banners
-            </a>
-          </li>
-          <li *ngIf="isAffiliatedCampaign" [class.active]="selectedCampaignTab == campaignTab.textLinks">
-            <a href="javascript:;" (click)="showTab(campaignTab.textLinks)">
-              <i class="fa fa-pencil">&nbsp;</i>
-              Text Links
+              {{"Banners" | translate}}
             </a>
           </li>
           <li *ngIf="isCustomCreativeAvailable" [class.active]="selectedCampaignTab == campaignTab.customCreatives">
             <a href="javascript:;" (click)="showTab(campaignTab.customCreatives)">
               <i class="fa fa-gears">&nbsp;</i>
-              Custom Creatives
+              {{"Custom Creatives" | translate}}
             </a>
           </li>
           <li *ngIf="isProductFeedAvailable" [class.active]="selectedCampaignTab == campaignTab.productFeed">
             <a href="javascript:;" (click)="showTab(campaignTab.productFeed)">
               <i class="fa fa-gift">&nbsp;</i>
-              Product Feed
+              {{"Product Feed" | translate}}
             </a>
           </li>
           <li *ngIf="isSeoContentAvailable" [class.active]="selectedCampaignTab == campaignTab.seoContent">
             <a href="javascript:;" (click)="showTab(campaignTab.seoContent)">
               <i class="fa fa-search">&nbsp;</i>
-              SEO Contents
+              {{"SEO Contents" | translate}}
+            </a>
+          </li>
+          <li *ngIf="isAffiliatedCampaign" [class.active]="selectedCampaignTab == campaignTab.textLinks">
+            <a href="javascript:;" (click)="showTab(campaignTab.textLinks)">
+              <i class="fa fa-pencil">&nbsp;</i>
+              {{"Text Links" | translate}}
             </a>
           </li>
         </ul>
