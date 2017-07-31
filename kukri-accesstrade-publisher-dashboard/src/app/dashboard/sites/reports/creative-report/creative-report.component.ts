@@ -7,7 +7,9 @@ import {
     reportColumnName,
     creativeReportChartSeriesNames,
     localStorageName,
-    dailyReportDefaultFromDateDaysBeforeToday
+    dailyReportDefaultFromDateDaysBeforeToday,
+    exportFileLocalizationNames,
+    creativeReportTableColumnNames
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -21,7 +23,7 @@ import {
     FileService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService, LangChangeEvent } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'creative-report.component.html'
@@ -41,6 +43,10 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     chartOptions: any;
     barNumberOption: any = googleChartsBarChart.barNumberOption;
     isFullChartShown: boolean = false;
+    currentTablePageSize: number;
+    exportFileLocalizationNames = exportFileLocalizationNames;
+    creativeReportTableColumnNames = creativeReportTableColumnNames;
+
     constructor(
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
@@ -64,6 +70,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         this.loadConditions( localStorageName.creativeReport );
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.loadCampaigns();
+        this.updateReportTableAndChartOnLanguageChange();
     }
 
     initConditions() {
@@ -113,6 +120,12 @@ export class CreativeReportComponent extends DateBasedReportComponent {
 
     drawTable() {
         this.tableOptions = this.googleChartsService.getCreativeTableOptions( this.report );
+        this.currentTablePageSize = this.tableOptions.options.pageSize;
+    }
+
+    setTablePageSize(size: number): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
     }
 
     drawBarChart() {
@@ -137,4 +150,14 @@ export class CreativeReportComponent extends DateBasedReportComponent {
             }
         }
     }
+
+    updateReportTableAndChartOnLanguageChange(){
+        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
+            if(this.tableOptions){
+                this.drawTable();
+                this.drawBarChart();
+            }
+        });
+    }
+
 }

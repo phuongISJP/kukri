@@ -4,7 +4,6 @@ import { MonthlyDeviceReport, MonthlyDeviceReportConditions } from '../../../../
 import {
     reportColumnName,
     localStorageName,
-    tablePageSizes,
     exportFileLocalizationNames,
     monthlyDeviceReportTableColumnNames,
     monthlyDeviceReportChartSeriesNames,
@@ -43,7 +42,6 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     chartOptions: any;
     comparisonChartOptions: any;
     currentTablePageSize: number;
-    tablePageSizes = tablePageSizes;
     monthlyDeviceReportTableColumnNames = monthlyDeviceReportTableColumnNames;
     exportFileLocalizationNames = exportFileLocalizationNames;
 

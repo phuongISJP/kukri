@@ -23,6 +23,7 @@ export class BaseReportComponent {
     // Radio buttons
     conversionStatus = conversionStatus;
     deviceTypes = deviceTypes;
+    tablePageSizes = tablePageSizes;
 
     // Autocomplete inputs
     campaignsForSelector: ItemGroup[] = [];

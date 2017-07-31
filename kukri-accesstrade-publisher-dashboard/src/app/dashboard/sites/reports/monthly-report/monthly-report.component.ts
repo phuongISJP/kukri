@@ -8,7 +8,6 @@ import {
     monthlyReportChartSeriesNames,
     localStorageName,
     monthlyReportDefaultFromMonthsBefore,
-    tablePageSizes,
     exportFileLocalizationNames,
 } from '../../../../shared/constants';
 import {
@@ -44,7 +43,6 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     comparisonChartSeriesName: string;
     chartOptions: any;
     currentTablePageSize: number;
-    tablePageSizes = tablePageSizes;
     exportFileLocalizationNames = exportFileLocalizationNames;
     monthlyReportTableColumnNames = monthlyReportTableColumnNames;
 

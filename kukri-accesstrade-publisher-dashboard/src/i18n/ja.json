@@ -10,6 +10,7 @@
   "DailyDeviceReport {}": "日別デバイスレポート {{periodFrom}}-{{periodTo}}",
   "MonthlyDeviceReport {}": "月別デバイスレポート {{periodFrom}}-{{periodTo}}",
   "CreativeReport {}": "クリエイティブレポート {{periodFrom}}-{{periodTo}}",
+  "CreativeDailyReport {}": "クリエイティブレポート {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "カスタムレポート {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "成果レポート {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "はい",

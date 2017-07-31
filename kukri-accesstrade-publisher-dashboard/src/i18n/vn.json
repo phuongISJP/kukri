@@ -10,11 +10,11 @@
   "DailyDeviceReport {}": "Báo cáo device theo ngày {{periodFrom}}-{{periodTo}}",
   "MonthlyDeviceReport {}": "Báo cáo device theo tháng {{periodFrom}}-{{periodTo}}",
   "CreativeReport {}": "Báo cáo theo Creatives {{periodFrom}}-{{periodTo}}",
+  "CreativeDailyReport {}": "Báo cáo theo ngày Creatives  {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "Báo cáo tự chọn {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "Báo cáo thành quả {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "Đồng ý",
   "no-dialog": "Không",
-
 
   "___VALIDATION___": "",
   "Required": "Bắt buộc",
@@ -301,7 +301,7 @@
   "Available": "Có thể đăng ký",
   "Affiliated": "Đã chấp nhận",
   "Applied": "Đã đăng ký",
-  "I have read and accepted all promoting conditions of the selected campaigns": "Tôi đã đọc và chấp nhận các điều kiện tham gia của campaign đã chọn.",
+  "I have read and accepted all promoting conditions of the selected campaigns": "Tôi đã đọc và chấp nhận các điều khoản tham gia của campaign đã chọn.",
 
   "__CAMPAIGNS TABS__": "campaign-tabs.component.html",
   "Close": "Đóng",
@@ -376,7 +376,6 @@
   "There are no seo contents available at the moment.": "Hiện tại không có nội dung SEO nào.",
   "SEO Contents": "Nội dung SEO",
 
-
   "__REJECT CAMPAIGNS__": "rejected-campaigns.component.html",
   "Failed to show/apply rejected campaigns.": "Phát sinh lỗi khi hiển thị thông tin",
   "Apply Again": "Đăng ký lại",
@@ -427,8 +426,6 @@
   "Total Price": "Tổng giá",
   "seqNo": "Số SEQ",
   "Session ID": "Mã Session",
-
-
 
   "__DAILY CREATIVE REPORT__": "daily-creative-report.component.html",
   "Daily": "Thường nhật",

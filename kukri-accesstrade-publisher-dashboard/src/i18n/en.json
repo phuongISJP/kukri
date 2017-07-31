@@ -10,6 +10,7 @@
   "DailyDeviceReport {}": "Daily Device Report {{periodFrom}}-{{periodTo}}",
   "MonthlyDeviceReport {}": "Monthly Device Report {{periodFrom}}-{{periodTo}}",
   "CreativeReport {}": "Creative Report {{periodFrom}}-{{periodTo}}",
+  "CreativeDailyReport {}": "Creative Daily Report {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "Custom Report {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "yes",

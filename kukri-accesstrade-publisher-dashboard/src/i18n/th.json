@@ -10,6 +10,7 @@
   "DailyDeviceReport {}": "รายงานอุปกรณ์ประจำวัน  {{periodFrom}}-{{periodTo}} ",
   "MonthlyDeviceReport {}": "รายงานอุปกรณ์ประจำเดือน  {{periodFrom}}-{{periodTo}} ",
   "CreativeReport {}": "รายงานแบนเนอร์  {{periodFrom}}-{{periodTo}} ",
+  "CreativeDailyReport {}": "รายงานแบนเนอร์ {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "รายงานกำหนดเอง  {{periodFrom}}-{{periodTo}} ",
   "ConversionReport {}": "รายงานคอนเวอร์ชั่น  {{periodFrom}}-{{periodTo}} ",
   "yes-dialog": "ใช่",
@@ -300,7 +301,7 @@
   "Available": "พร้อมใช้",
   "Affiliated": "แอฟฟิลิเอท",
   "Applied": "สมัคร",
-  "I have read and accepted all promoting conditions of the selected campaigns": "Tôi đã đọc và chấp nhận các điều kiện tham gia của campaign đã chọn.",
+  "I have read and accepted all promoting conditions of the selected campaigns": "ฉันได้อ่านและยอมรับข้อตกลงของการโปรโมทแคทเปญที่เลือกเรียบร้อยแล้ว",
 
   "__CAMPAIGNS TABS__": "campaign-tabs.component.html",
   "Close": "ปิด",
