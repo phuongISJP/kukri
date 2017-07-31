@@ -9,6 +9,7 @@ import { ListTextLinksComponent } from './list-text-links/list-text-links.compon
 import { ListCustomCreativesComponent } from './list-custom-creatives/list-custom-creatives.component';
 import { ShowProductFeedComponent } from './show-product-feed/show-product-feed.component';
 import { ShowSeoContentComponent } from './show-seo-content/show-seo-content.component';
+import { ShowQuickLinkComponent } from './show-quick-link/show-quick-link.component';
 import { AppComponent } from '../../../../app.component';
 import { TranslateService } from 'ng2-translate';
 
@@ -72,6 +73,9 @@ export class CampaignTabsComponent {
                 break;
             case this.campaignTab.seoContent:
                 componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowSeoContentComponent );
+                break;
+            case this.campaignTab.quickLink:
+                componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowQuickLinkComponent );
                 break;
             default:
                 componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowCampaignDetailsComponent );
