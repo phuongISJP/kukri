@@ -37,5 +37,3 @@ export const deviceReportDeviceTypes: string[] = [
     deviceReportDeviceType.androidTab,
     deviceReportDeviceType.ipad
 ];
-
-export const deviceReportPageSize: number = deviceReportDeviceTypes.length * 2;

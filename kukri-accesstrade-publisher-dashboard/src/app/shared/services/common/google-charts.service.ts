@@ -28,14 +28,13 @@ import {
     dailyDeviceReportTableColumnNames,
     creativeReportTableColumnNames,
     deviceReportDeviceTypes,
-    deviceReportPageSize,
     reportColumnType
 } from '../../constants';
 import {  LocalizationService} from '../../../shared/services/common/localization.service';
 
 @Injectable()
 export class GoogleChartsService {
-    constructor( private percentPipe: PercentPipe, private datePipe: DatePipe, private momentService: MomentService, private localizationService: LocalizationService) { }
+    constructor( private percentPipe: PercentPipe, private momentService: MomentService, private localizationService: LocalizationService) { }
 
     /**
      * Get google charts bar chart options. 
@@ -167,13 +166,11 @@ export class GoogleChartsService {
         let translatedTableColumnNames = creativeReportTableColumnNames.slice();
         this.localizationService.localizeMultiple(translatedTableColumnNames);
         data.unshift(translatedTableColumnNames);
-        let options: any = googleChartsTable.options;
-        options.pageSize = deviceReportPageSize;
 
         return {
             chartType: googleChartsTable.chartType,
             dataTable: data,
-            options: options
+            options: googleChartsTable.options
         };
     }
 
