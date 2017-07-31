@@ -3,8 +3,8 @@ import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
 import { ApiService } from '../common';
-import { Site, SubId, SubIdGroup, Postback, PostbackParameter, Item, ItemGroup } from '../../models';
-import { localStorageName, siteCategoriesPath } from '../../constants';
+import { Site, SubId, SubIdGroup, Postback, PostbackParameter, Item } from '../../models';
+import { localStorageName } from '../../constants';
 
 @Injectable()
 export class SiteService {
@@ -97,14 +97,6 @@ export class SiteService {
         } else {
             return uri + separator + key + "=" + value;
         }
-    }
-
-    /**
-     * Get site categories from Gurkha API
-     * @returns {Observable<any>}
-     */
-    getSiteCategories(): Observable<any> {
-        return this.apiService.getData( siteCategoriesPath );
     }
 
 }

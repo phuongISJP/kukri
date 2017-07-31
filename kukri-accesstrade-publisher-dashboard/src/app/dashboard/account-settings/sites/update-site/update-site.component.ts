@@ -1,8 +1,13 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { hasCategoryChildren, siteCategoryLimit, siteTypes, hasSiteTypeChildren } from '../../../../shared/constants';
+import {
+    hasCategoryChildren,
+    siteCategoryLimit,
+    siteTypes,
+    hasSiteTypeChildren
+} from '../../../../shared/constants';
 import { ItemGroup, Item, Site } from '../../../../shared/models';
-import { SiteService } from '../../../../shared/services';
+import { SiteService, CategoryService } from '../../../../shared/services';
 import { TranslateService } from 'ng2-translate';
 
 @Component( {
@@ -23,16 +28,19 @@ export class UpdateSiteComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
 
-    constructor( private router: Router, private route: ActivatedRoute, private siteService: SiteService, private translate: TranslateService ) {
-        this.siteService.getSiteCategories().subscribe( siteCategories => {
-            this.categoryGroups = siteCategories
-        } );
-
+    constructor(
+        private router: Router,
+        private route: ActivatedRoute,
+        private siteService: SiteService,
+        private translate: TranslateService,
+        private categoryService: CategoryService ) {
     }
 
     ngOnInit() {
         this.isLoading = true;
-
+        this.categoryService.getCategories().subscribe( categories => {
+            this.categoryGroups = categories;
+        } );
         this.route.params.subscribe( params => {
             let siteId: number = parseInt( params['siteId'] );
             this.siteService.getSite( siteId ).subscribe(
