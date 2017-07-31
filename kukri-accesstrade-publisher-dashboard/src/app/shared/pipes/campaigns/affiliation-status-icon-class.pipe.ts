@@ -16,8 +16,6 @@ export class AffiliationStatusIconClassPipe implements PipeTransform {
                 return affiliationStatusIconClass.applying;
             case affiliationStatus.rejected:
                 return affiliationStatusIconClass.rejected;
-            case affiliationStatus.canceled:
-                return affiliationStatusIconClass.canceled;
             case affiliationStatus.unaffiliated:
                 return affiliationStatusIconClass.unaffiliated;
         }

@@ -13,7 +13,8 @@ import {
     reportColumnType,
     dailyCreativeReportTableColumnNames,
     localStorageName,
-    dailyReportDefaultFromDateDaysBeforeToday
+    dailyReportDefaultFromDateDaysBeforeToday,
+    exportFileLocalizationNames
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -47,6 +48,9 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
     chartSeriesNames: string[];
     comparisonChartSeriesName: string;
     chartOptions: any;
+    currentTablePageSize: number;
+    dailyCreativeReportTableColumnNames = dailyCreativeReportTableColumnNames;
+    exportFileLocalizationNames = exportFileLocalizationNames;
 
     constructor(
         private route: ActivatedRoute,
@@ -143,6 +147,12 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
 
     drawTable() {
         this.tableOptions = this.googleChartsService.getTableOptions( this.report, dailyCreativeReportTableColumnNames );
+        this.currentTablePageSize = this.tableOptions.options.pageSize;
+    }
+
+    setTablePageSize(size: number): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
     }
 
     drawComparisonChart() {
