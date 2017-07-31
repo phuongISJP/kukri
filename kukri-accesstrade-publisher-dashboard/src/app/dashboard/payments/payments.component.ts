@@ -1,30 +1,27 @@
 import { Component } from '@angular/core';
 
 import {
-    CreativeService,
-    SiteService,
     PaymentsService,
-    CampaignService,
     MomentService,
     DateRangePickerService,
-    GoogleChartsService,
-    ReportService,
-    LocalizationService,
-    FileService
 } from '../../shared/services';
-import { Payment, Month, MonthlyReportConditions } from '../../shared/models';
+import { Payment, Month, MonthlyReportConditions, Item } from '../../shared/models';
 import { ThousandsSeparatorPipe } from '../../shared/pipes';
 import { env } from '../../../environments/environment';
-import { PaymentStatus, monthlyReportDefaultFromMonthsBefore, localStorageName, datePipeMonthFormat } from '../../shared/constants'
-import { MonthBasedReportComponent } from '../sites/reports/month-based-report.component';
+import {
+    PaymentStatus,
+    monthlyReportDefaultFromMonthsBefore,
+    localStorageName,
+    datePipeMonthFormat
+} from '../../shared/constants'
 import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'payments.component.html'
 })
 
-export class PaymentsComponent extends MonthBasedReportComponent {
-    conditions: MonthlyReportConditions;
+export class PaymentsComponent {
+    conditions: any;
 
     payments: Payment[];
     minimumAmount: number = env.minimumAmount;
@@ -38,21 +35,19 @@ export class PaymentsComponent extends MonthBasedReportComponent {
     checkOptions:  { [month: string]: boolean; } = {};
     errorMessage: string;
     isDownloadAllow: boolean = false;
+    selectedCampaign: Item;
+    selectedCreative: Item;
+    monthRangePicker: any;
+    // Others
+    isLoading: boolean;
+    isFailed: boolean;
 
     constructor( 
         private paymentsService: PaymentsService,
         private thousandsSeparatorPipe: ThousandsSeparatorPipe,
-        creativeService: CreativeService,
-        siteService: SiteService,
-        campaignService: CampaignService,
-        dateRangePickerService: DateRangePickerService,
-        momentService: MomentService,
         private translate: TranslateService,
-        protected googleChartsService: GoogleChartsService,
-        protected reportService: ReportService,
-        protected localizationService: LocalizationService,
-        protected fileService: FileService ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
+        private momentService: MomentService,
+        private dateRangePickerService: DateRangePickerService ) {
     }
     
     ngOnInit() {
@@ -221,5 +216,35 @@ export class PaymentsComponent extends MonthBasedReportComponent {
         this.isPaymentRequested= false;
         this.isPaymentConfirmed = false;
         this.errorMessage = "";
+    }
+
+    saveConditions( localStorageName: string ) {
+        localStorage.setItem( localStorageName, JSON.stringify( this.conditions ) );
+    }
+
+    loadConditions( localStorageName: string ) {
+        let conditions: any = JSON.parse( localStorage.getItem( localStorageName ) );
+        if ( !conditions ) {
+            return;
+        }
+
+        this.conditions = conditions;
+
+        if ( this.conditions.selectedCampaignId && Number( this.conditions.selectedCampaignId ) != 0 ) {
+            this.selectedCampaign = new Item( this.conditions.selectedCampaignName, this.conditions.selectedCampaignId );
+        }
+
+        if ( this.conditions.selectedCreativeId && Number( this.conditions.selectedCreativeId ) != 0 ) {
+            this.selectedCreative = new Item( this.conditions.selectedCreativeName, this.conditions.selectedCreativeId );
+        }
+    }
+
+    initMonthRangePicker( fromMonth: string, toMonth: string ) {
+        this.monthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( fromMonth, toMonth );
+    }
+
+    onMonthRangeSelected( momentRange: any ) {
+        this.conditions.fromMonth = this.momentService.formatMonth( momentRange.start );
+        this.conditions.toMonth = this.momentService.formatMonth( momentRange.end );
     }
 }
