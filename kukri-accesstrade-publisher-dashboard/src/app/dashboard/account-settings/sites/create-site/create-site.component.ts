@@ -24,8 +24,8 @@ export class CreateSiteComponent {
     isFailed: boolean = false;
 
     constructor(private router: Router, private siteService: SiteService, private translate: TranslateService) {
-        this.siteService.getRawSiteCategories().subscribe( rawCategories => {
-            this.categoryGroups = this.siteService.modifyToItemGroupStructure( rawCategories )
+        this.siteService.getSiteCategories().subscribe( siteCategories => {
+            this.categoryGroups = siteCategories;
         } );
     }
     

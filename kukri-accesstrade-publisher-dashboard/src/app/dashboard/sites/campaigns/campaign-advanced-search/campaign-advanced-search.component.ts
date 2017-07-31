@@ -51,8 +51,8 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes );
         this.affiliationStatuses = this.checkboxService.initCheckboxes( affiliationStatuses );
 
-        this.siteService.getRawSiteCategories().subscribe( rawCategories => {
-            this.categoryGroups = this.siteService.modifyToItemGroupStructure( rawCategories )
+        this.siteService.getSiteCategories().subscribe( siteCategories => {
+            this.categoryGroups = siteCategories
         } );
 
         this.route.params.subscribe( params => {

@@ -103,29 +103,8 @@ export class SiteService {
      * Get site categories from Gurkha API
      * @returns {Observable<any>}
      */
-    getRawSiteCategories(): Observable<any> {
+    getSiteCategories(): Observable<any> {
         return this.apiService.getData( siteCategoriesPath );
-    }
-
-    /**
-     *  modify siteCategories structure that get from API to new structure that fit with multiple selector component
-     * @param rawSiteCategories
-     * @returns {ItemGroup[]}
-     */
-    modifyToItemGroupStructure( rawSiteCategories: Object ): ItemGroup[] {
-        let siteCategories: ItemGroup[] = [];
-        for ( let siteCategoryKey in rawSiteCategories ) {
-            siteCategories[ siteCategoryKey ] = new ItemGroup;
-            siteCategories[ siteCategoryKey ].value = rawSiteCategories[ siteCategoryKey ][ "id" ];
-            siteCategories[ siteCategoryKey ].name = rawSiteCategories[ siteCategoryKey ][ "name" ];
-            siteCategories[ siteCategoryKey ].items = [];
-            for ( let subCategoriesKey in rawSiteCategories[ siteCategoryKey ][ "subCategories" ] ) {
-                siteCategories[ siteCategoryKey ].items[ subCategoriesKey ] = new Item;
-                siteCategories[ siteCategoryKey ].items[ subCategoriesKey ].value = rawSiteCategories[ siteCategoryKey ][ "subCategories" ][ subCategoriesKey ][ "id" ];
-                siteCategories[ siteCategoryKey ].items[ subCategoriesKey ].name = rawSiteCategories[ siteCategoryKey ][ "subCategories" ][ subCategoriesKey ][ "name" ];
-            }
-        }
-        return siteCategories;
     }
 
 }
