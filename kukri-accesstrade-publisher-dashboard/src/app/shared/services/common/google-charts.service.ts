@@ -34,7 +34,7 @@ import {  LocalizationService} from '../../../shared/services/common/localizatio
 
 @Injectable()
 export class GoogleChartsService {
-    constructor( private percentPipe: PercentPipe, private datePipe: DatePipe, private momentService: MomentService, private localizationService: LocalizationService) { }
+    constructor( private percentPipe: PercentPipe, private momentService: MomentService, private localizationService: LocalizationService) { }
 
     /**
      * Get google charts bar chart options. 
