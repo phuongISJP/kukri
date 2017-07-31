@@ -1,8 +1,22 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Campaign, ItemGroup, Item } from '../../../shared/models';
-import { conversionStatus, deviceTypes } from '../../../shared/constants';
-import { CreativeService, SiteService, CampaignService } from '../../../shared/services';
+import {
+    conversionStatus,
+    deviceTypes,
+    fractionalDigitCountInExportedReport,
+    periodExportLocalizationNames,
+    tablePageSizes
+} from '../../../shared/constants';
+import {
+    CreativeService,
+    SiteService,
+    CampaignService,
+    GoogleChartsService,
+    ReportService,
+    LocalizationService,
+    FileService
+} from '../../../shared/services';
 
 export class BaseReportComponent {
 
@@ -18,6 +32,7 @@ export class BaseReportComponent {
     hasCreativeChildren: boolean = false;
     selectedCreative: Item;
 
+
     // Others
     conditions: any;
     isLoading: boolean;
@@ -26,7 +41,12 @@ export class BaseReportComponent {
     constructor(
         protected creativeService: CreativeService,
         protected siteService: SiteService,
-        protected campaignService: CampaignService ) {
+        protected campaignService: CampaignService,
+        protected googleChartsService: GoogleChartsService,
+        protected reportService: ReportService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService,
+    ) {
     }
 
     saveConditions( localStorageName: string ) {
@@ -135,4 +155,28 @@ export class BaseReportComponent {
             }
         }
     }
+
+    exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string, reportPropertyNameToFlatten: string = "" ): void {
+        let reportHeaderClone: string[] = reportHeader.slice();
+        let reportToExport: string[][] = [];
+        if ( reportPropertyNameToFlatten ) {
+            let flattenedData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport( report, reportPropertyNameToFlatten );
+            reportToExport = this.reportService.addHeadersToExportData( flattenedData, reportHeader.slice() );
+        } else {
+            reportToExport = this.googleChartsService.jsonArrayToDataTable( report, reportHeader.slice() );
+            this.localizationService.localizeMultiple( reportHeaderClone );
+            reportToExport.unshift( reportHeaderClone );
+        }
+        this.reportService.roundNumericReportData( reportToExport, fractionalDigitCountInExportedReport );
+
+        let localizationParameters: { [key: string]: string } = {};
+        localizationParameters [ periodExportLocalizationNames.periodFrom ] = periodFrom;
+        localizationParameters [ periodExportLocalizationNames.periodTo ] = periodTo;
+
+        this.localizationService.localizeWithParameters( exportFileName, localizationParameters ).subscribe(
+            fileName => {
+                this.fileService.downloadCSVFile( reportToExport, fileName );
+            } );
+    }
+
 }

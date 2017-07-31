@@ -1,10 +1,28 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { MonthlyDeviceReport, MonthlyDeviceReportConditions } from '../../../../shared/models';
-import { googleChartsTable, reportColumnName, monthlyDeviceReportTableColumnNames, monthlyDeviceReportChartSeriesNames, localStorageName, monthlyReportDefaultFromMonthsBefore } from '../../../../shared/constants';
-import { ReportService, CampaignService, SiteService, CreativeService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
+import {
+    reportColumnName,
+    localStorageName,
+    tablePageSizes,
+    exportFileLocalizationNames,
+    monthlyDeviceReportTableColumnNames,
+    monthlyDeviceReportChartSeriesNames,
+    monthlyReportDefaultFromMonthsBefore
+} from '../../../../shared/constants';
+import {
+    ReportService,
+    CampaignService,
+    SiteService,
+    CreativeService,
+    GoogleChartsService,
+    DateRangePickerService,
+    MomentService,
+    LocalizationService,
+    FileService
+} from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService, LangChangeEvent } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'monthly-device-report.component.html'
@@ -12,7 +30,7 @@ import { TranslateService } from 'ng2-translate';
 
 export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     conditions: MonthlyDeviceReportConditions;
-
+    needToBeFlattenedReportPropertyName: string = "report";
     // Goolge charts table
     report: MonthlyDeviceReport[];
     tableOptions: any;
@@ -24,16 +42,23 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     chartSeriesNames: string[];
     chartOptions: any;
     comparisonChartOptions: any;
+    currentTablePageSize: number;
+    tablePageSizes = tablePageSizes;
+    monthlyDeviceReportTableColumnNames = monthlyDeviceReportTableColumnNames;
+    exportFileLocalizationNames = exportFileLocalizationNames;
 
     constructor(
-        private reportService: ReportService,
-        private googleChartsService: GoogleChartsService,
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
-        momentService: MomentService, private translate: TranslateService ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+        momentService: MomentService, 
+        private translate: TranslateService,
+        protected googleChartsService: GoogleChartsService,
+        protected reportService: ReportService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.month];
         this.chartSeriesName = reportColumnName[reportColumnName.impressions];
@@ -46,6 +71,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         this.loadConditions( localStorageName.monthlyDeviceReport );
         this.initMonthRangePicker( this.conditions.fromMonth, this.conditions.toMonth );
         this.loadCampaigns();
+        this.updateReportTableAndChartOnLanguageChange();
     }
 
     initConditions() {
@@ -91,6 +117,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
 
     drawTable() {
         this.tableOptions = this.googleChartsService.getMonthlyDeviceTableOptions( this.report );
+        this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 
     drawPieChart() {
@@ -100,4 +127,19 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     drawComparisonPieChart() {
         this.comparisonChartOptions = this.googleChartsService.getMonthlyDevicePieChartOptions( this.report, this.chartMajorAxis, this.comparisonChartSeriesName );
     }
+  
+    setTablePageSize(size: number): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
+    }
+    
+    updateReportTableAndChartOnLanguageChange(){
+        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
+            if(this.tableOptions){
+                this.drawTable();
+                this.drawComparisonPieChart();
+            }
+        });
+    }
+
 }

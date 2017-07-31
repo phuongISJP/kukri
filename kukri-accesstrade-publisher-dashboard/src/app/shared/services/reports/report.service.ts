@@ -4,12 +4,14 @@ import { Observable } from 'rxjs';
 import { ApiService } from '../common';
 import { SummaryReports, CustomReports, CustomReportConditions, DailyReports, DailyReportConditions, MonthlyReports, MonthlyReportConditions, ConversionReport, ConversionReportConditions, CreativeReport, MonthlyDeviceReport, DailyDeviceReport, DailyCreativeReportConditions, DailyCreativeReports } from '../../models';
 import { apiParamSeparator, localStorageName, conversionStatus, deviceType } from '../../constants';
+import { LocalizationService } from "../common/localization.service";
 
 @Injectable()
 export class ReportService {
     constructor(
         private http: Http,
-        private apiService: ApiService ) { }
+        private apiService: ApiService,
+        private localizationService: LocalizationService ) { }
 
     getDailyReport( siteId: number, conditions: DailyReportConditions, isInDateRangeComparison: boolean ): Observable<DailyReports> {
         let parameters: string[] = [
@@ -185,7 +187,7 @@ export class ReportService {
 
         return this.apiService.getData( `/v1/publishers/me/reports/custom?${parameters.join( apiParamSeparator )}` );
     }
-    
+
      /**
      * Flattens propertyToFlatten in originalReport. For example:
      *[
@@ -263,16 +265,38 @@ export class ReportService {
 
     /**
      * Use toFixed function to round number
-     * @param {({[index: number]: Object } | any[][])} dataReport
+     * @param {({[index: number]: Object } | any[][])} report
      * @param {number} fractionalDigitCount - the number of number want to round
      */
-    roundNumericReportData(dataReport: ({[index: number]: Object } | any[][]), fractionalDigitCount: number){
-          for (let index1 in dataReport){
-              for (let index2 in dataReport[index1]){
-                  dataReport[index1][index2] = typeof dataReport[index1][index2] === "number" && !Number.isInteger(dataReport[index1][index2]) ? dataReport[index1][index2].toFixed(fractionalDigitCount) : dataReport[index1][index2];
+    roundNumericReportData(report: ({[index: number]: Object } | any[][]), fractionalDigitCount: number){
+          for (let index1 in report){
+              for (let index2 in report[index1]){
+                  report[index1][index2] = typeof report[index1][index2] === "number" && !Number.isInteger(report[index1][index2]) ? report[index1][index2].toFixed(fractionalDigitCount) : report[index1][index2];
               }
           }
       }
+
+    /**
+     *  Add headers to Export Data and base on headers to get suitable data;
+     * @param rawReport
+     * @param exportHeader
+     * @returns {string[][]}
+     */
+    addHeadersToExportData(rawReport: { [index: number]: Object }, exportHeader: string[]): string[][] {
+        let exportData: string[][] = [];
+        let exportDataIndex: number = 1;
+        let localizedExportHeader: string[] = exportHeader.slice();
+        this.localizationService.localizeMultiple(localizedExportHeader);
+        exportData.push(localizedExportHeader);
+        for(let rawReportIndex in rawReport) {
+            exportData[exportDataIndex] = [];
+            for(let headerKey of exportHeader) {
+                exportData[exportDataIndex][headerKey] = rawReport[rawReportIndex][headerKey] != null ? rawReport[rawReportIndex][headerKey] : "--";
+            }
+            exportDataIndex++;
+        }
+        return exportData;
+    }
 
 }
 

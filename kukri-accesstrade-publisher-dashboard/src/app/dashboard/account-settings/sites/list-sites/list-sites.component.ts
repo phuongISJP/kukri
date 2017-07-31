@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { siteStatus, defaultPopupActionsButtonName } from "../../../../shared/constants";
+import { siteStatus, defaultPopupActionsButtonName, localStorageName } from "../../../../shared/constants";
 import { Site, PopupConfiguration } from "../../../../shared/models";
 import { SiteService, LocalizationService } from '../../../../shared/services';
 import { TranslateService } from 'ng2-translate';
@@ -85,7 +85,7 @@ export class ListSiteComponent {
             break;
           }
         }
-
+        this.refreshCurrentSiteIdAfterDeleted();
         this.initSiteToDelete();
         this.isLoading = false;
       },
@@ -96,4 +96,17 @@ export class ListSiteComponent {
   private initSiteToDelete(): void {
     this.siteToDelete = new Site();
   }
+
+  private refreshCurrentSiteIdAfterDeleted(){
+    localStorage.removeItem(localStorageName.currentSiteId);
+    if (this.sites.length > 0) {
+      for ( let i: number = 0; i < this.sites.length; i++ ) {
+        if ( this.sites[i].status == this.siteStatus.approved ) {
+          this.siteService.setCurrentSiteId( this.sites[i].id );
+          break;
+        }
+      }
+    }
+  }
+
 }
