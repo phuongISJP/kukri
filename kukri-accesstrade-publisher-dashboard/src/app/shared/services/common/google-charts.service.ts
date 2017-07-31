@@ -28,7 +28,6 @@ import {
     dailyDeviceReportTableColumnNames,
     creativeReportTableColumnNames,
     deviceReportDeviceTypes,
-    deviceReportPageSize,
     reportColumnType
 } from '../../constants';
 import {  LocalizationService} from '../../../shared/services/common/localization.service';
