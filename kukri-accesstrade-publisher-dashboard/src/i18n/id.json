@@ -251,7 +251,7 @@
   "Thank you for your confirmation of the payment.": "Terimakasih atas konfirmasi pembayaran anda",
   "The action is failed.": "Action anda tidak berhasil",
   "transReportedProblemMonthA problem with the payment for {{transReportedProblemMonth}} has been reported. We will check and contact you later.": "Laporan permasalahan pada pembayaran pada bulan {{transReportedProblemMonth}} telah kami terima. Kami akan periksa dan akan segera menghubungi anda",
-  "payment_minimum_amount_request": "payment_minimum_amount_request",
+  "payment_minimum_amount_request": "Jumlah minimum untuk permohonan pembayaran komisi adalah {{payment_minimum_amount_request}}",
   "Period": "Periode",
   "Show Report": "Tampilan Laporan",
   "Month": "Bulan",
