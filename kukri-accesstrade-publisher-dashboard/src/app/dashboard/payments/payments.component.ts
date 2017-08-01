@@ -21,7 +21,6 @@ import { TranslateService } from 'ng2-translate';
 })
 
 export class PaymentsComponent {
-    conditions: MonthlyReportConditions;
 
     payments: Payment[];
     minimumAmount: number = env.minimumAmount;
@@ -39,31 +38,26 @@ export class PaymentsComponent {
     // Others
     isLoading: boolean;
     isFailed: boolean;
-
+    conditions = { fromMonth: "", toMonth: "" };
     constructor( 
         private paymentsService: PaymentsService,
         private thousandsSeparatorPipe: ThousandsSeparatorPipe,
-        private momentService: MomentService,
-        private dateRangePickerService: DateRangePickerService ) {
+        private momentService: MomentService ) {
     }
     
     ngOnInit() {
         this.initConditions();
-        this.loadConditions( localStorageName.paymentReport );
-        this.initMonthRangePicker( this.conditions.fromMonth, this.conditions.toMonth );
         this.searchPayments();
     }
     
     initConditions() {
-        let fromDate: string = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
-        let toDate: string = this.momentService.getMonthToday();
-        this.conditions = new MonthlyReportConditions( fromDate, toDate );
+        this.conditions.fromMonth = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
+        this.conditions.toMonth = this.momentService.getMonthToday();
     }
     
     searchPayments() {
         this.isLoading = true;
         this.isFailed = false;
-        this.saveConditions( localStorageName.paymentReport );
         this.paymentsService.getPayments(this.conditions.fromMonth, this.conditions.toMonth).subscribe(
             (payments: Payment[]) => {
                 this.payments = payments;
@@ -215,24 +209,4 @@ export class PaymentsComponent {
         this.errorMessage = "";
     }
 
-    saveConditions( localStorageName: string ) {
-        localStorage.setItem( localStorageName, JSON.stringify( this.conditions ) );
-    }
-
-    loadConditions( localStorageName: string ) {
-        let conditions: any = JSON.parse( localStorage.getItem( localStorageName ) );
-        if ( !conditions ) {
-            return;
-        }
-        this.conditions = conditions;
-    }
-
-    initMonthRangePicker( fromMonth: string, toMonth: string ) {
-        this.monthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( fromMonth, toMonth );
-    }
-
-    onMonthRangeSelected( momentRange: any ) {
-        this.conditions.fromMonth = this.momentService.formatMonth( momentRange.start );
-        this.conditions.toMonth = this.momentService.formatMonth( momentRange.end );
-    }
 }
