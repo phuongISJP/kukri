@@ -1,0 +1,8 @@
+export module env {
+    export const isProduction: boolean = false;
+    export const apiUrl: string = 'http://0.0.0.0:8338';
+    export const countryCode: string = 'ID';
+    export const currencyCode: string = 'IDR';
+    export const minimumAmount: number = 200000;
+    export const googleAnalyticsTrackingId: string = 'UA-98899313-1';
+};
