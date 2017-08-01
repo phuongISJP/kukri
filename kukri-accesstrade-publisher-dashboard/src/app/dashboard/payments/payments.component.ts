@@ -5,7 +5,7 @@ import {
     MomentService,
     DateRangePickerService,
 } from '../../shared/services';
-import { Payment, Month, MonthlyReportConditions, Item } from '../../shared/models';
+import { Payment, Month, MonthlyReportConditions } from '../../shared/models';
 import { ThousandsSeparatorPipe } from '../../shared/pipes';
 import { env } from '../../../environments/environment';
 import {
@@ -21,7 +21,7 @@ import { TranslateService } from 'ng2-translate';
 })
 
 export class PaymentsComponent {
-    conditions: any;
+    conditions: MonthlyReportConditions;
 
     payments: Payment[];
     minimumAmount: number = env.minimumAmount;
@@ -35,8 +35,6 @@ export class PaymentsComponent {
     checkOptions:  { [month: string]: boolean; } = {};
     errorMessage: string;
     isDownloadAllow: boolean = false;
-    selectedCampaign: Item;
-    selectedCreative: Item;
     monthRangePicker: any;
     // Others
     isLoading: boolean;
@@ -45,7 +43,6 @@ export class PaymentsComponent {
     constructor( 
         private paymentsService: PaymentsService,
         private thousandsSeparatorPipe: ThousandsSeparatorPipe,
-        private translate: TranslateService,
         private momentService: MomentService,
         private dateRangePickerService: DateRangePickerService ) {
     }
@@ -227,16 +224,7 @@ export class PaymentsComponent {
         if ( !conditions ) {
             return;
         }
-
         this.conditions = conditions;
-
-        if ( this.conditions.selectedCampaignId && Number( this.conditions.selectedCampaignId ) != 0 ) {
-            this.selectedCampaign = new Item( this.conditions.selectedCampaignName, this.conditions.selectedCampaignId );
-        }
-
-        if ( this.conditions.selectedCreativeId && Number( this.conditions.selectedCreativeId ) != 0 ) {
-            this.selectedCreative = new Item( this.conditions.selectedCreativeName, this.conditions.selectedCreativeId );
-        }
     }
 
     initMonthRangePicker( fromMonth: string, toMonth: string ) {
