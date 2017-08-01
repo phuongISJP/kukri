@@ -264,6 +264,9 @@
   "Confirm Payment": "ยืนยันการชำระเงิน",
   "Report Problem": "แจ้งปัญหา",
   "No payment data is available for this period.": "ไม่พบข้อมูลการชำระเงินในช่วงเวลานี้",
+  "Are you sure you'd like to request a payout of {} for {}?": "Are you sure you'd like to request a payout of {{unpaidAmount}} for {{rewardApprovedMonth}}?",
+  "Are you sure you'd like to confirm the payment for {}?": "Are you sure you'd like to confirm the payment for {{payment.paymentMonth}}?",
+  "Are you sure you'd like to report a problem for the payment of {}?": "Are you sure you'd like to report a problem for the payment of {{rewardApprovedMonth}}?",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "แคมเปญแอฟฟิลิเอท",
@@ -343,11 +346,6 @@
   "list_text_link_alert_copied_success": "ลิงค์โค้ด Html ของลิงค์ข้อความ {{list_text_link_copied_text}} ({{list_text_link_copied_id}}) ได้ถูกคัดลอกแล้ว",
   "ID": "ไอดี",
   "There are no text links available at the moment.": "ไม่พบลิงค์ข้อความที่พร้อมใช้ในขณะนี้",
-  "Quick Link": "ลิงก์ด่วน",
-  "Failed to show/copy the quick link.": "การแสดง/คัดลอกลิงก์ด่วนล้มเหลว",
-  "show_quick_link_alert_success:": "URL ของ {{show_quick_link_url}} ได้ถูกคัดลอก",
-  "Quick Link URL": "URL ลิงก์ด่วน",
-  "No quick link is available for this campaign.": "ไม่มีลิงค์พร้อมใช้สำหรับแคมเปญนี้",
 
   "__SHOW CAMPAIGN DETAILS__": "show-campaign-details.component.html",
   "Failed to show/apply a campaign.": "การแสดง/สมัครแคมเปญล้มเหลว",
@@ -366,6 +364,13 @@
   "Product Feed URL": "URL รายชื่อผลิตภัณฑ์",
   "No product feed is available for this campaign.": "ไม่พบรายชื่อผลิตภัณฑ์ที่พร้อมใช้สำหรับแคมเปญนี้",
   "Download": "ดาวน์โหลด",
+
+  "__SHOW QUICK LINK__": "show-quick-link.component.html",
+  "Quick Link": "ลิงก์ด่วน",
+  "Failed to show/copy the quick link.": "การแสดง/คัดลอกลิงก์ด่วนล้มเหลว",
+  "show_quick_link_alert_success:": "URL ของ {{show_quick_link_url}} ได้ถูกคัดลอก",
+  "Quick Link URL": "URL ลิงก์ด่วน",
+  "No quick link is available for this campaign.": "ไม่มีลิงค์พร้อมใช้สำหรับแคมเปญนี้",
 
   "__SHOW SEO CONTENT__": "show-seo-content.component.html",
   "Failed to show the SEO contents or request approval.": "การแสดงเนื้อหา SEO หรือการอนุมัติคำขอล้มเหลว",

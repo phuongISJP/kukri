@@ -264,6 +264,9 @@
   "Confirm Payment": "支払い確認",
   "Report Problem": "問題報告",
   "No payment data is available for this period.": "この期間に支払いデータはありません。",
+  "Are you sure you'd like to request a payout of {} for {}?": "{{rewardApprovedMonth}}分に対して{{unpaidAmount}}の支払い請求を出してもよろしいですか？",
+  "Are you sure you'd like to confirm the payment for {}?": "{{paymentMonth}}分の支払いを確認されましたか？",
+  "Are you sure you'd like to report a problem for the payment of {}?": "{{rewardApprovedMonth}}分の支払いについて問題を報告しますか？",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "提携済み",
@@ -343,11 +346,6 @@
   "list_text_link_alert_copied_success": "テキストリンクのHtmlリンクコード {{list_text_link_copied_text}} ({{list_text_link_copied_id}}) がコピーされました。",
   "ID": "ID",
   "There are no text links available at the moment.": "テキストリンクはありません。",
-  "Quick Link": "Quick Link",
-  "Failed to show/copy the quick link.": "quick Linkの参照またはコピーができませんでした。",
-  "show_quick_link_alert_success:": "{{show_quick_link_url}}のURLがコピーされました。",
-  "Quick Link URL": "Quick LinkのURL",
-  "No quick link is available for this campaign.": "このキャンペーンで利用できるQuick Linkがありません。",
 
   "__SHOW CAMPAIGN DETAILS__": "show-campaign-details.component.html",
   "Failed to show/apply a campaign.": "キャンペーンの参照または申請に失敗しました。",
@@ -366,6 +364,13 @@
   "Product Feed URL": "商品フィードURL",
   "No product feed is available for this campaign.": "このキャンペーンでは商品リンクはありません。",
   "Download": "ダウンロード",
+
+  "__SHOW QUICK LINK__": "show-quick-link.component.html",
+  "Quick Link": "Quick Link",
+  "Failed to show/copy the quick link.": "quick Linkの参照またはコピーができませんでした。",
+  "show_quick_link_alert_success:": "{{show_quick_link_url}}のURLがコピーされました。",
+  "Quick Link URL": "Quick LinkのURL",
+  "No quick link is available for this campaign.": "このキャンペーンで利用できるQuick Linkがありません。",
 
   "__SHOW SEO CONTENT__": "show-seo-content.component.html",
   "Failed to show the SEO contents or request approval.": "SEOコンテンツの参照、承認申請に失敗しました。",

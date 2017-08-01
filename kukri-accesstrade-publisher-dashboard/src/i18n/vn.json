@@ -264,6 +264,9 @@
   "Confirm Payment": "Xác nhận thanh toán",
   "Report Problem": "Báo cáo lỗi",
   "No payment data is available for this period.": "Không có thanh toán nào được ghi nhận",
+  "Are you sure you'd like to request a payout of {} for {}?": "Bạn muốn gửi yêu cầu nhận số tiền {{unpaidAmount}} cho tháng {{rewardApprovedMonth}}",
+  "Are you sure you'd like to confirm the payment for {}?": "Bạn muốn xác nhận việc thanh toán {{paymentMonth}}?",
+  "Are you sure you'd like to report a problem for the payment of {}?": "Bạn muốn gửi báo cáo lỗi thanh toán vào thời gian {{rewardApprovedMonth}} cho chúng tôi ?",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Affiliated Campaigns",
@@ -312,11 +315,6 @@
   "Html Link Code": "Mã Html Link",
   "There are no banners available at the moment.": "Hiện tại không có banner nào.",
   "Copy": "Sao chép",
-  "Quick Link": "Link nhanh",
-  "Failed to show/copy the quick link.": "Sao chép link thất bại",
-  "show_quick_link_alert_success:": "Đã copy link  {{show_quick_link_url}}",
-  "Quick Link URL": "Link nhanh URL",
-  "No quick link is available for this campaign.": "Không có Link nhanh nào cho Campaign này.",
   "customize": "Tùy chỉnh",
 
   "__LIST CUSTOM CREATIVE__": "list-custom-creatives.component.html",
@@ -366,6 +364,13 @@
   "Product Feed URL": "URL danh mục sản phẩm",
   "No product feed is available for this campaign.": "Campaign này không có danh mục sản phẩn nào.",
   "Download": "Download",
+
+  "__SHOW QUICK LINK__": "show-quick-link.component.html",
+  "Quick Link": "Link nhanh",
+  "Failed to show/copy the quick link.": "Sao chép link thất bại",
+  "show_quick_link_alert_success:": "Đã copy link  {{show_quick_link_url}}",
+  "Quick Link URL": "Link nhanh URL",
+  "No quick link is available for this campaign.": "Không có Link nhanh nào cho Campaign này.",
 
   "__SHOW SEO CONTENT__": "show-seo-content.component.html",
   "Failed to show the SEO contents or request approval.": "Phát sinh lỗi khi hiển thị nội dung SEO hoặc yêu cầu xét duyệt",

@@ -264,6 +264,9 @@
   "Confirm Payment": "Konfirmasi Pembayaran Komisi",
   "Report Problem": "Lapor Masalah",
   "No payment data is available for this period.": "Data tentang pembayaran belum tersedia saat ini",
+  "Are you sure you'd like to request a payout of {} for {}?": "Apakah benar anda mengajukan permintaan pembayaran komisi dari {{unpaidAmount}} for {{rewardApprovedMonth}}?",
+  "Are you sure you'd like to confirm the payment for {}?": "Apakah anda ingin konfirmasi pembayaran komisi untuk {{paymentMonth}}?",
+  "Are you sure you'd like to report a problem for the payment of {}?": "Apakah benar anda melaporkan masalah pada pembayaran komisi untuk {{rewardApprovedMonth}}?",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Campaign Afiliasi",
@@ -342,11 +345,6 @@
   "list_text_link_alert_copied_success": "list_text_link_alert_copied_success",
   "ID": "Id",
   "There are no text links available at the moment.": "Saat ini link teks belum tersedia",
-  "Quick Link": "Link nhanh",
-  "Failed to show/copy the quick link.": "Quick Link tidak berhasil ditampilkan/di copy",
-  "show_quick_link_alert_success:": "URL dari {{show_quick_link_url}} telah di copy",
-  "Quick Link URL": "URL dari Quick Link",
-  "No quick link is available for this campaign.": "Quick Link tidak tersedia untuk campaign ini",
 
   "__SHOW CAMPAIGN DETAILS__": "show-campaign-details.component.html",
   "Failed to show/apply a campaign.": "Menampilkan/daftar campaign tidak berhasil",
@@ -365,6 +363,13 @@
   "Product Feed URL": "URL Product Feed",
   "No product feed is available for this campaign.": "Product Feed tidak tersedia di campaign ini",
   "Download": "Download",
+
+  "__SHOW QUICK LINK__": "show-quick-link.component.html",
+  "Failed to show/copy the quick link.": "Quick Link tidak berhasil ditampilkan/di copy",
+  "show_quick_link_alert_success": "URL dari {{show_quick_link_url}} telah di copy",
+  "Quick Link URL": "URL dari Quick Link",
+  "No quick link is available for this campaign.": "Quick Link tidak tersedia untuk campaign ini",
+  "Quick Link": "Quick Link",
 
   "__SHOW SEO CONTENT__": "show-seo-content.component.html",
   "Failed to show the SEO contents or request approval.": "Menampilkan konten SEO atau persetujuan permohonan tidak berhasil",
