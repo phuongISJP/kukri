@@ -3,7 +3,7 @@
 <form *ngIf="campaign" role="form" class="form-horizontal ng-pristine ng-valid">
   <div class="form-group display-only">
     <div class="col-md-5 control-label">
-      <button class="btn btn-success" type="button" (click)="apply()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}</button>
+      <button class="btn btn-success" type="button" (click)="showConfirmationBeforeApplying()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}</button>
     </div>
   </div>
   <div class="form-group display-only">
@@ -91,8 +91,9 @@
   </div>
   <div class="form-group display-only">
     <div class="col-md-5 control-label">
-      <button class="btn btn-success" type="button" (click)="apply()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}</button>
+      <button class="btn btn-success" type="button" (click)="showConfirmationBeforeApplying()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}</button>
     </div>
   </div>
 </form>
 <loader [isLoaderVisible]="isLoading"></loader>
+<popup [popupConfiguration]="applicationConfirmationPopupConfiguration" (confirmPopup)="handleApplicationConfirmationPopupResult($event)" [isVisible]="isApplicationConfirmationPopupAllowed"></popup>

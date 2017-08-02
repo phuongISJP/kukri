@@ -1,10 +1,32 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
-import { CustomReports, CustomReport, CustomReportConditions } from '../../../../shared/models';
-import { customReportChartSeriesNames, reportColumnName, reportColumnType, customReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
-import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
+import {
+    CustomReports,
+    CustomReport,
+    CustomReportConditions
+} from '../../../../shared/models';
+import {
+    customReportChartSeriesNames,
+    reportColumnName,
+    reportColumnType,
+    customReportTableColumnNames,
+    localStorageName,
+    dailyReportDefaultFromDateDaysBeforeToday,
+    exportFileLocalizationNames
+} from '../../../../shared/constants';
+import {
+    ReportService,
+    CampaignService,
+    CreativeService,
+    SiteService,
+    GoogleChartsService,
+    DateRangePickerService,
+    MomentService,
+    LocalizationService,
+    FileService
+} from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService, LangChangeEvent } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'custom-report.component.html'
@@ -24,17 +46,22 @@ export class CustomReportComponent extends DateBasedReportComponent {
     chartSeriesNames: string[];
     comparisonChartSeriesName: string;
     chartOptions: any;
+    currentTablePageSize: number;
+    customReportTableColumnNames = customReportTableColumnNames;
+    exportFileLocalizationNames = exportFileLocalizationNames;
 
     constructor(
-        private reportService: ReportService,
-        private googleChartsService: GoogleChartsService,
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
-        private translate: TranslateService ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+        private translate: TranslateService,
+        protected googleChartsService: GoogleChartsService,
+        protected reportService: ReportService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
@@ -48,6 +75,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.initComparisonDateRangePicker( this.conditions.compareFromDate, this.conditions.compareToDate );
         this.loadCampaigns();
+        this.updateReportTableAndChartOnLanguageChange();
     }
 
     initConditions() {
@@ -106,6 +134,12 @@ export class CustomReportComponent extends DateBasedReportComponent {
 
     drawTable() {
         this.tableOptions = this.googleChartsService.getTableOptions( this.report, customReportTableColumnNames );
+        this.currentTablePageSize = this.tableOptions.options.pageSize;
+    }
+
+    setTablePageSize(size: number): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
     }
 
     drawComparisonChart() {
@@ -126,4 +160,14 @@ export class CustomReportComponent extends DateBasedReportComponent {
             isComparisonColumnPercentageType,
             this.isInDateRangeComparison )
     }
+
+    updateReportTableAndChartOnLanguageChange(){
+        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
+            if(this.tableOptions){
+                this.drawTable();
+                this.drawComparisonChart();
+            }
+        });
+    }
+
 }

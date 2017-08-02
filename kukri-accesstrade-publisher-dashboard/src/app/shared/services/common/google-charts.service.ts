@@ -27,16 +27,14 @@ import {
     monthlyDeviceReportTableColumnNames,
     dailyDeviceReportTableColumnNames,
     creativeReportTableColumnNames,
-    deviceReportDeviceType,
     deviceReportDeviceTypes,
-    deviceReportPageSize,
     reportColumnType
 } from '../../constants';
 import {  LocalizationService} from '../../../shared/services/common/localization.service';
 
 @Injectable()
 export class GoogleChartsService {
-    constructor( private percentPipe: PercentPipe, private datePipe: DatePipe, private momentService: MomentService, private localizationService: LocalizationService) { }
+    constructor( private percentPipe: PercentPipe, private momentService: MomentService, private localizationService: LocalizationService) { }
 
     /**
      * Get google charts bar chart options. 
@@ -168,13 +166,11 @@ export class GoogleChartsService {
         let translatedTableColumnNames = creativeReportTableColumnNames.slice();
         this.localizationService.localizeMultiple(translatedTableColumnNames);
         data.unshift(translatedTableColumnNames);
-        let options: any = googleChartsTable.options;
-        options.pageSize = deviceReportPageSize;
 
         return {
             chartType: googleChartsTable.chartType,
             dataTable: data,
-            options: options
+            options: googleChartsTable.options
         };
     }
 
@@ -197,13 +193,10 @@ export class GoogleChartsService {
         this.localizationService.localizeMultiple(translatedTableColumnNames);
         data.unshift( translatedTableColumnNames);
 
-        let options: any = googleChartsTable.options;
-        options.pageSize = deviceReportPageSize;
-
         return {
             chartType: googleChartsTable.chartType,
             dataTable: data,
-            options: options
+            options: googleChartsTable.options
         };
     }
 
@@ -214,7 +207,6 @@ export class GoogleChartsService {
      */
     getDailyDeviceTableOptions( reports: DailyDeviceReport[] ): Object {
         let data: any[][] = this.jsonArrayToDailyDeviceDataTable( reports );
-
         let percentageColumnIndexNumbers: number[] = [];
         for ( let i: number = 0; i < dailyDeviceReportTableColumnNames.length; i++ ) {
             if ( reportColumnType.percentage.indexOf( dailyDeviceReportTableColumnNames[i] ) >= 0 ) {
@@ -225,14 +217,10 @@ export class GoogleChartsService {
         let translatedTableColumnNames = dailyDeviceReportTableColumnNames.slice();
         this.localizationService.localizeMultiple(translatedTableColumnNames);
         data.unshift(translatedTableColumnNames);
-
-        let options: any = googleChartsTable.options;
-        options.pageSize = deviceReportPageSize;
-
         return {
             chartType: googleChartsTable.chartType,
             dataTable: data,
-            options: options
+            options: googleChartsTable.options
         };
     }
 

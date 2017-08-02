@@ -8,10 +8,7 @@ import {
     dailyReportTableColumnNames,
     localStorageName,
     dailyReportDefaultFromDateDaysBeforeToday,
-    tablePageSizes,
     exportFileLocalizationNames,
-    periodExportLocalizationNames,
-    fractionalDigitCountInExportedReport
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -25,7 +22,7 @@ import {
     FileService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { TranslateService } from 'ng2-translate';
+import { LangChangeEvent, TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'daily-report.component.html'
@@ -33,7 +30,8 @@ import { TranslateService } from 'ng2-translate';
 
 export class DailyReportComponent extends DateBasedReportComponent {
     conditions: DailyReportConditions;
-
+    dailyReportTableColumnNames = dailyReportTableColumnNames;
+    exportFileLocalizationNames = exportFileLocalizationNames;
     // Goolge charts table
     report: DailyReport[];
     comparisonReport: DailyReport[];
@@ -46,19 +44,18 @@ export class DailyReportComponent extends DateBasedReportComponent {
     comparisonChartSeriesName: string;
     chartOptions: any;
     currentTablePageSize: number;
-    tablePageSizes = tablePageSizes;
     constructor(
-        private reportService: ReportService,
-        private googleChartsService: GoogleChartsService,
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
         private translate: TranslateService,
-        private fileService: FileService,
-        private localizationService: LocalizationService) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+        protected googleChartsService: GoogleChartsService,
+        protected reportService: ReportService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
@@ -74,6 +71,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.initComparisonDateRangePicker( this.conditions.compareFromDate, this.conditions.compareToDate );
         this.loadCampaigns();
+        this.updateReportTableAndChartOnLanguageChange();
     }
 
     initConditions() {
@@ -139,23 +137,6 @@ export class DailyReportComponent extends DateBasedReportComponent {
         this.drawTable();
     }
 
-    exportTableToCSV(): void {
-        let dataTableHeader: string[]  = dailyReportTableColumnNames.slice();
-        let dataArrayTableToExport: string[][] = this.googleChartsService.jsonArrayToDataTable(this.report, dailyReportTableColumnNames);
-        this.reportService.roundNumericReportData(dataArrayTableToExport, fractionalDigitCountInExportedReport);
-        this.localizationService.localizeMultiple(dataTableHeader);
-        dataArrayTableToExport.unshift(dataTableHeader);
-
-        let localizationParameters: {[key:string] : string } = {};
-        localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
-        localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toDate;
-
-        this.localizationService.localizeWithParameters(exportFileLocalizationNames.dailyReport, localizationParameters).subscribe(
-            fileName => {
-                this.fileService.downloadCSVFile(dataArrayTableToExport, fileName);
-            });
-    }
-
     drawComparisonChart() {
         let isColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.chartSeriesName ) >= 0;
         let isComparisonColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.comparisonChartSeriesName ) >= 0;
@@ -176,5 +157,12 @@ export class DailyReportComponent extends DateBasedReportComponent {
 
     }
 
-
+    updateReportTableAndChartOnLanguageChange(){
+        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
+            if(this.tableOptions){
+                this.drawTable();
+                this.drawComparisonChart();
+            }
+        });
+    }
 }
