@@ -4,17 +4,18 @@ import {
     PaymentsService,
     MomentService,
     DateRangePickerService,
+    LocalizationService
 } from '../../shared/services';
-import { Payment, Month, MonthlyReportConditions } from '../../shared/models';
+import { Payment, Month } from '../../shared/models';
 import { ThousandsSeparatorPipe } from '../../shared/pipes';
 import { env } from '../../../environments/environment';
 import {
     PaymentStatus,
     monthlyReportDefaultFromMonthsBefore,
-    localStorageName,
-    datePipeMonthFormat
+    datePipeMonthFormat,
+    PaymentLocalizationNames,
+    PaymentLocalizationParameterNames
 } from '../../shared/constants'
-import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'payments.component.html'
@@ -42,11 +43,14 @@ export class PaymentsComponent {
     constructor( 
         private paymentsService: PaymentsService,
         private thousandsSeparatorPipe: ThousandsSeparatorPipe,
-        private momentService: MomentService ) {
+        private momentService: MomentService,
+        private localizationService: LocalizationService,
+        private dateRangePickerService: DateRangePickerService ) {
     }
     
     ngOnInit() {
         this.initConditions();
+        this.initMonthRangePicker( this.conditions.fromMonth, this.conditions.toMonth );
         this.searchPayments();
     }
     
@@ -70,27 +74,49 @@ export class PaymentsComponent {
             }
         )
     }
-    
-    confirmPaymentsRequest(payment: Payment) {
-        let unpaidAmount = this.thousandsSeparatorPipe.transform(payment.unpaidAmount);
-        let result = confirm(`Are you sure you'd like to request a payout of ${unpaidAmount} for ${payment.rewardApprovedMonth}?`);
-        if (result) {
-            this.requestPayments( payment.rewardApprovedMonth );
-        }
+
+    confirmPaymentsRequest( payment: Payment ) {
+        let unpaidAmount = this.thousandsSeparatorPipe.transform( payment.unpaidAmount );
+        let parametersLocalization: { [key: string]: string } = {};
+        parametersLocalization[ PaymentLocalizationParameterNames.unpaidAmount ] = unpaidAmount;
+        parametersLocalization[ PaymentLocalizationParameterNames.rewardApprovedMonth ] = payment.rewardApprovedMonth;
+
+        this.localizationService.localizeWithParameters( PaymentLocalizationNames.paymentRequest, parametersLocalization ).subscribe(
+            localizedContent => {
+                let result = confirm( localizedContent );
+                if ( result ) {
+                    this.requestPayments( payment.rewardApprovedMonth );
+                }
+            }
+        );
     }
-    
-    confirmPaymentConfirmationRequest(payment: Payment) {
-        let result = confirm(`Are you sure you'd like to confirm the payment for ${payment.paymentMonth}?`);
-        if (result) {
-            this.requestPaymentConfirmation( payment.paymentMonth );
-        }
+
+    confirmPaymentConfirmationRequest( payment: Payment ) {
+        let parametersLocalization: { [key: string]: string } = {};
+        parametersLocalization[ PaymentLocalizationParameterNames.paymentMonth ] = payment.paymentMonth;
+
+        this.localizationService.localizeWithParameters( PaymentLocalizationNames.confirmPayment, parametersLocalization ).subscribe(
+            localizedContent => {
+                let result = confirm( localizedContent );
+                if ( result ) {
+                    this.requestPaymentConfirmation( payment.paymentMonth );
+                }
+            }
+        );
     }
-    
-    confirmProblemReport(payment: Payment) {
-        let result = confirm(`Are you sure you'd like to report a problem for the payment of ${payment.rewardApprovedMonth}?`);
-        if (result) {
-            this.reportProblem( payment.rewardApprovedMonth );
-        }
+
+    confirmProblemReport( payment: Payment ) {
+        let parametersLocalization: { [key: string]: string } = {};
+        parametersLocalization[ PaymentLocalizationParameterNames.rewardApprovedMonth ] = payment.rewardApprovedMonth;
+
+        this.localizationService.localizeWithParameters( PaymentLocalizationNames.problemReport, parametersLocalization ).subscribe(
+            localizedContent => {
+                let result = confirm( localizedContent );
+                if ( result ) {
+                    this.reportProblem( payment.rewardApprovedMonth );
+                }
+            }
+        );
     }
     
     private requestPayments( rewardMonth ) {
@@ -207,6 +233,15 @@ export class PaymentsComponent {
         this.isPaymentRequested= false;
         this.isPaymentConfirmed = false;
         this.errorMessage = "";
+    }
+
+    initMonthRangePicker( fromMonth: string, toMonth: string ) {
+        this.monthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( fromMonth, toMonth );
+    }
+
+    onMonthRangeSelected( momentRange: any ) {
+        this.conditions.fromMonth = this.momentService.formatMonth( momentRange.start );
+        this.conditions.toMonth = this.momentService.formatMonth( momentRange.end );
     }
 
 }
