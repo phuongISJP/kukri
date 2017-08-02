@@ -8,7 +8,6 @@ import {
     dailyReportTableColumnNames,
     localStorageName,
     dailyReportDefaultFromDateDaysBeforeToday,
-    tablePageSizes,
     exportFileLocalizationNames,
 } from '../../../../shared/constants';
 import {
@@ -45,7 +44,6 @@ export class DailyReportComponent extends DateBasedReportComponent {
     comparisonChartSeriesName: string;
     chartOptions: any;
     currentTablePageSize: number;
-    tablePageSizes = tablePageSizes;
     constructor(
         creativeService: CreativeService,
         siteService: SiteService,

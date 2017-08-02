@@ -30,11 +30,7 @@
             <td class="col-md-2 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">{{campaign.name}}</a></td>
             <td class="col-md-2 hidden-xs">
               <h3>
-                <button type="button" class="btn btn-primary fa fa-photo icon" title='{{"Banner" | translate}}'  (click)="showCampaign(campaign.id, campaign.name, campaignTab.banners)"></button>
-                <button type="button" class="btn btn-danger fa fa-pencil icon" title='{{"Text" | translate}}' (click)="showCampaign(campaign.id, campaign.name, campaignTab.textLinks)"></button>
-                <button type="button" class="btn btn-success fa fa-gears icon" title='{{"Custom" | translate}}' (click)="showCampaign(campaign.id, campaign.name, campaignTab.customCreatives)" *ngIf="campaign.customCreativesAvailable"></button>
-                <button type="button" class="btn btn-info fa fa-gift icon" title='{{"Product Feed" | translate}}' (click)="showCampaign(campaign.id, campaign.name, campaignTab.productFeed)" *ngIf="campaign.productFeedAvailable"></button>
-                <button type="button" class="btn btn-warning fa fa-search icon" title='{{"SEO Content" | translate}}' (click)="showCampaign(campaign.id, campaign.name, campaignTab.seoContent)" *ngIf="campaign.seoContentAvailable"></button>
+                <button type="button" class="btn btn-primary fa fa-link icon" title='{{"Quick Link" | translate}}'  (click)="showCampaign(campaign.id, campaign.name, campaignTab.quickLink)"></button>
               </h3>
             </td>
             <td class="col-md-2 hidden-xs" [innerHtml]="campaign.defaultRewards | rewards"></td>

@@ -3,7 +3,6 @@ import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
 import { DailyDeviceReport, DailyDeviceReportConditions } from '../../../../shared/models';
 import {
-    tablePageSizes,
     reportColumnName,
     localStorageName,
     exportFileLocalizationNames,
@@ -42,7 +41,6 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     chartSeriesNames: string[];
     chartOptions: any;
     currentTablePageSize: number;
-    tablePageSizes = tablePageSizes;
     dailyDeviceReportTableColumnNames = dailyDeviceReportTableColumnNames;
     exportFileLocalizationNames = exportFileLocalizationNames;
     needToBeFlattenedReportPropertyName: string = "report";
