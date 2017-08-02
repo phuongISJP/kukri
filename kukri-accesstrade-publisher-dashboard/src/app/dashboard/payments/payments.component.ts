@@ -39,8 +39,9 @@ export class PaymentsComponent {
     // Others
     isLoading: boolean;
     isFailed: boolean;
-    conditions = { fromMonth: "", toMonth: "" };
-    constructor( 
+    fromMonth: string = "";
+    toMonth: string = "";
+    constructor(
         private paymentsService: PaymentsService,
         private thousandsSeparatorPipe: ThousandsSeparatorPipe,
         private momentService: MomentService,
@@ -50,19 +51,19 @@ export class PaymentsComponent {
     
     ngOnInit() {
         this.initConditions();
-        this.initMonthRangePicker( this.conditions.fromMonth, this.conditions.toMonth );
+        this.initMonthRangePicker( this.fromMonth, this.toMonth );
         this.searchPayments();
     }
     
     initConditions() {
-        this.conditions.fromMonth = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
-        this.conditions.toMonth = this.momentService.getMonthToday();
+        this.fromMonth = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
+        this.toMonth = this.momentService.getMonthToday();
     }
     
     searchPayments() {
         this.isLoading = true;
         this.isFailed = false;
-        this.paymentsService.getPayments(this.conditions.fromMonth, this.conditions.toMonth).subscribe(
+        this.paymentsService.getPayments(this.fromMonth, this.toMonth).subscribe(
             (payments: Payment[]) => {
                 this.payments = payments;
                 this.setPaymentFlags(this.payments);
@@ -240,8 +241,8 @@ export class PaymentsComponent {
     }
 
     onMonthRangeSelected( momentRange: any ) {
-        this.conditions.fromMonth = this.momentService.formatMonth( momentRange.start );
-        this.conditions.toMonth = this.momentService.formatMonth( momentRange.end );
+        this.fromMonth = this.momentService.formatMonth( momentRange.start );
+        this.toMonth = this.momentService.formatMonth( momentRange.end );
     }
 
 }
