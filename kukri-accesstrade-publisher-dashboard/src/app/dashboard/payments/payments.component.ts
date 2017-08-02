@@ -50,14 +50,8 @@ export class PaymentsComponent {
     }
     
     ngOnInit() {
-        this.initConditions();
-        this.initMonthRangePicker( this.fromMonth, this.toMonth );
+        this.initMonthRangePicker();
         this.searchPayments();
-    }
-    
-    initConditions() {
-        this.fromMonth = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
-        this.toMonth = this.momentService.getMonthToday();
     }
     
     searchPayments() {
@@ -236,8 +230,10 @@ export class PaymentsComponent {
         this.errorMessage = "";
     }
 
-    initMonthRangePicker( fromMonth: string, toMonth: string ) {
-        this.monthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( fromMonth, toMonth );
+    initMonthRangePicker() {
+        this.fromMonth = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
+        this.toMonth = this.momentService.getMonthToday();
+        this.monthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( this.fromMonth, this.toMonth );
     }
 
     onMonthRangeSelected( momentRange: any ) {
