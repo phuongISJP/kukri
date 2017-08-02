@@ -37,18 +37,14 @@ export class UpdateAccountDetailsComponent {
 
     accountType: string;
     isIndividual: boolean;
-    countryCode: string = env.countryCode;
-    countryCodes = countryCodes;
     countrySpecificConfiguration = countrySpecificConfiguration;
     birthday: string;
-    
     datePicker: any;
 
     constructor( private router: Router,
             private publisherAccountService: PublisherAccountService,
             private momentService: MomentService,
             private dateRangePickerService: DateRangePickerService,
-            private translate: TranslateService
     ) {}
 
     ngOnInit() {

@@ -9,4 +9,7 @@ export module env {
 export module countrySpecificConfiguration{
     export const isBankPassbookEnabled: boolean = false;
     export const isIdCardEnabled: boolean = false;
+    export const isNpwpEnabled: boolean = false;
+    export const isCommercialRegistrationNumberEnable: boolean = false;
+    export const isVATNumberEnable: boolean = false;
 }
