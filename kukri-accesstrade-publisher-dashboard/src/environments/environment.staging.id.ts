@@ -6,3 +6,10 @@ export module env {
     export const minimumAmount: number = 200000;
     export const googleAnalyticsTrackingId: string = 'UA-98899313-1';
 };
+export module countrySpecificConfiguration{
+    export const isBankPassbookEnabled: boolean = false;
+    export const isIdCardEnabled: boolean = false;
+    export const isNpwpEnabled: boolean = true;
+    export const isCommercialRegistrationNumberEnable: boolean = false;
+    export const isVATNumberEnable: boolean = false;
+}
