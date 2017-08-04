@@ -14,7 +14,7 @@ import {
 } from '../../../../shared/services';
 import * as moment from 'moment';
 import { TranslateService } from 'ng2-translate';
-import { env, countrySpecificConfiguration } from "../../../../../environments/environment";
+import { env } from "../../../../../environments/environment";
 
 
 @Component({
@@ -37,9 +37,9 @@ export class UpdateAccountDetailsComponent {
 
     accountType: string;
     isIndividual: boolean;
-    countryCode: string = env.countryCode;
+    env = env;
+    countryCode: string = this.env.countryCode;
     countryCodes = countryCodes;
-    countrySpecificConfiguration = countrySpecificConfiguration;
     birthday: string;
     
     datePicker: any;
