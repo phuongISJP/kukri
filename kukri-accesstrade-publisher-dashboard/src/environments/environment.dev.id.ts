@@ -8,6 +8,7 @@ export module env {
     export const isBankPassbookEnabled: boolean = false;
     export const isIdCardEnabled: boolean = false;
     export const isNpwpEnabled: boolean = true;
+    export const isKpkEnabled: boolean = true;
     export const isCommercialRegistrationNumberEnabled: boolean = false;
     export const isVATNumberEnabled: boolean = false;
 }
