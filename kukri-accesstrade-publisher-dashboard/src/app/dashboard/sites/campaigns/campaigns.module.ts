@@ -4,7 +4,7 @@ import { RouterModule } from '@angular/router';
 
 import { CampaignsComponent } from './campaigns.component';
 import { CampaignTabsComponent } from './campaign-tabs/campaign-tabs.component';
-import { NewCampaignsModule } from './new-campaigns/new-campaigns.module';
+import { AvailableCampaignsModule } from './available-campaigns/available-campaigns.module';
 import { AffiliatedCampaignsModule } from './affiliated-campaigns/affiliated-campaigns.module';
 import { AppliedCampaignsModule } from './applied-campaigns/applied-campaigns.module';
 import { RejectedCampaignsModule } from './rejected-campaigns/rejected-campaigns.module';
@@ -20,7 +20,7 @@ import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe, AffiliationStatu
     imports: [
         CommonModule,
         RouterModule,
-        NewCampaignsModule,
+        AvailableCampaignsModule,
         AffiliatedCampaignsModule,
         AppliedCampaignsModule,
         RejectedCampaignsModule,

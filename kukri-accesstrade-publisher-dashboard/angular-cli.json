@@ -7,7 +7,7 @@
     {
       "root": "src",
       "outDir": "dist",
-      "assets": "shared/assets",
+      "assets": ["i18n"],
       "index": "index.html",
       "main": "main.ts",
       "test": "test.ts",
@@ -35,9 +35,12 @@
         "app/shared/assets/scripts/customized/init.js"
       ],
       "environments": {
-        "test.th": "environments/environment.test.th.ts",
-        "test.id": "environments/environment.test.id.ts",
-        "test.vn": "environments/environment.test.vn.ts",
+        "dev.th": "environments/environment.dev.th.ts",
+        "dev.id": "environments/environment.dev.id.ts",
+        "dev.vn": "environments/environment.dev.vn.ts",
+        "staging.th": "environments/environment.staging.th.ts",
+        "staging.id": "environments/environment.staging.id.ts",
+        "staging.vn": "environments/environment.staging.vn.ts",
         "prod.th": "environments/environment.prod.th.ts",
         "prod.id": "environments/environment.prod.id.ts",
         "prod.vn": "environments/environment.prod.vn.ts",

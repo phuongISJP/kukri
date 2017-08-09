@@ -1,24 +1,24 @@
-<div *ngIf="isFailed" class="alert alert-danger">Failed to show/copy the text links. Please try again.</div>
-<div *ngIf="isCopied" class="alert alert-success">Html link code of text link "{{copiedTextLink.text}}" ({{copiedTextLink.id}}) has been copied.</div>
-<table class="table table-hover table-condensed">
-  <thead>
+<div *ngIf="isFailed" class="alert-constant alert-danger">{{"Failed to show/copy the text links." | translate}} {{"Please try again." | translate}}</div>
+<div *ngIf="isCopied" class="alert-constant alert-success">{{"list_text_link_alert_copied_success" | translate:{list_text_link_copied_text:copiedTextLink.text, list_text_link_copied_id: copiedTextLink.id} }}</div>
+<table class="table table-hover table-condensed table-fixed-header">
+  <thead class="thead-sm">
     <tr>
-      <th class="col-md-1">ID</th>
-      <th class="col-md-2">Text</th>
-      <th class="col-md-1">Html Link Code</th>
+      <th class="col-md-2">{{"ID" | translate}}</th>
+      <th class="col-md-8">{{"Text" | translate}}</th>
+      <th class="col-md-2">{{"Html Link Code" | translate}}</th>
     </tr>
   </thead>
   <tbody>
     <tr *ngFor="let textLink of textLinks">
-      <td>{{textLink.id}}</td>
-      <td>{{textLink.text}}</td>
-      <td>
+      <td class="col-md-2">{{textLink.id}}</td>
+      <td class="col-md-8">{{textLink.text}}</td>
+      <td class="col-md-2">
           <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="textLink.textLink" (onClip)="onCopy($event, textLink)"></button>
           <button  *ngIf="isCustomCreativeAvailable" class="btn btn-success fa fa-gears icon" title="customize" type="button" (click)="customize( textLink.landingUrl, textLink.text )"></button>
       </td>
     </tr>
-    <tr *ngIf="textLinks.length == 0">
-      <td colspan="3">There are no text links available at the moment.</td>
+    <tr *ngIf="textLinks?.length == 0">
+      <td colspan="3">{{"There are no text links available at the moment." | translate}}</td>
     </tr>
   </tbody>
 </table>

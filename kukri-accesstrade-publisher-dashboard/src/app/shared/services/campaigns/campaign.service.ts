@@ -1,14 +1,17 @@
 import { Injectable } from '@angular/core';
-import { Http } from '@angular/http';
+import {Http, Response} from '@angular/http';
 import { Observable } from 'rxjs';
 
 import { ApiService } from '../common';
 import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe } from '../../pipes';
 import { Campaign, ItemGroup, Checkbox, TextLink } from '../../models';
 import { apiParamValueSeparator, apiParamSeparator } from '../../constants';
+import {PopupConfiguration} from "../../models/popup/popup-configuration.model";
+import {defaultPopupOptions} from "../../constants/popup";
 
 @Injectable()
 export class CampaignService {
+    private applicationConfirmationPopupConfiguration: PopupConfiguration = new PopupConfiguration();
     constructor(
         private http: Http,
         private apiService: ApiService,
@@ -71,6 +74,21 @@ export class CampaignService {
         );
     }
 
+    /**
+     * Apply campaigns and get response status code;
+     * @param {number} siteId
+     * @param {number[]} campaignIds
+     * @returns {Observable<number>}
+     */
+    applyCampaignsAndGetResponseStatus(siteId: number, campaignIds: number[] ): Observable<number> {
+        return this.apiService.postDataAndGetResponseStatus( `/v1/campaigns/affiliate`,
+            {
+                "siteId": siteId,
+                "campaignIds": campaignIds
+            }
+        );
+    }
+
     getCampaignDetails( siteId: number, campaignId: number ): Observable<Campaign> {
         return this.apiService.getData( `/v1/campaigns/${campaignId}?siteId=${siteId}` );
     }
@@ -82,4 +100,19 @@ export class CampaignService {
     getLatestCampaigns(): Observable<Campaign[]> {
         return this.apiService.getData( `/v1/campaigns/latest` );
     }
+
+    /**
+     *  Create and initiate PopupConfiguration instance for showing affiliate application confirmation popup;
+     * @returns {PopupConfiguration}
+     */
+    getApplicationConfirmationPopupConfiguration(): PopupConfiguration {
+        this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
+        this.applicationConfirmationPopupConfiguration.title = defaultPopupOptions.confirmationTitle;
+        this.applicationConfirmationPopupConfiguration.message = defaultPopupOptions.affiliateApplicationConfirmationMessage;
+        this.applicationConfirmationPopupConfiguration.actionConfirmationButtonName = "yes";
+        this.applicationConfirmationPopupConfiguration.actionCancellationButtonName = "no";
+        return this.applicationConfirmationPopupConfiguration;
+    }
+
+
 }

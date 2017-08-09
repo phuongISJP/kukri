@@ -1,15 +1,16 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { categoryGroups, hasCategoryChildren, siteCategoryLimit, siteTypes, hasSiteTypeChildren } from '../../../../shared/constants';
+import { hasCategoryChildren, siteCategoryLimit, siteTypes, hasSiteTypeChildren } from '../../../../shared/constants';
 import { ItemGroup, Item, Site } from '../../../../shared/models';
-import { SiteService } from '../../../../shared/services';
+import { SiteService, CategoryService } from '../../../../shared/services';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'create-site.component.html'
 })
 
 export class CreateSiteComponent {
-    categoryGroups: ItemGroup[] = categoryGroups;
+    categoryGroups: ItemGroup[] = [];
     hasCategoryChildren: boolean = hasCategoryChildren;
     selectedCategories: ItemGroup[] = [];
     siteCategoryLimit: number = siteCategoryLimit;
@@ -22,8 +23,19 @@ export class CreateSiteComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
 
-    constructor(private router: Router, private siteService: SiteService) { }
-    
+    constructor(
+        private router: Router,
+        private siteService: SiteService,
+        private translate: TranslateService,
+        private categoryService: CategoryService ) {
+    }
+
+    ngOnInit() {
+        this.categoryService.getCategories().subscribe( categories => {
+            this.categoryGroups = categories;
+        } );
+    }
+
     onTypeChanged(selectedType: ItemGroup) {
         this.selectedType = selectedType;
     }

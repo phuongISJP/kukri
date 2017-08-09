@@ -1,10 +1,34 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
-import { DailyCreativeReports, DailyCreativeReport, DailyCreativeReportConditions, Item } from '../../../../shared/models';
-import { customReportChartSeriesNames, reportColumnName, reportColumnType, dailyCreativeReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
-import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
+import {
+    DailyCreativeReports,
+    DailyCreativeReport,
+    DailyCreativeReportConditions,
+    Item
+} from '../../../../shared/models';
+import {
+    customReportChartSeriesNames,
+    reportColumnName,
+    reportColumnType,
+    dailyCreativeReportTableColumnNames,
+    localStorageName,
+    dailyReportDefaultFromDateDaysBeforeToday,
+    exportFileLocalizationNames
+} from '../../../../shared/constants';
+import {
+    ReportService,
+    CampaignService,
+    CreativeService,
+    SiteService,
+    GoogleChartsService,
+    DateRangePickerService,
+    MomentService,
+    LocalizationService,
+    FileService
+} from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'daily-creative-report.component.html'
@@ -24,17 +48,23 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
     chartSeriesNames: string[];
     comparisonChartSeriesName: string;
     chartOptions: any;
+    currentTablePageSize: number;
+    dailyCreativeReportTableColumnNames = dailyCreativeReportTableColumnNames;
+    exportFileLocalizationNames = exportFileLocalizationNames;
 
     constructor(
-        private reportService: ReportService,
-        private googleChartsService: GoogleChartsService,
         private route: ActivatedRoute,
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
-        momentService: MomentService ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+        momentService: MomentService,
+        private translate: TranslateService,
+        protected googleChartsService: GoogleChartsService,
+        protected reportService: ReportService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
@@ -117,6 +147,12 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
 
     drawTable() {
         this.tableOptions = this.googleChartsService.getTableOptions( this.report, dailyCreativeReportTableColumnNames );
+        this.currentTablePageSize = this.tableOptions.options.pageSize;
+    }
+
+    setTablePageSize(size: number): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
     }
 
     drawComparisonChart() {

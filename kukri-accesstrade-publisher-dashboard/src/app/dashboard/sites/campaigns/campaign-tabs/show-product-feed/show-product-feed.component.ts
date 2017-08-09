@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ProductFeed } from '../../../../../shared/models';
 import { CreativeService, SiteService } from '../../../../../shared/services';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'show-product-feed.component.html'
@@ -14,7 +15,7 @@ export class ShowProductFeedComponent {
     campaignId: number;
     productFeedUrl: string;
 
-    constructor( private route: ActivatedRoute, private creativeService: CreativeService, private siteService: SiteService ) { }
+    constructor( private route: ActivatedRoute, private creativeService: CreativeService, private siteService: SiteService, private translate: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;

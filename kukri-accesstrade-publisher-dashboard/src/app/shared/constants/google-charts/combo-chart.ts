@@ -24,14 +24,14 @@ export module googleChartsComboChart {
         seriesType: 'line',
         series: {
             0: { targetAxisIndex: 0, color: googleChartsComboChartSeriesColor },
-            1: { targetAxisIndex: 1, color: googleChartsComboChartComparisonSeriesColor, type: 'bars' }
+            1: { targetAxisIndex: 1, color: googleChartsComboChartComparisonSeriesColor, type: 'line' }
         },
         legend: {
             position: 'none'
         },
         chartArea: {
             top: 20,
-            bottom: 20,
+            bottom: 25,
             left: 100,
             right: 100,
             width: "100%",

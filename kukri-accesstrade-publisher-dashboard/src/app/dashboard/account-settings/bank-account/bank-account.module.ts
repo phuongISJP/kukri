@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
 
+import { BaseModule } from '../../../shared/modules';
 import { BankAccountComponent } from './bank-account.component';
 import { ShowBankAccountModule } from './show-bank-account/show-bank-account.module';
 import { UpdateBankAccountModule } from './update-bank-account/update-bank-account.module';
@@ -10,8 +9,7 @@ import { BankAccountService } from '../../../shared/services';
 
 @NgModule( {
     imports: [
-        CommonModule,
-        RouterModule,
+        BaseModule,
         ShowBankAccountModule,
         UpdateBankAccountModule
     ],

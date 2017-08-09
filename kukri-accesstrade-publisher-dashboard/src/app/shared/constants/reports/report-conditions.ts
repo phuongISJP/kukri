@@ -26,3 +26,20 @@ export const dailyReportMaxDays: number = 180;
 export const monthlyReportMaxDays: number = 365;
 export const monthlyReportDefaultFromMonthsBefore: number = 11;
 export const reportMinDate: string = '2013-01-01';
+
+export const tablePageSizes:number[] = [10, 20, 30, 50, 100];
+export module exportFileLocalizationNames{
+    export const dailyReport: string = "DailyReport {}";
+    export const monthlyReport: string = "MonthlyReport {}";
+    export const dailyDeviceReport: string = "DailyDeviceReport {}";
+    export const monthlyDeviceReport: string = "MonthlyDeviceReport {}";
+    export const creativeReport: string = "CreativeReport {}";
+    export const creativeDailyReport: string = "CreativeDailyReport {}";
+    export const customReport: string = "CustomReport {}";
+    export const conversionReport: string = "ConversionReport {}";
+}
+export module periodExportLocalizationNames{
+    export const periodFrom: string = "periodFrom";
+    export const periodTo: string = "periodTo";
+}
+

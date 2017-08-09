@@ -11,10 +11,11 @@ import { DailyReportModule } from './daily-report/daily-report.module';
 import { MonthlyReportModule } from './monthly-report/monthly-report.module';
 import { CustomReportModule } from './custom-report/custom-report.module';
 import { ConversionReportModule } from './conversion-report/conversion-report.module';
-import { LoaderModule } from '../../../shared/modules';
+import {} from "./../../../shared/services/";
 
 import { ReportService, GoogleChartsService, DateRangePickerService, SiteService, CreativeService, CheckboxService } from '../../../shared/services';
 import { CheckboxNamesPipe, CheckboxFilterPipe } from '../../../shared/pipes';
+import {LocalizationService} from "../../../shared/services/common/localization.service";
 
 @NgModule({
     imports: [
@@ -29,7 +30,7 @@ import { CheckboxNamesPipe, CheckboxFilterPipe } from '../../../shared/pipes';
         CustomReportModule,
         ConversionReportModule
     ],
-    providers: [ReportService, GoogleChartsService, SiteService, CreativeService, CheckboxService, CheckboxNamesPipe, CheckboxFilterPipe, DatePipe, PercentPipe],
+    providers: [ReportService, GoogleChartsService, SiteService, CreativeService, CheckboxService, CheckboxNamesPipe, CheckboxFilterPipe, DatePipe, PercentPipe, LocalizationService],
     declarations: [ReportsComponent],
     exports: [ReportsComponent]
 })

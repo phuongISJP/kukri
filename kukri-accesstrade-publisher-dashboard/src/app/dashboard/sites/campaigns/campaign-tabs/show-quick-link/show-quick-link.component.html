@@ -1,0 +1,28 @@
+<div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show/copy the quick link." | translate}} {{"Please try again." | translate}}</div>
+<div *ngIf="isCopied" class="alert alert-success">{{"show_quick_link_alert_success" | translate:{show_quick_link_url : quickLinkUrl} }}</div>
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th class="col-md-1">{{"Quick Link URL" | translate}}</th>
+      <th class="col-md-1">{{"Actions" | translate}}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <ul *ngIf="quickLinkUrl">
+          {{quickLinkUrl}}
+        </ul>
+        <div *ngIf="!quickLinkUrl" class="alert alert-warning">
+          {{"No quick link is available for this campaign." | translate}}
+        </div>
+      </td>
+      <td>
+        <h3 *ngIf="quickLinkUrl">
+          <button clip="{{quickLinkUrl}}" class="btn btn-info fa fa-copy icon" title='{{"Copy" | translate}}' type="button" (onClip)="onCopy($event)"></button>
+        </h3>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<loader [isLoaderVisible]="isLoading"></loader>

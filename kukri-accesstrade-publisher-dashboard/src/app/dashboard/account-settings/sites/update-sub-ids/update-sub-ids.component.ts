@@ -3,6 +3,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { SubId, SubIdGroup } from '../../../../shared/models';
 import { SiteService } from '../../../../shared/services';
 import { siteSubIdLimit } from '../../../../shared/constants';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'update-sub-ids.component.html'
@@ -16,7 +17,7 @@ export class UpdateSubIdsComponent {
     isFailed: boolean = false;
     hasInvalidSubId: boolean = false;
 
-    constructor( private route: ActivatedRoute, private router: Router, private siteService: SiteService ) { }
+    constructor( private route: ActivatedRoute, private router: Router, private siteService: SiteService, private translate: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -46,7 +47,7 @@ export class UpdateSubIdsComponent {
             );
         });
     }
-    
+
     update() {
         this.isLoading = true;
         this.isFailed = false;
@@ -73,7 +74,11 @@ export class UpdateSubIdsComponent {
             }
         );
     }
-    
+
+    ngDoCheck(){
+        this.onSubIdChanged();
+    }
+
     onSubIdChanged() :void {
         this.validateSubIds();
         this.generateTrackingUrl();
@@ -81,10 +86,10 @@ export class UpdateSubIdsComponent {
     
     validateSubIds(): void {
         for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
-            if (!this.subIdGroup.subIds[i].name && this.subIdGroup.subIds[i].value 
-                            || this.subIdGroup.subIds[i].name && !this.subIdGroup.subIds[i].value) {
+            if (this.subIdGroup.subIds[i] && (!this.subIdGroup.subIds[i].name && this.subIdGroup.subIds[i].value
+                || this.subIdGroup.subIds[i].name && !this.subIdGroup.subIds[i].value)) {
                 this.hasInvalidSubId = true;
-                
+
                 return;
             }
         }

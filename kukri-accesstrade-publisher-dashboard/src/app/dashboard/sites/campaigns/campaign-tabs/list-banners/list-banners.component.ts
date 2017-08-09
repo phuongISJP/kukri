@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { CreativeService, SiteService, CampaignTabService } from '../../../../../shared/services';
 import { TextLink, BannerGroup, Banner } from '../../../../../shared/models';
 import { campaignTab } from '../../../../../shared/constants';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'list-banners.component.html'
@@ -11,14 +12,20 @@ import { campaignTab } from '../../../../../shared/constants';
 export class ListBannersComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
-    isCopied: boolean;
+    isCopied: boolean = false;
     copiedBanner: Banner = new Banner();
     campaignId: number;
     campaignName: string;
-    bannerGroups: BannerGroup[] = [];
+    bannerGroups: BannerGroup[];
+    selectedBanners: Banner[];
     isCustomCreativeAvailable: boolean = false;
 
-    constructor( private creativeService: CreativeService, private siteService: SiteService, private campaignTabService: CampaignTabService, private route: ActivatedRoute ) { }
+    constructor(
+        private creativeService: CreativeService,
+        private siteService: SiteService,
+        private campaignTabService: CampaignTabService,
+        private route: ActivatedRoute,
+        private translate: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -26,6 +33,14 @@ export class ListBannersComponent {
         this.creativeService.listBanners( this.siteService.getCurrentSiteId(), this.campaignId )
             .subscribe(( bannerGroups: BannerGroup[] ) => {
                 this.bannerGroups = bannerGroups;
+                this.selectedBanners = new Array(this.bannerGroups.length);
+             
+                for ( let i: number = 0; i < this.bannerGroups.length; i++ ) {
+                    if ( this.bannerGroups[i].creatives && this.bannerGroups[i].creatives.length > 0 ) {
+                        this.selectedBanners[i] = this.bannerGroups[i].creatives[0];
+                    }
+                }
+                
                 this.isLoading = false;
             }, error => {
                 this.isFailed = true;

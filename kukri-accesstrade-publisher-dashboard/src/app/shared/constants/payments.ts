@@ -12,3 +12,16 @@ export module PaymentStatusIconClass {
     export const confirmed: string = 'ion-checkmark btn-success';
     export const problemReported: string = 'ion-help btn-warning';
 };
+export const invoiceDefaultFileName: string = "Invoice";
+export const excelFileMIMEType: string = "application/vnd.ms-excel";
+
+export module PaymentLocalizationNames{
+    export const paymentRequest: string = "Are you sure you'd like to request a payout of {} for {}?";
+    export const confirmPayment: string = "Are you sure you'd like to confirm the payment for {}?";
+    export const problemReport: string = "Are you sure you'd like to report a problem for the payment of {}?";
+}
+export module PaymentLocalizationParameterNames{
+    export const unpaidAmount: string = "unpaidAmount";
+    export const rewardApprovedMonth: string = "rewardApprovedMonth";
+    export const paymentMonth: string = "paymentMonth";
+}

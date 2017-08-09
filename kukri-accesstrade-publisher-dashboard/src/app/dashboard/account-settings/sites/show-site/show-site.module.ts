@@ -1,15 +1,10 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
-import { LoaderModule } from '../../../../shared/modules';
-
+import { BaseModule } from '../../../../shared/modules';
 import { ShowSiteComponent } from './show-site.component';
 
 @NgModule( {
     imports: [
-        CommonModule,
-        RouterModule,
-        LoaderModule
+        BaseModule
     ],
     declarations: [ShowSiteComponent],
     exports: [ShowSiteComponent]

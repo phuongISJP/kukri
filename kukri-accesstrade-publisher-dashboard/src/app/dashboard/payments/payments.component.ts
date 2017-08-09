@@ -1,18 +1,27 @@
 import { Component } from '@angular/core';
 
-import { CreativeService, SiteService, PaymentsService, CampaignService, MomentService, DateRangePickerService } from '../../shared/services'
-import { Payment, Month, MonthlyReportConditions } from '../../shared/models';
+import {
+    PaymentsService,
+    MomentService,
+    DateRangePickerService,
+    LocalizationService
+} from '../../shared/services';
+import { Payment, Month } from '../../shared/models';
 import { ThousandsSeparatorPipe } from '../../shared/pipes';
 import { env } from '../../../environments/environment';
-import { PaymentStatus, monthlyReportDefaultFromMonthsBefore, localStorageName, datePipeMonthFormat } from '../../shared/constants'
-import { MonthBasedReportComponent } from '../sites/reports/month-based-report.component';
+import {
+    PaymentStatus,
+    monthlyReportDefaultFromMonthsBefore,
+    datePipeMonthFormat,
+    PaymentLocalizationNames,
+    PaymentLocalizationParameterNames
+} from '../../shared/constants'
 
 @Component( {
     templateUrl: 'payments.component.html'
 })
 
-export class PaymentsComponent extends MonthBasedReportComponent {
-    conditions: MonthlyReportConditions;
+export class PaymentsComponent {
 
     payments: Payment[];
     minimumAmount: number = env.minimumAmount;
@@ -23,37 +32,32 @@ export class PaymentsComponent extends MonthBasedReportComponent {
     hasReportedProblem: boolean;
     reportedProblemMonth: string;
     datePipeMonthFormat: string = datePipeMonthFormat;
-    
-    constructor( 
+    checkOptions:  { [month: string]: boolean; } = {};
+    errorMessage: string;
+    isDownloadAllow: boolean = false;
+    monthRangePicker: any;
+    // Others
+    isLoading: boolean;
+    isFailed: boolean;
+    fromMonth: string = "";
+    toMonth: string = "";
+    constructor(
         private paymentsService: PaymentsService,
         private thousandsSeparatorPipe: ThousandsSeparatorPipe,
-        creativeService: CreativeService,
-        siteService: SiteService,
-        campaignService: CampaignService,
-        dateRangePickerService: DateRangePickerService,
-        momentService: MomentService ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+        private momentService: MomentService,
+        private localizationService: LocalizationService,
+        private dateRangePickerService: DateRangePickerService ) {
     }
     
     ngOnInit() {
-        this.initConditions();
-        this.loadConditions( localStorageName.paymentReport );
-        this.initMonthRangePicker( this.conditions.fromMonth, this.conditions.toMonth );
+        this.initMonthRangePicker();
         this.searchPayments();
-    }
-    
-    initConditions() {
-        let fromDate: string = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
-        let toDate: string = this.momentService.getMonthToday();
-        this.conditions = new MonthlyReportConditions( fromDate, toDate );
     }
     
     searchPayments() {
         this.isLoading = true;
         this.isFailed = false;
-        this.saveConditions( localStorageName.paymentReport );
-        
-        this.paymentsService.getPayments(this.conditions.fromMonth, this.conditions.toMonth).subscribe(
+        this.paymentsService.getPayments(this.fromMonth, this.toMonth).subscribe(
             (payments: Payment[]) => {
                 this.payments = payments;
                 this.setPaymentFlags(this.payments);
@@ -65,27 +69,49 @@ export class PaymentsComponent extends MonthBasedReportComponent {
             }
         )
     }
-    
-    confirmPaymentsRequest(payment: Payment) {
-        let unpaidAmount = this.thousandsSeparatorPipe.transform(payment.unpaidAmount);
-        let result = confirm(`Are you sure you'd like to request a payout of ${unpaidAmount} for ${payment.rewardApprovedMonth}?`);
-        if (result) {
-            this.requestPayments( payment.rewardApprovedMonth );
-        }
+
+    confirmPaymentsRequest( payment: Payment ) {
+        let unpaidAmount = this.thousandsSeparatorPipe.transform( payment.unpaidAmount );
+        let parametersLocalization: { [key: string]: string } = {};
+        parametersLocalization[ PaymentLocalizationParameterNames.unpaidAmount ] = unpaidAmount;
+        parametersLocalization[ PaymentLocalizationParameterNames.rewardApprovedMonth ] = payment.rewardApprovedMonth;
+
+        this.localizationService.localizeWithParameters( PaymentLocalizationNames.paymentRequest, parametersLocalization ).subscribe(
+            localizedContent => {
+                let result = confirm( localizedContent );
+                if ( result ) {
+                    this.requestPayments( payment.rewardApprovedMonth );
+                }
+            }
+        );
     }
-    
-    confirmPaymentConfirmationRequest(payment: Payment) {
-        let result = confirm(`Are you sure you'd like to confirm the payment for ${payment.paymentMonth}?`);
-        if (result) {
-            this.requestPaymentConfirmation( payment.paymentMonth );
-        }
+
+    confirmPaymentConfirmationRequest( payment: Payment ) {
+        let parametersLocalization: { [key: string]: string } = {};
+        parametersLocalization[ PaymentLocalizationParameterNames.paymentMonth ] = payment.paymentMonth;
+
+        this.localizationService.localizeWithParameters( PaymentLocalizationNames.confirmPayment, parametersLocalization ).subscribe(
+            localizedContent => {
+                let result = confirm( localizedContent );
+                if ( result ) {
+                    this.requestPaymentConfirmation( payment.paymentMonth );
+                }
+            }
+        );
     }
-    
-    confirmProblemReport(payment: Payment) {
-        let result = confirm(`Are you sure you'd like to report a problem for the payment of ${payment.rewardApprovedMonth}?`);
-        if (result) {
-            this.reportProblem( payment.rewardApprovedMonth );
-        }
+
+    confirmProblemReport( payment: Payment ) {
+        let parametersLocalization: { [key: string]: string } = {};
+        parametersLocalization[ PaymentLocalizationParameterNames.rewardApprovedMonth ] = payment.rewardApprovedMonth;
+
+        this.localizationService.localizeWithParameters( PaymentLocalizationNames.problemReport, parametersLocalization ).subscribe(
+            localizedContent => {
+                let result = confirm( localizedContent );
+                if ( result ) {
+                    this.reportProblem( payment.rewardApprovedMonth );
+                }
+            }
+        );
     }
     
     private requestPayments( rewardMonth ) {
@@ -166,11 +192,53 @@ export class PaymentsComponent extends MonthBasedReportComponent {
             }
         }
     }
-    
+
+    toggleCheckItem(targetMonth: string, event): void {
+        this.isDownloadAllow = false;
+        this.checkOptions[targetMonth] = event.target.checked;
+        if(event.target.checked) {
+            this.isDownloadAllow = true;
+            return;
+        }
+        for (let payment of this.payments){
+           if (this.checkOptions[payment.rewardApprovedMonth]){
+               this.isDownloadAllow = true;
+               return;
+           }
+        }
+    }
+
+    download(): void {
+        this.isLoading = true;
+        let targetMonths: string[] = [];
+        for (let payment of this.payments){
+            if (this.checkOptions[payment.rewardApprovedMonth]){
+                targetMonths.push(payment.rewardApprovedMonth);
+            }
+        }
+        this.paymentsService.downloadInvoice(targetMonths.join("|")).subscribe(
+            result => { this.errorMessage = ''; this.isLoading = false; },
+            error => { this.errorMessage = 'Failed to download invoice'; this.isLoading = false; }
+        );
+    }
+
     private resetMessages() {
         this.isFailed = false;
         this.isProblemReported = false;
         this.isPaymentRequested= false;
         this.isPaymentConfirmed = false;
+        this.errorMessage = "";
     }
+
+    initMonthRangePicker() {
+        this.fromMonth = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
+        this.toMonth = this.momentService.getMonthToday();
+        this.monthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( this.fromMonth, this.toMonth );
+    }
+
+    onMonthRangeSelected( momentRange: any ) {
+        this.fromMonth = this.momentService.formatMonth( momentRange.start );
+        this.toMonth = this.momentService.formatMonth( momentRange.end );
+    }
+
 }

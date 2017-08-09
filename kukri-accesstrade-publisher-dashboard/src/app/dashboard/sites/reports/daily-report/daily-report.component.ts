@@ -1,9 +1,28 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { DailyReports, DailyReport, DailyReportConditions } from '../../../../shared/models';
-import { dailyReportChartSeriesNames, reportColumnName, reportColumnType, dailyReportTableColumnNames, localStorageName, dailyReportDefaultFromDateDaysBeforeToday } from '../../../../shared/constants';
-import { ReportService, CampaignService, CreativeService, SiteService, GoogleChartsService, DateRangePickerService, MomentService } from '../../../../shared/services';
+import {
+    dailyReportChartSeriesNames,
+    reportColumnName,
+    reportColumnType,
+    dailyReportTableColumnNames,
+    localStorageName,
+    dailyReportDefaultFromDateDaysBeforeToday,
+    exportFileLocalizationNames,
+} from '../../../../shared/constants';
+import {
+    ReportService,
+    CampaignService,
+    CreativeService,
+    SiteService,
+    GoogleChartsService,
+    DateRangePickerService,
+    MomentService,
+    LocalizationService,
+    FileService
+} from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
+import { LangChangeEvent, TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'daily-report.component.html'
@@ -11,7 +30,8 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 
 export class DailyReportComponent extends DateBasedReportComponent {
     conditions: DailyReportConditions;
-
+    dailyReportTableColumnNames = dailyReportTableColumnNames;
+    exportFileLocalizationNames = exportFileLocalizationNames;
     // Goolge charts table
     report: DailyReport[];
     comparisonReport: DailyReport[];
@@ -23,21 +43,26 @@ export class DailyReportComponent extends DateBasedReportComponent {
     chartSeriesNames: string[];
     comparisonChartSeriesName: string;
     chartOptions: any;
-
+    currentTablePageSize: number;
     constructor(
-        private reportService: ReportService,
-        private googleChartsService: GoogleChartsService,
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
-        momentService: MomentService ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService );
+        momentService: MomentService,
+        private translate: TranslateService,
+        protected googleChartsService: GoogleChartsService,
+        protected reportService: ReportService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
         this.chartSeriesNames = dailyReportChartSeriesNames;
+
+
     }
 
     ngOnInit() {
@@ -46,6 +71,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.initComparisonDateRangePicker( this.conditions.compareFromDate, this.conditions.compareToDate );
         this.loadCampaigns();
+        this.updateReportTableAndChartOnLanguageChange();
     }
 
     initConditions() {
@@ -89,7 +115,6 @@ export class DailyReportComponent extends DateBasedReportComponent {
                     this.comparisonReport = dailyReports.report;
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
                 }
-
                 this.drawTable();
                 this.drawComparisonChart();
 
@@ -104,6 +129,12 @@ export class DailyReportComponent extends DateBasedReportComponent {
 
     drawTable() {
         this.tableOptions = this.googleChartsService.getTableOptions( this.report, dailyReportTableColumnNames );
+        this.currentTablePageSize = this.tableOptions.options.pageSize;
+    }
+
+    setTablePageSize(size: number): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
     }
 
     drawComparisonChart() {
@@ -122,6 +153,16 @@ export class DailyReportComponent extends DateBasedReportComponent {
             this.comparisonChartSeriesName,
             isColumnPercentageType,
             isComparisonColumnPercentageType,
-            this.isInDateRangeComparison )
+            this.isInDateRangeComparison );
+
+    }
+
+    updateReportTableAndChartOnLanguageChange(){
+        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
+            if(this.tableOptions){
+                this.drawTable();
+                this.drawComparisonChart();
+            }
+        });
     }
 }

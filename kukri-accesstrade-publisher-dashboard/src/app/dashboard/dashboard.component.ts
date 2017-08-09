@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
 
-import { siteStatus } from "../shared/constants";
+import { siteStatus, availableLanguages, localStorageName } from "../shared/constants";
 import { Site } from "../shared/models";
 import { AuthService, SiteService } from '../shared/services';
+import { TranslateService } from 'ng2-translate';
+import { LocalizationService } from "../shared/services/common/localization.service";
 
 @Component( {
     selector: 'body',
@@ -16,13 +17,21 @@ export class DashboardComponent {
     isFailed: boolean;
     isNavExpanded: boolean = true;
     hasApprovedSite: boolean = false;
+    currentLanguageName: string;
+    langAvailable:{};
 
-    constructor( private siteService: SiteService, private authService: AuthService,
-            private router:Router ) {
+    constructor(
+        private siteService: SiteService,
+        private authService: AuthService,
+        private translate: TranslateService,
+        private localizationService: LocalizationService) {
         this.isNavExpanded = true;
+        this.langAvailable = availableLanguages;
     }
 
     ngOnInit() {
+        this.setCurrentLanguageName();
+        localStorage[localStorageName.canShowNoActiveSitePopup] = Number(true);
         if ( this.siteService.getCurrentSiteId() ) {
             this.hasApprovedSite = true;
             this.isLoading = false;
@@ -46,10 +55,21 @@ export class DashboardComponent {
                 this.isLoading = false;
             }
         );
+
     }
-    
+
     signOut() {
         this.authService.signOut();
         location.reload();
     }
+
+    setCurrentLanguageName(){
+        this.currentLanguageName = this.localizationService.getCurrentLanguageName();
+    }
+
+    setLanguage(toLang : string):void{
+        this.localizationService.setLanguage(toLang);
+        this.setCurrentLanguageName();
+    }
+
 }

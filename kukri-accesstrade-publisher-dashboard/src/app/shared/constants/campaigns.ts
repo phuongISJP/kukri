@@ -20,15 +20,20 @@ export module affiliationStatus {
     export const approved: string = 'APPROVED';
     export const applying: string = 'APPLYING';
     export const rejected: string = 'REJECTED';
-    export const canceled: string = 'CANCELED';
 };
-export const affiliationStatuses: string[] = [affiliationStatus.unaffiliated, affiliationStatus.approved, affiliationStatus.applying, affiliationStatus.rejected, affiliationStatus.canceled];
+export const affiliationStatuses: string[] = [affiliationStatus.unaffiliated, affiliationStatus.approved, affiliationStatus.applying, affiliationStatus.rejected];
+export module affiliationStatusLocalization{
+    export const NEW: string = 'Available';
+    export const APPROVED: string = 'Affiliated';
+    export const APPLYING: string = 'Applied';
+    export const REJECTED: string = 'Rejected';
+}
+
 export module affiliationStatusIconClass {
     export const unaffiliated: string = 'btn-success ion ion-star';
     export const applying: string = 'btn-primary ion-ios-clock';
     export const approved: string = 'btn-info ion-checkmark';
     export const rejected: string = 'btn-danger ion-close';
-    export const canceled: string = 'btn-danger ion-close';
 };
 
 /**
@@ -70,3 +75,8 @@ export module budgetType {
     export const clickReward: string = 'CLICK_REWARD';
     export const dailySalesCount: string = 'DAILY_SALES_COUNT';
 }
+
+/**
+ * Regular expression
+ */
+export const defaultAcceptedLandingUrlsPattern: string = ".*";

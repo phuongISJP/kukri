@@ -1,8 +1,16 @@
 import { Component } from '@angular/core';
+import { Response } from "@angular/http";
 import { Router, ActivatedRoute } from '@angular/router';
-import { Campaign } from '../../../../../shared/models';
+import { Campaign, PopupConfiguration } from '../../../../../shared/models';
 import { CampaignService, SiteService } from '../../../../../shared/services';
-import { affiliationStatus, selfConversionRestriction, budgetType } from '../../../../../shared/constants';
+import {
+    affiliationStatus,
+    selfConversionRestriction,
+    budgetType,
+    ResponseMessageAfterApplyCampaign,
+    ResponseStatusCodes
+} from '../../../../../shared/constants';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'show-campaign-details.component.html'
@@ -17,19 +25,37 @@ export class ShowCampaignDetailsComponent {
     affiliationStatus: any = affiliationStatus;
     selfConversionRestriction: any = selfConversionRestriction;
     budgetType: any = budgetType;
+    responseMessage: string;
+    isApplicationConfirmationPopupAllowed: boolean;
+    applicationConfirmationPopupConfiguration: PopupConfiguration;
 
-    constructor( private campaignService: CampaignService, private siteService: SiteService, private router: Router, private route: ActivatedRoute ) { }
+    constructor(private campaignService: CampaignService, private siteService: SiteService, private router: Router, private route: ActivatedRoute, private translate: TranslateService) {
+    }
 
     ngOnInit() {
         this.isLoading = true;
-        this.campaignService.getCampaignDetails( this.siteService.getCurrentSiteId(), this.campaignId )
-            .subscribe(( campaign: Campaign ) => {
+        this.isApplicationConfirmationPopupAllowed = false;
+        this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
+        this.campaignService.getCampaignDetails(this.siteService.getCurrentSiteId(), this.campaignId)
+            .subscribe((campaign: Campaign) => {
                 this.campaign = campaign;
+                this.removeCategoryRewardWithoutName();
                 this.isLoading = false;
             }, error => {
                 this.isFailed = true;
                 this.isLoading = false;
             });
+    }
+
+    removeCategoryRewardWithoutName() {
+        if (this.campaign.categoryRewards) {
+            for (let index: number = 0; index < this.campaign.categoryRewards.length; index++) {
+                if (!this.campaign.categoryRewards[index].name) {
+                    this.campaign.categoryRewards.splice(index, 1);
+                    index--;
+                }
+            }
+        }
     }
 
     apply() {
@@ -40,22 +66,44 @@ export class ShowCampaignDetailsComponent {
         let siteId = this.siteService.getCurrentSiteId();
         let selectedCampaignIds: number[] = [this.campaignId];
 
-        this.campaignService.applyCampaigns( siteId, selectedCampaignIds ).subscribe(
-            ( isApplied: boolean ) => {
-                if ( isApplied ) {
-                    this.isApplied = isApplied;
+        this.campaignService.applyCampaignsAndGetResponseStatus( siteId, selectedCampaignIds ).subscribe(
+            ( responseStatus: number ) => {
+                if ( responseStatus ) {
+                    this.setMessageAfterApplyCampaign(responseStatus);
                     this.ngOnInit();
                 } else {
+                    this.responseMessage = ResponseMessageAfterApplyCampaign.unknown;
                     this.isFailed = true;
                     this.isLoading = false;
                 }
-
-
             },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
+            (error: Response) => {
+                this.setMessageAfterApplyCampaign(error.status);
             }
         );
+    }
+
+    setMessageAfterApplyCampaign( status: number ): void {
+        this.responseMessage = ResponseMessageAfterApplyCampaign[status]? ResponseMessageAfterApplyCampaign[status] : ResponseMessageAfterApplyCampaign.unknown;
+        if( status == ResponseStatusCodes.ok || status == ResponseStatusCodes.accepted )
+        {
+            this.isFailed = false;
+            this.isApplied = true;
+        } else {
+            this.isFailed = true;
+            this.isLoading = false;
+        }
+    }
+
+    showConfirmationBeforeApplying(): void {
+        this.applicationConfirmationPopupConfiguration = this.campaignService.getApplicationConfirmationPopupConfiguration();
+        this.isApplicationConfirmationPopupAllowed = true;
+    }
+
+    handleApplicationConfirmationPopupResult( isConfirmed: boolean ): void {
+        this.isApplicationConfirmationPopupAllowed = false;
+        if ( isConfirmed ) {
+            this.apply();
+        }
     }
 }

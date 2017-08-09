@@ -1,46 +1,66 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ItemGroup, Item, Campaign, Checkbox } from '../../../../shared/models';
-import { categoryGroups, hasCategoryChildren, campaignTypes, affiliationStatuses, affiliationStatus, selfConversionRestriction, campaignTab } from '../../../../shared/constants';
-import { CampaignService, SiteService, CheckboxService, CampaignTabService } from '../../../../shared/services';
+import { ItemGroup, Checkbox } from '../../../../shared/models';
+import {
+    campaignTab,
+    hasCategoryChildren,
+    campaignTypes,
+    affiliationStatuses,
+    affiliationStatus,
+    affiliationStatusLocalization,
+    ResponseMessageAfterApplyCampaign,
+} from '../../../../shared/constants';
+import {
+    CampaignService,
+    SiteService,
+    CheckboxService,
+    CampaignTabService,
+    CategoryService
+} from '../../../../shared/services';
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
+import { TranslateService } from 'ng2-translate';
+import { Response } from "@angular/http";
+import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campaign-application.component";
 
 @Component( {
     templateUrl: 'campaign-advanced-search.component.html',
 })
 
-export class CampaignAdvancedSearchComponent {
-    campaignTab: any = campaignTab;
+export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationComponent {
     campaignTypes: Checkbox[] = [];
     affiliationStatus: any = affiliationStatus;
     affiliationStatuses: Checkbox[] = [];
-    selfConversionRestriction: any = selfConversionRestriction;
     keyword: string;
-    categoryGroups: ItemGroup[] = categoryGroups;
+    categoryGroups: ItemGroup[] = [];
     hasCategoryChildren: boolean = hasCategoryChildren;
     selectedCategories: ItemGroup[] = [];
-
-    campaigns: Campaign[] = [];
-    isLoading: boolean;
-    isFailed: boolean;
-    isApplied: boolean;
+    affiliationStatusLocalization = affiliationStatusLocalization;
+    campaignTab: any = campaignTab;
 
     constructor(
-        private route: ActivatedRoute, 
-        private campaignTabService: CampaignTabService,
-        private campaignService: CampaignService,
-        private siteService: SiteService,
-        private checkboxService: CheckboxService,
-        private checkboxFilterPipe: CheckboxFilterPipe ) { }
+        protected route: ActivatedRoute,
+        protected campaignTabService: CampaignTabService,
+        protected campaignService: CampaignService,
+        protected siteService: SiteService,
+        protected checkboxService: CheckboxService,
+        protected checkboxFilterPipe: CheckboxFilterPipe,
+        protected translate: TranslateService,
+        private categoryService: CategoryService ) {
+        super( siteService, campaignService, campaignTabService );
+    }
 
     ngOnInit() {
         this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes );
         this.affiliationStatuses = this.checkboxService.initCheckboxes( affiliationStatuses );
-        
+
+        this.categoryService.getCategories().subscribe( categories => {
+            this.categoryGroups = categories;
+        } );
+
         this.route.params.subscribe( params => {
             this.keyword = params['name'];
             let campaignId: number = parseInt(params['id']);
-            
+
             if (campaignId && this.keyword) {
                 this.search();
                 this.showCampaign(campaignId, this.keyword, this.campaignTab.details);
@@ -78,7 +98,7 @@ export class CampaignAdvancedSearchComponent {
         this.isLoading = true;
         this.isApplied = false;
         this.isFailed = false;
-        
+
         let siteId = this.siteService.getCurrentSiteId();
         let selectedCampaignIds: number[] = [];
 
@@ -88,24 +108,40 @@ export class CampaignAdvancedSearchComponent {
             }
         }
 
-        this.campaignService.applyCampaigns(siteId, selectedCampaignIds).subscribe(
-            ( isApplied: boolean ) => {
-                if (isApplied) {
-                    this.isApplied = isApplied;
+        this.campaignService.applyCampaignsAndGetResponseStatus( siteId, selectedCampaignIds ).subscribe(
+            ( responseStatus: number ) => {
+                if ( responseStatus ) {
+                    this.setMessageAfterApplyCampaign(responseStatus);
                     this.search();
                 } else {
-                    this.isFailed = true; 
-                    this.isLoading = false; 
+                    this.responseMessage = ResponseMessageAfterApplyCampaign.unknown;
+                    this.isFailed = true;
+                    this.isLoading = false;
                 }
             },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
+            (error: Response) => {
+                this.setMessageAfterApplyCampaign(error.status);
             }
         );
     }
-    
-    showCampaign(id: number, name: string, tab: string, isAffiliated: boolean = true) {
-        this.campaignTabService.selectCampaign(id, name, tab, isAffiliated);
+
+    isStatusChecked(status:string, selectedAffiliationStatuses: Checkbox[]) : boolean{
+        for (let AffiliateStatus of selectedAffiliationStatuses){
+            if (AffiliateStatus.name == status && AffiliateStatus.value == true){
+                return true;
+            }
+        }
+        return false;
     }
+
+    addStatusCondition(StatusName : string, selectedAffiliationStatuses: Checkbox[]) : void {
+        if(!this.isStatusChecked(StatusName, selectedAffiliationStatuses))
+        {
+            let checkBoxHolder : Checkbox = new Checkbox(StatusName, true);
+            selectedAffiliationStatuses.push(checkBoxHolder);
+        }
+    }
+
+
+
 }
