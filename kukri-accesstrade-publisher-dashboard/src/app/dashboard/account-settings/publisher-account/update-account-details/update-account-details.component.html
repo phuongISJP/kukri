@@ -171,13 +171,13 @@
                     </div>
                 </div>
               </div>
-              <div class="form-group" *ngIf="env.isCommercialRegistrationNumberEnable">
+              <div class="form-group" *ngIf="env.isCommercialRegistrationNumberEnabled">
                   <label class="col-md-2 control-label">{{"Commercial Registration Number" | translate}}</label>
                   <div class="col-md-4">
                       <input type="text" class="form-control" name="commercialRegistrationNumber" [(ngModel)]="corporate.commercialRegistrationNumber">
                   </div>
               </div>
-              <div class="form-group" *ngIf="env.isVATNumberEnable">
+              <div class="form-group" *ngIf="env.isVATNumberEnabled">
                   <label class="col-md-2 control-label">{{"VAT Number" | translate}}</label>
                   <div class="col-md-4">
                       <input type="text" class="form-control" name="vatNumber" [(ngModel)]="corporate.vatNumber">
