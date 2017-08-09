@@ -3,7 +3,6 @@ import { ActivatedRoute } from '@angular/router';
 import { ItemGroup, Checkbox } from '../../../../shared/models';
 import {
     campaignTab,
-    categoryGroups,
     hasCategoryChildren,
     campaignTypes,
     affiliationStatuses,
@@ -15,7 +14,8 @@ import {
     CampaignService,
     SiteService,
     CheckboxService,
-    CampaignTabService
+    CampaignTabService,
+    CategoryService
 } from '../../../../shared/services';
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
 import { TranslateService } from 'ng2-translate';
@@ -31,7 +31,7 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
     affiliationStatus: any = affiliationStatus;
     affiliationStatuses: Checkbox[] = [];
     keyword: string;
-    categoryGroups: ItemGroup[] = categoryGroups;
+    categoryGroups: ItemGroup[] = [];
     hasCategoryChildren: boolean = hasCategoryChildren;
     selectedCategories: ItemGroup[] = [];
     affiliationStatusLocalization = affiliationStatusLocalization;
@@ -44,13 +44,18 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         protected siteService: SiteService,
         protected checkboxService: CheckboxService,
         protected checkboxFilterPipe: CheckboxFilterPipe,
-        protected translate: TranslateService) {
+        protected translate: TranslateService,
+        private categoryService: CategoryService ) {
         super( siteService, campaignService, campaignTabService );
     }
 
     ngOnInit() {
         this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes );
         this.affiliationStatuses = this.checkboxService.initCheckboxes( affiliationStatuses );
+
+        this.categoryService.getCategories().subscribe( categories => {
+            this.categoryGroups = categories;
+        } );
 
         this.route.params.subscribe( params => {
             this.keyword = params['name'];
@@ -120,7 +125,6 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         );
     }
 
-
     isStatusChecked(status:string, selectedAffiliationStatuses: Checkbox[]) : boolean{
         for (let AffiliateStatus of selectedAffiliationStatuses){
             if (AffiliateStatus.name == status && AffiliateStatus.value == true){
@@ -129,6 +133,7 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         }
         return false;
     }
+
     addStatusCondition(StatusName : string, selectedAffiliationStatuses: Checkbox[]) : void {
         if(!this.isStatusChecked(StatusName, selectedAffiliationStatuses))
         {

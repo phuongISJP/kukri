@@ -67,13 +67,33 @@
                      <input type="text" class="form-control" name="phoneNumber" [(ngModel)]="individual.phoneNumber">
                 </div>
             </div>
-            <div class="form-group" *ngIf="countryCode == countryCodes.thailand">
+            <div class="form-group" *ngIf="env.isIdCardEnabled">
                 <label class="col-md-2 control-label">{{"Identity Card Number" | translate}}</label>
                 <div class="col-md-4">
                      <input type="text" class="form-control" name="idCardNumber" [(ngModel)]="individual.idCardNumber">
                 </div>
             </div>
-            <div class="form-group">
+
+              <div class="form-group"  *ngIf="env.isBankPassbookEnabled">
+                  <label class="col-md-2 control-label">{{"Bank Passbook Photo" | translate}}</label>
+                  <div class="col-md-3">
+                      <input type="file" (change)="uploadImage($event, bankPassbookImage)" accept=".jpg,.jpeg,.png,.gif,.bmp">
+                      <div *ngIf="bankPassbookImage?.imageEncodedData" >
+                          <img src="{{bankPassbookImage.imageEncodedData}}" class="certificate-image">
+                      </div>
+                  </div>
+              </div>
+              <div class="form-group" *ngIf="env.isIdCardEnabled">
+                  <label class="col-md-2 control-label">{{"Identity Card Photo" | translate}}</label>
+                  <div class="col-md-3">
+                      <input type="file" (change)="uploadImage($event, idCardImage)"  accept=".jpg,.jpeg,.png,.gif,.bmp">
+                      <div *ngIf="idCardImage?.imageEncodedData" >
+                          <img src="{{idCardImage.imageEncodedData}}" class="certificate-image">
+                      </div>
+                  </div>
+              </div>
+
+              <div class="form-group">
                 <div class="col-md-6 control-label">
                     <button type="submit" class="btn btn-success">{{"Update" | translate}}</button>
                     <button type="button" class="btn btn-danger" [routerLink]="['/dashboard/account-settings/publisher-account/show']">{{"Cancel" | translate}}</button>
@@ -115,16 +135,16 @@
                 <div class="form-group">
                     <label class="col-md-2 control-label">{{"NPWP Number" | translate}}</label>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" name="npwpNumber" [(ngModel)]="corporate.npwpNumber" #npwpNumber="ngModel" [required]="npwpImagePath">
-                        <p *ngIf="npwpNumber.errors?.required && npwpImagePath" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                        <input type="text" class="form-control" name="npwpNumber" [(ngModel)]="corporate.npwpNumber" #npwpNumber="ngModel" [required]="npwpImage.imageEncodedData">
+                        <p *ngIf="npwpNumber.errors?.required && npwpImage.imageEncodedData" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="col-md-2 control-label">{{"NPWP Photo" | translate}}</label>
                     <div class="col-md-3">
-                        <input type="file" (change)="uploadNpwpImage($event)" placeholder="Upload file" accept=".jpg,.jpeg,.png,.gif,.bmp">
-                        <div *ngIf="npwpImagePath" >
-                            <img src="{{npwpImagePath}}" class="certificate-image">
+                        <input type="file" (change)="uploadImage($event, npwpImage)" placeholder="Upload file" accept=".jpg,.jpeg,.png,.gif,.bmp">
+                        <div *ngIf="npwpImage.imageEncodedData" >
+                            <img src="{{npwpImage.imageEncodedData}}" class="certificate-image">
                         </div>
                     </div>
                     <div class="col-md-2">
@@ -134,16 +154,16 @@
                 <div class="form-group">
                     <label class="col-md-2 control-label">{{"PKP Number" | translate}}</label>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" name="pkpNumber" [(ngModel)]="corporate.pkpNumber" #pkpNumber="ngModel" [required]="pkpImagePath">
-                        <p *ngIf="pkpNumber.errors?.required && pkpImagePath" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                        <input type="text" class="form-control" name="pkpNumber" [(ngModel)]="corporate.pkpNumber" #pkpNumber="ngModel" [required]="pkpImage.imageEncodedData">
+                        <p *ngIf="pkpNumber.errors?.required && pkpImage.imageEncodedData" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                     </div>
                 </div>
                 <div class="form-group">
                     <label class="col-md-2 control-label">{{"PKP Photo" | translate}}</label>
                     <div class="col-md-3">
-                        <input type="file" (change)="uploadPkpImage($event)" placeholder="Upload file" accept=".jpg,.jpeg,.png,.gif,.bmp">
-                        <div *ngIf="pkpImagePath" >
-                            <img src="{{pkpImagePath}}" class="certificate-image">
+                        <input type="file" (change)="uploadImage($event, pkpImage)" placeholder="Upload file" accept=".jpg,.jpeg,.png,.gif,.bmp">
+                        <div *ngIf="pkpImage.imageEncodedData" >
+                            <img src="{{pkpImage.imageEncodedData}}" class="certificate-image">
                         </div>
                     </div>
                     <div class="col-md-2">

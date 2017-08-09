@@ -17,8 +17,8 @@ export class PublisherAccountService {
         return this.apiService.getData('/v1/publishers/me/account');
     }
     
-    updateIndividual(individual: IndividualAccount): Observable<boolean> {
-        return this.apiService.putDataAndExtractResult('/v1/publishers/me/account/individual', individual);
+    updateIndividual(formData: FormData): Observable<boolean> {
+        return this.apiService.putFormDataAndExtractResult('/v1/publishers/me/account/individual', formData);
     }
     
     updateCorporate(formData: FormData): Observable<boolean> {

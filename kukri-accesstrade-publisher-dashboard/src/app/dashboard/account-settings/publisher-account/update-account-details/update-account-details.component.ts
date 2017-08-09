@@ -1,11 +1,20 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { IndividualAccount, CorporateAccount, ItemGroup, Item } from '../../../../shared/models';
+import {
+    IndividualAccount,
+    CorporateAccount,
+    ItemGroup,
+    ImageFileModel
+} from '../../../../shared/models';
 import { accountTypes, genderTypes, countryCodes } from '../../../../shared/constants';
-import { PublisherAccountService, DateRangePickerService, MomentService } from '../../../../shared/services';
-import { env } from '../../../../../environments/environment';
+import {
+    PublisherAccountService,
+    DateRangePickerService,
+    MomentService
+} from '../../../../shared/services';
 import * as moment from 'moment';
 import { TranslateService } from 'ng2-translate';
+import { env } from "../../../../../environments/environment";
 
 
 @Component({
@@ -18,19 +27,18 @@ export class UpdateAccountDetailsComponent {
     isLoading: boolean = true;
     isFailed: boolean = false;
 
-    pkpImageFile: File;
-    pkpImageName: string;
-    pkpImagePath: string;
-    npwpImageFile: File;
-    npwpImageName: string;
-    npwpImagePath: string;
-    
+    pkpImage: ImageFileModel;
+    npwpImage: ImageFileModel;
+    idCardImage: ImageFileModel;
+    bankPassbookImage: ImageFileModel;
+
     genderTypes4Selector: ItemGroup[] = genderTypes;
     selectedGenderType: ItemGroup = new ItemGroup();
 
     accountType: string;
     isIndividual: boolean;
-    countryCode: string = env.countryCode;
+    env = env;
+    countryCode: string = this.env.countryCode;
     countryCodes = countryCodes;
     birthday: string;
     
@@ -45,6 +53,11 @@ export class UpdateAccountDetailsComponent {
 
     ngOnInit() {
         this.isLoading = true;
+        this.idCardImage = new ImageFileModel();
+        this.bankPassbookImage = new ImageFileModel();
+        this.pkpImage = new ImageFileModel();
+        this.npwpImage = new ImageFileModel();
+
         this.publisherAccountService.getAccount().subscribe(
             account => {
                 this.accountType = account.accountType;
@@ -83,29 +96,14 @@ export class UpdateAccountDetailsComponent {
         this.selectedGenderType = selectedGenderType;
     }
     
-    uploadPkpImage(event) {
+    uploadImage( event, imageFile: ImageFileModel) {
         if (event.target.files && event.target.files[0]) {
-            var reader = new FileReader();
-            var file:File = event.target.files[0];
-            this.pkpImagePath = event.target.result;
-            this.pkpImageFile = file;
-            this.pkpImageName = file.name;
+            let reader = new FileReader();
+            imageFile.imageEncodedData = event.target.result;
+            imageFile.fileDetail = event.target.files[0];
             reader.onload = (event: FileReaderEvent) => {
-                this.pkpImagePath = event.target.result;
-            }
-            reader.readAsDataURL(event.target.files[0]);
-        }
-    }
-    
-    uploadNpwpImage(event) {
-        if (event.target.files && event.target.files[0]) {
-            var reader = new FileReader();
-            var file:File = event.target.files[0];
-            this.npwpImageFile = file;
-            this.npwpImageName = file.name;
-            reader.onload = (event: FileReaderEvent) => {
-                this.npwpImagePath = event.target.result;
-            }
+                imageFile.imageEncodedData = event.target.result;
+            };
             reader.readAsDataURL(event.target.files[0]);
         }
     }
@@ -115,7 +113,7 @@ export class UpdateAccountDetailsComponent {
         this.isLoading = true;
         this.individual.gender = this.selectedGenderType.name;
         this.individual.birthday = moment(this.birthday).format("YYYY-MM-DD");
-        this.publisherAccountService.updateIndividual(this.individual).subscribe(
+        this.publisherAccountService.updateIndividual(this.createAccountFormData(this.individual)).subscribe(
                 result => {
                     this.router.navigate(['/dashboard/account-settings/publisher-account/show']);
                 }, error => {
@@ -128,7 +126,7 @@ export class UpdateAccountDetailsComponent {
     corporateSubmit() {
         this.isFailed = false;
         this.isLoading = true;
-        this.publisherAccountService.updateCorporate(this.createFormData()).subscribe(
+        this.publisherAccountService.updateCorporate(this.createAccountFormData(this.corporate)).subscribe(
                 result => {
                     this.router.navigate(['/dashboard/account-settings/publisher-account/show']);
                 }, error => {
@@ -141,20 +139,26 @@ export class UpdateAccountDetailsComponent {
     onDateSelected( date ) {
         this.birthday = this.momentService.formatDate(date.start);
     }
-    
-    private createFormData(): FormData {
-        let formData = new FormData;
-        formData.append('_content', JSON.stringify(this.corporate));
+
+    private createAccountFormData(account: (CorporateAccount | IndividualAccount)): FormData{
+        let formData: FormData = new FormData();
+        formData.append('_content', JSON.stringify(account));
         formData.append('_content_type', 'application/json');
-        if (this.pkpImageFile != undefined) {
-            formData.append('pkpImage', this.pkpImageFile, this.pkpImageName);
+        if (this.pkpImage.imageEncodedData != undefined) {
+            formData.append('pkpImage', this.pkpImage.fileDetail, this.pkpImage.fileDetail.name);
         }
-        if (this.npwpImageFile != undefined) {
-            formData.append('npwpImage', this.npwpImageFile, this.npwpImageName);
+        if (this.npwpImage.imageEncodedData != undefined) {
+            formData.append('npwpImage', this.npwpImage.fileDetail, this.npwpImage.fileDetail.name);
         }
-        
+        if (this.idCardImage.fileDetail != undefined){
+            formData.append("idCardImage", this.idCardImage.fileDetail, this.idCardImage.fileDetail.name);
+        }
+        if (this.bankPassbookImage.fileDetail != undefined){
+            formData.append("bankPassbookImage", this.bankPassbookImage.fileDetail, this.bankPassbookImage.fileDetail.name);
+        }
         return formData;
     }
+
 }
 
 interface FileReaderEventTarget extends EventTarget {
