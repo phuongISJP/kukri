@@ -10,4 +10,4 @@ export module env {
     export const isNpwpEnabled: boolean = true;
     export const isCommercialRegistrationNumberEnable: boolean = false;
     export const isVATNumberEnable: boolean = false;
-};
+}
