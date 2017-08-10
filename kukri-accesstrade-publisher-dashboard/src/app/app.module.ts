@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { NgModule, ErrorHandler } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { APP_BASE_HREF } from '@angular/common';
 import { RouterModule } from '@angular/router';
@@ -10,8 +10,7 @@ import { TranslateService, TranslateModule } from 'ng2-translate';
 import { SignInModule } from './sign-in/sign-in.module';
 import { SignUpModule } from './sign-up/sign-up.module';
 import { DashboardModule } from './dashboard/dashboard.module';
-import { ScrollService } from './shared/services';
-import { LocalizationService } from "./shared/services/common/localization.service";
+import { ScrollService, CustomErrorHandler, LocalizationService, LocalStorageService } from './shared/services';
 
 @NgModule({
     imports: [
@@ -31,9 +30,13 @@ import { LocalizationService } from "./shared/services/common/localization.servi
         provide: APP_BASE_HREF,
         useValue: '/'
     },
+    {   provide: ErrorHandler,
+        useClass: CustomErrorHandler
+    },
     ScrollService,
     TranslateService,
-    LocalizationService],
+    LocalizationService,
+    LocalStorageService],
     bootstrap: [AppComponent]
 })
 export class AppModule { }

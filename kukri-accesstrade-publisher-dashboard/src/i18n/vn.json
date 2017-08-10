@@ -4,6 +4,9 @@
   "publisher": "publisher",
   "Please try again.": "Vui lòng thử lại.",
 
+  "___ERROR___": "",
+  "An error has occurred, so the application will be reloaded now. Sorry for the inconvenience.": "Phát sinh lỗi, hệ thống sẽ tự động khởi động lại trong giây lát. Chúng tôi xin lỗi vì sự bất tiện này.",
+  
   "__CONSTANT__": "",
   "DailyReport {}": "Báo cáo theo ngày {{periodFrom}}-{{periodTo}}",
   "MonthlyReport {}": "Báo cáo theo tháng {{periodFrom}}-{{periodTo}}",

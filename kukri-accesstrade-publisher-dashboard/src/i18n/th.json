@@ -4,6 +4,9 @@
   "publisher": "พับลิชเชอร์",
   "Please try again.": "โปรดลองอีกครั้ง",
 
+  "___ERROR___": "",
+  "An error has occurred, so the application will be reloaded now. Sorry for the inconvenience.": "มีเออร์เร่อเกิดขึ้น แอพพลิเคชั่นทำการรีโหลดใหม่.ขออภัยในความไม่สะดวก.",
+
   "__CONSTANT__": "",
   "DailyReport {}": "รายงานประจำวัน {{periodFrom}}-{{periodTo}}",
   "MonthlyReport {}": "รายงานประจำเดือน {{periodFrom}}-{{periodTo}}",

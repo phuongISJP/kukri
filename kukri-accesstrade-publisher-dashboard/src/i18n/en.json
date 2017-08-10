@@ -4,6 +4,9 @@
   "publisher": "publisher",
   "Please try again.": "Please try again.",
 
+  "___ERROR___": "",
+  "An error has occurred, so the application will be reloaded now. Sorry for the inconvenience.": "An error has occurred, so the application will be reloaded now. Sorry for the inconvenience.",
+
   "__CONSTANT__": "",
   "DailyReport {}": "Daily Report {{periodFrom}}-{{periodTo}}",
   "MonthlyReport {}": "Monthly Report {{periodFrom}}-{{periodTo}}",
