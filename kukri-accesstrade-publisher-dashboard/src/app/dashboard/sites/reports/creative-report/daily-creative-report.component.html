@@ -17,11 +17,19 @@
               <div class="ui-radio ui-radio-success text-left">
                 <label class="ui-radio-inline">
                   <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.all}}" [(ngModel)]="conditions.selectedConversionStatus">
-                  <span>{{"Occurred" | translate}}</span>
+                  <span>{{"All" | translate}}</span>
+                </label>
+                <label class="ui-radio-inline">
+                  <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.pending}}" [(ngModel)]="conditions.selectedConversionStatus">
+                  <span>{{"Pending" | translate}}</span>
                 </label>
                 <label class="ui-radio-inline">
                   <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.approved}}" [(ngModel)]="conditions.selectedConversionStatus">
                   <span>{{"Approved" | translate}}</span>
+                </label>
+                <label class="ui-radio-inline">
+                  <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.rejected}}" [(ngModel)]="conditions.selectedConversionStatus">
+                  <span>{{"Rejected" | translate}}</span>
                 </label>
               </div>
             </div>
@@ -46,7 +54,7 @@
       </form>
     </div>
     <div class="panel-body">
-      <div *ngIf="this.customReport && this.customReport.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
+      <div *ngIf="customReport && customReport.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && chartSeriesNames">
           <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-danger]="!isInDateRangeComparison" [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
