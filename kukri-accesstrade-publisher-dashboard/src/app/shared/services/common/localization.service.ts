@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { TranslateService } from "ng2-translate";
 import { availableLanguages, localStorageName, languageCodeSeparator } from "../../constants/";
-import { LocalStorageService } from "./";
+import { LocalStorageService } from "./local-storage.service";
 import { Observable } from 'rxjs';
 
 @Injectable()
