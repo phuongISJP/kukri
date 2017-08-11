@@ -1,5 +1,4 @@
-import { isDevMode, ErrorHandler, Injectable, Injector, ReflectiveInjector } from '@angular/core';
-import { Http, Response } from '@angular/http';
+import { isDevMode, ErrorHandler, Injectable, Injector } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { ApiService, LocalStorageService, LocalizationService } from './';

@@ -1,4 +1,3 @@
-import { Response } from '@angular/http';
 import { Injectable } from '@angular/core';
 
 /** Local Storage Wrapper */
