@@ -21,14 +21,10 @@ export class CustomErrorHandler implements ErrorHandler {
      */
     handleError( error: Error ): void {
 
-        if ( !error || !error.stack ) {
+        if ( isDevMode() || !error || !error.stack ) {
             return;
         }
-
-        if ( isDevMode() ) {
-            return;
-        }
-
+        
         this.localStorageService = this.injector.get( LocalStorageService );
         this.apiService = this.injector.get( ApiService );
         this.localizationService = this.injector.get( LocalizationService );
