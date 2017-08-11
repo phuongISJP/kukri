@@ -65,7 +65,7 @@ export class CustomErrorHandler implements ErrorHandler {
 
     private logError( errorMessage: string ): Observable<number> {
         let customError: CustomError = new CustomError( errorMessage );
-        return this.apiService.postDataAndGetResponseStatus( '/v1/campaigns/affiliate', customError );
+        return this.apiService.postDataAndGetResponseStatus( '/v1/logs/frontend/error', customError );
     }
 
     private reloadApp(): void {
