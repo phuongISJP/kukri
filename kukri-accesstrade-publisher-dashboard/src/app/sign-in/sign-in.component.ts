@@ -24,7 +24,7 @@ export class SignInComponent {
         private jwtService: JwtService,
         private router: Router,
         private translate: TranslateService,
-        private changeLang: LocalizationService
+        private localizationSerivce: LocalizationService
     ) {}
 
     ngOnInit() {
@@ -66,10 +66,10 @@ export class SignInComponent {
         );
     }
     setCurrentLanguageName(){
-        this.currentLanguageName = this.changeLang.getCurrentLanguageName();
+        this.currentLanguageName = this.localizationSerivce.getCurrentLanguageName();
     }
     setLanguage(toLang : string):void{
-        this.changeLang.setLanguage(toLang);
+        this.localizationSerivce.setLanguage(toLang);
         this.setCurrentLanguageName();
     }
 }
