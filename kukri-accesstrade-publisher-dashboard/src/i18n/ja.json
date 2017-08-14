@@ -4,6 +4,9 @@
   "publisher": "パートナー",
   "Please try again.": "再度試してください。",
 
+  "___ERROR___": "",
+  "An error has occurred, so the application will be reloaded now. Sorry for the inconvenience.": "エラーが発生したため、アプリケーションが再起動されます。 ご不便をおかけして申し訳ございません。",
+
   "__CONSTANT__": "",
   "DailyReport {}": "日別レポート {{periodFrom}}-{{periodTo}}",
   "MonthlyReport {}": "月別レポート {{periodFrom}}-{{periodTo}}",

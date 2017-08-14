@@ -4,6 +4,9 @@
   "publisher": "Publisher",
   "Please try again.": "Silahkan Coba Lagi",
 
+  "___ERROR___": "",
+  "An error has occurred, so the application will be reloaded now. Sorry for the inconvenience.": "Telah terjadi kesalahan, aplikasi akan di muat ulang sekarang. Maaf atas ketidaknyamanan ini.",
+
   "__CONSTANT__": "",
   "DailyReport {}": "Laporan Harian {{periodFrom}}-{{periodTo}}",
   "MonthlyReport {}": "Laporan bulanan {{periodFrom}}-{{periodTo}}",
