@@ -194,13 +194,23 @@ export class ApiService {
         return response.json();
     }
 
+    /**
+     * Make it public to test
+     * @param response
+     * @returns {{data: any, isStatusOk: boolean}}
+     */
     extractDataWithStatus( response: Response ) {
         return {
             data: this.extractData( response ),
             isStatusOk: this.extractResult( response )
         };
     }
-    
+
+    /**
+     * Make it public to test
+     * @param response
+     * @returns {any}
+     */
     private handleError( response: Response | any ) {
 
         if ( response.status == 400 ) {
@@ -210,13 +220,23 @@ export class ApiService {
         return Observable.throw( null );
     }
 
+    /**
+     * Make it public to test
+     * @param contentType
+     * @returns {RequestOptions}
+     */
     generateRequestOptions(contentType: string): RequestOptions {
         let headerList: Headers = new Headers();
         headerList.append( 'Content-Type', contentType );
 
         return new RequestOptions( { headers: headerList });
     }
-    
+
+    /**
+     * Make it public to test
+     * @param headerList
+     * @returns {RequestOptions}
+     */
     generateRequestOptionsByHeaders(headerList: Headers): RequestOptions {
         return new RequestOptions( { headers: headerList });
     }
