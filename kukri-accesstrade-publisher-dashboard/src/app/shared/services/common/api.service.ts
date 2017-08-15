@@ -173,16 +173,28 @@ export class ApiService {
             .map(( response: Response ) => this.extractResult( response ))
             .catch( this.handleError );
     }
-    
-    private extractResult( response: Response ) {
+
+    /**
+     * Make it public to test
+     * Return true if Response status is 200 otherwise false
+     * @param response
+     * @returns {boolean}
+     */
+    extractResult( response: Response ) {
         return response.status == 200;
     }
 
-    private extractData( response: Response ) {
+    /**
+     * Make it public to test
+     * Return Response json data;
+     * @param response
+     * @returns {any}
+     */
+    extractData( response: Response ) {
         return response.json();
     }
 
-    private extractDataWithStatus( response: Response ) {
+    extractDataWithStatus( response: Response ) {
         return {
             data: this.extractData( response ),
             isStatusOk: this.extractResult( response )
@@ -198,14 +210,14 @@ export class ApiService {
         return Observable.throw( null );
     }
 
-    private generateRequestOptions(contentType: string): RequestOptions {
+    generateRequestOptions(contentType: string): RequestOptions {
         let headerList: Headers = new Headers();
         headerList.append( 'Content-Type', contentType );
 
         return new RequestOptions( { headers: headerList });
     }
     
-    private generateRequestOptionsByHeaders(headerList: Headers): RequestOptions {
+    generateRequestOptionsByHeaders(headerList: Headers): RequestOptions {
         return new RequestOptions( { headers: headerList });
     }
 }
