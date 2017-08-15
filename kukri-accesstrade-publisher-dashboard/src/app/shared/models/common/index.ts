@@ -5,3 +5,4 @@ export * from './category-group.model';
 export * from './account.model';
 export * from './checkbox.model';
 export * from './image-file.model';
+export * from './custom-error.model';

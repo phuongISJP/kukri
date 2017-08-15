@@ -35,7 +35,7 @@ export class SignUpComponent {
         private stringService: StringService,
         private authService: AuthService,
         private translate: TranslateService,
-        private changeLang: LocalizationService
+        private localizationService: LocalizationService
     ) {
         this.setCurrentLanguageName();
         this.langAvailable = availableLanguages;
@@ -86,10 +86,10 @@ export class SignUpComponent {
         );
     }
     setCurrentLanguageName(){
-        this.currentLanguageName = this.changeLang.getCurrentLanguageName();
+        this.currentLanguageName = this.localizationService.getCurrentLanguageName();
     }
     setLanguage(toLang : string):void{
-        this.changeLang.setLanguage(toLang);
+        this.localizationService.setLanguage(toLang);
         this.setCurrentLanguageName();
     }
 }

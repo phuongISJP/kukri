@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 import { IndividualAccount, CorporateAccount } from '../../../../shared/models';
-import { accountTypes, CertificateApprovalStatusIconClass, countryCodes, CertificateApprovalStatus } from '../../../../shared/constants';
+import { accountTypes, CertificateApprovalStatus } from '../../../../shared/constants';
 import { PublisherAccountService } from '../../../../shared/services';
 import { env } from '../../../../../environments/environment';
 
@@ -16,8 +16,7 @@ export class ShowAccountDetailsComponent {
     isFailed: boolean = false;
     accountType: string;
     isIndividual: boolean;
-    countryCode: string = env.countryCode;
-    countryCodes = countryCodes;
+    env = env;
     certificateApprovalStatus = CertificateApprovalStatus;
     
     constructor( private publisherAccountService: PublisherAccountService ) {}

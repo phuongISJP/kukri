@@ -6,14 +6,13 @@ import {
     ItemGroup,
     ImageFileModel
 } from '../../../../shared/models';
-import { accountTypes, genderTypes, countryCodes } from '../../../../shared/constants';
+import { accountTypes, genderTypes } from '../../../../shared/constants';
 import {
     PublisherAccountService,
     DateRangePickerService,
     MomentService
 } from '../../../../shared/services';
 import * as moment from 'moment';
-import { TranslateService } from 'ng2-translate';
 import { env } from "../../../../../environments/environment";
 
 
@@ -34,21 +33,16 @@ export class UpdateAccountDetailsComponent {
 
     genderTypes4Selector: ItemGroup[] = genderTypes;
     selectedGenderType: ItemGroup = new ItemGroup();
-
+    env = env;
     accountType: string;
     isIndividual: boolean;
-    env = env;
-    countryCode: string = this.env.countryCode;
-    countryCodes = countryCodes;
     birthday: string;
-    
     datePicker: any;
 
     constructor( private router: Router,
             private publisherAccountService: PublisherAccountService,
             private momentService: MomentService,
             private dateRangePickerService: DateRangePickerService,
-            private translate: TranslateService
     ) {}
 
     ngOnInit() {

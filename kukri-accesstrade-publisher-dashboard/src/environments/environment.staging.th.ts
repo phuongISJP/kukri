@@ -1,5 +1,5 @@
 export module env {
-    export const isProduction: boolean = false;
+    export const isProduction: boolean = true;
     export const apiUrl: string = 'https://st-gurkha-th.asean-accesstrade.net';
     export const countryCode: string = 'TH';
     export const currencyCode: string = 'THB';
@@ -7,4 +7,8 @@ export module env {
     export const googleAnalyticsTrackingId: string = 'UA-98899313-2';
     export const isBankPassbookEnabled: boolean = true;
     export const isIdCardEnabled: boolean = true;
-};
+    export const isNpwpEnabled: boolean = false;
+    export const isPkpEnabled: boolean = false;
+    export const isCommercialRegistrationNumberEnabled: boolean = true;
+    export const isVATNumberEnabled: boolean = true;
+}
