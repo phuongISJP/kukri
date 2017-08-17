@@ -6,7 +6,7 @@ import {
     ResponseOptions,
     Headers
 } from '@angular/http';
-import { Router, Routes } from '@angular/router';
+import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import 'rxjs/add/operator/map';
 import 'rxjs/Rx' ;
@@ -19,10 +19,8 @@ import {
 } from '../../../../../src/app/shared/services';
 import { inject, TestBed } from '@angular/core/testing';
 import { env } from '../../../../environments/environment';
-import { error } from 'util';
 import { apiRequestHeader } from '../../../../app/shared/constants/api';
 import contentType = apiRequestHeader.contentType;
-
 
 describe( 'Test ApiService: ', () => {
     let apiService: ApiService;
@@ -158,7 +156,6 @@ describe( 'Test ApiService: ', () => {
             expect( actualResult ).toEqual( expectedResult );
         } );
     } );
-
 
     it( 'Method putDataAndExtractData: After Putting data, it should parse received response data to json', () => {
         let responseMock: Response = new Response( new ResponseOptions() );
