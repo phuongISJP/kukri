@@ -382,8 +382,8 @@ describe( 'Test ApiService: ', () => {
         let path = 'url';
         let expectedUrl = env.apiUrl + path;
         let packetHeader = {};
-        let expectedRequestOptionsParameter = new RequestOptions( packetHeader );
         packetHeader[ 'headers' ] = headerMock;
+        let expectedRequestOptionsParameter = new RequestOptions( packetHeader );
 
         spyOn( Http.prototype, 'put' ).and.returnValue( Observable.of( responseMock ) );
         spyOn( JwtService.prototype, 'generateAuthorizationHeader' ).and.returnValue( Observable.of( headerMock ) );
@@ -406,12 +406,12 @@ describe( 'Test ApiService: ', () => {
         let path = 'url';
         let expectedUrl = env.apiUrl + path;
         let packetHeader = {};
-        let expectedRequestOptionsParameter = new RequestOptions( packetHeader );
+        packetHeader[ 'headers' ] = headerMock;
 
+        let expectedRequestOptionsParameter = new RequestOptions( packetHeader );
         spyOn( Http.prototype, 'put' ).and.returnValue( Observable.of( responseMock ) );
         spyOn( JwtService.prototype, 'generateAuthorizationHeader' ).and.returnValue( Observable.of( headerMock ) );
 
-        packetHeader[ 'headers' ] = headerMock;
         apiService.putFormDataAndExtractResult( path, formDataMock ).subscribe( result => {
             expect( Http.prototype.put ).toHaveBeenCalledWith( expectedUrl, formDataMock, expectedRequestOptionsParameter );
             expect( result ).toBe( expectedResult );
@@ -509,10 +509,9 @@ describe( 'Test ApiService: ', () => {
     it( 'Method handleError: should use function router.navigate if received Response status is 400', () => {
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 400;
-        apiService.handleError( responseMock );
-
         spyOn( Router.prototype, 'navigate' ).and.returnValue( true );
 
+        apiService.handleError( responseMock );
         expect( Router.prototype.navigate ).toHaveBeenCalled();
 
     } );
