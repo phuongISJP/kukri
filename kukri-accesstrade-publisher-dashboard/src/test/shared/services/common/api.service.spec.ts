@@ -51,15 +51,17 @@ describe( 'Test ApiService: ', () => {
     } ) );
 
     it( 'Method getData: Result should be defined ', () => {
-        //mock get function of Http service
-        spyOn( Http.prototype, 'get' ).and.returnValue( Observable.of( {} ) );
-        let expectedResult = { result: 'Get data' };
+        let responseMock: Response = new Response( new ResponseOptions );
+        let jsonData = { data: 'json data json data' };
+        responseMock[ 'json' ] = () => jsonData;
+        let expectedResult = responseMock.json();
         let urlPath: string = 'url';
-        spyOn( ApiService.prototype, 'extractData' ).and.returnValue( expectedResult );
-        apiService.getData( urlPath ).subscribe( result => {
-            let expectedUrl = env.apiUrl + urlPath;
+        let expectedUrl = env.apiUrl + urlPath;
+        //mock get function of Http service
+        spyOn( Http.prototype, 'get' ).and.returnValue( Observable.of( responseMock ) );
+        apiService.getData( urlPath ).subscribe( actualResult => {
             expect( Http.prototype.get ).toHaveBeenCalledWith( expectedUrl, expectedRequestOptions );
-            expect( result ).toEqual( expectedResult );
+            expect( actualResult ).toEqual( expectedResult );
         } );
 
     } );
