@@ -69,7 +69,7 @@ export class ApiService {
         return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
 
             return this.http.post( env.apiUrl + path, JSON.stringify( data ), requestOptions )
-                .map(( response: Response ) => this.extractDataWithStatus( response ))
+                .map(( response: Response ) => ( this.extractDataWithStatus(response)))
                 .catch( this.handleError );
         });
     }
@@ -168,38 +168,22 @@ export class ApiService {
      * @return {Observable<any>}
      */
     postDataAndExtractResultWithoutJwt( path: string, data: any ): Observable<boolean> {
-        return this.http.post( env.apiUrl + path, JSON.stringify( data ), 
+        return this.http.post( env.apiUrl + path, JSON.stringify( data ),
                 this.generateRequestOptions(apiRequestHeader.contentType) )
             .map(( response: Response ) => this.extractResult( response ))
             .catch( this.handleError );
     }
 
-    /**
-     * Make it public to test
-     * Return true if Response status is 200 otherwise false
-     * @param response
-     * @returns {boolean}
-     */
-    extractResult( response: Response ) {
+
+    private extractResult( response: Response ) {
         return response.status == 200;
     }
 
-    /**
-     * Make it public to test
-     * Return Response json data;
-     * @param response
-     * @returns {any}
-     */
-    extractData( response: Response ) {
+    private extractData( response: Response ) {
         return response.json();
     }
 
-    /**
-     * Make it public to test
-     * @param response
-     * @returns {{data: any, isStatusOk: boolean}}
-     */
-    extractDataWithStatus( response: Response ) {
+    private extractDataWithStatus( response: Response ) {
         return {
             data: this.extractData( response ),
             isStatusOk: this.extractResult( response )
@@ -211,9 +195,11 @@ export class ApiService {
      * @param response
      * @returns {any}
      */
-    private handleError( response: Response | any ) {
-
+    handleError( response: Response | any ) {
         if ( response.status == 400 ) {
+            if ( !this.router ) {
+                this.router = Router.prototype;
+            }
             this.router.navigate( ['/sign-in'] );
         }
 
@@ -221,7 +207,6 @@ export class ApiService {
     }
 
     /**
-     * Make it public to test
      * @param contentType
      * @returns {RequestOptions}
      */
@@ -232,12 +217,7 @@ export class ApiService {
         return new RequestOptions( { headers: headerList });
     }
 
-    /**
-     * Make it public to test
-     * @param headerList
-     * @returns {RequestOptions}
-     */
-    generateRequestOptionsByHeaders(headerList: Headers): RequestOptions {
+    private generateRequestOptionsByHeaders(headerList: Headers): RequestOptions {
         return new RequestOptions( { headers: headerList });
     }
 }
