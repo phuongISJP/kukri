@@ -53,7 +53,6 @@ describe( 'Test ApiService: ', () => {
         spyOn( JwtService.prototype, 'generateRequestOptions' ).and.returnValue( Observable.of( expectedRequestOptions ) );
         underTest = new ApiService( http, router, stringService, jwtService, fileService );
         spyOn( underTest, 'getBaseUrl' ).and.returnValue( baseApiUrl );
-
     } ) );
 
     it( 'Method getData: Result should be defined ', () => {
@@ -404,6 +403,7 @@ describe( 'Test ApiService: ', () => {
 
         spyOn( JwtService.prototype, 'generateAuthorizationHeader' ).and.returnValue( Observable.of( headerMock ) );
         spyOn( Http.prototype, 'put' ).and.throwError( expectedErrorMessage );
+        spyOn( ApiService.prototype, 'handleError' );
         underTest.putFormDataAndExtractResult( urlPath, formDataMock ).subscribe(
             result => {
             },
@@ -480,19 +480,24 @@ describe( 'Test ApiService: ', () => {
     it( 'Method handleError: should use function router.navigate if received Response status is 400', () => {
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 400;
-        spyOn( Router.prototype, 'navigate' ).and.returnValue( true );
+
+        spyOn( Router.prototype, 'navigate' ).and.callFake( () => {
+        } );
 
         underTest.handleError( responseMock );
         expect( Router.prototype.navigate ).toHaveBeenCalled();
+
 
     } );
 
     it( 'Method handleError: should return error if received Response status is not 400', () => {
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 401;
-        let actualResult = underTest.handleError( responseMock );
         let expectedResult = Observable.throw( null );
+        let actualResult = underTest.handleError( responseMock );
+        spyOn( Router.prototype, 'navigate' );
         expect( actualResult ).toEqual( expectedResult );
+        expect( Router.prototype.navigate ).not.toHaveBeenCalled();
 
     } );
 
