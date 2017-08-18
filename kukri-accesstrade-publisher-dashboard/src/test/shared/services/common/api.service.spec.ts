@@ -486,8 +486,8 @@ describe( 'Test ApiService: ', () => {
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 401;
         let actualResult = underTest.handleError( responseMock );
-
-        expect( actualResult ).toEqual( Observable.throw( null ) );
+        let expectedResult = Observable.throw( null );
+        expect( actualResult ).toEqual( expectedResult );
 
     } );
 } );
