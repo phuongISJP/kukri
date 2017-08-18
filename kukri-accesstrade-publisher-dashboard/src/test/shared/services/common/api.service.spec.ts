@@ -107,11 +107,12 @@ describe( 'Test ApiService: ', () => {
         let expectedErrorMessage: string = 'Have error ';
 
         spyOn( Http.prototype, 'get' ).and.throwError( expectedErrorMessage );
-
+        spyOn( FileService.prototype, 'downloadBinaryFile');
         underTest.getBinaryFileData( urlPath, 'filename', 'xls' ).subscribe(
             result => {
             },
             ( error: Error ) => {
+                expect(FileService.prototype.downloadBinaryFile).not.toHaveBeenCalled();
                 expect( Http.prototype.get ).toHaveBeenCalledWith( expectedUrl, expectedRequestOptions );
                 expect( error.message ).toEqual( expectedErrorMessage );
             }
@@ -403,7 +404,6 @@ describe( 'Test ApiService: ', () => {
 
         spyOn( JwtService.prototype, 'generateAuthorizationHeader' ).and.returnValue( Observable.of( headerMock ) );
         spyOn( Http.prototype, 'put' ).and.throwError( expectedErrorMessage );
-        spyOn( ApiService.prototype, 'handleError' );
         underTest.putFormDataAndExtractResult( urlPath, formDataMock ).subscribe(
             result => {
             },
