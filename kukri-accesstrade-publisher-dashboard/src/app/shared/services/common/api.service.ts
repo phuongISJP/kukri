@@ -209,7 +209,7 @@ export class ApiService {
             this.router.navigate( [ '/sign-in' ] );
         }
 
-        return Observable.throw( null );
+        return Observable.throw( new Error("Error from Server") );
     }
 
     /**
