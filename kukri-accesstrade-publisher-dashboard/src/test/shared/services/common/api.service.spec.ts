@@ -17,7 +17,7 @@ import {
     ApiService,
     MomentService
 } from '../../../../../src/app/shared/services';
-import { async, fakeAsync, inject, TestBed, tick } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { apiRequestHeader } from '../../../../app/shared/constants/api';
 import contentType = apiRequestHeader.contentType;
 import { ReflectiveInjector } from '@angular/core';
@@ -33,7 +33,6 @@ describe( 'Test ApiService: ', () => {
     let underTest: ApiService;
 
     let mockBackend;
-    let lastConnection;
     let http: Http;
     beforeEach( () => {
         TestBed.configureTestingModule( {
