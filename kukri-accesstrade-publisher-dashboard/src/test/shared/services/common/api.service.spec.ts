@@ -55,11 +55,11 @@ describe( 'Test ApiService: ', () => {
         } );
     } );
 
-    beforeEach( inject( [ Router, StringService, JwtService, FileService, Http, MockBackend ], ( router: Router, stringService: StringService, jwtService: JwtService, fileService: FileService, httpInject: Http, mockBackendInject: MockBackend ) => {
+    beforeEach( inject( [ Router, StringService, JwtService, FileService, Http, MockBackend ], ( router: Router, stringService: StringService, jwtService: JwtService, fileService: FileService, httpInjection: Http, mockBackendInjection: MockBackend ) => {
         expectedRequestOptions[ 'url' ] = 'url dump';
         expectedRequestOptions[ 'body' ] = 'body dump';
-        mockBackend = mockBackendInject;
-        http = httpInject;
+        mockBackend = mockBackendInjection;
+        http = httpInjection;
 
         spyOn( JwtService.prototype, 'generateRequestOptions' ).and.returnValue( Observable.of( expectedRequestOptions ) );
         underTest = new ApiService( http, router, stringService, jwtService, fileService );
