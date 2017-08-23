@@ -20,7 +20,6 @@ import {
 import { inject, TestBed } from '@angular/core/testing';
 import { apiRequestHeader } from '../../../../app/shared/constants/api';
 import contentType = apiRequestHeader.contentType;
-import { ReflectiveInjector } from '@angular/core';
 import { MockBackend, MockConnection } from '@angular/http/testing';
 
 
@@ -32,7 +31,7 @@ describe( 'Test ApiService: ', () => {
 
     let underTest: ApiService;
 
-    let mockBackend;
+    let mockBackend: MockBackend;
     let http: Http;
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -44,25 +43,23 @@ describe( 'Test ApiService: ', () => {
                 ConnectionBackend,
                 { provide: RequestOptions },
                 MomentService,
-                { provide: Observable }
+                { provide: Observable },
+                BaseRequestOptions,
+                MockBackend,
+                {
+                    provide: Http, useFactory: ( backend, options ) => {
+                    return new Http( backend, options );
+                }, deps: [ MockBackend, BaseRequestOptions ]
+                }
             ]
         } );
     } );
 
-    beforeEach( inject( [ Router, StringService, JwtService, FileService ], ( router: Router, stringService: StringService, jwtService: JwtService, fileService: FileService ) => {
+    beforeEach( inject( [ Router, StringService, JwtService, FileService, Http, MockBackend ], ( router: Router, stringService: StringService, jwtService: JwtService, fileService: FileService, httpInject: Http, mockBackendInject: MockBackend ) => {
         expectedRequestOptions[ 'url' ] = 'url dump';
         expectedRequestOptions[ 'body' ] = 'body dump';
-
-        let injector = ReflectiveInjector.resolveAndCreate( [
-            BaseRequestOptions,
-            MockBackend,
-            {
-                provide: Http, useFactory: ( backend, options ) => {
-                return new Http( backend, options );
-            }, deps: [ MockBackend, BaseRequestOptions ]
-            } ] );
-        mockBackend = injector.get( MockBackend );
-        http = injector.get( Http );
+        mockBackend = mockBackendInject;
+        http = httpInject;
 
         spyOn( JwtService.prototype, 'generateRequestOptions' ).and.returnValue( Observable.of( expectedRequestOptions ) );
         underTest = new ApiService( http, router, stringService, jwtService, fileService );
@@ -469,7 +466,7 @@ describe( 'Test ApiService: ', () => {
             }
         );
         expect( Http.prototype.put ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
-        expect( underTest.handleError).toHaveBeenCalled();
+        expect( underTest.handleError ).toHaveBeenCalled();
     } );
 
     it( 'Method putFormDataAndExtractResult: Should return true if received response data status is 200 ', () => {
@@ -643,7 +640,8 @@ describe( 'Test ApiService: ', () => {
         responseMock.status = 400;
 
         // when
-        spyOn( Router.prototype, 'navigate' ).and.callFake( () => {} );
+        spyOn( Router.prototype, 'navigate' ).and.callFake( () => {
+        } );
 
         // then
         underTest.handleError( responseMock );
