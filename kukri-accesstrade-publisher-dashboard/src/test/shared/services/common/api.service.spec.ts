@@ -18,9 +18,8 @@ import {
     MomentService
 } from '../../../../../src/app/shared/services';
 import { inject, TestBed } from '@angular/core/testing';
-import { apiRequestHeader } from '../../../../app/shared/constants/api';
-import contentType = apiRequestHeader.contentType;
 import { MockBackend, MockConnection } from '@angular/http/testing';
+import { ErrorObservable } from 'rxjs/observable/ErrorObservable';
 
 
 describe( 'Test ApiService: ', () => {
@@ -55,145 +54,160 @@ describe( 'Test ApiService: ', () => {
         } );
     } );
 
-    beforeEach( inject( [ Router, StringService, JwtService, FileService, Http, MockBackend ], ( router: Router, stringService: StringService, jwtService: JwtService, fileService: FileService, httpInjection: Http, mockBackendInjection: MockBackend ) => {
-        expectedRequestOptions[ 'url' ] = 'url dump';
-        expectedRequestOptions[ 'body' ] = 'body dump';
-        mockBackend = mockBackendInjection;
-        http = httpInjection;
+    beforeEach(
+        inject(
+            [ Router, StringService, JwtService, FileService, Http, MockBackend ],
+            ( router: Router,
+              stringService: StringService,
+              jwtService: JwtService,
+              fileService: FileService,
+              httpInjection: Http,
+              mockBackendInjection: MockBackend ) => {
 
-        spyOn( JwtService.prototype, 'generateRequestOptions' ).and.returnValue( Observable.of( expectedRequestOptions ) );
-        underTest = new ApiService( http, router, stringService, jwtService, fileService );
-        spyOn( underTest, 'getBaseUrl' ).and.returnValue( baseApiUrl );
-    } ) );
+                expectedRequestOptions[ 'url' ] = 'url dump';
+                expectedRequestOptions[ 'body' ] = 'body dump';
+                mockBackend = mockBackendInjection;
+                http = httpInjection;
 
-    it( 'Method getData: Result should be defined ', () => {
+                spyOn( JwtService.prototype, 'generateRequestOptions' ).and.returnValue( Observable.of( expectedRequestOptions ) );
+                underTest = new ApiService( http, router, stringService, jwtService, fileService );
+                spyOn( underTest, 'getBaseUrl' ).and.returnValue( baseApiUrl );
+            } ) );
+
+    it( 'Method getData: Result Should be defined ', () => {
+
         // given
         let responseMock: Response = new Response( new ResponseOptions );
         let expectedResult = { data: 'json data json data' };
         responseMock[ 'json' ] = () => expectedResult;
-
-        // when
         spyOn( Http.prototype, 'get' ).and.returnValue( Observable.of( responseMock ) );
 
-        // then
+        // when
         underTest.getData( urlPath ).subscribe( actualResult => {
 
+            // then
             expect( Http.prototype.get ).toHaveBeenCalledWith( expectedUrl, expectedRequestOptions );
             expect( actualResult ).toEqual( expectedResult );
         } );
 
     } );
 
-    it( 'Method getData: When error occurred it should catch error', () => {
+    it( 'Method getData: When error occurred it Should catch error', () => {
+
         //given
-        let expectedErrorMessage: string = 'Have error';
-
-        // when
-        spyOn( Http.prototype, 'get' ).and.throwError( expectedErrorMessage );
-
-        // then
-        underTest.getData( urlPath ).subscribe(
-            result => {
-            },
-            ( error: Error ) => {
-
-                expect( Http.prototype.get ).toHaveBeenCalledWith( expectedUrl, expectedRequestOptions );
-                expect( error.message ).toEqual( expectedErrorMessage );
-            }
-        );
-    } );
-
-    it( 'Method getBinaryFileData: Result should be defined ', () => {
-        // given
-        let fileName: string = 'test';
-        let fileExtension: string = 'xls';
-        let expectedGetResult: Response = new Response( new ResponseOptions );
-        let expectedResponseType: number = 3;
-
-        // when
-        spyOn( FileService.prototype, 'downloadBinaryFile' ).and.callFake( () => {
-        } );
-        spyOn( Http.prototype, 'get' ).and.returnValue( Observable.of( expectedGetResult ) );
-
-        // then
-        underTest.getBinaryFileData( urlPath, fileName, fileExtension ).subscribe( () => {
-
-            expect( FileService.prototype.downloadBinaryFile ).toHaveBeenCalled();
-            expect( FileService.prototype.downloadBinaryFile ).toHaveBeenCalledWith( expectedGetResult, fileName, fileExtension );
-            expect( Http.prototype.get ).toHaveBeenCalledWith( expectedUrl, expectedRequestOptions );
-            expect( expectedRequestOptions.responseType ).toEqual( expectedResponseType );
-        } );
-    } );
-
-    it( 'Method getBinaryFileData: When error occurred it should catch error', () => {
-        // given
-        let expectedErrorMessage: string = 'Error from Server';
-
-        // when
         spyOn( Http.prototype, 'get' ).and.callThrough();
-        spyOn( FileService.prototype, 'downloadBinaryFile' );
         spyOn( underTest, 'handleError' ).and.callThrough();
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
-                connection.mockError( new Error( 'have error' ) );
+                connection.mockError( new Error );
+            }
+        );
+
+        // when
+        underTest.getData( urlPath ).subscribe(
+            value => {
+            },
+            error => {
             }
         );
 
         // then
-        underTest.getBinaryFileData( urlPath, 'filename', 'xls' ).subscribe(
-            result => {
-            },
-            ( error: Error ) => {
-                expect( error.message ).toEqual( expectedErrorMessage );
-            }
-        );
-        expect( FileService.prototype.downloadBinaryFile ).not.toHaveBeenCalled();
         expect( Http.prototype.get ).toHaveBeenCalledWith( expectedUrl, expectedRequestOptions );
         expect( underTest.handleError ).toHaveBeenCalled();
     } );
 
-    it( 'Method postDataAndExtractData: After Posting data, it should parse received response data to json', () => {
+    it( 'Method getBinaryFileData: Should call other functions with right parameters when get binary Response ', () => {
+
         // given
-        let responseMock: Response = new Response( new ResponseOptions() );
-        let expectedResult = { data: 'json data json json json' };
-        responseMock[ 'json' ] = () => expectedResult;
-        let dataInput: any = 'data';
-        let jsonStringifiedData: any = '"data"';
+        let fileName: string = 'test';
+        let fileExtension: string = 'xls';
+        let expectedResponse: Response = new Response( new ResponseOptions );
+        let expectedResponseType: number = 3;
+
+        spyOn( FileService.prototype, 'downloadBinaryFile' );
+        spyOn( Http.prototype, 'get' ).and.returnValue( Observable.of( expectedResponse ) );
+        spyOn( underTest, 'handleError' ).and.callThrough();
 
         // when
-        spyOn( Http.prototype, 'post' ).and.returnValue( Observable.of( responseMock ) );
+        underTest.getBinaryFileData( urlPath, fileName, fileExtension ).subscribe();
 
         // then
-        underTest.postDataAndExtractData( urlPath, dataInput ).subscribe( result => {
+        expect( FileService.prototype.downloadBinaryFile ).toHaveBeenCalledWith( expectedResponse, fileName, fileExtension );
+        expect( Http.prototype.get ).toHaveBeenCalledWith( expectedUrl, expectedRequestOptions );
+        expect( expectedRequestOptions.responseType ).toEqual( expectedResponseType );
+
+    } );
+
+    it( 'Method getBinaryFileData: Should catch error when error occurred', () => {
+
+        // given
+        spyOn( Http.prototype, 'get' ).and.callThrough();
+        spyOn( FileService.prototype, 'downloadBinaryFile' );
+        spyOn( underTest, 'handleError' ).and.callThrough();
+        spyOn( Router.prototype, 'navigate' );
+
+        mockBackend.connections.subscribe(
+            ( connection: MockConnection ) => {
+                connection.mockError( new Error );
+            }
+        );
+
+        // when
+        underTest.getBinaryFileData( urlPath, 'filename', 'xls' ).subscribe(
+            value => {
+            },
+            error => {
+            }
+        );
+
+        // then
+        expect( FileService.prototype.downloadBinaryFile ).not.toHaveBeenCalled();
+        expect( Http.prototype.get ).toHaveBeenCalledWith( expectedUrl, expectedRequestOptions );
+        expect( underTest.handleError ).toHaveBeenCalled();
+        expect( Router.prototype.navigate ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method postDataAndExtractData: After Posting data, it Should parse received response data to json', () => {
+
+        // given
+        let responseMock: Response = new Response( new ResponseOptions() );
+        let expectedJson = { data: 'json data json json json' };
+        responseMock[ 'json' ] = () => expectedJson;
+        let dataInput: any = 'data';
+        let jsonStringifiedData: any = '"data"';
+        spyOn( Http.prototype, 'post' ).and.returnValue( Observable.of( responseMock ) );
+
+        // when
+        underTest.postDataAndExtractData( urlPath, dataInput ).subscribe( actual => {
+
+            // then
             expect( Http.prototype.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
-            expect( result ).toEqual( expectedResult );
+            expect( actual ).toEqual( expectedJson );
         } );
     } );
 
     it( 'Method postDataAndExtractData: Parse failed it will throw error message ', () => {
 
         // given
-        let expectedErrorMessage = 'Error from Server';
         let dataInput: any = 'data';
         let jsonStringifiedData: any = '"data"';
-
-        // when
         spyOn( Http.prototype, 'post' ).and.callThrough();
         spyOn( underTest, 'handleError' ).and.callThrough();
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
-                connection.mockError( new Error( 'have error' ) );
+                connection.mockError( new Error );
+            }
+        );
+
+        // when
+        underTest.postDataAndExtractData( urlPath, dataInput ).subscribe(
+            result => {
+            },
+            error => {
             }
         );
 
         // then
-        underTest.postDataAndExtractData( urlPath, dataInput ).subscribe(
-            result => {
-            },
-            ( error: Error ) => {
-                expect( error.message ).toEqual( expectedErrorMessage );
-            }
-        );
         expect( Http.prototype.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
         expect( underTest.handleError ).toHaveBeenCalled();
 
@@ -204,27 +218,29 @@ describe( 'Test ApiService: ', () => {
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 200;
-        let expectedJsonData = { data: 'json data json json' };
-        responseMock[ 'json' ] = () => expectedJsonData;
-        let expectedResult = {
-            data: expectedJsonData,
+        let jsonData = { data: 'json data json json' };
+        responseMock[ 'json' ] = () => jsonData;
+        let expected = {
+            data: jsonData,
             isStatusOk: true
         };
         let dataInput: any = 'data';
         let jsonStringifiedData: any = '"data"';
-
-        // when
         spyOn( Http.prototype, 'post' ).and.returnValue( Observable.of( responseMock ) );
 
-        // then
-        underTest.postDataAndExtractDataWithStatus( urlPath, dataInput ).subscribe( actualResult => {
-            expect( Http.prototype.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
-            expect( actualResult ).toEqual( expectedResult );
+        // when
+        underTest.postDataAndExtractDataWithStatus( urlPath, dataInput ).subscribe( actual => {
+
+            // then
+            expect( actual ).toEqual( expected );
         } );
+
+        expect( Http.prototype.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
 
     } );
 
     it( 'Method postDataAndExtractDataWithStatus: Should return Response Json data and status with status is not OK', () => {
+
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock[ 'status' ] = 222;
@@ -236,15 +252,14 @@ describe( 'Test ApiService: ', () => {
         };
         let dataInput: any = 'data';
         let jsonStringifiedData: any = '"data"';
-
-        // when 
         spyOn( Http.prototype, 'post' ).and.returnValue( Observable.of( responseMock ) );
 
-        // then
+        // when
         underTest.postDataAndExtractDataWithStatus( urlPath, dataInput ).subscribe( actualResult => {
-            expect( Http.prototype.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
+            // then
             expect( actualResult ).toEqual( expectedResult );
         } );
+        expect( Http.prototype.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
     } );
 
     it( 'Method postDataAndExtractDataWithStatus: When failed it will throw error message', () => {
@@ -254,18 +269,24 @@ describe( 'Test ApiService: ', () => {
         let jsonStringifiedData: any = '"data"';
         let expectedErrorMessage = 'Error from Server';
 
-        // when
-        spyOn( Http.prototype, 'post' ).and.throwError( expectedErrorMessage );
+        spyOn( Http.prototype, 'post' ).and.callThrough();
+        spyOn( underTest, 'handleError' ).and.callThrough();
+        mockBackend.connections.subscribe(
+            ( connection: MockConnection ) => {
+                connection.mockError( new Error( expectedErrorMessage ) )
+            }
+        );
 
-        // then
+        // when
         underTest.postDataAndExtractDataWithStatus( urlPath, dataInput ).subscribe(
             result => {
             },
             ( error: Error ) => {
-                expect( Http.prototype.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
-                expect( error.message ).toEqual( expectedErrorMessage );
             }
         );
+        // then
+        expect( Http.prototype.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
+        expect( underTest.handleError ).toHaveBeenCalled();
     } );
 
     it( 'Method postDataAndExtractResult: Should post data and return false if received Response status is not 200', () => {
@@ -273,7 +294,7 @@ describe( 'Test ApiService: ', () => {
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock[ 'status' ] = 222;
-        let expectedResult = false;
+        let expected = false;
         let dataInput: any = 'data';
         let jsonStringifiedData: any = '"data"';
 
@@ -281,9 +302,9 @@ describe( 'Test ApiService: ', () => {
         spyOn( Http.prototype, 'post' ).and.returnValue( Observable.of( responseMock ) );
 
         // then
-        underTest.postDataAndExtractResult( urlPath, dataInput ).subscribe( actualResult => {
+        underTest.postDataAndExtractResult( urlPath, dataInput ).subscribe( actual => {
             expect( Http.prototype.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
-            expect( actualResult ).toEqual( expectedResult );
+            expect( actual ).toEqual( expected );
         } );
     } );
 
@@ -292,17 +313,17 @@ describe( 'Test ApiService: ', () => {
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock[ 'status' ] = 200;
-        let expectedResult = true;
+        let expected = true;
         let dataInput: any = 'data';
         let jsonStringifiedData: any = '"data"';
-
-        // when
         spyOn( Http.prototype, 'post' ).and.returnValue( Observable.of( responseMock ) );
 
-        // then
-        underTest.postDataAndExtractResult( urlPath, dataInput ).subscribe( actualResult => {
+        // when
+        underTest.postDataAndExtractResult( urlPath, dataInput ).subscribe( actual => {
+
+            // then
             expect( Http.prototype.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
-            expect( actualResult ).toEqual( expectedResult );
+            expect( actual ).toEqual( expected );
         } );
     } );
 
@@ -311,25 +332,24 @@ describe( 'Test ApiService: ', () => {
         // given
         let dataInput: any = 'data';
         let jsonStringifiedData: any = '"data"';
-        let expectedErrorMessage = 'Error from Server';
 
-        // when
         spyOn( Http.prototype, 'post' ).and.callThrough();
         spyOn( underTest, 'handleError' ).and.callThrough();
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
-                connection.mockError( new Error( 'have error' ) );
+                connection.mockError( new Error );
             }
         );
 
-        // then
+        // when
         underTest.postDataAndExtractResult( urlPath, dataInput ).subscribe(
             result => {
             },
             ( error: Error ) => {
-                expect( error.message ).toEqual( expectedErrorMessage );
             }
         );
+
+        // then
         expect( Http.prototype.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
         expect( underTest.handleError ).toHaveBeenCalled();
 
@@ -340,37 +360,39 @@ describe( 'Test ApiService: ', () => {
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock[ 'status' ] = 333;
-        let expectedResult = 333;
+        let expected = 333;
         let dataInput: any = 'data';
         let jsonStringifiedData: any = '"data"';
 
-        // when
         spyOn( Http.prototype, 'post' ).and.returnValue( Observable.of( responseMock ) );
 
-        // then
-        underTest.postDataAndGetResponseStatus( urlPath, dataInput ).subscribe( actualResult => {
+        // when
+        underTest.postDataAndGetResponseStatus( urlPath, dataInput ).subscribe( actual => {
+
+            // then
             expect( Http.prototype.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
-            expect( actualResult ).toEqual( expectedResult );
+            expect( actual ).toEqual( expected );
         } );
     } );
 
-    it( 'Method putDataAndExtractData: After Putting data, it should parse received response data to json', () => {
+    it( 'Method putDataAndExtractData: Should parse received response data to json after Putting data', () => {
 
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
-        let expectedResult = { data: 'json data json json json' };
-        responseMock[ 'json' ] = () => expectedResult;
+        let expectedJson = { data: 'json data json json json' };
+        responseMock[ 'json' ] = () => expectedJson;
         let dataInput: any = 'data';
         let jsonStringifiedData: any = '"data"';
 
-        // when
         spyOn( Http.prototype, 'put' ).and.returnValue( Observable.of( responseMock ) );
 
-        // then
+        // when
         underTest.putDataAndExtractData( urlPath, dataInput ).subscribe(
-            result => {
+            actual => {
+
+                // then
                 expect( Http.prototype.put ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
-                expect( result ).toEqual( expectedResult )
+                expect( actual ).toEqual( expectedJson )
             }
         )
 
@@ -379,25 +401,25 @@ describe( 'Test ApiService: ', () => {
     it( 'Method putDataAndExtractData: Parse failed it will throw error message ', () => {
 
         // given
-        let expectedErrorMessage = 'Error from Server';
-
-        // when
         spyOn( Http.prototype, 'put' ).and.callThrough();
         spyOn( underTest, 'handleError' ).and.callThrough();
+        let jsonStringifiedData: any = '"data"';
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
-                connection.mockError( new Error( 'have error' ) );
+                connection.mockError( new Error );
             }
         );
 
-        // then
+        // when
         underTest.putDataAndExtractData( urlPath, 'data' ).subscribe(
             result => {
             },
             ( error: Error ) => {
-                expect( error.message ).toEqual( expectedErrorMessage );
             }
         );
+
+        // then
+        expect( Http.prototype.put ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
         expect( underTest.handleError ).toHaveBeenCalled();
     } );
 
@@ -410,15 +432,15 @@ describe( 'Test ApiService: ', () => {
         let jsonStringifiedData: any = '"data"';
         let expectedResult: boolean = true;
 
-        // when
         spyOn( Http.prototype, 'put' ).and.returnValue( Observable.of( responseMock ) );
 
-        // then
+        // when
         underTest.putDataAndExtractResult( urlPath, dataInput ).subscribe( actualResult => {
 
-            expect( Http.prototype.put ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
+            // then
             expect( actualResult ).toEqual( expectedResult );
         } );
+        expect( Http.prototype.put ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
     } );
 
 
@@ -429,16 +451,17 @@ describe( 'Test ApiService: ', () => {
         responseMock.status = 201;
         let dataInput = 'data';
         let jsonStringifiedData: any = '"data"';
-        let expectedResult: boolean = false;
+        let expected: boolean = false;
 
-        // when
         spyOn( Http.prototype, 'put' ).and.returnValue( Observable.of( responseMock ) );
 
-        // then
-        underTest.putDataAndExtractResult( urlPath, dataInput ).subscribe( actualResult => {
-            expect( Http.prototype.put ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
-            expect( actualResult ).toEqual( expectedResult );
+        // when
+        underTest.putDataAndExtractResult( urlPath, dataInput ).subscribe( actual => {
+
+            // then
+            expect( actual ).toEqual( expected );
         } );
+        expect( Http.prototype.put ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
     } );
 
     it( 'Method putDataAndExtractResult: Fail will throw error', () => {
@@ -446,14 +469,12 @@ describe( 'Test ApiService: ', () => {
         // given
         let dataInput = 'data';
         let jsonStringifiedData: any = '"data"';
-        let expectedErrorMessage = 'Error from Server';
 
-        // when
         spyOn( Http.prototype, 'put' ).and.callThrough();
         spyOn( underTest, 'handleError' ).and.callThrough();
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
-                connection.mockError( new Error( 'have error' ) );
+                connection.mockError( new Error );
             }
         );
 
@@ -462,9 +483,10 @@ describe( 'Test ApiService: ', () => {
             result => {
             },
             ( error: Error ) => {
-                expect( error.message ).toEqual( expectedErrorMessage );
             }
         );
+
+        // then
         expect( Http.prototype.put ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
         expect( underTest.handleError ).toHaveBeenCalled();
     } );
@@ -476,22 +498,21 @@ describe( 'Test ApiService: ', () => {
             data: 'data',
             status: 200
         };
-        let expectedResult = true;
+        let expected = true;
         let formDataMock = new FormData();
         let headerMock = new Headers();
         let packetHeader = {};
         packetHeader[ 'headers' ] = headerMock;
         let expectedRequestOptionsParameter = new RequestOptions( packetHeader );
-
-        // when
         spyOn( Http.prototype, 'put' ).and.returnValue( Observable.of( responseMock ) );
         spyOn( JwtService.prototype, 'generateAuthorizationHeader' ).and.returnValue( Observable.of( headerMock ) );
 
-        // then
-        underTest.putFormDataAndExtractResult( urlPath, formDataMock ).subscribe( result => {
-            expect( Http.prototype.put ).toHaveBeenCalledWith( expectedUrl, formDataMock, expectedRequestOptionsParameter );
-            expect( result ).toBe( expectedResult );
+        // when
+        underTest.putFormDataAndExtractResult( urlPath, formDataMock ).subscribe( actual => {
+            // then
+            expect( actual ).toBe( expected );
         } );
+        expect( Http.prototype.put ).toHaveBeenCalledWith( expectedUrl, formDataMock, expectedRequestOptionsParameter );
 
     } );
 
@@ -502,23 +523,23 @@ describe( 'Test ApiService: ', () => {
             data: 'data',
             status: 202
         };
-        let expectedResult = false;
+        let expected = false;
         let formDataMock = new FormData();
         let headerMock = new Headers();
         let packetHeader = {};
         packetHeader[ 'headers' ] = headerMock;
         let expectedRequestOptionsParameter = new RequestOptions( packetHeader );
 
-        // when
         spyOn( Http.prototype, 'put' ).and.returnValue( Observable.of( responseMock ) );
         spyOn( JwtService.prototype, 'generateAuthorizationHeader' ).and.returnValue( Observable.of( headerMock ) );
 
-        // then
-        underTest.putFormDataAndExtractResult( urlPath, formDataMock ).subscribe( result => {
-            expect( Http.prototype.put ).toHaveBeenCalledWith( expectedUrl, formDataMock, expectedRequestOptionsParameter );
-            expect( result ).toBe( expectedResult );
-        } );
+        // when
+        underTest.putFormDataAndExtractResult( urlPath, formDataMock ).subscribe( actual => {
 
+            // then
+            expect( actual ).toBe( expected );
+        } );
+        expect( Http.prototype.put ).toHaveBeenCalledWith( expectedUrl, formDataMock, expectedRequestOptionsParameter );
     } );
 
     it( 'Method putFormDataAndExtractResult: When failed it will throw error message', () => {
@@ -531,24 +552,24 @@ describe( 'Test ApiService: ', () => {
         packetHeader[ 'headers' ] = headerMock;
         let expectedRequestOptionsParameter = new RequestOptions( packetHeader );
 
-        // when
         spyOn( JwtService.prototype, 'generateAuthorizationHeader' ).and.returnValue( Observable.of( headerMock ) );
         spyOn( Http.prototype, 'put' ).and.callThrough();
         spyOn( underTest, 'handleError' ).and.callThrough();
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
-                connection.mockError( new Error( 'have error' ) );
+                connection.mockError( new Error( expectedErrorMessage ) );
             }
         );
 
-        // then
+        // when
         underTest.putFormDataAndExtractResult( urlPath, formDataMock ).subscribe(
             result => {
             },
             ( error: Error ) => {
-                expect( error.message ).toEqual( expectedErrorMessage );
             }
         );
+
+        // then
         expect( Http.prototype.put ).toHaveBeenCalledWith( expectedUrl, formDataMock, expectedRequestOptionsParameter );
         expect( underTest.handleError ).toHaveBeenCalled();
     } );
@@ -560,14 +581,15 @@ describe( 'Test ApiService: ', () => {
             data: 'data',
             status: 200
         };
-        let expectedResult = true;
+        let expected = true;
 
-        // when
         spyOn( Http.prototype, 'delete' ).and.returnValue( Observable.of( responseMock ) );
 
-        // then
-        underTest.deleteData( urlPath ).subscribe( actualResult => {
-            expect( actualResult ).toBe( expectedResult );
+        // when
+        underTest.deleteData( urlPath ).subscribe( actual => {
+
+            // then
+            expect( actual ).toBe( expected );
         } );
     } );
 
@@ -578,14 +600,14 @@ describe( 'Test ApiService: ', () => {
             data: 'data',
             status: 220
         };
-        let expectedResult = false;
+        let expected = false;
 
         // when
         spyOn( Http.prototype, 'delete' ).and.returnValue( Observable.of( responseMock ) );
 
         // then
-        underTest.deleteData( urlPath ).subscribe( actualResult => {
-            expect( actualResult ).toBe( expectedResult );
+        underTest.deleteData( urlPath ).subscribe( actual => {
+            expect( actual ).toBe( expected );
         } );
     } );
 
@@ -598,17 +620,18 @@ describe( 'Test ApiService: ', () => {
         responseMock.status = 200;
         let expectedResult = true;
         let headerList: Headers = new Headers();
-        headerList.append( 'Content-Type', contentType );
+        headerList.append( 'Content-Type', 'application/json' );
         let expectedHeaderRequestOption = new RequestOptions( { headers: headerList } );
 
-        // when
         spyOn( Http.prototype, 'post' ).and.returnValue( Observable.of( responseMock ) );
 
-        // then
+        // when
         underTest.postDataAndExtractResultWithoutJwt( urlPath, dataInput ).subscribe( ( actualResult ) => {
-            expect( Http.prototype.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedHeaderRequestOption );
+
+            // then
             expect( actualResult ).toBe( expectedResult );
         } );
+        expect( Http.prototype.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedHeaderRequestOption );
     } );
 
     it( 'Method postDataAndExtractResultWithoutJwt: post data without Authentication and return false if Response status is not 200', () => {
@@ -620,48 +643,67 @@ describe( 'Test ApiService: ', () => {
         responseMock.status = 201;
         let expectedResult = false;
         let headerList: Headers = new Headers;
-        headerList.append( 'Content-Type', contentType );
+        headerList.append( 'Content-Type', 'application/json' );
         let expectedHeaderRequestOption = new RequestOptions( { headers: headerList } );
 
-        // when
         spyOn( Http.prototype, 'post' ).and.returnValue( Observable.of( responseMock ) );
 
-        // then
+        // when
         underTest.postDataAndExtractResultWithoutJwt( urlPath, dataInput ).subscribe( ( actualResult ) => {
-            expect( Http.prototype.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedHeaderRequestOption );
+
+            // then
             expect( actualResult ).toBe( expectedResult );
         } );
+        expect( Http.prototype.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedHeaderRequestOption );
     } );
 
-    it( 'Method handleError: should use function router.navigate if received Response status is 400', () => {
+    it( 'Method handleError: Should use function router.navigate if received Response status is 400', () => {
 
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 400;
+        let expectedParameter = [ '/sign-in' ];
+
+        spyOn( Router.prototype, 'navigate' );
 
         // when
-        spyOn( Router.prototype, 'navigate' ).and.callFake( () => {
-        } );
+        underTest.handleError( responseMock );
 
         // then
-        underTest.handleError( responseMock );
-        expect( Router.prototype.navigate ).toHaveBeenCalled();
+        expect( Router.prototype.navigate ).toHaveBeenCalledWith( expectedParameter );
 
     } );
 
-    it( 'Method handleError: should return error if received Response status is not 400', () => {
+    it( 'Method handleError: Should return error if received Response status is not 400', () => {
 
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 401;
         let expectedResult = Observable.throw( new Error( 'Error from Server' ) );
-        let actualResult = underTest.handleError( responseMock );
+        spyOn( Router.prototype, 'navigate' );
 
         // when
-        spyOn( Router.prototype, 'navigate' );
+        let actualResult: ErrorObservable = underTest.handleError( responseMock );
 
         // then
         expect( actualResult ).toEqual( expectedResult );
+        expect( Router.prototype.navigate ).not.toHaveBeenCalled();
+
+    } );
+
+    it( 'Method handleError: Should return given Error if received Response is a type of Error', () => {
+
+        // given
+        let expectedErrorMessage: string = 'Have error from server';
+        let errorMock: Error = new Error( expectedErrorMessage );
+
+        spyOn( Router.prototype, 'navigate' );
+
+        // when
+        let actual: ErrorObservable = underTest.handleError( errorMock );
+
+        // then
+        expect( actual.error ).toEqual( errorMock );
         expect( Router.prototype.navigate ).not.toHaveBeenCalled();
 
     } );
@@ -671,6 +713,8 @@ describe( 'Test ApiService: ', () => {
         // given
         let contentTypeName = 'Content-Type';
         let contentTypeData = 'dump';
+
+        // when
         let result = underTest.generateRequestOptions( contentTypeData ).headers.get( contentTypeName );
 
         // then

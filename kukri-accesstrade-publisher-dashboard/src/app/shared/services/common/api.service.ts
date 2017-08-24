@@ -208,7 +208,9 @@ export class ApiService {
             }
             this.router.navigate( [ '/sign-in' ] );
         }
-
+        if( response instanceof Error){
+            return Observable.throw( response );
+        }
         return Observable.throw( new Error("Error from Server") );
     }
 
