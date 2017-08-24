@@ -708,19 +708,6 @@ describe( 'Test ApiService: ', () => {
 
     } );
 
-    it( 'Method generateRequestOptions: Should return RequestOptions contains Content-type with given input value', () => {
-
-        // given
-        let contentTypeName = 'Content-Type';
-        let contentTypeData = 'dump';
-
-        // when
-        let result = underTest.generateRequestOptions( contentTypeData ).headers.get( contentTypeName );
-
-        // then
-        expect( result ).toEqual( contentTypeData );
-    } );
-
 } );
 
 

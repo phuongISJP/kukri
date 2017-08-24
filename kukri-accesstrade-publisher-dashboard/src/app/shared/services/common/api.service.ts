@@ -218,7 +218,7 @@ export class ApiService {
      * @param contentType
      * @returns {RequestOptions}
      */
-    generateRequestOptions( contentType: string ): RequestOptions {
+    private generateRequestOptions( contentType: string ): RequestOptions {
         let headerList: Headers = new Headers();
         headerList.append( 'Content-Type', contentType );
 
