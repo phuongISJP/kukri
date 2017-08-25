@@ -181,25 +181,9 @@ export class ApiService {
             .catch( this.handleError );
     }
 
-    private extractResult( response: Response ) {
-        return response.status == 200;
-    }
-
-    private extractData( response: Response ) {
-        return response.json();
-    }
-
-    private extractDataWithStatus( response: Response ) {
-        return {
-            data: this.extractData( response ),
-            isStatusOk: this.extractResult( response )
-        };
-    }
-
     /**
      * Make it public to test
-     * @param response
-     * @returns {any}
+     * Error handler
      */
     handleError( response: Response | any ) {
         if ( response.status == 400 ) {
@@ -215,9 +199,28 @@ export class ApiService {
     }
 
     /**
-     * @param contentType
-     * @returns {RequestOptions}
+     * return environment API url
+     * @returns {string}
      */
+    getBaseUrl(): string {
+        return env.apiUrl;
+    }
+
+    private extractResult( response: Response ) {
+        return response.status == 200;
+    }
+
+    private extractData( response: Response ) {
+        return response.json();
+    }
+
+    private extractDataWithStatus( response: Response ) {
+        return {
+            data: this.extractData( response ),
+            isStatusOk: this.extractResult( response )
+        };
+    }
+
     private generateRequestOptions( contentType: string ): RequestOptions {
         let headerList: Headers = new Headers();
         headerList.append( 'Content-Type', contentType );
@@ -227,9 +230,5 @@ export class ApiService {
 
     private generateRequestOptionsByHeaders( headerList: Headers ): RequestOptions {
         return new RequestOptions( { headers: headerList } );
-    }
-
-    getBaseUrl(): string {
-        return env.apiUrl;
     }
 }
