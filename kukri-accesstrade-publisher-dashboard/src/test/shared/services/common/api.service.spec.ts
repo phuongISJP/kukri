@@ -664,15 +664,17 @@ describe( 'Test ApiService: ', () => {
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 400;
         let expectedParameter = [ '/sign-in' ];
+        let expectedError = Observable.throw( new Error( 'Error from Server' ) );
 
         spyOn( Router.prototype, 'navigate' );
         spyOn( underTest, 'handleError').and.callThrough();
 
         // when
-        underTest.handleError( responseMock );
+        let actual = underTest.handleError( responseMock );
 
         // then
         expect( Router.prototype.navigate ).toHaveBeenCalledWith( expectedParameter );
+        expect( actual ).toEqual( expectedError );
 
     } );
 
