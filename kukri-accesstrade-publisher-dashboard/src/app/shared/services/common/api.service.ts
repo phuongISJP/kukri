@@ -182,8 +182,7 @@ export class ApiService {
     }
 
     /**
-     * Make it public to test
-     * Error handler
+     * Made public for testing..
      */
     handleError( response: Response | any ) {
         if ( response.status == 400 ) {
@@ -199,8 +198,7 @@ export class ApiService {
     }
 
     /**
-     * return environment API url
-     * @returns {string}
+     * Made public for testing..
      */
     getBaseUrl(): string {
         return env.apiUrl;
