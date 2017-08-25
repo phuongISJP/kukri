@@ -105,7 +105,7 @@ describe( 'Test ApiService: ', () => {
 
         // when
         underTest.getData( urlPath ).subscribe(
-            value => {
+            result => {
             },
             error => {
             }
@@ -154,7 +154,7 @@ describe( 'Test ApiService: ', () => {
 
         // when
         underTest.getBinaryFileData( urlPath, 'filename', 'xls' ).subscribe(
-            value => {
+            result => {
             },
             error => {
             }
@@ -298,14 +298,15 @@ describe( 'Test ApiService: ', () => {
         let dataInput: any = 'data';
         let jsonStringifiedData: any = '"data"';
 
-        // when
         spyOn( http, 'post' ).and.returnValue( Observable.of( responseMock ) );
 
-        // then
+        // when
         underTest.postDataAndExtractResult( urlPath, dataInput ).subscribe( actual => {
-            expect( http.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
+
+            // then
             expect( actual ).toEqual( expected );
         } );
+        expect( http.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
     } );
 
     it( 'Method postDataAndExtractResult: Should post data and return true if received Response status is  200', () => {
@@ -665,6 +666,7 @@ describe( 'Test ApiService: ', () => {
         let expectedParameter = [ '/sign-in' ];
 
         spyOn( Router.prototype, 'navigate' );
+        spyOn( underTest, 'handleError').and.callThrough();
 
         // when
         underTest.handleError( responseMock );
@@ -696,7 +698,7 @@ describe( 'Test ApiService: ', () => {
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 401;
-        let errorMock: Error = new Error("Custom error");
+        let errorMock: Error = new Error( 'Custom error' );
         let expected = Observable.throw( errorMock );
         spyOn( Router.prototype, 'navigate' );
 
