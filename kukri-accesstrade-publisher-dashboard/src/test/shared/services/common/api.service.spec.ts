@@ -96,7 +96,7 @@ describe( 'Test ApiService: ', () => {
 
         //given
         spyOn( http, 'get' ).and.callThrough();
-        spyOn( underTest, 'handleError' ).and.returnValue({});
+        spyOn( underTest, 'handleError' ).and.returnValue( {} );
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
                 connection.mockError( new Error );
@@ -105,7 +105,7 @@ describe( 'Test ApiService: ', () => {
 
         // when
         underTest.getData( urlPath ).subscribe(
-            result => {
+            actual => {
             },
             error => {
             }
@@ -126,7 +126,7 @@ describe( 'Test ApiService: ', () => {
 
         spyOn( FileService.prototype, 'downloadBinaryFile' );
         spyOn( http, 'get' ).and.returnValue( Observable.of( expectedResponse ) );
-        spyOn( underTest, 'handleError' ).and.returnValue({});
+        spyOn( underTest, 'handleError' ).and.returnValue( {} );
 
         // when
         underTest.getBinaryFileData( urlPath, fileName, fileExtension ).subscribe();
@@ -143,7 +143,7 @@ describe( 'Test ApiService: ', () => {
         // given
         spyOn( http, 'get' ).and.callThrough();
         spyOn( FileService.prototype, 'downloadBinaryFile' );
-        spyOn( underTest, 'handleError' ).and.returnValue({});
+        spyOn( underTest, 'handleError' ).and.returnValue( {} );
         spyOn( Router.prototype, 'navigate' );
 
         mockBackend.connections.subscribe(
@@ -154,7 +154,7 @@ describe( 'Test ApiService: ', () => {
 
         // when
         underTest.getBinaryFileData( urlPath, 'filename', 'xls' ).subscribe(
-            result => {
+            actual => {
             },
             error => {
             }
@@ -192,7 +192,7 @@ describe( 'Test ApiService: ', () => {
         let dataInput: any = 'data';
         let jsonStringifiedData: any = '"data"';
         spyOn( http, 'post' ).and.callThrough();
-        spyOn( underTest, 'handleError' ).and.returnValue({});
+        spyOn( underTest, 'handleError' ).and.returnValue( {} );
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
                 connection.mockError( new Error );
@@ -201,7 +201,7 @@ describe( 'Test ApiService: ', () => {
 
         // when
         underTest.postDataAndExtractData( urlPath, dataInput ).subscribe(
-            result => {
+            actual => {
             },
             error => {
             }
@@ -270,7 +270,7 @@ describe( 'Test ApiService: ', () => {
         let expectedErrorMessage = 'Error from Server';
 
         spyOn( http, 'post' ).and.callThrough();
-        spyOn( underTest, 'handleError' ).and.returnValue({});
+        spyOn( underTest, 'handleError' ).and.returnValue( {} );
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
                 connection.mockError( new Error( expectedErrorMessage ) )
@@ -279,7 +279,7 @@ describe( 'Test ApiService: ', () => {
 
         // when
         underTest.postDataAndExtractDataWithStatus( urlPath, dataInput ).subscribe(
-            result => {
+            actual => {
             },
             ( error: Error ) => {
             }
@@ -335,7 +335,7 @@ describe( 'Test ApiService: ', () => {
         let jsonStringifiedData: any = '"data"';
 
         spyOn( http, 'post' ).and.callThrough();
-        spyOn( underTest, 'handleError' ).and.returnValue({});
+        spyOn( underTest, 'handleError' ).and.returnValue( {} );
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
                 connection.mockError( new Error );
@@ -344,7 +344,7 @@ describe( 'Test ApiService: ', () => {
 
         // when
         underTest.postDataAndExtractResult( urlPath, dataInput ).subscribe(
-            result => {
+            actual => {
             },
             ( error: Error ) => {
             }
@@ -403,7 +403,7 @@ describe( 'Test ApiService: ', () => {
 
         // given
         spyOn( http, 'put' ).and.callThrough();
-        spyOn( underTest, 'handleError' ).and.returnValue({});
+        spyOn( underTest, 'handleError' ).and.returnValue( {} );
         let jsonStringifiedData: any = '"data"';
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
@@ -413,7 +413,7 @@ describe( 'Test ApiService: ', () => {
 
         // when
         underTest.putDataAndExtractData( urlPath, 'data' ).subscribe(
-            result => {
+            actual => {
             },
             ( error: Error ) => {
             }
@@ -472,7 +472,7 @@ describe( 'Test ApiService: ', () => {
         let jsonStringifiedData: any = '"data"';
 
         spyOn( http, 'put' ).and.callThrough();
-        spyOn( underTest, 'handleError' ).and.returnValue({});
+        spyOn( underTest, 'handleError' ).and.returnValue( {} );
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
                 connection.mockError( new Error );
@@ -481,7 +481,7 @@ describe( 'Test ApiService: ', () => {
 
         // when
         underTest.putDataAndExtractResult( urlPath, dataInput ).subscribe(
-            result => {
+            actual => {
             },
             ( error: Error ) => {
             }
@@ -555,7 +555,7 @@ describe( 'Test ApiService: ', () => {
 
         spyOn( JwtService.prototype, 'generateAuthorizationHeader' ).and.returnValue( Observable.of( headerMock ) );
         spyOn( http, 'put' ).and.callThrough();
-        spyOn( underTest, 'handleError' ).and.returnValue({});
+        spyOn( underTest, 'handleError' ).and.returnValue( {} );
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
                 connection.mockError( new Error( expectedErrorMessage ) );
@@ -564,7 +564,7 @@ describe( 'Test ApiService: ', () => {
 
         // when
         underTest.putFormDataAndExtractResult( urlPath, formDataMock ).subscribe(
-            result => {
+            actual => {
             },
             ( error: Error ) => {
             }
