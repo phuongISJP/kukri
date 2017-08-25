@@ -71,7 +71,7 @@ describe( 'Test ApiService: ', () => {
 
                 spyOn( JwtService.prototype, 'generateRequestOptions' ).and.returnValue( Observable.of( expectedRequestOptions ) );
                 underTest = new ApiService( http, router, stringService, jwtService, fileService );
-                spyOn( underTest, 'getBaseUrl' ).and.returnValue( baseApiUrl );
+                spyOn( underTest, 'getBaseApiUrl' ).and.returnValue( baseApiUrl );
             } ) );
 
     it( 'Method getData: Result Should be defined ', () => {
