@@ -96,7 +96,7 @@ describe( 'Test ApiService: ', () => {
 
         //given
         spyOn( http, 'get' ).and.callThrough();
-        spyOn( underTest, 'handleError' ).and.callThrough();
+        spyOn( underTest, 'handleError' ).and.returnValue({});
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
                 connection.mockError( new Error );
@@ -126,7 +126,7 @@ describe( 'Test ApiService: ', () => {
 
         spyOn( FileService.prototype, 'downloadBinaryFile' );
         spyOn( http, 'get' ).and.returnValue( Observable.of( expectedResponse ) );
-        spyOn( underTest, 'handleError' ).and.callThrough();
+        spyOn( underTest, 'handleError' ).and.returnValue({});
 
         // when
         underTest.getBinaryFileData( urlPath, fileName, fileExtension ).subscribe();
@@ -143,7 +143,7 @@ describe( 'Test ApiService: ', () => {
         // given
         spyOn( http, 'get' ).and.callThrough();
         spyOn( FileService.prototype, 'downloadBinaryFile' );
-        spyOn( underTest, 'handleError' ).and.callThrough();
+        spyOn( underTest, 'handleError' ).and.returnValue({});
         spyOn( Router.prototype, 'navigate' );
 
         mockBackend.connections.subscribe(
@@ -192,7 +192,7 @@ describe( 'Test ApiService: ', () => {
         let dataInput: any = 'data';
         let jsonStringifiedData: any = '"data"';
         spyOn( http, 'post' ).and.callThrough();
-        spyOn( underTest, 'handleError' ).and.callThrough();
+        spyOn( underTest, 'handleError' ).and.returnValue({});
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
                 connection.mockError( new Error );
@@ -270,7 +270,7 @@ describe( 'Test ApiService: ', () => {
         let expectedErrorMessage = 'Error from Server';
 
         spyOn( http, 'post' ).and.callThrough();
-        spyOn( underTest, 'handleError' ).and.callThrough();
+        spyOn( underTest, 'handleError' ).and.returnValue({});
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
                 connection.mockError( new Error( expectedErrorMessage ) )
@@ -335,7 +335,7 @@ describe( 'Test ApiService: ', () => {
         let jsonStringifiedData: any = '"data"';
 
         spyOn( http, 'post' ).and.callThrough();
-        spyOn( underTest, 'handleError' ).and.callThrough();
+        spyOn( underTest, 'handleError' ).and.returnValue({});
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
                 connection.mockError( new Error );
@@ -403,7 +403,7 @@ describe( 'Test ApiService: ', () => {
 
         // given
         spyOn( http, 'put' ).and.callThrough();
-        spyOn( underTest, 'handleError' ).and.callThrough();
+        spyOn( underTest, 'handleError' ).and.returnValue({});
         let jsonStringifiedData: any = '"data"';
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
@@ -472,7 +472,7 @@ describe( 'Test ApiService: ', () => {
         let jsonStringifiedData: any = '"data"';
 
         spyOn( http, 'put' ).and.callThrough();
-        spyOn( underTest, 'handleError' ).and.callThrough();
+        spyOn( underTest, 'handleError' ).and.returnValue({});
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
                 connection.mockError( new Error );
@@ -555,7 +555,7 @@ describe( 'Test ApiService: ', () => {
 
         spyOn( JwtService.prototype, 'generateAuthorizationHeader' ).and.returnValue( Observable.of( headerMock ) );
         spyOn( http, 'put' ).and.callThrough();
-        spyOn( underTest, 'handleError' ).and.callThrough();
+        spyOn( underTest, 'handleError' ).and.returnValue({});
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
                 connection.mockError( new Error( expectedErrorMessage ) );
@@ -656,26 +656,6 @@ describe( 'Test ApiService: ', () => {
             expect( actual ).toBe( expected );
         } );
         expect( http.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedHeaderRequestOption );
-    } );
-
-    it( 'Method handleError: Should use function router.navigate if received Response status is 400', () => {
-
-        // given
-        let responseMock: Response = new Response( new ResponseOptions() );
-        responseMock.status = 400;
-        let expectedParameter = [ '/sign-in' ];
-        let expectedError = Observable.throw( new Error( 'Error from Server' ) );
-
-        spyOn( Router.prototype, 'navigate' );
-        spyOn( underTest, 'handleError').and.callThrough();
-
-        // when
-        let actual = underTest.handleError( responseMock );
-
-        // then
-        expect( Router.prototype.navigate ).toHaveBeenCalledWith( expectedParameter );
-        expect( actual ).toEqual( expectedError );
-
     } );
 
     it( 'Method handleError: Should return error when received Response status is not 400', () => {
