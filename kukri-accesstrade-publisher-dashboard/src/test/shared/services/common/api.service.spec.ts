@@ -658,6 +658,26 @@ describe( 'Test ApiService: ', () => {
         expect( http.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedHeaderRequestOption );
     } );
 
+    it( 'Method handleError: Should use function router.navigate if received Response status is 400', () => {
+
+        // given
+        let responseOptions: ResponseOptions = new ResponseOptions({
+            status: 400
+        });
+        let mockResponse: Response = new Response( responseOptions );
+        let expectedParameter = [ '/sign-in' ];
+        spyOn( Router.prototype, 'navigate' );
+        let expectedError = Observable.throw( new Error( 'Error from Server' ) );
+
+        // when
+        let actual = underTest.handleError( mockResponse );
+
+        // then
+        expect( Router.prototype.navigate ).toHaveBeenCalledWith( expectedParameter );
+        expect( actual ).toEqual( expectedError );
+
+    } );
+
     it( 'Method handleError: Should return error when received Response status is not 400', () => {
 
         // given
