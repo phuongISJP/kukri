@@ -674,19 +674,37 @@ describe( 'Test ApiService: ', () => {
 
     } );
 
-    it( 'Method handleError: Should return error if received Response status is not 400', () => {
+    it( 'Method handleError: Should return error when received Response status is not 400', () => {
 
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 401;
-        let expectedError = Observable.throw( new Error( 'Error from Server' ) );
+        let expected = Observable.throw( new Error( 'Error from Server' ) );
         spyOn( Router.prototype, 'navigate' );
 
         // when
         let actual: ErrorObservable = underTest.handleError( responseMock );
 
         // then
-        expect( actual ).toEqual( expectedError );
+        expect( actual ).toEqual( expected );
+        expect( Router.prototype.navigate ).not.toHaveBeenCalled();
+
+    } );
+
+    it( 'Method handleError: Should return error when received Response is error', () => {
+
+        // given
+        let responseMock: Response = new Response( new ResponseOptions() );
+        responseMock.status = 401;
+        let errorMock: Error = new Error("Custom error");
+        let expected = Observable.throw( errorMock );
+        spyOn( Router.prototype, 'navigate' );
+
+        // when
+        let actual: ErrorObservable = underTest.handleError( errorMock );
+
+        // then
+        expect( actual ).toEqual( expected );
         expect( Router.prototype.navigate ).not.toHaveBeenCalled();
 
     } );
