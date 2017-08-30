@@ -208,8 +208,8 @@
   "Back": "戻る",
 
   "__UPDATE POST BACK__": "update-postback.component.html",
-  "FIXED": "承認済み",
-  "CONVERSION_DATA": "コンバージョンデータ",
+  "FIXED": "固定文字列",
+  "CONVERSION_DATA": "成果情報",
   "CONVERSION_PARAMTERS": "コンバージョンパラメーター",
   "BANNER_ID": "クリエイティブID",
   "CLICK_DATE": "クリック日",
