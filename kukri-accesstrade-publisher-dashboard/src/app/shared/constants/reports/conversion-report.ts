@@ -14,7 +14,7 @@ export const fixedExportHeaders: {[key: string]: string} = {
     campaignName: "Campaign Name",
     status: "Status",
     clickTime: "Click Date",
-    conversionTime: "Occur Date",
+    conversionTime: "Occurred Date",
     confirmationTime: "Approved Date",
     creativeId: "Creative Id",
     reward: "Reward Amount",
