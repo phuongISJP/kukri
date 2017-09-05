@@ -46,6 +46,9 @@ export class ListCustomCreativesComponent {
                 let acceptedImageUrlsPatterns: string[] = [];
                 for ( let i: number = 0; i < this.acceptedUrls.landingUrls.length; i++ ) {
                     acceptedLandingUrlsPatterns.push(this.acceptedUrls.landingUrls[i].validationValue);
+                }
+
+                for ( let i: number = 0; i < this.acceptedUrls.imageUrls.length; i++ ) {
                     acceptedImageUrlsPatterns.push(this.acceptedUrls.imageUrls[i].validationValue);
                 }
 
