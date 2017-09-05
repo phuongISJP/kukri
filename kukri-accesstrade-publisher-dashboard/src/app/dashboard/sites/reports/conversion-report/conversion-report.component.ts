@@ -22,7 +22,7 @@ import {
     ConversionReportConditions,
     ConversionReport,
     Item
-} from '../../../../shared/models'
+} from '../../../../shared/models';
 import {DateBasedReportComponent} from '../date-based-report.component';
 import {TranslateService} from 'ng2-translate';
 import { GoogleChartsService } from "../../../../shared/services/common/google-charts.service";
@@ -38,6 +38,12 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     conversionStatus = conversionStatus;
     selectedConversionTransactionId: string = "";
     exportHeaders = fixedExportHeaders;
+    currentPageSize: number = 10;
+    currentPage: number = 1;
+    currentPageData:ConversionReport[];
+    totalItems: number = 0;
+    firstText: string = 'First';
+    lastText: string = 'Last';
 
     constructor(
             creativeService: CreativeService,
@@ -73,6 +79,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             (conversionReports: ConversionReport[]) => {
                 localStorage.setItem(localStorageName.conversionReport, JSON.stringify(this.conditions));
                 this.conversionReports = conversionReports;
+                this.totalItems = this.conversionReports.length;
+                this.setPage(1);
                 this.isLoading = false;
             },
             error => {
@@ -170,5 +178,26 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             }
         }
     }
+
+    setTablePageSize( size: number ): void {
+        this.currentPageSize = size;
+        this.setPage( 1 );
+    }
+
+    public setPage( pageNo: number ): void {
+        this.currentPage = pageNo;
+        this.setCurrentPageData();
+    };
+
+    setCurrentPageData() {
+        let endPoint: number = this.currentPage * this.currentPageSize;
+        this.currentPageData = null;
+        this.currentPageData = this.conversionReports.slice( endPoint - this.currentPageSize, endPoint );
+    }
+
+    public pageChanged( event: any ): void {
+        this.setPage( event.currentPage );
+    };
+
 
 }
