@@ -323,7 +323,7 @@
 
   "__LIST CUSTOM CREATIVE__": "list-custom-creatives.component.html",
   "Failed to show the custom creatives.": "カスタムクリエイティブの参照に失敗しました。",
-  "Landing URL": "LANDDING URL",
+  "Landing URL": "ランディングページ URL",
   "Accepted URL Formats": "受け入れ可能なURL形式",
   "URL is not in accepted URL formats": "URLが受け入れ可能なURL形式ではありません。",
   "Caption": "キャプション",
