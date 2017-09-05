@@ -96,8 +96,10 @@ export class ReportService {
                                     `siteId=${siteId}`,
                                     `fromDate=${conditions.fromDate}`,
                                     `toDate=${conditions.toDate}`,
-                                    `periodBase=${conditions.selectedPeriodBase}`,
-                                    `conversionStatuses=${conditions.selectedConversionStatus}`];
+                                    `periodBase=${conditions.selectedPeriodBase}`];
+        if (conditions.selectedConversionStatus != conversionStatus.all){
+            parameters.push(`conversionStatuses=${conditions.selectedConversionStatus}`);
+        }
     
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
             parameters.push( `campaignId=${conditions.selectedCampaignId}` );
