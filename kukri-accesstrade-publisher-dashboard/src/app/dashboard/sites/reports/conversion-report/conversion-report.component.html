@@ -61,15 +61,30 @@
                 </div>
             </form>
         </div>
-        <div class="report-controller-container" *ngIf="conversionReports && conversionReports.length > 0" >
+        <div class="report-controller-container" *ngIf="currentPageData && currentPageData.length > 0" >
+            <div class="page-size-controller">
+                <ul class="list-unstyled right-elems ng-scope label-inline-block ">
+                    <li  class="floating-sidebar dropdown">
+                        <button title="Change language" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="btn dropdown-toggle">
+                            {{"Page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentPageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
+                        </button>
+                        <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"  >
+                            <li>
+                                <a *ngFor="let size of tablePageSizes" href="javascript:;" class="clickable" (click)="setTablePageSize(size)">{{size}}</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
             <div class="download-btn-container">
                 <button class="btn" type="button" (click)="exportConversionReportDataToCSV()">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
             </div>
+
         </div>
         <div class="panel-body">
-          <div *ngIf="!isFailed && conversionReports && conversionReports.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
+          <div *ngIf="!isFailed && currentPageData && currentPageData.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
           <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
-          <table *ngIf="conversionReports && conversionReports.length > 0" class="table table-hover">
+          <table *ngIf="currentPageData && currentPageData.length > 0" class="table table-hover">
               <thead>
                 <tr class="top-border-grey">
                   <th class="text-left"></th>
@@ -83,7 +98,7 @@
                 </tr>
               </thead>
               <tbody>
-                <ng-container *ngFor="let conversionReport of conversionReports">
+                <ng-container *ngFor="let conversionReport of currentPageData">
                   <tr [class.clickable]="conversionReport.products.length > 0" (click)="toggleConversion(conversionReport.verificationId)">
                     <td class="text-center">
                         <button *ngIf="conversionReport.products.length > 0 && selectedConversionTransactionId != conversionReport.verificationId" type="button" class="btn btn-info fa fa-plus icon small" title="Banner"></button>
@@ -116,11 +131,22 @@
                           <td class="text-right">{{product.unitPrice | thousandsSeparator}}</td>
                           <td class="text-right">{{product.reward | thousandsSeparator}}</td>
                         </tr>
+
                       </table>
                     </td>
                   </tr>
                 </ng-container>
               </tbody>
+              <tr >
+                  <td colspan="8">
+                      <ng-pagination [totalItems]="totalItems"
+                                     [maxSize]="currentPageSize"
+                                     (pageChanged)="pageChanged($event)"
+                                     first-text="{{'First'| translate }}"
+                                     last-text="{{'Last'| translate }}">
+                      </ng-pagination>
+                  </td>
+              </tr>
             </table>
         </div>
     </div>
