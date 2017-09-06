@@ -5,6 +5,7 @@ import { HttpModule } from '@angular/http';
 import { TranslateModule } from 'ng2-translate';
 import { LoaderModule } from './loader.module';
 import { PopupModule } from './popup.module';
+import { PaginationModule } from './pagination.module';
 
 @NgModule({
     exports: [
@@ -13,7 +14,9 @@ import { PopupModule } from './popup.module';
         HttpModule,
         TranslateModule,
         LoaderModule,
-        PopupModule
+        PopupModule,
+        PaginationModule
+
     ]
 })
 
