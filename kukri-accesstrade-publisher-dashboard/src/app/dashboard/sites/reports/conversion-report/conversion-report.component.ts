@@ -181,7 +181,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
     setTablePageSize( size: number ): void {
         this.currentPageSize = size;
-        this.setPage( 1 );
+        this.setPage(1);
     }
 
     public setPage( pageNo: number ): void {
@@ -198,6 +198,5 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     public pageChanged( event: any ): void {
         this.setPage( event.currentPage );
     };
-
 
 }
