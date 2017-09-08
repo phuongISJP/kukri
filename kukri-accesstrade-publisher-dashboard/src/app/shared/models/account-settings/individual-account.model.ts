@@ -9,6 +9,7 @@ export class IndividualAccount {
     public phoneNumber: string;
     public province: string;
     public city: string;
+    public zipCode: string;
     public address: string;
     public idCardNumber: string;
 }
