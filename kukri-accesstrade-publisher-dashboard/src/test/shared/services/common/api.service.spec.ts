@@ -74,8 +74,7 @@ describe( 'Test ApiService: ', () => {
                 spyOn( underTest, 'getBaseApiUrl' ).and.returnValue( baseApiUrl );
             } ) );
 
-    it( 'Method getData: SHOULD get the correct Response WHEN called', () => {
-
+    it( 'Method getData: SHOULD get the correct response WHEN no error occurs', () => {
         // given
         let responseMock: Response = new Response( new ResponseOptions );
         let expectedJson = { data: 'json data json data' };
@@ -89,11 +88,9 @@ describe( 'Test ApiService: ', () => {
             expect( http.get ).toHaveBeenCalledWith( expectedUrl, expectedRequestOptions );
             expect( actual ).toEqual( expectedJson );
         } );
-
     } );
 
-    it( 'Method getData: SHOULD catch error WHEN have any error occurred', () => {
-
+    it( 'Method getData: SHOULD catch error WHEN error occurs', () => {
         //given
         spyOn( http, 'get' ).and.callThrough();
         spyOn( underTest, 'handleError' ).and.returnValue( {} );
@@ -117,7 +114,6 @@ describe( 'Test ApiService: ', () => {
     } );
 
     it( 'Method getBinaryFileData: SHOULD call other functions with right parameters WHEN get binary Response ', () => {
-
         // given
         let fileName: string = 'test';
         let fileExtension: string = 'xls';
@@ -135,11 +131,9 @@ describe( 'Test ApiService: ', () => {
         expect( FileService.prototype.downloadBinaryFile ).toHaveBeenCalledWith( expectedResponse, fileName, fileExtension );
         expect( http.get ).toHaveBeenCalledWith( expectedUrl, expectedRequestOptions );
         expect( expectedRequestOptions.responseType ).toEqual( expectedResponseType );
-
     } );
 
-    it( 'Method getBinaryFileData: SHOULD catch error WHEN have any error occurred', () => {
-
+    it( 'Method getBinaryFileData: SHOULD catch error WHEN error occurs', () => {
         // given
         spyOn( http, 'get' ).and.callThrough();
         spyOn( FileService.prototype, 'downloadBinaryFile' );
@@ -167,8 +161,7 @@ describe( 'Test ApiService: ', () => {
         expect( Router.prototype.navigate ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method postDataAndExtractData: SHOULD parse received response data to json WHEN called', () => {
-
+    it( 'Method postDataAndExtractData: SHOULD parse received response data to json WHEN no error occurs', () => {
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
         let expectedJson = { data: 'json data json json json' };
@@ -186,8 +179,7 @@ describe( 'Test ApiService: ', () => {
         } );
     } );
 
-    it( 'Method postDataAndExtractData: SHOULD catch error WHEN have any error occurred', () => {
-
+    it( 'Method postDataAndExtractData: SHOULD catch error WHEN error occurs', () => {
         // given
         let dataInput: any = 'data';
         let jsonStringifiedData: any = '"data"';
@@ -210,11 +202,9 @@ describe( 'Test ApiService: ', () => {
         // then
         expect( http.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
         expect( underTest.handleError ).toHaveBeenCalled();
-
     } );
 
-    it( 'Method postDataAndExtractDataWithStatus: SHOULD return Response Json data and status with status OK WHEN every is ok', () => {
-
+    it( 'Method postDataAndExtractDataWithStatus: SHOULD return correct response with isStatusOk = true WHEN status is 200 OK', () => {
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 200;
@@ -236,11 +226,9 @@ describe( 'Test ApiService: ', () => {
         } );
 
         expect( http.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
-
     } );
 
-    it( 'Method postDataAndExtractDataWithStatus: SHOULD return Response Json data and status with status is not OK', () => {
-
+    it( 'Method postDataAndExtractDataWithStatus: SHOULD return correct response with isStatusOk = false WHEN status is not 200 OK', () => {
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock[ 'status' ] = 222;
@@ -262,8 +250,7 @@ describe( 'Test ApiService: ', () => {
         expect( http.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
     } );
 
-    it( 'Method postDataAndExtractDataWithStatus: SHOULD throw error message WHEN error occurred', () => {
-
+    it( 'Method postDataAndExtractDataWithStatus: SHOULD handle error WHEN error occurred', () => {
         // given
         let dataInput: any = 'data';
         let jsonStringifiedData: any = '"data"';
@@ -290,8 +277,7 @@ describe( 'Test ApiService: ', () => {
         expect( underTest.handleError ).toHaveBeenCalled();
     } );
 
-    it( 'Method postDataAndExtractResult: SHOULD post data and return false WHEN received Response status is not 200', () => {
-
+    it( 'Method postDataAndExtractResult: SHOULD post data and return false WHEN received response status is not 200 OK', () => {
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock[ 'status' ] = 222;
@@ -310,7 +296,7 @@ describe( 'Test ApiService: ', () => {
         expect( http.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
     } );
 
-    it( 'Method postDataAndExtractResult: SHOULD post data and return true WHEN received Response status is  200', () => {
+    it( 'Method postDataAndExtractResult: SHOULD post data and return true WHEN received response status is 200 OK', () => {
 
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
@@ -329,8 +315,7 @@ describe( 'Test ApiService: ', () => {
         } );
     } );
 
-    it( 'Method postDataAndExtractResult: SHOULD throw error message WHEN error occurred', () => {
-
+    it( 'Method postDataAndExtractResult: SHOULD handle error WHEN error occurred', () => {
         // given
         let dataInput: any = 'data';
         let jsonStringifiedData: any = '"data"';
@@ -356,11 +341,9 @@ describe( 'Test ApiService: ', () => {
         );
         expect( http.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
         expect( underTest.handleError ).toHaveBeenCalled();
-
     } );
 
-    it( 'Method postDataAndGetResponseStatus: SHOULD return Response status code WHEN called', () => {
-
+    it( 'Method postDataAndGetResponseStatus: SHOULD return response status code WHEN called', () => {
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock[ 'status' ] = 333;
@@ -379,8 +362,7 @@ describe( 'Test ApiService: ', () => {
         } );
     } );
 
-    it( 'Method putDataAndExtractData: SHOULD parse received response data to json after Putting data WHEN called', () => {
-
+    it( 'Method putDataAndExtractData: SHOULD parse received response data to json after Putting data WHEN no error occurs', () => {
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
         let expectedJson = { data: 'json data json json json' };
@@ -399,11 +381,9 @@ describe( 'Test ApiService: ', () => {
                 expect( actual ).toEqual( expectedJson )
             }
         )
-
     } );
 
-    it( 'Method putDataAndExtractData: SHOULD throw error message WHEN error occurred', () => {
-
+    it( 'Method putDataAndExtractData: SHOULD catch error WHEN error occurs', () => {
         // given
         spyOn( http, 'put' ).and.callThrough();
         spyOn( underTest, 'handleError' ).and.returnValue( {} );
@@ -429,8 +409,7 @@ describe( 'Test ApiService: ', () => {
         expect( underTest.handleError ).toHaveBeenCalled();
     } );
 
-    it( 'Method putDataAndExtractResult: SHOULD send data using PUT method then return true WHEN Response status is 200', () => {
-
+    it( 'Method putDataAndExtractResult: SHOULD send data using PUT method then return true WHEN response status is 200 OK', () => {
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 200;
@@ -450,8 +429,7 @@ describe( 'Test ApiService: ', () => {
     } );
 
 
-    it( 'Method putDataAndExtractResult: SHOULD send data using PUT method then return false WHEN Response status is not 200', () => {
-
+    it( 'Method putDataAndExtractResult: SHOULD send data using PUT method then return false WHEN response status is not 200 OK', () => {
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 201;
@@ -470,8 +448,7 @@ describe( 'Test ApiService: ', () => {
         expect( http.put ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
     } );
 
-    it( 'Method putDataAndExtractResult: SHOULD throw error WHEN failed', () => {
-
+    it( 'Method putDataAndExtractResult: SHOULD handle error WHEN error occurs', () => {
         // given
         let dataInput = 'data';
         let jsonStringifiedData: any = '"data"';
@@ -497,8 +474,7 @@ describe( 'Test ApiService: ', () => {
         expect( underTest.handleError ).toHaveBeenCalled();
     } );
 
-    it( 'Method putFormDataAndExtractResult: SHOULD return true WHEN received response data status is 200 ', () => {
-
+    it( 'Method putFormDataAndExtractResult: SHOULD send PUT request and return true WHEN received response status is 200 OK', () => {
         // given
         let responseMock = {
             data: 'data',
@@ -519,11 +495,9 @@ describe( 'Test ApiService: ', () => {
             expect( actual ).toBe( expected );
         } );
         expect( http.put ).toHaveBeenCalledWith( expectedUrl, formDataMock, expectedRequestOptionsParameter );
-
     } );
 
-    it( 'Method putFormDataAndExtractResult: SHOULD return false WHEN received response data status is not 200', () => {
-
+    it( 'Method putFormDataAndExtractResult: SHOULD send PUT request return false WHEN received response status is not 200 OK', () => {
         // given
         let responseMock = {
             data: 'data',
@@ -548,8 +522,7 @@ describe( 'Test ApiService: ', () => {
         expect( http.put ).toHaveBeenCalledWith( expectedUrl, formDataMock, expectedRequestOptionsParameter );
     } );
 
-    it( 'Method putFormDataAndExtractResult: SHOULD throw error WHEN failed', () => {
-
+    it( 'Method putFormDataAndExtractResult: SHOULD handle error WHEN error occurs', () => {
         // given
         let formDataMock = new FormData();
         let headerMock = new Headers();
@@ -580,8 +553,7 @@ describe( 'Test ApiService: ', () => {
         expect( underTest.handleError ).toHaveBeenCalled();
     } );
 
-    it( 'Method deleteData: SHOULD return true WHEN received response data status is 200', () => {
-
+    it( 'Method deleteData: SHOULD send DELETE request and return true WHEN received response status is 200 OK', () => {
         // given
         let responseMock = {
             data: 'data',
@@ -599,8 +571,7 @@ describe( 'Test ApiService: ', () => {
         } );
     } );
 
-    it( 'Method deleteData: SHOULD return false WHEN received response data status is not 200', () => {
-
+    it( 'Method deleteData: SHOULD send DELETE request and return false WHEN received response status is not 200 OK', () => {
         // given
         let responseMock = {
             data: 'data',
@@ -617,8 +588,7 @@ describe( 'Test ApiService: ', () => {
         } );
     } );
 
-    it( 'Method postDataAndExtractResultWithoutJwt: SHOULD post data without Authentication and return true WHEN Response status is 200', () => {
-
+    it( 'Method postDataAndExtractResultWithoutJwt: SHOULD post data without JWT token and return true WHEN response status is 200 OK', () => {
         // given
         let dataInput: any = 'data';
         let jsonStringifiedData: any = '"data"';
@@ -640,8 +610,7 @@ describe( 'Test ApiService: ', () => {
         expect( http.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedHeaderRequestOption );
     } );
 
-    it( 'Method postDataAndExtractResultWithoutJwt: SHOULD post data without Authentication and return false WHEN Response status is not 200', () => {
-
+    it( 'Method postDataAndExtractResultWithoutJwt: SHOULD post data without JWT token and return false WHEN response status is not 200 OK', () => {
         // given
         let dataInput: any = 'data';
         let jsonStringifiedData: any = '"data"';
@@ -663,8 +632,7 @@ describe( 'Test ApiService: ', () => {
         expect( http.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedHeaderRequestOption );
     } );
 
-    it( 'Method handleError: SHOULD use function router.navigate WHEN received Response status is 400', () => {
-
+    it( 'Method handleError: SHOULD navigate to sign-in page WHEN received response status is 400 Bad Request', () => {
         // given
         let responseOptions: ResponseOptions = new ResponseOptions( {
             status: 400
@@ -680,11 +648,9 @@ describe( 'Test ApiService: ', () => {
         // then
         expect( Router.prototype.navigate ).toHaveBeenCalledWith( expectedParameter );
         expect( actual ).toEqual( expectedError );
-
     } );
 
-    it( 'Method handleError: SHOULD return error WHEN received Response status is not 400', () => {
-
+    it( 'Method handleError: SHOULD return error without navigating to the sign-in page WHEN received response status is not 400 Bad Request', () => {
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 401;
@@ -697,14 +663,10 @@ describe( 'Test ApiService: ', () => {
         // then
         expect( actual ).toEqual( expected );
         expect( Router.prototype.navigate ).not.toHaveBeenCalled();
-
     } );
 
-    it( 'Method handleError: SHOULD return error WHEN received Response is error', () => {
-
+    it( 'Method handleError: SHOULD return error without navigating to the sign-in page WHEN an error occurs', () => {
         // given
-        let responseMock: Response = new Response( new ResponseOptions() );
-        responseMock.status = 401;
         let errorMock: Error = new Error( 'Custom error' );
         let expected = Observable.throw( errorMock );
         spyOn( Router.prototype, 'navigate' );
@@ -715,26 +677,7 @@ describe( 'Test ApiService: ', () => {
         // then
         expect( actual ).toEqual( expected );
         expect( Router.prototype.navigate ).not.toHaveBeenCalled();
-
     } );
-
-    it( 'Method handleError: SHOULD return given Error WHEN received Response is a type of Error', () => {
-
-        // given
-        let expectedErrorMessage: string = 'Have error from server';
-        let errorMock: Error = new Error( expectedErrorMessage );
-
-        spyOn( Router.prototype, 'navigate' );
-
-        // when
-        let actual: ErrorObservable = underTest.handleError( errorMock );
-
-        // then
-        expect( actual.error ).toEqual( errorMock );
-        expect( Router.prototype.navigate ).not.toHaveBeenCalled();
-
-    } );
-
 } );
 
 
