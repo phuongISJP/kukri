@@ -106,7 +106,7 @@ export class ApiService {
         return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
 
             return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions )
-                .map( ( response: Response ) => ( response.status) )
+                .map( ( response: Response ) => ( response.status ) )
         } );
     }
 
@@ -186,12 +186,9 @@ export class ApiService {
      */
     handleError( response: Response | any ) {
         if ( response.status == 400 ) {
-            if ( !this.router ) {
-                this.router = Router.prototype;
-            }
             this.router.navigate( [ '/sign-in' ] );
         }
-        if( response instanceof Error){
+        if( response instanceof Error ){
             return Observable.throw( response );
         }
         return Observable.throw( new Error("Error from Server") );
