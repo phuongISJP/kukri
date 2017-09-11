@@ -107,6 +107,7 @@ export class ApiService {
 
             return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions )
                 .map( ( response: Response ) => ( response.status ) )
+                .catch( this.handleError );
         } );
     }
 

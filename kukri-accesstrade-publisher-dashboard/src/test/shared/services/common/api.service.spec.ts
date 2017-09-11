@@ -1,7 +1,6 @@
 import {
     Http,
     RequestOptions,
-    ConnectionBackend,
     Response,
     ResponseOptions,
     Headers, BaseRequestOptions
@@ -35,14 +34,10 @@ describe( 'Test ApiService: ', () => {
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
-                { provide: Router },
                 StringService,
                 JwtService,
                 FileService,
-                ConnectionBackend,
-                { provide: RequestOptions },
                 MomentService,
-                { provide: Observable },
                 BaseRequestOptions,
                 MockBackend,
                 {
@@ -56,9 +51,8 @@ describe( 'Test ApiService: ', () => {
 
     beforeEach(
         inject(
-            [ Router, StringService, JwtService, FileService, Http, MockBackend ],
-            ( router: Router,
-              stringService: StringService,
+            [ StringService, JwtService, FileService, Http, MockBackend ],
+            ( stringService: StringService,
               jwtService: JwtService,
               fileService: FileService,
               httpInjection: Http,
@@ -70,7 +64,7 @@ describe( 'Test ApiService: ', () => {
                 http = httpInjection;
 
                 spyOn( JwtService.prototype, 'generateRequestOptions' ).and.returnValue( Observable.of( expectedRequestOptions ) );
-                underTest = new ApiService( http, router, stringService, jwtService, fileService );
+                underTest = new ApiService( http, Router.prototype, stringService, jwtService, fileService );
                 spyOn( underTest, 'getBaseApiUrl' ).and.returnValue( baseApiUrl );
             } ) );
 
@@ -90,7 +84,7 @@ describe( 'Test ApiService: ', () => {
         } );
     } );
 
-    it( 'Method getData: SHOULD catch error WHEN error occurs', () => {
+    it( 'Method getData: SHOULD handle error WHEN error occurs', () => {
         //given
         spyOn( http, 'get' ).and.callThrough();
         spyOn( underTest, 'handleError' ).and.returnValue( {} );
@@ -133,7 +127,7 @@ describe( 'Test ApiService: ', () => {
         expect( expectedRequestOptions.responseType ).toEqual( expectedResponseType );
     } );
 
-    it( 'Method getBinaryFileData: SHOULD catch error WHEN error occurs', () => {
+    it( 'Method getBinaryFileData: SHOULD handle error WHEN error occurs', () => {
         // given
         spyOn( http, 'get' ).and.callThrough();
         spyOn( FileService.prototype, 'downloadBinaryFile' );
@@ -179,7 +173,7 @@ describe( 'Test ApiService: ', () => {
         } );
     } );
 
-    it( 'Method postDataAndExtractData: SHOULD catch error WHEN error occurs', () => {
+    it( 'Method postDataAndExtractData: SHOULD handle error WHEN error occurs', () => {
         // given
         let dataInput: any = 'data';
         let jsonStringifiedData: any = '"data"';
@@ -321,11 +315,10 @@ describe( 'Test ApiService: ', () => {
         let jsonStringifiedData: any = '"data"';
 
         spyOn( http, 'post' ).and.callThrough();
-        spyOn( underTest, 'handleError' ).and.returnValue( {} );
-        let expectedErrorMessage: string = 'have error';
+        spyOn( underTest, 'handleError' ).and.callThrough();
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
-                connection.mockError( new Error( expectedErrorMessage ) );
+                connection.mockError( new Error( 'error' ) );
             }
         );
 
@@ -334,11 +327,10 @@ describe( 'Test ApiService: ', () => {
             actual => {
             },
             ( error: Error ) => {
-                console.log(error);
-                // then
-                expect( error.message ).toEqual( expectedErrorMessage );
             }
         );
+
+        // then
         expect( http.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
         expect( underTest.handleError ).toHaveBeenCalled();
     } );
@@ -362,6 +354,30 @@ describe( 'Test ApiService: ', () => {
         } );
     } );
 
+    it( 'Method postDataAndGetResponseStatus: SHOULD handle error WHEN error occurs', () => {
+        // given
+        spyOn( http, 'post' ).and.callThrough();
+        spyOn( underTest, 'handleError' ).and.returnValue( {} );
+        let jsonStringifiedData: any = '"data"';
+        mockBackend.connections.subscribe(
+            ( connection: MockConnection ) => {
+                connection.mockError( new Error( 'error' ) );
+            }
+        );
+
+        // when
+        underTest.postDataAndGetResponseStatus( urlPath, 'data' ).subscribe(
+            actual => {
+            },
+            ( error: Error ) => {
+            }
+        );
+
+        // then
+        expect( http.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
+        expect( underTest.handleError ).toHaveBeenCalled();
+    } );
+
     it( 'Method putDataAndExtractData: SHOULD parse received response data to json after Putting data WHEN no error occurs', () => {
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
@@ -383,15 +399,14 @@ describe( 'Test ApiService: ', () => {
         )
     } );
 
-    it( 'Method putDataAndExtractData: SHOULD catch error WHEN error occurs', () => {
+    it( 'Method putDataAndExtractData: SHOULD handle error WHEN error occurs', () => {
         // given
         spyOn( http, 'put' ).and.callThrough();
         spyOn( underTest, 'handleError' ).and.returnValue( {} );
         let jsonStringifiedData: any = '"data"';
-        let expectedErrorMessage: string = 'have error';
         mockBackend.connections.subscribe(
             ( connection: MockConnection ) => {
-                connection.mockError( new Error( expectedErrorMessage ) );
+                connection.mockError( new Error( 'error' ) );
             }
         );
 
@@ -400,11 +415,9 @@ describe( 'Test ApiService: ', () => {
             actual => {
             },
             ( error: Error ) => {
-
-                // then
-                expect( error.message ).toEqual( expectedErrorMessage );
             }
         );
+        // then
         expect( http.put ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
         expect( underTest.handleError ).toHaveBeenCalled();
     } );
