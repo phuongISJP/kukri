@@ -238,6 +238,7 @@ describe( 'Test ApiService: ', () => {
 
         // when
         underTest.postDataAndExtractDataWithStatus( urlPath, dataInput ).subscribe( actual => {
+
             // then
             expect( actual ).toEqual( expectedResponse );
         } );
@@ -417,6 +418,7 @@ describe( 'Test ApiService: ', () => {
             ( error: Error ) => {
             }
         );
+
         // then
         expect( http.put ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
         expect( underTest.handleError ).toHaveBeenCalled();
@@ -504,6 +506,7 @@ describe( 'Test ApiService: ', () => {
 
         // when
         underTest.putFormDataAndExtractResult( urlPath, formDataMock ).subscribe( actual => {
+
             // then
             expect( actual ).toBe( expected );
         } );
@@ -692,6 +695,3 @@ describe( 'Test ApiService: ', () => {
         expect( Router.prototype.navigate ).not.toHaveBeenCalled();
     } );
 } );
-
-
-
