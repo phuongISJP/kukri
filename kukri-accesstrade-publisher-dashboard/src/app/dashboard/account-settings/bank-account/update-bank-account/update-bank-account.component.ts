@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router } from '@angular/router';
 import { BankAccount, ItemGroup, Item } from '../../../../shared/models';
 import { BankAccountService } from '../../../../shared/services';
 import { bankAccountTypes } from '../../../../shared/constants';
-import { TranslateService } from 'ng2-translate';
+import { ImageFileModel } from '../../../../shared/models/common/image-file.model';
+import { env } from '../../../../../environments/environment';
 
 @Component( {
     templateUrl: 'update-bank-account.component.html'
@@ -19,11 +20,13 @@ export class UpdateBankAccountComponent {
     bankAccountTypes4Selector: ItemGroup[] = bankAccountTypes;
     hasBankAccountTyeChildren: boolean = false;
     selectedBankAccountType: ItemGroup = new ItemGroup();
+    bankPassbookImage: ImageFileModel = new ImageFileModel;
+    env = env;
     
     isLoading: boolean = false;
     isFailed: boolean = false;
 
-    constructor( private router: Router, private route: ActivatedRoute, private bankAccountService: BankAccountService ) { }
+    constructor( private router: Router, private bankAccountService: BankAccountService ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -68,11 +71,11 @@ export class UpdateBankAccountComponent {
     update() {
         this.isLoading = true;
         this.isFailed = false;
-        
+
         this.bankAccount.bankId = Number(this.selectedBank.value);
         this.bankAccount.accountType = this.selectedBankAccountType.name;
 
-        this.bankAccountService.updateBankAccount( this.bankAccount ).subscribe(
+        this.bankAccountService.updateBankAccount( this.createAccountFormData() ).subscribe(
             ( isBankAccountUpdated: boolean ) => {
                 if (isBankAccountUpdated) {
                     this.router.navigate(['/dashboard/account-settings/bank-account/show']);
@@ -87,4 +90,35 @@ export class UpdateBankAccountComponent {
             }
         );
     }
+    private createAccountFormData(): FormData {
+        let formData: FormData = new FormData();
+        formData.append( '_content', JSON.stringify( this.bankAccount ) );
+        formData.append( '_content_type', 'application/json' );
+        if (this.bankPassbookImage.fileDetail != undefined){
+            formData.append("bankPassbookImage", this.bankPassbookImage.fileDetail, this.bankPassbookImage.fileDetail.name);
+        }
+        return formData;
+    }
+
+    uploadImage( event, imageFile: ImageFileModel) {
+        if (event.target.files && event.target.files[0]) {
+            let reader = new FileReader();
+            imageFile.imageEncodedData = event.target.result;
+            imageFile.fileDetail = event.target.files[0];
+            reader.onload = (event: FileReaderEvent) => {
+                imageFile.imageEncodedData = event.target.result;
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    }
+
+}
+
+interface FileReaderEventTarget extends EventTarget {
+    result:string
+}
+
+interface FileReaderEvent extends Event {
+    target: FileReaderEventTarget;
+    getMessage():string;
 }

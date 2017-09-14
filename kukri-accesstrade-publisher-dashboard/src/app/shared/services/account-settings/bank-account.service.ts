@@ -13,10 +13,10 @@ export class BankAccountService {
         return this.apiService.getData('/v1/publishers/me/bankaccount');
     }
     
-    updateBankAccount(bankAccount: BankAccount): Observable<boolean> {
-        return this.apiService.putDataAndExtractResult('/v1/publishers/me/bankaccount', bankAccount);
+    updateBankAccount(formData: FormData): Observable<boolean> {
+        return this.apiService.putFormDataAndExtractResult('/v1/publishers/me/bankaccount', formData);
     }
-    
+
     listBank(): Observable<Item[]> {
         return this.apiService.getData('/v1/banks');
     }
