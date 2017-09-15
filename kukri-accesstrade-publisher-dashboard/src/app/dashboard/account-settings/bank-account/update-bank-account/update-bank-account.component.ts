@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { BankAccount, ItemGroup, Item } from '../../../../shared/models';
+import { BankAccount, ItemGroup, Item, ImageFileModel } from '../../../../shared/models';
 import { BankAccountService } from '../../../../shared/services';
 import { bankAccountTypes } from '../../../../shared/constants';
-import { ImageFileModel } from '../../../../shared/models/common/image-file.model';
 import { env } from '../../../../../environments/environment';
 
 @Component( {

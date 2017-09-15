@@ -74,11 +74,11 @@
                 </div>
             </div>
 
-              <div class="form-group"  *ngIf="env.isBankPassbookEnabled">		+
+              <div class="form-group"  *ngIf="env.isBankPassbookEnabled">
                   <label class="col-md-2 control-label">{{"Bank Passbook Photo" | translate}}</label>
                   <div class="col-md-3">
                       <input type="file" (change)="uploadImage($event, bankPassbookImage)" accept=".jpg,.jpeg,.png,.gif,.bmp">
-                      <div *ngIf="bankPassbookImage?.imageEncodedData">
+                      <div *ngIf="bankPassbookImage?.imageEncodedData" >
                           <img src="{{bankPassbookImage.imageEncodedData}}" class="certificate-image">
                       </div>
                   </div>
