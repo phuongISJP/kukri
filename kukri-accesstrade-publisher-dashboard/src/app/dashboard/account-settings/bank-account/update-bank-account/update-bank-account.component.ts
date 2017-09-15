@@ -74,7 +74,7 @@ export class UpdateBankAccountComponent {
         this.bankAccount.bankId = Number(this.selectedBank.value);
         this.bankAccount.accountType = this.selectedBankAccountType.name;
 
-        this.bankAccountService.updateBankAccount( this.createAccountFormData() ).subscribe(
+        this.bankAccountService.updateBankAccount( this.prepareFormData() ).subscribe(
             ( isBankAccountUpdated: boolean ) => {
                 if (isBankAccountUpdated) {
                     this.router.navigate(['/dashboard/account-settings/bank-account/show']);
@@ -89,7 +89,7 @@ export class UpdateBankAccountComponent {
             }
         );
     }
-    private createAccountFormData(): FormData {
+    private prepareFormData(): FormData {
         let formData: FormData = new FormData();
         formData.append( '_content', JSON.stringify( this.bankAccount ) );
         formData.append( '_content_type', 'application/json' );
