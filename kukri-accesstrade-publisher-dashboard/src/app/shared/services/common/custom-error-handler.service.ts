@@ -6,7 +6,7 @@ import { errorMessageField, localStorageName, appReloadingMessage } from '../../
 import { CustomError } from '../../models';
 
 @Injectable()
-export class CustomErrorHandler implements ErrorHandler {
+export class CustomErrorHandlerService implements ErrorHandler {
     private apiService: ApiService;
     private localStorageService: LocalStorageService;
     private localizationService: LocalizationService;
