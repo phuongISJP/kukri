@@ -21,7 +21,7 @@ export class FileService {
      */
     downloadCSVFile(data: (string[][] | {}), fileName: string): void {
         let dataCsv = new Angular2Csv(data, fileName);
-               this.downloadFile(dataCsv.csv, dataCsv.fileName, "text/csv");
+        this.downloadFile(dataCsv.csv, dataCsv.fileName, "text/csv");
     }
 
     private downloadFile(data: any, fileName: string, fileType: string) {
