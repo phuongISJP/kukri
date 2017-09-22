@@ -21,7 +21,6 @@
     "@angular/platform-browser-dynamic": "2.0.0",
     "@angular/router": "3.0.0",
     "@types/crypto-js": "3.1.33",
-    "angular2-csv": "0.2.3",
     "angular2-daterangepicker": "0.0.5",
     "bootstrap": "3.3.7",
     "bootstrap-daterangepicker": "2.1.25",
