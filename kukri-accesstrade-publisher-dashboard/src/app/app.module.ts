@@ -10,7 +10,7 @@ import { TranslateService, TranslateModule } from 'ng2-translate';
 import { SignInModule } from './sign-in/sign-in.module';
 import { SignUpModule } from './sign-up/sign-up.module';
 import { DashboardModule } from './dashboard/dashboard.module';
-import { ScrollService, CustomErrorHandlerService, LocalizationService, LocalStorageService } from './shared/services';
+import { ScrollService, CustomErrorHandler, LocalizationService, LocalStorageService } from './shared/services';
 
 @NgModule({
     imports: [
@@ -31,7 +31,7 @@ import { ScrollService, CustomErrorHandlerService, LocalizationService, LocalSto
         useValue: '/'
     },
     {   provide: ErrorHandler,
-        useClass: CustomErrorHandlerService
+        useClass: CustomErrorHandler
     },
     ScrollService,
     TranslateService,
