@@ -30,6 +30,7 @@ export class FileService {
         let aTag: HTMLElement = document.createElement("a");
         document.body.appendChild(aTag);
         aTag.setAttribute("href", url);
+        aTag.setAttribute("visibility", "hidden");
         aTag.setAttribute("download", fileName);
         aTag.click();
         window.URL.revokeObjectURL(url);
