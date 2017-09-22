@@ -1,6 +1,6 @@
 import {Response} from '@angular/http';
-import { Injectable } from '@angular/core';
-import {Angular2Csv} from "../../assets/scripts/Angular2-csv/Angular2-csv";
+import {Injectable} from '@angular/core';
+import {Angular2Csv} from '../../assets/scripts/Angular2-csv/Angular2-csv';
 @Injectable()
 export class FileService {
 
@@ -20,7 +20,7 @@ export class FileService {
      * @param fileName - should contain ".csv" extension
      */
     downloadCSVFile(data: (string[][] | {}), fileName: string): void {
-        let dataCsv: Angular2Csv = new Angular2Csv(data, fileName);
+        let dataCsv: Angular2Csv = new Angular2Csv( data, fileName );
         this.downloadFile(dataCsv.csv, dataCsv.fileName, "text/csv");
     }
 
