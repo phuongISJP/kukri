@@ -45,9 +45,9 @@
           </div>
           <div *ngFor="let parameter of postback.postbackParameters; let i = index;" class="form-group">
             <label class="col-md-2 control-label"></label>
-            <div class="col-md-2">{{parameter.type}}</div>
-            <div class="col-md-2">{{parameter.name}}</div>
-            <div class="col-md-2">{{parameter.value}}</div>
+            <div class="col-md-2">{{ parameter.type | translate }}</div>
+            <div class="col-md-2">{{ parameter.name }}</div>
+            <div class="col-md-2">{{ parameter.value | translate }}</div>
             <div class="col-md-1">
               <button type="button" class="btn btn-danger fa fa-minus icon small" title="{{'Remove' | translate}}" (click)="deletePostbackParameter(parameter.name)"></button>
             </div>
