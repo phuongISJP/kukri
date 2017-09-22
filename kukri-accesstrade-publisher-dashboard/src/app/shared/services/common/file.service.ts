@@ -20,7 +20,7 @@ export class FileService {
      * @param fileName - should contain ".csv" extension
      */
     downloadCSVFile(data: (string[][] | {}), fileName: string): void {
-        let dataCsv = new Angular2Csv(data, fileName);
+        let dataCsv: Angular2Csv = new Angular2Csv( data, fileName );
         this.downloadFile(dataCsv.csv, dataCsv.fileName, "text/csv");
     }
 
