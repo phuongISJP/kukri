@@ -20,7 +20,7 @@
             <label class="col-md-2 control-label">{{"Parameters" | translate}}</label>
             <div class="col-md-7">
               <ul *ngFor="let parameter of postback.postbackParameters" class="text-left">
-                <li>{{parameter.name}}={{parameter.value}} ({{parameter.type}})</li>
+                <li>{{parameter.name}}= {{parameter.value | translate }} ({{parameter.type | translate }})</li>
               </ul>
             </div>
           </div>

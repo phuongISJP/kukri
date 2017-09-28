@@ -36,7 +36,7 @@ export class UpdatePostbackComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
 
-    constructor( private router: Router, private route: ActivatedRoute, private siteService: SiteService, private translate: TranslateService ) { }
+    constructor( private router: Router, private route: ActivatedRoute, private siteService: SiteService, private localizationService: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -88,6 +88,7 @@ export class UpdatePostbackComponent {
                     this.postback = postback;
                     this.postbackUrl = this.siteService.generatePostbackUrl( this.postback.postbackParameters, this.postback.basePostbackUrl );
                     this.isLoading = false;
+                    this.updatePostbackOnLanguageChange();
                 },
                 error => {
                     this.isFailed = true;
@@ -206,5 +207,11 @@ export class UpdatePostbackComponent {
                 this.postbackParameter.value = '';
                 break;
         }
+    }
+
+    updatePostbackOnLanguageChange(){
+        this.localizationService.onLangChange.subscribe(()=>{
+            this.generatePostbackUrl();
+        });
     }
 }

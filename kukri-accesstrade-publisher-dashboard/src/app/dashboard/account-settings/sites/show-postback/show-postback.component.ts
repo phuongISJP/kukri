@@ -15,7 +15,7 @@ export class ShowPostbackComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
 
-    constructor( private route: ActivatedRoute, private siteService: SiteService, private translate: TranslateService ) { }
+    constructor( private route: ActivatedRoute, private siteService: SiteService, private localizationService: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -27,9 +27,16 @@ export class ShowPostbackComponent {
                     this.postback = postback;
                     this.postbackUrl = this.siteService.generatePostbackUrl( this.postback.postbackParameters, this.postback.basePostbackUrl );
                     this.isLoading = false;
+                    this.updatePostbackOnLanguageChange();
                 },
                 error => { this.isFailed = true; this.isLoading = false; }
             );
+        });
+    }
+
+    updatePostbackOnLanguageChange(){
+        this.localizationService.onLangChange.subscribe(()=>{
+            this.postbackUrl = this.siteService.generatePostbackUrl( this.postback.postbackParameters, this.postback.basePostbackUrl );
         });
     }
 }
