@@ -15,7 +15,7 @@ export class ShowPostbackComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
 
-    constructor( private route: ActivatedRoute, private siteService: SiteService, private localizationService: TranslateService ) { }
+    constructor( private route: ActivatedRoute, private siteService: SiteService, private translateService: TranslateService ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -35,7 +35,7 @@ export class ShowPostbackComponent {
     }
 
     updatePostbackOnLanguageChange(){
-        this.localizationService.onLangChange.subscribe(()=>{
+        this.translateService.onLangChange.subscribe(()=>{
             this.postbackUrl = this.siteService.generatePostbackUrl( this.postback.postbackParameters, this.postback.basePostbackUrl );
         });
     }
