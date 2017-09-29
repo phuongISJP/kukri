@@ -5,6 +5,9 @@ import { Observable } from 'rxjs';
 import { ApiService, LocalizationService } from '../common';
 import { Site, SubId, SubIdGroup, Postback, PostbackParameter, Item } from '../../models';
 import { localStorageName } from '../../constants';
+import {
+    postbackParameterTypeModule,
+} from '../../constants/account-settings';
 
 @Injectable()
 export class SiteService {
@@ -64,8 +67,11 @@ export class SiteService {
         let postbackUrl: string = basePostbackUrl;
         for ( let i: number = 0; i < postbackParameters.length; i++ ) {
             if ( postbackParameters[i].name && postbackParameters[i].value ) {
-                let postbackParameterValue = `{${this.localizationService.localize(postbackParameters[i].value)}}`;
-                postbackUrl = this.updateQueryStringParameter(postbackUrl, postbackParameters[i].name, postbackParameterValue);
+                let postbackParameterValue: string = postbackParameters[i].value;
+                if( postbackParameterTypeModule.CONVERSION_DATA == postbackParameters[i].type){
+                    postbackParameterValue = this.localizationService.localize(postbackParameterValue);
+                }
+                postbackUrl = this.updateQueryStringParameter(postbackUrl, postbackParameters[i].name, `{${postbackParameterValue}}`);
             }
         }
 

@@ -68,26 +68,27 @@ export const siteSubIdLimit: number = 8;
 /**
  *  POSTBACK 
  */
+export module postbackParameterTypeModule {
+    export const FIXED: string  = "FIXED";
+    export const CONVERSION_DATA: string  = "CONVERSION_DATA";
+}
+
 export const enum postbackParameterTypeValue {
     fixed = 1,
     subIdData = 2,
-    conversionData = 3
+    conversionData = 3,
 };
+
 export const postbackParameterTypes: Item[] = [
     {
-        name: "FIXED",
+        name: postbackParameterTypeModule.FIXED,
         value: postbackParameterTypeValue.fixed
     },
     {
-        name: "CONVERSION_PARAMETER",
-        value: postbackParameterTypeValue.subIdData
-    },
-    {
-        name: "CONVERSION_DATA",
+        name: postbackParameterTypeModule.CONVERSION_DATA,
         value: postbackParameterTypeValue.conversionData
     }
 ];
-
 
 /**
  *  BANK ACCOUNT 
