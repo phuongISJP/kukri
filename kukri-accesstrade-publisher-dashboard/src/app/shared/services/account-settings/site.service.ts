@@ -66,12 +66,12 @@ export class SiteService {
     generatePostbackUrl( postbackParameters: PostbackParameter[], basePostbackUrl: string ): string {
         let postbackUrl: string = basePostbackUrl;
         for ( let i: number = 0; i < postbackParameters.length; i++ ) {
-            if ( postbackParameters[i].name && postbackParameters[i].value ) {
-                let postbackParameterValue: string = postbackParameters[i].value;
-                if( postbackParameterTypeName.conversionData == postbackParameters[i].type){
-                    postbackParameterValue = this.localizationService.localize(postbackParameterValue);
+            if ( postbackParameters[ i ].name && postbackParameters[ i ].value ) {
+                let postbackParameterValue: string = postbackParameters[ i ].value;
+                if ( postbackParameterTypeName.conversionData == postbackParameters[ i ].type ) {
+                    postbackParameterValue = `{${this.localizationService.localize( postbackParameterValue )}}`;
                 }
-                postbackUrl = this.updateQueryStringParameter(postbackUrl, postbackParameters[i].name, `{${postbackParameterValue}}`);
+                postbackUrl = this.updateQueryStringParameter( postbackUrl, postbackParameters[ i ].name, postbackParameterValue );
             }
         }
 

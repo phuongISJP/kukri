@@ -209,9 +209,9 @@ export class UpdatePostbackComponent {
         }
     }
 
-    updatePostbackOnLanguageChange(){
-        this.translateService.onLangChange.subscribe(()=>{
+    updatePostbackOnLanguageChange() {
+        this.translateService.onLangChange.subscribe( () => {
             this.generatePostbackUrl();
-        });
+        } );
     }
 }

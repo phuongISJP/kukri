@@ -18,7 +18,8 @@ export class ShowPostbackComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
 
-    constructor( private route: ActivatedRoute, private siteService: SiteService, private translateService: TranslateService, private localizationService: LocalizationService) { }
+    constructor( private route: ActivatedRoute, private siteService: SiteService, private translateService: TranslateService, private localizationService: LocalizationService ) {
+    }
 
     ngOnInit() {
         this.isLoading = true;
@@ -38,20 +39,20 @@ export class ShowPostbackComponent {
         });
     }
 
-    updatePostbackOnLanguageChange(){
-        this.translateService.onLangChange.subscribe(()=>{
+    updatePostbackOnLanguageChange() {
+        this.translateService.onLangChange.subscribe( () => {
             this.localizeConversionData();
-            this.postbackUrl = this.siteService.generatePostbackUrl(  this.localizedPostbankParameters, this.postback.basePostbackUrl );
-        });
+            this.postbackUrl = this.siteService.generatePostbackUrl( this.localizedPostbankParameters, this.postback.basePostbackUrl );
+        } );
     }
 
     private localizeConversionData() {
         for ( let index in this.postback.postbackParameters ) {
-            this.localizedPostbankParameters[index] = JSON.parse(JSON.stringify(this.postback.postbackParameters[index]));
+            this.localizedPostbankParameters[ index ] = JSON.parse( JSON.stringify( this.postback.postbackParameters[ index ] ) );
             if ( this.localizedPostbankParameters[ index ].type == postbackParameterTypeName.conversionData ) {
-                this.localizedPostbankParameters[index].value = this.localizationService.localize(  this.localizedPostbankParameters[index].value );
+                this.localizedPostbankParameters[ index ].value = this.localizationService.localize( this.localizedPostbankParameters[ index ].value );
             }
-            this.localizedPostbankParameters[index].type = this.localizationService.localize(  this.localizedPostbankParameters[index].type );
+            this.localizedPostbankParameters[ index ].type = this.localizationService.localize( this.localizedPostbankParameters[ index ].type );
         }
     }
 }
