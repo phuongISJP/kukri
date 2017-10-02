@@ -3,7 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Postback } from '../../../../shared/models';
 import { SiteService, LocalizationService } from '../../../../shared/services';
 import { TranslateService } from 'ng2-translate';
-import { postbackParameterTypeModule } from '../../../../shared/constants/account-settings';
+import { postbackParameterTypeName } from '../../../../shared/constants/account-settings';
 import { PostbackParameter } from '../../../../shared/models/account-settings/postback.model';
 
 @Component( {
@@ -48,7 +48,7 @@ export class ShowPostbackComponent {
     private localizeConversionData() {
         for ( let index in this.postback.postbackParameters ) {
             this.localizedPostbankParameters[index] = JSON.parse(JSON.stringify(this.postback.postbackParameters[index]));
-            if ( this.localizedPostbankParameters[ index ].type == postbackParameterTypeModule.CONVERSION_DATA ) {
+            if ( this.localizedPostbankParameters[ index ].type == postbackParameterTypeName.conversionData ) {
                 this.localizedPostbankParameters[index].value = this.localizationService.localize(  this.localizedPostbankParameters[index].value );
             }
             this.localizedPostbankParameters[index].type = this.localizationService.localize(  this.localizedPostbankParameters[index].type );
