@@ -29,7 +29,6 @@ export class UpdateAccountDetailsComponent {
     pkpImage: ImageFileModel;
     npwpImage: ImageFileModel;
     idCardImage: ImageFileModel;
-    bankPassbookImage: ImageFileModel;
 
     genderTypes4Selector: ItemGroup[] = genderTypes;
     selectedGenderType: ItemGroup = new ItemGroup();
@@ -48,7 +47,6 @@ export class UpdateAccountDetailsComponent {
     ngOnInit() {
         this.isLoading = true;
         this.idCardImage = new ImageFileModel();
-        this.bankPassbookImage = new ImageFileModel();
         this.pkpImage = new ImageFileModel();
         this.npwpImage = new ImageFileModel();
 
@@ -146,9 +144,6 @@ export class UpdateAccountDetailsComponent {
         }
         if (this.idCardImage.fileDetail != undefined){
             formData.append("idCardImage", this.idCardImage.fileDetail, this.idCardImage.fileDetail.name);
-        }
-        if (this.bankPassbookImage.fileDetail != undefined){
-            formData.append("bankPassbookImage", this.bankPassbookImage.fileDetail, this.bankPassbookImage.fileDetail.name);
         }
         return formData;
     }
