@@ -100,24 +100,17 @@ export class UpdateBankAccountComponent {
     }
 
     uploadImage( event, imageFile: ImageFileModel ) {
-        if ( event.target.files && event.target.files[ 0 ] ) {
+        if ( event.target.files && event.target.files[0] ) {
             let reader = new FileReader();
             imageFile.imageEncodedData = event.target.result;
-            imageFile.fileDetail = event.target.files[ 0 ];
-            reader.onload = ( event: FileReaderEvent ) => {
+            imageFile.fileDetail = event.target.files[0];
+            reader.onload = ( event: any ) => {
                 imageFile.imageEncodedData = event.target.result;
             };
-            reader.readAsDataURL( event.target.files[ 0 ] );
+            reader.readAsDataURL( event.target.files[0] );
         }
     }
 
 }
 
-interface FileReaderEventTarget extends EventTarget {
-    result: string
-}
 
-interface FileReaderEvent extends Event {
-    target: FileReaderEventTarget;
-    getMessage(): string;
-}

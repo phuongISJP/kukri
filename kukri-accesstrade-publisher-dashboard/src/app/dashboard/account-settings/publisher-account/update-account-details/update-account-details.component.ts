@@ -93,7 +93,7 @@ export class UpdateAccountDetailsComponent {
             let reader = new FileReader();
             imageFile.imageEncodedData = event.target.result;
             imageFile.fileDetail = event.target.files[0];
-            reader.onload = (event: FileReaderEvent) => {
+            reader.onload = (event: any) => {
                 imageFile.imageEncodedData = event.target.result;
             };
             reader.readAsDataURL(event.target.files[0]);
@@ -148,13 +148,4 @@ export class UpdateAccountDetailsComponent {
         return formData;
     }
 
-}
-
-interface FileReaderEventTarget extends EventTarget {
-    result:string
-}
-
-interface FileReaderEvent extends Event {
-    target: FileReaderEventTarget;
-    getMessage():string;
 }
