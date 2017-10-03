@@ -457,6 +457,7 @@ table.table-fixed-header tr:after {
 }
 table.table-fixed-header tbody {
     height: calc(100vh - 370px);
+    min-height: 250px;
     overflow-y: scroll;
 }
 table.table-fixed-header tbody.tbody-sm {
