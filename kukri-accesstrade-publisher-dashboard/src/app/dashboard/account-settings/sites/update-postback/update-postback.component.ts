@@ -25,7 +25,7 @@ export class UpdatePostbackComponent {
     postback: Postback = new Postback();
     postbackUrl: string;
     postbackParameter: PostbackParameter = new PostbackParameter();
-    postbackParameters: PostbackParameter[] = [];
+    postbackParameters: PostbackParameter[];
 
     // Parameter types selector
     parameterTypesForSelector: ItemGroup[] = [];
@@ -103,7 +103,7 @@ export class UpdatePostbackComponent {
                         this.postback = postback;
                         this.postbackUrl = this.siteService.generatePostbackUrl( this.postback.postbackParameters, this.postback.basePostbackUrl );
                         this.isLoading = false;
-                        this.localizePostbackParameter();
+                        this.updatePostbackParameter();
                         this.updatePostbackOnLanguageChange();
                     },
                     error => {
@@ -154,6 +154,8 @@ export class UpdatePostbackComponent {
         this.postback.postbackParameters.push( parameter );
         this.generatePostbackUrl();
         this.resetParameterInput();
+        this.updatePostbackParameter();
+
     }
 
     deletePostbackParameter( parameterName: string ): void {
@@ -166,6 +168,7 @@ export class UpdatePostbackComponent {
         }
 
         this.generatePostbackUrl();
+        this.updatePostbackParameter();
     }
 
     onPostbackParameterTypeChanged( selectedParameterType: ItemGroup ): void {
@@ -228,11 +231,12 @@ export class UpdatePostbackComponent {
     updatePostbackOnLanguageChange() {
         this.translateService.onLangChange.subscribe( () => {
             this.generatePostbackUrl();
-            this.localizePostbackParameter();
+            this.updatePostbackParameter();
         } );
     }
 
-    localizePostbackParameter() {
+    updatePostbackParameter() {
+        this.postbackParameters = [];
         let index: number = 0;
         for ( let parameter of this.postback.postbackParameters ) {
             this.postbackParameters[index] = Object.assign( {}, parameter );
