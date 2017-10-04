@@ -6,4 +6,4 @@ export * from './account.model';
 export * from './checkbox.model';
 export * from './image-file.model';
 export * from './custom-error.model';
-export * from './event';
+export * from './file-reader-event.model';
