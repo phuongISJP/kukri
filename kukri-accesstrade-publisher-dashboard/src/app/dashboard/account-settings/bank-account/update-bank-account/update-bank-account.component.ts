@@ -89,12 +89,13 @@ export class UpdateBankAccountComponent {
             }
         );
     }
+
     private prepareFormData(): FormData {
         let formData: FormData = new FormData();
         formData.append( '_content', JSON.stringify( this.bankAccount ) );
         formData.append( '_content_type', 'application/json' );
-        if (this.bankPassbookImage.fileDetail != undefined){
-            formData.append("bankPassbookImage", this.bankPassbookImage.fileDetail, this.bankPassbookImage.fileDetail.name);
+        if ( this.bankPassbookImage.fileDetail != undefined ) {
+            formData.append( 'bankPassbookImage', this.bankPassbookImage.fileDetail, this.bankPassbookImage.fileDetail.name );
         }
         return formData;
     }
@@ -110,5 +111,4 @@ export class UpdateBankAccountComponent {
             reader.readAsDataURL( event.target.files[0] );
         }
     }
-
 }
