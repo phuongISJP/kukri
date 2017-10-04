@@ -19,8 +19,8 @@
           <div class="form-group">
             <label class="col-md-2 control-label">{{"Parameters" | translate}}</label>
             <div class="col-md-7">
-              <ul *ngFor="let parameter of postback.postbackParameters" class="text-left">
-                <li>{{parameter.name}}={{parameter.value}} ({{parameter.type}})</li>
+              <ul *ngFor="let parameter of localizedPostbankParameters" class="text-left">
+                <li>{{ parameter.name }} = {{ parameter.value }} ({{ parameter.type }})</li>
               </ul>
             </div>
           </div>

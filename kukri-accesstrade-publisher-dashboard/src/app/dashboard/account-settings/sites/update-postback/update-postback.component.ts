@@ -1,19 +1,31 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { Postback, PostbackParameter, ItemGroup, Item, SubIdGroup } from '../../../../shared/models';
+import {
+    Postback,
+    PostbackParameter,
+    ItemGroup,
+    Item,
+    SubIdGroup
+} from '../../../../shared/models';
 import { SiteService } from '../../../../shared/services';
-import { postbackParameterTypes, postbackParameterTypeValue } from '../../../../shared/constants';
+import {
+    postbackParameterTypes,
+    postbackParameterTypeValue
+} from '../../../../shared/constants';
 import { TranslateService } from 'ng2-translate';
+import { LocalizationService } from '../../../../shared/services/common/localization.service';
+import { postbackParameterTypeName } from '../../../../shared/constants/account-settings';
 
 @Component( {
     templateUrl: 'update-postback.component.html'
-})
+} )
 
 export class UpdatePostbackComponent {
     siteId: number;
     postback: Postback = new Postback();
     postbackUrl: string;
     postbackParameter: PostbackParameter = new PostbackParameter();
+    postbackParameters: PostbackParameter[] = [];
 
     // Parameter types selector
     parameterTypesForSelector: ItemGroup[] = [];
@@ -36,7 +48,8 @@ export class UpdatePostbackComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
 
-    constructor( private router: Router, private route: ActivatedRoute, private siteService: SiteService, private translate: TranslateService ) { }
+    constructor( private router: Router, private route: ActivatedRoute, private siteService: SiteService, private translateService: TranslateService, private localizationService: LocalizationService ) {
+    }
 
     ngOnInit() {
         this.isLoading = true;
@@ -45,7 +58,7 @@ export class UpdatePostbackComponent {
             this.siteId = parseInt( params['siteId'] );
 
             this.siteService.listPostbackConversionDataTypes()
-                .flatMap(( postbackConversionDataTypes: Item[] ) => {
+                .flatMap( ( postbackConversionDataTypes: Item[] ) => {
                     // Conversion data types selector
                     for ( let conversionDataType of postbackConversionDataTypes ) {
                         let conversionDataTypeForSelector = new ItemGroup( conversionDataType.value.toString() );
@@ -54,12 +67,14 @@ export class UpdatePostbackComponent {
                     this.selectedConversionDataType = this.conversionDataTypesForSelector[0];
 
                     return this.siteService.listSubIds( this.siteId );
-                })
-                .flatMap(( subIdGroup: SubIdGroup ) => {
+                } )
+                .flatMap( ( subIdGroup: SubIdGroup ) => {
 
                     // SubId data selector
                     for ( let subId of subIdGroup.subIds ) {
-                        if ( !subId.value ) { continue; }
+                        if ( !subId.value ) {
+                            continue;
+                        }
 
                         let subIdDataForSelector = new ItemGroup( subId.value );
                         this.subIdDataListForSelector.push( subIdDataForSelector );
@@ -83,35 +98,37 @@ export class UpdatePostbackComponent {
                     this.isParameterTypeFixedSelected = true;
 
                     return this.siteService.getPostback( this.siteId );
-                })
-                .subscribe(( postback: Postback ) => {
-                    this.postback = postback;
-                    this.postbackUrl = this.siteService.generatePostbackUrl( this.postback.postbackParameters, this.postback.basePostbackUrl );
-                    this.isLoading = false;
-                },
-                error => {
-                    this.isFailed = true;
-                    this.isLoading = false;
-                });
-        });
+                } )
+                .subscribe( ( postback: Postback ) => {
+                        this.postback = postback;
+                        this.postbackUrl = this.siteService.generatePostbackUrl( this.postback.postbackParameters, this.postback.basePostbackUrl );
+                        this.isLoading = false;
+                        this.localizePostbackParameter();
+                        this.updatePostbackOnLanguageChange();
+                    },
+                    error => {
+                        this.isFailed = true;
+                        this.isLoading = false;
+                    } );
+        } );
     }
-    
+
     update() {
         this.isLoading = true;
         this.isFailed = false;
 
-        this.siteService.updatePostback( this.siteId, this.postback).subscribe(
+        this.siteService.updatePostback( this.siteId, this.postback ).subscribe(
             ( isUpdated: boolean ) => {
-                if (isUpdated) {
-                    this.router.navigate(['/dashboard/account-settings/sites/postback/show', this.siteId]);
+                if ( isUpdated ) {
+                    this.router.navigate( ['/dashboard/account-settings/sites/postback/show', this.siteId] );
                 } else {
-                    this.isFailed = true; 
-                    this.isLoading = false; 
+                    this.isFailed = true;
+                    this.isLoading = false;
                 }
             },
-            error => { 
-                this.isFailed = true; 
-                this.isLoading = false; 
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
             }
         );
     }
@@ -124,7 +141,7 @@ export class UpdatePostbackComponent {
                 this.postback.postbackParameters[i].type = this.selectedParameterType.name;
                 this.generatePostbackUrl();
                 this.resetParameterInput();
-                
+
                 return;
             }
         }
@@ -189,10 +206,10 @@ export class UpdatePostbackComponent {
     generatePostbackUrl(): void {
         this.postbackUrl = this.siteService.generatePostbackUrl( this.postback.postbackParameters, this.postback.basePostbackUrl );
     }
-    
+
     resetParameterInput(): void {
         this.postbackParameter.name = '';
-        
+
         switch ( this.selectedParameterType.value ) {
             case postbackParameterTypeValue.subIdData:
                 this.selectedSubIdData = this.subIdDataListForSelector[0];
@@ -205,6 +222,25 @@ export class UpdatePostbackComponent {
             default:
                 this.postbackParameter.value = '';
                 break;
+        }
+    }
+
+    updatePostbackOnLanguageChange() {
+        this.translateService.onLangChange.subscribe( () => {
+            this.generatePostbackUrl();
+            this.localizePostbackParameter();
+        } );
+    }
+
+    localizePostbackParameter() {
+        let index: number = 0;
+        for ( let parameter of this.postback.postbackParameters ) {
+            this.postbackParameters[index] = Object.assign( {}, parameter );
+            if ( parameter.type == postbackParameterTypeName.conversionData ) {
+                this.postbackParameters[index].value = this.localizationService.localize( parameter.value );
+            }
+            this.postbackParameters[index].type = this.localizationService.localize( parameter.type );
+            index++;
         }
     }
 }
