@@ -4,7 +4,8 @@ import {
     IndividualAccount,
     CorporateAccount,
     ItemGroup,
-    ImageFileModel
+    ImageFileModel,
+    FileReaderEvent
 } from '../../../../shared/models';
 import { accountTypes, genderTypes } from '../../../../shared/constants';
 import {
@@ -93,7 +94,7 @@ export class UpdateAccountDetailsComponent {
             let reader = new FileReader();
             imageFile.imageEncodedData = event.target.result;
             imageFile.fileDetail = event.target.files[0];
-            reader.onload = (event: any) => {
+            reader.onload = (event: FileReaderEvent) => {
                 imageFile.imageEncodedData = event.target.result;
             };
             reader.readAsDataURL(event.target.files[0]);

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { BankAccount, ItemGroup, Item, ImageFileModel } from '../../../../shared/models';
+import { BankAccount, ItemGroup, Item, ImageFileModel,FileReaderEvent } from '../../../../shared/models';
 import { BankAccountService } from '../../../../shared/services';
 import { bankAccountTypes } from '../../../../shared/constants';
 import { env } from '../../../../../environments/environment';
@@ -105,7 +105,7 @@ export class UpdateBankAccountComponent {
             let reader = new FileReader();
             imageFile.imageEncodedData = event.target.result;
             imageFile.fileDetail = event.target.files[0];
-            reader.onload = ( event: any ) => {
+            reader.onload = ( event: FileReaderEvent ) => {
                 imageFile.imageEncodedData = event.target.result;
             };
             reader.readAsDataURL( event.target.files[0] );
