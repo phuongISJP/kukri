@@ -22,9 +22,12 @@ module.exports = function(config) {
             lcovonly : './coverage/coverage.lcov'
           }
         },
+          mime: {
+              'text/x-typescript': ['ts']
+          },
         angularCli : {
           config : './angular-cli.json',
-          environment : 'dev'
+          environment : 'source'
         },
         reporters : [ 'progress', 'karma-remap-istanbul' ],
         port : 9876,

@@ -4,6 +4,7 @@ export class CorporateAccount {
     public companyName: string;
     public province: string;
     public city: string;
+    public zipCode: string;
     public address: string;
     public contactFirstName: string;
     public contactLastName: string;

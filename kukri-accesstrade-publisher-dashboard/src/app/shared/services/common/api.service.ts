@@ -1,5 +1,11 @@
 import { Injectable } from '@angular/core';
-import {Http, RequestOptions, Response, Headers, ResponseContentType} from '@angular/http';
+import {
+    Http,
+    RequestOptions,
+    Response,
+    Headers,
+    ResponseContentType
+} from '@angular/http';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import 'rxjs/add/operator/map';
@@ -13,7 +19,8 @@ import { env } from '../../../../environments/environment';
 @Injectable()
 export class ApiService {
 
-    constructor( private http: Http, private router: Router, private stringService: StringService, private jwtService: JwtService, private fileService: FileService ) { }
+    constructor( private http: Http, private router: Router, private stringService: StringService, private jwtService: JwtService, private fileService: FileService ) {
+    }
 
     /**
      * Send request by GET method and parse response to json.
@@ -21,11 +28,11 @@ export class ApiService {
      * @return {Observable<any>}
      */
     getData( path: string ): Observable<any> {
-        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
-            return this.http.get( env.apiUrl + path, requestOptions )
-                .map(( response: Response ) => this.extractData( response ))
+        return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
+            return this.http.get( this.getBaseApiUrl() + path, requestOptions )
+                .map( ( response: Response ) => this.extractData( response ) )
                 .catch( this.handleError );
-        });
+        } );
     }
 
     /**
@@ -35,13 +42,13 @@ export class ApiService {
      * @param {string} fileType - type of file when download
      * @returns {Observable<any>}
      */
-    getBinaryFileData(path: string, fileName:string, fileType: string): Observable<any>{
-        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+    getBinaryFileData( path: string, fileName: string, fileType: string ): Observable<any> {
+        return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
             requestOptions.responseType = ResponseContentType.Blob;
-            return this.http.get( env.apiUrl + path, requestOptions )
-                .map(( response: Response ) => this.fileService.downloadBinaryFile(response, fileName, fileType))
-                .catch( this.handleError);
-        });
+            return this.http.get( this.getBaseApiUrl() + path, requestOptions )
+                .map( ( response: Response ) => this.fileService.downloadBinaryFile( response, fileName, fileType ) )
+                .catch( this.handleError );
+        } );
     }
 
     /**
@@ -51,14 +58,14 @@ export class ApiService {
      * @return {Observable<any>}
      */
     postDataAndExtractData( path: string, data: any ): Observable<any> {
-        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+        return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
 
-            return this.http.post( env.apiUrl + path, JSON.stringify( data ), requestOptions )
-                .map(( response: Response ) => this.extractData( response ))
+            return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions )
+                .map( ( response: Response ) => this.extractData( response ) )
                 .catch( this.handleError );
-        });
+        } );
     }
-    
+
     /**
      * Send request by POST method and parse response to json and check status.
      * @param {string} path - API url path.
@@ -66,12 +73,12 @@ export class ApiService {
      * @return {Observable<any>}
      */
     postDataAndExtractDataWithStatus( path: string, data: any ): Observable<any> {
-        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+        return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
 
-            return this.http.post( env.apiUrl + path, JSON.stringify( data ), requestOptions )
-                .map(( response: Response ) => this.extractDataWithStatus( response ))
+            return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions )
+                .map( ( response: Response ) => ( this.extractDataWithStatus( response )) )
                 .catch( this.handleError );
-        });
+        } );
     }
 
     /**
@@ -81,12 +88,12 @@ export class ApiService {
      * @return {Observable<boolean>}
      */
     postDataAndExtractResult( path: string, data: any ): Observable<boolean> {
-        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+        return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
 
-            return this.http.post( env.apiUrl + path, JSON.stringify( data ), requestOptions )
-                .map(( response: Response ) => (this.extractResult( response )))
+            return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions )
+                .map( ( response: Response ) => (this.extractResult( response )) )
                 .catch( this.handleError );
-        });
+        } );
     }
 
     /**
@@ -95,12 +102,13 @@ export class ApiService {
      * @param {any} data
      * @returns {Observable<number>}
      */
-    postDataAndGetResponseStatus(path: string, data: any ): Observable<number> {
-        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+    postDataAndGetResponseStatus( path: string, data: any ): Observable<number> {
+        return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
 
-            return this.http.post( env.apiUrl + path, JSON.stringify( data ), requestOptions )
-                .map(( response: Response ) => ( response.status))
-        });
+            return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions )
+                .map( ( response: Response ) => ( response.status ) )
+                .catch( this.handleError );
+        } );
     }
 
     /**
@@ -110,12 +118,12 @@ export class ApiService {
      * @return {Observable<any>}
      */
     putDataAndExtractData( path: string, data: any ): Observable<any> {
-        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+        return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
 
-            return this.http.put( env.apiUrl + path, JSON.stringify( data ), requestOptions )
-                .map(( response: Response ) => this.extractData( response ))
+            return this.http.put( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions )
+                .map( ( response: Response ) => this.extractData( response ) )
                 .catch( this.handleError );
-        });
+        } );
     }
 
     /**
@@ -125,26 +133,26 @@ export class ApiService {
      * @return {Observable<boolean>}
      */
     putDataAndExtractResult( path: string, data: any ): Observable<boolean> {
-        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+        return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
 
-            return this.http.put( env.apiUrl + path, JSON.stringify( data ), requestOptions )
-                .map(( response: Response ) => this.extractResult( response ))
+            return this.http.put( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions )
+                .map( ( response: Response ) => this.extractResult( response ) )
                 .catch( this.handleError );
-        });
+        } );
     }
-    
+
     /**
      * Send a request with multipart/form-data by PUT method and check response status.
      * @param {string} path - API url path
      * @param {FormData} formData
      * @return {Observable<boolean>}
      */
-    putFormDataAndExtractResult(path:string, formData: FormData): Observable<boolean> {
-        return this.jwtService.generateAuthorizationHeader().flatMap(( headerList: Headers ) => {
-            return this.http.put(env.apiUrl + path, formData, this.generateRequestOptionsByHeaders(headerList))
-                .map(this.extractResult)
-                .catch(this.handleError);
-        });
+    putFormDataAndExtractResult( path: string, formData: FormData ): Observable<boolean> {
+        return this.jwtService.generateAuthorizationHeader().flatMap( ( headerList: Headers ) => {
+            return this.http.put( this.getBaseApiUrl() + path, formData, this.generateRequestOptionsByHeaders( headerList ) )
+                .map( this.extractResult )
+                .catch( this.handleError );
+        } );
     }
 
     /**
@@ -153,12 +161,12 @@ export class ApiService {
      * @return {Observable<any>}
      */
     deleteData( path: string ): Observable<boolean> {
-        return this.jwtService.generateRequestOptions().flatMap(( requestOptions: RequestOptions ) => {
+        return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
 
-            return this.http.delete( env.apiUrl + path, requestOptions )
-                .map(( response: Response ) => this.extractResult( response ))
+            return this.http.delete( this.getBaseApiUrl() + path, requestOptions )
+                .map( ( response: Response ) => this.extractResult( response ) )
                 .catch( this.handleError );
-        });
+        } );
     }
 
     /**
@@ -168,12 +176,32 @@ export class ApiService {
      * @return {Observable<any>}
      */
     postDataAndExtractResultWithoutJwt( path: string, data: any ): Observable<boolean> {
-        return this.http.post( env.apiUrl + path, JSON.stringify( data ), 
-                this.generateRequestOptions(apiRequestHeader.contentType) )
-            .map(( response: Response ) => this.extractResult( response ))
+        return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ),
+            this.generateRequestOptions( apiRequestHeader.contentType ) )
+            .map( ( response: Response ) => this.extractResult( response ) )
             .catch( this.handleError );
     }
-    
+
+    /**
+     * Made public for testing.
+     */
+    handleError( response: Response | any ) {
+        if ( response.status == 400 ) {
+            this.router.navigate( [ '/sign-in' ] );
+        }
+        if( response instanceof Error ){
+            return Observable.throw( response );
+        }
+        return Observable.throw( new Error("Error from Server") );
+    }
+
+    /**
+     * Made public for testing.
+     */
+    getBaseApiUrl(): string {
+        return env.apiUrl;
+    }
+
     private extractResult( response: Response ) {
         return response.status == 200;
     }
@@ -188,24 +216,15 @@ export class ApiService {
             isStatusOk: this.extractResult( response )
         };
     }
-    
-    private handleError( response: Response | any ) {
 
-        if ( response.status == 400 ) {
-            this.router.navigate( ['/sign-in'] );
-        }
-
-        return Observable.throw( null );
-    }
-
-    private generateRequestOptions(contentType: string): RequestOptions {
+    private generateRequestOptions( contentType: string ): RequestOptions {
         let headerList: Headers = new Headers();
         headerList.append( 'Content-Type', contentType );
 
-        return new RequestOptions( { headers: headerList });
+        return new RequestOptions( { headers: headerList } );
     }
-    
-    private generateRequestOptionsByHeaders(headerList: Headers): RequestOptions {
-        return new RequestOptions( { headers: headerList });
+
+    private generateRequestOptionsByHeaders( headerList: Headers ): RequestOptions {
+        return new RequestOptions( { headers: headerList } );
     }
 }

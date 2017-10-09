@@ -2,13 +2,16 @@ import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
-import { ApiService } from '../common';
+import { ApiService, LocalizationService } from '../common';
 import { Site, SubId, SubIdGroup, Postback, PostbackParameter, Item } from '../../models';
 import { localStorageName } from '../../constants';
+import {
+    postbackParameterTypeName,
+} from '../../constants/account-settings';
 
 @Injectable()
 export class SiteService {
-    constructor( private http: Http, private apiService: ApiService ) { }
+    constructor( private http: Http, private apiService: ApiService, private localizationService: LocalizationService ) { }
 
     listSites(): Observable<Site[]> {
         return this.apiService.getData( '/v1/publishers/me/sites' );
@@ -62,10 +65,13 @@ export class SiteService {
 
     generatePostbackUrl( postbackParameters: PostbackParameter[], basePostbackUrl: string ): string {
         let postbackUrl: string = basePostbackUrl;
-
         for ( let i: number = 0; i < postbackParameters.length; i++ ) {
             if ( postbackParameters[i].name && postbackParameters[i].value ) {
-                postbackUrl = this.updateQueryStringParameter(postbackUrl, postbackParameters[i].name, postbackParameters[i].value);
+                let postbackParameterValue: string = postbackParameters[i].value;
+                if ( postbackParameterTypeName.conversionData == postbackParameters[i].type ) {
+                    postbackParameterValue = `{${this.localizationService.localize( postbackParameterValue )}}`;
+                }
+                postbackUrl = this.updateQueryStringParameter( postbackUrl, postbackParameters[i].name, postbackParameterValue );
             }
         }
 

@@ -1,0 +1,11 @@
+<ul class="pagination">
+    <li *ngIf="previousItemValid && firstText" (click)="setCurrentPage(1)">
+        <a (click)="setSelectedPage(1)" [innerHTML]="firstText">{{"First" | translate}}</a>
+    </li>
+    <li><a *ngIf="previousItemValid" (click)="previousPage(previousItem)" aria-label="Previous"> <span aria-hidden="true">&laquo;</span> </a></li>
+    <li *ngFor="let pageNo of pageList" [ngClass]="{'active':selectedPage === pageNo}">
+        <a (click)="setSelectedPage(pageNo)">{{pageNo}}</a>
+    </li>
+    <li><a *ngIf="nextItemValid" (click)="setCurrentPage(nextItem)" aria-label="Next"> <span aria-hidden="true">&raquo;</span> </a></li>
+    <li><a *ngIf="nextItemValid && lastText" (click)="lastPage()" [innerHTML]="lastText">{{"Last" | translate}}</a> </li>
+</ul>

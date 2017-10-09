@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Postback, PostbackParameter } from '../../../../shared/models';
-import { SiteService } from '../../../../shared/services';
+import { Postback } from '../../../../shared/models';
+import { SiteService, LocalizationService } from '../../../../shared/services';
 import { TranslateService } from 'ng2-translate';
+import { postbackParameterTypeName } from '../../../../shared/constants/account-settings';
+import { PostbackParameter } from '../../../../shared/models/account-settings/postback.model';
 
 @Component( {
     templateUrl: 'show-postback.component.html'
@@ -11,11 +13,13 @@ import { TranslateService } from 'ng2-translate';
 export class ShowPostbackComponent {
     siteId: number;
     postback: Postback = new Postback();
+    localizedPostbankParameters: PostbackParameter[] = [];
     postbackUrl: string;
     isLoading: boolean = false;
     isFailed: boolean = false;
 
-    constructor( private route: ActivatedRoute, private siteService: SiteService, private translate: TranslateService ) { }
+    constructor( private route: ActivatedRoute, private siteService: SiteService, private translateService: TranslateService, private localizationService: LocalizationService ) {
+    }
 
     ngOnInit() {
         this.isLoading = true;
@@ -25,11 +29,30 @@ export class ShowPostbackComponent {
             this.siteService.getPostback( this.siteId ).subscribe(
                 ( postback: Postback ) => {
                     this.postback = postback;
+                    this.localizeConversionData();
                     this.postbackUrl = this.siteService.generatePostbackUrl( this.postback.postbackParameters, this.postback.basePostbackUrl );
                     this.isLoading = false;
+                    this.updatePostbackOnLanguageChange();
                 },
                 error => { this.isFailed = true; this.isLoading = false; }
             );
         });
+    }
+
+    updatePostbackOnLanguageChange() {
+        this.translateService.onLangChange.subscribe( () => {
+            this.localizeConversionData();
+            this.postbackUrl = this.siteService.generatePostbackUrl( this.localizedPostbankParameters, this.postback.basePostbackUrl );
+        } );
+    }
+
+    private localizeConversionData() {
+        for ( let index in this.postback.postbackParameters ) {
+            this.localizedPostbankParameters[ index ] = JSON.parse( JSON.stringify( this.postback.postbackParameters[ index ] ) );
+            if ( this.localizedPostbankParameters[ index ].type == postbackParameterTypeName.conversionData ) {
+                this.localizedPostbankParameters[ index ].value = this.localizationService.localize( this.localizedPostbankParameters[ index ].value );
+            }
+            this.localizedPostbankParameters[ index ].type = this.localizationService.localize( this.localizedPostbankParameters[ index ].type );
+        }
     }
 }
