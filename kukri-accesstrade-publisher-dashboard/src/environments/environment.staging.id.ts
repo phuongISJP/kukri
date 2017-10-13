@@ -1,5 +1,5 @@
 export module env {
-    export const isProduction: boolean = false;
+    export const isProduction: boolean = true;
     export const apiUrl: string = 'https://st-gurkha-id.asean-accesstrade.net';
     export const countryCode: string = 'ID';
     export const currencyCode: string = 'IDR';
