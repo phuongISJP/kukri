@@ -41,7 +41,7 @@ export class AppComponent {
 
     ngOnInit() {
         this.localizationService.init();
-        if ( env.isChatEnable ) {
+        if ( env.isChatEnabled ) {
             new PureChat();
         }
     }
