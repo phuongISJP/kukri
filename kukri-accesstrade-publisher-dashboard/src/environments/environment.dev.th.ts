@@ -11,4 +11,5 @@ export module env {
     export const isPkpEnabled: boolean = false;
     export const isCommercialRegistrationNumberEnabled: boolean = true;
     export const isVATNumberEnabled: boolean = true;
+    export const isChatEnable: boolean = false;
 }
