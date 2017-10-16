@@ -1,4 +1,3 @@
-import { conversionStatus } from '../../constants/reports';
 import { BaseReportConditions } from './base-report-conditions.model';
 
 export class BaseMonthlyReportConditions extends BaseReportConditions {

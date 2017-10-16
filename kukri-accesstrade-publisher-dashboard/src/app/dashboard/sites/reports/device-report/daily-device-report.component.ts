@@ -1,7 +1,10 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Observable } from 'rxjs';
-import { DailyDeviceReport, DailyDeviceReportConditions } from '../../../../shared/models';
+import {
+    DailyDeviceReport,
+    DailyDeviceReportConditions,
+    GoogleTableOptions
+} from '../../../../shared/models';
 import {
     reportColumnName,
     localStorageName,
@@ -33,13 +36,13 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
 
     // Goolge charts table
     report: DailyDeviceReport[];
-    tableOptions: any;
+    tableOptions: GoogleTableOptions;
 
     // Goolge charts chart
     chartMajorAxis: string;
     chartSeriesName: string;
     chartSeriesNames: string[];
-    chartOptions: any;
+    chartOptions: GoogleTableOptions;
     currentTablePageSize: number;
     dailyDeviceReportTableColumnNames = dailyDeviceReportTableColumnNames;
     exportFileLocalizationNames = exportFileLocalizationNames;

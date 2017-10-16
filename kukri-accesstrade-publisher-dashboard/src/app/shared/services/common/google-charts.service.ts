@@ -1,7 +1,12 @@
 import { Injectable } from '@angular/core';
 import { PercentPipe, DatePipe } from '@angular/common';
 import { MomentService } from './moment.service';
-import { MonthlyDeviceReport, DailyDeviceReport, CreativeReport } from '../../models';
+import {
+    MonthlyDeviceReport,
+    DailyDeviceReport,
+    CreativeReport,
+    GoogleTableOptions
+} from '../../models';
 import {
     googleChartsMediumDateFormat,
     googleChartsTable,
@@ -117,9 +122,9 @@ export class GoogleChartsService {
      * @param {any[]} A json array.
      * @param {string[]} The column names of the table.
      * @param {enum} The column columns definition.
-     * @return {Object} Generated google charts table options.
+     * @return {GoogleTableOptions} Generated google charts table options.
      */
-    getTableOptions( report: any[], columnNames: string[] ): Object {
+    getTableOptions( report: any[], columnNames: string[] ): GoogleTableOptions {
         let data: any[][] = this.jsonArrayToDataTable( report, columnNames );
         let dateColumnIndexNumbers: number[] = [];
         let monthColumnIndexNumbers: number[] = [];
@@ -151,9 +156,9 @@ export class GoogleChartsService {
     /**
      * Get google charts creative table options. 
      * @param {CreativeReport[]} A json array.
-     * @return {Object} Generated google charts creative table options.
+     * @return {GoogleTableOptions} Generated google charts creative table options.
      */
-    getCreativeTableOptions( reports: CreativeReport[] ): Object {
+    getCreativeTableOptions( reports: CreativeReport[] ): GoogleTableOptions {
         let data: any[][] = this.jsonArrayToCreativeDataTable( reports );
 
         let percentageColumnIndexNumbers: number[] = [];
@@ -177,9 +182,9 @@ export class GoogleChartsService {
     /**
      * Get google charts monthly device table options. 
      * @param {MonthlyDeviceReport[]} A json array.
-     * @return {Object} Generated google charts monthly device table options.
+     * @return {GoogleTableOptions} Generated google charts monthly device table options.
      */
-    getMonthlyDeviceTableOptions( reports: MonthlyDeviceReport[] ): Object {
+    getMonthlyDeviceTableOptions( reports: MonthlyDeviceReport[] ): GoogleTableOptions {
         let data: any[][] = this.jsonArrayToMonthlyDeviceDataTable( reports );
 
         let percentageColumnIndexNumbers: number[] = [];
@@ -203,9 +208,9 @@ export class GoogleChartsService {
     /**
      * Get google charts daily device table options. 
      * @param {DailyDeviceReport[]} A json array.
-     * @return {Object} Generated google charts daily device table options.
+     * @return {GoogleTableOptions} Generated google charts daily device table options.
      */
-    getDailyDeviceTableOptions( reports: DailyDeviceReport[] ): Object {
+    getDailyDeviceTableOptions( reports: DailyDeviceReport[] ): GoogleTableOptions {
         let data: any[][] = this.jsonArrayToDailyDeviceDataTable( reports );
         let percentageColumnIndexNumbers: number[] = [];
         for ( let i: number = 0; i < dailyDeviceReportTableColumnNames.length; i++ ) {
@@ -260,9 +265,9 @@ export class GoogleChartsService {
      * @param {any[]} A json array.
      * @param {string} The column name of major axis.
      * @param {string} The series name.
-     * @return {Object} Generated google charts pie chart options.
+     * @return {GoogleTableOptions} Generated google charts pie chart options.
      */
-    getMonthlyDevicePieChartOptions( reports: MonthlyDeviceReport[], chartMajorAxis: string, chartSeriesName: string ): Object {
+    getMonthlyDevicePieChartOptions( reports: MonthlyDeviceReport[], chartMajorAxis: string, chartSeriesName: string ): GoogleTableOptions {
         let data: any[][] = new Array( deviceReportDeviceTypes.length );
 
         for ( let i = 0; i < deviceReportDeviceTypes.length; i++ ) {
@@ -291,9 +296,9 @@ export class GoogleChartsService {
      * @param {any[]} A json array.
      * @param {string} The column name of major axis.
      * @param {string} The series name.
-     * @return {Object} Generated google charts pie chart options.
+     * @return {GoogleTableOptions} Generated google charts pie chart options.
      */
-    getDailyDeviceLineChartOptions( reports: DailyDeviceReport[], chartMajorAxis: string, chartSeriesName: string ): Object {
+    getDailyDeviceLineChartOptions( reports: DailyDeviceReport[], chartMajorAxis: string, chartSeriesName: string ): GoogleTableOptions {
         let isColumnPercentageType: boolean = reportColumnType.percentage.indexOf( chartSeriesName ) >= 0;
         let data: any[][] = new Array( reports.length );
         let options: any = googleChartsLineChart.options;

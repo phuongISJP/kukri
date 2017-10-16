@@ -1,6 +1,9 @@
 import { Component } from '@angular/core';
-import { Observable } from 'rxjs';
-import { MonthlyDeviceReport, MonthlyDeviceReportConditions } from '../../../../shared/models';
+import {
+    MonthlyDeviceReport,
+    MonthlyDeviceReportConditions,
+    GoogleTableOptions
+} from '../../../../shared/models';
 import {
     reportColumnName,
     localStorageName,
@@ -32,7 +35,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     needToBeFlattenedReportPropertyName: string = "report";
     // Goolge charts table
     report: MonthlyDeviceReport[];
-    tableOptions: any;
+    tableOptions: GoogleTableOptions;
 
     // Goolge charts chart
     chartMajorAxis: string;

@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { Observable } from 'rxjs';
 import {
     CustomReports,
     CustomReport,
-    CustomReportConditions
+    CustomReportConditions,
+    GoogleTableOptions
 } from '../../../../shared/models';
 import {
     customReportChartSeriesNames,
@@ -38,7 +38,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
     // Goolge charts table
     report: CustomReport[];
     comparisonReport: CustomReport[];
-    tableOptions: any;
+    tableOptions: GoogleTableOptions;
 
     // Goolge charts chart
     chartMajorAxis: string;

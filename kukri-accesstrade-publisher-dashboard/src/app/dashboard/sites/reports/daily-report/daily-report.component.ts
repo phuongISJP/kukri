@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
-import { Observable } from 'rxjs';
-import { DailyReports, DailyReport, DailyReportConditions } from '../../../../shared/models';
+import { DailyReports, DailyReport, DailyReportConditions, GoogleTableOptions } from '../../../../shared/models';
 import {
     dailyReportChartSeriesNames,
     reportColumnName,
@@ -35,7 +34,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
     // Goolge charts table
     report: DailyReport[];
     comparisonReport: DailyReport[];
-    tableOptions: any;
+    tableOptions: GoogleTableOptions;
 
     // Goolge charts chart
     chartMajorAxis: string;
@@ -129,6 +128,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
 
     drawTable() {
         this.tableOptions = this.googleChartsService.getTableOptions( this.report, dailyReportTableColumnNames );
+        console.log(this.tableOptions);
         this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 

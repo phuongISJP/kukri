@@ -1,6 +1,10 @@
 import { Component } from '@angular/core';
-import { Observable } from 'rxjs';
-import { MonthlyReports, MonthlyReport, MonthlyReportConditions } from '../../../../shared/models';
+import {
+    MonthlyReports,
+    MonthlyReport,
+    MonthlyReportConditions,
+    GoogleTableOptions
+} from '../../../../shared/models';
 import {
     reportColumnName,
     reportColumnType,
@@ -34,7 +38,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     // Goolge charts table
     report: MonthlyReport[];
     comparisonReport: MonthlyReport[];
-    tableOptions: any;
+    tableOptions: GoogleTableOptions;
 
     // Goolge charts chart
     chartMajorAxis: string;
