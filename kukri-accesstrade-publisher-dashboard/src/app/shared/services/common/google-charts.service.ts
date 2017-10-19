@@ -963,7 +963,7 @@ export class GoogleChartsService {
         spanTag.style.display = 'block';
         spanTag.style.top = '0';
         spanTag.style.left = '0';
-        spanTag.style.padding = '3px';
+        spanTag.style.padding = '3px 5px';
         spanTag.style.height = '100%';
         spanTag.style.width = '100%';
         spanTag.textContent = String( value );
