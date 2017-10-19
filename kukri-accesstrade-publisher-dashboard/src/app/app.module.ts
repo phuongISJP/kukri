@@ -30,9 +30,9 @@ import { ScrollService, CustomErrorHandler, LocalizationService, LocalStorageSer
         provide: APP_BASE_HREF,
         useValue: '/'
     },
-    /*{   provide: ErrorHandler,
+    {   provide: ErrorHandler,
         useClass: CustomErrorHandler
-    },*/
+    },
     ScrollService,
     TranslateService,
     LocalizationService,
