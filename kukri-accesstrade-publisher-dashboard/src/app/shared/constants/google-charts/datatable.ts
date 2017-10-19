@@ -1,6 +1,6 @@
 export const googleChartsTablePercentageNumberFormat: string = '.2-2';
 export const googleChartsChartPercentageDecimalDigit: number = 2;
-export const googleChartsTableEmptyValue: string = '-';
+export const googleChartsTableEmptyValue: string = '--';
 export module googleChartsTable {
     export const chartType: string = 'Table';
     export const options: any = {
@@ -11,3 +11,8 @@ export module googleChartsTable {
         allowHtml: true
     };
 };
+export const groupRowsSize: number = 4;
+export module googleChartTableGroupRowsColor {
+    export const odd: string = 'rgb(255, 255, 255, 0.9)';
+    export const even: string = 'rgba(230, 235, 245, 0.5)';
+}

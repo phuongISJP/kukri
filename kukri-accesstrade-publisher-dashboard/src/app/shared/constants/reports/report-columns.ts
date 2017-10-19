@@ -45,6 +45,8 @@ export module reportColumnType {
     ];
 };
 
+export const firstColumnName = reportColumnName[reportColumnName.date];
+
 export const reportChartSeriesNames: string[] = [
     reportColumnName[reportColumnName.impressions],
     reportColumnName[reportColumnName.clicks],

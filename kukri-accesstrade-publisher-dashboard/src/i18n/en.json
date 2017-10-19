@@ -43,6 +43,7 @@
   "ALL": "All",
   "creative Name": "Creative name",
   "creative Id": "Creative id",
+  "change": "change",
 
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "Publisher Dashboard",
