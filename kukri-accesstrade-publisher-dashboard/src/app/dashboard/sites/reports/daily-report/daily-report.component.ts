@@ -118,15 +118,13 @@ export class DailyReportComponent extends DateBasedReportComponent {
                     this.comparisonReport = dailyReports.comparisonReport;
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
                     this.bothReportAndComparedReport = this.googleChartsService.addBothPeriodsReportsToDataTable( this.report, this.comparisonReport );
-                    this.reportForDownloading = this.bothReportAndComparedReport;
+                    this.reportForDownloading = this.googleChartsService.stripMultiHtmlWrapper(this.bothReportAndComparedReport);
                 } else {
-                    this.comparisonReport = dailyReports.report;
-                    this.reportForDownloading = this.report;
+                    this.reportForDownloading = this.comparisonReport = dailyReports.report;
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
                 }
                 this.drawComparisonChart();
                 this.drawTable();
-                this.reportForDownloading = this.googleChartsService.stripColorWrapper(this.reportForDownloading);
                 this.isLoading = false;
             },
             error => {

@@ -11,7 +11,6 @@ export module googleChartsTable {
         allowHtml: true
     };
 };
-export const groupRowsSize: number = 4;
 export module googleChartTableGroupRowsColor {
     export const odd: string = 'rgb(255, 255, 255, 0.9)';
     export const even: string = 'rgba(230, 235, 245, 0.5)';

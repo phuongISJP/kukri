@@ -37,6 +37,8 @@ export class CustomReportComponent extends DateBasedReportComponent {
 
     // Goolge charts table
     report: CustomReport[];
+    bothReportAndComparedReport: CustomReport[];
+    reportForDownloading: CustomReport[];
     comparisonReport: CustomReport[];
     tableOptions: GoogleTableOptions;
 
@@ -111,12 +113,14 @@ export class CustomReportComponent extends DateBasedReportComponent {
                     return;
                 }
 
-                this.isInDateRangeComparison = this.conditions.isDateRangeComparison;
+                this.isInDateRangeComparison = Object.keys( customReports.comparisonReport ).length > 0 ? this.conditions.isDateRangeComparison : false;
                 if ( this.isInDateRangeComparison ) {
                     this.comparisonReport = customReports.comparisonReport;
+                    this.bothReportAndComparedReport = this.googleChartsService.addBothPeriodsReportsToDataTable(this.report, this.comparisonReport);
+                    this.reportForDownloading = this.googleChartsService.stripMultiHtmlWrapper( this.bothReportAndComparedReport );
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
                 } else {
-                    this.comparisonReport = customReports.report;
+                    this.reportForDownloading = this.comparisonReport = customReports.report;
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
                 }
 
@@ -133,7 +137,12 @@ export class CustomReportComponent extends DateBasedReportComponent {
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.report, customReportTableColumnNames );
+        if(this.isInDateRangeComparison){
+            this.tableOptions = this.googleChartsService.getTableOptions( this.bothReportAndComparedReport, customReportTableColumnNames, this.isInDateRangeComparison );
+        }
+        else{
+            this.tableOptions = this.googleChartsService.getTableOptions( this.report, customReportTableColumnNames );
+        }
         this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 
@@ -162,8 +171,9 @@ export class CustomReportComponent extends DateBasedReportComponent {
     }
 
     updateReportTableAndChartOnLanguageChange(){
-        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
+        this.translate.onLangChange.subscribe(() => {
             if(this.tableOptions){
+                this.bothReportAndComparedReport = this.googleChartsService.addBothPeriodsReportsToDataTable(this.report, this.comparisonReport);
                 this.drawTable();
                 this.drawComparisonChart();
             }

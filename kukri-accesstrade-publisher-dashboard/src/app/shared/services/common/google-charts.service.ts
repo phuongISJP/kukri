@@ -36,11 +36,9 @@ import {
     reportColumnType,
     reportFontColor,
     reportChangeTitle,
-    groupRowsSize,
-    firstColumnName,
     googleChartTableGroupRowsColor
 } from '../../constants';
-import {  LocalizationService} from '../../../shared/services/common/localization.service';
+import { LocalizationService } from './localization.service';
 import percentage = reportColumnType.percentage;
 import * as moment from 'moment';
 
@@ -125,22 +123,22 @@ export class GoogleChartsService {
     }
 
     /**
-     *
-     * @param reportA - dataTable of original report
-     * @param reportB - dataTable of addition report
+     *  Add report and comparisonReport to 1, for showing up in dataTable
+     * @param report - dataTable of original report
+     * @param comparisonReport - dataTable of addition report
      * @returns {any}
      */
-    addBothPeriodsReportsToDataTable( reportA: any, reportB: any ) {
-        if ( reportA.length == 0 && reportB.length > 0 ) {
-            return reportB;
+    addBothPeriodsReportsToDataTable( report: any, comparisonReport: any ) {
+        if ( report.length == 0 && comparisonReport.length > 0 ) {
+            return comparisonReport;
         }
-        if ( reportA.length > 0 && reportB.length == 0 ) {
-            return reportA;
+        if ( report.length > 0 && comparisonReport.length == 0 ) {
+            return report;
         }
-        if ( reportA.length == 0 && reportB.length == 0 ) {
+        if ( report.length == 0 && comparisonReport.length == 0 ) {
             return {};
         }
-        let length: number = reportA.length > reportB.length ? reportA.length : reportB.length;
+        let length: number = report.length > comparisonReport.length ? report.length : comparisonReport.length;
         let dataTable: any[] = [];
         let rateOfChange: (string | number);
         let valueOfChange: (string | number);
@@ -149,17 +147,17 @@ export class GoogleChartsService {
         let changedArrayElement: string[];
         let changedRateArrayElement: string[];
         for ( let index = 0; index < length; index++ ) {
-            let dateMaskedReportA: string[] = this.formatToDateWhenCompare( this.cloneObject( reportA[index] ) );
-            let dateMaskedReportB: string[] = this.formatToDateWhenCompare( this.cloneObject( reportB[index] ) );
-            let monthMaskedReportA: string[] = this.formatToDateWhenCompare( this.cloneObject( dateMaskedReportA ) );
-            let monthMaskedReportB: string[] = this.formatToDateWhenCompare( this.cloneObject( dateMaskedReportB ) );
+            let dateMaskedReportA: string[] = this.formatToDateWhenCompare( this.cloneObject( report[index] ) );
+            let dateMaskedReportB: string[] = this.formatToDateWhenCompare( this.cloneObject( comparisonReport[index] ) );
+            let monthMaskedReportA: string[] = this.formatToMonthWhenCompare( this.cloneObject( dateMaskedReportA ) );
+            let monthMaskedReportB: string[] = this.formatToMonthWhenCompare( this.cloneObject( dateMaskedReportB ) );
             let percentageMaskedReportA: string[] = this.formatToPercentageWhenCompare( this.cloneObject( monthMaskedReportA ) );
             let percentageMaskedReportB: string[] = this.formatToPercentageWhenCompare( this.cloneObject( monthMaskedReportB ) );
-            if ( !reportA[index] || reportA[index].length == 0 ) {
+            if ( !report[index] || report[index].length == 0 ) {
                 dataTable.push( percentageMaskedReportB );
                 continue;
             }
-            if ( !reportB[index] || reportB[index].length == 0 ) {
+            if ( !comparisonReport[index] || comparisonReport[index].length == 0 ) {
                 dataTable.push( percentageMaskedReportA );
                 continue;
             }
@@ -171,15 +169,17 @@ export class GoogleChartsService {
             dataTable.push( htmlWrappedReportB );
             changedArrayElement = [];
             changedRateArrayElement = [];
-            for ( let columnIndex in reportA[index] ) {
+            let isFirstColumnIndex: boolean = true;
+            for ( let columnIndex in report[index] ) {
                 let additionChangedTitle = this.localizationService.localize( reportChangeTitle.change );
                 let emptyValueHtmlWrapped: string = this.wrapHtmlTagAndSetBackgroundColor( googleChartsTableEmptyValue, backgroundColorCode );
-                if ( columnIndex == firstColumnName ) {
+                if ( isFirstColumnIndex ) {
                     changedArrayElement[columnIndex] = this.wrapHtmlTagAndSetBackgroundColor( additionChangedTitle, backgroundColorCode );
                     changedRateArrayElement[columnIndex] = this.wrapHtmlTagAndSetBackgroundColor( `${additionChangedTitle}(%)`, backgroundColorCode );
+                    isFirstColumnIndex = false;
                     continue;
                 }
-                valueOfChange = reportB[index][columnIndex] - reportA[index][columnIndex];
+                valueOfChange = comparisonReport[index][columnIndex] - report[index][columnIndex];
                 if ( valueOfChange == 0 ) {
                     changedValueElement = emptyValueHtmlWrapped;
                 } else {
@@ -196,7 +196,7 @@ export class GoogleChartsService {
                     }
                 }
 
-                rateOfChange = this.calculatePercentageChanged( reportA[index][columnIndex], reportB[index][columnIndex] );
+                rateOfChange = this.calculatePercentageChanged( report[index][columnIndex], comparisonReport[index][columnIndex] );
                 if ( rateOfChange != googleChartsTableEmptyValue ) {
                     if ( Number( rateOfChange ) > 0 ) {
                         changedRateValueElement = this.wrapHtmlTagAndSetBackgroundColor( '+' + rateOfChange + '%', backgroundColorCode, reportFontColor.green );
@@ -247,7 +247,7 @@ export class GoogleChartsService {
      * @param report
      * @returns {any}
      */
-    stripColorWrapper( report: any ) {
+    stripMultiHtmlWrapper( report: any ) {
         let stripedReport: any = [];
         for ( let reportRow of report ) {
             let stripedReportArrayElement: {} = {};
@@ -783,7 +783,8 @@ export class GoogleChartsService {
     formatToMonthWhenCompare( data: any ): string[] {
         if ( Object.keys( data ).length > 0 ) {
             for ( let columnIndex of reportColumnType.month ) {
-                data[columnIndex] = (this.momentService.formatMonth( moment( new Date( data[columnIndex] ) ), this.momentService.longDateFormat )).toString();
+                console.log(data[columnIndex] );
+                data[columnIndex] = (this.momentService.formatMonth( moment( new Date( data[columnIndex] ) ), this.momentService.longMonthFormat )).toString();
             }
             return data;
         }
