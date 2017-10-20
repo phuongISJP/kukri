@@ -253,7 +253,7 @@ export class GoogleChartsService {
      * @param {enum} The column columns definition.
      * @return {GoogleTableOptions} Generated google charts table options.
      */
-    getTableOptions( report: any[], columnNames: string[], isRangeComparison: boolean = false ) {
+    getTableOptions( report: any[], columnNames: string[], isRangeComparison: boolean = false ) : GoogleTableOptions{
         let data: any[][] = this.jsonArrayToDataTable( report, columnNames );
         let dateColumnIndexNumbers: number[] = this.getColumnsDateIndex(  columnNames );
         let monthColumnIndexNumbers: number[] = this.getColumnsMonthIndex(  columnNames );
