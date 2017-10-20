@@ -36,7 +36,7 @@ import {
     reportColumnType,
     reportFontColor,
     reportChangeTitle,
-    googleChartTableGroupRowsColor
+    googleChartTableGroupOfRowsColor
 } from '../../constants';
 import { LocalizationService } from './localization.service';
 import percentage = reportColumnType.percentage;
@@ -147,26 +147,26 @@ export class GoogleChartsService {
         let changedArrayElement: string[];
         let changedRateArrayElement: string[];
         for ( let index = 0; index < length; index++ ) {
-            let dateMaskedReportA: string[] = this.formatToDateWhenCompare( this.cloneObject( report[index] ) );
-            let dateMaskedReportB: string[] = this.formatToDateWhenCompare( this.cloneObject( comparisonReport[index] ) );
-            let monthMaskedReportA: string[] = this.formatToMonthWhenCompare( this.cloneObject( dateMaskedReportA ) );
-            let monthMaskedReportB: string[] = this.formatToMonthWhenCompare( this.cloneObject( dateMaskedReportB ) );
-            let percentageMaskedReportA: string[] = this.formatToPercentageWhenCompare( this.cloneObject( monthMaskedReportA ) );
-            let percentageMaskedReportB: string[] = this.formatToPercentageWhenCompare( this.cloneObject( monthMaskedReportB ) );
+            let dateTransformedReport: string[] = this.formatToDateWhenCompare( this.cloneObject( report[index] ) );
+            let dateTransformedComparisonReport: string[] = this.formatToDateWhenCompare( this.cloneObject( comparisonReport[index] ) );
+            let monthTransformedReport: string[] = this.formatToMonthWhenCompare( this.cloneObject( dateTransformedReport ) );
+            let monthTransformedComparisonReport: string[] = this.formatToMonthWhenCompare( this.cloneObject( dateTransformedComparisonReport ) );
+            let percentageTransformedReport: string[] = this.formatToPercentageWhenCompare( this.cloneObject( monthTransformedReport ) );
+            let percentageTransformedComparisonReport: string[] = this.formatToPercentageWhenCompare( this.cloneObject( monthTransformedComparisonReport ) );
             if ( !report[index] || report[index].length == 0 ) {
-                dataTable.push( percentageMaskedReportB );
+                dataTable.push( percentageTransformedComparisonReport );
                 continue;
             }
             if ( !comparisonReport[index] || comparisonReport[index].length == 0 ) {
-                dataTable.push( percentageMaskedReportA );
+                dataTable.push( percentageTransformedReport );
                 continue;
             }
-            let backgroundColorCode: string = this.getColorBaseOnIndex( index );
-            let htmlWrappedReportA: string[] = this.wrapHtmlTagToArray( percentageMaskedReportA, backgroundColorCode );
-            let htmlWrappedReportB: string[] = this.wrapHtmlTagToArray( percentageMaskedReportB, backgroundColorCode );
+            let backgroundColorCode: string = index % 2 == 0 ? googleChartTableGroupOfRowsColor.even : googleChartTableGroupOfRowsColor.odd;
+            let htmlWrappedReport: string[] = this.wrapHtmlTagToArray( percentageTransformedReport, backgroundColorCode );
+            let htmlWrappedComparisonReport: string[] = this.wrapHtmlTagToArray( percentageTransformedComparisonReport, backgroundColorCode );
 
-            dataTable.push( htmlWrappedReportA );
-            dataTable.push( htmlWrappedReportB );
+            dataTable.push( htmlWrappedReport );
+            dataTable.push( htmlWrappedComparisonReport );
             changedArrayElement = [];
             changedRateArrayElement = [];
             let isFirstColumnIndex: boolean = true;
@@ -213,19 +213,6 @@ export class GoogleChartsService {
             dataTable.push( changedRateArrayElement );
         }
         return dataTable;
-    }
-
-    /**
-     * Base on index of row we get
-     * @param index
-     * @returns {string}
-     */
-    getColorBaseOnIndex( index: number ): string {
-        if ( index % 2 == 0 ) {
-            return googleChartTableGroupRowsColor.even
-        } else {
-            return googleChartTableGroupRowsColor.odd
-        }
     }
 
     /**
