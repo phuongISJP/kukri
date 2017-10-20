@@ -56,7 +56,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
-        private translate: TranslateService,
+        private translateService: TranslateService,
         protected googleChartsService: GoogleChartsService,
         protected reportService: ReportService,
         protected localizationService: LocalizationService,
@@ -168,7 +168,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
     }
 
     updateReportTableAndChartOnLanguageChange() {
-        this.translate.onLangChange.subscribe( () => {
+        this.translateService.onLangChange.subscribe( () => {
             if ( this.tableOptions ) {
                 this.bothReportAndComparedReport = this.googleChartsService.addBothPeriodsReportsToDataTable( this.report, this.comparisonReport );
                 this.drawTable();

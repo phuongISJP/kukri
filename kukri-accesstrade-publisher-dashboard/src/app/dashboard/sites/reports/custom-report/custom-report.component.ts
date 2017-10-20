@@ -26,7 +26,7 @@ import {
     FileService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { TranslateService, LangChangeEvent } from 'ng2-translate';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'custom-report.component.html'
@@ -58,7 +58,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
-        private translate: TranslateService,
+        private translateService: TranslateService,
         protected googleChartsService: GoogleChartsService,
         protected reportService: ReportService,
         protected localizationService: LocalizationService,
@@ -171,7 +171,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
     }
 
     updateReportTableAndChartOnLanguageChange(){
-        this.translate.onLangChange.subscribe(() => {
+        this.translateService.onLangChange.subscribe(() => {
             if(this.tableOptions){
                 this.bothReportAndComparedReport = this.googleChartsService.addBothPeriodsReportsToDataTable(this.report, this.comparisonReport);
                 this.drawTable();
