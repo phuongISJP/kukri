@@ -770,7 +770,6 @@ export class GoogleChartsService {
     formatToMonthWhenCompare( data: any ): string[] {
         if ( Object.keys( data ).length > 0 ) {
             for ( let columnIndex of reportColumnType.month ) {
-                console.log(data[columnIndex] );
                 data[columnIndex] = (this.momentService.formatMonth( moment( new Date( data[columnIndex] ) ), this.momentService.longMonthFormat )).toString();
             }
             return data;
