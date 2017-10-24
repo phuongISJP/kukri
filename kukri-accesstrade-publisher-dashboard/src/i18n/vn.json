@@ -374,7 +374,7 @@
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
   "Quick Link": "Link nhanh",
   "Failed to show/copy the quick link.": "Sao chép link thất bại",
-  "show_quick_link_alert_success:": "Đã copy link  {{show_quick_link_url}}",
+  "show_quick_link_alert_success": "Đã copy link  {{show_quick_link_url}}",
   "Quick Link URL": "Link nhanh URL",
   "No quick link is available for this campaign.": "Không có Link nhanh nào cho Campaign này.",
 

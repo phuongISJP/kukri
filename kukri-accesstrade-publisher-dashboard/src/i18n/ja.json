@@ -374,7 +374,7 @@
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
   "Quick Link": "Quick Link",
   "Failed to show/copy the quick link.": "quick Linkの参照またはコピーができませんでした。",
-  "show_quick_link_alert_success:": "{{show_quick_link_url}}のURLがコピーされました。",
+  "show_quick_link_alert_success": "{{show_quick_link_url}}のURLがコピーされました。",
   "Quick Link URL": "Quick LinkのURL",
   "No quick link is available for this campaign.": "このキャンペーンで利用できるQuick Linkがありません。",
 

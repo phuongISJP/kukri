@@ -374,7 +374,7 @@
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
   "Quick Link": "ลิงก์ด่วน",
   "Failed to show/copy the quick link.": "การแสดง/คัดลอกลิงก์ด่วนล้มเหลว",
-  "show_quick_link_alert_success:": "URL ของ {{show_quick_link_url}} ได้ถูกคัดลอก",
+  "show_quick_link_alert_success": "URL ของ {{show_quick_link_url}} ได้ถูกคัดลอก",
   "Quick Link URL": "URL ลิงก์ด่วน",
   "No quick link is available for this campaign.": "ไม่มีลิงค์พร้อมใช้สำหรับแคมเปญนี้",
 
