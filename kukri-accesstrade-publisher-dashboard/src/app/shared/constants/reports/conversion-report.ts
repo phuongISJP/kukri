@@ -12,14 +12,14 @@ export module conversionStatusIconClass {
 export const fixedExportHeaders: {[key: string]: string} = {
     siteName: "Site",
     campaignName: "Campaign Name",
-    verificationId: "Transaction Id",
+    verificationId: "Transaction ID",
     status: "Status",
     clickTime: "Click Time",
     conversionTime: "Conversion Time",
-    confirmationTime: "Approved Date",
+    confirmationTime: "Confirmation Time",
     creativeId: "Creative Id",
-    reward: "Reward Amount",
+    reward: "Reward",
     transactionAmount: "Total Price",
-    conversionId: "seqNo",
+    conversionId: "Sequence Number",
     sessionId: "Session ID",
 };

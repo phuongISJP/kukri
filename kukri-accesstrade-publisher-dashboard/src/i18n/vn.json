@@ -431,12 +431,11 @@
   "Page size": "Kích thước trang",
   "Click Date": "Ngày click",
   "Approved Date": "Ngày được chấp nhận",
-  "Creative Id": "Mã creative ",
+  "Creative ID": "Mã creative ",
   "Reward Amount": "Hoa hồng",
   "Total Price": "Tổng giá",
   "seqNo": "Số SEQ",
   "Session ID": "Mã Session",
-  "Transaction Id": "Mã giao dịch",
 
   "__DAILY CREATIVE REPORT__": "daily-creative-report.component.html",
   "Daily": "Thường nhật",
