@@ -103,6 +103,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.addAllParametersNameToHeader(this.conversionReports);
         let dataWithFlattenedParameters: { [index: number]: Object } = this.flattenParametersOf(this.conversionReports);
         let flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(dataWithFlattenedParameters, "products");
+        
         let dataForExport: { [index: number]: Object } = this.addHeadersToExportData(flattenData, this.exportHeaders);
 
         let localizationParameters: { [key: string]: string } = {};
@@ -140,6 +141,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     }
 
     addHeadersToExportData(flattenedData: { [index: number]: Object }, exportHeader: { [key: string]: string }): { [index: number]: Object } {
+        
         let exportData: { [index: number]: Object } = [];
         let exportDataIndex: number = 1;
         exportData[0] = this.localizeExportHeader(exportHeader);
