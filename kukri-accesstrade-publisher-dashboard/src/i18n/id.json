@@ -435,6 +435,7 @@
   "Total Price": "Harga Total",
   "seqNo": "Nomor Urutan",
   "Session ID": "SessionID",
+  "Transaction Id": "Id Transaksi",
 
   "__DAILY CREATIVE REPORT__": "daily-creative-report.component.html",
   "Daily": "Harian",

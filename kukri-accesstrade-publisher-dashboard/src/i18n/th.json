@@ -436,6 +436,7 @@
   "Total Price": "ราคาสุทธิ",
   "seqNo": "เลข SEQ",
   "Session ID": "Session ID",
+  "Transaction Id": "Transaction Id",
 
   "__DAILY CREATIVE REPORT__": "daily-creative-report.component.html",
   "Daily": "รายวัน",

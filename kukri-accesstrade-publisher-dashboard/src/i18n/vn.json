@@ -436,6 +436,7 @@
   "Total Price": "Tổng giá",
   "seqNo": "Số SEQ",
   "Session ID": "Mã Session",
+  "Transaction Id": "Mã giao dịch",
 
   "__DAILY CREATIVE REPORT__": "daily-creative-report.component.html",
   "Daily": "Thường nhật",
