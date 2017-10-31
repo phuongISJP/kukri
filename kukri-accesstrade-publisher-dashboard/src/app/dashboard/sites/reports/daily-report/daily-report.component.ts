@@ -3,7 +3,8 @@ import {
     DailyReports,
     DailyReport,
     DailyReportConditions,
-    GoogleTableOptions
+    GoogleTableOptions,
+    BaseReport
 } from '../../../../shared/models';
 import {
     dailyReportChartSeriesNames,
@@ -29,16 +30,18 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
 
 @Component( {
-    templateUrl: 'daily-report.component.html'
+templateUrl: 'daily-report.component.html'
 } )
-
 export class DailyReportComponent extends DateBasedReportComponent {
+    readonly  theFirstColumnKeyName: string = 'date';
     conditions: DailyReportConditions;
     dailyReportTableColumnNames = dailyReportTableColumnNames;
     exportFileLocalizationNames = exportFileLocalizationNames;
     // Goolge charts table
     report: DailyReport[];
     bothReportAndComparedReport: DailyReport[];
+    changeAmount: BaseReport[] = [];
+    changeRate: BaseReport[] = [];
     reportForDownloading: DailyReport[];
     comparisonReport: DailyReport[];
     tableOptions: GoogleTableOptions;
@@ -50,17 +53,16 @@ export class DailyReportComponent extends DateBasedReportComponent {
     comparisonChartSeriesName: string;
     chartOptions: GoogleTableOptions;
     currentTablePageSize: number;
-
     constructor( creativeService: CreativeService,
-        siteService: SiteService,
-        campaignService: CampaignService,
-        dateRangePickerService: DateRangePickerService,
-        momentService: MomentService,
-        private translateService: TranslateService,
-        protected googleChartsService: GoogleChartsService,
-        protected reportService: ReportService,
-        protected localizationService: LocalizationService,
-        protected fileService: FileService ) {
+                 siteService: SiteService,
+                 campaignService: CampaignService,
+                 dateRangePickerService: DateRangePickerService,
+                 momentService: MomentService,
+                 private translateService: TranslateService,
+                 protected googleChartsService: GoogleChartsService,
+                 protected reportService: ReportService,
+                 protected localizationService: LocalizationService,
+                 protected fileService: FileService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
@@ -116,9 +118,11 @@ export class DailyReportComponent extends DateBasedReportComponent {
                 this.isInDateRangeComparison = Object.keys( dailyReports.comparisonReport ).length > 0 ? this.conditions.isDateRangeComparison : false;
                 if ( this.isInDateRangeComparison ) {
                     this.comparisonReport = dailyReports.comparisonReport;
+                    this.changeAmount = dailyReports.changeAmount;
+                    this.changeRate = dailyReports.changeRate;
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
-                    this.bothReportAndComparedReport = this.googleChartsService.addBothPeriodsReportsToDataTable( this.report, this.comparisonReport );
-                    this.reportForDownloading = this.googleChartsService.stripMultiHtmlWrapper(this.bothReportAndComparedReport);
+                    this.bothReportAndComparedReport = this.googleChartsService.createComparisonReportDataTable( this.report, this.comparisonReport, this.changeAmount, this.changeRate, this.theFirstColumnKeyName );
+                    this.reportForDownloading = this.googleChartsService.stripMultiHtmlWrapper( this.bothReportAndComparedReport );
                 } else {
                     this.reportForDownloading = this.comparisonReport = dailyReports.report;
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
@@ -136,7 +140,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
 
     drawTable() {
         if ( this.isInDateRangeComparison ) {
-            this.tableOptions = this.googleChartsService.getTableOptions( this.bothReportAndComparedReport, dailyReportTableColumnNames,  this.isInDateRangeComparison );
+            this.tableOptions = this.googleChartsService.getTableOptions( this.bothReportAndComparedReport, dailyReportTableColumnNames, this.isInDateRangeComparison );
         } else {
             this.tableOptions = this.googleChartsService.getTableOptions( this.report, dailyReportTableColumnNames );
         }
@@ -170,7 +174,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
     updateReportTableAndChartOnLanguageChange() {
         this.translateService.onLangChange.subscribe( () => {
             if ( this.tableOptions ) {
-                this.bothReportAndComparedReport = this.googleChartsService.addBothPeriodsReportsToDataTable( this.report, this.comparisonReport );
+                this.bothReportAndComparedReport = this.googleChartsService.createComparisonReportDataTable( this.report, this.comparisonReport, this.changeAmount, this.changeRate, this.theFirstColumnKeyName );
                 this.drawTable();
                 this.drawComparisonChart();
             }

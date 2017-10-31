@@ -1,3 +1,4 @@
+export * from './base-report.model'
 export * from './creative-report';
 export * from './custom-report';
 export * from './daily-report';
