@@ -368,10 +368,10 @@ export class GoogleChartsService {
                 
                 if (columnName == reportColumnName[reportColumnName.creativeId] || columnName == reportColumnName[reportColumnName.creativeName]) {
                     let campaignNameEncoded: string = encodeURIComponent(creativeReports[i].campaignName);
-                    let createNameEncoded: string = encodeURIComponent(creativeReports[i].creativeName);
+                    let creativeNameEncoded: string = encodeURIComponent(creativeReports[i].creativeName);
                     dataTableArray[i].push( {
                         v: creativeReports[i][columnName], 
-                        f: `<a href="/#/dashboard/sites/reports/creative/daily/${creativeReports[i].campaignId}/${campaignNameEncoded}/${creativeReports[i].creativeId}/${createNameEncoded}">${creativeReports[i][columnName]}</a>`
+                        f: `<a href="/#/dashboard/sites/reports/creative/daily/${creativeReports[i].campaignId}/${campaignNameEncoded}/${creativeReports[i].creativeId}/${creativeNameEncoded}">${creativeReports[i][columnName]}</a>`
                     });
                 } else {
                     dataTableArray[i].push( creativeReports[i][columnName] );
