@@ -789,16 +789,16 @@ export class GoogleChartsService {
                 gridlines: googleChartsComboChartVAixsGridlinesOptions,
                 format: yAxisFormat
             },
-                {
-                    title: comparisonSeriesNameDisplay,
-                    textStyle: { color: googleChartsComboChartComparisonSeriesColor },
-                    viewWindow: {
-                        min: 0,
-                        max: maxYAxisValue
-                    },
-                    gridlines: googleChartsComboChartVAixsGridlinesOptions,
-                    format: yAxisFormat
-                }];
+            {
+                title: comparisonSeriesNameDisplay,
+                textStyle: { color: googleChartsComboChartComparisonSeriesColor },
+                viewWindow: {
+                    min: 0,
+                    max: maxYAxisValue
+                },
+                gridlines: googleChartsComboChartVAixsGridlinesOptions,
+                format: yAxisFormat
+            }];
         } else {
 
             return [{
@@ -811,16 +811,16 @@ export class GoogleChartsService {
                 gridlines: googleChartsComboChartVAixsGridlinesOptions,
                 format: this.generateYAxisFormat( isColumnPercentageType )
             },
-                {
-                    title: comparisonSeriesNameDisplay,
-                    textStyle: { color: googleChartsComboChartComparisonSeriesColor },
-                    viewWindow: {
-                        min: 0,
-                        max: this.generateYAxisMax( comparisonValues, isComparisonColumnPercentageType )
-                    },
-                    gridlines: googleChartsComboChartVAixsGridlinesOptions,
-                    format: this.generateYAxisFormat( isComparisonColumnPercentageType )
-                }];
+            {
+                title: comparisonSeriesNameDisplay,
+                textStyle: { color: googleChartsComboChartComparisonSeriesColor },
+                viewWindow: {
+                    min: 0,
+                    max: this.generateYAxisMax( comparisonValues, isComparisonColumnPercentageType )
+                },
+                gridlines: googleChartsComboChartVAixsGridlinesOptions,
+                format: this.generateYAxisFormat( isComparisonColumnPercentageType )
+            }];
         }
     }
 
