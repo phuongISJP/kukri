@@ -132,90 +132,36 @@ export class GoogleChartsService {
      * @param theFirstColumnKeyName - the first column name that should
      * @returns {any} - dataTable that include comparison report, change amount and change rate.
      */
-
     createComparisonReportDataTable( report: any, comparisonReport: any, changeAmount: BaseReport[], changeRate: BaseReport[], theFirstColumnKeyName: string ) {
         let dataTableComparisonPartLength: number = report.length > comparisonReport.length ? report.length : comparisonReport.length;
         let dataTable: any = [];
         if ( dataTableComparisonPartLength > 0 ) {
             let additionChangedTitle = this.localizationService.localize( reportChangeTitle.change );
             for ( let index: number = 0; index < dataTableComparisonPartLength; index++ ) {
-                let transformedReport: string[] = [];
-                let transformedComparisonReport: string[] = [];
+                let formattedReport: string[] = [];
+                let formattedComparisonReport: string[] = [];
                 if ( !report[index] && Object.keys( comparisonReport[index] ).length > 0 ) {
-                    dataTable.push( this.reportTransformer( this.cloneObject( comparisonReport[index] ) ) );
+                    dataTable.push( this.formatReport( this.cloneObject( comparisonReport[index] ) ) );
                 } else if ( !comparisonReport[index] && Object.keys( report[index] ).length > 0 ) {
-                    dataTable.push( this.reportTransformer( this.cloneObject( report[index] ) ) );
+                    dataTable.push( this.formatReport( this.cloneObject( report[index] ) ) );
                 } else {
-                    transformedComparisonReport = this.reportTransformer( this.cloneObject( comparisonReport[index] ) );
-                    transformedReport = this.reportTransformer( this.cloneObject( comparisonReport[index] ) )
+                    formattedComparisonReport = this.formatReport( this.cloneObject( comparisonReport[index] ) );
+                    formattedReport = this.formatReport( this.cloneObject( report[index] ) );
                     let backgroundColorCode: string = index % 2 == 0 ? googleChartTableGroupOfRowsColor.even : googleChartTableGroupOfRowsColor.odd;
-                    let transformedChangeAmount: string[] = this.formatToPercentageWhenCompare( this.cloneObject( changeAmount[index] ) );
-                    let transformedChangeRate: string[] = this.formatAllToPercentage( this.cloneObject( changeRate[index] ) );
-                    this.setTextColorAndWrapHtmlTag( transformedChangeAmount, backgroundColorCode );
-                    this.setTextColorAndWrapHtmlTag( transformedChangeRate, backgroundColorCode );
-                    this.setValueArrayAndWrapHtmlTag( transformedChangeAmount, theFirstColumnKeyName, additionChangedTitle, backgroundColorCode );
-                    this.setValueArrayAndWrapHtmlTag( transformedChangeRate, theFirstColumnKeyName, `${additionChangedTitle}%`, backgroundColorCode );
-                    dataTable.push( this.wrapHtmlTagToArray( transformedReport, backgroundColorCode ) );
-                    dataTable.push( this.wrapHtmlTagToArray( transformedComparisonReport, backgroundColorCode ) );
-                    dataTable.push( transformedChangeAmount );
-                    dataTable.push( transformedChangeRate );
+                    let formattedChangeAmount: string[] = this.formatToPercentageForChangeAmount( this.cloneObject( changeAmount[index] ) );
+                    let formattedChangeRate: string[] = this.formatAllToPercentageForChangeRate( this.cloneObject( changeRate[index] ) );
+                    this.setTextColorAndWrapHtmlTag( formattedChangeAmount, backgroundColorCode );
+                    this.setTextColorAndWrapHtmlTag( formattedChangeRate, backgroundColorCode );
+                    formattedChangeAmount[theFirstColumnKeyName] = this.wrapHtmlTagAndSetBackgroundColor( additionChangedTitle, backgroundColorCode );
+                    formattedChangeRate[theFirstColumnKeyName] = this.wrapHtmlTagAndSetBackgroundColor( `${additionChangedTitle}%`, backgroundColorCode );
+                    dataTable.push( this.wrapHtmlTagToArray( formattedReport, backgroundColorCode ) );
+                    dataTable.push( this.wrapHtmlTagToArray( formattedComparisonReport, backgroundColorCode ) );
+                    dataTable.push( formattedChangeAmount );
+                    dataTable.push( formattedChangeRate );
                 }
             }
         }
         return dataTable;
-    }
-
-    /**
-     * Base on value of data element, set text color and background color.
-     * @param data
-     * @param backgroundColor
-     */
-    setTextColorAndWrapHtmlTag(data: string[], backgroundColor: string){
-        for(let index in data){
-            if(Number(String(data[index]).replace(/\%/, '')) == 0){
-                data[index] = this.wrapHtmlTagAndSetBackgroundColor( googleChartsTableEmptyValue, backgroundColor );
-            }else if(String(data[index]).match(/^\-/)){
-                data[index] = this.wrapHtmlTagAndSetBackgroundColor(data[index], backgroundColor, reportFontColor.red );
-            }else{
-                data[index] = this.wrapHtmlTagAndSetBackgroundColor( '+' + data[index], backgroundColor, reportFontColor.green );
-            }
-        }
-    }
-
-    /**
-     * Set value for Array base on given index.
-     * @param data - input array
-     * @param index - position
-     * @param value - value
-     * @param backgroundColor - background color code
-     */
-    setValueArrayAndWrapHtmlTag( data: any[], index: any, value: any, backgroundColor: string) {
-        data[index] = this.wrapHtmlTagAndSetBackgroundColor(value, backgroundColor) ;
-    }
-
-    /**
-     * Transform some colunm
-     * @param reportItem
-     * @returns {string[]}
-     */
-    reportTransformer(reportItem: any){
-        let dateTransformedReport: string[] = this.formatToDateWhenCompare( reportItem );
-        let monthTransformedReport: string[] = this.formatToMonthWhenCompare( dateTransformedReport );
-        return this.formatToPercentageWhenCompare( monthTransformedReport );
-    }
-
-    /**
-     *
-     * @param report - report data
-     * @param colorCode - color code
-     * @report wrappedHtmlTagString - element after get HTML tag wrapped
-     */
-    wrapHtmlTagToArray( report: any[], colorCode: string ){
-        let wrappedHtmlTagString: string[] = [];
-        for(let index in report){
-            wrappedHtmlTagString[index] = this.wrapHtmlTagAndSetBackgroundColor( report[index], colorCode );
-        }
-        return wrappedHtmlTagString;
     }
 
     /**
@@ -731,44 +677,6 @@ export class GoogleChartsService {
         }
     }
 
-    formatToDateWhenCompare( data: any ): string[] {
-        if ( Object.keys( data ).length > 0 ) {
-            for ( let columnIndex of reportColumnType.date ) {
-                data[columnIndex] = (this.momentService.formatDate( moment( new Date( data[columnIndex] ) ), this.momentService.longDateFormat )).toString();
-            }
-            return data;
-        }
-        return null
-    }
-
-    formatToMonthWhenCompare( data: any ): string[] {
-        if ( Object.keys( data ).length > 0 ) {
-            for ( let columnIndex of reportColumnType.month ) {
-                data[columnIndex] = (this.momentService.formatMonth( moment( new Date( data[columnIndex] ) ), this.momentService.longMonthFormat )).toString();
-            }
-            return data;
-        }
-        return null;
-    }
-
-    formatToPercentageWhenCompare( data: any): string[] {
-        if ( Object.keys( data ).length > 0 ) {
-            for ( let columnIndex of reportColumnType.percentage ) {
-                data[columnIndex] = this.percentPipe.transform( Number( data[columnIndex] ), googleChartsTablePercentageNumberFormat );
-            }
-            return data;
-        }
-        return null;
-    }
-
-    formatAllToPercentage(data: any): string[] {
-        for(let index in data){
-            data[index] = this.percentPipe.transform( Number( data[index] ), googleChartsTablePercentageNumberFormat );
-        }
-        return data;
-    }
-
-
     /**
      * Format the data of target column to a month
      * @param {any[][]} A data array for data table.
@@ -797,6 +705,69 @@ export class GoogleChartsService {
         });
     }
 
+    private formatToDateWhenCompare( data: any ): string[] {
+        if ( Object.keys( data ).length > 0 ) {
+            for ( let columnIndex of reportColumnType.date ) {
+                data[columnIndex] = (this.momentService.formatDate( moment( new Date( data[columnIndex] ) ), this.momentService.longDateFormat )).toString();
+            }
+            return data;
+        }
+        return null
+    }
+
+    private formatToMonthWhenCompare( data: any ): string[] {
+        if ( Object.keys( data ).length > 0 ) {
+            for ( let columnIndex of reportColumnType.month ) {
+                data[columnIndex] = (this.momentService.formatMonth( moment( new Date( data[columnIndex] ) ), this.momentService.longMonthFormat )).toString();
+            }
+            return data;
+        }
+        return null;
+    }
+
+    private formatToPercentageForChangeAmount( data: any ): string[] {
+        if ( Object.keys( data ).length > 0 ) {
+            for ( let columnIndex of reportColumnType.percentage ) {
+                data[columnIndex] = this.percentPipe.transform( Number( data[columnIndex] ), googleChartsTablePercentageNumberFormat );
+            }
+            return data;
+        }
+        return null;
+    }
+
+    private formatAllToPercentageForChangeRate( data: any ): string[] {
+        for ( let index in data ) {
+            data[index] = this.percentPipe.transform( Number( data[index] ), googleChartsTablePercentageNumberFormat );
+        }
+        return data;
+    }
+
+    private setTextColorAndWrapHtmlTag( data: string[], backgroundColor: string ) {
+        for ( let index in data ) {
+            if ( Number( String( data[index] ).replace( /\%/, '' ) ) == 0 ) {
+                data[index] = this.wrapHtmlTagAndSetBackgroundColor( googleChartsTableEmptyValue, backgroundColor );
+            } else if ( String( data[index] ).match( /^\-/ ) ) {
+                data[index] = this.wrapHtmlTagAndSetBackgroundColor( data[index], backgroundColor, reportFontColor.red );
+            } else {
+                data[index] = this.wrapHtmlTagAndSetBackgroundColor( '+' + data[index], backgroundColor, reportFontColor.green );
+            }
+        }
+    }
+
+    private formatReport( reportItem: any ) {
+        let dateTransformedReport: string[] = this.formatToDateWhenCompare( reportItem );
+        let monthTransformedReport: string[] = this.formatToMonthWhenCompare( dateTransformedReport );
+        return this.formatToPercentageForChangeAmount( monthTransformedReport );
+    }
+
+    private wrapHtmlTagToArray( report: any[], colorCode: string ) {
+        let wrappedHtmlTagString: string[] = [];
+        for ( let index in report ) {
+            wrappedHtmlTagString[index] = this.wrapHtmlTagAndSetBackgroundColor( report[index], colorCode );
+        }
+        return wrappedHtmlTagString;
+    }
+
     private generateVAxesOptionsForComparisonChart( data: any[][], isColumnPercentageType: boolean, isComparisonColumnPercentageType: boolean, seriesNameDisplay: string, comparisonSeriesNameDisplay: string, isTheSameSeries: boolean ): any {
         let values: number[] = this.getColumnValuesByColumnIndex( data, [googleChartsComboChartColumn.column] );
         let comparisonValues: number[] = this.getColumnValuesByColumnIndex( data, [googleChartsComboChartColumn.comparisonColumn] );
@@ -815,16 +786,16 @@ export class GoogleChartsService {
                 gridlines: googleChartsComboChartVAixsGridlinesOptions,
                 format: yAxisFormat
             },
-            {
-                title: comparisonSeriesNameDisplay,
-                textStyle: { color: googleChartsComboChartComparisonSeriesColor },
-                viewWindow: {
-                    min: 0,
-                    max: maxYAxisValue
-                },
-                gridlines: googleChartsComboChartVAixsGridlinesOptions,
-                format: yAxisFormat
-            }];
+                {
+                    title: comparisonSeriesNameDisplay,
+                    textStyle: { color: googleChartsComboChartComparisonSeriesColor },
+                    viewWindow: {
+                        min: 0,
+                        max: maxYAxisValue
+                    },
+                    gridlines: googleChartsComboChartVAixsGridlinesOptions,
+                    format: yAxisFormat
+                }];
         } else {
 
             return [{
@@ -837,16 +808,16 @@ export class GoogleChartsService {
                 gridlines: googleChartsComboChartVAixsGridlinesOptions,
                 format: this.generateYAxisFormat( isColumnPercentageType )
             },
-            {
-                title: comparisonSeriesNameDisplay,
-                textStyle: { color: googleChartsComboChartComparisonSeriesColor },
-                viewWindow: {
-                    min: 0,
-                    max: this.generateYAxisMax( comparisonValues, isComparisonColumnPercentageType )
-                },
-                gridlines: googleChartsComboChartVAixsGridlinesOptions,
-                format: this.generateYAxisFormat( isComparisonColumnPercentageType )
-            }];
+                {
+                    title: comparisonSeriesNameDisplay,
+                    textStyle: { color: googleChartsComboChartComparisonSeriesColor },
+                    viewWindow: {
+                        min: 0,
+                        max: this.generateYAxisMax( comparisonValues, isComparisonColumnPercentageType )
+                    },
+                    gridlines: googleChartsComboChartVAixsGridlinesOptions,
+                    format: this.generateYAxisFormat( isComparisonColumnPercentageType )
+                }];
         }
     }
 
@@ -867,7 +838,7 @@ export class GoogleChartsService {
         let columnValues: number[] = new Array( data.length );
 
         for ( let i: number = 0; i < data.length; i++ ) {
-            for ( let columnIndex of columnIndexes) {
+            for ( let columnIndex of columnIndexes ) {
                 columnValues[i] = data[i][columnIndex];
             }
         }
@@ -923,7 +894,7 @@ export class GoogleChartsService {
     }
 
     private wrapHtmlTagAndSetBackgroundColor( value: ( string | number),
-        colorCode: string, textColorCode: string = '' ): string {
+                                              colorCode: string, textColorCode: string = '' ): string {
         let spanTag: HTMLElement = document.createElement( 'span' );
         spanTag.style.backgroundColor = colorCode;
         spanTag.style.display = 'block';
@@ -978,11 +949,11 @@ export class GoogleChartsService {
         return percentageColumnIndexNumbers;
     }
 
-    private cloneObject(originalObject: any): any{
+    private cloneObject( originalObject: any ): any {
         let cloneObj = {};
-        for (let attribute in originalObject) {
-            if (originalObject[attribute] instanceof Object) {
-                cloneObj[attribute] = this.cloneObject(originalObject[attribute]);
+        for ( let attribute in originalObject ) {
+            if ( originalObject[attribute] instanceof Object ) {
+                cloneObj[attribute] = this.cloneObject( originalObject[attribute] );
             } else {
                 cloneObj[attribute] = originalObject[attribute];
             }
