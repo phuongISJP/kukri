@@ -124,6 +124,33 @@ export class GoogleChartsService {
     }
 
     /**
+     * Get google charts table options.
+     * @param {any[]} report - A json array.
+     * @param {string[]} columnNames - The column names of the table.
+     * @param {boolean} isPeriodComparison - is comparing report with any other period?
+     * @return {GoogleTableOptions} - Generated google charts table options.
+     */
+    getTableOptions( report: any[], columnNames: string[], isPeriodComparison: boolean = false ): GoogleTableOptions {
+        let data: any[][] = this.jsonArrayToDataTable( report, columnNames );
+        if ( !isPeriodComparison ) {
+            let dateColumnIndexNumbers: number[] = this.getColumnsDateIndex( columnNames );
+            let monthColumnIndexNumbers: number[] = this.getColumnsMonthIndex( columnNames );
+            let percentageColumnIndexNumbers: number[] = this.getColumnsPercentageIndex( columnNames );
+            this.formatToDate( data, dateColumnIndexNumbers );
+            this.formatToMonth( data, monthColumnIndexNumbers );
+            this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
+        }
+        let translatedColumnNames = columnNames.slice();
+        this.localizationService.localizeMultiple( translatedColumnNames );
+        data.unshift( translatedColumnNames );
+        return {
+            chartType: googleChartsTable.chartType,
+            dataTable: data,
+            options: googleChartsTable.options
+        };
+    }
+
+    /**
      * Add report and comparisonReport to 1, for showing up in dataTable
      * @param report - dataTable of original report
      * @param comparisonReport - dataTable of addition report
@@ -182,33 +209,6 @@ export class GoogleChartsService {
     }
 
     /**
-     * Get google charts table options.
-     * @param {any[]} report - A json array.
-     * @param {string[]} columnNames - The column names of the table.
-     * @param {boolean} isPeriodComparison - is comparing report with any other period?
-     * @return {GoogleTableOptions} - Generated google charts table options.
-     */
-    getTableOptions( report: any[], columnNames: string[], isPeriodComparison: boolean = false ) : GoogleTableOptions{
-        let data: any[][] = this.jsonArrayToDataTable( report, columnNames );
-        if ( !isPeriodComparison ) {
-            let dateColumnIndexNumbers: number[] = this.getColumnsDateIndex(  columnNames );
-            let monthColumnIndexNumbers: number[] = this.getColumnsMonthIndex(  columnNames );
-            let percentageColumnIndexNumbers: number[] = this.getColumnsPercentageIndex( columnNames );
-            this.formatToDate( data, dateColumnIndexNumbers );
-            this.formatToMonth( data, monthColumnIndexNumbers );
-            this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
-        }
-        let translatedColumnNames = columnNames.slice();
-        this.localizationService.localizeMultiple( translatedColumnNames );
-        data.unshift( translatedColumnNames );
-        return {
-            chartType: googleChartsTable.chartType,
-            dataTable: data,
-            options: googleChartsTable.options
-        };
-    }
-
-    /**
      * Get google charts creative table options.
      * @param {CreativeReport[]} A json array.
      * @return {GoogleTableOptions} Generated google charts creative table options.
@@ -224,8 +224,8 @@ export class GoogleChartsService {
         }
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let translatedTableColumnNames = creativeReportTableColumnNames.slice();
-        this.localizationService.localizeMultiple(translatedTableColumnNames);
-        data.unshift(translatedTableColumnNames);
+        this.localizationService.localizeMultiple( translatedTableColumnNames );
+        data.unshift( translatedTableColumnNames );
 
         return {
             chartType: googleChartsTable.chartType,
@@ -250,8 +250,8 @@ export class GoogleChartsService {
         }
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let translatedTableColumnNames = monthlyDeviceReportTableColumnNames.slice();
-        this.localizationService.localizeMultiple(translatedTableColumnNames);
-        data.unshift( translatedTableColumnNames);
+        this.localizationService.localizeMultiple( translatedTableColumnNames );
+        data.unshift( translatedTableColumnNames );
 
         return {
             chartType: googleChartsTable.chartType,
@@ -275,8 +275,8 @@ export class GoogleChartsService {
         }
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let translatedTableColumnNames = dailyDeviceReportTableColumnNames.slice();
-        this.localizationService.localizeMultiple(translatedTableColumnNames);
-        data.unshift(translatedTableColumnNames);
+        this.localizationService.localizeMultiple( translatedTableColumnNames );
+        data.unshift( translatedTableColumnNames );
         return {
             chartType: googleChartsTable.chartType,
             dataTable: data,
@@ -380,11 +380,11 @@ export class GoogleChartsService {
 
         let percentageColumnIndexes: number[] = [];
         if ( isColumnPercentageType ) {
-            percentageColumnIndexes = Array.from(new Array(deviceReportDeviceTypes.length)).map((v,i)=> i + googleChartsLineChartColumn.column1);
+            percentageColumnIndexes = Array.from( new Array( deviceReportDeviceTypes.length ) ).map( ( v, i ) => i + googleChartsLineChartColumn.column1 );
         }
         options.vAxes = this.generateVAxesOptions( data, isColumnPercentageType, percentageColumnIndexes );
 
-        data.unshift( ([chartMajorAxis]).concat(deviceReportDeviceTypes) );
+        data.unshift( ([chartMajorAxis]).concat( deviceReportDeviceTypes ) );
 
         return {
             chartType: googleChartsLineChart.chartType,
@@ -406,10 +406,10 @@ export class GoogleChartsService {
 
             for ( let columnName of columnNames ) {
                 if ( String( jsonArray[i][columnName] ).length > 0 ) {
-                    dataTableArray[i].push( String( jsonArray[i][columnName] ) );
+                    dataTableArray[i].push( jsonArray[i][columnName] );
                 }
             }
-        };
+        }
         return dataTableArray;
     }
 
@@ -426,11 +426,11 @@ export class GoogleChartsService {
 
             for ( let columnName of creativeReportTableColumnNames ) {
 
-                if (columnName == reportColumnName[reportColumnName.creativeId] || columnName == reportColumnName[reportColumnName.creativeName]) {
+                if ( columnName == reportColumnName[reportColumnName.creativeId] || columnName == reportColumnName[reportColumnName.creativeName] ) {
                     dataTableArray[i].push( {
                         v: creativeReports[i][columnName],
                         f: `<a href="/#/dashboard/sites/reports/creative/daily/${creativeReports[i].campaignId}/${creativeReports[i].campaignName}/${creativeReports[i].creativeId}/${creativeReports[i].creativeName}">${creativeReports[i][columnName]}</a>`
-                    });
+                    } );
                 } else {
                     dataTableArray[i].push( creativeReports[i][columnName] );
                 }
@@ -457,8 +457,8 @@ export class GoogleChartsService {
                 let monthInLongFormat: string = this.momentService.getMonthOfDateWithFormat( monthInDefaultFormat, this.momentService.longMonthFormat );
 
                 let month: Object = {
-                        v: monthlyDeviceReports[i].month,
-                        f: `<a href="/#/dashboard/sites/reports/device/daily/${monthInDefaultFormat}">${monthInLongFormat}</a>`
+                    v: monthlyDeviceReports[i].month,
+                    f: `<a href="/#/dashboard/sites/reports/device/daily/${monthInDefaultFormat}">${monthInLongFormat}</a>`
                 };
 
                 for ( let columnName of monthlyDeviceReportTableColumnNames ) {
@@ -469,7 +469,7 @@ export class GoogleChartsService {
                     }
                 }
             }
-        };
+        }
 
         return dataTableArray;
     }
@@ -486,7 +486,10 @@ export class GoogleChartsService {
 
             for ( let j: number = 0; j < deviceReportDeviceTypes.length; j++ ) {
                 dataTableArray[i * deviceReportDeviceTypes.length + j] = [];
-                let date: Object = { v: dailyDeviceReports[i].date, f: this.momentService.formatDate( this.momentService.getMomentDate(dailyDeviceReports[i].date.toString()), this.momentService.mediumDateFormat ) };
+                let date: Object = {
+                    v: dailyDeviceReports[i].date,
+                    f: this.momentService.formatDate( this.momentService.getMomentDate( dailyDeviceReports[i].date.toString() ), this.momentService.mediumDateFormat )
+                };
 
                 for ( let columnName of dailyDeviceReportTableColumnNames ) {
                     if ( columnName == reportColumnName[reportColumnName.date] ) {
@@ -496,7 +499,7 @@ export class GoogleChartsService {
                     }
                 }
             }
-        };
+        }
 
         return dataTableArray;
     }
@@ -700,9 +703,9 @@ export class GoogleChartsService {
      * @param {number} Index of the specific column.
      */
     sortDataDescending( data: any[][], columnIndex: number ): void {
-        data.sort( function( a, b ) {
+        data.sort( function ( a, b ) {
             return ( a[columnIndex] < b[columnIndex] ? 1 : ( a[columnIndex] > b[columnIndex] ? -1 : 0 ) );
-        });
+        } );
     }
 
     private formatToDateWhenCompare( data: any ): string[] {
