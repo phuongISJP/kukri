@@ -163,7 +163,6 @@ export class GoogleChartsService {
         let dataTableComparisonPartLength: number = report.length > comparisonReport.length ? report.length : comparisonReport.length;
         let dataTable: any = [];
         if ( dataTableComparisonPartLength > 0 ) {
-            let additionChangedTitle = this.localizationService.localize( reportChangeTitle.change );
             for ( let index: number = 0; index < dataTableComparisonPartLength; index++ ) {
                 let formattedReport: string[] = [];
                 let formattedComparisonReport: string[] = [];
@@ -175,12 +174,8 @@ export class GoogleChartsService {
                     formattedComparisonReport = this.formatReport( this.cloneObject( comparisonReport[index] ) );
                     formattedReport = this.formatReport( this.cloneObject( report[index] ) );
                     let backgroundColorCode: string = index % 2 == 0 ? googleChartTableGroupOfRowsColor.even : googleChartTableGroupOfRowsColor.odd;
-                    let formattedChangeAmount: string[] = this.formatToPercentageForChangeAmount( this.cloneObject( changeAmount[index] ) );
-                    let formattedChangeRate: string[] = this.formatAllToPercentageForChangeRate( this.cloneObject( changeRate[index] ) );
-                    this.setTextColorAndWrapHtmlTag( formattedChangeAmount, backgroundColorCode );
-                    this.setTextColorAndWrapHtmlTag( formattedChangeRate, backgroundColorCode );
-                    formattedChangeAmount[theFirstColumnKeyName] = this.wrapHtmlTagAndSetBackgroundColor( additionChangedTitle, backgroundColorCode );
-                    formattedChangeRate[theFirstColumnKeyName] = this.wrapHtmlTagAndSetBackgroundColor( `${additionChangedTitle}%`, backgroundColorCode );
+                    let formattedChangeAmount: string[] = this.formatForChangeAmount( this.cloneObject( changeAmount[index] ), theFirstColumnKeyName, backgroundColorCode );
+                    let formattedChangeRate: string[] = this.formatForChangeRate( this.cloneObject( changeRate[index] ), theFirstColumnKeyName, backgroundColorCode );
                     dataTable.push( this.wrapHtmlTagToArray( formattedReport, backgroundColorCode ) );
                     dataTable.push( this.wrapHtmlTagToArray( formattedComparisonReport, backgroundColorCode ) );
                     dataTable.push( formattedChangeAmount );
@@ -708,6 +703,22 @@ export class GoogleChartsService {
         } );
     }
 
+    private formatForChangeAmount( data: any, theFirstColumnKeyName: string, backgroundColorCode: string ): string[] {
+        let additionChangedTitle = this.localizationService.localize( reportChangeTitle.change );
+        let formattedChangeAmount = this.formatToPercentageForChangeAmount( data );
+        this.setTextColorAndWrapHtmlTag( formattedChangeAmount, backgroundColorCode );
+        formattedChangeAmount[theFirstColumnKeyName] = this.wrapHtmlTagAndSetBackgroundColor( additionChangedTitle, backgroundColorCode );
+        return formattedChangeAmount;
+    }
+
+    private formatForChangeRate( data: any, theFirstColumnKeyName: string, backgroundColorCode: string ): string[] {
+        let additionChangedTitle = this.localizationService.localize( reportChangeTitle.change );
+        let formattedChangeRate = this.formatToPercentageForChangeRate( data );
+        this.setTextColorAndWrapHtmlTag( formattedChangeRate, backgroundColorCode );
+        formattedChangeRate[theFirstColumnKeyName] = this.wrapHtmlTagAndSetBackgroundColor( `${additionChangedTitle}%`, backgroundColorCode );
+        return formattedChangeRate;
+    }
+
     private formatToDateWhenCompare( data: any ): string[] {
         if ( Object.keys( data ).length > 0 ) {
             for ( let columnIndex of reportColumnType.date ) {
@@ -738,7 +749,7 @@ export class GoogleChartsService {
         return null;
     }
 
-    private formatAllToPercentageForChangeRate( data: any ): string[] {
+    private formatToPercentageForChangeRate( data: any ): string[] {
         for ( let index in data ) {
             data[index] = this.percentPipe.transform( Number( data[index] ), googleChartsTablePercentageNumberFormat );
         }
