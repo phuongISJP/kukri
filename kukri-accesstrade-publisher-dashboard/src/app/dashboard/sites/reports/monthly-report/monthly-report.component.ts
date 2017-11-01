@@ -14,6 +14,7 @@ import {
     localStorageName,
     monthlyReportDefaultFromMonthsBefore,
     exportFileLocalizationNames,
+    columnNameForChangeTitle
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -34,9 +35,7 @@ import { TranslateService } from 'ng2-translate';
 } )
 
 export class MonthlyReportComponent extends MonthBasedReportComponent {
-    readonly theFirstColumnKeyName: string = 'month';
     conditions: MonthlyReportConditions;
-
     // Goolge charts table
     report: MonthlyReport[];
     comparisonReport: MonthlyReport[];
@@ -122,7 +121,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
                     this.changeAmount = monthlyReports.changeAmount;
                     this.changeRate = monthlyReports.changeRate;
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
-                    this.bothReportAndComparedReport = this.googleChartsService.createComparisonReportDataTable( this.report, this.comparisonReport, this.changeAmount, this.changeRate, this.theFirstColumnKeyName );
+                    this.bothReportAndComparedReport = this.googleChartsService.createComparisonReportDataTable( this.report, this.comparisonReport, this.changeAmount, this.changeRate, columnNameForChangeTitle.month );
                     this.reportForDownloading = this.googleChartsService.stripMultiHtmlWrapper( this.bothReportAndComparedReport );
                 } else {
                     this.reportForDownloading = this.comparisonReport = monthlyReports.report;
@@ -177,7 +176,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     updateReportTableAndChartOnLanguageChange() {
         this.translateService.onLangChange.subscribe( () => {
             if ( this.tableOptions ) {
-                this.bothReportAndComparedReport = this.googleChartsService.createComparisonReportDataTable( this.report, this.comparisonReport, this.changeAmount, this.changeRate, this.theFirstColumnKeyName );
+                this.bothReportAndComparedReport = this.googleChartsService.createComparisonReportDataTable( this.report, this.comparisonReport, this.changeAmount, this.changeRate, columnNameForChangeTitle.month );
                 this.drawTable();
                 this.drawComparisonChart();
             }

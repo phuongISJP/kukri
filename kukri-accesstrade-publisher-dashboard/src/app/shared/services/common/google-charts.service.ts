@@ -156,10 +156,10 @@ export class GoogleChartsService {
      * @param comparisonReport - dataTable of addition report
      * @param changeAmount - Delta value between report and comparisonReport
      * @param changeRate - The percentage of change value;
-     * @param theFirstColumnKeyName - the first column name that should
+     * @param columnNameForChangeTitle - the first column name that should
      * @returns {any} - dataTable that include comparison report, change amount and change rate.
      */
-    createComparisonReportDataTable( report: any, comparisonReport: any, changeAmount: BaseReport[], changeRate: BaseReport[], theFirstColumnKeyName: string ) {
+    createComparisonReportDataTable( report: any, comparisonReport: any, changeAmount: BaseReport[], changeRate: BaseReport[], columnNameForChangeTitle: string ) {
         let dataTableComparisonPartLength: number = report.length > comparisonReport.length ? report.length : comparisonReport.length;
         let dataTable: any = [];
         if ( dataTableComparisonPartLength > 0 ) {
@@ -174,8 +174,8 @@ export class GoogleChartsService {
                     formattedComparisonReport = this.formatReport( this.cloneObject( comparisonReport[index] ) );
                     formattedReport = this.formatReport( this.cloneObject( report[index] ) );
                     let backgroundColorCode: string = index % 2 == 0 ? googleChartTableGroupOfRowsColor.even : googleChartTableGroupOfRowsColor.odd;
-                    let formattedChangeAmount: string[] = this.formatForChangeAmount( this.cloneObject( changeAmount[index] ), theFirstColumnKeyName, backgroundColorCode );
-                    let formattedChangeRate: string[] = this.formatForChangeRate( this.cloneObject( changeRate[index] ), theFirstColumnKeyName, backgroundColorCode );
+                    let formattedChangeAmount: string[] = this.formatChangeAmount( this.cloneObject( changeAmount[index] ), columnNameForChangeTitle, backgroundColorCode );
+                    let formattedChangeRate: string[] = this.formatChangeRate( this.cloneObject( changeRate[index] ), columnNameForChangeTitle, backgroundColorCode );
                     dataTable.push( this.wrapHtmlTagToArray( formattedReport, backgroundColorCode ) );
                     dataTable.push( this.wrapHtmlTagToArray( formattedComparisonReport, backgroundColorCode ) );
                     dataTable.push( formattedChangeAmount );
@@ -703,19 +703,19 @@ export class GoogleChartsService {
         } );
     }
 
-    private formatForChangeAmount( data: any, theFirstColumnKeyName: string, backgroundColorCode: string ): string[] {
+    private formatChangeAmount( data: any, columnNameForChangeTitle: string, backgroundColorCode: string ): string[] {
         let additionChangedTitle = this.localizationService.localize( reportChangeTitle.change );
         let formattedChangeAmount = this.formatToPercentageForChangeAmount( data );
         this.setTextColorAndWrapHtmlTag( formattedChangeAmount, backgroundColorCode );
-        formattedChangeAmount[theFirstColumnKeyName] = this.wrapHtmlTagAndSetBackgroundColor( additionChangedTitle, backgroundColorCode );
+        formattedChangeAmount[columnNameForChangeTitle] = this.wrapHtmlTagAndSetBackgroundColor( additionChangedTitle, backgroundColorCode );
         return formattedChangeAmount;
     }
 
-    private formatForChangeRate( data: any, theFirstColumnKeyName: string, backgroundColorCode: string ): string[] {
+    private formatChangeRate( data: any, columnNameForChangeTitle: string, backgroundColorCode: string ): string[] {
         let additionChangedTitle = this.localizationService.localize( reportChangeTitle.change );
         let formattedChangeRate = this.formatToPercentageForChangeRate( data );
         this.setTextColorAndWrapHtmlTag( formattedChangeRate, backgroundColorCode );
-        formattedChangeRate[theFirstColumnKeyName] = this.wrapHtmlTagAndSetBackgroundColor( `${additionChangedTitle}%`, backgroundColorCode );
+        formattedChangeRate[columnNameForChangeTitle] = this.wrapHtmlTagAndSetBackgroundColor( `${additionChangedTitle}%`, backgroundColorCode );
         return formattedChangeRate;
     }
 
