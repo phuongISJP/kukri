@@ -13,7 +13,9 @@ import {
     localStorageName,
     dailyReportDefaultFromDateDaysBeforeToday,
     exportFileLocalizationNames,
-    columnNameForChangeTitle
+    columnNameForChangeTitle,
+    tablePageSizes,
+    numberOfElementComparisonReportGroup
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -110,6 +112,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
 
         this.reportService.getCustomReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
             ( customReports: CustomReports ) => {
+                this.report = customReports.report;
                 this.saveConditions( localStorageName.customReport );
                 if ( !this.report || this.report.length == 0 ) {
                     this.isLoading = false;
@@ -123,7 +126,6 @@ export class CustomReportComponent extends DateBasedReportComponent {
                     this.changeRate = customReports.changeRate;
                     this.bothReportAndComparedReport = this.googleChartsService.createComparisonReportDataTable( this.report, this.comparisonReport, this.changeAmount, this.changeRate, columnNameForChangeTitle.date );
                     this.reportForDownloading = this.googleChartsService.createComparisonReportForDownloadingFromDataTable( this.bothReportAndComparedReport.slice() );
-                    console.log(this.reportForDownloading);
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
                 } else {
                     this.reportForDownloading = this.comparisonReport = customReports.report;
@@ -132,7 +134,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
 
                 this.drawTable();
                 this.drawComparisonChart();
-
+                this.setTablePageSize( tablePageSizes[0] );
                 this.isLoading = false;
             },
             error => {
@@ -143,17 +145,25 @@ export class CustomReportComponent extends DateBasedReportComponent {
     }
 
     drawTable() {
-        if(this.isInDateRangeComparison){
+        if ( this.isInDateRangeComparison ) {
             this.tableOptions = this.googleChartsService.getTableOptions( this.bothReportAndComparedReport, customReportTableColumnNames, this.isInDateRangeComparison );
         }
-        else{
+        else {
             this.tableOptions = this.googleChartsService.getTableOptions( this.report, customReportTableColumnNames );
         }
-        this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 
-    setTablePageSize(size: number): void {
-        this.tableOptions.options.pageSize = size;
+    setTablePageSize( size: number ): void {
+        if ( this.isInDateRangeComparison ) {
+            if ( size > this.changeRate.length ) {
+                this.tableOptions.options.pageSize = (this.changeRate.length * numberOfElementComparisonReportGroup) + (size - this.changeRate.length);
+            } else {
+                this.tableOptions.options.pageSize = (size * numberOfElementComparisonReportGroup);
+            }
+        } else {
+            this.tableOptions.options.pageSize = size;
+        }
+        this.currentTablePageSize = size;
         this.drawTable();
     }
 

@@ -14,7 +14,9 @@ import {
     localStorageName,
     dailyReportDefaultFromDateDaysBeforeToday,
     exportFileLocalizationNames,
-    columnNameForChangeTitle
+    columnNameForChangeTitle,
+    tablePageSizes,
+    numberOfElementComparisonReportGroup
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -129,6 +131,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
                 }
                 this.drawComparisonChart();
                 this.drawTable();
+                this.setTablePageSize( tablePageSizes[0] );
                 this.isLoading = false;
             },
             error => {
@@ -144,11 +147,19 @@ export class DailyReportComponent extends DateBasedReportComponent {
         } else {
             this.tableOptions = this.googleChartsService.getTableOptions( this.report, dailyReportTableColumnNames );
         }
-        this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 
     setTablePageSize( size: number ): void {
-        this.tableOptions.options.pageSize = size;
+        if ( this.isInDateRangeComparison ) {
+            if ( size > this.changeRate.length ) {
+                this.tableOptions.options.pageSize = (this.changeRate.length * numberOfElementComparisonReportGroup) + (size - this.changeRate.length);
+            } else {
+                this.tableOptions.options.pageSize = (size * numberOfElementComparisonReportGroup);
+            }
+        } else {
+            this.tableOptions.options.pageSize = size;
+        }
+        this.currentTablePageSize = size;
         this.drawTable();
     }
 

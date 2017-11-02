@@ -12,6 +12,6 @@ export module googleChartsTable {
     };
 };
 export module googleChartTableGroupOfRowsColor {
-    export const odd: string = 'rgb(255, 255, 255, 0.9)';
-    export const even: string = 'rgba(230, 235, 245, 0.5)';
+    export const odd: string = 'rgba(255, 255, 255, 0.6)';
+    export const even: string = 'rgba(230, 235, 245, 0.6)';
 }

@@ -36,7 +36,8 @@ import {
     reportColumnType,
     reportFontColor,
     reportChangeTitle,
-    googleChartTableGroupOfRowsColor
+    googleChartTableGroupOfRowsColor,
+    fractionalDigitCountInExportedReport
 } from '../../constants';
 import { LocalizationService } from './localization.service';
 import percentage = reportColumnType.percentage;
@@ -202,7 +203,7 @@ export class GoogleChartsService {
     private stripMultiHtmlWrapper( report: any ): string[][] {
         let stripedReport: any[] = [];
         for ( let reportRow of report ) {
-            let stripedReportArrayElement: {} = {};
+            let stripedReportArrayElement: any[] = [];
             for ( let index in reportRow ) {
                 stripedReportArrayElement[index] = this.stripHtmlElement( reportRow[index] );
             }
@@ -218,10 +219,10 @@ export class GoogleChartsService {
             for ( let index in reportRow ) {
                 realValueElement = reportRow;
                 if ( reportRow[index] && reportRow[index].match( /\d\%/ ) ) {
-                    realValueElement[index] = Math.round(Number( reportRow[index].replace( /\%/, '' ) )*100)/10000;
+                    realValueElement[index] = Math.round( Number( reportRow[index].replace( /\%/, '' ) ) * 100 ) / Math.pow( 10, fractionalDigitCountInExportedReport );
                 }
             }
-            realReportValue.push(realValueElement);
+            realReportValue.push( realValueElement );
         }
         return realReportValue;
     }
