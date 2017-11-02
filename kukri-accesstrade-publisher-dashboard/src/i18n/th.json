@@ -431,11 +431,12 @@
   "Page size": "ขนาดของหน้า",
   "Click Date": "วันที่คลิ๊ก",
   "Approved Date": "วันอนุมัติ",
-  "Creative Id": "ไอดีแบนเนอร์",
+  "Creative ID": "ไอดีแบนเนอร์",
   "Reward Amount": "จำนวนผลตอบแทน",
   "Total Price": "ราคาสุทธิ",
   "seqNo": "เลข SEQ",
   "Session ID": "Session ID",
+  "Sequence Number": "ลำดับรายการ",
 
   "__DAILY CREATIVE REPORT__": "daily-creative-report.component.html",
   "Daily": "รายวัน",

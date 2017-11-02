@@ -432,11 +432,12 @@
   "Page size": "Page size",
   "Click Date": "Click Date",
   "Approved Date": "Approved Date",
-  "Creative Id": "Creative Id",
+  "Creative ID": "Creative ID",
   "Reward Amount": "Reward Amount",
   "Total Price": "Total Price",
   "seqNo": "seqNo",
   "Session ID": "Session ID",
+  "Sequence Number": "Sequence Number",
 
   "__DAILY CREATIVE REPORT__": "daily-creative-report.component.html",
   "Daily": "Daily",

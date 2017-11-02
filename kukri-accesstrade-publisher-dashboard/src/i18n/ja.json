@@ -435,11 +435,12 @@
   "Page size": "1ページのデータ数",
   "Click Date": "クリック日",
   "Approved Date": "承認日",
-  "Creative Id": "クリエイティブID",
+  "Creative ID": "クリエイティブID",
   "Reward Amount": "報酬金額",
   "Total Price": "合計金額",
   "seqNo": "seq番号",
   "Session ID": "セッションID",
+  "Sequence Number": "シーケンスナンバー",
 
   "__CUSTOM REPORT__": "custom-report.component.html",
   "Custom Report": "カスタムレポート",

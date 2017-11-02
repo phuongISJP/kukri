@@ -430,11 +430,12 @@
   "Page size": "Ukuran",
   "Click Date": "Tanggal Klik",
   "Approved Date": "Tanggal Persetujuan Action",
-  "Creative Id": "Kreativitas ID",
+  "Creative ID": "Kreativitas ID",
   "Reward Amount": "Jumlah Reward",
   "Total Price": "Harga Total",
   "seqNo": "Nomor Urutan",
   "Session ID": "SessionID",
+  "Sequence Number": "Nomor Urutan",
 
   "__DAILY CREATIVE REPORT__": "daily-creative-report.component.html",
   "Daily": "Harian",
