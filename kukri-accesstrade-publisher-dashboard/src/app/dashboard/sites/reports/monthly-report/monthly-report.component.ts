@@ -43,7 +43,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     changeRate: BaseReport[] = [];
     tableOptions: GoogleTableOptions;
     bothReportAndComparedReport: MonthlyReport[];
-    reportForDownloading: MonthlyReport[];
+    reportForDownloading: any[];
 
     // Goolge charts chart
     chartMajorAxis: string;
@@ -122,7 +122,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
                     this.changeRate = monthlyReports.changeRate;
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
                     this.bothReportAndComparedReport = this.googleChartsService.createComparisonReportDataTable( this.report, this.comparisonReport, this.changeAmount, this.changeRate, columnNameForChangeTitle.month );
-                    this.reportForDownloading = this.googleChartsService.stripMultiHtmlWrapper( this.bothReportAndComparedReport );
+                    this.reportForDownloading = this.googleChartsService.createComparisonReportForDownloadingFromDataTable( this.bothReportAndComparedReport.slice() );
                 } else {
                     this.reportForDownloading = this.comparisonReport = monthlyReports.report;
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
@@ -143,6 +143,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     drawTable() {
         if ( this.isInMonthRangeComparison ) {
             this.tableOptions = this.googleChartsService.getTableOptions( this.bothReportAndComparedReport, monthlyReportTableColumnNames, this.isInMonthRangeComparison );
+
         } else {
             this.tableOptions = this.googleChartsService.getTableOptions( this.report, monthlyReportTableColumnNames );
         }

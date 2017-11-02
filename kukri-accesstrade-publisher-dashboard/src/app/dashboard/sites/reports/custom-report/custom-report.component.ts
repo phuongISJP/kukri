@@ -42,7 +42,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
     bothReportAndComparedReport: CustomReport[];
     changeAmount: BaseReport[] = [];
     changeRate: BaseReport[] = [];
-    reportForDownloading: CustomReport[];
+    reportForDownloading: any[];
     comparisonReport: CustomReport[];
     tableOptions: GoogleTableOptions;
 
@@ -110,7 +110,6 @@ export class CustomReportComponent extends DateBasedReportComponent {
 
         this.reportService.getCustomReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
             ( customReports: CustomReports ) => {
-                this.report = customReports.report;
                 this.saveConditions( localStorageName.customReport );
                 if ( !this.report || this.report.length == 0 ) {
                     this.isLoading = false;
@@ -123,7 +122,8 @@ export class CustomReportComponent extends DateBasedReportComponent {
                     this.changeAmount = customReports.changeAmount;
                     this.changeRate = customReports.changeRate;
                     this.bothReportAndComparedReport = this.googleChartsService.createComparisonReportDataTable( this.report, this.comparisonReport, this.changeAmount, this.changeRate, columnNameForChangeTitle.date );
-                    this.reportForDownloading = this.googleChartsService.stripMultiHtmlWrapper( this.bothReportAndComparedReport );
+                    this.reportForDownloading = this.googleChartsService.createComparisonReportForDownloadingFromDataTable( this.bothReportAndComparedReport.slice() );
+                    console.log(this.reportForDownloading);
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
                 } else {
                     this.reportForDownloading = this.comparisonReport = customReports.report;

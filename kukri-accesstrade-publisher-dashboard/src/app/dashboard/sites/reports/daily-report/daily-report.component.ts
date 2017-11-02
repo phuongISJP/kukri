@@ -42,7 +42,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
     bothReportAndComparedReport: DailyReport[];
     changeAmount: BaseReport[] = [];
     changeRate: BaseReport[] = [];
-    reportForDownloading: DailyReport[];
+    reportForDownloading: any[];
     comparisonReport: DailyReport[];
     tableOptions: GoogleTableOptions;
 
@@ -122,7 +122,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
                     this.changeRate = dailyReports.changeRate;
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
                     this.bothReportAndComparedReport = this.googleChartsService.createComparisonReportDataTable( this.report, this.comparisonReport, this.changeAmount, this.changeRate, columnNameForChangeTitle.date );
-                    this.reportForDownloading = this.googleChartsService.stripMultiHtmlWrapper( this.bothReportAndComparedReport );
+                    this.reportForDownloading = this.googleChartsService.createComparisonReportForDownloadingFromDataTable( this.bothReportAndComparedReport.slice() );
                 } else {
                     this.reportForDownloading = this.comparisonReport = dailyReports.report;
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];

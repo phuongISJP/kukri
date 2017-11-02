@@ -132,6 +132,8 @@ export class GoogleChartsService {
      */
     getTableOptions( report: any[], columnNames: string[], isPeriodComparison: boolean = false ): GoogleTableOptions {
         let data: any[][] = this.jsonArrayToDataTable( report, columnNames );
+        let googleChartTableOptions: {} = googleChartsTable.options;
+        googleChartTableOptions['sort'] = 'disable';
         if ( !isPeriodComparison ) {
             let dateColumnIndexNumbers: number[] = this.getColumnsDateIndex( columnNames );
             let monthColumnIndexNumbers: number[] = this.getColumnsMonthIndex( columnNames );
@@ -139,6 +141,7 @@ export class GoogleChartsService {
             this.formatToDate( data, dateColumnIndexNumbers );
             this.formatToMonth( data, monthColumnIndexNumbers );
             this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
+            googleChartTableOptions['sort'] = 'enable';
         }
         let translatedColumnNames = columnNames.slice();
         this.localizationService.localizeMultiple( translatedColumnNames );
@@ -146,7 +149,7 @@ export class GoogleChartsService {
         return {
             chartType: googleChartsTable.chartType,
             dataTable: data,
-            options: googleChartsTable.options
+            options: googleChartTableOptions
         };
     }
 
@@ -187,12 +190,17 @@ export class GoogleChartsService {
     }
 
     /**
-     *  Remove values in report that dedicate change of report and are wrapped with Html tag
-     * @param report
-     * @returns {any}
+     * Remove values in report that dedicate change of report and are wrapped with Html tag
+     * and remove % and give its real value.
+     * @param report - dataTable.
      */
-    stripMultiHtmlWrapper( report: any ) {
-        let stripedReport: any = [];
+    createComparisonReportForDownloadingFromDataTable( report: any ) {
+        let nonHtmlWrapperReport = this.stripMultiHtmlWrapper( report );
+        return this.removePercentageAndGiveBackRealValue( nonHtmlWrapperReport );
+    }
+
+    private stripMultiHtmlWrapper( report: any ): string[][] {
+        let stripedReport: any[] = [];
         for ( let reportRow of report ) {
             let stripedReportArrayElement: {} = {};
             for ( let index in reportRow ) {
@@ -201,6 +209,21 @@ export class GoogleChartsService {
             stripedReport.push( stripedReportArrayElement );
         }
         return stripedReport;
+    }
+
+    private removePercentageAndGiveBackRealValue( report: string[][] ) {
+        let realReportValue: (string | number) [][] = [];
+        for ( let reportRow of report ) {
+            let realValueElement: (string | number) [] = [];
+            for ( let index in reportRow ) {
+                realValueElement = reportRow;
+                if ( reportRow[index] && reportRow[index].match( /\d\%/ ) ) {
+                    realValueElement[index] = Math.round(Number( reportRow[index].replace( /\%/, '' ) )*100)/10000;
+                }
+            }
+            realReportValue.push(realValueElement);
+        }
+        return realReportValue;
     }
 
     /**
