@@ -200,33 +200,6 @@ export class GoogleChartsService {
         return this.removePercentageAndGiveBackRealValue( nonHtmlWrapperReport );
     }
 
-    private stripMultiHtmlWrapper( report: any ): string[][] {
-        let stripedReport: any[] = [];
-        for ( let reportRow of report ) {
-            let stripedReportArrayElement: any[] = [];
-            for ( let index in reportRow ) {
-                stripedReportArrayElement[index] = this.stripHtmlElement( reportRow[index] );
-            }
-            stripedReport.push( stripedReportArrayElement );
-        }
-        return stripedReport;
-    }
-
-    private removePercentageAndGiveBackRealValue( report: string[][] ) {
-        let realReportValue: (string | number) [][] = [];
-        for ( let reportRow of report ) {
-            let realValueElement: (string | number) [] = [];
-            for ( let index in reportRow ) {
-                realValueElement = reportRow;
-                if ( reportRow[index] && reportRow[index].match( /\d\%/ ) ) {
-                    realValueElement[index] = Math.round( Number( reportRow[index].replace( /\%/, '' ) ) * 100 ) / Math.pow( 10, fractionalDigitCountInExportedReport );
-                }
-            }
-            realReportValue.push( realValueElement );
-        }
-        return realReportValue;
-    }
-
     /**
      * Get google charts creative table options.
      * @param {CreativeReport[]} A json array.
@@ -725,6 +698,33 @@ export class GoogleChartsService {
         data.sort( function ( a, b ) {
             return ( a[columnIndex] < b[columnIndex] ? 1 : ( a[columnIndex] > b[columnIndex] ? -1 : 0 ) );
         } );
+    }
+
+    private stripMultiHtmlWrapper( report: any ): string[][] {
+        let stripedReport: any[] = [];
+        for ( let reportRow of report ) {
+            let stripedReportArrayElement: any[] = [];
+            for ( let index in reportRow ) {
+                stripedReportArrayElement[index] = this.stripHtmlElement( reportRow[index] );
+            }
+            stripedReport.push( stripedReportArrayElement );
+        }
+        return stripedReport;
+    }
+
+    private removePercentageAndGiveBackRealValue( report: string[][] ) {
+        let realReportValue: (string | number) [][] = [];
+        for ( let reportRow of report ) {
+            let realValueElement: (string | number) [] = [];
+            for ( let index in reportRow ) {
+                realValueElement = reportRow;
+                if ( reportRow[index] && reportRow[index].match( /\d\%/ ) ) {
+                    realValueElement[index] = Math.round( Number( reportRow[index].replace( /\%/, '' ) ) * 100 ) / Math.pow( 10, fractionalDigitCountInExportedReport );
+                }
+            }
+            realReportValue.push( realValueElement );
+        }
+        return realReportValue;
     }
 
     private formatChangeAmount( data: any, columnNameForChangeTitle: string, backgroundColorCode: string ): string[] {
