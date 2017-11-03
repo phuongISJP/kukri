@@ -54,7 +54,8 @@ export class UpdateAccountDetailsComponent {
         this.publisherAccountService.getAccount().subscribe(
             account => {
                 this.accountType = account.accountType;
-                if (accountTypes.INDIVIDUAL == accountTypes[this.accountType]) {
+                if (accountTypes.INDIVIDUAL == accountTypes[this.accountType]
+                    || accountTypes.OVERSEAS_INDIVIDUAL == accountTypes[this.accountType]) {
                     this.individual = account;
                     this.birthday = this.individual.birthday;
                     this.isIndividual = true;
