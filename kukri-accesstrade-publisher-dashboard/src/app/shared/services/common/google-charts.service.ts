@@ -174,12 +174,16 @@ export class GoogleChartsService {
                     dataTable.push( this.formatReport( this.cloneObject( comparisonReport[index] ) ) );
                 } else if ( !comparisonReport[index] && Object.keys( report[index] ).length > 0 ) {
                     dataTable.push( this.formatReport( this.cloneObject( report[index] ) ) );
-                } else if ( changeAmount && changeRate ) {
+                } else {
                     formattedComparisonReport = this.formatReport( this.cloneObject( comparisonReport[index] ) );
                     formattedReport = this.formatReport( this.cloneObject( report[index] ) );
                     let backgroundColorCode: string = index % 2 == 0 ? googleChartTableGroupOfRowsColor.even : googleChartTableGroupOfRowsColor.odd;
-                    let formattedChangeAmount: string[] = this.formatChangeAmount( this.cloneObject( changeAmount[index] ), columnNameForChangeTitle, backgroundColorCode );
-                    let formattedChangeRate: string[] = this.formatChangeRate( this.cloneObject( changeRate[index] ), columnNameForChangeTitle, backgroundColorCode );
+                    let formattedChangeAmount: string[] = [];
+                    let formattedChangeRate: string[] = [];
+                    if ( changeAmount && changeRate ) {
+                        formattedChangeAmount = this.formatChangeAmount( this.cloneObject( changeAmount[index] ), columnNameForChangeTitle, backgroundColorCode );
+                        formattedChangeRate = this.formatChangeRate( this.cloneObject( changeRate[index] ), columnNameForChangeTitle, backgroundColorCode );
+                    }
                     dataTable.push( this.wrapHtmlTagToArray( formattedReport, backgroundColorCode ) );
                     dataTable.push( this.wrapHtmlTagToArray( formattedComparisonReport, backgroundColorCode ) );
                     dataTable.push( formattedChangeAmount );
