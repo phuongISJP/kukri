@@ -43,7 +43,8 @@
   "ALL": "すべて",
   "creative Name": "クリエイティブ名",
   "creative Id": "クリエイティブID",
-  "change": "変更",
+  "change": "増減",
+  "rate of change": "増減率",
 
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "パートナーダッシュボード",

@@ -11,6 +11,7 @@ export module reportFontColor {
 
 export module reportChangeTitle{
     export const change: string = "change";
+    export const changeRate: string = "rate of change";
 }
 
 export const numberOfElementComparisonReportGroup: number = 4;

@@ -189,6 +189,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
                 this.bothReportAndComparedReport = this.googleChartsService.createComparisonReportDataTable( this.report, this.comparisonReport, this.changeAmount, this.changeRate, columnNameForChangeTitle.month );
                 this.drawTable();
                 this.drawComparisonChart();
+                this.reportForDownloading = this.googleChartsService.createComparisonReportForDownloadingFromDataTable( this.bothReportAndComparedReport.slice() );
             }
         } );
     }

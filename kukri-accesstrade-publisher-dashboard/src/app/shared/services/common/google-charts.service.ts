@@ -738,10 +738,10 @@ export class GoogleChartsService {
     }
 
     private formatChangeRate( data: any, columnNameForChangeTitle: string, backgroundColorCode: string ): string[] {
-        let additionChangedTitle = this.localizationService.localize( reportChangeTitle.change );
+        let additionChangedTitle = this.localizationService.localize( reportChangeTitle.changeRate );
         let formattedChangeRate = this.formatToPercentageForChangeRate( data );
         this.setTextColorAndWrapHtmlTag( formattedChangeRate, backgroundColorCode );
-        formattedChangeRate[columnNameForChangeTitle] = this.wrapHtmlTagAndSetBackgroundColor( `${additionChangedTitle}%`, backgroundColorCode );
+        formattedChangeRate[columnNameForChangeTitle] = this.wrapHtmlTagAndSetBackgroundColor( additionChangedTitle, backgroundColorCode );
         return formattedChangeRate;
     }
 

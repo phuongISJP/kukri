@@ -44,6 +44,7 @@
   "creative Name": "Tên creative",
   "creative Id": "Creative Id",
   "change": "Thay đổi",
+  "rate of change": "Tỉ lệ thay đổi",
 
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "Bảng điều khiến của Publisher",
