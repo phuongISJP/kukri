@@ -170,7 +170,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     }
 
     setTablePageSize( size: number ): void {
-        if ( this.isInMonthRangeComparison ) {
+        if ( this.changeRate && this.isInMonthRangeComparison ) {
             if ( size > this.changeRate.length ) {
                 this.tableOptions.options.pageSize = (this.changeRate.length * numberOfElementComparisonReportGroup) + (size - this.changeRate.length);
             } else {

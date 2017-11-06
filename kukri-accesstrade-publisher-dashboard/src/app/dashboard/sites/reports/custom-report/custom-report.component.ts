@@ -155,7 +155,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
 
     setTablePageSize( size: number ): void {
         if ( this.isInDateRangeComparison ) {
-            if ( size > this.changeRate.length ) {
+            if ( this.changeRate && size > this.changeRate.length ) {
                 this.tableOptions.options.pageSize = (this.changeRate.length * numberOfElementComparisonReportGroup) + (size - this.changeRate.length);
             } else {
                 this.tableOptions.options.pageSize = (size * numberOfElementComparisonReportGroup);

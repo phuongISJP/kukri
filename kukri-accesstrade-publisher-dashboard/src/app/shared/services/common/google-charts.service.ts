@@ -174,7 +174,7 @@ export class GoogleChartsService {
                     dataTable.push( this.formatReport( this.cloneObject( comparisonReport[index] ) ) );
                 } else if ( !comparisonReport[index] && Object.keys( report[index] ).length > 0 ) {
                     dataTable.push( this.formatReport( this.cloneObject( report[index] ) ) );
-                } else {
+                } else if ( changeAmount && changeRate ) {
                     formattedComparisonReport = this.formatReport( this.cloneObject( comparisonReport[index] ) );
                     formattedReport = this.formatReport( this.cloneObject( report[index] ) );
                     let backgroundColorCode: string = index % 2 == 0 ? googleChartTableGroupOfRowsColor.even : googleChartTableGroupOfRowsColor.odd;
