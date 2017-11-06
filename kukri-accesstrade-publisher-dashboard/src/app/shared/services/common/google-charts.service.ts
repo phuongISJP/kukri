@@ -418,11 +418,13 @@ export class GoogleChartsService {
 
             for ( let columnName of creativeReportTableColumnNames ) {
 
-                if ( columnName == reportColumnName[reportColumnName.creativeId] || columnName == reportColumnName[reportColumnName.creativeName] ) {
+                if (columnName == reportColumnName[reportColumnName.creativeId] || columnName == reportColumnName[reportColumnName.creativeName]) {
+                    let encodedCampaignName: string = encodeURIComponent(creativeReports[i].campaignName);
+                    let encodedCreativeName: string = encodeURIComponent(creativeReports[i].creativeName);
                     dataTableArray[i].push( {
-                        v: creativeReports[i][columnName],
-                        f: `<a href="/#/dashboard/sites/reports/creative/daily/${creativeReports[i].campaignId}/${creativeReports[i].campaignName}/${creativeReports[i].creativeId}/${creativeReports[i].creativeName}">${creativeReports[i][columnName]}</a>`
-                    } );
+                        v: creativeReports[i][columnName], 
+                        f: `<a href="/#/dashboard/sites/reports/creative/daily/${creativeReports[i].campaignId}/${encodedCampaignName}/${creativeReports[i].creativeId}/${encodedCreativeName}">${creativeReports[i][columnName]}</a>`
+                    });
                 } else {
                     dataTableArray[i].push( creativeReports[i][columnName] );
                 }
@@ -719,7 +721,7 @@ export class GoogleChartsService {
             for ( let index in reportRow ) {
                 realValueElement = reportRow;
                 if ( reportRow[index] && reportRow[index].match( /\d\%/ ) ) {
-                    realValueElement[index] = Math.round( Number( reportRow[index].replace( /\%/, '' ) ) * 100 ) / Math.pow( 10, fractionalDigitCountInExportedReport );
+                    realValueElement[index] = Math.round( Number( reportRow[index].replace( /[\,\%]/g, '' ) ) * 100 ) / Math.pow( 10, fractionalDigitCountInExportedReport );
                 }
             }
             realReportValue.push( realValueElement );
