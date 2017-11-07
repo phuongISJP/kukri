@@ -6,6 +6,7 @@ import {
     SiteService,
     CampaignTabService,
 } from '../../../../shared/services';
+import { campaignTab } from '../../../../shared/constants';
 import { TranslateService } from 'ng2-translate';
 import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campaign-application.component";
 
@@ -15,6 +16,7 @@ import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campai
 
 export class RejectedCampaignsComponent extends MultiCampaignApplicationComponent {
     keyword: string;
+    campaignTab: any = campaignTab;
 
     constructor(
         protected campaignTabService: CampaignTabService,
@@ -38,5 +40,4 @@ export class RejectedCampaignsComponent extends MultiCampaignApplicationComponen
             }
         );
     }
-
 }
