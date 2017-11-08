@@ -1,4 +1,4 @@
-import { conversionStatus, deviceType } from '../../../constants/reports';
+import { deviceType } from '../../../constants/reports';
 import { BaseDailyReportConditions } from '../base-daily-report-conditions.model';
 
 export class CustomReportConditions extends BaseDailyReportConditions {

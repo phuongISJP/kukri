@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { Observable } from 'rxjs';
 import {
     CustomReports,
     CustomReport,
-    CustomReportConditions
+    CustomReportConditions,
+    GoogleTableOptions
 } from '../../../../shared/models';
 import {
     customReportChartSeriesNames,
@@ -12,7 +12,10 @@ import {
     customReportTableColumnNames,
     localStorageName,
     dailyReportDefaultFromDateDaysBeforeToday,
-    exportFileLocalizationNames
+    exportFileLocalizationNames,
+    columnNameForChangeTitle,
+    tablePageSizes,
+    numberOfElementComparisonReportGroup
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -26,7 +29,8 @@ import {
     FileService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { TranslateService, LangChangeEvent } from 'ng2-translate';
+import { TranslateService } from 'ng2-translate';
+import { BaseReport } from '../../../../shared/models/reports/base-report.model';
 
 @Component( {
     templateUrl: 'custom-report.component.html'
@@ -37,8 +41,12 @@ export class CustomReportComponent extends DateBasedReportComponent {
 
     // Goolge charts table
     report: CustomReport[];
+    bothReportAndComparedReport: CustomReport[];
+    changeAmount: BaseReport[] = [];
+    changeRate: BaseReport[] = [];
+    reportForDownloading: any[];
     comparisonReport: CustomReport[];
-    tableOptions: any;
+    tableOptions: GoogleTableOptions;
 
     // Goolge charts chart
     chartMajorAxis: string;
@@ -56,7 +64,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
-        private translate: TranslateService,
+        private translateService: TranslateService,
         protected googleChartsService: GoogleChartsService,
         protected reportService: ReportService,
         protected localizationService: LocalizationService,
@@ -111,18 +119,22 @@ export class CustomReportComponent extends DateBasedReportComponent {
                     return;
                 }
 
-                this.isInDateRangeComparison = this.conditions.isDateRangeComparison;
+                this.isInDateRangeComparison = Object.keys( customReports.comparisonReport ).length > 0 ? this.conditions.isDateRangeComparison : false;
                 if ( this.isInDateRangeComparison ) {
                     this.comparisonReport = customReports.comparisonReport;
+                    this.changeAmount = customReports.changeAmount;
+                    this.changeRate = customReports.changeRate;
+                    this.bothReportAndComparedReport = this.googleChartsService.createComparisonReportDataTable( this.report, this.comparisonReport, this.changeAmount, this.changeRate, columnNameForChangeTitle.date );
+                    this.reportForDownloading = this.googleChartsService.createComparisonReportForDownloadingFromDataTable( this.bothReportAndComparedReport.slice() );
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
                 } else {
-                    this.comparisonReport = customReports.report;
+                    this.reportForDownloading = this.comparisonReport = customReports.report;
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
                 }
 
                 this.drawTable();
                 this.drawComparisonChart();
-
+                this.setTablePageSize( tablePageSizes[0] );
                 this.isLoading = false;
             },
             error => {
@@ -133,12 +145,25 @@ export class CustomReportComponent extends DateBasedReportComponent {
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.report, customReportTableColumnNames );
-        this.currentTablePageSize = this.tableOptions.options.pageSize;
+        if ( this.isInDateRangeComparison ) {
+            this.tableOptions = this.googleChartsService.getTableOptions( this.bothReportAndComparedReport, customReportTableColumnNames, this.isInDateRangeComparison );
+        }
+        else {
+            this.tableOptions = this.googleChartsService.getTableOptions( this.report, customReportTableColumnNames );
+        }
     }
 
-    setTablePageSize(size: number): void {
-        this.tableOptions.options.pageSize = size;
+    setTablePageSize( size: number ): void {
+        if ( this.isInDateRangeComparison ) {
+            if ( this.changeRate && size > this.changeRate.length ) {
+                this.tableOptions.options.pageSize = (this.changeRate.length * numberOfElementComparisonReportGroup) + (size - this.changeRate.length);
+            } else {
+                this.tableOptions.options.pageSize = (size * numberOfElementComparisonReportGroup);
+            }
+        } else {
+            this.tableOptions.options.pageSize = size;
+        }
+        this.currentTablePageSize = size;
         this.drawTable();
     }
 
@@ -162,10 +187,12 @@ export class CustomReportComponent extends DateBasedReportComponent {
     }
 
     updateReportTableAndChartOnLanguageChange(){
-        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
+        this.translateService.onLangChange.subscribe(() => {
             if(this.tableOptions){
+                this.bothReportAndComparedReport = this.googleChartsService.createComparisonReportDataTable( this.report, this.comparisonReport, this.changeAmount, this.changeRate, columnNameForChangeTitle.date );
                 this.drawTable();
                 this.drawComparisonChart();
+                this.reportForDownloading = this.googleChartsService.createComparisonReportForDownloadingFromDataTable( this.bothReportAndComparedReport.slice() );
             }
         });
     }

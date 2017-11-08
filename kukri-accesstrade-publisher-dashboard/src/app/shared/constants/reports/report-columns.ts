@@ -55,3 +55,8 @@ export const reportChartSeriesNames: string[] = [
     reportColumnName[reportColumnName.reward],
     reportColumnName[reportColumnName.earningsPerClick]
 ];
+
+export module columnNameForChangeTitle {
+    export const date: string = reportColumnName[reportColumnName.date];
+    export const month: string = reportColumnName[reportColumnName.month];
+}

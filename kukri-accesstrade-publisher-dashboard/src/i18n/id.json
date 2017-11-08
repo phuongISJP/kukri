@@ -43,6 +43,8 @@
   "ALL": "Semua",
   "creative Name": "Nama Kreatif",
   "creative Id": "Identitas Kreatif",
+  "change": "Perubahan",
+  "rate of change": "nilai perubahan",
 
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "Dashboard Publisher",
