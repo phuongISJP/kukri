@@ -1,7 +1,7 @@
 export class IndividualAccount {
 
     public email: string;
-    public accountType: string = '';
+    public accountType: string;
     public firstName: string;
     public lastName: string;
     public gender: string;
