@@ -44,8 +44,8 @@
             <label class="col-md-2 control-label">{{"Postback" | translate}}</label>
             <div class="col-md-7 control-label text-left">
               <label class="left">
-                <span *ngIf="postback.basePostbackUrl" class="badge badge-success">{{"Enabled" | translate}}</span>
-                <span *ngIf="!postback.basePostbackUrl" class="badge badge-danger">{{"Disabled" | translate}}</span>
+                <span *ngIf="postback.postbackEnabled" class="badge badge-success">{{"Enabled" | translate}}</span>
+                <span *ngIf="!postback.postbackEnabled" class="badge badge-danger">{{"Disabled" | translate}}</span>
               </label>
             </div>
           </div>
