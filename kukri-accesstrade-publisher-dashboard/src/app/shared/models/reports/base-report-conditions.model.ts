@@ -1,4 +1,4 @@
-import { conversionStatus, deviceType } from '../../constants/reports';
+import { conversionStatus } from '../../constants/reports';
 
 export class BaseReportConditions {    
     public selectedConversionStatus: string;

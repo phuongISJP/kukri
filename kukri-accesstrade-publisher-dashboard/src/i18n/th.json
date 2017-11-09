@@ -43,6 +43,8 @@
   "ALL": "ทั้งหมด",
   "creative Name": "ชื่อครีเอทีฟ",
   "creative Id": "ครีเอทีฟไอดี",
+  "change": "เปลี่ยน",
+  "rate of change": "อัตราการเปลี่ยนแปลง",
 
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "แผงควบคุมของพับบลิชเชอร์",
@@ -431,11 +433,12 @@
   "Page size": "ขนาดของหน้า",
   "Click Date": "วันที่คลิ๊ก",
   "Approved Date": "วันอนุมัติ",
-  "Creative Id": "ไอดีแบนเนอร์",
+  "Creative ID": "ไอดีแบนเนอร์",
   "Reward Amount": "จำนวนผลตอบแทน",
   "Total Price": "ราคาสุทธิ",
   "seqNo": "เลข SEQ",
   "Session ID": "Session ID",
+  "Sequence Number": "ลำดับรายการ",
 
   "__DAILY CREATIVE REPORT__": "daily-creative-report.component.html",
   "Daily": "รายวัน",

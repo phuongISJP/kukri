@@ -43,6 +43,8 @@
   "ALL": "Tất cả",
   "creative Name": "Tên creative",
   "creative Id": "Creative Id",
+  "change": "Thay đổi",
+  "rate of change": "Tỉ lệ thay đổi",
 
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "Bảng điều khiến của Publisher",
@@ -431,11 +433,12 @@
   "Page size": "Kích thước trang",
   "Click Date": "Ngày click",
   "Approved Date": "Ngày được chấp nhận",
-  "Creative Id": "Mã creative ",
+  "Creative ID": "Mã creative ",
   "Reward Amount": "Hoa hồng",
   "Total Price": "Tổng giá",
   "seqNo": "Số SEQ",
   "Session ID": "Mã Session",
+  "Sequence Number": "Mã sequence",
 
   "__DAILY CREATIVE REPORT__": "daily-creative-report.component.html",
   "Daily": "Thường nhật",

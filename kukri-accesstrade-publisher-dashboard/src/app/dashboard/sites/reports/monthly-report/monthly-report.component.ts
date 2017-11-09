@@ -1,6 +1,11 @@
 import { Component } from '@angular/core';
-import { Observable } from 'rxjs';
-import { MonthlyReports, MonthlyReport, MonthlyReportConditions } from '../../../../shared/models';
+import {
+    MonthlyReports,
+    MonthlyReport,
+    MonthlyReportConditions,
+    GoogleTableOptions,
+    BaseReport
+} from '../../../../shared/models';
 import {
     reportColumnName,
     reportColumnType,
@@ -9,6 +14,9 @@ import {
     localStorageName,
     monthlyReportDefaultFromMonthsBefore,
     exportFileLocalizationNames,
+    columnNameForChangeTitle,
+    tablePageSizes,
+    numberOfElementComparisonReportGroup
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -22,19 +30,22 @@ import {
     LocalizationService
 } from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
-import { TranslateService, LangChangeEvent } from 'ng2-translate';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'monthly-report.component.html'
-})
+} )
 
 export class MonthlyReportComponent extends MonthBasedReportComponent {
     conditions: MonthlyReportConditions;
-
     // Goolge charts table
     report: MonthlyReport[];
     comparisonReport: MonthlyReport[];
-    tableOptions: any;
+    changeAmount: BaseReport[] = [];
+    changeRate: BaseReport[] = [];
+    tableOptions: GoogleTableOptions;
+    bothReportAndComparedReport: MonthlyReport[];
+    reportForDownloading: any[];
 
     // Goolge charts chart
     chartMajorAxis: string;
@@ -46,17 +57,16 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     exportFileLocalizationNames = exportFileLocalizationNames;
     monthlyReportTableColumnNames = monthlyReportTableColumnNames;
 
-    constructor(
-        creativeService: CreativeService,
-        siteService: SiteService,
-        campaignService: CampaignService,
-        dateRangePickerService: DateRangePickerService,
-        momentService: MomentService,
-        private translate: TranslateService,
-        protected googleChartsService: GoogleChartsService,
-        protected reportService: ReportService,
-        protected localizationService: LocalizationService,
-        protected fileService: FileService ) {
+    constructor( creativeService: CreativeService,
+         siteService: SiteService,
+         campaignService: CampaignService,
+         dateRangePickerService: DateRangePickerService,
+         momentService: MomentService,
+         private translateService: TranslateService,
+         protected googleChartsService: GoogleChartsService,
+         protected reportService: ReportService,
+         protected localizationService: LocalizationService,
+         protected fileService: FileService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.month];
@@ -107,18 +117,22 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
                     return;
                 }
 
-                this.isInMonthRangeComparison = this.conditions.isMonthRangeComparison;
+                this.isInMonthRangeComparison = Object.keys( monthlyReports.comparisonReport ).length > 0 ? this.conditions.isMonthRangeComparison : false;
                 if ( this.isInMonthRangeComparison ) {
                     this.comparisonReport = monthlyReports.comparisonReport;
+                    this.changeAmount = monthlyReports.changeAmount;
+                    this.changeRate = monthlyReports.changeRate;
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
+                    this.bothReportAndComparedReport = this.googleChartsService.createComparisonReportDataTable( this.report, this.comparisonReport, this.changeAmount, this.changeRate, columnNameForChangeTitle.month );
+                    this.reportForDownloading = this.googleChartsService.createComparisonReportForDownloadingFromDataTable( this.bothReportAndComparedReport.slice() );
                 } else {
-                    this.comparisonReport = monthlyReports.report;
+                    this.reportForDownloading = this.comparisonReport = monthlyReports.report;
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
                 }
 
                 this.drawTable();
                 this.drawComparisonChart();
-
+                this.setTablePageSize( tablePageSizes[0] );
                 this.isLoading = false;
             },
             error => {
@@ -129,8 +143,11 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.report, monthlyReportTableColumnNames );
-        this.currentTablePageSize = this.tableOptions.options.pageSize;
+        if ( this.isInMonthRangeComparison ) {
+            this.tableOptions = this.googleChartsService.getTableOptions( this.bothReportAndComparedReport, monthlyReportTableColumnNames, this.isInMonthRangeComparison );
+        } else {
+            this.tableOptions = this.googleChartsService.getTableOptions( this.report, monthlyReportTableColumnNames );
+        }
     }
 
     drawComparisonChart() {
@@ -152,18 +169,29 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
             this.isInMonthRangeComparison )
     }
 
-    setTablePageSize(size: number): void {
-        this.tableOptions.options.pageSize = size;
+    setTablePageSize( size: number ): void {
+        if ( this.changeRate && this.isInMonthRangeComparison ) {
+            if ( size > this.changeRate.length ) {
+                this.tableOptions.options.pageSize = (this.changeRate.length * numberOfElementComparisonReportGroup) + (size - this.changeRate.length);
+            } else {
+                this.tableOptions.options.pageSize = (size * numberOfElementComparisonReportGroup);
+            }
+        } else {
+            this.tableOptions.options.pageSize = size;
+        }
+        this.currentTablePageSize = size;
         this.drawTable();
     }
 
-    updateReportTableAndChartOnLanguageChange(){
-        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
-            if(this.tableOptions){
+    updateReportTableAndChartOnLanguageChange() {
+        this.translateService.onLangChange.subscribe( () => {
+            if ( this.tableOptions ) {
+                this.bothReportAndComparedReport = this.googleChartsService.createComparisonReportDataTable( this.report, this.comparisonReport, this.changeAmount, this.changeRate, columnNameForChangeTitle.month );
                 this.drawTable();
                 this.drawComparisonChart();
+                this.reportForDownloading = this.googleChartsService.createComparisonReportForDownloadingFromDataTable( this.bothReportAndComparedReport.slice() );
             }
-        });
+        } );
     }
 
 }

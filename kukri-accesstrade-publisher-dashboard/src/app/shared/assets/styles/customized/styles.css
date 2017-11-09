@@ -321,6 +321,13 @@ google-chart.multiple-charts {
   display: inline-block;
 }
 
+tr.google-visualization-table-tr-even > td.google-visualization-table-td,
+tr.google-visualization-table-tr-odd > td.google-visualization-table-td {
+    position: relative;
+    height: 28px;
+    padding: 0;
+}
+
 /*
   Tooltip styles
 */

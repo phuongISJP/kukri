@@ -1,6 +1,9 @@
 import { Component } from '@angular/core';
-import { Observable } from 'rxjs';
-import { CreativeReport, CreativeReportConditions } from '../../../../shared/models';
+import {
+    CreativeReport,
+    CreativeReportConditions,
+    GoogleTableOptions
+} from '../../../../shared/models';
 import {
     googleChartsBarChart,
     reportColumnType,
@@ -34,7 +37,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
 
     // Goolge charts table
     report: CreativeReport[];
-    tableOptions: any;
+    tableOptions: GoogleTableOptions;
 
     // Goolge charts chart
     chartMajorAxis: string;
