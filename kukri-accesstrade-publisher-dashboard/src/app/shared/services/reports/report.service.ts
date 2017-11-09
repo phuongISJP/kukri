@@ -243,6 +243,7 @@ export class ReportService {
                  }
               }
               else {
+                  originalReportItem["productConversionId"] =  originalReportItem["conversionId"];
                   reportWithFlattenedProperty[currentIndex++] = originalReportItem;
               }
           }
