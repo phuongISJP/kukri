@@ -198,11 +198,13 @@ export class ReportService {
      *        "products": [
      *            {
      *                "id": "someProductId",
-     *                "reward": 15
+     *                "reward": 15,
+     *                "productConversionId": 123456
      *            },
      *            {
      *                "id": "someOtherProductId",
-     *                "reward": 150
+     *                "reward": 150,
+     *                "productConversionId": 654321
      *            }
      *        ]
      *    }
@@ -214,12 +216,14 @@ export class ReportService {
      *    {
      *        "conversionId": 123456,
      *        "id": "someProductId",
-     *        "reward": 15
+     *        "reward": 15,
+     *        "productConversionId": 123456
      *    },
      *    {
      *        "conversionId": 123456,
      *        "id": "someOtherProductId",
-     *        "reward": 150
+     *        "reward": 150,
+     *        "productConversionId": 654321
      *    }
      *]
      * @param {Object} originalReport - an Object has structure like example above

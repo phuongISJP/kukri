@@ -23,7 +23,7 @@ export const fixedExportHeaders: {[key: string]: string} = {
     quantity: "Quantity",
     transactionAmount: "Total Price",
     reward: "Reward",
-    conversionId: "Sequence Number",
+    productConversionId: "Sequence Number",
     creativeId: "Creative ID",
     sessionId: "Session ID",
 };
