@@ -6,7 +6,8 @@ import {
     conversionStatus,
     exportFileLocalizationNames,
     periodExportLocalizationNames,
-    fixedExportHeaders
+    fixedExportHeaders,
+    exportConversionHeaderKeys
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -26,7 +27,6 @@ import {
 import {DateBasedReportComponent} from '../date-based-report.component';
 import {TranslateService} from 'ng2-translate';
 import { GoogleChartsService } from "../../../../shared/services/common/google-charts.service";
-import { exportConversionHeaderKeys } from '../../../../shared/constants/reports/conversion-report';
 
 @Component({
     templateUrl: 'conversion-report.component.html'
