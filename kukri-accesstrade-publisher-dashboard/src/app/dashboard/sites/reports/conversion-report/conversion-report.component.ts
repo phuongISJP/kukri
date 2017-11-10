@@ -26,6 +26,7 @@ import {
 import {DateBasedReportComponent} from '../date-based-report.component';
 import {TranslateService} from 'ng2-translate';
 import { GoogleChartsService } from "../../../../shared/services/common/google-charts.service";
+import { exportConversionHeaderKeys } from '../../../../shared/constants/reports/conversion-report';
 
 @Component({
     templateUrl: 'conversion-report.component.html'
@@ -102,7 +103,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     exportConversionReportDataToCSV() {
         this.addAllParametersNameToHeader(this.conversionReports);
         let dataWithFlattenedParameters: { [index: number]: Object } = this.flattenParametersOf(this.conversionReports);
-        let flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(dataWithFlattenedParameters, "products");
+        let flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport( dataWithFlattenedParameters, exportConversionHeaderKeys[exportConversionHeaderKeys.products] );
         let dataForExport: { [index: number]: Object } = this.addHeadersToExportData(flattenData, this.exportHeaders);
 
         let localizationParameters: { [key: string]: string } = {};

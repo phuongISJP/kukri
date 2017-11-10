@@ -2,8 +2,28 @@ import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 import { ApiService } from '../common';
-import { SummaryReports, CustomReports, CustomReportConditions, DailyReports, DailyReportConditions, MonthlyReports, MonthlyReportConditions, ConversionReport, ConversionReportConditions, CreativeReport, MonthlyDeviceReport, DailyDeviceReport, DailyCreativeReportConditions, DailyCreativeReports } from '../../models';
-import { apiParamSeparator, localStorageName, conversionStatus, deviceType } from '../../constants';
+import {
+    SummaryReports,
+    CustomReports,
+    CustomReportConditions,
+    DailyReports,
+    DailyReportConditions,
+    MonthlyReports,
+    MonthlyReportConditions,
+    ConversionReport,
+    ConversionReportConditions,
+    CreativeReport,
+    MonthlyDeviceReport,
+    DailyDeviceReport,
+    DailyCreativeReportConditions,
+    DailyCreativeReports
+} from '../../models';
+import {
+    apiParamSeparator,
+    exportConversionHeaderKeys,
+    conversionStatus,
+    deviceType
+} from '../../constants';
 import { LocalizationService } from "../common/localization.service";
 
 @Injectable()
@@ -243,7 +263,7 @@ export class ReportService {
                  }
               }
               else {
-                  originalReportItem["productConversionId"] =  originalReportItem["conversionId"];
+                  originalReportItem[exportConversionHeaderKeys[exportConversionHeaderKeys.productConversionId]] =  originalReportItem[exportConversionHeaderKeys[exportConversionHeaderKeys.conversionId]];
                   reportWithFlattenedProperty[currentIndex++] = originalReportItem;
               }
           }
