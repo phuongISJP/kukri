@@ -2,8 +2,28 @@ import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 import { ApiService } from '../common';
-import { SummaryReports, CustomReports, CustomReportConditions, DailyReports, DailyReportConditions, MonthlyReports, MonthlyReportConditions, ConversionReport, ConversionReportConditions, CreativeReport, MonthlyDeviceReport, DailyDeviceReport, DailyCreativeReportConditions, DailyCreativeReports } from '../../models';
-import { apiParamSeparator, localStorageName, conversionStatus, deviceType } from '../../constants';
+import {
+    SummaryReports,
+    CustomReports,
+    CustomReportConditions,
+    DailyReports,
+    DailyReportConditions,
+    MonthlyReports,
+    MonthlyReportConditions,
+    ConversionReport,
+    ConversionReportConditions,
+    CreativeReport,
+    MonthlyDeviceReport,
+    DailyDeviceReport,
+    DailyCreativeReportConditions,
+    DailyCreativeReports
+} from '../../models';
+import {
+    apiParamSeparator,
+    exportConversionHeaderKeys,
+    conversionStatus,
+    deviceType
+} from '../../constants';
 import { LocalizationService } from "../common/localization.service";
 
 @Injectable()
@@ -198,11 +218,13 @@ export class ReportService {
      *        "products": [
      *            {
      *                "id": "someProductId",
-     *                "reward": 15
+     *                "reward": 15,
+     *                "productConversionId": 123456
      *            },
      *            {
      *                "id": "someOtherProductId",
-     *                "reward": 150
+     *                "reward": 150,
+     *                "productConversionId": 654321
      *            }
      *        ]
      *    }
@@ -214,12 +236,14 @@ export class ReportService {
      *    {
      *        "conversionId": 123456,
      *        "id": "someProductId",
-     *        "reward": 15
+     *        "reward": 15,
+     *        "productConversionId": 123456
      *    },
      *    {
      *        "conversionId": 123456,
      *        "id": "someOtherProductId",
-     *        "reward": 150
+     *        "reward": 150,
+     *        "productConversionId": 654321
      *    }
      *]
      * @param {Object} originalReport - an Object has structure like example above
@@ -239,6 +263,7 @@ export class ReportService {
                  }
               }
               else {
+                  originalReportItem[exportConversionHeaderKeys[exportConversionHeaderKeys.productConversionId]] =  originalReportItem[exportConversionHeaderKeys[exportConversionHeaderKeys.conversionId]];
                   reportWithFlattenedProperty[currentIndex++] = originalReportItem;
               }
           }
