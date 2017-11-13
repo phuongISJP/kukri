@@ -29,6 +29,7 @@ export enum exportConversionHeaderKeys {
     sessionId,
     products,
     conversionId,
+    totalPrice,
 }
 
 export const fixedExportHeaders: { [key: string]: string } = {
@@ -43,7 +44,7 @@ export const fixedExportHeaders: { [key: string]: string } = {
     [exportConversionHeaderKeys[exportConversionHeaderKeys.id]]: 'Product ID',
     [exportConversionHeaderKeys[exportConversionHeaderKeys.unitPrice]]: 'Unit Price',
     [exportConversionHeaderKeys[exportConversionHeaderKeys.quantity]]: 'Quantity',
-    [exportConversionHeaderKeys[exportConversionHeaderKeys.transactionAmount]]: 'Total Price',
+    [exportConversionHeaderKeys[exportConversionHeaderKeys.totalPrice]]: 'Total Price',
     [exportConversionHeaderKeys[exportConversionHeaderKeys.reward]]: 'Reward',
     [exportConversionHeaderKeys[exportConversionHeaderKeys.productConversionId]]: 'Sequence Number',
     [exportConversionHeaderKeys[exportConversionHeaderKeys.creativeId]]: 'Creative ID',
