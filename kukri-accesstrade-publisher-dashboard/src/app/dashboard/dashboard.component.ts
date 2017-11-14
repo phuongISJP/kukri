@@ -5,6 +5,7 @@ import { Site } from "../shared/models";
 import { AuthService, SiteService } from '../shared/services';
 import { TranslateService } from 'ng2-translate';
 import { LocalizationService } from "../shared/services/common/localization.service";
+import { env } from '../../environments/environment';
 
 @Component( {
     selector: 'body',
@@ -19,6 +20,7 @@ export class DashboardComponent {
     hasApprovedSite: boolean = false;
     currentLanguageName: string;
     langAvailable:{};
+    countryCode: string;
 
     constructor(
         private siteService: SiteService,
@@ -27,6 +29,7 @@ export class DashboardComponent {
         private localizationService: LocalizationService) {
         this.isNavExpanded = true;
         this.langAvailable = availableLanguages;
+        this.countryCode = env.countryCode;
     }
 
     ngOnInit() {

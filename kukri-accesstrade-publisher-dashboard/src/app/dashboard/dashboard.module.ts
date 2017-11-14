@@ -5,6 +5,7 @@ import { SitesModule } from './sites/sites.module';
 import { AccountSettingsModule } from './account-settings/account-settings.module';
 import { TopModule } from './top/top.module';
 import { PaymentsModule } from './payments/payments.module';
+import { FaqsModule } from './faqs/faqs.module';
 import {
     GuardService,
     ApiService,
@@ -24,7 +25,8 @@ import { BaseModule } from '../shared/modules';
         SitesModule,
         AccountSettingsModule,
         TopModule,
-        PaymentsModule
+        PaymentsModule,
+        FaqsModule
     ],
     providers: [ GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, DateRangePickerService, FileService, CategoryService ],
     declarations: [DashboardComponent],

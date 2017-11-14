@@ -6,6 +6,7 @@ import { AccountSettingsRoutes } from './account-settings/account-settings.route
 import { TopRoutes } from './top/top.routes';
 import { DashboardComponent } from './dashboard.component';
 import { GuardService } from '../shared/services';
+import { FaqsRoutes } from './faqs/faqs.routes';
 
 export const DashboardRoutes: Route[] = [
     {
@@ -15,7 +16,8 @@ export const DashboardRoutes: Route[] = [
             ...SitesRoutes,
             ...AccountSettingsRoutes,
             ...TopRoutes,
-            ...PaymentsRoutes
+            ...PaymentsRoutes,
+            ...FaqsRoutes
         ],
         canActivate: [GuardService]
     }
