@@ -153,7 +153,7 @@ jQuery(function() {
 			that = this;	
 
 			
-		a.on("click", function(e) {
+		a.on("click", function(e) { alert('yo');
 			if(!that.navHorizontal) {
 				if(e.timeStamp - stopClick > 300) {
 					var self = $(this),

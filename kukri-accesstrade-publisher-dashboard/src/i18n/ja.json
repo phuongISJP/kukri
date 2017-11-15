@@ -470,5 +470,25 @@
   "__DASHBOARD__": "dashboard.component.html",
   "Reports": "レポート",
   "Rejected Campaigns": "却下済み",
-  "Campaigns": "キャンペーン"
+  "Campaigns": "キャンペーン",
+
+  "Faq_Question_Symbol": "Q :",
+  "Faq_Answer_Symbol": "A :",
+  "Faq_Question_1": "What should I do before starting promotions{{faqs.faqQuestion1}}?",
+  "Faq_Answer_1": "Please fill your profile, bank account and add your website under 'Account Settings'. {{faqs.faqAnswer1}}After your website is approved, you can start to apply and promote campaigns.",
+  "Faq_Question_2": "Can I add two or more websites or blogs?",
+  "Faq_Answer_2": "Yes{{faqs.faqAnswer2}}",
+  "Faq_Question_3": "How to apply campaigns?",
+  "Faq_Answer_3": "Please check the campaigns you want to promote{{faqs.faqAnswer3}}",
+  "Faq_Question_4": "Can I install the affiliate link code to a website{{faqs.faqQuestion4}}?",
+  "Faq_Answer_4": "No, affiliate link codes are only allowed to be installed to the websites approved by ACCESSTRADE.",
+  "Faq_Question_5": "What’s the difference between pending, approved and rejected conversions?",
+  "Faq_Answer_5": "Pending conversions are conversions waiting merchants for approval.\n     Approved conversions are conversions which have been approved by merchants.\n     Rejected conversions are conversions which have been rejected by merchants.",
+  "Faq_Question_6": "Does ACCESSTRADE provide voucher code from e-commerce campaigns?",
+  "Faq_Answer_6": "Yes, but only for publishers selected by the merchant.",
+  "Faq_Question_7": "How do I get my reward?",
+  "Faq_Answer_7": "Rewards will be transfered to your bank account{{faqs.faqAnswer7}}",
+  "Faq_Question_8": "How to contact ACCESSTRADE?",
+  "Faq_Answer_8": "You can send email to{{faqs.faqAnswer8}}"
+  
 }

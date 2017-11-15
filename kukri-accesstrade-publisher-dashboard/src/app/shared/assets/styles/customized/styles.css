@@ -485,3 +485,28 @@ table.table-fixed-header thead.thead-sm th {
     min-height: 36px;
     height: 100%;
 }
+div.wrapper {
+  padding: 10px;
+}
+.panel-default .panel-heading-accordion {
+  margin: auto;
+  padding: 14px 10px;
+}
+.panel-heading-accordion {
+  background-color: #b0bec5;
+  color: white;
+  cursor: pointer;  
+}
+h5.panel-title {
+  font-weight: bold;
+}
+div.panel-body {
+  font-size: 12px;
+}
+div.panel div.panel-default {
+  margin: 5px;
+}
+.faq-answer {
+  white-space:pre;
+}
+

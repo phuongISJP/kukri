@@ -190,14 +190,12 @@
               </li>
             </ul>
           </li>
-          <ng-container *ngIf="countryCode == 'ID'">
-            <li>
-              <a (click)="$event.stopPropagation();" routerLink="/dashboard/faqs">
-                <i class="ion ion-chatbubble-working"></i>
-                <span class="text">{{"FAQ" | translate}}</span>
-              </a>
-            </li>
-          </ng-container>
+          <li *ngIf="isFAQEnabled">
+            <a (click)="$event.stopPropagation();" routerLink="/dashboard/faqs">
+              <i class="ion ion-chatbubble-working"></i>
+              <span class="text">{{"FAQ" | translate}}</span>
+            </a>
+          </li>
         </ul>
         <!-- #end navigation -->
       </nav>

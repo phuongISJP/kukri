@@ -20,7 +20,7 @@ export class DashboardComponent {
     hasApprovedSite: boolean = false;
     currentLanguageName: string;
     langAvailable:{};
-    countryCode: string;
+    isFAQEnabled: boolean;
 
     constructor(
         private siteService: SiteService,
@@ -29,7 +29,7 @@ export class DashboardComponent {
         private localizationService: LocalizationService) {
         this.isNavExpanded = true;
         this.langAvailable = availableLanguages;
-        this.countryCode = env.countryCode;
+        this.isFAQEnabled = env.countryCode == "ID";
     }
 
     ngOnInit() {
