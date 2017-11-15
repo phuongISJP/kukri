@@ -6,7 +6,8 @@ import {
     conversionStatus,
     exportFileLocalizationNames,
     periodExportLocalizationNames,
-    fixedExportHeaders
+    fixedExportHeaders,
+    exportConversionHeaderKeys
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -102,7 +103,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     exportConversionReportDataToCSV() {
         this.addAllParametersNameToHeader(this.conversionReports);
         let dataWithFlattenedParameters: { [index: number]: Object } = this.flattenParametersOf(this.conversionReports);
-        let flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(dataWithFlattenedParameters, "products");
+        let flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport( dataWithFlattenedParameters, exportConversionHeaderKeys[exportConversionHeaderKeys.products] );
         let dataForExport: { [index: number]: Object } = this.addHeadersToExportData(flattenData, this.exportHeaders);
 
         let localizationParameters: { [key: string]: string } = {};

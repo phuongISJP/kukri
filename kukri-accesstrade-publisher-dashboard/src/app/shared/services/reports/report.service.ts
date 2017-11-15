@@ -2,8 +2,28 @@ import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 import { ApiService } from '../common';
-import { SummaryReports, CustomReports, CustomReportConditions, DailyReports, DailyReportConditions, MonthlyReports, MonthlyReportConditions, ConversionReport, ConversionReportConditions, CreativeReport, MonthlyDeviceReport, DailyDeviceReport, DailyCreativeReportConditions, DailyCreativeReports } from '../../models';
-import { apiParamSeparator, localStorageName, conversionStatus, deviceType } from '../../constants';
+import {
+    SummaryReports,
+    CustomReports,
+    CustomReportConditions,
+    DailyReports,
+    DailyReportConditions,
+    MonthlyReports,
+    MonthlyReportConditions,
+    ConversionReport,
+    ConversionReportConditions,
+    CreativeReport,
+    MonthlyDeviceReport,
+    DailyDeviceReport,
+    DailyCreativeReportConditions,
+    DailyCreativeReports
+} from '../../models';
+import {
+    apiParamSeparator,
+    exportConversionHeaderKeys,
+    conversionStatus,
+    deviceType
+} from '../../constants';
 import { LocalizationService } from "../common/localization.service";
 
 @Injectable()
@@ -198,11 +218,13 @@ export class ReportService {
      *        "products": [
      *            {
      *                "id": "someProductId",
-     *                "reward": 15
+     *                "reward": 15,
+     *                "productConversionId": 123456
      *            },
      *            {
      *                "id": "someOtherProductId",
-     *                "reward": 150
+     *                "reward": 150,
+     *                "productConversionId": 654321
      *            }
      *        ]
      *    }
@@ -214,36 +236,39 @@ export class ReportService {
      *    {
      *        "conversionId": 123456,
      *        "id": "someProductId",
-     *        "reward": 15
+     *        "reward": 15,
+     *        "productConversionId": 123456
      *    },
      *    {
      *        "conversionId": 123456,
      *        "id": "someOtherProductId",
-     *        "reward": 150
+     *        "reward": 150,
+     *        "productConversionId": 654321
      *    }
      *]
      * @param {Object} originalReport - an Object has structure like example above
      * @param {string} propertyToFlatten - should be key of un-flattened element, this exp case it should be "products"
      * @returns {any[]} every element of Object propertyToFlatten will be attached with originalReport element to make a new record, then return a set of these records
      */
-    flattenPropertyOfReport(originalReport: { [index: number]: Object }, propertyToFlatten: string): { [index: number]: Object } {
-          let reportWithFlattenedProperty: { [index: number]: Object } = {};
-          let currentIndex: number = 0;
-          for (let originalReportIndex in originalReport) {
-              let originalReportItem: Object = originalReport[originalReportIndex];
-              let originalPropertyToFlatten: Object = originalReportItem[propertyToFlatten];
-              reportWithFlattenedProperty[currentIndex] = {};
-              if (originalPropertyToFlatten) {
-                for (let recordIndex in originalPropertyToFlatten) {
-                  reportWithFlattenedProperty[currentIndex++] = this.getFlattenedProperties(originalPropertyToFlatten[recordIndex], originalReportItem, propertyToFlatten);
+     flattenPropertyOfReport( originalReport: { [index: number]: Object }, propertyToFlatten: string ): { [index: number]: Object } {
+         let reportWithFlattenedProperty: { [index: number]: Object } = {};
+         let currentIndex: number = 0;
+         for ( let originalReportIndex in originalReport ) {
+             let originalReportItem: Object = originalReport[originalReportIndex];
+             let originalPropertyToFlatten: Object = originalReportItem[propertyToFlatten];
+             reportWithFlattenedProperty[currentIndex] = {};
+             if ( originalPropertyToFlatten ) {
+                 for ( let recordIndex in originalPropertyToFlatten ) {
+                     reportWithFlattenedProperty[currentIndex++] = this.getFlattenedProperties( originalPropertyToFlatten[recordIndex], originalReportItem, propertyToFlatten );
                  }
-              }
-              else {
-                  reportWithFlattenedProperty[currentIndex++] = originalReportItem;
-              }
-          }
-          return reportWithFlattenedProperty;
-      }
+             }
+             else {
+                 originalReportItem[exportConversionHeaderKeys[exportConversionHeaderKeys.productConversionId]] = originalReportItem[exportConversionHeaderKeys[exportConversionHeaderKeys.conversionId]];
+                 reportWithFlattenedProperty[currentIndex++] = originalReportItem;
+             }
+         }
+         return reportWithFlattenedProperty;
+     }
   
       /**
        * Get all properties from  originalPropertyToFlatten and all properties from originalReportItem except originalPropertyToFlattenRecord 
@@ -252,15 +277,20 @@ export class ReportService {
        * @param {string} propertyToFlatten - un-flattened property name 
        * @return {Object} - return a flattened record
        */
-      getFlattenedProperties(originalPropertyToFlatten: Object, originalReportItem: Object, propertyToFlatten: string){
-        let reportItemWithFlattenedProperty: Object = {};
-          for (let originalReportPropertyName in originalReportItem) {
-              if (propertyToFlatten != originalReportPropertyName) {
+      getFlattenedProperties( originalPropertyToFlatten: Object, originalReportItem: Object, propertyToFlatten: string ) {
+          let reportItemWithFlattenedProperty: Object = {};
+          for ( let originalReportPropertyName in originalReportItem ) {
+              if ( propertyToFlatten != originalReportPropertyName ) {
                   reportItemWithFlattenedProperty[originalReportPropertyName] = originalReportItem[originalReportPropertyName];
               }
           }
-          for (let innerProperty in originalPropertyToFlatten) {
+          for ( let innerProperty in originalPropertyToFlatten ) {
               reportItemWithFlattenedProperty[innerProperty] = originalPropertyToFlatten[innerProperty];
+          }
+          if ( propertyToFlatten == exportConversionHeaderKeys[exportConversionHeaderKeys.products] ) {
+              reportItemWithFlattenedProperty[exportConversionHeaderKeys[exportConversionHeaderKeys.totalPrice]]
+                  = originalPropertyToFlatten[exportConversionHeaderKeys[exportConversionHeaderKeys.unitPrice]]
+                  * originalPropertyToFlatten[exportConversionHeaderKeys[exportConversionHeaderKeys.quantity]];
           }
           return reportItemWithFlattenedProperty;
       }
