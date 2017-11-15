@@ -40,7 +40,7 @@ import { TranslateService } from 'ng2-translate';
 export class MonthlyReportComponent extends MonthBasedReportComponent {
     conditions: MonthlyReportConditions;
     periodBase = periodBase;
-    // Goolge charts table
+    // Google charts table
     report: MonthlyReport[];
     comparisonReport: MonthlyReport[];
     changeAmount: BaseReport[] = [];
@@ -49,7 +49,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     bothReportAndComparedReport: MonthlyReport[];
     reportForDownloading: any[];
 
-    // Goolge charts chart
+    // Google charts chart
     chartMajorAxis: string;
     chartSeriesName: string;
     chartSeriesNames: string[];
