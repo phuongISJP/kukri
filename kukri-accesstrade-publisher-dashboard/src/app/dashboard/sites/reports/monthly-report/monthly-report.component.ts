@@ -16,7 +16,8 @@ import {
     exportFileLocalizationNames,
     columnNameForChangeTitle,
     tablePageSizes,
-    numberOfElementComparisonReportGroup
+    numberOfElementComparisonReportGroup,
+    periodBase
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -38,6 +39,7 @@ import { TranslateService } from 'ng2-translate';
 
 export class MonthlyReportComponent extends MonthBasedReportComponent {
     conditions: MonthlyReportConditions;
+    periodBase = periodBase;
     // Goolge charts table
     report: MonthlyReport[];
     comparisonReport: MonthlyReport[];
@@ -107,7 +109,6 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
-
         this.reportService.getMonthlyReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isMonthRangeComparison ).subscribe(
             ( monthlyReports: MonthlyReports ) => {
                 this.report = monthlyReports.report;
