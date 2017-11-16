@@ -499,6 +499,7 @@ div.wrapper {
 }
 h5.panel-title {
   font-weight: bold;
+  font-size: 14px;
 }
 div.panel-body {
   font-size: 12px;
@@ -508,5 +509,6 @@ div.panel div.panel-default {
 }
 .faq-answer {
   white-space:pre;
+  font-size: 14px;
 }
 

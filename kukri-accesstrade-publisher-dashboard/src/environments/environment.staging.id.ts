@@ -12,4 +12,7 @@ export module env {
     export const isCommercialRegistrationNumberEnabled: boolean = false;
     export const isVATNumberEnabled: boolean = false;
     export const isChatEnabled: boolean = true;
+    export const isFAQSet1TemplateEnabled: boolean = true;
+    export const isFAQSet2TemplateEnabled: boolean = false;
+    export const isFAQSet3TemplateEnabled: boolean = false;
 }

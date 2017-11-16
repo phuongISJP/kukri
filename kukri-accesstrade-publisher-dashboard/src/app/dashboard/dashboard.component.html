@@ -190,7 +190,7 @@
               </li>
             </ul>
           </li>
-          <li *ngIf="isFAQEnabled">
+          <li>
             <a (click)="$event.stopPropagation();" routerLink="/dashboard/faqs">
               <i class="ion ion-chatbubble-working"></i>
               <span class="text">{{"FAQ" | translate}}</span>

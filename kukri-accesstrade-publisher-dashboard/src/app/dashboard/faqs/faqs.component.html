@@ -2,152 +2,56 @@
     <div class="row">
         <div class="col-md-12">
             <div class="panel panel-default panel-hovered panel-stacked mb20">
-              <div id="page-wrapper" class="gray-bg">
+                <div id="page-wrapper" class="gray-bg">
     
-                <!--Page Header-->
-                <div class="wrapper border-bottom white-bg page-heading">
-                    <div class="col-md-12 p0">
-                        <h2>{{"FAQ" | translate}}</h2>
+                    <!--Page Header-->
+                    <div class="wrapper border-bottom white-bg page-heading">
+                        <div class="col-md-12 p0">
+                            <h2>{{"FAQ" | translate}}</h2>
+                        </div>
+                        <div class="clearfix"></div>
                     </div>
-                    <div class="clearfix"></div>
-                </div>
-                
-                <div class="wrapper wrapper-content">
-                    <div class="row animated fadeInRight">
-                        <div class="col-md-12 p5">
-                            <div class="ibox float-e-margins" id="faqPage">
-                                <div class="ibox-title"></div>
-                                <div class="ibox-content" id="accordion">
-                
-                                    <div class="panel panel-default">
-                                        <div class="panel-heading-accordion" data-toggle="collapse" data-target="#faq1" >
-                                            <h5 class="panel-title">
-                                                <span class="no">{{"Faq_Question_Symbol" | translate }}</span>
-                                                <span  data-parent="#accordion"  class="faq-question">
-                                                    {{"Faq_Question_1" | translate: {"faqs.faqQuestion1": param["faqs.faqQuestion1"]} }}
-                                                </span>
-                                            </h5>
-                                        </div>
-                                        <div id="faq1" class="panel-collapse collapse">
-                                            <div class="panel-body">
-                                                <div class="faq-answer"><span class="no">{{"Faq_Answer_Symbol" | translate}}</span> <span>{{"Faq_Answer_1" | translate: {"faqs.faqAnswer1": param["faqs.faqAnswer1"]} }}</span></div>
+                    
+                    <div class="wrapper wrapper-content">
+                        <div class="row animated fadeInRight">
+                            <div class="col-md-12 p5">
+                                <div class="ibox float-e-margins" id="faqPage">
+                                    <div class="ibox-title"></div>
+                                    <div class="ibox-content" id="accordion">
+                                        
+                                        <div class="panel panel-default" *ngFor="let ques of question; let i = index" >
+                                            <div class="panel-heading-accordion" data-toggle="collapse" [attr.data-target]="'#faq'+(i+1)" >
+                                                <h5 class="panel-title">
+                                                    <span class="no">{{"faqQuestionSymbol" | translate }}</span>
+                                                    <span  data-parent="#accordion"  class="faq-question">
+                                                        {{ question[(i)] | translate}}
+                                                    </span>
+                                                </h5>
                                             </div>
-                                        </div>
-                                    </div>
-                
-                                    <div class="panel panel-default">
-                                        <div class="panel-heading-accordion" data-toggle="collapse" data-target="#faq2">
-                                            <h5 class="panel-title">
-                                                <span class="no">{{"Faq_Question_Symbol" | translate}}</span>
-                                                <span data-parent="#accordion" class="faq-question">
-                                                    {{"Faq_Question_2" | translate}}
-                                                </span>
-                                            </h5>
-                                        </div>
-                                        <div id="faq2" class="panel-collapse collapse">
-                                            <div class="panel-body">
-                                                <div class="faq-answer"><span class="no">{{"Faq_Answer_Symbol" | translate}}</span> <span>{{"Faq_Answer_2" | translate: {"faqs.faqAnswer2": param["faqs.faqAnswer2"]} }}</span></div>
+                                            <div [attr.id]="'faq'+(i+1)" class="panel-collapse collapse" *ngIf="i != 6 && i != 7" >
+                                                <div class="panel-body">
+                                                    <div class="faq-answer"><span class="no">{{"faqAnswerSymbol" | translate}}</span> <span>{{ answer[(i)] | translate}}</span></div>
+                                                </div>
                                             </div>
-                                        </div>
-                                    </div>
-                
-                                    <div class="panel panel-default">
-                                        <div class="panel-heading-accordion" data-toggle="collapse" data-target="#faq3">
-                                            <h5 class="panel-title">
-                                                <span class="no">{{"Faq_Question_Symbol" | translate}}</span>
-                                                <span data-parent="#accordion" class="faq-question">
-                                                    {{"Faq_Question_3" | translate}}
-                                                </span>
-                                            </h5>
-                                        </div>
-                                        <div id="faq3" class="panel-collapse collapse">
-                                            <div class="panel-body">
-                                                <div class="faq-answer"><span class="no">{{"Faq_Answer_Symbol" | translate}}</span> <span>{{"Faq_Answer_3" | translate: {"faqs.faqAnswer3": param["faqs.faqAnswer3"]} }}</span></div>
+                                            <div [attr.id]="'faq'+(i+1)" class="panel-collapse collapse" *ngIf="i == 6" >
+                                                <div class="panel-body">
+                                                    <div class="faq-answer"><span class="no">{{"faqAnswerSymbol" | translate}}</span> <span>{{ answer[(i)] | translate: {"faqs.currencyAmount": param["faqs.currencyAmount"]} }}</span></div>
+                                                </div>
                                             </div>
-                                        </div>
-                                    </div>
-                
-                                    <div class="panel panel-default">
-                                        <div class="panel-heading-accordion" data-toggle="collapse" data-target="#faq4">
-                                            <h5 class="panel-title">
-                                                <span class="no">{{"Faq_Question_Symbol" | translate}}</span>
-                                                <span data-parent="#accordion" class="faq-question">
-                                                    {{"Faq_Question_4" | translate: {"faqs.faqQuestion4": param["faqs.faqQuestion4"]} }}
-                                                </span>
-                                            </h5>
-                                        </div>
-                                        <div id="faq4" class="panel-collapse collapse">
-                                            <div class="panel-body">
-                                                <div class="faq-answer"><span class="no">{{"Faq_Answer_Symbol" | translate}}</span> <span>{{"Faq_Answer_4" | translate}}</span></div>
+                                            <div [attr.id]="'faq'+(i+1)" class="panel-collapse collapse" *ngIf="i == 7" >
+                                                <div class="panel-body">
+                                                    <div class="faq-answer"><span class="no">{{"faqAnswerSymbol" | translate}}</span> <span>{{ answer[(i)] | translate: {"faqs.email": param["faqs.email"]} }}</span></div>
+                                                </div>
                                             </div>
-                                        </div>
-                                    </div>
-                
-                                    <div class="panel panel-default">
-                                        <div class="panel-heading-accordion" data-toggle="collapse" data-target="#faq5">
-                                            <h5 class="panel-title">
-                                                <span class="no">{{"Faq_Question_Symbol" | translate}}</span>
-                                                <span data-parent="#accordion" class="faq-question">
-                                                    {{"Faq_Question_5" | translate}}
-                                                </span>
-                                            </h5>
-                                        </div>
-                                        <div id="faq5" class="panel-collapse collapse">
-                                            <div class="panel-body">
-                                                <div class="faq-answer"><span class="no">{{"Faq_Answer_Symbol" | translate}}</span> <span>{{"Faq_Answer_5" | translate}}</span></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                
-                                    <div class="panel panel-default">
-                                        <div class="panel-heading-accordion" data-toggle="collapse" data-target="#faq6">
-                                            <h5 class="panel-title">
-                                                <span class="no">{{"Faq_Question_Symbol" | translate}}</span>
-                                                <span data-parent="#accordion" class="faq-question">{{"Faq_Question_6" | translate}}</span>
-                                            </h5>
-                                        </div>
-                                        <div id="faq6" class="panel-collapse collapse">
-                                            <div class="panel-body">
-                                                <div class="faq-answer"><span class="no">{{"Faq_Answer_Symbol" | translate}}</span> <span>{{"Faq_Answer_6" | translate}}</span></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                
-                                    <div class="panel panel-default">
-                                        <div class="panel-heading-accordion" data-toggle="collapse" data-target="#faq7">
-                                            <h5 class="panel-title">
-                                                <span class="no">{{"Faq_Question_Symbol" | translate}}</span>
-                                                <span data-parent="#accordion" class="faq-question">{{"Faq_Question_7" | translate}}</span>
-                                            </h5>
-                                        </div>
-                                        <div id="faq7" class="panel-collapse collapse">
-                                            <div class="panel-body">
-                                                <div class="faq-answer"><span class="no">{{"Faq_Answer_Symbol" | translate}}</span> <span>{{"Faq_Answer_7" | translate: {"faqs.faqAnswer7": param["faqs.faqAnswer7"]} }}</span></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                
-                                    <div class="panel panel-default">
-                                        <div class="panel-heading-accordion" data-toggle="collapse" data-target="#faq8">
-                                            <h5 class="panel-title">
-                                                <span class="no">{{"Faq_Question_Symbol" | translate}}</span>
-                                                <span data-parent="#accordion" class="faq-question">{{"Faq_Question_8" | translate}}</span>
-                                            </h5>
-                                        </div>
-                                        <div id="faq8" class="panel-collapse collapse">
-                                            <div class="panel-body">
-                                                <div class="faq-answer"><span class="no">{{"Faq_Answer_Symbol" | translate}}</span> <span>{{"Faq_Answer_8" | translate: {"faqs.faqAnswer8": param["faqs.faqAnswer8"]} }}</span></div>
-                                            </div>
-                                        </div>
-                                    </div>
 
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+                
                 </div>
-                
-                
             </div>
         </div>
     </div>
