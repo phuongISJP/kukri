@@ -6,13 +6,13 @@ import { localStorageName } from "../../shared/constants/";
 import { TranslateService } from 'ng2-translate';
 
 @Component( {
-    templateUrl: 'faqs.component.html'
+    templateUrl: 'faq.component.html'
 })
 
-export class FaqsComponent {
-    param: any = [];
-    question: any = [];
-    answer: any = [];
+export class FaqComponent {
+    params: string[] = [];
+    questions: string[] = [];
+    answers: string[] = [];
 
     constructor ( private localizationService: LocalizationService, private localStorageService: LocalStorageService, private translateService: TranslateService ) { 
         this.setFAQTemplateKeys();
@@ -27,48 +27,35 @@ export class FaqsComponent {
 
     setFAQTemplateKeys() {
         let language: string = this.localStorageService.getStringItem(localStorageName.locale); 
-        let email: string;
-        let currencyAmount: string;
 
         if ( language == 'en' ) {
 
             if ( env.isFAQSet1TemplateEnabled ) {
                 for ( let i: number = 0; i < 8; i++) {
-                    this.question[i] = "faqSet1Question" + (i+1);
-                    this.answer[i] = "faqSet1Answer" + (i+1);
+                    this.questions[i] = "faqSet1Question" + (i+1);
+                    this.answers[i] = "faqSet1Answer" + (i+1);
                 }
             } else if ( env.isFAQSet2TemplateEnabled ) {
                 for ( let i: number = 0; i < 8; i++) {
-                    this.question[i] = "faqSet2Question" + (i+1);
-                    this.answer[i] = "faqSet2Answer" + (i+1);
+                    this.questions[i] = "faqSet2Question" + (i+1);
+                    this.answers[i] = "faqSet2Answer" + (i+1);
                 }
             } else if ( env.isFAQSet3TemplateEnabled ) {
                 for ( let i: number = 0; i < 8; i++) {
-                    this.question[i] = "faqSet3Question" + (i+1);
-                    this.answer[i] = "faqSet3Answer" + (i+1);
+                    this.questions[i] = "faqSet3Question" + (i+1);
+                    this.answers[i] = "faqSet3Answer" + (i+1);
                 }
             }
             
         } else {
             for ( let i: number = 0; i < 8; i++) {
-                this.question[i] = "faqQuestion" + (i+1);
-                this.answer[i] = "faqAnswer" + (i+1);
+                this.questions[i] = "faqQuestion" + (i+1);
+                this.answers[i] = "faqAnswer" + (i+1);
             }
-        }            
-
-        if ( env.countryCode ==  'ID') {
-            email = "info@accesstrade.co.id";
-            currencyAmount = "200000 IDR";
-        } else if ( env.countryCode == 'TH' ) {
-            email = "support@accesstrade.co.th";
-            currencyAmount = "500 THB";
-        }else if ( env.countryCode == 'VN' ) {
-            email = "support@accesstrade.vn";
-            currencyAmount = "200000 VND";
         }
 
-        this.param["faqs.email"] = email;
-        this.param["faqs.currencyAmount"] = currencyAmount;
+        this.params["faq.email"] = env.email;
+        this.params["faq.currencyAmount"] = env.minimumAmount + " " + env.currencyCode ;
     }
 
 }

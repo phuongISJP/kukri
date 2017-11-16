@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FaqsComponent } from './faqs.component';
+import { FaqComponent } from './faq.component';
 import { BaseModule , PipesModule } from '../../shared/modules';
 
 @NgModule( {
@@ -9,8 +9,8 @@ import { BaseModule , PipesModule } from '../../shared/modules';
         FormsModule,
         PipesModule
     ],
-    declarations: [FaqsComponent],
-    exports: [FaqsComponent]
+    declarations: [FaqComponent],
+    exports: [FaqComponent]
 })
 
-export class FaqsModule { }
+export class FaqModule { }

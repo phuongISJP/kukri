@@ -5,7 +5,6 @@ import { Site } from "../shared/models";
 import { AuthService, SiteService } from '../shared/services';
 import { TranslateService } from 'ng2-translate';
 import { LocalizationService } from "../shared/services/common/localization.service";
-import { FaqsComponent } from './faqs/faqs.component';
 import { LocalStorageService } from "../shared/services/common/local-storage.service";
 
 @Component( {

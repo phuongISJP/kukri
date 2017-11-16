@@ -489,9 +489,9 @@
   "faqSet1Question6": "Does ACCESSTRADE provide voucher code from e-commerce campaigns?",
   "faqSet1Answer6": "Yes, but only for publishers selected by the merchant.",
   "faqSet1Question7": "How do get my reward?",
-  "faqSet1Answer7": "Reward will be transfered to your bank account between 15th and 31st every month. \n     The minimum amount for bank transfer is {{faqs.currencyAmount}}.",
+  "faqSet1Answer7": "Reward will be transfered to your bank account between 15th and 31st every month. \n     The minimum amount for bank transfer is {{faq.currencyAmount}}.",
   "faqSet1Question8": "How to contact ACCESSTRADE?",
-  "faqSet1Answer8": "You can send email to {{faqs.email}}. \n     You can also chat with us in our publisher dashboard. Live chat is available on weekdays from 9:00 to 18:00.",
+  "faqSet1Answer8": "You can send email to {{faq.email}}. \n     You can also chat with us in our publisher dashboard. Live chat is available on weekdays from 9:00 to 18:00.",
   
   "faqSet2Question1": "What should I do before starting promotions with Accesstrade?",
   "faqSet2Answer1": "Please fill your profile, bank account and add your website under 'Account Settings' \n     1. Go to 'Account Settings' > 'Profile'\n     2. Go to 'Account Settings' >'Bank Account'\n     After your website has been approved, you can start to apply and promote campaigns.",
@@ -506,9 +506,9 @@
   "faqSet2Question6": "Does ACCESSTRADE provide voucher code from e-commerce campaigns?",
   "faqSet2Answer6": "Yes, but only for publishers selected by the merchant.",
   "faqSet2Question7": "How do I get my reward?",
-  "faqSet2Answer7": "Reward will be transfered to your bank account on 15th in every month (credit term 45 days). If it happen to be on weekend or public holiday, the reward will be transferred on next day. \n     The minimum amount for bank transfer is {{faqs.currencyAmount}}.",
+  "faqSet2Answer7": "Reward will be transfered to your bank account on 15th in every month (credit term 45 days). If it happen to be on weekend or public holiday, the reward will be transferred on next day. \n     The minimum amount for bank transfer is {{faq.currencyAmount}}.",
   "faqSet2Question8": "How to contact ACCESSTRADE?",
-  "faqSet2Answer8": "You can send email to {{faqs.email}}",
+  "faqSet2Answer8": "You can send email to {{faq.email}}",
 
   "faqSet3Question1": "What should I do before starting promotions with Accesstrade?",
   "faqSet3Answer1": "Please fill your profile, bank account and add your website under 'Account Settings' \n     1. Go to 'Account Settings' > 'Profile'\n     2. Go to 'Account Settings' >'Bank Account'\n     After your website has been approved, you can start to apply and promote campaigns.",
@@ -523,8 +523,8 @@
   "faqSet3Question6": "Does ACCESSTRADE provide voucher code from e-commerce campaigns?",
   "faqSet3Answer6": "Yes, but only for publishers selected by the merchant.",
   "faqSet3Question7": "How do I get my reward?",
-  "faqSet3Answer7": "Reward will be transfered to your bank account between 15th and 31st every month. \n     The minimum amount for bank transfer is {{faqs.currencyAmount}}.",
+  "faqSet3Answer7": "Reward will be transfered to your bank account between 15th and 31st every month. \n     The minimum amount for bank transfer is {{faq.currencyAmount}}.",
   "faqSet3Question8": "How to contact ACCESSTRADE?",
-  "faqSet3Answer8": "You can send email to {{faqs.email}}"
+  "faqSet3Answer8": "You can send email to {{faq.email}}"
 
 }
