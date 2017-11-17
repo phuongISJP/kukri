@@ -25,6 +25,7 @@ import {
     deviceType
 } from '../../constants';
 import { LocalizationService } from "../common/localization.service";
+import { MonthlyDeviceReportConditions } from '../../models/reports/device-report/monthly-device-report-conditions.model';
 
 @Injectable()
 export class ReportService {
@@ -59,7 +60,8 @@ export class ReportService {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromMonth=${conditions.fromMonth}`,
-            `toMonth=${conditions.toMonth}`];
+            `toMonth=${conditions.toMonth}`,
+            `periodBase=${conditions.selectedPeriodBase}`];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
             parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
@@ -150,7 +152,7 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/reports/creative?${parameters.join( apiParamSeparator )}` );
     }
     
-    getMonthlyDeviceReport( siteId: number, conditions: MonthlyReportConditions ): Observable<MonthlyDeviceReport[]> {
+    getMonthlyDeviceReport( siteId: number, conditions: MonthlyDeviceReportConditions ): Observable<MonthlyDeviceReport[]> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromMonth=${conditions.fromMonth}`,
