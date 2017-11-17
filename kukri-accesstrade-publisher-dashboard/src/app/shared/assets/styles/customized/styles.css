@@ -508,7 +508,7 @@ div.panel div.panel-default {
   margin: 5px;
 }
 .faq-answer {
-  white-space:pre;
+  white-space: pre-wrap;
   font-size: 14px;
 }
 

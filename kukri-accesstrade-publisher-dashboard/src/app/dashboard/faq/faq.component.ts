@@ -4,15 +4,15 @@ import { env } from '../../../environments/environment';
 import { LocalStorageService } from "../../shared/services/common/local-storage.service";
 import { localStorageName } from "../../shared/constants/";
 import { TranslateService } from 'ng2-translate';
+import { FAQ } from '../../shared/models';
 
 @Component( {
     templateUrl: 'faq.component.html'
 })
 
 export class FaqComponent {
-    params: string[] = [];
-    questions: string[] = [];
-    answers: string[] = [];
+
+    FAQ: FAQ[] = [];
 
     constructor ( private localizationService: LocalizationService, private localStorageService: LocalStorageService, private translateService: TranslateService ) { 
         this.setFAQTemplateKeys();
@@ -26,36 +26,42 @@ export class FaqComponent {
     }
 
     setFAQTemplateKeys() {
-        let language: string = this.localStorageService.getStringItem(localStorageName.locale); 
+
+        let language: string = this.localStorageService.getStringItem(localStorageName.locale);
 
         if ( language == 'en' ) {
 
             if ( env.isFAQSet1TemplateEnabled ) {
-                for ( let i: number = 0; i < 8; i++) {
-                    this.questions[i] = "faqSet1Question" + (i+1);
-                    this.answers[i] = "faqSet1Answer" + (i+1);
-                }
+                this.loopAndSetValues( "faqSet1Question", "faqSet1Answer" );
             } else if ( env.isFAQSet2TemplateEnabled ) {
-                for ( let i: number = 0; i < 8; i++) {
-                    this.questions[i] = "faqSet2Question" + (i+1);
-                    this.answers[i] = "faqSet2Answer" + (i+1);
-                }
+                this.loopAndSetValues( "faqSet2Question", "faqSet2Answer" );
             } else if ( env.isFAQSet3TemplateEnabled ) {
-                for ( let i: number = 0; i < 8; i++) {
-                    this.questions[i] = "faqSet3Question" + (i+1);
-                    this.answers[i] = "faqSet3Answer" + (i+1);
-                }
+                this.loopAndSetValues( "faqSet3Question", "faqSet3Answer" );
             }
             
         } else {
-            for ( let i: number = 0; i < 8; i++) {
-                this.questions[i] = "faqQuestion" + (i+1);
-                this.answers[i] = "faqAnswer" + (i+1);
-            }
+            this.loopAndSetValues( "faqQuestion", "faqAnswer" );
         }
 
-        this.params["faq.email"] = env.email;
-        this.params["faq.currencyAmount"] = env.minimumAmount + " " + env.currencyCode ;
+    }
+
+    loopAndSetValues ( questionPrefix: string, answerPrefix: string ) {
+
+        let totalFaqQuestions: number = 8;
+        let minimumAmountParamIndex: number = 6;
+        let emailParamIndex: number = 7;
+        
+        for ( let i: number = 0; i < totalFaqQuestions; i++ ) {
+            this.FAQ[i] = new FAQ();
+            this.FAQ[i].question = questionPrefix + (i+1);
+            this.FAQ[i].answer = answerPrefix + (i+1);
+
+            if ( i == minimumAmountParamIndex ) {
+                this.FAQ[i].parameter = env.minimumAmount + " " + env.currencyCode;
+            } else if ( i == emailParamIndex ) {
+                this.FAQ[i].parameter = env.supportTeamEmailAddress;
+            }
+        }
     }
 
 }

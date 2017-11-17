@@ -19,28 +19,18 @@
                                     <div class="ibox-title"></div>
                                     <div class="ibox-content" id="accordion">
                                         
-                                        <div class="panel panel-default" *ngFor="let ques of questions; let i = index" >
+                                        <div class="panel panel-default" *ngFor="let unused of FAQ; let i = index" >
                                             <div class="panel-heading-accordion" data-toggle="collapse" [attr.data-target]="'#faq'+(i+1)" >
                                                 <h5 class="panel-title">
                                                     <span class="no">{{"faqQuestionSymbol" | translate }}</span>
                                                     <span  data-parent="#accordion"  class="faq-question">
-                                                        {{ questions[(i)] | translate}}
+                                                        {{ FAQ[i].question | translate}}
                                                     </span>
                                                 </h5>
                                             </div>
-                                            <div [attr.id]="'faq'+(i+1)" class="panel-collapse collapse" *ngIf="i != 6 && i != 7" >
+                                            <div [attr.id]="'faq'+(i+1)" class="panel-collapse collapse" >
                                                 <div class="panel-body">
-                                                    <div class="faq-answer"><span class="no">{{"faqAnswerSymbol" | translate}}</span> <span>{{ answers[(i)] | translate}}</span></div>
-                                                </div>
-                                            </div>
-                                            <div [attr.id]="'faq'+(i+1)" class="panel-collapse collapse" *ngIf="i == 6" >
-                                                <div class="panel-body">
-                                                    <div class="faq-answer"><span class="no">{{"faqAnswerSymbol" | translate}}</span> <span>{{ answers[(i)] | translate: {"faq.currencyAmount": params["faq.currencyAmount"]} }}</span></div>
-                                                </div>
-                                            </div>
-                                            <div [attr.id]="'faq'+(i+1)" class="panel-collapse collapse" *ngIf="i == 7" >
-                                                <div class="panel-body">
-                                                    <div class="faq-answer"><span class="no">{{"faqAnswerSymbol" | translate}}</span> <span>{{ answers[(i)] | translate: {"faq.email": params["faq.email"]} }}</span></div>
+                                                    <div class="faq-answer"><span class="no">{{"faqAnswerSymbol" | translate}}</span> <span>{{ FAQ[i].answer | translate: {"param": FAQ[i].parameter} }}</span></div>
                                                 </div>
                                             </div>
 

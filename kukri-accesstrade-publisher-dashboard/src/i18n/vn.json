@@ -488,8 +488,8 @@
   "faqQuestion6": "ACCESSTRADE có cung cấp mã khuyến mại từ những campains thương mại điện từ không?",
   "faqAnswer6": "Có, nhưng chỉ những publisher được chọn bởi merchant mới được cung cấp mã khuyến mại này.",
   "faqQuestion7": "Làm thế nào để nhận được thù lao hay tiền thưởng?",
-  "faqAnswer7": "Tiền thưởng hay thù lao sẽ được chuyển thẳng vào tài khoản ngân hàng của bạn từ giữa 15 - 30 mỗi tháng. \n     Số tiền thấp nhất để để yêu cầu thanh toán là {{faq.currencyAmount}}",
+  "faqAnswer7": "Tiền thưởng hay thù lao sẽ được chuyển thẳng vào tài khoản ngân hàng của bạn từ giữa 15 - 30 mỗi tháng. \n     Số tiền thấp nhất để để yêu cầu thanh toán là {{param}}",
   "faqQuestion8": "Làm thế nào để liên hệ với ACCESSTRADE?",
-  "faqAnswer8": "Bạn có thể gửi mail đến địa chỉ: {{faq.email}}"
+  "faqAnswer8": "Bạn có thể gửi mail đến địa chỉ: {{param}}"
   
 }

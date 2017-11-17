@@ -15,5 +15,5 @@ export module env {
     export const isFAQSet1TemplateEnabled: boolean = true;
     export const isFAQSet2TemplateEnabled: boolean = false;
     export const isFAQSet3TemplateEnabled: boolean = false;
-    export const email: string = 'info@accesstrade.co.id';
+    export const supportTeamEmailAddress: string = 'info@accesstrade.co.id';
 }
