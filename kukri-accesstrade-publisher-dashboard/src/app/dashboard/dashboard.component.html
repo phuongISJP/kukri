@@ -190,6 +190,12 @@
               </li>
             </ul>
           </li>
+          <li>
+            <a (click)="$event.stopPropagation();" routerLink="/dashboard/faq">
+              <i class="ion ion-chatbubble-working"></i>
+              <span class="text">{{"FAQ" | translate}}</span>
+            </a>
+          </li>
         </ul>
         <!-- #end navigation -->
       </nav>
