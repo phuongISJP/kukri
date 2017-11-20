@@ -312,6 +312,7 @@
   "Available": "提携可能",
   "Affiliated": "提携済み",
   "Applied": "申請中",
+  "Rejected": "却下",
   "I have read and accepted all promoting conditions of the selected campaigns": "選択したキャンペーンの全ての広告掲載条件を読み、それらに同意しました。",
 
   "__CAMPAIGNS TABS__": "campaign-tabs.component.html",

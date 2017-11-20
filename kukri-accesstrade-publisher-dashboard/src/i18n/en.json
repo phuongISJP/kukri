@@ -313,6 +313,7 @@
   "Available": "Available",
   "Affiliated": "Affiliated",
   "Applied": "Applied",
+  "Rejected": "Rejected",
   "I have read and accepted all promoting conditions of the selected campaigns": "I have read and accepted all promoting conditions of the selected campaigns",
 
   "__CAMPAIGNS TABS__": "campaign-tabs.component.html",

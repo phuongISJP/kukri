@@ -312,6 +312,7 @@
   "Available": "Có thể đăng ký",
   "Affiliated": "Đã chấp nhận",
   "Applied": "Đã đăng ký",
+  "Rejected": "Bị từ chối",
   "I have read and accepted all promoting conditions of the selected campaigns": "Tôi đã đọc và chấp nhận các điều khoản tham gia của campaign đã chọn.",
 
   "__CAMPAIGNS TABS__": "campaign-tabs.component.html",
