@@ -41,7 +41,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
     periodBase = periodBase;
     dailyReportTableColumnNames = dailyReportTableColumnNames;
     exportFileLocalizationNames = exportFileLocalizationNames;
-    // Goolge charts table
+    // Google charts table
     report: DailyReport[];
     bothReportAndComparedReport: DailyReport[];
     changeAmount: BaseReport[] = [];
@@ -50,7 +50,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
     comparisonReport: DailyReport[];
     tableOptions: GoogleTableOptions;
 
-    // Goolge charts chart
+    // Google charts chart
     chartMajorAxis: string;
     chartSeriesName: string;
     chartSeriesNames: string[];
