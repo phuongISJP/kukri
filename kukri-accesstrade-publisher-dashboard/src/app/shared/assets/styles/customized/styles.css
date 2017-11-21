@@ -511,4 +511,9 @@ div.panel div.panel-default {
   white-space: pre-wrap;
   font-size: 14px;
 }
-
+.main-container .nav-wrap.nav-expand .nav-head {
+  padding-left: 55px;
+}
+.hide-element {
+  display: none;
+}
