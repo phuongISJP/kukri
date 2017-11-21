@@ -41,7 +41,6 @@ export class ReportService {
             `toDate=${conditions.toDate}`,
             `periodBase=${conditions.selectedPeriodBase}`];
 
-
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
             parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
         }
