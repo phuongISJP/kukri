@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 import { ApiService } from '../common';
 import {
@@ -16,7 +15,10 @@ import {
     MonthlyDeviceReport,
     DailyDeviceReport,
     DailyCreativeReportConditions,
-    DailyCreativeReports
+    DailyCreativeReports,
+    MonthlyDeviceReportConditions,
+    DailyDeviceReportConditions,
+    CreativeReportConditions
 } from '../../models';
 import {
     apiParamSeparator,
@@ -25,12 +27,10 @@ import {
     deviceType
 } from '../../constants';
 import { LocalizationService } from "../common/localization.service";
-import { MonthlyDeviceReportConditions } from '../../models/reports/device-report/monthly-device-report-conditions.model';
 
 @Injectable()
 export class ReportService {
     constructor(
-        private http: Http,
         private apiService: ApiService,
         private localizationService: LocalizationService ) { }
 
@@ -38,7 +38,8 @@ export class ReportService {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=${conditions.fromDate}`,
-            `toDate=${conditions.toDate}`];
+            `toDate=${conditions.toDate}`,
+            `periodBase=${conditions.selectedPeriodBase}`];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
             parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
@@ -130,7 +131,7 @@ export class ReportService {
         return this.apiService.getData(`/v1/publishers/me/reports/conversion?${parameters.join( apiParamSeparator )}`);
     }
     
-    getCreativeReport( siteId: number, conditions: DailyReportConditions, isInDateRangeComparison: boolean ): Observable<CreativeReport[]> {
+    getCreativeReport( siteId: number, conditions: CreativeReportConditions, isInDateRangeComparison: boolean ): Observable<CreativeReport[]> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=${conditions.fromDate}`,
@@ -169,7 +170,7 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/reports/monthly/device?${parameters.join( apiParamSeparator )}` );
     }
     
-    getDailyDeviceReport( siteId: number, conditions: DailyReportConditions ): Observable<DailyDeviceReport[]> {
+    getDailyDeviceReport( siteId: number, conditions: DailyDeviceReportConditions ): Observable<DailyDeviceReport[]> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=${conditions.fromDate}`,
