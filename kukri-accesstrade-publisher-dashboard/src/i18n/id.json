@@ -311,6 +311,7 @@
   "Available": "Available",
   "Affiliated": "Affiliated",
   "Applied": "Applied",
+  "Rejected": "Rejected",
   "I have read and accepted all promoting conditions of the selected campaigns": "Saya telah membaca dan menerima seluruh kondisi promosi untuk Campaign terpilih",
 
   "__CAMPAIGNS TABS__": "campaign-tabs.component.html",
