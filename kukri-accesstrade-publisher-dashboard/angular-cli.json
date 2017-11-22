@@ -7,7 +7,7 @@
     {
       "root": "src",
       "outDir": "dist",
-      "assets": ["i18n"],
+      "assets": ["i18n", "app/shared/assets/images", "favicon.ico"],
       "index": "index.html",
       "main": "main.ts",
       "test": "test.ts",
