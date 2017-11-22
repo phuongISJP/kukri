@@ -9,5 +9,5 @@ export const dailyReportTableColumnNames: string[] = ( [
 
 export const dailyReportTableColumnNamesByConfirmationDate: string[] = ([
     reportColumnName[reportColumnName.date]
-]).concat(reportTableColumnNamesByConfirmationTime)
+]).concat(reportTableColumnNamesByConfirmationTime);
 export const dailyReportChartSeriesNames: string[] = reportChartSeriesNames;
