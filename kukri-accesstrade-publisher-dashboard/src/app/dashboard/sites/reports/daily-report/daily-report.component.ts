@@ -11,6 +11,7 @@ import {
     reportColumnName,
     reportColumnType,
     dailyReportTableColumnNames,
+    dailyReportTableColumnNamesByConfirmationDate,
     localStorageName,
     dailyReportDefaultFromDateDaysBeforeToday,
     exportFileLocalizationNames,
@@ -39,7 +40,7 @@ templateUrl: 'daily-report.component.html'
 export class DailyReportComponent extends DateBasedReportComponent {
     conditions: DailyReportConditions;
     periodBase = periodBase;
-    dailyReportTableColumnNames = dailyReportTableColumnNames;
+    dailyReportTableColumnNames: string[] = [];
     exportFileLocalizationNames = exportFileLocalizationNames;
     // Google charts table
     report: DailyReport[];
@@ -109,7 +110,11 @@ export class DailyReportComponent extends DateBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
-
+        if ( this.conditions.selectedPeriodBase == this.periodBase.confirmationDate ) {
+            this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConfirmationDate;
+        } else {
+            this.dailyReportTableColumnNames = dailyReportTableColumnNames;
+        }
         this.reportService.getDailyReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
             ( dailyReports: DailyReports ) => {
                 this.report = dailyReports.report;
@@ -145,9 +150,9 @@ export class DailyReportComponent extends DateBasedReportComponent {
 
     drawTable() {
         if ( this.isInDateRangeComparison ) {
-            this.tableOptions = this.googleChartsService.getTableOptions( this.bothReportAndComparedReport, dailyReportTableColumnNames, this.isInDateRangeComparison );
+            this.tableOptions = this.googleChartsService.getTableOptions( this.bothReportAndComparedReport, this.dailyReportTableColumnNames, this.isInDateRangeComparison );
         } else {
-            this.tableOptions = this.googleChartsService.getTableOptions( this.report, dailyReportTableColumnNames );
+            this.tableOptions = this.googleChartsService.getTableOptions( this.report, this.dailyReportTableColumnNames );
         }
     }
 
@@ -187,10 +192,12 @@ export class DailyReportComponent extends DateBasedReportComponent {
     updateReportTableAndChartOnLanguageChange() {
         this.translateService.onLangChange.subscribe( () => {
             if ( this.tableOptions ) {
-                this.bothReportAndComparedReport = this.googleChartsService.createComparisonReportDataTable( this.report, this.comparisonReport, this.changeAmount, this.changeRate, columnNameForChangeTitle.date );
+                if(this.isInDateRangeComparison){
+                    this.bothReportAndComparedReport = this.googleChartsService.createComparisonReportDataTable( this.report, this.comparisonReport, this.changeAmount, this.changeRate, columnNameForChangeTitle.date );
+                    this.reportForDownloading = this.googleChartsService.createComparisonReportForDownloadingFromDataTable( this.bothReportAndComparedReport.slice() );
+                }
                 this.drawTable();
                 this.drawComparisonChart();
-                this.reportForDownloading = this.googleChartsService.createComparisonReportForDownloadingFromDataTable( this.bothReportAndComparedReport.slice() );
             }
         } );
     }

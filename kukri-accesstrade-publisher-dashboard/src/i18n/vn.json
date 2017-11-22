@@ -407,8 +407,8 @@
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "Báo cáo Conversion",
-  "Period based on conversion": "Giai đoạn dựa trên Conversion",
-  "Occurred Date": "Ngày xảy ra",
+  "Date Type": "Thời điểm",
+  "Conversion Date": "Ngày phát sinh",
   "Confirmation Date": "Ngày duyệt",
   "Conversion Status": "Trạng thái Conversion",
   "APPROVED": "Đã chấp nhận",
