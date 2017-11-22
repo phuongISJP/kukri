@@ -28,7 +28,7 @@
                                                     </span>
                                                 </h5>
                                             </div>
-                                            <div [attr.id]="'faq'+(i+1)" class="panel-collapse collapse" >
+                                            <div [attr.id]="'faq'+(i+1)" class="panel-collapse collapse" data-parent="#accordion">
                                                 <div class="panel-body">
                                                     <div class="faq-answer"><span class="no">{{"faqAnswerSymbol" | translate}}</span> <span>{{ FAQ[i].answer | translate: {"param": FAQ[i].parameter} }}</span></div>
                                                 </div>
