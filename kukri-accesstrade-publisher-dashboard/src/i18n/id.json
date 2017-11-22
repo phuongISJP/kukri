@@ -311,6 +311,7 @@
   "Available": "Available",
   "Affiliated": "Affiliated",
   "Applied": "Applied",
+  "Rejected": "Rejected",
   "I have read and accepted all promoting conditions of the selected campaigns": "Saya telah membaca dan menerima seluruh kondisi promosi untuk Campaign terpilih",
 
   "__CAMPAIGNS TABS__": "campaign-tabs.component.html",
@@ -469,5 +470,26 @@
   "__DASHBOARD__": "dashboard.component.html",
   "Reports": "Laporan",
   "Rejected Campaigns": "Campaign Ditolak",
-  "Campaigns": "Campaign"
+  "Campaigns": "Campaign",
+
+  "FAQ": "FAQ",
+  "faqQuestionSymbol": "Q :",
+  "faqAnswerSymbol": "A :",
+  "faqQuestion1": "Bagaimana langkah menjadi PUBLISHER ACCESSTRADE?",
+  "faqAnswer1": "Pertama-tama, Anda isi seluruh data di menu Profil, termasuk Data Diri, Info Bank, dan Info Website. \n     Selanjutnya, web/blog Anda akan direview oleh tim kami. Proses ini berlangsung selama 2 hari kerja. \n     Apabila diterima, Anda akan mendapat email pemberitahuan untuk aktivasi akun Anda, dan dapat mulai mendaftar campaign (iklan) pada menu Campaign.",
+  "faqQuestion2": "Bisakah saya mendaftar lebih dari 1 website/blog?",
+  "faqAnswer2": "Bisa, selama website tersebut tidak mengandung unsur pornografi dan SARA.",
+  "faqQuestion3": "Bagaimana cara mendaftar CAMPAIGN di ACCESSTRADE?",
+  "faqAnswer3": "Pertama-tama tentukan campaign yang akan Anda ambil, kemudian Anda klik checkbox yang berada di samping Nama Campaign, kemudian Anda klik tombol Daftar (Apply) yang terletak di atas checkbox. \n     Selanjutnya, web/blog Anda akan direview oleh pihak advertiser (penyedia iklan), kurang lebih selama 2 hari kerja. Jika diterima, Anda akan mendapat email pemberitahuan, dan status campaignnya menjadi Terdaftar. Jika sudah Terdaftar, Anda dapat mengambil kode link iklan.",
+  "faqQuestion4": "Jika saya memiliki 2 web yang terdaftar di ACCESSTRADE dan salah satunya sudah terdaftar di 1 campaign, bisakah kode linknya dipasang di web yang lainnya?",
+  "faqAnswer4": "Tidak bisa. Kode link hanya bisa dipasang di web yang didaftarkan pada campaign tersebut. Jika ingin memasang campaign di kedua web tersebut, maka dua-duanya harus mendaftar campaign.",
+  "faqQuestion5": "Apa maksud dari Komisi Menunggu, Komisi Disetujui, dan Komisi Ditolak?",
+  "faqAnswer5": "Setelah terjadi action, pihak advertiser akan melakukan proses pengecekan action yang terjadi. Selama proses ini berlangsung, status komisinya adalah Menunggu. \n     Apabila action yang terjadi sesuai dengan syarat valid campaign tersebut, maka pihak advertiser akan mengubahnya menjadi Komisi Disetujui. Namun, apabila action tidak sesuai dengan syarat valid campaign tersebut, maka pihak advertiser akan merubahnya menjadi Komisi Ditolak.",
+  "faqQuestion6": "Apakah ACCESSTRADE memiliki kode voucher dari e-commerce?",
+  "faqAnswer6": "ACCESSTRADE memiliki beberapa kode voucher, namun kode voucher hanya kami berikan bagi website publisher yang memiliki konten mengenai kode voucher.",
+  "faqQuestion7": "Bagaimana sistem pembayaran komisi publisher?",
+  "faqAnswer7": "Komisi akan dibayarkan melalui transfer bank dalam rentang antara tanggal 15 hingga 30/31 setiap bulannya, dengan syarat nilai Komisi Disetujui yang terdapat dalam Laporan Bulanan mencapai sedikitnya {{param}}.",
+  "faqQuestion8": "Ke mana saya harus menghubungi apabila ingin mengajukan pertanyaan lainnya?",
+  "faqAnswer8": "Anda dapat menghubungi kami melalui layanan Chat yang tersedia pada hari kerja Senin - Jumat pukul 9.00-18.00. Anda juga dapat mengirimkan pertanyaan atau masukan kepada kami melalui email ke {{param}}."
+  
 }

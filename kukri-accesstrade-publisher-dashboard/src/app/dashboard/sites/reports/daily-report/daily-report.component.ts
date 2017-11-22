@@ -16,7 +16,8 @@ import {
     exportFileLocalizationNames,
     columnNameForChangeTitle,
     tablePageSizes,
-    numberOfElementComparisonReportGroup
+    numberOfElementComparisonReportGroup,
+    periodBase
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -37,9 +38,10 @@ templateUrl: 'daily-report.component.html'
 } )
 export class DailyReportComponent extends DateBasedReportComponent {
     conditions: DailyReportConditions;
+    periodBase = periodBase;
     dailyReportTableColumnNames = dailyReportTableColumnNames;
     exportFileLocalizationNames = exportFileLocalizationNames;
-    // Goolge charts table
+    // Google charts table
     report: DailyReport[];
     bothReportAndComparedReport: DailyReport[];
     changeAmount: BaseReport[] = [];
@@ -48,7 +50,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
     comparisonReport: DailyReport[];
     tableOptions: GoogleTableOptions;
 
-    // Goolge charts chart
+    // Google charts chart
     chartMajorAxis: string;
     chartSeriesName: string;
     chartSeriesNames: string[];

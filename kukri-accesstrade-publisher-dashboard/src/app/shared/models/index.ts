@@ -8,3 +8,4 @@ export * from './forgot-password';
 export * from './payments';
 export * from './notification.model';
 export * from './popup';
+export * from './faq';
