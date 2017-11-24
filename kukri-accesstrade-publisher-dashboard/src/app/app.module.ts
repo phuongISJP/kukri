@@ -2,10 +2,10 @@ import { NgModule, ErrorHandler } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { APP_BASE_HREF } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { HttpModule } from "@angular/http";
+import { HttpModule, Http } from "@angular/http";
 import { AppComponent } from './app.component';
 import { routes } from './app.routes';
-import { TranslateService, TranslateModule } from 'ng2-translate';
+import { TranslateService, TranslateModule, TranslateLoader, TranslateStaticLoader } from 'ng2-translate';
 
 import { SignInModule } from './sign-in/sign-in.module';
 import { SignUpModule } from './sign-up/sign-up.module';
@@ -20,7 +20,11 @@ import { ScrollService, CustomErrorHandler, LocalizationService, LocalStorageSer
         SignInModule,
         SignUpModule,
         DashboardModule,
-        TranslateModule.forRoot()
+        TranslateModule.forRoot({
+            provide: TranslateLoader,
+            useFactory: (http: Http) => new TranslateStaticLoader(http, '/assets/i18n', '.json'),
+            deps: [Http]
+        })
     ],
     declarations: [
         AppComponent
