@@ -6,7 +6,7 @@
         <div class="panel-body">
           <hr>
           
-          <form (ngSubmit)="corporateSubmit()" #corporateForm="ngForm" *ngIf="!isIndividual" class="form-horizontal ng-pristine ng-valid">
+          <form (ngSubmit)="onSubmit()" *ngIf="!isIndividual" class="form-horizontal ng-pristine ng-valid">
               <div class="form-group">
                 <h4 class="col-md-12">{{"Support" | translate}}</h4>
               </div>
@@ -15,13 +15,13 @@
               <div class="form-group">
                   <label class="col-md-2 control-label">{{"Inquiry" | translate}}</label>
                   <div class="col-md-4">
-                      <input type="text" class="form-control" name="inquiry">
+                      <input type="text" class="form-control" name="inquiry" [(ngModel)]="support.inquiry">
                   </div>
               </div>
               <div class="form-group">
                   <label class="col-md-2 control-label">{{"Message" | translate}}</label>
                   <div class="col-md-4">
-                      <textarea name="message" rows="10" cols="50"></textarea>
+                      <textarea name="message" rows="10" cols="50" [(ngModel)]="support.message"></textarea>
                   </div>
               </div>
               <div class="form-group">

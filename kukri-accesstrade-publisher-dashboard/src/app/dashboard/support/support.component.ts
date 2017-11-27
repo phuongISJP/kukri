@@ -1,12 +1,13 @@
 import { Component } from '@angular/core';
 
 import {
+    EmailService,
     PaymentsService,
     MomentService,
     DateRangePickerService,
     LocalizationService
 } from '../../shared/services';
-import { Payment, Month } from '../../shared/models';
+import { SupportInquiry, Payment, Month } from '../../shared/models';
 import { ThousandsSeparatorPipe } from '../../shared/pipes';
 import { env } from '../../../environments/environment';
 import {
@@ -23,6 +24,7 @@ import {
 
 export class SupportComponent {
 
+    support: SupportInquiry = new SupportInquiry();
     payments: Payment[];
     minimumAmount: number = env.minimumAmount;
     paymentStatus = PaymentStatus;
@@ -42,6 +44,7 @@ export class SupportComponent {
     fromMonth: string = "";
     toMonth: string = "";
     constructor(
+        //private emailService: EmailService,
         private paymentsService: PaymentsService,
         private thousandsSeparatorPipe: ThousandsSeparatorPipe,
         private momentService: MomentService,
@@ -49,17 +52,17 @@ export class SupportComponent {
         private dateRangePickerService: DateRangePickerService ) {
     }
     
-    onSubmit (inquiry, message) {
-        this._emailService.sendEmail({
-          from: 'Mailgun Sandbox <postmaster@sandboxXXXXXXXXXXXXXXXXXXXXX.mailgun.org>',
-          to: 'g_chong@interspace.ne.jp',//env.supportTeamEmailAddress,
-          name: 'ACCESSTRADE Inquiry',
-          text: message,
-        })
-        .subscribe(
-          () => {},
-          err => console.log(err)
-        );
-      } 
+    onSubmit () {
+        alert('param '+this.support.inquiry+' , '+this.support.message);
+
+        // this.emailService.sendSupportEmail(this.support).subscribe(
+        //     // (status: boolean) => {
+        //     //     alert('Success');
+        //     // },
+        //     // error => {
+        //     //     alert('Failed');
+        //     // }
+        // );
+    } 
 
 }
