@@ -407,8 +407,8 @@
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "รายงาน conversion",
-  "Period based on conversion": "ระยะเวลาอ้างอิง",
-  "Occurred Date": "วันที่เกิดขึ้น",
+  "Date Type": "แสดงรายงาน",
+  "Conversion Date": "วันที่เกิดผล",
   "Confirmation Date": "วันที่ได้รับอนุมัติ",
   "Conversion Status": "สถานะ conversion",
   "APPROVED": "อนุมัติ",

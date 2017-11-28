@@ -407,8 +407,8 @@
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "成果レポート",
-  "Period based on conversion": "成果",
-  "Occurred Date": "発生日",
+  "Date Type": "日付タイプ",
+  "Conversion Date": "発生日",
   "Confirmation Date": "確定日",
   "Conversion Status": "成果ステータス",
   "APPROVED": "承認",

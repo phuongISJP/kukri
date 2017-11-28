@@ -406,8 +406,8 @@
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "Laporan Konversi",
-  "Period based on conversion": "Konversi berdasarkan periode",
-  "Occurred Date": "Tanggal Terjadi",
+  "Date Type": "Tipe Tanggal",
+  "Conversion Date": "Tanggal Konversi",
   "Confirmation Date": "Tanggal Konfirmasi",
   "Conversion Status": "Status konversi",
   "APPROVED": "Disetujui",

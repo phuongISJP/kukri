@@ -408,8 +408,8 @@
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "Conversion Report",
-  "Period based on conversion": "Period based on conversion",
-  "Occurred Date": "Occurred Date",
+  "Date Type": "Date Type",
+  "Conversion Date": "Conversion Date",
   "Confirmation Date": "Confirmation Date",
   "Conversion Status": "Conversion Status",
   "APPROVED": "Approved",
