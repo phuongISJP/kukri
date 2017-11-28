@@ -5,4 +5,6 @@ export class SupportInquiry{
     public recipient: string;
     public inquiry: string;
     public message: string;
+    public bodyTemplateFileName: string;
+    public locale: string;
 }

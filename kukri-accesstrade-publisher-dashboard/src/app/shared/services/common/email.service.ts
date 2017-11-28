@@ -21,7 +21,9 @@ export class EmailService {
         {
             "recipient": support.recipient,
             "inquiry": support.inquiry,
-            "message": support.message
+            "message": support.message,
+            "bodyTemplateFileName": support.bodyTemplateFileName,
+            "locale": support.locale
         });
     }
 

@@ -6,7 +6,6 @@ import {
 } from '../../shared/services';
 import { SupportInquiry } from '../../shared/models';
 import { env } from '../../../environments/environment';
-import { start } from 'repl';
 
 @Component( {
     templateUrl: 'support.component.html',    
@@ -19,7 +18,6 @@ export class SupportComponent {
     isLoading: boolean = false;
     isApplied: boolean = false;
     isFailed: boolean = false;
-    responseMessage: string;
 
     constructor(
         private localizationService: LocalizationService,
@@ -29,24 +27,23 @@ export class SupportComponent {
     
     onSubmit () {
         this.isLoading = true;
-        this.support.recipient = 'gregory1983@gmail.com';//env.supportTeamEmailAddress;
+        this.support.recipient = env.supportTeamEmailAddress;
+        this.support.bodyTemplateFileName = 'supportInquiryEmail.ftl';
+        this.support.locale = env.countryCode;
 
         this.emailService.sendSupportEmail(this.support).subscribe(
             (status: boolean) => {
                 if(status){
                     this.isLoading = false;
                     this.isApplied = true;
-                    this.responseMessage = 'Email Success';
                 }else{
                     this.isLoading = false;
                     this.isFailed = true;
-                    this.responseMessage = 'Email Failed';
                 }
             },
             error => {
                 this.isLoading = false;
                 this.isFailed = true;
-                this.responseMessage = 'Email Failed';
             }
         );
         
