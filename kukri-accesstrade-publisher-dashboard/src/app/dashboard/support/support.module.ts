@@ -10,8 +10,7 @@ import { BaseModule } from '../../shared/modules';
         FormsModule
     ],
     declarations: [SupportComponent],
-    exports: [SupportComponent],
-    
+    exports: [SupportComponent]
 })
 
 export class SupportModule { }

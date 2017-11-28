@@ -26,7 +26,6 @@ export class EmailService {
             "locale": support.locale
         });
     }
-
 }
 
  

@@ -20,8 +20,8 @@ export class SupportComponent {
     isFailed: boolean = false;
 
     constructor(
-        private localizationService: LocalizationService,
-        private emailService: EmailService
+        private emailService: EmailService,
+        private localizationService: LocalizationService
        ) {
     }
     
@@ -45,8 +45,7 @@ export class SupportComponent {
                 this.isLoading = false;
                 this.isFailed = true;
             }
-        );
-        
+        ); 
     }
 
 }
