@@ -89,7 +89,7 @@ export class ApiService {
      */
     postDataAndExtractResult( path: string, data: any ): Observable<boolean> {
         return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
-
+            
             return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions )
                 .map( ( response: Response ) => (this.extractResult( response )) )
                 .catch( this.handleError );

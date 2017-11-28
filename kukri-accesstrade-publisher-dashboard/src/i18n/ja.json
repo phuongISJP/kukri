@@ -474,6 +474,11 @@
   "Campaigns": "キャンペーン",
 
   "Support": "サポート",
+  "Inquiry": "件名",
+  "Message": "メッセージ",
+  "Send": "送信",
+  "Email Success": "お問い合わせは送信しました。",
+  "Email Failed": "エラーが発生のため、お問い合わせが送信しませんでした。",
 
   "FAQ": "よくある質問",
   "faqQuestionSymbol": "Q :",

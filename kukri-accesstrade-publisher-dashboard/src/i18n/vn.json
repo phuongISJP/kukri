@@ -473,7 +473,12 @@
   "Rejected Campaigns": "Campaign bị từ chối",
   "Campaigns": "Chiến dịch",
 
-  "Support": "Support",
+  "Support": "Hỗ trợ",
+  "Inquiry": "Tiêu đề",
+  "Message": "Nội dung",
+  "Send": "Gửi",
+  "Email Success": "Những yêu cầu, thắc mắc của bạn đã được đến chúng tôi.",
+  "Email Failed": "Phát sinh lỗi trong quá trình gửi mail.",
 
   "FAQ": "FAQ",
   "faqQuestionSymbol": "Q :",

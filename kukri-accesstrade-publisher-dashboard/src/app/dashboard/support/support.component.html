@@ -6,27 +6,31 @@
         <div class="panel-body">
           <hr>
           
-          <form (ngSubmit)="onSubmit()" *ngIf="!isIndividual" class="form-horizontal ng-pristine ng-valid">
+          <form *ngIf="!isIndividual" class="form-horizontal ng-pristine ng-valid">
               <div class="form-group">
                 <h4 class="col-md-12">{{"Support" | translate}}</h4>
               </div>
               <hr>
+              <div *ngIf="isApplied" class="alert alert-success">{{"Email Success" | translate}}</div>
+              <div *ngIf="isFailed" class="alert alert-danger">{{"Email Failed" | translate}}</div>
  
               <div class="form-group">
-                  <label class="col-md-2 control-label">{{"Inquiry" | translate}}</label>
+                  <label class="col-md-1 control-label">{{"Inquiry" | translate}}</label>
                   <div class="col-md-4">
-                      <input type="text" class="form-control" name="inquiry" [(ngModel)]="support.inquiry">
+                      <input type="text" class="form-control" name="inquiry" [(ngModel)]="support.inquiry" #inquiry="ngModel" required>
+                      <p *ngIf="inquiry.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                   </div>
               </div>
               <div class="form-group">
-                  <label class="col-md-2 control-label">{{"Message" | translate}}</label>
+                  <label class="col-md-1 control-label">{{"Message" | translate}}</label>
                   <div class="col-md-4">
-                      <textarea name="message" rows="10" cols="50" [(ngModel)]="support.message"></textarea>
+                      <textarea name="message" rows="10" cols="60" [(ngModel)]="support.message" #message="ngModel" required></textarea>
+                      <p *ngIf="inquiry.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                   </div>
               </div>
               <div class="form-group">
-                  <div class="col-md-6 control-label">
-                      <button type="submit" class="btn btn-success" (click)="onSubmit(inquiry.value, message.value)">{{"Send" | translate}}</button>
+                  <div class="col-md-3 control-label">
+                      <button type="submit" class="btn btn-success" (click)="onSubmit()">{{"Send" | translate}}</button>
                   </div>
               </div>
         </form>

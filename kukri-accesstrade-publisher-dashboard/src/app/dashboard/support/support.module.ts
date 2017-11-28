@@ -1,20 +1,17 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SupportComponent } from './support.component';
-import { BaseModule , PipesModule, DateRangePickerModule } from '../../shared/modules';
-import { PaymentsService, MomentService, DateRangePickerService } from '../../shared/services';
-import { ThousandsSeparatorPipe } from '../../shared/pipes';
+import { BaseModule } from '../../shared/modules';
+
 
 @NgModule( {
     imports: [
         BaseModule ,
-        FormsModule,
-        PipesModule,
-        DateRangePickerModule,
+        FormsModule
     ],
     declarations: [SupportComponent],
     exports: [SupportComponent],
-    providers: [PaymentsService, ThousandsSeparatorPipe]
+    
 })
 
 export class SupportModule { }

@@ -474,6 +474,11 @@
   "Campaigns": "แคมเปญ",
 
   "Support": "Support",
+  "Inquiry": "Inquiry",
+  "Message": "Message",
+  "Send": "Send",
+  "Email Success": "Your Inquiry has been successfully sent.",
+  "Email Failed": "An error has occurred. Your inquiry was not sent.",
 
   "FAQ": "FAQ",
   "faqQuestionSymbol": "Q :",

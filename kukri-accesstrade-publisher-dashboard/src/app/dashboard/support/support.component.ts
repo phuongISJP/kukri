@@ -2,67 +2,54 @@ import { Component } from '@angular/core';
 
 import {
     EmailService,
-    PaymentsService,
-    MomentService,
-    DateRangePickerService,
     LocalizationService
 } from '../../shared/services';
-import { SupportInquiry, Payment, Month } from '../../shared/models';
-import { ThousandsSeparatorPipe } from '../../shared/pipes';
+import { SupportInquiry } from '../../shared/models';
 import { env } from '../../../environments/environment';
-import {
-    PaymentStatus,
-    monthlyReportDefaultFromMonthsBefore,
-    datePipeMonthFormat,
-    PaymentLocalizationNames,
-    PaymentLocalizationParameterNames
-} from '../../shared/constants'
+import { start } from 'repl';
 
 @Component( {
-    templateUrl: 'support.component.html'
+    templateUrl: 'support.component.html',    
+    providers: [EmailService]
 })
 
 export class SupportComponent {
 
     support: SupportInquiry = new SupportInquiry();
-    payments: Payment[];
-    minimumAmount: number = env.minimumAmount;
-    paymentStatus = PaymentStatus;
-    isProblemReported: boolean;
-    isPaymentRequested: boolean;
-    isPaymentConfirmed: boolean;
-    hasReportedProblem: boolean;
-    reportedProblemMonth: string;
-    datePipeMonthFormat: string = datePipeMonthFormat;
-    checkOptions:  { [month: string]: boolean; } = {};
-    errorMessage: string;
-    isDownloadAllow: boolean = false;
-    monthRangePicker: any;
-    // Others
-    isLoading: boolean;
-    isFailed: boolean;
-    fromMonth: string = "";
-    toMonth: string = "";
+    isLoading: boolean = false;
+    isApplied: boolean = false;
+    isFailed: boolean = false;
+    responseMessage: string;
+
     constructor(
-        //private emailService: EmailService,
-        private paymentsService: PaymentsService,
-        private thousandsSeparatorPipe: ThousandsSeparatorPipe,
-        private momentService: MomentService,
         private localizationService: LocalizationService,
-        private dateRangePickerService: DateRangePickerService ) {
+        private emailService: EmailService
+       ) {
     }
     
     onSubmit () {
-        alert('param '+this.support.inquiry+' , '+this.support.message);
+        this.isLoading = true;
+        this.support.recipient = 'gregory1983@gmail.com';//env.supportTeamEmailAddress;
 
-        // this.emailService.sendSupportEmail(this.support).subscribe(
-        //     // (status: boolean) => {
-        //     //     alert('Success');
-        //     // },
-        //     // error => {
-        //     //     alert('Failed');
-        //     // }
-        // );
-    } 
+        this.emailService.sendSupportEmail(this.support).subscribe(
+            (status: boolean) => {
+                if(status){
+                    this.isLoading = false;
+                    this.isApplied = true;
+                    this.responseMessage = 'Email Success';
+                }else{
+                    this.isLoading = false;
+                    this.isFailed = true;
+                    this.responseMessage = 'Email Failed';
+                }
+            },
+            error => {
+                this.isLoading = false;
+                this.isFailed = true;
+                this.responseMessage = 'Email Failed';
+            }
+        );
+        
+    }
 
 }
