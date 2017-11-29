@@ -11,3 +11,8 @@ export class emailSendingStatus   {
     public isApplied: boolean = false;
     public isFailed: boolean = false;
 }
+
+export module defaultPopupSettings{
+    export const confirmation: string = "OK";
+    export const title: string = "Notifications";
+}
