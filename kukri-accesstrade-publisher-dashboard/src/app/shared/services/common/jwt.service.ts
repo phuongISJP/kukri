@@ -1,9 +1,15 @@
 import { Injectable } from '@angular/core';
-import { Headers, RequestOptions } from '@angular/http';
+import { Headers, Http, RequestOptions, Response } from '@angular/http';
 import { Observable } from 'rxjs';
-import { localStorageName, subtleCrypto, apiRequestHeader } from '../../constants';
-import { MomentService } from '../../services/common/moment.service';
-import { StringService } from '../../services/common/string.service';
+import {
+    apiRequestHeader,
+    localStorageName,
+    subtleCrypto,
+    timeServerUrl
+} from '../../constants';
+import { MomentService } from './moment.service';
+import { StringService } from './string.service';
+import { env } from '../../../../environments/environment';
 
 @Injectable()
 export class JwtService {
@@ -13,7 +19,7 @@ export class JwtService {
     userUid: string;
     secretKey: string;
 
-    constructor( private momentService: MomentService, private stringService: StringService ) {
+    constructor( private momentService: MomentService, private stringService: StringService, private http: Http ) {
         this.loadAuthInfo();
     }
 
@@ -32,6 +38,7 @@ export class JwtService {
      */
     generateRequestOptions(): Observable<RequestOptions> {
         return Observable.fromPromise(
+
             this.generateCryptoKey( this.secretKey )
                 .then(( cryptoKey: CryptoKey ) => { return this.generateToken( this.userUid, this.momentService.getUnixTimeInSeconds(), cryptoKey ) })
                 .then(( token: string ) => {
@@ -71,26 +78,37 @@ export class JwtService {
      * @return {Promise<string>} A base64 encoded JWT header, payload and signature joined by '.'.
      */
     generateToken( userUid: string, unixTimeInSeconds: number, cryptokey: CryptoKey ): Promise<string> {
-        let jwtPayload: string = `{"sub":"${userUid}","iat":${unixTimeInSeconds}}`;
-        let jwtHeaderPayloadBase64: string = this.headerBase64 + '.' + this.stringService.encodeBase64( jwtPayload );
+       return this.getDataWithoutJWT(timeServerUrl).then(
+            () => {},
+            (response: Response) => {
+                let responseJson = response.json();
+                let time: Date = new Date(responseJson.occurredTime);
+                let unixTimeInSeconds: number = Math.floor(time.getTime()/1000);
 
-        return Promise.resolve(
-            crypto.subtle.sign(
-                {
-                    name: this.algorithmName,
-                    hash: {
-                        name: this.hashName
-                    }
-                },
-                cryptokey,
-                this.stringService.stringToUint8Array( jwtHeaderPayloadBase64 )
-            ).then(( signatureArrayBuffer: ArrayBuffer ) => {
-                let signatureUnit8Array: Uint8Array = new Uint8Array( signatureArrayBuffer );
-                let signatureString: string = this.stringService.uint8ArrayToString( signatureUnit8Array );
+                let jwtPayload: string = `{"sub":"${userUid}","iat":${unixTimeInSeconds}}`;
+                let jwtHeaderPayloadBase64: string = this.headerBase64 + '.' + this.stringService.encodeBase64( jwtPayload );
+                return Promise.resolve(
+                    crypto.subtle.sign(
+                        {
+                            name: this.algorithmName,
+                            hash: {
+                                name: this.hashName
+                            }
+                        },
+                        cryptokey,
+                        this.stringService.stringToUint8Array( jwtHeaderPayloadBase64 )
+                    ).then(( signatureArrayBuffer: ArrayBuffer ) => {
+                        let signatureUnit8Array: Uint8Array = new Uint8Array( signatureArrayBuffer );
+                        let signatureString: string = this.stringService.uint8ArrayToString( signatureUnit8Array );
 
-                return jwtHeaderPayloadBase64 + '.' + this.stringService.encodeBase64( signatureString );
-            })
+                        return jwtHeaderPayloadBase64 + '.' + this.stringService.encodeBase64( signatureString );
+                    })
+                );
+            }
         );
+
+
+
     }
 
     /**
@@ -113,5 +131,25 @@ export class JwtService {
                 subtleCrypto.importKeyForSign.usages
             ).then(( key: CryptoKey ) => { return key; })
         );
+    }
+
+
+    /**
+     * get time from server
+     * @param path
+     * @returns {Observable<R>}
+     */
+    getDataWithoutJWT( path: string ): Promise<any> {
+        return this.http.get( this.getBaseApiUrl() + path )
+            .map( ( response: Response ) => {
+                return response
+            } ).toPromise();
+    }
+
+    /**
+     * Made public for testing.
+     */
+    getBaseApiUrl(): string {
+        return env.apiUrl;
     }
 }
