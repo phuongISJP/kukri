@@ -473,12 +473,12 @@
   "Rejected Campaigns": "แคมเปญที่ถูกปฏิเสธ",
   "Campaigns": "แคมเปญ",
 
-  "Support": "Support",
-  "Inquiry": "Inquiry",
-  "Message": "Message",
-  "Send": "Send",
-  "Email Success": "Your Inquiry has been successfully sent.",
-  "Email Failed": "An error has occurred. Your inquiry was not sent.",
+  "Support": "ติดต่อเรา",
+  "Inquiry": "หัวข้อ",
+  "Message": "ข้อความ",
+  "Send": "ส่ง",
+  "Email Success": "ส่งข้อความของคุณเรียบร้อยแล้ว",
+  "Email Failed": "เกิดข้อผิดพลาด ไม่สามารถส่งข้อความได้",
 
   "FAQ": "FAQ",
   "faqQuestionSymbol": "Q :",

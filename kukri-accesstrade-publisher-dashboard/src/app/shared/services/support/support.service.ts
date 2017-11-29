@@ -6,11 +6,11 @@ import {
 import {
     apiParamSeparator
 } from '../../constants';
-import { ApiService } from './api.service';
+import { ApiService } from '../common/api.service';
 import { LocalizationService } from "../common/localization.service";
 
 @Injectable()
-export class EmailService {
+export class SupportService {
     constructor(
         private apiService: ApiService,
         private localizationService: LocalizationService ) { }
@@ -19,11 +19,8 @@ export class EmailService {
 
         return this.apiService.postDataAndExtractResult(`/v1/publishers/me/support/inquiry`, 
         {
-            "recipient": support.recipient,
             "inquiry": support.inquiry,
-            "message": support.message,
-            "bodyTemplateFileName": support.bodyTemplateFileName,
-            "locale": support.locale
+            "message": support.message
         });
     }
 }

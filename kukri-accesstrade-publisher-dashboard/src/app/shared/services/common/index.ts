@@ -15,4 +15,3 @@ export * from './file.service';
 export * from './category.service';
 export * from './local-storage.service';
 export * from './custom-error-handler.service';
-export * from './email.service';
