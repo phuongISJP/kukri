@@ -16,7 +16,7 @@ export class JwtService {
     readonly hashName: string = subtleCrypto.digest.algorithm.sha256;
     userUid: string;
     secretKey: string;
-    timestampApiPath: string = "/timestamp";
+    timestampApiPath: string =  env.apiUrl + "/timestamp";
 
     constructor( private stringService: StringService, private http: Http ) {
         this.loadAuthInfo();
@@ -128,7 +128,7 @@ export class JwtService {
      * @returns {Observable<R>}
      */
     getTimestampFromApi(): Promise<any> {
-        return this.http.get( env.apiUrl + this.timestampApiPath )
+        return this.http.get( this.timestampApiPath )
             .map( ( response: Response ) => {
                 return response
             } ).toPromise();
