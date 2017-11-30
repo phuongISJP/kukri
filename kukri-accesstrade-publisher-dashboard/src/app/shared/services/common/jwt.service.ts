@@ -111,12 +111,12 @@ export class JwtService {
                 },
                 cryptokey,
                 this.stringService.stringToUint8Array( jwtHeaderPayloadBase64 )
-            ).then( ( signatureArrayBuffer: ArrayBuffer ) => {
+            ).then(( signatureArrayBuffer: ArrayBuffer ) => {
                 let signatureUnit8Array: Uint8Array = new Uint8Array( signatureArrayBuffer );
                 let signatureString: string = this.stringService.uint8ArrayToString( signatureUnit8Array );
 
                 return jwtHeaderPayloadBase64 + '.' + this.stringService.encodeBase64( signatureString );
-            } )
+            })
         );
     }
 
@@ -138,9 +138,7 @@ export class JwtService {
                 },
                 false,
                 subtleCrypto.importKeyForSign.usages
-            ).then( ( key: CryptoKey ) => {
-                return key;
-            } )
+            ).then(( key: CryptoKey ) => { return key; })
         );
     }
 
@@ -165,7 +163,7 @@ export class JwtService {
     }
 
     /**
-     * Validation of timestamp.
+     * Validation of timestamp api.
      * @returns {boolean}
      */
     isValidTimestampApi() {
