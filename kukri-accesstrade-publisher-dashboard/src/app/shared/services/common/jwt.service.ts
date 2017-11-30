@@ -76,8 +76,7 @@ export class JwtService {
         return this.getDataWithoutJWT( timeServerUrl ).then(
             ( response: Response ) => {
                 let timestamp: number = response.json();
-                let time: Date = new Date( timestamp );
-                let jwtPayload: string = `{"sub":"${userUid}","iat":${time.getTime()}}`;
+                let jwtPayload: string = `{"sub":"${userUid}","iat":${timestamp}}`;
                 let jwtHeaderPayloadBase64: string = this.headerBase64 + '.' + this.stringService.encodeBase64( jwtPayload );
                 return Promise.resolve(
                     crypto.subtle.sign(
