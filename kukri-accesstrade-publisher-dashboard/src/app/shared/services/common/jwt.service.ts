@@ -5,7 +5,6 @@ import {
     apiRequestHeader,
     localStorageName,
     subtleCrypto,
-    timeServerUrl
 } from '../../constants';
 import { StringService } from './string.service';
 import { env } from '../../../../environments/environment';
@@ -17,6 +16,7 @@ export class JwtService {
     readonly hashName: string = subtleCrypto.digest.algorithm.sha256;
     userUid: string;
     secretKey: string;
+    timestampApiPath: string = "/timestamp";
 
     constructor( private stringService: StringService, private http: Http ) {
         this.loadAuthInfo();
@@ -73,7 +73,7 @@ export class JwtService {
      * @return {Promise<string>} A base64 encoded JWT header, payload and signature joined by '.'.
      */
     generateToken( userUid: string, cryptokey: CryptoKey ): Promise<string> {
-        return this.getDataWithoutJWT( timeServerUrl ).then(
+        return this.getTimestampFromApi().then(
             ( response: Response ) => {
                 let timestamp: number = response.json();
                 let jwtPayload: string = `{"sub":"${userUid}","iat":${timestamp}}`;
@@ -125,20 +125,12 @@ export class JwtService {
 
     /**
      * get time from server
-     * @param path
      * @returns {Observable<R>}
      */
-    getDataWithoutJWT( path: string ): Promise<any> {
-        return this.http.get( this.getBaseApiUrl() + path )
+    getTimestampFromApi(): Promise<any> {
+        return this.http.get( env.apiUrl + this.timestampApiPath )
             .map( ( response: Response ) => {
                 return response
             } ).toPromise();
-    }
-
-    /**
-     * Made public for testing.
-     */
-    getBaseApiUrl(): string {
-        return env.apiUrl;
     }
 }
