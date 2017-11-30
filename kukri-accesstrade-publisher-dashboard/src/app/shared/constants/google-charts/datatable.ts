@@ -8,7 +8,8 @@ export module googleChartsTable {
         height: '100%',
         page: 'enable',
         pageSize: 10,
-        allowHtml: true
+        allowHtml: true,
+        textAlign: 'left'
     };
 };
 export module googleChartTableGroupOfRowsColor {

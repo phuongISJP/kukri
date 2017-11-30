@@ -8,6 +8,23 @@
       <form role="form" class="form-horizontal ng-pristine ng-valid">
         <div class="row">
           <div class="form-group">
+            <label class="col-md-1 control-label">{{"Date Type" | translate}}</label>
+            <div class="col-md-4 control-label">
+              <div class="ui-radio ui-radio-success text-left">
+                <label class="ui-radio-inline">
+                  <input type="radio" name="selectedPeriodBase" value="{{periodBase.conversionDate}}" [(ngModel)]="conditions.selectedPeriodBase">
+                  <span>{{"Conversion Date" | translate}}</span>
+                </label>
+                <label class="ui-radio-inline">
+                  <input type="radio" name="selectedPeriodBase" value="{{periodBase.confirmationDate}}" [(ngModel)]="conditions.selectedPeriodBase">
+                  <span>{{"Confirmation Date" | translate}}</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group">
             <label class="col-md-1 control-label">{{"Period" | translate}}</label>
             <div class="col-md-3">
               <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" />

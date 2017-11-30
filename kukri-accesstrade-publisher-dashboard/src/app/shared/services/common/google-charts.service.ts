@@ -31,7 +31,6 @@ import {
     reportColumnName,
     monthlyDeviceReportTableColumnNames,
     dailyDeviceReportTableColumnNames,
-    creativeReportTableColumnNames,
     deviceReportDeviceTypes,
     reportColumnType,
     reportFontColor,
@@ -206,13 +205,15 @@ export class GoogleChartsService {
 
     /**
      * Get google charts creative table options.
-     * @param {CreativeReport[]} A json array.
-     * @return {GoogleTableOptions} Generated google charts creative table options.
+     * @param {CreativeReport[]} reports - A json array.
+     * @param {string[]} creativeReportTableColumnNames - A json array.
+     * @return {GoogleTableOptions}  Generated google charts creative table options.
      */
-    getCreativeTableOptions( reports: CreativeReport[] ): GoogleTableOptions {
-        let data: any[][] = this.jsonArrayToCreativeDataTable( reports );
+    getCreativeTableOptions( reports: CreativeReport[], creativeReportTableColumnNames: string[] ): GoogleTableOptions {
+        let data: any[][] = this.jsonArrayToCreativeDataTable( reports, creativeReportTableColumnNames );
 
         let percentageColumnIndexNumbers: number[] = [];
+        console.log(creativeReportTableColumnNames.length);
         for ( let i: number = 0; i < creativeReportTableColumnNames.length; i++ ) {
             if ( reportColumnType.percentage.indexOf( creativeReportTableColumnNames[i] ) >= 0 ) {
                 percentageColumnIndexNumbers.push( i );
@@ -222,6 +223,7 @@ export class GoogleChartsService {
         let translatedTableColumnNames = creativeReportTableColumnNames.slice();
         this.localizationService.localizeMultiple( translatedTableColumnNames );
         data.unshift( translatedTableColumnNames );
+        console.log(data);
 
         return {
             chartType: googleChartsTable.chartType,
@@ -411,10 +413,11 @@ export class GoogleChartsService {
 
     /**
      * Transform a json array to an array in google charts data table format for creative report.
-     * @param {CreativeReport[]} A json array.
+     * @param {CreativeReport[]} creativeReports - A json array.
+     * @param {string[]} creativeReportTableColumnNames - A json array.
      * @return {any[][]} An array in google charts data table format.
      */
-    jsonArrayToCreativeDataTable( creativeReports: CreativeReport[] ): any[][] {
+    jsonArrayToCreativeDataTable( creativeReports: CreativeReport[], creativeReportTableColumnNames: string[] ): any[][] {
         let dataTableArray: any[][] = new Array( creativeReports.length );
 
         for ( let i: number = 0; i < dataTableArray.length; i++ ) {

@@ -12,7 +12,9 @@ import {
     localStorageName,
     dailyReportDefaultFromDateDaysBeforeToday,
     exportFileLocalizationNames,
-    creativeReportTableColumnNames
+    creativeReportTableColumnNames,
+    creativeReportTableColumnNamesByConfirmationDate,
+    periodBase
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -34,12 +36,12 @@ import { TranslateService, LangChangeEvent } from 'ng2-translate';
 
 export class CreativeReportComponent extends DateBasedReportComponent {
     conditions: CreativeReportConditions;
-
-    // Goolge charts table
+    periodBase = periodBase;
+    // Google charts table
     report: CreativeReport[];
     tableOptions: GoogleTableOptions;
 
-    // Goolge charts chart
+    // Google charts chart
     chartMajorAxis: string;
     chartSeriesName: string;
     chartSeriesNames: string[];
@@ -48,7 +50,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     isFullChartShown: boolean = false;
     currentTablePageSize: number;
     exportFileLocalizationNames = exportFileLocalizationNames;
-    creativeReportTableColumnNames = creativeReportTableColumnNames;
+    creativeReportTableColumnNames: string[] = [];
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -99,7 +101,11 @@ export class CreativeReportComponent extends DateBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
-
+        if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
+            this.creativeReportTableColumnNames = creativeReportTableColumnNames;
+        } else {
+            this.creativeReportTableColumnNames = creativeReportTableColumnNamesByConfirmationDate;
+        }
         this.reportService.getCreativeReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
             ( creativeReports: CreativeReport[] ) => {
                 this.report = creativeReports;
@@ -122,7 +128,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getCreativeTableOptions( this.report );
+        this.tableOptions = this.googleChartsService.getCreativeTableOptions( this.report, this.creativeReportTableColumnNames );
         this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 
