@@ -7,8 +7,8 @@ import {
     subtleCrypto,
 } from '../../constants';
 import { StringService } from './string.service';
-import { env } from '../../../../environments/environment';
 import { MomentService } from './moment.service';
+import { env } from '../../../../environments/environment';
 
 @Injectable()
 export class JwtService {
@@ -22,7 +22,7 @@ export class JwtService {
     timestampApiKey: string = "timestampApi";
     differentSecondRangeAllowed: number = 3;
 
-    constructor(  private momentService: MomentService, private stringService: StringService, private http: Http ) {
+    constructor( private momentService: MomentService, private stringService: StringService, private http: Http ) {
         this.loadAuthInfo();
     }
 
