@@ -78,8 +78,7 @@ export class JwtService {
      */
     generateToken( userUid: string, cryptokey: CryptoKey ): Promise<string> {
         if ( this.isCachedTimestampValid() ) {
-            let apiTimestamp: string = localStorage.getItem( this.apiTimestampKey );
-            return this.encodeSignatureString( userUid, cryptokey, apiTimestamp );
+			return this.encodeSignatureString( userUid, cryptokey, localStorage.getItem( this.apiTimestampKey ) );
         } else {
             return this.getTimestampFromApi().then(
                 ( response: Response ) => {
