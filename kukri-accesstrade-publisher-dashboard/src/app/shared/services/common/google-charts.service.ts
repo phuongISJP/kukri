@@ -2,46 +2,46 @@ import { Injectable } from '@angular/core';
 import { PercentPipe } from '@angular/common';
 import { MomentService } from './moment.service';
 import {
-    MonthlyDeviceReport,
-    DailyDeviceReport,
     CreativeReport,
-    GoogleTableOptions
+    DailyDeviceReport,
+    GoogleTableOptions,
+    MonthlyDeviceReport
 } from '../../models';
 import {
-    googleChartsMediumDateFormat,
-    googleChartsTable,
-    googleChartsTablePercentageNumberFormat,
-    googleChartsTableEmptyValue,
-    googleChartsComboChart,
-    googleChartsComboChartColumn,
-    googleChartsBarChart,
-    googleChartsBarChartColumn,
-    googleChartsPieChart,
-    googleChartsPieChartColumn,
-    googleChartsLineChart,
-    googleChartsLineChartColumn,
-    googleChartsComboChartSeriesColor,
-    googleChartsComboChartComparisonSeriesColor,
-    googleChartsComboChartVAixsGridNumber,
-    googleChartsComboChartVAixsGridlinesOptions,
-    googleChartsChartPercentageFormat,
-    googleChartsChartIntegerFormat,
-    googleChartsChartPercentageDecimalDigit,
-    googleChartsChartTooltipColumn,
-    reportColumnName,
-    monthlyDeviceReportTableColumnNames,
     dailyDeviceReportTableColumnNames,
     deviceReportDeviceTypes,
-    reportColumnType,
-    reportFontColor,
-    reportChangeTitle,
+    fractionalDigitCountInExportedReport,
+    googleChartsBarChart,
+    googleChartsBarChartColumn,
+    googleChartsChartIntegerFormat,
+    googleChartsChartPercentageDecimalDigit,
+    googleChartsChartPercentageFormat,
+    googleChartsChartTooltipColumn,
+    googleChartsComboChart,
+    googleChartsComboChartColumn,
+    googleChartsComboChartComparisonSeriesColor,
+    googleChartsComboChartSeriesColor,
+    googleChartsComboChartVAixsGridlinesOptions,
+    googleChartsComboChartVAixsGridNumber,
+    googleChartsLineChart,
+    googleChartsLineChartColumn,
+    googleChartsMediumDateFormat,
+    googleChartsPieChart,
+    googleChartsPieChartColumn,
+    googleChartsTable,
+    googleChartsTableEmptyValue,
+    googleChartsTablePercentageNumberFormat,
     googleChartTableGroupOfRowsColor,
-    fractionalDigitCountInExportedReport
+    monthlyDeviceReportTableColumnNames,
+    reportChangeTitle,
+    reportColumnName,
+    reportColumnType,
+    reportFontColor
 } from '../../constants';
 import { LocalizationService } from './localization.service';
-import percentage = reportColumnType.percentage;
 import * as moment from 'moment';
 import { BaseReport } from '../../models/reports/base-report.model';
+import percentage = reportColumnType.percentage;
 
 @Injectable()
 export class GoogleChartsService {
@@ -213,7 +213,6 @@ export class GoogleChartsService {
         let data: any[][] = this.jsonArrayToCreativeDataTable( reports, creativeReportTableColumnNames );
 
         let percentageColumnIndexNumbers: number[] = [];
-        console.log(creativeReportTableColumnNames.length);
         for ( let i: number = 0; i < creativeReportTableColumnNames.length; i++ ) {
             if ( reportColumnType.percentage.indexOf( creativeReportTableColumnNames[i] ) >= 0 ) {
                 percentageColumnIndexNumbers.push( i );
@@ -223,7 +222,6 @@ export class GoogleChartsService {
         let translatedTableColumnNames = creativeReportTableColumnNames.slice();
         this.localizationService.localizeMultiple( translatedTableColumnNames );
         data.unshift( translatedTableColumnNames );
-        console.log(data);
 
         return {
             chartType: googleChartsTable.chartType,
