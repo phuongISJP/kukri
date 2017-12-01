@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { LocalizationService } from '../../shared/services/';
 import { env } from '../../../environments/environment';
 import { localStorageName } from "../../shared/constants/";
 import { TranslateService } from 'ng2-translate';
@@ -13,7 +12,7 @@ export class FaqComponent {
 
     FAQ: FAQ[] = [];
 
-    constructor ( private localizationService: LocalizationService, private translateService: TranslateService ) { 
+    constructor ( private translateService: TranslateService ) { 
         this.setFAQTemplateKeys();
         this.updateFAQTemplateKeysOnLanguageChange();
     }
@@ -37,7 +36,7 @@ export class FaqComponent {
             this.FAQ[i].answer = "faqAnswer" + (i+1) + countryCode;
 
             if ( i == minimumAmountParamIndex ) {
-                this.FAQ[i].parameter = env.minimumAmount + "";
+                this.FAQ[i].parameter = env.minimumAmount.toString();
             } else if ( i == emailParamIndex ) {
                 this.FAQ[i].parameter = env.supportTeamEmailAddress;
             }
