@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { env } from '../../../environments/environment';
-import { localStorageName } from "../../shared/constants/";
 import { TranslateService } from 'ng2-translate';
 import { FAQ } from '../../shared/models';
 
