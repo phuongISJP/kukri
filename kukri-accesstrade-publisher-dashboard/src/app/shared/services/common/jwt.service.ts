@@ -12,15 +12,15 @@ import { env } from '../../../../environments/environment';
 
 @Injectable()
 export class JwtService {
-    readonly headerBase64: string = 'eyJhbGciOiJIUzI1NiJ9';
-    readonly algorithmName: string = 'HMAC';
-    readonly hashName: string = subtleCrypto.digest.algorithm.sha256;
-    userUid: string;
-    secretKey: string;
-    timestampApiPath: string =  env.apiUrl + "/timestamp";
-    localTimestampKey: string = "timestampLocal";
-    apiTimestampKey: string = "timestampApi";
-    timestampCacheExpirationInSeconds: number = 3;
+	readonly headerBase64: string = 'eyJhbGciOiJIUzI1NiJ9';
+	readonly algorithmName: string = 'HMAC';
+	readonly hashName: string = subtleCrypto.digest.algorithm.sha256;
+	userUid: string;
+	secretKey: string;
+	readonly timestampApiPath: string = env.apiUrl + "/timestamp";
+	readonly localTimestampKey: string = "timestampLocal";
+	readonly apiTimestampKey: string = "timestampApi";
+	readonly timestampCacheExpirationInSeconds: number = 3;
 
     constructor( private momentService: MomentService, private stringService: StringService, private http: Http ) {
         this.loadAuthInfo();
@@ -78,14 +78,14 @@ export class JwtService {
      */
     generateToken( userUid: string, cryptokey: CryptoKey ): Promise<string> {
         if ( this.isCachedTimestampValid() ) {
-            let timestamp: string = localStorage.getItem( this.apiTimestampKey );
-            return this.encodeSignatureString( userUid, cryptokey, timestamp );
+            let apiTimestamp: string = localStorage.getItem( this.apiTimestampKey );
+            return this.encodeSignatureString( userUid, cryptokey, apiTimestamp );
         } else {
             return this.getTimestampFromApi().then(
                 ( response: Response ) => {
-                    let timestamp: string = response.json();
-                    this.saveTimestamp( timestamp );
-                    return this.encodeSignatureString( userUid, cryptokey, timestamp );
+                    let apiTimestamp: string = response.json();
+                    this.saveTimestamp( apiTimestamp );
+                    return this.encodeSignatureString( userUid, cryptokey, apiTimestamp );
                 }
             );
         }
