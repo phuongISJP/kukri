@@ -83,7 +83,8 @@ export class JwtService {
             return this.getTimestampFromApi().then(
                 ( response: Response ) => {
                     let apiTimestamp: string = response.json();
-                    this.saveTimestamp( apiTimestamp );
+                    this.saveMomentOfGettingApiTimestamp();
+                    this.saveApiTimestamp( apiTimestamp );
                     return this.encodeSignatureString( userUid, cryptokey, apiTimestamp );
                 }
             );
@@ -141,9 +142,12 @@ export class JwtService {
             } ).toPromise();
     }
 
-    private saveTimestamp( timestamp: string ) {
-        localStorage.setItem( this.localTimestampKey, String( this.momentService.getUnixTimeInSeconds() ) );
+    private saveApiTimestamp( timestamp: string ) {
         localStorage.setItem( this.apiTimestampKey, String( timestamp ) );
+    }
+
+    private saveMomentOfGettingApiTimestamp() {
+        localStorage.setItem( this.localTimestampKey, String( this.momentService.getUnixTimeInSeconds() ) );
     }
 
     private isCachedTimestampValid() {
