@@ -134,31 +134,19 @@ export class JwtService {
         );
     }
 
-    /**
-     * get time from server
-     * @returns {Observable<R>}
-     */
-    getTimestampFromApi(): Promise<any> {
+    private getTimestampFromApi(): Promise<any> {
         return this.http.get( this.timestampApiPath )
             .map( ( response: Response ) => {
                 return response
             } ).toPromise();
     }
 
-    /**
-     *  Save timestamp api and timestamp local;
-     * @param {string} timestamp
-     */
-    saveTimestamp( timestamp: string ) {
+	private saveTimestamp( timestamp: string ) {
         localStorage.setItem( this.localTimestampKey, String( this.momentService.getUnixTimeInSeconds() ) );
         localStorage.setItem( this.apiTimestampKey, String( timestamp ) );
     }
 
-    /**
-     * Validation of timestamp api.
-     * @returns {boolean}
-     */
-    isCachedTimestampValid() {
+	private isCachedTimestampValid() {
         let delta: number = this.momentService.getUnixTimeInSeconds() - Number( localStorage.getItem( this.localTimestampKey ) );
         return this.timestampCacheExpirationInSeconds >= Math.abs( delta );
     }
