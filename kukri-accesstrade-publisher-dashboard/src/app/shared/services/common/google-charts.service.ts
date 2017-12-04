@@ -2,47 +2,46 @@ import { Injectable } from '@angular/core';
 import { PercentPipe } from '@angular/common';
 import { MomentService } from './moment.service';
 import {
-    MonthlyDeviceReport,
-    DailyDeviceReport,
     CreativeReport,
-    GoogleTableOptions
+    DailyDeviceReport,
+    GoogleTableOptions,
+    MonthlyDeviceReport
 } from '../../models';
 import {
-    googleChartsMediumDateFormat,
-    googleChartsTable,
-    googleChartsTablePercentageNumberFormat,
-    googleChartsTableEmptyValue,
-    googleChartsComboChart,
-    googleChartsComboChartColumn,
+    dailyDeviceReportTableColumnNames,
+    deviceReportDeviceTypes,
+    fractionalDigitCountInExportedReport,
     googleChartsBarChart,
     googleChartsBarChartColumn,
-    googleChartsPieChart,
-    googleChartsPieChartColumn,
-    googleChartsLineChart,
-    googleChartsLineChartColumn,
-    googleChartsComboChartSeriesColor,
-    googleChartsComboChartComparisonSeriesColor,
-    googleChartsComboChartVAixsGridNumber,
-    googleChartsComboChartVAixsGridlinesOptions,
-    googleChartsChartPercentageFormat,
     googleChartsChartIntegerFormat,
     googleChartsChartPercentageDecimalDigit,
+    googleChartsChartPercentageFormat,
     googleChartsChartTooltipColumn,
-    reportColumnName,
-    monthlyDeviceReportTableColumnNames,
-    dailyDeviceReportTableColumnNames,
-    creativeReportTableColumnNames,
-    deviceReportDeviceTypes,
-    reportColumnType,
-    reportFontColor,
-    reportChangeTitle,
+    googleChartsComboChart,
+    googleChartsComboChartColumn,
+    googleChartsComboChartComparisonSeriesColor,
+    googleChartsComboChartSeriesColor,
+    googleChartsComboChartVAixsGridlinesOptions,
+    googleChartsComboChartVAixsGridNumber,
+    googleChartsLineChart,
+    googleChartsLineChartColumn,
+    googleChartsMediumDateFormat,
+    googleChartsPieChart,
+    googleChartsPieChartColumn,
+    googleChartsTable,
+    googleChartsTableEmptyValue,
+    googleChartsTablePercentageNumberFormat,
     googleChartTableGroupOfRowsColor,
-    fractionalDigitCountInExportedReport
+    monthlyDeviceReportTableColumnNames,
+    reportChangeTitle,
+    reportColumnName,
+    reportColumnType,
+    reportFontColor
 } from '../../constants';
 import { LocalizationService } from './localization.service';
-import percentage = reportColumnType.percentage;
 import * as moment from 'moment';
 import { BaseReport } from '../../models/reports/base-report.model';
+import percentage = reportColumnType.percentage;
 
 @Injectable()
 export class GoogleChartsService {
@@ -206,11 +205,12 @@ export class GoogleChartsService {
 
     /**
      * Get google charts creative table options.
-     * @param {CreativeReport[]} A json array.
-     * @return {GoogleTableOptions} Generated google charts creative table options.
+     * @param {CreativeReport[]} reports - A json array.
+     * @param {string[]} creativeReportTableColumnNames - A json array.
+     * @return {GoogleTableOptions}  Generated google charts creative table options.
      */
-    getCreativeTableOptions( reports: CreativeReport[] ): GoogleTableOptions {
-        let data: any[][] = this.jsonArrayToCreativeDataTable( reports );
+    getCreativeTableOptions( reports: CreativeReport[], creativeReportTableColumnNames: string[] ): GoogleTableOptions {
+        let data: any[][] = this.jsonArrayToCreativeDataTable( reports, creativeReportTableColumnNames );
 
         let percentageColumnIndexNumbers: number[] = [];
         for ( let i: number = 0; i < creativeReportTableColumnNames.length; i++ ) {
@@ -411,10 +411,11 @@ export class GoogleChartsService {
 
     /**
      * Transform a json array to an array in google charts data table format for creative report.
-     * @param {CreativeReport[]} A json array.
+     * @param {CreativeReport[]} creativeReports - A json array.
+     * @param {string[]} creativeReportTableColumnNames - A json array.
      * @return {any[][]} An array in google charts data table format.
      */
-    jsonArrayToCreativeDataTable( creativeReports: CreativeReport[] ): any[][] {
+    jsonArrayToCreativeDataTable( creativeReports: CreativeReport[], creativeReportTableColumnNames: string[] ): any[][] {
         let dataTableArray: any[][] = new Array( creativeReports.length );
 
         for ( let i: number = 0; i < dataTableArray.length; i++ ) {
