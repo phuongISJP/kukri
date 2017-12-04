@@ -18,7 +18,7 @@ export class JwtService {
 	userUid: string;
 	secretKey: string;
 	readonly timestampApiPath: string = env.apiUrl + "/timestamp";
-	readonly localTimestampKey: string = "timestampLocal";
+	readonly localTimestampKey: string = "theMomentOfGettingApiTimestamp";
 	readonly apiTimestampKey: string = "timestampApi";
 	readonly timestampCacheExpirationInSeconds: number = 3;
 
