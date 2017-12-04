@@ -473,6 +473,13 @@
   "Rejected Campaigns": "Campaign bị từ chối",
   "Campaigns": "Chiến dịch",
 
+  "Support": "Hỗ trợ",
+  "Inquiry": "Tiêu đề",
+  "Message": "Nội dung",
+  "Send": "Gửi",
+  "Email Success": "Cám ơn bạn, chúng tôi sẽ trả lời cho bạn sớm nhất có thể, trung bình thời gian là 1 ngày.",
+  "Email Failed": "Phát sinh lỗi trong quá trình gửi mail.",
+
   "FAQ": "FAQ",
   "faqQuestionSymbol": "Q :",
   "faqAnswerSymbol": "A :",
