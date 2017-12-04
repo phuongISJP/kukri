@@ -78,7 +78,7 @@ export class JwtService {
      */
     generateToken( userUid: string, cryptokey: CryptoKey ): Promise<string> {
         if ( this.isCachedTimestampValid() ) {
-			return this.encodeSignatureString( userUid, cryptokey, localStorage.getItem( this.apiTimestampKey ) );
+            return this.encodeSignatureString( userUid, cryptokey, localStorage.getItem( this.apiTimestampKey ) );
         } else {
             return this.getTimestampFromApi().then(
                 ( response: Response ) => {
@@ -103,12 +103,12 @@ export class JwtService {
                 },
                 cryptokey,
                 this.stringService.stringToUint8Array( jwtHeaderPayloadBase64 )
-            ).then(( signatureArrayBuffer: ArrayBuffer ) => {
+            ).then( ( signatureArrayBuffer: ArrayBuffer ) => {
                 let signatureUnit8Array: Uint8Array = new Uint8Array( signatureArrayBuffer );
                 let signatureString: string = this.stringService.uint8ArrayToString( signatureUnit8Array );
 
                 return jwtHeaderPayloadBase64 + '.' + this.stringService.encodeBase64( signatureString );
-            })
+            } )
         );
     }
 
@@ -141,12 +141,12 @@ export class JwtService {
             } ).toPromise();
     }
 
-	private saveTimestamp( timestamp: string ) {
+    private saveTimestamp( timestamp: string ) {
         localStorage.setItem( this.localTimestampKey, String( this.momentService.getUnixTimeInSeconds() ) );
         localStorage.setItem( this.apiTimestampKey, String( timestamp ) );
     }
 
-	private isCachedTimestampValid() {
+    private isCachedTimestampValid() {
         let delta: number = this.momentService.getUnixTimeInSeconds() - Number( localStorage.getItem( this.localTimestampKey ) );
         return this.timestampCacheExpirationInSeconds >= Math.abs( delta );
     }
