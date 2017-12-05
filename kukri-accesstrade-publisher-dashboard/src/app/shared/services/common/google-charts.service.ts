@@ -400,7 +400,7 @@ export class GoogleChartsService {
         for ( let i: number = 0; i < jsonArray.length; i++ ) {
             dataTableArray[i] = [];
 
-            for ( let columnName of columnNames ) {
+            for ( let columnName of columnNames ) { 
                 if ( String( jsonArray[i][columnName] ).length > 0 ) {
                     dataTableArray[i].push( jsonArray[i][columnName] );
                 }

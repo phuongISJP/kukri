@@ -5,6 +5,7 @@ export class CustomReportConditions extends BaseDailyReportConditions {
     public selectedDeviceType: string;
     public selectedCreativeId: string;
     public selectedCreativeName: string;
+    selectedPeriodBase: string;
 
     constructor( fromDate: string, toDate: string ) {
         super( fromDate, toDate );
