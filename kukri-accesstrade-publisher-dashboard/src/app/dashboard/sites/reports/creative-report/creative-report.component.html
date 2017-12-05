@@ -21,10 +21,6 @@
                 </label>
               </div>
             </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="form-group">
             <label class="col-md-1 control-label">{{"Period" | translate}}</label>
             <div class="col-md-3">
               <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" />
