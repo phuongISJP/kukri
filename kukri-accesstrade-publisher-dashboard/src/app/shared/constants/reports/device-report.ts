@@ -1,9 +1,16 @@
-import { reportColumnName, reportTableColumnNames, reportChartSeriesNames } from './report-columns';
+import {
+    reportColumnName, reportTableColumnNames, reportChartSeriesNames,
+    reportTableColumnNamesForDeviceByConfirmationDate
+} from './report-columns';
 
 export const monthlyDeviceReportTableColumnNames: string[] = ( [
     reportColumnName[reportColumnName.month],
     reportColumnName[reportColumnName.deviceType]
 ] ).concat( reportTableColumnNames );
+
+export const monthlyDeviceReportTableColumnNamesByConfirmationDate: string[] = ( [
+    reportColumnName[reportColumnName.month],
+] ).concat( reportTableColumnNamesForDeviceByConfirmationDate );
 
 export const dailyDeviceReportTableColumnNames: string[] = ( [
     reportColumnName[reportColumnName.date],
