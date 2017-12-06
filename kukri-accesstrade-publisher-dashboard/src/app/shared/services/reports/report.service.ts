@@ -158,7 +158,8 @@ export class ReportService {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromMonth=${conditions.fromMonth}`,
-            `toMonth=${conditions.toMonth}`];
+            `toMonth=${conditions.toMonth}`,
+            `periodBase=${conditions.selectedPeriodBase}`];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
             parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
@@ -175,7 +176,8 @@ export class ReportService {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=${conditions.fromDate}`,
-            `toDate=${conditions.toDate}`];
+            `toDate=${conditions.toDate}`,
+            `periodBase=${conditions.selectedPeriodBase}`];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
             parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );

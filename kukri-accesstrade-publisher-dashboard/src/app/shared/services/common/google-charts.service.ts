@@ -8,7 +8,6 @@ import {
     MonthlyDeviceReport
 } from '../../models';
 import {
-    dailyDeviceReportTableColumnNames,
     deviceReportDeviceTypes,
     fractionalDigitCountInExportedReport,
     googleChartsBarChart,
@@ -32,7 +31,6 @@ import {
     googleChartsTableEmptyValue,
     googleChartsTablePercentageNumberFormat,
     googleChartTableGroupOfRowsColor,
-    monthlyDeviceReportTableColumnNames,
     reportChangeTitle,
     reportColumnName,
     reportColumnType,
@@ -41,7 +39,6 @@ import {
 import { LocalizationService } from './localization.service';
 import * as moment from 'moment';
 import { BaseReport } from '../../models/reports/base-report.model';
-import percentage = reportColumnType.percentage;
 
 @Injectable()
 export class GoogleChartsService {
@@ -232,11 +229,12 @@ export class GoogleChartsService {
 
     /**
      * Get google charts monthly device table options.
-     * @param {MonthlyDeviceReport[]} A json array.
+     * @param {MonthlyDeviceReport[]} reports - A json array.
+     * @param {MonthlyDeviceReport[]} monthlyDeviceReportTableColumnNames - An array of table column names.
      * @return {GoogleTableOptions} Generated google charts monthly device table options.
      */
-    getMonthlyDeviceTableOptions( reports: MonthlyDeviceReport[] ): GoogleTableOptions {
-        let data: any[][] = this.jsonArrayToMonthlyDeviceDataTable( reports );
+    getMonthlyDeviceTableOptions( reports: MonthlyDeviceReport[], monthlyDeviceReportTableColumnNames: string[] ): GoogleTableOptions {
+        let data: any[][] = this.jsonArrayToMonthlyDeviceDataTable( reports, monthlyDeviceReportTableColumnNames );
 
         let percentageColumnIndexNumbers: number[] = [];
         for ( let i: number = 0; i < monthlyDeviceReportTableColumnNames.length; i++ ) {
@@ -259,10 +257,11 @@ export class GoogleChartsService {
     /**
      * Get google charts daily device table options.
      * @param {DailyDeviceReport[]} A json array.
+     * @param {string []} dailyDeviceReportTableColumnNames - table names
      * @return {GoogleTableOptions} Generated google charts daily device table options.
      */
-    getDailyDeviceTableOptions( reports: DailyDeviceReport[] ): GoogleTableOptions {
-        let data: any[][] = this.jsonArrayToDailyDeviceDataTable( reports );
+    getDailyDeviceTableOptions( reports: DailyDeviceReport[], dailyDeviceReportTableColumnNames: string[] ): GoogleTableOptions {
+        let data: any[][] = this.jsonArrayToDailyDeviceDataTable( reports, dailyDeviceReportTableColumnNames );
         let percentageColumnIndexNumbers: number[] = [];
         for ( let i: number = 0; i < dailyDeviceReportTableColumnNames.length; i++ ) {
             if ( reportColumnType.percentage.indexOf( dailyDeviceReportTableColumnNames[i] ) >= 0 ) {
@@ -441,10 +440,11 @@ export class GoogleChartsService {
 
     /**
      * Transform a json array to an array in google charts data table format for monthly device report.
-     * @param {MonthlyDeviceReport[]} A json array.
+     * @param {MonthlyDeviceReport[]} monthlyDeviceReports - A json array.
+     * @param {MonthlyDeviceReport[]} monthlyDeviceReportTableColumnNames - An array of table column names.
      * @return {any[][]} An array in google charts data table format.
      */
-    jsonArrayToMonthlyDeviceDataTable( monthlyDeviceReports: MonthlyDeviceReport[] ): any[][] {
+    jsonArrayToMonthlyDeviceDataTable( monthlyDeviceReports: MonthlyDeviceReport[], monthlyDeviceReportTableColumnNames: string[] ): any[][] {
         let dataTableArray: any[][] = new Array( monthlyDeviceReports.length * deviceReportDeviceTypes.length );
 
         for ( let i: number = 0; i < monthlyDeviceReports.length; i++ ) {
@@ -475,10 +475,11 @@ export class GoogleChartsService {
 
     /**
      * Transform a json array to an array in google charts data table format for daily device report.
-     * @param {DailyDeviceReport[]} A json array.
+     * @param {DailyDeviceReport[]} dailyDeviceReports - A json array.
+     * @param {string []} dailyDeviceReportTableColumnNames - table names
      * @return {any[][]} An array in google charts data table format.
      */
-    jsonArrayToDailyDeviceDataTable( dailyDeviceReports: DailyDeviceReport[] ): any[][] {
+    jsonArrayToDailyDeviceDataTable( dailyDeviceReports: DailyDeviceReport[], dailyDeviceReportTableColumnNames: string[] ): any[][] {
         let dataTableArray: any[][] = new Array( dailyDeviceReports.length * deviceReportDeviceTypes.length );
 
         for ( let i: number = 0; i < dailyDeviceReports.length; i++ ) {
