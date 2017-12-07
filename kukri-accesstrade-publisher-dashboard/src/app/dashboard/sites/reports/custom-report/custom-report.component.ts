@@ -10,12 +10,14 @@ import {
     reportColumnName,
     reportColumnType,
     customReportTableColumnNames,
+    customReportTableColumnNamesByConfirmationDate,
     localStorageName,
     dailyReportDefaultFromDateDaysBeforeToday,
     exportFileLocalizationNames,
     columnNameForChangeTitle,
     tablePageSizes,
-    numberOfElementComparisonReportGroup
+    numberOfElementComparisonReportGroup,
+    periodBase
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -38,8 +40,9 @@ import { BaseReport } from '../../../../shared/models/reports/base-report.model'
 
 export class CustomReportComponent extends DateBasedReportComponent {
     conditions: CustomReportConditions;
+    periodBase = periodBase;
 
-    // Goolge charts table
+    // Google charts table
     report: CustomReport[];
     bothReportAndComparedReport: CustomReport[];
     changeAmount: BaseReport[] = [];
@@ -48,14 +51,14 @@ export class CustomReportComponent extends DateBasedReportComponent {
     comparisonReport: CustomReport[];
     tableOptions: GoogleTableOptions;
 
-    // Goolge charts chart
+    // Google charts chart
     chartMajorAxis: string;
     chartSeriesName: string;
     chartSeriesNames: string[];
     comparisonChartSeriesName: string;
     chartOptions: any;
     currentTablePageSize: number;
-    customReportTableColumnNames = customReportTableColumnNames;
+    customReportTableColumnNames: string[] = [];
     exportFileLocalizationNames = exportFileLocalizationNames;
 
     constructor(
@@ -110,6 +113,12 @@ export class CustomReportComponent extends DateBasedReportComponent {
     showReport() {
         this.isLoading = true;
 
+        if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
+            this.customReportTableColumnNames = customReportTableColumnNames;
+        } else {
+            this.customReportTableColumnNames = customReportTableColumnNamesByConfirmationDate;
+        }
+        
         this.reportService.getCustomReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
             ( customReports: CustomReports ) => {
                 this.report = customReports.report;
@@ -146,10 +155,10 @@ export class CustomReportComponent extends DateBasedReportComponent {
 
     drawTable() {
         if ( this.isInDateRangeComparison ) {
-            this.tableOptions = this.googleChartsService.getTableOptions( this.bothReportAndComparedReport, customReportTableColumnNames, this.isInDateRangeComparison );
+            this.tableOptions = this.googleChartsService.getTableOptions( this.bothReportAndComparedReport, this.customReportTableColumnNames, this.isInDateRangeComparison );
         }
         else {
-            this.tableOptions = this.googleChartsService.getTableOptions( this.report, customReportTableColumnNames );
+            this.tableOptions = this.googleChartsService.getTableOptions( this.report, this.customReportTableColumnNames );
         }
     }
 
