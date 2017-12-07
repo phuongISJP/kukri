@@ -9,6 +9,7 @@ import {
     localStorageName,
     exportFileLocalizationNames,
     monthlyDeviceReportTableColumnNames,
+    monthlyDeviceReportTableColumnNamesByConfirmationDate,
     monthlyDeviceReportChartSeriesNames,
     monthlyReportDefaultFromMonthsBefore
 } from '../../../../shared/constants';
@@ -25,6 +26,7 @@ import {
 } from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
 import { TranslateService, LangChangeEvent } from 'ng2-translate';
+import { periodBase } from "../../../../shared/constants/reports/report-conditions";
 
 @Component( {
     templateUrl: 'monthly-device-report.component.html'
@@ -33,6 +35,7 @@ import { TranslateService, LangChangeEvent } from 'ng2-translate';
 export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     conditions: MonthlyDeviceReportConditions;
     needToBeFlattenedReportPropertyName: string = "report";
+    periodBase = periodBase;
     // Goolge charts table
     report: MonthlyDeviceReport[];
     tableOptions: GoogleTableOptions;
@@ -45,7 +48,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     chartOptions: any;
     comparisonChartOptions: any;
     currentTablePageSize: number;
-    monthlyDeviceReportTableColumnNames = monthlyDeviceReportTableColumnNames;
+    monthlyDeviceReportTableColumnNames: string[] = [];
     exportFileLocalizationNames = exportFileLocalizationNames;
 
     constructor(
@@ -93,7 +96,11 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
-
+        if ( this.conditions.selectedPeriodBase == periodBase.conversionDate ) {
+            this.monthlyDeviceReportTableColumnNames = monthlyDeviceReportTableColumnNames;
+        } else {
+            this.monthlyDeviceReportTableColumnNames = monthlyDeviceReportTableColumnNamesByConfirmationDate;
+        }
         this.reportService.getMonthlyDeviceReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
             ( monthlyDeviceReports: MonthlyDeviceReport[] ) => {
                 this.report = monthlyDeviceReports;
@@ -117,7 +124,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getMonthlyDeviceTableOptions( this.report );
+        this.tableOptions = this.googleChartsService.getMonthlyDeviceTableOptions( this.report, this.monthlyDeviceReportTableColumnNames );
         this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 

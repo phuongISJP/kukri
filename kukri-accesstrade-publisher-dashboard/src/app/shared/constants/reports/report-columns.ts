@@ -27,6 +27,13 @@ export const reportTableColumnNames: string[] = [
     reportColumnName[reportColumnName.earningsPerClick]
 ];
 
+export const reportTableColumnNamesForDeviceByConfirmationDate: string[] = [
+    reportColumnName[reportColumnName.deviceType],
+    reportColumnName[reportColumnName.conversions],
+    reportColumnName[reportColumnName.transactionAmount],
+    reportColumnName[reportColumnName.reward],
+];
+
 export const reportTableColumnNamesByConfirmationTime: string[] = [
     reportColumnName[reportColumnName.conversions],
     reportColumnName[reportColumnName.transactionAmount],
