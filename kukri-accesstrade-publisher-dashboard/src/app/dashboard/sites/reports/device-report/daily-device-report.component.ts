@@ -11,7 +11,8 @@ import {
     exportFileLocalizationNames,
     dailyDeviceReportChartSeriesNames,
     dailyDeviceReportTableColumnNames,
-    dailyReportDefaultFromDateDaysBeforeToday
+    defaultPeriodForDailyReport,
+    dailyDeviceReportTableColumnNamesByConfirmationDate
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -26,6 +27,7 @@ import {
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { LangChangeEvent, TranslateService } from 'ng2-translate';
+import { periodBase } from "../../../../shared/constants/reports/report-conditions";
 
 @Component( {
     templateUrl: 'daily-device-report.component.html'
@@ -33,6 +35,7 @@ import { LangChangeEvent, TranslateService } from 'ng2-translate';
 
 export class DailyDeviceReportComponent extends DateBasedReportComponent {
     conditions: DailyDeviceReportConditions;
+    periodBase = periodBase;
 
     // Goolge charts table
     report: DailyDeviceReport[];
@@ -89,7 +92,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     }
 
     initConditions() {
-        let fromDate: string = this.momentService.getDateDaysBefore( dailyReportDefaultFromDateDaysBeforeToday );
+        let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new DailyDeviceReportConditions( fromDate, toDate );
     }
@@ -101,7 +104,11 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
-
+        if(this.conditions.selectedPeriodBase == periodBase.conversionDate){
+            this.dailyDeviceReportTableColumnNames = dailyDeviceReportTableColumnNames;
+        }else{
+            this.dailyDeviceReportTableColumnNames = dailyDeviceReportTableColumnNamesByConfirmationDate;
+        }
         this.reportService.getDailyDeviceReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
             ( monthlyDeviceReports: DailyDeviceReport[] ) => {
                 this.report = monthlyDeviceReports;
@@ -124,7 +131,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getDailyDeviceTableOptions( this.report );
+        this.tableOptions = this.googleChartsService.getDailyDeviceTableOptions( this.report, this.dailyDeviceReportTableColumnNames );
         this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 

@@ -8,7 +8,6 @@ import {
     MonthlyDeviceReport
 } from '../../models';
 import {
-    dailyDeviceReportTableColumnNames,
     deviceReportDeviceTypes,
     fractionalDigitCountInExportedReport,
     googleChartsBarChart,
@@ -258,10 +257,11 @@ export class GoogleChartsService {
     /**
      * Get google charts daily device table options.
      * @param {DailyDeviceReport[]} A json array.
+     * @param {string []} dailyDeviceReportTableColumnNames - table names
      * @return {GoogleTableOptions} Generated google charts daily device table options.
      */
-    getDailyDeviceTableOptions( reports: DailyDeviceReport[] ): GoogleTableOptions {
-        let data: any[][] = this.jsonArrayToDailyDeviceDataTable( reports );
+    getDailyDeviceTableOptions( reports: DailyDeviceReport[], dailyDeviceReportTableColumnNames: string[] ): GoogleTableOptions {
+        let data: any[][] = this.jsonArrayToDailyDeviceDataTable( reports, dailyDeviceReportTableColumnNames );
         let percentageColumnIndexNumbers: number[] = [];
         for ( let i: number = 0; i < dailyDeviceReportTableColumnNames.length; i++ ) {
             if ( reportColumnType.percentage.indexOf( dailyDeviceReportTableColumnNames[i] ) >= 0 ) {
@@ -475,10 +475,11 @@ export class GoogleChartsService {
 
     /**
      * Transform a json array to an array in google charts data table format for daily device report.
-     * @param {DailyDeviceReport[]} A json array.
+     * @param {DailyDeviceReport[]} dailyDeviceReports - A json array.
+     * @param {string []} dailyDeviceReportTableColumnNames - table names
      * @return {any[][]} An array in google charts data table format.
      */
-    jsonArrayToDailyDeviceDataTable( dailyDeviceReports: DailyDeviceReport[] ): any[][] {
+    jsonArrayToDailyDeviceDataTable( dailyDeviceReports: DailyDeviceReport[], dailyDeviceReportTableColumnNames: string[] ): any[][] {
         let dataTableArray: any[][] = new Array( dailyDeviceReports.length * deviceReportDeviceTypes.length );
 
         for ( let i: number = 0; i < dailyDeviceReports.length; i++ ) {

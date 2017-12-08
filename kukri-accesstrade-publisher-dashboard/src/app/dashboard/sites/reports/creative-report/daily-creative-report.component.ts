@@ -13,7 +13,7 @@ import {
     reportColumnType,
     dailyCreativeReportTableColumnNames,
     localStorageName,
-    dailyReportDefaultFromDateDaysBeforeToday,
+    defaultPeriodForDailyReport,
     exportFileLocalizationNames
 } from '../../../../shared/constants';
 import {
@@ -99,7 +99,7 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
     }
 
     initConditions() {
-        let fromDate: string = this.momentService.getDateDaysBefore( dailyReportDefaultFromDateDaysBeforeToday );
+        let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new DailyCreativeReportConditions( fromDate, toDate );
     }

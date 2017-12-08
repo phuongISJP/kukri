@@ -12,6 +12,10 @@ export const monthlyDeviceReportTableColumnNamesByConfirmationDate: string[] = (
     reportColumnName[reportColumnName.month],
 ] ).concat( reportTableColumnNamesForDeviceByConfirmationDate );
 
+export const dailyDeviceReportTableColumnNamesByConfirmationDate: string[] = ( [
+    reportColumnName[reportColumnName.date],
+] ).concat( reportTableColumnNamesForDeviceByConfirmationDate );
+
 export const dailyDeviceReportTableColumnNames: string[] = ( [
     reportColumnName[reportColumnName.date],
     reportColumnName[reportColumnName.deviceType]
