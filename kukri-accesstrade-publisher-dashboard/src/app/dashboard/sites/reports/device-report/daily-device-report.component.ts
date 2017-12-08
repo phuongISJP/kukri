@@ -11,7 +11,7 @@ import {
     exportFileLocalizationNames,
     dailyDeviceReportChartSeriesNames,
     dailyDeviceReportTableColumnNames,
-    dailyReportDefaultFromDateDaysBeforeToday,
+    defaultPeriodForDailyReport,
     dailyDeviceReportTableColumnNamesByConfirmationDate
 } from '../../../../shared/constants';
 import {
@@ -92,7 +92,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     }
 
     initConditions() {
-        let fromDate: string = this.momentService.getDateDaysBefore( dailyReportDefaultFromDateDaysBeforeToday );
+        let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new DailyDeviceReportConditions( fromDate, toDate );
     }
