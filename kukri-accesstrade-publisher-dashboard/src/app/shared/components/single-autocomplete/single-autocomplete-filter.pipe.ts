@@ -8,14 +8,15 @@ import { Item } from '../../models'
 @Injectable()
 export class SingleAutocompleteFilterPipe implements PipeTransform {
     transform( items: Item[], keyword: string ): Item[] {
-        if ( !keyword || keyword.length == 0 ) {
-            return items;
+
+        if ( items && keyword && keyword.length > 0 ) {
+            return items.filter(
+                ( item: Item ) => {
+                    return item.name.toLowerCase().indexOf( keyword.toLowerCase() ) !== -1;
+                }
+            );
         }
 
-        return items.filter(
-            ( item: Item ) => {
-                return item.name.toLowerCase().indexOf( keyword.toLowerCase() ) !== -1;
-            }
-        );
+        return items;
     }
 }

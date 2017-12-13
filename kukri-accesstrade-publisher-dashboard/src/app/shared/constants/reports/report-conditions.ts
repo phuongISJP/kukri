@@ -21,7 +21,7 @@ export module periodBase {
 
 export const deviceTypes: string[] = [deviceType.all, deviceType.desktop, deviceType.android, deviceType.iphone, deviceType.androidTab, deviceType.ipad];
 
-export const dailyReportDefaultFromDateDaysBeforeToday: number = 6;
+export const defaultPeriodForDailyReport: number = 6;
 export const dailyReportMaxDays: number = 180;
 export const monthlyReportMaxDays: number = 365;
 export const monthlyReportDefaultFromMonthsBefore: number = 11;

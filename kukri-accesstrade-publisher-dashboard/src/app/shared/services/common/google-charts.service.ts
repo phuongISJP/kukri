@@ -2,45 +2,41 @@ import { Injectable } from '@angular/core';
 import { PercentPipe } from '@angular/common';
 import { MomentService } from './moment.service';
 import {
-    MonthlyDeviceReport,
-    DailyDeviceReport,
     CreativeReport,
-    GoogleTableOptions
+    DailyDeviceReport,
+    GoogleTableOptions,
+    MonthlyDeviceReport
 } from '../../models';
 import {
-    googleChartsMediumDateFormat,
-    googleChartsTable,
-    googleChartsTablePercentageNumberFormat,
-    googleChartsTableEmptyValue,
-    googleChartsComboChart,
-    googleChartsComboChartColumn,
+    deviceReportDeviceTypes,
+    fractionalDigitCountInExportedReport,
     googleChartsBarChart,
     googleChartsBarChartColumn,
-    googleChartsPieChart,
-    googleChartsPieChartColumn,
-    googleChartsLineChart,
-    googleChartsLineChartColumn,
-    googleChartsComboChartSeriesColor,
-    googleChartsComboChartComparisonSeriesColor,
-    googleChartsComboChartVAixsGridNumber,
-    googleChartsComboChartVAixsGridlinesOptions,
-    googleChartsChartPercentageFormat,
     googleChartsChartIntegerFormat,
     googleChartsChartPercentageDecimalDigit,
+    googleChartsChartPercentageFormat,
     googleChartsChartTooltipColumn,
-    reportColumnName,
-    monthlyDeviceReportTableColumnNames,
-    dailyDeviceReportTableColumnNames,
-    creativeReportTableColumnNames,
-    deviceReportDeviceTypes,
-    reportColumnType,
-    reportFontColor,
-    reportChangeTitle,
+    googleChartsComboChart,
+    googleChartsComboChartColumn,
+    googleChartsComboChartComparisonSeriesColor,
+    googleChartsComboChartSeriesColor,
+    googleChartsComboChartVAixsGridlinesOptions,
+    googleChartsComboChartVAixsGridNumber,
+    googleChartsLineChart,
+    googleChartsLineChartColumn,
+    googleChartsMediumDateFormat,
+    googleChartsPieChart,
+    googleChartsPieChartColumn,
+    googleChartsTable,
+    googleChartsTableEmptyValue,
+    googleChartsTablePercentageNumberFormat,
     googleChartTableGroupOfRowsColor,
-    fractionalDigitCountInExportedReport
+    reportChangeTitle,
+    reportColumnName,
+    reportColumnType,
+    reportFontColor
 } from '../../constants';
 import { LocalizationService } from './localization.service';
-import percentage = reportColumnType.percentage;
 import * as moment from 'moment';
 import { BaseReport } from '../../models/reports/base-report.model';
 
@@ -206,11 +202,12 @@ export class GoogleChartsService {
 
     /**
      * Get google charts creative table options.
-     * @param {CreativeReport[]} A json array.
-     * @return {GoogleTableOptions} Generated google charts creative table options.
+     * @param {CreativeReport[]} reports - A json array.
+     * @param {string[]} creativeReportTableColumnNames - A json array.
+     * @return {GoogleTableOptions}  Generated google charts creative table options.
      */
-    getCreativeTableOptions( reports: CreativeReport[] ): GoogleTableOptions {
-        let data: any[][] = this.jsonArrayToCreativeDataTable( reports );
+    getCreativeTableOptions( reports: CreativeReport[], creativeReportTableColumnNames: string[] ): GoogleTableOptions {
+        let data: any[][] = this.jsonArrayToCreativeDataTable( reports, creativeReportTableColumnNames );
 
         let percentageColumnIndexNumbers: number[] = [];
         for ( let i: number = 0; i < creativeReportTableColumnNames.length; i++ ) {
@@ -232,11 +229,12 @@ export class GoogleChartsService {
 
     /**
      * Get google charts monthly device table options.
-     * @param {MonthlyDeviceReport[]} A json array.
+     * @param {MonthlyDeviceReport[]} reports - A json array.
+     * @param {MonthlyDeviceReport[]} monthlyDeviceReportTableColumnNames - An array of table column names.
      * @return {GoogleTableOptions} Generated google charts monthly device table options.
      */
-    getMonthlyDeviceTableOptions( reports: MonthlyDeviceReport[] ): GoogleTableOptions {
-        let data: any[][] = this.jsonArrayToMonthlyDeviceDataTable( reports );
+    getMonthlyDeviceTableOptions( reports: MonthlyDeviceReport[], monthlyDeviceReportTableColumnNames: string[] ): GoogleTableOptions {
+        let data: any[][] = this.jsonArrayToMonthlyDeviceDataTable( reports, monthlyDeviceReportTableColumnNames );
 
         let percentageColumnIndexNumbers: number[] = [];
         for ( let i: number = 0; i < monthlyDeviceReportTableColumnNames.length; i++ ) {
@@ -259,10 +257,11 @@ export class GoogleChartsService {
     /**
      * Get google charts daily device table options.
      * @param {DailyDeviceReport[]} A json array.
+     * @param {string []} dailyDeviceReportTableColumnNames - table names
      * @return {GoogleTableOptions} Generated google charts daily device table options.
      */
-    getDailyDeviceTableOptions( reports: DailyDeviceReport[] ): GoogleTableOptions {
-        let data: any[][] = this.jsonArrayToDailyDeviceDataTable( reports );
+    getDailyDeviceTableOptions( reports: DailyDeviceReport[], dailyDeviceReportTableColumnNames: string[] ): GoogleTableOptions {
+        let data: any[][] = this.jsonArrayToDailyDeviceDataTable( reports, dailyDeviceReportTableColumnNames );
         let percentageColumnIndexNumbers: number[] = [];
         for ( let i: number = 0; i < dailyDeviceReportTableColumnNames.length; i++ ) {
             if ( reportColumnType.percentage.indexOf( dailyDeviceReportTableColumnNames[i] ) >= 0 ) {
@@ -411,10 +410,11 @@ export class GoogleChartsService {
 
     /**
      * Transform a json array to an array in google charts data table format for creative report.
-     * @param {CreativeReport[]} A json array.
+     * @param {CreativeReport[]} creativeReports - A json array.
+     * @param {string[]} creativeReportTableColumnNames - A json array.
      * @return {any[][]} An array in google charts data table format.
      */
-    jsonArrayToCreativeDataTable( creativeReports: CreativeReport[] ): any[][] {
+    jsonArrayToCreativeDataTable( creativeReports: CreativeReport[], creativeReportTableColumnNames: string[] ): any[][] {
         let dataTableArray: any[][] = new Array( creativeReports.length );
 
         for ( let i: number = 0; i < dataTableArray.length; i++ ) {
@@ -423,10 +423,10 @@ export class GoogleChartsService {
             for ( let columnName of creativeReportTableColumnNames ) {
 
                 if (columnName == reportColumnName[reportColumnName.creativeId] || columnName == reportColumnName[reportColumnName.creativeName]) {
-                    let encodedCampaignName: string = encodeURIComponent(creativeReports[i].campaignName);
-                    let encodedCreativeName: string = encodeURIComponent(creativeReports[i].creativeName);
+                    let encodedCampaignName: string = this.encodeURIComponent(creativeReports[i].campaignName);
+                    let encodedCreativeName: string = this.encodeURIComponent(creativeReports[i].creativeName);
                     dataTableArray[i].push( {
-                        v: creativeReports[i][columnName], 
+                        v: creativeReports[i][columnName],
                         f: `<a href="/#/dashboard/sites/reports/creative/daily/${creativeReports[i].campaignId}/${encodedCampaignName}/${creativeReports[i].creativeId}/${encodedCreativeName}">${creativeReports[i][columnName]}</a>`
                     });
                 } else {
@@ -440,10 +440,11 @@ export class GoogleChartsService {
 
     /**
      * Transform a json array to an array in google charts data table format for monthly device report.
-     * @param {MonthlyDeviceReport[]} A json array.
+     * @param {MonthlyDeviceReport[]} monthlyDeviceReports - A json array.
+     * @param {MonthlyDeviceReport[]} monthlyDeviceReportTableColumnNames - An array of table column names.
      * @return {any[][]} An array in google charts data table format.
      */
-    jsonArrayToMonthlyDeviceDataTable( monthlyDeviceReports: MonthlyDeviceReport[] ): any[][] {
+    jsonArrayToMonthlyDeviceDataTable( monthlyDeviceReports: MonthlyDeviceReport[], monthlyDeviceReportTableColumnNames: string[] ): any[][] {
         let dataTableArray: any[][] = new Array( monthlyDeviceReports.length * deviceReportDeviceTypes.length );
 
         for ( let i: number = 0; i < monthlyDeviceReports.length; i++ ) {
@@ -474,10 +475,11 @@ export class GoogleChartsService {
 
     /**
      * Transform a json array to an array in google charts data table format for daily device report.
-     * @param {DailyDeviceReport[]} A json array.
+     * @param {DailyDeviceReport[]} dailyDeviceReports - A json array.
+     * @param {string []} dailyDeviceReportTableColumnNames - table names
      * @return {any[][]} An array in google charts data table format.
      */
-    jsonArrayToDailyDeviceDataTable( dailyDeviceReports: DailyDeviceReport[] ): any[][] {
+    jsonArrayToDailyDeviceDataTable( dailyDeviceReports: DailyDeviceReport[], dailyDeviceReportTableColumnNames: string[] ): any[][] {
         let dataTableArray: any[][] = new Array( dailyDeviceReports.length * deviceReportDeviceTypes.length );
 
         for ( let i: number = 0; i < dailyDeviceReports.length; i++ ) {
@@ -1004,5 +1006,11 @@ export class GoogleChartsService {
         }
         return cloneObj;
 
+    }
+
+    private encodeURIComponent( str: string ) {
+        return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, function ( c ) {
+            return '%' + c.charCodeAt( 0 ).toString( 16 );
+        } );
     }
 }

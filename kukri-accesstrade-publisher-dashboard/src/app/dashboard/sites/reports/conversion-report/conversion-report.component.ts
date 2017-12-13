@@ -1,7 +1,7 @@
 import {Component} from '@angular/core';
 import {
     localStorageName,
-    dailyReportDefaultFromDateDaysBeforeToday,
+    defaultPeriodForDailyReport,
     periodBase,
     conversionStatus,
     exportFileLocalizationNames,
@@ -68,7 +68,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     }
 
     initConditions() {
-        let fromDate: string = this.momentService.getDateDaysBefore( dailyReportDefaultFromDateDaysBeforeToday );
+        let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new ConversionReportConditions( fromDate, toDate );
     }

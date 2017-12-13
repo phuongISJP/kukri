@@ -13,7 +13,7 @@ import {
     dailyReportTableColumnNames,
     dailyReportTableColumnNamesByConfirmationDate,
     localStorageName,
-    dailyReportDefaultFromDateDaysBeforeToday,
+    defaultPeriodForDailyReport,
     exportFileLocalizationNames,
     columnNameForChangeTitle,
     tablePageSizes,
@@ -88,7 +88,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
     }
 
     initConditions() {
-        let fromDate: string = this.momentService.getDateDaysBefore( dailyReportDefaultFromDateDaysBeforeToday );
+        let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new DailyReportConditions( fromDate, toDate );
     }

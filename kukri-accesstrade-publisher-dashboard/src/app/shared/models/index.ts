@@ -9,3 +9,4 @@ export * from './payments';
 export * from './notification.model';
 export * from './popup';
 export * from './faq';
+export * from './support';
