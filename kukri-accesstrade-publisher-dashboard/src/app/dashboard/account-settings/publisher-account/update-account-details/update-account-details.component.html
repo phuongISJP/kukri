@@ -83,7 +83,6 @@
               <div class="form-group" *ngIf="env.isIdCardEnabled">
                   <label class="col-md-2 control-label">{{"Identity Card Photo" | translate}}</label>
                   <div class="col-md-3">
-                      <p class="text-left">{{individual.idCardImageName}}</p>
                       <input type="file" (change)="uploadImage($event, idCardImage)"  accept=".jpg,.jpeg,.png,.gif,.bmp">
                       <div *ngIf="idCardImage?.imageEncodedData" >
                           <img src="{{idCardImage.imageEncodedData}}" class="certificate-image">

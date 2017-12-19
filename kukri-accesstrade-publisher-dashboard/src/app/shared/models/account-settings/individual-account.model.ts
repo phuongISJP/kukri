@@ -12,5 +12,4 @@ export class IndividualAccount {
     public zipCode: string;
     public address: string;
     public idCardNumber: string;
-    public idCardImageName: string;
 }
