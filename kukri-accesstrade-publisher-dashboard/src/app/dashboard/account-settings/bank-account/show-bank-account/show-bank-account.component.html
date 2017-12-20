@@ -37,6 +37,12 @@
                         <p class="text-left">{{bankAccount.accountNumber}}</p>
                     </div>
                 </div>
+                <div class="form-group display-only" *ngIf="env.isBankPassbookEnabled">
+                    <label class="col-md-2 control-label">{{"Bank Passbook Photo" | translate}}</label>
+                    <div class="col-md-4 control-label">
+                        <p class="text-left">{{bankAccount.bankPassbookImageName}}</p>
+                    </div>
+                </div>
                 <div class="form-group display-only">
                     <div class="col-md-6 control-label">
                         <button class="btn btn-success" type="button" [routerLink]="['/dashboard/account-settings/bank-account/edit']">{{"Edit" | translate}}</button>

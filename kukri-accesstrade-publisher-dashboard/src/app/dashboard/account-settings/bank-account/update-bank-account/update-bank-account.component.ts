@@ -17,7 +17,6 @@ export class UpdateBankAccountComponent {
     selectedBank: ItemGroup = new ItemGroup();
     
     bankAccountTypes4Selector: ItemGroup[] = bankAccountTypes;
-    hasBankAccountTyeChildren: boolean = false;
     selectedBankAccountType: ItemGroup = new ItemGroup();
     bankPassbookImage: ImageFileModel = new ImageFileModel;
     env = env;
