@@ -77,7 +77,9 @@
               </span></td>
             <td class="col-md-2 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, campaign.affiliationStatus == affiliationStatus.approved)">{{campaign.name}}</a></td>
             <td class="col-md-1 hidden-xs">
-              <button type="button" class="btn ion btn-icon-circle icon {{campaign.affiliationStatus | affiliationStatusIconClass}}" title="{{campaign.affiliationStatus}}"></button>
+              <h3>
+                <button type="button" class="btn ion btn-icon-circle icon {{campaign.affiliationStatus | affiliationStatusIconClass}}" title="{{campaign.affiliationStatus}}"></button>
+              </h3>
             </td>
             <td class="col-md-1 hidden-xs">
               <h3 *ngIf="campaign.affiliationStatus == affiliationStatus.approved">
