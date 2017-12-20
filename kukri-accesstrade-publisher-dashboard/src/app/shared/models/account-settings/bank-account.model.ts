@@ -6,6 +6,7 @@ export class BankAccount {
      public accountNumber: string;
      public accountHolderName: string;
      public accountType: string;
+     public bankPassbookImageName : string;
 
     constructor() { }
 
