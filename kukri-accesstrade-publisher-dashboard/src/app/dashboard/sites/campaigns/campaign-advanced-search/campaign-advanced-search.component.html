@@ -77,12 +77,14 @@
               </span></td>
             <td class="col-md-2 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, campaign.affiliationStatus == affiliationStatus.approved)">{{campaign.name}}</a></td>
             <td class="col-md-1 hidden-xs">
-              <button type="button" class="btn ion btn-icon-circle icon {{campaign.affiliationStatus | affiliationStatusIconClass}}" title="{{campaign.affiliationStatus}}"></button>
+              <h3>
+                <button type="button" class="btn ion btn-icon-circle icon {{campaign.affiliationStatus | affiliationStatusIconClass}}" title="{{campaign.affiliationStatus}}"></button>
+              </h3>
             </td>
             <td class="col-md-1 hidden-xs">
-              <div *ngIf="campaign.affiliationStatus == affiliationStatus.approved">
+              <h3 *ngIf="campaign.affiliationStatus == affiliationStatus.approved">
                 <button type="button" class="btn btn-primary fa fa-link icon" title='{{"Quick Link" | translate}}'  (click)="showCampaign(campaign.id, campaign.name, campaignTab.quickLink)"></button>
-              </div>
+              </h3>
             </td>
             <td class="col-md-2 hidden-xs">{{campaign.defaultRewards | rewards}}</td>
             <td class="col-md-2 hidden-xs">{{campaign.categories | itemNames: ', '}}</td>
