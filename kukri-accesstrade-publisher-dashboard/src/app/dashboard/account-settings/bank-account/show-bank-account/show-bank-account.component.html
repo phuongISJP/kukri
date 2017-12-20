@@ -37,7 +37,7 @@
                         <p class="text-left">{{bankAccount.accountNumber}}</p>
                     </div>
                 </div>
-                <div class="form-group display-only">
+                <div class="form-group display-only" *ngIf="env.isBankPassbookEnabled">
                     <label class="col-md-2 control-label">{{"Bank Passbook Photo" | translate}}</label>
                     <div class="col-md-4 control-label">
                         <p class="text-left">{{bankAccount.bankPassbookImageName}}</p>
