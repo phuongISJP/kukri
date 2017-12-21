@@ -37,7 +37,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     conditions: ConversionReportConditions;
     periodBase = periodBase;
     conversionStatus = conversionStatus;
-    selectedConversionTransactionId: string = "";
+    selectedConversionIndex: string = "";
     exportHeaders = fixedExportHeaders;
     currentPageSize: number = 10;
     currentPage: number = 1;
@@ -45,6 +45,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     totalItems: number = 0;
     firstText: string = 'First';
     lastText: string = 'Last';
+    indexPrefix: string = 'indexPrefix';
 
     constructor(
             creativeService: CreativeService,
@@ -91,11 +92,11 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         );
     }
 
-    toggleConversion( conversionTransactionId: string ) {
-        if (this.selectedConversionTransactionId != conversionTransactionId) {
-            this.selectedConversionTransactionId = conversionTransactionId;
+    toggleConversion( targetConversionIndex: string ) {
+        if (this.selectedConversionIndex != targetConversionIndex) {
+            this.selectedConversionIndex = targetConversionIndex;
         } else {
-            this.selectedConversionTransactionId = '';
+            this.selectedConversionIndex = '';
         }
     }
 
