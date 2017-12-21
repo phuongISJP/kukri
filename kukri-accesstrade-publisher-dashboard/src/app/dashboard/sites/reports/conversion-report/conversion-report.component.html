@@ -98,11 +98,11 @@
                 </tr>
               </thead>
               <tbody>
-                <ng-container *ngFor="let conversionReport of currentPageData">
-                  <tr [class.clickable]="conversionReport.products.length > 0" (click)="toggleConversion(conversionReport.verificationId)">
+                <ng-container *ngFor="let conversionReport of currentPageData; let conversionIndex = index">
+                  <tr [class.clickable]="conversionReport.products.length > 0" (click)="toggleConversion(indexPrefix + conversionIndex)">
                     <td class="text-center">
-                        <button *ngIf="conversionReport.products.length > 0 && selectedConversionTransactionId != conversionReport.verificationId" type="button" class="btn btn-info fa fa-plus icon small" title="Banner"></button>
-                        <button *ngIf="conversionReport.products.length > 0 && selectedConversionTransactionId == conversionReport.verificationId" type="button" class="btn btn-info fa fa-minus icon small" title="Banner"></button>
+                        <button *ngIf="conversionReport.products.length > 0 && selectedConversionIndex != indexPrefix + conversionIndex" type="button" class="btn btn-info fa fa-plus icon small" title="Banner"></button>
+                        <button *ngIf="conversionReport.products.length > 0 && selectedConversionIndex == indexPrefix + conversionIndex" type="button" class="btn btn-info fa fa-minus icon small" title="Banner"></button>
                     </td>
                     <td class="text-left">{{conversionReport.campaignName}}</td>
                     <td class="text-left">{{conversionReport.verificationId}}</td>
@@ -114,7 +114,7 @@
                       <button type="button" class="btn ion btn-icon-circle icon {{conversionReport.status | conversionStatusIconClass}}" title="{{conversionReport.status | translate}}"></button>
                     </td>
                   </tr>
-                  <tr *ngIf="conversionReport.products.length > 0 && selectedConversionTransactionId == conversionReport.verificationId">
+                  <tr *ngIf="conversionReport.products.length > 0 && selectedConversionIndex == indexPrefix + conversionIndex">
                     <td colspan="8">
                       <table class="table table-striped table-condensed table-bordered">
                         <tr class="bg-info">
@@ -142,8 +142,8 @@
                       <ng-pagination [totalItems]="totalItems"
                                      [maxSize]="currentPageSize"
                                      (pageChanged)="pageChanged($event)"
-                                     first-text="{{'First'| translate }}"
-                                     last-text="{{'Last'| translate }}">
+                                     first-text="{{ firstText | translate }}"
+                                     last-text="{{ lastText | translate }}">
                       </ng-pagination>
                   </td>
               </tr>
