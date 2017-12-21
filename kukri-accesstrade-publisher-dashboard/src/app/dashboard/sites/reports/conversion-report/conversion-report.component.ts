@@ -45,7 +45,6 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     totalItems: number = 0;
     firstText: string = 'First';
     lastText: string = 'Last';
-    conversionIndex: number;
     indexPrefix: string = 'indexPrefix';
 
     constructor(
