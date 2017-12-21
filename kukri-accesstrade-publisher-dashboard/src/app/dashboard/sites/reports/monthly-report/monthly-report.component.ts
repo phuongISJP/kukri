@@ -12,6 +12,7 @@ import {
     monthlyReportTableColumnNames,
     monthlyReportTableColumnNamesByConfirmationDate,
     monthlyReportChartSeriesNames,
+    reportChartSeriesByConfirmationDate,
     localStorageName,
     monthlyReportDefaultFromMonthsBefore,
     exportFileLocalizationNames,
@@ -75,7 +76,6 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         this.chartMajorAxis = reportColumnName[reportColumnName.month];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
-        this.chartSeriesNames = monthlyReportChartSeriesNames;
     }
 
     ngOnInit() {
@@ -112,8 +112,10 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         this.isLoading = true;
         if ( this.conditions.selectedPeriodBase == this.periodBase.confirmationDate ) {
             this.monthlyReportTableColumnNames = monthlyReportTableColumnNamesByConfirmationDate;
+            this.chartSeriesNames = reportChartSeriesByConfirmationDate;
         } else {
             this.monthlyReportTableColumnNames = monthlyReportTableColumnNames;
+            this.chartSeriesNames = monthlyReportChartSeriesNames;
         }
         this.reportService.getMonthlyReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isMonthRangeComparison ).subscribe(
             ( monthlyReports: MonthlyReports ) => {

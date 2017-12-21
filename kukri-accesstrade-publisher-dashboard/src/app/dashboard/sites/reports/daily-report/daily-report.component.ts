@@ -8,6 +8,7 @@ import {
 } from '../../../../shared/models';
 import {
     dailyReportChartSeriesNames,
+    reportChartSeriesByConfirmationDate,
     reportColumnName,
     reportColumnType,
     dailyReportTableColumnNames,
@@ -73,9 +74,6 @@ export class DailyReportComponent extends DateBasedReportComponent {
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
-        this.chartSeriesNames = dailyReportChartSeriesNames;
-
-
     }
 
     ngOnInit() {
@@ -112,8 +110,10 @@ export class DailyReportComponent extends DateBasedReportComponent {
         this.isLoading = true;
         if ( this.conditions.selectedPeriodBase == this.periodBase.confirmationDate ) {
             this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConfirmationDate;
+            this.chartSeriesNames = reportChartSeriesByConfirmationDate;
         } else {
             this.dailyReportTableColumnNames = dailyReportTableColumnNames;
+            this.chartSeriesNames = dailyReportChartSeriesNames;
         }
         this.reportService.getDailyReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
             ( dailyReports: DailyReports ) => {

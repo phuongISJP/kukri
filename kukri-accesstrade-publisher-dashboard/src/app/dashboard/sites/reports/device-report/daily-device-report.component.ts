@@ -10,6 +10,7 @@ import {
     localStorageName,
     exportFileLocalizationNames,
     dailyDeviceReportChartSeriesNames,
+    reportChartSeriesByConfirmationDate,
     dailyDeviceReportTableColumnNames,
     defaultPeriodForDailyReport,
     dailyDeviceReportTableColumnNamesByConfirmationDate
@@ -67,7 +68,6 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.clicks];
-        this.chartSeriesNames = dailyDeviceReportChartSeriesNames;
     }
 
     ngOnInit() {
@@ -106,8 +106,10 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
         this.isLoading = true;
         if(this.conditions.selectedPeriodBase == periodBase.conversionDate){
             this.dailyDeviceReportTableColumnNames = dailyDeviceReportTableColumnNames;
+            this.chartSeriesNames = dailyDeviceReportChartSeriesNames;
         }else{
             this.dailyDeviceReportTableColumnNames = dailyDeviceReportTableColumnNamesByConfirmationDate;
+            this.chartSeriesNames = reportChartSeriesByConfirmationDate;
         }
         this.reportService.getDailyDeviceReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
             ( monthlyDeviceReports: DailyDeviceReport[] ) => {

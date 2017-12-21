@@ -11,6 +11,7 @@ import {
     monthlyDeviceReportTableColumnNames,
     monthlyDeviceReportTableColumnNamesByConfirmationDate,
     monthlyDeviceReportChartSeriesNames,
+    reportChartSeriesByConfirmationDate,
     monthlyReportDefaultFromMonthsBefore
 } from '../../../../shared/constants';
 import {
@@ -67,7 +68,6 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         this.chartMajorAxis = reportColumnName[reportColumnName.month];
         this.chartSeriesName = reportColumnName[reportColumnName.impressions];
         this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
-        this.chartSeriesNames = monthlyDeviceReportChartSeriesNames;
     }
 
     ngOnInit() {
@@ -98,8 +98,10 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         this.isLoading = true;
         if ( this.conditions.selectedPeriodBase == periodBase.conversionDate ) {
             this.monthlyDeviceReportTableColumnNames = monthlyDeviceReportTableColumnNames;
+            this.chartSeriesNames = monthlyDeviceReportChartSeriesNames;
         } else {
             this.monthlyDeviceReportTableColumnNames = monthlyDeviceReportTableColumnNamesByConfirmationDate;
+            this.chartSeriesNames = reportChartSeriesByConfirmationDate;
         }
         this.reportService.getMonthlyDeviceReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
             ( monthlyDeviceReports: MonthlyDeviceReport[] ) => {

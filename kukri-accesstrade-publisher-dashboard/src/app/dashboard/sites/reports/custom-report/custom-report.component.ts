@@ -7,6 +7,7 @@ import {
 } from '../../../../shared/models';
 import {
     customReportChartSeriesNames,
+    reportChartSeriesByConfirmationDate,
     reportColumnName,
     reportColumnType,
     customReportTableColumnNames,
@@ -77,7 +78,6 @@ export class CustomReportComponent extends DateBasedReportComponent {
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
-        this.chartSeriesNames = customReportChartSeriesNames;
     }
 
     ngOnInit() {
@@ -115,8 +115,10 @@ export class CustomReportComponent extends DateBasedReportComponent {
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.customReportTableColumnNames = customReportTableColumnNames;
+            this.chartSeriesNames = customReportChartSeriesNames;
         } else {
             this.customReportTableColumnNames = customReportTableColumnNamesByConfirmationDate;
+            this.chartSeriesNames = reportChartSeriesByConfirmationDate;
         }
         
         this.reportService.getCustomReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
