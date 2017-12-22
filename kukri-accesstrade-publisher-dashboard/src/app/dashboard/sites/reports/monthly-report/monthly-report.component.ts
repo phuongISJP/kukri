@@ -139,7 +139,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
                 } else {
                     this.reportForDownloading = this.comparisonReport = monthlyReports.report;
                     if ( isConfirmation ) {
-                        this.comparisonChartSeriesName = reportColumnName[reportColumnName.transactionAmount];
+                        this.comparisonChartSeriesName = reportColumnName[reportColumnName.reward];
                     } else {
                         this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
                     }

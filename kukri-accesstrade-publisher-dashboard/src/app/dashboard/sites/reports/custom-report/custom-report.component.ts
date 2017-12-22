@@ -144,7 +144,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
                     if ( isConversion ) {
                         this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
                     } else {
-                        this.comparisonChartSeriesName = reportColumnName[reportColumnName.transactionAmount];
+                        this.comparisonChartSeriesName = reportColumnName[reportColumnName.reward];
                     }
                 }
 
