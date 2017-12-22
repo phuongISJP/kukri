@@ -72,8 +72,8 @@ export class DailyReportComponent extends DateBasedReportComponent {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
-            this.chartSeriesName = reportColumnName[reportColumnName.conversions];
-            this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
+        this.chartSeriesName = reportColumnName[reportColumnName.conversions];
+        this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
     }
 
     ngOnInit() {
