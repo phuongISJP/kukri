@@ -110,6 +110,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
         }else{
             this.dailyDeviceReportTableColumnNames = dailyDeviceReportTableColumnNamesByConfirmationDate;
             this.chartSeriesNames = reportChartSeriesByConfirmationDate;
+            this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         }
         this.reportService.getDailyDeviceReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
             ( monthlyDeviceReports: DailyDeviceReport[] ) => {

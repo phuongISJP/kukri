@@ -102,6 +102,8 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         } else {
             this.monthlyDeviceReportTableColumnNames = monthlyDeviceReportTableColumnNamesByConfirmationDate;
             this.chartSeriesNames = reportChartSeriesByConfirmationDate;
+            this.chartSeriesName = reportColumnName[reportColumnName.conversions];
+            this.comparisonChartSeriesName = reportColumnName[reportColumnName.transactionAmount];
         }
         this.reportService.getMonthlyDeviceReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
             ( monthlyDeviceReports: MonthlyDeviceReport[] ) => {

@@ -526,7 +526,7 @@ export class GoogleChartsService {
         isColumnPercentageType: boolean,
         isComparisonColumnPercentageType: boolean ): any[][] {
         let majorJsonArray: any[];
-        if ( selectedJsonArray.length > comparisonJsonArray.length ) {
+        if ( selectedJsonArray != undefined && comparisonJsonArray != undefined && selectedJsonArray.length > comparisonJsonArray.length ) {
             majorJsonArray = selectedJsonArray;
         } else {
             majorJsonArray = comparisonJsonArray;

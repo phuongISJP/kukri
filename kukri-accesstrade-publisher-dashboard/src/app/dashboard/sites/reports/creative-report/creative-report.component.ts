@@ -107,6 +107,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         } else {
             this.creativeReportTableColumnNames = creativeReportTableColumnNamesByConfirmationDate;
             this.chartSeriesNames = reportChartSeriesByConfirmationDate;
+            this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         }
         this.reportService.getCreativeReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
             ( creativeReports: CreativeReport[] ) => {

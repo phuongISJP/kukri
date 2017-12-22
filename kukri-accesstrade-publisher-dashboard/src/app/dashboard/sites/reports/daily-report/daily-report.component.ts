@@ -72,8 +72,8 @@ export class DailyReportComponent extends DateBasedReportComponent {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
-        this.chartSeriesName = reportColumnName[reportColumnName.conversions];
-        this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
+            this.chartSeriesName = reportColumnName[reportColumnName.conversions];
+            this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
     }
 
     ngOnInit() {
@@ -108,13 +108,16 @@ export class DailyReportComponent extends DateBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
-        if ( this.conditions.selectedPeriodBase == this.periodBase.confirmationDate ) {
+        let isConfirmation = this.conditions.selectedPeriodBase == this.periodBase.confirmationDate;
+        if ( isConfirmation ) {
             this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConfirmationDate;
+            this.chartSeriesName = reportColumnName[reportColumnName.conversions];
             this.chartSeriesNames = reportChartSeriesByConfirmationDate;
         } else {
             this.dailyReportTableColumnNames = dailyReportTableColumnNames;
             this.chartSeriesNames = dailyReportChartSeriesNames;
         }
+
         this.reportService.getDailyReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
             ( dailyReports: DailyReports ) => {
                 this.report = dailyReports.report;
@@ -134,7 +137,11 @@ export class DailyReportComponent extends DateBasedReportComponent {
                     this.reportForDownloading = this.googleChartsService.createComparisonReportForDownloadingFromDataTable( this.bothReportAndComparedReport.slice() );
                 } else {
                     this.reportForDownloading = this.comparisonReport = dailyReports.report;
-                    this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
+                    if ( isConfirmation ) {
+                        this.comparisonChartSeriesName = reportColumnName[reportColumnName.transactionAmount];
+                    } else {
+                        this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
+                    }
                 }
                 this.drawComparisonChart();
                 this.drawTable();

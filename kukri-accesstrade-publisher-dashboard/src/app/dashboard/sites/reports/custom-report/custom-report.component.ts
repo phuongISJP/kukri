@@ -112,13 +112,14 @@ export class CustomReportComponent extends DateBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
-
-        if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
+        let isConversion = this.conditions.selectedPeriodBase == this.periodBase.conversionDate;
+        if ( isConversion ) {
             this.customReportTableColumnNames = customReportTableColumnNames;
             this.chartSeriesNames = customReportChartSeriesNames;
         } else {
             this.customReportTableColumnNames = customReportTableColumnNamesByConfirmationDate;
             this.chartSeriesNames = reportChartSeriesByConfirmationDate;
+            this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         }
         
         this.reportService.getCustomReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
@@ -140,7 +141,11 @@ export class CustomReportComponent extends DateBasedReportComponent {
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
                 } else {
                     this.reportForDownloading = this.comparisonReport = customReports.report;
-                    this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
+                    if ( isConversion ) {
+                        this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
+                    } else {
+                        this.comparisonChartSeriesName = reportColumnName[reportColumnName.transactionAmount];
+                    }
                 }
 
                 this.drawTable();

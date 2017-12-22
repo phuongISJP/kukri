@@ -110,9 +110,11 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
-        if ( this.conditions.selectedPeriodBase == this.periodBase.confirmationDate ) {
+        let isConfirmation = this.conditions.selectedPeriodBase == this.periodBase.confirmationDate;
+        if ( isConfirmation ) {
             this.monthlyReportTableColumnNames = monthlyReportTableColumnNamesByConfirmationDate;
             this.chartSeriesNames = reportChartSeriesByConfirmationDate;
+            this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         } else {
             this.monthlyReportTableColumnNames = monthlyReportTableColumnNames;
             this.chartSeriesNames = monthlyReportChartSeriesNames;
@@ -136,7 +138,11 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
                     this.reportForDownloading = this.googleChartsService.createComparisonReportForDownloadingFromDataTable( this.bothReportAndComparedReport.slice() );
                 } else {
                     this.reportForDownloading = this.comparisonReport = monthlyReports.report;
-                    this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
+                    if ( isConfirmation ) {
+                        this.comparisonChartSeriesName = reportColumnName[reportColumnName.transactionAmount];
+                    } else {
+                        this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
+                    }
                 }
 
                 this.drawTable();
