@@ -533,5 +533,7 @@
   "faqQuestion7VN": "How do I get my reward?",
   "faqAnswer7VN": "Your monthly rewards will be transferred to the registered bank account between the 15th and the 31st of the month.\n     The minimum amount for bank transfer is {{param}} VND.",
   "faqQuestion8VN": "How do I contact ACCESSTRADE?",
-  "faqAnswer8VN": "You can send an email to {{param}}."
+  "faqAnswer8VN": "You can send an email to {{param}}.",
+
+  "About Us": "About Us"
 }

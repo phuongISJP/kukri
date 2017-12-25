@@ -532,5 +532,7 @@
   "faqQuestion7VN": "Làm thế nào để nhận được thù lao hay tiền thưởng?",
   "faqAnswer7VN": "Tiền thưởng hay thù lao sẽ được chuyển thẳng vào tài khoản ngân hàng của bạn từ giữa 15 - 30 mỗi tháng.\n     Số tiền thấp nhất để để yêu cầu thanh toán là {{param}} VND.",
   "faqQuestion8VN": "Làm thế nào để liên hệ với ACCESSTRADE?",
-  "faqAnswer8VN": "Bạn có thể gửi mail đến địa chỉ: {{param}}"
+  "faqAnswer8VN": "Bạn có thể gửi mail đến địa chỉ: {{param}}",
+
+  "About Us": "Thông tin công ty"
 }
