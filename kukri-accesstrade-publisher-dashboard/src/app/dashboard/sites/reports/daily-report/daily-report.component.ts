@@ -108,14 +108,15 @@ export class DailyReportComponent extends DateBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
-        let isConfirmation = this.conditions.selectedPeriodBase == this.periodBase.confirmationDate;
-        if ( isConfirmation ) {
+        if ( this.conditions.selectedPeriodBase == this.periodBase.confirmationDate ) {
             this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConfirmationDate;
             this.chartSeriesName = reportColumnName[reportColumnName.conversions];
             this.chartSeriesNames = reportChartSeriesByConfirmationDate;
+            this.comparisonChartSeriesName = reportColumnName[reportColumnName.reward];
         } else {
             this.dailyReportTableColumnNames = dailyReportTableColumnNames;
             this.chartSeriesNames = dailyReportChartSeriesNames;
+            this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
         }
 
         this.reportService.getDailyReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
@@ -137,11 +138,6 @@ export class DailyReportComponent extends DateBasedReportComponent {
                     this.reportForDownloading = this.googleChartsService.createComparisonReportForDownloadingFromDataTable( this.bothReportAndComparedReport.slice() );
                 } else {
                     this.reportForDownloading = this.comparisonReport = dailyReports.report;
-                    if ( isConfirmation ) {
-                        this.comparisonChartSeriesName = reportColumnName[reportColumnName.reward];
-                    } else {
-                        this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
-                    }
                 }
                 this.drawComparisonChart();
                 this.drawTable();

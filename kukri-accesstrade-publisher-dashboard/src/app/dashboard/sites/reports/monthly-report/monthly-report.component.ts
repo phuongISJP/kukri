@@ -110,14 +110,15 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
-        let isConfirmation = this.conditions.selectedPeriodBase == this.periodBase.confirmationDate;
-        if ( isConfirmation ) {
+        if ( this.conditions.selectedPeriodBase == this.periodBase.confirmationDate ) {
             this.monthlyReportTableColumnNames = monthlyReportTableColumnNamesByConfirmationDate;
             this.chartSeriesNames = reportChartSeriesByConfirmationDate;
             this.chartSeriesName = reportColumnName[reportColumnName.conversions];
+            this.comparisonChartSeriesName = reportColumnName[reportColumnName.reward];
         } else {
             this.monthlyReportTableColumnNames = monthlyReportTableColumnNames;
             this.chartSeriesNames = monthlyReportChartSeriesNames;
+            this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
         }
         this.reportService.getMonthlyReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isMonthRangeComparison ).subscribe(
             ( monthlyReports: MonthlyReports ) => {
@@ -138,11 +139,6 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
                     this.reportForDownloading = this.googleChartsService.createComparisonReportForDownloadingFromDataTable( this.bothReportAndComparedReport.slice() );
                 } else {
                     this.reportForDownloading = this.comparisonReport = monthlyReports.report;
-                    if ( isConfirmation ) {
-                        this.comparisonChartSeriesName = reportColumnName[reportColumnName.reward];
-                    } else {
-                        this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
-                    }
                 }
 
                 this.drawTable();
