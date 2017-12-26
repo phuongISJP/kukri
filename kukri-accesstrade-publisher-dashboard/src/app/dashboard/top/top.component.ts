@@ -46,7 +46,7 @@ export class TopComponent {
 
   constructor(
     private reportService: ReportService,
-    public numberService: NumberService,
+    protected numberService: NumberService,
     private campaignService: CampaignService,
     private notificationService: NotificationService,
     private siteService: SiteService) {
