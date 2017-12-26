@@ -103,10 +103,9 @@
                 <div class="col-md-11">
                   <h4 class="list-group-item-heading">
                     <span class="badge left visible-sm visible-xs" [class.badge-info]="notification.type == notificationType.information" [class.badge-success]="notification.type == notificationType.event">{{notification.type}}</span>
-                    &nbsp;
                     {{notification.subject}}
                   </h4>
-                  <p class="list-group-item-text">{{notification.description}}</p>
+                  <div class="list-group-item-text" [innerHTML]="notification.description"></div>
                 </div>
               </div>
             </div>
