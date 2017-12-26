@@ -13,4 +13,13 @@ export module env {
     export const isVATNumberEnabled: boolean = false;
     export const isChatEnabled: boolean = false;
     export const supportTeamEmailAddress: string = '';
+
+    export const aboutUsPageName: string = '';
+    export const aboutUsPageEmail: string = '';
+    export const aboutUsPagePhone: string = '';
+    export const aboutUsPageWebsite: string = '';
+    export const aboutUsPageFacebook: string = '';
+    export const aboutUsPageTwitterHandle: string = '';
+    export const aboutUsPageTwitterLink: string = '';
+    export const aboutUsPageAddress: string = '';
 }

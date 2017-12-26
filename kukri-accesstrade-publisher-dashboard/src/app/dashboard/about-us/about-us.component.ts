@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 
 import { LocalizationService } from '../../shared/services';
 import { AboutUsContact } from '../../shared/models';
-import { AboutUsBranchDetails } from '../../shared/constants'
+import { env } from '../../../environments/environment';
 
 @Component( {
     templateUrl: 'about-us.component.html'
@@ -10,9 +10,8 @@ import { AboutUsBranchDetails } from '../../shared/constants'
 
 export class AboutUsComponent {
 
-    aboutUsTH: AboutUsContact;
-    aboutUsID: AboutUsContact;
-    aboutUsVN: AboutUsContact;
+    aboutUs: AboutUsContact;
+    country: string = env.countryCode;
 
     // Others
     isLoading: boolean;
@@ -23,35 +22,19 @@ export class AboutUsComponent {
     ngOnInit() {
         this.isLoading = true;
 
-        this.aboutUsTH = new AboutUsContact;
-        this.aboutUsTH.name = AboutUsBranchDetails.THname;
-        this.aboutUsTH.website = AboutUsBranchDetails.THwebsite;
-        this.aboutUsTH.phone = AboutUsBranchDetails.THphone;
-        this.aboutUsTH.email = AboutUsBranchDetails.THemail;
-        this.aboutUsTH.facebook = AboutUsBranchDetails.THfacebook;
-        this.aboutUsTH.twitterHandle = AboutUsBranchDetails.THtwitterHandle;
-        this.aboutUsTH.twitterLink = AboutUsBranchDetails.THtwitterLink;
-        this.aboutUsTH.address = AboutUsBranchDetails.THaddress;
+        this.aboutUs = new AboutUsContact;
+        this.aboutUs.name = env.aboutUsPageName;
+        this.aboutUs.website = env.aboutUsPageWebsite;
+        this.aboutUs.phone = env.aboutUsPagePhone;
+        this.aboutUs.email = env.aboutUsPageEmail;
+        this.aboutUs.facebook = env.aboutUsPageFacebook;
+        this.aboutUs.twitterHandle = env.aboutUsPageTwitterHandle;
+        this.aboutUs.twitterLink = env.aboutUsPageTwitterLink;
+        this.aboutUs.mainAddress = env.aboutUsPageAddress;
 
-        this.aboutUsID = new AboutUsContact;
-        this.aboutUsID.name = AboutUsBranchDetails.IDname;
-        this.aboutUsID.website = AboutUsBranchDetails.IDwebsite;
-        this.aboutUsID.phone = AboutUsBranchDetails.IDphone;
-        this.aboutUsID.email = AboutUsBranchDetails.IDemail;
-        this.aboutUsID.facebook = AboutUsBranchDetails.IDfacebook;
-        this.aboutUsID.twitterHandle = AboutUsBranchDetails.IDtwitterHandle;
-        this.aboutUsID.twitterLink = AboutUsBranchDetails.IDtwitterLink;
-        this.aboutUsID.address = AboutUsBranchDetails.IDaddress;
-
-        this.aboutUsVN = new AboutUsContact;
-        this.aboutUsVN.name = AboutUsBranchDetails.VNname;
-        this.aboutUsVN.website = AboutUsBranchDetails.VNwebsite;
-        this.aboutUsVN.phone = AboutUsBranchDetails.VNphone;
-        this.aboutUsVN.email = AboutUsBranchDetails.VNemail;
-        this.aboutUsVN.facebook = AboutUsBranchDetails.VNfacebook;
-        this.aboutUsVN.twitterHandle = AboutUsBranchDetails.VNtwitterHandle;
-        this.aboutUsVN.twitterLink = AboutUsBranchDetails.VNtwitterLink;
-        this.aboutUsVN.address = AboutUsBranchDetails.VNaddress;
+        if (env.countryCode == 'VN') {
+            this.aboutUs.branchAddress = 'VP TP HỒ CHÍ MINH Số 927/1, đường CMT8, Phường 7, Quận Tân Bình, Tp Hồ Chí Minh';
+        }
 
         this.isLoading = false;
     }

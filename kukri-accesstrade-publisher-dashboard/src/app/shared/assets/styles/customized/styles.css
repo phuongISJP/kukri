@@ -520,3 +520,19 @@ div.panel div.panel-default {
 .hide-element {
   display: none;
 }
+.icon-text {
+  padding-top:  11px;
+  display:  inline-block;
+}
+.icon-font24 {
+  font-size:  24px;
+}
+.icon-height42 {
+  height: 42px;
+}
+.google-maps {
+  position: relative;
+  padding-bottom: 75%;
+  height: 0;
+  overflow: hidden;
+}

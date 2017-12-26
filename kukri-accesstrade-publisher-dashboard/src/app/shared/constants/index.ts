@@ -12,4 +12,3 @@ export * from './notification';
 export * from './response';
 export * from './popup';
 export * from './error';
-export * from './about-us';

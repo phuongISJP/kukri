@@ -9,5 +9,6 @@ export class AboutUsContact{
     public facebook: string;
     public twitterHandle: string;
     public twitterLink: string;
-    public address: string;
+    public mainAddress: string;
+    public branchAddress: string;
 }
