@@ -2,13 +2,13 @@
 <div *ngIf="isApplied" class="alert alert-success">{{responseMessage | translate}}</div>
 <form *ngIf="campaign" role="form" class="form-horizontal ng-pristine ng-valid">
   <div class="form-group display-only">
-    <div class="col-md-5 control-label">
+    <div class="col-md-6 control-label">
       <button class="btn btn-success" type="button" (click)="showConfirmationBeforeApplying()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}</button>
     </div>
   </div>
   <div class="form-group display-only">
     <label class="col-md-2 control-label">{{"Campaign Name" | translate}}</label>
-    <div class="col-md-2 control-label">
+    <div class="col-md-3 control-label">
       <p class="text-left">{{campaign.name}}</p>
     </div>
     <label class="col-md-2 control-label">{{"URL" | translate}}</label>
@@ -20,7 +20,7 @@
   </div>
   <div class="form-group display-only">
     <label class="col-md-2 control-label">{{"Categories" | translate}}</label>
-    <div class="col-md-2 control-label">
+    <div class="col-md-3 control-label">
       <p class="text-left">{{campaign.categories | itemNames}}</p>
     </div>
     <label class="col-md-2 control-label">{{"Traffic Restrictions" | translate}}</label>
@@ -48,7 +48,7 @@
   </div>
   <div class="form-group display-only">
     <label class="col-md-2 control-label">{{"Start Date" | translate}}</label>
-    <div class="col-md-2 control-label">
+    <div class="col-md-3 control-label">
       <p class="text-left">{{campaign.startDate ? (campaign.startDate | date) : '-' }}</p>
     </div>
     <label class="col-md-2 control-label">{{"End Date" | translate}}</label>
@@ -58,7 +58,7 @@
   </div>
   <div class="form-group display-only">
     <label class="col-md-2 control-label">{{"Type" | translate}}</label>
-    <div class="col-md-2 control-label">
+    <div class="col-md-3 control-label">
       <p class="text-left">{{campaign.type}}</p>
     </div>
     <label class="col-md-2 control-label">{{"Rewards (by default)" | translate}}</label>
@@ -74,7 +74,7 @@
   </div>
   <div class="form-group display-only">
     <label class="col-md-2 control-label">{{"Budget Type" | translate}}</label>
-    <div class="col-md-2 control-label">
+    <div class="col-md-3 control-label">
       <p class="text-left">{{campaign.budgetType ? campaign.budgetType : '-' }}</p>
     </div>
     <label class="col-md-2 control-label">{{"Budget Cap" | translate}}</label>
@@ -85,12 +85,12 @@
   </div>
   <div class="form-group display-only">
     <label class="col-md-2 control-label">{{"Description" | translate}}</label>
-    <div class="col-md-6 control-label">
+    <div class="col-md-8 control-label">
       <pre class="text-left pre-wrapped" [innerHtml]="campaign.description"></pre>
     </div>
   </div>
   <div class="form-group display-only">
-    <div class="col-md-5 control-label">
+    <div class="col-md-6 control-label">
       <button class="btn btn-success" type="button" (click)="showConfirmationBeforeApplying()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}</button>
     </div>
   </div>
