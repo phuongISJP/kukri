@@ -7,31 +7,49 @@
                   <hr>
 
                   <div class="form-group col-xs-12">
-                    <div class="form-group col-xs-12 col-sm-6">
+                    <div class="form-group col-sm-12 col-md-6">
                         <div class="col-md-12"><h3><label>{{aboutUs.name}}</label></h3></div>
-                        <div class="col-md-12 mb10">
-                            <div class="col-md-1 control-label"><i class="btn btn-info ion ion-android-globe btn-icon-circle icon"></i></div>
-                            <div class="col-md-11 icon-text"><a [href]="aboutUs.website">{{aboutUs.website}}</a></div>
+                        <div class="col-md-12">
+                            <div class="col-sx-10 col-md-12 icon-text">
+                                <i class="btn btn-info ion ion-android-globe btn-icon-circle icon"></i>
+                                &nbsp;&nbsp;&nbsp;&nbsp;
+                                <a [href]="aboutUs.website">{{aboutUs.website}}</a>
+                            </div>
                         </div>
-                        <div class="col-md-12 mb10">
-                            <div class="col-md-1 control-label"><i class="btn btn-success ion ion-ios-telephone icon btn-icon-circle"></i></div>
-                            <div class="col-md-11 icon-text"><label>{{aboutUs.phone}}</label></div>
+                        <div class="col-md-12">
+                            <div class="col-sx-10 col-md-12 icon-text">
+                                <i class="btn btn-success ion ion-ios-telephone icon btn-icon-circle"></i>
+                                &nbsp;&nbsp;&nbsp;&nbsp;
+                                <label>{{aboutUs.phone}}</label>
+                            </div>
                         </div>
-                        <div class="col-md-12 mb10">
-                            <div class="col-md-1 control-label"><i class="btn btn-gplus ion ion-android-mail btn-icon-circle icon icon-font24"></i></div>
-                            <div class="col-md-11 icon-text"><label>{{aboutUs.email}}</label></div>
+                        <div class="col-md-12">
+                            <div class="col-md-12 icon-text">
+                                <i class="btn btn-gplus ion ion-android-mail btn-icon-circle icon icon-font24"></i>
+                                &nbsp;&nbsp;&nbsp;&nbsp;
+                                <label>{{aboutUs.email}}</label>
+                            </div>
                         </div>
-                        <div class="col-md-12 mb10">
-                            <div class="col-md-1 control-label"><i class="btn btn-facebook ion ion-social-facebook btn-icon-circle icon icon-font24"></i></div>
-                            <div class="col-md-11 icon-text"><a [href]="aboutUs.facebook">{{aboutUs.facebook}}</a></div>
+                        <div class="col-md-12">
+                            <div class="col-md-12 icon-text">
+                                <i class="btn btn-facebook ion ion-social-facebook btn-icon-circle icon icon-font24"></i>
+                                &nbsp;&nbsp;&nbsp;&nbsp;
+                                <a [href]="aboutUs.facebook">{{aboutUs.facebook}}</a>
+                            </div>
                         </div>
-                        <div class="col-md-12 mb10">
-                            <div class="col-md-1 control-label"><i class="btn btn-twitter ion ion-social-twitter btn-icon-circle icon icon-font24"></i></div>
-                            <div class="col-md-11 icon-text"><a [href]="aboutUs.twitterLink">{{aboutUs.twitterHandle}}</a></div>
+                        <div class="col-md-12">
+                            <div class="col-md-12 icon-text">
+                                <i class="btn btn-twitter ion ion-social-twitter btn-icon-circle icon icon-font24"></i>
+                                &nbsp;&nbsp;&nbsp;&nbsp;
+                                <a [href]="aboutUs.twitterLink">{{aboutUs.twitterHandle}}</a>
+                            </div>
                         </div>
-                        <div class="col-md-12 mb10">
-                            <div class="col-md-1 control-label"><i class="btn btn-primary ion ion-ios-location btn-icon-circle icon"></i></div>
-                            <div class="col-md-11 icon-text"><label>{{aboutUs.mainAddress}}</label></div>
+                        <div class="col-md-12">
+                            <div class="col-md-12 icon-text">
+                                <i class="btn btn-primary ion ion-ios-location btn-icon-circle icon"></i>
+                                &nbsp;&nbsp;&nbsp;&nbsp;
+                                <label>{{aboutUs.mainAddress}}</label>
+                            </div>
                         </div>
                             
                         <div class="col-md-12">&nbsp;</div>
@@ -42,17 +60,19 @@
                             <iframe *ngIf="country == 'VN'" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.493467342379!2d105.81532371535882!3d21.012932293693304!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab7d2dad9901%3A0x22e1093631615693!2sInterspace+Vietnam!5e0!3m2!1sen!2sjp!4v1514271388299" width="600" height="450" frameborder="0" style="border:0" allowfullscreen></iframe>
                         </div>
                     </div>
-                    <div class="form-group col-xs-12 col-sm-6 ">
+                    <div class="form-group col-sm-12 col-md-6">
 
                         <div class="col-md-12"><h3><label>&nbsp;</label></h3></div>
-                        <div class="col-md-12 mb10" *ngFor="let item of [0,1,2,3,4];">
-                            <div class="col-md-1 control-label icon-height42"><i>&nbsp;</i></div>
-                            <div class="col-md-11 icon-text">&nbsp;</div>
+                        <div class="col-md-12" *ngFor="let item of [0,1,2,3,4];">
+                            <div class="col-md-12 icon-height53"><i></i>&nbsp;</div>
                         </div>
                         <div *ngIf="country == 'VN'">
-                            <div class="col-md-12 mb10">
-                                <div class="col-md-1 control-label"><i class="btn btn-primary ion ion-ios-location btn-icon-circle icon"></i></div>
-                                <div class="col-md-11 icon-text"><label>{{aboutUs.branchAddress}}</label></div>
+                            <div class="col-md-12">
+                                <div class="col-md-12 icon-text">
+                                    <i class="btn btn-primary ion ion-ios-location btn-icon-circle icon"></i>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;  
+                                    <label>{{aboutUs.branchAddress}}</label>
+                                </div>
                             </div>
                             <div class="col-md-12">&nbsp;</div>
                             <div class="col-md-12 google-maps">
