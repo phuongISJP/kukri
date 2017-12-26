@@ -73,7 +73,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
-        this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
+        this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
     }
 
     ngOnInit() {
@@ -116,7 +116,6 @@ export class DailyReportComponent extends DateBasedReportComponent {
         } else {
             this.dailyReportTableColumnNames = dailyReportTableColumnNames;
             this.chartSeriesNames = dailyReportChartSeriesNames;
-            this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
         }
 
         this.reportService.getDailyReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(

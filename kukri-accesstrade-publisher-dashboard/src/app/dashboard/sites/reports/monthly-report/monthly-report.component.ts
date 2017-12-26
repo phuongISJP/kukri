@@ -75,7 +75,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
 
         this.chartMajorAxis = reportColumnName[reportColumnName.month];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
-        this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
+        this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
     }
 
     ngOnInit() {
@@ -118,7 +118,6 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         } else {
             this.monthlyReportTableColumnNames = monthlyReportTableColumnNames;
             this.chartSeriesNames = monthlyReportChartSeriesNames;
-            this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
         }
         this.reportService.getMonthlyReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isMonthRangeComparison ).subscribe(
             ( monthlyReports: MonthlyReports ) => {

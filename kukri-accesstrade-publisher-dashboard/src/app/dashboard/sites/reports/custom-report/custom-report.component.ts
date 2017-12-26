@@ -77,7 +77,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
-        this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
+        this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
     }
 
     ngOnInit() {
@@ -115,7 +115,6 @@ export class CustomReportComponent extends DateBasedReportComponent {
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.customReportTableColumnNames = customReportTableColumnNames;
             this.chartSeriesNames = customReportChartSeriesNames;
-            this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
         } else {
             this.customReportTableColumnNames = customReportTableColumnNamesByConfirmationDate;
             this.chartSeriesNames = reportChartSeriesByConfirmationDate;
