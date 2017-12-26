@@ -536,3 +536,6 @@ div.panel div.panel-default {
   height: 0;
   overflow: hidden;
 }
+.width300 {
+  max-width: 300px;
+}

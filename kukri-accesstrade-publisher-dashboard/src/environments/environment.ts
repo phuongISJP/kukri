@@ -22,4 +22,5 @@ export module env {
     export const aboutUsPageTwitterHandle: string = '';
     export const aboutUsPageTwitterLink: string = '';
     export const aboutUsPageAddress: string = '';
+    export const aboutUsPageMap: string = '';
 }

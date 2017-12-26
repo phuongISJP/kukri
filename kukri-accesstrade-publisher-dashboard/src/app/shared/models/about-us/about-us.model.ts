@@ -11,4 +11,5 @@ export class AboutUsContact{
     public twitterLink: string;
     public mainAddress: string;
     public branchAddress: string;
+    public map: string;
 }
