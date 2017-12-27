@@ -208,4 +208,9 @@ export class CustomReportComponent extends DateBasedReportComponent {
         });
     }
 
+    changePendingStatusToAll() {
+        if ( this.conditions.selectedConversionStatus == this.conversionStatus.pending ) {
+            this.conditions.selectedConversionStatus = this.conversionStatus.all;
+        }
+    }
 }
