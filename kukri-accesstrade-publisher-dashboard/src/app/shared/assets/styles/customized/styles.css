@@ -532,8 +532,6 @@ div.panel div.panel-default {
 }
 .google-maps {
   position: relative;
-  padding-bottom: 50%;
-  height: 0;
   overflow: hidden;
 }
 .width300 {
@@ -545,4 +543,13 @@ pre.pre-wrapped {
   white-space: -pre-wrap;      /* Opera 4-6 */
   white-space: -o-pre-wrap;    /* Opera 7 */
   word-wrap: break-word;
+}
+.space-holder{
+  height: 328px;
+}
+@media screen and (max-width:991px) {
+
+  .space-holder{
+    height: 30px;
+  }
 }
