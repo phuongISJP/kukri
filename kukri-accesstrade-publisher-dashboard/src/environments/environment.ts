@@ -23,4 +23,6 @@ export module env {
     export const aboutUsPageTwitterLink: string = '';
     export const aboutUsPageAddress: string = '';
     export const aboutUsPageMap: string = '';
+    export const aboutUsPageAddress2: string = '';
+    export const aboutUsPageMap2: string = '';
 }

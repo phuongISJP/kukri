@@ -55,7 +55,7 @@
                         <div class="col-md-12">&nbsp;</div>
         
                         <div class="col-md-12 google-maps">
-                            <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(aboutUs.map)" width="600" height="450" frameborder="0" style="border:0" allowfullscreen></iframe>
+                            <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(aboutUs.mainMap)" width="600" height="450" frameborder="0" style="border:0" allowfullscreen></iframe>
                         </div>
                     </div>
                     <div class="form-group col-sm-12 col-md-6">
@@ -64,8 +64,8 @@
                         <div class="col-md-12 mb10" *ngFor="let item of [0,1,2,3,4];">
                             <div class="col-md-12 icon-height42"><i></i>&nbsp;</div>
                         </div>
-                        <div *ngIf="country == 'VN'">
-                            <div class="col-md-12">
+                        <div *ngIf="aboutUs.branchAddress != ''">
+                            <div class="col-md-12 mb10">
                                 <div class="col-md-12 icon-text">
                                     <i class="btn btn-primary ion ion-ios-location btn-icon-circle icon left"></i>
                                     &nbsp;&nbsp;&nbsp;&nbsp;  
@@ -74,7 +74,7 @@
                             </div>
                             <div class="col-md-12">&nbsp;</div>
                             <div class="col-md-12 google-maps">
-                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2330.4204965245726!2d106.65858813623527!3d10.789509811989511!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752ecc9b9dd91b%3A0xe3245eac98d41c6e!2zTXlXb3JrIC0gTeG6oW5nIHR1eeG7g24gZOG7pW5nIHPhu5EgMQ!5e0!3m2!1sen!2sjp!4v1514264123269" width="600" height="450" frameborder="0" style="border:0;" allowfullscreen></iframe>
+                                <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(aboutUs.branchMap)" width="600" height="450" frameborder="0" style="border:0;" allowfullscreen></iframe>
                             </div>
                         </div>
                     </div>

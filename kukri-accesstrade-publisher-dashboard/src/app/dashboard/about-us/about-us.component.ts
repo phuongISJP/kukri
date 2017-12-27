@@ -12,7 +12,6 @@ import { DomSanitizer } from '@angular/platform-browser';
 export class AboutUsComponent {
 
     aboutUs: AboutUsContact;
-    country: string = env.countryCode;
 
     // Others
     isLoading: boolean;
@@ -32,11 +31,9 @@ export class AboutUsComponent {
         this.aboutUs.twitterHandle = env.aboutUsPageTwitterHandle;
         this.aboutUs.twitterLink = env.aboutUsPageTwitterLink;
         this.aboutUs.mainAddress = env.aboutUsPageAddress;
-        this.aboutUs.map = env.aboutUsPageMap;
-
-        if (env.countryCode == 'VN') {
-            this.aboutUs.branchAddress = 'VP TP HỒ CHÍ MINH Số 927/1, đường CMT8, Phường 7, Quận Tân Bình, Tp Hồ Chí Minh';
-        }
+        this.aboutUs.mainMap = env.aboutUsPageMap;
+        this.aboutUs.branchAddress = env.aboutUsPageAddress2;
+        this.aboutUs.branchMap = env.aboutUsPageMap2;
 
         this.isLoading = false;
     }

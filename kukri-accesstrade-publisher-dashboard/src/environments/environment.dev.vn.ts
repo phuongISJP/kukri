@@ -23,4 +23,6 @@ export module env {
     export const aboutUsPageTwitterLink: string = 'https://twitter.com/Interspacevn';
     export const aboutUsPageAddress: string = 'TRỤ SỞ CHÍNH Số 4, ngõ 151B Phố Yên Lãng, Quận Đống Đa, Tp Hà Nội';
     export const aboutUsPageMap: string = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.493467342379!2d105.81532371535882!3d21.012932293693304!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab7d2dad9901%3A0x22e1093631615693!2sInterspace+Vietnam!5e0!3m2!1sen!2sjp!4v1514271388299';
+    export const aboutUsPageAddress2: string = 'VP TP HỒ CHÍ MINH Số 927/1, đường CMT8, Phường 7, Quận Tân Bình, Tp Hồ Chí Minh';
+    export const aboutUsPageMap2: string = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2330.4204965245726!2d106.65858813623527!3d10.789509811989511!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752ecc9b9dd91b%3A0xe3245eac98d41c6e!2zTXlXb3JrIC0gTeG6oW5nIHR1eeG7g24gZOG7pW5nIHPhu5EgMQ!5e0!3m2!1sen!2sjp!4v1514264123269';
 }
