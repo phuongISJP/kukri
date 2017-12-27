@@ -16,7 +16,7 @@ export class AboutUsComponent {
     // Others
     isLoading: boolean;
 
-    constructor(private localizationService: LocalizationService, public sanitizer: DomSanitizer) {
+    constructor(public sanitizer: DomSanitizer) {
     }
 
     ngOnInit() {
