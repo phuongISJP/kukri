@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 
-import { LocalizationService } from '../../shared/services';
 import { AboutUsContact } from '../../shared/models';
 import { env } from '../../../environments/environment';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -13,15 +12,10 @@ export class AboutUsComponent {
 
     aboutUs: AboutUsContact;
 
-    // Others
-    isLoading: boolean;
-
     constructor(public sanitizer: DomSanitizer) {
     }
 
     ngOnInit() {
-        this.isLoading = true;
-
         this.aboutUs = new AboutUsContact;
         this.aboutUs.name = env.aboutUsPageName;
         this.aboutUs.website = env.aboutUsPageWebsite;
@@ -34,7 +28,5 @@ export class AboutUsComponent {
         this.aboutUs.mainMap = env.aboutUsPageMap;
         this.aboutUs.branchAddress = env.aboutUsPageAddress2;
         this.aboutUs.branchMap = env.aboutUsPageMap2;
-
-        this.isLoading = false;
     }
 }
