@@ -7,6 +7,7 @@ import {
 } from '../../../../shared/models';
 import {
     customReportChartSeriesNames,
+    reportChartSeriesByConfirmationDate,
     reportColumnName,
     reportColumnType,
     customReportTableColumnNames,
@@ -76,8 +77,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
-        this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
-        this.chartSeriesNames = customReportChartSeriesNames;
+        this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
     }
 
     ngOnInit() {
@@ -112,11 +112,14 @@ export class CustomReportComponent extends DateBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
-
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.customReportTableColumnNames = customReportTableColumnNames;
+            this.chartSeriesNames = customReportChartSeriesNames;
         } else {
             this.customReportTableColumnNames = customReportTableColumnNamesByConfirmationDate;
+            this.chartSeriesNames = reportChartSeriesByConfirmationDate;
+            this.chartSeriesName = reportColumnName[reportColumnName.conversions];
+            this.comparisonChartSeriesName = reportColumnName[reportColumnName.reward];
         }
         
         this.reportService.getCustomReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
@@ -138,7 +141,6 @@ export class CustomReportComponent extends DateBasedReportComponent {
                     this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
                 } else {
                     this.reportForDownloading = this.comparisonReport = customReports.report;
-                    this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
                 }
 
                 this.drawTable();
