@@ -180,7 +180,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     }
 
     changePendingStatusToAll() {
-        if ( this.conditions.selectedConversionStatus = this.conversionStatus.pending ) {
+        if ( this.conditions.selectedConversionStatus == this.conversionStatus.pending ) {
             this.conditions.selectedConversionStatus = this.conversionStatus.all;
         }
     }
