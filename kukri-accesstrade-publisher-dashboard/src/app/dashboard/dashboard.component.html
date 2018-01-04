@@ -196,6 +196,12 @@
               <span class="text">{{"FAQ" | translate}}</span>
             </a>
           </li>
+          <li>
+            <a (click)="$event.stopPropagation();" routerLink="/dashboard/about-us">
+              <i class="ion ion-social-rss"></i>
+              <span class="text">{{"About Us" | translate}}</span>
+            </a>
+          </li>
         </ul>
         <!-- #end navigation -->
       </nav>
