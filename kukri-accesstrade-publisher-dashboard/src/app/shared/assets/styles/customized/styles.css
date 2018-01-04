@@ -534,11 +534,11 @@ div.panel div.panel-default {
 .width300 {
   max-width: 300px;
 }
-.space-holder{
+.space-holder {
   height: 328px;
 }
 @media screen and (max-width:991px) {
-  .space-holder{
+  .space-holder {
     height: 30px;
   }
 }
