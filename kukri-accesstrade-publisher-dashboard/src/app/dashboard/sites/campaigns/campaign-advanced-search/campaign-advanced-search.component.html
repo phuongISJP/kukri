@@ -86,7 +86,7 @@
                 <button type="button" class="btn btn-primary fa fa-link icon" title='{{"Quick Link" | translate}}'  (click)="showCampaign(campaign.id, campaign.name, campaignTab.quickLink)"></button>
               </h3>
             </td>
-            <td class="col-md-2 hidden-xs">{{campaign.defaultRewards | rewards}}</td>
+            <td class="col-md-2 hidden-xs" [innerHtml]="campaign.defaultRewards | rewards"></td>
             <td class="col-md-2 hidden-xs">{{campaign.categories | itemNames: ', '}}</td>
           </tr>
           <tr *ngIf="campaigns.length == 0">
