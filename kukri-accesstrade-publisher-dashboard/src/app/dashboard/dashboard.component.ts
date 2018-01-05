@@ -15,7 +15,6 @@ export class DashboardComponent {
 
     isLoading: boolean;
     isFailed: boolean;
-    isNavExpanded: boolean = true;
     hasApprovedSite: boolean = false;
     currentLanguageName: string;
     langAvailable:{};
@@ -25,7 +24,6 @@ export class DashboardComponent {
         private authService: AuthService,
         private translate: TranslateService,
         private localizationService: LocalizationService) {
-        this.isNavExpanded = true;
         this.langAvailable = availableLanguages;
     }
 

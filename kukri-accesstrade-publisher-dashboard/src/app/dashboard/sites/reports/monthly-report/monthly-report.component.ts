@@ -12,6 +12,7 @@ import {
     monthlyReportTableColumnNames,
     monthlyReportTableColumnNamesByConfirmationDate,
     monthlyReportChartSeriesNames,
+    reportChartSeriesByConfirmationDate,
     localStorageName,
     monthlyReportDefaultFromMonthsBefore,
     exportFileLocalizationNames,
@@ -74,8 +75,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
 
         this.chartMajorAxis = reportColumnName[reportColumnName.month];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
-        this.comparisonChartSeriesName = reportColumnName[reportColumnName.conversions];
-        this.chartSeriesNames = monthlyReportChartSeriesNames;
+        this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
     }
 
     ngOnInit() {
@@ -112,8 +112,12 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         this.isLoading = true;
         if ( this.conditions.selectedPeriodBase == this.periodBase.confirmationDate ) {
             this.monthlyReportTableColumnNames = monthlyReportTableColumnNamesByConfirmationDate;
+            this.chartSeriesNames = reportChartSeriesByConfirmationDate;
+            this.chartSeriesName = reportColumnName[reportColumnName.conversions];
+            this.comparisonChartSeriesName = reportColumnName[reportColumnName.reward];
         } else {
             this.monthlyReportTableColumnNames = monthlyReportTableColumnNames;
+            this.chartSeriesNames = monthlyReportChartSeriesNames;
         }
         this.reportService.getMonthlyReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isMonthRangeComparison ).subscribe(
             ( monthlyReports: MonthlyReports ) => {
@@ -134,7 +138,6 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
                     this.reportForDownloading = this.googleChartsService.createComparisonReportForDownloadingFromDataTable( this.bothReportAndComparedReport.slice() );
                 } else {
                     this.reportForDownloading = this.comparisonReport = monthlyReports.report;
-                    this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
                 }
 
                 this.drawTable();

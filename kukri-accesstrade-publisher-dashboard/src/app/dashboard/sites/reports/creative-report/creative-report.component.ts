@@ -9,6 +9,7 @@ import {
     reportColumnType,
     reportColumnName,
     creativeReportChartSeriesNames,
+    reportChartSeriesByConfirmationDate,
     localStorageName,
     defaultPeriodForDailyReport,
     exportFileLocalizationNames,
@@ -67,7 +68,6 @@ export class CreativeReportComponent extends DateBasedReportComponent {
 
         this.chartMajorAxis = reportColumnName[reportColumnName.creativeName];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
-        this.chartSeriesNames = creativeReportChartSeriesNames;
     }
 
     ngOnInit() {
@@ -103,8 +103,11 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         this.isLoading = true;
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.creativeReportTableColumnNames = creativeReportTableColumnNames;
+            this.chartSeriesNames = creativeReportChartSeriesNames;
         } else {
             this.creativeReportTableColumnNames = creativeReportTableColumnNamesByConfirmationDate;
+            this.chartSeriesNames = reportChartSeriesByConfirmationDate;
+            this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         }
         this.reportService.getCreativeReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
             ( creativeReports: CreativeReport[] ) => {

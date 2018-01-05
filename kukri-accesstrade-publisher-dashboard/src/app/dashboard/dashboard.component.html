@@ -1,12 +1,7 @@
-<div id="app" class="app off-canvas theme-zero" [class.nav-expand]="isNavExpanded">
+<div id="app" class="app off-canvas theme-zero">
   <!-- header -->
   <header class="site-head fixedHeader" id="site-head">
     <ul class="list-unstyled left-elems">
-      <!-- nav trigger/collapse -->
-      <li>
-        <a href="javascript:;" (click)="isNavExpanded = !isNavExpanded;" class="nav-trigger ion ion-drag"></a>
-      </li>
-      <!-- #end nav-trigger -->
       <!-- site-logo for mobile nav -->
       <li>
         <div class="site-logo visible-xs">
@@ -43,12 +38,11 @@
   <!--     main-container -->
   <div class="main-container theme-zero clearfix">
     <!--         main-navigation -->
-    <aside class="nav-wrap ps-container" [class.nav-expand]="isNavExpanded" [class.nav-offcanvas]="!isNavExpanded" id="site-nav" data-perfect-scrollbar="">
+    <aside class="nav-wrap ps-container nav-expand" id="site-nav" data-perfect-scrollbar="">
       <div class="nav-head">
         <!-- site logo -->
         <a href="#/dashboard" class="site-logo text-uppercase">
-          <i class="fa fa-line-chart" [class.hidden]="isNavExpanded"></i>
-          <span><img src="assets/images/accesstrade_logo_white.png" alt="ACCESSTRADE" height="40" width="108" [class.hide-element]="!isNavExpanded" ></span>
+          <span><img src="assets/images/accesstrade_logo_white.png" alt="ACCESSTRADE" height="40" width="108"></span>
         </a>
       </div>
       <!-- Site nav (vertical) -->
@@ -200,6 +194,12 @@
             <a (click)="$event.stopPropagation();" routerLink="/dashboard/faq">
               <i class="ion ion-chatbubble-working"></i>
               <span class="text">{{"FAQ" | translate}}</span>
+            </a>
+          </li>
+          <li>
+            <a (click)="$event.stopPropagation();" routerLink="/dashboard/about-us">
+              <i class="ion ion-social-rss"></i>
+              <span class="text">{{"About Us" | translate}}</span>
             </a>
           </li>
         </ul>

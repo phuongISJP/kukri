@@ -8,6 +8,7 @@ import { DashboardComponent } from './dashboard.component';
 import { GuardService } from '../shared/services';
 import { SupportRoutes } from './support/support.routes';
 import { FaqRoutes } from './faq/faq.routes';
+import { AboutUsRoutes } from './about-us/about-us.routes';
 
 export const DashboardRoutes: Route[] = [
     {
@@ -19,7 +20,8 @@ export const DashboardRoutes: Route[] = [
             ...TopRoutes,
             ...PaymentsRoutes,
             ...SupportRoutes,
-            ...FaqRoutes
+            ...FaqRoutes,
+            ...AboutUsRoutes
         ],
         canActivate: [GuardService]
     }

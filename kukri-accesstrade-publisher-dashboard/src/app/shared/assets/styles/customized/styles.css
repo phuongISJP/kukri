@@ -520,3 +520,32 @@ div.panel div.panel-default {
 .hide-element {
   display: none;
 }
+.icon-text {
+  padding-top:  11px;
+  display:  inline-block;
+}
+.icon-font24 {
+  font-size:  24px;
+}
+.google-maps {
+  position: relative;
+  overflow: hidden;
+}
+.width300 {
+  max-width: 300px;
+}
+.space-holder {
+  height: 328px;
+}
+@media screen and (max-width:991px) {
+  .space-holder {
+    height: 30px;
+  }
+}
+pre.pre-wrapped {
+  white-space: pre-wrap;       /* css-3 */
+  white-space: -moz-pre-wrap;  /* Mozilla, since 1999 */
+  white-space: -pre-wrap;      /* Opera 4-6 */
+  white-space: -o-pre-wrap;    /* Opera 7 */
+  word-wrap: break-word;
+}

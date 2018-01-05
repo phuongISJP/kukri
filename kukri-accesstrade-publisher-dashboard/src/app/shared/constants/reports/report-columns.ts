@@ -73,3 +73,9 @@ export module columnNameForChangeTitle {
     export const date: string = reportColumnName[reportColumnName.date];
     export const month: string = reportColumnName[reportColumnName.month];
 }
+
+export const reportChartSeriesByConfirmationDate: string[] = [
+    reportColumnName[reportColumnName.conversions],
+    reportColumnName[reportColumnName.transactionAmount],
+    reportColumnName[reportColumnName.reward]
+];

@@ -7,6 +7,7 @@ import { TopModule } from './top/top.module';
 import { PaymentsModule } from './payments/payments.module';
 import { SupportModule } from './support/support.module';
 import { FaqModule } from './faq/faq.module';
+import { AboutUsModule } from './about-us/about-us.module';
 import {
     GuardService,
     ApiService,
@@ -28,7 +29,8 @@ import { BaseModule } from '../shared/modules';
         TopModule,
         PaymentsModule,
         SupportModule,
-        FaqModule
+        FaqModule,
+        AboutUsModule
     ],
     providers: [ GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, DateRangePickerService, FileService, CategoryService ],
     declarations: [DashboardComponent],

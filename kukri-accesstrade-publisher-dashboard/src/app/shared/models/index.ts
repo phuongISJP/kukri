@@ -10,3 +10,4 @@ export * from './notification.model';
 export * from './popup';
 export * from './faq';
 export * from './support';
+export * from './about-us';
