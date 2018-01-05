@@ -172,4 +172,9 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         });
     }
 
+    changePendingStatusToAll() {
+        if ( this.conditions.selectedConversionStatus == this.conversionStatus.pending ) {
+            this.conditions.selectedConversionStatus = this.conversionStatus.all;
+        }
+    }
 }
