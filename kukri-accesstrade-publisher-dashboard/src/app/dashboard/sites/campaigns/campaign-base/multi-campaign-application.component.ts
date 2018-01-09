@@ -80,8 +80,8 @@ export class MultiCampaignApplicationComponent {
 		}
 	}
 
-	showCampaign( id: number, name: string, tab: string ) {
-		this.campaignTabService.selectCampaign( id, name, tab );
+	showCampaign( id: number, name: string, tab: string, isAffiliated: boolean = false ) {
+		this.campaignTabService.selectCampaign( id, name, tab, isAffiliated );
 	}
 
 }
