@@ -113,6 +113,8 @@ export class CreativeReportComponent extends DateBasedReportComponent {
             ( creativeReports: CreativeReport[] ) => {
                 this.report = creativeReports;
                 this.setCreativeNamesForReport( this.report );
+                this.parseCreativeIdToString( this.report );
+                this.parseCampaignIdToString( this.report );
                 this.saveConditions( localStorageName.creativeReport );
                 if ( !this.report || this.report.length == 0 ) {
                     this.isLoading = false;
@@ -175,6 +177,26 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     changePendingStatusToAll() {
         if ( this.conditions.selectedConversionStatus == this.conversionStatus.pending ) {
             this.conditions.selectedConversionStatus = this.conversionStatus.all;
+        }
+    }
+
+    private parseCreativeIdToString(creativeReports: CreativeReport[]) {
+        if ( !creativeReports ) {
+            return;
+        }
+
+        for ( let i = 0; i < creativeReports.length; i++ ) {
+            creativeReports[i].creativeId = creativeReports[i].creativeId.toString();
+        }
+    }
+
+    private parseCampaignIdToString(creativeReports: CreativeReport[]) {
+        if ( !creativeReports ) {
+            return;
+        }
+
+        for ( let i = 0; i < creativeReports.length; i++ ) {
+            creativeReports[i].campaignId = creativeReports[i].campaignId.toString();
         }
     }
 }
