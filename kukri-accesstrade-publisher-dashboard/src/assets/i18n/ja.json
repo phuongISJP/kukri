@@ -275,6 +275,9 @@
   "Are you sure you'd like to request a payout of {} for {}?": "{{rewardApprovedMonth}}分に対して{{unpaidAmount}}の支払い請求を出してもよろしいですか？",
   "Are you sure you'd like to confirm the payment for {}?": "{{paymentMonth}}分の支払いを確認されましたか？",
   "Are you sure you'd like to report a problem for the payment of {}?": "{{rewardApprovedMonth}}分の支払いについて問題を報告しますか？",
+  "Total Amount":"合計金額",
+  "WHT":"源泉徴収税",
+  "VAT":"付加価値税",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "提携済み",
