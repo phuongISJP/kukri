@@ -418,10 +418,11 @@ export class GoogleChartsService {
         let dataTableArray: any[][] = new Array( creativeReports.length );
 
         for ( let i: number = 0; i < dataTableArray.length; i++ ) {
+            creativeReports[i].creativeId = creativeReports[i].creativeId.toString();
+            creativeReports[i].campaignId = creativeReports[i].campaignId.toString();
+
             dataTableArray[i] = [];
-
             for ( let columnName of creativeReportTableColumnNames ) {
-
                 if (columnName == reportColumnName[reportColumnName.creativeId] || columnName == reportColumnName[reportColumnName.creativeName]) {
                     let encodedCampaignName: string = this.encodeURIComponent(creativeReports[i].campaignName);
                     let encodedCreativeName: string = this.encodeURIComponent(creativeReports[i].creativeName);
