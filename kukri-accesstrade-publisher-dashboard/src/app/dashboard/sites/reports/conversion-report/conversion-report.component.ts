@@ -53,7 +53,6 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             campaignService: CampaignService,
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
-            private translate: TranslateService,
             protected googleChartsService: GoogleChartsService,
             protected reportService: ReportService,
             protected localizationService: LocalizationService,
@@ -99,7 +98,6 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             this.selectedConversionIndex = '';
         }
     }
-
 
     exportConversionReportDataToCSV() {
         this.addAllParametersNameToHeader(this.conversionReports);
@@ -178,6 +176,12 @@ export class ConversionReportComponent extends DateBasedReportComponent {
                     this.exportHeaders[parameterItem.name] = parameterItem.name;
                 } 
             }
+        }
+    }
+
+    changePendingStatusToAll() {
+        if ( this.conditions.selectedConversionStatus == this.conversionStatus.pending ) {
+            this.conditions.selectedConversionStatus = this.conversionStatus.all;
         }
     }
 
