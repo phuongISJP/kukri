@@ -275,6 +275,9 @@
   "Are you sure you'd like to request a payout of {} for {}?": "Bạn muốn gửi yêu cầu nhận số tiền {{unpaidAmount}} cho tháng {{rewardApprovedMonth}}",
   "Are you sure you'd like to confirm the payment for {}?": "Bạn muốn xác nhận việc thanh toán {{paymentMonth}}?",
   "Are you sure you'd like to report a problem for the payment of {}?": "Bạn muốn gửi báo cáo lỗi thanh toán vào thời gian {{rewardApprovedMonth}} cho chúng tôi ?",
+  "Total Amount":"Tổng hoa hồng",
+  "WHT":"Thuế khấu trừ",
+  "VAT":"Thuế VAT",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Affiliated Campaigns",
