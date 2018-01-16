@@ -12,6 +12,7 @@
   "MonthlyReport {}": "月別レポート {{periodFrom}}-{{periodTo}}",
   "DailyDeviceReport {}": "日別デバイスレポート {{periodFrom}}-{{periodTo}}",
   "MonthlyDeviceReport {}": "月別デバイスレポート {{periodFrom}}-{{periodTo}}",
+  "CampaignReport {}": "キャンペーンレポート {{periodFrom}}-{{periodTo}}",
   "CreativeReport {}": "クリエイティブレポート {{periodFrom}}-{{periodTo}}",
   "CreativeDailyReport {}": "クリエイティブレポート {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "カスタムレポート {{periodFrom}}-{{periodTo}}",
@@ -465,6 +466,10 @@
 
   "__MONTHLY DEVICE REPORT__": "monthly-device-report.component.html",
   "Monthly Device Report": "月別デバイスレポート",
+
+  "__CAMPAIGN REPORT__": "campaign-report.component.html",
+  "Campaign Report": "キャンペーンレポート",
+  "campaigns sorted by": "指標: ",
 
   "__MONTHLY REPORT__": "monthly-report.component.html",
   "Monthly Report": "月別レポート",

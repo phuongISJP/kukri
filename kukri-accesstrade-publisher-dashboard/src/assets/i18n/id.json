@@ -12,6 +12,7 @@
   "MonthlyReport {}": "Laporan bulanan {{periodFrom}}-{{periodTo}}",
   "DailyDeviceReport {}": "Laporan Harian Perangkat {{periodFrom}}-{{periodTo}}",
   "MonthlyDeviceReport {}": "Laporan Bulanan Perangkat {{periodFrom}}-{{periodTo}}",
+  "CampaignReport {}": "Laporan Campaign {{periodFrom}}-{{periodTo}}",
   "CreativeReport {}": "Laporan Kreativitas {{periodFrom}}-{{periodTo}}",
   "CreativeDailyReport {}": "Laporan Kreativitas {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "Laporan Custom {{periodFrom}}-{{periodTo}}",
@@ -464,6 +465,10 @@
 
   "__MONTHLY DEVICE REPORT__": "monthly-device-report.component.html",
   "Monthly Device Report": "Laporan perlengkapan bulanan",
+
+  "__CAMPAIGN REPORT__": "campaign-report.component.html",
+  "Campaign Report": "Laporan campaign",
+  "campaigns sorted by": "Campaign Dipilah Berdasarkan",
 
   "__MONTHLY REPORT__": "monthly-report.component.html",
   "Monthly Report": "Laporan bulanan",
