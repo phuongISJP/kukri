@@ -32,6 +32,7 @@
   "clickThroughRate": "CTR",
   "conversions": "Conversions",
   "conversionRate": "CVR",
+  "transactionItems": "Transaction Items",
   "transactionAmount": "Transaction amount",
   "reward": "Reward",
   "earningsPerClick": "EPC",

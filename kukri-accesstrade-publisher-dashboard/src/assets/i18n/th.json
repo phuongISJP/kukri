@@ -32,6 +32,7 @@
   "clickThroughRate": "CTR",
   "conversions": "Conversions",
   "conversionRate": "CVR",
+  "transactionItems": "จำนวนสินค้า",
   "transactionAmount": "ยอดขาย",
   "reward": "ผลตอบแทน",
   "earningsPerClick": "EPC",

@@ -32,6 +32,7 @@
   "clickThroughRate": "CTR",
   "conversions": "Konversi",
   "conversionRate": "CVR",
+  "transactionItems": "item transaksi",
   "transactionAmount": "Jumlah transaksi",
   "reward": "Komisi",
   "earningsPerClick": "EPC",
