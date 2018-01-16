@@ -8,4 +8,5 @@ export class BaseReport {
     public transactionAmount: number;
     public reward: number;
     public earningsPerClick: number;
+    public transactionItems: number;
 }
