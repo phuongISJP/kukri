@@ -112,7 +112,6 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         this.reportService.getCreativeReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
             ( creativeReports: CreativeReport[] ) => {
                 this.report = creativeReports;
-                console.log(this.report);
                 this.setCreativeNamesForReport( this.report );
                 this.saveConditions( localStorageName.creativeReport );
                 if ( !this.report || this.report.length == 0 ) {
