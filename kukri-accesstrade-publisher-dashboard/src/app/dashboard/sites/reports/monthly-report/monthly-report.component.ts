@@ -156,7 +156,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         if ( this.isInMonthRangeComparison ) {
             this.tableOptions = this.googleChartsService.getTableOptions( this.bothReportAndComparedReport, this.monthlyReportTableColumnNames, this.isInMonthRangeComparison );
         } else {
-            this.tableOptions = this.googleChartsService.getTableOptions( this.report, this.monthlyReportTableColumnNames );
+            this.tableOptions = this.googleChartsService.getMonthlyTableOptions( this.report, this.monthlyReportTableColumnNames );
         }
     }
 

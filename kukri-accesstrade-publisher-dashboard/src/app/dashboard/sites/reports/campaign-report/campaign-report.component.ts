@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import {
     CampaignReport,
     CampaignReportConditions,
@@ -54,6 +55,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     campaignReportTableColumnNames: string[] = [];
 
     constructor(
+        private route: ActivatedRoute,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
         creativeService: CreativeService,
@@ -72,10 +74,23 @@ export class CampaignReportComponent extends DateBasedReportComponent {
 
     ngOnInit() {
         this.initConditions();
-        this.loadConditions( localStorageName.campaignReport );
-        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.loadCampaigns();
         this.updateReportTableAndChartOnLanguageChange();
+
+        this.route.params.subscribe( params => {
+            let month: string = params['month'];
+
+            if( month ) {
+                this.loadConditions( localStorageName.monthlyReport );
+                this.conditions.fromDate = this.momentService.getStartDateOfMonth( month );
+                this.conditions.toDate = this.momentService.getEndDateOfMonthByGivenDate( this.conditions.fromDate );
+                this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
+                this.showReport();
+            } else {
+                this.loadConditions( localStorageName.campaignReport );
+                this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
+            }
+        });
     }
 
     initConditions() {
