@@ -2,7 +2,7 @@ import {
     reportColumnName,
     reportTableColumnNames,
     reportChartSeriesNames,
-    reportTableColumnNamesByConfirmationTime
+    reportChartSeriesByConfirmationDate
 } from './report-columns';
 
 export const monthlyReportTableColumnNames: string[] = ( [
@@ -11,5 +11,5 @@ export const monthlyReportTableColumnNames: string[] = ( [
 
 export const monthlyReportTableColumnNamesByConfirmationDate: string[] = ([
     reportColumnName[reportColumnName.month]
-]).concat( reportTableColumnNamesByConfirmationTime );
+]).concat( reportChartSeriesByConfirmationDate );
 export const monthlyReportChartSeriesNames: string[] = reportChartSeriesNames;

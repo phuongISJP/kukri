@@ -21,13 +21,7 @@ export const dailyDeviceReportTableColumnNames: string[] = ( [
     reportColumnName[reportColumnName.deviceType]
 ] ).concat( reportTableColumnNames );
 
-export const monthlyDeviceReportChartSeriesNames: string[] = [
-    reportColumnName[reportColumnName.impressions],
-    reportColumnName[reportColumnName.clicks],
-    reportColumnName[reportColumnName.conversions],
-    reportColumnName[reportColumnName.transactionAmount],
-    reportColumnName[reportColumnName.reward]
-];
+export const monthlyDeviceReportChartSeriesNames: string[] = reportChartSeriesNames;
 
 export const dailyDeviceReportChartSeriesNames: string[] = reportChartSeriesNames;
 
