@@ -124,7 +124,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
             this.chartSeriesNames = reportChartSeriesByConfirmationDate;
             this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         }
-        this.reportService.getCampaignReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
+        this.reportService.getCampaignReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
             ( campaignReports: CampaignReport[] ) => {
                 this.report = campaignReports;
                 this.setCampaignNamesForReport( this.report );
