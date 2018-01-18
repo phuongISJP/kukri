@@ -33,6 +33,7 @@
   "clickThroughRate": "CTR",
   "conversions": "成果",
   "conversionRate": "CVR",
+  "transactionItems": "購入アイテム数",
   "transactionAmount": "売上",
   "reward": "報酬",
   "earningsPerClick": "EPC",

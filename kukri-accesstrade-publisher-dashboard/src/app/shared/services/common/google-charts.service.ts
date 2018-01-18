@@ -162,6 +162,9 @@ export class GoogleChartsService {
      * @returns {any} - dataTable that include comparison report, change amount and change rate.
      */
     createComparisonReportDataTable( report: any, comparisonReport: any, changeAmount: BaseReport[], changeRate: BaseReport[], columnNameForChangeTitle: string ) {
+        if ( changeAmount.length == 0 && changeRate.length == 0 ) {
+            return report;
+        }
         let dataTableComparisonPartLength: number = report.length > comparisonReport.length ? report.length : comparisonReport.length;
         let dataTable: any = [];
         if ( dataTableComparisonPartLength > 0 ) {

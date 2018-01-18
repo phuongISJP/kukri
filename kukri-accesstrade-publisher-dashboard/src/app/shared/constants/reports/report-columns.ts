@@ -6,6 +6,7 @@ export enum reportColumnName {
     clickThroughRate,
     conversions,
     conversionRate,
+    transactionItems,
     transactionAmount,
     reward,
     earningsPerClick,
@@ -22,6 +23,7 @@ export const reportTableColumnNames: string[] = [
     reportColumnName[reportColumnName.clickThroughRate],
     reportColumnName[reportColumnName.conversions],
     reportColumnName[reportColumnName.conversionRate],
+    reportColumnName[reportColumnName.transactionItems],
     reportColumnName[reportColumnName.transactionAmount],
     reportColumnName[reportColumnName.reward],
     reportColumnName[reportColumnName.earningsPerClick]
@@ -30,14 +32,9 @@ export const reportTableColumnNames: string[] = [
 export const reportTableColumnNamesForDeviceByConfirmationDate: string[] = [
     reportColumnName[reportColumnName.deviceType],
     reportColumnName[reportColumnName.conversions],
+    reportColumnName[reportColumnName.transactionItems],
     reportColumnName[reportColumnName.transactionAmount],
     reportColumnName[reportColumnName.reward],
-];
-
-export const reportTableColumnNamesByConfirmationTime: string[] = [
-    reportColumnName[reportColumnName.conversions],
-    reportColumnName[reportColumnName.transactionAmount],
-    reportColumnName[reportColumnName.reward]
 ];
 
 export module reportColumnType {
@@ -47,6 +44,7 @@ export module reportColumnType {
         reportColumnName[reportColumnName.impressions],
         reportColumnName[reportColumnName.clicks],
         reportColumnName[reportColumnName.conversions],
+        reportColumnName[reportColumnName.transactionItems],
         reportColumnName[reportColumnName.transactionAmount],
         reportColumnName[reportColumnName.reward],
         reportColumnName[reportColumnName.earningsPerClick],
@@ -64,6 +62,7 @@ export const reportChartSeriesNames: string[] = [
     reportColumnName[reportColumnName.clickThroughRate],
     reportColumnName[reportColumnName.conversions],
     reportColumnName[reportColumnName.conversionRate],
+    reportColumnName[reportColumnName.transactionItems],
     reportColumnName[reportColumnName.transactionAmount],
     reportColumnName[reportColumnName.reward],
     reportColumnName[reportColumnName.earningsPerClick]
@@ -76,6 +75,7 @@ export module columnNameForChangeTitle {
 
 export const reportChartSeriesByConfirmationDate: string[] = [
     reportColumnName[reportColumnName.conversions],
+    reportColumnName[reportColumnName.transactionItems],
     reportColumnName[reportColumnName.transactionAmount],
     reportColumnName[reportColumnName.reward]
 ];
