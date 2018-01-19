@@ -26,7 +26,7 @@ import {
     FileService
 } from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
-import { TranslateService, LangChangeEvent } from 'ng2-translate';
+import { TranslateService } from 'ng2-translate';
 import { periodBase } from "../../../../shared/constants/reports/report-conditions";
 
 @Component( {
@@ -146,7 +146,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     }
     
     updateReportTableAndChartOnLanguageChange(){
-        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
+        this.translate.onLangChange.subscribe(() => {
             if(this.tableOptions){
                 this.drawTable();
                 this.drawComparisonPieChart();
