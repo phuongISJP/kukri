@@ -47,12 +47,15 @@ export module reportColumnType {
         reportColumnName[reportColumnName.transactionItems],
         reportColumnName[reportColumnName.transactionAmount],
         reportColumnName[reportColumnName.reward],
-        reportColumnName[reportColumnName.earningsPerClick],
-        reportColumnName[reportColumnName.creativeId]
+        reportColumnName[reportColumnName.earningsPerClick]
     ];
     export const percentage: string[] = [
         reportColumnName[reportColumnName.clickThroughRate],
         reportColumnName[reportColumnName.conversionRate]
+    ];
+    export const string: string[] = [
+        reportColumnName[reportColumnName.creativeId],
+        reportColumnName[reportColumnName.campaignId]
     ];
 };
 
