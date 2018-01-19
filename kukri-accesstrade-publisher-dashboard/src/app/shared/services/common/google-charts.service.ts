@@ -6,7 +6,6 @@ import {
     CampaignReport,
     DailyDeviceReport,
     GoogleTableOptions,
-    MonthlyReport,
     MonthlyDeviceReport
 } from '../../models';
 import {
@@ -287,33 +286,6 @@ export class GoogleChartsService {
     }
 
     /**
-     * Get google charts monthly table options.
-     * @param {MonthlyReport[]} reports - A json array.
-     * @param {string[]} monthlyReportTableColumnNames - A json array.
-     * @return {GoogleTableOptions} Generated google charts monthly device table options.
-     */
-    getMonthlyTableOptions( reports: MonthlyReport[], monthlyReportTableColumnNames: string[] ): GoogleTableOptions {
-        let data: any[][] = this.jsonArrayToMonthlyDataTable( reports, monthlyReportTableColumnNames );
-
-    let percentageColumnIndexNumbers: number[] = [];
-        for ( let i: number = 0; i < monthlyReportTableColumnNames.length; i++ ) {
-            if ( reportColumnType.percentage.indexOf( monthlyReportTableColumnNames[i] ) >= 0 ) {
-                percentageColumnIndexNumbers.push( i );
-            }
-        }
-        this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
-        let translatedTableColumnNames = monthlyReportTableColumnNames.slice();
-        this.localizationService.localizeMultiple( translatedTableColumnNames );
-        data.unshift( translatedTableColumnNames );
-
-        return {
-            chartType: googleChartsTable.chartType,
-            dataTable: data,
-            options: googleChartsTable.options
-        };
-    }
-
-    /**
      * Get google charts daily device table options.
      * @param {DailyDeviceReport[]} A json array.
      * @param {string []} dailyDeviceReportTableColumnNames - table names
@@ -547,38 +519,6 @@ export class GoogleChartsService {
                     } else {
                         dataTableArray[i * deviceReportDeviceTypes.length + j].push( monthlyDeviceReports[i].report[j][columnName] );
                     }
-                }
-            }
-        }
-
-        return dataTableArray;
-    }
-
-    /**
-     * Transform a json array to an array in google charts data table format for monthly report.
-     * @param {MonthlyReport[]} monthlyReports - A json array.
-     * @param {string[]} monthlyReportTableColumnNames - A json array.
-     * @return {any[][]} An array in google charts data table format.
-     */
-    jsonArrayToMonthlyDataTable( monthlyReports: MonthlyReport[], monthlyReportTableColumnNames: string[] ): any[][] {
-        let dataTableArray: any[][] = new Array( monthlyReports.length );
-
-        for ( let i: number = 0; i < monthlyReports.length; i++ ) {
-            dataTableArray[i] = [];
-
-            let monthInDefaultFormat: string = monthlyReports[i].month.toString();
-            let monthInLongFormat: string = this.momentService.getMonthOfDateWithFormat( monthInDefaultFormat, this.momentService.longMonthFormat );
-
-            let month: Object = {
-                v: monthlyReports[i].month,
-                f: `<a href="/#/dashboard/sites/reports/campaign/${monthInDefaultFormat}">${monthInLongFormat}</a>`
-            };
-
-            for ( let columnName of monthlyReportTableColumnNames ) {
-                if ( columnName == reportColumnName[reportColumnName.month] ) {
-                    dataTableArray[i].push( month );
-                } else {
-                    dataTableArray[i].push( monthlyReports[i][columnName] );
                 }
             }
         }

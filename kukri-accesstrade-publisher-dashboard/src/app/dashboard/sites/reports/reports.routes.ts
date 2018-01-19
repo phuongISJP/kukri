@@ -50,11 +50,6 @@ export const ReportsRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: 'campaign/:month',
-                component: CampaignReportComponent,
-                pathMatch: 'full'
-            },
-            {
                 path: 'daily',
                 component: DailyReportComponent,
                 pathMatch: 'full'
