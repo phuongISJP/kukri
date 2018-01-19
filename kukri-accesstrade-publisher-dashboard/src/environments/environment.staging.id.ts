@@ -1,6 +1,6 @@
 export module env {
     export const isProduction: boolean = true;
-    export const apiUrl: string = 'https://st-gurkha-id.asean-accesstrade.net';
+    export const apiUrl: string = 'https://gurkha-staging.accesstrade.co.id';
     export const countryCode: string = 'ID';
     export const currencyCode: string = 'IDR';
     export const minimumAmount: number = 200000;
