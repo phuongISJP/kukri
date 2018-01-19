@@ -215,7 +215,7 @@ export class GoogleChartsService {
     getCreativeTableOptions( reports: CreativeReport[], creativeReportTableColumnNames: string[] ): GoogleTableOptions {
         let data: any[][] = this.jsonArrayToCreativeDataTable( reports, creativeReportTableColumnNames );
 
-        let percentageColumnIndexNumbers: number[] = this.formatToPercentageForChangeAmount( creativeReportTableColumnNames );
+        let percentageColumnIndexNumbers: number[] = this.getColumnsPercentageIndex( creativeReportTableColumnNames );
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let stringIdIndexNumbers: number[] = this.getColumnsIdIndex( creativeReportTableColumnNames );
         this.formatToStringForTable( data, stringIdIndexNumbers )
@@ -239,12 +239,7 @@ export class GoogleChartsService {
     getMonthlyDeviceTableOptions( reports: MonthlyDeviceReport[], monthlyDeviceReportTableColumnNames: string[] ): GoogleTableOptions {
         let data: any[][] = this.jsonArrayToMonthlyDeviceDataTable( reports, monthlyDeviceReportTableColumnNames );
 
-        let percentageColumnIndexNumbers: number[] = [];
-        for ( let i: number = 0; i < monthlyDeviceReportTableColumnNames.length; i++ ) {
-            if ( reportColumnType.percentage.indexOf( monthlyDeviceReportTableColumnNames[i] ) >= 0 ) {
-                percentageColumnIndexNumbers.push( i );
-            }
-        }
+        let percentageColumnIndexNumbers: number[] = this.getColumnsPercentageIndex( monthlyDeviceReportTableColumnNames );
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let translatedTableColumnNames = monthlyDeviceReportTableColumnNames.slice();
         this.localizationService.localizeMultiple( translatedTableColumnNames );
@@ -265,12 +260,7 @@ export class GoogleChartsService {
      */
     getDailyDeviceTableOptions( reports: DailyDeviceReport[], dailyDeviceReportTableColumnNames: string[] ): GoogleTableOptions {
         let data: any[][] = this.jsonArrayToDailyDeviceDataTable( reports, dailyDeviceReportTableColumnNames );
-        let percentageColumnIndexNumbers: number[] = [];
-        for ( let i: number = 0; i < dailyDeviceReportTableColumnNames.length; i++ ) {
-            if ( reportColumnType.percentage.indexOf( dailyDeviceReportTableColumnNames[i] ) >= 0 ) {
-                percentageColumnIndexNumbers.push( i );
-            }
-        }
+        let percentageColumnIndexNumbers: number[] = this.getColumnsPercentageIndex( dailyDeviceReportTableColumnNames );
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let translatedTableColumnNames = dailyDeviceReportTableColumnNames.slice();
         this.localizationService.localizeMultiple( translatedTableColumnNames );
