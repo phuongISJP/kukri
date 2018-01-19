@@ -168,10 +168,6 @@ export class ReportService {
             parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
         }
 
-        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
-            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
-        }
-
         return this.apiService.getData( `/v1/publishers/me/reports/campaign?${parameters.join( apiParamSeparator )}` );
     }
 
