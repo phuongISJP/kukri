@@ -232,33 +232,6 @@ export class GoogleChartsService {
     }
 
     /**
-     * Get google charts campaign table options.
-     * @param {CampaignReport[]} reports - A json array.
-     * @param {string[]} campaignReportTableColumnNames - A json array.
-     * @return {GoogleTableOptions}  Generated google charts campaign table options.
-     */
-    getCampaignTableOptions( reports: CampaignReport[], campaignReportTableColumnNames: string[] ): GoogleTableOptions {
-        let data: any[][] = this.jsonArrayToCampaignDataTable( reports, campaignReportTableColumnNames );
-
-        let percentageColumnIndexNumbers: number[] = [];
-        for ( let i: number = 0; i < campaignReportTableColumnNames.length; i++ ) {
-            if ( reportColumnType.percentage.indexOf( campaignReportTableColumnNames[i] ) >= 0 ) {
-                percentageColumnIndexNumbers.push( i );
-            }
-        }
-        this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
-        let translatedTableColumnNames = campaignReportTableColumnNames.slice();
-        this.localizationService.localizeMultiple( translatedTableColumnNames );
-        data.unshift( translatedTableColumnNames );
-
-        return {
-            chartType: googleChartsTable.chartType,
-            dataTable: data,
-            options: googleChartsTable.options
-        };
-    }
-
-    /**
      * Get google charts monthly device table options.
      * @param {MonthlyDeviceReport[]} reports - A json array.
      * @param {MonthlyDeviceReport[]} monthlyDeviceReportTableColumnNames - An array of table column names.
@@ -464,27 +437,6 @@ export class GoogleChartsService {
                 } else {
                     dataTableArray[i].push( creativeReports[i][columnName] );
                 }
-            }
-        }
-
-        return dataTableArray;
-    }
-
-    /**
-     * Transform a json array to an array in google charts data table format for campaign report.
-     * @param {CampaignReport[]} campaignReports - A json array.
-     * @param {string[]} campaignReportTableColumnNames - A json array.
-     * @return {any[][]} An array in google charts data table format.
-     */
-    jsonArrayToCampaignDataTable( campaignReports: CampaignReport[], campaignReportTableColumnNames: string[] ): any[][] {
-        let dataTableArray: any[][] = new Array( campaignReports.length );
-
-        for ( let i: number = 0; i < dataTableArray.length; i++ ) {
-            campaignReports[i].campaignId = campaignReports[i].campaignId.toString();
-
-            dataTableArray[i] = [];
-            for ( let columnName of campaignReportTableColumnNames ) {
-                dataTableArray[i].push( campaignReports[i][columnName] );
             }
         }
 

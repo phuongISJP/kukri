@@ -131,7 +131,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getCampaignTableOptions( this.report, this.campaignReportTableColumnNames );
+        this.tableOptions = this.googleChartsService.getTableOptions( this.report, this.campaignReportTableColumnNames );
         this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 
