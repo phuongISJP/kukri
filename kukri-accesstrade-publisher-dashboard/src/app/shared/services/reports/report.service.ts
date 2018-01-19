@@ -134,7 +134,7 @@ export class ReportService {
         return this.apiService.getData(`/v1/publishers/me/reports/conversion?${parameters.join( apiParamSeparator )}`);
     }
     
-    getCreativeReport( siteId: number, conditions: CreativeReportConditions, isInDateRangeComparison: boolean ): Observable<CreativeReport[]> {
+    getCreativeReport( siteId: number, conditions: CreativeReportConditions ): Observable<CreativeReport[]> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=${conditions.fromDate}`,
@@ -143,11 +143,6 @@ export class ReportService {
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
             parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
-        }
-
-        if ( isInDateRangeComparison ) {
-            parameters.push( `compareFromDate=${conditions.compareFromDate}` );
-            parameters.push( `compareToDate=${conditions.compareToDate}` );
         }
 
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
