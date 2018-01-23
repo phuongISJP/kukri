@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { ReportsComponent } from './reports.component';
 import { MonthlyDeviceReportComponent } from './device-report/monthly-device-report.component';
 import { DailyDeviceReportComponent } from './device-report/daily-device-report.component';
+import { CampaignReportComponent } from './campaign-report/campaign-report.component';
 import { CreativeReportComponent } from './creative-report/creative-report.component';
 import { DailyCreativeReportComponent } from './creative-report/daily-creative-report.component';
 import { DailyReportComponent } from './daily-report/daily-report.component';
@@ -41,6 +42,11 @@ export const ReportsRoutes: Routes = [
             {
                 path: 'creative/daily/:campaignId/:campaignName/:creativeId/:creativeName',
                 component: DailyCreativeReportComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'campaign',
+                component: CampaignReportComponent,
                 pathMatch: 'full'
             },
             {

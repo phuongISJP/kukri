@@ -27,7 +27,7 @@ import {
     LocalizationService,
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { LangChangeEvent, TranslateService } from 'ng2-translate';
+import { TranslateService } from 'ng2-translate';
 import { periodBase } from "../../../../shared/constants/reports/report-conditions";
 
 @Component( {
@@ -148,7 +148,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     }
 
     updateReportTableAndChartOnLanguageChange(){
-        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
+        this.translate.onLangChange.subscribe(() => {
             if(this.tableOptions){
                 this.drawTable();
                 this.drawLineChart();

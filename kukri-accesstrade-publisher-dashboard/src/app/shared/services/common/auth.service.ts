@@ -84,6 +84,7 @@ export class AuthService {
         localStorage.removeItem( localStorageName.monthlyReport );
         localStorage.removeItem( localStorageName.conversionReport );
         localStorage.removeItem( localStorageName.creativeReport );
+        localStorage.removeItem( localStorageName.campaignReport );
         localStorage.removeItem( localStorageName.monthlyDeviceReport );
         localStorage.removeItem( localStorageName.dailyDeviceReport );
     }

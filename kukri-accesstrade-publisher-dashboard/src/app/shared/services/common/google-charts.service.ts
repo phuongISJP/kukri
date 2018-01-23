@@ -3,6 +3,7 @@ import { PercentPipe } from '@angular/common';
 import { MomentService } from './moment.service';
 import {
     CreativeReport,
+    CampaignReport,
     DailyDeviceReport,
     GoogleTableOptions,
     MonthlyDeviceReport
@@ -134,10 +135,12 @@ export class GoogleChartsService {
         if ( !isPeriodComparison ) {
             let dateColumnIndexNumbers: number[] = this.getColumnsDateIndex( columnNames );
             let monthColumnIndexNumbers: number[] = this.getColumnsMonthIndex( columnNames );
-            let percentageColumnIndexNumbers: number[] = this.getColumnsPercentageIndex( columnNames );
+            let percentageColumnIndexNumbers: number[] = this.getPercentageColumnIndexes( columnNames );
+            let stringIndexNumbers: number[] = this.getStringColumnIndexes( columnNames );
             this.formatToDate( data, dateColumnIndexNumbers );
             this.formatToMonth( data, monthColumnIndexNumbers );
             this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
+            this.formatToStringForTable( data, stringIndexNumbers );
             googleChartTableOptions['sort'] = 'enable';
         }
         let translatedColumnNames = columnNames.slice();
@@ -212,13 +215,10 @@ export class GoogleChartsService {
     getCreativeTableOptions( reports: CreativeReport[], creativeReportTableColumnNames: string[] ): GoogleTableOptions {
         let data: any[][] = this.jsonArrayToCreativeDataTable( reports, creativeReportTableColumnNames );
 
-        let percentageColumnIndexNumbers: number[] = [];
-        for ( let i: number = 0; i < creativeReportTableColumnNames.length; i++ ) {
-            if ( reportColumnType.percentage.indexOf( creativeReportTableColumnNames[i] ) >= 0 ) {
-                percentageColumnIndexNumbers.push( i );
-            }
-        }
+        let percentageColumnIndexNumbers: number[] = this.getPercentageColumnIndexes( creativeReportTableColumnNames );
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
+        let stringIndexNumbers: number[] = this.getStringColumnIndexes( creativeReportTableColumnNames );
+        this.formatToStringForTable( data, stringIndexNumbers )
         let translatedTableColumnNames = creativeReportTableColumnNames.slice();
         this.localizationService.localizeMultiple( translatedTableColumnNames );
         data.unshift( translatedTableColumnNames );
@@ -239,12 +239,7 @@ export class GoogleChartsService {
     getMonthlyDeviceTableOptions( reports: MonthlyDeviceReport[], monthlyDeviceReportTableColumnNames: string[] ): GoogleTableOptions {
         let data: any[][] = this.jsonArrayToMonthlyDeviceDataTable( reports, monthlyDeviceReportTableColumnNames );
 
-        let percentageColumnIndexNumbers: number[] = [];
-        for ( let i: number = 0; i < monthlyDeviceReportTableColumnNames.length; i++ ) {
-            if ( reportColumnType.percentage.indexOf( monthlyDeviceReportTableColumnNames[i] ) >= 0 ) {
-                percentageColumnIndexNumbers.push( i );
-            }
-        }
+        let percentageColumnIndexNumbers: number[] = this.getPercentageColumnIndexes( monthlyDeviceReportTableColumnNames );
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let translatedTableColumnNames = monthlyDeviceReportTableColumnNames.slice();
         this.localizationService.localizeMultiple( translatedTableColumnNames );
@@ -265,12 +260,7 @@ export class GoogleChartsService {
      */
     getDailyDeviceTableOptions( reports: DailyDeviceReport[], dailyDeviceReportTableColumnNames: string[] ): GoogleTableOptions {
         let data: any[][] = this.jsonArrayToDailyDeviceDataTable( reports, dailyDeviceReportTableColumnNames );
-        let percentageColumnIndexNumbers: number[] = [];
-        for ( let i: number = 0; i < dailyDeviceReportTableColumnNames.length; i++ ) {
-            if ( reportColumnType.percentage.indexOf( dailyDeviceReportTableColumnNames[i] ) >= 0 ) {
-                percentageColumnIndexNumbers.push( i );
-            }
-        }
+        let percentageColumnIndexNumbers: number[] = this.getPercentageColumnIndexes( dailyDeviceReportTableColumnNames );
         this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
         let translatedTableColumnNames = dailyDeviceReportTableColumnNames.slice();
         this.localizationService.localizeMultiple( translatedTableColumnNames );
@@ -421,10 +411,8 @@ export class GoogleChartsService {
         let dataTableArray: any[][] = new Array( creativeReports.length );
 
         for ( let i: number = 0; i < dataTableArray.length; i++ ) {
-            creativeReports[i].creativeId = creativeReports[i].creativeId.toString();
-            creativeReports[i].campaignId = creativeReports[i].campaignId.toString();
-
             dataTableArray[i] = [];
+
             for ( let columnName of creativeReportTableColumnNames ) {
                 if (columnName == reportColumnName[reportColumnName.creativeId] || columnName == reportColumnName[reportColumnName.creativeName]) {
                     let encodedCampaignName: string = this.encodeURIComponent(creativeReports[i].campaignName);
@@ -647,6 +635,23 @@ export class GoogleChartsService {
                         v: data[i][columnIndex],
                         f: this.percentPipe.transform( data[i][columnIndex], googleChartsTablePercentageNumberFormat )
                     };
+                }
+            }
+        }
+    }
+
+    /**
+     * Format the data of target column to a string.
+     * @param {any[][]} A data array for data table.
+     * @param {number[]} The Index numbers of the target column.
+     */
+    formatToStringForTable( data: any[][], columnIndexNumbers: number[] ): void {
+        for ( let i: number = 0; i < data.length; i++ ) {
+            for ( let columnIndex of columnIndexNumbers ) {
+                if ( typeof data[i][columnIndex] === 'object' && data[i][ columnIndex ].v ) {
+                    data[i][columnIndex].v = data[i][columnIndex].v.toString();
+                } else {
+                    data[i][columnIndex] = data[i][columnIndex].toString();
                 }
             }
         }
@@ -988,8 +993,7 @@ export class GoogleChartsService {
         return monthColumnIndexNumbers;
     }
 
-
-    private getColumnsPercentageIndex( columnNames: string[] ): number[] {
+    private getPercentageColumnIndexes( columnNames: string[] ): number[] {
         let percentageColumnIndexNumbers: number[] = [];
         for ( let i: number = 0; i < columnNames.length; i++ ) {
             if ( reportColumnType.percentage.indexOf( columnNames[i] ) >= 0 ) {
@@ -997,6 +1001,16 @@ export class GoogleChartsService {
             }
         }
         return percentageColumnIndexNumbers;
+    }
+
+    private getStringColumnIndexes( columnNames: string[] ): number[] {
+        let stringColumnIndexNumbers: number[] = [];
+        for ( let i: number = 0; i < columnNames.length; i++ ) {
+            if ( reportColumnType.string.indexOf( columnNames[i] ) >= 0 ) {
+                stringColumnIndexNumbers.push( i );
+            }
+        }
+        return stringColumnIndexNumbers;
     }
 
     private cloneObject( originalObject: any ): any {

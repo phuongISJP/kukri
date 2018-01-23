@@ -12,6 +12,7 @@
   "MonthlyReport {}": "รายงานประจำเดือน {{periodFrom}}-{{periodTo}}",
   "DailyDeviceReport {}": "รายงานอุปกรณ์ประจำวัน  {{periodFrom}}-{{periodTo}} ",
   "MonthlyDeviceReport {}": "รายงานอุปกรณ์ประจำเดือน  {{periodFrom}}-{{periodTo}} ",
+  "CampaignReport {}": "รายงานรายแคมเปญ  {{periodFrom}}-{{periodTo}}",
   "CreativeReport {}": "รายงานแบนเนอร์  {{periodFrom}}-{{periodTo}} ",
   "CreativeDailyReport {}": "รายงานแบนเนอร์ {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "รายงานกำหนดเอง  {{periodFrom}}-{{periodTo}} ",
@@ -467,8 +468,12 @@
   "__MONTHLY DEVICE REPORT__": "monthly-device-report.component.html",
   "Monthly Device Report": "รายงาน Device รายเดือน",
 
+  "__CAMPAIGN REPORT__": "campaign-report.component.html",
+  "Campaign Report": "รายงานรายแคมเปญ",
+  "campaigns sorted by": "เรียงลำดับแคมเปญโดย",
+
   "__MONTHLY REPORT__": "monthly-report.component.html",
-  "Monthly Report": "รายงานประจำเดือน",
+  "Monthly Report": "รายงานรายเดือน",
   "Monthly Device": "Device รายเดือน",
   "Monthly": "รายเดือน",
 

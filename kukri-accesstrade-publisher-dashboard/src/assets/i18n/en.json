@@ -12,6 +12,7 @@
   "MonthlyReport {}": "Monthly Report {{periodFrom}}-{{periodTo}}",
   "DailyDeviceReport {}": "Daily Device Report {{periodFrom}}-{{periodTo}}",
   "MonthlyDeviceReport {}": "Monthly Device Report {{periodFrom}}-{{periodTo}}",
+  "CampaignReport {}": "Campaign Report {{periodFrom}}-{{periodTo}}",
   "CreativeReport {}": "Creative Report {{periodFrom}}-{{periodTo}}",
   "CreativeDailyReport {}": "Creative Daily Report {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "Custom Report {{periodFrom}}-{{periodTo}}",
@@ -467,6 +468,10 @@
 
   "__MONTHLY DEVICE REPORT__": "monthly-device-report.component.html",
   "Monthly Device Report": "Monthly Device Report",
+
+  "__CAMPAIGN REPORT__": "campaign-report.component.html",
+  "Campaign Report": "Campaign Report",
+  "campaigns sorted by": "campaigns sorted by",
 
   "__MONTHLY REPORT__": "monthly-report.component.html",
   "Monthly Report": "Monthly Report",

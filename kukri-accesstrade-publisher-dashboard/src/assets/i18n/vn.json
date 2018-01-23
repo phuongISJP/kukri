@@ -12,6 +12,7 @@
   "MonthlyReport {}": "Báo cáo theo tháng {{periodFrom}}-{{periodTo}}",
   "DailyDeviceReport {}": "Báo cáo device theo ngày {{periodFrom}}-{{periodTo}}",
   "MonthlyDeviceReport {}": "Báo cáo device theo tháng {{periodFrom}}-{{periodTo}}",
+  "CampaignReport {}": "Báo cáo Campaign {{periodFrom}}-{{periodTo}}",
   "CreativeReport {}": "Báo cáo theo Creatives {{periodFrom}}-{{periodTo}}",
   "CreativeDailyReport {}": "Báo cáo theo ngày Creatives  {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "Báo cáo tự chọn {{periodFrom}}-{{periodTo}}",
@@ -466,6 +467,10 @@
 
   "__MONTHLY DEVICE REPORT__": "monthly-device-report.component.html",
   "Monthly Device Report": "Báo cáo thiết bị hàng tháng",
+
+  "__CAMPAIGN REPORT__": "campaign-report.component.html",
+  "Campaign Report": "Báo cáo campaign",
+  "campaigns sorted by": "Sắp xếp theo Campaign",
 
   "__MONTHLY REPORT__": "monthly-report.component.html",
   "Monthly Report": "Báo cáo tháng",
