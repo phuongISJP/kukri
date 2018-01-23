@@ -33,6 +33,7 @@ export module exportFileLocalizationNames{
     export const monthlyReport: string = "MonthlyReport {}";
     export const dailyDeviceReport: string = "DailyDeviceReport {}";
     export const monthlyDeviceReport: string = "MonthlyDeviceReport {}";
+    export const campaignReport: string = "CampaignReport {}";
     export const creativeReport: string = "CreativeReport {}";
     export const creativeDailyReport: string = "CreativeDailyReport {}";
     export const customReport: string = "CustomReport {}";

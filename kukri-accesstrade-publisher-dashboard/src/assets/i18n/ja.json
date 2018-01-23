@@ -12,6 +12,7 @@
   "MonthlyReport {}": "月別レポート {{periodFrom}}-{{periodTo}}",
   "DailyDeviceReport {}": "日別デバイスレポート {{periodFrom}}-{{periodTo}}",
   "MonthlyDeviceReport {}": "月別デバイスレポート {{periodFrom}}-{{periodTo}}",
+  "CampaignReport {}": "キャンペーンレポート {{periodFrom}}-{{periodTo}}",
   "CreativeReport {}": "クリエイティブレポート {{periodFrom}}-{{periodTo}}",
   "CreativeDailyReport {}": "クリエイティブレポート {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "カスタムレポート {{periodFrom}}-{{periodTo}}",
@@ -32,6 +33,7 @@
   "clickThroughRate": "CTR",
   "conversions": "成果",
   "conversionRate": "CVR",
+  "transactionItems": "購入アイテム数",
   "transactionAmount": "売上",
   "reward": "報酬",
   "earningsPerClick": "EPC",
@@ -275,6 +277,9 @@
   "Are you sure you'd like to request a payout of {} for {}?": "{{rewardApprovedMonth}}分に対して{{unpaidAmount}}の支払い請求を出してもよろしいですか？",
   "Are you sure you'd like to confirm the payment for {}?": "{{paymentMonth}}分の支払いを確認されましたか？",
   "Are you sure you'd like to report a problem for the payment of {}?": "{{rewardApprovedMonth}}分の支払いについて問題を報告しますか？",
+  "Total Amount":"合計金額",
+  "WHT":"源泉徴収税",
+  "VAT":"付加価値税",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "提携済み",
@@ -462,6 +467,10 @@
 
   "__MONTHLY DEVICE REPORT__": "monthly-device-report.component.html",
   "Monthly Device Report": "月別デバイスレポート",
+
+  "__CAMPAIGN REPORT__": "campaign-report.component.html",
+  "Campaign Report": "キャンペーンレポート",
+  "campaigns sorted by": "指標: ",
 
   "__MONTHLY REPORT__": "monthly-report.component.html",
   "Monthly Report": "月別レポート",

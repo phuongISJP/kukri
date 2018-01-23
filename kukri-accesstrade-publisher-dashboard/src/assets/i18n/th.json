@@ -12,6 +12,7 @@
   "MonthlyReport {}": "รายงานประจำเดือน {{periodFrom}}-{{periodTo}}",
   "DailyDeviceReport {}": "รายงานอุปกรณ์ประจำวัน  {{periodFrom}}-{{periodTo}} ",
   "MonthlyDeviceReport {}": "รายงานอุปกรณ์ประจำเดือน  {{periodFrom}}-{{periodTo}} ",
+  "CampaignReport {}": "รายงานรายแคมเปญ  {{periodFrom}}-{{periodTo}}",
   "CreativeReport {}": "รายงานแบนเนอร์  {{periodFrom}}-{{periodTo}} ",
   "CreativeDailyReport {}": "รายงานแบนเนอร์ {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "รายงานกำหนดเอง  {{periodFrom}}-{{periodTo}} ",
@@ -32,6 +33,7 @@
   "clickThroughRate": "CTR",
   "conversions": "Conversions",
   "conversionRate": "CVR",
+  "transactionItems": "จำนวนสินค้า",
   "transactionAmount": "ยอดขาย",
   "reward": "ผลตอบแทน",
   "earningsPerClick": "EPC",
@@ -275,6 +277,9 @@
   "Are you sure you'd like to request a payout of {} for {}?": "คุณแน่ใจหรือไม่ที่จะร้องขอการจ่ายเงินจำนวน {{unpaidAmount}} สำหรับ {{rewardApprovedMonth}}?",
   "Are you sure you'd like to confirm the payment for {}?": "คุณแน่ใจหรือไม่ที่จะยืนยันการจ่ายเงินสำหรับ  {{paymentMonth}}?",
   "Are you sure you'd like to report a problem for the payment of {}?": "คุณแน่ใจหรือไม่ที่จะแจ้งปัญหาของการจ่ายเงินสำหรับ {{rewardApprovedMonth}}?",
+  "Total Amount":"ยอดรวม",
+  "WHT":"ภาษีหัก ณ. ที่จ่าย",
+  "VAT":"ภาษีมูลค่าเพิ่ม",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "แคมเปญที่ได้รับการอนุมัติ",
@@ -463,8 +468,12 @@
   "__MONTHLY DEVICE REPORT__": "monthly-device-report.component.html",
   "Monthly Device Report": "รายงาน Device รายเดือน",
 
+  "__CAMPAIGN REPORT__": "campaign-report.component.html",
+  "Campaign Report": "รายงานรายแคมเปญ",
+  "campaigns sorted by": "เรียงลำดับแคมเปญโดย",
+
   "__MONTHLY REPORT__": "monthly-report.component.html",
-  "Monthly Report": "รายงานประจำเดือน",
+  "Monthly Report": "รายงานรายเดือน",
   "Monthly Device": "Device รายเดือน",
   "Monthly": "รายเดือน",
 

@@ -327,9 +327,6 @@ tr.google-visualization-table-tr-odd > td.google-visualization-table-td {
     height: 28px;
     padding: 0;
 }
-td.google-visualization-table-td-number{
-    text-align: left;
-}
 
 /*
   Tooltip styles

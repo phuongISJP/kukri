@@ -29,7 +29,7 @@ import {
     FileService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { TranslateService, LangChangeEvent } from 'ng2-translate';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'creative-report.component.html'
@@ -109,7 +109,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
             this.chartSeriesNames = reportChartSeriesByConfirmationDate;
             this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         }
-        this.reportService.getCreativeReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
+        this.reportService.getCreativeReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
             ( creativeReports: CreativeReport[] ) => {
                 this.report = creativeReports;
                 this.setCreativeNamesForReport( this.report );
@@ -164,7 +164,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     }
 
     updateReportTableAndChartOnLanguageChange(){
-        this.translate.onLangChange.subscribe((params: LangChangeEvent) => {
+        this.translate.onLangChange.subscribe(() => {
             if(this.tableOptions){
                 this.drawTable();
                 this.drawBarChart();

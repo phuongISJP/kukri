@@ -12,6 +12,7 @@
   "MonthlyReport {}": "Monthly Report {{periodFrom}}-{{periodTo}}",
   "DailyDeviceReport {}": "Daily Device Report {{periodFrom}}-{{periodTo}}",
   "MonthlyDeviceReport {}": "Monthly Device Report {{periodFrom}}-{{periodTo}}",
+  "CampaignReport {}": "Campaign Report {{periodFrom}}-{{periodTo}}",
   "CreativeReport {}": "Creative Report {{periodFrom}}-{{periodTo}}",
   "CreativeDailyReport {}": "Creative Daily Report {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "Custom Report {{periodFrom}}-{{periodTo}}",
@@ -32,6 +33,7 @@
   "clickThroughRate": "CTR",
   "conversions": "Conversions",
   "conversionRate": "CVR",
+  "transactionItems": "Transaction items",
   "transactionAmount": "Transaction amount",
   "reward": "Reward",
   "earningsPerClick": "EPC",
@@ -276,6 +278,9 @@
   "Are you sure you'd like to request a payout of {} for {}?": "Are you sure you'd like to request a payout of {{unpaidAmount}} for {{rewardApprovedMonth}}?",
   "Are you sure you'd like to confirm the payment for {}?": "Are you sure you'd like to confirm the payment for {{payment.paymentMonth}}?",
   "Are you sure you'd like to report a problem for the payment of {}?": "Are you sure you'd like to report a problem for the payment of {{rewardApprovedMonth}}?",
+  "Total Amount":"Total Amount",
+  "WHT":"WHT",
+  "VAT":"VAT",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Affiliated Campaigns",
@@ -463,6 +468,10 @@
 
   "__MONTHLY DEVICE REPORT__": "monthly-device-report.component.html",
   "Monthly Device Report": "Monthly Device Report",
+
+  "__CAMPAIGN REPORT__": "campaign-report.component.html",
+  "Campaign Report": "Campaign Report",
+  "campaigns sorted by": "campaigns sorted by",
 
   "__MONTHLY REPORT__": "monthly-report.component.html",
   "Monthly Report": "Monthly Report",

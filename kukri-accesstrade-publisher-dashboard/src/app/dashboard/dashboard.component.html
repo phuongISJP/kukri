@@ -120,6 +120,12 @@
                 </a>
               </li>
               <li>
+                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/campaign">
+                  <i class="ion ion-speakerphone"></i>
+                  {{"Campaign" | translate}}
+                </a>
+              </li>
+              <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/creative">
                   <i class="ion ion-image"></i>
                   {{"Creative" | translate}}

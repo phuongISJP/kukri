@@ -12,6 +12,7 @@
   "MonthlyReport {}": "Báo cáo theo tháng {{periodFrom}}-{{periodTo}}",
   "DailyDeviceReport {}": "Báo cáo device theo ngày {{periodFrom}}-{{periodTo}}",
   "MonthlyDeviceReport {}": "Báo cáo device theo tháng {{periodFrom}}-{{periodTo}}",
+  "CampaignReport {}": "Báo cáo Campaign {{periodFrom}}-{{periodTo}}",
   "CreativeReport {}": "Báo cáo theo Creatives {{periodFrom}}-{{periodTo}}",
   "CreativeDailyReport {}": "Báo cáo theo ngày Creatives  {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "Báo cáo tự chọn {{periodFrom}}-{{periodTo}}",
@@ -32,7 +33,8 @@
   "clickThroughRate": "CTR",
   "conversions": "Conversion",
   "conversionRate": "CVR",
-  "transactionAmount": "Số lượng giao dịch",
+  "transactionItems": "Số hàng giao dịch",
+  "transactionAmount": "Tiền giao dịch",
   "reward": "Hoa hồng",
   "earningsPerClick": "EPC",
   "creativeId": "Creative Id",
@@ -275,6 +277,9 @@
   "Are you sure you'd like to request a payout of {} for {}?": "Bạn muốn gửi yêu cầu nhận số tiền {{unpaidAmount}} cho tháng {{rewardApprovedMonth}}",
   "Are you sure you'd like to confirm the payment for {}?": "Bạn muốn xác nhận việc thanh toán {{paymentMonth}}?",
   "Are you sure you'd like to report a problem for the payment of {}?": "Bạn muốn gửi báo cáo lỗi thanh toán vào thời gian {{rewardApprovedMonth}} cho chúng tôi ?",
+  "Total Amount":"Tổng hoa hồng",
+  "WHT":"Thuế khấu trừ",
+  "VAT":"Thuế VAT",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Affiliated Campaigns",
@@ -462,6 +467,10 @@
 
   "__MONTHLY DEVICE REPORT__": "monthly-device-report.component.html",
   "Monthly Device Report": "Báo cáo thiết bị hàng tháng",
+
+  "__CAMPAIGN REPORT__": "campaign-report.component.html",
+  "Campaign Report": "Báo cáo campaign",
+  "campaigns sorted by": "Sắp xếp theo Campaign",
 
   "__MONTHLY REPORT__": "monthly-report.component.html",
   "Monthly Report": "Báo cáo tháng",
