@@ -11,7 +11,7 @@
   "DailyReport {}": "รายงานประจำวัน {{periodFrom}}-{{periodTo}}",
   "MonthlyReport {}": "รายงานประจำเดือน {{periodFrom}}-{{periodTo}}",
   "DailyDeviceReport {}": "รายงานอุปกรณ์ประจำวัน {{periodFrom}}-{{periodTo}}",
-  "MonthlyDeviceReport {}": "รายงานอุปกรณ์ประจำเดือน {{periodFrom}}-{{periodTo}} ",
+  "MonthlyDeviceReport {}": "รายงานอุปกรณ์ประจำเดือน {{periodFrom}}-{{periodTo}}",
   "CampaignReport {}": "รายงานรายแคมเปญ {{periodFrom}}-{{periodTo}}",
   "CreativeReport {}": "รายงานแบนเนอร์ {{periodFrom}}-{{periodTo}}",
   "CreativeDailyReport {}": "รายงานแบนเนอร์ {{periodFrom}}-{{periodTo}}",
