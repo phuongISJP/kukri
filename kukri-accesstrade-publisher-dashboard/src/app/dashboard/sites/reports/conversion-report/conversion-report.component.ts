@@ -155,10 +155,11 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     }
 
     localizeExportHeader(exportHeader: { [key: string]: string }): { [key: string]: string } {
+        let translatedHeader: { [key: string]: string } = {};
         for (let index in exportHeader) {
-            exportHeader[index] = this.localizationService.localize(exportHeader[index]);
+            translatedHeader[index] = this.localizationService.localize(exportHeader[index]);
         }
-        return exportHeader;
+        return translatedHeader;
     }
 
     addAllParametersNameToHeader(conversionReport: ConversionReport[]): void {
