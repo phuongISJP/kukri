@@ -1,4 +1,7 @@
-import { reportColumnName, reportTableColumnNames, reportChartSeriesNames } from './report-columns';
+import {
+    reportColumnName, reportTableColumnNames, reportChartSeriesNames,
+    reportChartSeriesByConfirmationDate
+} from './report-columns';
 
 export const creativeReportTableColumnNames: string[] = ( [
     reportColumnName[reportColumnName.creativeId],
@@ -12,15 +15,10 @@ export const creativeReportTableColumnNamesByConfirmationDate: string[] = ( [
     reportColumnName[reportColumnName.creativeName],
     reportColumnName[reportColumnName.campaignId],
     reportColumnName[reportColumnName.campaignName],
-    reportColumnName[reportColumnName.conversions],
-    reportColumnName[reportColumnName.transactionAmount],
-    reportColumnName[reportColumnName.reward]
-] );
+] ).concat(reportChartSeriesByConfirmationDate);
 
 export const creativeReportChartSeriesNames: string[] = reportChartSeriesNames;
 
 export const dailyCreativeReportTableColumnNames: string[] = ( [
     reportColumnName[reportColumnName.date]
 ] ).concat( reportTableColumnNames );
-
-export const dailyCreativeReportChartSeriesNames: string[] = reportChartSeriesNames;
