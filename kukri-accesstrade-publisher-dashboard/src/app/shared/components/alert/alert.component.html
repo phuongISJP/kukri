@@ -1,7 +1,6 @@
-<div *ngIf="isDangerAlert || isSuccessAlert"
-    class="alert-new"
-    [@visibilityChanged]="animationStatus"
-    [class.alert-danger]="isDangerAlert"
-    [class.alert-success]="isSuccessAlert" >
-  {{messages | translate}}
+<div [hidden]="!isActive"
+     class="alert"
+     [class.alert-danger]="isDangerAlert"
+     [class.alert-success]="isSuccessAlert">
+    {{messages | translate}}
 </div>
