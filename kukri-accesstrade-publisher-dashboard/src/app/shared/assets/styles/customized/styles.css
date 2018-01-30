@@ -444,7 +444,12 @@ tr.google-visualization-table-tr-odd > td.google-visualization-table-td {
     font-size: 12px;
     margin-bottom: 10px;
 }
-
+.alert-new {
+    padding: 10px 15px;
+    font-size: 12px;
+    margin-bottom: 10px;
+    animation-fill-mode: forwards;
+}
 /**
     Table styles with fixed header
 */

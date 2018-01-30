@@ -11,3 +11,4 @@ export * from './popup';
 export * from './faq';
 export * from './support';
 export * from './about-us';
+export * from './alert';
