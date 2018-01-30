@@ -19,6 +19,7 @@ export class ListBannersComponent {
     bannerGroups: BannerGroup[];
     selectedBanners: Banner[];
     isCustomCreativeAvailable: boolean = false;
+    isOpenSwitch: boolean = true;
 
     constructor(
         private creativeService: CreativeService,
@@ -51,6 +52,7 @@ export class ListBannersComponent {
     onCopy( isCopied: boolean, copiedBanner: Banner, copiedBannerGroup: BannerGroup ) {
         this.isFailed = false;
         this.isCopied = false;
+        this.isOpenSwitch = !this.isOpenSwitch;
 
         if ( isCopied ) {
             this.copiedBanner.name = copiedBannerGroup.name;
