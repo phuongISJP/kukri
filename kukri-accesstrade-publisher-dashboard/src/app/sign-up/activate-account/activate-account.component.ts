@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { TranslateService } from 'ng2-translate';
 
 import { AuthService } from '../../shared/services';
 
@@ -13,12 +12,14 @@ export class ActivateAccountComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
     isActivated: boolean = false;
+    alertSwitch: boolean = true;
 
-    constructor( private authService: AuthService, private translate: TranslateService ) {}
+    constructor( private authService: AuthService ) {}
 
     activate() {
         this.isLoading = true;
         this.isFailed = false;
+        this.alertSwitch = !this.alertSwitch;
 
         this.authService.activate( this.activationCode ).subscribe(
             ( isActivated: boolean ) => {

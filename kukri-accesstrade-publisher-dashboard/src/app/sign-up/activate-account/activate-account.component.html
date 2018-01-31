@@ -8,12 +8,11 @@
                 <h5 class="text-normal h5 text-center">{{"Activate Publisher Account" | translate}}</h5>
                 <div class="form-container">
                     <form *ngIf="!isActivated" class="form-horizontal">
-                        <div *ngIf="isFailed" class="alert alert-danger">
-                          {{"Activation code is not correct or expired." | translate}}
-                        </div>
-                        <div *ngIf="!isFailed" class="alert alert-success">
-                          {{"An activation code has been sent to your email." | translate}} <br/>
-                          {{"Please enter it in the field below." | translate}}
+                        <alert [isDangerAlert]="isFailed" [alertSwitch]="alertSwitch"
+                               messages="{{'Activation code is not correct or expired.' | translate}}"></alert>
+                        <div *ngIf="!isFailed">
+                            <alert [isSuccessAlert]="true" [alertSwitch]="alertSwitch" messages="{{'An activation code has been sent to your email.' | translate}}"></alert>
+                            <alert [isSuccessAlert]="true" [alertSwitch]="alertSwitch" messages="{{'Please enter it in the field below.' | translate}}"></alert>
                         </div>
                         <div class="form-group form-group-lg">
                             <label class="control-label medium">{{"Activation Code" | translate}}</label>

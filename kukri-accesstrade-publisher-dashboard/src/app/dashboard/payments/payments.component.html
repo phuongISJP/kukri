@@ -5,12 +5,12 @@
                 <div class="panel-body">
                   <h3>{{"Payments" | translate}}</h3>
                   <hr>
-                  <div *ngIf="errorMessage" class="alert alert-danger">*{{errorMessage}}</div>
-                  <div *ngIf="isProblemReported" class="alert alert-success">{{"Thank you for your problem report. We will check and contact with you later." | translate}}</div>
-                  <div *ngIf="isPaymentRequested" class="alert alert-success">{{"Thank you for your payment request. We will transfer the reward to you on the next payment day." | translate}}</div>
-                  <div *ngIf="isPaymentConfirmed" class="alert alert-success">{{"Thank you for your confirmation of the payment." | translate}}</div>
-                  <div *ngIf="isFailed" class="alert alert-danger">{{"The action is failed." | translate}} {{"Please try again." | translate}}</div>
-                  <div *ngIf="!isProblemReported && hasReportedProblem" class="alert alert-danger" >{{"transReportedProblemMonth" | translate:{transReportedProblemMonth : (reportedProblemMonth | date: datePipeMonthForma)} }}</div>
+                  <alert [isDangerAlert]="errorMessage?.length > 0" [alertSwitch]="alertSwitch" messages="*{{errorMessage}}"></alert>
+                  <alert [isSuccessAlert]="isProblemReported" [alertSwitch]="alertSwitch" messages="{{'Thank you for your problem report. We will check and contact with you later.' | translate}}"></alert>
+                  <alert [isSuccessAlert]="isPaymentRequested" [alertSwitch]="alertSwitch" messages="{{'Thank you for your payment request. We will transfer the reward to you on the next payment day.' | translate}}"></alert>
+                  <alert [isSuccessAlert]="isPaymentConfirmed" [alertSwitch]="alertSwitch" messages="{{'Thank you for your confirmation of the payment.' | translate}}"></alert>
+                  <alert [isDangerAlert]="isFailed" [alertSwitch]="alertSwitch" messages="{{'The action is failed.' | translate}} {{'Please try again.' | translate}}"></alert>
+                  <alert [isDangerAlert]="!isProblemReported && hasReportedProblem" [alertSwitch]="alertSwitch" messages="{{'transReportedProblemMonth' | translate:{transReportedProblemMonth : (reportedProblemMonth | date: datePipeMonthFormat)} }}"></alert>
                   <form role="form" class="form-horizontal ng-pristine ng-valid">
                     <div class="form-group text-right">
                       <span class="col-md-12 text-danger">*{{"payment_minimum_amount_request" | translate:{payment_minimum_amount_request : (minimumAmount | currency)} }}</span>

@@ -1,8 +1,6 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { ProductFeed } from '../../../../../shared/models';
 import { CreativeService, SiteService } from '../../../../../shared/services';
-import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'show-product-feed.component.html'
@@ -14,8 +12,9 @@ export class ShowProductFeedComponent {
     isCopied: boolean = false;
     campaignId: number;
     productFeedUrl: string;
+    alertSwitch: boolean = true;
 
-    constructor( private route: ActivatedRoute, private creativeService: CreativeService, private siteService: SiteService, private translate: TranslateService ) { }
+    constructor( private creativeService: CreativeService, private siteService: SiteService ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -33,6 +32,7 @@ export class ShowProductFeedComponent {
     onCopy( isCopied: boolean ) {
         this.isFailed = false;
         this.isCopied = false;
+        this.alertSwitch = !this.alertSwitch;
 
         if ( isCopied ) {
             this.isCopied = true;

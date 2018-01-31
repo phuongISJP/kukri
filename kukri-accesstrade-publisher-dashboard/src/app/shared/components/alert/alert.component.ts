@@ -7,7 +7,7 @@ import { Component, Input } from "@angular/core";
 
 export class AlertComponent {
     private isActive: boolean = false;
-    private timeOut: number = 5000;
+    private timeOut: number = 10000;
     private timeOutSession: any;
     private isSuccessAlert: boolean;
     private isDangerAlert: boolean;

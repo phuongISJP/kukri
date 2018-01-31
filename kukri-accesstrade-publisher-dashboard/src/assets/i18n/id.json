@@ -324,7 +324,7 @@
 
   "__LIST BANNERS__": "list-banners.component.html",
   "Failed to show/copy the banners.": "Menampilkan/copy banner tidak berhasil",
-  "list_banners_alert_success": "list_banner_alert_success",
+  "list_banners_alert_success": "Kode link html untuk banner {{list_banner_name}} ({{list_banner_width}} x {{list_banner_height}}) telah di copy",
   "Html Link Code": "Kode Link HTML",
   "There are no banners available at the moment.": "Saat ini banner tidak tersedia",
   "Copy": "Copy",
@@ -356,7 +356,7 @@
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "Menampilkan/copy link teks tidak berhasil",
-  "list_text_link_alert_copied_success": "list_text_link_alert_copied_success",
+  "list_text_link_alert_copied_success": "Kode link html untuk link teks {{list_text_link_copied_text}} ({{list_text_link_copied_id}}) telah di copy",
   "ID": "Id",
   "There are no text links available at the moment.": "Saat ini link teks belum tersedia",
 
@@ -373,7 +373,7 @@
 
   "__SHOW PRODUCT FEED__": "show-product-feed.component.html",
   "Failed to show/copy the product feed.": "Menampilkan/copy product feed tidak berhasil",
-  "show_product_feed_alert_success": "show_product_feed_alert_success",
+  "show_product_feed_alert_success": "URL untuk {{show_product_feed_url}} telah di copy",
   "Product Feed URL": "URL Product Feed",
   "No product feed is available for this campaign.": "Product Feed tidak tersedia di campaign ini",
   "Download": "Download",
@@ -390,7 +390,7 @@
   "Approval requested successfully.": "Permintaan persetujuan berhasil",
   "Page with SEO Contents": "Halaman dengan konten SEO",
   "Request Approval": "Persetujuan permohonan",
-  "trans_show_seo_content_alert_success": "trans_show_seo_content_alert_success",
+  "trans_show_seo_content_alert_success": "Kode link html untuk seo content {{trans_show_seo_content_description}} telah di copy",
   "There are no seo contents available at the moment.": "Saat ini konten SEO tidak tersedia",
   "SEO Contents": "Konten SEO",
 
