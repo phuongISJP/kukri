@@ -7,7 +7,7 @@ import { Component, Input } from "@angular/core";
 
 export class AlertComponent {
     private isActive: boolean = false;
-    private timeOut: number = 10000;
+    private timeOut: number = 5000;
     private timeOutSession: any;
     private isSuccessAlert: boolean;
     private isDangerAlert: boolean;
@@ -27,8 +27,8 @@ export class AlertComponent {
         this.setActiveAlert();
     };
 
-    @Input("isWarningAlert")
-    set setAlertToWarning(isWarningAlert: boolean){
+    @Input( "isWarningAlert" )
+    set setAlertToWarning( isWarningAlert: boolean ) {
         this.isWarningAlert = isWarningAlert;
         this.setActiveAlert();
     }
@@ -42,7 +42,7 @@ export class AlertComponent {
         if ( this.isActive ) {
             clearTimeout( this.timeOutSession );
         }
-        if ( this.isDangerAlert || this.isSuccessAlert ) {
+        if ( this.isDangerAlert || this.isSuccessAlert || this.isWarningAlert ) {
             this.isActive = true;
             this.setDelayAlert();
         }
