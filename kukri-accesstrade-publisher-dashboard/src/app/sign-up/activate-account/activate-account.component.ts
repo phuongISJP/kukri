@@ -12,14 +12,12 @@ export class ActivateAccountComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
     isActivated: boolean = false;
-    alertSwitch: boolean = true;
 
     constructor( private authService: AuthService ) {}
 
     activate() {
         this.isLoading = true;
         this.isFailed = false;
-        this.alertSwitch = !this.alertSwitch;
 
         this.authService.activate( this.activationCode ).subscribe(
             ( isActivated: boolean ) => {

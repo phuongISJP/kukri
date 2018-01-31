@@ -30,7 +30,6 @@ export class PaymentsComponent {
     isPaymentRequested: boolean;
     isPaymentConfirmed: boolean;
     hasReportedProblem: boolean;
-    alertSwitch: boolean = true;
     reportedProblemMonth: string;
     datePipeMonthFormat: string = datePipeMonthFormat;
     checkOptions:  { [month: string]: boolean; } = {};
@@ -58,7 +57,6 @@ export class PaymentsComponent {
     searchPayments() {
         this.isLoading = true;
         this.isFailed = false;
-        this.alertSwitch = !this.alertSwitch;
         this.paymentsService.getPayments(this.fromMonth, this.toMonth).subscribe(
             (payments: Payment[]) => {
                 this.payments = payments;
@@ -118,7 +116,6 @@ export class PaymentsComponent {
     
     private requestPayments( rewardMonth ) {
         this.isLoading = true;
-        this.alertSwitch = !this.alertSwitch;
         this.resetMessages();
 
         let month = new Month( rewardMonth );
@@ -136,7 +133,6 @@ export class PaymentsComponent {
     
     private requestPaymentConfirmation( paidMonth ) {
         this.isLoading = true;
-        this.alertSwitch = !this.alertSwitch;
         this.resetMessages();
         
         let month = new Month( paidMonth );
@@ -154,7 +150,6 @@ export class PaymentsComponent {
     
     private reportProblem( rewardMonth ) {
         this.isLoading = true;
-        this.alertSwitch = !this.alertSwitch;
         this.resetMessages();
         
         let month = new Month( rewardMonth );
@@ -216,7 +211,6 @@ export class PaymentsComponent {
     download(): void {
         this.isLoading = true;
         let targetMonths: string[] = [];
-        this.alertSwitch = !this.alertSwitch;
         for (let payment of this.payments){
             if (this.checkOptions[payment.rewardApprovedMonth]){
                 targetMonths.push(payment.rewardApprovedMonth);

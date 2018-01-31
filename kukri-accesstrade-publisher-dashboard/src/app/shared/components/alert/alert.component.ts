@@ -28,7 +28,7 @@ export class AlertComponent {
     };
 
     @Input("isWarningAlert")
-    set setAlertToAlert(isWarningAlert: boolean){
+    set setAlertToWarning(isWarningAlert: boolean){
         this.isWarningAlert = isWarningAlert;
         this.setActiveAlert();
     }
