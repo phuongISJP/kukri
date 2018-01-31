@@ -1,7 +1,7 @@
 <div class="row">
   <div class="col-md-10">
     <form *ngIf="newCustomCreative" role="form" class="form-horizontal ng-pristine ng-valid">
-      <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show the custom creatives." | translate}} {{"Please try again." | translate}}</div>
+      <alert [isDangerAlert]="isFailed" [alertSwitch]="alertSwitch" messages="{{'Failed to show the custom creatives.' | translate}} {{'Please try again.' | translate}}"></alert>
       <div class="form-group">
         <label class="col-md-2 control-label">
           {{"Landing URL" | translate}}<br>
@@ -100,19 +100,28 @@
         </div>
         <div class="modal-body">
           <div *ngIf="!isSelectedCustomCreativeAvailable" class="row"> 
-            <div class="col-md-10 alert alert-warning">{{"The creatives below will be available in 3 minutes." | translate}}</div>
+            <div class="col-md-10 ">
+              <alert [isWarningAlert]="true"  [alertSwitch]="alertSwitch" messages="{{'The creatives below will be available in 3 minutes.' | translate}}"></alert>
+            </div>
           </div>
-          <div *ngIf="isCopyFailed" class="row "> 
-            <div class="col-md-10 alert alert-danger">{{"Failed to copy the link." | translate}} {{"Please try again." | translate}}</div>
+          <div *ngIf="isCopyFailed" class="row ">
+            <div class="col-md-10">
+              <alert [isDangerAlert]="isCopyFailed" [alertSwitch]="alertSwitch" messages="{{'Failed to copy the link.' | translate}} {{'Please try again.' | translate}}"></alert>
+            </div>
           </div>
           <div *ngIf="isCopied && selectedCustomCreative.affiliateLink == copiedLink" class="row ">
-            <div class="col-md-10 alert alert-success">{{"Affiliate link is copied." | translate}}</div>
+            <div class="col-md-10">
+              <alert [isSuccessAlert]="isCopied && selectedCustomCreative.affiliateLink == copiedLink" [alertSwitch]="alertSwitch" messages="{{'Affiliate link is copied.' | translate}}"></alert>
+            </div>
           </div>
           <div *ngIf="isCopied && selectedCustomCreative.textLink == copiedLink" class="row ">
-            <div class="col-md-10 alert alert-success">{{"Text link code is copied." | translate}}</div>
+            <div class="col-md-10">
+              <alert [isSuccessAlert]="isCopied && selectedCustomCreative.textLink == copiedLink" [alertSwitch]="alertSwitch" messages="{{'Text link code is copied.' | translate}}"></alert>
+            </div>
           </div>
           <div *ngIf="isCopied && selectedCustomCreative.imageLink == copiedLink" class="row ">
-            <div class="col-md-10 alert alert-success">{{"Banner link code is copied." | translate}}</div>
+            <div class="col-md-10">
+              <alert [isSuccessAlert]="isCopied && selectedCustomCreative.imageLink == copiedLink" [alertSwitch]="alertSwitch" messages="{{'Banner link code is copied.' | translate}}"></alert>
           </div>
           <div *ngIf="selectedCustomCreative.affiliateLink" class="row form-group">
             <div class="form-group display-only">

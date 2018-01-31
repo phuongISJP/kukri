@@ -17,8 +17,9 @@ export class ShowSeoContentComponent {
     seoContentsUrl: string = '';
     copiedSeoContent: SeoContent = new SeoContent();
     seoContents: SeoContent[] = [];
+    alertSwitch: boolean = false;
 
-    constructor( private creativeService: CreativeService, private siteService: SiteService, private route: ActivatedRoute, private translate: TranslateService ) { }
+    constructor( private creativeService: CreativeService, private siteService: SiteService ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -36,6 +37,7 @@ export class ShowSeoContentComponent {
     onCopy( isCopied: boolean, copiedSeoContent: SeoContent ) {
         this.isFailed = false;
         this.isCopied = false;
+        this.alertSwitch = !this.alertSwitch;
         
         if ( isCopied ) {
             this.copiedSeoContent = copiedSeoContent;
@@ -49,6 +51,7 @@ export class ShowSeoContentComponent {
         this.isLoading = true;
         this.isRequested = false;
         this.isFailed = false;
+        this.alertSwitch = !this.alertSwitch;
         
         let siteId = this.siteService.getCurrentSiteId();
         let selectedCampaignIds: number[] = [this.campaignId];

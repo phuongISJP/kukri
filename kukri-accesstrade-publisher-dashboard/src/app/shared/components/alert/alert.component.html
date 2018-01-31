@@ -1,5 +1,6 @@
 <div [hidden]="!isActive"
      class="alert"
+     [class.alert-warning]="isDangerAlert"
      [class.alert-danger]="isDangerAlert"
      [class.alert-success]="isSuccessAlert">
     {{messages | translate}}

@@ -14,6 +14,7 @@ export class ShowQuickLinkComponent {
     isCopied: boolean = false;
     campaignId: number;
     quickLinkUrl: string;
+    alertSwitch: boolean = true;
 
     constructor( 
             private route: ActivatedRoute, 
@@ -37,6 +38,7 @@ export class ShowQuickLinkComponent {
     onCopy( isCopied: boolean ) {
         this.isFailed = false;
         this.isCopied = false;
+        this.alertSwitch = !this.alertSwitch;
 
         if ( isCopied ) {
             this.isCopied = true;

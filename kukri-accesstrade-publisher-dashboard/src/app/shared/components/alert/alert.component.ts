@@ -6,17 +6,41 @@ import { Component, Input } from "@angular/core";
 } )
 
 export class AlertComponent {
-    protected isActive: boolean = false;
+    private isActive: boolean = false;
     private timeOut: number = 5000;
-    private timeOutId: any;
+    private timeOutSession: any;
+    private isSuccessAlert: boolean;
+    private isDangerAlert: boolean;
+    private isWarningAlert: boolean;
+
     @Input() messages: string;
-    @Input() isDangerAlert: boolean;
-    @Input() isSuccessAlert: boolean;
+
+    @Input( "isDangerAlert" )
+    set setAlertToDanger( isDangerAlert: boolean ) {
+        this.isDangerAlert = isDangerAlert;
+        this.setActiveAlert();
+    };
+
+    @Input( "isSuccessAlert" )
+    set setAlertToSuccess( isSuccessAlert: boolean ) {
+        this.isSuccessAlert = isSuccessAlert;
+        this.setActiveAlert();
+    };
+
+    @Input("isWarningAlert")
+    set setAlertToAlert(isWarningAlert: boolean){
+        this.isWarningAlert = isWarningAlert;
+        this.setActiveAlert();
+    }
 
     @Input( 'alertSwitch' )
-    set setActiveAlert( alertSwitch: boolean ) {
+    set switchAlert( alertSwitch: boolean ) {
+        this.setActiveAlert()
+    };
+
+    setActiveAlert() {
         if ( this.isActive ) {
-            clearTimeout( this.timeOutId );
+            clearTimeout( this.timeOutSession );
         }
         if ( this.isDangerAlert || this.isSuccessAlert ) {
             this.isActive = true;
@@ -25,7 +49,7 @@ export class AlertComponent {
     };
 
     setDelayAlert() {
-        this.timeOutId = setTimeout( () => {
+        this.timeOutSession = setTimeout( () => {
             this.isActive = false;
         }, this.timeOut );
     }

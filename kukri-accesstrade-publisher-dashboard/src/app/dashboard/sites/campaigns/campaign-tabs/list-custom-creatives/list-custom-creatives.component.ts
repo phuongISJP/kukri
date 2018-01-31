@@ -1,9 +1,15 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { CreativeService, SiteService } from '../../../../../shared/services';
-import { CustomCreative, SubId, SubIdGroup, AcceptedUrls } from '../../../../../shared/models';
-import { siteSubIdLimit, defaultAcceptedLandingUrlsPattern } from '../../../../../shared/constants';
-import { TranslateService } from 'ng2-translate';
+import {
+    AcceptedUrls,
+    CustomCreative,
+    SubId,
+    SubIdGroup
+} from '../../../../../shared/models';
+import {
+    defaultAcceptedLandingUrlsPattern,
+    siteSubIdLimit
+} from '../../../../../shared/constants';
 
 @Component( {
     templateUrl: 'list-custom-creatives.component.html'
@@ -13,6 +19,7 @@ export class ListCustomCreativesComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
     isCopied: boolean = false;
+    alertSwitch: boolean = true;
     isCopyFailed: boolean = false;
     isModalVisible: boolean = false;
     hasInvalidSubId = false;
@@ -28,11 +35,12 @@ export class ListCustomCreativesComponent {
     acceptedLandingUrlsPattern: string;
     acceptedImageUrlsPattern: string;
 
-    constructor( private creativeService: CreativeService, private siteService: SiteService, private route: ActivatedRoute, private translate: TranslateService ) { }
+    constructor( private creativeService: CreativeService, private siteService: SiteService ) { }
 
     ngOnInit() {
         this.isLoading = true;
         this.siteId = this.siteService.getCurrentSiteId();
+        this.alertSwitch = !this.alertSwitch;
 
         this.creativeService.listCustomCreatives( this.siteId, this.campaignId )
             .flatMap(( customCreatives: CustomCreative[] ) => {
@@ -99,6 +107,7 @@ export class ListCustomCreativesComponent {
     onCopy( isCopied: boolean, copiedLink: string ) {
         this.isCopyFailed = false;
         this.isCopied = false;
+        this.alertSwitch = !this.alertSwitch;
 
         if ( isCopied ) {
             this.copiedLink = copiedLink;
@@ -114,6 +123,7 @@ export class ListCustomCreativesComponent {
         this.isModalVisible = false;
         this.isFailed = false;
         this.newCustomCreative.subIds = [];
+        this.alertSwitch = !this.alertSwitch;
         
         for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
             if ( this.subIds[i] && this.subIds[i].name && this.subIds[i].value ) {
