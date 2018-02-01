@@ -20,7 +20,6 @@ export class ListTextLinksComponent {
     campaignName: string;
     textLinks: TextLink[];
     isCustomCreativeAvailable: boolean = false;
-    alertSwitch: boolean = true;
 
     constructor( private creativeService: CreativeService,
                  private siteService: SiteService,
@@ -41,7 +40,6 @@ export class ListTextLinksComponent {
     }
 
     onCopy( isCopied: boolean, copiedTextLink: TextLink ) {
-        this.alertSwitch = !this.alertSwitch;
 
         if ( isCopied ) {
             this.copiedTextLink = copiedTextLink;

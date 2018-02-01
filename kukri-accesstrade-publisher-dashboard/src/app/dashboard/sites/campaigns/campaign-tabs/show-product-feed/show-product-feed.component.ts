@@ -12,7 +12,6 @@ export class ShowProductFeedComponent {
     alertCopiedSwitch: boolean;
     campaignId: number;
     productFeedUrl: string;
-    alertSwitch: boolean = true;
 
     constructor( private creativeService: CreativeService, private siteService: SiteService ) { }
 
@@ -30,7 +29,6 @@ export class ShowProductFeedComponent {
     }
     
     onCopy( isCopied: boolean ) {
-        this.alertSwitch = !this.alertSwitch;
 
         if ( isCopied ) {
             this.showCopiedAlert();

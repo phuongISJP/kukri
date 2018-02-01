@@ -14,7 +14,6 @@ export class ShowQuickLinkComponent {
     alertCopiedSwitch: boolean;
     campaignId: number;
     quickLinkUrl: string;
-    alertSwitch: boolean = true;
 
     constructor( private creativeService: CreativeService,
                  private siteService: SiteService ) {
@@ -34,7 +33,6 @@ export class ShowQuickLinkComponent {
     }
     
     onCopy( isCopied: boolean ) {
-        this.alertSwitch = !this.alertSwitch;
 
         if ( isCopied ) {
             this.showCopiedAlert();
