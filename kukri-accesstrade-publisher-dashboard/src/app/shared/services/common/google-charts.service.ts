@@ -3,7 +3,6 @@ import { PercentPipe } from '@angular/common';
 import { MomentService } from './moment.service';
 import {
     CreativeReport,
-    CampaignReport,
     DailyDeviceReport,
     GoogleTableOptions,
     MonthlyDeviceReport
@@ -40,7 +39,6 @@ import {
 import { LocalizationService } from './localization.service';
 import * as moment from 'moment';
 import { BaseReport } from '../../models/reports/base-report.model';
-import number = reportColumnType.number;
 
 @Injectable()
 export class GoogleChartsService {
