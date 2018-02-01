@@ -1,9 +1,13 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { hasCategoryChildren, siteCategoryLimit, siteTypes, hasSiteTypeChildren } from '../../../../shared/constants';
-import { ItemGroup, Item, Site } from '../../../../shared/models';
-import { SiteService, CategoryService } from '../../../../shared/services';
-import { TranslateService } from 'ng2-translate';
+import {
+    hasCategoryChildren,
+    hasSiteTypeChildren,
+    siteCategoryLimit,
+    siteTypes
+} from '../../../../shared/constants';
+import { Item, ItemGroup, Site } from '../../../../shared/models';
+import { CategoryService, SiteService } from '../../../../shared/services';
 
 @Component( {
     templateUrl: 'create-site.component.html'
@@ -21,13 +25,11 @@ export class CreateSiteComponent {
 
     site: Site = new Site();
     isLoading: boolean = false;
-    isFailed: boolean = false;
-    alertSwitch: boolean = true;
+    alertFailSwitch: boolean = true;
 
     constructor(
         private router: Router,
         private siteService: SiteService,
-        private translate: TranslateService,
         private categoryService: CategoryService ) {
     }
 
@@ -47,8 +49,6 @@ export class CreateSiteComponent {
     
     create() {
         this.isLoading = true;
-        this.isFailed = false;
-        this.alertSwitch = !this.alertSwitch;
         this.site.type = this.selectedType.name;
         this.site.categories = [];
         for (let i:number = 0; i < this.selectedCategories.length; i++) {
@@ -60,14 +60,18 @@ export class CreateSiteComponent {
                     if (createdSite && createdSite.id > 0) {
                         this.router.navigate(['/dashboard/account-settings/sites/show', createdSite.id]);
                     } else {
-                        this.isFailed = true; 
+                        this.showFailedAlert();
                         this.isLoading = false;
                     }
                 },
                 error => {
-                    this.isFailed = true;
+                    this.showFailedAlert();
                     this.isLoading = false; 
                 }
         );
     }
+    private showFailedAlert(){
+        this.alertFailSwitch = !this.alertFailSwitch;
+    }
+
 }

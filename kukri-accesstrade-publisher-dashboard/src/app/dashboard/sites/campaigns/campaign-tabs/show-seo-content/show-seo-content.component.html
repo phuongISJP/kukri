@@ -1,11 +1,10 @@
 <form role="form" class="form-horizontal ng-pristine ng-valid">
-  <alert [isDangerAlert]="isFailed" [alertSwitch]="alertSwitch" messages="{{'Failed to show the SEO contents or request approval.' | translate}} {{'Please try again.' | translate}}"></alert>
+  <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertFailSwitch" messages="{{'Failed to show the SEO contents or request approval.' | translate}} {{'Please try again.' | translate}}"></alert>
 
   <div *ngIf="seoContents && seoContents.length > 0" class="form-group">
-    <div *ngIf="isRequested" class="row">
-      <label class="col-md-2 control-label"></label>
-      <div class="col-md-6">
-        <alert [isSuccessAlert]="isRequested" [alertSwitch]="alertSwitch" messages="{{'Approval requested successfully.' | translate}}"></alert>
+    <div class="row">
+      <div class="col-md-8">
+        <alert [alertClassName]="'alert-success'" [alertSwitch]="alertRequestedSwitch" messages="{{'Approval requested successfully.' | translate}}"></alert>
       </div>
     </div>
     <label class="col-md-2 control-label">{{"Page with SEO Contents" | translate}}</label>
@@ -19,10 +18,10 @@
     </div>
   </div>
   <div *ngFor="let seoContent of seoContents" class="form-group">
-    <div *ngIf="isCopied && seoContent.description == copiedSeoContent.description" class="row">
+    <div class="row">
       <label class="col-md-2 control-label"></label>
       <div class="col-md-6">
-        <alert [isSuccessAlert]="isCopied && seoContent.description == copiedSeoContent.description" [alertSwitch]="alertSwitch" messages="{{'trans_show_seo_content_alert_success' | translate:{trans_show_seo_content_description:copiedSeoContent.description} }}"></alert>
+        <alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSwitch" messages="{{'trans_show_seo_content_alert_success' | translate:{trans_show_seo_content_description:copiedSeoContent.description} }}"></alert>
       </div>
     </div>
     <label class="col-md-2 control-label">{{seoContent.description}}</label>

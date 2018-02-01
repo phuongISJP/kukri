@@ -1,9 +1,11 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { CreativeService, SiteService, CampaignTabService } from '../../../../../shared/services';
+import {
+    CampaignTabService,
+    CreativeService,
+    SiteService
+} from '../../../../../shared/services';
 import { TextLink } from '../../../../../shared/models';
 import { campaignTab } from '../../../../../shared/constants';
-import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'list-text-links.component.html'
@@ -11,8 +13,8 @@ import { TranslateService } from 'ng2-translate';
 
 export class ListTextLinksComponent {
     isLoading: boolean = false;
-    isFailed: boolean = false;
-    isCopied: boolean = false;
+    alertFailSwitch: boolean;
+    alertCopiedSwitch: boolean;
     copiedTextLink: TextLink = new TextLink();
     campaignId: number;
     campaignName: string;
@@ -20,12 +22,10 @@ export class ListTextLinksComponent {
     isCustomCreativeAvailable: boolean = false;
     alertSwitch: boolean = true;
 
-    constructor(
-        private creativeService: CreativeService,
-        private siteService: SiteService,
-        private campaignTabService: CampaignTabService,
-        private route: ActivatedRoute,
-        private translate: TranslateService ) { }
+    constructor( private creativeService: CreativeService,
+                 private siteService: SiteService,
+                 private campaignTabService: CampaignTabService ) {
+    }
 
     ngOnInit() {
         this.isLoading = true;
@@ -35,26 +35,32 @@ export class ListTextLinksComponent {
                 this.textLinks = textLinks;
                 this.isLoading = false;
             }, error => {
-                this.isFailed = true;
+                this.showFailedAlert();
                 this.isLoading = false;
             });
     }
 
     onCopy( isCopied: boolean, copiedTextLink: TextLink ) {
-        this.isFailed = false;
-        this.isCopied = false;
         this.alertSwitch = !this.alertSwitch;
 
         if ( isCopied ) {
             this.copiedTextLink = copiedTextLink;
-            this.isCopied = true;
+            this.showCopiedAlert();
         } else {
-            this.isFailed = true;
+            this.showFailedAlert();
         }
     }
 
     customize( landingUrl: string, caption: string ) {
         this.campaignTabService.closeTabs();
         this.campaignTabService.selectCampaign( this.campaignId, this.campaignName, campaignTab.customCreatives, true, landingUrl, '', caption );
+    }
+
+    private showFailedAlert(){
+        this.alertFailSwitch = !this.alertFailSwitch;
+    }
+
+    private showCopiedAlert(){
+        this.alertCopiedSwitch = !this.alertCopiedSwitch;
     }
 }

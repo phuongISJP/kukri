@@ -8,8 +8,8 @@ import { CreativeService, SiteService } from '../../../../../shared/services';
 
 export class ShowProductFeedComponent {
     isLoading: boolean = false;
-    isFailed: boolean = false;
-    isCopied: boolean = false;
+    alertFailSwitch: boolean;
+    alertCopiedSwitch: boolean;
     campaignId: number;
     productFeedUrl: string;
     alertSwitch: boolean = true;
@@ -21,23 +21,29 @@ export class ShowProductFeedComponent {
         
         this.creativeService.getProductFeedUrl(this.siteService.getCurrentSiteId(), Number( this.campaignId ))
             .subscribe(( productFeed: ProductFeed ) => {
-                this.productFeedUrl = productFeed.baseUrl
+                this.productFeedUrl = productFeed.baseUrl;
                 this.isLoading = false;
             }, error => {
-                this.isFailed = true;
+                this.showFailedAlert();
                 this.isLoading = false;
             });
     }
     
     onCopy( isCopied: boolean ) {
-        this.isFailed = false;
-        this.isCopied = false;
         this.alertSwitch = !this.alertSwitch;
 
         if ( isCopied ) {
-            this.isCopied = true;
+            this.showCopiedAlert();
         } else {
-            this.isFailed = true;
+            this.showFailedAlert();
         }
+    }
+
+    private showFailedAlert(){
+        this.alertFailSwitch = !this.alertFailSwitch;
+    }
+
+    private showCopiedAlert(){
+        this.alertCopiedSwitch = !this.alertCopiedSwitch;
     }
 }

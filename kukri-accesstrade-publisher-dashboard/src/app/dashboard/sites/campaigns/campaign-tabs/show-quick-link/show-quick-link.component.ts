@@ -10,17 +10,15 @@ import { TranslateService } from 'ng2-translate';
 
 export class ShowQuickLinkComponent {
     isLoading: boolean = false;
-    isFailed: boolean = false;
-    isCopied: boolean = false;
+    alertFailSwitch: boolean;
+    alertCopiedSwitch: boolean;
     campaignId: number;
     quickLinkUrl: string;
     alertSwitch: boolean = true;
 
-    constructor( 
-            private route: ActivatedRoute, 
-            private creativeService: CreativeService, 
-            private siteService: SiteService, 
-            private translate: TranslateService ) { }
+    constructor( private creativeService: CreativeService,
+                 private siteService: SiteService ) {
+    }
 
     ngOnInit() {
         this.isLoading = true;
@@ -30,20 +28,26 @@ export class ShowQuickLinkComponent {
                 this.quickLinkUrl = quickLink.affiliateLink;
                 this.isLoading = false;
             }, error => {
-                this.isFailed = true;
+                this.showFailedAlert();
                 this.isLoading = false;
             });
     }
     
     onCopy( isCopied: boolean ) {
-        this.isFailed = false;
-        this.isCopied = false;
         this.alertSwitch = !this.alertSwitch;
 
         if ( isCopied ) {
-            this.isCopied = true;
+            this.showCopiedAlert();
         } else {
-            this.isFailed = true;
+            this.showFailedAlert();
         }
+    }
+
+    private showFailedAlert(){
+        this.alertFailSwitch = !this.alertFailSwitch;
+    }
+
+    private showCopiedAlert(){
+        this.alertCopiedSwitch = !this.alertCopiedSwitch;
     }
 }

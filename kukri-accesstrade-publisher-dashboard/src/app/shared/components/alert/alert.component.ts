@@ -9,40 +9,28 @@ export class AlertComponent {
     private isActive: boolean = false;
     private timeOut: number = 5000;
     private timeOutSession: any;
-    private isSuccessAlert: boolean;
-    private isDangerAlert: boolean;
-    private isWarningAlert: boolean;
+    private alertClassName: string;
+    private alertSwitch: boolean;
 
     @Input() messages: string;
 
-    @Input( "isDangerAlert" )
-    set setAlertToDanger( isDangerAlert: boolean ) {
-        this.isDangerAlert = isDangerAlert;
+    @Input( "alertClassName" )
+    set setClassName( alertClassName: string ) {
+        this.alertClassName = alertClassName;
         this.updateAlertStatus();
     };
-
-    @Input( "isSuccessAlert" )
-    set setAlertToSuccess( isSuccessAlert: boolean ) {
-        this.isSuccessAlert = isSuccessAlert;
-        this.updateAlertStatus();
-    };
-
-    @Input( "isWarningAlert" )
-    set setAlertToWarning( isWarningAlert: boolean ) {
-        this.isWarningAlert = isWarningAlert;
-        this.updateAlertStatus();
-    }
 
     @Input( 'alertSwitch' )
     set switchAlert( alertSwitch: boolean ) {
-        this.updateAlertStatus()
+        this.alertSwitch = alertSwitch;
+        this.updateAlertStatus();
     };
 
     updateAlertStatus() {
         if ( this.isActive ) {
             clearTimeout( this.timeOutSession );
         }
-        if ( this.isDangerAlert || this.isSuccessAlert || this.isWarningAlert ) {
+        if ( typeof this.alertSwitch != 'undefined') {
             this.isActive = true;
             this.setDelayAlert();
         }

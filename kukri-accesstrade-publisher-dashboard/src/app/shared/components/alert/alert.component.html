@@ -1,7 +1,4 @@
 <div [hidden]="!isActive"
-     class="alert-constant"
-     [class.alert-warning]="isWarningAlert"
-     [class.alert-danger]="isDangerAlert"
-     [class.alert-success]="isSuccessAlert"
+     class="alert-constant {{alertClassName}}"
      [innerHTML]="messages">
 </div>

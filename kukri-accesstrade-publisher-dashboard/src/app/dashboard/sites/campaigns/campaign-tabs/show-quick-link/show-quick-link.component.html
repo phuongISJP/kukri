@@ -1,5 +1,5 @@
-<alert [isDangerAlert]="isFailed" [alertSwitch]="alertSwitch" messages="{{'Failed to show/copy the quick link.' | translate}} {{'Please try again.' | translate}}"></alert>
-<alert [isSuccessAlert]="isCopied" [alertSwitch]="alertSwitch" messages="{{'show_quick_link_alert_success' | translate:{show_quick_link_url : quickLinkUrl} }}"></alert>
+<alert [alertClassName]="'alert-danger'" [alertSwitch]="alertFailSwitch" messages="{{'Failed to show/copy the quick link.' | translate}} {{'Please try again.' | translate}}"></alert>
+<alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSwitch" messages="{{'show_quick_link_alert_success' | translate:{show_quick_link_url : quickLinkUrl} }}"></alert>
 <table class="table table-hover">
   <thead>
     <tr>

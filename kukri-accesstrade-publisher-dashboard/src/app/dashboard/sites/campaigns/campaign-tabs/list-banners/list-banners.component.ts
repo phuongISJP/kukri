@@ -1,9 +1,11 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { CreativeService, SiteService, CampaignTabService } from '../../../../../shared/services';
-import { TextLink, BannerGroup, Banner } from '../../../../../shared/models';
+import {
+    CampaignTabService,
+    CreativeService,
+    SiteService
+} from '../../../../../shared/services';
+import { Banner, BannerGroup } from '../../../../../shared/models';
 import { campaignTab } from '../../../../../shared/constants';
-import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'list-banners.component.html'
@@ -11,26 +13,22 @@ import { TranslateService } from 'ng2-translate';
 
 export class ListBannersComponent {
     isLoading: boolean = false;
-    isFailed: boolean = false;
-    isCopied: boolean = false;
     copiedBanner: Banner = new Banner();
     campaignId: number;
     campaignName: string;
     bannerGroups: BannerGroup[];
     selectedBanners: Banner[];
     isCustomCreativeAvailable: boolean = false;
-    alertSwitch: boolean = true;
+    alertCopiedSwitch: boolean;
+    alertFailSwitch: boolean;
 
     constructor(
         private creativeService: CreativeService,
         private siteService: SiteService,
-        private campaignTabService: CampaignTabService,
-        private route: ActivatedRoute,
-        private translate: TranslateService ) { }
+        private campaignTabService: CampaignTabService ) { }
 
     ngOnInit() {
         this.isLoading = true;
-
         this.creativeService.listBanners( this.siteService.getCurrentSiteId(), this.campaignId )
             .subscribe(( bannerGroups: BannerGroup[] ) => {
                 this.bannerGroups = bannerGroups;
@@ -44,28 +42,33 @@ export class ListBannersComponent {
                 
                 this.isLoading = false;
             }, error => {
-                this.isFailed = true;
+                this.showFailedAlert();
                 this.isLoading = false;
             });
     }
 
     onCopy( isCopied: boolean, copiedBanner: Banner, copiedBannerGroup: BannerGroup ) {
-        this.isFailed = false;
-        this.isCopied = false;
-        this.alertSwitch = !this.alertSwitch;
 
         if ( isCopied ) {
             this.copiedBanner.name = copiedBannerGroup.name;
             this.copiedBanner.width = copiedBanner.width;
             this.copiedBanner.height = copiedBanner.height;
-            this.isCopied = true;
+            this.showCopiedAlert();
         } else {
-            this.isFailed = true;
+            this.showFailedAlert();
         }
     }
     
     customize( landingUrl: string, imageUrl: string ) {
         this.campaignTabService.closeTabs();
         this.campaignTabService.selectCampaign( this.campaignId, this.campaignName, campaignTab.customCreatives, true, landingUrl, imageUrl, '' );
+    }
+
+    private showFailedAlert(){
+        this.alertFailSwitch = !this.alertFailSwitch;
+    }
+
+    private showCopiedAlert(){
+        this.alertCopiedSwitch = !this.alertCopiedSwitch;
     }
 }

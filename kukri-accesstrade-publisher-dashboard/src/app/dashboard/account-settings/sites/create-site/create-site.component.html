@@ -6,7 +6,7 @@
         <div class="panel-body">
             <hr>
             <form role="form" class="form-horizontal">
-                <alert [isDangerAlert]="isFailed" [alertSwitch]="alertSwitch" messages="{{'Failed to create a site.' | translate}} {{'Please try again.' | translate}}"></alert>
+                <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertCopiedSwitch" messages="{{'Failed to create a site.' | translate}} {{'Please try again.' | translate}}"></alert>
                 <div class="form-group">
                     <label class="col-md-2 control-label">{{"Site Name" | translate}}</label>
                     <div class="col-md-4">
