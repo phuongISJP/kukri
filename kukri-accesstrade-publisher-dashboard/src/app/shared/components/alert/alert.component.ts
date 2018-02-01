@@ -18,27 +18,27 @@ export class AlertComponent {
     @Input( "isDangerAlert" )
     set setAlertToDanger( isDangerAlert: boolean ) {
         this.isDangerAlert = isDangerAlert;
-        this.setActiveAlert();
+        this.updateAlertStatus();
     };
 
     @Input( "isSuccessAlert" )
     set setAlertToSuccess( isSuccessAlert: boolean ) {
         this.isSuccessAlert = isSuccessAlert;
-        this.setActiveAlert();
+        this.updateAlertStatus();
     };
 
     @Input( "isWarningAlert" )
     set setAlertToWarning( isWarningAlert: boolean ) {
         this.isWarningAlert = isWarningAlert;
-        this.setActiveAlert();
+        this.updateAlertStatus();
     }
 
     @Input( 'alertSwitch' )
     set switchAlert( alertSwitch: boolean ) {
-        this.setActiveAlert()
+        this.updateAlertStatus()
     };
 
-    setActiveAlert() {
+    updateAlertStatus() {
         if ( this.isActive ) {
             clearTimeout( this.timeOutSession );
         }
