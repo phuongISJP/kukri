@@ -25,7 +25,7 @@ export class CreateSiteComponent {
 
     site: Site = new Site();
     isLoading: boolean = false;
-    alertFailSwitch: boolean = true;
+    isFailed: boolean = false;
 
     constructor(
         private router: Router,
@@ -49,29 +49,28 @@ export class CreateSiteComponent {
     
     create() {
         this.isLoading = true;
+        this.isFailed = false;
+
         this.site.type = this.selectedType.name;
         this.site.categories = [];
         for (let i:number = 0; i < this.selectedCategories.length; i++) {
             let item: Item = new Item(this.selectedCategories[i].name, this.selectedCategories[i].value);
             this.site.categories.push(item);
         }
+
         this.siteService.createSite(this.site).subscribe(
                 (createdSite: Site) => {
                     if (createdSite && createdSite.id > 0) {
                         this.router.navigate(['/dashboard/account-settings/sites/show', createdSite.id]);
                     } else {
-                        this.showFailedAlert();
+                        this.isFailed = true;
                         this.isLoading = false;
                     }
                 },
                 error => {
-                    this.showFailedAlert();
+                    this.isFailed = true;
                     this.isLoading = false; 
                 }
         );
     }
-    private showFailedAlert(){
-        this.alertFailSwitch = !this.alertFailSwitch;
-    }
-
 }
