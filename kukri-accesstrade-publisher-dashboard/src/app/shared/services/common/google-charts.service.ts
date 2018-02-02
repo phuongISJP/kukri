@@ -76,6 +76,17 @@ export class GoogleChartsService {
         isComparisonColumnPercentageType: boolean,
         isRangeComparison: boolean ) {
 
+        let isTheSameSeries: boolean = isRangeComparison || chartSeriesName == comparisonChartSeriesName;
+        let chartSeriesNameDisplay: string;
+        let comparisonChartSeriesNameDisplay: string;
+        if ( isRangeComparison ) {
+            comparisonChartSeriesName = chartSeriesName;
+            chartSeriesNameDisplay = this.momentService.generateDateRange( from, to, dateFormat );
+            comparisonChartSeriesNameDisplay = this.momentService.generateDateRange( compareFrom, compareTo, dateFormat );
+        } else {
+            chartSeriesNameDisplay = chartSeriesName;
+            comparisonChartSeriesNameDisplay = comparisonChartSeriesName;
+        }
         let data: any[][] = this.jsonArraysToDataTableForComparisonChart(
             report,
             comparisonReport,
@@ -93,16 +104,6 @@ export class GoogleChartsService {
             this.formatToPercentageForChart( data, [googleChartsComboChartColumn.comparisonColumn] );
         }
 
-        let isTheSameSeries: boolean = isRangeComparison || chartSeriesName == comparisonChartSeriesName;
-        let chartSeriesNameDisplay: string;
-        let comparisonChartSeriesNameDisplay: string;
-        if ( isRangeComparison ) {
-            chartSeriesNameDisplay = this.momentService.generateDateRange( from, to, dateFormat );
-            comparisonChartSeriesNameDisplay = this.momentService.generateDateRange( compareFrom, compareTo, dateFormat );
-        } else {
-            chartSeriesNameDisplay = chartSeriesName;
-            comparisonChartSeriesNameDisplay = comparisonChartSeriesName;
-        }
         chartSeriesNameDisplay = this.localizationService.localize(chartSeriesNameDisplay);
         comparisonChartSeriesNameDisplay = this.localizationService.localize(comparisonChartSeriesNameDisplay);
         data.unshift( [chartMajorAxis, chartSeriesName, googleChartsChartTooltipColumn, comparisonChartSeriesName, googleChartsChartTooltipColumn] );
