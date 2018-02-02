@@ -10,6 +10,7 @@ export class ShowSeoContentComponent {
     isLoading: boolean = false;
     alertFailSwitch: boolean;
     alertCopiedSwitch: boolean;
+    alertCopiedFailedSwitch: boolean;
     alertRequestedSwitch: boolean;
     campaignId: number;
     seoContentsUrl: string = '';
@@ -32,12 +33,11 @@ export class ShowSeoContentComponent {
     }
 
     onCopy( isCopied: boolean, copiedSeoContent: SeoContent ) {
-
         if ( isCopied ) {
             this.copiedSeoContent = copiedSeoContent;
-            this.showCopiedAlert();
+            this.showCopiedSuccessAlert();
         } else {
-            this.showFailedAlert();
+            this.showCopiedFailedAlert();
         }
     }
     
@@ -68,7 +68,11 @@ export class ShowSeoContentComponent {
         this.alertFailSwitch = !this.alertFailSwitch;
     }
 
-    private showCopiedAlert(){
+    private showCopiedFailedAlert(){
+        this.alertCopiedFailedSwitch = !this.alertCopiedFailedSwitch;
+    }
+
+    private showCopiedSuccessAlert(){
         this.alertCopiedSwitch = !this.alertCopiedSwitch;
     }
 
