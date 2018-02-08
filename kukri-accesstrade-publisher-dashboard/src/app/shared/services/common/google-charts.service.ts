@@ -3,7 +3,6 @@ import { PercentPipe } from '@angular/common';
 import { MomentService } from './moment.service';
 import {
     CreativeReport,
-    CampaignReport,
     DailyDeviceReport,
     GoogleTableOptions,
     MonthlyDeviceReport
@@ -77,6 +76,17 @@ export class GoogleChartsService {
         isComparisonColumnPercentageType: boolean,
         isRangeComparison: boolean ) {
 
+        let isTheSameSeries: boolean = isRangeComparison || chartSeriesName == comparisonChartSeriesName;
+        let chartSeriesNameDisplay: string;
+        let comparisonChartSeriesNameDisplay: string;
+        if ( isRangeComparison ) {
+            comparisonChartSeriesName = chartSeriesName;
+            chartSeriesNameDisplay = this.momentService.generateDateRange( from, to, dateFormat );
+            comparisonChartSeriesNameDisplay = this.momentService.generateDateRange( compareFrom, compareTo, dateFormat );
+        } else {
+            chartSeriesNameDisplay = chartSeriesName;
+            comparisonChartSeriesNameDisplay = comparisonChartSeriesName;
+        }
         let data: any[][] = this.jsonArraysToDataTableForComparisonChart(
             report,
             comparisonReport,
@@ -94,16 +104,6 @@ export class GoogleChartsService {
             this.formatToPercentageForChart( data, [googleChartsComboChartColumn.comparisonColumn] );
         }
 
-        let isTheSameSeries: boolean = isRangeComparison || chartSeriesName == comparisonChartSeriesName;
-        let chartSeriesNameDisplay: string;
-        let comparisonChartSeriesNameDisplay: string;
-        if ( isRangeComparison ) {
-            chartSeriesNameDisplay = this.momentService.generateDateRange( from, to, dateFormat );
-            comparisonChartSeriesNameDisplay = this.momentService.generateDateRange( compareFrom, compareTo, dateFormat );
-        } else {
-            chartSeriesNameDisplay = chartSeriesName;
-            comparisonChartSeriesNameDisplay = comparisonChartSeriesName;
-        }
         chartSeriesNameDisplay = this.localizationService.localize(chartSeriesNameDisplay);
         comparisonChartSeriesNameDisplay = this.localizationService.localize(comparisonChartSeriesNameDisplay);
         data.unshift( [chartMajorAxis, chartSeriesName, googleChartsChartTooltipColumn, comparisonChartSeriesName, googleChartsChartTooltipColumn] );
@@ -594,7 +594,7 @@ export class GoogleChartsService {
         isDateRangeComparison: boolean ): any {
         let options: any = googleChartsComboChart.options;
 
-        options.vAxes = this.generateVAxesOptionsForComparisonChart( data, isColumnPercentageType, isComparisonColumnPercentageType, seriesNameDisplay, comparisonSeriesNameDisplay, isTheSameSeries );
+        options.vAxes = this.generateVAxesOptionsForComparisonChart( data, isColumnPercentageType, isComparisonColumnPercentageType, seriesNameDisplay, comparisonSeriesNameDisplay, isTheSameSeries, isDateRangeComparison );
         options.hAxis = this.generateHAxisOptionsForComparisonChart( isDateRangeComparison );
 
         return options;
@@ -823,13 +823,12 @@ export class GoogleChartsService {
         return wrappedHtmlTagString;
     }
 
-    private generateVAxesOptionsForComparisonChart( data: any[][], isColumnPercentageType: boolean, isComparisonColumnPercentageType: boolean, seriesNameDisplay: string, comparisonSeriesNameDisplay: string, isTheSameSeries: boolean ): any {
+    private generateVAxesOptionsForComparisonChart( data: any[][], isColumnPercentageType: boolean, isComparisonColumnPercentageType: boolean, seriesNameDisplay: string, comparisonSeriesNameDisplay: string, isTheSameSeries: boolean, isDateRangeComparison: boolean ): any {
         let values: number[] = this.getColumnValuesByColumnIndex( data, [googleChartsComboChartColumn.column] );
         let comparisonValues: number[] = this.getColumnValuesByColumnIndex( data, [googleChartsComboChartColumn.comparisonColumn] );
-
         if ( isTheSameSeries ) {
-            let yAxisFormat: string = this.generateYAxisFormat( isColumnPercentageType )
-            let maxYAxisValue: number = this.generateYAxisMax( [...values, ...comparisonValues], isColumnPercentageType )
+            let yAxisFormat: string = this.generateYAxisFormat( isColumnPercentageType );
+            let maxYAxisValue: number = this.generateYAxisMax( [...values, ...comparisonValues], isColumnPercentageType );
 
             return [{
                 title: seriesNameDisplay,
@@ -852,13 +851,20 @@ export class GoogleChartsService {
                 format: yAxisFormat
             }];
         } else {
+            let valueYAxisMax: number = this.generateYAxisMax( values, isColumnPercentageType );
+            let compareValueYAxisMax: number = this.generateYAxisMax( comparisonValues, isComparisonColumnPercentageType );
+            if ( isDateRangeComparison ) {
+                valueYAxisMax = compareValueYAxisMax = valueYAxisMax > compareValueYAxisMax
+                    ? valueYAxisMax
+                    : compareValueYAxisMax;
+            }
 
             return [{
                 title: seriesNameDisplay,
                 textStyle: { color: googleChartsComboChartSeriesColor },
                 viewWindow: {
                     min: 0,
-                    max: this.generateYAxisMax( values, isColumnPercentageType )
+                    max: valueYAxisMax
                 },
                 gridlines: googleChartsComboChartVAixsGridlinesOptions,
                 format: this.generateYAxisFormat( isColumnPercentageType )
@@ -868,7 +874,7 @@ export class GoogleChartsService {
                 textStyle: { color: googleChartsComboChartComparisonSeriesColor },
                 viewWindow: {
                     min: 0,
-                    max: this.generateYAxisMax( comparisonValues, isComparisonColumnPercentageType )
+                    max: compareValueYAxisMax
                 },
                 gridlines: googleChartsComboChartVAixsGridlinesOptions,
                 format: this.generateYAxisFormat( isComparisonColumnPercentageType )
@@ -891,13 +897,16 @@ export class GoogleChartsService {
 
     private getColumnValuesByColumnIndex( data: any[][], columnIndexes: number[] ): number[] {
         let columnValues: number[] = new Array( data.length );
-
         for ( let i: number = 0; i < data.length; i++ ) {
             for ( let columnIndex of columnIndexes ) {
-                columnValues[i] = data[i][columnIndex];
+                if ( !isNaN( data[ i ][ columnIndex ] ) ) {
+                    columnValues[ i ] = data[ i ][ columnIndex ];
+                }
+                else {
+                    columnValues[ i ] = 0;
+                }
             }
         }
-
         return columnValues;
     }
 
@@ -917,9 +926,7 @@ export class GoogleChartsService {
         if ( !isPercentageType ) {
             values.push( googleChartsComboChartVAixsGridNumber );
         }
-
         let maxValue = Math.max.apply( null, values );
-
         if ( isPercentageType ) {
             return maxValue == 0 ? 1 : maxValue;
         } else {

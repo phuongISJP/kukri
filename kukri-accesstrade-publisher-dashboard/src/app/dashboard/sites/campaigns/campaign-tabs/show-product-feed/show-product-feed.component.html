@@ -1,5 +1,5 @@
-<div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show/copy the product feed." | translate}} {{"Please try again." | translate}}</div>
-<div *ngIf="isCopied" class="alert alert-success">{{"show_product_feed_alert_success" | translate:{show_product_feed_url : productFeedUrl} }}</div>
+<alert [alertClassName]="'alert-danger'" [alertSwitch]="alertFailSwitch" messages="{{'Failed to show/copy the product feed.' | translate}} {{'Please try again.' | translate}}"></alert>
+<alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSwitch" messages="{{'show_product_feed_alert_success' | translate:{show_product_feed_url : productFeedUrl} }}"></alert>
 <table class="table table-hover">
   <thead>
     <tr>

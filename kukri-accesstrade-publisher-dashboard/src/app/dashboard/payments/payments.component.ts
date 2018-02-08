@@ -117,7 +117,7 @@ export class PaymentsComponent {
     private requestPayments( rewardMonth ) {
         this.isLoading = true;
         this.resetMessages();
-        
+
         let month = new Month( rewardMonth );
         this.paymentsService.requestPayments( month ).subscribe(
             success => {

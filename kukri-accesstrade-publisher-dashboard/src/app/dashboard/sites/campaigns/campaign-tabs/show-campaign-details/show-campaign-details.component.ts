@@ -1,16 +1,14 @@
 import { Component } from '@angular/core';
 import { Response } from "@angular/http";
-import { Router, ActivatedRoute } from '@angular/router';
 import { Campaign, PopupConfiguration } from '../../../../../shared/models';
 import { CampaignService, SiteService } from '../../../../../shared/services';
 import {
     affiliationStatus,
-    selfConversionRestriction,
     budgetType,
     ResponseMessageAfterApplyCampaign,
-    ResponseStatusCodes
+    ResponseStatusCodes,
+    selfConversionRestriction
 } from '../../../../../shared/constants';
-import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'show-campaign-details.component.html'
@@ -29,7 +27,7 @@ export class ShowCampaignDetailsComponent {
     isApplicationConfirmationPopupAllowed: boolean;
     applicationConfirmationPopupConfiguration: PopupConfiguration;
 
-    constructor(private campaignService: CampaignService, private siteService: SiteService, private router: Router, private route: ActivatedRoute, private translate: TranslateService) {
+    constructor( private campaignService: CampaignService, private siteService: SiteService ) {
     }
 
     ngOnInit() {
