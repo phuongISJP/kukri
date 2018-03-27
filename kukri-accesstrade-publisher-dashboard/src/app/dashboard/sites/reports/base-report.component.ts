@@ -1,6 +1,5 @@
-import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Campaign, ItemGroup, Item } from '../../../shared/models';
+import { Campaign, Item, ItemGroup } from '../../../shared/models';
 import {
     conversionStatus,
     deviceTypes,
@@ -9,13 +8,13 @@ import {
     tablePageSizes
 } from '../../../shared/constants';
 import {
-    CreativeService,
-    SiteService,
     CampaignService,
+    CreativeService,
+    FileService,
     GoogleChartsService,
-    ReportService,
     LocalizationService,
-    FileService
+    ReportService,
+    SiteService
 } from '../../../shared/services';
 
 export class BaseReportComponent {
@@ -73,13 +72,9 @@ export class BaseReportComponent {
 
     loadCampaigns() {
         this.isLoading = true;
-
-        this.campaignService.listAffiliatedCampaigns( this.siteService.getCurrentSiteId() )
-            .flatMap(( campaigns: Campaign[] ) => {
-                for ( let i = 0; i < campaigns.length; i++ ) {
-                    this.campaignsForSelector.push( new ItemGroup( campaigns[i].name, campaigns[i].id ) );
-                }
-
+        this.campaignService.listAffiliatedCampaignsName( this.siteService.getCurrentSiteId() ).flatMap(
+            ( campaigns: ItemGroup[] ) => {
+                this.campaignsForSelector = campaigns;
                 let selectedCampaignId: number = Number( this.conditions.selectedCampaignId );
                 if ( selectedCampaignId > 0 ) {
                     return this.creativeService.listCreativeSummaries( this.siteService.getCurrentSiteId(), selectedCampaignId );
@@ -96,12 +91,13 @@ export class BaseReportComponent {
                 this.isFailed = true;
                 this.isLoading = false;
             });
+
     }
-    
+
     onCampaignChanged( selectedCampaign: Item ) {
         this.selectedCampaign = selectedCampaign;
-        
-        if (selectedCampaign != null) {
+
+        if ( selectedCampaign != null ) {
             this.conditions.selectedCampaignId = Number( selectedCampaign.value );
             this.conditions.selectedCampaignName = selectedCampaign.name;
         } else {
@@ -109,7 +105,7 @@ export class BaseReportComponent {
             this.conditions.selectedCampaignName = null;
         }
     }
-    
+
     loadCreatives( selectedCampaign: Item ) {
         this.onCampaignChanged( selectedCampaign );
 
@@ -144,15 +140,15 @@ export class BaseReportComponent {
             this.conditions.selectedCreativeName = null;
         }
     }
-    
+
     private setCreativeNamesForSelector( creatives: ItemGroup[] ) {
         if ( !creatives ) {
             return;
         }
-        
+
         for ( let i = 0; i < creatives.length; i++ ) {
-            if ( !creatives[i].name || creatives[i].name.length == 0 ) {
-                creatives[i].name = creatives[i].value.toString();
+            if ( !creatives[ i ].name || creatives[ i ].name.length == 0 ) {
+                creatives[ i ].name = creatives[ i ].value.toString();
             }
         }
     }

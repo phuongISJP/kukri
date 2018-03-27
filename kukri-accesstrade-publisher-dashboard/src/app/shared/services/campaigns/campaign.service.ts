@@ -1,23 +1,20 @@
 import { Injectable } from '@angular/core';
-import {Http, Response} from '@angular/http';
 import { Observable } from 'rxjs';
-
 import { ApiService } from '../common';
-import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe } from '../../pipes';
-import { Campaign, ItemGroup, Checkbox, TextLink } from '../../models';
-import { apiParamValueSeparator, apiParamSeparator } from '../../constants';
-import {PopupConfiguration} from "../../models/popup/popup-configuration.model";
-import {defaultPopupOptions} from "../../constants/popup";
+import { CheckboxNamesPipe, ItemValuesPipe } from '../../pipes';
+import { Campaign, Checkbox, ItemGroup } from '../../models';
+import { apiParamSeparator, apiParamValueSeparator } from '../../constants';
+import { PopupConfiguration } from '../../models/popup/popup-configuration.model';
+import { defaultPopupOptions } from '../../constants/popup';
 
 @Injectable()
 export class CampaignService {
     private applicationConfirmationPopupConfiguration: PopupConfiguration = new PopupConfiguration();
-    constructor(
-        private http: Http,
-        private apiService: ApiService,
-        private checkboxNamesPipe: CheckboxNamesPipe,
-        private itemValuesPipe: ItemValuesPipe,
-        private checkboxFilterPipe: CheckboxFilterPipe ) { }
+
+    constructor( private apiService: ApiService,
+                 private checkboxNamesPipe: CheckboxNamesPipe,
+                 private itemValuesPipe: ItemValuesPipe, ) {
+    }
 
     listAppliedCampaigns( siteId: number ): Observable<Campaign[]> {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/applied` );
@@ -25,6 +22,10 @@ export class CampaignService {
 
     listAffiliatedCampaigns( siteId: number ): Observable<Campaign[]> {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/affiliated` );
+    }
+
+    listAffiliatedCampaignsName( siteId: number ): Observable<ItemGroup[]> {
+        return this.apiService.getData( `/v1/publishers/me/campaigns/affiliated/names?siteId=${siteId}` );
     }
 
     listRejectedCampaigns( siteId: number ): Observable<Campaign[]> {
