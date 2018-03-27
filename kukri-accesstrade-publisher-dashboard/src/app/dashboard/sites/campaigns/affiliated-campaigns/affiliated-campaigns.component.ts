@@ -1,15 +1,17 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component } from '@angular/core';
 import { Campaign } from '../../../../shared/models';
-import { CampaignService, SiteService, CampaignTabService } from '../../../../shared/services';
-import { selfConversionRestriction, campaignTab } from '../../../../shared/constants';
-import { TranslateService } from 'ng2-translate';
+import {
+    CampaignService,
+    CampaignTabService,
+    SiteService
+} from '../../../../shared/services';
+import { campaignTab } from '../../../../shared/constants';
 
 @Component( {
     templateUrl: 'affiliated-campaigns.component.html'
 })
 
 export class AffiliatedCampaignsComponent {
-    selfConversionRestriction: any = selfConversionRestriction;
     campaignTab: any = campaignTab;
     campaigns: Campaign[];
     keyword: string;
@@ -17,7 +19,9 @@ export class AffiliatedCampaignsComponent {
     isFailed: boolean;
     readonly isAffiliated: boolean = true;
 
-    constructor( private campaignService: CampaignService, private siteService: SiteService, private campaignTabService: CampaignTabService, private translate: TranslateService ) { }
+    constructor( private campaignService: CampaignService, private siteService: SiteService,
+                 private campaignTabService: CampaignTabService ) {
+    }
 
     ngOnInit() {
         this.isLoading = true;
@@ -33,8 +37,9 @@ export class AffiliatedCampaignsComponent {
             }
         );
     }
-    
-    showCampaign(id: number, name: string, tab: string) {
-        this.campaignTabService.selectCampaign(id, name, tab, this.isAffiliated);
+
+    showCampaign( id: number, name: string, tab: string ) {
+        this.campaignTabService.selectCampaign( id, name, tab, this.isAffiliated );
     }
+
 }
