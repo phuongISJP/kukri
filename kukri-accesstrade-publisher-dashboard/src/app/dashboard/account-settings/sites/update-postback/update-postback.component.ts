@@ -257,7 +257,6 @@ export class UpdatePostbackComponent {
                 this.localizationService.localize( newParameter.value.toString() );
             index++;
         }
-        console.log(this.conversionDataTypesForSelector);
     }
 
     sortCore: any = function(itemGroupA: ItemGroup, itemGroupB: ItemGroup) {
