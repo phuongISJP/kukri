@@ -104,6 +104,7 @@ export class UpdatePostbackComponent {
                         this.postbackUrl = this.siteService.generatePostbackUrl( this.postback.postbackParameters, this.postback.basePostbackUrl );
                         this.isLoading = false;
                         this.updatePostbackOnLanguageChange();
+                        this.updatePostbackParameter();
                     },
                     error => {
                         this.isFailed = true;
