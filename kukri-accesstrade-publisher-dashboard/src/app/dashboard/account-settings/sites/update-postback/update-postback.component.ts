@@ -61,11 +61,11 @@ export class UpdatePostbackComponent {
                 .flatMap( ( postbackConversionDataTypes: Item[] ) => {
                     // Conversion data types selector
                     for ( let conversionDataType of postbackConversionDataTypes ) {
-                        let conversionDataTypeForSelector = new ItemGroup( conversionDataType.value.toString() );
+                        let conversionDataTypeForSelector = new ItemGroup( conversionDataType.value.toString(), conversionDataType.value.toString() );
                         this.conversionDataTypesForSelector.push( conversionDataTypeForSelector );
                     }
+                    this.sortPostbackParameterSelector();
                     this.selectedConversionDataType = this.conversionDataTypesForSelector[0];
-
                     return this.siteService.listSubIds( this.siteId );
                 } )
                 .flatMap( ( subIdGroup: SubIdGroup ) => {
@@ -103,7 +103,6 @@ export class UpdatePostbackComponent {
                         this.postback = postback;
                         this.postbackUrl = this.siteService.generatePostbackUrl( this.postback.postbackParameters, this.postback.basePostbackUrl );
                         this.isLoading = false;
-                        this.updatePostbackParameter();
                         this.updatePostbackOnLanguageChange();
                     },
                     error => {
@@ -176,13 +175,13 @@ export class UpdatePostbackComponent {
 
         switch ( this.selectedParameterType.value ) {
             case postbackParameterTypeValue.subIdData:
-                this.postbackParameter.value = this.selectedSubIdData.name;
+                this.postbackParameter.value = this.selectedSubIdData.value.toString();
                 this.isParameterTypeFixedSelected = false;
                 this.isParameterTypeSubIdDataSelected = true;
                 this.isParameterTypeConversionDataSelected = false;
                 break;
             case postbackParameterTypeValue.conversionData:
-                this.postbackParameter.value = this.selectedConversionDataType.name;
+                this.postbackParameter.value = this.selectedConversionDataType.value.toString();
                 this.isParameterTypeFixedSelected = false;
                 this.isParameterTypeSubIdDataSelected = false;
                 this.isParameterTypeConversionDataSelected = true;
@@ -203,11 +202,19 @@ export class UpdatePostbackComponent {
 
     onPostbackConversionDataTypeChanged( selectedConversionDataType: ItemGroup ): void {
         this.selectedConversionDataType = selectedConversionDataType;
-        this.postbackParameter.value = this.selectedConversionDataType.name;
+        this.postbackParameter.value = this.selectedConversionDataType.value.toString();
     }
 
     generatePostbackUrl(): void {
         this.postbackUrl = this.siteService.generatePostbackUrl( this.postback.postbackParameters, this.postback.basePostbackUrl );
+    }
+
+    updatePostbackOnLanguageChange() {
+        this.translateService.onLangChange.subscribe( () => {
+            this.generatePostbackUrl();
+            this.updatePostbackParameter();
+            this.sortPostbackParameterSelector();
+        } );
     }
 
     resetParameterInput(): void {
@@ -228,13 +235,6 @@ export class UpdatePostbackComponent {
         }
     }
 
-    updatePostbackOnLanguageChange() {
-        this.translateService.onLangChange.subscribe( () => {
-            this.generatePostbackUrl();
-            this.updatePostbackParameter();
-        } );
-    }
-
     updatePostbackParameter() {
         this.postbackParameters = [];
         let index: number = 0;
@@ -247,4 +247,31 @@ export class UpdatePostbackComponent {
             index++;
         }
     }
+
+    translatePostbackParameterSelectorName() {
+        let index = 0;
+        for ( let parameter of this.conversionDataTypesForSelector ) {
+            let newParameter = Object.create( parameter );
+            this.conversionDataTypesForSelector[ index ].name =
+                this.localizationService.localize( newParameter.value.toString() );
+            index++;
+        }
+    }
+
+    sortPostbackParameterSelector() {
+        this.translatePostbackParameterSelectorName();
+        this.conversionDataTypesForSelector.sort(function(itemGroupA: ItemGroup, itemGroupB: ItemGroup) {
+            let nameA: string = itemGroupA.name.toUpperCase();
+            let nameB: string = itemGroupB.name.toUpperCase();
+            if (nameA < nameB) {
+                return -1;
+            }
+            if (nameA > nameB) {
+                return 1;
+            }
+            return 0;
+        });
+    }
+
+
 }
