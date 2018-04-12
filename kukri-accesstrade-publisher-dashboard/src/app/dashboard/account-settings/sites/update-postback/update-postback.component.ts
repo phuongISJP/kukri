@@ -61,7 +61,7 @@ export class UpdatePostbackComponent {
                 .flatMap( ( postbackConversionDataTypes: Item[] ) => {
                     // Conversion data types selector
                     for ( let conversionDataType of postbackConversionDataTypes ) {
-                        let conversionDataTypeForSelector = new ItemGroup( conversionDataType.value.toString(), conversionDataType.value.toString() );
+                        let conversionDataTypeForSelector = new ItemGroup( conversionDataType.value.toString(), conversionDataType.value);
                         this.conversionDataTypesForSelector.push( conversionDataTypeForSelector );
                     }
                     this.sortPostbackParameterSelector();
@@ -257,22 +257,24 @@ export class UpdatePostbackComponent {
                 this.localizationService.localize( newParameter.value.toString() );
             index++;
         }
+        console.log(this.conversionDataTypesForSelector);
     }
+
+    sortCore: any = function(itemGroupA: ItemGroup, itemGroupB: ItemGroup) {
+        let nameA: string = itemGroupA.name.toUpperCase();
+        let nameB: string = itemGroupB.name.toUpperCase();
+        if (nameA < nameB) {
+            return -1;
+        }
+        if (nameA > nameB) {
+            return 1;
+        }
+        return 0;
+    };
 
     sortPostbackParameterSelector() {
         this.translatePostbackParameterSelectorName();
-        this.conversionDataTypesForSelector.sort(function(itemGroupA: ItemGroup, itemGroupB: ItemGroup) {
-            let nameA: string = itemGroupA.name.toUpperCase();
-            let nameB: string = itemGroupB.name.toUpperCase();
-            if (nameA < nameB) {
-                return -1;
-            }
-            if (nameA > nameB) {
-                return 1;
-            }
-            return 0;
-        });
+        this.conversionDataTypesForSelector.sort(this.sortCore);
     }
-
 
 }
