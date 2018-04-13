@@ -223,6 +223,7 @@
   "USER_AGENT": "User Agent",
   "VERIFY": "Transaction ID",
   "CONFIRMED_DATE": "Confirmation Time",
+  "ACTION_ID": "Action ID",
 
   "__SHOW POSTBACK__": "show-postback.component.html",
   "Postback Settings": "Postback Settings",

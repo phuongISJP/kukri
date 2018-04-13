@@ -234,6 +234,7 @@
   "USER_AGENT": "ตัวแทนผู้ใช้",
   "VERIFY": "Transaction ID",
   "CONFIRMED_DATE": "เวลาการอนุมัติ",
+  "ACTION_ID": "Action ID",
 
   "__SHOW SITE__": "show-site.component.html",
   "Category": "ประเภท",
