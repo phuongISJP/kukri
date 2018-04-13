@@ -6,13 +6,13 @@
         <label class="col-md-2 control-label">
           {{"Landing URL" | translate}}<br>
           <span *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0">
-	        ( {{"Accepted URL Formats" | translate}}
-	        <span class="help-tip">
-	          <a class="help-tip-icon">?</a>
-	          <span>
-	            <p *ngFor="let landingUrl of acceptedUrls.landingUrls">{{landingUrl.displayValue}}</p>
-	          </span>
-	        </span>)
+            ( {{"Accepted URL Formats" | translate}}
+            <span class="help-tip">
+              <a class="help-tip-icon">?</a>
+              <span>
+                <p *ngFor="let landingUrl of acceptedUrls.landingUrls">{{landingUrl.displayValue}}</p>
+              </span>
+            </span>)
           </span>
         </label>
         <div class="col-md-6 control-label">
@@ -39,7 +39,7 @@
             ( {{"Accepted URL Formats" | translate}}
             <span class="help-tip">
               <a class="help-tip-icon">?</a>
-              <span>  
+              <span>
                 <p *ngFor="let imageUrl of acceptedUrls.imageUrls">{{imageUrl.displayValue}}</p>
               </span>
             </span>)
@@ -52,9 +52,9 @@
         </div>
       </div>
       <div class="form-group">
-        <label class="col-md-2 control-label">{{"Caption" | translate}}</label>
+        <label class="col-md-2 control-label">{{"Anchor Text" | translate}}</label>
         <div class="col-md-6 control-label">
-          <input type="text" class="form-control" name="caption" [(ngModel)]="newCustomCreative.caption">
+          <input type="text" class="form-control" name="anchorText" [(ngModel)]="newCustomCreative.anchorText">
         </div>
       </div>
       <div class="form-group"></div>

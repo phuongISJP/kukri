@@ -49,9 +49,9 @@ export class ListTextLinksComponent {
         }
     }
 
-    customize( landingUrl: string, caption: string ) {
+    customize( landingUrl: string, anchorText: string ) {
         this.campaignTabService.closeTabs();
-        this.campaignTabService.selectCampaign( this.campaignId, this.campaignName, campaignTab.customCreatives, true, landingUrl, '', caption );
+        this.campaignTabService.selectCampaign( this.campaignId, this.campaignName, campaignTab.customCreatives, true, landingUrl, '', anchorText );
     }
 
     private showFailedAlert(){
