@@ -3,7 +3,7 @@ export class PostbackParameter {
     public name: string = '';
     public type: string = '';
 
-    constructor(type?: string, name?: string, value?: string) { 
+    constructor( type?: string, name?: string, value?: string ) {
         this.type = type;
         this.name = name;
         this.value = value;
@@ -16,5 +16,6 @@ export class Postback {
     public postbackEnabled: boolean;
     public postbackParameters: PostbackParameter[];
 
-    constructor() { }
+    constructor() {
+    }
 }
