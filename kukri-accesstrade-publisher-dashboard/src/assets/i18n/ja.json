@@ -234,6 +234,7 @@
   "USER_AGENT": "User Agent",
   "VERIFY": "トランザクションID",
   "CONFIRMED_DATE": "確定日時",
+  "ACTION_ID": "アクションID",
 
   "__SHOW SITE__": "show-site.component.html",
   "Category": "カテゴリ",
