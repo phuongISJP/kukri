@@ -292,7 +292,6 @@
   "Traffic Restrictions": "Pembatasan traffic",
   "Affiliated From": "Berafiliasi dengan",
   "Banner": "Banner",
-  "Text": "Teks",
   "Custom": "Custom",
   "Product Feed": "Product Feed",
   "SEO Content": "Konten SEO",
@@ -338,7 +337,7 @@
   "Landing URL": "URL Tujuan",
   "Accepted URL Formats": "Format URL diterima",
   "URL is not in accepted URL formats": "Format URL tidak tepat",
-  "Caption": "Keterangan",
+  "Anchor Text": "Anchor Text",
   "Image URL": "URL gambar",
   "Creative Name": "Nama Kreasi",
   "Generate": "Hasilkan",
@@ -510,7 +509,7 @@
   "faqAnswer7ID": "Komisi akan dibayarkan melalui transfer bank dalam rentang antara tanggal 15 hingga 30/31 setiap bulannya, dengan syarat nilai Komisi Disetujui yang terdapat dalam Laporan Bulanan mencapai sedikitnya Rp. {{param}}.",
   "faqQuestion8ID": "Ke mana saya harus menghubungi apabila ingin mengajukan pertanyaan lainnya?",
   "faqAnswer8ID": "Anda dapat menghubungi kami melalui layanan Chat yang tersedia pada hari kerja Senin - Jumat pukul 9.00-18.00. Anda juga dapat mengirimkan pertanyaan atau masukan kepada kami melalui email ke {{param}}.",
-  
+
   "faqQuestion1TH": "Apa yang harus dilakukan sebelum memulai?",
   "faqAnswer1TH": "Pertama-tama, Anda isi dan lengkapi Profil, yaitu Data Diri, Info Bank, dan Info Website. \n\n     1. Masuk ke seting akun > Profil \n     2. Masuk ke seting akun > Info Bank \n     3. Masuk ke seting akun > Info website \n\n     Selanjutnya, web/blog Anda akan direview oleh tim kami. Proses ini berlangsung selama 2 hari kerja. \n     Apabila diterima, Anda akan mendapat email pemberitahuan untuk aktivasi akun Anda, dan dapat mulai mendaftar campaign (iklan) pada menu Campaign.",
   "faqQuestion2TH": "Apakah saya diperbolehkan menambah lebih dari satu blog/website?",

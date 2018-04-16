@@ -293,7 +293,6 @@
   "Traffic Restrictions": "Traffic Restrictions",
   "Affiliated From": "Affiliated From",
   "Banner": "Banner",
-  "Text": "Text",
   "Custom": "Custom",
   "Product Feed": "Product Feed",
   "SEO Content": "SEO Content",
@@ -340,7 +339,7 @@
   "Landing URL": "Landing URL",
   "Accepted URL Formats": "Accepted URL Formats",
   "URL is not in accepted URL formats": "URL is not in accepted URL formats",
-  "Caption": "Caption",
+  "Anchor Text": "Anchor Text",
   "Image URL": "Image URL",
   "Creative Name": "Creative Name",
   "Generate": "Generate",
@@ -382,7 +381,7 @@
   "Product Feed URL": "Product Feed URL",
   "No product feed is available for this campaign.": "No product feed is available for this campaign.",
   "Download": "Download",
-  
+
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
   "Failed to show/copy the quick link.": "Failed to show/copy the quick link.",
   "show_quick_link_alert_success": "URL of {{show_quick_link_url}} has been copied.",
@@ -512,7 +511,7 @@
   "faqAnswer7ID": "Your monthly rewards will be transferred to the registered bank account between the 15th and the 31st of the month.\n     The minimum amount for bank transfer is {{param}} IDR.",
   "faqQuestion8ID": "How do I contact ACCESSTRADE?",
   "faqAnswer8ID": "You can send an email to {{param}}.\n     Live support chat is also available on the publisher dashboard from 9:00 to 18:00 on weekdays.",
-  
+
   "faqQuestion1TH": "What should I do before starting a promotion with ACCESSTRADE?",
   "faqAnswer1TH": "Please fill out your profile, bank account and add your website under 'Account Settings'.\n     \n     1. Go to 'Account Settings' > 'Profile' \n     2. Go to 'Account Settings' > 'Bank Account' \n     3. Go to 'Account Settings' > 'Sites' \n     \n     After your website has been approved, you can start to apply and promote campaigns.",
   "faqQuestion2TH": "Can I add two or more websites or blogs?",

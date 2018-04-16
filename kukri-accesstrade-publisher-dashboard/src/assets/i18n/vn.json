@@ -6,7 +6,7 @@
 
   "___ERROR___": "",
   "An error has occurred, so the application will be reloaded now. Sorry for the inconvenience.": "Phát sinh lỗi, hệ thống sẽ tự động khởi động lại trong giây lát. Chúng tôi xin lỗi vì sự bất tiện này.",
-  
+
   "__CONSTANT__": "",
   "DailyReport {}": "Báo cáo theo ngày {{periodFrom}}-{{periodTo}}",
   "MonthlyReport {}": "Báo cáo theo tháng {{periodFrom}}-{{periodTo}}",
@@ -292,7 +292,6 @@
   "Traffic Restrictions": "Hạn chế Traffic",
   "Affiliated From": "Affiliated",
   "Banner": "Banner ",
-  "Text": "Chữ",
   "Custom": "Tùy chỉnh",
   "Product Feed": "Danh mục sản phẩm",
   "SEO Content": "nội dung SEO",
@@ -338,7 +337,7 @@
   "Landing URL": "Landing URL",
   "Accepted URL Formats": "Chấp nhận định dạng URL",
   "URL is not in accepted URL formats": "URL không nằm trong những định dạng URL được chấp nhận",
-  "Caption": "Tiêu đề",
+  "Anchor Text": "Anchor Text",
   "Image URL": "URL hình ảnh",
   "Creative Name": "Tên Creative",
   "Generate": "Tạo ra",
