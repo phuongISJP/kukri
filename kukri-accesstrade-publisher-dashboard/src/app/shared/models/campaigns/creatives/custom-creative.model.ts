@@ -5,16 +5,16 @@ export class CustomCreative {
     name: string;
     landingUrl: string;
     imageUrl: string;
-    caption: string;
+    anchorText: string;
     preview: string;
     affiliateLink: string;
     textLink: string;
     imageLink: string;
     subIds: Item[] = [];
 
-    constructor( landingUrl: string = '', imageUrl: string = '', caption: string = '' ) {
+    constructor( landingUrl: string = '', imageUrl: string = '', anchorText: string = '' ) {
         this.landingUrl = landingUrl;
         this.imageUrl = imageUrl;
-        this.caption = caption;
+        this.anchorText = anchorText;
     }
 }

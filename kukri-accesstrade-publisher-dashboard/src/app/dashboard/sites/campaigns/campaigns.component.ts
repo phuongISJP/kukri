@@ -17,8 +17,8 @@ export class CampaignsComponent {
 
     constructor( private componentFactoryResolver: ComponentFactoryResolver, private campaignTabService: CampaignTabService ) {
         this.subscriptionSelectedCampaign = campaignTabService.selectedCampaign.subscribe(
-            ( selectedCampaign: { id: number, name: string, tab: string, isAffiliated: boolean, landingUrl: string, imageUrl: string, caption: string }) => {
-                this.showCampaignTabs( selectedCampaign.id, selectedCampaign.name, selectedCampaign.tab, selectedCampaign.isAffiliated, selectedCampaign.landingUrl, selectedCampaign.imageUrl, selectedCampaign.caption );
+            ( selectedCampaign: { id: number, name: string, tab: string, isAffiliated: boolean, landingUrl: string, imageUrl: string, anchorText: string }) => {
+                this.showCampaignTabs( selectedCampaign.id, selectedCampaign.name, selectedCampaign.tab, selectedCampaign.isAffiliated, selectedCampaign.landingUrl, selectedCampaign.imageUrl, selectedCampaign.anchorText );
             });
 
         this.subscriptionClosedTabs = campaignTabService.closedTabs.subscribe(
@@ -27,7 +27,7 @@ export class CampaignsComponent {
             });
     }
 
-    showCampaignTabs( id: number, name: string, tab: string, isAffiliated: boolean, landingUrl: string, imageUrl: string, caption: string ) {
+    showCampaignTabs( id: number, name: string, tab: string, isAffiliated: boolean, landingUrl: string, imageUrl: string, anchorText: string ) {
         let componentFactory: ComponentFactory<any> = this.componentFactoryResolver.resolveComponentFactory( CampaignTabsComponent );
         let componentRef = this.viewContainerRef.createComponent( componentFactory );
         ( componentRef.instance ).campaignId = id;
@@ -36,7 +36,7 @@ export class CampaignsComponent {
         ( componentRef.instance ).isAffiliatedCampaign = isAffiliated;
 
         if ( tab == campaignTab.customCreatives ) {
-            ( componentRef.instance ).newCustomCreative = new CustomCreative( landingUrl, imageUrl, caption );
+            ( componentRef.instance ).newCustomCreative = new CustomCreative( landingUrl, imageUrl, anchorText );
         }
     }
 
