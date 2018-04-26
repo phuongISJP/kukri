@@ -141,7 +141,7 @@ export class ReportService {
             }
         }
 
-        return this.apiService.getData( `/v1/new/publishers/me/reports/custom?${parameters.join( apiParamSeparator )}` );
+        return this.apiService.getData( `/v1/publishers/me/new/reports/custom?${parameters.join( apiParamSeparator )}` );
     }
 
     getSummaryReport(): Observable<SummaryReports> {
