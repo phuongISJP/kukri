@@ -149,6 +149,12 @@
                   {{"Custom" | translate}}
                 </a>
               </li>
+              <li>
+                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/custom/new">
+                  <i class="ion ion-search"></i>
+                  {{"New Custom" | translate}}
+                </a>
+              </li>
             </ul>
           </li>
           <li>
