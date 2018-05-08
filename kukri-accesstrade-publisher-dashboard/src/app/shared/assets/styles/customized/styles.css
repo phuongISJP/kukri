@@ -222,10 +222,6 @@
 .dropdown ul.dropdown-menu {
   min-width: 100%;
 }
-.site-menu-scrollable {
-  max-height: 250px;
-  overflow-y: scroll;
-}
 
 /*
   Chart styles.
@@ -549,4 +545,8 @@ pre.pre-wrapped {
   white-space: -pre-wrap;      /* Opera 4-6 */
   white-space: -o-pre-wrap;    /* Opera 7 */
   word-wrap: break-word;
+}
+.height250-scrollable {
+  max-height: 250px;
+  overflow-y: scroll;
 }

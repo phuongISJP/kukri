@@ -11,7 +11,7 @@
               {{currentSite.name}}
               <span class="caret"></span>
             </button>
-            <ul class="dropdown-menu site-menu-scrollable">
+            <ul class="dropdown-menu height250-scrollable">
               <li *ngFor="let site of sites">
                 <a (click)="selectSite(site.id)">{{site.name}}</a>
               </li>
