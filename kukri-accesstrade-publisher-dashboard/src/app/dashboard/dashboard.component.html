@@ -120,6 +120,12 @@
                 </a>
               </li>
               <li>
+                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/monthly">
+                  <i class="ion ion-android-calendar"></i>
+                  {{"New Monthly" | translate}}
+                </a>
+              </li>
+              <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/campaign">
                   <i class="ion ion-speakerphone"></i>
                   {{"Campaign" | translate}}
@@ -150,7 +156,7 @@
                 </a>
               </li>
               <li>
-                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/custom/new">
+                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/custom">
                   <i class="ion ion-search"></i>
                   {{"New Custom" | translate}}
                 </a>
