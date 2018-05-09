@@ -9,6 +9,8 @@ import { DailyReportComponent } from './daily-report/daily-report.component';
 import { MonthlyReportComponent } from './monthly-report/monthly-report.component';
 import { CustomReportComponent } from './custom-report/custom-report.component';
 import { ConversionReportComponent } from './conversion-report/conversion-report.component';
+import { NewCustomReportComponent } from './new-custom-report/custom-report.component';
+import { NewMonthlyReportComponent } from './new-monthly-report/monthly-report.component';
 export const ReportsRoutes: Routes = [
     {
         path: 'reports',
@@ -60,8 +62,18 @@ export const ReportsRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
+                path: 'new/monthly',
+                component: NewMonthlyReportComponent,
+                pathMatch: 'full'
+            },
+            {
                 path: 'custom',
                 component: CustomReportComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'new/custom',
+                component: NewCustomReportComponent,
                 pathMatch: 'full'
             },
             {

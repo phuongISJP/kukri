@@ -223,3 +223,6 @@
 .page-dashboard .todo .todo-foot > .right > .remaining:active {
   box-shadow: none;
 }
+.page-dashboard {
+  min-height: 330px;
+}

@@ -93,7 +93,7 @@
 /*
   Icon styles.
 */
-.btn-primary.icon, 
+.btn-primary.icon,
 .btn-success.icon,
 .btn-warning.icon,
 .btn-danger.icon,
@@ -103,7 +103,7 @@
   padding: 0;
   font-size: 24px;
 }
-.btn-primary.icon.small, 
+.btn-primary.icon.small,
 .btn-success.icon.small,
 .btn-warning.icon.small,
 .btn-danger.icon.small,
@@ -147,7 +147,7 @@
 
 
 /*
-  Loader styles. 
+  Loader styles.
 */
 .loader {
     position: fixed;
@@ -271,7 +271,7 @@
 .carousel {
   margin: 5px 10px;
 }
-.carousel-inner > .item > img, 
+.carousel-inner > .item > img,
 .carousel-inner > .item > a > img{
   margin: auto;
 }
@@ -405,8 +405,8 @@ tr.google-visualization-table-tr-odd > td.google-visualization-table-td {
     export controller end
  */
 @-webkit-keyframes helpTipFadeIn {
-  0% { 
-    opacity:0; 
+  0% {
+    opacity:0;
     transform: scale(0.6);
   }
 
@@ -495,7 +495,7 @@ div.wrapper {
 .panel-heading-accordion {
   background-color: #b0bec5;
   color: white;
-  cursor: pointer;  
+  cursor: pointer;
 }
 h5.panel-title {
   font-weight: bold;
@@ -545,4 +545,8 @@ pre.pre-wrapped {
   white-space: -pre-wrap;      /* Opera 4-6 */
   white-space: -o-pre-wrap;    /* Opera 7 */
   word-wrap: break-word;
+}
+.height250-scrollable {
+  max-height: 250px;
+  overflow-y: scroll;
 }

@@ -82,6 +82,29 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/reports/monthly?${parameters.join( apiParamSeparator )}` );
     }
 
+    getNewMonthlyReport( siteId: number, conditions: MonthlyReportConditions, isInMonthRangeComparison: boolean ): Observable<MonthlyReports> {
+        let parameters: string[] = [
+            `siteId=${siteId}`,
+            `fromMonth=${conditions.fromMonth}`,
+            `toMonth=${conditions.toMonth}`,
+            `periodBase=${conditions.selectedPeriodBase}`];
+
+        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
+            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        }
+
+        if ( isInMonthRangeComparison ) {
+            parameters.push( `compareFromMonth=${conditions.compareFromMonth}` );
+            parameters.push( `compareToMonth=${conditions.compareToMonth}` );
+        }
+
+        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
+            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
+        }
+
+        return this.apiService.getData( `/v1/publishers/me/new/reports/monthly?${parameters.join( apiParamSeparator )}` );
+    }
+
     getCustomReport( siteId: number, conditions: CustomReportConditions, isInDateRangeComparison: boolean ): Observable<CustomReports> {
         let parameters: string[] = [
             `siteId=${siteId}`,
@@ -111,6 +134,37 @@ export class ReportService {
         }
 
         return this.apiService.getData( `/v1/publishers/me/reports/custom?${parameters.join( apiParamSeparator )}` );
+    }
+
+    getNewCustomReport( siteId: number, conditions: CustomReportConditions, isInDateRangeComparison: boolean ): Observable<CustomReports> {
+        let parameters: string[] = [
+            `siteId=${siteId}`,
+            `fromDate=${conditions.fromDate}`,
+            `toDate=${conditions.toDate}`,
+            `periodBase=${conditions.selectedPeriodBase}`];
+
+        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
+            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        }
+
+        if ( conditions.selectedDeviceType != deviceType.all ) {
+            parameters.push( `deviceType=${conditions.selectedDeviceType}` );
+        }
+
+        if ( isInDateRangeComparison ) {
+            parameters.push( `compareFromDate=${conditions.compareFromDate}` );
+            parameters.push( `compareToDate=${conditions.compareToDate}` );
+        }
+
+        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
+            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
+
+            if ( conditions.selectedCreativeId && Number( conditions.selectedCreativeId ) > 0 ) {
+                parameters.push( `creativeId=${conditions.selectedCreativeId}` );
+            }
+        }
+
+        return this.apiService.getData( `/v1/publishers/me/new/reports/custom?${parameters.join( apiParamSeparator )}` );
     }
 
     getSummaryReport(): Observable<SummaryReports> {
