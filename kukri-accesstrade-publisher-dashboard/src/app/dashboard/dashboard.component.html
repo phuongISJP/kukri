@@ -94,7 +94,7 @@
               </li>
             </ul>
           </li>
-          <li *ngIf="hasApprovedSite" class="dropdown">
+          <li *ngIf="hasApprovedSite == true" class="dropdown">
             <a href="javascript:;" data-toggle="dropdown">
               <i class="ion ion-pie-graph"></i>
               <span class="text">{{"Reports" | translate}}</span>
@@ -119,7 +119,7 @@
                   {{"Monthly" | translate}}
                 </a>
               </li>
-              <li>
+              <li *ngIf="reportAbTestingEnabled == true">
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/monthly">
                   <i class="ion ion-android-calendar"></i>
                   {{"New Monthly" | translate}}
@@ -155,7 +155,7 @@
                   {{"Custom" | translate}}
                 </a>
               </li>
-              <li>
+              <li *ngIf="reportAbTestingEnabled">
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/custom">
                   <i class="ion ion-search"></i>
                   {{"New Custom" | translate}}

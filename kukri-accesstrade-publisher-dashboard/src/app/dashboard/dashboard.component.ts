@@ -3,8 +3,8 @@ import { Component } from '@angular/core';
 import { siteStatus, availableLanguages, localStorageName } from "../shared/constants";
 import { Site } from "../shared/models";
 import { AuthService, SiteService } from '../shared/services';
-import { TranslateService } from 'ng2-translate';
 import { LocalizationService } from "../shared/services/common/localization.service";
+import { env } from "../../environments/environment";
 
 @Component( {
     selector: 'body',
@@ -18,11 +18,11 @@ export class DashboardComponent {
     hasApprovedSite: boolean = false;
     currentLanguageName: string;
     langAvailable:{};
+    reportAbTestingEnabled = env.reportAbTestingEnabled;
 
     constructor(
         private siteService: SiteService,
         private authService: AuthService,
-        private translate: TranslateService,
         private localizationService: LocalizationService) {
         this.langAvailable = availableLanguages;
     }
