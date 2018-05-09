@@ -18,7 +18,7 @@ export class DashboardComponent {
     hasApprovedSite: boolean = false;
     currentLanguageName: string;
     langAvailable:{};
-    reportAbTestingEnabled = env.reportAbTestingEnabled;
+    reportAbTestingEnabled: boolean = env.reportAbTestingEnabled;
 
     constructor(
         private siteService: SiteService,
