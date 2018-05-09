@@ -119,7 +119,7 @@
                   {{"Monthly" | translate}}
                 </a>
               </li>
-              <li>
+              <li *ngIf="reportAbTestingEnabled">
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/monthly">
                   <i class="ion ion-android-calendar"></i>
                   {{"New Monthly" | translate}}
@@ -155,7 +155,7 @@
                   {{"Custom" | translate}}
                 </a>
               </li>
-              <li>
+              <li *ngIf="reportAbTestingEnabled">
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/custom">
                   <i class="ion ion-search"></i>
                   {{"New Custom" | translate}}
