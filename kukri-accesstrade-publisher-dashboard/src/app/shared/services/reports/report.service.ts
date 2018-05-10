@@ -59,6 +59,29 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/reports/custom?${parameters.join( apiParamSeparator )}` );
     }
 
+    getNewDailyReport( siteId: number, conditions: DailyReportConditions, isInDateRangeComparison: boolean ): Observable<DailyReports> {
+        let parameters: string[] = [
+            `siteId=${siteId}`,
+            `fromDate=${conditions.fromDate}`,
+            `toDate=${conditions.toDate}`,
+            `periodBase=${conditions.selectedPeriodBase}`];
+
+        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
+            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        }
+
+        if ( isInDateRangeComparison ) {
+            parameters.push( `compareFromDate=${conditions.compareFromDate}` );
+            parameters.push( `compareToDate=${conditions.compareToDate}` );
+        }
+
+        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
+            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
+        }
+
+        return this.apiService.getData( `/v1/publishers/me/new/reports/custom?${parameters.join( apiParamSeparator )}` );
+    }
+
     getMonthlyReport( siteId: number, conditions: MonthlyReportConditions, isInMonthRangeComparison: boolean ): Observable<MonthlyReports> {
         let parameters: string[] = [
             `siteId=${siteId}`,
@@ -170,7 +193,7 @@ export class ReportService {
     getSummaryReport(): Observable<SummaryReports> {
         return this.apiService.getData( `/v1/publishers/me/reports/summary` );
     }
-    
+
     getConversionReport( siteId: number, conditions: ConversionReportConditions ): Observable<ConversionReport[]> {
         let parameters: string[] = [
                                     `siteId=${siteId}`,
@@ -180,14 +203,14 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all){
             parameters.push(`conversionStatuses=${conditions.selectedConversionStatus}`);
         }
-    
+
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
             parameters.push( `campaignId=${conditions.selectedCampaignId}` );
         }
-        
+
         return this.apiService.getData(`/v1/publishers/me/reports/conversion?${parameters.join( apiParamSeparator )}`);
     }
-    
+
     getCreativeReport( siteId: number, conditions: CreativeReportConditions ): Observable<CreativeReport[]> {
         let parameters: string[] = [
             `siteId=${siteId}`,
@@ -237,7 +260,7 @@ export class ReportService {
 
         return this.apiService.getData( `/v1/publishers/me/reports/monthly/device?${parameters.join( apiParamSeparator )}` );
     }
-    
+
     getDailyDeviceReport( siteId: number, conditions: DailyDeviceReportConditions ): Observable<DailyDeviceReport[]> {
         let parameters: string[] = [
             `siteId=${siteId}`,
@@ -255,7 +278,7 @@ export class ReportService {
 
         return this.apiService.getData( `/v1/publishers/me/reports/daily/device?${parameters.join( apiParamSeparator )}` );
     }
-    
+
     getDailyCreativeReport( siteId: number, conditions: DailyCreativeReportConditions, isInDateRangeComparison: boolean ): Observable<DailyCreativeReports> {
         let parameters: string[] = [
             `siteId=${siteId}`,
@@ -341,12 +364,12 @@ export class ReportService {
          }
          return reportWithFlattenedProperty;
      }
-  
+
       /**
-       * Get all properties from  originalPropertyToFlatten and all properties from originalReportItem except originalPropertyToFlattenRecord 
-       * @param {Object} originalPropertyToFlattenRecord - 1 record of un-flattened data; 
+       * Get all properties from  originalPropertyToFlatten and all properties from originalReportItem except originalPropertyToFlattenRecord
+       * @param {Object} originalPropertyToFlattenRecord - 1 record of un-flattened data;
        * @param {Object} originalReportItem - 1 record of Report data
-       * @param {string} propertyToFlatten - un-flattened property name 
+       * @param {string} propertyToFlatten - un-flattened property name
        * @return {Object} - return a flattened record
        */
       getFlattenedProperties( originalPropertyToFlatten: Object, originalReportItem: Object, propertyToFlatten: string ) {
@@ -404,4 +427,3 @@ export class ReportService {
 
 }
 
- 

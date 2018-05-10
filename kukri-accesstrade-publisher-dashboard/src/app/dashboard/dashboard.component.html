@@ -113,6 +113,12 @@
                   {{"Daily" | translate}}
                 </a>
               </li>
+              <li *ngIf="reportAbTestingEnabled">
+                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/daily">
+                  <i class="ion ion-android-alarm-clock"></i>
+                  {{"New Daily" | translate}}
+                </a>
+              </li>
               <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/monthly">
                   <i class="ion ion-android-calendar"></i>
