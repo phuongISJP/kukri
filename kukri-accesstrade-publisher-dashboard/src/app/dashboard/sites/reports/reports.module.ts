@@ -15,6 +15,7 @@ import { NewMonthlyReportModule } from './new-monthly-report/monthly-report.modu
 import { CustomReportModule } from './custom-report/custom-report.module';
 import { NewCustomReportModule } from './new-custom-report/custom-report.module';
 import { ConversionReportModule } from './conversion-report/conversion-report.module';
+import { NewConversionReportModule } from './new-conversion-report/conversion-report.module';
 
 import { ReportService, GoogleChartsService, SiteService, CreativeService, CheckboxService } from '../../../shared/services';
 import { CheckboxNamesPipe, CheckboxFilterPipe } from '../../../shared/pipes';
@@ -36,7 +37,8 @@ import { LocalizationService } from "../../../shared/services/common/localizatio
         ConversionReportModule,
         NewCustomReportModule,
         NewMonthlyReportModule,
-        NewDailyReportModule
+        NewDailyReportModule,
+        NewConversionReportModule
     ],
     providers: [ReportService, GoogleChartsService, SiteService, CreativeService, CheckboxService, CheckboxNamesPipe, CheckboxFilterPipe, DatePipe, PercentPipe, LocalizationService],
     declarations: [ReportsComponent],
