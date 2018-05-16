@@ -6,6 +6,7 @@ import { ReportsComponent } from './reports.component';
 import { DailyDeviceReportModule } from './device-report/daily-device-report.module';
 import { MonthlyDeviceReportModule } from './device-report/monthly-device-report.module';
 import { CampaignReportModule } from './campaign-report/campaign-report.module';
+import { NewCampaignReportModule } from './new-campaign-report/campaign-report.module';
 import { CreativeReportModule } from './creative-report/creative-report.module';
 import { DailyCreativeReportModule } from './creative-report/daily-creative-report.module';
 import { DailyReportModule } from './daily-report/daily-report.module';
@@ -36,7 +37,8 @@ import { LocalizationService } from "../../../shared/services/common/localizatio
         ConversionReportModule,
         NewCustomReportModule,
         NewMonthlyReportModule,
-        NewDailyReportModule
+        NewDailyReportModule,
+        NewCampaignReportModule
     ],
     providers: [ReportService, GoogleChartsService, SiteService, CreativeService, CheckboxService, CheckboxNamesPipe, CheckboxFilterPipe, DatePipe, PercentPipe, LocalizationService],
     declarations: [ReportsComponent],
