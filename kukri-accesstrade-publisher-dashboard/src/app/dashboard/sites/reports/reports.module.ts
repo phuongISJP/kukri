@@ -18,7 +18,8 @@ import { ConversionReportModule } from './conversion-report/conversion-report.mo
 
 import { ReportService, GoogleChartsService, SiteService, CreativeService, CheckboxService } from '../../../shared/services';
 import { CheckboxNamesPipe, CheckboxFilterPipe } from '../../../shared/pipes';
-import { LocalizationService } from "../../../shared/services/common/localization.service";
+import { LocalizationService } from '../../../shared/services/common/localization.service';
+import { NewDailyDeviceReportModule } from './device-report/new-daily-device-report/daily-device-report.module';
 
 
 @NgModule({
@@ -36,7 +37,8 @@ import { LocalizationService } from "../../../shared/services/common/localizatio
         ConversionReportModule,
         NewCustomReportModule,
         NewMonthlyReportModule,
-        NewDailyReportModule
+        NewDailyReportModule,
+        NewDailyDeviceReportModule
     ],
     providers: [ReportService, GoogleChartsService, SiteService, CreativeService, CheckboxService, CheckboxNamesPipe, CheckboxFilterPipe, DatePipe, PercentPipe, LocalizationService],
     declarations: [ReportsComponent],
