@@ -294,7 +294,7 @@ export class ReportService {
             parameters.push( `campaignId=${conditions.selectedCampaignId}` );
         }
 
-        return this.apiService.getData( `/v1/publishers/me/reports/daily/device/new?${parameters.join( apiParamSeparator )}` );
+        return this.apiService.getData( `/v1/publishers/me/new/reports/daily/device?${parameters.join( apiParamSeparator )}` );
     }
 
     getDailyCreativeReport( siteId: number, conditions: DailyCreativeReportConditions, isInDateRangeComparison: boolean ): Observable<DailyCreativeReports> {
