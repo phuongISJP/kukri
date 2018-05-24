@@ -107,6 +107,12 @@
                   {{"Conversion" | translate}}
                 </a>
               </li>
+              <li *ngIf="reportAbTestingEnabled">
+                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/conversion">
+                  <i class="ion ion-android-cart"></i>
+                  {{"New Conversion" | translate}}
+                </a>
+              </li>
               <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/daily">
                   <i class="ion ion-android-alarm-clock"></i>
@@ -135,6 +141,12 @@
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/campaign">
                   <i class="ion ion-speakerphone"></i>
                   {{"Campaign" | translate}}
+                </a>
+              </li>
+              <li *ngIf="reportAbTestingEnabled">
+                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/campaign">
+                  <i class="ion ion-speakerphone"></i>
+                  {{"New Campaign" | translate}}
                 </a>
               </li>
               <li>

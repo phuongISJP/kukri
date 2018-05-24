@@ -6,6 +6,7 @@ import { ReportsComponent } from './reports.component';
 import { DailyDeviceReportModule } from './device-report/daily-device-report.module';
 import { MonthlyDeviceReportModule } from './device-report/monthly-device-report.module';
 import { CampaignReportModule } from './campaign-report/campaign-report.module';
+import { NewCampaignReportModule } from './new-campaign-report/campaign-report.module';
 import { CreativeReportModule } from './creative-report/creative-report.module';
 import { DailyCreativeReportModule } from './creative-report/daily-creative-report.module';
 import { DailyReportModule } from './daily-report/daily-report.module';
@@ -15,6 +16,7 @@ import { NewMonthlyReportModule } from './new-monthly-report/monthly-report.modu
 import { CustomReportModule } from './custom-report/custom-report.module';
 import { NewCustomReportModule } from './new-custom-report/custom-report.module';
 import { ConversionReportModule } from './conversion-report/conversion-report.module';
+import { NewConversionReportModule } from './new-conversion-report/conversion-report.module';
 
 import { ReportService, GoogleChartsService, SiteService, CreativeService, CheckboxService } from '../../../shared/services';
 import { CheckboxNamesPipe, CheckboxFilterPipe } from '../../../shared/pipes';
@@ -38,7 +40,9 @@ import { NewDailyDeviceReportModule } from './device-report/new-daily-device-rep
         NewCustomReportModule,
         NewMonthlyReportModule,
         NewDailyReportModule,
-        NewDailyDeviceReportModule
+        NewDailyDeviceReportModule,
+        NewConversionReportModule,
+        NewCampaignReportModule
     ],
     providers: [ReportService, GoogleChartsService, SiteService, CreativeService, CheckboxService, CheckboxNamesPipe, CheckboxFilterPipe, DatePipe, PercentPipe, LocalizationService],
     declarations: [ReportsComponent],

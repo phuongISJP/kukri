@@ -211,6 +211,23 @@ export class ReportService {
         return this.apiService.getData(`/v1/publishers/me/reports/conversion?${parameters.join( apiParamSeparator )}`);
     }
 
+    getNewConversionReport( siteId: number, conditions: ConversionReportConditions ): Observable<ConversionReport[]> {
+        let parameters: string[] = [
+                                    `siteId=${siteId}`,
+                                    `fromDate=${conditions.fromDate}`,
+                                    `toDate=${conditions.toDate}`,
+                                    `periodBase=${conditions.selectedPeriodBase}`];
+        if (conditions.selectedConversionStatus != conversionStatus.all){
+            parameters.push(`conversionStatuses=${conditions.selectedConversionStatus}`);
+        }
+
+        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
+            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
+        }
+
+        return this.apiService.getData(`/v1/publishers/me/new/reports/conversion?${parameters.join( apiParamSeparator )}`);
+    }
+
     getCreativeReport( siteId: number, conditions: CreativeReportConditions ): Observable<CreativeReport[]> {
         let parameters: string[] = [
             `siteId=${siteId}`,
@@ -241,6 +258,20 @@ export class ReportService {
         }
 
         return this.apiService.getData( `/v1/publishers/me/reports/campaign?${parameters.join( apiParamSeparator )}` );
+    }
+
+    getNewCampaignReport( siteId: number, conditions: CampaignReportConditions ): Observable<CampaignReport[]> {
+        let parameters: string[] = [
+            `siteId=${siteId}`,
+            `fromDate=${conditions.fromDate}`,
+            `toDate=${conditions.toDate}`,
+            `periodBase=${conditions.selectedPeriodBase}`];
+
+        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
+            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        }
+
+        return this.apiService.getData( `/v1/publishers/me/new/reports/campaign?${parameters.join( apiParamSeparator )}` );
     }
 
     getMonthlyDeviceReport( siteId: number, conditions: MonthlyDeviceReportConditions ): Observable<MonthlyDeviceReport[]> {

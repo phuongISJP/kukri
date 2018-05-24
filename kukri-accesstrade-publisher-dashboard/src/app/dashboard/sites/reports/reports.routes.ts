@@ -12,7 +12,9 @@ import { ConversionReportComponent } from './conversion-report/conversion-report
 import { NewCustomReportComponent } from './new-custom-report/custom-report.component';
 import { NewMonthlyReportComponent } from './new-monthly-report/monthly-report.component';
 import { NewDailyReportComponent } from './new-daily-report/daily-report.component';
-import { NewDailyDeviceReportComponent } from "./device-report/new-daily-device-report/daily-device-report.component";
+import { NewDailyDeviceReportComponent } from './device-report/new-daily-device-report/daily-device-report.component';
+import { NewConversionReportComponent } from './new-conversion-report/conversion-report.component';
+import { NewCampaignReportComponent } from './new-campaign-report/campaign-report.component';
 export const ReportsRoutes: Routes = [
     {
         path: 'reports',
@@ -64,6 +66,11 @@ export const ReportsRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
+                path: 'new/campaign',
+                component: NewCampaignReportComponent,
+                pathMatch: 'full'
+            },
+            {
                 path: 'daily',
                 component: DailyReportComponent,
                 pathMatch: 'full'
@@ -96,6 +103,11 @@ export const ReportsRoutes: Routes = [
             {
                 path: 'conversion',
                 component: ConversionReportComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'new/conversion',
+                component: NewConversionReportComponent,
                 pathMatch: 'full'
             }
         ]
