@@ -55,6 +55,12 @@
               <span class="text">{{"Dashboard" | translate}}</span>
             </a>
           </li>
+          <li *ngIf="reportAbTestingEnabled">
+            <a (click)="$event.stopPropagation();" routerLink="/new/dashboard">
+              <i class="ion ion-arrow-graph-up-right"></i>
+              <span class="text">{{"New Dashboard" | translate}}</span>
+            </a>
+          </li>
           <li *ngIf="hasApprovedSite" class="dropdown">
             <a href="javascript:;" data-toggle="dropdown">
               <i class="ion ion-speakerphone"></i>

@@ -194,6 +194,10 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/reports/summary` );
     }
 
+    getNewSummaryReport(): Observable<SummaryReports> {
+        return this.apiService.getData( `/v1/publishers/me/new/reports/summary` );
+    }
+
     getConversionReport( siteId: number, conditions: ConversionReportConditions ): Observable<ConversionReport[]> {
         let parameters: string[] = [
                                     `siteId=${siteId}`,
