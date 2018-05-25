@@ -30,13 +30,7 @@ export const DashboardRoutes: Route[] = [
         path: 'new/dashboard',
         component: DashboardComponent,
         children: [
-            ...SitesRoutes,
-            ...AccountSettingsRoutes,
             ...NewTopRoutes,
-            ...PaymentsRoutes,
-            ...SupportRoutes,
-            ...FaqRoutes,
-            ...AboutUsRoutes
         ],
         canActivate: [GuardService]
     }
