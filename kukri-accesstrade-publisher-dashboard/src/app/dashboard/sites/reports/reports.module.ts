@@ -20,7 +20,8 @@ import { NewConversionReportModule } from './new-conversion-report/conversion-re
 
 import { ReportService, GoogleChartsService, SiteService, CreativeService, CheckboxService } from '../../../shared/services';
 import { CheckboxNamesPipe, CheckboxFilterPipe } from '../../../shared/pipes';
-import { LocalizationService } from "../../../shared/services/common/localization.service";
+import { LocalizationService } from '../../../shared/services/common/localization.service';
+import { NewDailyDeviceReportModule } from './device-report/new-daily-device-report/daily-device-report.module';
 
 
 @NgModule({
@@ -39,6 +40,7 @@ import { LocalizationService } from "../../../shared/services/common/localizatio
         NewCustomReportModule,
         NewMonthlyReportModule,
         NewDailyReportModule,
+        NewDailyDeviceReportModule,
         NewConversionReportModule,
         NewCampaignReportModule
     ],

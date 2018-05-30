@@ -314,6 +314,24 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/reports/daily/device?${parameters.join( apiParamSeparator )}` );
     }
 
+    getNewDailyDeviceReport( siteId: number, conditions: DailyDeviceReportConditions ): Observable<DailyDeviceReport[]> {
+        let parameters: string[] = [
+            `siteId=${siteId}`,
+            `fromDate=${conditions.fromDate}`,
+            `toDate=${conditions.toDate}`,
+            `periodBase=${conditions.selectedPeriodBase}`];
+
+        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
+            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        }
+
+        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
+            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
+        }
+
+        return this.apiService.getData( `/v1/publishers/me/new/reports/daily/device?${parameters.join( apiParamSeparator )}` );
+    }
+
     getDailyCreativeReport( siteId: number, conditions: DailyCreativeReportConditions, isInDateRangeComparison: boolean ): Observable<DailyCreativeReports> {
         let parameters: string[] = [
             `siteId=${siteId}`,

@@ -1,0 +1,164 @@
+import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import {
+    DailyDeviceReport,
+    DailyDeviceReportConditions,
+    GoogleTableOptions
+} from '../../../../../shared/models';
+import {
+    reportColumnName,
+    localStorageName,
+    exportFileLocalizationNames,
+    dailyDeviceReportChartSeriesNames,
+    reportChartSeriesByConfirmationDate,
+    dailyDeviceReportTableColumnNames,
+    defaultPeriodForDailyReport,
+    dailyDeviceReportTableColumnNamesByConfirmationDate
+} from '../../../../../shared/constants';
+import {
+    ReportService,
+    CampaignService,
+    SiteService,
+    CreativeService,
+    GoogleChartsService,
+    DateRangePickerService,
+    MomentService,
+    FileService,
+    LocalizationService,
+} from '../../../../../shared/services';
+import { DateBasedReportComponent } from '../../date-based-report.component';
+import { TranslateService } from 'ng2-translate';
+import { periodBase } from '../../../../../shared/constants/reports/report-conditions';
+
+@Component( {
+    templateUrl: 'daily-device-report.component.html'
+} )
+
+export class NewDailyDeviceReportComponent extends DateBasedReportComponent {
+    conditions: DailyDeviceReportConditions;
+    periodBase = periodBase;
+
+    // Goolge charts table
+    report: DailyDeviceReport[];
+    tableOptions: GoogleTableOptions;
+
+    // Goolge charts chart
+    chartMajorAxis: string;
+    chartSeriesName: string;
+    chartSeriesNames: string[];
+    chartOptions: GoogleTableOptions;
+    currentTablePageSize: number;
+    dailyDeviceReportTableColumnNames = dailyDeviceReportTableColumnNames;
+    exportFileLocalizationNames = exportFileLocalizationNames;
+    needToBeFlattenedReportPropertyName: string = 'report';
+
+    constructor( private route: ActivatedRoute,
+                 creativeService: CreativeService,
+                 siteService: SiteService,
+                 campaignService: CampaignService,
+                 dateRangePickerService: DateRangePickerService,
+                 momentService: MomentService,
+                 private translate: TranslateService,
+                 protected googleChartsService: GoogleChartsService,
+                 protected reportService: ReportService,
+                 protected localizationService: LocalizationService,
+                 protected fileService: FileService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
+
+        this.chartMajorAxis = reportColumnName[ reportColumnName.date ];
+        this.chartSeriesName = reportColumnName[ reportColumnName.clicks ];
+    }
+
+    ngOnInit() {
+        this.initConditions();
+        this.loadCampaigns();
+        this.updateReportTableAndChartOnLanguageChange();
+
+        this.route.params.subscribe( params => {
+            let month: string = params[ 'month' ];
+
+            if ( month ) {
+                this.loadConditions( localStorageName.monthlyDeviceReport );
+                this.conditions.fromDate = this.momentService.getStartDateOfMonth( month );
+                this.conditions.toDate = this.momentService.getEndDateOfMonthByGivenDate( this.conditions.fromDate );
+                this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
+                this.showReport();
+            } else {
+                this.loadConditions( localStorageName.dailyDeviceReport );
+                this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
+            }
+        } );
+    }
+
+    initConditions() {
+        let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
+        let toDate: string = this.momentService.getDateToday();
+        this.conditions = new DailyDeviceReportConditions( fromDate, toDate );
+    }
+
+    onChartSeriesChanged( selectedChartSeriesName: string ) {
+        this.chartSeriesName = selectedChartSeriesName;
+        this.drawLineChart();
+    }
+
+    showReport() {
+        this.isLoading = true;
+        if ( this.conditions.selectedPeriodBase == periodBase.conversionDate ) {
+            this.dailyDeviceReportTableColumnNames = dailyDeviceReportTableColumnNames;
+            this.chartSeriesNames = dailyDeviceReportChartSeriesNames;
+        } else {
+            this.dailyDeviceReportTableColumnNames = dailyDeviceReportTableColumnNamesByConfirmationDate;
+            this.chartSeriesNames = reportChartSeriesByConfirmationDate;
+            this.chartSeriesName = reportColumnName[ reportColumnName.conversions ];
+        }
+        this.reportService.getNewDailyDeviceReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
+            ( monthlyDeviceReports: DailyDeviceReport[] ) => {
+                this.report = monthlyDeviceReports;
+                this.saveConditions( localStorageName.dailyDeviceReport );
+                if ( !this.report || this.report.length == 0 ) {
+                    this.isLoading = false;
+                    return;
+                }
+
+                this.drawTable();
+                this.drawLineChart();
+
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
+    }
+
+    drawTable() {
+        this.tableOptions = this.googleChartsService.getDailyDeviceTableOptions( this.report, this.dailyDeviceReportTableColumnNames );
+        this.currentTablePageSize = this.tableOptions.options.pageSize;
+    }
+
+    drawLineChart() {
+        this.chartOptions = this.googleChartsService.getDailyDeviceLineChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName );
+    }
+
+    setTablePageSize( size: number ): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
+    }
+
+    updateReportTableAndChartOnLanguageChange() {
+        this.translate.onLangChange.subscribe( () => {
+            if ( this.tableOptions ) {
+                this.drawTable();
+                this.drawLineChart();
+            }
+        } );
+    }
+
+    changePendingStatusToAll() {
+        if ( this.conditions.selectedConversionStatus == this.conversionStatus.pending ) {
+            this.conditions.selectedConversionStatus = this.conversionStatus.all;
+        }
+    }
+
+}
