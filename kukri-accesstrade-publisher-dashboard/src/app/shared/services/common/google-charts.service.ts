@@ -231,6 +231,30 @@ export class GoogleChartsService {
     }
 
     /**
+     * Get google charts creative table options.
+     * @param {CreativeReport[]} reports - A json array.
+     * @param {string[]} creativeReportTableColumnNames - A json array.
+     * @return {GoogleTableOptions}  Generated google charts creative table options.
+     */
+    getNewCreativeTableOptions( reports: CreativeReport[], creativeReportTableColumnNames: string[] ): GoogleTableOptions {
+        let data: any[][] = this.jsonArrayToNewCreativeDataTable( reports, creativeReportTableColumnNames );
+
+        let percentageColumnIndexNumbers: number[] = this.getPercentageColumnIndexes( creativeReportTableColumnNames );
+        this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
+        let stringIndexNumbers: number[] = this.getStringColumnIndexes( creativeReportTableColumnNames );
+        this.formatToStringForTable( data, stringIndexNumbers )
+        let translatedTableColumnNames = creativeReportTableColumnNames.slice();
+        this.localizationService.localizeMultiple( translatedTableColumnNames );
+        data.unshift( translatedTableColumnNames );
+
+        return {
+            chartType: googleChartsTable.chartType,
+            dataTable: data,
+            options: googleChartsTable.options
+        };
+    }
+
+    /**
      * Get google charts monthly device table options.
      * @param {MonthlyDeviceReport[]} reports - A json array.
      * @param {MonthlyDeviceReport[]} monthlyDeviceReportTableColumnNames - An array of table column names.
@@ -420,6 +444,36 @@ export class GoogleChartsService {
                     dataTableArray[i].push( {
                         v: creativeReports[i][columnName],
                         f: `<a href="/#/dashboard/sites/reports/creative/daily/${creativeReports[i].campaignId}/${encodedCampaignName}/${creativeReports[i].creativeId}/${encodedCreativeName}">${creativeReports[i][columnName]}</a>`
+                    });
+                } else {
+                    dataTableArray[i].push( creativeReports[i][columnName] );
+                }
+            }
+        }
+
+        return dataTableArray;
+    }
+
+    /**
+     * Transform a json array to an array in google charts data table format for creative report.
+     * @param {CreativeReport[]} creativeReports - A json array.
+     * @param {string[]} creativeReportTableColumnNames - A json array.
+     * @return {any[][]} An array in google charts data table format.
+     */
+    jsonArrayToNewCreativeDataTable( creativeReports: CreativeReport[], creativeReportTableColumnNames: string[] ): any[][] {
+        let dataTableArray: any[][] = new Array( creativeReports.length );
+
+        for ( let i: number = 0; i < dataTableArray.length; i++ ) {
+            dataTableArray[i] = [];
+
+            for ( let columnName of creativeReportTableColumnNames ) {
+                if (columnName == reportColumnName[reportColumnName.creativeId] || columnName == reportColumnName[reportColumnName.creativeName]) {
+                    let encodedCampaignName: string = this.encodeURIComponent(creativeReports[i].campaignName);
+                    let encodedCreativeName: string = this.encodeURIComponent(creativeReports[i].creativeName);
+
+                    dataTableArray[i].push( {
+                        v: creativeReports[i][columnName],
+                        f: `<a href="/#/dashboard/sites/reports/new/creative/daily/${creativeReports[i].campaignId}/${encodedCampaignName}/${creativeReports[i].creativeId}/${encodedCreativeName}">${creativeReports[i][columnName]}</a>`
                     });
                 } else {
                     dataTableArray[i].push( creativeReports[i][columnName] );

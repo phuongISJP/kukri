@@ -8,7 +8,9 @@ import { MonthlyDeviceReportModule } from './device-report/monthly-device-report
 import { CampaignReportModule } from './campaign-report/campaign-report.module';
 import { NewCampaignReportModule } from './new-campaign-report/campaign-report.module';
 import { CreativeReportModule } from './creative-report/creative-report.module';
+import { NewCreativeReportModule } from './new-creative-report/creative-report.module';
 import { DailyCreativeReportModule } from './creative-report/daily-creative-report.module';
+import { NewDailyCreativeReportModule } from './new-creative-report/daily-creative-report.module';
 import { DailyReportModule } from './daily-report/daily-report.module';
 import { NewDailyReportModule } from './new-daily-report/daily-report.module';
 import { MonthlyReportModule } from './monthly-report/monthly-report.module';
@@ -42,7 +44,9 @@ import { NewDailyDeviceReportModule } from './device-report/new-daily-device-rep
         NewDailyReportModule,
         NewDailyDeviceReportModule,
         NewConversionReportModule,
-        NewCampaignReportModule
+        NewCampaignReportModule,
+        NewCreativeReportModule,
+        NewDailyCreativeReportModule
     ],
     providers: [ReportService, GoogleChartsService, SiteService, CreativeService, CheckboxService, CheckboxNamesPipe, CheckboxFilterPipe, DatePipe, PercentPipe, LocalizationService],
     declarations: [ReportsComponent],
