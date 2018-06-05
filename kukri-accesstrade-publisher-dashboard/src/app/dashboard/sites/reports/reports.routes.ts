@@ -16,6 +16,8 @@ import { NewDailyDeviceReportComponent } from './device-report/new-daily-device-
 import { NewConversionReportComponent } from './new-conversion-report/conversion-report.component';
 import { NewCampaignReportComponent } from './new-campaign-report/campaign-report.component';
 import { NewMonthlyDeviceReportComponent } from "./device-report/new-monthly-device-report/monthly-device-report.component";
+import { NewCreativeReportComponent } from './new-creative-report/creative-report.component';
+import { NewDailyCreativeReportComponent } from './new-creative-report/daily-creative-report.component';
 export const ReportsRoutes: Routes = [
     {
         path: 'reports',
@@ -62,8 +64,18 @@ export const ReportsRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
+                path: 'new/creative',
+                component: NewCreativeReportComponent,
+                pathMatch: 'full'
+            },
+            {
                 path: 'creative/daily/:campaignId/:campaignName/:creativeId/:creativeName',
                 component: DailyCreativeReportComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'new/creative/daily/:campaignId/:campaignName/:creativeId/:creativeName',
+                component: NewDailyCreativeReportComponent,
                 pathMatch: 'full'
             },
             {
