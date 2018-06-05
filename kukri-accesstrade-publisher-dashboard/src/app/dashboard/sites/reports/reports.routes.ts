@@ -15,6 +15,7 @@ import { NewDailyReportComponent } from './new-daily-report/daily-report.compone
 import { NewDailyDeviceReportComponent } from './device-report/new-daily-device-report/daily-device-report.component';
 import { NewConversionReportComponent } from './new-conversion-report/conversion-report.component';
 import { NewCampaignReportComponent } from './new-campaign-report/campaign-report.component';
+import { NewMonthlyDeviceReportComponent } from "./device-report/new-monthly-device-report/monthly-device-report.component";
 export const ReportsRoutes: Routes = [
     {
         path: 'reports',
@@ -28,6 +29,11 @@ export const ReportsRoutes: Routes = [
             {
                 path: 'device/monthly',
                 component: MonthlyDeviceReportComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'new/device/monthly',
+                component: NewMonthlyDeviceReportComponent,
                 pathMatch: 'full'
             },
             {

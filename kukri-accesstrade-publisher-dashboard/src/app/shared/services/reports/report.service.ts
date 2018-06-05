@@ -296,6 +296,24 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/reports/monthly/device?${parameters.join( apiParamSeparator )}` );
     }
 
+    getNewMonthlyDeviceReport( siteId: number, conditions: MonthlyDeviceReportConditions ): Observable<MonthlyDeviceReport[]> {
+        let parameters: string[] = [
+            `siteId=${siteId}`,
+            `fromMonth=${conditions.fromMonth}`,
+            `toMonth=${conditions.toMonth}`,
+            `periodBase=${conditions.selectedPeriodBase}`];
+
+        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
+            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        }
+
+        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
+            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
+        }
+
+        return this.apiService.getData( `/v1/publishers/me/new/reports/monthly/device?${parameters.join( apiParamSeparator )}` );
+    }
+
     getDailyDeviceReport( siteId: number, conditions: DailyDeviceReportConditions ): Observable<DailyDeviceReport[]> {
         let parameters: string[] = [
             `siteId=${siteId}`,
