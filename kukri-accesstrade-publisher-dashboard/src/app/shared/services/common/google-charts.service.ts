@@ -560,7 +560,7 @@ export class GoogleChartsService {
 
                 let month: Object = {
                     v: monthlyDeviceReports[i].month,
-                    f: `<a href="/#/dashboard/sites/new/reports/device/daily/${monthInDefaultFormat}">${monthInLongFormat}</a>`
+                    f: `<a href="/#/dashboard/sites/reports/new/device/daily/${monthInDefaultFormat}">${monthInLongFormat}</a>`
                 };
 
                 for ( let columnName of monthlyDeviceReportTableColumnNames ) {
