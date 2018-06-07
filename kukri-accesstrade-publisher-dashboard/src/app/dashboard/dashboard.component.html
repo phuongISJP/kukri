@@ -173,6 +173,12 @@
                   {{"Monthly Device" | translate}}
                 </a>
               </li>
+              <li *ngIf="reportAbTestingEnabled">
+                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/device/monthly">
+                  <i class="ion ion-android-phone-portrait"></i>
+                  {{"New Monthly Device" | translate}}
+                </a>
+              </li>
               <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/device/daily">
                   <i class="ion ion-android-phone-portrait"></i>
