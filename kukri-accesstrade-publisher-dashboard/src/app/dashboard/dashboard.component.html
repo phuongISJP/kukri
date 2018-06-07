@@ -80,7 +80,6 @@
                   {{"Affiliated Campaigns" | translate}}
                 </a>
               </li>
-              <li>
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/campaigns/applied">
                   <i class="ion ion-ios-clock-outline"></i>
                   {{"Applied Campaigns" | translate}}
@@ -131,7 +130,7 @@
                   {{"New Daily" | translate}}
                 </a>
               </li>
-              <li>
+              <li >
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/monthly">
                   <i class="ion ion-android-calendar"></i>
                   {{"Monthly" | translate}}
@@ -173,7 +172,7 @@
                   {{"Monthly Device" | translate}}
                 </a>
               </li>
-              <li>
+              <li *ngIf="reportAbTestingEnabled">
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/device/monthly">
                   <i class="ion ion-android-phone-portrait"></i>
                   {{"New Monthly Device" | translate}}
