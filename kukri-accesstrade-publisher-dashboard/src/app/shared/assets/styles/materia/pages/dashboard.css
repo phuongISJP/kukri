@@ -226,3 +226,6 @@
 .page-dashboard {
   min-height: 330px;
 }
+.dropdown-backdrop {
+  display: none;
+}
