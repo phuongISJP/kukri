@@ -76,8 +76,8 @@ export class ReportService {
         }
 
         if ( isInDateRangeComparison ) {
-            parameters.push( `compareFromDate=${conditions.compareFromDate}` );
-            parameters.push( `compareToDate=${conditions.compareToDate}` );
+            parameters.push( `compareFromDate=` + this.createDateParameter( conditions.compareFromDate ) );
+            parameters.push( `compareToDate=` + this.createDateParameter( conditions.compareToDate ) );
         }
 
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
@@ -122,8 +122,8 @@ export class ReportService {
         }
 
         if ( isInMonthRangeComparison ) {
-            parameters.push( `compareFromMonth=${conditions.compareFromMonth}` );
-            parameters.push( `compareToMonth=${conditions.compareToMonth}` );
+            parameters.push( `compareFromMonth=` + this.createDateParameter( conditions.compareFromMonth ) );
+            parameters.push( `compareToMonth=` + this.createDateParameter( conditions.compareToMonth ) );
         }
 
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
@@ -180,8 +180,8 @@ export class ReportService {
         }
 
         if ( isInDateRangeComparison ) {
-            parameters.push( `compareFromDate=${conditions.compareFromDate}` );
-            parameters.push( `compareToDate=${conditions.compareToDate}` );
+            parameters.push( `compareFromDate=` + this.createDateParameter( conditions.compareFromDate ) );
+            parameters.push( `compareToDate=` + this.createDateParameter( conditions.compareToDate ) );
         }
 
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
