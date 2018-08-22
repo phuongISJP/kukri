@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from '../common';
+import { env } from '../../../../environments/environment';
+import * as momentTz from 'moment-timezone';
 import {
     SummaryReports,
     CustomReports,
@@ -32,6 +34,9 @@ import { LocalizationService } from "../common/localization.service";
 
 @Injectable()
 export class ReportService {
+
+    timeZone: string = env.timeZone;
+
     constructor(
         private apiService: ApiService,
         private localizationService: LocalizationService ) { }
@@ -62,8 +67,8 @@ export class ReportService {
     getNewDailyReport( siteId: number, conditions: DailyReportConditions, isInDateRangeComparison: boolean ): Observable<DailyReports> {
         let parameters: string[] = [
             `siteId=${siteId}`,
-            `fromDate=${conditions.fromDate}`,
-            `toDate=${conditions.toDate}`,
+            `fromDate=` + this.createDateParameter( conditions.fromDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
@@ -71,8 +76,8 @@ export class ReportService {
         }
 
         if ( isInDateRangeComparison ) {
-            parameters.push( `compareFromDate=${conditions.compareFromDate}` );
-            parameters.push( `compareToDate=${conditions.compareToDate}` );
+            parameters.push( `compareFromDate=` + this.createDateParameter( conditions.compareFromDate ) );
+            parameters.push( `compareToDate=` + this.createDateParameter( conditions.compareToDate ) );
         }
 
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
@@ -108,8 +113,8 @@ export class ReportService {
     getNewMonthlyReport( siteId: number, conditions: MonthlyReportConditions, isInMonthRangeComparison: boolean ): Observable<MonthlyReports> {
         let parameters: string[] = [
             `siteId=${siteId}`,
-            `fromMonth=${conditions.fromMonth}`,
-            `toMonth=${conditions.toMonth}`,
+            `fromMonth=` + this.createDateParameter( conditions.fromMonth ),
+            `toMonth=` + this.createDateParameter( conditions.toMonth ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
@@ -117,8 +122,8 @@ export class ReportService {
         }
 
         if ( isInMonthRangeComparison ) {
-            parameters.push( `compareFromMonth=${conditions.compareFromMonth}` );
-            parameters.push( `compareToMonth=${conditions.compareToMonth}` );
+            parameters.push( `compareFromMonth=` + this.createDateParameter( conditions.compareFromMonth ) );
+            parameters.push( `compareToMonth=` + this.createDateParameter( conditions.compareToMonth ) );
         }
 
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
@@ -162,8 +167,8 @@ export class ReportService {
     getNewCustomReport( siteId: number, conditions: CustomReportConditions, isInDateRangeComparison: boolean ): Observable<CustomReports> {
         let parameters: string[] = [
             `siteId=${siteId}`,
-            `fromDate=${conditions.fromDate}`,
-            `toDate=${conditions.toDate}`,
+            `fromDate=` + this.createDateParameter( conditions.fromDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
@@ -175,8 +180,8 @@ export class ReportService {
         }
 
         if ( isInDateRangeComparison ) {
-            parameters.push( `compareFromDate=${conditions.compareFromDate}` );
-            parameters.push( `compareToDate=${conditions.compareToDate}` );
+            parameters.push( `compareFromDate=` + this.createDateParameter( conditions.compareFromDate ) );
+            parameters.push( `compareToDate=` + this.createDateParameter( conditions.compareToDate ) );
         }
 
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
@@ -217,10 +222,10 @@ export class ReportService {
 
     getNewConversionReport( siteId: number, conditions: ConversionReportConditions ): Observable<ConversionReport[]> {
         let parameters: string[] = [
-                                    `siteId=${siteId}`,
-                                    `fromDate=${conditions.fromDate}`,
-                                    `toDate=${conditions.toDate}`,
-                                    `periodBase=${conditions.selectedPeriodBase}`];
+            `siteId=${siteId}`,
+            `fromDate=` + this.createDateParameter( conditions.fromDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate ),
+            `periodBase=${conditions.selectedPeriodBase}`];
         if (conditions.selectedConversionStatus != conversionStatus.all){
             parameters.push(`conversionStatuses=${conditions.selectedConversionStatus}`);
         }
@@ -253,8 +258,8 @@ export class ReportService {
     getNewCreativeReport( siteId: number, conditions: CreativeReportConditions ): Observable<CreativeReport[]> {
         let parameters: string[] = [
             `siteId=${siteId}`,
-            `fromDate=${conditions.fromDate}`,
-            `toDate=${conditions.toDate}`,
+            `fromDate=` + this.createDateParameter( conditions.fromDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
@@ -285,8 +290,8 @@ export class ReportService {
     getNewCampaignReport( siteId: number, conditions: CampaignReportConditions ): Observable<CampaignReport[]> {
         let parameters: string[] = [
             `siteId=${siteId}`,
-            `fromDate=${conditions.fromDate}`,
-            `toDate=${conditions.toDate}`,
+            `fromDate=` + this.createDateParameter( conditions.fromDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
@@ -317,8 +322,8 @@ export class ReportService {
     getNewMonthlyDeviceReport( siteId: number, conditions: MonthlyDeviceReportConditions ): Observable<MonthlyDeviceReport[]> {
         let parameters: string[] = [
             `siteId=${siteId}`,
-            `fromMonth=${conditions.fromMonth}`,
-            `toMonth=${conditions.toMonth}`,
+            `fromMonth=` + this.createDateParameter( conditions.fromMonth ),
+            `toMonth=` + this.createDateParameter( conditions.toMonth ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
@@ -353,8 +358,8 @@ export class ReportService {
     getNewDailyDeviceReport( siteId: number, conditions: DailyDeviceReportConditions ): Observable<DailyDeviceReport[]> {
         let parameters: string[] = [
             `siteId=${siteId}`,
-            `fromDate=${conditions.fromDate}`,
-            `toDate=${conditions.toDate}`,
+            `fromDate=` + this.createDateParameter( conditions.fromDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
@@ -397,8 +402,8 @@ export class ReportService {
     getNewDailyCreativeReport( siteId: number, conditions: DailyCreativeReportConditions, isInDateRangeComparison: boolean ): Observable<DailyCreativeReports> {
         let parameters: string[] = [
             `siteId=${siteId}`,
-            `fromDate=${conditions.fromDate}`,
-            `toDate=${conditions.toDate}`];
+            `fromDate=` + this.createDateParameter( conditions.fromDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate )];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
             parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
@@ -540,5 +545,33 @@ export class ReportService {
         return exportData;
     }
 
-}
+    /**
+     * returns date parameter.
+     * @param {string} date - the raw date parameter
+     * @return encoded date with timezone
+     */
+    createDateParameter( date: string ) {
+        let zonedDateTime: string = this.getZonedDateTime( date );
+        return this.encodeURIComponent( zonedDateTime );
+    }
 
+    /**
+     * returns date with timezone.
+     * @param {string} date - the date to format
+     * @return date with timezone
+     */
+    getZonedDateTime( date: string ) {
+        return momentTz.tz( date, this.timeZone ).format();
+    }
+
+    /**
+     * returns encoded string.
+     * @param {string} str - the string to encode
+     * @return encoded string
+     */
+    encodeURIComponent( str: string ) {
+        return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, function ( c ) {
+            return '%' + c.charCodeAt( 0 ).toString( 16 );
+        } );
+    }
+}
