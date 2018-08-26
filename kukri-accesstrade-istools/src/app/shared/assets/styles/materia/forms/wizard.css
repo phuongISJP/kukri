@@ -1,0 +1,143 @@
+.wizardForm-minimal {
+  position: relative;
+  margin-bottom: 15px;
+}
+.wizardForm-minimal ul > li {
+  visibility: hidden;
+  height: 0;
+  -webkit-transition: visibility 0s 0.4s, height 0s 0.4s;
+  transition: visibility 0s 0.4s, height 0s 0.4s;
+  -webkit-transition-delay: 0.2s;
+  transition-delay: 0.2s;
+}
+.wizardForm-minimal ul > li .form-group {
+  margin-bottom: 0;
+}
+.wizardForm-minimal ul > li.current {
+  visibility: visible;
+  height: auto;
+}
+.wizardForm-minimal ul > li.current .form-group label {
+  -webkit-transition: none;
+  -o-transition: none;
+  transition: none;
+  -webkit-transform: translateY(0);
+  transform: translateY(0);
+  -webkit-animation: moveUpFromDown 0.4s;
+  -o-animation: moveUpFromDown 0.4s;
+  animation: moveUpFromDown 0.4s;
+}
+.wizardForm-minimal ul > li .form-group label {
+  overflow: hidden;
+  -webkit-transition: -webkit-transform 0.4s;
+  transition: transform 0.4s;
+  -webkit-transform: translateY(-100%);
+  transform: translateY(-100%);
+}
+.wizardForm-minimal ul > li .form-group input:focus {
+  border: 1px solid #eeeeee;
+}
+@-webkit-keyframes moveUpFromDown {
+  from {
+    -webkit-transform: translateY(100%);
+  }
+  to {
+    -webkit-transform: translateY(0);
+  }
+}
+@keyframes moveUpFromDown {
+  from {
+    -webkit-transform: translateY(100%);
+    transform: translateY(100%);
+  }
+  to {
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+  }
+}
+.wizardForm-minimal .controls .next {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: block;
+  padding: 10px 20px;
+  height: 3.3em;
+  background: transparent;
+  cursor: pointer;
+  border: 1px solid #eeeeee;
+  background: #3f51b5;
+  color: #fff;
+}
+.wizardForm-minimal .controls .next:hover {
+  background: #e2e2e2;
+}
+.wizardForm-minimal .controls .next:before {
+  content: "\f10b";
+  -webkit-transform: translate(0, -50%);
+  -ms-transform: translate(0, -50%);
+  transform: translate(0, -50%);
+  top: 50%;
+  position: relative;
+  top: -2px;
+  font-size: 18px;
+  font-family: "Ionicons";
+}
+.wizardForm-minimal .controls .progress {
+  position: absolute;
+  bottom: 0;
+  margin-bottom: 0;
+  background: #e2e2e2;
+  width: 99.8%;
+}
+.wizardForm-minimal .controls .number,
+.wizardForm-minimal .controls .error-message {
+  position: absolute;
+  bottom: -18px;
+  right: 5px;
+}
+.wizardForm-minimal .controls .error-message {
+  right: auto;
+  left: 0px;
+}
+.wizardForm-minimal .final-message {
+  opacity: 0;
+  visibility: hidden;
+  -webkit-transform: translate(0, -50%);
+  -ms-transform: translate(0, -50%);
+  transform: translate(0, -50%);
+  top: 50%;
+  position: relative;
+  height: 0;
+  margin: 0;
+  color: #777777;
+  -webkit-transition: opacity 0.3s;
+  -o-transition: opacity 0.3s;
+  transition: opacity 0.3s;
+}
+.wizardForm-minimal .final-message.show {
+  -webkit-transition-delay: 0.5s;
+  transition-delay: 0.5s;
+  opacity: 1;
+  visibility: visible;
+  height: auto;
+  margin-top: 50px;
+}
+.form-wizard-tabs li {
+  display: inline-block;
+}
+.form-wizard-tabs li > i {
+  display: inline-block;
+  margin-left: 15px;
+  margin-right: 15px;
+}
+.form-wizard-tabs li > .text {
+  border: 1px solid #eeeeee;
+  background: #f7f7f7;
+  padding: 10px 20px;
+  display: inline-block;
+}
+.form-wizard-tabs li.active > .text {
+  border-color: #3f51b5;
+  background: #3f51b5;
+  color: #fff;
+}

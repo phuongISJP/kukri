@@ -1,0 +1,44 @@
+.page-app-calendar .calevents > li {
+  border: 1px solid #eeeeee;
+  background: #fff;
+  padding: 10px 15px;
+  font-size: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+.page-app-calendar .calevents > li .event-name {
+  border: none;
+  box-shadow: none;
+  padding: 2px 0!important;
+  width: 90%;
+}
+.page-app-calendar .calevents > li .event-date {
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+.page-app-calendar .calevents > li .event-name {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.page-app-calendar .calevents > li .event-remove-icon {
+  position: absolute;
+  top: 5px;
+  right: 15px;
+  cursor: pointer;
+  opacity: .8;
+}
+.page-app-calendar .calevents > li .event-remove-icon:hover {
+  opacity: 1;
+}
+.page-app-calendar .calevents > li .event-colors {
+  text-align: right;
+}
+.page-app-calendar .calevents > li .event-colors > li {
+  display: inline-block;
+  margin-right: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 100%;
+  cursor: pointer;
+}

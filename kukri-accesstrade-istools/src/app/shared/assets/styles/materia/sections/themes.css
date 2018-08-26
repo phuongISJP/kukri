@@ -1,0 +1,42 @@
+.app.theme-one .site-head {
+  background: #E91E63;
+}
+.app.theme-one .main-container .nav-wrap .nav-head {
+  background: #C2185B;
+}
+.app.theme-two .site-head {
+  background: #4CAF50;
+}
+.app.theme-two .main-container .nav-wrap .nav-head {
+  background: #388E3C;
+}
+.app.theme-three .site-head {
+  background: #607D8B;
+}
+.app.theme-three .main-container .nav-wrap .nav-head {
+  background: #455A64;
+}
+.app.theme-four .site-head {
+  background: #03A9F4;
+}
+.app.theme-four .main-container .nav-wrap .nav-head {
+  background: #0288D1;
+}
+.app.theme-five .site-head {
+  background: #795548;
+}
+.app.theme-five .main-container .nav-wrap .nav-head {
+  background: #5D4037;
+}
+.app.theme-six .site-head {
+  background: #FFEB3B;
+}
+.app.theme-six .main-container .nav-wrap .nav-head {
+  background: #ffe927;
+}
+.app.theme-seven .site-head {
+  background: #F44336;
+}
+.app.theme-seven .main-container .nav-wrap .nav-head {
+  background: #D32F2F;
+}

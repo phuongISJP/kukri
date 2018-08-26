@@ -1,0 +1,91 @@
+[datepicker] {
+  border: none!important;
+}
+[datepicker],
+.datepicker {
+  border: 1px solid #eeeeee;
+  display: inline-block;
+  -webkit-animation: 0s!important;
+  animation: 0s!important;
+  padding: 15px 20px;
+  background: #fff;
+  font-size: 12px;
+}
+[datepicker].datepicker-inline,
+.datepicker.datepicker-inline {
+  width: 240px;
+}
+[datepicker] table > thead > tr,
+.datepicker table > thead > tr {
+  font-weight: 500;
+}
+[datepicker] table > thead > tr > th,
+.datepicker table > thead > tr > th {
+  text-transform: uppercase;
+  font-size: 12px;
+  padding: 4px 0;
+}
+[datepicker] table > thead > tr > th i,
+.datepicker table > thead > tr > th i {
+  font-style: normal;
+  font-size: 18px;
+  line-height: .5;
+}
+[datepicker] table > thead > tr > th small[aria-label],
+.datepicker table > thead > tr > th small[aria-label] {
+  color: #E91E63;
+}
+[datepicker] table > thead > tr > th .glyphicon-chevron-left:before,
+.datepicker table > thead > tr > th .glyphicon-chevron-left:before {
+  content: "«";
+}
+[datepicker] table > thead > tr > th .glyphicon-chevron-right:before,
+.datepicker table > thead > tr > th .glyphicon-chevron-right:before {
+  content: "»";
+}
+[datepicker] table > thead > tr > th > .btn,
+.datepicker table > thead > tr > th > .btn {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+[datepicker] table > thead > tr > th > .btn:hover,
+.datepicker table > thead > tr > th > .btn:hover {
+  background: #f7f7f7;
+}
+[datepicker] table > tbody > tr td:first-child,
+.datepicker table > tbody > tr td:first-child {
+  color: #E91E63;
+}
+[datepicker] table > tbody > tr td:first-child em,
+.datepicker table > tbody > tr td:first-child em {
+  font-style: normal;
+}
+[datepicker] table > tbody > tr td > button,
+.datepicker table > tbody > tr td > button {
+  border-radius: 2px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+[datepicker] table > tbody > tr td > button.active,
+.datepicker table > tbody > tr td > button.active {
+  box-shadow: none;
+  -webkit-transition: 0s;
+  -o-transition: 0s;
+  transition: 0s;
+  color: #fff;
+}
+[datepicker] table > tbody > tr td > button > span,
+.datepicker table > tbody > tr td > button > span {
+  background: transparent;
+}
+[datepicker] table > tbody > tr td > button:not(.active):hover,
+.datepicker table > tbody > tr td > button:not(.active):hover {
+  background: #f7f7f7;
+}
+.datepicker.datepicker-popup {
+  position: absolute;
+  top: 0;
+  z-index: 1000;
+}

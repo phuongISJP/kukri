@@ -19,7 +19,10 @@
         "../node_modules/ionicons/css/ionicons.css",
         "../node_modules/bootstrap/dist/css/bootstrap.min.css",
         "../node_modules/bootstrap-daterangepicker/daterangepicker.css",
-        "../node_modules/perfect-scrollbar/src/perfect-scrollbar.css"
+        "../node_modules/perfect-scrollbar/src/perfect-scrollbar.css",
+        "app/shared/assets/styles/materia/styles.css",
+        "app/shared/assets/styles/customized/styles.css",
+        "app/shared/assets/styles/customized/multiselect.css"
       ],
       "scripts": [
         "../node_modules/jquery/dist/jquery.js",
@@ -29,7 +32,8 @@
         "../node_modules/perfect-scrollbar/src/perfect-scrollbar.js",
         "../node_modules/core-js/client/shim.min.js",
         "../node_modules/zone.js/dist/zone.js",
-        "../node_modules/reflect-metadata/Reflect.js"
+        "../node_modules/reflect-metadata/Reflect.js",
+        "app/shared/assets/scripts/customized/init.js"
       ],
       "environments": {
         "source": "environments/environment.ts",

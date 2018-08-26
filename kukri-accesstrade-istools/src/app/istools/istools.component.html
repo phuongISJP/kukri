@@ -1,51 +1,62 @@
-<div id="wrapper">
-
-        <!-- Sidebar -->
-        <div id="sidebar-wrapper">
-            <ul class="sidebar-nav">
-                <li class="sidebar-brand">
-                    <a href="#">
-                        Start Bootstrap
-                    </a>
-                </li>
-                <li>
-                    <a href="#">Dashboard</a>
-                </li>
-                <li>
-                    <a href="#">Shortcuts</a>
-                </li>
-                <li>
-                    <a href="#">Overview</a>
-                </li>
-                <li>
-                    <a href="#">Events</a>
-                </li>
-                <li>
-                    <a href="#">About</a>
-                </li>
-                <li>
-                    <a href="#">Services</a>
-                </li>
-                <li>
-                    <a href="#">Contact</a>
-                </li>
+<div id="app" class="app off-canvas theme-zero">
+  <!-- header -->
+  <header class="site-head fixedHeader" id="site-head">
+    <ul class="list-unstyled left-elems">
+      <!-- site-logo for mobile nav -->
+      <li>
+        <div class="site-logo visible-xs">
+          <a href="javascript:;" class="text-uppercase h4">
+            <span class="text">ACCESSTRADE</span>
+          </a>
+        </div>
+      </li>
+      <!-- #end site-logo -->
+    </ul>
+  </header>
+  <!-- #end header -->
+  <!--     main-container -->
+  <div class="main-container theme-zero clearfix">
+    <!--         main-navigation -->
+    <aside class="nav-wrap ps-container nav-expand" id="site-nav" data-perfect-scrollbar="">
+      <div class="nav-head">
+        <!-- site logo -->
+        <a href="#/istools" class="site-logo text-uppercase">
+          <span><img src="assets/images/accesstrade_logo_white.png" alt="ACCESSTRADE" height="40" width="108"></span>
+        </a>
+      </div>
+      <!-- Site nav (vertical) -->
+      <nav class="site-nav clearfix" role="navigation">
+        <!-- navigation -->
+        <ul class="list-unstyled clearfix nav-list mb15 keep-open">
+          <li class="dropdown">
+            <a href="javascript:;" data-toggle="dropdown">
+              <i class="ion ion-speakerphone"></i>
+              <span class="text">Report</span>
+              <i class="arrow ion-chevron-left"></i>
+            </a>
+            <ul id="1" class="inner-drop list-unstyled">
+              <li id="2">
+                <a (click)="$event.stopPropagation();" routerLink="/istools/report/conversion">
+                  <i class="ion ion-star"></i>
+                  Conversion
+                </a>
+              </li>
             </ul>
-        </div>
-
-        <!-- Page Content -->
-        <div id="page-content-wrapper">
-            <div class="container-fluid">
-                <div class="row">
-                    <div class="col-lg-12">
-                        <h1>Simple Sidebar</h1>
-                        <p>This template has a responsive menu toggling system. The menu will appear collapsed on smaller screens, and will appear non-collapsed on larger screens. When toggled using the button below, the menu will appear/disappear. On small screens, the page content will be pushed off canvas.</p>
-                        <p>Make sure to keep all page content within the <code>#page-content-wrapper</code>.</p>
-                        <a href="#menu-toggle" class="btn btn-default" id="menu-toggle">Toggle Menu</a>
-                        <router-outlet></router-outlet>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- /#page-content-wrapper -->
-
+          </li>
+        </ul>
+        <!-- #end navigation -->
+      </nav>
+      <div class="ps-scrollbar-x-rail" style="left: 0px; bottom: 3px;">
+        <div class="ps-scrollbar-x" style="left: 0px; width: 0px;"></div>
+      </div>
+      <div class="ps-scrollbar-y-rail" style="top: 0px; right: 0px;">
+        <div class="ps-scrollbar-y" style="top: 0px; height: 0px;"></div>
+      </div>
+    </aside>
+    <!--         #end main-navigation -->
+    <!--         content-here -->
+    <div class="content-container fixedHeader nav-expand" id="content">
+      <router-outlet></router-outlet>
     </div>
+  </div>
+</div>

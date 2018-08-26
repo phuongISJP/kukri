@@ -1,0 +1,14 @@
+.label-pink {
+  background-color: #E91E63;
+}
+.label-pink[href]:hover,
+.label-pink[href]:focus {
+  background-color: #c1134e;
+}
+.label-purple {
+  background-color: #673AB7;
+}
+.label-purple[href]:hover,
+.label-purple[href]:focus {
+  background-color: #512e90;
+}
