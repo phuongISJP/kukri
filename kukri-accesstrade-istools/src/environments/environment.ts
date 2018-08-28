@@ -1,4 +1,6 @@
-export const env = {
-    isProduction: false,
-    apiUrl: 'http://localhost:8338'
+export module env {
+    export const isProduction: boolean = false;
+    export const apiUrl: string = 'http://localhost:8338';
+    export const countryCode: string = 'ID';
+    export const currencyCode: string = 'IDR';
 };

@@ -91,28 +91,6 @@ export class JwtService {
         }
     }
 
-    private encodeSignatureString( userUid: string, cryptokey: CryptoKey, timestamp: string ): Promise<string> {
-        let jwtPayload: string = `{"sub":"${userUid}","iat":${timestamp}}`;
-        let jwtHeaderPayloadBase64: string = this.headerBase64 + '.' + this.stringService.encodeBase64( jwtPayload );
-        return Promise.resolve(
-            crypto.subtle.sign(
-                {
-                    name: this.algorithmName,
-                    hash: {
-                        name: this.hashName
-                    }
-                },
-                cryptokey,
-                this.stringService.stringToUint8Array( jwtHeaderPayloadBase64 )
-            ).then( ( signatureArrayBuffer: ArrayBuffer ) => {
-                let signatureUnit8Array: Uint8Array = new Uint8Array( signatureArrayBuffer );
-                let signatureString: string = this.stringService.uint8ArrayToString( signatureUnit8Array );
-
-                return jwtHeaderPayloadBase64 + '.' + this.stringService.encodeBase64( signatureString );
-            } )
-        );
-    }
-
     /**
      * Generate a crypto key by a secret key.
      * @param {string} A secret key string.
@@ -132,6 +110,28 @@ export class JwtService {
                 false,
                 subtleCrypto.importKeyForSign.usages
             ).then(( key: CryptoKey ) => { return key; })
+        );
+    }
+
+    private encodeSignatureString( userUid: string, cryptokey: CryptoKey, timestamp: string ): Promise<string> {
+        let jwtPayload: string = `{"sub":"${userUid}","iat":${timestamp}}`;
+        let jwtHeaderPayloadBase64: string = this.headerBase64 + '.' + this.stringService.encodeBase64( jwtPayload );
+        return Promise.resolve(
+            crypto.subtle.sign(
+                {
+                    name: this.algorithmName,
+                    hash: {
+                        name: this.hashName
+                    }
+                },
+                cryptokey,
+                this.stringService.stringToUint8Array( jwtHeaderPayloadBase64 )
+            ).then( ( signatureArrayBuffer: ArrayBuffer ) => {
+                let signatureUnit8Array: Uint8Array = new Uint8Array( signatureArrayBuffer );
+                let signatureString: string = this.stringService.uint8ArrayToString( signatureUnit8Array );
+
+                return jwtHeaderPayloadBase64 + '.' + this.stringService.encodeBase64( signatureString );
+            } )
         );
     }
 

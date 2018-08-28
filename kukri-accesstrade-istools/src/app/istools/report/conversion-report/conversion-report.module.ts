@@ -1,9 +1,14 @@
 import { NgModule } from '@angular/core';
-
+import { FormsModule } from '@angular/forms';
+import { SingleAutocompleteModule, BaseModule , DateRangePickerModule } from '../../../shared/modules';
 import { ConversionReportComponent } from './conversion-report.component';
 
 @NgModule({
-    imports: [],
+    imports: [
+        BaseModule ,
+        FormsModule,
+        SingleAutocompleteModule,
+        DateRangePickerModule],
     providers: [],
     declarations: [ConversionReportComponent]
 })

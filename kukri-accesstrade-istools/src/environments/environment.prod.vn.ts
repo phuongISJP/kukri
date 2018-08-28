@@ -1,4 +1,6 @@
-export const env = {
-    isProduction: true,
-    apiUrl: 'https://gurkha.accesstrade.vn'
+export module env {
+    export const isProduction: boolean = true;
+    export const apiUrl: string = 'https://gurkha.accesstrade.vn';
+    export const countryCode: string = 'VN';
+    export const currencyCode: string = 'VND';
 };
