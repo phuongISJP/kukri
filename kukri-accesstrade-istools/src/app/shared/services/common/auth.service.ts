@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Http, Headers, Response } from '@angular/http';
 import { Observable } from 'rxjs';
 import 'rxjs/add/operator/map';
+import 'rxjs/Rx' ;
 import { localStorageName, apiRequestHeader } from '../../constants';
 import { StringService } from './string.service';
 import { ApiService } from './api.service';
@@ -36,7 +37,7 @@ export class AuthService {
         let headers: Headers = new Headers();
         headers.append( 'Authorization', authorization );
         headers.append( 'Content-Type', apiRequestHeader.contentType );
-    
+
         return this.http.get( env.apiUrl + `/auth/${id}`, { headers: headers })
             .map( this.saveAuthInfo )
             .catch( this.handleError );

@@ -34,7 +34,6 @@ import {
 } from '../../constants';
 import { LocalizationService } from './localization.service';
 import * as moment from 'moment';
-import { BaseReport } from '../../models/reports/base-report.model';
 
 @Injectable()
 export class GoogleChartsService {
@@ -147,49 +146,6 @@ export class GoogleChartsService {
             dataTable: data,
             options: googleChartTableOptions
         };
-    }
-
-    /**
-     * Add report and comparisonReport to 1, for showing up in dataTable
-     * @param report - dataTable of original report
-     * @param comparisonReport - dataTable of addition report
-     * @param changeAmount - Delta value between report and comparisonReport
-     * @param changeRate - The percentage of change value;
-     * @param columnNameForChangeTitle - the first column name that should
-     * @returns {any} - dataTable that include comparison report, change amount and change rate.
-     */
-    createComparisonReportDataTable( report: any, comparisonReport: any, changeAmount: BaseReport[], changeRate: BaseReport[], columnNameForChangeTitle: string ) {
-        if ( changeAmount.length == 0 && changeRate.length == 0 ) {
-            return report;
-        }
-        let dataTableComparisonPartLength: number = report.length > comparisonReport.length ? report.length : comparisonReport.length;
-        let dataTable: any = [];
-        if ( dataTableComparisonPartLength > 0 ) {
-            for ( let index: number = 0; index < dataTableComparisonPartLength; index++ ) {
-                let formattedReport: string[] = [];
-                let formattedComparisonReport: string[] = [];
-                if ( !report[index] && Object.keys( comparisonReport[index] ).length > 0 ) {
-                    dataTable.push( this.formatReport( this.cloneObject( comparisonReport[index] ) ) );
-                } else if ( !comparisonReport[index] && Object.keys( report[index] ).length > 0 ) {
-                    dataTable.push( this.formatReport( this.cloneObject( report[index] ) ) );
-                } else {
-                    formattedComparisonReport = this.formatReport( this.cloneObject( comparisonReport[index] ) );
-                    formattedReport = this.formatReport( this.cloneObject( report[index] ) );
-                    let backgroundColorCode: string = index % 2 == 0 ? googleChartTableGroupOfRowsColor.even : googleChartTableGroupOfRowsColor.odd;
-                    let formattedChangeAmount: string[] = [];
-                    let formattedChangeRate: string[] = [];
-                    if ( changeAmount && changeRate ) {
-                        formattedChangeAmount = this.formatChangeAmount( this.cloneObject( changeAmount[index] ), columnNameForChangeTitle, backgroundColorCode );
-                        formattedChangeRate = this.formatChangeRate( this.cloneObject( changeRate[index] ), columnNameForChangeTitle, backgroundColorCode );
-                    }
-                    dataTable.push( this.wrapHtmlTagToArray( formattedReport, backgroundColorCode ) );
-                    dataTable.push( this.wrapHtmlTagToArray( formattedComparisonReport, backgroundColorCode ) );
-                    dataTable.push( formattedChangeAmount );
-                    dataTable.push( formattedChangeRate );
-                }
-            }
-        }
-        return dataTable;
     }
 
     /**

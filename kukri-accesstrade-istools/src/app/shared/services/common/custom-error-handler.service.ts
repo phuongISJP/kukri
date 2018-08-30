@@ -6,12 +6,10 @@ import { errorMessageField, localStorageName, appReloadingMessage } from '../../
 import { CustomError } from '../../models';
 
 @Injectable()
-export class CustomErrorHandler implements ErrorHandler {
-    private apiService: ApiService;
-    private localStorageService: LocalStorageService;
-    private localizationService: LocalizationService;
+export class CustomErrorHandlerService implements ErrorHandler {
 
-    constructor( private injector: Injector ) { }
+    constructor( private apiService: ApiService, private localStorageService: LocalStorageService,
+            private localizationService: LocalizationService ) { }
 
     /**
      * Handle error for different modes
@@ -20,33 +18,16 @@ export class CustomErrorHandler implements ErrorHandler {
      * @return {void}
      */
     handleError( error: Error ): void {
-
-        if ( isDevMode() || !error || !error.stack ) {
+        if ( this.isDevMode() || !error || !error.stack ) {
             return;
         }
-        
-        this.localStorageService = this.injector.get( LocalStorageService );
-        this.apiService = this.injector.get( ApiService );
-        this.localizationService = this.injector.get( LocalizationService );
 
         let errorMessage: string = this.generateErrorMessage( error );
-        let logApiResource: Observable<number> = this.logError( errorMessage ).finally(
-            () => {
-                let isAppRunning: boolean = this.localStorageService.getBooleanItem( localStorageName.isAppRunning );
-                if ( isAppRunning ) {
-                    this.localStorageService.setBooleanItem( localStorageName.isAppRunning, false );
-                    alert( this.localizationService.localize( appReloadingMessage ) );
-                    this.reloadApp();
-                }
-            }
-        );
 
-        setTimeout(() => logApiResource.subscribe(() => { } ) );
+        setTimeout(() => this.generateLogApiResource(errorMessage).subscribe(() => { } ) );
     }
 
-
-
-    private generateErrorMessage( error: Error ): string {
+    generateErrorMessage( error: Error ): string {
         let messages: string[] = [];
 
         messages.push( errorMessageField.title );
@@ -63,12 +44,42 @@ export class CustomErrorHandler implements ErrorHandler {
         return messages.join( "\n" );
     }
 
+    generateLogApiResource(errorMessage: string): Observable<number> {
+        return this.logError( errorMessage ).finally(
+            () => {
+                let isAppRunning: boolean = this.localStorageService.getBooleanItem( localStorageName.isAppRunning );
+                if ( isAppRunning ) {
+                    this.localStorageService.setBooleanItem( localStorageName.isAppRunning, false );
+                    this.alert( this.localizationService.localize( appReloadingMessage ) );
+                    this.reloadApp();
+                }
+            }
+        );
+    }
+    
+    /**
+     * Visible for testing
+     */
+    isDevMode(): boolean {
+        return isDevMode();
+    }
+
+    /**
+     * Visible for testing
+     */
+    alert(message: any): void {
+        alert(message);
+    }
+
+    /**
+     * Visible for testing
+     */
+    reloadApp(): void {
+        window.location.replace( '' );
+    }
+
     private logError( errorMessage: string ): Observable<number> {
         let customError: CustomError = new CustomError( errorMessage );
         return this.apiService.postDataAndGetResponseStatus( '/v1/logs/frontend/error', customError );
-    }
-
-    private reloadApp(): void {
-        window.location.replace( '' );
     }
 }

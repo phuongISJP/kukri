@@ -91,28 +91,6 @@ export class JwtService {
         }
     }
 
-    private encodeSignatureString( userUid: string, cryptokey: CryptoKey, timestamp: string ): Promise<string> {
-        let jwtPayload: string = `{"sub":"${userUid}","iat":${timestamp}}`;
-        let jwtHeaderPayloadBase64: string = this.headerBase64 + '.' + this.stringService.encodeBase64( jwtPayload );
-        return Promise.resolve(
-            crypto.subtle.sign(
-                {
-                    name: this.algorithmName,
-                    hash: {
-                        name: this.hashName
-                    }
-                },
-                cryptokey,
-                this.stringService.stringToUint8Array( jwtHeaderPayloadBase64 )
-            ).then( ( signatureArrayBuffer: ArrayBuffer ) => {
-                let signatureUnit8Array: Uint8Array = new Uint8Array( signatureArrayBuffer );
-                let signatureString: string = this.stringService.uint8ArrayToString( signatureUnit8Array );
-
-                return jwtHeaderPayloadBase64 + '.' + this.stringService.encodeBase64( signatureString );
-            } )
-        );
-    }
-
     /**
      * Generate a crypto key by a secret key.
      * @param {string} A secret key string.
@@ -135,23 +113,44 @@ export class JwtService {
         );
     }
 
+    isCachedTimestampValid(): boolean {
+        let delta: number = this.momentService.getUnixTimeInSeconds() - Number( localStorage.getItem( this.localTimestampKey ) );
+        return this.timestampCacheExpirationInSeconds >= Math.abs( delta );
+    }
+
+    encodeSignatureString( userUid: string, cryptokey: CryptoKey, timestamp: string ): Promise<string> {
+        let jwtPayload: string = `{"sub":"${userUid}","iat":${timestamp}}`;
+        let jwtHeaderPayloadBase64: string = this.headerBase64 + '.' + this.stringService.encodeBase64( jwtPayload );
+        return Promise.resolve(
+            crypto.subtle.sign(
+                {
+                    name: this.algorithmName,
+                    hash: {
+                        name: this.hashName
+                    }
+                },
+                cryptokey,
+                this.stringService.stringToUint8Array( jwtHeaderPayloadBase64 )
+            ).then( ( signatureArrayBuffer: ArrayBuffer ) => {
+                let signatureUnit8Array: Uint8Array = new Uint8Array( signatureArrayBuffer );
+                let signatureString: string = this.stringService.uint8ArrayToString( signatureUnit8Array );
+                return jwtHeaderPayloadBase64 + '.' + this.stringService.encodeBase64( signatureString );
+            } )
+        );
+    }
+
+    saveApiTimestamp( timestamp: string ) {
+        localStorage.setItem( this.apiTimestampKey, String( timestamp ) );
+    }
+    
+    saveMomentOfGettingApiTimestamp() {
+        localStorage.setItem( this.localTimestampKey, String( this.momentService.getUnixTimeInSeconds() ) );
+    }
+
     private getTimestampFromApi(): Promise<any> {
         return this.http.get( this.timestampApiPath )
             .map( ( response: Response ) => {
                 return response
             } ).toPromise();
-    }
-
-    private saveApiTimestamp( timestamp: string ) {
-        localStorage.setItem( this.apiTimestampKey, String( timestamp ) );
-    }
-
-    private saveMomentOfGettingApiTimestamp() {
-        localStorage.setItem( this.localTimestampKey, String( this.momentService.getUnixTimeInSeconds() ) );
-    }
-
-    private isCachedTimestampValid() {
-        let delta: number = this.momentService.getUnixTimeInSeconds() - Number( localStorage.getItem( this.localTimestampKey ) );
-        return this.timestampCacheExpirationInSeconds >= Math.abs( delta );
     }
 }

@@ -187,7 +187,7 @@ export class ApiService {
      */
     handleError( response: Response | any ) {
         if ( response.status == 400 ) {
-            this.router.navigate( [ '/sign-in' ] );
+            this.routerNavigate('/sign-in');
         }
         if( response instanceof Error ){
             return Observable.throw( response );
@@ -200,6 +200,13 @@ export class ApiService {
      */
     getBaseApiUrl(): string {
         return env.apiUrl;
+    }
+
+    /**
+     * Made public for testing.
+     */
+    routerNavigate(path: string) {
+        this.router.navigate( [ path ] );
     }
 
     private extractResult( response: Response ) {

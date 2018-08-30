@@ -227,14 +227,17 @@ export class MomentService {
     }
 
     /**
-     * Visible for testing
+     * Get the date of today with type 'moment'.
+     * @return {any} Date of today with type 'moment'.
      */
     getMoment(): any {
         return moment();
     }
 
     /**
-     * Visible for testing
+     * Get the date of a specified day with type 'moment'.
+     * @param {string} Date in default format.
+     * @return {any} Date of a day with type 'moment'.
      */
     getMomentDate( date: string ): any {
         return moment( date );

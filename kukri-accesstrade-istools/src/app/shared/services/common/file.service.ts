@@ -20,11 +20,14 @@ export class FileService {
      * @param fileName - should contain ".csv" extension
      */
     downloadCSVFile(data: (string[][] | {}), fileName: string): void {
-        let dataCsv: Angular2Csv = new Angular2Csv( data, fileName );
+        let dataCsv: Angular2Csv = this.generateAngular2Csv( data, fileName );
         this.downloadFile(dataCsv.csv, dataCsv.fileName, "text/csv");
     }
 
-    private downloadFile(data: any, fileName: string, fileType: string) {
+    /**
+     * Visible for testing.
+     */
+    downloadFile(data: any, fileName: string, fileType: string) {
         data = new Blob([data], {type: fileType});
         let url = window.URL.createObjectURL(data);
         let aTag: HTMLElement = document.createElement("a");
@@ -35,5 +38,12 @@ export class FileService {
         aTag.click();
         window.URL.revokeObjectURL(url);
         aTag.remove();
+    }
+
+    /**
+     * Visible for testing.
+     */
+    generateAngular2Csv(DataJSON: any, filename: string, options?: any) {
+        return new Angular2Csv(DataJSON, filename, options);
     }
 }

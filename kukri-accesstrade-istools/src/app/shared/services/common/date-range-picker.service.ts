@@ -14,7 +14,7 @@ export class DateRangePickerService {
      * @return {any} Date range picker settings
      */
     generateOptions( startDate: string, endDate: string ): any {
-        let momentDateToday: any = this.momentService.getMomentDateToday();
+        const momentDateToday: any = this.momentService.getMoment();
 
         return {
             options: {
@@ -57,7 +57,7 @@ export class DateRangePickerService {
      * @return {any} Date range picker settings
      */
     generateMonthRangePickerOptions( startDate: string, endDate: string ): any {
-        let momentDateToday: any = this.momentService.getMomentDateToday();
+        let momentDateToday: any = this.momentService.getMoment();
 
         return {
             options: {

@@ -322,6 +322,28 @@ describe('MomentService Test', () => {
       // then
       assert(actual, expected);
   });
+
+  it('#getMoment should return moment when called()', () => {
+      // when
+      let actual = underTest.getMoment();
+      
+      // then
+      expect(actual).not.toBeNull();
+  });
+
+  it('#getMomentDate should return moment when called()', () => {
+      // given
+      let date = '2018-01-03';
+
+      // when
+      let actual = underTest.getMomentDate(date);
+
+      // then
+      expect(actual).not.toBeNull();
+      expect(actual.year()).toBe(2018);
+      expect(actual.month()).toBe(0);
+      expect(actual.date()).toBe(3);
+  });
 });
 
 function assert(actual: any, expected: any) {
