@@ -1,5 +1,5 @@
 import { TestBed, inject, fakeAsync } from '@angular/core/testing';
-import { ScrollService } from './scroll.service';
+import { ScrollService } from '../../../../app';
 import { Observable } from 'rxjs';
 
 describe('ScrollService Test', () => {

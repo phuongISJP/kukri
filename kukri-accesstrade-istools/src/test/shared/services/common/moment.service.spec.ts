@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { MomentService } from './moment.service';
+import { MomentService } from '../../../../app';
 import { ReflectiveInjector } from '@angular/core';
 import * as moment from 'moment';
 

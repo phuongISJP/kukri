@@ -1,5 +1,5 @@
 import { TestBed, inject, async } from '@angular/core/testing';
-import { CryptoService } from "./crypto.service";
+import { CryptoService } from "../../../../app";
 
 
 describe('CryptoService Test', () => {

@@ -1,7 +1,6 @@
 import { TestBed, inject, async } from '@angular/core/testing';
-import { GoogleChartsService } from "./google-charts.service";
+import { GoogleChartsService, MomentService, LocalizationService } from "../../../../app";
 import { PercentPipe } from '@angular/common';
-import { MomentService, LocalizationService } from './';
 import * as moment from 'moment';
 
 export class MockLocalizationService {

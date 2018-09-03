@@ -1,8 +1,6 @@
 import { TestBed, inject, async,  } from '@angular/core/testing';
 import { MockBackend, MockConnection } from '@angular/http/testing';
-import { AuthService } from "./auth.service";
-import { StringService } from './string.service';
-import { ApiService } from './api.service';
+import { AuthService, StringService, ApiService } from "../../../../app";
 import { Router } from '@angular/router';
 import { Http, RequestOptions, Response, ResponseOptions, Headers, BaseRequestOptions, 
     ResponseType } from '@angular/http'

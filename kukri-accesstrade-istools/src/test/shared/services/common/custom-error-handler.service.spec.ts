@@ -1,6 +1,6 @@
 import { TestBed, inject, async } from '@angular/core/testing';
-import { CustomErrorHandlerService } from "./custom-error-handler.service";
-import { ApiService, LocalStorageService, LocalizationService } from './';
+import { CustomErrorHandlerService, ApiService, LocalStorageService, 
+    LocalizationService } from "../../../../app";
 import { Observable } from 'rxjs';
 
 export class MockApiService {

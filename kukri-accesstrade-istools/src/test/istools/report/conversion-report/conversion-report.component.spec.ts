@@ -1,5 +1,5 @@
 import { TestBed, async } from '@angular/core/testing';
-import { ConversionReportComponent } from './conversion-report.component';
+import { ConversionReportComponent } from '../../../../app';
 
 describe('Component: ConversionReport', () => {
   it('should create an instance', () => {

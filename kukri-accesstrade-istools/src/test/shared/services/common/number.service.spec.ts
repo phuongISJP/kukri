@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { NumberService } from './number.service';
+import { NumberService } from '../../../../app';
 import { ReflectiveInjector } from '@angular/core';
 
 describe('NumberService Test', () => {

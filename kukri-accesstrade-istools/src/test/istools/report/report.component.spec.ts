@@ -1,5 +1,5 @@
 import { TestBed, async } from '@angular/core/testing';
-import { ReportComponent } from './report.component';
+import { ReportComponent } from '../../../app';
 
 describe('Component: Report', () => {
   it('should create an instance', () => {

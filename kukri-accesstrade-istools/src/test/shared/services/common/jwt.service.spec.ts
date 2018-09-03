@@ -1,11 +1,7 @@
 import { TestBed, inject, async } from '@angular/core/testing';
 import { MockBackend, MockConnection } from '@angular/http/testing';
-import { JwtService } from "./jwt.service";
-import { StringService } from './string.service';
-import { MomentService } from './moment.service';
+import { JwtService, StringService, MomentService, subtleCrypto} from "../../../../app";
 import { Http, RequestOptions, Response, ResponseOptions, Headers, BaseRequestOptions } from '@angular/http'
-import { apiRequestHeader, localStorageName, subtleCrypto,
-} from '../../constants';
 import { Observable } from 'rxjs';
 
 describe('JwtService Test', () => {

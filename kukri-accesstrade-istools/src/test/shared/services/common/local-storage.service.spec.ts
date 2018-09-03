@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { LocalStorageService } from "./local-storage.service";
+import { LocalStorageService } from "../../../../app";
 
 describe('LocalizationService Test', () => {
   let underTest: LocalStorageService;

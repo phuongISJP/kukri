@@ -1,7 +1,5 @@
-/* tslint:disable:no-unused-variable */
-
 import { TestBed, async } from '@angular/core/testing';
-import { TopComponent } from './top.component';
+import { TopComponent } from '../../../app';
 
 describe('Component: Top', () => {
   it('should create an instance', () => {

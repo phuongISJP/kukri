@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { StringService } from './string.service';
+import { StringService } from '../../../../app';
 import { ReflectiveInjector } from '@angular/core';
 
 describe('StringService Test', () => {

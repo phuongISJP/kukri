@@ -1,8 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { LocalizationService } from './localization.service';
+import { LocalizationService, LocalStorageService } from '../../../../app';
 import { TranslateService } from "ng2-translate";
-import { availableLanguages, localStorageName, languageCodeSeparator } from "../../constants/";
-import { LocalStorageService } from "./local-storage.service";
 import { Observable } from 'rxjs';
 
 export class MockTranslateService {

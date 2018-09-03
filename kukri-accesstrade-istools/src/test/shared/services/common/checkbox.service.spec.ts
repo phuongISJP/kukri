@@ -1,6 +1,5 @@
 import { TestBed, inject, async } from '@angular/core/testing';
-import { CheckboxService } from "./checkbox.service";
-import { Checkbox } from '../../models';
+import { CheckboxService, Checkbox } from "../../../../app";
 
 describe('CheckboxService Test', () => {
   let underTest: CheckboxService;
