@@ -33,7 +33,7 @@ import { periodBase } from '../../../../../shared/constants/reports/report-condi
     templateUrl: 'monthly-device-report.component.html'
 })
 
-export class NewMonthlyDeviceReportComponent extends MonthBasedReportComponent {
+export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     conditions: MonthlyDeviceReportConditions;
     needToBeFlattenedReportPropertyName: string = "report";
     periodBase = periodBase;

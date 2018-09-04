@@ -38,7 +38,7 @@ import { TranslateService } from 'ng2-translate';
 @Component( {
 templateUrl: 'daily-report.component.html'
 } )
-export class NewDailyReportComponent extends DateBasedReportComponent {
+export class DailyReportComponent extends DateBasedReportComponent {
     conditions: DailyReportConditions;
     periodBase = periodBase;
     dailyReportTableColumnNames: string[] = [];

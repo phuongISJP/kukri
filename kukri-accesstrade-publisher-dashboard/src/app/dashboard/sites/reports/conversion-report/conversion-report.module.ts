@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { NewConversionReportComponent } from './conversion-report.component';
+import { ConversionReportComponent } from './conversion-report.component';
 import { SingleAutocompleteModule, BaseModule, DateRangePickerModule, PipesModule } from '../../../../shared/modules';
 import { ThousandsSeparatorPipe } from '../../../../shared/pipes';
 
@@ -11,10 +11,10 @@ import { ThousandsSeparatorPipe } from '../../../../shared/pipes';
         SingleAutocompleteModule,
         FormsModule,
         PipesModule],
-    declarations: [NewConversionReportComponent],
-    exports: [NewConversionReportComponent],
+    declarations: [ConversionReportComponent],
+    exports: [ConversionReportComponent],
     providers: [ThousandsSeparatorPipe]
 })
 
-export class NewConversionReportModule {
+export class ConversionReportModule {
 }

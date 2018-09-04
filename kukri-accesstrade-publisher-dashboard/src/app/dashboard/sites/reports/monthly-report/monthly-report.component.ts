@@ -39,7 +39,7 @@ import { TranslateService } from 'ng2-translate';
     templateUrl: 'monthly-report.component.html'
 } )
 
-export class NewMonthlyReportComponent extends MonthBasedReportComponent {
+export class MonthlyReportComponent extends MonthBasedReportComponent {
     conditions: MonthlyReportConditions;
     periodBase = periodBase;
     // Google charts table

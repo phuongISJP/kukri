@@ -14,4 +14,4 @@ import { TopComponent } from './top.component';
     exports: [TopComponent]
 })
 
-export class NewTopModule { }
+export class TopModule { }

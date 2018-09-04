@@ -34,7 +34,7 @@ import { TranslateService } from 'ng2-translate';
     templateUrl: 'daily-creative-report.component.html'
 })
 
-export class NewDailyCreativeReportComponent extends DateBasedReportComponent {
+export class DailyCreativeReportComponent extends DateBasedReportComponent {
     conditions: DailyCreativeReportConditions;
 
     // Goolge charts table

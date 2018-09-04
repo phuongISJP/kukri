@@ -34,7 +34,7 @@ import { periodBase } from '../../../../../shared/constants/reports/report-condi
     templateUrl: 'daily-device-report.component.html'
 } )
 
-export class NewDailyDeviceReportComponent extends DateBasedReportComponent {
+export class DailyDeviceReportComponent extends DateBasedReportComponent {
     conditions: DailyDeviceReportConditions;
     periodBase = periodBase;
 

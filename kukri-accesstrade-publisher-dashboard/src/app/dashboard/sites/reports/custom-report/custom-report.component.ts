@@ -39,7 +39,7 @@ import { BaseReport } from '../../../../shared/models/reports/base-report.model'
     templateUrl: 'custom-report.component.html'
 })
 
-export class NewCustomReportComponent extends DateBasedReportComponent {
+export class CustomReportComponent extends DateBasedReportComponent {
     conditions: CustomReportConditions;
     periodBase = periodBase;
 

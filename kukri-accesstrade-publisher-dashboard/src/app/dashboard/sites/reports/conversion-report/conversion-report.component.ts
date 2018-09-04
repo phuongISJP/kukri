@@ -32,7 +32,7 @@ import { GoogleChartsService } from "../../../../shared/services/common/google-c
     templateUrl: 'conversion-report.component.html'
 })
 
-export class NewConversionReportComponent extends DateBasedReportComponent {
+export class ConversionReportComponent extends DateBasedReportComponent {
     conversionReports: ConversionReport[];
     conditions: ConversionReportConditions;
     periodBase = periodBase;

@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Ng2GoogleChartsModule } from 'ng2-google-charts';
-import { NewMonthlyReportComponent } from './monthly-report.component';
+import { DailyReportComponent } from './daily-report.component';
 import { SingleAutocompleteModule, BaseModule , DateRangePickerModule } from '../../../../shared/modules';
 
 @NgModule( {
@@ -11,9 +11,9 @@ import { SingleAutocompleteModule, BaseModule , DateRangePickerModule } from '..
         Ng2GoogleChartsModule,
         SingleAutocompleteModule,
         DateRangePickerModule],
-    declarations: [NewMonthlyReportComponent],
-    exports: [NewMonthlyReportComponent]
+    declarations: [DailyReportComponent],
+    exports: [DailyReportComponent]
 })
 
-export class NewMonthlyReportModule {
+export class DailyReportModule {
 }

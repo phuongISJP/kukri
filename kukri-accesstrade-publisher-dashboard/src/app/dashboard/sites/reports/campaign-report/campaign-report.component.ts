@@ -1,20 +1,20 @@
 import { Component } from '@angular/core';
 import {
-    CreativeReport,
-    CreativeReportConditions,
+    CampaignReport,
+    CampaignReportConditions,
     GoogleTableOptions
 } from '../../../../shared/models';
 import {
     googleChartsBarChart,
     reportColumnType,
     reportColumnName,
-    creativeReportChartSeriesNames,
+    campaignReportChartSeriesNames,
     reportChartSeriesByConfirmationDate,
     localStorageName,
     defaultPeriodForDailyReport,
     exportFileLocalizationNames,
-    creativeReportTableColumnNames,
-    creativeReportTableColumnNamesByConfirmationDate,
+    campaignReportTableColumnNames,
+    campaignReportTableColumnNamesByConfirmationDate,
     periodBase
 } from '../../../../shared/constants';
 import {
@@ -32,14 +32,14 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
 
 @Component( {
-    templateUrl: 'creative-report.component.html'
+    templateUrl: 'campaign-report.component.html'
 })
 
-export class NewCreativeReportComponent extends DateBasedReportComponent {
-    conditions: CreativeReportConditions;
+export class CampaignReportComponent extends DateBasedReportComponent {
+    conditions: CampaignReportConditions;
     periodBase = periodBase;
     // Google charts table
-    report: CreativeReport[];
+    report: CampaignReport[];
     tableOptions: GoogleTableOptions;
 
     // Google charts chart
@@ -51,7 +51,7 @@ export class NewCreativeReportComponent extends DateBasedReportComponent {
     isFullChartShown: boolean = false;
     currentTablePageSize: number;
     exportFileLocalizationNames = exportFileLocalizationNames;
-    creativeReportTableColumnNames: string[] = [];
+    campaignReportTableColumnNames: string[] = [];
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -66,13 +66,13 @@ export class NewCreativeReportComponent extends DateBasedReportComponent {
         protected fileService: FileService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
 
-        this.chartMajorAxis = reportColumnName[reportColumnName.creativeName];
+        this.chartMajorAxis = reportColumnName[reportColumnName.campaignName];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
     }
 
     ngOnInit() {
         this.initConditions();
-        this.loadConditions( localStorageName.creativeReport );
+        this.loadConditions( localStorageName.campaignReport );
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.loadCampaigns();
         this.updateReportTableAndChartOnLanguageChange();
@@ -81,7 +81,7 @@ export class NewCreativeReportComponent extends DateBasedReportComponent {
     initConditions() {
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
-        this.conditions = new CreativeReportConditions( fromDate, toDate );
+        this.conditions = new CampaignReportConditions( fromDate, toDate );
     }
 
     onChartSeriesChanged( selectedChartSeriesName: string ) {
@@ -102,18 +102,18 @@ export class NewCreativeReportComponent extends DateBasedReportComponent {
     showReport() {
         this.isLoading = true;
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
-            this.creativeReportTableColumnNames = creativeReportTableColumnNames;
-            this.chartSeriesNames = creativeReportChartSeriesNames;
+            this.campaignReportTableColumnNames = campaignReportTableColumnNames;
+            this.chartSeriesNames = campaignReportChartSeriesNames;
         } else {
-            this.creativeReportTableColumnNames = creativeReportTableColumnNamesByConfirmationDate;
+            this.campaignReportTableColumnNames = campaignReportTableColumnNamesByConfirmationDate;
             this.chartSeriesNames = reportChartSeriesByConfirmationDate;
             this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         }
-        this.reportService.getNewCreativeReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
-            ( creativeReports: CreativeReport[] ) => {
-                this.report = creativeReports;
-                this.setCreativeNamesForReport( this.report );
-                this.saveConditions( localStorageName.creativeReport );
+        this.reportService.getNewCampaignReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
+            ( campaignReports: CampaignReport[] ) => {
+                this.report = campaignReports;
+                this.setCampaignNamesForReport( this.report );
+                this.saveConditions( localStorageName.campaignReport );
                 if ( !this.report || this.report.length == 0 ) {
                     this.isLoading = false;
                     return;
@@ -131,7 +131,7 @@ export class NewCreativeReportComponent extends DateBasedReportComponent {
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getNewCreativeTableOptions( this.report, this.creativeReportTableColumnNames );
+        this.tableOptions = this.googleChartsService.getTableOptions( this.report, this.campaignReportTableColumnNames );
         this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 
@@ -151,14 +151,14 @@ export class NewCreativeReportComponent extends DateBasedReportComponent {
         this.chartOptions = this.googleChartsService.getBarChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName, isColumnPercentageType, maxBarNumber );
     }
 
-    private setCreativeNamesForReport(creativeReports: CreativeReport[]) {
-        if ( !creativeReports ) {
+    private setCampaignNamesForReport(campaignReports: CampaignReport[]) {
+        if ( !campaignReports ) {
             return;
         }
 
-        for ( let i = 0; i < creativeReports.length; i++ ) {
-            if ( !creativeReports[i].creativeName || creativeReports[i].creativeName.length == 0 ) {
-                creativeReports[i].creativeName = creativeReports[i].creativeId.toString();
+        for ( let i = 0; i < campaignReports.length; i++ ) {
+            if ( !campaignReports[i].campaignName || campaignReports[i].campaignName.length == 0 ) {
+                campaignReports[i].campaignName = campaignReports[i].campaignId.toString();
             }
         }
     }

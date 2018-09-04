@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { TopComponent } from './top.component';
 
-export const NewTopRoutes: Routes = [
+export const TopRoutes: Routes = [
     {
         path: '',
         component: TopComponent,

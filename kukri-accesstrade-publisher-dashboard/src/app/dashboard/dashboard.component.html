@@ -49,8 +49,8 @@
       <nav class="site-nav clearfix" role="navigation">
         <!-- navigation -->
         <ul class="list-unstyled clearfix nav-list mb15 keep-open">
-          <li *ngIf="reportAbTestingEnabled">
-            <a (click)="$event.stopPropagation();" routerLink="/new/dashboard">
+          <li>
+            <a (click)="$event.stopPropagation();" routerLink="/dashboard">
               <i class="ion ion-arrow-graph-up-right"></i>
               <span class="text">{{"Dashboard" | translate}}</span>
             </a>
@@ -101,50 +101,50 @@
               <i class="arrow ion-chevron-left"></i>
             </a>
             <ul class="inner-drop list-unstyled">
-              <li *ngIf="reportAbTestingEnabled">
-                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/conversion">
+              <li>
+                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/conversion">
                   <i class="ion ion-android-cart"></i>
                   {{"Conversion" | translate}}
                 </a>
               </li>
-              <li *ngIf="reportAbTestingEnabled">
-                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/daily">
+              <li>
+                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/daily">
                   <i class="ion ion-android-alarm-clock"></i>
                   {{"Daily" | translate}}
                 </a>
               </li>
-              <li *ngIf="reportAbTestingEnabled">
-                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/monthly">
+              <li>
+                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/monthly">
                   <i class="ion ion-android-calendar"></i>
                   {{"Monthly" | translate}}
                 </a>
               </li>
-              <li *ngIf="reportAbTestingEnabled">
-                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/campaign">
+              <li>
+                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/campaign">
                   <i class="ion ion-speakerphone"></i>
                   {{"Campaign" | translate}}
                 </a>
               </li>
-              <li *ngIf="reportAbTestingEnabled">
-                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/creative">
+              <li>
+                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/creative">
                   <i class="ion ion-image"></i>
                   {{"Creative" | translate}}
                 </a>
               </li>
-              <li *ngIf="reportAbTestingEnabled">
-                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/device/monthly">
+              <li>
+                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/device/monthly">
                   <i class="ion ion-android-phone-portrait"></i>
                   {{"Monthly Device" | translate}}
                 </a>
               </li>
-              <li *ngIf="reportAbTestingEnabled">
-                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/device/daily">
+              <li>
+                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/device/daily">
                   <i class="ion ion-android-phone-portrait"></i>
                   {{"Daily Device" | translate}}
                 </a>
               </li>
-              <li *ngIf="reportAbTestingEnabled">
-                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/custom">
+              <li>
+                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/custom">
                   <i class="ion ion-search"></i>
                   {{"Custom" | translate}}
                 </a>
