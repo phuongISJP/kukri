@@ -107,22 +107,10 @@
               <i class="arrow ion-chevron-left"></i>
             </a>
             <ul class="inner-drop list-unstyled">
-              <li>
-                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/conversion">
-                  <i class="ion ion-android-cart"></i>
-                  {{"Conversion" | translate}}
-                </a>
-              </li>
               <li *ngIf="reportAbTestingEnabled">
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/conversion">
                   <i class="ion ion-android-cart"></i>
                   {{"New Conversion" | translate}}
-                </a>
-              </li>
-              <li>
-                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/daily">
-                  <i class="ion ion-android-alarm-clock"></i>
-                  {{"Daily" | translate}}
                 </a>
               </li>
               <li *ngIf="reportAbTestingEnabled">
@@ -131,22 +119,10 @@
                   {{"New Daily" | translate}}
                 </a>
               </li>
-              <li>
-                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/monthly">
-                  <i class="ion ion-android-calendar"></i>
-                  {{"Monthly" | translate}}
-                </a>
-              </li>
               <li *ngIf="reportAbTestingEnabled">
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/monthly">
                   <i class="ion ion-android-calendar"></i>
                   {{"New Monthly" | translate}}
-                </a>
-              </li>
-              <li>
-                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/campaign">
-                  <i class="ion ion-speakerphone"></i>
-                  {{"Campaign" | translate}}
                 </a>
               </li>
               <li *ngIf="reportAbTestingEnabled">
@@ -155,22 +131,10 @@
                   {{"New Campaign" | translate}}
                 </a>
               </li>
-              <li>
-                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/creative">
-                  <i class="ion ion-image"></i>
-                  {{"Creative" | translate}}
-                </a>
-              </li>
               <li *ngIf="reportAbTestingEnabled">
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/creative">
                   <i class="ion ion-image"></i>
                   {{"New Creative" | translate}}
-                </a>
-              </li>
-              <li>
-                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/device/monthly">
-                  <i class="ion ion-android-phone-portrait"></i>
-                  {{"Monthly Device" | translate}}
                 </a>
               </li>
               <li *ngIf="reportAbTestingEnabled">
@@ -179,22 +143,10 @@
                   {{"New Monthly Device" | translate}}
                 </a>
               </li>
-              <li>
-                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/device/daily">
-                  <i class="ion ion-android-phone-portrait"></i>
-                  {{"Daily Device" | translate}}
-                </a>
-              </li>
               <li *ngIf="reportAbTestingEnabled">
                 <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/new/device/daily">
                   <i class="ion ion-android-phone-portrait"></i>
                   {{"New Daily Device"}}
-                </a>
-              </li>
-              <li>
-                <a (click)="$event.stopPropagation();" routerLink="/dashboard/sites/reports/custom">
-                  <i class="ion ion-search"></i>
-                  {{"Custom" | translate}}
                 </a>
               </li>
               <li *ngIf="reportAbTestingEnabled">
