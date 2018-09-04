@@ -118,7 +118,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
             this.chartSeriesNames = dailyReportChartSeriesNames;
         }
 
-        this.reportService.getNewDailyReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
+        this.reportService.getDailyReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
             ( dailyReports: DailyReports ) => {
                 this.report = dailyReports.report;
                 this.saveConditions( localStorageName.dailyReport );

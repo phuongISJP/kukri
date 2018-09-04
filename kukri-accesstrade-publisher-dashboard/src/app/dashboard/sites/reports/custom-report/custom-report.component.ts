@@ -122,7 +122,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
             this.comparisonChartSeriesName = reportColumnName[reportColumnName.reward];
         }
 
-        this.reportService.getNewCustomReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
+        this.reportService.getCustomReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
             ( customReports: CustomReports ) => {
                 this.report = customReports.report;
                 this.saveConditions( localStorageName.customReport );

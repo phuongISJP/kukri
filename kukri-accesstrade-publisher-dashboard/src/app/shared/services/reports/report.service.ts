@@ -44,29 +44,6 @@ export class ReportService {
     getDailyReport( siteId: number, conditions: DailyReportConditions, isInDateRangeComparison: boolean ): Observable<DailyReports> {
         let parameters: string[] = [
             `siteId=${siteId}`,
-            `fromDate=${conditions.fromDate}`,
-            `toDate=${conditions.toDate}`,
-            `periodBase=${conditions.selectedPeriodBase}`];
-
-        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
-            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
-        }
-
-        if ( isInDateRangeComparison ) {
-            parameters.push( `compareFromDate=${conditions.compareFromDate}` );
-            parameters.push( `compareToDate=${conditions.compareToDate}` );
-        }
-
-        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
-            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
-        }
-
-        return this.apiService.getData( `/v1/publishers/me/reports/custom?${parameters.join( apiParamSeparator )}` );
-    }
-
-    getNewDailyReport( siteId: number, conditions: DailyReportConditions, isInDateRangeComparison: boolean ): Observable<DailyReports> {
-        let parameters: string[] = [
-            `siteId=${siteId}`,
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
             `toDate=` + this.createDateParameter( conditions.toDate ),
             `periodBase=${conditions.selectedPeriodBase}`];
@@ -84,33 +61,10 @@ export class ReportService {
             parameters.push( `campaignId=${conditions.selectedCampaignId}` );
         }
 
-        return this.apiService.getData( `/v1/publishers/me/new/reports/custom?${parameters.join( apiParamSeparator )}` );
+        return this.apiService.getData( `/v1/publishers/me/reports/custom?${parameters.join( apiParamSeparator )}` );
     }
 
     getMonthlyReport( siteId: number, conditions: MonthlyReportConditions, isInMonthRangeComparison: boolean ): Observable<MonthlyReports> {
-        let parameters: string[] = [
-            `siteId=${siteId}`,
-            `fromMonth=${conditions.fromMonth}`,
-            `toMonth=${conditions.toMonth}`,
-            `periodBase=${conditions.selectedPeriodBase}`];
-
-        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
-            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
-        }
-
-        if ( isInMonthRangeComparison ) {
-            parameters.push( `compareFromMonth=${conditions.compareFromMonth}` );
-            parameters.push( `compareToMonth=${conditions.compareToMonth}` );
-        }
-
-        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
-            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
-        }
-
-        return this.apiService.getData( `/v1/publishers/me/reports/monthly?${parameters.join( apiParamSeparator )}` );
-    }
-
-    getNewMonthlyReport( siteId: number, conditions: MonthlyReportConditions, isInMonthRangeComparison: boolean ): Observable<MonthlyReports> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromMonth=` + this.createDateParameter( conditions.fromMonth ),
@@ -130,41 +84,10 @@ export class ReportService {
             parameters.push( `campaignId=${conditions.selectedCampaignId}` );
         }
 
-        return this.apiService.getData( `/v1/publishers/me/new/reports/monthly?${parameters.join( apiParamSeparator )}` );
+        return this.apiService.getData( `/v1/publishers/me/reports/monthly?${parameters.join( apiParamSeparator )}` );
     }
 
     getCustomReport( siteId: number, conditions: CustomReportConditions, isInDateRangeComparison: boolean ): Observable<CustomReports> {
-        let parameters: string[] = [
-            `siteId=${siteId}`,
-            `fromDate=${conditions.fromDate}`,
-            `toDate=${conditions.toDate}`,
-            `periodBase=${conditions.selectedPeriodBase}`];
-
-        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
-            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
-        }
-
-        if ( conditions.selectedDeviceType != deviceType.all ) {
-            parameters.push( `deviceType=${conditions.selectedDeviceType}` );
-        }
-
-        if ( isInDateRangeComparison ) {
-            parameters.push( `compareFromDate=${conditions.compareFromDate}` );
-            parameters.push( `compareToDate=${conditions.compareToDate}` );
-        }
-
-        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
-            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
-
-            if ( conditions.selectedCreativeId && Number( conditions.selectedCreativeId ) > 0 ) {
-                parameters.push( `creativeId=${conditions.selectedCreativeId}` );
-            }
-        }
-
-        return this.apiService.getData( `/v1/publishers/me/reports/custom?${parameters.join( apiParamSeparator )}` );
-    }
-
-    getNewCustomReport( siteId: number, conditions: CustomReportConditions, isInDateRangeComparison: boolean ): Observable<CustomReports> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
@@ -192,35 +115,14 @@ export class ReportService {
             }
         }
 
-        return this.apiService.getData( `/v1/publishers/me/new/reports/custom?${parameters.join( apiParamSeparator )}` );
+        return this.apiService.getData( `/v1/publishers/me/reports/custom?${parameters.join( apiParamSeparator )}` );
     }
 
     getSummaryReport(): Observable<SummaryReports> {
         return this.apiService.getData( `/v1/publishers/me/reports/summary` );
     }
 
-    getNewSummaryReport(): Observable<SummaryReports> {
-        return this.apiService.getData( `/v1/publishers/me/new/reports/summary` );
-    }
-
     getConversionReport( siteId: number, conditions: ConversionReportConditions ): Observable<ConversionReport[]> {
-        let parameters: string[] = [
-                                    `siteId=${siteId}`,
-                                    `fromDate=${conditions.fromDate}`,
-                                    `toDate=${conditions.toDate}`,
-                                    `periodBase=${conditions.selectedPeriodBase}`];
-        if (conditions.selectedConversionStatus != conversionStatus.all){
-            parameters.push(`conversionStatuses=${conditions.selectedConversionStatus}`);
-        }
-
-        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
-            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
-        }
-
-        return this.apiService.getData(`/v1/publishers/me/reports/conversion?${parameters.join( apiParamSeparator )}`);
-    }
-
-    getNewConversionReport( siteId: number, conditions: ConversionReportConditions ): Observable<ConversionReport[]> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
@@ -234,14 +136,14 @@ export class ReportService {
             parameters.push( `campaignId=${conditions.selectedCampaignId}` );
         }
 
-        return this.apiService.getData(`/v1/publishers/me/new/reports/conversion?${parameters.join( apiParamSeparator )}`);
+        return this.apiService.getData(`/v1/publishers/me/reports/conversion?${parameters.join( apiParamSeparator )}`);
     }
 
     getCreativeReport( siteId: number, conditions: CreativeReportConditions ): Observable<CreativeReport[]> {
         let parameters: string[] = [
             `siteId=${siteId}`,
-            `fromDate=${conditions.fromDate}`,
-            `toDate=${conditions.toDate}`,
+            `fromDate=` + this.createDateParameter( conditions.fromDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
@@ -255,29 +157,11 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/reports/creative?${parameters.join( apiParamSeparator )}` );
     }
 
-    getNewCreativeReport( siteId: number, conditions: CreativeReportConditions ): Observable<CreativeReport[]> {
+    getCampaignReport( siteId: number, conditions: CampaignReportConditions ): Observable<CampaignReport[]> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
             `toDate=` + this.createDateParameter( conditions.toDate ),
-            `periodBase=${conditions.selectedPeriodBase}`];
-
-        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
-            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
-        }
-
-        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
-            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
-        }
-
-        return this.apiService.getData( `/v1/publishers/me/new/reports/creative?${parameters.join( apiParamSeparator )}` );
-    }
-
-    getCampaignReport( siteId: number, conditions: CampaignReportConditions ): Observable<CampaignReport[]> {
-        let parameters: string[] = [
-            `siteId=${siteId}`,
-            `fromDate=${conditions.fromDate}`,
-            `toDate=${conditions.toDate}`,
             `periodBase=${conditions.selectedPeriodBase}`];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
@@ -287,39 +171,7 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/reports/campaign?${parameters.join( apiParamSeparator )}` );
     }
 
-    getNewCampaignReport( siteId: number, conditions: CampaignReportConditions ): Observable<CampaignReport[]> {
-        let parameters: string[] = [
-            `siteId=${siteId}`,
-            `fromDate=` + this.createDateParameter( conditions.fromDate ),
-            `toDate=` + this.createDateParameter( conditions.toDate ),
-            `periodBase=${conditions.selectedPeriodBase}`];
-
-        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
-            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
-        }
-
-        return this.apiService.getData( `/v1/publishers/me/new/reports/campaign?${parameters.join( apiParamSeparator )}` );
-    }
-
     getMonthlyDeviceReport( siteId: number, conditions: MonthlyDeviceReportConditions ): Observable<MonthlyDeviceReport[]> {
-        let parameters: string[] = [
-            `siteId=${siteId}`,
-            `fromMonth=${conditions.fromMonth}`,
-            `toMonth=${conditions.toMonth}`,
-            `periodBase=${conditions.selectedPeriodBase}`];
-
-        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
-            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
-        }
-
-        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
-            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
-        }
-
-        return this.apiService.getData( `/v1/publishers/me/reports/monthly/device?${parameters.join( apiParamSeparator )}` );
-    }
-
-    getNewMonthlyDeviceReport( siteId: number, conditions: MonthlyDeviceReportConditions ): Observable<MonthlyDeviceReport[]> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromMonth=` + this.createDateParameter( conditions.fromMonth ),
@@ -334,28 +186,10 @@ export class ReportService {
             parameters.push( `campaignId=${conditions.selectedCampaignId}` );
         }
 
-        return this.apiService.getData( `/v1/publishers/me/new/reports/monthly/device?${parameters.join( apiParamSeparator )}` );
+        return this.apiService.getData( `/v1/publishers/me/reports/monthly/device?${parameters.join( apiParamSeparator )}` );
     }
 
     getDailyDeviceReport( siteId: number, conditions: DailyDeviceReportConditions ): Observable<DailyDeviceReport[]> {
-        let parameters: string[] = [
-            `siteId=${siteId}`,
-            `fromDate=${conditions.fromDate}`,
-            `toDate=${conditions.toDate}`,
-            `periodBase=${conditions.selectedPeriodBase}`];
-
-        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
-            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
-        }
-
-        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
-            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
-        }
-
-        return this.apiService.getData( `/v1/publishers/me/reports/daily/device?${parameters.join( apiParamSeparator )}` );
-    }
-
-    getNewDailyDeviceReport( siteId: number, conditions: DailyDeviceReportConditions ): Observable<DailyDeviceReport[]> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
@@ -370,36 +204,10 @@ export class ReportService {
             parameters.push( `campaignId=${conditions.selectedCampaignId}` );
         }
 
-        return this.apiService.getData( `/v1/publishers/me/new/reports/daily/device?${parameters.join( apiParamSeparator )}` );
+        return this.apiService.getData( `/v1/publishers/me/reports/daily/device?${parameters.join( apiParamSeparator )}` );
     }
 
     getDailyCreativeReport( siteId: number, conditions: DailyCreativeReportConditions, isInDateRangeComparison: boolean ): Observable<DailyCreativeReports> {
-        let parameters: string[] = [
-            `siteId=${siteId}`,
-            `fromDate=${conditions.fromDate}`,
-            `toDate=${conditions.toDate}`];
-
-        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
-            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
-        }
-
-        if ( isInDateRangeComparison ) {
-            parameters.push( `compareFromDate=${conditions.compareFromDate}` );
-            parameters.push( `compareToDate=${conditions.compareToDate}` );
-        }
-
-        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
-            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
-
-            if ( conditions.selectedCreativeId && Number( conditions.selectedCreativeId ) > 0 ) {
-                parameters.push( `creativeId=${conditions.selectedCreativeId}` );
-            }
-        }
-
-        return this.apiService.getData( `/v1/publishers/me/reports/custom?${parameters.join( apiParamSeparator )}` );
-    }
-
-    getNewDailyCreativeReport( siteId: number, conditions: DailyCreativeReportConditions, isInDateRangeComparison: boolean ): Observable<DailyCreativeReports> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
@@ -422,7 +230,7 @@ export class ReportService {
             }
         }
 
-        return this.apiService.getData( `/v1/publishers/me/new/reports/custom?${parameters.join( apiParamSeparator )}` );
+        return this.apiService.getData( `/v1/publishers/me/reports/custom?${parameters.join( apiParamSeparator )}` );
     }
 
      /**

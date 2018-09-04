@@ -119,7 +119,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
             this.monthlyReportTableColumnNames = monthlyReportTableColumnNames;
             this.chartSeriesNames = monthlyReportChartSeriesNames;
         }
-        this.reportService.getNewMonthlyReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isMonthRangeComparison ).subscribe(
+        this.reportService.getMonthlyReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isMonthRangeComparison ).subscribe(
             ( monthlyReports: MonthlyReports ) => {
                 this.report = monthlyReports.report;
                 this.saveConditions( localStorageName.monthlyReport );

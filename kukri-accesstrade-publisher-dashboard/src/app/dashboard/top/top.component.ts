@@ -67,7 +67,7 @@ export class TopComponent {
       })
       .flatMap((promotedCampaigns: Campaign[]) => {
         this.promotedCampaigns = promotedCampaigns;
-        return this.reportService.getNewSummaryReport();
+        return this.reportService.getSummaryReport();
       })
       .subscribe((summaryReports: SummaryReports) => {
         this.summaryReports = summaryReports;

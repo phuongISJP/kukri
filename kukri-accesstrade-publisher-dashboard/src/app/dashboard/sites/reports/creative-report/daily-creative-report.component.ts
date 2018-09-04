@@ -122,7 +122,7 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
     showReport() {
         this.isLoading = true;
 
-        this.reportService.getNewDailyCreativeReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
+        this.reportService.getDailyCreativeReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
             ( dailyCreativeReports: DailyCreativeReports ) => {
                 this.report = dailyCreativeReports.report;
                 this.saveConditions( localStorageName.dailyCreativeReport );

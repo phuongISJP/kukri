@@ -105,7 +105,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
             this.chartSeriesName = reportColumnName[reportColumnName.conversions];
             this.comparisonChartSeriesName = reportColumnName[reportColumnName.reward];
         }
-        this.reportService.getNewMonthlyDeviceReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
+        this.reportService.getMonthlyDeviceReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
             ( monthlyDeviceReports: MonthlyDeviceReport[] ) => {
                 this.report = monthlyDeviceReports;
                 this.saveConditions( localStorageName.monthlyDeviceReport );
