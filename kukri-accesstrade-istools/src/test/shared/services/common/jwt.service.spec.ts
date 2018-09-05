@@ -179,7 +179,7 @@ describe('JwtService Test', () => {
       });
   }));
 
-  it('Method generateToken SHOULD return correct token and set cached timestamp WHEN cache timestamp is invalid', async(() => {
+  it('Method generateToken SHOULD return correct token and set cached timestamp WHEN cached timestamp is invalid', async(() => {
       // given
       let userUid = 'userUid';
       let expected = [ 'expected' ];

@@ -75,7 +75,7 @@ describe('AuthService Test', () => {
       });
   }));
 
-  it('Method authenticate SHOULD return correct authenticate WHEN no error occurs', async(() => {
+  it('Method authenticate SHOULD return correct credentials WHEN no error occurs', async(() => {
       // given
       let id = 'id';
       let authorization = 'authorization';
