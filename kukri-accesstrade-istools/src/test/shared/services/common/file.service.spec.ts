@@ -17,7 +17,7 @@ describe('FileService Test', () => {
       underTest = fileService;
   }));
 
-  it('#downloadBinaryFile should call downloadFile when called', () => {
+  it('Method downloadBinaryFile SHOULD call downloadFile WHEN called', () => {
       // given
       let data = new Response(new ResponseOptions());
       let blob = new Blob();
@@ -33,7 +33,7 @@ describe('FileService Test', () => {
       expect(underTest.downloadFile).toHaveBeenCalledWith(blob, fileName, fileType);
   });
 
-  it('#downloadCSVFile should call downloadFile when called', () => {
+  it('Method downloadCSVFile SHOULD call downloadFile WHEN called', () => {
       // given
       let data = {};
       let fileName = 'fileName';

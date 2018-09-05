@@ -1,4 +1,4 @@
-import { TestBed, inject, async } from '@angular/core/testing';
+import { TestBed, inject, async, fakeAsync, tick } from '@angular/core/testing';
 import { CustomErrorHandlerService, ApiService, LocalStorageService, 
     LocalizationService } from "../../../../app";
 import { Observable } from 'rxjs';
@@ -40,7 +40,7 @@ describe('CustomErrorHandlerService Test', () => {
       localStorage.clear();
   });
 
-  it('#generateErrorMessage should return correct error message when called', () => {
+  it('Method generateErrorMessage SHOULD return correct error message WHEN called', () => {
       // given
       let error = new Error();
       error.stack = 'error stack';
@@ -55,7 +55,7 @@ describe('CustomErrorHandlerService Test', () => {
       expect(actual).toBe(expected);
   });
 
-  it('#handleError should call generateErrorMessage when given valid error and is not dev mode', () => {
+  it('Method handleError SHOULD call generateErrorMessage WHEN given valid error and is not dev mode', fakeAsync (() => {
       // given
       let error = new Error();
       error.stack = 'stack';
@@ -67,49 +67,60 @@ describe('CustomErrorHandlerService Test', () => {
       underTest.handleError(error);
       
       // then
+      tick(10);
       expect(underTest.generateErrorMessage).toHaveBeenCalled();
-  });
+      expect(underTest.generateLogApiResource).toHaveBeenCalled();
+  }));
 
-  it('#handleError should not call generateErrorMessage when given valid error and is dev mode', () => {
+  it('Method handleError SHOULD not call generateErrorMessage WHEN given valid error and is dev mode', fakeAsync (() => {
       // given
       let error = new Error();
       error.stack = 'stack';
       spyOn(underTest, 'isDevMode').and.returnValue(true);
       spyOn(underTest, 'generateErrorMessage');
+      spyOn(underTest, 'generateLogApiResource')
       
       // when
       underTest.handleError(error);
       
       // then
+      tick(10);
       expect(underTest.generateErrorMessage).not.toHaveBeenCalled();
-  });
+      expect(underTest.generateLogApiResource).not.toHaveBeenCalled();
+  }));
 
-  it('#handleError should not call generateErrorMessage when given invalid error and is dev mode', () => {
+  it('Method handleError SHOULD not call generateErrorMessage WHEN given invalid error and is dev mode', fakeAsync (() => {
       // given
       let error = new Error();
       spyOn(underTest, 'isDevMode').and.returnValue(true);
       spyOn(underTest, 'generateErrorMessage');
+      spyOn(underTest, 'generateLogApiResource')
       
       // when
       underTest.handleError(error);
       
       // then
+      tick(10);
       expect(underTest.generateErrorMessage).not.toHaveBeenCalled();
-  });
+      expect(underTest.generateLogApiResource).not.toHaveBeenCalled();
+  }));
 
-  it('#handleError should not call generateErrorMessage when given null and is dev mode', () => {
+  it('Method handleError SHOULD not call generateErrorMessage WHEN given null and is dev mode', fakeAsync (() => {
       // given
       spyOn(underTest, 'isDevMode').and.returnValue(true);
       spyOn(underTest, 'generateErrorMessage');
-      
+      spyOn(underTest, 'generateLogApiResource')
+
       // when
       underTest.handleError(null);
-      
-      // then
-      expect(underTest.generateErrorMessage).not.toHaveBeenCalled();
-  });
 
-  it('#generateLogApiResource should set isAppRunning and call alert and reloadApp when called', async(() => {
+      // then
+      tick(10);
+      expect(underTest.generateErrorMessage).not.toHaveBeenCalled();
+      expect(underTest.generateLogApiResource).not.toHaveBeenCalled();
+  }));
+
+  it('Method generateLogApiResource SHOULD set isAppRunning and call alert and reloadApp WHEN called', () => {
       // given
       let errorMessage = 'errorMessage';
       spyOn(localStorageService, 'getBooleanItem').and.returnValue(true);
@@ -125,5 +136,5 @@ describe('CustomErrorHandlerService Test', () => {
           expect(value).not.toBeNull();
           expect(value).toBe(400);
       });
-  }));
+  });
 });

@@ -40,7 +40,7 @@ describe('LocalizationService Test', () => {
       underTest = localizationService;
   }));
 
-  it('#localizeMultiple should update given messages when called', () => {
+  it('Method localizeMultiple SHOULD update given messages WHEN called', () => {
       // given
       let messages: string[] = ['a', 'b', 'c', 'M'];
       spyOn(mockTranslateService, 'get').and.callFake(function(message) {
@@ -66,7 +66,7 @@ describe('LocalizationService Test', () => {
       expect(mockTranslateService.get).toHaveBeenCalledTimes(4);
   });
 
-  it('#localize should return correct message when called', () => {
+  it('Method localize SHOULD return correct message WHEN called', () => {
       // given
       let message: 'accesstrade';
       let expected = 'interspace';
@@ -80,7 +80,7 @@ describe('LocalizationService Test', () => {
       expect(mockTranslateService.get).toHaveBeenCalled();
   });
 
-  it('#localizeWithParameters should return correct data when given parameters', (done: DoneFn) => {
+  it('Method localizeWithParameters SHOULD return correct data WHEN given parameters', (done: DoneFn) => {
       // given
       let localizationString = 'accesstrade';
       let localizationParameters: { [key: string]: string } = {};
@@ -99,7 +99,7 @@ describe('LocalizationService Test', () => {
       });
   });
 
-  it('#setLanguage should call correct methods when called', () => {
+  it('Method setLanguage SHOULD call correct methods WHEN called', () => {
       // given
       let toLanguage = 'JP';
       spyOn(mockLocalStorageService, 'setItem');
@@ -113,7 +113,7 @@ describe('LocalizationService Test', () => {
       expect(mockTranslateService.use).toHaveBeenCalledWith(toLanguage);
   });
 
-  it('#init should call not setItem of localStoreageService when language code is not null', () => {
+  it('Method init SHOULD call not setItem of localStoreageService WHEN language code is not null', () => {
       // given
       let languageCode = 'jp';
       spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(languageCode);
@@ -129,7 +129,7 @@ describe('LocalizationService Test', () => {
       expect(mockTranslateService.use).toHaveBeenCalledWith(languageCode);
   });
 
-  it('#init should call setItem of localStoreageService when language code is null', () => {
+  it('Method init SHOULD call setItem of localStoreageService WHEN language code is null', () => {
       // given
       let languageCode = 'en';
       spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(null);
@@ -146,7 +146,7 @@ describe('LocalizationService Test', () => {
       expect(mockTranslateService.use).toHaveBeenCalledWith(languageCode);
   });
 
-  it('#getCurrentLanguageName should return correct language name when language code from default', () => {
+  it('Method getCurrentLanguageName SHOULD return correct language name WHEN language code from default', () => {
       // given
       let languageCode = 'ja';
       let expected = '日本語';
@@ -160,7 +160,7 @@ describe('LocalizationService Test', () => {
       assert(actual, expected);
   });
 
-  it('#getCurrentLanguageName should return correct language name when language code from localStorage', () => {
+  it('Method getCurrentLanguageName SHOULD return correct language name WHEN language code from localStorage', () => {
       // given
       let languageCode = 'en';
       let expected = 'English';

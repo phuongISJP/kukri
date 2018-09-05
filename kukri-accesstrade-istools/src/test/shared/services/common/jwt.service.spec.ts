@@ -2,6 +2,7 @@ import { TestBed, inject, async } from '@angular/core/testing';
 import { MockBackend, MockConnection } from '@angular/http/testing';
 import { JwtService, StringService, MomentService, subtleCrypto} from "../../../../app";
 import { Http, RequestOptions, Response, ResponseOptions, Headers, BaseRequestOptions } from '@angular/http'
+import { Assert } from '../../../assert';
 import { Observable } from 'rxjs';
 
 describe('JwtService Test', () => {
@@ -45,7 +46,7 @@ describe('JwtService Test', () => {
       localStorage.clear();
   });
 
-  it('#loadAuthInfo should get correct items from localStorage when called', () => {
+  it('Method loadAuthInfo SHOULD get correct items from localStorage WHEN called', () => {
       // given
       let userUid = 'userUid';
       let secretKey = 'secretKey';
@@ -56,11 +57,11 @@ describe('JwtService Test', () => {
       underTest.loadAuthInfo();
 
       // then
-      assert(underTest.userUid, userUid);
-      assert(underTest.secretKey, secretKey);
+      Assert.assertSame(userUid, underTest.userUid);
+      Assert.assertSame(secretKey, underTest.secretKey);
   });
 
-  it('#generateCryptoKey should get correct key when called', async(() => {
+  it('Method generateCryptoKey SHOULD get correct key WHEN called', async(() => {
       // given
       let secretKey = 'secretKey';
       let uint8Array = new Uint8Array([97, 99, 99, 101, 115, 115, 116, 114, 97, 100, 101]);
@@ -102,7 +103,7 @@ describe('JwtService Test', () => {
       });
   }));
 
-  it('#isCachedTimestampValid should return true when valid cached timestamp', () => {
+  it('Method isCachedTimestampValid SHOULD return true WHEN valid cached timestamp', () => {
       // given
       let expected = true;
       localStorage.setItem(localTimestampKey, '1535515');
@@ -112,10 +113,10 @@ describe('JwtService Test', () => {
       let actual = underTest.isCachedTimestampValid();
       
       // then
-      assert(actual, expected);
+      Assert.assertSame(expected, actual);
   });
 
-  it('#isCachedTimestampValid should return false when invalid cached timestamp', () => {
+  it('Method isCachedTimestampValid SHOULD return false WHEN invalid cached timestamp', () => {
       // given
       let expected = false;
       localStorage.setItem(localTimestampKey, '1535510');
@@ -125,10 +126,10 @@ describe('JwtService Test', () => {
       let actual = underTest.isCachedTimestampValid();
       
       // then
-      assert(actual, expected);
+      Assert.assertSame(expected, actual);
   });
 
-  it('#encodeSignatureString could return correct signature when called', async(() => {
+  it('Method encodeSignatureString SHOULD return correct signature WHEN called', async(() => {
       // given
       let userUid = 'userUid';
       let timestamp = '1535515';
@@ -152,12 +153,12 @@ describe('JwtService Test', () => {
           underTest.encodeSignatureString(userUid, cryptoKey, timestamp)
               .then(actual => {
               // then
-              assert(actual, expected);
+              Assert.assertSame(expected, actual);
           });
       });
   }));
 
-  it('#generateToken should return correct token when valid cached timestamp', async(() => {
+  it('Method generateToken SHOULD return correct token WHEN cached timestamp is valid', async(() => {
       // given
       let userUid = 'userUid';
       let expected = [ 'expected' ];
@@ -178,7 +179,7 @@ describe('JwtService Test', () => {
       });
   }));
 
-  it('#generateToken should return correct token and set cached timestamp when invalid cache timestamp', async(() => {
+  it('Method generateToken SHOULD return correct token and set cached timestamp WHEN cache timestamp is invalid', async(() => {
       // given
       let userUid = 'userUid';
       let expected = [ 'expected' ];
@@ -199,7 +200,7 @@ describe('JwtService Test', () => {
       });
   }));
 
-  it('#generateAuthorizationHeader should return correct header when called', async(() => {
+  it('Method generateAuthorizationHeader SHOULD return correct header WHEN called', async(() => {
       // given
       let token = [ 'token' ];
       spyOn(underTest, 'generateCryptoKey').and.returnValue(getCryptoKey());
@@ -219,7 +220,7 @@ describe('JwtService Test', () => {
       });
   }));
 
-  it('#generateRequestOptions should return correct request options when called', async(() => {
+  it('Method generateRequestOptions SHOULD return correct request options WHEN called', async(() => {
       // given
       let token = [ 'token' ];
       spyOn(underTest, 'generateCryptoKey').and.returnValue(getCryptoKey());
@@ -240,11 +241,6 @@ describe('JwtService Test', () => {
       });
   }));
 });
-
-function assert(actual: any, expected: any) {
-    expect(actual).not.toBeNull();
-    expect(actual).toBe(expected);
-}
 
 function getCryptoKey(): PromiseLike<CryptoKey> {
     let uint8Array = new Uint8Array([97, 99, 99, 101, 115, 115, 116, 114, 97, 100, 101]);

@@ -16,7 +16,7 @@ describe('CryptoService Test', () => {
       underTest = cryptoService;
   }));
 
-  it('#decryptAES256 should return correct string when called', () => {
+  it('Method decryptAES256 SHOULD return correct string WHEN called', () => {
       // given
       let encryptedMessage = '0P0URT++aBQZM7iSKVT4OQ==';
       let key = 'P98ODns9K1pMwXrY6iO39x6PGripKvjx';

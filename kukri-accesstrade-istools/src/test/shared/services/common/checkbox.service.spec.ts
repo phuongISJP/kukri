@@ -15,7 +15,7 @@ describe('CheckboxService Test', () => {
       underTest = checkboxService;
   }));
 
-  it('#initCheckboxes should return correct checkboxes when called', () => {
+  it('Method initCheckboxes SHOULD return correct checkboxes WHEN called', () => {
       // given
       let array: string[] = ['a', 'b', 'c'];
 

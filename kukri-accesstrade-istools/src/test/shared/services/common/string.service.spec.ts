@@ -11,7 +11,7 @@ describe('StringService Test', () => {
     underTest = this.injector.get(StringService);
   });
 
-  it('#encodeBase64 should return encoded text by base64 when called', () => {
+  it('Method encodeBase64 SHOULD return encoded text by base64 WHEN called', () => {
       // given
       let text = 'accesstrade';
       let expected = 'YWNjZXNzdHJhZGU';
@@ -24,7 +24,7 @@ describe('StringService Test', () => {
       expect(actual).toBe(expected);
   });
 
-  it('#hashMd5 should return hashed text by md5 when called', () => {
+  it('Method hashMd5 SHOULD return hashed text by md5 WHEN called', () => {
       // given
       let text = 'accesstrade';
       let expected = 'c210e60c591f0e43b2ce90f62bceb39c';
@@ -37,7 +37,7 @@ describe('StringService Test', () => {
       expect(actual).toBe(expected);
   });
 
-  it('#hashSha256 should return hashed text by sha256 when called', (done: DoneFn) => {
+  it('Method hashSha256 SHOULD return hashed text by sha256 WHEN called', (done: DoneFn) => {
       // given
       let text = 'accesstrade';
       let expected = '6574460bbcefbb7e1e519b4abe36c6647c7d9d794be9eae18e6ccb013bfb1ef7';
@@ -53,7 +53,7 @@ describe('StringService Test', () => {
       });
   });
 
-  it('#unit8ArrayToString should return correct text when called', () => {
+  it('Method unit8ArrayToString SHOULD return correct text WHEN called', () => {
       // given
       let uint8Array = new Uint8Array([97, 99, 99, 101, 115, 115, 116, 114, 97, 100, 101]);
       let expected = 'accesstrade';
@@ -66,7 +66,7 @@ describe('StringService Test', () => {
       expect(actual).toBe(expected);
   });
 
-  it('#stringToUint8Array should return correct uint8Array when called', () => {
+  it('Method stringToUint8Array SHOULD return correct uint8Array WHEN called', () => {
       // given
       let text = 'accesstrade';
 
@@ -89,7 +89,7 @@ describe('StringService Test', () => {
       expect(actual[10]).toBe(101);
   });
 
-  it('#stringToArrayBuffer should return correct ArrayBuffer when called', () => {
+  it('Method stringToArrayBuffer SHOULD return correct ArrayBuffer WHEN called', () => {
       // given
       let text = 'accesstrade';
 
@@ -112,11 +112,11 @@ describe('StringService Test', () => {
       expect(actual[10]).toBe(101);
   });
 
-  it('#hex should return correct text when called', () => {
+  it('Method hex SHOULD return correct text WHEN called', () => {
       // TODO
   });
 
-  it('#contains should return true when text contains the given keyword', () => {
+  it('Method contains SHOULD return true WHEN text contains the given keyword', () => {
       // given
       let text = 'accesstrade is platform';
       let keyword = 'accesstrade';
@@ -129,7 +129,7 @@ describe('StringService Test', () => {
       expect(actual).toBe(expected);
   });
 
-  it('#contains should return false when text no contains the given keyword', () => {
+  it('Method contains SHOULD return false WHEN text no contains the given keyword', () => {
       // given
       let text = 'interspace is company';
       let keyword = 'accesstrade';
@@ -142,7 +142,7 @@ describe('StringService Test', () => {
       expect(actual).toBe(expected);
   });
 
-  it('#startWith should return true when text prefix is given keyword', () => {
+  it('Method startWith SHOULD return true WHEN text prefix is given keyword', () => {
       // given
       let text = 'accesstrade is platform';
       let keyword = 'accesstrade';
@@ -155,7 +155,7 @@ describe('StringService Test', () => {
       expect(actual).toBe(expected);
   });
 
-  it('#startWith should return false when text prefix is given keyword', () => {
+  it('Method startWith SHOULD return false WHEN text prefix is given keyword', () => {
       // given
       let text = 'accesstrade is platform';
       let keyword = 'platform';
@@ -168,7 +168,7 @@ describe('StringService Test', () => {
       expect(actual).toBe(expected);
   });
 
-  it('#endsWith should return true when text suffix is given keyword', () => {
+  it('Method endsWith SHOULD return true WHEN text suffix is given keyword', () => {
       // given
       let text = 'accesstrade is platform';
       let keyword = 'platform';
@@ -181,7 +181,7 @@ describe('StringService Test', () => {
       expect(actual).toBe(expected);
   });
 
-  it('#endsWith should return false when text suffix is given keyword', () => {
+  it('Method endsWith SHOULD return false WHEN text suffix is given keyword', () => {
       // given
       let text = 'accesstrade is platform';
       let keyword = 'accesstrade';

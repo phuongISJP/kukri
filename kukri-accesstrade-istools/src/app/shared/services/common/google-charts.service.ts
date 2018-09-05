@@ -288,53 +288,6 @@ export class GoogleChartsService {
     }
 
     /**
-     * Generate chart options for comparison chart.
-     * @param {any[][]} An array in google charts chart data format.
-     * @param {boolean} Whether the column is percentage type or not.
-     * @param {boolean} Whether the comparison column is percentage type or not.
-     * @param {string} The name of a selected series.
-     * @param {string} The name of a series for comparison.
-     * @param {boolean} Whether the selected serie and the series for comparison are the same one or not.
-     * @param {boolean} Whether data is compared in date range comparison or not.
-     * @return {any} Chart options.
-     */
-    generateComparisonChartOptions(
-        data: any[][],
-        isColumnPercentageType: boolean,
-        isComparisonColumnPercentageType: boolean,
-        seriesNameDisplay: string,
-        comparisonSeriesNameDisplay: string,
-        isTheSameSeries: boolean,
-        isDateRangeComparison: boolean ): any {
-        let options: any = googleChartsComboChart.options;
-
-        options.vAxes = this.generateVAxesOptionsForComparisonChart( data, isColumnPercentageType, isComparisonColumnPercentageType, seriesNameDisplay, comparisonSeriesNameDisplay, isTheSameSeries, isDateRangeComparison );
-        options.hAxis = this.generateHAxisOptionsForComparisonChart( isDateRangeComparison );
-
-        return options;
-    }
-
-    /**
-     * Generate chart options for bar chart.
-     * @param {any[][]} An array in google charts chart data format.
-     * @param {boolean} Whether the column is percentage type or not.
-     * @param {string} The name of a selected series.
-     * @return {any} Chart options for bar chart.
-     */
-    generateBarChartOptions( barNumber: number, isColumnPercentageType: boolean ): any {
-        let options: any = googleChartsBarChart.options;
-
-        options.hAxis = {
-            minValue: 0,
-            format: this.generateYAxisFormat( isColumnPercentageType )
-        };
-
-        options.height = barNumber * googleChartsBarChart.barWidth + googleChartsBarChart.minHeight;
-
-        return options;
-    }
-
-    /**
      * Format the data of target column to a percentage of a number .
      * @param {any[][]} A data array for data table.
      * @param {number[]} The index numbers of the target column.
@@ -429,6 +382,35 @@ export class GoogleChartsService {
         data.sort( function ( a, b ) {
             return ( a[columnIndex] < b[columnIndex] ? 1 : ( a[columnIndex] > b[columnIndex] ? -1 : 0 ) );
         } );
+    }
+
+    private generateBarChartOptions( barNumber: number, isColumnPercentageType: boolean ): any {
+        let options: any = googleChartsBarChart.options;
+
+        options.hAxis = {
+            minValue: 0,
+            format: this.generateYAxisFormat( isColumnPercentageType )
+        };
+
+        options.height = barNumber * googleChartsBarChart.barWidth + googleChartsBarChart.minHeight;
+
+        return options;
+    }
+
+    private generateComparisonChartOptions(
+        data: any[][],
+        isColumnPercentageType: boolean,
+        isComparisonColumnPercentageType: boolean,
+        seriesNameDisplay: string,
+        comparisonSeriesNameDisplay: string,
+        isTheSameSeries: boolean,
+        isDateRangeComparison: boolean ): any {
+        let options: any = googleChartsComboChart.options;
+
+        options.vAxes = this.generateVAxesOptionsForComparisonChart( data, isColumnPercentageType, isComparisonColumnPercentageType, seriesNameDisplay, comparisonSeriesNameDisplay, isTheSameSeries, isDateRangeComparison );
+        options.hAxis = this.generateHAxisOptionsForComparisonChart( isDateRangeComparison );
+
+        return options;
     }
 
     private stripMultiHtmlWrapper( report: any ): string[][] {

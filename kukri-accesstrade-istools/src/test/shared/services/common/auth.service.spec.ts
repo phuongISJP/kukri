@@ -51,16 +51,16 @@ describe('AuthService Test', () => {
       localStorage.clear();
   });
   
-  it('#signIn should return correct authenticate when called', async (() => {
+  it('Method signIn SHOULD return correct credentials WHEN called', async (() => {
       // given
       let id = 'id';
       let password = 'password';
       let hashMd5 = 'hashMd5';
       let hashSha256 = 'hashSha256';
-      let authenticate = 'authenticate';
+      let credentials = 'credentials';
       spyOn(stringService, 'hashSha256').and.returnValue(Observable.of(hashSha256));
       spyOn(stringService, 'hashMd5').and.returnValue(hashMd5);
-      spyOn(underTest, 'authenticate').and.returnValue(Observable.of(authenticate));
+      spyOn(underTest, 'authenticate').and.returnValue(Observable.of(credentials));
 
       // when
       let actual = underTest.signIn(id, password);
@@ -68,14 +68,14 @@ describe('AuthService Test', () => {
       // then
       actual.subscribe(value => {
           expect(value).not.toBeNull();
-          expect(value).toBe(authenticate);
+          expect(value).toBe(credentials);
           expect(stringService.hashMd5).toHaveBeenCalledWith(password);
           expect(stringService.hashSha256).toHaveBeenCalledWith(id + ':' + hashMd5);
           expect(underTest.authenticate).toHaveBeenCalledWith(id, hashSha256);
       });
   }));
 
-  it('#authenticate should return correct authenticate when called', async(() => {
+  it('Method authenticate SHOULD return correct authenticate WHEN no error occurs', async(() => {
       // given
       let id = 'id';
       let authorization = 'authorization';
@@ -95,7 +95,7 @@ describe('AuthService Test', () => {
       });
   }));
 
-  it('#authenticate should handle error when occurred problem', () => {
+  it('Method authenticate SHOULD handle error WHEN error occurs', () => {
       // given
       let id = 'id';
       let authorization = 'authorization';
@@ -114,7 +114,7 @@ describe('AuthService Test', () => {
       }
   });
 
-  it('#isSignedIn should return true when target localStorage is not empty', () => {
+  it('Method isSignedIn SHOULD return true WHEN target localStorage is not empty', () => {
       // given
       let expected = true;
       localStorage.setItem(accountId, 'ai');
@@ -129,7 +129,7 @@ describe('AuthService Test', () => {
       expect(actual).toBe(expected);
   });
 
-  it('#isSignedIn should return false when accountId is empty', () => {
+  it('Method isSignedIn SHOULD return false WHEN accountId is empty', () => {
       // given
       let expected = false;
       localStorage.setItem(userUid, 'uu');
@@ -143,7 +143,7 @@ describe('AuthService Test', () => {
       expect(actual).toBe(expected);
   });
 
-  it('#isSignedIn should return false when accountId is empty', () => {
+  it('Method isSignedIn SHOULD return false WHEN accountId is empty', () => {
       // given
       let expected = false;
       localStorage.setItem(accountId, 'ai');
@@ -157,7 +157,7 @@ describe('AuthService Test', () => {
       expect(actual).toBe(expected);
   });
 
-  it('#isSignedIn should return false when accountId is empty', () => {
+  it('Method isSignedIn SHOULD return false WHEN accountId is empty', () => {
       // given
       let expected = false;
       localStorage.setItem(accountId, 'ai');
@@ -169,5 +169,20 @@ describe('AuthService Test', () => {
       // then
       expect(actual).not.toBeNull();
       expect(actual).toBe(expected);
+  });
+
+  it('Method signOut SHOULD remove local storage items WHEN called', () => {
+      // given
+      localStorage.setItem(accountId, 'ai');
+      localStorage.setItem(userUid, 'uu');
+      localStorage.setItem(secretKey, 'sk');
+
+      // when
+      underTest.signOut();
+
+      // then
+      expect(localStorage.getItem(accountId)).toBeNull();
+      expect(localStorage.getItem(userUid)).toBeNull();
+      expect(localStorage.getItem(secretKey)).toBeNull();
   });
 });

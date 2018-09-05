@@ -11,7 +11,7 @@ describe('NumberService Test', () => {
     underTest = this.injector.get(NumberService);
   });
 
-  it('#getSignumOf should return plus sign when given two', () => {
+  it('Method getSignumOf SHOULD return plus sign WHEN given two', () => {
       // given
       let num = 2;
       let expected = '+';
@@ -24,7 +24,7 @@ describe('NumberService Test', () => {
       expect(actual).toBe(expected);
   });
 
-  it('#getSignumOf should return plus sign when given zero', () => {
+  it('Method getSignumOf SHOULD return plus sign WHEN given zero', () => {
       // given
       let num = 0;
       let expected = '+';
@@ -37,7 +37,7 @@ describe('NumberService Test', () => {
       expect(actual).toBe(expected);
   });
 
-  it('#getSignumOf should return minus sign when given minus two', () => {
+  it('Method getSignumOf SHOULD return minus sign WHEN given minus two', () => {
       // given
       let num = -2;
       let expected = '-';
@@ -50,7 +50,7 @@ describe('NumberService Test', () => {
       expect(actual).toBe(expected);
   });
 
-  it('#getAbsoluteValueOf should return two when given two', () => {
+  it('Method getAbsoluteValueOf SHOULD return two WHEN given two', () => {
       // given
       let num = 2;
       let expected = 2;
@@ -63,7 +63,7 @@ describe('NumberService Test', () => {
       expect(actual).toBe(expected);
   });
 
-  it('#getAbsoluteValueOf should return two when given minus two', () => {
+  it('Method getAbsoluteValueOf SHOULD return two WHEN given minus two', () => {
       // given
       let num = -2;
       let expected = 2;

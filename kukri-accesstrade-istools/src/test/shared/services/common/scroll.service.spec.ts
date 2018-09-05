@@ -15,12 +15,12 @@ describe('ScrollService Test', () => {
       underTest = scrollService;
   }));
 
-  it('#enable should not occurred exception when called', fakeAsync((done: DoneFn) => {
+  it('Method enable SHOULD not occurred exception WHEN called', fakeAsync((done: DoneFn) => {
       // when
       underTest.enable();
   }));
 
-  it('#disable should not occurred exception when called', fakeAsync((done: DoneFn) => {
+  it('Method disable SHOULD not occurred exception WHEN called', fakeAsync((done: DoneFn) => {
       // when
       underTest.disable();
   }));

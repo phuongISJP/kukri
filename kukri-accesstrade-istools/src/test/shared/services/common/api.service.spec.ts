@@ -22,6 +22,7 @@ describe('ApiService Test', () => {
   let fileService: FileService;
   let http: Http;
   let mockRouter = new MockRouter();
+  let mockBackend: MockBackend;
 
   beforeEach(() => {
      TestBed.configureTestingModule({
@@ -45,15 +46,17 @@ describe('ApiService Test', () => {
           fileServiceInjection: FileService,
           httpInjection: Http,
           stringServiceInjection: StringService,
+          mockBackendInjection: MockBackend
           ) => {
       http = httpInjection;
       stringService = stringServiceInjection;
-      fileService = fileServiceInjection
+      fileService = fileServiceInjection;
+      mockBackend = mockBackendInjection;
       underTest = apiService;
   }));
 
   
-  it('#getData should return correct data when called', () => {
+  it('Method getData SHOULD return correct data WHEN called', () => {
       // given
       let path = '/path';
       let requestOptions = new RequestOptions();
@@ -77,7 +80,25 @@ describe('ApiService Test', () => {
       });
   });
 
-  it('#getBinaryFileData should call downloadBinaryFile when called', () => {
+  it('Method getData: SHOULD handle error WHEN occurred error', () => {
+      //given
+      let path = '/path';
+      let requestOptions = new RequestOptions();
+      spyOn(mockJwtService, 'generateRequestOptions').and.returnValue(Observable.of(requestOptions));
+      spyOn( http, 'get' ).and.callThrough();
+      spyOn( underTest, 'handleError' ).and.returnValue( {} );
+
+      // when
+      let actual = underTest.getData( path );
+
+      // then
+      actual.subscribe(value => {
+          expect( http.get ).toHaveBeenCalledWith( 'http://localhost:8338/path', requestOptions );
+          expect( underTest.handleError ).toHaveBeenCalled();
+      });
+  } );
+
+  it('Method getBinaryFileData SHOULD call downloadBinaryFile WHEN called', () => {
       // given
       let path = '/path';
       let fileName = 'fileName';
@@ -102,7 +123,7 @@ describe('ApiService Test', () => {
       });
   });
 
-  it('#postDataAndExtractData should return correct data when called', () => {
+  it('Method postDataAndExtractData SHOULD return correct data WHEN called', () => {
       // given
       let path = '/path';
       let data = 'data';
@@ -127,7 +148,7 @@ describe('ApiService Test', () => {
       });
   });
 
-  it('#postDataAndExtractDataWithStatus should return correct data when called', () => {
+  it('Method postDataAndExtractDataWithStatus SHOULD return correct data WHEN called', () => {
       // given
       let path = '/path';
       let data = 'data';
@@ -154,7 +175,7 @@ describe('ApiService Test', () => {
       });
   });
 
-  it('#postDataAndExtractResult should return correct data when called', () => {
+  it('Method postDataAndExtractResult SHOULD return correct data WHEN called', () => {
       // given
       let path = '/path';
       let data = 'data';
@@ -178,7 +199,7 @@ describe('ApiService Test', () => {
       });
   });
 
-  it('#postDataAndGetResponseStatus should return correct data when called', () => {
+  it('Method postDataAndGetResponseStatus SHOULD return correct data WHEN called', () => {
       // given
       let path = '/path';
       let data = 'data';
@@ -202,7 +223,7 @@ describe('ApiService Test', () => {
       });
   });
 
-  it('#putDataAndExtractData should return correct data when called', () => {
+  it('Method putDataAndExtractData SHOULD return correct data WHEN called', () => {
       // given
       let path = '/path';
       let data = 'data';
@@ -227,7 +248,7 @@ describe('ApiService Test', () => {
       });
   });
   
-  it('#putDataAndExtractResult should return correct data when called', () => {
+  it('Method putDataAndExtractResult SHOULD return correct data WHEN called', () => {
       // given
       let path = '/path';
       let data = 'data';
@@ -251,7 +272,7 @@ describe('ApiService Test', () => {
       });
   });
 
-  it('#putFormDataAndExtractResult should return correct data when called', () => {
+  it('Method putFormDataAndExtractResult SHOULD return correct data WHEN called', () => {
       // given
       let path = '/path';
       let formData = new FormData();
@@ -276,7 +297,7 @@ describe('ApiService Test', () => {
       });
   });
   
-  it('#deleteData should return correct data when called', () => {
+  it('Method deleteData SHOULD return correct data WHEN called', () => {
       // given
       let path = '/path';
       let data = 'data';
@@ -300,7 +321,7 @@ describe('ApiService Test', () => {
       });
   });
   
-  it('#postDataAndExtractResultWithoutJwt should return correct data when called', () => {
+  it('Method postDataAndExtractResultWithoutJwt SHOULD return correct data WHEN called', () => {
       // given
       let path = '/path';
       let formData = new FormData();
@@ -322,7 +343,7 @@ describe('ApiService Test', () => {
       });
   });
   
-  it('#handleError should call routerNavigate when response status is 400', () => {
+  it('Method handleError SHOULD call routerNavigate WHEN response status is 400', () => {
       // given
       let response = new Response(new ResponseOptions());
       response.status = 400;
@@ -335,7 +356,7 @@ describe('ApiService Test', () => {
       expect(underTest.routerNavigate).toHaveBeenCalled();
   });
 
-  it('#handleError should throw response when given error', () => {
+  it('Method handleError SHOULD throw response WHEN given error', () => {
       // given
       let error = new Error();
       error.stack = 'stack';
@@ -354,7 +375,7 @@ describe('ApiService Test', () => {
       }
   });
   
-  it('#handleError should throw error when given response status is 200', () => {
+  it('Method handleError SHOULD throw error WHEN given response status is 200', () => {
       // given
       let response = new Response(new ResponseOptions());
       response.status = 200;

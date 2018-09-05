@@ -23,7 +23,7 @@ describe('DateRangePickerService Test', () => {
       underTest = dateRangePickerService;
   }));
 
-  it('#generateOptions should return correct options when called', () => {
+  it('Method generateOptions SHOULD return correct options WHEN called', () => {
       // given
       const startDate = '2018-01-01';
       const endDate = '2018-01-31';
@@ -72,7 +72,7 @@ describe('DateRangePickerService Test', () => {
       expect(actual.range).toBe('Jan 01, 2018 ~ Jan 31, 2018');
   });
 
-  it('#generateMonthRangePickerOptions should return correct options when called', () => {
+  it('Method generateMonthRangePickerOptions SHOULD return correct options WHEN called', () => {
       // given
       const startDate = '2018-01-01';
       const endDate = '2018-01-31';
@@ -109,7 +109,7 @@ describe('DateRangePickerService Test', () => {
       expect(actual.range).toBe('Jan 2018 ~ Jan 2018');
   });
 
-  it('#generateDateSinglePickerOptions should return correct options when called', () => {
+  it('Method generateDateSinglePickerOptions SHOULD return correct options WHEN called', () => {
       // given
       let date = '2018-03-01';
       

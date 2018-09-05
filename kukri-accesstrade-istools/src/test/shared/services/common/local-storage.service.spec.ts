@@ -1,5 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { LocalStorageService } from "../../../../app";
+import { Assert } from '../../../assert';
 
 describe('LocalizationService Test', () => {
   let underTest: LocalStorageService;
@@ -18,7 +19,7 @@ describe('LocalizationService Test', () => {
      localStorage.clear(); 
   });
 
-  it('#setBooleanItem should set item one of string when given value is true', () => {
+  it('Method setBooleanItem SHOULD set item one of string WHEN given value is true', () => {
       // given
       let key = 'key';
       let value = true;
@@ -29,10 +30,10 @@ describe('LocalizationService Test', () => {
 
       // then
       let actual = localStorage.getItem(key);
-      assert(actual, expected);
+      Assert.assertSame(expected, actual);
   });
 
-  it('#setBooleanItem should set item one of string when given value is false', () => {
+  it('Method setBooleanItem SHOULD set item one of string WHEN given value is false', () => {
       // given
       let key = 'key';
       let value = false;
@@ -43,10 +44,10 @@ describe('LocalizationService Test', () => {
 
       // then
       let actual = localStorage.getItem(key);
-      assert(actual, expected);
+      Assert.assertSame(expected, actual);
   });
 
-  it('#getBooleanItem should get true when given item is one of string', () => {
+  it('Method getBooleanItem SHOULD get true WHEN given item is one of string', () => {
       // given
       let key = 'key';
       let expected = true;
@@ -56,10 +57,10 @@ describe('LocalizationService Test', () => {
       let actual = underTest.getBooleanItem(key);
 
       // then
-      assert(actual, expected);
+      Assert.assertSame(expected, actual);
   });
 
-  it('#getBooleanItem should get false when given item is zero of string', () => {
+  it('Method getBooleanItem SHOULD get false WHEN given item is zero of string', () => {
       // given
       let key = 'key';
       let expected = false;
@@ -69,10 +70,10 @@ describe('LocalizationService Test', () => {
       let actual = underTest.getBooleanItem(key);
 
       // then
-      assert(actual, expected);
+      Assert.assertSame(expected, actual);
   });
 
-  it('#setItem should set correct item to string when called', () => {
+  it('Method setItem SHOULD set correct item to string WHEN called', () => {
       // given
       let key = 'key';
       let value = 1;
@@ -83,10 +84,10 @@ describe('LocalizationService Test', () => {
 
       // then
       let actual = localStorage.getItem(key);
-      assert(actual, expected);
+      Assert.assertSame(expected, actual);
   });
 
-  it('#removeItem should remove item when called', () => {
+  it('Method removeItem SHOULD remove item WHEN called', () => {
       // given
       let key = 'key';
       let value = 'value';
@@ -100,7 +101,7 @@ describe('LocalizationService Test', () => {
       expect(actual).toBeNull();
   });
 
-  it('#getStringItem should get correct item when called', () => {
+  it('Method getStringItem SHOULD get correct item WHEN called', () => {
       // given
       let key = 'key';
       let expected = 'value';
@@ -110,10 +111,10 @@ describe('LocalizationService Test', () => {
       let actual = underTest.getStringItem(key);
 
       // then
-      assert(actual, expected);
+      Assert.assertSame(expected, actual);
   });
 
-  it('#getNumberItem should get correct item when called', () => {
+  it('Method getNumberItem SHOULD get correct item WHEN called', () => {
       // given
       let key = 'key';
       let value = '1';
@@ -124,10 +125,10 @@ describe('LocalizationService Test', () => {
       let actual = underTest.getNumberItem(key);
 
       // then
-      assert(actual, expected);
+      Assert.assertSame(expected, actual);
   });
 
-  it('#getLength should get correct length when called', () => {
+  it('Method getLength SHOULD get correct length WHEN called', () => {
       // given
       let key1 = 'key1';
       let value1 = 'value1';
@@ -141,10 +142,10 @@ describe('LocalizationService Test', () => {
       let actual = underTest.getLength();
 
       // then
-      assert(actual, expected);
+      Assert.assertSame(expected, actual);
   });
 
-  it('#getKey should get correct key when called', () => {
+  it('Method getKey SHOULD get correct key WHEN called', () => {
       // given
       let key1 = 'key1';
       let value1 = 'value1';
@@ -158,11 +159,6 @@ describe('LocalizationService Test', () => {
       let actual = underTest.getKey(1);
 
       // then
-      assert(actual, expected);
+      Assert.assertSame(expected, actual);
   });
 });
-
-function assert(actual: any, expected: any) {
-    expect(actual).not.toBeNull();
-    expect(actual).toBe(expected);
-}
