@@ -128,7 +128,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getNewMonthlyDeviceTableOptions( this.report, this.monthlyDeviceReportTableColumnNames );
+        this.tableOptions = this.googleChartsService.getMonthlyDeviceTableOptions( this.report, this.monthlyDeviceReportTableColumnNames );
         this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 

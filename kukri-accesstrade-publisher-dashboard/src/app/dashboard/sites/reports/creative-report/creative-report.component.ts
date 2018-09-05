@@ -131,7 +131,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getNewCreativeTableOptions( this.report, this.creativeReportTableColumnNames );
+        this.tableOptions = this.googleChartsService.getCreativeTableOptions( this.report, this.creativeReportTableColumnNames );
         this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 

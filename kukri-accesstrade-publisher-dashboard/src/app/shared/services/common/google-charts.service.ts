@@ -213,30 +213,6 @@ export class GoogleChartsService {
      * @return {GoogleTableOptions}  Generated google charts creative table options.
      */
     getCreativeTableOptions( reports: CreativeReport[], creativeReportTableColumnNames: string[] ): GoogleTableOptions {
-        let data: any[][] = this.jsonArrayToCreativeDataTable( reports, creativeReportTableColumnNames );
-
-        let percentageColumnIndexNumbers: number[] = this.getPercentageColumnIndexes( creativeReportTableColumnNames );
-        this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
-        let stringIndexNumbers: number[] = this.getStringColumnIndexes( creativeReportTableColumnNames );
-        this.formatToStringForTable( data, stringIndexNumbers )
-        let translatedTableColumnNames = creativeReportTableColumnNames.slice();
-        this.localizationService.localizeMultiple( translatedTableColumnNames );
-        data.unshift( translatedTableColumnNames );
-
-        return {
-            chartType: googleChartsTable.chartType,
-            dataTable: data,
-            options: googleChartsTable.options
-        };
-    }
-
-    /**
-     * Get google charts creative table options.
-     * @param {CreativeReport[]} reports - A json array.
-     * @param {string[]} creativeReportTableColumnNames - A json array.
-     * @return {GoogleTableOptions}  Generated google charts creative table options.
-     */
-    getNewCreativeTableOptions( reports: CreativeReport[], creativeReportTableColumnNames: string[] ): GoogleTableOptions {
         let data: any[][] = this.jsonArrayToNewCreativeDataTable( reports, creativeReportTableColumnNames );
 
         let percentageColumnIndexNumbers: number[] = this.getPercentageColumnIndexes( creativeReportTableColumnNames );
@@ -261,28 +237,6 @@ export class GoogleChartsService {
      * @return {GoogleTableOptions} Generated google charts monthly device table options.
      */
     getMonthlyDeviceTableOptions( reports: MonthlyDeviceReport[], monthlyDeviceReportTableColumnNames: string[] ): GoogleTableOptions {
-        let data: any[][] = this.jsonArrayToMonthlyDeviceDataTable( reports, monthlyDeviceReportTableColumnNames );
-
-        let percentageColumnIndexNumbers: number[] = this.getPercentageColumnIndexes( monthlyDeviceReportTableColumnNames );
-        this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
-        let translatedTableColumnNames = monthlyDeviceReportTableColumnNames.slice();
-        this.localizationService.localizeMultiple( translatedTableColumnNames );
-        data.unshift( translatedTableColumnNames );
-
-        return {
-            chartType: googleChartsTable.chartType,
-            dataTable: data,
-            options: googleChartsTable.options
-        };
-    }
-
-    /**
-     * Get google charts monthly device table options.
-     * @param {MonthlyDeviceReport[]} reports - A json array.
-     * @param {MonthlyDeviceReport[]} monthlyDeviceReportTableColumnNames - An array of table column names.
-     * @return {GoogleTableOptions} Generated google charts monthly device table options.
-     */
-    getNewMonthlyDeviceTableOptions( reports: MonthlyDeviceReport[], monthlyDeviceReportTableColumnNames: string[] ): GoogleTableOptions {
         let data: any[][] = this.jsonArrayToNewMonthlyDeviceDataTable( reports, monthlyDeviceReportTableColumnNames );
 
         let percentageColumnIndexNumbers: number[] = this.getPercentageColumnIndexes( monthlyDeviceReportTableColumnNames );
