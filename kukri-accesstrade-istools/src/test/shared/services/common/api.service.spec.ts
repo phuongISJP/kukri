@@ -9,6 +9,11 @@ import 'rxjs/add/operator/map';
 import 'rxjs/Rx' ;
 import { ErrorObservable } from 'rxjs/observable/ErrorObservable';
 
+class MockError extends Response implements Error {
+    name:any
+    message:any
+}
+
 export class MockJwtService {
     generateRequestOptions(): Observable<RequestOptions> { return null; };
     generateAuthorizationHeader(): Observable<Headers> { return null; };
@@ -41,7 +46,7 @@ describe('ApiService Test', () => {
      });
   });
 
-  beforeEach(inject([ApiService, FileService, Http, StringService], (
+  beforeEach(inject([ApiService, FileService, Http, StringService, MockBackend], (
           apiService: ApiService,
           fileServiceInjection: FileService,
           httpInjection: Http,
@@ -56,7 +61,7 @@ describe('ApiService Test', () => {
   }));
 
   
-  it('Method getData SHOULD return correct data WHEN called', () => {
+  it('Method getData SHOULD return correct data WHEN no error occurs', () => {
       // given
       let path = '/path';
       let requestOptions = new RequestOptions();
@@ -80,25 +85,28 @@ describe('ApiService Test', () => {
       });
   });
 
-  it('Method getData: SHOULD handle error WHEN occurred error', () => {
+  it('Method getData SHOULD call handle error WHEN error occurs', async(() => {
       //given
       let path = '/path';
       let requestOptions = new RequestOptions();
       spyOn(mockJwtService, 'generateRequestOptions').and.returnValue(Observable.of(requestOptions));
-      spyOn( http, 'get' ).and.callThrough();
-      spyOn( underTest, 'handleError' ).and.returnValue( {} );
+      mockBackend.connections.subscribe(connection => {
+          connection.mockError(new Error);
+      });
+      spyOn(http, 'get').and.callThrough();
+      spyOn(underTest, 'handleError').and.returnValue({});
 
       // when
-      let actual = underTest.getData( path );
+      underTest.getData(path).subscribe(
+          actual => {}, error => {}
+      );
 
       // then
-      actual.subscribe(value => {
-          expect( http.get ).toHaveBeenCalledWith( 'http://localhost:8338/path', requestOptions );
-          expect( underTest.handleError ).toHaveBeenCalled();
-      });
-  } );
+      expect(http.get).toHaveBeenCalledWith('http://localhost:8338/path', requestOptions);
+      expect(underTest.handleError).toHaveBeenCalled();
+  } ));
 
-  it('Method getBinaryFileData SHOULD call downloadBinaryFile WHEN called', () => {
+  it('Method getBinaryFileData SHOULD call downloadBinaryFile WHEN no error occurs', () => {
       // given
       let path = '/path';
       let fileName = 'fileName';
@@ -123,7 +131,32 @@ describe('ApiService Test', () => {
       });
   });
 
-  it('Method postDataAndExtractData SHOULD return correct data WHEN called', () => {
+  it('Method getBinaryFileData SHOULD call downloadBinaryFile WHEN error occurs', () => {
+      // given
+      let path = '/path';
+      let fileName = 'fileName';
+      let fileType = 'fileType';
+      let requestOptions = new RequestOptions();
+      spyOn(mockJwtService, 'generateRequestOptions').and.returnValue(Observable.of(requestOptions));
+      mockBackend.connections.subscribe(connection => {
+          connection.mockError(new Error);
+      });
+      spyOn(http, 'get').and.callThrough();
+      spyOn(underTest, 'handleError').and.returnValue({});
+      spyOn(fileService, 'downloadBinaryFile').and.returnValue('test');
+
+      // when
+      underTest.getBinaryFileData(path, fileName, fileType).subscribe(
+          actual => {}, error => {}
+      );
+
+      // then
+      expect(http.get).toHaveBeenCalledWith('http://localhost:8338/path', requestOptions);
+      expect(underTest.handleError).toHaveBeenCalled();
+      expect(fileService.downloadBinaryFile).not.toHaveBeenCalled();
+  });
+
+  it('Method postDataAndExtractData SHOULD return correct data WHEN no error occurs', () => {
       // given
       let path = '/path';
       let data = 'data';
@@ -148,7 +181,29 @@ describe('ApiService Test', () => {
       });
   });
 
-  it('Method postDataAndExtractDataWithStatus SHOULD return correct data WHEN called', () => {
+  it('Method postDataAndExtractData SHOULD return correct data WHEN error occurs', () => {
+      // given
+      let path = '/path';
+      let data = 'data';
+      let requestOptions = new RequestOptions();
+      spyOn(mockJwtService, 'generateRequestOptions').and.returnValue(Observable.of(requestOptions));
+      mockBackend.connections.subscribe(connection => {
+          connection.mockError(new Error);
+      });
+      spyOn(http, 'post').and.callThrough();
+      spyOn(underTest, 'handleError').and.returnValue({});
+
+      // when
+      underTest.postDataAndExtractData(path, data).subscribe(
+          actual => {}, error => {}
+      );
+
+      // then
+      expect(http.post).toHaveBeenCalledWith('http://localhost:8338/path', JSON.stringify(data), requestOptions);
+      expect(underTest.handleError).toHaveBeenCalled();
+  });
+
+  it('Method postDataAndExtractDataWithStatus SHOULD return correct data WHEN no error occurs', () => {
       // given
       let path = '/path';
       let data = 'data';
@@ -175,7 +230,30 @@ describe('ApiService Test', () => {
       });
   });
 
-  it('Method postDataAndExtractResult SHOULD return correct data WHEN called', () => {
+  it('Method postDataAndExtractDataWithStatus SHOULD return correct data WHEN error occurs', () => {
+      // given
+      let path = '/path';
+      let data = 'data';
+      let requestOptions = new RequestOptions();
+      spyOn(mockJwtService, 'generateRequestOptions').and.returnValue(Observable.of(requestOptions));
+      let responseMock: Response = new Response(new ResponseOptions());
+      mockBackend.connections.subscribe(connection => {
+          connection.mockError(new Error);
+      });
+      spyOn(http, 'post').and.callThrough();
+      spyOn(underTest, 'handleError').and.returnValue({});
+
+      // when
+      underTest.postDataAndExtractDataWithStatus(path, data).subscribe(
+          actual => {}, error => {}
+      );
+
+      // then
+      expect(http.post).toHaveBeenCalledWith('http://localhost:8338/path', JSON.stringify(data), requestOptions);
+      expect(underTest.handleError).toHaveBeenCalled();
+  });
+  
+  it('Method postDataAndExtractResult SHOULD return correct data WHEN no error occurs', () => {
       // given
       let path = '/path';
       let data = 'data';
@@ -199,7 +277,29 @@ describe('ApiService Test', () => {
       });
   });
 
-  it('Method postDataAndGetResponseStatus SHOULD return correct data WHEN called', () => {
+  it('Method postDataAndExtractResult SHOULD return correct data WHEN error occurs', () => {
+      // given
+      let path = '/path';
+      let data = 'data';
+      let requestOptions = new RequestOptions();
+      spyOn(mockJwtService, 'generateRequestOptions').and.returnValue(Observable.of(requestOptions));
+      mockBackend.connections.subscribe(connection => {
+          connection.mockError(new Error);
+      });
+      spyOn(http, 'post').and.callThrough();
+      spyOn(underTest, 'handleError').and.returnValue({});
+
+      // when
+      underTest.postDataAndExtractResult(path, data).subscribe(
+          actual => {}, error => {}
+      );
+
+      // then
+      expect(http.post).toHaveBeenCalledWith('http://localhost:8338/path', JSON.stringify(data), requestOptions);
+      expect(underTest.handleError).toHaveBeenCalled();
+  });
+  
+  it('Method postDataAndGetResponseStatus SHOULD return correct data WHEN no error occurs', () => {
       // given
       let path = '/path';
       let data = 'data';
@@ -223,7 +323,29 @@ describe('ApiService Test', () => {
       });
   });
 
-  it('Method putDataAndExtractData SHOULD return correct data WHEN called', () => {
+  it('Method postDataAndGetResponseStatus SHOULD return correct data WHEN error occurs', () => {
+      // given
+      let path = '/path';
+      let data = 'data';
+      let requestOptions = new RequestOptions();
+      spyOn(mockJwtService, 'generateRequestOptions').and.returnValue(Observable.of(requestOptions));
+      mockBackend.connections.subscribe(connection => {
+          connection.mockError(new Error);
+      });
+      spyOn(http, 'post').and.callThrough();
+      spyOn(underTest, 'handleError').and.returnValue({});
+
+      // when
+      underTest.postDataAndGetResponseStatus(path, data).subscribe(
+          actual => {}, error => {}
+      );
+
+      // then
+      expect(http.post).toHaveBeenCalledWith('http://localhost:8338/path', JSON.stringify(data), requestOptions);
+      expect(underTest.handleError).toHaveBeenCalled();
+  });
+
+  it('Method putDataAndExtractData SHOULD return correct data WHEN no error occurs', () => {
       // given
       let path = '/path';
       let data = 'data';
@@ -248,7 +370,29 @@ describe('ApiService Test', () => {
       });
   });
   
-  it('Method putDataAndExtractResult SHOULD return correct data WHEN called', () => {
+  it('Method putDataAndExtractData SHOULD return correct data WHEN error occurs', () => {
+      // given
+      let path = '/path';
+      let data = 'data';
+      let requestOptions = new RequestOptions();
+      spyOn(mockJwtService, 'generateRequestOptions').and.returnValue(Observable.of(requestOptions));
+      mockBackend.connections.subscribe(connection => {
+          connection.mockError(new Error);
+      });
+      spyOn(http, 'put').and.callThrough();
+      spyOn(underTest, 'handleError').and.returnValue({});
+
+      // when
+      underTest.putDataAndExtractData(path, data).subscribe(
+          actual => {}, error => {}
+      );
+
+      // then
+      expect(http.put).toHaveBeenCalledWith('http://localhost:8338/path', JSON.stringify(data), requestOptions);
+      expect(underTest.handleError).toHaveBeenCalled();
+  });
+  
+  it('Method putDataAndExtractResult SHOULD return correct data WHEN no error occurs', () => {
       // given
       let path = '/path';
       let data = 'data';
@@ -272,7 +416,29 @@ describe('ApiService Test', () => {
       });
   });
 
-  it('Method putFormDataAndExtractResult SHOULD return correct data WHEN called', () => {
+  it('Method putDataAndExtractResult SHOULD return correct data WHEN error occurs', () => {
+      // given
+      let path = '/path';
+      let data = 'data';
+      let requestOptions = new RequestOptions();
+      spyOn(mockJwtService, 'generateRequestOptions').and.returnValue(Observable.of(requestOptions));
+      mockBackend.connections.subscribe(connection => {
+          connection.mockError(new Error);
+      });
+      spyOn(http, 'put').and.callThrough();
+      spyOn(underTest, 'handleError').and.returnValue({});
+
+      // when
+      underTest.putDataAndExtractResult(path, data).subscribe(
+          actual => {}, error => {}
+      );
+
+      // then
+      expect(http.put).toHaveBeenCalledWith('http://localhost:8338/path', JSON.stringify(data), requestOptions);
+      expect(underTest.handleError).toHaveBeenCalled();
+  });
+
+  it('Method putFormDataAndExtractResult SHOULD return correct data WHEN no error occurs', () => {
       // given
       let path = '/path';
       let formData = new FormData();
@@ -297,7 +463,30 @@ describe('ApiService Test', () => {
       });
   });
   
-  it('Method deleteData SHOULD return correct data WHEN called', () => {
+  it('Method putFormDataAndExtractResult SHOULD return correct data WHEN error occurs', () => {
+      // given
+      let path = '/path';
+      let formData = new FormData();
+      let headerList: Headers = new Headers();
+      headerList.append( 'Authorization', 'Bearer token' );
+      spyOn(mockJwtService, 'generateAuthorizationHeader').and.returnValue(Observable.of(headerList));
+      mockBackend.connections.subscribe(connection => {
+          connection.mockError(new Error);
+      });
+      spyOn(http, 'put').and.callThrough();
+      spyOn(underTest, 'handleError').and.returnValue({});
+
+      // when
+      underTest.putFormDataAndExtractResult(path, formData).subscribe(
+          actual => {}, error => {}
+      );
+
+      // then
+      expect(http.put).toHaveBeenCalledWith('http://localhost:8338/path', formData, new RequestOptions({headers: headerList}));
+      expect(underTest.handleError).toHaveBeenCalled();
+  });
+  
+  it('Method deleteData SHOULD return correct data WHEN no error occurs', () => {
       // given
       let path = '/path';
       let data = 'data';
@@ -321,7 +510,29 @@ describe('ApiService Test', () => {
       });
   });
   
-  it('Method postDataAndExtractResultWithoutJwt SHOULD return correct data WHEN called', () => {
+  it('Method deleteData SHOULD return correct data WHEN error occurs', () => {
+      // given
+      let path = '/path';
+      let data = 'data';
+      let requestOptions = new RequestOptions();
+      spyOn(mockJwtService, 'generateRequestOptions').and.returnValue(Observable.of(requestOptions));
+      mockBackend.connections.subscribe(connection => {
+          connection.mockError(new Error);
+      });
+      spyOn(http, 'delete').and.callThrough();
+      spyOn(underTest, 'handleError').and.returnValue({});
+
+      // when
+      underTest.deleteData(path).subscribe(
+          actual => {}, error => {}
+      );
+
+      // then
+      expect(http.delete).toHaveBeenCalledWith('http://localhost:8338/path', requestOptions);
+      expect(underTest.handleError).toHaveBeenCalled();
+  });
+  
+  it('Method postDataAndExtractResultWithoutJwt SHOULD return correct data WHEN no error occurs', () => {
       // given
       let path = '/path';
       let formData = new FormData();
@@ -341,6 +552,30 @@ describe('ApiService Test', () => {
           expect(http.post).toHaveBeenCalled();
           expect(underTest.handleError).not.toHaveBeenCalled();
       });
+  });
+  
+  it('Method postDataAndExtractResultWithoutJwt SHOULD return correct data WHEN error occurs', () => {
+      // given
+      let path = '/path';
+      let formData = new FormData();
+      let headerList: Headers = new Headers();
+      headerList.append('Content-Type', 'application/json');
+      let responseOptions = new ResponseOptions({headers: headerList})
+      mockBackend.connections.subscribe(connection => {
+          connection.mockError(new Error);
+      });
+      spyOn(http, 'post').and.callThrough();
+      spyOn(underTest, 'handleError').and.returnValue({});
+      spyOn(underTest, 'generateRequestOptions').and.returnValue(responseOptions);
+
+      // when
+      underTest.postDataAndExtractResultWithoutJwt(path, formData).subscribe(
+          actual => {}, error => {}
+      );
+
+      // then
+      expect(http.post).toHaveBeenCalledWith('http://localhost:8338/path', JSON.stringify(formData), responseOptions);
+      expect(underTest.handleError).toHaveBeenCalled();
   });
   
   it('Method handleError SHOULD call routerNavigate WHEN response status is 400', () => {
