@@ -1,0 +1,54 @@
+.page {
+  padding: 15px;
+}
+@media (max-width: 320px) {
+  .page .row > [class^='col'] {
+    width: 100%;
+  }
+}
+.page .page-wrap > .row {
+  padding: 0 15px;
+}
+.content-container.ng-enter {
+  z-index: 9999;
+  -webkit-animation: 0.3s scaleUp ease-in;
+  -o-animation: 0.3s scaleUp ease-in;
+  animation: 0.3s scaleUp ease-in;
+}
+.content-container.ng-leave {
+  z-index: 8888;
+}
+@media (min-width: 768px) {
+  @keyframes scaleUp {
+    0% {
+      opacity: 0;
+      -webkit-transform: scale(0.95);
+      -ms-transform: scale(0.95);
+      -o-transform: scale(0.95);
+      transform: scale(0.95);
+    }
+    100% {
+      opacity: 1;
+      -webkit-transform: scale(1);
+      -ms-transform: scale(1);
+      -o-transform: scale(1);
+      transform: scale(1);
+    }
+  }
+  @-webkit-keyframes scaleUp {
+    0% {
+      opacity: 0;
+      -webkit-transform: scale(0.95);
+      -ms-transform: scale(0.95);
+      -o-transform: scale(0.95);
+      transform: scale(0.95);
+    }
+    100% {
+      opacity: 1;
+      -webkit-transform: scale(1);
+      -ms-transform: scale(1);
+      -o-transform: scale(1);
+      transform: scale(1);
+    }
+  }
+}

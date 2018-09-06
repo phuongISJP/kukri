@@ -1,0 +1,47 @@
+<div id="app" class="app off-canvas theme-zero">
+  <!--     main-container -->
+  <div class="main-container theme-zero clearfix">
+    <!--         main-navigation -->
+    <aside class="nav-wrap ps-container nav-expand" id="site-nav" data-perfect-scrollbar="">
+      <div class="nav-head">
+        <!-- site logo -->
+        <a href="#/istools" class="site-logo text-uppercase">
+          <span><img src="assets/images/accesstrade_logo_white.png" alt="ACCESSTRADE" height="40" width="108"></span>
+        </a>
+      </div>
+      <!-- Site nav (vertical) -->
+      <nav class="site-nav clearfix" role="navigation">
+        <!-- navigation -->
+        <ul class="list-unstyled clearfix nav-list mb15 keep-open">
+          <li class="dropdown">
+            <a href="javascript:;" data-toggle="dropdown">
+              <i class="ion ion-speakerphone"></i>
+              <span class="text">Report</span>
+              <i class="arrow ion-chevron-left"></i>
+            </a>
+            <ul id="1" class="inner-drop list-unstyled">
+              <li id="2">
+                <a (click)="$event.stopPropagation();" routerLink="/istools/report/conversion">
+                  <i class="ion ion-star"></i>
+                  Conversion
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <!-- #end navigation -->
+      </nav>
+      <div class="ps-scrollbar-x-rail" style="left: 0px; bottom: 3px;">
+        <div class="ps-scrollbar-x" style="left: 0px; width: 0px;"></div>
+      </div>
+      <div class="ps-scrollbar-y-rail" style="top: 0px; right: 0px;">
+        <div class="ps-scrollbar-y" style="top: 0px; height: 0px;"></div>
+      </div>
+    </aside>
+    <!--         #end main-navigation -->
+    <!--         content-here -->
+    <div class="content-container fixedHeader nav-expand" id="content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

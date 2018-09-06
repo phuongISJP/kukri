@@ -1,0 +1,112 @@
+.panel {
+  margin-bottom: 0;
+  box-shadow: none;
+}
+.panel-heading {
+  border-radius: 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.panel-heading i {
+  color: #fff;
+}
+.panel-title {
+  font-size: 12px;
+  text-transform: none;
+}
+.panel-title > a {
+  display: block;
+}
+.panel-default .panel-heading {
+  margin: 0 22px;
+  padding: 14px 0;
+}
+.accordion-panel .panel-heading {
+  margin: 0;
+  padding: 14px 22px;
+}
+.panel-lined .panel-heading {
+  color: #535353;
+  padding-bottom: 0;
+}
+.panel-lined,
+.panel-default,
+.panel-primary,
+.panel-success,
+.panel-info,
+.panel-warning,
+.panel-danger {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+  -webkit-transition: box-shadow 0.2s ease-in;
+  -o-transition: box-shadow 0.2s ease-in;
+  transition: box-shadow 0.2s ease-in;
+}
+.panel-hovered:hover {
+  box-shadow: 0 3px 12px 0 rgba(0, 0, 0, 0.15);
+}
+.panel-stacked {
+  position: relative;
+}
+.panel-stacked:before {
+  position: absolute;
+  content: "";
+  height: 4px;
+  border: 1px solid #eeeeee;
+  background: #fff;
+  z-index: -1;
+  width: calc(100% - 2px);
+  left: 1px;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.04);
+  bottom: -3px;
+}
+.panel-footer-sm {
+  font-size: 12px;
+}
+.panel-footer-xs {
+  font-size: 10px;
+}
+.panel-footer-primary,
+.panel-footer-success,
+.panel-footer-warning,
+.panel-footer-danger,
+.panel-footer-info,
+.panel-footer-pink {
+  color: #fff;
+}
+.panel-footer-primary {
+  background: #3f51b5;
+}
+.panel-footer-success {
+  background: #4CAF50;
+}
+.panel-footer-warning {
+  background: #FFEB3B;
+}
+.panel-footer-danger {
+  background: #F44336;
+}
+.panel-footer-info {
+  background: #2196F3;
+}
+.panel-footer-pink {
+  background: #E91E63;
+}
+.panel-pink {
+  border-color: #E91E63;
+}
+.panel-pink > .panel-heading {
+  color: #fff;
+  background-color: #E91E63;
+  border-color: #E91E63;
+}
+.panel-pink > .panel-heading + .panel-collapse > .panel-body {
+  border-top-color: #E91E63;
+}
+.panel-pink > .panel-heading .badge {
+  color: #E91E63;
+  background-color: #fff;
+}
+.panel-pink > .panel-footer + .panel-collapse > .panel-body {
+  border-bottom-color: #E91E63;
+}

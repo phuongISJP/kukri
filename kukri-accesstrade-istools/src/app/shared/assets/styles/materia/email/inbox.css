@@ -1,0 +1,110 @@
+.page.page-email .compose-btn {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  width: 46px;
+  height: 46px;
+  z-index: 10001;
+  border-radius: 100%;
+}
+.page.page-email .email-nav {
+  padding-top: 15px;
+}
+.page.page-email .email-nav .navigation li.active > a,
+.page.page-email .email-nav .navigation li.active a:hover {
+  background: #E91E63;
+  color: #fff;
+  border-radius: 2px;
+}
+.page.page-email .email-nav .navigation li > a,
+.page.page-email .email-nav .labels li > a {
+  color: #464646;
+  display: block;
+  padding: 6px 15px;
+}
+.page.page-email .email-nav .navigation li > a > span,
+.page.page-email .email-nav .labels li > a > span {
+  margin-right: 10px;
+}
+.page.page-email .email-nav .navigation li > a:hover,
+.page.page-email .email-nav .labels li > a:hover {
+  background: #eeeeee;
+}
+.page.page-email .email-nav .labels li > a > span {
+  font-size: 10px;
+  -webkit-transform: translate(0, -1px);
+  -ms-transform: translate(0, -1px);
+  -o-transform: translate(0, -1px);
+  transform: translate(0, -1px);
+}
+.page.page-email .email-content .email-lists {
+  border: 1px solid #eeeeee;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+  margin-top: 15px;
+  white-space: nowrap;
+  overflow-y: hidden;
+}
+.page.page-email .email-content .email-lists li {
+  width: 300px;
+  padding: 20px;
+  padding-bottom: 15px;
+  border-right: 1px solid #eeeeee;
+  -webkit-transition: 0.2s;
+  -o-transition: 0.2s;
+  transition: 0.2s;
+  display: inline-block;
+  margin-left: -4px;
+  white-space: normal;
+}
+.page.page-email .email-content .email-lists li.read a,
+.page.page-email .email-content .email-lists li.read a p {
+  color: #939393;
+  font-weight: 100;
+}
+.page.page-email .email-content .email-lists li.active {
+  background: #f9f6dc;
+}
+.page.page-email .email-content .email-lists li:not(.active):hover {
+  background: #eeeeee;
+}
+.page.page-email .email-content .email-lists li a {
+  color: #464646;
+  font-weight: 600;
+}
+.page.page-email .email-content .email-lists li a .subject {
+  font-size: 16.2px;
+  margin-bottom: 5px;
+  margin-top: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.page.page-email .email-content .email-lists li a .summary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.page.page-email .email-content .email-lists li a .group .remove-email:hover {
+  color: #F44336;
+}
+.page.page-email .email-content .email-view {
+  padding: 20px;
+  border: 1px solid #eeeeee;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+}
+.page.page-email .email-content .email-view .email-description .attachment {
+  overflow: hidden;
+  border: 1px solid #eeeeee;
+  display: inline-block;
+  width: 200px;
+  height: 180px;
+  text-align: center;
+}
+.page.page-email .email-content .email-view .email-description .attachment .text {
+  padding: 10px;
+}
+.page.page-email .email-content .email-view .email-description .attachment img {
+  max-width: 100%;
+}

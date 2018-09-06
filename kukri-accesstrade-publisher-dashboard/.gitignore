@@ -23,6 +23,7 @@ kukri-accesstrade-publisher-dashboard.iml
 npm-debug.log
 testem.log
 /typings
+.editorconfig
 
 # e2e
 /e2e/*.js
