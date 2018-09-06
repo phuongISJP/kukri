@@ -1,6 +1,5 @@
-import { TestBed, inject, async, fakeAsync, tick } from '@angular/core/testing';
-import { CustomErrorHandlerService, ApiService, LocalStorageService, 
-    LocalizationService } from "../../../../app";
+import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
+import { CustomErrorHandlerService, ApiService, LocalStorageService, LocalizationService } from '../../../../app';
 import { Observable } from 'rxjs';
 
 export class MockApiService {
@@ -22,7 +21,7 @@ describe('CustomErrorHandlerService Test', () => {
 
   beforeEach(() => {
      TestBed.configureTestingModule({
-         providers: [ CustomErrorHandlerService, LocalStorageService, 
+         providers: [ CustomErrorHandlerService, LocalStorageService,
              { provide: ApiService, useValue: mockApiService },
              { provide: LocalizationService, useValue: mockLocalizationService }
          ]
@@ -35,7 +34,7 @@ describe('CustomErrorHandlerService Test', () => {
       localStorageService = localStorageServiceInjection;
       underTest = customErrorHandlerService;
   }));
-  
+
   afterEach(() => {
       localStorage.clear();
   });
@@ -46,10 +45,10 @@ describe('CustomErrorHandlerService Test', () => {
       error.stack = 'error stack';
       localStorage.setItem('key', 'data');
       let expected = '[KUKRI ERROR]\nerror stack\nLocation: http://localhost:9876/context.html\nLocalstorage:\n\tkey: data';
-      
+
       // when
       let actual = underTest.generateErrorMessage(error);
-      
+
       // then
       expect(actual).not.toBeNull();
       expect(actual).toBe(expected);
@@ -61,11 +60,11 @@ describe('CustomErrorHandlerService Test', () => {
       error.stack = 'stack';
       spyOn(underTest, 'isDevMode').and.returnValue(false);
       spyOn(underTest, 'generateErrorMessage').and.returnValue('errorMessage');
-      spyOn(underTest, 'generateLogApiResource').and.returnValue(Observable.of(""));
-      
+      spyOn(underTest, 'generateLogApiResource').and.returnValue(Observable.of(''));
+
       // when
       underTest.handleError(error);
-      
+
       // then
       tick(10);
       expect(underTest.generateErrorMessage).toHaveBeenCalled();
@@ -78,11 +77,11 @@ describe('CustomErrorHandlerService Test', () => {
       error.stack = 'stack';
       spyOn(underTest, 'isDevMode').and.returnValue(true);
       spyOn(underTest, 'generateErrorMessage');
-      spyOn(underTest, 'generateLogApiResource')
-      
+      spyOn(underTest, 'generateLogApiResource');
+
       // when
       underTest.handleError(error);
-      
+
       // then
       tick(10);
       expect(underTest.generateErrorMessage).not.toHaveBeenCalled();
@@ -94,11 +93,11 @@ describe('CustomErrorHandlerService Test', () => {
       let error = new Error();
       spyOn(underTest, 'isDevMode').and.returnValue(true);
       spyOn(underTest, 'generateErrorMessage');
-      spyOn(underTest, 'generateLogApiResource')
-      
+      spyOn(underTest, 'generateLogApiResource');
+
       // when
       underTest.handleError(error);
-      
+
       // then
       tick(10);
       expect(underTest.generateErrorMessage).not.toHaveBeenCalled();
@@ -109,7 +108,7 @@ describe('CustomErrorHandlerService Test', () => {
       // given
       spyOn(underTest, 'isDevMode').and.returnValue(true);
       spyOn(underTest, 'generateErrorMessage');
-      spyOn(underTest, 'generateLogApiResource')
+      spyOn(underTest, 'generateLogApiResource');
 
       // when
       underTest.handleError(null);

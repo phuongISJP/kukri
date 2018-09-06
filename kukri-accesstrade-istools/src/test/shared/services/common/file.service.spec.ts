@@ -1,6 +1,6 @@
-import { TestBed, inject, async } from '@angular/core/testing';
+import { TestBed, inject } from '@angular/core/testing';
 import { FileService } from '../../../../app';
-import { Angular2Csv } from '../../../../app/shared/assets/scripts/Angular2-csv/Angular2-csv'
+import { Angular2Csv } from '../../../../app/shared/assets/scripts/Angular2-csv/Angular2-csv';
 import { Response, ResponseOptions } from '@angular/http';
 
 describe('FileService Test', () => {
@@ -25,10 +25,10 @@ describe('FileService Test', () => {
       let fileName = 'fileName';
       let fileType = 'fileType';
       spyOn(underTest, 'downloadFile');
-      
+
       // when
       underTest.downloadBinaryFile(data, fileName, fileType);
-      
+
       // then
       expect(underTest.downloadFile).toHaveBeenCalledWith(blob, fileName, fileType);
   });
@@ -42,10 +42,10 @@ describe('FileService Test', () => {
       dataCsv['fileName'] = fileName;
       spyOn(underTest, 'generateAngular2Csv').and.returnValue(dataCsv);
       spyOn(underTest, 'downloadFile');
-      
+
       // when
       underTest.downloadCSVFile(data, fileName);
-      
+
       // then
       expect(underTest.downloadFile).toHaveBeenCalledWith('csv', fileName, 'text/csv');
   });

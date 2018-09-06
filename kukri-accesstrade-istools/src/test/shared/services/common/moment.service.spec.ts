@@ -1,6 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { MomentService } from '../../../../app';
-import { ReflectiveInjector } from '@angular/core';
 import { Assert } from '../../../assert';
 import * as moment from 'moment';
 
@@ -19,7 +18,7 @@ describe('MomentService Test', () => {
       underTest = momentService;
       spyOn(underTest, 'getMoment').and.returnValue(now);
   }));
-  
+
   it('Method getUnixTimeInSeconds SHOULD return correct unix time WHEN called', () => {
       // given
       let expected = now.unix();
@@ -94,7 +93,7 @@ describe('MomentService Test', () => {
   it('Method getStartDateOfMonth SHOULD return correct date WHEN called', () => {
       // given
       let month = '2018-01';
-      let expected = '2018-01-01'
+      let expected = '2018-01-01';
 
       // when
       let actual = underTest.getStartDateOfMonth(month);
@@ -129,22 +128,22 @@ describe('MomentService Test', () => {
   it('Method getMomentDateDaysBefore SHOULD return correct moment WHEN called', () => {
       // given
       let numberOfDaysBefore = 1;
-      let expected = moment('2018-08-24')
-      
+      let expected = moment('2018-08-24');
+
       // when
       let actual = underTest.getMomentDateDaysBefore(numberOfDaysBefore);
-      
+
       // then
       Assert.assertSame(expected.format(), actual.format());
   });
-  
+
   it('Method getMomentStartDateOfThisWeek SHOULD return correct moment WHEN called', () => {
       // given
       let expected = moment('2018-08-19');
-      
+
       // when
       let actual = underTest.getMomentStartDateOfThisWeek();
-      
+
       // then
       Assert.assertSame(expected.format(), actual.format());
   });
@@ -152,10 +151,10 @@ describe('MomentService Test', () => {
   it('Method getMomentEndDateOfThisWeek SHOULD return correct moment WHEN called', () => {
       // given
       let expected = moment('2018-08-25');
-      
+
       // when
       let actual = underTest.getMomentEndDateOfThisWeek();
-      
+
       // then
       Assert.assertSame(expected.date(), actual.date());
   });
@@ -164,10 +163,10 @@ describe('MomentService Test', () => {
       // given
       let numberOfLatestWeeks = 1;
       let expected = moment('2018-08-12');
-      
+
       // when
       let actual = underTest.getMomentStartDateOfLatestWeeks(numberOfLatestWeeks);
-      
+
       // then
       Assert.assertSame(expected.format(), actual.format());
   });
@@ -176,10 +175,10 @@ describe('MomentService Test', () => {
       // given
       let numberOfLatestWeeks = 1;
       let expected = moment('2018-08-18T23:59:59');
-      
+
       // when
       let actual = underTest.getMomentEndDateOfLatestWeeks(numberOfLatestWeeks);
-      
+
       // then
       Assert.assertSame(expected.format(), actual.format());
   });
@@ -187,10 +186,10 @@ describe('MomentService Test', () => {
   it('Method getMomentStartDateOfThisMonth SHOULD return correct moment WHEN called', () => {
       // given
       let expected = moment('2018-08-01');
-      
+
       // when
       let actual = underTest.getMomentStartDateOfThisMonth();
-      
+
       // then
       Assert.assertSame(expected.format(), actual.format());
   });
@@ -198,10 +197,10 @@ describe('MomentService Test', () => {
   it('Method getMomentEndDateOfThisMonth SHOULD return correct moment WHEN called', () => {
       // given
       let expected = moment('2018-08-31T23:59:59');
-      
+
       // when
       let actual = underTest.getMomentEndDateOfThisMonth();
-      
+
       // then
       Assert.assertSame(expected.format(), actual.format());
   });
@@ -210,10 +209,10 @@ describe('MomentService Test', () => {
       // given
       let date = '2018-08-03';
       let expected = '2018-08-31';
-      
+
       // when
       let actual = underTest.getEndDateOfMonthByGivenDate(date);
-      
+
       // then
       Assert.assertSame(expected, actual);
   });
@@ -263,7 +262,7 @@ describe('MomentService Test', () => {
       // then
       Assert.assertSame(expected.format(), actual.format());
   });
-  
+
   it('Method getMomentStartDateOfLatestYears SHOULD return correct moment WHEN called', () => {
       // given
       let numberOfLatestYears = 1;
@@ -275,7 +274,7 @@ describe('MomentService Test', () => {
       // then
       Assert.assertSame(expected.format(), actual.format());
   });
-  
+
   it('Method getMomentEndDateOfLatestYears SHOULD return correct moment WHEN called', () => {
       // given
       let numberOfLatestYears = 1;
@@ -287,15 +286,15 @@ describe('MomentService Test', () => {
       // then
       Assert.assertSame(expected.format(), actual.format());
   });
-  
+
   it('Method getMonthMonthsBefore SHOULD return correct month WHEN called', () => {
       // given
       let numberOfMonthsBefore = 1;
       let expected = '2018-07';
-      
+
       // when
       let actual = underTest.getMonthMonthsBefore(numberOfMonthsBefore);
-      
+
       // then
       Assert.assertSame(expected, actual);
   });
@@ -303,10 +302,10 @@ describe('MomentService Test', () => {
   it('Method getMonthToday SHOULD return correct month WHEN called', () => {
       // given
       let expected = '2018-08';
-      
+
       // when
       let actual = underTest.getMonthToday();
-      
+
       // then
       Assert.assertSame(expected, actual);
   });
@@ -316,10 +315,10 @@ describe('MomentService Test', () => {
       let date = '2018-03';
       let monthFormat = 'MMM YYYY';
       let expected = 'Mar 2018';
-      
+
       // when
       let actual = underTest.getMonthOfDateWithFormat(date, monthFormat);
-      
+
       // then
       Assert.assertSame(expected, actual);
   });
@@ -327,7 +326,7 @@ describe('MomentService Test', () => {
   it('Method getMoment SHOULD return moment WHEN called()', () => {
       // when
       let actual = underTest.getMoment();
-      
+
       // then
       expect(actual).not.toBeNull();
   });

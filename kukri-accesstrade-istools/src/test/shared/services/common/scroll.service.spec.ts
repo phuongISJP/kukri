@@ -1,6 +1,5 @@
 import { TestBed, inject, fakeAsync } from '@angular/core/testing';
 import { ScrollService } from '../../../../app';
-import { Observable } from 'rxjs';
 
 describe('ScrollService Test', () => {
   let underTest: ScrollService;
@@ -25,8 +24,3 @@ describe('ScrollService Test', () => {
       underTest.disable();
   }));
 });
-
-function assert(actual: any, expected: any) {
-    expect(actual).not.toBeNull();
-    expect(actual).toBe(expected);
-}

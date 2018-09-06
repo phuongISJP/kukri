@@ -1,9 +1,7 @@
 import { TestBed, inject, async,  } from '@angular/core/testing';
-import { MockBackend, MockConnection } from '@angular/http/testing';
-import { AuthService, StringService, ApiService } from "../../../../app";
-import { Router } from '@angular/router';
-import { Http, RequestOptions, Response, ResponseOptions, Headers, BaseRequestOptions, 
-    ResponseType } from '@angular/http'
+import { MockBackend } from '@angular/http/testing';
+import { AuthService, StringService, ApiService } from '../../../../app';
+import { Http, Response, ResponseOptions, BaseRequestOptions } from '@angular/http';
 import { Observable } from 'rxjs';
 import 'rxjs/add/operator/map';
 import 'rxjs/Rx' ;
@@ -12,10 +10,10 @@ import { ErrorObservable } from 'rxjs/observable/ErrorObservable';
 export class MockApiService {}
 
 describe('AuthService Test', () => {
-  const accountId: string = 'accountId'; 
-  const userUid: string = 'userUid';
-  const secretKey: string = 'secretKey';
-    
+  const accountId = 'accountId';
+  const userUid = 'userUid';
+  const secretKey = 'secretKey';
+
   let underTest: AuthService;
   let mockApiService: MockApiService;
   let stringService: StringService;
@@ -50,7 +48,7 @@ describe('AuthService Test', () => {
   afterEach(() => {
       localStorage.clear();
   });
-  
+
   it('Method signIn SHOULD return correct credentials WHEN called', async (() => {
       // given
       let id = 'id';
@@ -120,10 +118,10 @@ describe('AuthService Test', () => {
       localStorage.setItem(accountId, 'ai');
       localStorage.setItem(userUid, 'uu');
       localStorage.setItem(secretKey, 'sk');
-      
+
       // when
       let actual = underTest.isSignedIn();
-      
+
       // then
       expect(actual).not.toBeNull();
       expect(actual).toBe(expected);
@@ -134,10 +132,10 @@ describe('AuthService Test', () => {
       let expected = false;
       localStorage.setItem(userUid, 'uu');
       localStorage.setItem(secretKey, 'sk');
-      
+
       // when
       let actual = underTest.isSignedIn();
-      
+
       // then
       expect(actual).not.toBeNull();
       expect(actual).toBe(expected);
@@ -148,10 +146,10 @@ describe('AuthService Test', () => {
       let expected = false;
       localStorage.setItem(accountId, 'ai');
       localStorage.setItem(secretKey, 'sk');
-      
+
       // when
       let actual = underTest.isSignedIn();
-      
+
       // then
       expect(actual).not.toBeNull();
       expect(actual).toBe(expected);
@@ -162,10 +160,10 @@ describe('AuthService Test', () => {
       let expected = false;
       localStorage.setItem(accountId, 'ai');
       localStorage.setItem(userUid, 'uu');
-      
+
       // when
       let actual = underTest.isSignedIn();
-      
+
       // then
       expect(actual).not.toBeNull();
       expect(actual).toBe(expected);

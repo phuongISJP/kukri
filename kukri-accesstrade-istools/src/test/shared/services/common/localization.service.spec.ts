@@ -1,6 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { LocalizationService, LocalStorageService } from '../../../../app';
-import { TranslateService } from "ng2-translate";
+import { TranslateService } from 'ng2-translate';
+import { Assert } from '../../../assert';
 import { Observable } from 'rxjs';
 
 export class MockTranslateService {
@@ -44,16 +45,16 @@ describe('LocalizationService Test', () => {
       // given
       let messages: string[] = ['a', 'b', 'c', 'M'];
       spyOn(mockTranslateService, 'get').and.callFake(function(message) {
-          if (message == 'a') {
+          if (message === 'a') {
               return Observable.of('z');
-          } else if (message == 'b') {
+          } else if (message === 'b') {
               return Observable.of('y');
-          } else if (message == 'c') {
+          } else if (message === 'c') {
               return Observable.of('x');
           } else {
               return Observable.of(message);
           }
-      })
+      });
 
       // when
       underTest.localizeMultiple(messages);
@@ -84,13 +85,12 @@ describe('LocalizationService Test', () => {
       // given
       let localizationString = 'accesstrade';
       let localizationParameters: { [key: string]: string } = {};
-      
       let expected = 'interspace';
       spyOn(mockTranslateService, 'get').and.returnValue(Observable.of(expected));
-      
+
       // when
       let actualObservable = underTest.localizeWithParameters(localizationString, localizationParameters);
-      
+
       // then
       expect(actualObservable).not.toBeNull();
       actualObservable.subscribe(actual => {
@@ -155,9 +155,9 @@ describe('LocalizationService Test', () => {
 
       // when
       let actual = underTest.getCurrentLanguageName();
-      
+
       // then
-      assert(actual, expected);
+      Assert.assertSame(expected, actual);
   });
 
   it('Method getCurrentLanguageName SHOULD return correct language name WHEN language code from localStorage', () => {
@@ -171,12 +171,7 @@ describe('LocalizationService Test', () => {
       let actual = underTest.getCurrentLanguageName();
 
       // then
-      assert(actual, expected);
+      Assert.assertSame(expected, actual);
       expect(mockTranslateService.getDefaultLang).not.toHaveBeenCalled();
   });
 });
-
-function assert(actual: any, expected: any) {
-    expect(actual).not.toBeNull();
-    expect(actual).toBe(expected);
-}

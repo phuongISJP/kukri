@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { GoogleChartsService, MomentService, LocalizationService } from "../../../../app";
+import { GoogleChartsService, MomentService, LocalizationService } from '../../../../app';
 import { PercentPipe } from '@angular/common';
 
 export class MockLocalizationService {
@@ -98,7 +98,7 @@ describe('GoogleChartsService Test', () => {
       expect(actual.dataTable[1]).toEqual([fromDate, 3, 0]);
       expect(actual.dataTable[2]).toEqual([toDate, 1, 2]);
   });
-  
+
   it('Method getComparisonChartOptions SHOULD return correct comparision chart options WHEN called', () => {
       // given
       let from = '2018-02-01';
@@ -112,11 +112,11 @@ describe('GoogleChartsService Test', () => {
       let compareToDate = new Date('2018-01-02 00:00:00');
       let comparisonReport = [ new TestReport(compareFromDate, 2, 4),
                                new TestReport(compareToDate, 5, 1) ];
-      
+
       // when
       let actual = underTest.getComparisonChartOptions(report, comparisonReport, from, to, compareFrom,
               compareTo, 'YYYY-MM-DD', 'date', 'conversions', 'clicks', false, false, false);
-      
+
       // then
       expect(actual).not.toBeNull();
       expect(actual.chartType).toBe('LineChart');
@@ -130,10 +130,10 @@ describe('GoogleChartsService Test', () => {
       let fromDate = new Date('2018-02-01 00:00:00');
       let toDate = new Date('2018-02-02 00:00:00');
       let report = [ new TestReport(fromDate, 3, 0), new TestReport(toDate, 1, 2) ];
-      
+
       // when
       let actual = underTest.getBarChartOptions(report, 'date', 'conversions', false, 2);
-      
+
       // then
       expect(actual).not.toBeNull();
       expect(actual['chartType']).toBe('BarChart');
@@ -141,22 +141,22 @@ describe('GoogleChartsService Test', () => {
       expect(actual['dataTable'][1]).toEqual([toDate, 2]);
       expect(actual['dataTable'][2]).toEqual([fromDate, 0]);
   });
-  
+
   it('Method jsonArrayToDataTable SHOULD return correct array WHEN called', () => {
       // given
       let fromDate = new Date('2018-02-01 00:00:00');
       let toDate = new Date('2018-02-02 00:00:00');
       let report = [ new TestReport(fromDate, 3, 0), new TestReport(toDate, 1, 2) ];
-      
+
       // when
       let actual = underTest.jsonArrayToDataTable(report, columnNames);
-      
+
       // then
       expect(actual).not.toBeNull();
       expect(actual.length).toBe(2);
       expect(actual[0]).toEqual([fromDate, 3, 0]);
       expect(actual[1]).toEqual([toDate, 1, 2]);
-  })
+  });
 
   it('Method jsonArraysToDataTableForComparisonChart SHOULD return correct comparision chart options WHEN called', () => {
       // given
@@ -167,28 +167,28 @@ describe('GoogleChartsService Test', () => {
       let compareToDate = new Date('2018-01-02 00:00:00');
       let comparisonReport = [ new TestReport(compareFromDate, 2, 4),
                                new TestReport(compareToDate, 5, 1) ];
-      
+
       // when
       let actual = underTest.jsonArraysToDataTableForComparisonChart(report, comparisonReport,
               'date', 'MMM YYYY', 'conversions', 'clicks', false, false);
-      
+
       // then
       expect(actual).not.toBeNull();
       expect(actual.length).toBe(2);
       expect(actual[0]).toEqual([compareFromDate, 0, '0 (Feb 2018)', 2, '2 (Jan 2018)']);
       expect(actual[1]).toEqual([compareToDate, 2, '2 (Feb 2018)', 5, '5 (Jan 2018)']);
   });
-  
+
   it('Method jsonArraysToDataTableForChart SHOULD return correct data table WHEN called', () => {
       // given
       let fromDate = new Date('2018-02-01 00:00:00');
       let toDate = new Date('2018-02-02 00:00:00');
       let report = [ new TestReport(fromDate, 3, 0), new TestReport(toDate, 1, 2) ];
-      
+
       // when
       let actual = underTest.jsonArraysToDataTableForChart(
               report, 'date', 'MMM YYYY', 'conversions', false);
-      
+
       // then
       expect(actual).not.toBeNull();
       expect(actual.length).toBe(2);
@@ -198,13 +198,11 @@ describe('GoogleChartsService Test', () => {
 
   it('Method formatToPercentageForTable SHOULD set correct data WHEN called', () => {
       // given
-      let fromDate = new Date('2018-02-01 00:00:00');
-      let toDate = new Date('2018-02-02 00:00:00');
       let data = [ [1, 3, 0], [0.5, 1, 4] ];
-      
+
       // when
       underTest.formatToPercentageForTable(data, [0, 1]);
-      
+
       // then
       expect(data[0]).toEqual([{v: 1, f: '100.00%'}, {v: 0, f: '--'}, 0]);
       expect(data[1]).toEqual([{v: 0.5, f: '50.00%'}, {v: 1, f: '100.00%'}, 4]);
@@ -212,31 +210,27 @@ describe('GoogleChartsService Test', () => {
 
   it('Method formatToStringForTable SHOULD set correct data WHEN called', () => {
       // given
-      let fromDate = new Date('2018-02-01 00:00:00');
-      let toDate = new Date('2018-02-02 00:00:00');
       let data = [ [1, 3, 0], [2, 1, 4] ];
-      
+
       // when
       underTest.formatToStringForTable(data, [0, 1]);
-      
+
       // then
       expect(data[0]).toEqual(['1', '3', 0]);
       expect(data[1]).toEqual(['2', '1', 4]);
   });
-  
+
   it('Method formatToPercentageForChart SHOULD set correct data WHEN called', () => {
       // given
-      let fromDate = new Date('2018-02-01 00:00:00');
-      let toDate = new Date('2018-02-02 00:00:00');
       let data = [ [2, 3, 0], [3, 1, 4] ];
-      
+
       // when
       underTest.formatToPercentageForChart(data, [0, 1]);
-      
+
       // then
       expect(data[0]).toEqual([1, 1, 0]);
       expect(data[1]).toEqual([1, 1, 4]);
-  })
+  });
 
   it('Method formatToDate SHOULD set correct data WHEN called', () => {
       // given
@@ -245,14 +239,14 @@ describe('GoogleChartsService Test', () => {
       let compareFromDate = new Date('2018-03-01 00:00:00');
       let compareToDate = new Date('2018-03-02 00:00:00');
       let data = [ [fromDate, compareFromDate, 0], [toDate, compareToDate, 4] ];
-      
+
       // when
       underTest.formatToDate(data, [0, 1]);
-      
+
       // then
       expect(data[0]).toEqual([fromDate, compareFromDate, 0]);
       expect(data[1]).toEqual([toDate, compareToDate, 4]);
-  })
+  });
 
   it('Method formatToMonth SHOULD set correct data WHEN called', () => {
       // given
@@ -262,14 +256,14 @@ describe('GoogleChartsService Test', () => {
       let compareToDate = new Date('2018-03-02 00:00:00');
       let data = [ ['2018-02-01 00:00:00', '2018-02-02 00:00:00', 0],
                    ['2018-03-01 00:00:00', '2018-03-02 00:00:00', 4] ];
-      
+
       // when
       underTest.formatToMonth(data, [0, 1]);
-      
+
       // then
       expect(data[0]).toEqual([{v: fromDate, f: 'Feb 2018'}, {v: toDate, f: 'Feb 2018'}, 0]);
       expect(data[1]).toEqual([{v: compareFromDate, f: 'Mar 2018'}, {v: compareToDate, f: 'Mar 2018'}, 4]);
-  })
+  });
 
   it('Method sortDataDescending SHOULD return correct data WHEN called', () => {
       // given

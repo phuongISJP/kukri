@@ -1,18 +1,14 @@
 import { TestBed, inject, async } from '@angular/core/testing';
-import { MockBackend, MockConnection } from '@angular/http/testing';
-import { JwtService, StringService, MomentService, subtleCrypto} from "../../../../app";
-import { Http, RequestOptions, Response, ResponseOptions, Headers, BaseRequestOptions } from '@angular/http'
+import { MockBackend } from '@angular/http/testing';
+import { JwtService, StringService, MomentService, subtleCrypto} from '../../../../app';
+import { Http, BaseRequestOptions } from '@angular/http';
 import { Assert } from '../../../assert';
-import { Observable } from 'rxjs';
 
 describe('JwtService Test', () => {
-  const headerBase64: string = 'eyJhbGciOiJIUzI1NiJ9';
-  const algorithmName: string = 'HMAC';
-  const hashName: string = subtleCrypto.digest.algorithm.sha256;
-  const localTimestampKey: string = 'theMomentOfGettingApiTimestamp'
-  const timestampApiPath: string = 'http://localhost:8338/timestamp';
-  const apiTimestampKey: string = "timestampApi"
-    
+  const algorithmName = 'HMAC';
+  const hashName = subtleCrypto.digest.algorithm.sha256;
+  const localTimestampKey = 'theMomentOfGettingApiTimestamp';
+
   let underTest: JwtService;
   let momentService: MomentService;
   let stringService: StringService;
@@ -98,7 +94,7 @@ describe('JwtService Test', () => {
               subtleCrypto.importKeyForSign.usages
           ).then(( expected: CryptoKey ) => {
               expect(actual).not.toBeNull();
-              expect(actual).toEqual(expected)
+              expect(actual).toEqual(expected);
           });
       });
   }));
@@ -108,10 +104,10 @@ describe('JwtService Test', () => {
       let expected = true;
       localStorage.setItem(localTimestampKey, '1535515');
       spyOn(momentService, 'getUnixTimeInSeconds').and.returnValue(1535515);
-      
+
       // when
       let actual = underTest.isCachedTimestampValid();
-      
+
       // then
       Assert.assertSame(expected, actual);
   });
@@ -121,10 +117,10 @@ describe('JwtService Test', () => {
       let expected = false;
       localStorage.setItem(localTimestampKey, '1535510');
       spyOn(momentService, 'getUnixTimeInSeconds').and.returnValue(1535515);
-      
+
       // when
       let actual = underTest.isCachedTimestampValid();
-      
+
       // then
       Assert.assertSame(expected, actual);
   });
@@ -136,7 +132,7 @@ describe('JwtService Test', () => {
       let jwtHeaderPayloadBase64 = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyVWlkIiwiaWF0IjoxNTM1NTE1fQ';
       let expected = jwtHeaderPayloadBase64 + '.t+6hXqYRnTc_IoyYG9aMuUDosmVXNXaZAeiTNEJKKOk';
       let uint8Array = new Uint8Array([97, 99, 99, 101, 115, 115, 116, 114, 97, 100, 101]);
-      
+
       // when
       crypto.subtle.importKey(
           subtleCrypto.importKeyForSign.format,
@@ -185,7 +181,7 @@ describe('JwtService Test', () => {
       let expected = [ 'expected' ];
       spyOn(underTest, 'isCachedTimestampValid').and.returnValue(false);
       spyOn(underTest, 'saveMomentOfGettingApiTimestamp');
-      spyOn(underTest, 'saveApiTimestamp')
+      spyOn(underTest, 'saveApiTimestamp');
       spyOn(underTest, 'encodeSignatureString').and.returnValue(Promise.all(expected));
 
       // when
@@ -208,7 +204,7 @@ describe('JwtService Test', () => {
 
       // when
       let actual = underTest.generateAuthorizationHeader();
-      
+
       // then
       expect(actual).not.toBeNull();
       actual.subscribe(value => {

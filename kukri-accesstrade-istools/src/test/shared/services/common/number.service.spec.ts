@@ -1,15 +1,18 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed, inject } from '@angular/core/testing';
 import { NumberService } from '../../../../app';
-import { ReflectiveInjector } from '@angular/core';
 
 describe('NumberService Test', () => {
   let underTest: NumberService;
+
   beforeEach(() => {
-    this.injector = ReflectiveInjector.resolveAndCreate([
-      NumberService
-    ]);
-    underTest = this.injector.get(NumberService);
+      TestBed.configureTestingModule({
+          providers: [NumberService]
+      });
   });
+
+  beforeEach(inject([NumberService], (numberService: NumberService) => {
+      underTest = numberService;
+  }));
 
   it('Method getSignumOf SHOULD return plus sign WHEN given two', () => {
       // given

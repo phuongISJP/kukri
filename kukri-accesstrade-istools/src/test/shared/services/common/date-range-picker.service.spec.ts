@@ -1,11 +1,11 @@
-import { TestBed, inject, async } from '@angular/core/testing';
-import { DateRangePickerService, MomentService } from "../../../../app";
+import { TestBed, inject } from '@angular/core/testing';
+import { DateRangePickerService, MomentService } from '../../../../app';
 import * as moment from 'moment';
 
 describe('DateRangePickerService Test', () => {
-  const reportMinDate: string = '2013-01-01';
-  const dailyReportMaxDays: number = 180;
-  const monthlyReportMaxDays: number = 365;
+  const reportMinDate = '2013-01-01';
+  const dailyReportMaxDays = 180;
+  const monthlyReportMaxDays = 365;
 
   let underTest: DateRangePickerService;
   let momentService: MomentService;
@@ -31,7 +31,7 @@ describe('DateRangePickerService Test', () => {
       spyOn(momentService, 'getMoment').and.callFake(function() {
           return moment(today);
       });
-      
+
       // when
       let actual = underTest.generateOptions(startDate, endDate);
 
@@ -49,20 +49,20 @@ describe('DateRangePickerService Test', () => {
       expect(actualOptions.ranges.Today[1].format()).toBe(moment(today).format());
       expect(actualOptions.ranges.Yesterday[0].format()).toBe(moment('2018-02-28').format());
       expect(actualOptions.ranges.Yesterday[1].format()).toBe(moment('2018-02-28').format());
-      expect(actualOptions.ranges["Last 7 Days"][0].format()).toBe(moment('2018-02-23').format());
-      expect(actualOptions.ranges["Last 7 Days"][1].format()).toBe(moment(today).format());
-      expect(actualOptions.ranges["Last 14 Days"][0].format()).toBe(moment('2018-02-16').format());
-      expect(actualOptions.ranges["Last 14 Days"][1].format()).toBe(moment(today).format());
-      expect(actualOptions.ranges["Last 30 Days"][0].format()).toBe(moment('2018-01-31').format());
-      expect(actualOptions.ranges["Last 30 Days"][1].format()).toBe(moment(today).format());
-      expect(actualOptions.ranges["This Week"][0].format()).toBe(moment('2018-02-25').format());
-      expect(actualOptions.ranges["This Week"][1].format()).toBe(moment('2018-03-03T23:59:59').format());
-      expect(actualOptions.ranges["Last Week"][0].format()).toBe(moment('2018-02-18').format());
-      expect(actualOptions.ranges["Last Week"][1].format()).toBe(moment('2018-02-24T23:59:59').format());
-      expect(actualOptions.ranges["This Month"][0].format()).toBe(moment('2018-03-01').format());
-      expect(actualOptions.ranges["This Month"][1].format()).toBe(moment('2018-03-31T23:59:59').format());
-      expect(actualOptions.ranges["Last Month"][0].format()).toBe(moment('2018-02-01').format());
-      expect(actualOptions.ranges["Last Month"][1].format()).toBe(moment('2018-02-28T23:59:59').format());
+      expect(actualOptions.ranges['Last 7 Days'][0].format()).toBe(moment('2018-02-23').format());
+      expect(actualOptions.ranges['Last 7 Days'][1].format()).toBe(moment(today).format());
+      expect(actualOptions.ranges['Last 14 Days'][0].format()).toBe(moment('2018-02-16').format());
+      expect(actualOptions.ranges['Last 14 Days'][1].format()).toBe(moment(today).format());
+      expect(actualOptions.ranges['Last 30 Days'][0].format()).toBe(moment('2018-01-31').format());
+      expect(actualOptions.ranges['Last 30 Days'][1].format()).toBe(moment(today).format());
+      expect(actualOptions.ranges['This Week'][0].format()).toBe(moment('2018-02-25').format());
+      expect(actualOptions.ranges['This Week'][1].format()).toBe(moment('2018-03-03T23:59:59').format());
+      expect(actualOptions.ranges['Last Week'][0].format()).toBe(moment('2018-02-18').format());
+      expect(actualOptions.ranges['Last Week'][1].format()).toBe(moment('2018-02-24T23:59:59').format());
+      expect(actualOptions.ranges['This Month'][0].format()).toBe(moment('2018-03-01').format());
+      expect(actualOptions.ranges['This Month'][1].format()).toBe(moment('2018-03-31T23:59:59').format());
+      expect(actualOptions.ranges['Last Month'][0].format()).toBe(moment('2018-02-01').format());
+      expect(actualOptions.ranges['Last Month'][1].format()).toBe(moment('2018-02-28T23:59:59').format());
       expect(actualOptions.opens).toBe('center');
       expect(actualOptions.buttonClasses).toEqual(['btn']);
       expect(actualOptions.format).toBe('YYYY-MM-DD');
@@ -80,7 +80,7 @@ describe('DateRangePickerService Test', () => {
       spyOn(momentService, 'getMoment').and.callFake(function() {
           return moment(today);
       });
-      
+
       // when
       let actual = underTest.generateMonthRangePickerOptions(startDate, endDate);
 
@@ -94,12 +94,12 @@ describe('DateRangePickerService Test', () => {
       expect(actualOptions.minDate.format()).toBe(moment(reportMinDate).format());
       expect(actualOptions.maxDate.format()).toBe(moment(today).format());
       expect(actualOptions.dateLimit.days).toBe(monthlyReportMaxDays);
-      expect(actualOptions.ranges["Last 12 months"][0].format()).toBe(moment('2017-04-01').format());
-      expect(actualOptions.ranges["Last 12 months"][1].format()).toBe(moment(today).format());
-      expect(actualOptions.ranges["This Year"][0].format()).toBe(moment('2018-01-01').format());
-      expect(actualOptions.ranges["This Year"][1].format()).toBe(moment(today).format());
-      expect(actualOptions.ranges["Last Year"][0].format()).toBe(moment('2017-01-01').format());
-      expect(actualOptions.ranges["Last Year"][1].format()).toBe(moment('2017-12-31T23:59:59').format());
+      expect(actualOptions.ranges['Last 12 months'][0].format()).toBe(moment('2017-04-01').format());
+      expect(actualOptions.ranges['Last 12 months'][1].format()).toBe(moment(today).format());
+      expect(actualOptions.ranges['This Year'][0].format()).toBe(moment('2018-01-01').format());
+      expect(actualOptions.ranges['This Year'][1].format()).toBe(moment(today).format());
+      expect(actualOptions.ranges['Last Year'][0].format()).toBe(moment('2017-01-01').format());
+      expect(actualOptions.ranges['Last Year'][1].format()).toBe(moment('2017-12-31T23:59:59').format());
       expect(actualOptions.opens).toBe('center');
       expect(actualOptions.buttonClasses).toEqual(['btn']);
       expect(actualOptions.format).toBe('YYYY-MM');
@@ -112,7 +112,7 @@ describe('DateRangePickerService Test', () => {
   it('Method generateDateSinglePickerOptions SHOULD return correct options WHEN called', () => {
       // given
       let date = '2018-03-01';
-      
+
       // when
       let actual = underTest.generateDateSinglePickerOptions(date);
 

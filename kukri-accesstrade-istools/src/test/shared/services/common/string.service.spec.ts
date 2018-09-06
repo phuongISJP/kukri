@@ -1,15 +1,18 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed, inject } from '@angular/core/testing';
 import { StringService } from '../../../../app';
-import { ReflectiveInjector } from '@angular/core';
 
 describe('StringService Test', () => {
   let underTest: StringService;
+
   beforeEach(() => {
-    this.injector = ReflectiveInjector.resolveAndCreate([
-      StringService
-    ]);
-    underTest = this.injector.get(StringService);
+      TestBed.configureTestingModule({
+          providers: [StringService]
+      });
   });
+
+  beforeEach(inject([StringService], (stringService: StringService) => {
+      underTest = stringService;
+  }));
 
   it('Method encodeBase64 SHOULD return encoded text by base64 WHEN called', () => {
       // given

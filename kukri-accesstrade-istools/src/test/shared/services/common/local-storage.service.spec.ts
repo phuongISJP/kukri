@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { LocalStorageService } from "../../../../app";
+import { LocalStorageService } from '../../../../app';
 import { Assert } from '../../../assert';
 
 describe('LocalizationService Test', () => {
@@ -16,7 +16,7 @@ describe('LocalizationService Test', () => {
   }));
 
   afterEach(() => {
-     localStorage.clear(); 
+     localStorage.clear();
   });
 
   it('Method setBooleanItem SHOULD set item one of string WHEN given value is true', () => {
