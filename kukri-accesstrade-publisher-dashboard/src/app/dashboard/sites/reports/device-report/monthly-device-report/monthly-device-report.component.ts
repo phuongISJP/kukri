@@ -33,7 +33,7 @@ import { periodBase } from '../../../../../shared/constants/reports/report-condi
     templateUrl: 'monthly-device-report.component.html'
 })
 
-export class NewMonthlyDeviceReportComponent extends MonthBasedReportComponent {
+export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     conditions: MonthlyDeviceReportConditions;
     needToBeFlattenedReportPropertyName: string = "report";
     periodBase = periodBase;
@@ -105,7 +105,7 @@ export class NewMonthlyDeviceReportComponent extends MonthBasedReportComponent {
             this.chartSeriesName = reportColumnName[reportColumnName.conversions];
             this.comparisonChartSeriesName = reportColumnName[reportColumnName.reward];
         }
-        this.reportService.getNewMonthlyDeviceReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
+        this.reportService.getMonthlyDeviceReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
             ( monthlyDeviceReports: MonthlyDeviceReport[] ) => {
                 this.report = monthlyDeviceReports;
                 this.saveConditions( localStorageName.monthlyDeviceReport );
@@ -128,7 +128,7 @@ export class NewMonthlyDeviceReportComponent extends MonthBasedReportComponent {
     }
 
     drawTable() {
-        this.tableOptions = this.googleChartsService.getNewMonthlyDeviceTableOptions( this.report, this.monthlyDeviceReportTableColumnNames );
+        this.tableOptions = this.googleChartsService.getMonthlyDeviceTableOptions( this.report, this.monthlyDeviceReportTableColumnNames );
         this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 

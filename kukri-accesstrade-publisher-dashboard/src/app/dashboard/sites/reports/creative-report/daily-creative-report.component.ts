@@ -85,7 +85,7 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
             if ( campaignId && campaignName && creativeId && creativeName) {
                 let selectedCampaign: Item = new Item(campaignName, campaignId);
                 let selectedCreative: Item = new Item(creativeName, creativeId);
-            
+
                 this.loadConditions( localStorageName.creativeReport );
                 this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
                 this.loadCreatives(selectedCampaign);

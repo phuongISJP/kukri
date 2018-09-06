@@ -24,6 +24,5 @@ export module env {
     export const companyFirstMapSource: string = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3875.622036615343!2d100.55562931530197!3d13.741318201237426!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e29ee427e720ed%3A0x776df890c3d8bb8e!2sThe+Trendy+Office+Space!5e0!3m2!1sen!2sjp!4v1513930791260';
     export const companySecondAddress: string = '';
     export const companySecondMapSource: string = '';
-    export const reportAbTestingEnabled: boolean = false;
     export const timeZone: string = 'Asia/Bangkok';
 }

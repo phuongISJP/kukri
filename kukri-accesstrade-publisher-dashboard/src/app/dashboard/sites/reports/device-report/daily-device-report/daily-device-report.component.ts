@@ -34,7 +34,7 @@ import { periodBase } from '../../../../../shared/constants/reports/report-condi
     templateUrl: 'daily-device-report.component.html'
 } )
 
-export class NewDailyDeviceReportComponent extends DateBasedReportComponent {
+export class DailyDeviceReportComponent extends DateBasedReportComponent {
     conditions: DailyDeviceReportConditions;
     periodBase = periodBase;
 
@@ -111,7 +111,7 @@ export class NewDailyDeviceReportComponent extends DateBasedReportComponent {
             this.chartSeriesNames = reportChartSeriesByConfirmationDate;
             this.chartSeriesName = reportColumnName[ reportColumnName.conversions ];
         }
-        this.reportService.getNewDailyDeviceReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
+        this.reportService.getDailyDeviceReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
             ( monthlyDeviceReports: DailyDeviceReport[] ) => {
                 this.report = monthlyDeviceReports;
                 this.saveConditions( localStorageName.dailyDeviceReport );
