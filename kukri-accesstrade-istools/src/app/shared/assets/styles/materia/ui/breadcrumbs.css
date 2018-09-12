@@ -1,0 +1,15 @@
+.breadcrumb-small {
+  font-weight: 500;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+.breadcrumb-small > li {
+  color: #6c6c6c;
+}
+.breadcrumb-small > li + li:before {
+  display: inline-block;
+  -webkit-transform: translate(0, -1px);
+  -ms-transform: translate(0, -1px);
+  -o-transform: translate(0, -1px);
+  transform: translate(0, -1px);
+}

@@ -1,0 +1,48 @@
+.table th {
+  font-weight: 600;
+}
+.table > thead > tr > th,
+.table > tbody > tr > td,
+.table > tfoot > tr > td {
+  vertical-align: middle;
+  padding-left: 22px;
+  padding-right: 22px;
+}
+.table > thead > tr > th {
+  border-bottom-width: 1px;
+}
+.table .progress {
+  margin-bottom: 0;
+  margin-top: 2px;
+}
+.table .ui-checkbox {
+  margin-top: 10px;
+}
+.table thead th > .th {
+  position: relative;
+  display: inline-block;
+  padding: 8px;
+  float: right;
+  -webkit-transform: translate(0, 3px);
+  -ms-transform: translate(0, 3px);
+  -o-transform: translate(0, 3px);
+  transform: translate(0, 3px);
+}
+.table thead th > .th > [class*='icon'] {
+  cursor: pointer;
+  position: absolute;
+  color: #eeeeee;
+  font-size: 16px;
+}
+.table thead th > .th > [class*='icon']:hover {
+  color: #464646;
+}
+.table thead th > .th > [class*='icon'].active {
+  visibility: hidden;
+}
+.table thead th > .th > .icon-up {
+  top: -8px;
+}
+.table thead th > .th > .icon-down {
+  bottom: -8px;
+}

@@ -1,0 +1,24 @@
+.progress {
+  box-shadow: none;
+  height: 9px;
+  border-radius: 0;
+}
+.progress.progress-xxs {
+  height: 2px;
+}
+.progress.progress-xs {
+  height: 3px;
+}
+.progress.progress-sm {
+  height: 5px;
+}
+.progress.progress-rounded {
+  border-radius: 50px;
+}
+.progress-bar {
+  box-shadow: none;
+  line-height: .6;
+}
+.progress-bar span {
+  font-size: 7px;
+}

@@ -24,5 +24,5 @@ export module env {
     export const companyFirstMapSource: string = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1983.1284331753172!2d106.82676225812281!3d-6.229828182501622!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e540a5c90d%3A0x7986533f828ca101!2sPT.+Interspace+Indonesia!5e0!3m2!1sja!2sjp!4v1515564969369';
     export const companySecondAddress: string = '';
     export const companySecondMapSource: string = '';
-    export const reportAbTestingEnabled: boolean = false;
+    export const timeZone: string = 'Asia/Jakarta';
 }

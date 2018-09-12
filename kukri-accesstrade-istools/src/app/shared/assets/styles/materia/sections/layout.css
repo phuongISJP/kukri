@@ -1,0 +1,108 @@
+.site-head {
+  position: relative;
+  width: calc(100% - 65px);
+  height: 55px;
+  margin-left: 65px;
+}
+.site-head.fixedHeader {
+  position: fixed;
+  left: 0;
+  right: 0;
+}
+@media (max-width: 767px) {
+  .site-head,
+  .site-head.fixedHeader {
+    position: fixed;
+  }
+}
+.main-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  background: #efefef;
+}
+.main-container .content-container.fixedHeader .page {
+  margin-top: 55px;
+}
+.main-container .nav-wrap {
+  width: 65px;
+  position: fixed;
+  overflow-y: auto;
+  top: 0;
+  bottom: 0;
+}
+@media (min-width: 768px) {
+  .main-container .nav-wrap {
+    overflow: hidden;
+  }
+}
+.main-container .nav-wrap:hover {
+  width: 220px;
+}
+.main-container .nav-wrap:hover .nav-head {
+  width: 220px;
+}
+.site-head.nav-expand {
+  width: calc(100% - 220px);
+  margin-left: 220px;
+}
+.main-container .nav-wrap.nav-expand {
+  width: 220px;
+}
+.main-container .nav-wrap.nav-expand .nav-head {
+  width: 220px;
+}
+.main-container .content-container {
+  margin-left: 65px;
+  width: calc(100% - 65px);
+}
+.main-container .content-container.nav-expand {
+  width: calc(100% - 220px);
+  margin-left: 220px;
+}
+.app.nav-expand .site-head {
+  width: calc(100% - 220px);
+  margin-left: 220px;
+}
+.app.nav-expand .main-container .nav-wrap {
+  width: 220px;
+}
+.app.nav-expand .main-container .content-container {
+  width: calc(100% - 220px);
+  margin-left: 220px;
+}
+.app.body-full #site-head,
+.app.body-full #site-nav {
+  display: none;
+}
+.app.body-full .main-container {
+  -webkit-transform: translate(0, -50%);
+  -ms-transform: translate(0, -50%);
+  transform: translate(0, -50%);
+  top: 50%;
+  position: relative;
+}
+.app.body-full #content {
+  margin: 0;
+}
+@media (min-width: 768px) {
+  .app.body-full #content {
+    width: 100%;
+    margin: 0;
+  }
+}
+@media only screen and (min-width: 768px) {
+  .app .main-container.nav-horizontal .content-container {
+    margin-right: auto;
+    margin-left: auto;
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-top: 155px;
+  }
+  .app .main-container.nav-horizontal .content-container .page {
+    padding: 0;
+  }
+  .app .main-container.nav-horizontal .content-container .page-wrap .row {
+    padding: 0;
+  }
+}

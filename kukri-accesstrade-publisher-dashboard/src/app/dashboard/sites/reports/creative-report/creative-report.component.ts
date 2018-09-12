@@ -150,12 +150,12 @@ export class CreativeReportComponent extends DateBasedReportComponent {
 
         this.chartOptions = this.googleChartsService.getBarChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName, isColumnPercentageType, maxBarNumber );
     }
-    
+
     private setCreativeNamesForReport(creativeReports: CreativeReport[]) {
         if ( !creativeReports ) {
             return;
         }
-        
+
         for ( let i = 0; i < creativeReports.length; i++ ) {
             if ( !creativeReports[i].creativeName || creativeReports[i].creativeName.length == 0 ) {
                 creativeReports[i].creativeName = creativeReports[i].creativeId.toString();

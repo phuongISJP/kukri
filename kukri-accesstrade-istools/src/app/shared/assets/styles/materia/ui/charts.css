@@ -1,0 +1,13 @@
+.easypiechart {
+  text-align: center;
+  position: relative;
+}
+.easypiechart > .data {
+  position: absolute;
+  -webkit-transform: translate(-50%, -49%);
+  -ms-transform: translate(-50%, -49%);
+  -o-transform: translate(-50%, -49%);
+  transform: translate(-50%, -49%);
+  top: 49%;
+  left: 50%;
+}

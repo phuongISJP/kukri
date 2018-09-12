@@ -4,7 +4,6 @@ import { DashboardComponent } from './dashboard.component';
 import { SitesModule } from './sites/sites.module';
 import { AccountSettingsModule } from './account-settings/account-settings.module';
 import { TopModule } from './top/top.module';
-import { NewTopModule } from './new-top/top.module';
 import { PaymentsModule } from './payments/payments.module';
 import { SupportModule } from './support/support.module';
 import { FaqModule } from './faq/faq.module';
@@ -28,7 +27,6 @@ import { BaseModule } from '../shared/modules';
         SitesModule,
         AccountSettingsModule,
         TopModule,
-        NewTopModule,
         PaymentsModule,
         SupportModule,
         FaqModule,

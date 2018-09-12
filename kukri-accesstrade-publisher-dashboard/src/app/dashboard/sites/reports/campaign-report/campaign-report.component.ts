@@ -150,12 +150,12 @@ export class CampaignReportComponent extends DateBasedReportComponent {
 
         this.chartOptions = this.googleChartsService.getBarChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName, isColumnPercentageType, maxBarNumber );
     }
-    
+
     private setCampaignNamesForReport(campaignReports: CampaignReport[]) {
         if ( !campaignReports ) {
             return;
         }
-        
+
         for ( let i = 0; i < campaignReports.length; i++ ) {
             if ( !campaignReports[i].campaignName || campaignReports[i].campaignName.length == 0 ) {
                 campaignReports[i].campaignName = campaignReports[i].campaignId.toString();

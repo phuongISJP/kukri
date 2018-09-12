@@ -24,5 +24,5 @@ export module env {
     export const companyFirstMapSource: string = '';
     export const companySecondAddress: string = '';
     export const companySecondMapSource: string = '';
-    export const reportAbTestingEnabled: boolean = false;
+    export const timeZone: string = '';
 }
