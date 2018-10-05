@@ -1,16 +1,16 @@
 export module conversionStatus {
-    export const all: string = 'ALL';
     export const approved: string = 'APPROVED';
     export const pending: string = 'PENDING';
     export const rejected: string = 'REJECTED';
 };
 
 export module deviceType {
-    export const all: string = 'ALL';
+    export const unknown: string = 'UNKNOWN';
     export const desktop: string = 'DESKTOP';
+    export const featurePhone: string = 'FEATURE_PHONE';
     export const android: string = 'ANDROID';
-    export const iphone: string = 'IPHONE';
     export const androidTab: string = 'ANDROID_TAB';
+    export const iphone: string = 'IPHONE';
     export const ipad: string = 'IPAD';
 };
 
@@ -19,7 +19,9 @@ export module periodBase {
     export const confirmationDate: string = 'CONFIRMATION_DATE';
 }
 
-export const deviceTypes: string[] = [deviceType.all, deviceType.desktop, deviceType.android, deviceType.iphone, deviceType.androidTab, deviceType.ipad];
+export const conversionStatuses: string[] = [conversionStatus.approved, conversionStatus.pending, conversionStatus.rejected];
+
+export const deviceTypes: string[] = [deviceType.unknown, deviceType.desktop, deviceType.featurePhone, deviceType.android, deviceType.androidTab, deviceType.iphone, deviceType.ipad];
 
 export const defaultPeriodForDailyReport: number = 6;
 export const dailyReportMaxDays: number = 180;
@@ -32,4 +34,3 @@ export module periodExportLocalizationNames{
     export const periodFrom: string = "periodFrom";
     export const periodTo: string = "periodTo";
 }
-
