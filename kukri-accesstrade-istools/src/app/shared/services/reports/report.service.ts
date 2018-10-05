@@ -129,8 +129,6 @@ export class ReportService {
             parameters.push( `deviceTypes=${deviceTypes}` );
         }
 
-        console.log(parameters.join( apiParamSeparator ));
-
         return this.apiService.getData(`/v1/staff/me/reports/conversion?${parameters.join( apiParamSeparator )}`);
     }
 

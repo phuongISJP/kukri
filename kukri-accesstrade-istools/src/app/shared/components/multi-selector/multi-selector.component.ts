@@ -1,7 +1,5 @@
 import { Component, Input, Output, EventEmitter } from "@angular/core";
-import { ItemGroup, Item } from "../../models"
-
-declare let $: any;
+import { ItemGroup, Item } from "../../models";
 
 @Component({
     selector: "multi-selector",
