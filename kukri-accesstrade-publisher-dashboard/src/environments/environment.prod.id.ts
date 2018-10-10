@@ -11,7 +11,7 @@ export module env {
     export const isPkpEnabled: boolean = true;
     export const isCommercialRegistrationNumberEnabled: boolean = false;
     export const isVATNumberEnabled: boolean = false;
-    export const isChatEnabled: boolean = true;
+    export const isChatEnabled: boolean = false;
     export const supportTeamEmailAddress: string = 'info@accesstrade.co.id';
     export const companyName: string = 'PT. Interspace Indonesia';
     export const companyContactEmail: string = 'info@accesstrade.co.id';
