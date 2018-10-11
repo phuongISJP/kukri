@@ -12,6 +12,7 @@ export class ConversionReport {
     public transactionAmount: number;
     public discountAmount: number;
     public rewardType: string;
+    public reward: number;
     public atCommission: number;
     public merchantAgentCommission: number;
     public publisherAgentCommission: number;
@@ -20,6 +21,8 @@ export class ConversionReport {
     public campaignName: string;
     public resultId: number;
     public resultName: string;
+    public productId: string;
+    public productCategoryId: string;
     public siteId: number;
     public siteName: string;
     public rank: number;
@@ -27,8 +30,7 @@ export class ConversionReport {
     public creativeType: number;
     public creativeGroupId: number;
     public creativeGroupName: string;
-    public creativeWidth: number;
-    public creativeHeight: number;
+    public creativeSize: string;
     public postbackStatus: string;
     public postbackErrorCount: number;
     public latestPostbackTime: Date;
@@ -38,5 +40,4 @@ export class ConversionReport {
     public clickUrl: string;
     public clickUserAgent: string;
     public parameters: Item[] = [];
-    public products: ConversionProduct[] = [];
 }

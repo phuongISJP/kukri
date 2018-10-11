@@ -3,7 +3,9 @@ import {
     localStorageName,
     defaultPeriodForDailyReport,
     periodBase,
-    apiParamValueSeparator
+    apiParamValueSeparator,
+    fixedExportHeaders,
+    periodExportLocalizationNames,
 } from '../../../shared/constants';
 import {
     DateRangePickerService,
@@ -44,6 +46,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     firstText: string = 'First';
     lastText: string = 'Last';
     indexPrefix: string = 'indexPrefix';
+    exportHeaders = fixedExportHeaders;
 
     conversionStatuses: Checkbox[] = [];
     deviceTypes: Checkbox[] = [];
@@ -118,7 +121,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.setPage(1);
     }
 
-    public setPage( pageNo: number ): void {
+    setPage( pageNo: number ): void {
         this.currentPage = pageNo;
         this.setCurrentPageData();
     };
@@ -129,7 +132,86 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.currentPageData = this.conversionReports.slice( endPoint - this.currentPageSize, endPoint );
     }
 
-    public pageChanged( event: any ): void {
+    pageChanged( event: any ): void {
         this.setPage( event.currentPage );
     };
+
+    exportConversionReportDataToCSV() {
+        this.addAllParametersNameToHeader(this.conversionReports);
+        let dataWithFlattenedParameters: { [index: number]: Object } = this.flattenParametersOf(this.conversionReports);
+        let dataForExport: { [index: number]: Object } = this.addHeadersToExportData(dataWithFlattenedParameters, this.exportHeaders);
+
+        let localizationParameters: { [key: string]: string } = {};
+        localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
+        localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toDate;
+
+        this.localizationService.localizeWithParameters("ConversionReport {}", localizationParameters).subscribe(
+            fileName => {
+                this.fileService.downloadCSVFile(dataForExport, fileName);
+            });
+    }
+
+    addAllParametersNameToHeader(conversionReport: ConversionReport[]): void {
+        for (let index in conversionReport) {
+            for (let parameterIndex in conversionReport[index]["parameters"]) {
+              let parameterItem: Item = conversionReport[index]["parameters"][parameterIndex];
+              let isParameterNameNotInExportHeadersYet: boolean = true;
+                for (let currentHeaderName in this.exportHeaders) {
+                    if (this.exportHeaders[currentHeaderName] == parameterItem.name) {
+                        isParameterNameNotInExportHeadersYet = false;
+                        break;
+                    }
+                }
+                if(isParameterNameNotInExportHeadersYet){
+                    this.exportHeaders[parameterItem.name] = parameterItem.name;
+                } 
+            }
+        }
+    }
+
+    flattenParametersOf(conversionReportWithFlattenedParameters: ConversionReport[]): { [index: number]: Object } {
+        let flattenedParameters: { [index: number]: Object } = [];
+        let currentIndex: number = 0;
+        for (let conversionReportItem in conversionReportWithFlattenedParameters) {
+            let flattenedConversionReportItem: Object = Object();
+            for (let columnName in conversionReportWithFlattenedParameters[conversionReportItem]) {
+                if (conversionReportWithFlattenedParameters[conversionReportItem][columnName] instanceof Object) {
+                    for (let index in conversionReportWithFlattenedParameters[conversionReportItem][columnName]) {
+                        if (conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].name) {
+                            flattenedConversionReportItem[conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].name] = conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].value ? conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].value: "-empty-parameter-";
+                        } else {
+                            flattenedConversionReportItem[columnName] = conversionReportWithFlattenedParameters[conversionReportItem][columnName];
+                        }
+                    }
+                } else {
+                    flattenedConversionReportItem[columnName] = conversionReportWithFlattenedParameters[conversionReportItem][columnName];
+                }
+            }
+            flattenedParameters[currentIndex++] = flattenedConversionReportItem;
+        }
+        return flattenedParameters;
+    }
+
+    addHeadersToExportData(flattenedData: { [index: number]: Object }, exportHeader: { [key: string]: string }): { [index: number]: Object } {
+        let exportData: { [index: number]: Object } = [];
+        let exportDataIndex: number = 1;
+        exportData[0] = this.localizeExportHeader(exportHeader);
+
+        for (let flattenedDataIndex in flattenedData) {
+            exportData[exportDataIndex] = [];
+            for (let headerIndex in exportHeader) {
+                exportData[exportDataIndex][headerIndex] = flattenedData[flattenedDataIndex][headerIndex] != null ? flattenedData[flattenedDataIndex][headerIndex] : " -- ";
+            }
+            exportDataIndex++;
+        }
+        return exportData;
+    }
+
+    localizeExportHeader(exportHeader: { [key: string]: string }): { [key: string]: string } {
+        let translatedHeader: { [key: string]: string } = {};
+        for (let index in exportHeader) {
+            translatedHeader[index] = this.localizationService.localize(exportHeader[index]);
+        }
+        return translatedHeader;
+    }
 }

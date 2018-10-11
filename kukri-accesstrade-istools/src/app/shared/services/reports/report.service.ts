@@ -34,15 +34,14 @@ import {
     conversionStatus,
     deviceType,
     apiParamValueSeparator,
-    newLineSeparator
+    newLineSeparator,
+    exportConversionHeaderKeys
 } from '../../constants';
 import { LocalizationService } from "../common/localization.service";
 import { CheckboxNamesPipe } from '../../pipes';
 
 @Injectable()
 export class ReportService {
-
-    timeZone: string = env.timeZone;
 
     constructor(
         private apiService: ApiService,
@@ -58,7 +57,7 @@ export class ReportService {
             `periodBase=${conditions.selectedPeriodBase}`];
 
         if ( conditions.conversionIds && conditions.conversionIds.length > 0 ) {
-            let conversionIds: string = conditions.conversionIds.replace(newLineSeparator, apiParamValueSeparator);
+            let conversionIds: string = conditions.conversionIds.replace(/\n/gi, apiParamValueSeparator);
             parameters.push( `conversionIds=${conversionIds}` );
         }
 
@@ -67,60 +66,75 @@ export class ReportService {
             parameters.push( `conversionStatuses=${conversionStatuses}` );
         }
 
+        let merchantAccountIds: string = '';
         if ( conditions.merchantAccountIds && conditions.merchantAccountIds.length > 0 ) {
-            let merchantAccountIds: string = conditions.merchantAccountIds.replace(newLineSeparator, apiParamValueSeparator);
-            if ( selectedMerchants && selectedMerchants.length > 0 ) {
-                merchantAccountIds = merchantAccountIds + apiParamValueSeparator + selectedMerchants;
-            }
+            merchantAccountIds += conditions.merchantAccountIds.replace(/\n/gi, apiParamValueSeparator);
+        }
+        if ( selectedMerchants && selectedMerchants.length > 0 ) {
+            merchantAccountIds += merchantAccountIds.length > 0 ? 
+                    apiParamValueSeparator + selectedMerchants : selectedMerchants;
+        }
+        if ( merchantAccountIds.length > 0 ) {
             parameters.push( `merchantAccountIds=${merchantAccountIds}` );
         }
 
+        let publisherAccountIds: string = '';
         if ( conditions.publisherAccountIds && conditions.publisherAccountIds.length > 0 ) {
-            let publisherAccountIds = conditions.publisherAccountIds.replace(newLineSeparator, apiParamValueSeparator);
-            if ( selectedPublishers && selectedPublishers.length > 0 ) {
-                publisherAccountIds = publisherAccountIds + apiParamValueSeparator + selectedPublishers;
-            }
+            publisherAccountIds += conditions.publisherAccountIds.replace(/\n/gi, apiParamValueSeparator);
+        }
+        if ( selectedPublishers && selectedPublishers.length > 0 ) {
+            publisherAccountIds += publisherAccountIds.length > 0 ?
+                    apiParamValueSeparator + selectedPublishers : selectedPublishers;
+        }
+        if ( publisherAccountIds.length > 0 ) {
             parameters.push( `publisherAccountIds=${publisherAccountIds}` );
         }
 
+        let campaignIds: string = '';
         if ( conditions.campaignIds && conditions.campaignIds.length > 0 ) {
-            let campaignIds = conditions.campaignIds.replace(newLineSeparator, apiParamValueSeparator);
-            if ( selectedCampaigns && selectedCampaigns.length > 0 ) {
-                campaignIds = campaignIds + apiParamValueSeparator + selectedCampaigns;
-            }
+            campaignIds += conditions.campaignIds.replace(/\n/gi, apiParamValueSeparator);
+        }
+        if ( selectedCampaigns && selectedCampaigns.length > 0 ) {
+            campaignIds += campaignIds.length > 0 ?
+                    apiParamValueSeparator + selectedCampaigns : selectedCampaigns;
+        }
+        if ( campaignIds.length > 0 ) {
             parameters.push( `campaignIds=${campaignIds}` );
         }
 
+        let siteIds: string = '';
         if ( conditions.siteIds && conditions.siteIds.length > 0 ) {
-            let siteIds = conditions.siteIds.replace(newLineSeparator, apiParamValueSeparator);
-            if ( selectedSites && selectedSites.length > 0 ) {
-                siteIds = siteIds + apiParamValueSeparator + selectedSites;
-            }
+            siteIds += conditions.siteIds.replace(/\n/gi, apiParamValueSeparator);
+        }
+        if ( selectedSites && selectedSites.length > 0 ) {
+            siteIds += siteIds.length > 0 ? apiParamValueSeparator + selectedSites : selectedSites;
+        }
+        if ( siteIds.length > 0 ) {
             parameters.push( `siteIds=${siteIds}` );
         }
 
         if ( conditions.transactionIds && conditions.transactionIds.length > 0 ) {
-            let transactionIds = conditions.transactionIds.replace(newLineSeparator, apiParamValueSeparator);
+            let transactionIds = conditions.transactionIds.replace(/\n/gi, apiParamValueSeparator);
             parameters.push( `transactionIds=${transactionIds}` );
         }
 
         if ( conditions.productIds && conditions.productIds.length > 0 ) {
-            let productIds = conditions.productIds.replace(newLineSeparator, apiParamValueSeparator);
+            let productIds = conditions.productIds.replace(/\n/gi, apiParamValueSeparator);
             parameters.push( `productIds=${productIds}` );
         }
 
         if ( conditions.creativeIds && conditions.creativeIds.length > 0 ) {
-            let creativeIds = conditions.creativeIds.replace(newLineSeparator, apiParamValueSeparator);
+            let creativeIds = conditions.creativeIds.replace(/\n/gi, apiParamValueSeparator);
             parameters.push( `creativeIds=${creativeIds}` );
         }
 
         if ( conditions.resultIds && conditions.resultIds.length > 0 ) {
-            let resultIds = conditions.resultIds.replace(newLineSeparator, apiParamValueSeparator);
+            let resultIds = conditions.resultIds.replace(/\n/gi, apiParamValueSeparator);
             parameters.push( `resultIds=${resultIds}` );
         }
 
         if ( conditions.ranks && conditions.ranks.length > 0 ) {
-            let ranks = conditions.ranks.replace(newLineSeparator, apiParamValueSeparator);
+            let ranks = conditions.ranks.replace(/\n/gi, apiParamValueSeparator);
             parameters.push( `ranks=${ranks}` );
         }
 
@@ -129,7 +143,7 @@ export class ReportService {
             parameters.push( `deviceTypes=${deviceTypes}` );
         }
 
-        return this.apiService.getData(`/v1/staff/me/reports/conversion?${parameters.join( apiParamSeparator )}`);
+        return this.apiService.getData(`/v1/staff/reports/conversion?${parameters.join( apiParamSeparator )}`);
     }
 
     /**
@@ -148,7 +162,7 @@ export class ReportService {
      * @return date with timezone
      */
     getZonedDateTime( date: string ) {
-        return momentTz.tz( date, this.timeZone ).format();
+        return momentTz.tz( date, this.getTimeZone() ).format();
     }
 
     /**
@@ -160,5 +174,12 @@ export class ReportService {
         return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, function ( c ) {
             return '%' + c.charCodeAt( 0 ).toString( 16 );
         } );
+    }
+
+    /**
+     * Made public for testing.
+     */
+    getTimeZone(): string {
+        return env.timeZone;
     }
 }

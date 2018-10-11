@@ -50,5 +50,7 @@
   "Click Referer": "Click Referer",
   "Click URL": "Click URL",
   "Click User Agent": "Click User Agent",
-  "Parameters": "Thông số"
+  "Parameters": "Thông số",
+  
+  "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}"
 }

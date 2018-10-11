@@ -120,7 +120,15 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Publisher Site Rank" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="rank" class="form-control" placeholder="Publisher Site Rank" [(ngModel)]="conditions.ranks"></textarea>
+                            <textarea name="rank" class="form-control" placeholder="Publisher Site Rank" [(ngModel)]="conditions.ranks" required minlength=4 #rank="ngModel"></textarea>
+                            <div *ngIf="rank.invalid && (rank.dirty || rank.touched)" class="alert alert-danger">
+                              <div *ngIf="rank.errors.required">
+                                Book title is required!
+                              </div>
+                              <div *ngIf="rank.errors.minlength">
+                                Title cannot be more than 30 characters long.
+                              </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -157,6 +165,9 @@
                     </li>
                 </ul>
             </div>
+            <div class="download-btn-container">
+                <button class="btn" type="button" (click)="exportConversionReportDataToCSV()">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
+            </div>
         </div>
         <div class="panel-body">
             <div *ngIf="!isFailed && currentPageData && currentPageData.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
@@ -164,7 +175,6 @@
             <table *ngIf="currentPageData && currentPageData.length > 0" class="table table-hover">
                 <thead>
                     <tr class="top-border-grey">
-                        <th class="text-left"></th>
                         <th class="text-left">{{"Seq Number" | translate}}</th>
                         <th class="text-left">{{"Status" | translate}}</th>
                         <th class="text-left">{{"Transaction ID" | translate}}</th>
@@ -174,6 +184,7 @@
                         <th class="text-left">{{"Transaction Amount" | translate}}</th>
                         <th class="text-left">{{"Discount Amount" | translate}}</th>
                         <th class="text-left">{{"Publisher Reward Type" | translate}}</th>
+                        <th class="text-left">{{"Publisher Reward" | translate}}</th>
                         <th class="text-left">{{"AT Commission" | translate}}</th>
                         <th class="text-left">{{"Merchant Agent Commission" | translate}}</th>
                         <th class="text-left">{{"Publisher Agent Commission" | translate}}</th>
@@ -182,6 +193,8 @@
                         <th class="text-left">{{"Merchant Campaign Name" | translate}}</th>
                         <th class="text-left">{{"Merchant Campaign Result Id" | translate}}</th>
                         <th class="text-left">{{"Merchant Campaign Result Name" | translate}}</th>
+                        <th class="text-left">{{"Product Id" | translate}}</th>
+                        <th class="text-left">{{"Product Category Id" | translate}}</th>
                         <th class="text-left">{{"Publisher Site Number" | translate}}</th>
                         <th class="text-left">{{"Publisher Site Name" | translate}}</th>
                         <th class="text-left">{{"Publisher Site Rank" | translate}}</th>
@@ -203,11 +216,7 @@
                 </thead>
                 <tbody>
                     <ng-container *ngFor="let conversionReport of currentPageData; let conversionIndex = index">
-                        <tr [class.clickable]="conversionReport.products.length > 0" (click)="toggleConversion(indexPrefix + conversionIndex)">
-                            <td class="text-center">
-                                <button *ngIf="conversionReport.products.length > 0 && selectedConversionIndex != indexPrefix + conversionIndex" type="button" class="btn btn-info fa fa-plus icon small" title="Banner"></button>
-                                <button *ngIf="conversionReport.products.length > 0 && selectedConversionIndex == indexPrefix + conversionIndex" type="button" class="btn btn-info fa fa-minus icon small" title="Banner"></button>
-                            </td>
+                        <tr>
                             <td class="text-left">{{conversionReport.conversionId}}</td>
                             <td class="text-left">{{conversionReport.status}}</td>
                             <td class="text-left">{{conversionReport.transactionId}}</td>
@@ -217,6 +226,7 @@
                             <td class="text-left">{{conversionReport.transactionAmount | thousandsSeparator}}</td>
                             <td class="text-left">{{conversionReport.discountAmount | thousandsSeparator}}</td>
                             <td class="text-left">{{conversionReport.rewardType}}</td>
+                            <td class="text-left">{{conversionReport.reward | thousandsSeparator}}</td>
                             <td class="text-left">{{conversionReport.atCommission | thousandsSeparator}}</td>
                             <td class="text-left">{{conversionReport.merchantAgentCommission | thousandsSeparator}}</td>
                             <td class="text-left">{{conversionReport.publisherAgentCommission | thousandsSeparator}}</td>
@@ -225,6 +235,8 @@
                             <td class="text-left">{{conversionReport.campaignName}}</td>
                             <td class="text-left">{{conversionReport.resultId}}</td>
                             <td class="text-left">{{conversionReport.resultName}}</td>
+                            <td class="text-left">{{conversionReport.productId}}</td>
+                            <td class="text-left">{{conversionReport.productCategoryId}}</td>
                             <td class="text-left">{{conversionReport.siteId}}</td>
                             <td class="text-left">{{conversionReport.siteName}}</td>
                             <td class="text-left">{{conversionReport.rank}}</td>
@@ -232,7 +244,7 @@
                             <td class="text-left">{{conversionReport.creativeType}}</td>
                             <td class="text-left">{{conversionReport.creativeGroupId}}</td>
                             <td class="text-left">{{conversionReport.creativeGroupName}}</td>
-                            <td class="text-left">{{conversionReport.creativeWidth}} x {{conversionReport.creativeHeight}}</td>
+                            <td class="text-left">{{conversionReport.creativeSize}}</td>
                             <td class="text-left">{{conversionReport.postbackStatus}}</td>
                             <td class="text-left">{{conversionReport.postbackErrorCount}}</td>
                             <td class="text-left">{{conversionReport.latestPostbackTime}}</td>
@@ -245,26 +257,6 @@
                                 <span *ngFor="let parameter of conversionReport.parameters; let i = index"><ng-container *ngIf="i > 0">&</ng-container>{{parameter.name}}={{parameter.value}}</span>
                             </td>
                         </tr>
-                        <tr *ngIf="conversionReport.products.length > 0 && selectedConversionIndex == indexPrefix + conversionIndex">
-                            <td colspan="8">
-                                <table class="table table-striped table-condensed table-bordered">
-                                    <tr class="bg-info">
-                                        <th class="text-left">{{"Category ID" | translate}}</th>
-                                        <th class="text-left">{{"Product ID" | translate}}</th>
-                                        <!-- <th class="text-left">{{"Quantity" | translate}}</th>
-                                        <th class="text-left">{{"Unit Price" | translate}}</th> -->
-                                        <th class="text-left">{{"Reward" | translate}}</th>
-                                    </tr>
-                                    <tr *ngFor="let product of conversionReport.products">
-                                        <td class="text-left">{{product.categoryId}}</td>
-                                        <td class="text-left">{{product.id}}</td>
-                                        <!-- <td class="text-right">{{product.quantity}}</td>
-                                        <td class="text-right">{{product.unitPrice | thousandsSeparator}}</td> -->
-                                        <td class="text-right">{{product.reward | thousandsSeparator}}</td>
-                                    </tr>
-                                </table>
-                              </td>
-                          </tr>
                     </ng-container>
                 </tbody>
                 <tr >
