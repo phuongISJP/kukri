@@ -69,10 +69,14 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
     ngOnInit() {
         this.initConditions();
-        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
+        this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate );
 
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
         this.deviceTypes = this.checkboxService.initCheckboxes( this.deviceType );
+
+        // test
+        localStorage.setItem(localStorageName.userUid, 'l96a419x2a70vxx1ta91aqaaaalx49l7');
+        localStorage.setItem(localStorageName.secretKey, '82e1c2zzzzbz0ezs0cc484b9ce01zqe2');
     }
 
     initConditions() {
@@ -141,14 +145,11 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         let dataWithFlattenedParameters: { [index: number]: Object } = this.flattenParametersOf(this.conversionReports);
         let dataForExport: { [index: number]: Object } = this.addHeadersToExportData(dataWithFlattenedParameters, this.exportHeaders);
 
-        let localizationParameters: { [key: string]: string } = {};
-        localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
-        localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toDate;
-
-        this.localizationService.localizeWithParameters("ConversionReport {}", localizationParameters).subscribe(
-            fileName => {
-                this.fileService.downloadCSVFile(dataForExport, fileName);
-            });
+        let periodFrom = this.getConditions().fromDate;
+        let periodTo = this.getConditions().toDate;
+        let fileName = `ConversionReport_${periodFrom}-${periodTo}`;
+        
+        this.fileService.downloadCSVFile(dataForExport, fileName);
     }
 
     addAllParametersNameToHeader(conversionReport: ConversionReport[]): void {
@@ -195,7 +196,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     addHeadersToExportData(flattenedData: { [index: number]: Object }, exportHeader: { [key: string]: string }): { [index: number]: Object } {
         let exportData: { [index: number]: Object } = [];
         let exportDataIndex: number = 1;
-        exportData[0] = this.localizeExportHeader(exportHeader);
+        exportData[0] = exportHeader;
 
         for (let flattenedDataIndex in flattenedData) {
             exportData[exportDataIndex] = [];
@@ -207,11 +208,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         return exportData;
     }
 
-    localizeExportHeader(exportHeader: { [key: string]: string }): { [key: string]: string } {
-        let translatedHeader: { [key: string]: string } = {};
-        for (let index in exportHeader) {
-            translatedHeader[index] = this.localizationService.localize(exportHeader[index]);
-        }
-        return translatedHeader;
+    getConditions(): ConversionReportConditions {
+        return this.conditions;
     }
 }

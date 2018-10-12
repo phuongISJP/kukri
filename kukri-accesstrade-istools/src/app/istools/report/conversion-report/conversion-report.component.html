@@ -31,7 +31,12 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Conversion Seq Number" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="conversionIds" class="form-control" placeholder="Conversion Seq Number" [(ngModel)]="conditions.conversionIds"></textarea>
+                            <textarea name="conversionIds" class="form-control" placeholder="Conversion Seq Number" [(ngModel)]="conditions.conversionIds" multilineNumberValidator #conversionIds="ngModel"></textarea>
+                            <div *ngIf="conversionIds.invalid && (conversionIds.dirty || conversionIds.touched)" class="alert alert-danger">
+                              <div *ngIf="conversionIds.errors.numericalInvalid">
+                                Please input numerical values.
+                              </div>
+                            </div>
                         </div>
                         <label class="col-md-1 control-label">{{"Conversion Status" | translate}}</label>
                         <div class="col-md-3 control-label">
@@ -60,11 +65,21 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Merchant Account Number" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="merchantAccountNo" class="form-control" placeholder="Merchant Account Number" [(ngModel)]="conditions.merchantAccountIds"></textarea>
+                            <textarea name="merchantAccountIds" class="form-control" placeholder="Merchant Account Number" [(ngModel)]="conditions.merchantAccountIds" multilineNumberValidator #merchantAccountIds="ngModel"></textarea>
+                            <div *ngIf="merchantAccountIds.invalid && (merchantAccountIds.dirty || merchantAccountIds.touched)" class="alert alert-danger">
+                              <div *ngIf="merchantAccountIds.errors.numericalInvalid">
+                                Please input numerical values.
+                              </div>
+                            </div>
                         </div>
                         <label class="col-md-1 control-label">{{"Publisher Account Number" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="publisherAccountNo" class="form-control" placeholder="Publisher Account Number" [(ngModel)]="conditions.publisherAccountIds"></textarea>
+                            <textarea name="publisherAccountIds" class="form-control" placeholder="Publisher Account Number" [(ngModel)]="conditions.publisherAccountIds" multilineNumberValidator #publisherAccountIds="ngModel"></textarea>
+                            <div *ngIf="publisherAccountIds.invalid && (publisherAccountIds.dirty || publisherAccountIds.touched)" class="alert alert-danger">
+                              <div *ngIf="publisherAccountIds.errors.numericalInvalid">
+                                Please input numerical values.
+                              </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -84,11 +99,21 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Merchant Campaign Number" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="merchantAccountNo" class="form-control" placeholder="Merchant Campaign Number" [(ngModel)]="conditions.campaignIds"></textarea>
+                            <textarea name="campaignIds" class="form-control" placeholder="Merchant Campaign Number" [(ngModel)]="conditions.campaignIds" multilineNumberValidator #campaignIds="ngModel"></textarea>
+                            <div *ngIf="campaignIds.invalid && (campaignIds.dirty || campaignIds.touched)" class="alert alert-danger">
+                              <div *ngIf="campaignIds.errors.numericalInvalid">
+                                Please input numerical values.
+                              </div>
+                            </div>
                         </div>
                         <label class="col-md-1 control-label">{{"Publisher Site Number" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="publisherSiteNo" class="form-control" placeholder="Publisher Site Number" [(ngModel)]="conditions.siteIds"></textarea>
+                            <textarea name="siteIds" class="form-control" placeholder="Publisher Site Number" [(ngModel)]="conditions.siteIds" multilineNumberValidator #siteIds="ngModel"></textarea>
+                            <div *ngIf="siteIds.invalid && (siteIds.dirty || siteIds.touched)" class="alert alert-danger">
+                              <div *ngIf="siteIds.errors.numericalInvalid">
+                                Please input numerical values.
+                              </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -100,7 +125,12 @@
                         </div>
                         <label class="col-md-1 control-label">{{"Creative ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="creativeId" class="form-control" placeholder="Creative ID" [(ngModel)]="conditions.creativeIds"></textarea>
+                            <textarea name="creativeIds" class="form-control" placeholder="Creative ID" [(ngModel)]="conditions.creativeIds" multilineNumberValidator #creativeIds="ngModel"></textarea>
+                            <div *ngIf="creativeIds.invalid && (creativeIds.dirty || creativeIds.touched)" class="alert alert-danger">
+                              <div *ngIf="creativeIds.errors.numericalInvalid">
+                                Please input numerical values.
+                              </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -108,7 +138,12 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Merchant Campaign Result ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="resultId" class="form-control" placeholder="Merchant Campaign Result ID" [(ngModel)]="conditions.resultIds"></textarea>
+                            <textarea name="resultIds" class="form-control" placeholder="Merchant Campaign Result ID" [(ngModel)]="conditions.resultIds" multilineNumberValidator #resultIds="ngModel"></textarea>
+                            <div *ngIf="resultIds.invalid && (resultIds.dirty || resultIds.touched)" class="alert alert-danger">
+                              <div *ngIf="resultIds.errors.numericalInvalid">
+                                Please input numerical values.
+                              </div>
+                            </div>
                         </div>
                         <label class="col-md-1 control-label">{{"Product ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
@@ -120,13 +155,10 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Publisher Site Rank" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="rank" class="form-control" placeholder="Publisher Site Rank" [(ngModel)]="conditions.ranks" required minlength=4 #rank="ngModel"></textarea>
-                            <div *ngIf="rank.invalid && (rank.dirty || rank.touched)" class="alert alert-danger">
-                              <div *ngIf="rank.errors.required">
-                                Book title is required!
-                              </div>
-                              <div *ngIf="rank.errors.minlength">
-                                Title cannot be more than 30 characters long.
+                            <textarea name="ranks" class="form-control" placeholder="Publisher Site Rank" [(ngModel)]="conditions.ranks" multilineNumberValidator #ranks="ngModel"></textarea>
+                            <div *ngIf="ranks.invalid && (ranks.dirty || ranks.touched)" class="alert alert-danger">
+                              <div *ngIf="ranks.errors.numericalInvalid">
+                                Please input numerical values.
                               </div>
                             </div>
                         </div>

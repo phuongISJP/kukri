@@ -1,8 +1,10 @@
-import { TestBed, async, inject } from '@angular/core/testing';
+import { TestBed, inject } from '@angular/core/testing';
 import { ConversionReportComponent, DateRangePickerService, MomentService,
     LocalizationService, FileService, CheckboxService, CheckboxFilterPipe,
     ItemValuesPipe, MerchantAccountService, PublisherAccountService,
-    MerchantCampaignService, PublisherSiteService, ReportService} from '../../../../app';
+    MerchantCampaignService, PublisherSiteService, ReportService, Checkbox,
+    ConversionReportConditions, ConversionReport, Item,
+    fixedExportHeaders } from '../../../../app';
 
 export class MockDateRangePickerService {
     
@@ -22,11 +24,13 @@ export class MockLocalizationService {
 }
 
 export class MockFileService {
-    
+    downloadCSVFile(data: (string[][] | {}), fileName: string): void {}
 }
 
 export class MockCheckboxService {
-    
+    initCheckboxes( array: string[] ): Checkbox[] {
+        return null;
+    }
 }
 
 export class MockCheckboxFilterPipe {
@@ -111,11 +115,247 @@ describe('ConversionReportComponent Test', () => {
       expect(toDate).toBe(underTest.conditions.toDate);
   });
 
-  it('Method showReport SHOULD set report items WHEN called', () => {
+  it('Method ngOnInit SHOULD set report items WHEN called', () => {
       // given
-      
+      let checkboxes = [new Checkbox('a', true)];
+      let fromDate = '2018-01-01';
+      let toDate = '2018-01-31';
+      let conditions = new ConversionReportConditions(fromDate, toDate);
+      spyOn(underTest, 'getConditions').and.returnValue(conditions);
+      spyOn(underTest, 'initConditions').and.stub();
+      spyOn(underTest, 'initDateRangePicker').and.stub();
+      spyOn(mockCheckboxService, 'initCheckboxes').and.returnValue(checkboxes);
+
       // when
+      underTest.ngOnInit();
+
+      // then
+      expect(underTest.initConditions).toHaveBeenCalled();
+      expect(underTest.initDateRangePicker).toHaveBeenCalledWith(fromDate, toDate);
+      expect(mockCheckboxService.initCheckboxes).toHaveBeenCalledTimes(2);
+      expect(underTest.conversionStatuses).toEqual(checkboxes);
+      expect(underTest.deviceTypes).toEqual(checkboxes);
+  });
+
+  it('Method toggleConversion SHOULD set correct data WHEN given difference value with selectedConversionIndex', () => {
+      // given
+      let expected = 'index1';
+
+      // when
+      underTest.toggleConversion(expected);
+
+      // then
+      expect(underTest.selectedConversionIndex).toBe(expected);
+  });
+
+  it('Method toggleConversion SHOULD set empty WHEN given same value with selectedConversionIndex', () => {
+      // given
+      underTest.selectedConversionIndex = 'index1';
+      let targetConversionIndex = 'index1';
+      let expected = '';
+
+      // when
+      underTest.toggleConversion(targetConversionIndex);
+
+      // then
+      expect(underTest.selectedConversionIndex).toBe(expected);
+  });
+
+  it('Method setTablePageSize SHOULD set correct data WHEN called', () => {
+      // given
+      let expected = 15;
+      spyOn(underTest, 'setPage').and.stub();
+
+      // when
+      underTest.setTablePageSize(expected);
+
+      // then
+      expect(underTest.currentPageSize).toBe(expected);
+      expect(underTest.setPage).toHaveBeenCalledWith(1);
+  });
+
+  it('Method setPage SHOULD set correct data WHEN called', () => {
+      // given
+      let expected = 15;
+      spyOn(underTest, 'setCurrentPageData').and.stub();
+
+      // when
+      underTest.setPage(expected);
+
+      // then
+      expect(underTest.currentPage).toBe(expected);
+      expect(underTest.setCurrentPageData).toHaveBeenCalledTimes(1);
+  });
+
+  it('Method setCurrentPageData SHOULD set correct current page data WHEN called', () => {
+      // given
+      underTest.currentPage = 2;
+      underTest.currentPageSize = 2;
+      let conversion1 = new ConversionReport();
+      conversion1.conversionId = 1;
+      let conversion2 = new ConversionReport();
+      conversion2.conversionId = 2;
+      let conversion3 = new ConversionReport();
+      conversion3.conversionId = 3;
+      let conversion4 = new ConversionReport();
+      conversion4.conversionId = 4;
+      let conversion5 = new ConversionReport();
+      conversion5.conversionId = 5;
+      underTest.conversionReports = [conversion1, conversion2, conversion3, conversion4,
+                                     conversion5];
+
+      // when
+      underTest.setCurrentPageData();
+
+      // then
+      expect(underTest.currentPageData).toEqual([conversion3, conversion4]);
+  });
+
+  it('Method pageChanged SHOULD call set page WHEN called', () => {
+      // given
+      let event = { currentPage: 10 };
+      spyOn(underTest, 'setPage').and.stub();
+
+      // when
+      underTest.pageChanged(event)
+
+      // then
+      expect(underTest.setPage).toHaveBeenCalledWith(10);
+  });
+
+  it('Method exportConversionReportDataToCSV SHOULD call downloadCSVFile WHEN called', () => {
+      // given
+      let fromDate = '2018-01-01';
+      let toDate = '2018-01-02';
+      let fileName = 'ConversionReport_2018-01-01-2018-01-02';
+      let conditions: ConversionReportConditions = new ConversionReportConditions(fromDate, toDate);
+      let dataWithFlattenedParameters: { [index: number]: Object } = ['test'];
+      let dataForExport: { [index: number]: Object } = ['dataForExport']
+      spyOn(underTest, 'getConditions').and.returnValue(conditions);
+      spyOn(underTest, 'addAllParametersNameToHeader').and.stub();
+      spyOn(underTest, 'flattenParametersOf').and.returnValue(dataWithFlattenedParameters);
+      spyOn(underTest, 'addHeadersToExportData').and.returnValue(dataForExport);
+      spyOn(mockFileService, 'downloadCSVFile').and.stub();
+
+      // when
+      underTest.exportConversionReportDataToCSV();
+
+      // then
+      expect(mockFileService.downloadCSVFile).toHaveBeenCalledWith(dataForExport, fileName);
+  });
+
+  it('Method addAllParametersNameToHeader SHOULD set correct data WHEN called', () => {
+      // given
+      let parameters1: Item[] = [new Item('c1', 'v1')];
+      let parameters3: Item[] = [new Item('c3-1', 'v3-1'), new Item('c3-2', 'v3-2')];
+      let conversion1 = new ConversionReport();
+      conversion1.conversionId = 1;
+      conversion1.parameters = parameters1;
+      let conversion2 = new ConversionReport();
+      conversion2.conversionId = 2;
+      let conversion3 = new ConversionReport();
+      conversion3.conversionId = 3;
+      conversion3.parameters = parameters3;
+
+      // when
+      underTest.addAllParametersNameToHeader([conversion1, conversion2, conversion3]);
       
       // then
+      expect(underTest.exportHeaders['conversionId']).toBe('Seq Number');
+      expect(underTest.exportHeaders['status']).toBe('Status');
+      expect(underTest.exportHeaders['transactionId']).toBe('Transaction ID');
+      expect(underTest.exportHeaders['clickTime']).toBe('Click Time');
+      expect(underTest.exportHeaders['conversionTime']).toBe('Conversion Time');
+      expect(underTest.exportHeaders['confirmationTime']).toBe('Confirmation Time');
+      expect(underTest.exportHeaders['transactionAmount']).toBe('Transaction Amount');
+      expect(underTest.exportHeaders['discountAmount']).toBe('Discount Amount');
+      expect(underTest.exportHeaders['rewardType']).toBe('Publisher Reward Type');
+      expect(underTest.exportHeaders['reward']).toBe('Publisher Reward');
+      expect(underTest.exportHeaders['atCommission']).toBe('AT Commission');
+      expect(underTest.exportHeaders['merchantAgentCommission']).toBe('Merchant Agent Commission');
+      expect(underTest.exportHeaders['publisherAgentCommission']).toBe('Publisher Agent Commission');
+      expect(underTest.exportHeaders['totalCommission']).toBe('Total Commission');
+      expect(underTest.exportHeaders['campaignId']).toBe('Merchant Campaign Number');
+      expect(underTest.exportHeaders['campaignName']).toBe('Merchant Campaign Name');
+      expect(underTest.exportHeaders['resultId']).toBe('Merchant Campaign Result Id');
+      expect(underTest.exportHeaders['resultName']).toBe('Merchant Campaign Result Name');
+      expect(underTest.exportHeaders['productId']).toBe('Product Id');
+      expect(underTest.exportHeaders['productCategoryId']).toBe('Product Category Id');
+      expect(underTest.exportHeaders['siteId']).toBe('Publisher Site Number');
+      expect(underTest.exportHeaders['siteName']).toBe('Publisher Site Name');
+      expect(underTest.exportHeaders['rank']).toBe('Publisher Site Rank');
+      expect(underTest.exportHeaders['creativeId']).toBe('Creative ID');
+      expect(underTest.exportHeaders['creativeType']).toBe('Creative Type');
+      expect(underTest.exportHeaders['creativeGroupId']).toBe('Banner Group ID');
+      expect(underTest.exportHeaders['creativeGroupName']).toBe('Banner Group Name');
+      expect(underTest.exportHeaders['creativeSize']).toBe('Banner Size');
+      expect(underTest.exportHeaders['postbackStatus']).toBe('Postback Status');
+      expect(underTest.exportHeaders['postbackErrorCount']).toBe('Postback Error Count');
+      expect(underTest.exportHeaders['latestPostbackTime']).toBe('Postback Time');
+      expect(underTest.exportHeaders['deviceType']).toBe('Device Type');
+      expect(underTest.exportHeaders['pointbackId']).toBe('Publisher Site Postback ID');
+      expect(underTest.exportHeaders['clickReferer']).toBe('Click Referer');
+      expect(underTest.exportHeaders['clickUrl']).toBe('Click URL');
+      expect(underTest.exportHeaders['clickUserAgent']).toBe('Click User Agent');
+      expect(underTest.exportHeaders['c1']).toBe('c1');
+      expect(underTest.exportHeaders['c3-1']).toBe('c3-1');
+      expect(underTest.exportHeaders['c3-2']).toBe('c3-2');
+  });
+
+  it('Method flattenParametersOf SHOULD return correct data WHEN called', () => {
+      // given
+      let parameters1: Item[] = [new Item('c1', 'v1')];
+      let parameters3: Item[] = [new Item('c3-1', 'v3-1'), new Item('c3-2', 'v3-2')];
+      let conversion1 = new ConversionReport();
+      conversion1.conversionId = 1;
+      conversion1.parameters = parameters1;
+      let conversion2 = new ConversionReport();
+      conversion2.conversionId = 2;
+      let conversion3 = new ConversionReport();
+      conversion3.conversionId = 3;
+      conversion3.parameters = parameters3;
+      
+      // when
+      let actual = underTest.flattenParametersOf([conversion1, conversion2, conversion3]);
+      
+      // then
+      expect(actual).toEqual([{c1:'v1', conversionId:1}, {conversionId:2},
+                           {'c3-1':'v3-1', 'c3-2':'v3-2', conversionId:3}])
+  });
+  
+  it('Method addHeadersToExportData', () => {
+      // given
+      let parameters1: Item[] = [new Item('c1', 'v1')];
+      let parameters3: Item[] = [new Item('c3-1', 'v3-1'), new Item('c3-2', 'v3-2')];
+      let conversion1 = new ConversionReport();
+      conversion1.conversionId = 1;
+      conversion1.parameters = parameters1;
+      let conversion2 = new ConversionReport();
+      conversion2.conversionId = 2;
+      let conversion3 = new ConversionReport();
+      conversion3.conversionId = 3;
+      conversion3.parameters = parameters3;
+      let exportHeaders = fixedExportHeaders;
+      
+      // when
+      let actual = underTest.addHeadersToExportData([{conversionId:1, c1:'v1'}, {conversionId:2},
+              {conversionId:3, 'c3-1':'v3-1', 'c3-2':'v3-2'}],
+              {conversionId:'Seq Number', c1:'c1', 'c3-1': 'c3-1', 'c3-2':'c3-2'});
+      
+      // then
+      expect(actual).not.toBeNull();
+      expect(actual[0]).toEqual({conversionId:'Seq Number', c1:'c1', 'c3-1': 'c3-1', 'c3-2':'c3-2'});
+      expect(actual[1]['conversionId']).toBe(1);
+      expect(actual[1]['c1']).toBe('v1');
+      expect(actual[1]['c3-1']).toBe(' -- ');
+      expect(actual[1]['c3-2']).toBe(' -- ');
+      expect(actual[2]['conversionId']).toBe(2);
+      expect(actual[2]['c1']).toBe(' -- ');
+      expect(actual[2]['c3-1']).toBe(' -- ');
+      expect(actual[2]['c3-2']).toBe(' -- ');
+      expect(actual[3]['conversionId']).toBe(3);
+      expect(actual[3]['c1']).toBe(' -- ');
+      expect(actual[3]['c3-1']).toBe('v3-1');
+      expect(actual[3]['c3-2']).toBe('v3-2');
   });
 });
