@@ -38,7 +38,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     conditions: ConversionReportConditions;
     periodBase = periodBase;
 
-    selectedConversionIndex: string = "";
+    selectedConversionIndex: string = '';
     currentPageSize: number = 10;
     currentPage: number = 1;
     currentPageData:ConversionReport[];
@@ -64,7 +64,9 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             protected merchantCampaignService: MerchantCampaignService,
             protected publisherSiteService: PublisherSiteService,
             protected reportService: ReportService) {
-        super( dateRangePickerService, momentService, localizationService, fileService, merchantAccountService, publisherAccountService, merchantCampaignService, publisherSiteService );
+        super( dateRangePickerService, momentService, localizationService, fileService,
+                merchantAccountService, publisherAccountService, merchantCampaignService,
+                publisherSiteService );
     }
 
     ngOnInit() {
@@ -73,10 +75,6 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
         this.deviceTypes = this.checkboxService.initCheckboxes( this.deviceType );
-
-        // test
-        localStorage.setItem(localStorageName.userUid, 'l96a419x2a70vxx1ta91aqaaaalx49l7');
-        localStorage.setItem(localStorageName.secretKey, '82e1c2zzzzbz0ezs0cc484b9ce01zqe2');
     }
 
     initConditions() {
@@ -154,8 +152,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
     addAllParametersNameToHeader(conversionReport: ConversionReport[]): void {
         for (let index in conversionReport) {
-            for (let parameterIndex in conversionReport[index]["parameters"]) {
-              let parameterItem: Item = conversionReport[index]["parameters"][parameterIndex];
+            for (let parameterIndex in conversionReport[index]['parameters']) {
+              let parameterItem: Item = conversionReport[index]['parameters'][parameterIndex];
               let isParameterNameNotInExportHeadersYet: boolean = true;
                 for (let currentHeaderName in this.exportHeaders) {
                     if (this.exportHeaders[currentHeaderName] == parameterItem.name) {
@@ -179,7 +177,9 @@ export class ConversionReportComponent extends DateBasedReportComponent {
                 if (conversionReportWithFlattenedParameters[conversionReportItem][columnName] instanceof Object) {
                     for (let index in conversionReportWithFlattenedParameters[conversionReportItem][columnName]) {
                         if (conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].name) {
-                            flattenedConversionReportItem[conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].name] = conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].value ? conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].value: "-empty-parameter-";
+                            flattenedConversionReportItem[conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].name]
+                                = conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].value
+                                    ? conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].value: '-empty-parameter-';
                         } else {
                             flattenedConversionReportItem[columnName] = conversionReportWithFlattenedParameters[conversionReportItem][columnName];
                         }
@@ -201,7 +201,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         for (let flattenedDataIndex in flattenedData) {
             exportData[exportDataIndex] = [];
             for (let headerIndex in exportHeader) {
-                exportData[exportDataIndex][headerIndex] = flattenedData[flattenedDataIndex][headerIndex] != null ? flattenedData[flattenedDataIndex][headerIndex] : " -- ";
+                exportData[exportDataIndex][headerIndex] = flattenedData[flattenedDataIndex][headerIndex] != null ? flattenedData[flattenedDataIndex][headerIndex] : ' -- ';
             }
             exportDataIndex++;
         }

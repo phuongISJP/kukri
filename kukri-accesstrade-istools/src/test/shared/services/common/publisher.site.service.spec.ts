@@ -1,6 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { PublisherSiteService, ApiService } from '../../../../app';
-import { Observable } from "rxjs/Observable";
+import { Observable } from 'rxjs/Observable';
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
@@ -11,7 +11,7 @@ export class MockApiService {
 describe('PublisherSiteService Test', () => {
   let underTest: PublisherSiteService;
   let mockApiService = new MockApiService();
-  
+
   beforeEach(() => {
       TestBed.configureTestingModule({
           providers: [PublisherSiteService,

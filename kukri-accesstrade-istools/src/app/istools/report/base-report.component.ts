@@ -1,10 +1,7 @@
-import { Observable } from 'rxjs';
-import { /*Campaign,*/ Item } from '../../shared/models';
+import { Item } from '../../shared/models';
 import {
     conversionStatuses,
     deviceTypes,
-    fractionalDigitCountInExportedReport,
-    periodExportLocalizationNames,
     tablePageSizes,
     hasMerchantChildren,
     hasPublisherChildren,

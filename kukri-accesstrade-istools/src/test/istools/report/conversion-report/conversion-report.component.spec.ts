@@ -1,4 +1,5 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { TestBed, inject, ComponentFixture } from '@angular/core/testing';
+import { Observable } from 'rxjs';
 import { ConversionReportComponent, DateRangePickerService, MomentService,
     LocalizationService, FileService, CheckboxService, CheckboxFilterPipe,
     ItemValuesPipe, MerchantAccountService, PublisherAccountService,
@@ -7,8 +8,7 @@ import { ConversionReportComponent, DateRangePickerService, MomentService,
     fixedExportHeaders } from '../../../../app';
 
 export class MockDateRangePickerService {
-    
-}
+};
 
 export class MockMomentService {
     getDateDaysBefore( numberOfDaysBefore: number ): string {
@@ -17,49 +17,56 @@ export class MockMomentService {
     getDateToday(): string {
         return '';
     }
-}
+};
 
 export class MockLocalizationService {
-    
-}
+
+};
 
 export class MockFileService {
     downloadCSVFile(data: (string[][] | {}), fileName: string): void {}
-}
+};
 
 export class MockCheckboxService {
     initCheckboxes( array: string[] ): Checkbox[] {
         return null;
     }
-}
+};
 
 export class MockCheckboxFilterPipe {
-    
-}
+    transform( checkboxes: Checkbox[] ): Checkbox[] { return checkboxes; };
+};
 
 export class MockItemValuesPipe {
-    
-}
+    transform(items: Item[], separator: string): string {
+        return items.map( function( item: Item ) {
+            return item.value.toString();
+        }).join( separator );
+    }
+};
 
 export class MockMerchantAccountService {
-    
-}
+
+};
 
 export class MockPublisherAccountService {
-    
-}
+
+};
 
 export class MockMerchantCampaignService {
-    
-}
+
+};
 
 export class MockPublisherSiteService {
-    
-}
+
+};
 
 export class MockReportService {
-    
-}
+    getConversionReport( conditions: ConversionReportConditions,  selectedStatuses: Checkbox[],
+            selectedMerchants: string, selectedPublishers: string, selectedCampaigns: string,
+            selectedSites: string, selectedDeviceTypes: Checkbox[]):
+                Observable<ConversionReport[]> { return Observable.of(null) };
+};
 
 describe('ConversionReportComponent Test', () => {
   let underTest: ConversionReportComponent;
@@ -78,7 +85,7 @@ describe('ConversionReportComponent Test', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-        providers: [ConversionReportComponent,
+        providers: [
             { provide: DateRangePickerService, useValue: mockDateRangePickerService },
             { provide: MomentService, useValue: mockMomentService },
             { provide: LocalizationService, useValue: mockLocalizationService },
@@ -95,9 +102,17 @@ describe('ConversionReportComponent Test', () => {
     });
   });
 
-  beforeEach(inject([ConversionReportComponent], (
-          conversionReportComponent: ConversionReportComponent) => {
-      underTest = conversionReportComponent;
+  beforeEach(inject([DateRangePickerService, MomentService, LocalizationService,
+                 FileService, CheckboxService, CheckboxFilterPipe,
+                 ItemValuesPipe, MerchantAccountService, PublisherAccountService,
+                 MerchantCampaignService, PublisherSiteService, ReportService],
+                 (dps: DateRangePickerService, ms: MomentService, ls: LocalizationService,
+                     fs: FileService, cs: CheckboxService, cfp: CheckboxFilterPipe,
+                     ivp: ItemValuesPipe, mas: MerchantAccountService,
+                     pas: PublisherAccountService, mcs: MerchantCampaignService,
+                     pss: PublisherSiteService, rs: ReportService) => {
+      underTest = new ConversionReportComponent(dps, ms, ls, fs, cs, cfp, ivp, mas, pas, mcs,
+              pss, rs);
   }));
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -259,7 +274,7 @@ describe('ConversionReportComponent Test', () => {
 
       // when
       underTest.addAllParametersNameToHeader([conversion1, conversion2, conversion3]);
-      
+
       // then
       expect(underTest.exportHeaders['conversionId']).toBe('Seq Number');
       expect(underTest.exportHeaders['status']).toBe('Status');
@@ -314,16 +329,16 @@ describe('ConversionReportComponent Test', () => {
       let conversion3 = new ConversionReport();
       conversion3.conversionId = 3;
       conversion3.parameters = parameters3;
-      
+
       // when
       let actual = underTest.flattenParametersOf([conversion1, conversion2, conversion3]);
-      
+
       // then
       expect(actual).toEqual([{c1:'v1', conversionId:1}, {conversionId:2},
                            {'c3-1':'v3-1', 'c3-2':'v3-2', conversionId:3}])
   });
-  
-  it('Method addHeadersToExportData', () => {
+
+  it('Method addHeadersToExportData SHOULD return correct data WHEN called', () => {
       // given
       let parameters1: Item[] = [new Item('c1', 'v1')];
       let parameters3: Item[] = [new Item('c3-1', 'v3-1'), new Item('c3-2', 'v3-2')];
@@ -335,13 +350,12 @@ describe('ConversionReportComponent Test', () => {
       let conversion3 = new ConversionReport();
       conversion3.conversionId = 3;
       conversion3.parameters = parameters3;
-      let exportHeaders = fixedExportHeaders;
-      
+
       // when
       let actual = underTest.addHeadersToExportData([{conversionId:1, c1:'v1'}, {conversionId:2},
               {conversionId:3, 'c3-1':'v3-1', 'c3-2':'v3-2'}],
               {conversionId:'Seq Number', c1:'c1', 'c3-1': 'c3-1', 'c3-2':'c3-2'});
-      
+
       // then
       expect(actual).not.toBeNull();
       expect(actual[0]).toEqual({conversionId:'Seq Number', c1:'c1', 'c3-1': 'c3-1', 'c3-2':'c3-2'});
@@ -357,5 +371,81 @@ describe('ConversionReportComponent Test', () => {
       expect(actual[3]['c1']).toBe(' -- ');
       expect(actual[3]['c3-1']).toBe('v3-1');
       expect(actual[3]['c3-2']).toBe('v3-2');
+  });
+
+  it('Method showReport SHOULD set correct conversion data WHEN not occurred error', () => {
+      // given
+      let selectedStatuses: Checkbox[] = [new Checkbox('APPROVED', true)];
+      underTest.conversionStatuses = selectedStatuses;
+      let selectedDeviceTypes: Checkbox[] = [];
+      underTest.deviceTypes = selectedDeviceTypes;
+      spyOn(mockCheckboxFilterPipe, 'transform').and.callThrough();
+      let selectedMerchants = [new Item('', '1')];
+      underTest.selectedMerchantNames = selectedMerchants;
+      let selectedPublishers = [new Item('', '2')];
+      underTest.selectedPublisherNames = selectedPublishers;
+      let selectedCampaigns = [new Item('', '3')];
+      underTest.selectedCampaignNames = selectedCampaigns;
+      let selectedSites = [new Item('', '4')];
+      underTest.selectedSiteNames = selectedSites;
+      spyOn(mockItemValuesPipe, 'transform').and.callThrough();
+      let conditions = new ConversionReportConditions('2018-01-01', '2018-01-01');
+      underTest.conditions = conditions;
+      let conversionReports: ConversionReport[] = [new ConversionReport(), new ConversionReport()];
+      spyOn(mockReportService, 'getConversionReport').and.returnValue(Observable.of(conversionReports));
+      spyOn(underTest, 'setPage').and.stub();
+
+      // when
+      underTest.showReport();
+
+      // then
+      expect(underTest.conversionReports).toEqual(conversionReports);
+      expect(underTest.totalItems).toBe(2);
+      expect(underTest.setPage).toHaveBeenCalled();
+      expect(underTest.isLoading).toBe(false);
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedDeviceTypes );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedMerchants, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedPublishers, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedCampaigns, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSites, '|' );
+      expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions,
+          selectedStatuses, '1', '2', '3', '4', selectedDeviceTypes );
+  });
+
+  it('Method showReport SHOULD set true on failed WHEN occurred error', () => {
+      // given
+      let selectedStatuses: Checkbox[] = [new Checkbox('APPROVED', true)];
+      underTest.conversionStatuses = selectedStatuses;
+      let selectedDeviceTypes: Checkbox[] = [];
+      underTest.deviceTypes = selectedDeviceTypes;
+      spyOn(mockCheckboxFilterPipe, 'transform').and.callThrough();
+      let selectedMerchants = [new Item('', '1')];
+      underTest.selectedMerchantNames = selectedMerchants;
+      let selectedPublishers = [new Item('', '2')];
+      underTest.selectedPublisherNames = selectedPublishers;
+      let selectedCampaigns = [new Item('', '3')];
+      underTest.selectedCampaignNames = selectedCampaigns;
+      let selectedSites = [new Item('', '4')];
+      underTest.selectedSiteNames = selectedSites;
+      spyOn(mockItemValuesPipe, 'transform').and.callThrough();
+      let conditions = new ConversionReportConditions('2018-01-01', '2018-01-01');
+      underTest.conditions = conditions;
+      spyOn(mockReportService, 'getConversionReport').and.returnValue(Observable.throw(new Error()));
+
+      // when
+      underTest.showReport();
+
+      // then
+      expect( underTest.isFailed ).toBe( true );
+      expect( underTest.isLoading ).toBe( false );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedDeviceTypes );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedMerchants, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedPublishers, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedCampaigns, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSites, '|' );
+      expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions,
+          selectedStatuses, '1', '2', '3', '4', selectedDeviceTypes );
   });
 });

@@ -1,11 +1,11 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { CheckboxNamesPipe, ApiService } from '../../../../app';
+import { CheckboxNamesPipe } from '../../../../app';
 import { Checkbox } from '../../../../app';
 import { Assert } from '../../../assert';
 
 describe('CheckboxNamesPipe Test', () => {
   let underTest: CheckboxNamesPipe;
-  
+
   beforeEach(() => {
       TestBed.configureTestingModule({
           providers: [CheckboxNamesPipe]

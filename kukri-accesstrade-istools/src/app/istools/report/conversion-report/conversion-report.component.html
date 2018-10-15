@@ -176,7 +176,8 @@
                             </div>
                         </div>
                         <div class="col-md-1 control-label">
-                            <button class="btn btn-success" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
+                            <button class="btn btn-success" type="button" (click)="showReport()" [disabled]="ranks.invalid || resultIds.invalid">
+                                {{"Show Report" | translate}}</button>
                         </div>
                     </div>
                 </div>
@@ -204,104 +205,106 @@
         <div class="panel-body">
             <div *ngIf="!isFailed && currentPageData && currentPageData.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
             <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
-            <table *ngIf="currentPageData && currentPageData.length > 0" class="table table-hover">
-                <thead>
-                    <tr class="top-border-grey">
-                        <th class="text-left">{{"Seq Number" | translate}}</th>
-                        <th class="text-left">{{"Status" | translate}}</th>
-                        <th class="text-left">{{"Transaction ID" | translate}}</th>
-                        <th class="text-left">{{"Click Time" | translate}}</th>
-                        <th class="text-left">{{"Conversion Time" | translate}}</th>
-                        <th class="text-left">{{"Confirmation Time" | translate}}</th>
-                        <th class="text-left">{{"Transaction Amount" | translate}}</th>
-                        <th class="text-left">{{"Discount Amount" | translate}}</th>
-                        <th class="text-left">{{"Publisher Reward Type" | translate}}</th>
-                        <th class="text-left">{{"Publisher Reward" | translate}}</th>
-                        <th class="text-left">{{"AT Commission" | translate}}</th>
-                        <th class="text-left">{{"Merchant Agent Commission" | translate}}</th>
-                        <th class="text-left">{{"Publisher Agent Commission" | translate}}</th>
-                        <th class="text-left">{{"Total Commission" | translate}}</th>
-                        <th class="text-left">{{"Merchant Campaign Number" | translate}}</th>
-                        <th class="text-left">{{"Merchant Campaign Name" | translate}}</th>
-                        <th class="text-left">{{"Merchant Campaign Result Id" | translate}}</th>
-                        <th class="text-left">{{"Merchant Campaign Result Name" | translate}}</th>
-                        <th class="text-left">{{"Product Id" | translate}}</th>
-                        <th class="text-left">{{"Product Category Id" | translate}}</th>
-                        <th class="text-left">{{"Publisher Site Number" | translate}}</th>
-                        <th class="text-left">{{"Publisher Site Name" | translate}}</th>
-                        <th class="text-left">{{"Publisher Site Rank" | translate}}</th>
-                        <th class="text-left">{{"Creative ID" | translate}}</th>
-                        <th class="text-left">{{"Creative Type" | translate}}</th>
-                        <th class="text-left">{{"Banner Group ID" | translate}}</th>
-                        <th class="text-left">{{"Banner Group Name" | translate}}</th>
-                        <th class="text-left">{{"Banner Size" | translate}}</th>
-                        <th class="text-left">{{"Postback Status" | translate}}</th>
-                        <th class="text-left">{{"Postback Error Count" | translate}}</th>
-                        <th class="text-left">{{"Postback Time" | translate}}</th>
-                        <th class="text-left">{{"Device Type" | translate}}</th>
-                        <th class="text-left">{{"Publisher Site Pointback ID" | translate}}</th>
-                        <th class="text-left">{{"Click Referer" | translate}}</th>
-                        <th class="text-left">{{"Click URL" | translate}}</th>
-                        <th class="text-left">{{"Click User Agent" | translate}}</th>
-                        <th class="text-left">{{"Parameters" | translate}}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <ng-container *ngFor="let conversionReport of currentPageData; let conversionIndex = index">
-                        <tr>
-                            <td class="text-left">{{conversionReport.conversionId}}</td>
-                            <td class="text-left">{{conversionReport.status}}</td>
-                            <td class="text-left">{{conversionReport.transactionId}}</td>
-                            <td class="text-left">{{conversionReport.clickTime}}</td>
-                            <td class="text-left">{{conversionReport.conversionTime}}</td>
-                            <td class="text-left">{{conversionReport.confirmationTime}}</td>
-                            <td class="text-left">{{conversionReport.transactionAmount | thousandsSeparator}}</td>
-                            <td class="text-left">{{conversionReport.discountAmount | thousandsSeparator}}</td>
-                            <td class="text-left">{{conversionReport.rewardType}}</td>
-                            <td class="text-left">{{conversionReport.reward | thousandsSeparator}}</td>
-                            <td class="text-left">{{conversionReport.atCommission | thousandsSeparator}}</td>
-                            <td class="text-left">{{conversionReport.merchantAgentCommission | thousandsSeparator}}</td>
-                            <td class="text-left">{{conversionReport.publisherAgentCommission | thousandsSeparator}}</td>
-                            <td class="text-left">{{conversionReport.totalCommission | thousandsSeparator}}</td>
-                            <td class="text-left">{{conversionReport.campaignId}}</td>
-                            <td class="text-left">{{conversionReport.campaignName}}</td>
-                            <td class="text-left">{{conversionReport.resultId}}</td>
-                            <td class="text-left">{{conversionReport.resultName}}</td>
-                            <td class="text-left">{{conversionReport.productId}}</td>
-                            <td class="text-left">{{conversionReport.productCategoryId}}</td>
-                            <td class="text-left">{{conversionReport.siteId}}</td>
-                            <td class="text-left">{{conversionReport.siteName}}</td>
-                            <td class="text-left">{{conversionReport.rank}}</td>
-                            <td class="text-left">{{conversionReport.creativeId}}</td>
-                            <td class="text-left">{{conversionReport.creativeType}}</td>
-                            <td class="text-left">{{conversionReport.creativeGroupId}}</td>
-                            <td class="text-left">{{conversionReport.creativeGroupName}}</td>
-                            <td class="text-left">{{conversionReport.creativeSize}}</td>
-                            <td class="text-left">{{conversionReport.postbackStatus}}</td>
-                            <td class="text-left">{{conversionReport.postbackErrorCount}}</td>
-                            <td class="text-left">{{conversionReport.latestPostbackTime}}</td>
-                            <td class="text-left">{{conversionReport.deviceType}}</td>
-                            <td class="text-left">{{conversionReport.pointbackId}}</td>
-                            <td class="text-left">{{conversionReport.clickReferer}}</td>
-                            <td class="text-left">{{conversionReport.clickUrl}}</td>
-                            <td class="text-left">{{conversionReport.clickUserAgent}}</td>
-                            <td class="text-left">
-                                <span *ngFor="let parameter of conversionReport.parameters; let i = index"><ng-container *ngIf="i > 0">&</ng-container>{{parameter.name}}={{parameter.value}}</span>
-                            </td>
+            <div class="table-responsive">
+                <table *ngIf="currentPageData && currentPageData.length > 0" class="table table-hover">
+                    <thead>
+                        <tr class="top-border-grey">
+                            <th class="text-left">{{"Seq Number" | translate}}</th>
+                            <th class="text-left">{{"Status" | translate}}</th>
+                            <th class="text-left">{{"Transaction ID" | translate}}</th>
+                            <th class="text-left">{{"Click Time" | translate}}</th>
+                            <th class="text-left">{{"Conversion Time" | translate}}</th>
+                            <th class="text-left">{{"Confirmation Time" | translate}}</th>
+                            <th class="text-left">{{"Transaction Amount" | translate}}</th>
+                            <th class="text-left">{{"Discount Amount" | translate}}</th>
+                            <th class="text-left">{{"Publisher Reward Type" | translate}}</th>
+                            <th class="text-left">{{"Publisher Reward" | translate}}</th>
+                            <th class="text-left">{{"AT Commission" | translate}}</th>
+                            <th class="text-left">{{"Merchant Agent Commission" | translate}}</th>
+                            <th class="text-left">{{"Publisher Agent Commission" | translate}}</th>
+                            <th class="text-left">{{"Total Commission" | translate}}</th>
+                            <th class="text-left">{{"Merchant Campaign Number" | translate}}</th>
+                            <th class="text-left">{{"Merchant Campaign Name" | translate}}</th>
+                            <th class="text-left">{{"Merchant Campaign Result Id" | translate}}</th>
+                            <th class="text-left">{{"Merchant Campaign Result Name" | translate}}</th>
+                            <th class="text-left">{{"Product Id" | translate}}</th>
+                            <th class="text-left">{{"Product Category Id" | translate}}</th>
+                            <th class="text-left">{{"Publisher Site Number" | translate}}</th>
+                            <th class="text-left">{{"Publisher Site Name" | translate}}</th>
+                            <th class="text-left">{{"Publisher Site Rank" | translate}}</th>
+                            <th class="text-left">{{"Creative ID" | translate}}</th>
+                            <th class="text-left">{{"Creative Type" | translate}}</th>
+                            <th class="text-left">{{"Banner Group ID" | translate}}</th>
+                            <th class="text-left">{{"Banner Group Name" | translate}}</th>
+                            <th class="text-left">{{"Banner Size" | translate}}</th>
+                            <th class="text-left">{{"Postback Status" | translate}}</th>
+                            <th class="text-left">{{"Postback Error Count" | translate}}</th>
+                            <th class="text-left">{{"Postback Time" | translate}}</th>
+                            <th class="text-left">{{"Device Type" | translate}}</th>
+                            <th class="text-left">{{"Publisher Site Pointback ID" | translate}}</th>
+                            <th class="text-left">{{"Click Referer" | translate}}</th>
+                            <th class="text-left">{{"Click URL" | translate}}</th>
+                            <th class="text-left">{{"Click User Agent" | translate}}</th>
+                            <th class="text-left">{{"Parameters" | translate}}</th>
                         </tr>
-                    </ng-container>
-                </tbody>
-                <tr >
-                    <td colspan="8">
-                        <ng-pagination [totalItems]="totalItems"
-                                [maxSize]="currentPageSize"
-                                (pageChanged)="pageChanged($event)"
-                                first-text="{{ firstText | translate }}"
-                                last-text="{{ lastText | translate }}">
-                        </ng-pagination>
-                    </td>
-                </tr>
-            </table>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let conversionReport of currentPageData; let conversionIndex = index">
+                            <tr>
+                                <td class="text-left">{{conversionReport.conversionId}}</td>
+                                <td class="text-left">{{conversionReport.status}}</td>
+                                <td class="text-left">{{conversionReport.transactionId}}</td>
+                                <td class="text-left">{{conversionReport.clickTime}}</td>
+                                <td class="text-left">{{conversionReport.conversionTime}}</td>
+                                <td class="text-left">{{conversionReport.confirmationTime}}</td>
+                                <td class="text-left">{{conversionReport.transactionAmount | thousandsSeparator}}</td>
+                                <td class="text-left">{{conversionReport.discountAmount | thousandsSeparator}}</td>
+                                <td class="text-left">{{conversionReport.rewardType}}</td>
+                                <td class="text-left">{{conversionReport.reward | thousandsSeparator}}</td>
+                                <td class="text-left">{{conversionReport.atCommission | thousandsSeparator}}</td>
+                                <td class="text-left">{{conversionReport.merchantAgentCommission | thousandsSeparator}}</td>
+                                <td class="text-left">{{conversionReport.publisherAgentCommission | thousandsSeparator}}</td>
+                                <td class="text-left">{{conversionReport.totalCommission | thousandsSeparator}}</td>
+                                <td class="text-left">{{conversionReport.campaignId}}</td>
+                                <td class="text-left">{{conversionReport.campaignName}}</td>
+                                <td class="text-left">{{conversionReport.resultId}}</td>
+                                <td class="text-left">{{conversionReport.resultName}}</td>
+                                <td class="text-left">{{conversionReport.productId}}</td>
+                                <td class="text-left">{{conversionReport.productCategoryId}}</td>
+                                <td class="text-left">{{conversionReport.siteId}}</td>
+                                <td class="text-left">{{conversionReport.siteName}}</td>
+                                <td class="text-left">{{conversionReport.rank}}</td>
+                                <td class="text-left">{{conversionReport.creativeId}}</td>
+                                <td class="text-left">{{conversionReport.creativeType}}</td>
+                                <td class="text-left">{{conversionReport.creativeGroupId}}</td>
+                                <td class="text-left">{{conversionReport.creativeGroupName}}</td>
+                                <td class="text-left">{{conversionReport.creativeSize}}</td>
+                                <td class="text-left">{{conversionReport.postbackStatus}}</td>
+                                <td class="text-left">{{conversionReport.postbackErrorCount}}</td>
+                                <td class="text-left">{{conversionReport.latestPostbackTime}}</td>
+                                <td class="text-left">{{conversionReport.deviceType}}</td>
+                                <td class="text-left">{{conversionReport.pointbackId}}</td>
+                                <td class="text-left">{{conversionReport.clickReferer}}</td>
+                                <td class="text-left">{{conversionReport.clickUrl}}</td>
+                                <td class="text-left">{{conversionReport.clickUserAgent}}</td>
+                                <td class="text-left">
+                                    <span *ngFor="let parameter of conversionReport.parameters; let i = index"><ng-container *ngIf="i > 0">&</ng-container>{{parameter.name}}={{parameter.value}}</span>
+                                </td>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                    <tr >
+                        <td colspan="8">
+                            <ng-pagination [totalItems]="totalItems"
+                                    [maxSize]="currentPageSize"
+                                    (pageChanged)="pageChanged($event)"
+                                    first-text="{{ firstText | translate }}"
+                                    last-text="{{ lastText | translate }}">
+                            </ng-pagination>
+                        </td>
+                    </tr>
+                </table>
+            </div>
         </div>
     </div>
 </div>

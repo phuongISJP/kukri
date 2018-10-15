@@ -1,6 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { MerchantAccountService, ApiService } from '../../../../app';
-import { Observable } from "rxjs/Observable";
+import { Observable } from 'rxjs/Observable';
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
@@ -11,7 +11,7 @@ export class MockApiService {
 describe('MerchantAccountService Test', () => {
   let underTest: MerchantAccountService;
   let mockApiService = new MockApiService();
-  
+
   beforeEach(() => {
       TestBed.configureTestingModule({
           providers: [MerchantAccountService,

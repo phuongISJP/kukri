@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { ReportService, ApiService, LocalizationService, CheckboxNamesPipe,
     ConversionReportConditions, Checkbox } from '../../../../app';
-import { Observable } from "rxjs/Observable";
+import { Observable } from 'rxjs/Observable';
 import { Assert } from '../../../assert';
 
 export class MockApiService {
@@ -11,7 +11,7 @@ export class MockApiService {
 }
 
 export class MockLocalizationService {
-    
+
 }
 
 describe('ReportService Test', () => {
@@ -19,8 +19,8 @@ describe('ReportService Test', () => {
     let mockApiService = new MockApiService();
     let mockLocalizationService = new MockLocalizationService();
     let checkboxNamesPipe: CheckboxNamesPipe;
-    let timeZone = 'Asia/Ho_Chi_Minh'
-    
+    let timeZone = 'Asia/Ho_Chi_Minh';
+
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [ReportService, CheckboxNamesPipe,
@@ -28,7 +28,7 @@ describe('ReportService Test', () => {
                 { provide: LocalizationService, useValue: mockLocalizationService}]
         });
     });
-    
+
     beforeEach(inject([ReportService, CheckboxNamesPipe], (
             reportService: ReportService, checkboxNamesPipeInjection: CheckboxNamesPipe) => {
         underTest = reportService;
@@ -43,7 +43,7 @@ describe('ReportService Test', () => {
       let expected = '2018-08-01T00:00:00+07:00';
 
       // when
-      let actual = underTest.getZonedDateTime('2018-08-01');
+      let actual = underTest.getZonedDateTime(date);
 
       // then
       Assert.assertSame(expected, actual);
@@ -67,7 +67,7 @@ describe('ReportService Test', () => {
       let expected = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
 
       // when
-      let actual = underTest.createDateParameter('2018-08-01');
+      let actual = underTest.createDateParameter(date);
 
       // then
       Assert.assertSame(expected, actual);
@@ -137,7 +137,7 @@ describe('ReportService Test', () => {
       // given
       let conditions: ConversionReportConditions =
           new ConversionReportConditions('2018-07-01', '2018-07-31');
-      let selectedStatuses = [new Checkbox('Pending', true), new Checkbox('Approved', true), 
+      let selectedStatuses = [new Checkbox('Pending', true), new Checkbox('Approved', true),
                               new Checkbox('Rejected', false)];
       let selectedDeviceTypes = [];
       let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
@@ -281,7 +281,7 @@ describe('ReportService Test', () => {
           Assert.assertSame(expected, value);
       });
   });
-  
+
   it('Method getConversionReport SHOULD return correct uri WHEN given campaign IDs', () => {
       // given
       let conditions: ConversionReportConditions =
@@ -549,7 +549,7 @@ describe('ReportService Test', () => {
       conditions.productIds = '10\n11\n12';
       conditions.creativeIds = '13';
       conditions.ranks = '14\n15';
-      
+
       let selectedStatuses = [new Checkbox('Pending', true), new Checkbox('Approved', true), 
                               new Checkbox('Rejected', false)];
       let selectedDeviceTypes = [new Checkbox('Android', true), new Checkbox('PC', false),
@@ -566,7 +566,7 @@ describe('ReportService Test', () => {
           + '&deviceTypes=Android||Ios';
 
       // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, 
+      let actual = underTest.getConversionReport(conditions, selectedStatuses,
           selectedMerchantAccountIds, selectedPublisherAccountIds, selectedCampaignIds,
           selectedSiteIds, selectedDeviceTypes );
 
