@@ -7,16 +7,17 @@ import { NG_VALIDATORS, Validator, AbstractControl, ValidatorFn } from '@angular
 })
 export class MultilineNumberValidatorDirective implements Validator {
    @Input('multilineNumberValidator') multilineValidator: string;
-    
-  validate(control: AbstractControl): {[key: string]: any} | null {
-    return this.isValidateValue(control.value, '(^$|^\\d+$)') ? null : {'numericalInvalid': {value: control.value}};
+   regex = '(^$|^\\d+$)';
+
+   validate(control: AbstractControl): {[key: string]: any} | null {
+    return this.isValidateValue(control.value) ? null : {'numericalInvalid': {value: control.value}};
   }
 
-  isValidateValue(multilineValue: string, regex: string): boolean {
+  isValidateValue(multilineValue: string): boolean {
       if (multilineValue == null || multilineValue.length == 0) {
           return true;
       }
-      var reg = new RegExp(regex);
+      var reg = new RegExp(this.regex);
       let values: string[] = multilineValue.split('\n')
       for (let index in values) {
           if (!reg.test(values[index])) {
