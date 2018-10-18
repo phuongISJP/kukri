@@ -25,7 +25,7 @@
   "Page size": "1ページのデータ数",
   "No report data is available for these criteria at the moment.": "参照できるレポートデータはありません。",
   "Failed to show conversion report.": "成果レポート参照に失敗しました。",
-  "Seq Number": "Seq Number",
+  "Conversion ID": "Conversion ID",
   "Status": "ステータス",
   "Click Time": "クリック日",
   "Conversion Time": "成果日時",
@@ -51,6 +51,6 @@
   "Click URL": "Click URL",
   "Click User Agent": "Click User Agent",
   "Parameters": "パラメーター",
-  
+
   "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}"
 }

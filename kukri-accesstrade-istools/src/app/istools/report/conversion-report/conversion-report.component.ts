@@ -73,12 +73,12 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.initConditions();
         this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate );
 
-        this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
-        this.deviceTypes = this.checkboxService.initCheckboxes( this.deviceType );
+        this.conversionStatuses = this.checkboxService.initCheckboxesAllChecked( this.conversionStatus );
+        this.deviceTypes = this.checkboxService.initCheckboxesAllChecked( this.deviceType );
     }
 
     initConditions() {
-        let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
+        let fromDate: string = this.momentService.getMomentStartDateOfThisMonth();
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new ConversionReportConditions( fromDate, toDate );
     }
@@ -146,7 +146,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         let periodFrom = this.getConditions().fromDate;
         let periodTo = this.getConditions().toDate;
         let fileName = `ConversionReport_${periodFrom}-${periodTo}`;
-        
+
         this.fileService.downloadCSVFile(dataForExport, fileName);
     }
 
@@ -163,7 +163,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
                 }
                 if(isParameterNameNotInExportHeadersYet){
                     this.exportHeaders[parameterItem.name] = parameterItem.name;
-                } 
+                }
             }
         }
     }

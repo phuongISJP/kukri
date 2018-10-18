@@ -11,7 +11,7 @@ export class MockDateRangePickerService {
 };
 
 export class MockMomentService {
-    getDateDaysBefore( numberOfDaysBefore: number ): string {
+    getMomentStartDateOfThisMonth(): string {
         return '';
     }
     getDateToday(): string {
@@ -28,7 +28,7 @@ export class MockFileService {
 };
 
 export class MockCheckboxService {
-    initCheckboxes( array: string[] ): Checkbox[] {
+    initCheckboxesAllChecked( array: string[] ): Checkbox[] {
         return null;
     }
 };
@@ -117,9 +117,9 @@ describe('ConversionReportComponent Test', () => {
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
       // given
-      let fromDate = '2018-05-03';
+      let fromDate = '2018-10-01';
       let toDate = '2018-10-17';
-      spyOn(mockMomentService, 'getDateDaysBefore').and.returnValue(fromDate);
+      spyOn(mockMomentService, 'getMomentStartDateOfThisMonth').and.returnValue(fromDate);
       spyOn(mockMomentService, 'getDateToday').and.returnValue(toDate);
 
       // when
@@ -139,7 +139,7 @@ describe('ConversionReportComponent Test', () => {
       spyOn(underTest, 'getConditions').and.returnValue(conditions);
       spyOn(underTest, 'initConditions').and.stub();
       spyOn(underTest, 'initDateRangePicker').and.stub();
-      spyOn(mockCheckboxService, 'initCheckboxes').and.returnValue(checkboxes);
+      spyOn(mockCheckboxService, 'initCheckboxesAllChecked').and.returnValue(checkboxes);
 
       // when
       underTest.ngOnInit();
@@ -147,7 +147,7 @@ describe('ConversionReportComponent Test', () => {
       // then
       expect(underTest.initConditions).toHaveBeenCalled();
       expect(underTest.initDateRangePicker).toHaveBeenCalledWith(fromDate, toDate);
-      expect(mockCheckboxService.initCheckboxes).toHaveBeenCalledTimes(2);
+      expect(mockCheckboxService.initCheckboxesAllChecked).toHaveBeenCalledTimes(2);
       expect(underTest.conversionStatuses).toEqual(checkboxes);
       expect(underTest.deviceTypes).toEqual(checkboxes);
   });

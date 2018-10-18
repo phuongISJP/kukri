@@ -25,7 +25,7 @@
   "Page size": "Page size",
   "No report data is available for these criteria at the moment.": "No report data is available for these criteria at the moment.",
   "Failed to show conversion report.": "Failed to show conversion report.",
-  "Seq Number": "Seq Number",
+  "Conversion ID": "Conversion ID",
   "Status": "Status",
   "Click Time": "Click Time",
   "Conversion Time": "Conversion Time",
@@ -51,6 +51,6 @@
   "Click URL": "Click URL",
   "Click User Agent": "Click User Agent",
   "Parameters": "Parameters",
-  
+
   "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}"
 }

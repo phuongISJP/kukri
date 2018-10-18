@@ -66,28 +66,28 @@ export class ReportService {
             parameters.push( `conversionStatuses=${conversionStatuses}` );
         }
 
-        let merchantAccountIds: string = '';
-        if ( conditions.merchantAccountIds && conditions.merchantAccountIds.length > 0 ) {
-            merchantAccountIds += conditions.merchantAccountIds.replace(/\n/gi, apiParamValueSeparator);
+        let merchantIds: string = '';
+        if ( conditions.merchantIds && conditions.merchantIds.length > 0 ) {
+            merchantIds += conditions.merchantIds.replace(/\n/gi, apiParamValueSeparator);
         }
         if ( selectedMerchants && selectedMerchants.length > 0 ) {
-            merchantAccountIds += merchantAccountIds.length > 0 ? 
+            merchantIds += merchantIds.length > 0 ?
                     apiParamValueSeparator + selectedMerchants : selectedMerchants;
         }
-        if ( merchantAccountIds.length > 0 ) {
-            parameters.push( `merchantAccountIds=${merchantAccountIds}` );
+        if ( merchantIds.length > 0 ) {
+            parameters.push( `merchantIds=${merchantIds}` );
         }
 
-        let publisherAccountIds: string = '';
-        if ( conditions.publisherAccountIds && conditions.publisherAccountIds.length > 0 ) {
-            publisherAccountIds += conditions.publisherAccountIds.replace(/\n/gi, apiParamValueSeparator);
+        let publisherIds: string = '';
+        if ( conditions.publisherIds && conditions.publisherIds.length > 0 ) {
+            publisherIds += conditions.publisherIds.replace(/\n/gi, apiParamValueSeparator);
         }
         if ( selectedPublishers && selectedPublishers.length > 0 ) {
-            publisherAccountIds += publisherAccountIds.length > 0 ?
+            publisherIds += publisherIds.length > 0 ?
                     apiParamValueSeparator + selectedPublishers : selectedPublishers;
         }
-        if ( publisherAccountIds.length > 0 ) {
-            parameters.push( `publisherAccountIds=${publisherAccountIds}` );
+        if ( publisherIds.length > 0 ) {
+            parameters.push( `publisherIds=${publisherIds}` );
         }
 
         let campaignIds: string = '';

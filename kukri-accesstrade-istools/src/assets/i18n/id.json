@@ -25,7 +25,7 @@
   "Page size": "Ukuran",
   "No report data is available for these criteria at the moment.": "Saat ini tidak ada data tersedia untuk kriteria ini",
   "Failed to show conversion report.": "Menampilkan laporan konversi tidak berhasil",
-  "Seq Number": "Seq Number",
+  "Conversion ID": "Conversion ID",
   "Status": "Status",
   "Click Time": "Waktu Klik",
   "Conversion Time": "Waktu Konversi",
@@ -51,6 +51,6 @@
   "Click URL": "Click URL",
   "Click User Agent": "Click User Agent",
   "Parameters": "Parameter",
-  
+
   "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}"
 }

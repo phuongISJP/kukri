@@ -154,16 +154,16 @@ describe('ReportService Test', () => {
       });
   });
 
-  it('Method getConversionReport SHOULD return correct uri WHEN given merchant account IDs', () => {
+  it('Method getConversionReport SHOULD return correct uri WHEN given merchant IDs', () => {
       // given
       let conditions: ConversionReportConditions =
           new ConversionReportConditions('2018-07-01', '2018-07-31');
-      conditions.merchantAccountIds = '1\n2\n3';
+      conditions.merchantIds = '1\n2\n3';
       let selectedStatuses = [];
       let selectedDeviceTypes = [];
       let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&merchantAccountIds=1|2|3';
+          + '&merchantIds=1|2|3';
 
       // when
       let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
@@ -184,7 +184,7 @@ describe('ReportService Test', () => {
       let selectedMerchants = '10|15';
       let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&merchantAccountIds=10|15';
+          + '&merchantIds=10|15';
 
       // when
       let actual = underTest.getConversionReport(conditions, selectedStatuses, selectedMerchants,
@@ -196,17 +196,17 @@ describe('ReportService Test', () => {
       });
   });
 
-  it('Method getConversionReport SHOULD return correct uri WHEN given merchant account IDs and selected merchants', () => {
+  it('Method getConversionReport SHOULD return correct uri WHEN given merchant IDs and selected merchants', () => {
       // given
       let conditions: ConversionReportConditions =
           new ConversionReportConditions('2018-07-01', '2018-07-31');
-      conditions.merchantAccountIds = '1\n2\n3';
+      conditions.merchantIds = '1\n2\n3';
       let selectedStatuses = [];
       let selectedDeviceTypes = [];
       let selectedMerchants = '10|15';
       let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&merchantAccountIds=1|2|3|10|15';
+          + '&merchantIds=1|2|3|10|15';
 
       // when
       let actual = underTest.getConversionReport(conditions, selectedStatuses, selectedMerchants,
@@ -218,16 +218,16 @@ describe('ReportService Test', () => {
       });
   });
 
-  it('Method getConversionReport SHOULD return correct uri WHEN given publisher account IDs', () => {
+  it('Method getConversionReport SHOULD return correct uri WHEN given publisher IDs', () => {
       // given
       let conditions: ConversionReportConditions =
           new ConversionReportConditions('2018-07-01', '2018-07-31');
-      conditions.publisherAccountIds = '1\n2\n3';
+      conditions.publisherIds = '1\n2\n3';
       let selectedStatuses = [];
       let selectedDeviceTypes = [];
       let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&publisherAccountIds=1|2|3';
+          + '&publisherIds=1|2|3';
 
       // when
       let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
@@ -248,7 +248,7 @@ describe('ReportService Test', () => {
       let selectedPublishers = '10|15';
       let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&publisherAccountIds=10|15';
+          + '&publisherIds=10|15';
 
       // when
       let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
@@ -260,17 +260,17 @@ describe('ReportService Test', () => {
       });
   });
 
-  it('Method getConversionReport SHOULD return correct uri WHEN given publisher account IDs and selected publishers', () => {
+  it('Method getConversionReport SHOULD return correct uri WHEN given publisher IDs and selected publishers', () => {
       // given
       let conditions: ConversionReportConditions =
           new ConversionReportConditions('2018-07-01', '2018-07-31');
-      conditions.publisherAccountIds = '1\n2\n3';
+      conditions.publisherIds = '1\n2\n3';
       let selectedStatuses = [];
       let selectedDeviceTypes = [];
       let selectedPublishers = '10|15';
       let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&publisherAccountIds=1|2|3|10|15';
+          + '&publisherIds=1|2|3|10|15';
 
       // when
       let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
@@ -541,8 +541,8 @@ describe('ReportService Test', () => {
       let conditions: ConversionReportConditions =
           new ConversionReportConditions('2018-07-01', '2018-07-31');
       conditions.conversionIds = '1\n2';
-      conditions.merchantAccountIds = '3\n4\n5';
-      conditions.publisherAccountIds = '6';
+      conditions.merchantIds = '3\n4\n5';
+      conditions.publisherIds = '6';
       conditions.campaignIds = '7\n8';
       conditions.siteIds = '9';
       conditions.transactionIds = 'tId1\ntId2\ntId3';
@@ -550,24 +550,24 @@ describe('ReportService Test', () => {
       conditions.creativeIds = '13';
       conditions.ranks = '14\n15';
 
-      let selectedStatuses = [new Checkbox('Pending', true), new Checkbox('Approved', true), 
+      let selectedStatuses = [new Checkbox('Pending', true), new Checkbox('Approved', true),
                               new Checkbox('Rejected', false)];
       let selectedDeviceTypes = [new Checkbox('Android', true), new Checkbox('PC', false),
                                  new Checkbox('Ios', true)];
-      let selectedMerchantAccountIds = '100|101';
-      let selectedPublisherAccountIds = '102';
+      let selectedMerchantIds = '100|101';
+      let selectedPublisherIds = '102';
       let selectedCampaignIds = '103|104|105';
       let selectedSiteIds = '106';
       let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&conversionIds=1|2&conversionStatuses=Pending|Approved|&merchantAccountIds=3|4|5|100|101'
-          + '&publisherAccountIds=6|102&campaignIds=7|8|103|104|105&siteIds=9|106'
+          + '&conversionIds=1|2&conversionStatuses=Pending|Approved|&merchantIds=3|4|5|100|101'
+          + '&publisherIds=6|102&campaignIds=7|8|103|104|105&siteIds=9|106'
           + '&transactionIds=tId1|tId2|tId3&productIds=10|11|12&creativeIds=13&ranks=14|15'
           + '&deviceTypes=Android||Ios';
 
       // when
       let actual = underTest.getConversionReport(conditions, selectedStatuses,
-          selectedMerchantAccountIds, selectedPublisherAccountIds, selectedCampaignIds,
+          selectedMerchantIds, selectedPublisherIds, selectedCampaignIds,
           selectedSiteIds, selectedDeviceTypes );
 
       // then

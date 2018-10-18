@@ -5,8 +5,8 @@ export class ConversionReportConditions {
     public toDate: string;
     public selectedPeriodBase: string;
     public conversionIds: string;
-    public merchantAccountIds: string;
-    public publisherAccountIds: string;
+    public merchantIds: string;
+    public publisherIds: string;
     public campaignIds: string;
     public siteIds: string;
     public transactionIds: string;

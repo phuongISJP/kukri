@@ -25,7 +25,7 @@
   "Page size": "ขนาดของหน้า",
   "No report data is available for these criteria at the moment.": "ไม่พบการรายงานข้อมูลในขณะนี้",
   "Failed to show conversion report.": "การแสดงการเปลี่ยนแปลงล้มเหลว",
-  "Seq Number": "Seq Number",
+  "Conversion ID": "Conversion ID",
   "Status": "สถานะ",
   "Click Time": "เวลาคลิก",
   "Conversion Time": "เวลาที่เกิดผล",
@@ -51,6 +51,6 @@
   "Click URL": "Click URL",
   "Click User Agent": "Click User Agent",
   "Parameters": "ตัวแปร",
-  
+
   "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}"
 }

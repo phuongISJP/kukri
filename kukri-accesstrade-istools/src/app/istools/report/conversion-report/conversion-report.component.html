@@ -31,10 +31,10 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Conversion Seq Number" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="conversionIds" class="form-control" placeholder="Conversion Seq Number" [(ngModel)]="conditions.conversionIds" multilineNumberValidator #conversionIds="ngModel"></textarea>
+                            <textarea name="conversionIds" class="form-control resize-v overflow-auto" placeholder="Conversion Seq Number" [(ngModel)]="conditions.conversionIds" multilineNumberValidator #conversionIds="ngModel"></textarea>
                             <div *ngIf="conversionIds.invalid && (conversionIds.dirty || conversionIds.touched)" class="alert alert-danger">
                               <div *ngIf="conversionIds.errors.numericalInvalid">
-                                Please input numerical values.
+                                Not valid numbers.
                               </div>
                             </div>
                         </div>
@@ -65,19 +65,19 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Merchant Account Number" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="merchantAccountIds" class="form-control" placeholder="Merchant Account Number" [(ngModel)]="conditions.merchantAccountIds" multilineNumberValidator #merchantAccountIds="ngModel"></textarea>
-                            <div *ngIf="merchantAccountIds.invalid && (merchantAccountIds.dirty || merchantAccountIds.touched)" class="alert alert-danger">
-                              <div *ngIf="merchantAccountIds.errors.numericalInvalid">
-                                Please input numerical values.
+                            <textarea name="merchantIds" class="form-control resize-v overflow-auto" placeholder="Merchant Account Number" [(ngModel)]="conditions.merchantIds" multilineNumberValidator #merchantIds="ngModel"></textarea>
+                            <div *ngIf="merchantIds.invalid && (merchantIds.dirty || merchantIds.touched)" class="alert alert-danger">
+                              <div *ngIf="merchantIds.errors.numericalInvalid">
+                                Not valid numbers.
                               </div>
                             </div>
                         </div>
                         <label class="col-md-1 control-label">{{"Publisher Account Number" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="publisherAccountIds" class="form-control" placeholder="Publisher Account Number" [(ngModel)]="conditions.publisherAccountIds" multilineNumberValidator #publisherAccountIds="ngModel"></textarea>
-                            <div *ngIf="publisherAccountIds.invalid && (publisherAccountIds.dirty || publisherAccountIds.touched)" class="alert alert-danger">
-                              <div *ngIf="publisherAccountIds.errors.numericalInvalid">
-                                Please input numerical values.
+                            <textarea name="publisherIds" class="form-control resize-v overflow-auto" placeholder="Publisher Account Number" [(ngModel)]="conditions.publisherIds" multilineNumberValidator #publisherIds="ngModel"></textarea>
+                            <div *ngIf="publisherIds.invalid && (publisherIds.dirty || publisherIds.touched)" class="alert alert-danger">
+                              <div *ngIf="publisherIds.errors.numericalInvalid">
+                                Not valid numbers.
                               </div>
                             </div>
                         </div>
@@ -99,19 +99,19 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Merchant Campaign Number" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="campaignIds" class="form-control" placeholder="Merchant Campaign Number" [(ngModel)]="conditions.campaignIds" multilineNumberValidator #campaignIds="ngModel"></textarea>
+                            <textarea name="campaignIds" class="form-control resize-v overflow-auto" placeholder="Merchant Campaign Number" [(ngModel)]="conditions.campaignIds" multilineNumberValidator #campaignIds="ngModel"></textarea>
                             <div *ngIf="campaignIds.invalid && (campaignIds.dirty || campaignIds.touched)" class="alert alert-danger">
                               <div *ngIf="campaignIds.errors.numericalInvalid">
-                                Please input numerical values.
+                                Not valid numbers.
                               </div>
                             </div>
                         </div>
                         <label class="col-md-1 control-label">{{"Publisher Site Number" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="siteIds" class="form-control" placeholder="Publisher Site Number" [(ngModel)]="conditions.siteIds" multilineNumberValidator #siteIds="ngModel"></textarea>
+                            <textarea name="siteIds" class="form-control resize-v overflow-auto" placeholder="Publisher Site Number" [(ngModel)]="conditions.siteIds" multilineNumberValidator #siteIds="ngModel"></textarea>
                             <div *ngIf="siteIds.invalid && (siteIds.dirty || siteIds.touched)" class="alert alert-danger">
                               <div *ngIf="siteIds.errors.numericalInvalid">
-                                Please input numerical values.
+                                Not valid numbers.
                               </div>
                             </div>
                         </div>
@@ -121,14 +121,14 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Transaction ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="transactionId" class="form-control" placeholder="Transaction ID" [(ngModel)]="conditions.transactionIds"></textarea>
+                            <textarea name="transactionId" class="form-control resize-v overflow-auto" placeholder="Transaction ID" [(ngModel)]="conditions.transactionIds"></textarea>
                         </div>
                         <label class="col-md-1 control-label">{{"Creative ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="creativeIds" class="form-control" placeholder="Creative ID" [(ngModel)]="conditions.creativeIds" multilineNumberValidator #creativeIds="ngModel"></textarea>
+                            <textarea name="creativeIds" class="form-control resize-v overflow-auto" placeholder="Creative ID" [(ngModel)]="conditions.creativeIds" multilineNumberValidator #creativeIds="ngModel"></textarea>
                             <div *ngIf="creativeIds.invalid && (creativeIds.dirty || creativeIds.touched)" class="alert alert-danger">
                               <div *ngIf="creativeIds.errors.numericalInvalid">
-                                Please input numerical values.
+                                Not valid numbers.
                               </div>
                             </div>
                         </div>
@@ -138,16 +138,16 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Merchant Campaign Result ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="resultIds" class="form-control" placeholder="Merchant Campaign Result ID" [(ngModel)]="conditions.resultIds" multilineNumberValidator #resultIds="ngModel"></textarea>
+                            <textarea name="resultIds" class="form-control resize-v overflow-auto" placeholder="Merchant Campaign Result ID" [(ngModel)]="conditions.resultIds" multilineNumberValidator #resultIds="ngModel"></textarea>
                             <div *ngIf="resultIds.invalid && (resultIds.dirty || resultIds.touched)" class="alert alert-danger">
                               <div *ngIf="resultIds.errors.numericalInvalid">
-                                Please input numerical values.
+                                Not valid numbers.
                               </div>
                             </div>
                         </div>
                         <label class="col-md-1 control-label">{{"Product ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="productId" class="form-control" placeholder="Product ID" [(ngModel)]="conditions.productIds"></textarea>
+                            <textarea name="productId" class="form-control resize-v overflow-auto" placeholder="Product ID" [(ngModel)]="conditions.productIds"></textarea>
                         </div>
                     </div>
                 </div>
@@ -155,10 +155,10 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Publisher Site Rank" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="ranks" class="form-control" placeholder="Publisher Site Rank" [(ngModel)]="conditions.ranks" multilineNumberValidator #ranks="ngModel"></textarea>
+                            <textarea name="ranks" class="form-control resize-v overflow-auto" placeholder="Publisher Site Rank" [(ngModel)]="conditions.ranks" multilineNumberValidator #ranks="ngModel"></textarea>
                             <div *ngIf="ranks.invalid && (ranks.dirty || ranks.touched)" class="alert alert-danger">
                               <div *ngIf="ranks.errors.numericalInvalid">
-                                Please input numerical values.
+                                Not valid numbers.
                               </div>
                             </div>
                         </div>
@@ -177,8 +177,8 @@
                         </div>
                         <div class="col-md-1 control-label">
                             <button class="btn btn-success" type="button" (click)="showReport()"
-                              [disabled]="ranks.invalid || resultIds.invalid || conversionIds.invalid || merchantAccountIds.invalid
-                                || publisherAccountIds.invalid || campaignIds.invalid || siteIds.invalid || creativeIds.invalid">
+                              [disabled]="ranks.invalid || resultIds.invalid || conversionIds.invalid || merchantIds.invalid
+                                || publisherIds.invalid || campaignIds.invalid || siteIds.invalid || creativeIds.invalid">
                                 {{"Show Report" | translate}}</button>
                         </div>
                     </div>
@@ -211,7 +211,7 @@
                 <table *ngIf="currentPageData && currentPageData.length > 0" class="table table-hover">
                     <thead>
                         <tr class="top-border-grey">
-                            <th class="text-left">{{"Seq Number" | translate}}</th>
+                            <th class="text-left">{{"Conversion ID" | translate}}</th>
                             <th class="text-left">{{"Status" | translate}}</th>
                             <th class="text-left">{{"Transaction ID" | translate}}</th>
                             <th class="text-left">{{"Click Time" | translate}}</th>
@@ -250,7 +250,7 @@
                             <th class="text-left">{{"Parameters" | translate}}</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody style="overflow-y: auto;">
                         <ng-container *ngFor="let conversionReport of currentPageData; let conversionIndex = index">
                             <tr>
                                 <td class="text-left">{{conversionReport.conversionId}}</td>
@@ -259,14 +259,14 @@
                                 <td class="text-left">{{conversionReport.clickTime}}</td>
                                 <td class="text-left">{{conversionReport.conversionTime}}</td>
                                 <td class="text-left">{{conversionReport.confirmationTime}}</td>
-                                <td class="text-left">{{conversionReport.transactionAmount | thousandsSeparator}}</td>
-                                <td class="text-left">{{conversionReport.discountAmount | thousandsSeparator}}</td>
+                                <td class="text-right">{{conversionReport.transactionAmount | thousandsSeparator}}</td>
+                                <td class="text-right">{{conversionReport.discountAmount | thousandsSeparator}}</td>
                                 <td class="text-left">{{conversionReport.rewardType}}</td>
-                                <td class="text-left">{{conversionReport.reward | thousandsSeparator}}</td>
-                                <td class="text-left">{{conversionReport.atCommission | thousandsSeparator}}</td>
-                                <td class="text-left">{{conversionReport.merchantAgentCommission | thousandsSeparator}}</td>
-                                <td class="text-left">{{conversionReport.publisherAgentCommission | thousandsSeparator}}</td>
-                                <td class="text-left">{{conversionReport.totalCommission | thousandsSeparator}}</td>
+                                <td class="text-right">{{conversionReport.reward | thousandsSeparator}}</td>
+                                <td class="text-right">{{conversionReport.atCommission | thousandsSeparator}}</td>
+                                <td class="text-right">{{conversionReport.merchantAgentCommission | thousandsSeparator}}</td>
+                                <td class="text-right">{{conversionReport.publisherAgentCommission | thousandsSeparator}}</td>
+                                <td class="text-right">{{conversionReport.totalCommission | thousandsSeparator}}</td>
                                 <td class="text-left">{{conversionReport.campaignId}}</td>
                                 <td class="text-left">{{conversionReport.campaignName}}</td>
                                 <td class="text-left">{{conversionReport.resultId}}</td>
@@ -295,8 +295,8 @@
                             </tr>
                         </ng-container>
                     </tbody>
-                    <tr >
-                        <td colspan="8">
+                    <tr>
+                        <td colspan="37">
                             <ng-pagination [totalItems]="totalItems"
                                     [maxSize]="currentPageSize"
                                     (pageChanged)="pageChanged($event)"

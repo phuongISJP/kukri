@@ -1,5 +1,4 @@
 import { Item } from '../../common';
-import { ConversionProduct } from './conversion-product.model';
 
 export class ConversionReport {
 
