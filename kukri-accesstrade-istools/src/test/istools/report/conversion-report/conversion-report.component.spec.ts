@@ -17,6 +17,9 @@ export class MockMomentService {
     getDateToday(): string {
         return '';
     }
+    formatDate( momentDate: any ) {
+        return '';
+    }
 };
 
 export class MockLocalizationService {
@@ -117,9 +120,11 @@ describe('ConversionReportComponent Test', () => {
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
       // given
+      let startDateOfThisMonth = '1538319600000'
       let fromDate = '2018-10-01';
       let toDate = '2018-10-17';
-      spyOn(mockMomentService, 'getMomentStartDateOfThisMonth').and.returnValue(fromDate);
+      spyOn(mockMomentService, 'getMomentStartDateOfThisMonth').and.returnValue(startDateOfThisMonth);
+      spyOn(mockMomentService, 'formatDate').and.returnValue(fromDate);
       spyOn(mockMomentService, 'getDateToday').and.returnValue(toDate);
 
       // when
