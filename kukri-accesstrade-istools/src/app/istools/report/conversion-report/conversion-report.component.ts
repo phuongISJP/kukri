@@ -78,7 +78,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     }
 
     initConditions() {
-        let fromDate: string = this.momentService.getMomentStartDateOfThisMonth();
+        let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new ConversionReportConditions( fromDate, toDate );
     }
