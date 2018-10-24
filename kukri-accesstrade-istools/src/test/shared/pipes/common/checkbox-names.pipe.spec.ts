@@ -17,7 +17,7 @@ describe('CheckboxNamesPipe Test', () => {
       underTest = checkboxNamesPipe;
   }));
 
-  it('Method getMerchantAccounts SHOULD return correct data WHEN called', () => {
+  it('Method transform SHOULD return correct data WHEN called', () => {
       // given
       let checkboxes: Checkbox[] = [new Checkbox('a', true),
                                     new Checkbox('b', false),

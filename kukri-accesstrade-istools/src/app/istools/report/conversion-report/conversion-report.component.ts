@@ -130,7 +130,6 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
     setCurrentPageData() {
         let endPoint: number = this.currentPage * this.currentPageSize;
-        this.currentPageData = null;
         this.currentPageData = this.conversionReports.slice( endPoint - this.currentPageSize, endPoint );
     }
 

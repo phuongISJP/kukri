@@ -17,7 +17,7 @@ describe('MultilineNumberValidatorDirective Test', () => {
       underTest = multilineNumberValidatorDirective;
   }));
 
-  it('Method validate SHOULD return null WHEN given value is valid', () => {
+  it('Method validate SHOULD return null WHEN given FormControl is valid', () => {
       // given
       let control = new FormControl();
       let value = '1\n2\n3';
@@ -32,7 +32,7 @@ describe('MultilineNumberValidatorDirective Test', () => {
       expect(underTest.isValidateValue).toHaveBeenCalledWith(value);
   });
 
-  it('Method validate SHOULD return value WHEN given value is invalid', () => {
+  it('Method validate SHOULD return value WHEN given FormControl is invalid', () => {
       // given
       let control = new FormControl();
       let value = '1\n2\n3';
@@ -51,18 +51,6 @@ describe('MultilineNumberValidatorDirective Test', () => {
   it('Method isValidateValue SHOULD return true WHEN given value is null', () => {
       // given
       let value = null;
-      let expected = true;
-
-      // when
-      let actual = underTest.isValidateValue(value);
-
-      // then
-      Assert.assertSame(expected, actual);
-  });
-
-  it('Method isValidateValue SHOULD return true WHEN given value is empty', () => {
-      // given
-      let value = '';
       let expected = true;
 
       // when

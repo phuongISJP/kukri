@@ -51,11 +51,11 @@ describe('ReportService Test', () => {
 
   it('Method encodeURIComponent SHOULD return encoded string WHEN called', () => {
       // given
-      let str = '2018-08-01T00:00:00+07:00';
+      let zonedDateTime = '2018-08-01T00:00:00+07:00';
       let expected = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
 
       // when
-      let actual = underTest.encodeURIComponent(str);
+      let actual = underTest.encodeURIComponent(zonedDateTime);
 
       // then
       Assert.assertSame(expected, actual);
@@ -73,7 +73,7 @@ describe('ReportService Test', () => {
       Assert.assertSame(expected, actual);
   });
 
-  it('Method getConversionReport SHOULD return correct uri WHEN given date condition only', () => {
+  it('Method getConversionReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
       // given
       let conditions: ConversionReportConditions =
           new ConversionReportConditions('2018-07-01', '2018-07-31');
@@ -92,7 +92,7 @@ describe('ReportService Test', () => {
       });
   });
 
-  it('Method getConversionReport SHOULD return correct uri WHEN given date condition only', () => {
+  it('Method getConversionReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
       // given
       let conditions: ConversionReportConditions =
           new ConversionReportConditions('2018-07-01', '2018-07-31');
@@ -133,7 +133,7 @@ describe('ReportService Test', () => {
       });
   });
 
-  it('Method getConversionReport SHOULD return correct uri WHEN given conversion statuses', () => {
+  it('Method getConversionReport SHOULD return correct uri WHEN given selected conversion statuses', () => {
       // given
       let conditions: ConversionReportConditions =
           new ConversionReportConditions('2018-07-01', '2018-07-31');
@@ -175,7 +175,7 @@ describe('ReportService Test', () => {
       });
   });
 
-  it('Method getConversionReport SHOULD return correct uri WHEN given merchant selected merchants', () => {
+  it('Method getConversionReport SHOULD return correct uri WHEN given selected merchants', () => {
       // given
       let conditions: ConversionReportConditions =
           new ConversionReportConditions('2018-07-01', '2018-07-31');

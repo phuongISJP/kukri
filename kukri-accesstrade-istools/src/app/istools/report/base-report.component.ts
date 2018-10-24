@@ -83,7 +83,7 @@ export class BaseReportComponent {
         localStorage.setItem( localStorageName, JSON.stringify( this.conditions ) );
     }
 
-    loadMerchants(inputCondition: string) {
+    loadMerchants( inputCondition: string ) {
         this.isLoading = true;
         this.merchantAccountService.getMerchantAccounts( inputCondition )
         .subscribe( merchantNames => {
@@ -96,7 +96,7 @@ export class BaseReportComponent {
         } );
     }
 
-    loadPublishers(inputCondition: string) {
+    loadPublishers( inputCondition: string ) {
         this.isLoading = true;
         this.publisherAccountService.getPublisherAccounts( inputCondition )
         .subscribe( publisherNames => {
@@ -109,7 +109,7 @@ export class BaseReportComponent {
         } );
     }
 
-    loadCampaigns(inputCondition: string) {
+    loadCampaigns( inputCondition: string ) {
         this.isLoading = true;
         this.merchantCampaignService.getMerchantCampaigns( inputCondition )
         .subscribe( campaignNames => {
@@ -122,7 +122,7 @@ export class BaseReportComponent {
         } );
     }
 
-    loadSites(inputCondition: string) {
+    loadSites( inputCondition: string ) {
         this.isLoading = true;
         this.publisherSiteService.getPublisherSites( inputCondition )
         .subscribe( siteNames => {
@@ -135,19 +135,19 @@ export class BaseReportComponent {
         } );
     }
 
-    onMerchantChanged(selectedMerchantNames: Item[]) {
+    onMerchantChanged( selectedMerchantNames: Item[] ) {
         this.selectedMerchantNames = selectedMerchantNames;
     }
 
-    onPublisherChanged(selectedPublisherNames: Item[]) {
+    onPublisherChanged( selectedPublisherNames: Item[] ) {
         this.selectedPublisherNames = selectedPublisherNames;
     }
 
-    onCampaignChanged(selectedCampaignNames: Item[]) {
+    onCampaignChanged( selectedCampaignNames: Item[] ) {
         this.selectedCampaignNames = selectedCampaignNames;
     }
 
-    onSiteChanged(selectedSiteNames: Item[]) {
+    onSiteChanged( selectedSiteNames: Item[] ) {
         this.selectedSiteNames = selectedSiteNames;
     }
 }
