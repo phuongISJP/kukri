@@ -280,7 +280,9 @@
                                 <td class="text-left">{{conversionReport.creativeType}}</td>
                                 <td class="text-left">{{conversionReport.creativeGroupId}}</td>
                                 <td class="text-left">{{conversionReport.creativeGroupName}}</td>
-                                <td class="text-left">{{conversionReport.creativeSize}}</td>
+                                <td class="text-left">
+                                    <span *ngIf="conversionReport.creativeType != 'TEXT' && conversionReport.creativeType != 'CUSTOM'">{{conversionReport.creativeSize}}</span>
+                                </td>
                                 <td class="text-left">{{conversionReport.postbackStatus}}</td>
                                 <td class="text-right">{{conversionReport.postbackErrorCount}}</td>
                                 <td class="text-left">{{conversionReport.latestPostbackTime}}</td>
