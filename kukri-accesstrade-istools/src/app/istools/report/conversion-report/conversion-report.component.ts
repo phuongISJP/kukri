@@ -69,7 +69,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
                 siteService );
     }
 
-    ngOnInit() {
+    ngOnInit(): void {
         this.initConditions();
         this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate );
 
@@ -77,13 +77,13 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.deviceTypes = this.checkboxService.initCheckboxesAllChecked( this.deviceType );
     }
 
-    initConditions() {
+    initConditions(): void {
         let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new ConversionReportConditions( fromDate, toDate );
     }
 
-    showReport() {
+    showReport(): void {
         this.isLoading = true;
         this.isFailed = false;
 
@@ -110,7 +110,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         );
     }
 
-    toggleConversion( targetConversionIndex: string ) {
+    toggleConversion( targetConversionIndex: string ): void {
         if (this.selectedConversionIndex != targetConversionIndex) {
             this.selectedConversionIndex = targetConversionIndex;
         } else {
@@ -126,18 +126,18 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     setPage( pageNo: number ): void {
         this.currentPage = pageNo;
         this.setCurrentPageData();
-    };
+    }
 
-    setCurrentPageData() {
+    setCurrentPageData(): void {
         let endPoint: number = this.currentPage * this.currentPageSize;
         this.currentPageData = this.conversionReports.slice( endPoint - this.currentPageSize, endPoint );
     }
 
     pageChanged( event: any ): void {
         this.setPage( event.currentPage );
-    };
+    }
 
-    exportConversionReportDataToCSV() {
+    exportConversionReportDataToCSV(): void {
         this.addAllParametersNameToHeader(this.conversionReports);
         let dataWithFlattenedParameters: { [index: number]: Object } = this.flattenParametersOf(this.conversionReports);
         let dataForExport: { [index: number]: Object } = this.addHeadersToExportData(dataWithFlattenedParameters, this.exportHeaders);

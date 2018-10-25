@@ -79,11 +79,11 @@ export class BaseReportComponent {
     ) {
     }
 
-    saveConditions( localStorageName: string ) {
+    saveConditions( localStorageName: string ): void {
         localStorage.setItem( localStorageName, JSON.stringify( this.conditions ) );
     }
 
-    loadMerchants( inputCondition: string ) {
+    loadMerchants( inputCondition: string ): void {
         this.isLoading = true;
         this.merchantAccountService.getMerchantAccounts( inputCondition )
         .subscribe( merchantNames => {
@@ -96,7 +96,7 @@ export class BaseReportComponent {
         } );
     }
 
-    loadPublishers( inputCondition: string ) {
+    loadPublishers( inputCondition: string ): void {
         this.isLoading = true;
         this.publisherAccountService.getPublisherAccounts( inputCondition )
         .subscribe( publisherNames => {
@@ -109,7 +109,7 @@ export class BaseReportComponent {
         } );
     }
 
-    loadCampaigns( inputCondition: string ) {
+    loadCampaigns( inputCondition: string ): void {
         this.isLoading = true;
         this.campaignService.getCampaigns( inputCondition )
         .subscribe( campaignNames => {
@@ -122,7 +122,7 @@ export class BaseReportComponent {
         } );
     }
 
-    loadSites( inputCondition: string ) {
+    loadSites( inputCondition: string ): void {
         this.isLoading = true;
         this.siteService.getSites( inputCondition )
         .subscribe( siteNames => {
@@ -135,19 +135,19 @@ export class BaseReportComponent {
         } );
     }
 
-    onMerchantChanged( selectedMerchantNames: Item[] ) {
+    onMerchantChanged( selectedMerchantNames: Item[] ): void {
         this.selectedMerchantNames = selectedMerchantNames;
     }
 
-    onPublisherChanged( selectedPublisherNames: Item[] ) {
+    onPublisherChanged( selectedPublisherNames: Item[] ): void {
         this.selectedPublisherNames = selectedPublisherNames;
     }
 
-    onCampaignChanged( selectedCampaignNames: Item[] ) {
+    onCampaignChanged( selectedCampaignNames: Item[] ): void {
         this.selectedCampaignNames = selectedCampaignNames;
     }
 
-    onSiteChanged( selectedSiteNames: Item[] ) {
+    onSiteChanged( selectedSiteNames: Item[] ): void {
         this.selectedSiteNames = selectedSiteNames;
     }
 }

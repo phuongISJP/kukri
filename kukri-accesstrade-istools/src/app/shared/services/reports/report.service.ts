@@ -81,7 +81,7 @@ export class ReportService {
      * @param {string} date - the raw date parameter
      * @return encoded date with timezone
      */
-    createDateParameter( date: string ) {
+    createDateParameter( date: string ): string {
         let zonedDateTime: string = this.getZonedDateTime( date );
         return this.encodeURIComponent( zonedDateTime );
     }
@@ -91,7 +91,7 @@ export class ReportService {
      * @param {string} date - the date to format
      * @return date with timezone
      */
-    getZonedDateTime( date: string ) {
+    getZonedDateTime( date: string ): string {
         return momentTz.tz( date, this.getTimeZone() ).format();
     }
 
@@ -107,7 +107,7 @@ export class ReportService {
      * @param {string} str - the string to encode
      * @return encoded string
      */
-    encodeURIComponent( str: string ) {
+    encodeURIComponent( str: string ): string {
         return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, function ( c ) {
             return '%' + c.charCodeAt( 0 ).toString( 16 );
         } );
@@ -118,7 +118,7 @@ export class ReportService {
      * @param {string} conversionIds - the conversion IDs
      * @param {string[]} parameters - the collected parameters
      */
-    createConversionIdsParameter( conversionIds: string, parameters: string[] ) {
+    createConversionIdsParameter( conversionIds: string, parameters: string[] ): void {
         if ( conversionIds && conversionIds.length > 0 ) {
             let formattedConversionIds: string = conversionIds.replace( /\n/gi, apiParamValueSeparator );
             parameters.push( `conversionIds=${formattedConversionIds}` );
@@ -130,7 +130,7 @@ export class ReportService {
      * @param {Checkbox[]} selectedStatuses - the selected statuses
      * @param {string[]} parameters - the collected parameters
      */
-    createSelectedStatusesParameter( selectedStatuses: Checkbox[], parameters: string[] ) {
+    createSelectedStatusesParameter( selectedStatuses: Checkbox[], parameters: string[] ): void {
         if ( selectedStatuses && selectedStatuses.length > 0 ) {
             let formattedConversionStatuses: string = this.checkboxNamesPipe.transform( selectedStatuses, apiParamValueSeparator );
             parameters.push( `conversionStatuses=${formattedConversionStatuses}` );
@@ -143,7 +143,7 @@ export class ReportService {
      * @param {string} selectedMerchants - the selected merchants
      * @param {string[]} parameters - the collected parameters
      */
-    createMerchantIdsParameter( merchantIds: string, selectedMerchants: string, parameters: string[] ) {
+    createMerchantIdsParameter( merchantIds: string, selectedMerchants: string, parameters: string[] ): void {
         let formattedMerchantIds: string = '';
         if ( merchantIds && merchantIds.length > 0 ) {
             formattedMerchantIds += merchantIds.replace( /\n/gi, apiParamValueSeparator );
@@ -163,7 +163,7 @@ export class ReportService {
      * @param {string} selectedPublishers - the selected publishers
      * @param {string[]} parameters - the collected parameters
      */
-    createPublisherIdsParameter( publisherIds: string, selectedPublishers: string, parameters: string[] ) {
+    createPublisherIdsParameter( publisherIds: string, selectedPublishers: string, parameters: string[] ): void {
         let formattedPublisherIds: string = '';
         if ( publisherIds && publisherIds.length > 0 ) {
             formattedPublisherIds += publisherIds.replace( /\n/gi, apiParamValueSeparator );
@@ -183,7 +183,7 @@ export class ReportService {
      * @param {string} selectedCampaigns - the selected campaigns
      * @param {string[]} parameters - the collected parameters
      */
-    createCampaignIdsParameter( campaignIds: string, selectedCampaigns: string, parameters: string[] ) {
+    createCampaignIdsParameter( campaignIds: string, selectedCampaigns: string, parameters: string[] ): void {
         let formattedCampaignIds: string = '';
         if ( campaignIds && campaignIds.length > 0 ) {
             formattedCampaignIds += campaignIds.replace( /\n/gi, apiParamValueSeparator );
@@ -203,7 +203,7 @@ export class ReportService {
      * @param {string} selectedSites - the selected dites
      * @param {string[]} parameters - the collected parameters
      */
-    createSiteIdsParameter( siteIds: string, selectedSites: string, parameters: string[] ) {
+    createSiteIdsParameter( siteIds: string, selectedSites: string, parameters: string[] ): void {
         let formattedSiteIds: string = '';
         if ( siteIds && siteIds.length > 0 ) {
             formattedSiteIds += siteIds.replace( /\n/gi, apiParamValueSeparator );
@@ -221,7 +221,7 @@ export class ReportService {
      * @param {string} transactionIds - the transaction IDs
      * @param {string[]} parameters - the collected parameters
      */
-    createTransactionIdsParameter( transactionIds: string, parameters: string[] ) {
+    createTransactionIdsParameter( transactionIds: string, parameters: string[] ): void {
         if ( transactionIds && transactionIds.length > 0 ) {
             let formattedTransactionIds = transactionIds.replace( /\n/gi, apiParamValueSeparator );
             parameters.push( `transactionIds=${formattedTransactionIds}` );
@@ -233,7 +233,7 @@ export class ReportService {
      * @param {string} productIds - the product IDs
      * @param {string[]} parameters - the collected parameters
      */
-    createProductIdsParameter( productIds: string, parameters: string[] ) {
+    createProductIdsParameter( productIds: string, parameters: string[] ): void {
         if ( productIds && productIds.length > 0 ) {
             let formattedProductIds = productIds.replace( /\n/gi, apiParamValueSeparator );
             parameters.push( `productIds=${formattedProductIds}` );
@@ -245,7 +245,7 @@ export class ReportService {
      * @param {string} creativeIds - the creative IDs
      * @param {string[]} parameters - the collected parameters
      */
-    createCreativeIdsParameter( creativeIds: string, parameters: string[] ) {
+    createCreativeIdsParameter( creativeIds: string, parameters: string[] ): void {
         if ( creativeIds && creativeIds.length > 0 ) {
             let formattedCreativeIds = creativeIds.replace( /\n/gi, apiParamValueSeparator );
             parameters.push( `creativeIds=${formattedCreativeIds}` );
@@ -257,7 +257,7 @@ export class ReportService {
      * @param {string} resultIds - the result IDs
      * @param {string[]} parameters - the collected parameters
      */
-    createResultIdsParameter( resultIds: string, parameters: string[] ) {
+    createResultIdsParameter( resultIds: string, parameters: string[] ): void {
         if ( resultIds && resultIds.length > 0 ) {
             let formattedResultIds = resultIds.replace( /\n/gi, apiParamValueSeparator );
             parameters.push( `resultIds=${formattedResultIds}` );
@@ -269,7 +269,7 @@ export class ReportService {
      * @param {string} ranks - the ranks
      * @param {string[]} parameters - the collected parameters
      */
-    createRanksParameter( ranks: string, parameters: string[] ) {
+    createRanksParameter( ranks: string, parameters: string[] ): void {
         if ( ranks && ranks.length > 0 ) {
             let formattedRanks = ranks.replace( /\n/gi, apiParamValueSeparator );
             parameters.push( `ranks=${formattedRanks}` );
@@ -281,7 +281,7 @@ export class ReportService {
      * @param {Checkbox[]} selectedDeviceTypes - the selected device types
      * @param {string[]} parameters - the collected parameters
      */
-    createDeviceTypesParameter( selectedDeviceTypes: Checkbox[], parameters: string[] ) {
+    createDeviceTypesParameter( selectedDeviceTypes: Checkbox[], parameters: string[] ): void {
         if ( selectedDeviceTypes && selectedDeviceTypes.length > 0 ) {
             let formattedDeviceTypes: string = this.checkboxNamesPipe.transform( selectedDeviceTypes, apiParamValueSeparator );
         parameters.push( `deviceTypes=${formattedDeviceTypes}` );

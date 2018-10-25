@@ -133,6 +133,10 @@ describe('ConversionReportComponent Test', () => {
       // then
       expect(fromDate).toBe(underTest.conditions.fromDate);
       expect(toDate).toBe(underTest.conditions.toDate);
+
+      expect(mockMomentService.getMomentStartDateOfThisMonth).toHaveBeenCalled();
+      expect(mockMomentService.formatDate).toHaveBeenCalledWith(startDateOfThisMonth);
+      expect(mockMomentService.getDateToday).toHaveBeenCalled();
   });
 
   it('Method ngOnInit SHOULD set report items WHEN called', () => {
@@ -250,7 +254,8 @@ describe('ConversionReportComponent Test', () => {
       let fileName = 'ConversionReport_2018-01-01-2018-01-02';
       let conditions: ConversionReportConditions = new ConversionReportConditions(fromDate, toDate);
       let dataWithFlattenedParameters: { [index: number]: Object } = ['test'];
-      let dataForExport: { [index: number]: Object } = ['dataForExport']
+      let dataForExport: { [index: number]: Object } = ['dataForExport'];
+      let conversionReports: ConversionReport[];
       spyOn(underTest, 'getConditions').and.returnValue(conditions);
       spyOn(underTest, 'addAllParametersNameToHeader').and.stub();
       spyOn(underTest, 'flattenParametersOf').and.returnValue(dataWithFlattenedParameters);
@@ -261,6 +266,10 @@ describe('ConversionReportComponent Test', () => {
       underTest.exportConversionReportDataToCSV();
 
       // then
+      expect(underTest.getConditions).toHaveBeenCalled();
+      expect(underTest.addAllParametersNameToHeader).toHaveBeenCalledWith(conversionReports);
+      expect(underTest.flattenParametersOf).toHaveBeenCalledWith(conversionReports);
+      expect(underTest.addHeadersToExportData).toHaveBeenCalledWith(dataWithFlattenedParameters, fixedExportHeaders);
       expect(mockFileService.downloadCSVFile).toHaveBeenCalledWith(dataForExport, fileName);
   });
 
