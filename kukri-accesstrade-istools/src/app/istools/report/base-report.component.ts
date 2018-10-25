@@ -25,8 +25,8 @@ import {
     LocalizationService,
     MerchantAccountService,
     PublisherAccountService,
-    MerchantCampaignService,
-    PublisherSiteService
+    CampaignService,
+    SiteService
 } from '../../shared/services';
 
 export class BaseReportComponent {
@@ -74,8 +74,8 @@ export class BaseReportComponent {
         protected fileService: FileService,
         protected merchantAccountService: MerchantAccountService,
         protected publisherAccountService: PublisherAccountService,
-        protected merchantCampaignService: MerchantCampaignService,
-        protected publisherSiteService: PublisherSiteService
+        protected campaignService: CampaignService,
+        protected siteService: SiteService
     ) {
     }
 
@@ -111,7 +111,7 @@ export class BaseReportComponent {
 
     loadCampaigns( inputCondition: string ) {
         this.isLoading = true;
-        this.merchantCampaignService.getMerchantCampaigns( inputCondition )
+        this.campaignService.getCampaigns( inputCondition )
         .subscribe( campaignNames => {
             this.campaignNames = campaignNames;
             this.isLoading = false;
@@ -124,7 +124,7 @@ export class BaseReportComponent {
 
     loadSites( inputCondition: string ) {
         this.isLoading = true;
-        this.publisherSiteService.getPublisherSites( inputCondition )
+        this.siteService.getSites( inputCondition )
         .subscribe( siteNames => {
             this.siteNames = siteNames;
             this.isLoading = false;

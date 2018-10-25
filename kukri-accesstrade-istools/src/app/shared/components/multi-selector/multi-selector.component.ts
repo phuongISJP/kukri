@@ -19,22 +19,22 @@ export class MultiSelectorComponent {
     inputCondition: string = '';
     minimumCharacterLength: number = 3;
 
-    select(selectedItem: Item): void {
-        for (let i:number = 0; i < this.selectedItemGroup.length; i++) {
-            if (selectedItem.value == this.selectedItemGroup[i].value) {
+    select( selectedItem: Item ): void {
+        for ( let i: number = 0; i < this.selectedItemGroup.length; i++ ) {
+            if ( selectedItem.value == this.selectedItemGroup[ i ].value ) {
                 return;
             }
         }
 
-        this.selectedItemGroup.push(selectedItem);
-        this.onItemChanged.emit(this.selectedItemGroup);
+        this.selectedItemGroup.push( selectedItem );
+        this.onItemChanged.emit( this.selectedItemGroup );
     }
 
-    remove(removedItem: Item): void {
-        for (let i:number = 0; i < this.selectedItemGroup.length; i++) {
-            if (removedItem.value == this.selectedItemGroup[i].value) {
-                this.selectedItemGroup.splice(i, 1);
-                this.onItemChanged.emit(this.selectedItemGroup);
+    remove( removedItem: Item ): void {
+        for ( let i: number = 0; i < this.selectedItemGroup.length; i++ ) {
+            if ( removedItem.value == this.selectedItemGroup[ i ].value ) {
+                this.selectedItemGroup.splice( i, 1 );
+                this.onItemChanged.emit( this.selectedItemGroup );
 
                 break;
             }
@@ -44,12 +44,12 @@ export class MultiSelectorComponent {
     searchItemGroup(): void {
         this.inputCondition = this.inputCondition.trim();
 
-        if (this.inputCondition.length >= this.minimumCharacterLength) {
-            this.onSearchItemGroup.emit(this.inputCondition);
+        if ( this.inputCondition.length >= this.minimumCharacterLength ) {
+            this.onSearchItemGroup.emit( this.inputCondition );
 
-            if (document.getElementById(this.elementId).classList.contains('open')) {
+            if ( document.getElementById( this.elementId ).classList.contains( 'open' ) ) {
                 event.stopPropagation();
             }
-        }​
+        }
     }
 }

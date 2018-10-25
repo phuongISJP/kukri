@@ -15,7 +15,7 @@ export class PublisherAccountService {
      * Get publisher accounts from Gurkha API
      * @returns {Observable<any>}
      */
-    getPublisherAccounts(inputCondition: string): Observable<any> {
+    getPublisherAccounts( inputCondition: string ): Observable<any> {
         let parameters: string[] = [
             `searchKeyword=${inputCondition}`];
         return this.apiService.getData( publisherPath + `?${parameters.join( apiParamSeparator )}` );

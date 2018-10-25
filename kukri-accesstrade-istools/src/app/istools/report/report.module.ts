@@ -9,8 +9,8 @@ import {
     CheckboxService,
     MerchantAccountService,
     PublisherAccountService,
-    MerchantCampaignService,
-    PublisherSiteService,
+    CampaignService,
+    SiteService,
     ReportService,
     ApiService,
     StringService,
@@ -26,7 +26,7 @@ import { CheckboxFilterPipe, CheckboxNamesPipe, ItemValuesPipe } from '../../sha
         RouterModule,
         ConversionReportModule
     ],
-    providers: [ DateRangePickerService, MomentService, LocalizationService, FileService, CheckboxService, MerchantAccountService, PublisherAccountService, MerchantCampaignService, PublisherSiteService, ReportService, ApiService, StringService, JwtService, CheckboxFilterPipe, CheckboxNamesPipe, ItemValuesPipe ],
+    providers: [ DateRangePickerService, MomentService, LocalizationService, FileService, CheckboxService, MerchantAccountService, PublisherAccountService, CampaignService, SiteService, ReportService, ApiService, StringService, JwtService, CheckboxFilterPipe, CheckboxNamesPipe, ItemValuesPipe ],
     declarations: [ReportComponent],
     exports: [ReportComponent]
 })

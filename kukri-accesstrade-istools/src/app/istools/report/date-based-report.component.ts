@@ -1,7 +1,7 @@
 import { BaseReportComponent } from './base-report.component';
 import { DateRangePickerService, MomentService, MerchantAccountService,
-    PublisherAccountService, MerchantCampaignService,
-    PublisherSiteService } from '../../shared/services';
+    PublisherAccountService, CampaignService,
+    SiteService } from '../../shared/services';
 import { LocalizationService } from '../../shared/services/common/localization.service';
 import { FileService } from '../../shared/services/common/file.service';
 
@@ -17,9 +17,9 @@ export class DateBasedReportComponent extends BaseReportComponent {
         protected fileService: FileService,
         protected merchantAccountService: MerchantAccountService,
         protected publisherAccountService: PublisherAccountService,
-        protected merchantCampaignService: MerchantCampaignService,
-        protected publisherSiteService: PublisherSiteService) {
-        super( localizationService, fileService, merchantAccountService, publisherAccountService, merchantCampaignService, publisherSiteService );
+        protected campaignService: CampaignService,
+        protected siteService: SiteService) {
+        super( localizationService, fileService, merchantAccountService, publisherAccountService, campaignService, siteService );
     }
 
     initDateRangePicker( fromDate: string, toDate: string ) {

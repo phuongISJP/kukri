@@ -15,5 +15,5 @@ export * from './local-storage.service';
 export * from './custom-error-handler.service';
 export * from './merchant.account.service';
 export * from './publisher.account.service';
-export * from './merchant.campaign.service';
-export * from './publisher.site.service';
+export * from './campaign.service';
+export * from './site.service';

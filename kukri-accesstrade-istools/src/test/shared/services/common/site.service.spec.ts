@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { MerchantCampaignService, ApiService } from '../../../../app';
+import { SiteService, ApiService } from '../../../../app';
 import { Observable } from 'rxjs/Observable';
 
 export class MockApiService {
@@ -8,29 +8,29 @@ export class MockApiService {
     }
 }
 
-describe('MerchantCampaignService Test', () => {
-  let underTest: MerchantCampaignService;
+describe('SiteService Test', () => {
+  let underTest: SiteService;
   let mockApiService = new MockApiService();
 
   beforeEach(() => {
       TestBed.configureTestingModule({
-          providers: [MerchantCampaignService,
+          providers: [SiteService,
               { provide: ApiService, useValue: mockApiService }]
       });
   });
 
-  beforeEach(inject([MerchantCampaignService], (
-          merchantCampaignService: MerchantCampaignService) => {
-      underTest = merchantCampaignService;
+  beforeEach(inject([SiteService], (
+          siteService: SiteService) => {
+      underTest = siteService;
   }));
 
-  it('Method getMerchantCampaigns SHOULD return correct data WHEN called', () => {
+  it('Method getSites SHOULD return correct data WHEN called', () => {
       // given
       let keyword = 'accesstrade';
-      let expected = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade';
+      let expected = '/v1/staff/sites/names-ids?searchKeyword=accesstrade';
 
       // when
-      let actual = underTest.getMerchantCampaigns(keyword);
+      let actual = underTest.getSites(keyword);
 
       // then
       actual.subscribe(value => {

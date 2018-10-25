@@ -22,14 +22,14 @@ describe('MultilineNumberValidatorDirective Test', () => {
       let control = new FormControl();
       let value = '1\n2\n3';
       control.setValue(value);
-      spyOn(underTest, 'isValidateValue').and.returnValue(true);
+      spyOn(underTest, 'isValid').and.returnValue(true);
 
       // when
       let actual = underTest.validate(control);
 
       // then
       expect(actual).toBeNull();
-      expect(underTest.isValidateValue).toHaveBeenCalledWith(value);
+      expect(underTest.isValid).toHaveBeenCalledWith(value);
   });
 
   it('Method validate SHOULD return value WHEN given FormControl is invalid', () => {
@@ -37,7 +37,7 @@ describe('MultilineNumberValidatorDirective Test', () => {
       let control = new FormControl();
       let value = '1\n2\n3';
       control.setValue(value);
-      spyOn(underTest, 'isValidateValue').and.returnValue(false);
+      spyOn(underTest, 'isValid').and.returnValue(false);
 
       // when
       let actual = underTest.validate(control);
@@ -45,100 +45,100 @@ describe('MultilineNumberValidatorDirective Test', () => {
       // then
       expect(actual).not.toBeNull();
       expect(actual).toEqual({'numericalInvalid': {value: value}});
-      expect(underTest.isValidateValue).toHaveBeenCalledWith(value);
+      expect(underTest.isValid).toHaveBeenCalledWith(value);
   });
 
-  it('Method isValidateValue SHOULD return true WHEN given value is null', () => {
+  it('Method isValid SHOULD return true WHEN given value is null', () => {
       // given
       let value = null;
       let expected = true;
 
       // when
-      let actual = underTest.isValidateValue(value);
+      let actual = underTest.isValid(value);
 
       // then
       Assert.assertSame(expected, actual);
   });
 
-  it('Method isValidateValue SHOULD return true WHEN given value is empty', () => {
+  it('Method isValid SHOULD return true WHEN given value is empty', () => {
       // given
       let value = '';
       let expected = true;
 
       // when
-      let actual = underTest.isValidateValue(value);
+      let actual = underTest.isValid(value);
 
       // then
       Assert.assertSame(expected, actual);
   });
 
-  it('Method isValidateValue SHOULD return true WHEN given value is single number', () => {
+  it('Method isValid SHOULD return true WHEN given value is single number', () => {
       // given
       let value = '1';
       let expected = true;
 
       // when
-      let actual = underTest.isValidateValue(value);
+      let actual = underTest.isValid(value);
 
       // then
       Assert.assertSame(expected, actual);
   });
 
-  it('Method isValidateValue SHOULD return false WHEN given value is single string', () => {
+  it('Method isValid SHOULD return false WHEN given value is single string', () => {
       // given
       let value = 'a';
       let expected = false;
 
       // when
-      let actual = underTest.isValidateValue(value);
+      let actual = underTest.isValid(value);
 
       // then
       Assert.assertSame(expected, actual);
   });
 
-  it('Method isValidateValue SHOULD return true WHEN given value is multiline number and empty', () => {
+  it('Method isValid SHOULD return true WHEN given value is multiline number and empty', () => {
       // given
       let value = '1\n2\n';
       let expected = true;
 
       // when
-      let actual = underTest.isValidateValue(value);
+      let actual = underTest.isValid(value);
 
       // then
       Assert.assertSame(expected, actual);
   });
 
-  it('Method isValidateValue SHOULD return true WHEN given value is multiline number', () => {
+  it('Method isValid SHOULD return true WHEN given value is multiline number', () => {
       // given
       let value = '1\n256';
       let expected = true;
 
       // when
-      let actual = underTest.isValidateValue(value);
+      let actual = underTest.isValid(value);
 
       // then
       Assert.assertSame(expected, actual);
   });
 
-  it('Method isValidateValue SHOULD return false WHEN given value is multiline number and string', () => {
+  it('Method isValid SHOULD return false WHEN given value is multiline number and string', () => {
       // given
       let value = '1\nb';
       let expected = false;
 
       // when
-      let actual = underTest.isValidateValue(value);
+      let actual = underTest.isValid(value);
 
       // then
       Assert.assertSame(expected, actual);
   });
 
-  it('Method isValidateValue SHOULD return false WHEN given value is multiline number and string', () => {
+  it('Method isValid SHOULD return false WHEN given value is multiline number and string', () => {
       // given
       let value = 'a\nb';
       let expected = false;
 
       // when
-      let actual = underTest.isValidateValue(value);
+      let actual = underTest.isValid(value);
 
       // then
       Assert.assertSame(expected, actual);

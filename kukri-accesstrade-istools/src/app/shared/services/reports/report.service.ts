@@ -49,92 +49,29 @@ export class ReportService {
             `toDate=` + this.createDateParameter( conditions.toDate ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
-        if ( conditions.conversionIds && conditions.conversionIds.length > 0 ) {
-            let conversionIds: string = conditions.conversionIds.replace( /\n/gi, apiParamValueSeparator );
-            parameters.push( `conversionIds=${conversionIds}` );
-        }
+        this.createConversionIdsParameter( conditions.conversionIds, parameters );
 
-        if ( selectedStatuses && selectedStatuses.length > 0 ) {
-            let conversionStatuses: string = this.checkboxNamesPipe.transform( selectedStatuses, apiParamValueSeparator );
-            parameters.push( `conversionStatuses=${conversionStatuses}` );
-        }
+        this.createSelectedStatusesParameter( selectedStatuses, parameters );
 
-        let merchantIds: string = '';
-        if ( conditions.merchantIds && conditions.merchantIds.length > 0 ) {
-            merchantIds += conditions.merchantIds.replace( /\n/gi, apiParamValueSeparator );
-        }
-        if ( selectedMerchants && selectedMerchants.length > 0 ) {
-            merchantIds += merchantIds.length > 0 ?
-                    apiParamValueSeparator + selectedMerchants : selectedMerchants;
-        }
-        if ( merchantIds.length > 0 ) {
-            parameters.push( `merchantIds=${merchantIds}` );
-        }
+        this.createMerchantIdsParameter( conditions.merchantIds, selectedMerchants, parameters );
 
-        let publisherIds: string = '';
-        if ( conditions.publisherIds && conditions.publisherIds.length > 0 ) {
-            publisherIds += conditions.publisherIds.replace( /\n/gi, apiParamValueSeparator );
-        }
-        if ( selectedPublishers && selectedPublishers.length > 0 ) {
-            publisherIds += publisherIds.length > 0 ?
-                    apiParamValueSeparator + selectedPublishers : selectedPublishers;
-        }
-        if ( publisherIds.length > 0 ) {
-            parameters.push( `publisherIds=${publisherIds}` );
-        }
+        this.createPublisherIdsParameter( conditions.publisherIds, selectedPublishers, parameters );
 
-        let campaignIds: string = '';
-        if ( conditions.campaignIds && conditions.campaignIds.length > 0 ) {
-            campaignIds += conditions.campaignIds.replace( /\n/gi, apiParamValueSeparator );
-        }
-        if ( selectedCampaigns && selectedCampaigns.length > 0 ) {
-            campaignIds += campaignIds.length > 0 ?
-                    apiParamValueSeparator + selectedCampaigns : selectedCampaigns;
-        }
-        if ( campaignIds.length > 0 ) {
-            parameters.push( `campaignIds=${campaignIds}` );
-        }
+        this.createCampaignIdsParameter( conditions.campaignIds, selectedCampaigns, parameters );
 
-        let siteIds: string = '';
-        if ( conditions.siteIds && conditions.siteIds.length > 0 ) {
-            siteIds += conditions.siteIds.replace( /\n/gi, apiParamValueSeparator );
-        }
-        if ( selectedSites && selectedSites.length > 0 ) {
-            siteIds += siteIds.length > 0 ? apiParamValueSeparator + selectedSites : selectedSites;
-        }
-        if ( siteIds.length > 0 ) {
-            parameters.push( `siteIds=${siteIds}` );
-        }
+        this.createSiteIdsParameter( conditions.siteIds, selectedSites, parameters );
 
-        if ( conditions.transactionIds && conditions.transactionIds.length > 0 ) {
-            let transactionIds = conditions.transactionIds.replace( /\n/gi, apiParamValueSeparator );
-            parameters.push( `transactionIds=${transactionIds}` );
-        }
+        this.createTransactionIdsParameter( conditions.transactionIds, parameters );
 
-        if ( conditions.productIds && conditions.productIds.length > 0 ) {
-            let productIds = conditions.productIds.replace( /\n/gi, apiParamValueSeparator );
-            parameters.push( `productIds=${productIds}` );
-        }
+        this.createProductIdsParameter( conditions.productIds, parameters );
 
-        if ( conditions.creativeIds && conditions.creativeIds.length > 0 ) {
-            let creativeIds = conditions.creativeIds.replace( /\n/gi, apiParamValueSeparator );
-            parameters.push( `creativeIds=${creativeIds}` );
-        }
+        this.createCreativeIdsParameter( conditions.creativeIds, parameters );
 
-        if ( conditions.resultIds && conditions.resultIds.length > 0 ) {
-            let resultIds = conditions.resultIds.replace( /\n/gi, apiParamValueSeparator );
-            parameters.push( `resultIds=${resultIds}` );
-        }
+        this.createResultIdsParameter( conditions.resultIds, parameters );
 
-        if ( conditions.ranks && conditions.ranks.length > 0 ) {
-            let ranks = conditions.ranks.replace( /\n/gi, apiParamValueSeparator );
-            parameters.push( `ranks=${ranks}` );
-        }
+        this.createRanksParameter( conditions.ranks, parameters );
 
-        if ( selectedDeviceTypes && selectedDeviceTypes.length > 0 ) {
-            let deviceTypes: string = this.checkboxNamesPipe.transform( selectedDeviceTypes, apiParamValueSeparator );
-            parameters.push( `deviceTypes=${deviceTypes}` );
-        }
+        this.createDeviceTypesParameter( selectedDeviceTypes, parameters );
 
         return this.apiService.getData( `/v1/staff/reports/conversion?${parameters.join( apiParamSeparator )}` );
     }
@@ -159,6 +96,13 @@ export class ReportService {
     }
 
     /**
+     * Made public for testing.
+     */
+    getTimeZone(): string {
+        return env.timeZone;
+    }
+
+    /**
      * returns encoded string.
      * @param {string} str - the string to encode
      * @return encoded string
@@ -170,9 +114,177 @@ export class ReportService {
     }
 
     /**
-     * Made public for testing.
+     * create conversion IDs parameter
+     * @param {string} conversionIds - the conversion IDs
+     * @param {string[]} parameters - the collected parameters
      */
-    getTimeZone(): string {
-        return env.timeZone;
+    createConversionIdsParameter( conversionIds: string, parameters: string[] ) {
+        if ( conversionIds && conversionIds.length > 0 ) {
+            let formattedConversionIds: string = conversionIds.replace( /\n/gi, apiParamValueSeparator );
+            parameters.push( `conversionIds=${formattedConversionIds}` );
+        }
+    }
+
+    /**
+     * create selected statuses parameter
+     * @param {Checkbox[]} selectedStatuses - the selected statuses
+     * @param {string[]} parameters - the collected parameters
+     */
+    createSelectedStatusesParameter( selectedStatuses: Checkbox[], parameters: string[] ) {
+        if ( selectedStatuses && selectedStatuses.length > 0 ) {
+            let formattedConversionStatuses: string = this.checkboxNamesPipe.transform( selectedStatuses, apiParamValueSeparator );
+            parameters.push( `conversionStatuses=${formattedConversionStatuses}` );
+        }
+    }
+
+    /**
+     * create merchant IDs parameter
+     * @param {string} merchantIds - the merchant IDs
+     * @param {string} selectedMerchants - the selected merchants
+     * @param {string[]} parameters - the collected parameters
+     */
+    createMerchantIdsParameter( merchantIds: string, selectedMerchants: string, parameters: string[] ) {
+        let formattedMerchantIds: string = '';
+        if ( merchantIds && merchantIds.length > 0 ) {
+            formattedMerchantIds += merchantIds.replace( /\n/gi, apiParamValueSeparator );
+        }
+        if ( selectedMerchants && selectedMerchants.length > 0 ) {
+            formattedMerchantIds += formattedMerchantIds.length > 0 ?
+                    apiParamValueSeparator + selectedMerchants : selectedMerchants;
+        }
+        if ( formattedMerchantIds.length > 0 ) {
+            parameters.push( `merchantIds=${formattedMerchantIds}` );
+        }
+    }
+
+    /**
+     * create publisher IDs parameter
+     * @param {string} - the publisher IDs
+     * @param {string} selectedPublishers - the selected publishers
+     * @param {string[]} parameters - the collected parameters
+     */
+    createPublisherIdsParameter( publisherIds: string, selectedPublishers: string, parameters: string[] ) {
+        let formattedPublisherIds: string = '';
+        if ( publisherIds && publisherIds.length > 0 ) {
+            formattedPublisherIds += publisherIds.replace( /\n/gi, apiParamValueSeparator );
+        }
+        if ( selectedPublishers && selectedPublishers.length > 0 ) {
+            formattedPublisherIds += formattedPublisherIds.length > 0 ?
+                    apiParamValueSeparator + selectedPublishers : selectedPublishers;
+        }
+        if ( formattedPublisherIds.length > 0 ) {
+            parameters.push( `publisherIds=${formattedPublisherIds}` );
+        }
+    }
+
+    /**
+     * create campaign IDs parameter
+     * @param {string} campaignIds - the campaign IDs
+     * @param {string} selectedCampaigns - the selected campaigns
+     * @param {string[]} parameters - the collected parameters
+     */
+    createCampaignIdsParameter( campaignIds: string, selectedCampaigns: string, parameters: string[] ) {
+        let formattedCampaignIds: string = '';
+        if ( campaignIds && campaignIds.length > 0 ) {
+            formattedCampaignIds += campaignIds.replace( /\n/gi, apiParamValueSeparator );
+        }
+        if ( selectedCampaigns && selectedCampaigns.length > 0 ) {
+            formattedCampaignIds += formattedCampaignIds.length > 0 ?
+                    apiParamValueSeparator + selectedCampaigns : selectedCampaigns;
+        }
+        if ( formattedCampaignIds.length > 0 ) {
+            parameters.push( `campaignIds=${formattedCampaignIds}` );
+        }
+    }
+
+    /**
+     * create site IDs parameter
+     * @param {string} siteIds - the site IDs
+     * @param {string} selectedSites - the selected dites
+     * @param {string[]} parameters - the collected parameters
+     */
+    createSiteIdsParameter( siteIds: string, selectedSites: string, parameters: string[] ) {
+        let formattedSiteIds: string = '';
+        if ( siteIds && siteIds.length > 0 ) {
+            formattedSiteIds += siteIds.replace( /\n/gi, apiParamValueSeparator );
+        }
+        if ( selectedSites && selectedSites.length > 0 ) {
+            formattedSiteIds += formattedSiteIds.length > 0 ? apiParamValueSeparator + selectedSites : selectedSites;
+        }
+        if ( formattedSiteIds.length > 0 ) {
+            parameters.push( `siteIds=${formattedSiteIds}` );
+        }
+    }
+
+    /**
+     * create transaction IDs parameter
+     * @param {string} transactionIds - the transaction IDs
+     * @param {string[]} parameters - the collected parameters
+     */
+    createTransactionIdsParameter( transactionIds: string, parameters: string[] ) {
+        if ( transactionIds && transactionIds.length > 0 ) {
+            let formattedTransactionIds = transactionIds.replace( /\n/gi, apiParamValueSeparator );
+            parameters.push( `transactionIds=${formattedTransactionIds}` );
+        }
+    }
+
+    /**
+     * create product IDs parameter
+     * @param {string} productIds - the product IDs
+     * @param {string[]} parameters - the collected parameters
+     */
+    createProductIdsParameter( productIds: string, parameters: string[] ) {
+        if ( productIds && productIds.length > 0 ) {
+            let formattedProductIds = productIds.replace( /\n/gi, apiParamValueSeparator );
+            parameters.push( `productIds=${formattedProductIds}` );
+        }
+    }
+
+    /**
+     * create creative IDs parameter
+     * @param {string} creativeIds - the creative IDs
+     * @param {string[]} parameters - the collected parameters
+     */
+    createCreativeIdsParameter( creativeIds: string, parameters: string[] ) {
+        if ( creativeIds && creativeIds.length > 0 ) {
+            let formattedCreativeIds = creativeIds.replace( /\n/gi, apiParamValueSeparator );
+            parameters.push( `creativeIds=${formattedCreativeIds}` );
+        }
+    }
+
+    /**
+     * create result IDs parameter
+     * @param {string} resultIds - the result IDs
+     * @param {string[]} parameters - the collected parameters
+     */
+    createResultIdsParameter( resultIds: string, parameters: string[] ) {
+        if ( resultIds && resultIds.length > 0 ) {
+            let formattedResultIds = resultIds.replace( /\n/gi, apiParamValueSeparator );
+            parameters.push( `resultIds=${formattedResultIds}` );
+        }
+    }
+
+    /**
+     * create ranks parameter
+     * @param {string} ranks - the ranks
+     * @param {string[]} parameters - the collected parameters
+     */
+    createRanksParameter( ranks: string, parameters: string[] ) {
+        if ( ranks && ranks.length > 0 ) {
+            let formattedRanks = ranks.replace( /\n/gi, apiParamValueSeparator );
+            parameters.push( `ranks=${formattedRanks}` );
+        }
+    }
+
+    /**
+     * create device types parameter
+     * @param {Checkbox[]} selectedDeviceTypes - the selected device types
+     * @param {string[]} parameters - the collected parameters
+     */
+    createDeviceTypesParameter( selectedDeviceTypes: Checkbox[], parameters: string[] ) {
+        if ( selectedDeviceTypes && selectedDeviceTypes.length > 0 ) {
+            let formattedDeviceTypes: string = this.checkboxNamesPipe.transform( selectedDeviceTypes, apiParamValueSeparator );
+        parameters.push( `deviceTypes=${formattedDeviceTypes}` );
+        }
     }
 }

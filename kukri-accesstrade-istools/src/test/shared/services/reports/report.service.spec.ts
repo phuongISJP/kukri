@@ -73,6 +73,429 @@ describe('ReportService Test', () => {
       Assert.assertSame(expected, actual);
   });
 
+  it('Method createConversionIdsParameter SHOULD create correct parameters WHEN given conversion IDs', () => {
+      // given
+      let conversionIds: string = '1\n2\n3';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'conversionIds=1|2|3' ];
+
+      // when
+      underTest.createConversionIdsParameter( conversionIds, parameters);
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createConversionIdsParameter SHOULD create empty parameters WHEN given empty conversion IDs', () => {
+      // given
+      let conversionIds: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createConversionIdsParameter( conversionIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createSelectedStatusesParameter SHOULD create correct parameters WHEN given selected conversion statuses', () => {
+      // given
+      let selectedStatuses: Checkbox[] = [ new Checkbox( 'Pending', true ),
+                                           new Checkbox( 'Approved', true ),
+                                           new Checkbox( 'Rejected', false ) ];
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'conversionStatuses=Pending|Approved|' ];
+
+      // when
+      underTest.createSelectedStatusesParameter( selectedStatuses, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createSelectedStatusesParameter SHOULD create empty parameters WHEN given empty selected conversion statuses', () => {
+      // given
+      let selectedStatuses: Checkbox[] = [];
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createSelectedStatusesParameter( selectedStatuses, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createMerchantIdsParameter SHOULD create correct parameters WHEN given merchant IDs and selected merchants', () => {
+      // given
+      let merchantIds: string = '1\n2\n3';
+      let selectedMerchants: string = '10|15';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'merchantIds=1|2|3|10|15' ];
+
+      // when
+      underTest.createMerchantIdsParameter( merchantIds, selectedMerchants, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createMerchantIdsParameter SHOULD create correct parameters WHEN given merchant IDs and empty selected merchants', () => {
+      // given
+      let merchantIds: string = '1\n2\n3';
+      let selectedMerchants: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'merchantIds=1|2|3' ];
+
+      // when
+      underTest.createMerchantIdsParameter( merchantIds, selectedMerchants, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createMerchantIdsParameter SHOULD create correct parameters WHEN given empty merchant IDs and selected merchants', () => {
+      // given
+      let merchantIds: string = '';
+      let selectedMerchants: string = '10|15';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'merchantIds=10|15' ];
+
+      // when
+      underTest.createMerchantIdsParameter( merchantIds, selectedMerchants, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createMerchantIdsParameter SHOULD create empty parameters WHEN given empty merchant IDs and empty selected merchants', () => {
+      // given
+      let merchantIds: string = '';
+      let selectedMerchants: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createMerchantIdsParameter( merchantIds, selectedMerchants, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createPublisherIdsParameter SHOULD create correct parameters WHEN given publisher IDs and selected publishers', () => {
+      // given
+      let publisherIds: string = '1\n2\n3';
+      let selectedPublishers: string = '10|15';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'publisherIds=1|2|3|10|15' ];
+
+      // when
+      underTest.createPublisherIdsParameter( publisherIds, selectedPublishers, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createPublisherIdsParameter SHOULD create correct parameters WHEN given publisher IDs and empty selected publishers', () => {
+      // given
+      let publisherIds: string = '1\n2\n3';
+      let selectedPublishers: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'publisherIds=1|2|3' ];
+
+      // when
+      underTest.createPublisherIdsParameter( publisherIds, selectedPublishers, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createPublisherIdsParameter SHOULD create correct parameters WHEN given empty publisher IDs and selected publishers', () => {
+      // given
+      let publisherIds: string = '';
+      let selectedPublishers: string = '10|15';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'publisherIds=10|15' ];
+
+      // when
+      underTest.createPublisherIdsParameter( publisherIds, selectedPublishers, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createPublisherIdsParameter SHOULD create empty parameters WHEN given empty publisher IDs and empty selected publishers', () => {
+      // given
+      let publisherIds: string = '';
+      let selectedPublishers: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createPublisherIdsParameter( publisherIds, selectedPublishers, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createCampaignIdsParameter SHOULD create correct parameters WHEN given campaign IDs and selected campaigns', () => {
+      // given
+      let campaignIds: string = '1\n2\n3';
+      let selectedCampaigns: string = '10|15';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'campaignIds=1|2|3|10|15' ];
+
+      // when
+      underTest.createCampaignIdsParameter( campaignIds, selectedCampaigns, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createCampaignIdsParameter SHOULD create correct parameters WHEN given campaign IDs and empty selected campaigns', () => {
+      // given
+      let campaignIds: string = '1\n2\n3';
+      let selectedCampaigns: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'campaignIds=1|2|3' ];
+
+      // when
+      underTest.createCampaignIdsParameter( campaignIds, selectedCampaigns, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createCampaignIdsParameter SHOULD create correct parameters WHEN given empty campaign IDs and selected campaigns', () => {
+      // given
+      let campaignIds: string = '';
+      let selectedCampaigns: string = '10|15';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'campaignIds=10|15' ];
+
+      // when
+      underTest.createCampaignIdsParameter( campaignIds, selectedCampaigns, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createCampaignIdsParameter SHOULD create empty parameters WHEN given empty campaign IDs and empty selected campaigns', () => {
+      // given
+      let campaignIds: string = '';
+      let selectedCampaigns: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createCampaignIdsParameter( campaignIds, selectedCampaigns, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createSiteIdsParameter SHOULD create correct parameters WHEN given site IDs and selected sites', () => {
+      // given
+      let siteIds: string = '1\n2\n3';
+      let selectedSites: string = '10|15';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'siteIds=1|2|3|10|15' ];
+
+      // when
+      underTest.createSiteIdsParameter( siteIds, selectedSites, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createSiteIdsParameter SHOULD create correct parameters WHEN given site IDs and empty selected sites', () => {
+      // given
+      let siteIds: string = '1\n2\n3';
+      let selectedSites: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'siteIds=1|2|3' ];
+
+      // when
+      underTest.createSiteIdsParameter( siteIds, selectedSites, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createSiteIdsParameter SHOULD create correct parameters WHEN given empty site IDs and selected sites', () => {
+      // given
+      let siteIds: string = '';
+      let selectedSites: string = '10|15';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'siteIds=10|15' ];
+
+      // when
+      underTest.createSiteIdsParameter( siteIds, selectedSites, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createSiteIdsParameter SHOULD create empty parameters WHEN given empty site IDs and empty selected sites', () => {
+      // given
+      let siteIds: string = '';
+      let selectedSites: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createSiteIdsParameter( siteIds, selectedSites, parameters );
+
+      //
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createTransactionIdsParameter SHOULD create correct parameters WHEN given transaction IDs', () => {
+      // given
+      let transactionIds: string = '1\n2\n3';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'transactionIds=1|2|3' ];
+
+      // when
+      underTest.createTransactionIdsParameter( transactionIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createTransactionIdsParameter SHOULD create empty parameters WHEN given empty transaction IDs', () => {
+      // given
+      let transactionIds: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createTransactionIdsParameter( transactionIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createProductIdsParameter SHOULD create correct parameters WHEN given product IDs', () => {
+      // given
+      let productIds: string = '1\n2\n3';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'productIds=1|2|3' ];
+
+      // when
+      underTest.createProductIdsParameter( productIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createProductIdsParameter SHOULD create empty parameters WHEN given empty product IDs', () => {
+      // given
+      let productIds: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createProductIdsParameter( productIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createCreativeIdsParameter SHOULD create correct parameters WHEN given creative IDs', () => {
+      // given
+      let creativeIds: string = '1\n2\n3';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'creativeIds=1|2|3' ];
+
+      // when
+      underTest.createCreativeIdsParameter( creativeIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createCreativeIdsParameter SHOULD create empty parameters WHEN given empty creative IDs', () => {
+      // given
+      let creativeIds: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createCreativeIdsParameter( creativeIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createResultIdsParameter SHOULD create correct paramters when given result IDs', () => {
+      // given
+      let resultIds: string = '1\n2\n3';
+      let parameters: string[] = []
+      let expectedParameters: string[] = [ 'resultIds=1|2|3' ];
+
+      // when
+      underTest.createResultIdsParameter( resultIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createResultIdsParameter SHOULD create empty paramters when given empty result IDs', () => {
+      // given
+      let resultIds: string = '';
+      let parameters: string[] = []
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createResultIdsParameter( resultIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createRanksParameter SHOULD create correct parameters when given ranks', () => {
+      // given
+      let ranks: string = '1\n2\n3';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'ranks=1|2|3' ];
+
+      // when
+      underTest.createRanksParameter( ranks, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createRanksParameter SHOULD create empty parameters when given empty ranks', () => {
+      // given
+      let ranks: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createRanksParameter( ranks, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createDeviceTypesParameter SHOULD create correct parameters when given selected device types', () => {
+      // given
+      let selectedDeviceTypes: Checkbox[] = [ new Checkbox( 'Android', true ),
+                                              new Checkbox( 'PC', false ),
+                                              new Checkbox( 'Ios', true )];
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'deviceTypes=Android||Ios' ];
+
+      // when
+      underTest.createDeviceTypesParameter( selectedDeviceTypes, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
   it('Method getConversionReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
       // given
       let conditions: ConversionReportConditions =
@@ -81,6 +504,22 @@ describe('ReportService Test', () => {
       let selectedDeviceTypes = [];
       let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
+      let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+                                  'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
+                                  'periodBase=CONVERSION_DATE'];
+
+      spyOn( underTest, 'createConversionIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createMerchantIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createPublisherIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSiteIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createTransactionIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createProductIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createCreativeIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createResultIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createRanksParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createDeviceTypesParameter' ).and.returnValue( parameters );
 
       // when
       let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
@@ -90,6 +529,19 @@ describe('ReportService Test', () => {
       actual.subscribe(value => {
           Assert.assertSame(expected, value);
       });
+
+      expect( underTest.createConversionIdsParameter ).toHaveBeenCalledWith( conditions.conversionIds, parameters );
+      expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
+      expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, '', parameters );
+      expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, '', parameters );
+      expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, '', parameters );
+      expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, '', parameters );
+      expect( underTest.createTransactionIdsParameter ).toHaveBeenCalledWith( conditions.transactionIds, parameters );
+      expect( underTest.createProductIdsParameter ).toHaveBeenCalledWith( conditions.productIds, parameters );
+      expect( underTest.createCreativeIdsParameter ).toHaveBeenCalledWith( conditions.creativeIds, parameters );
+      expect( underTest.createResultIdsParameter ).toHaveBeenCalledWith( conditions.resultIds, parameters );
+      expect( underTest.createRanksParameter ).toHaveBeenCalledWith( conditions.ranks, parameters );
+      expect( underTest.createDeviceTypesParameter ).toHaveBeenCalledWith( selectedDeviceTypes, parameters );
   });
 
   it('Method getConversionReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
@@ -101,6 +553,22 @@ describe('ReportService Test', () => {
       let selectedDeviceTypes = [];
       let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
+      let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+                                  'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
+                                  'periodBase=CONFIRMATION_DATE'];
+
+      spyOn( underTest, 'createConversionIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createMerchantIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createPublisherIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSiteIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createTransactionIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createProductIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createCreativeIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createResultIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createRanksParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createDeviceTypesParameter' ).and.returnValue( parameters );
 
       // when
       let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
@@ -110,469 +578,18 @@ describe('ReportService Test', () => {
       actual.subscribe(value => {
           Assert.assertSame(expected, value);
       });
-  });
 
-  it('Method getConversionReport SHOULD return correct uri WHEN given conversion IDs', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      conditions.conversionIds = '1\n2\n3';
-      let selectedStatuses = [];
-      let selectedDeviceTypes = [];
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&conversionIds=1|2|3';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              '', '', '', selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given selected conversion statuses', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      let selectedStatuses = [new Checkbox('Pending', true), new Checkbox('Approved', true),
-                              new Checkbox('Rejected', false)];
-      let selectedDeviceTypes = [];
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&conversionStatuses=Pending|Approved|';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              '', '', '', selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given merchant IDs', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      conditions.merchantIds = '1\n2\n3';
-      let selectedStatuses = [];
-      let selectedDeviceTypes = [];
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&merchantIds=1|2|3';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              '', '', '', selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given selected merchants', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      let selectedStatuses = [];
-      let selectedDeviceTypes = [];
-      let selectedMerchants = '10|15';
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&merchantIds=10|15';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, selectedMerchants,
-              '', '', '', selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given merchant IDs and selected merchants', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      conditions.merchantIds = '1\n2\n3';
-      let selectedStatuses = [];
-      let selectedDeviceTypes = [];
-      let selectedMerchants = '10|15';
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&merchantIds=1|2|3|10|15';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, selectedMerchants,
-              '', '', '', selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given publisher IDs', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      conditions.publisherIds = '1\n2\n3';
-      let selectedStatuses = [];
-      let selectedDeviceTypes = [];
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&publisherIds=1|2|3';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              '', '', '', selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given selected publishers', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      let selectedStatuses = [];
-      let selectedDeviceTypes = [];
-      let selectedPublishers = '10|15';
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&publisherIds=10|15';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              selectedPublishers, '', '', selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given publisher IDs and selected publishers', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      conditions.publisherIds = '1\n2\n3';
-      let selectedStatuses = [];
-      let selectedDeviceTypes = [];
-      let selectedPublishers = '10|15';
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&publisherIds=1|2|3|10|15';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              selectedPublishers, '', '', selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given campaign IDs', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      conditions.campaignIds = '1\n2\n3';
-      let selectedStatuses = [];
-      let selectedDeviceTypes = [];
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&campaignIds=1|2|3';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              '', '', '', selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given selected campaigns', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      let selectedStatuses = [];
-      let selectedDeviceTypes = [];
-      let selectedCampaigns = '10|15';
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&campaignIds=10|15';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              '', selectedCampaigns, '', selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given campaign IDs and selected campaigns', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      conditions.campaignIds = '1\n2\n3';
-      let selectedStatuses = [];
-      let selectedDeviceTypes = [];
-      let selectedCampaigns = '10|15';
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&campaignIds=1|2|3|10|15';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              '', selectedCampaigns, '', selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given site IDs', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      conditions.siteIds = '1\n2\n3';
-      let selectedStatuses = [];
-      let selectedDeviceTypes = [];
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&siteIds=1|2|3';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              '', '', '', selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given selected sites', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      let selectedStatuses = [];
-      let selectedDeviceTypes = [];
-      let selectedSites = '10|15';
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&siteIds=10|15';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              '', '', selectedSites, selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given site IDs and selected sites', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      conditions.siteIds = '1\n2\n3';
-      let selectedStatuses = [];
-      let selectedDeviceTypes = [];
-      let selectedSites = '10|15';
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&siteIds=1|2|3|10|15';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              '', '', selectedSites, selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given transaction IDs', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      conditions.transactionIds = '1\n2\n3';
-      let selectedStatuses = [];
-      let selectedDeviceTypes = [];
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&transactionIds=1|2|3';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              '', '', '', selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given product IDs', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      conditions.productIds = '1\n2\n3';
-      let selectedStatuses = [];
-      let selectedDeviceTypes = [];
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&productIds=1|2|3';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              '', '', '', selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given creative IDs', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      conditions.creativeIds = '1\n2\n3';
-      let selectedStatuses = [];
-      let selectedDeviceTypes = [];
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&creativeIds=1|2|3';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              '', '', '', selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given result IDs', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      conditions.resultIds = '1\n2\n3';
-      let selectedStatuses = [];
-      let selectedDeviceTypes = [];
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&resultIds=1|2|3';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              '', '', '', selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given ranks', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      conditions.ranks = '1\n2\n3';
-      let selectedStatuses = [];
-      let selectedDeviceTypes = [];
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&ranks=1|2|3';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              '', '', '', selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given selected device types', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      let selectedStatuses = [];
-      let selectedDeviceTypes = [new Checkbox('Android', true), new Checkbox('PC', false),
-                                 new Checkbox('Ios', true)];
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&deviceTypes=Android||Ios';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              '', '', '', selectedDeviceTypes);
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
-  });
-
-  it('Method getConversionReport SHOULD return correct uri WHEN given all conditions', () => {
-      // given
-      let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
-      conditions.conversionIds = '1\n2';
-      conditions.merchantIds = '3\n4\n5';
-      conditions.publisherIds = '6';
-      conditions.campaignIds = '7\n8';
-      conditions.siteIds = '9';
-      conditions.transactionIds = 'tId1\ntId2\ntId3';
-      conditions.productIds = '10\n11\n12';
-      conditions.creativeIds = '13';
-      conditions.ranks = '14\n15';
-
-      let selectedStatuses = [new Checkbox('Pending', true), new Checkbox('Approved', true),
-                              new Checkbox('Rejected', false)];
-      let selectedDeviceTypes = [new Checkbox('Android', true), new Checkbox('PC', false),
-                                 new Checkbox('Ios', true)];
-      let selectedMerchantIds = '100|101';
-      let selectedPublisherIds = '102';
-      let selectedCampaignIds = '103|104|105';
-      let selectedSiteIds = '106';
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE'
-          + '&conversionIds=1|2&conversionStatuses=Pending|Approved|&merchantIds=3|4|5|100|101'
-          + '&publisherIds=6|102&campaignIds=7|8|103|104|105&siteIds=9|106'
-          + '&transactionIds=tId1|tId2|tId3&productIds=10|11|12&creativeIds=13&ranks=14|15'
-          + '&deviceTypes=Android||Ios';
-
-      // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses,
-          selectedMerchantIds, selectedPublisherIds, selectedCampaignIds,
-          selectedSiteIds, selectedDeviceTypes );
-
-      // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
-      });
+      expect( underTest.createConversionIdsParameter ).toHaveBeenCalledWith( conditions.conversionIds, parameters );
+      expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
+      expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, '', parameters );
+      expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, '', parameters );
+      expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, '', parameters );
+      expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, '', parameters );
+      expect( underTest.createTransactionIdsParameter ).toHaveBeenCalledWith( conditions.transactionIds, parameters );
+      expect( underTest.createProductIdsParameter ).toHaveBeenCalledWith( conditions.productIds, parameters );
+      expect( underTest.createCreativeIdsParameter ).toHaveBeenCalledWith( conditions.creativeIds, parameters );
+      expect( underTest.createResultIdsParameter ).toHaveBeenCalledWith( conditions.resultIds, parameters );
+      expect( underTest.createRanksParameter ).toHaveBeenCalledWith( conditions.ranks, parameters );
+      expect( underTest.createDeviceTypesParameter ).toHaveBeenCalledWith( selectedDeviceTypes, parameters );
   });
 });

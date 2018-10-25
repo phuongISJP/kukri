@@ -15,8 +15,8 @@ import {
     CheckboxService,
     MerchantAccountService,
     PublisherAccountService,
-    MerchantCampaignService,
-    PublisherSiteService,
+    CampaignService,
+    SiteService,
     ReportService
 } from '../../../shared/services';
 import {
@@ -61,12 +61,12 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             protected itemValuesPipe: ItemValuesPipe,
             protected merchantAccountService: MerchantAccountService,
             protected publisherAccountService: PublisherAccountService,
-            protected merchantCampaignService: MerchantCampaignService,
-            protected publisherSiteService: PublisherSiteService,
+            protected campaignService: CampaignService,
+            protected siteService: SiteService,
             protected reportService: ReportService) {
         super( dateRangePickerService, momentService, localizationService, fileService,
-                merchantAccountService, publisherAccountService, merchantCampaignService,
-                publisherSiteService );
+                merchantAccountService, publisherAccountService, campaignService,
+                siteService );
     }
 
     ngOnInit() {

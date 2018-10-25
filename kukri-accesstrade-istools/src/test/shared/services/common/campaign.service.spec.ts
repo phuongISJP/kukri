@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { PublisherSiteService, ApiService } from '../../../../app';
+import { CampaignService, ApiService } from '../../../../app';
 import { Observable } from 'rxjs/Observable';
 
 export class MockApiService {
@@ -8,29 +8,29 @@ export class MockApiService {
     }
 }
 
-describe('PublisherSiteService Test', () => {
-  let underTest: PublisherSiteService;
+describe('CampaignService Test', () => {
+  let underTest: CampaignService;
   let mockApiService = new MockApiService();
 
   beforeEach(() => {
       TestBed.configureTestingModule({
-          providers: [PublisherSiteService,
+          providers: [CampaignService,
               { provide: ApiService, useValue: mockApiService }]
       });
   });
 
-  beforeEach(inject([PublisherSiteService], (
-          publisherSiteService: PublisherSiteService) => {
-      underTest = publisherSiteService;
+  beforeEach(inject([CampaignService], (
+          campaignService: CampaignService) => {
+      underTest = campaignService;
   }));
 
-  it('Method getPublisherSites SHOULD return correct data WHEN called', () => {
+  it('Method getCampaigns SHOULD return correct data WHEN called', () => {
       // given
       let keyword = 'accesstrade';
-      let expected = '/v1/staff/sites/names-ids?searchKeyword=accesstrade';
+      let expected = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade';
 
       // when
-      let actual = underTest.getPublisherSites(keyword);
+      let actual = underTest.getCampaigns(keyword);
 
       // then
       actual.subscribe(value => {

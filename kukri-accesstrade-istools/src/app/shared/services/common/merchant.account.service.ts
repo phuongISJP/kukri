@@ -15,7 +15,7 @@ export class MerchantAccountService {
      * Get merchant accounts from Gurkha API
      * @returns {Observable<any>}
      */
-    getMerchantAccounts(inputCondition: string): Observable<any> {
+    getMerchantAccounts( inputCondition: string ): Observable<any> {
         let parameters: string[] = [
             `searchKeyword=${inputCondition}`];
         return this.apiService.getData( merchantPath + `?${parameters.join( apiParamSeparator )}` );

@@ -7,15 +7,15 @@ import { ApiService } from "./api.service";
  * Created by Anthony Ferreras.
  */
 @Injectable()
-export class MerchantCampaignService {
+export class CampaignService {
     campaignPath = campaignPath;
     constructor(private apiService: ApiService){}
 
     /**
-     * Get merchant campaigns from Gurkha API
+     * Get campaigns from Gurkha API
      * @returns {Observable<any>}
      */
-    getMerchantCampaigns(inputCondition: string): Observable<any> {
+    getCampaigns( inputCondition: string ): Observable<any> {
         let parameters: string[] = [
             `searchKeyword=${inputCondition}`];
         return this.apiService.getData( campaignPath + `?${parameters.join( apiParamSeparator )}` );

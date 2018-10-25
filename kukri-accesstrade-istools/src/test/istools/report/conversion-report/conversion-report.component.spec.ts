@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { ConversionReportComponent, DateRangePickerService, MomentService,
     LocalizationService, FileService, CheckboxService, CheckboxFilterPipe,
     ItemValuesPipe, MerchantAccountService, PublisherAccountService,
-    MerchantCampaignService, PublisherSiteService, ReportService, Checkbox,
+    CampaignService, SiteService, ReportService, Checkbox,
     ConversionReportConditions, ConversionReport, Item,
     fixedExportHeaders } from '../../../../app';
 
@@ -56,11 +56,11 @@ export class MockPublisherAccountService {
 
 };
 
-export class MockMerchantCampaignService {
+export class MockCampaignService {
 
 };
 
-export class MockPublisherSiteService {
+export class MockSiteService {
 
 };
 
@@ -82,8 +82,8 @@ describe('ConversionReportComponent Test', () => {
   let mockItemValuesPipe = new MockItemValuesPipe();
   let mockMerchantAccountService = new MockMerchantAccountService();
   let mockPublisherAccountService = new MockPublisherAccountService();
-  let mockMerchantCampaignService = new MockMerchantCampaignService();
-  let mockPublisherSiteService = new MockPublisherSiteService();
+  let mockCampaignService = new MockCampaignService();
+  let mockSiteService = new MockSiteService();
   let mockReportService = new MockReportService();
 
   beforeEach(() => {
@@ -98,8 +98,8 @@ describe('ConversionReportComponent Test', () => {
             { provide: ItemValuesPipe, useValue: mockItemValuesPipe },
             { provide: MerchantAccountService, useValue: mockMerchantAccountService },
             { provide: PublisherAccountService, useValue: mockPublisherAccountService },
-            { provide: MerchantCampaignService, useValue: mockMerchantCampaignService },
-            { provide: PublisherSiteService, useValue: mockPublisherSiteService },
+            { provide: CampaignService, useValue: mockCampaignService },
+            { provide: SiteService, useValue: mockSiteService },
             { provide: ReportService, useValue: mockReportService },
             ]
     });
@@ -108,12 +108,12 @@ describe('ConversionReportComponent Test', () => {
   beforeEach(inject([DateRangePickerService, MomentService, LocalizationService,
                  FileService, CheckboxService, CheckboxFilterPipe,
                  ItemValuesPipe, MerchantAccountService, PublisherAccountService,
-                 MerchantCampaignService, PublisherSiteService, ReportService],
+                 CampaignService, SiteService, ReportService],
                  (dps: DateRangePickerService, ms: MomentService, ls: LocalizationService,
                      fs: FileService, cs: CheckboxService, cfp: CheckboxFilterPipe,
                      ivp: ItemValuesPipe, mas: MerchantAccountService,
-                     pas: PublisherAccountService, mcs: MerchantCampaignService,
-                     pss: PublisherSiteService, rs: ReportService) => {
+                     pas: PublisherAccountService, mcs: CampaignService,
+                     pss: SiteService, rs: ReportService) => {
       underTest = new ConversionReportComponent(dps, ms, ls, fs, cs, cfp, ivp, mas, pas, mcs,
               pss, rs);
   }));
