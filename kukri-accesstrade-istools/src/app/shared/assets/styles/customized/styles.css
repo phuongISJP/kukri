@@ -550,3 +550,6 @@ pre.pre-wrapped {
   max-height: 250px;
   overflow-y: scroll;
 }
+.overflow-auto {
+  overflow:auto;
+}

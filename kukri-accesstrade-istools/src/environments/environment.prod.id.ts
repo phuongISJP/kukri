@@ -3,4 +3,5 @@ export module env {
     export const apiUrl: string = 'https://gurkha.accesstrade.co.id';
     export const countryCode: string = 'ID';
     export const currencyCode: string = 'IDR';
+    export const timeZone: string = 'Asia/Jakarta';
 };

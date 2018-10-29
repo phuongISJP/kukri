@@ -1,16 +1,20 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { SingleAutocompleteModule, BaseModule , DateRangePickerModule } from '../../../shared/modules';
+import { SingleAutocompleteModule, BaseModule, DateRangePickerModule, MultiSelectorModule, PipesModule } from '../../../shared/modules';
 import { ConversionReportComponent } from './conversion-report.component';
-
+import {
+    MultilineNumberValidatorDirective
+} from '../../../shared/directives'
 @NgModule({
     imports: [
-        BaseModule ,
+        BaseModule,
         FormsModule,
         SingleAutocompleteModule,
-        DateRangePickerModule],
+        DateRangePickerModule,
+        MultiSelectorModule,
+        PipesModule],
     providers: [],
-    declarations: [ConversionReportComponent]
+    declarations: [ ConversionReportComponent, MultilineNumberValidatorDirective ]
 })
 
 export class ConversionReportModule { }
