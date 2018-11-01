@@ -6,6 +6,8 @@ import {
     apiParamValueSeparator,
     fixedExportHeaders,
     periodExportLocalizationNames,
+    conversionStatusNames,
+    deviceTypeNames,
 } from '../../../shared/constants';
 import {
     DateRangePickerService,
@@ -37,6 +39,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     conversionReports: ConversionReport[];
     conditions: ConversionReportConditions;
     periodBase = periodBase;
+    conversionStatusNames = conversionStatusNames;
+    deviceTypeNames = deviceTypeNames;
 
     selectedConversionIndex: string = '';
     currentPageSize: number = 10;

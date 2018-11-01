@@ -43,7 +43,7 @@
                             <div class="ui-checkbox ui-checkbox-success text-left">
                                 <label *ngFor="let conversionStatus of conversionStatuses" class="ui-checkbox-inline">
                                     <input type="checkbox" name="{{conversionStatus.name}}" [(ngModel)]="conversionStatus.value">
-                                    <span>{{conversionStatus.name}}</span>
+                                    <span>{{conversionStatusNames[conversionStatus.name]}}</span>
                                 </label>
                             </div>
                         </div>
@@ -171,7 +171,7 @@
                             <div class="ui-checkbox ui-checkbox-success text-left">
                                 <label *ngFor="let deviceType of deviceTypes" class="ui-checkbox-inline">
                                     <input type="checkbox" name="{{deviceType.name}}" [(ngModel)]="deviceType.value">
-                                    <span>{{deviceType.name}}</span>
+                                    <span>{{deviceTypeNames[deviceType.name]}}</span>
                                 </label>
                             </div>
                         </div>
