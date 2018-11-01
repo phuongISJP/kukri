@@ -6,4 +6,4 @@ export const hasSearchSiteButton: boolean = true;
 
 export const siteElementId = "publisherSiteMultiSelectId";
 
-export const sitePlaceHolder = "search Publisher Sites by name";
+export const sitePlaceHolder = "search publisher sites by name";

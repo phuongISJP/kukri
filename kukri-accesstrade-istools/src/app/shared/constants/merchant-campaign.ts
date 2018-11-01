@@ -6,4 +6,4 @@ export const hasSearchCampaignButton: boolean = true;
 
 export const campaignElementId = "merchantCampaignMultiSelectId";
 
-export const campaignPlaceHolder = "search Campaigns by name";
+export const campaignPlaceHolder = "search campaigns by name";
