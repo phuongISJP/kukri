@@ -65,7 +65,7 @@ export class JwtService {
                 .then(( token: string ) => {
                     let headerList: Headers = new Headers();
                     headerList.append( 'Authorization', 'Bearer ' + token );
-
+                    headerList.append( 'X-ACCESSTRADE-USER-TYPE', 'staff' );
                     return headerList;
                 })
         );
