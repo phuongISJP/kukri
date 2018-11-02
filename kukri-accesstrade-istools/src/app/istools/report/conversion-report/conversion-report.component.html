@@ -254,7 +254,7 @@
                         <ng-container *ngFor="let conversionReport of currentPageData; let conversionIndex = index">
                             <tr>
                                 <td class="text-left">{{conversionReport.conversionId}}</td>
-                                <td class="text-left">{{conversionReport.status}}</td>
+                                <td class="text-left">{{conversionStatusNames[conversionReport.status]}}</td>
                                 <td class="text-left">{{conversionReport.transactionId}}</td>
                                 <td class="text-left">{{conversionReport.clickTime}}</td>
                                 <td class="text-left">{{conversionReport.conversionTime}}</td>
@@ -286,7 +286,7 @@
                                 <td class="text-left">{{conversionReport.postbackStatus}}</td>
                                 <td class="text-right">{{conversionReport.postbackErrorCount}}</td>
                                 <td class="text-left">{{conversionReport.latestPostbackTime}}</td>
-                                <td class="text-left">{{conversionReport.deviceType}}</td>
+                                <td class="text-left">{{deviceTypeNames[conversionReport.deviceType]}}</td>
                                 <td class="text-left">{{conversionReport.pointbackId}}</td>
                                 <td class="text-left">{{conversionReport.clickReferer}}</td>
                                 <td class="text-left">{{conversionReport.clickUrl}}</td>

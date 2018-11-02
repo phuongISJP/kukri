@@ -58,7 +58,7 @@ export const fixedExportHeaders: { [key: string]: string } = {
     [exportConversionHeaderKeys[exportConversionHeaderKeys.resultName]]: 'Campaign Result Name',
     [exportConversionHeaderKeys[exportConversionHeaderKeys.productId]]: 'Product ID',
     [exportConversionHeaderKeys[exportConversionHeaderKeys.productCategoryId]]: 'Product Category ID',
-    [exportConversionHeaderKeys[exportConversionHeaderKeys.siteId]]: 'Publisher Site Number',
+    [exportConversionHeaderKeys[exportConversionHeaderKeys.siteId]]: 'Publisher Site ID',
     [exportConversionHeaderKeys[exportConversionHeaderKeys.siteName]]: 'Publisher Site Name',
     [exportConversionHeaderKeys[exportConversionHeaderKeys.rank]]: 'Publisher Site Rank',
     [exportConversionHeaderKeys[exportConversionHeaderKeys.creativeId]]: 'Creative ID',
