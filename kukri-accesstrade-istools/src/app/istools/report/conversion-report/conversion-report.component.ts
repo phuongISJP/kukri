@@ -196,7 +196,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         return flattenedParameters;
     }
 
-    convertReportItem(reportRow: Object, columnName: string): {convertedItem: any} {
+    convertReportItem(reportRow: Object, columnName: string): any {
         let convertedItem: any;
         if (columnName == 'status') {
             convertedItem = conversionStatusNames[reportRow[columnName]];
