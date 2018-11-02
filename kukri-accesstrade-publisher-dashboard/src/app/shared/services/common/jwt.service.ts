@@ -47,6 +47,7 @@ export class JwtService {
                     let headerList: Headers = new Headers();
                     headerList.append( 'Authorization', 'Bearer ' + token );
                     headerList.append( 'Content-Type', apiRequestHeader.contentType );
+                    headerList.append( 'X-ACCESSTRADE-USER-TYPE', 'publisher' );
                     return new RequestOptions( { headers: headerList });
                 })
         );
