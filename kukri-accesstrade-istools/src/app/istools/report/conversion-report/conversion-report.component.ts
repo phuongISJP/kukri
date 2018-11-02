@@ -188,12 +188,24 @@ export class ConversionReportComponent extends DateBasedReportComponent {
                         }
                     }
                 } else {
-                    flattenedConversionReportItem[columnName] = conversionReportWithFlattenedParameters[conversionReportItem][columnName];
+                    flattenedConversionReportItem[columnName] = this.convertReportItem(conversionReportWithFlattenedParameters[conversionReportItem], columnName);
                 }
             }
             flattenedParameters[currentIndex++] = flattenedConversionReportItem;
         }
         return flattenedParameters;
+    }
+
+    convertReportItem(reportRow: Object, columnName: string): {convertedItem: any} {
+        let convertedItem: any;
+        if (columnName == 'status') {
+            convertedItem = conversionStatusNames[reportRow[columnName]];
+        } else if (columnName == 'deviceType') {
+            convertedItem = deviceTypeNames[reportRow[columnName]];
+        } else {
+            convertedItem = reportRow[columnName];
+        }
+        return convertedItem;
     }
 
     addHeadersToExportData(flattenedData: { [index: number]: Object }, exportHeader: { [key: string]: string }): { [index: number]: Object } {
