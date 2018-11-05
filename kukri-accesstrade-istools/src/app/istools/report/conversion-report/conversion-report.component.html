@@ -29,21 +29,21 @@
                 </div>
                 <div class="row">
                     <div class="form-group">
-                        <label class="col-md-1 control-label">{{"Conversion Seq Number" | translate}}</label>
+                        <label class="col-md-1 control-label">{{"Conversion ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="conversionIds" class="form-control resize-v overflow-auto" placeholder="Conversion Seq Number" [(ngModel)]="conditions.conversionIds" multilineNumberValidator #conversionIds="ngModel"></textarea>
+                            <textarea name="conversionIds" class="form-control resize-v overflow-auto" placeholder="Conversion ID" [(ngModel)]="conditions.conversionIds" multilineNumberValidator #conversionIds="ngModel"></textarea>
                             <div *ngIf="conversionIds.invalid && (conversionIds.dirty || conversionIds.touched)" class="alert alert-danger">
                               <div *ngIf="conversionIds.errors.numericalInvalid">
                                 Not valid numbers.
                               </div>
                             </div>
                         </div>
-                        <label class="col-md-1 control-label">{{"Conversion Status" | translate}}</label>
+                        <label class="col-md-1 control-label">{{"Status" | translate}}</label>
                         <div class="col-md-3 control-label">
                             <div class="ui-checkbox ui-checkbox-success text-left">
                                 <label *ngFor="let conversionStatus of conversionStatuses" class="ui-checkbox-inline">
                                     <input type="checkbox" name="{{conversionStatus.name}}" [(ngModel)]="conversionStatus.value">
-                                    <span>{{conversionStatus.name}}</span>
+                                    <span>{{conversionStatusNames[conversionStatus.name]}}</span>
                                 </label>
                             </div>
                         </div>
@@ -51,11 +51,11 @@
                 </div>
                 <div class="row">
                     <div class="form-group">
-                        <label class="col-md-1 control-label">{{"Merchant Account Name" | translate}}</label>
+                        <label class="col-md-1 control-label">{{"Merchant Name" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                             <multi-selector name="merchantAccountName" [hasChildren]="hasMerchantChildren" [selectedItemGroup]="selectedMerchantNames.slice()" [itemGroups]="merchantNames" [hasSearchButton]="hasSearchMerchantButton" [elementId]="merchantElementId" [placeHolder]="merchantPlaceHolder" (onSearchItemGroup)="loadMerchants($event)" (onItemChanged)="onMerchantChanged($event)"></multi-selector>
                         </div>
-                        <label class="col-md-1 control-label">{{"Publisher Account Name" | translate}}</label>
+                        <label class="col-md-1 control-label">{{"Publisher Name" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                             <multi-selector name="publisherAccountName" [hasChildren]="hasPublisherChildren" [selectedItemGroup]="selectedPublisherNames.slice()" [itemGroups]="publisherNames" [hasSearchButton]="hasSearchPublisherButton" [elementId]="publisherElementId" [placeHolder]="publisherPlaceHolder" (onSearchItemGroup)="loadPublishers($event)" (onItemChanged)="onPublisherChanged($event)"></multi-selector>
                         </div>
@@ -63,18 +63,18 @@
                 </div>
                 <div class="row">
                     <div class="form-group">
-                        <label class="col-md-1 control-label">{{"Merchant Account Number" | translate}}</label>
+                        <label class="col-md-1 control-label">{{"Merchant ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="merchantIds" class="form-control resize-v overflow-auto" placeholder="Merchant Account Number" [(ngModel)]="conditions.merchantIds" multilineNumberValidator #merchantIds="ngModel"></textarea>
+                            <textarea name="merchantIds" class="form-control resize-v overflow-auto" placeholder="Merchant ID" [(ngModel)]="conditions.merchantIds" multilineNumberValidator #merchantIds="ngModel"></textarea>
                             <div *ngIf="merchantIds.invalid && (merchantIds.dirty || merchantIds.touched)" class="alert alert-danger">
                               <div *ngIf="merchantIds.errors.numericalInvalid">
                                 Not valid numbers.
                               </div>
                             </div>
                         </div>
-                        <label class="col-md-1 control-label">{{"Publisher Account Number" | translate}}</label>
+                        <label class="col-md-1 control-label">{{"Publisher ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="publisherIds" class="form-control resize-v overflow-auto" placeholder="Publisher Account Number" [(ngModel)]="conditions.publisherIds" multilineNumberValidator #publisherIds="ngModel"></textarea>
+                            <textarea name="publisherIds" class="form-control resize-v overflow-auto" placeholder="Publisher ID" [(ngModel)]="conditions.publisherIds" multilineNumberValidator #publisherIds="ngModel"></textarea>
                             <div *ngIf="publisherIds.invalid && (publisherIds.dirty || publisherIds.touched)" class="alert alert-danger">
                               <div *ngIf="publisherIds.errors.numericalInvalid">
                                 Not valid numbers.
@@ -85,7 +85,7 @@
                 </div>
                 <div class="row">
                     <div class="form-group">
-                        <label class="col-md-1 control-label">{{"Merchant Campaign Name" | translate}}</label>
+                        <label class="col-md-1 control-label">{{"Campaign Name" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                             <multi-selector name="merchantCampaignName" [hasChildren]="hasCampaignChildren" [selectedItemGroup]="selectedCampaignNames.slice()" [itemGroups]="campaignNames" [hasSearchButton]="hasSearchCampaignButton" [elementId]="campaignElementId" [placeHolder]="campaignPlaceHolder" (onSearchItemGroup)="loadCampaigns($event)" (onItemChanged)="onCampaignChanged($event)"></multi-selector>
                         </div>
@@ -97,18 +97,18 @@
                 </div>
                 <div class="row">
                     <div class="form-group">
-                        <label class="col-md-1 control-label">{{"Merchant Campaign Number" | translate}}</label>
+                        <label class="col-md-1 control-label">{{"Campaign ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="campaignIds" class="form-control resize-v overflow-auto" placeholder="Merchant Campaign Number" [(ngModel)]="conditions.campaignIds" multilineNumberValidator #campaignIds="ngModel"></textarea>
+                            <textarea name="campaignIds" class="form-control resize-v overflow-auto" placeholder="Campaign ID" [(ngModel)]="conditions.campaignIds" multilineNumberValidator #campaignIds="ngModel"></textarea>
                             <div *ngIf="campaignIds.invalid && (campaignIds.dirty || campaignIds.touched)" class="alert alert-danger">
                               <div *ngIf="campaignIds.errors.numericalInvalid">
                                 Not valid numbers.
                               </div>
                             </div>
                         </div>
-                        <label class="col-md-1 control-label">{{"Publisher Site Number" | translate}}</label>
+                        <label class="col-md-1 control-label">{{"Publisher Site ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="siteIds" class="form-control resize-v overflow-auto" placeholder="Publisher Site Number" [(ngModel)]="conditions.siteIds" multilineNumberValidator #siteIds="ngModel"></textarea>
+                            <textarea name="siteIds" class="form-control resize-v overflow-auto" placeholder="Publisher Site ID" [(ngModel)]="conditions.siteIds" multilineNumberValidator #siteIds="ngModel"></textarea>
                             <div *ngIf="siteIds.invalid && (siteIds.dirty || siteIds.touched)" class="alert alert-danger">
                               <div *ngIf="siteIds.errors.numericalInvalid">
                                 Not valid numbers.
@@ -136,9 +136,9 @@
                 </div>
                 <div class="row">
                     <div class="form-group">
-                        <label class="col-md-1 control-label">{{"Merchant Campaign Result ID" | translate}}</label>
+                        <label class="col-md-1 control-label">{{"Campaign Result ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="resultIds" class="form-control resize-v overflow-auto" placeholder="Merchant Campaign Result ID" [(ngModel)]="conditions.resultIds" multilineNumberValidator #resultIds="ngModel"></textarea>
+                            <textarea name="resultIds" class="form-control resize-v overflow-auto" placeholder="Campaign Result ID" [(ngModel)]="conditions.resultIds" multilineNumberValidator #resultIds="ngModel"></textarea>
                             <div *ngIf="resultIds.invalid && (resultIds.dirty || resultIds.touched)" class="alert alert-danger">
                               <div *ngIf="resultIds.errors.numericalInvalid">
                                 Not valid numbers.
@@ -171,7 +171,7 @@
                             <div class="ui-checkbox ui-checkbox-success text-left">
                                 <label *ngFor="let deviceType of deviceTypes" class="ui-checkbox-inline">
                                     <input type="checkbox" name="{{deviceType.name}}" [(ngModel)]="deviceType.value">
-                                    <span>{{deviceType.name}}</span>
+                                    <span>{{deviceTypeNames[deviceType.name]}}</span>
                                 </label>
                             </div>
                         </div>
@@ -219,19 +219,19 @@
                             <th class="text-left" style="min-width: 120px;">{{"Confirmation Time" | translate}}</th>
                             <th class="text-left">{{"Transaction Amount" | translate}}</th>
                             <th class="text-left">{{"Discount Amount" | translate}}</th>
-                            <th class="text-left">{{"Publisher Reward Type" | translate}}</th>
+                            <th class="text-left">{{"Commission Type" | translate}}</th>
                             <th class="text-left">{{"Publisher Reward" | translate}}</th>
                             <th class="text-left">{{"AT Commission" | translate}}</th>
                             <th class="text-left">{{"Merchant Agent Commission" | translate}}</th>
                             <th class="text-left">{{"Publisher Agent Commission" | translate}}</th>
                             <th class="text-left">{{"Total Commission" | translate}}</th>
-                            <th class="text-left">{{"Merchant Campaign Number" | translate}}</th>
-                            <th class="text-left">{{"Merchant Campaign Name" | translate}}</th>
-                            <th class="text-left">{{"Merchant Campaign Result Id" | translate}}</th>
-                            <th class="text-left">{{"Merchant Campaign Result Name" | translate}}</th>
-                            <th class="text-left">{{"Product Id" | translate}}</th>
-                            <th class="text-left">{{"Product Category Id" | translate}}</th>
-                            <th class="text-left">{{"Publisher Site Number" | translate}}</th>
+                            <th class="text-left">{{"Campaign ID" | translate}}</th>
+                            <th class="text-left">{{"Campaign Name" | translate}}</th>
+                            <th class="text-left">{{"Campaign Result ID" | translate}}</th>
+                            <th class="text-left">{{"Campaign Result Name" | translate}}</th>
+                            <th class="text-left">{{"Product ID" | translate}}</th>
+                            <th class="text-left">{{"Product Category ID" | translate}}</th>
+                            <th class="text-left">{{"Publisher Site ID" | translate}}</th>
                             <th class="text-left">{{"Publisher Site Name" | translate}}</th>
                             <th class="text-left">{{"Publisher Site Rank" | translate}}</th>
                             <th class="text-left">{{"Creative ID" | translate}}</th>
@@ -243,18 +243,18 @@
                             <th class="text-left">{{"Postback Error Count" | translate}}</th>
                             <th class="text-left" style="min-width: 120px;">{{"Postback Time" | translate}}</th>
                             <th class="text-left">{{"Device Type" | translate}}</th>
-                            <th class="text-left">{{"Publisher Site Pointback ID" | translate}}</th>
+                            <th class="text-left">{{"Publisher Site User ID" | translate}}</th>
                             <th class="text-left">{{"Click Referer" | translate}}</th>
                             <th class="text-left">{{"Click URL" | translate}}</th>
                             <th class="text-left">{{"Click User Agent" | translate}}</th>
-                            <th class="text-left">{{"Parameters" | translate}}</th>
+                            <th class="text-left">{{"Publisher Sub IDs" | translate}}</th>
                         </tr>
                     </thead>
                     <tbody style="overflow-y: auto;">
                         <ng-container *ngFor="let conversionReport of currentPageData; let conversionIndex = index">
                             <tr>
                                 <td class="text-left">{{conversionReport.conversionId}}</td>
-                                <td class="text-left">{{conversionReport.status}}</td>
+                                <td class="text-left">{{conversionStatusNames[conversionReport.status]}}</td>
                                 <td class="text-left">{{conversionReport.transactionId}}</td>
                                 <td class="text-left">{{conversionReport.clickTime}}</td>
                                 <td class="text-left">{{conversionReport.conversionTime}}</td>
@@ -286,7 +286,7 @@
                                 <td class="text-left">{{conversionReport.postbackStatus}}</td>
                                 <td class="text-right">{{conversionReport.postbackErrorCount}}</td>
                                 <td class="text-left">{{conversionReport.latestPostbackTime}}</td>
-                                <td class="text-left">{{conversionReport.deviceType}}</td>
+                                <td class="text-left">{{deviceTypeNames[conversionReport.deviceType]}}</td>
                                 <td class="text-left">{{conversionReport.pointbackId}}</td>
                                 <td class="text-left">{{conversionReport.clickReferer}}</td>
                                 <td class="text-left">{{conversionReport.clickUrl}}</td>

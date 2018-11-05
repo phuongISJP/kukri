@@ -6,4 +6,4 @@ export const hasSearchMerchantButton: boolean = true;
 
 export const merchantElementId = "merchantAccountMultiSelectId";
 
-export const merchantPlaceHolder = "search Merchant Accounts by name";
+export const merchantPlaceHolder = "search merchants by name";

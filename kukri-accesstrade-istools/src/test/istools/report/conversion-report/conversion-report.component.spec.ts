@@ -290,7 +290,7 @@ describe('ConversionReportComponent Test', () => {
       underTest.addAllParametersNameToHeader([conversion1, conversion2, conversion3]);
 
       // then
-      expect(underTest.exportHeaders['conversionId']).toBe('Seq Number');
+      expect(underTest.exportHeaders['conversionId']).toBe('Conversion ID');
       expect(underTest.exportHeaders['status']).toBe('Status');
       expect(underTest.exportHeaders['transactionId']).toBe('Transaction ID');
       expect(underTest.exportHeaders['clickTime']).toBe('Click Time');
@@ -298,19 +298,19 @@ describe('ConversionReportComponent Test', () => {
       expect(underTest.exportHeaders['confirmationTime']).toBe('Confirmation Time');
       expect(underTest.exportHeaders['transactionAmount']).toBe('Transaction Amount');
       expect(underTest.exportHeaders['discountAmount']).toBe('Discount Amount');
-      expect(underTest.exportHeaders['rewardType']).toBe('Publisher Reward Type');
+      expect(underTest.exportHeaders['rewardType']).toBe('Commission Type');
       expect(underTest.exportHeaders['reward']).toBe('Publisher Reward');
       expect(underTest.exportHeaders['atCommission']).toBe('AT Commission');
       expect(underTest.exportHeaders['merchantAgentCommission']).toBe('Merchant Agent Commission');
       expect(underTest.exportHeaders['publisherAgentCommission']).toBe('Publisher Agent Commission');
       expect(underTest.exportHeaders['totalCommission']).toBe('Total Commission');
-      expect(underTest.exportHeaders['campaignId']).toBe('Merchant Campaign Number');
-      expect(underTest.exportHeaders['campaignName']).toBe('Merchant Campaign Name');
-      expect(underTest.exportHeaders['resultId']).toBe('Merchant Campaign Result Id');
-      expect(underTest.exportHeaders['resultName']).toBe('Merchant Campaign Result Name');
-      expect(underTest.exportHeaders['productId']).toBe('Product Id');
-      expect(underTest.exportHeaders['productCategoryId']).toBe('Product Category Id');
-      expect(underTest.exportHeaders['siteId']).toBe('Publisher Site Number');
+      expect(underTest.exportHeaders['campaignId']).toBe('Campaign ID');
+      expect(underTest.exportHeaders['campaignName']).toBe('Campaign Name');
+      expect(underTest.exportHeaders['resultId']).toBe('Campaign Result ID');
+      expect(underTest.exportHeaders['resultName']).toBe('Campaign Result Name');
+      expect(underTest.exportHeaders['productId']).toBe('Product ID');
+      expect(underTest.exportHeaders['productCategoryId']).toBe('Product Category ID');
+      expect(underTest.exportHeaders['siteId']).toBe('Publisher Site ID');
       expect(underTest.exportHeaders['siteName']).toBe('Publisher Site Name');
       expect(underTest.exportHeaders['rank']).toBe('Publisher Site Rank');
       expect(underTest.exportHeaders['creativeId']).toBe('Creative ID');
@@ -322,7 +322,7 @@ describe('ConversionReportComponent Test', () => {
       expect(underTest.exportHeaders['postbackErrorCount']).toBe('Postback Error Count');
       expect(underTest.exportHeaders['latestPostbackTime']).toBe('Postback Time');
       expect(underTest.exportHeaders['deviceType']).toBe('Device Type');
-      expect(underTest.exportHeaders['pointbackId']).toBe('Publisher Site Postback ID');
+      expect(underTest.exportHeaders['pointbackId']).toBe('Publisher Site User ID');
       expect(underTest.exportHeaders['clickReferer']).toBe('Click Referer');
       expect(underTest.exportHeaders['clickUrl']).toBe('Click URL');
       expect(underTest.exportHeaders['clickUserAgent']).toBe('Click User Agent');
@@ -344,12 +344,53 @@ describe('ConversionReportComponent Test', () => {
       conversion3.conversionId = 3;
       conversion3.parameters = parameters3;
 
+      spyOn(underTest, 'convertReportItem').and.returnValue('ConvertedValue');
+
       // when
       let actual = underTest.flattenParametersOf([conversion1, conversion2, conversion3]);
 
       // then
-      expect(actual).toEqual([{c1:'v1', conversionId:1}, {conversionId:2},
-                           {'c3-1':'v3-1', 'c3-2':'v3-2', conversionId:3}])
+      expect(actual).toEqual([{c1:'v1', conversionId:'ConvertedValue'}, {conversionId:'ConvertedValue'},
+                           {'c3-1':'v3-1', 'c3-2':'v3-2', conversionId:'ConvertedValue'}])
+      expect(underTest.convertReportItem).toHaveBeenCalledWith(conversion1, 'conversionId');
+      expect(underTest.convertReportItem).toHaveBeenCalledWith(conversion2, 'conversionId');
+      expect(underTest.convertReportItem).toHaveBeenCalledWith(conversion3, 'conversionId');
+  });
+
+  it('Method convertReportItem SHOULD return the value converted by conversionStatusName WHEN given column name is status', () => {
+      // given
+      let conversion = new ConversionReport();
+      conversion.status='APPROVED';
+
+      // when
+      let actual = underTest.convertReportItem(conversion, 'status');
+
+      // then
+      expect(actual).toEqual('Approved');
+  });
+
+  it('Method convertReportItem SHOULD return the value converted by deviceTypeNames WHEN given column name is deviceType', () => {
+      // given
+      let conversion = new ConversionReport();
+      conversion.deviceType='UNKNOWN';
+
+      // when
+      let actual = underTest.convertReportItem(conversion, 'deviceType');
+
+      // then
+      expect(actual).toEqual('Unknown');
+  });
+
+  it('Method convertReportItem SHOULD return conversion data WHEN given column name is not status and deviceType', () => {
+      // given
+      let conversion = new ConversionReport();
+      conversion.conversionId=1;
+
+      // when
+      let actual = underTest.convertReportItem(conversion, 'conversionId');
+
+      // then
+      expect(actual).toBe(1);
   });
 
   it('Method addHeadersToExportData SHOULD return correct data WHEN called', () => {
