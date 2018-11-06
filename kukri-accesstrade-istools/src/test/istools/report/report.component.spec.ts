@@ -5,5 +5,6 @@ describe('Component: Report', () => {
   it('should create an instance', () => {
     let component = new ReportComponent();
     expect(component).toBeTruthy();
+    expect(true).toBe(false);
   });
 });
