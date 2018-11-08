@@ -46,7 +46,6 @@ module.exports = function (config) {
     },
     singleRun: true,
     browserNoActivityTimeout: 10000,
-    processKillTimeout: 10000,
     concurrency : 2
   });
 };
