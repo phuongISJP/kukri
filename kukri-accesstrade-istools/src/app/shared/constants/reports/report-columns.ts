@@ -14,10 +14,24 @@ export enum reportColumnName {
     creativeName,
     campaignId,
     campaignName,
-    deviceType
+    deviceType,
+    campaignStatus,
+    merchantId,
+    merchantName,
+    clickReward,
+    salesReward,
+    atCommission,
+    merchantAgentCommission,
+    publisherAgentCommission,
+    totalCommission,
+    campaignFixedFee,
+    pendingConversionCount,
+    rejectedConversionCount,
+    approvedConversionCount,
+    approvalRate
 };
 
-export const reportTableColumnNames: string[] = [
+export const reportTableColumnNamesByConversionDate: string[] = [
     reportColumnName[reportColumnName.impressions],
     reportColumnName[reportColumnName.clicks],
     reportColumnName[reportColumnName.clickThroughRate],
@@ -25,8 +39,18 @@ export const reportTableColumnNames: string[] = [
     reportColumnName[reportColumnName.conversionRate],
     reportColumnName[reportColumnName.transactionItems],
     reportColumnName[reportColumnName.transactionAmount],
+    reportColumnName[reportColumnName.clickReward],
+    reportColumnName[reportColumnName.salesReward],
     reportColumnName[reportColumnName.reward],
-    reportColumnName[reportColumnName.earningsPerClick]
+    reportColumnName[reportColumnName.atCommission],
+    reportColumnName[reportColumnName.merchantAgentCommission],
+    reportColumnName[reportColumnName.publisherAgentCommission],
+    reportColumnName[reportColumnName.totalCommission],
+    reportColumnName[reportColumnName.campaignFixedFee],
+    reportColumnName[reportColumnName.pendingConversionCount],
+    reportColumnName[reportColumnName.rejectedConversionCount],
+    reportColumnName[reportColumnName.approvedConversionCount],
+    reportColumnName[reportColumnName.approvalRate]
 ];
 
 export const reportTableColumnNamesForDeviceByConfirmationDate: string[] = [

@@ -8,7 +8,9 @@ import { env } from '../../../../environments/environment';
 import * as momentTz from 'moment-timezone';
 import {
     ConversionReport,
+    CampaignReport,
     ConversionReportConditions,
+    CampaignReportConditions,
     Item
 } from '../../models';
 import {
@@ -74,6 +76,17 @@ export class ReportService {
         this.createDeviceTypesParameter( selectedDeviceTypes, parameters );
 
         return this.apiService.getData( `/v1/staff/reports/conversion?${parameters.join( apiParamSeparator )}` );
+    }
+
+    getCampaignReport( conditions: CampaignReportConditions,  selectedStatuses: Checkbox[] ): Observable<CampaignReport[]> {
+        let parameters: string[] = [
+                                    `fromDate=` + this.createDateParameter( conditions.fromDate ),
+                                    `toDate=` + this.createDateParameter( conditions.toDate ),
+                                    `periodBase=${conditions.selectedPeriodBase}`];
+
+        this.createSelectedStatusesParameter( selectedStatuses, parameters );
+
+        return this.apiService.getData( `/v1/staff/reports/campaign?${parameters.join( apiParamSeparator )}` );
     }
 
     /**
