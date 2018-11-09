@@ -490,6 +490,7 @@ table.table-fixed-header thead.thead-sm th {
 .table-single-line th, .table-single-line tr {
     white-space: nowrap;
 }
+
 div.wrapper {
   padding: 10px;
 }
