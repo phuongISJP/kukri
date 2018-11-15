@@ -150,7 +150,7 @@ describe('ConversionReportComponent Test', () => {
       let checkboxes = [new Checkbox('a', true)];
       let fromDate = '2018-01-01';
       let toDate = '2018-01-31';
-      let days = 180;
+      let dailyReportMaxDays = 180;
       let conditions = new ConversionReportConditions(fromDate, toDate);
       spyOn(underTest, 'getConditions').and.returnValue(conditions);
       spyOn(underTest, 'initConditions').and.stub();
@@ -162,7 +162,7 @@ describe('ConversionReportComponent Test', () => {
 
       // then
       expect(underTest.initConditions).toHaveBeenCalled();
-      expect(underTest.initDateRangePicker).toHaveBeenCalledWith(fromDate, toDate, days);
+      expect(underTest.initDateRangePicker).toHaveBeenCalledWith(fromDate, toDate, dailyReportMaxDays);
       expect(mockCheckboxService.initCheckboxesAllChecked).toHaveBeenCalledTimes(2);
       expect(underTest.conversionStatuses).toEqual(checkboxes);
       expect(underTest.deviceTypes).toEqual(checkboxes);

@@ -597,7 +597,7 @@ describe('ReportService Test', () => {
   it('Method getCampaignReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
       // given
       let conditions: CampaignReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
+          new ConversionReportConditions( '2018-07-01', '2018-07-31' );
       conditions.selectedPeriodBase = 'CONVERSION_DATE';
       let selectedStatuses = [];
       let expected = '/v1/staff/reports/campaign?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
@@ -609,7 +609,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
 
       // when
-      let actual = underTest.getCampaignReport(conditions, selectedStatuses);
+      let actual = underTest.getCampaignReport( conditions, selectedStatuses );
 
       // then
       actual.subscribe(value => {
@@ -622,7 +622,7 @@ describe('ReportService Test', () => {
   it('Method getCampaignReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
       // given
       let conditions: CampaignReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
+          new ConversionReportConditions( '2018-07-01', '2018-07-31' );
       conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
       let selectedStatuses = [];
       let expected = '/v1/staff/reports/campaign?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
@@ -654,10 +654,10 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'getFlattenedProperties' ).and.returnValue( flattenedProperties );
 
       // when
-      let actual = underTest.flattenPropertyOfReport(originalReport, propertyToFlatten);
+      let actual = underTest.flattenPropertyOfReport( originalReport, propertyToFlatten );
 
       // then
-      expect(actual).toEqual(expected);
+      expect( actual ).toEqual( expected );
 
       expect( underTest.getFlattenedProperties ).toHaveBeenCalledTimes( 1 );
   });
@@ -671,10 +671,10 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'getFlattenedProperties' );
 
       // when
-      let actual = underTest.flattenPropertyOfReport(originalReport, propertyToFlatten);
+      let actual = underTest.flattenPropertyOfReport( originalReport, propertyToFlatten );
 
       // then
-      expect(actual).toEqual(expected);
+      expect( actual ).toEqual( expected );
 
       expect( underTest.getFlattenedProperties ).not.toHaveBeenCalled();
   });
@@ -687,10 +687,10 @@ describe('ReportService Test', () => {
       let expected: Object = { conversionId: 123456, id: 'someProductId', reward: 15, productConversionId: 123456 };
 
       // when
-      let actual = underTest.getFlattenedProperties(originalPropertyToFlatten, originalReportItem, propertyToFlatten);
+      let actual = underTest.getFlattenedProperties( originalPropertyToFlatten, originalReportItem, propertyToFlatten );
 
       // then
-      expect(actual).toEqual(expected);
+      expect( actual ).toEqual( expected );
   });
 
   it('Method addHeadersToExportData SHOULD return export data with correct header WHEN called', () => {
@@ -702,12 +702,12 @@ describe('ReportService Test', () => {
       let actual = underTest.addHeadersToExportData(rawReport, exportHeader);
 
       // then
-      expect(actual).not.toBeNull();
-      expect(actual[0]).toEqual( [ 'id', 'reward', 'productConversionId', 'conversionId' ] );
-      expect(actual[1]['id']).toBe('someProductId');
-      expect(actual[1]['reward']).toBe(15);
-      expect(actual[1]['productConversionId']).toBe(123456);
-      expect(actual[1]['conversionId']).toBe(123456);
+      expect( actual ).not.toBeNull();
+      expect( actual[0] ).toEqual( ['id', 'reward', 'productConversionId', 'conversionId'] );
+      expect( actual[1]['id'] ).toBe( 'someProductId' );
+      expect( actual[1]['reward'] ).toBe( 15 );
+      expect( actual[1]['productConversionId'] ).toBe( 123456 );
+      expect( actual[1]['conversionId'] ).toBe( 123456 );
   });
 
   it('Method roundNumericReportData SHOULD return correct rounded number WHEN called', () => {
@@ -719,9 +719,9 @@ describe('ReportService Test', () => {
       underTest.roundNumericReportData(report, fractionalDigitCountInExportedReport);
 
       // then
-      expect(report[0]['id']).toBe('someProductId');
-      expect(report[0]['rate']).toBe('15.1235');
-      expect(report[0]['productConversionId']).toBe(123456);
-      expect(report[0]['conversionId']).toBe(123456);
+      expect( report[0]['id'] ).toBe( 'someProductId' );
+      expect( report[0]['rate'] ).toBe( '15.1235' );
+      expect( report[0]['productConversionId'] ).toBe( 123456 );
+      expect( report[0]['conversionId'] ).toBe( 123456 );
   });
 });

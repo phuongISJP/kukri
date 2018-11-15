@@ -24,12 +24,12 @@ export class DateBasedReportComponent extends BaseReportComponent {
         super( localizationService, fileService, merchantAccountService, publisherAccountService, campaignService, siteService, reportService, googleChartsService );
     }
 
-    initDateRangePicker( fromDate: string, toDate: string, days: number ): void {
-        this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, days );
+    initDateRangePicker( fromDate: string, toDate: string, dailyReportMaxDays: number ): void {
+        this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, dailyReportMaxDays );
     }
 
-    initComparisonDateRangePicker( compareFromDate: string, compareToDate: string, days: number ): void {
-        this.compareDateRangePicker = this.dateRangePickerService.generateOptions( compareFromDate, compareToDate, days );
+    initComparisonDateRangePicker( compareFromDate: string, compareToDate: string, dailyReportMaxDays: number ): void {
+        this.compareDateRangePicker = this.dateRangePickerService.generateOptions( compareFromDate, compareToDate, dailyReportMaxDays );
     }
 
     onDateRangeSelected( momentRange: any ): void {

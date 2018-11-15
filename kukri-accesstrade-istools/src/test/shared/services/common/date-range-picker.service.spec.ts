@@ -28,13 +28,12 @@ describe('DateRangePickerService Test', () => {
       const startDate = '2018-01-01';
       const endDate = '2018-01-31';
       const today = '2018-03-01';
-      const days = 180;
       spyOn(momentService, 'getMoment').and.callFake(function() {
           return moment(today);
       });
 
       // when
-      let actual = underTest.generateOptions(startDate, endDate, days);
+      let actual = underTest.generateOptions(startDate, endDate, dailyReportMaxDays);
 
       // then
       expect(actual).not.toBeNull();

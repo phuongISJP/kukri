@@ -44,7 +44,7 @@ export class MockCheckboxFilterPipe {
 };
 
 export class MockItemValuesPipe {
-    transform(items: Item[], separator: string): string {
+    transform( items: Item[], separator: string ): string {
         return items.map( function( item: Item ) {
             return item.value.toString();
         }).join( separator );
@@ -68,8 +68,8 @@ export class MockSiteService {
 };
 
 export class MockReportService {
-    getCampaignReport( conditions: CampaignReportConditions, selectedStatuses: Checkbox[]):
-        Observable<CampaignReport[]> { return Observable.of(null) };
+    getCampaignReport( conditions: CampaignReportConditions, selectedStatuses: Checkbox[] ):
+        Observable<CampaignReport[]> { return Observable.of( null ) };
 };
 
 export class MockGoogleChartsService {
@@ -132,20 +132,20 @@ describe('CampaignReportComponent Test', () => {
       let startDateOfThisMonth = '1538319600000'
       let fromDate = '2018-10-01';
       let toDate = '2018-10-17';
-      spyOn(mockMomentService, 'getMomentStartDateOfThisMonth').and.returnValue(startDateOfThisMonth);
-      spyOn(mockMomentService, 'formatDate').and.returnValue(fromDate);
-      spyOn(mockMomentService, 'getDateToday').and.returnValue(toDate);
+      spyOn( mockMomentService, 'getMomentStartDateOfThisMonth' ).and.returnValue( startDateOfThisMonth );
+      spyOn( mockMomentService, 'formatDate' ).and.returnValue( fromDate );
+      spyOn( mockMomentService, 'getDateToday' ).and.returnValue( toDate );
 
       // when
       underTest.initConditions();
 
       // then
-      expect(fromDate).toBe(underTest.conditions.fromDate);
-      expect(toDate).toBe(underTest.conditions.toDate);
+      expect( fromDate ).toBe( underTest.conditions.fromDate );
+      expect( toDate ).toBe( underTest.conditions.toDate );
 
-      expect(mockMomentService.getMomentStartDateOfThisMonth).toHaveBeenCalled();
-      expect(mockMomentService.formatDate).toHaveBeenCalledWith(startDateOfThisMonth);
-      expect(mockMomentService.getDateToday).toHaveBeenCalled();
+      expect( mockMomentService.getMomentStartDateOfThisMonth ).toHaveBeenCalled();
+      expect( mockMomentService.formatDate ).toHaveBeenCalledWith( startDateOfThisMonth );
+      expect( mockMomentService.getDateToday ).toHaveBeenCalled();
   });
 
   it('Method ngOnInit SHOULD set report items WHEN called', () => {
@@ -154,20 +154,20 @@ describe('CampaignReportComponent Test', () => {
       let fromDate = '2018-01-01';
       let toDate = '2018-01-31';
       let days = 365;
-      let conditions = new CampaignReportConditions(fromDate, toDate);
-      spyOn(underTest, 'getConditions').and.returnValue(conditions);
-      spyOn(underTest, 'initConditions').and.stub();
-      spyOn(underTest, 'initDateRangePicker').and.stub();
-      spyOn(mockCheckboxService, 'initCheckboxes').and.returnValue(checkboxes);
+      let conditions = new CampaignReportConditions( fromDate, toDate );
+      spyOn( underTest, 'getConditions' ).and.returnValue( conditions );
+      spyOn( underTest, 'initConditions' ).and.stub();
+      spyOn( underTest, 'initDateRangePicker' ).and.stub();
+      spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
 
       // when
       underTest.ngOnInit();
 
       // then
-      expect(underTest.initConditions).toHaveBeenCalled();
-      expect(underTest.initDateRangePicker).toHaveBeenCalledWith(fromDate, toDate, days);
-      expect(mockCheckboxService.initCheckboxes).toHaveBeenCalledTimes(1);
-      expect(underTest.conversionStatuses).toEqual(checkboxes);
+      expect( underTest.initConditions ).toHaveBeenCalled();
+      expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, days );
+      expect( mockCheckboxService.initCheckboxes ).toHaveBeenCalledTimes( 1 );
+      expect( underTest.conversionStatuses ).toEqual( checkboxes );
   });
 
   it('Method toggleConversion SHOULD set correct data WHEN given difference value with selectedConversionIndex', () => {
@@ -175,10 +175,10 @@ describe('CampaignReportComponent Test', () => {
       let expected = 'index1';
 
       // when
-      underTest.toggleConversion(expected);
+      underTest.toggleConversion( expected );
 
       // then
-      expect(underTest.selectedConversionIndex).toBe(expected);
+      expect( underTest.selectedConversionIndex ).toBe( expected );
   });
 
   it('Method toggleConversion SHOULD set empty WHEN given same value with selectedConversionIndex', () => {
@@ -188,10 +188,10 @@ describe('CampaignReportComponent Test', () => {
       let expected = '';
 
       // when
-      underTest.toggleConversion(targetConversionIndex);
+      underTest.toggleConversion( targetConversionIndex );
 
       // then
-      expect(underTest.selectedConversionIndex).toBe(expected);
+      expect( underTest.selectedConversionIndex ).toBe( expected );
   });
 
   it('Method setTablePageSize SHOULD set correct data WHEN called', () => {
@@ -204,11 +204,11 @@ describe('CampaignReportComponent Test', () => {
       underTest.tableOptions = googleTableOptions;
 
       // when
-      underTest.setTablePageSize(expected);
+      underTest.setTablePageSize( expected );
 
       // then
-      expect(underTest.tableOptions.options.pageSize).toBe(expected);
-      expect(underTest.drawTable).toHaveBeenCalled();
+      expect( underTest.tableOptions.options.pageSize ).toBe( expected );
+      expect( underTest.drawTable ).toHaveBeenCalled();
   });
 
   it('Method drawTable SHOULD create correct tableOptions and set currentPageSize WHEN called', () => {
@@ -222,121 +222,121 @@ describe('CampaignReportComponent Test', () => {
       let googleTableOptions = new GoogleTableOptions();
       googleTableOptions.options = googleChartsTable.options;
 
-      spyOn(mockGoogleChartsService, 'getTableOptions').and.returnValue(googleTableOptions);
+      spyOn( mockGoogleChartsService, 'getTableOptions' ).and.returnValue( googleTableOptions );
 
       // when
       underTest.drawTable();
 
       // then
-      expect(underTest.tableOptions).toBe(googleTableOptions);
-      expect(underTest.tableOptions.options['frozenColumns']).toBe(expectedFrozenColumns);
-      expect(underTest.currentPageSize).toBe(expectedPageSize);
-      expect(mockGoogleChartsService.getTableOptions).toHaveBeenCalledWith(campaignReports, campaignReportTableColumnNames);
+      expect( underTest.tableOptions ).toBe( googleTableOptions );
+      expect( underTest.tableOptions.options['frozenColumns'] ).toBe( expectedFrozenColumns );
+      expect( underTest.currentPageSize ).toBe( expectedPageSize );
+      expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( campaignReports, campaignReportTableColumnNames );
   });
 
   it('Method showReport SHOULD set correct campaign data WHEN no error occured and periodBase is conversionDate', () => {
       // given
-      let conditions = new CampaignReportConditions('2018-01-01', '2018-01-01');
+      let conditions = new CampaignReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
-      let selectedStatuses: Checkbox[] = [new Checkbox('APPROVED', true)];
+      let selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
       underTest.conversionStatuses = selectedStatuses;
-      spyOn(mockCheckboxFilterPipe, 'transform').and.callThrough();
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       let campaignReport: CampaignReport = new CampaignReport();
       let campaignReports: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
       let summary: CampaignReportItem = new CampaignReportItem();
       campaignReport.campaignReports = campaignReports;
       campaignReport.summary = summary;
-      spyOn(mockReportService, 'getCampaignReport').and.returnValue(Observable.of(campaignReport));
-      spyOn(underTest, 'drawTable').and.stub();
+      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.of( campaignReport ) );
+      spyOn( underTest, 'drawTable' ).and.stub();
 
       // when
       underTest.showReport();
 
       // then
-      expect(underTest.campaignReportTableColumnNames).toEqual(campaignReportTableColumnNamesByConversionDate);
-      expect(underTest.campaignReports).toEqual(campaignReports);
-      expect(underTest.summary).toEqual(summary);
-      expect(underTest.drawTable).toHaveBeenCalled();
-      expect(underTest.isLoading).toBe(false);
-      expect(mockCheckboxFilterPipe.transform).toHaveBeenCalledWith(selectedStatuses);
-      expect(mockReportService.getCampaignReport).toHaveBeenCalledWith(conditions, selectedStatuses);
-      expect(underTest.isFailed).toBe(false);
+      expect( underTest.campaignReportTableColumnNames ).toEqual( campaignReportTableColumnNamesByConversionDate );
+      expect( underTest.campaignReports ).toEqual( campaignReports );
+      expect( underTest.summary ).toEqual( summary );
+      expect( underTest.drawTable ).toHaveBeenCalled();
+      expect( underTest.isLoading ).toBe( false );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
+      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, selectedStatuses );
+      expect( underTest.isFailed ).toBe( false );
   });
 
   it('Method showReport SHOULD set correct campaign data WHEN no error occured and periodBase is confirmationDate', () => {
       // given
-      let conditions = new CampaignReportConditions('2018-01-01', '2018-01-01');
+      let conditions = new CampaignReportConditions( '2018-01-01', '2018-01-01' );
       conditions.selectedPeriodBase = periodBase.confirmationDate;
       underTest.conditions = conditions;
-      let selectedStatuses: Checkbox[] = [new Checkbox('APPROVED', true)];
+      let selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
       underTest.conversionStatuses = selectedStatuses;
-      spyOn(mockCheckboxFilterPipe, 'transform').and.callThrough();
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       let campaignReport: CampaignReport = new CampaignReport();
       let campaignReports: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
       let summary: CampaignReportItem = new CampaignReportItem();
       campaignReport.campaignReports = campaignReports;
       campaignReport.summary = summary;
-      spyOn(mockReportService, 'getCampaignReport').and.returnValue(Observable.of(campaignReport));
-      spyOn(underTest, 'drawTable').and.stub();
+      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.of( campaignReport ) );
+      spyOn( underTest, 'drawTable' ).and.stub();
 
       // when
       underTest.showReport();
 
       // then
-      expect(underTest.campaignReportTableColumnNames).toEqual(campaignReportTableColumnNamesByConfirmationDate);
-      expect(underTest.campaignReports).toEqual(campaignReports);
-      expect(underTest.summary).toEqual(summary);
-      expect(underTest.drawTable).toHaveBeenCalled();
-      expect(underTest.isLoading).toBe(false);
-      expect(mockCheckboxFilterPipe.transform).toHaveBeenCalledWith(selectedStatuses);
-      expect(mockReportService.getCampaignReport).toHaveBeenCalledWith(conditions, selectedStatuses);
-      expect(underTest.isFailed).toBe(false);
+      expect( underTest.campaignReportTableColumnNames ).toEqual( campaignReportTableColumnNamesByConfirmationDate );
+      expect( underTest.campaignReports ).toEqual( campaignReports );
+      expect( underTest.summary ).toEqual( summary );
+      expect( underTest.drawTable ).toHaveBeenCalled();
+      expect( underTest.isLoading ).toBe( false );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
+      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, selectedStatuses );
+      expect( underTest.isFailed ).toBe( false );
   });
 
   it('Method showReport SHOULD set correct campaign data WHEN error occured', () => {
       // given
-      let conditions = new CampaignReportConditions('2018-01-01', '2018-01-01');
+      let conditions = new CampaignReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
-      let selectedStatuses: Checkbox[] = [new Checkbox('APPROVED', true)];
+      let selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
       underTest.conversionStatuses = selectedStatuses;
-      spyOn(mockCheckboxFilterPipe, 'transform').and.callThrough();
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       let campaignReport: CampaignReport = new CampaignReport();
       let campaignReports: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
       let summary: CampaignReportItem = new CampaignReportItem();
       campaignReport.campaignReports = campaignReports;
       campaignReport.summary = summary;
-      spyOn(mockReportService, 'getCampaignReport').and.returnValue(Observable.throw(new Error()));
+      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( new Error() ) );
 
       // when
       underTest.showReport();
 
       // then
-      expect(underTest.isFailed).toBe(true);
-      expect(underTest.isLoading).toBe(false);
-      expect(mockCheckboxFilterPipe.transform).toHaveBeenCalledWith(selectedStatuses);
-      expect(mockReportService.getCampaignReport).toHaveBeenCalledWith(conditions, selectedStatuses);
+      expect( underTest.isFailed ).toBe( true );
+      expect( underTest.isLoading ).toBe( false );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
+      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, selectedStatuses );
   });
 
   it('Method exportCampaignReportToCSV SHOULD call exportTableToCSV WHEN called', () => {
       // give
-      let conditions = new CampaignReportConditions('2018-01-01', '2018-01-01');
+      let conditions = new CampaignReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
       let campaignReports: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
       underTest.campaignReports = campaignReports;
       let summary: CampaignReportItem = new CampaignReportItem();
       underTest.summary = summary;
       let campaignReportItemsAndSummary: CampaignReportItem[] = campaignReports;
-      campaignReportItemsAndSummary.push(summary);
+      campaignReportItemsAndSummary.push( summary );
       let campaignReportTableColumnNames = [];
       underTest.campaignReportTableColumnNames = campaignReportTableColumnNames;
-      spyOn(underTest, 'exportTableToCSV').and.stub();
+      spyOn( underTest, 'exportTableToCSV' ).and.stub();
 
       // when
       underTest.exportCampaignReportToCSV();
 
       // then
-      expect(underTest.exportTableToCSV).toHaveBeenCalledWith(campaignReportItemsAndSummary,
-              campaignReportTableColumnNames, conditions.fromDate, conditions.toDate,
-              exportFileLocalizationNames.campaignReport);
+      expect( underTest.exportTableToCSV ).toHaveBeenCalledWith( campaignReportItemsAndSummary,
+          campaignReportTableColumnNames, conditions.fromDate, conditions.toDate,
+          exportFileLocalizationNames.campaignReport );
   });
 });
