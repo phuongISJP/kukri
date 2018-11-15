@@ -1,6 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { ReportService, ApiService, LocalizationService, CheckboxNamesPipe,
-    ConversionReportConditions, Checkbox } from '../../../../app';
+    ConversionReportConditions, Checkbox, CampaignReportConditions } from '../../../../app';
 import { Observable } from 'rxjs/Observable';
 import { Assert } from '../../../assert';
 
@@ -11,7 +11,8 @@ export class MockApiService {
 }
 
 export class MockLocalizationService {
-
+    localizeMultiple( messages: string[] ): void {
+    }
 }
 
 describe('ReportService Test', () => {
@@ -591,5 +592,136 @@ describe('ReportService Test', () => {
       expect( underTest.createResultIdsParameter ).toHaveBeenCalledWith( conditions.resultIds, parameters );
       expect( underTest.createRanksParameter ).toHaveBeenCalledWith( conditions.ranks, parameters );
       expect( underTest.createDeviceTypesParameter ).toHaveBeenCalledWith( selectedDeviceTypes, parameters );
+  });
+
+  it('Method getCampaignReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
+      // given
+      let conditions: CampaignReportConditions =
+          new ConversionReportConditions('2018-07-01', '2018-07-31');
+      conditions.selectedPeriodBase = 'CONVERSION_DATE';
+      let selectedStatuses = [];
+      let expected = '/v1/staff/reports/campaign?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
+      let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+                                  'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
+                                  'periodBase=CONVERSION_DATE'];
+
+      spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+
+      // when
+      let actual = underTest.getCampaignReport(conditions, selectedStatuses);
+
+      // then
+      actual.subscribe(value => {
+          Assert.assertSame(expected, value);
+      });
+
+      expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
+  });
+
+  it('Method getCampaignReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
+      // given
+      let conditions: CampaignReportConditions =
+          new ConversionReportConditions('2018-07-01', '2018-07-31');
+      conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
+      let selectedStatuses = [];
+      let expected = '/v1/staff/reports/campaign?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
+      let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+                                  'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
+                                  'periodBase=CONFIRMATION_DATE'];
+
+      spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+
+      // when
+      let actual = underTest.getCampaignReport(conditions, selectedStatuses);
+
+      // then
+      actual.subscribe(value => {
+          Assert.assertSame(expected, value);
+      });
+
+      expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
+  });
+
+  it('Method flattenPropertyOfReport SHOULD return correct values WHEN given originalReport and propertyToFlatten', () => {
+      // given
+      let originalReport: { [index: number]: Object } = [ { conversionId: 123456, products: [ { id: 'someProductId', reward: 15, productConversionId: 123456 } ] } ];
+      let propertyToFlatten: string = 'products';
+      let flattenedProperties: Object = { conversionId: 123456, id: 'someProductId', reward: 15, productConversionId: 123456 };
+      let expected: { [index: number]: Object } = { 0: { conversionId: 123456, id: 'someProductId', reward: 15, productConversionId: 123456 } };
+
+      spyOn( underTest, 'getFlattenedProperties' ).and.returnValue( flattenedProperties );
+
+      // when
+      let actual = underTest.flattenPropertyOfReport(originalReport, propertyToFlatten);
+
+      // then
+      expect(actual).toEqual(expected);
+
+      expect( underTest.getFlattenedProperties ).toHaveBeenCalledTimes( 1 );
+  });
+
+  it('Method flattenPropertyOfReport SHOULD return correct values WHEN given originalReport only', () => {
+      // given
+      let originalReport: { [index: number]: Object } =  [ { conversionId: 123456 } ];
+      let propertyToFlatten: string = '';
+      let expected: { [index: number]: Object } = { 0: { conversionId: 123456 } };
+
+      spyOn( underTest, 'getFlattenedProperties' );
+
+      // when
+      let actual = underTest.flattenPropertyOfReport(originalReport, propertyToFlatten);
+
+      // then
+      expect(actual).toEqual(expected);
+
+      expect( underTest.getFlattenedProperties ).not.toHaveBeenCalled();
+  });
+
+  it('Method getFlattenedProperties SHOULD return correct values WHEN called', () => {
+      // given
+      let propertyToFlatten: string = 'products';
+      let originalReportItem: Object = { conversionId: 123456, products: [ { id: 'someProductId', reward: 15, productConversionId: 123456 } ] };
+      let originalPropertyToFlatten: Object = { id: 'someProductId', reward: 15, productConversionId: 123456 };
+      let expected: Object = { conversionId: 123456, id: 'someProductId', reward: 15, productConversionId: 123456 };
+
+      // when
+      let actual = underTest.getFlattenedProperties(originalPropertyToFlatten, originalReportItem, propertyToFlatten);
+
+      // then
+      expect(actual).toEqual(expected);
+  });
+
+  it('Method addHeadersToExportData SHOULD return export data with correct header WHEN called', () => {
+      // given
+      let rawReport: { [index: number]: Object } = { 0: { conversionId: 123456, id: 'someProductId', reward: 15, productConversionId: 123456 } };
+      let exportHeader: string[] = ['id', 'reward', 'productConversionId', 'conversionId'];
+
+      // when
+      let actual = underTest.addHeadersToExportData(rawReport, exportHeader);
+
+      // then
+      expect(actual).not.toBeNull();
+      expect(actual[0]).toEqual( [ 'id', 'reward', 'productConversionId', 'conversionId' ] );
+      expect(actual[1]['id']).toBe('someProductId');
+      expect(actual[1]['reward']).toBe(15);
+      expect(actual[1]['productConversionId']).toBe(123456);
+      expect(actual[1]['conversionId']).toBe(123456);
+  });
+
+  it('Method roundNumericReportData SHOULD return correct rounded number WHEN called', () => {
+      // given
+      let report: { [index: number]: Object } = { 0: { conversionId: 123456, id: 'someProductId', rate: 15.12345, productConversionId: 123456 } };
+      let fractionalDigitCountInExportedReport: number = 4;
+
+      // when
+      underTest.roundNumericReportData(report, fractionalDigitCountInExportedReport);
+
+      // then
+      expect(report[0]['id']).toBe('someProductId');
+      expect(report[0]['rate']).toBe('15.1235');
+      expect(report[0]['productConversionId']).toBe(123456);
+      expect(report[0]['conversionId']).toBe(123456);
   });
 });

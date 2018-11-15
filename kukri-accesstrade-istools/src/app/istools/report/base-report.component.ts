@@ -18,7 +18,9 @@ import {
     merchantPlaceHolder,
     publisherPlaceHolder,
     campaignPlaceHolder,
-    sitePlaceHolder
+    sitePlaceHolder,
+    periodExportLocalizationNames,
+    fractionalDigitCountInExportedReport
 } from '../../shared/constants';
 import {
     FileService,
@@ -26,7 +28,9 @@ import {
     MerchantAccountService,
     PublisherAccountService,
     CampaignService,
-    SiteService
+    SiteService,
+    ReportService,
+    GoogleChartsService
 } from '../../shared/services';
 
 export class BaseReportComponent {
@@ -75,7 +79,9 @@ export class BaseReportComponent {
         protected merchantAccountService: MerchantAccountService,
         protected publisherAccountService: PublisherAccountService,
         protected campaignService: CampaignService,
-        protected siteService: SiteService
+        protected siteService: SiteService,
+        protected reportService: ReportService,
+        protected googleChartsService: GoogleChartsService
     ) {
     }
 
@@ -149,5 +155,28 @@ export class BaseReportComponent {
 
     onSiteChanged( selectedSiteNames: Item[] ): void {
         this.selectedSiteNames = selectedSiteNames;
+    }
+
+    exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string, reportPropertyNameToFlatten: string = "" ): void {
+        let reportHeaderClone: string[] = reportHeader.slice();
+        let reportToExport: string[][] = [];
+        if ( reportPropertyNameToFlatten ) {
+            let flattenedData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport( report, reportPropertyNameToFlatten );
+            reportToExport = this.reportService.addHeadersToExportData( flattenedData, reportHeader.slice() );
+        } else {
+            reportToExport = this.googleChartsService.jsonArrayToDataTable( report, reportHeader.slice() );
+            this.localizationService.localizeMultiple( reportHeaderClone );
+            reportToExport.unshift( reportHeaderClone );
+        }
+        this.reportService.roundNumericReportData( reportToExport, fractionalDigitCountInExportedReport );
+
+        let localizationParameters: { [key: string]: string } = {};
+        localizationParameters [ periodExportLocalizationNames.periodFrom ] = periodFrom;
+        localizationParameters [ periodExportLocalizationNames.periodTo ] = periodTo;
+
+        this.localizationService.localizeWithParameters( exportFileName, localizationParameters ).subscribe(
+            fileName => {
+                this.fileService.downloadCSVFile( reportToExport, fileName );
+            } );
     }
 }

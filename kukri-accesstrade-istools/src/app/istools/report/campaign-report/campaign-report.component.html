@@ -46,105 +46,62 @@
                 </div>
             </form>
         </div>
-        <!--
-        <div class="report-controller-container" *ngIf="currentPageData && currentPageData.length > 0" >
-            <div class="page-size-controller">
-                <ul class="list-unstyled right-elems ng-scope label-inline-block ">
-                    <li  class="floating-sidebar dropdown">
-                        <button title="Change Page Size" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="btn dropdown-toggle">
-                            {{"Page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentPageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
-                        </button>
-                        <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"  >
-                            <li>
-                                <a *ngFor="let size of tablePageSizes" href="javascript:;" class="clickable" (click)="setTablePageSize(size)">{{size}}</a>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
-            <div class="download-btn-container">
-                <button class="btn" type="button" (click)="exportCampaignReportDataToCSV()">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
-            </div>
-        </div>
-        <div class="panel-body">
-            <div *ngIf="!isFailed && currentPageData && currentPageData.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
-            <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
-            <div class="table-responsive">
-                <table *ngIf="currentPageData && currentPageData.length > 0" class="table table-hover">
-                    <thead>
-                        <tr class="top-border-grey">
-                            <th class="text-left">{{"Campaign ID" | translate}}</th>
-                            <th class="text-left">{{"Campaign Name" | translate}}</th>
-                            <th class="text-left">{{"Campaign Status" | translate}}</th>
-                            <th class="text-left">{{"Merchant ID" | translate}}</th>
-                            <th class="text-left">{{"Merchant Name" | translate}}</th>
-                            <th class="text-left">{{"Impressions" | translate}}</th>
-                            <th class="text-left">{{"Clicks" | translate}}</th>
-                            <th class="text-left">{{"CTR" | translate}}</th>
-                            <th class="text-left">{{"Conversions" | translate}}</th>
-                            <th class="text-left">{{"CVR" | translate}}</th>
-                            <th class="text-left">{{"Transaction Items" | translate}}</th>
-                            <th class="text-left">{{"Transaction Amount" | translate}}</th>
-                            <th class="text-left">{{"CPC Commission" | translate}}</th>
-                            <th class="text-left">{{"CPL/CPA Commission" | translate}}</th>
-                            <th class="text-left">{{"CPS Commission" | translate}}</th>
-                            <th class="text-left">{{"AT Commission" | translate}}</th>
-                            <th class="text-left">{{"Merchant Agent Commission" | translate}}</th>
-                            <th class="text-left">{{"Publisher Agent Commission" | translate}}</th>
-                            <th class="text-left">{{"Total Commission" | translate}}</th>
-                            <th class="text-left">{{"Campaign Fee" | translate}}</th>
-                            <th class="text-left">{{"Pending Conversions" | translate}}</th>
-                            <th class="text-left">{{"Rejected Conversions" | translate}}</th>
-                            <th class="text-left">{{"Approved Conversions" | translate}}</th>
-                            <th class="text-left">{{"Approval Rate" | translate}}</th>
-                        </tr>
-                    </thead>
-                    <tbody style="overflow-y: auto;">
-                        <ng-container *ngFor="let campaignReport of currentPageData; let campaignIndex = index">
-                            <tr>
-                                <td class="text-left">{{campaignReport.campaignId}}</td>
-                                <td class="text-left">{{campaignReport.campaignName}}</td>
-                                <td class="text-left">{{campaignReport.campaignStatus}}</td>
-                                <td class="text-left">{{campaignReport.merchantId}}</td>
-                                <td class="text-left">{{campaignReport.merchantName}}</td>
-                                <td class="text-right">{{campaignReport.impressions}}</td>
-                                <td class="text-right">{{campaignReport.clicks}}</td>
-                                <td class="text-right">{{campaignReport.clickThroughRate}}</td>
-                                <td class="text-right">{{campaignReport.conversions}}</td>
-                                <td class="text-right">{{campaignReport.conversionRate}}</td>
-                                <td class="text-right">{{campaignReport.transactionItems}}</td>
-                                <td class="text-right">{{campaignReport.transactionAmount}}</td>
-                                <td class="text-right">{{campaignReport.clickReward}}</td>
-                                <td class="text-right">{{campaignReport.salesReward}}</td>
-                                <td class="text-right">{{campaignReport.reward}}</td>
-                                <td class="text-right">{{campaignReport.atCommission}}</td>
-                                <td class="text-right">{{campaignReport.merchantAgentCommission}}</td>
-                                <td class="text-right">{{campaignReport.publisherAgentCommission}}</td>
-                                <td class="text-right">{{campaignReport.totalCommission}}</td>
-                                <td class="text-right">{{campaignReport.campaignFixedFee}}</td>
-                                <td class="text-right">{{campaignReport.pendingConversionCount}}</td>
-                                <td class="text-right">{{campaignReport.rejectedConversionCount}}</td>
-                                <td class="text-right">{{campaignReport.approvedConversionCount}}</td>
-                                <td class="text-right">{{campaignReport.approvalRate}}</td>
-                            </tr>
-                        </ng-container>
-                    </tbody>
-                    <tr>
-                        <td colspan="37">
-                            <ng-pagination [totalItems]="totalItems"
-                                    [maxSize]="currentPageSize"
-                                    (pageChanged)="pageChanged($event)"
-                                    first-text="{{ firstText | translate }}"
-                                    last-text="{{ lastText | translate }}">
-                            </ng-pagination>
-                        </td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-        -->
         <div *ngIf="campaignReports && campaignReports.length == 0" class="panel-body">{{"No report data is available for these criteria at the moment." | translate}}</div>
         <div *ngIf="campaignReports && campaignReports.length > 0" class="panel-body">
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="panel panel-default mb20 mini-box panel-hovered">
+                        <div class="panel-body">
+                            <div class="clearfix">
+                                <div class="info left">
+                                    <h4 class="mt0 text-info text-bold">{{summary.clicks}}</h4>
+                                    <h5 class="text-light mb0">{{"Clicks" | translate}}</h5>
+                                </div>
+                                <div class="right ion ion-mouse icon icon-info"></div>
+                            </div>
+                        </div>
+                    </div>
+                 </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="panel panel-default mb20 mini-box panel-hovered">
+                        <div class="panel-body">
+                            <div class="clearfix">
+                                <div class="info left">
+                                    <h4 class="mt0 text-success text-bold">{{summary.conversions}}</h4>
+                                    <h5 class="text-light mb0">{{"Conversions" | translate}}</h5>
+                                </div>
+                                <div class="right ion ion-android-checkmark-circle icon icon-success"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="panel panel-default mb20 mini-box panel-hovered">
+                        <div class="panel-body">
+                            <div class="clearfix">
+                                <div class="info left">
+                                    <h4 class="mt0 text-pink text-bold">{{summary.atCommission | number: summaryReportDecimalFormat | currency}}</h4>
+                                    <h5 class="text-light mb0">{{"AT Commission" | translate}}</h5>
+                                </div>
+                                <div class="right ion ion-social-usd icon icon-pink"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="panel panel-default mb20 mini-box panel-hovered">
+                        <div class="panel-body">
+                            <div class="clearfix">
+                                <div class="info left">
+                                    <h4 class="mt0 text-primary text-bold">{{summary.reward | number: summaryReportDecimalFormat | currency}}</h4>
+                                    <h5 class="text-light mb0">{{"Publisher Reward" | translate}}</h5>
+                                </div>
+                                <div class="right ion ion-cash icon icon-primary"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <div class="report-controller-container" *ngIf="tableOptions">
                 <div class="page-size-controller">
                     <ul class="list-unstyled right-elems ng-scope label-inline-block ">
@@ -161,7 +118,7 @@
                     </ul>
                 </div>
                 <div class="download-btn-container">
-                    <button class="btn" type="button" >{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
+                    <button class="btn" type="button" (click)="exportCampaignReportToCSV()">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
                 </div>
             </div>
             <div class="panel-body">

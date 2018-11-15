@@ -9,11 +9,12 @@ export class DateRangePickerService {
 
     /**
      * Generate the date range picker options.
-     * @param {string} Start date in format 'YYYY-MM-DD'. 
+     * @param {string} Start date in format 'YYYY-MM-DD'.
      * @param {string} End date in format 'YYYY-MM-DD'.
+     * @param {number} Maximum range date.
      * @return {any} Date range picker settings
      */
-    generateOptions( startDate: string, endDate: string ): any {
+    generateOptions( startDate: string, endDate: string, days: number ): any {
         const momentDateToday: any = this.momentService.getMoment();
 
         return {
@@ -24,7 +25,7 @@ export class DateRangePickerService {
                 minDate: this.momentService.getMomentDate( reportMinDate ),
                 maxDate: momentDateToday,
                 dateLimit: {
-                    days: dailyReportMaxDays
+                    days: days
                 },
                 ranges: {
                     "Today": [momentDateToday, momentDateToday],
@@ -52,7 +53,7 @@ export class DateRangePickerService {
 
     /**
      * Generate the month range picker options.
-     * @param {string} Start date in format 'YYYY-MM-DD'. 
+     * @param {string} Start date in format 'YYYY-MM-DD'.
      * @param {string} End date in format 'YYYY-MM-DD'.
      * @return {any} Date range picker settings
      */
@@ -86,10 +87,10 @@ export class DateRangePickerService {
             range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longMonthFormat )
         };
     }
-    
+
     /**
      * Generate the date picker options.
-     * @param {string} date in format 'YYYY-MM-DD'. 
+     * @param {string} date in format 'YYYY-MM-DD'.
      * @return {any} Date picker settings
      */
     generateDateSinglePickerOptions( date: string ): any {

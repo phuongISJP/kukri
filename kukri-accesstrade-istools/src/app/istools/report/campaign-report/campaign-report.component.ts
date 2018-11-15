@@ -1,14 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import {
-    localStorageName,
-    /*defaultPeriodForDailyReport,*/
     periodBase,
-    /*apiParamValueSeparator,*/
-    fixedCampaignExportHeaders,
-    /*periodExportLocalizationNames,*/
     conversionStatusNames,
-    deviceTypeNames,
-    reportTableColumnNamesByConversionDate
+    exportFileLocalizationNames,
+    campaignReportTableColumnNamesByConversionDate,
+    campaignReportTableColumnNamesByConfirmationDate,
+    monthlyReportMaxDays
 } from '../../../shared/constants';
 import {
     DateRangePickerService,
@@ -26,6 +23,7 @@ import {
 import {
     CampaignReportConditions,
     CampaignReport,
+    CampaignReportItem,
     Item,
     ItemGroup,
     Checkbox,
@@ -45,14 +43,12 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     conversionStatusNames = conversionStatusNames;
 
     // Google charts table
-    campaignReports: CampaignReport[];
+    campaignReports: CampaignReportItem[];
+    summary: CampaignReportItem;
     tableOptions: GoogleTableOptions;
 
     selectedConversionIndex: string = '';
     currentPageSize: number;
-
-    exportHeaders = fixedCampaignExportHeaders;
-
     campaignReportTableColumnNames: string[] = [];
 
     conversionStatuses: Checkbox[] = [];
@@ -73,12 +69,12 @@ export class CampaignReportComponent extends DateBasedReportComponent {
             protected googleChartsService: GoogleChartsService) {
         super( dateRangePickerService, momentService, localizationService, fileService,
                 merchantAccountService, publisherAccountService, campaignService,
-                siteService );
+                siteService, reportService, googleChartsService );
     }
 
     ngOnInit(): void {
         this.initConditions();
-        this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate );
+        this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, monthlyReportMaxDays );
 
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
     }
@@ -100,12 +96,15 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         let selectedStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.conversionStatuses );
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
-            this.campaignReportTableColumnNames = reportTableColumnNamesByConversionDate;
+            this.campaignReportTableColumnNames = campaignReportTableColumnNamesByConversionDate;
+        } else {
+            this.campaignReportTableColumnNames = campaignReportTableColumnNamesByConfirmationDate;
         }
 
         this.reportService.getCampaignReport(this.conditions, selectedStatuses).subscribe(
-            (campaignReports: CampaignReport[]) => {
-                this.campaignReports = campaignReports;
+            (campaignReport: CampaignReport) => {
+                this.campaignReports = campaignReport.campaignReports;
+                this.summary = campaignReport.summary;
                 this.isLoading = false;
 
                 this.drawTable();
@@ -115,6 +114,14 @@ export class CampaignReportComponent extends DateBasedReportComponent {
                 this.isLoading = false;
             }
         );
+    }
+
+    exportCampaignReportToCSV() : void {
+        let campaignReportItemsAndSummary: CampaignReportItem[] = this.campaignReports;
+        this.summary.campaignId = 'TOTAL:';
+        campaignReportItemsAndSummary.push(this.summary);
+        this.exportTableToCSV(campaignReportItemsAndSummary, this.campaignReportTableColumnNames,
+                this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.campaignReport);
     }
 
     toggleConversion( targetConversionIndex: string ): void {
@@ -127,6 +134,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
 
     drawTable(): void {
         this.tableOptions = this.googleChartsService.getTableOptions( this.campaignReports, this.campaignReportTableColumnNames );
+        this.tableOptions.options['frozenColumns'] = 2;
         this.currentPageSize = this.tableOptions.options.pageSize;
     }
 
@@ -134,51 +142,4 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
     }
-
-    /*exportCampaignReportDataToCSV(): void {
-        let dataWithFlattenedParameters: { [index: number]: Object } = this.flattenParametersOf(this.campaignReports);
-        let dataForExport: { [index: number]: Object } = this.addHeadersToExportData(dataWithFlattenedParameters, this.exportHeaders);
-
-        let periodFrom = this.getConditions().fromDate;
-        let periodTo = this.getConditions().toDate;
-        let fileName = `ConversionReport_${periodFrom}-${periodTo}`;
-
-        this.fileService.downloadCSVFile(dataForExport, fileName);
-    }
-
-    flattenParametersOf(campaignReportWithFlattenedParameters: CampaignReport[]): { [index: number]: Object } {
-        let flattenedParameters: { [index: number]: Object } = [];
-        let currentIndex: number = 0;
-        for (let conversionReportItem in campaignReportWithFlattenedParameters) {
-            let flattenedConversionReportItem: Object = Object();
-            for (let columnName in campaignReportWithFlattenedParameters[conversionReportItem]) {
-                for (let index in campaignReportWithFlattenedParameters[conversionReportItem][columnName]) {
-                    if (campaignReportWithFlattenedParameters[conversionReportItem][columnName][index].name) {
-                        flattenedConversionReportItem[campaignReportWithFlattenedParameters[conversionReportItem][columnName][index].name]
-                            = campaignReportWithFlattenedParameters[conversionReportItem][columnName][index].value
-                                ? campaignReportWithFlattenedParameters[conversionReportItem][columnName][index].value: '-empty-parameter-';
-                    } else {
-                        flattenedConversionReportItem[columnName] = campaignReportWithFlattenedParameters[conversionReportItem][columnName];
-                    }
-                }
-            }
-            flattenedParameters[currentIndex++] = flattenedConversionReportItem;
-        }
-        return flattenedParameters;
-    }
-
-    addHeadersToExportData(flattenedData: { [index: number]: Object }, exportHeader: { [key: string]: string }): { [index: number]: Object } {
-        let exportData: { [index: number]: Object } = [];
-        let exportDataIndex: number = 1;
-        exportData[0] = exportHeader;
-
-        for (let flattenedDataIndex in flattenedData) {
-            exportData[exportDataIndex] = [];
-            for (let headerIndex in exportHeader) {
-                exportData[exportDataIndex][headerIndex] = flattenedData[flattenedDataIndex][headerIndex] != null ? flattenedData[flattenedDataIndex][headerIndex] : ' -- ';
-            }
-            exportDataIndex++;
-        }
-        return exportData;
-    }*/
 }

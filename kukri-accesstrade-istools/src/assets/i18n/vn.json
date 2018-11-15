@@ -50,5 +50,34 @@
   "Click User Agent": "Click User Agent",
   "Publisher Sub IDs": "Publisher Sub IDs",
 
-  "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}"
+  "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}",
+
+  "__REPORT TABLE HEADER NAME__": "",
+  "campaignId": "Campaign ID",
+  "campaignName": "Campaign Name",
+  "campaignStatus": "Campaign Status",
+  "merchantId": "Merchant ID",
+  "merchantName": "Merchant Name",
+  "impressions": "Impressions",
+  "clicks": "Clicks",
+  "clickThroughRate": "CTR",
+  "conversions": "Conversions",
+  "conversionRate": "CVR",
+  "transactionItems": "Transaction Items",
+  "transactionAmount": "Transaction Amount",
+  "clickReward": "CPC Commission",
+  "salesReward": "CPL/CPA Commission",
+  "transactionAmountReward": "CPS Commission",
+  "atCommission": "AT Commission",
+  "merchantAgentCommission": "Merchant Agent Commission",
+  "publisherAgentCommission": "Publisher Agent Commission",
+  "totalCommission": "Total Commission",
+  "campaignFixedFee": "Campaign Fee",
+  "pendingConversions": "Pending Conversions",
+  "rejectedConversions": "Rejected Conversions",
+  "approvedConversions": "Approved Conversions",
+  "approvalRate": "Approval Rate",
+
+  "__CONSTANT__": "",
+  "CampaignReport {}": "Campaign Report {{periodFrom}}-{{periodTo}}"
 }

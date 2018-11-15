@@ -203,7 +203,13 @@ export class GoogleChartsService {
 
             for ( let columnName of columnNames ) {
                 if ( String( jsonArray[i][columnName] ).length > 0 ) {
-                    dataTableArray[i].push( jsonArray[i][columnName] );
+                    if ( jsonArray[i][columnName] == null
+                        || jsonArray[i][columnName] === null
+                        || typeof jsonArray[i][columnName] === 'undefined' ) {
+                        dataTableArray[i].push( '' );
+                    } else {
+                        dataTableArray[i].push( jsonArray[i][columnName] );
+                    }
                 }
             }
         }
