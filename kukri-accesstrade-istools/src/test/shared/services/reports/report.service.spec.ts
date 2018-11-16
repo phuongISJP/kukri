@@ -1,6 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { ReportService, ApiService, LocalizationService, CheckboxNamesPipe,
-    ConversionReportConditions, Checkbox, CampaignReportConditions } from '../../../../app';
+    ConversionReportConditions, Checkbox, CampaignReportConditions, MomentService } from '../../../../app';
 import { Observable } from 'rxjs/Observable';
 import { Assert } from '../../../assert';
 
@@ -15,10 +15,17 @@ export class MockLocalizationService {
     }
 }
 
+export class MockMomentService {
+    plusDays( date: string , duration: number ): string {
+        return null;
+    }
+}
+
 describe('ReportService Test', () => {
     let underTest: ReportService;
     let mockApiService = new MockApiService();
     let mockLocalizationService = new MockLocalizationService();
+    let mockMomentService = new MockMomentService();
     let checkboxNamesPipe: CheckboxNamesPipe;
     let timeZone = 'Asia/Ho_Chi_Minh';
 
@@ -26,7 +33,8 @@ describe('ReportService Test', () => {
         TestBed.configureTestingModule({
             providers: [ReportService, CheckboxNamesPipe,
                 { provide: ApiService, useValue: mockApiService },
-                { provide: LocalizationService, useValue: mockLocalizationService}]
+                { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: MomentService, useValue: mockMomentService }]
         });
     });
 
@@ -596,16 +604,19 @@ describe('ReportService Test', () => {
 
   it('Method getCampaignReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
       // given
+      let fromDate = '2018-07-01';
+      let toDate = '2018-07-31';
       let conditions: CampaignReportConditions =
-          new ConversionReportConditions( '2018-07-01', '2018-07-31' );
+          new ConversionReportConditions( fromDate, toDate );
       conditions.selectedPeriodBase = 'CONVERSION_DATE';
       let selectedStatuses = [];
       let expected = '/v1/staff/reports/campaign?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
+          + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
       let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
-                                  'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
+                                  'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
                                   'periodBase=CONVERSION_DATE'];
-
+      let plusDate = '2018-08-01';
+      spyOn( mockMomentService, 'plusDays' ).and.returnValue( plusDate );
       spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
 
       // when
@@ -616,21 +627,25 @@ describe('ReportService Test', () => {
           Assert.assertSame(expected, value);
       });
 
+      expect( mockMomentService.plusDays ).toHaveBeenCalledWith( toDate, 1 );
       expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
   });
 
   it('Method getCampaignReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
       // given
+      let fromDate = '2018-07-01';
+      let toDate = '2018-07-31';
       let conditions: CampaignReportConditions =
-          new ConversionReportConditions( '2018-07-01', '2018-07-31' );
+          new ConversionReportConditions( fromDate, toDate );
       conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
       let selectedStatuses = [];
       let expected = '/v1/staff/reports/campaign?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
+          + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
       let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
-                                  'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
+                                  'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
                                   'periodBase=CONFIRMATION_DATE'];
-
+      let plusDate = '2018-08-01';
+      spyOn( mockMomentService, 'plusDays' ).and.returnValue( plusDate );
       spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
 
       // when
@@ -641,6 +656,7 @@ describe('ReportService Test', () => {
           Assert.assertSame(expected, value);
       });
 
+      expect( mockMomentService.plusDays ).toHaveBeenCalledWith( toDate, 1 );
       expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
   });
 

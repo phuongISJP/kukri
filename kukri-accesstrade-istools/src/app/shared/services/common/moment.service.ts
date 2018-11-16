@@ -242,5 +242,14 @@ export class MomentService {
     getMomentDate( date: string ): any {
         return moment( date );
     }
+
+    /**
+     * Get incremented date by days.
+     * @param {string} Date in default format.
+     * @param {number} duration of days to add
+     */
+    plusDays( date: string , duration: number ): string {
+        return moment( date ).add( duration, 'days' ).format( this.defaultDateFormat );
+    }
 }
 

@@ -22,6 +22,7 @@ import {
     exportConversionHeaderKeys
 } from '../../constants';
 import { LocalizationService } from "../common/localization.service";
+import { MomentService } from "../common/moment.service";
 import { CheckboxNamesPipe } from '../../pipes';
 
 @Injectable()
@@ -30,7 +31,8 @@ export class ReportService {
     constructor(
         private apiService: ApiService,
         private localizationService: LocalizationService,
-        private checkboxNamesPipe: CheckboxNamesPipe ) { }
+        private checkboxNamesPipe: CheckboxNamesPipe,
+        private momentService: MomentService) { }
 
     /**
      * returns conversion report.
@@ -87,7 +89,7 @@ export class ReportService {
     getCampaignReport( conditions: CampaignReportConditions,  selectedStatuses: Checkbox[] ): Observable<CampaignReport> {
         let parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
-            `toDate=` + this.createDateParameter( conditions.toDate ),
+            `toDate=` + this.createDateParameter( this.momentService.plusDays(conditions.toDate, 1) ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         this.createSelectedStatusesParameter( selectedStatuses, parameters );

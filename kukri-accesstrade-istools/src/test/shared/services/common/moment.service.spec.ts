@@ -344,4 +344,18 @@ describe('MomentService Test', () => {
       expect(actual.month()).toBe(0);
       expect(actual.date()).toBe(3);
   });
+
+  it('Method plusDays SHOULD return correct date WHEN called', () => {
+      // given
+      let date: string = '2018-01-01';
+      let duration: number = 1;
+      let expectedDate: string = '2018-01-02';
+
+      // when
+      let actual = underTest.plusDays( date, duration );
+
+      // then
+      expect(actual).not.toBeNull();
+      expect(actual).toBe(expectedDate);
+  });
 });

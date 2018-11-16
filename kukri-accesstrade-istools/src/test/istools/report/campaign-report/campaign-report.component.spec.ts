@@ -170,8 +170,9 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.conversionStatuses ).toEqual( checkboxes );
   });
 
-  it('Method toggleConversion SHOULD set correct data WHEN given difference value with selectedConversionIndex', () => {
+  it('Method toggleConversion SHOULD set correct data WHEN given different value with selectedConversionIndex', () => {
       // given
+      underTest.selectedConversionIndex = 'index';
       let expected = 'index1';
 
       // when
@@ -218,7 +219,6 @@ describe('CampaignReportComponent Test', () => {
       let campaignReportTableColumnNames: string[] = [];
       underTest.campaignReportTableColumnNames = campaignReportTableColumnNames;
       let expectedFrozenColumns = 2;
-      let expectedPageSize = 10;
       let googleTableOptions = new GoogleTableOptions();
       googleTableOptions.options = googleChartsTable.options;
 
@@ -230,11 +230,11 @@ describe('CampaignReportComponent Test', () => {
       // then
       expect( underTest.tableOptions ).toBe( googleTableOptions );
       expect( underTest.tableOptions.options['frozenColumns'] ).toBe( expectedFrozenColumns );
-      expect( underTest.currentPageSize ).toBe( expectedPageSize );
+      expect( underTest.currentPageSize ).toBe( googleChartsTable.options.pageSize );
       expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( campaignReports, campaignReportTableColumnNames );
   });
 
-  it('Method showReport SHOULD set correct campaign data WHEN no error occured and periodBase is conversionDate', () => {
+  it('Method showReport SHOULD set correct campaign data WHEN no error occurred and periodBase is conversionDate', () => {
       // given
       let conditions = new CampaignReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
@@ -293,7 +293,7 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.isFailed ).toBe( false );
   });
 
-  it('Method showReport SHOULD set correct campaign data WHEN error occured', () => {
+  it('Method showReport SHOULD set true on failed WHEN error occured', () => {
       // given
       let conditions = new CampaignReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
@@ -306,6 +306,7 @@ describe('CampaignReportComponent Test', () => {
       campaignReport.campaignReports = campaignReports;
       campaignReport.summary = summary;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( new Error() ) );
+      spyOn( underTest, 'drawTable' ).and.stub();
 
       // when
       underTest.showReport();
@@ -315,6 +316,7 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.isLoading ).toBe( false );
       expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
       expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, selectedStatuses );
+      expect( underTest.drawTable ).not.toHaveBeenCalled();
   });
 
   it('Method exportCampaignReportToCSV SHOULD call exportTableToCSV WHEN called', () => {
@@ -325,8 +327,7 @@ describe('CampaignReportComponent Test', () => {
       underTest.campaignReports = campaignReports;
       let summary: CampaignReportItem = new CampaignReportItem();
       underTest.summary = summary;
-      let campaignReportItemsAndSummary: CampaignReportItem[] = campaignReports;
-      campaignReportItemsAndSummary.push( summary );
+      let campaignReportItemsAndSummary: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem(), summary];
       let campaignReportTableColumnNames = [];
       underTest.campaignReportTableColumnNames = campaignReportTableColumnNames;
       spyOn( underTest, 'exportTableToCSV' ).and.stub();
@@ -338,5 +339,6 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.exportTableToCSV ).toHaveBeenCalledWith( campaignReportItemsAndSummary,
           campaignReportTableColumnNames, conditions.fromDate, conditions.toDate,
           exportFileLocalizationNames.campaignReport );
+      expect( underTest.summary.campaignId ).toBe( 'TOTAL:' );
   });
 });
