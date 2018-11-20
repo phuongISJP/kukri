@@ -162,9 +162,9 @@ export class BaseReportComponent {
         let reportToExport: string[][] = [];
         if ( reportPropertyNameToFlatten ) {
             let flattenedData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport( report, reportPropertyNameToFlatten );
-            reportToExport = this.reportService.addHeadersToExportData( flattenedData, reportHeader.slice() );
+            reportToExport = this.reportService.addHeadersToExportData( flattenedData, reportHeaderClone );
         } else {
-            reportToExport = this.googleChartsService.jsonArrayToDataTable( report, reportHeader.slice() );
+            reportToExport = this.googleChartsService.jsonArrayToDataTable( report, reportHeaderClone );
             this.localizationService.localizeMultiple( reportHeaderClone );
             reportToExport.unshift( reportHeaderClone );
         }

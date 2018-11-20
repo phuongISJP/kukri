@@ -2,6 +2,6 @@ import { CampaignReportItem } from '../campaign-report';
 
 export class CampaignReport {
 
-    public campaignReports: CampaignReportItem[];
+    public reportItems: CampaignReportItem[];
     public summary: CampaignReportItem;
 }

@@ -43,7 +43,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     conversionStatusNames = conversionStatusNames;
 
     // Google charts table
-    campaignReports: CampaignReportItem[];
+    reportItems: CampaignReportItem[];
     summary: CampaignReportItem;
     tableOptions: GoogleTableOptions;
 
@@ -103,7 +103,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
 
         this.reportService.getCampaignReport(this.conditions, selectedStatuses).subscribe(
             (campaignReport: CampaignReport) => {
-                this.campaignReports = campaignReport.campaignReports;
+                this.reportItems = campaignReport.reportItems;
                 this.summary = campaignReport.summary;
                 this.isLoading = false;
 
@@ -117,10 +117,9 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     }
 
     exportCampaignReportToCSV() : void {
-        let campaignReportItemsAndSummary: CampaignReportItem[] = this.campaignReports;
         this.summary.campaignId = 'TOTAL:';
-        campaignReportItemsAndSummary.push(this.summary);
-        this.exportTableToCSV(campaignReportItemsAndSummary, this.campaignReportTableColumnNames,
+        this.reportItems.push(this.summary);
+        this.exportTableToCSV(this.reportItems, this.campaignReportTableColumnNames,
                 this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.campaignReport);
     }
 
@@ -133,7 +132,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     }
 
     drawTable(): void {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.campaignReports, this.campaignReportTableColumnNames );
+        this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.campaignReportTableColumnNames );
         this.tableOptions.options['frozenColumns'] = 2;
         this.currentPageSize = this.tableOptions.options.pageSize;
     }

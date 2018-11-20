@@ -214,8 +214,8 @@ describe('CampaignReportComponent Test', () => {
 
   it('Method drawTable SHOULD create correct tableOptions and set currentPageSize WHEN called', () => {
       // given
-      let campaignReports: CampaignReportItem[];
-      underTest.campaignReports = campaignReports;
+      let reportItems: CampaignReportItem[];
+      underTest.reportItems = reportItems;
       let campaignReportTableColumnNames: string[] = [];
       underTest.campaignReportTableColumnNames = campaignReportTableColumnNames;
       let expectedFrozenColumns = 2;
@@ -231,7 +231,7 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.tableOptions ).toBe( googleTableOptions );
       expect( underTest.tableOptions.options['frozenColumns'] ).toBe( expectedFrozenColumns );
       expect( underTest.currentPageSize ).toBe( googleChartsTable.options.pageSize );
-      expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( campaignReports, campaignReportTableColumnNames );
+      expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( reportItems, campaignReportTableColumnNames );
   });
 
   it('Method showReport SHOULD set correct campaign data WHEN no error occurred and periodBase is conversionDate', () => {
@@ -242,9 +242,9 @@ describe('CampaignReportComponent Test', () => {
       underTest.conversionStatuses = selectedStatuses;
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       let campaignReport: CampaignReport = new CampaignReport();
-      let campaignReports: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
+      let reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
       let summary: CampaignReportItem = new CampaignReportItem();
-      campaignReport.campaignReports = campaignReports;
+      campaignReport.reportItems = reportItems;
       campaignReport.summary = summary;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.of( campaignReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
@@ -254,7 +254,7 @@ describe('CampaignReportComponent Test', () => {
 
       // then
       expect( underTest.campaignReportTableColumnNames ).toEqual( campaignReportTableColumnNamesByConversionDate );
-      expect( underTest.campaignReports ).toEqual( campaignReports );
+      expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
@@ -272,9 +272,9 @@ describe('CampaignReportComponent Test', () => {
       underTest.conversionStatuses = selectedStatuses;
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       let campaignReport: CampaignReport = new CampaignReport();
-      let campaignReports: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
+      let reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
       let summary: CampaignReportItem = new CampaignReportItem();
-      campaignReport.campaignReports = campaignReports;
+      campaignReport.reportItems = reportItems;
       campaignReport.summary = summary;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.of( campaignReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
@@ -284,7 +284,7 @@ describe('CampaignReportComponent Test', () => {
 
       // then
       expect( underTest.campaignReportTableColumnNames ).toEqual( campaignReportTableColumnNamesByConfirmationDate );
-      expect( underTest.campaignReports ).toEqual( campaignReports );
+      expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
@@ -301,9 +301,9 @@ describe('CampaignReportComponent Test', () => {
       underTest.conversionStatuses = selectedStatuses;
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       let campaignReport: CampaignReport = new CampaignReport();
-      let campaignReports: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
+      let reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
       let summary: CampaignReportItem = new CampaignReportItem();
-      campaignReport.campaignReports = campaignReports;
+      campaignReport.reportItems = reportItems;
       campaignReport.summary = summary;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( new Error() ) );
       spyOn( underTest, 'drawTable' ).and.stub();
@@ -323,8 +323,8 @@ describe('CampaignReportComponent Test', () => {
       // give
       let conditions = new CampaignReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
-      let campaignReports: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
-      underTest.campaignReports = campaignReports;
+      let reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
+      underTest.reportItems = reportItems;
       let summary: CampaignReportItem = new CampaignReportItem();
       underTest.summary = summary;
       let campaignReportItemsAndSummary: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem(), summary];
