@@ -7,6 +7,7 @@ export class SignUpCorporation {
     public siteUrl: string = '';
     public email: string = '';
     public password: string = '';
+    public agencyId: number;
 
     constructor(
     ) { }

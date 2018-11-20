@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { TranslateService } from 'ng2-translate';
 
-import { termsOfServiceUrl, availableLanguages } from '../shared/constants';
+import { termsOfServiceUrl, availableLanguages, agencyIdParam } from '../shared/constants';
 import { SignUpIndividual, SignUpCorporation } from '../shared/models';
 import { AuthService, StringService} from '../shared/services';
 import { env } from '../../environments/environment';
@@ -24,6 +24,7 @@ export class SignUpComponent {
     isAgreed: boolean = true;
     publisherTermsOfServiceUrl: string = `${termsOfServiceUrl}ACCESSTRADE_${env.countryCode}_TOS_FOR_PUBLISHER.pdf`;
     currentLanguageName: string;
+    defaultAgencyId: number = 0;
     langAvailable:{};
 
     isLoading: boolean = false;
@@ -44,6 +45,7 @@ export class SignUpComponent {
     signUpCorporation() {
         this.isLoading = true;
         this.isFailed = false;
+        let agencyId: number;
 
         let account: SignUpCorporation = new SignUpCorporation(); 
         account.corporateName = this.corporateName;
@@ -53,6 +55,13 @@ export class SignUpComponent {
         account.siteUrl = this.siteUrl;
         account.email = this.email;
         account.password = this.stringService.hashMd5(this.password);
+        agencyId = ( Number( this.route.snapshot.queryParams[agencyIdParam] ) );
+        if ( isNaN( agencyId ) ) {
+            account.agencyId = this.defaultAgencyId;
+        }
+        else {
+            account.agencyId = agencyId;
+        }
         
         this.authService.signUpCorporation( account ).subscribe(
             ( isSignedUp: boolean ) => {
@@ -68,13 +77,20 @@ export class SignUpComponent {
     signUpIndividual() {
         this.isLoading = true;
         this.isFailed = false;
+        let agencyId: number;
 
         let account: SignUpIndividual = new SignUpIndividual();
         account.siteName = this.siteName;
         account.siteUrl = this.siteUrl;
         account.email = this.email;
         account.password = this.stringService.hashMd5(this.password);
-        
+        agencyId = ( Number( this.route.snapshot.queryParams[agencyIdParam] ) );
+        if ( isNaN( agencyId ) ) {
+            account.agencyId = this.defaultAgencyId;
+        }
+        else {
+            account.agencyId = agencyId;
+        }
         this.authService.signUpIndividual( account ).subscribe(
             ( isSignedUp: boolean ) => {
                 this.router.navigate(['/sign-up/activate-account']);
