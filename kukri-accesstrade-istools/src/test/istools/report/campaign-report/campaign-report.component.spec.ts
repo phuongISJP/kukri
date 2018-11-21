@@ -2,7 +2,7 @@ import { TestBed, inject, ComponentFixture } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import { CampaignReportComponent, DateRangePickerService, MomentService,
     LocalizationService, FileService, CheckboxService, CheckboxFilterPipe,
-    ItemValuesPipe, MerchantAccountService, PublisherAccountService,
+    MerchantAccountService, PublisherAccountService,
     CampaignService, SiteService, ReportService, Checkbox,
     CampaignReportConditions, CampaignReport, Item,
     fixedExportHeaders, GoogleChartsService, GoogleTableOptions, googleChartsTable,
@@ -43,14 +43,6 @@ export class MockCheckboxFilterPipe {
     transform( checkboxes: Checkbox[] ): Checkbox[] { return checkboxes; };
 };
 
-export class MockItemValuesPipe {
-    transform( items: Item[], separator: string ): string {
-        return items.map( function( item: Item ) {
-            return item.value.toString();
-        }).join( separator );
-    }
-};
-
 export class MockMerchantAccountService {
 
 };
@@ -86,7 +78,6 @@ describe('CampaignReportComponent Test', () => {
   let mockFileService = new MockFileService();
   let mockCheckboxService = new MockCheckboxService();
   let mockCheckboxFilterPipe = new MockCheckboxFilterPipe();
-  let mockItemValuesPipe = new MockItemValuesPipe();
   let mockMerchantAccountService = new MockMerchantAccountService();
   let mockPublisherAccountService = new MockPublisherAccountService();
   let mockCampaignService = new MockCampaignService();
@@ -103,7 +94,6 @@ describe('CampaignReportComponent Test', () => {
             { provide: FileService, useValue: mockFileService },
             { provide: CheckboxService, useValue: mockCheckboxService },
             { provide: CheckboxFilterPipe, useValue: mockCheckboxFilterPipe },
-            { provide: ItemValuesPipe, useValue: mockItemValuesPipe },
             { provide: MerchantAccountService, useValue: mockMerchantAccountService },
             { provide: PublisherAccountService, useValue: mockPublisherAccountService },
             { provide: CampaignService, useValue: mockCampaignService },
@@ -116,14 +106,14 @@ describe('CampaignReportComponent Test', () => {
 
   beforeEach(inject([DateRangePickerService, MomentService, LocalizationService,
                  FileService, CheckboxService, CheckboxFilterPipe,
-                 ItemValuesPipe, MerchantAccountService, PublisherAccountService,
+                 MerchantAccountService, PublisherAccountService,
                  CampaignService, SiteService, ReportService, GoogleChartsService],
                  (dps: DateRangePickerService, ms: MomentService, ls: LocalizationService,
                      fs: FileService, cs: CheckboxService, cfp: CheckboxFilterPipe,
-                     ivp: ItemValuesPipe, mas: MerchantAccountService,
-                     pas: PublisherAccountService, mcs: CampaignService,
-                     pss: SiteService, rs: ReportService, gcs: GoogleChartsService) => {
-      underTest = new CampaignReportComponent(dps, ms, ls, fs, cs, cfp, ivp, mas, pas, mcs,
+                     mas: MerchantAccountService, pas: PublisherAccountService,
+                     mcs: CampaignService, pss: SiteService, rs: ReportService,
+                     gcs: GoogleChartsService) => {
+      underTest = new CampaignReportComponent(dps, ms, ls, fs, cs, cfp, mas, pas, mcs,
               pss, rs, gcs);
   }));
 
