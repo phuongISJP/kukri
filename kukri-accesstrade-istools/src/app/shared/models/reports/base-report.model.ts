@@ -1,6 +1,4 @@
-import { StaffBaseReport } from '../reports/staff-base-report.model';
-
-export class BaseReport extends StaffBaseReport {
+export class BaseReport {
 
     public impressions: number;
     public clicks: number;
@@ -10,4 +8,15 @@ export class BaseReport extends StaffBaseReport {
     public transactionAmount: number;
     public reward: number;
     public transactionItems: number;
+    public clickReward: number;
+    public salesReward: number;
+    public transactionAmountReward: number;
+    public atCommission: number;
+    public merchantAgentCommission: number;
+    public publisherAgentCommission: number;
+    public totalCommission: number;
+    public pendingConversions: number;
+    public rejectedConversions: number;
+    public approvedConversions: number;
+    public approvalRate: number;
 }

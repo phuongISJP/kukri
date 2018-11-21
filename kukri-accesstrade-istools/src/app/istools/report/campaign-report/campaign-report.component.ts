@@ -32,7 +32,7 @@ import {
 import {
     DateBasedReportComponent
 } from '../date-based-report.component';
-import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
+import { CheckboxFilterPipe } from '../../../shared/pipes';
 @Component({
     selector: 'app-campaign-report',
     templateUrl: './campaign-report.component.html'
@@ -60,7 +60,6 @@ export class CampaignReportComponent extends DateBasedReportComponent {
             protected fileService: FileService,
             protected checkboxService: CheckboxService,
             protected checkboxFilterPipe: CheckboxFilterPipe,
-            protected itemValuesPipe: ItemValuesPipe,
             protected merchantAccountService: MerchantAccountService,
             protected publisherAccountService: PublisherAccountService,
             protected campaignService: CampaignService,
