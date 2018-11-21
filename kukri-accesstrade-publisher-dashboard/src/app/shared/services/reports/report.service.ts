@@ -45,7 +45,7 @@ export class ReportService {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
-            `toDate=` + this.createDateParameter( conditions.toDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
@@ -91,7 +91,7 @@ export class ReportService {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
-            `toDate=` + this.createDateParameter( conditions.toDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
@@ -126,7 +126,7 @@ export class ReportService {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
-            `toDate=` + this.createDateParameter( conditions.toDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
         if (conditions.selectedConversionStatus != conversionStatus.all){
             parameters.push(`conversionStatuses=${conditions.selectedConversionStatus}`);
@@ -143,7 +143,7 @@ export class ReportService {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
-            `toDate=` + this.createDateParameter( conditions.toDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
@@ -161,7 +161,7 @@ export class ReportService {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
-            `toDate=` + this.createDateParameter( conditions.toDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
@@ -193,7 +193,7 @@ export class ReportService {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
-            `toDate=` + this.createDateParameter( conditions.toDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
@@ -211,7 +211,7 @@ export class ReportService {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
-            `toDate=` + this.createDateParameter( conditions.toDate )];
+            `toDate=` + this.createDateParameter( conditions.toDate, 1 )];
 
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
             parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
@@ -356,20 +356,21 @@ export class ReportService {
     /**
      * returns date parameter.
      * @param {string} date - the raw date parameter
+     * @param {number} numberOfDays - number of days need to be added.
      * @return encoded date with timezone
      */
-    createDateParameter( date: string ) {
-        let zonedDateTime: string = this.getZonedDateTime( date );
-        return this.encodeURIComponent( zonedDateTime );
+    createDateParameter( date: string, numberOfDays: number = 0 ) {
+        const dateTime = this.getZonedDateTime( date );
+        return this.encodeURIComponent( dateTime.add( numberOfDays, 'days' ).format() );
     }
 
     /**
      * returns date with timezone.
-     * @param {string} date - the date to format
+     * @param {string} date - the raw date.
      * @return date with timezone
      */
-    getZonedDateTime( date: string ) {
-        return momentTz.tz( date, this.timeZone ).format();
+    getZonedDateTime( date: string ): momentTz.Moment {
+        return momentTz.tz( date, this.timeZone );
     }
 
     /**
