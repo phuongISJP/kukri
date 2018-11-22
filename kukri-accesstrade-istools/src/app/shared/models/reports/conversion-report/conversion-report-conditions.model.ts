@@ -1,24 +1,11 @@
-import { periodBase } from '../../../constants/reports';
-
-export class ConversionReportConditions {
+import { BaseReportConditions } from "../base-report-conditions.model";
+export class ConversionReportConditions extends BaseReportConditions {
     public fromDate: string;
     public toDate: string;
-    public selectedPeriodBase: string;
-    public conversionIds: string;
-    public merchantIds: string;
-    public publisherIds: string;
-    public campaignIds: string;
-    public siteIds: string;
-    public transactionIds: string;
-    public productIds: string;
-    public creativeIds: string;
-    public resultIds: string;
-    public ranks: string;
-    public deviceTypes: string;
 
     constructor( fromDate: string, toDate: string ) {
+        super();
         this.fromDate = fromDate;
         this.toDate = toDate;
-        this.selectedPeriodBase = periodBase.conversionDate;
     }
 }
