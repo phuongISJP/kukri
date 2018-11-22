@@ -39,6 +39,7 @@ import { CheckboxFilterPipe } from '../../../shared/pipes';
 })
 export class CampaignReportComponent extends DateBasedReportComponent {
     conditions: CampaignReportConditions;
+    // Initialize by pre-defined constants.
     periodBase = periodBase;
     conversionStatusNames = conversionStatusNames;
 

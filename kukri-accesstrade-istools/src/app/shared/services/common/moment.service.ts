@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
+import { env } from '../../../../environments/environment';
 import * as moment from 'moment';
+import * as momentTz from 'moment-timezone';
 
 @Injectable()
 export class MomentService {
@@ -244,12 +246,19 @@ export class MomentService {
     }
 
     /**
-     * Get incremented date by days.
+     * Get the incremented date by days with type 'moment.Moment'.
      * @param {string} Date in default format.
      * @param {number} duration of days to add
+     * @return the incremented date by days with type 'moment.Moment'.
      */
-    plusDays( date: string , duration: number ): string {
-        return moment( date ).add( duration, 'days' ).format( this.defaultDateFormat );
+    addDays( date: string , duration: number ): moment.Moment {
+        return momentTz.tz( date, this.getTimeZone() ).add( duration, 'days' );
+    }
+
+    /**
+     * Made public for testing.
+     */
+    getTimeZone(): string {
+        return env.timeZone;
     }
 }
-
