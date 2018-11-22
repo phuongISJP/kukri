@@ -208,7 +208,7 @@
             <div *ngIf="!isFailed && currentPageData && currentPageData.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
             <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
             <div class="table-responsive">
-                <table *ngIf="currentPageData && currentPageData.length > 0" class="table table-hover">
+                <table *ngIf="currentPageData && currentPageData.length > 0" class="table table-hover table-single-line">
                     <thead>
                         <tr class="top-border-grey">
                             <th class="text-left">{{"Conversion ID" | translate}}</th>
