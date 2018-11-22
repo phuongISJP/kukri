@@ -44,7 +44,6 @@ export class SignUpComponent {
     signUpCorporation() {
         this.isLoading = true;
         this.isFailed = false;
-        let agencyId: number;
 
         let account: SignUpCorporation = new SignUpCorporation(); 
         account.corporateName = this.corporateName;
@@ -70,7 +69,6 @@ export class SignUpComponent {
     signUpIndividual() {
         this.isLoading = true;
         this.isFailed = false;
-        let agencyId: number;
 
         let account: SignUpIndividual = new SignUpIndividual();
         account.siteName = this.siteName;
