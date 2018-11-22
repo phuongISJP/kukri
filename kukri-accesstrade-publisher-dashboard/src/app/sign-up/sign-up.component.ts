@@ -24,7 +24,6 @@ export class SignUpComponent {
     isAgreed: boolean = true;
     publisherTermsOfServiceUrl: string = `${termsOfServiceUrl}ACCESSTRADE_${env.countryCode}_TOS_FOR_PUBLISHER.pdf`;
     currentLanguageName: string;
-    defaultAgencyId: number = 0;
     langAvailable:{};
 
     isLoading: boolean = false;
@@ -55,14 +54,8 @@ export class SignUpComponent {
         account.siteUrl = this.siteUrl;
         account.email = this.email;
         account.password = this.stringService.hashMd5(this.password);
-        agencyId = ( Number( this.route.snapshot.queryParams[agencyIdParam] ) );
-        if ( isNaN( agencyId ) ) {
-            account.agencyId = this.defaultAgencyId;
-        }
-        else {
-            account.agencyId = agencyId;
-        }
-        
+        account.agencyId = this.getAgencyId();
+
         this.authService.signUpCorporation( account ).subscribe(
             ( isSignedUp: boolean ) => {
                 this.router.navigate(['/sign-up/activate-account']);
@@ -84,13 +77,8 @@ export class SignUpComponent {
         account.siteUrl = this.siteUrl;
         account.email = this.email;
         account.password = this.stringService.hashMd5(this.password);
-        agencyId = ( Number( this.route.snapshot.queryParams[agencyIdParam] ) );
-        if ( isNaN( agencyId ) ) {
-            account.agencyId = this.defaultAgencyId;
-        }
-        else {
-            account.agencyId = agencyId;
-        }
+        account.agencyId = this.getAgencyId();
+
         this.authService.signUpIndividual( account ).subscribe(
             ( isSignedUp: boolean ) => {
                 this.router.navigate(['/sign-up/activate-account']);
@@ -107,5 +95,13 @@ export class SignUpComponent {
     setLanguage(toLang : string):void{
         this.localizationService.setLanguage(toLang);
         this.setCurrentLanguageName();
+    }
+    getAgencyId(): number {
+        const agencyId = this.route.snapshot.queryParams[agencyIdParam]
+        if ( agencyId && !isNaN( agencyId ) ) {
+            return +agencyId;
+        } else {
+            return 0;
+        }
     }
 }
