@@ -95,6 +95,6 @@ export class SignUpComponent {
         this.setCurrentLanguageName();
     }
     getAgencyId(): string {
-        return this.route.snapshot.queryParams[agencyIdParam]
+        return this.route.snapshot.queryParams[agencyIdParam];
     }
 }
