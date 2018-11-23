@@ -94,12 +94,7 @@ export class SignUpComponent {
         this.localizationService.setLanguage(toLang);
         this.setCurrentLanguageName();
     }
-    getAgencyId(): number {
-        const agencyId = this.route.snapshot.queryParams[agencyIdParam]
-        if ( agencyId && !isNaN( agencyId ) ) {
-            return +agencyId;
-        } else {
-            return 0;
-        }
+    getAgencyId(): string {
+        return this.route.snapshot.queryParams[agencyIdParam]
     }
 }
