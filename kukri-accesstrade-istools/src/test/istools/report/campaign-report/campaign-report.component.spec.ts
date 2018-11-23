@@ -145,7 +145,6 @@ describe('CampaignReportComponent Test', () => {
       let toDate = '2018-01-31';
       let days = 365;
       let conditions = new CampaignReportConditions( fromDate, toDate );
-      spyOn( underTest, 'getConditions' ).and.returnValue( conditions );
       spyOn( underTest, 'initConditions' ).and.stub();
       spyOn( underTest, 'initDateRangePicker' ).and.stub();
       spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
