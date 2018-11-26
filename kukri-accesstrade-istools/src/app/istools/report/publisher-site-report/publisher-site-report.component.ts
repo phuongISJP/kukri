@@ -24,6 +24,7 @@ import {
     PublisherSiteReportConditions,
     PublisherSiteReportItem
 } from "../../../shared/models/";
+import { CheckboxFilterPipe } from "../../../shared/pipes/common/checkbox-filter.pipe";
 
 @Component( {
     templateUrl: 'publisher-site-report.component.html'
@@ -46,6 +47,7 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
                  protected momentService: MomentService,
                  protected localizationService: LocalizationService,
                  protected fileService: FileService,
+                 protected checkboxFilterPipe: CheckboxFilterPipe,
                  protected checkboxService: CheckboxService,
                  protected merchantAccountService: MerchantAccountService,
                  protected publisherAccountService: PublisherAccountService,
@@ -64,6 +66,15 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
         this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, monthlyReportMaxDays );
 
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
+    }
+
+    showReport() {
+        this.isLoading = true;
+        this.isFailed = false;
+
+        let selectedStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.conversionStatuses );
+
+
     }
 
     initConditions(): void {

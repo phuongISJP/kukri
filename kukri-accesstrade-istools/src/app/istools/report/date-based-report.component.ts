@@ -1,9 +1,16 @@
 import { BaseReportComponent } from './base-report.component';
-import { DateRangePickerService, MomentService, MerchantAccountService,
-    PublisherAccountService, CampaignService,
-    SiteService, ReportService, GoogleChartsService } from '../../shared/services';
-import { LocalizationService } from '../../shared/services/common/localization.service';
-import { FileService } from '../../shared/services/common/file.service';
+import {
+    CampaignService,
+    DateRangePickerService,
+    FileService,
+    GoogleChartsService,
+    LocalizationService,
+    MerchantAccountService,
+    MomentService,
+    PublisherAccountService,
+    ReportService,
+    SiteService
+} from '../../shared/services';
 
 export class DateBasedReportComponent extends BaseReportComponent {
     dateRangePicker: any;
