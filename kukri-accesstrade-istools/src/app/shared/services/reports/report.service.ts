@@ -4,8 +4,6 @@ import { ApiService } from '../common';
 import {
     Checkbox
 } from '../../../shared/models';
-//import { env } from '../../../../environments/environment';
-//import * as momentTz from 'moment-timezone';
 import {
     ConversionReport,
     CampaignReport,
@@ -336,7 +334,7 @@ export class ReportService {
             let originalReportItem: Object = originalReport[originalReportIndex];
             let originalPropertyToFlatten: Object = originalReportItem[propertyToFlatten];
             reportWithFlattenedProperty[currentIndex] = {};
-            if ( originalPropertyToFlatten ) {
+            if ( originalPropertyToFlatten && Object.keys( originalPropertyToFlatten ).length > 0 ) {
                 for ( let recordIndex in originalPropertyToFlatten ) {
                     reportWithFlattenedProperty[currentIndex++] = this.getFlattenedProperties( originalPropertyToFlatten[recordIndex], originalReportItem, propertyToFlatten );
                 }
@@ -355,16 +353,9 @@ export class ReportService {
      * @return {Object} - return a flattened record
      */
     getFlattenedProperties( originalPropertyToFlatten: Object, originalReportItem: Object, propertyToFlatten: string ) {
-        let reportItemWithFlattenedProperty: Object = {};
-        for ( let originalReportPropertyName in originalReportItem ) {
-            if ( propertyToFlatten != originalReportPropertyName ) {
-                reportItemWithFlattenedProperty[originalReportPropertyName] = originalReportItem[originalReportPropertyName];
-            }
-        }
-        for ( let innerProperty in originalPropertyToFlatten ) {
-            reportItemWithFlattenedProperty[innerProperty] = originalPropertyToFlatten[innerProperty];
-        }
-        return reportItemWithFlattenedProperty;
+        let reportItemWithFlattenedProperty = Object.assign( {}, originalReportItem );
+        delete reportItemWithFlattenedProperty[propertyToFlatten];
+        return Object.assign( reportItemWithFlattenedProperty, originalPropertyToFlatten)
     }
 
     /**
