@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
 import * as moment from 'moment';
+import * as momentTz from 'moment-timezone';
+import { env } from '../../../../environments/environment';
 
 @Injectable()
 export class MomentService {
@@ -14,6 +16,8 @@ export class MomentService {
     readonly longMonthFormat: string = 'MMM YYYY';
     readonly defaultMonthFormat: string = 'YYYY-MM';
     readonly dateRangeSeparator: string = ' ~ ';
+
+    timeZone: string = env.timeZone;
 
     /**
      * Generate a number of unix time in seconds.
@@ -242,5 +246,14 @@ export class MomentService {
     getMonthOfDateWithFormat( date: string, monthFormat: string ): string {
         return this.formatMonth( this.getMomentDate( date ), monthFormat );
     }
-}
 
+    /**
+     * Get the date with type 'moment' added a number of months to a date.
+     * @param {string} Date in default format.
+     * @param {number} Amount to add.
+     * @return {moment.Moment} Date with type 'moment' added a number of months to a date.
+     */
+    addMonths( date: string, amount: number ): moment.Moment {
+        return momentTz.tz( date, this.timeZone ).add( amount, 'months' );
+    }
+}
