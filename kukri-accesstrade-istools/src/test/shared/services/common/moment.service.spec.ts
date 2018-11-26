@@ -2,10 +2,12 @@ import { TestBed, inject } from '@angular/core/testing';
 import { MomentService } from '../../../../app';
 import { Assert } from '../../../assert';
 import * as moment from 'moment';
+import * as momentTz from 'moment-timezone';
 
 describe('MomentService Test', () => {
   let underTest: MomentService;
   let now: moment.Moment;
+  let timeZone = 'Asia/Ho_Chi_Minh';
 
   beforeEach(() => {
      TestBed.configureTestingModule({
@@ -17,6 +19,7 @@ describe('MomentService Test', () => {
   beforeEach(inject([MomentService], (momentService: MomentService) => {
       underTest = momentService;
       spyOn(underTest, 'getMoment').and.returnValue(now);
+      spyOn(underTest, 'getTimeZone').and.returnValue(timeZone);
   }));
 
   it('Method getUnixTimeInSeconds SHOULD return correct unix time WHEN called', () => {
@@ -345,17 +348,17 @@ describe('MomentService Test', () => {
       expect(actual.date()).toBe(3);
   });
 
-  it('Method plusDays SHOULD return correct date WHEN called', () => {
+  it('Method addDays SHOULD return correct date WHEN called', () => {
       // given
       let date: string = '2018-01-01';
       let duration: number = 1;
-      let expectedDate: string = '2018-01-02';
+      let expectedDate = momentTz.parseZone("2018-01-02T00:00:00+07:00");
 
       // when
-      let actual = underTest.plusDays( date, duration );
+      let actual = underTest.addDays(date, duration);
 
       // then
       expect(actual).not.toBeNull();
-      expect(actual).toBe(expectedDate);
+      expect(actual.format()).toBe(expectedDate.format());
   });
 });

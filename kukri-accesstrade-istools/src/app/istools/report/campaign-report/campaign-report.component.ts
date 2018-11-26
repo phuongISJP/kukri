@@ -39,6 +39,7 @@ import { CheckboxFilterPipe } from '../../../shared/pipes';
 })
 export class CampaignReportComponent extends DateBasedReportComponent {
     conditions: CampaignReportConditions;
+    // Initialize by pre-defined constants.
     periodBase = periodBase;
     conversionStatusNames = conversionStatusNames;
 
@@ -73,7 +74,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
 
     ngOnInit(): void {
         this.initConditions();
-        this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, monthlyReportMaxDays );
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, monthlyReportMaxDays );
 
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
     }
@@ -82,10 +83,6 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new CampaignReportConditions( fromDate, toDate );
-    }
-
-    getConditions(): CampaignReportConditions {
-        return this.conditions;
     }
 
     showReport(): void {

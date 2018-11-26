@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from '../common';
-import { Checkbox } from '../../../shared/models';
-import { env } from '../../../../environments/environment';
-import * as momentTz from 'moment-timezone';
+import {
+    Checkbox
+} from '../../../shared/models';
 import {
     CampaignReport,
     CampaignReportConditions,
@@ -81,7 +81,7 @@ export class ReportService {
     getCampaignReport( conditions: CampaignReportConditions,  selectedStatuses: Checkbox[] ): Observable<CampaignReport> {
         let parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
-            `toDate=` + this.createDateParameter( this.momentService.plusDays(conditions.toDate, 1) ),
+            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         this.createSelectedStatusesParameter( selectedStatuses, parameters );
@@ -98,7 +98,7 @@ export class ReportService {
     getPartnerSiteReport( conditions: PublisherSiteReportConditions,  selectedStatuses: Checkbox[] ): Observable<PublisherSiteReport> {
         let parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
-            `toDate=` + this.createDateParameter( this.momentService.plusDays(conditions.toDate, 1) ),
+            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         this.createSelectedStatusesParameter( selectedStatuses, parameters );
@@ -109,27 +109,12 @@ export class ReportService {
     /**
      * returns date parameter.
      * @param {string} date - the raw date parameter
+     * @param {number} numberOfDays - number of days need to be added.
      * @return encoded date with timezone
      */
-    createDateParameter( date: string ): string {
-        let zonedDateTime: string = this.getZonedDateTime( date );
-        return this.encodeURIComponent( zonedDateTime );
-    }
-
-    /**
-     * returns date with timezone.
-     * @param {string} date - the date to format
-     * @return date with timezone
-     */
-    getZonedDateTime( date: string ): string {
-        return momentTz.tz( date, this.getTimeZone() ).format();
-    }
-
-    /**
-     * Made public for testing.
-     */
-    getTimeZone(): string {
-        return env.timeZone;
+    createDateParameter( date: string, numberOfDays: number = 0 ): string {
+        const dateTime = this.momentService.addDays( date, numberOfDays );
+        return this.encodeURIComponent( dateTime.format() );
     }
 
     /**
