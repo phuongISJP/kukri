@@ -87,13 +87,16 @@ export class SignUpComponent {
             }
         );
     }
+
     setCurrentLanguageName(){
         this.currentLanguageName = this.localizationService.getCurrentLanguageName();
     }
+
     setLanguage(toLang : string):void{
         this.localizationService.setLanguage(toLang);
         this.setCurrentLanguageName();
     }
+
     getAgencyId(): string {
         return this.route.snapshot.queryParams[agencyIdParam];
     }
