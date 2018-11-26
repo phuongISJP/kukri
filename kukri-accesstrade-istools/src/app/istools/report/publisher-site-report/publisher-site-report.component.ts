@@ -14,13 +14,17 @@ import {
 } from "../../../shared/services";
 import {
     conversionStatusNames,
+    exportFileLocalizationNames,
     monthlyReportMaxDays,
-    periodBase
-} from "../../../shared/constants/reports/report-conditions";
+    periodBase,
+    reportHeaderByConfirmationDate,
+    reportHeaderByConversionDate
+} from "../../../shared/constants/reports";
 import { DateBasedReportComponent } from "../date-based-report.component";
 import {
     Checkbox,
     GoogleTableOptions,
+    PublisherSiteReport,
     PublisherSiteReportConditions,
     PublisherSiteReportItem
 } from "../../../shared/models/";
@@ -39,9 +43,11 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
     reportItems: PublisherSiteReportItem[];
     summary: PublisherSiteReportItem;
     tableOptions: GoogleTableOptions;
+    publisherSiteReportTableColumnNames: string[] = [];
 
 
     conversionStatuses: Checkbox[] = [];
+    currentPageSize: number;
 
     constructor( protected dateRangePickerService: DateRangePickerService,
                  protected momentService: MomentService,
@@ -71,10 +77,40 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
     showReport() {
         this.isLoading = true;
         this.isFailed = false;
-
         let selectedStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.conversionStatuses );
 
+        if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
+            this.publisherSiteReportTableColumnNames = reportHeaderByConversionDate;
+        } else {
+            this.publisherSiteReportTableColumnNames = reportHeaderByConfirmationDate;
+        }
 
+        this.reportService.getPartnerSiteReport( this.conditions, selectedStatuses ).subscribe(
+            ( report: PublisherSiteReport ) => {
+                this.isLoading = false;
+                this.reportItems = report.reportItem;
+                this.summary = report.totalReport;
+                this.drawTable();
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        )
+
+    }
+
+    drawTable(): void {
+        this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.publisherSiteReportTableColumnNames );
+        this.tableOptions.options['frozenColumns'] = 2;
+        this.currentPageSize = this.tableOptions.options.pageSize;
+    }
+
+    exportReportToCSV(): void {
+        this.summary.publisherId = 'TOTAL:';
+        this.reportItems.push( this.summary );
+        this.exportTableToCSV( this.reportItems, this.publisherSiteReportTableColumnNames,
+            this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.partnerSiteReport );
     }
 
     initConditions(): void {

@@ -2,7 +2,7 @@ export module conversionStatus {
     export const approved: string = 'APPROVED';
     export const pending: string = 'PENDING';
     export const rejected: string = 'REJECTED';
-};
+}
 
 export module deviceType {
     export const unknown: string = 'UNKNOWN';
@@ -11,7 +11,7 @@ export module deviceType {
     export const androidTab: string = 'ANDROID_TAB';
     export const iphone: string = 'IPHONE';
     export const ipad: string = 'IPAD';
-};
+}
 
 export module periodBase {
     export const conversionDate: string = 'CONVERSION_DATE';
@@ -42,11 +42,12 @@ export const monthlyReportDefaultFromMonthsBefore: number = 11;
 export const reportMinDate: string = '2013-01-01';
 
 export const tablePageSizes:number[] = [10, 20, 30, 50, 100];
-export module periodExportLocalizationNames{
+export module periodExportLocalizationNames {
     export const periodFrom: string = "periodFrom";
     export const periodTo: string = "periodTo";
 }
 
-export module exportFileLocalizationNames{
+export module exportFileLocalizationNames {
     export const campaignReport: string = "CampaignReport {}";
+    export const partnerSiteReport: string = "PartnerSiteReport {}";
 }

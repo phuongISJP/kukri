@@ -1,21 +1,18 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from '../common';
-import {
-    Checkbox
-} from '../../../shared/models';
+import { Checkbox } from '../../../shared/models';
 import { env } from '../../../../environments/environment';
 import * as momentTz from 'moment-timezone';
 import {
-    ConversionReport,
     CampaignReport,
+    CampaignReportConditions,
+    ConversionReport,
     ConversionReportConditions,
-    CampaignReportConditions
+    PublisherSiteReport,
+    PublisherSiteReportConditions
 } from '../../models';
-import {
-    apiParamSeparator,
-    apiParamValueSeparator
-} from '../../constants';
+import { apiParamSeparator, apiParamValueSeparator } from '../../constants';
 import { LocalizationService } from "../common/localization.service";
 import { MomentService } from "../common/moment.service";
 import { CheckboxNamesPipe } from '../../pipes';
@@ -90,6 +87,23 @@ export class ReportService {
         this.createSelectedStatusesParameter( selectedStatuses, parameters );
 
         return this.apiService.getData( `/v1/staff/reports/campaign?${parameters.join( apiParamSeparator )}` );
+    }
+
+    /**
+     * returns partner site report.
+     * @param {CampaignReportConditions} conditions - the report search condition
+     * @param {Checkbox[]} selectedStatuses - the selected statuses
+     * @return campaign report
+     */
+    getPartnerSiteReport( conditions: PublisherSiteReportConditions,  selectedStatuses: Checkbox[] ): Observable<PublisherSiteReport> {
+        let parameters: string[] = [
+            `fromDate=` + this.createDateParameter( conditions.fromDate ),
+            `toDate=` + this.createDateParameter( this.momentService.plusDays(conditions.toDate, 1) ),
+            `periodBase=${conditions.selectedPeriodBase}`];
+
+        this.createSelectedStatusesParameter( selectedStatuses, parameters );
+
+        return this.apiService.getData( `/v1/staff/reports/partner-site-report?${parameters.join( apiParamSeparator )}` );
     }
 
     /**
