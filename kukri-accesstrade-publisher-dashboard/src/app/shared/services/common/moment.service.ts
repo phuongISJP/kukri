@@ -248,12 +248,22 @@ export class MomentService {
     }
 
     /**
-     * Get the date with type 'moment' added a number of months to a date.
+     * Get the incremented date by days with type 'moment.Moment'.
      * @param {string} Date in default format.
-     * @param {number} Amount to add.
-     * @return {moment.Moment} Date with type 'moment' added a number of months to a date.
+     * @param {number} duration of days to add
+     * @return the incremented date by days with type 'moment.Moment'.
      */
-    addMonths( date: string, amount: number ): moment.Moment {
-        return momentTz.tz( date, this.timeZone ).add( amount, 'months' );
+    addDays( date: string , duration: number ): moment.Moment {
+        return momentTz.tz( date, this.timeZone ).add( duration, 'days' );
+    }
+
+    /**
+     * Get the incremented by months with type 'moment.Moment'.
+     * @param {string} Date in default format.
+     * @param {number} duration of months to add.
+     * @return the incremented date by months with type 'moment.Moment'.
+     */
+    addMonths( date: string, duration: number ): moment.Moment {
+        return momentTz.tz( date, this.timeZone ).add( duration, 'months' );
     }
 }

@@ -358,18 +358,18 @@ export class ReportService {
     }
 
     /**
-     * returns date parameter.
+     * returns date parameter for day.
      * @param {string} date - the raw date parameter
      * @param {number} numberOfDays - number of days need to be added.
      * @return encoded date with timezone
      */
     createDateParameterForDays( date: string, numberOfDays: number = 0 ) {
-        const dateTime = this.getZonedDateTime( date );
-        return this.encodeURIComponent( dateTime.add( numberOfDays, 'days' ).format() );
+        const dateTime = this.momentService.addDays( date, numberOfDays );
+        return this.encodeURIComponent( dateTime.format() );
     }
     
     /**
-     * returns date parameter for monthly.
+     * returns date parameter for month.
      * @param {string} date - the raw date parameter
      * @param {number} numberOfMonths - number of months need to be added.
      * @return encoded date with timezone
@@ -377,15 +377,6 @@ export class ReportService {
     createDateParameterForMonths( date: string, numberOfMonths: number = 0 ) {
         const dateTime = this.momentService.addMonths( date, numberOfMonths );
         return this.encodeURIComponent( dateTime.format() );
-    }
-
-    /**
-     * returns date with timezone.
-     * @param {string} date - the raw date.
-     * @return date with timezone
-     */
-    getZonedDateTime( date: string ): momentTz.Moment {
-        return momentTz.tz( date, this.timeZone );
     }
 
     /**
