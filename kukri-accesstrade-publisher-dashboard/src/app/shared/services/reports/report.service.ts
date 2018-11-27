@@ -80,8 +80,8 @@ export class ReportService {
         }
 
         if ( isInMonthRangeComparison ) {
-            parameters.push( `compareFromMonth=` + this.createDateParameterForDays( conditions.compareFromMonth ) );
-            parameters.push( `compareToMonth=` + this.createDateParameterForDays( conditions.compareToMonth ) );
+            parameters.push( `compareFromMonth=` + this.createDateParameterForMonths( conditions.compareFromMonth ) );
+            parameters.push( `compareToMonth=` + this.createDateParameterForMonths( conditions.compareToMonth, 1 ) );
         }
 
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
@@ -359,7 +359,7 @@ export class ReportService {
 
     /**
      * returns date parameter for day.
-     * @param {string} date - the raw date parameter
+     * @param {string} date - the raw date.
      * @param {number} numberOfDays - number of days need to be added.
      * @return encoded date with timezone
      */
@@ -370,7 +370,7 @@ export class ReportService {
     
     /**
      * returns date parameter for month.
-     * @param {string} date - the raw date parameter
+     * @param {string} date - the raw date.
      * @param {number} numberOfMonths - number of months need to be added.
      * @return encoded date with timezone
      */
