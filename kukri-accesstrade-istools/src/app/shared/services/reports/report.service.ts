@@ -4,13 +4,13 @@ import { ApiService } from '../common';
 import {
     Checkbox
 } from '../../../shared/models';
-//import { env } from '../../../../environments/environment';
-//import * as momentTz from 'moment-timezone';
 import {
     ConversionReport,
     CampaignReport,
+    DailyReport,
     ConversionReportConditions,
-    CampaignReportConditions
+    CampaignReportConditions,
+    DailyReportConditions
 } from '../../models';
 import {
     apiParamSeparator,
@@ -90,6 +90,23 @@ export class ReportService {
         this.createSelectedStatusesParameter( selectedStatuses, parameters );
 
         return this.apiService.getData( `/v1/staff/reports/campaign?${parameters.join( apiParamSeparator )}` );
+    }
+
+    /**
+     * returns daily report.
+     * @param {DailyReportConditions} conditions - the report search condition
+     * @param {Checkbox[]} selectedStatuses - the selected statuses
+     * @return daily report
+     */
+    getDailyReport( conditions: DailyReportConditions,  selectedStatuses: Checkbox[] ): Observable<DailyReport> {
+        let parameters: string[] = [
+            `fromDate=` + this.createDateParameter( conditions.fromDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
+            `periodBase=${conditions.selectedPeriodBase}`];
+
+        this.createSelectedStatusesParameter( selectedStatuses, parameters );
+
+        return this.apiService.getData( `/v1/staff/reports/daily?${parameters.join( apiParamSeparator )}` );
     }
 
     /**
