@@ -157,17 +157,13 @@ export class BaseReportComponent {
         this.selectedSiteNames = selectedSiteNames;
     }
 
-    exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string, reportPropertyNameToFlatten: string = "" ): void {
+    exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string ): void {
         let reportHeaderClone: string[] = reportHeader.slice();
         let reportToExport: string[][] = [];
-        if ( reportPropertyNameToFlatten ) {
-            let flattenedData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport( report, reportPropertyNameToFlatten );
-            reportToExport = this.reportService.addHeadersToExportData( flattenedData, reportHeaderClone );
-        } else {
-            reportToExport = this.googleChartsService.jsonArrayToDataTable( report, reportHeaderClone );
-            this.localizationService.localizeMultiple( reportHeaderClone );
-            reportToExport.unshift( reportHeaderClone );
-        }
+
+        reportToExport = this.googleChartsService.jsonArrayToDataTable( report, reportHeaderClone );
+        this.localizationService.localizeMultiple( reportHeaderClone );
+        reportToExport.unshift( reportHeaderClone );
         this.reportService.roundNumericReportData( reportToExport, fractionalDigitCountInExportedReport );
 
         let localizationParameters: { [key: string]: string } = {};
