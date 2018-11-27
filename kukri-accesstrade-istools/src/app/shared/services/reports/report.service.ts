@@ -302,108 +302,8 @@ export class ReportService {
     createDeviceTypesParameter( selectedDeviceTypes: Checkbox[], parameters: string[] ): void {
         if ( selectedDeviceTypes && selectedDeviceTypes.length > 0 ) {
             let formattedDeviceTypes: string = this.checkboxNamesPipe.transform( selectedDeviceTypes, apiParamValueSeparator );
-        parameters.push( `deviceTypes=${formattedDeviceTypes}` );
+            parameters.push( `deviceTypes=${formattedDeviceTypes}` );
         }
-    }
-
-    /**
-     * Flattens propertyToFlatten in originalReport. For example:
-     *[
-     *    {
-     *        "conversionId": 123456,
-     *        "products": [
-     *            {
-     *                "id": "someProductId",
-     *                "reward": 15,
-     *                "productConversionId": 123456
-     *            },
-     *            {
-     *                "id": "someOtherProductId",
-     *                "reward": 150,
-     *                "productConversionId": 654321
-     *            }
-     *        ]
-     *    }
-     *]
-     *
-     * Will become
-     *
-     *[
-     *    {
-     *        "conversionId": 123456,
-     *        "id": "someProductId",
-     *        "reward": 15,
-     *        "productConversionId": 123456
-     *    },
-     *    {
-     *        "conversionId": 123456,
-     *        "id": "someOtherProductId",
-     *        "reward": 150,
-     *        "productConversionId": 654321
-     *    }
-     *]
-     * @param {Object} originalReport - an Object has structure like example above
-     * @param {string} propertyToFlatten - should be key of un-flattened element, this exp case it should be "products"
-     * @returns {any[]} every element of Object propertyToFlatten will be attached with originalReport element to make a new record, then return a set of these records
-     */
-    flattenPropertyOfReport( originalReport: { [index: number]: Object }, propertyToFlatten: string ): { [index: number]: Object } {
-        let reportWithFlattenedProperty: { [index: number]: Object } = {};
-        let currentIndex: number = 0;
-        for ( let originalReportIndex in originalReport ) {
-            let originalReportItem: Object = originalReport[originalReportIndex];
-            let originalPropertyToFlatten: Object = originalReportItem[propertyToFlatten];
-            reportWithFlattenedProperty[currentIndex] = {};
-            if ( originalPropertyToFlatten ) {
-                for ( let recordIndex in originalPropertyToFlatten ) {
-                    reportWithFlattenedProperty[currentIndex++] = this.getFlattenedProperties( originalPropertyToFlatten[recordIndex], originalReportItem, propertyToFlatten );
-                }
-            } else {
-                reportWithFlattenedProperty[currentIndex++] = originalReportItem;
-            }
-        }
-        return reportWithFlattenedProperty;
-    }
-
-    /**
-     * Get all properties from  originalPropertyToFlatten and all properties from originalReportItem except originalPropertyToFlattenRecord
-     * @param {Object} originalPropertyToFlattenRecord - 1 record of un-flattened data;
-     * @param {Object} originalReportItem - 1 record of Report data
-     * @param {string} propertyToFlatten - un-flattened property name
-     * @return {Object} - return a flattened record
-     */
-    getFlattenedProperties( originalPropertyToFlatten: Object, originalReportItem: Object, propertyToFlatten: string ) {
-        let reportItemWithFlattenedProperty: Object = {};
-        for ( let originalReportPropertyName in originalReportItem ) {
-            if ( propertyToFlatten != originalReportPropertyName ) {
-                reportItemWithFlattenedProperty[originalReportPropertyName] = originalReportItem[originalReportPropertyName];
-            }
-        }
-        for ( let innerProperty in originalPropertyToFlatten ) {
-            reportItemWithFlattenedProperty[innerProperty] = originalPropertyToFlatten[innerProperty];
-        }
-        return reportItemWithFlattenedProperty;
-    }
-
-    /**
-     *  Add headers to Export Data and base on headers to get suitable data;
-     * @param rawReport
-     * @param exportHeader
-     * @returns {string[][]}
-     */
-    addHeadersToExportData(rawReport: { [index: number]: Object }, exportHeader: string[]): string[][] {
-        let exportData: string[][] = [];
-        let exportDataIndex: number = 1;
-        let localizedExportHeader: string[] = exportHeader.slice();
-        this.localizationService.localizeMultiple(localizedExportHeader);
-        exportData.push(localizedExportHeader);
-        for(let rawReportIndex in rawReport) {
-            exportData[exportDataIndex] = [];
-            for(let headerKey of exportHeader) {
-                exportData[exportDataIndex][headerKey] = rawReport[rawReportIndex][headerKey] != null ? rawReport[rawReportIndex][headerKey] : "--";
-            }
-            exportDataIndex++;
-        }
-        return exportData;
     }
 
     /**
@@ -411,11 +311,11 @@ export class ReportService {
      * @param {({[index: number]: Object } | any[][])} report
      * @param {number} fractionalDigitCount - the number of number want to round
      */
-    roundNumericReportData(report: ({[index: number]: Object } | any[][]), fractionalDigitCount: number) {
-        for (let index1 in report) {
-            for (let index2 in report[index1]) {
+    roundNumericReportData( report: ( { [index: number]: Object } | any[][] ), fractionalDigitCount: number ) {
+        for ( let index1 in report ) {
+            for ( let index2 in report[index1] ) {
                 let numberToRound = report[index1][index2];
-                report[index1][index2] = typeof numberToRound === "number" && !Number.isInteger(numberToRound) ? numberToRound.toFixed(fractionalDigitCount) : numberToRound;
+                report[index1][index2] = typeof numberToRound === "number" && !Number.isInteger( numberToRound ) ? numberToRound.toFixed( fractionalDigitCount ) : numberToRound;
             }
         }
     }
