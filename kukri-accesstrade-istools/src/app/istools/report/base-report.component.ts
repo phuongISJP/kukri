@@ -159,9 +159,7 @@ export class BaseReportComponent {
 
     exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string ): void {
         let reportHeaderClone: string[] = reportHeader.slice();
-        let reportToExport: string[][] = [];
-
-        reportToExport = this.googleChartsService.jsonArrayToDataTable( report, reportHeaderClone );
+        let reportToExport: string[][] = this.googleChartsService.jsonArrayToDataTable( report, reportHeaderClone );
         this.localizationService.localizeMultiple( reportHeaderClone );
         reportToExport.unshift( reportHeaderClone );
         this.reportService.roundNumericReportData( reportToExport, fractionalDigitCountInExportedReport );
