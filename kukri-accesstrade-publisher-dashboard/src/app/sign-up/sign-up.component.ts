@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { TranslateService } from 'ng2-translate';
 
-import { termsOfServiceUrl, availableLanguages } from '../shared/constants';
+import { termsOfServiceUrl, availableLanguages, agencyIdParam } from '../shared/constants';
 import { SignUpIndividual, SignUpCorporation } from '../shared/models';
 import { AuthService, StringService} from '../shared/services';
 import { env } from '../../environments/environment';
@@ -53,7 +53,8 @@ export class SignUpComponent {
         account.siteUrl = this.siteUrl;
         account.email = this.email;
         account.password = this.stringService.hashMd5(this.password);
-        
+        account.agencyId = this.getAgencyId();
+
         this.authService.signUpCorporation( account ).subscribe(
             ( isSignedUp: boolean ) => {
                 this.router.navigate(['/sign-up/activate-account']);
@@ -74,7 +75,8 @@ export class SignUpComponent {
         account.siteUrl = this.siteUrl;
         account.email = this.email;
         account.password = this.stringService.hashMd5(this.password);
-        
+        account.agencyId = this.getAgencyId();
+
         this.authService.signUpIndividual( account ).subscribe(
             ( isSignedUp: boolean ) => {
                 this.router.navigate(['/sign-up/activate-account']);
@@ -85,11 +87,17 @@ export class SignUpComponent {
             }
         );
     }
+
     setCurrentLanguageName(){
         this.currentLanguageName = this.localizationService.getCurrentLanguageName();
     }
+
     setLanguage(toLang : string):void{
         this.localizationService.setLanguage(toLang);
         this.setCurrentLanguageName();
+    }
+
+    getAgencyId(): string {
+        return this.route.snapshot.queryParams[agencyIdParam];
     }
 }
