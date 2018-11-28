@@ -1,6 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { ReportService, ApiService, LocalizationService, CheckboxNamesPipe,
-    ConversionReportConditions, Checkbox } from '../../../../app';
+    ConversionReportConditions, Checkbox, CampaignReportConditions, MomentService } from '../../../../app';
+import * as momentTz from 'moment-timezone';
 import { Observable } from 'rxjs/Observable';
 import { Assert } from '../../../assert';
 
@@ -11,21 +12,29 @@ export class MockApiService {
 }
 
 export class MockLocalizationService {
+    localizeMultiple( messages: string[] ): void {
+    }
+}
 
+export class MockMomentService {
+    addDays( date: string , duration: number ): string {
+        return null;
+    }
 }
 
 describe('ReportService Test', () => {
     let underTest: ReportService;
     let mockApiService = new MockApiService();
     let mockLocalizationService = new MockLocalizationService();
+    let mockMomentService = new MockMomentService();
     let checkboxNamesPipe: CheckboxNamesPipe;
-    let timeZone = 'Asia/Ho_Chi_Minh';
 
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [ReportService, CheckboxNamesPipe,
                 { provide: ApiService, useValue: mockApiService },
-                { provide: LocalizationService, useValue: mockLocalizationService}]
+                { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: MomentService, useValue: mockMomentService }]
         });
     });
 
@@ -33,21 +42,7 @@ describe('ReportService Test', () => {
             reportService: ReportService, checkboxNamesPipeInjection: CheckboxNamesPipe) => {
         underTest = reportService;
         checkboxNamesPipe = checkboxNamesPipeInjection;
-
-        spyOn(underTest, 'getTimeZone').and.returnValue(timeZone);
     }));
-
-  it('Method getZonedDateTime SHOULD return correct time WHEN called', () => {
-      // given
-      let date = '2018-08-01';
-      let expected = '2018-08-01T00:00:00+07:00';
-
-      // when
-      let actual = underTest.getZonedDateTime(date);
-
-      // then
-      Assert.assertSame(expected, actual);
-  });
 
   it('Method encodeURIComponent SHOULD return encoded string WHEN called', () => {
       // given
@@ -55,22 +50,43 @@ describe('ReportService Test', () => {
       let expected = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
 
       // when
-      let actual = underTest.encodeURIComponent(zonedDateTime);
+      let actual = underTest.encodeURIComponent( zonedDateTime );
 
       // then
-      Assert.assertSame(expected, actual);
+      Assert.assertSame( expected, actual );
   });
 
-  it('Method createDateParameter SHOULD return correct data WHEN called', () => {
+  it('Method createDateParameter SHOULD return correct data WHEN numberOfDays is set', () => {
       // given
       let date = '2018-08-01';
-      let expected = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+      let numberOfDays = 1;
+      let addedDays = momentTz.parseZone( "2018-08-02T00:00:00+07:00" )
+      let expected = '2018%2d08%2d02T00%3A00%3A00%2B07%3A00';
+
+      spyOn( mockMomentService, 'addDays' ).and.returnValue( addedDays );
+      spyOn( underTest, 'encodeURIComponent' ).and.returnValue( expected );
 
       // when
-      let actual = underTest.createDateParameter(date);
+      let actual = underTest.createDateParameter( date, numberOfDays );
 
       // then
-      Assert.assertSame(expected, actual);
+      Assert.assertSame( expected, actual );
+  });
+
+  it('Method createDateParameter SHOULD return correct data WHEN numberOfDays is not set', () => {
+      // given
+      let date = '2018-08-01';
+      let addedDays = momentTz.parseZone( "2018-08-01T00:00:00+07:00" )
+      let expected = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+
+      spyOn( mockMomentService, 'addDays' ).and.returnValue( addedDays );
+      spyOn( underTest, 'encodeURIComponent' ).and.returnValue( expected );
+
+      // when
+      let actual = underTest.createDateParameter( date );
+
+      // then
+      Assert.assertSame( expected, actual );
   });
 
   it('Method createConversionIdsParameter SHOULD create correct parameters WHEN given conversion IDs', () => {
@@ -498,8 +514,12 @@ describe('ReportService Test', () => {
 
   it('Method getConversionReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
       // given
+      let fromDate = '2018-07-01';
+      let toDate = '2018-07-31';
+      let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+      let toDateParameter = '2018%2d07%2d31T00%3A00%3A00%2B07%3A00';
       let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
+          new ConversionReportConditions( fromDate, toDate );
       let selectedStatuses = [];
       let selectedDeviceTypes = [];
       let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
@@ -508,6 +528,13 @@ describe('ReportService Test', () => {
                                   'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
                                   'periodBase=CONVERSION_DATE'];
 
+      spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
+          if ( arg === fromDate ) {
+              return fromDateParameter;
+          } else if ( arg === toDate ) {
+              return toDateParameter;
+          }
+      });
       spyOn( underTest, 'createConversionIdsParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createMerchantIdsParameter' ).and.returnValue( parameters );
@@ -522,14 +549,15 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createDeviceTypesParameter' ).and.returnValue( parameters );
 
       // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              '', '', '', selectedDeviceTypes);
+      let actual = underTest.getConversionReport( conditions, selectedStatuses, '',
+          '', '', '', selectedDeviceTypes );
 
       // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
+      actual.subscribe( value => {
+          Assert.assertSame( expected, value );
       });
 
+      expect( underTest.createDateParameter ).toHaveBeenCalledTimes( 2 );
       expect( underTest.createConversionIdsParameter ).toHaveBeenCalledWith( conditions.conversionIds, parameters );
       expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
       expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, '', parameters );
@@ -546,8 +574,12 @@ describe('ReportService Test', () => {
 
   it('Method getConversionReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
       // given
+      let fromDate = '2018-07-01';
+      let toDate = '2018-07-31';
+      let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+      let toDateParameter = '2018%2d07%2d31T00%3A00%3A00%2B07%3A00';
       let conditions: ConversionReportConditions =
-          new ConversionReportConditions('2018-07-01', '2018-07-31');
+          new ConversionReportConditions( fromDate, toDate );
       conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
       let selectedStatuses = [];
       let selectedDeviceTypes = [];
@@ -557,6 +589,13 @@ describe('ReportService Test', () => {
                                   'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
                                   'periodBase=CONFIRMATION_DATE'];
 
+      spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
+          if ( arg === fromDate ) {
+              return fromDateParameter;
+          } else if ( arg === toDate ) {
+              return toDateParameter;
+          }
+      });
       spyOn( underTest, 'createConversionIdsParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createMerchantIdsParameter' ).and.returnValue( parameters );
@@ -571,12 +610,12 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createDeviceTypesParameter' ).and.returnValue( parameters );
 
       // when
-      let actual = underTest.getConversionReport(conditions, selectedStatuses, '',
-              '', '', '', selectedDeviceTypes);
+      let actual = underTest.getConversionReport( conditions, selectedStatuses, '',
+          '', '', '', selectedDeviceTypes );
 
       // then
-      actual.subscribe(value => {
-          Assert.assertSame(expected, value);
+      actual.subscribe( value => {
+          Assert.assertSame( expected, value );
       });
 
       expect( underTest.createConversionIdsParameter ).toHaveBeenCalledWith( conditions.conversionIds, parameters );
@@ -591,5 +630,92 @@ describe('ReportService Test', () => {
       expect( underTest.createResultIdsParameter ).toHaveBeenCalledWith( conditions.resultIds, parameters );
       expect( underTest.createRanksParameter ).toHaveBeenCalledWith( conditions.ranks, parameters );
       expect( underTest.createDeviceTypesParameter ).toHaveBeenCalledWith( selectedDeviceTypes, parameters );
+  });
+
+  it('Method getCampaignReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
+      // given
+      let fromDate = '2018-07-01';
+      let toDate = '2018-07-31';
+      let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+      let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+      let conditions: CampaignReportConditions =
+          new ConversionReportConditions( fromDate, toDate );
+      conditions.selectedPeriodBase = 'CONVERSION_DATE';
+      let selectedStatuses = [];
+      let expected = '/v1/staff/reports/campaign?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+          + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
+      let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+                                  'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
+                                  'periodBase=CONVERSION_DATE'];
+
+      spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
+          if ( arg === fromDate ) {
+              return fromDateParameter;
+          } else if ( arg === toDate ) {
+              return toDateParameter;
+          }
+      });
+      spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+
+      // when
+      let actual = underTest.getCampaignReport( conditions, selectedStatuses );
+
+      // then
+      actual.subscribe( value => {
+          Assert.assertSame( expected, value );
+      });
+
+      expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
+  });
+
+  it('Method getCampaignReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
+      // given
+      let fromDate = '2018-07-01';
+      let toDate = '2018-07-31';
+      let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+      let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+      let conditions: CampaignReportConditions =
+          new ConversionReportConditions( fromDate, toDate );
+      conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
+      let selectedStatuses = [];
+      let expected = '/v1/staff/reports/campaign?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+          + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
+      let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+                                  'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
+                                  'periodBase=CONFIRMATION_DATE'];
+
+      spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
+          if ( arg === fromDate ) {
+              return fromDateParameter;
+          } else if ( arg === toDate ) {
+              return toDateParameter;
+          }
+      });
+      spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+
+      // when
+      let actual = underTest.getCampaignReport(conditions, selectedStatuses);
+
+      // then
+      actual.subscribe( value => {
+          Assert.assertSame( expected, value );
+      });
+
+      expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
+  });
+
+  it('Method roundNumericReportData SHOULD return correct rounded number WHEN called', () => {
+      // given
+      let report: { [index: number]: Object } = { 0: { conversionId: 123456, id: 'someProductId', rate: 15.12345, productConversionId: 123456 } };
+      let fractionalDigitCountInExportedReport: number = 4;
+
+      // when
+      underTest.roundNumericReportData(report, fractionalDigitCountInExportedReport);
+
+      // then
+      expect( report[0]['id'] ).toBe( 'someProductId' );
+      expect( report[0]['rate'] ).toBe( '15.1235' );
+      expect( report[0]['productConversionId'] ).toBe( 123456 );
+      expect( report[0]['conversionId'] ).toBe( 123456 );
   });
 });

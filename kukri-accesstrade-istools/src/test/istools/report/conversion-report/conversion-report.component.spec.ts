@@ -5,7 +5,7 @@ import { ConversionReportComponent, DateRangePickerService, MomentService,
     ItemValuesPipe, MerchantAccountService, PublisherAccountService,
     CampaignService, SiteService, ReportService, Checkbox,
     ConversionReportConditions, ConversionReport, Item,
-    fixedExportHeaders } from '../../../../app';
+    fixedExportHeaders, GoogleChartsService } from '../../../../app';
 
 export class MockDateRangePickerService {
 };
@@ -71,6 +71,10 @@ export class MockReportService {
                 Observable<ConversionReport[]> { return Observable.of(null) };
 };
 
+export class MockGoogleChartsService {
+
+};
+
 describe('ConversionReportComponent Test', () => {
   let underTest: ConversionReportComponent;
   let mockDateRangePickerService = new MockDateRangePickerService();
@@ -85,6 +89,7 @@ describe('ConversionReportComponent Test', () => {
   let mockCampaignService = new MockCampaignService();
   let mockSiteService = new MockSiteService();
   let mockReportService = new MockReportService();
+  let mockGoogleChartsService = new MockGoogleChartsService();
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -101,6 +106,7 @@ describe('ConversionReportComponent Test', () => {
             { provide: CampaignService, useValue: mockCampaignService },
             { provide: SiteService, useValue: mockSiteService },
             { provide: ReportService, useValue: mockReportService },
+            { provide: GoogleChartsService, useValue: mockGoogleChartsService }
             ]
     });
   });
@@ -113,9 +119,9 @@ describe('ConversionReportComponent Test', () => {
                      fs: FileService, cs: CheckboxService, cfp: CheckboxFilterPipe,
                      ivp: ItemValuesPipe, mas: MerchantAccountService,
                      pas: PublisherAccountService, mcs: CampaignService,
-                     pss: SiteService, rs: ReportService) => {
+                     pss: SiteService, rs: ReportService, gcs: GoogleChartsService) => {
       underTest = new ConversionReportComponent(dps, ms, ls, fs, cs, cfp, ivp, mas, pas, mcs,
-              pss, rs);
+              pss, rs, gcs);
   }));
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -144,6 +150,7 @@ describe('ConversionReportComponent Test', () => {
       let checkboxes = [new Checkbox('a', true)];
       let fromDate = '2018-01-01';
       let toDate = '2018-01-31';
+      let dailyReportMaxDays = 180;
       let conditions = new ConversionReportConditions(fromDate, toDate);
       spyOn(underTest, 'getConditions').and.returnValue(conditions);
       spyOn(underTest, 'initConditions').and.stub();
@@ -155,7 +162,7 @@ describe('ConversionReportComponent Test', () => {
 
       // then
       expect(underTest.initConditions).toHaveBeenCalled();
-      expect(underTest.initDateRangePicker).toHaveBeenCalledWith(fromDate, toDate);
+      expect(underTest.initDateRangePicker).toHaveBeenCalledWith(fromDate, toDate, dailyReportMaxDays);
       expect(mockCheckboxService.initCheckboxesAllChecked).toHaveBeenCalledTimes(2);
       expect(underTest.conversionStatuses).toEqual(checkboxes);
       expect(underTest.deviceTypes).toEqual(checkboxes);

@@ -46,3 +46,7 @@ export module periodExportLocalizationNames{
     export const periodFrom: string = "periodFrom";
     export const periodTo: string = "periodTo";
 }
+
+export module exportFileLocalizationNames{
+    export const campaignReport: string = "CampaignReport {}";
+}

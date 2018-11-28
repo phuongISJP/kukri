@@ -8,6 +8,7 @@ import {
     periodExportLocalizationNames,
     conversionStatusNames,
     deviceTypeNames,
+    dailyReportMaxDays
 } from '../../../shared/constants';
 import {
     DateRangePickerService,
@@ -19,7 +20,8 @@ import {
     PublisherAccountService,
     CampaignService,
     SiteService,
-    ReportService
+    ReportService,
+    GoogleChartsService
 } from '../../../shared/services';
 import {
     ConversionReportConditions,
@@ -67,15 +69,16 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             protected publisherAccountService: PublisherAccountService,
             protected campaignService: CampaignService,
             protected siteService: SiteService,
-            protected reportService: ReportService) {
+            protected reportService: ReportService,
+            protected googleChartsService: GoogleChartsService) {
         super( dateRangePickerService, momentService, localizationService, fileService,
                 merchantAccountService, publisherAccountService, campaignService,
-                siteService );
+                siteService, reportService, googleChartsService );
     }
 
     ngOnInit(): void {
         this.initConditions();
-        this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate );
+        this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays );
 
         this.conversionStatuses = this.checkboxService.initCheckboxesAllChecked( this.conversionStatus );
         this.deviceTypes = this.checkboxService.initCheckboxesAllChecked( this.deviceType );

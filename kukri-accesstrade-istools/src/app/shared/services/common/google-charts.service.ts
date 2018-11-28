@@ -18,17 +18,11 @@ import {
     googleChartsComboChartSeriesColor,
     googleChartsComboChartVAixsGridlinesOptions,
     googleChartsComboChartVAixsGridNumber,
-    googleChartsLineChart,
-    googleChartsLineChartColumn,
     googleChartsMediumDateFormat,
-    googleChartsPieChart,
-    googleChartsPieChartColumn,
     googleChartsTable,
     googleChartsTableEmptyValue,
     googleChartsTablePercentageNumberFormat,
-    googleChartTableGroupOfRowsColor,
     reportChangeTitle,
-    reportColumnName,
     reportColumnType,
     reportFontColor
 } from '../../constants';
@@ -197,17 +191,13 @@ export class GoogleChartsService {
      * @return {any[][]} An array in google charts data table format.
      */
     jsonArrayToDataTable( jsonArray: any[], columnNames: string[] ): any[][] {
-        let dataTableArray: any[][] = new Array( jsonArray.length );
-        for ( let i: number = 0; i < jsonArray.length; i++ ) {
-            dataTableArray[i] = [];
-
-            for ( let columnName of columnNames ) {
-                if ( String( jsonArray[i][columnName] ).length > 0 ) {
-                    dataTableArray[i].push( jsonArray[i][columnName] );
-                }
+        return jsonArray.map(json => columnNames.map(name => {
+            const value = json[name];
+            if (value == null || typeof value === 'undefined') {
+                return '';
             }
-        }
-        return dataTableArray;
+            return value;
+        }));
     }
 
     /**

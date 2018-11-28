@@ -1,6 +1,11 @@
 export enum reportColumnName {
     date,
     month,
+    campaignId,
+    campaignName,
+    campaignStatus,
+    merchantId,
+    merchantName,
     impressions,
     clicks,
     clickThroughRate,
@@ -8,16 +13,21 @@ export enum reportColumnName {
     conversionRate,
     transactionItems,
     transactionAmount,
-    reward,
-    earningsPerClick,
-    creativeId,
-    creativeName,
-    campaignId,
-    campaignName,
-    deviceType
+    clickReward,
+    salesReward,
+    transactionAmountReward,
+    atCommission,
+    merchantAgentCommission,
+    publisherAgentCommission,
+    totalCommission,
+    campaignFixedFee,
+    pendingConversions,
+    rejectedConversions,
+    approvedConversions,
+    approvalRate
 };
 
-export const reportTableColumnNames: string[] = [
+export const reportTableColumnNamesByConversionDate: string[] = [
     reportColumnName[reportColumnName.impressions],
     reportColumnName[reportColumnName.clicks],
     reportColumnName[reportColumnName.clickThroughRate],
@@ -25,16 +35,36 @@ export const reportTableColumnNames: string[] = [
     reportColumnName[reportColumnName.conversionRate],
     reportColumnName[reportColumnName.transactionItems],
     reportColumnName[reportColumnName.transactionAmount],
-    reportColumnName[reportColumnName.reward],
-    reportColumnName[reportColumnName.earningsPerClick]
+    reportColumnName[reportColumnName.clickReward],
+    reportColumnName[reportColumnName.salesReward],
+    reportColumnName[reportColumnName.transactionAmountReward],
+    reportColumnName[reportColumnName.atCommission],
+    reportColumnName[reportColumnName.merchantAgentCommission],
+    reportColumnName[reportColumnName.publisherAgentCommission],
+    reportColumnName[reportColumnName.totalCommission],
+    reportColumnName[reportColumnName.campaignFixedFee],
+    reportColumnName[reportColumnName.pendingConversions],
+    reportColumnName[reportColumnName.rejectedConversions],
+    reportColumnName[reportColumnName.approvedConversions],
+    reportColumnName[reportColumnName.approvalRate]
 ];
 
-export const reportTableColumnNamesForDeviceByConfirmationDate: string[] = [
-    reportColumnName[reportColumnName.deviceType],
+export const reportTableColumnNamesByConfirmationDate: string[] = [
     reportColumnName[reportColumnName.conversions],
     reportColumnName[reportColumnName.transactionItems],
     reportColumnName[reportColumnName.transactionAmount],
-    reportColumnName[reportColumnName.reward],
+    reportColumnName[reportColumnName.clickReward],
+    reportColumnName[reportColumnName.salesReward],
+    reportColumnName[reportColumnName.transactionAmountReward],
+    reportColumnName[reportColumnName.atCommission],
+    reportColumnName[reportColumnName.merchantAgentCommission],
+    reportColumnName[reportColumnName.publisherAgentCommission],
+    reportColumnName[reportColumnName.totalCommission],
+    reportColumnName[reportColumnName.campaignFixedFee],
+    reportColumnName[reportColumnName.pendingConversions],
+    reportColumnName[reportColumnName.rejectedConversions],
+    reportColumnName[reportColumnName.approvedConversions],
+    reportColumnName[reportColumnName.approvalRate]
 ];
 
 export module reportColumnType {
@@ -46,39 +76,26 @@ export module reportColumnType {
         reportColumnName[reportColumnName.conversions],
         reportColumnName[reportColumnName.transactionItems],
         reportColumnName[reportColumnName.transactionAmount],
-        reportColumnName[reportColumnName.reward],
-        reportColumnName[reportColumnName.earningsPerClick]
+        reportColumnName[reportColumnName.transactionAmountReward],
+        reportColumnName[reportColumnName.atCommission],
+        reportColumnName[reportColumnName.merchantAgentCommission],
+        reportColumnName[reportColumnName.publisherAgentCommission],
+        reportColumnName[reportColumnName.totalCommission],
+        reportColumnName[reportColumnName.campaignFixedFee],
+        reportColumnName[reportColumnName.pendingConversions],
+        reportColumnName[reportColumnName.rejectedConversions],
+        reportColumnName[reportColumnName.approvedConversions]
     ];
     export const percentage: string[] = [
         reportColumnName[reportColumnName.clickThroughRate],
-        reportColumnName[reportColumnName.conversionRate]
+        reportColumnName[reportColumnName.conversionRate],
+        reportColumnName[reportColumnName.approvalRate]
     ];
     export const string: string[] = [
-        reportColumnName[reportColumnName.creativeId],
-        reportColumnName[reportColumnName.campaignId]
+        reportColumnName[reportColumnName.campaignId],
+        reportColumnName[reportColumnName.campaignName],
+        reportColumnName[reportColumnName.campaignStatus],
+        reportColumnName[reportColumnName.merchantId],
+        reportColumnName[reportColumnName.merchantName]
     ];
 };
-
-export const reportChartSeriesNames: string[] = [
-    reportColumnName[reportColumnName.impressions],
-    reportColumnName[reportColumnName.clicks],
-    reportColumnName[reportColumnName.clickThroughRate],
-    reportColumnName[reportColumnName.conversions],
-    reportColumnName[reportColumnName.conversionRate],
-    reportColumnName[reportColumnName.transactionItems],
-    reportColumnName[reportColumnName.transactionAmount],
-    reportColumnName[reportColumnName.reward],
-    reportColumnName[reportColumnName.earningsPerClick]
-];
-
-export module columnNameForChangeTitle {
-    export const date: string = reportColumnName[reportColumnName.date];
-    export const month: string = reportColumnName[reportColumnName.month];
-}
-
-export const reportChartSeriesByConfirmationDate: string[] = [
-    reportColumnName[reportColumnName.conversions],
-    reportColumnName[reportColumnName.transactionItems],
-    reportColumnName[reportColumnName.transactionAmount],
-    reportColumnName[reportColumnName.reward]
-];

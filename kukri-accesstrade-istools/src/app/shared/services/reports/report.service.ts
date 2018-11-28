@@ -4,22 +4,18 @@ import { ApiService } from '../common';
 import {
     Checkbox
 } from '../../../shared/models';
-import { env } from '../../../../environments/environment';
-import * as momentTz from 'moment-timezone';
 import {
     ConversionReport,
+    CampaignReport,
     ConversionReportConditions,
-    Item
+    CampaignReportConditions
 } from '../../models';
 import {
     apiParamSeparator,
-    conversionStatus,
-    deviceType,
-    apiParamValueSeparator,
-    newLineSeparator,
-    exportConversionHeaderKeys
+    apiParamValueSeparator
 } from '../../constants';
 import { LocalizationService } from "../common/localization.service";
+import { MomentService } from "../common/moment.service";
 import { CheckboxNamesPipe } from '../../pipes';
 
 @Injectable()
@@ -28,7 +24,8 @@ export class ReportService {
     constructor(
         private apiService: ApiService,
         private localizationService: LocalizationService,
-        private checkboxNamesPipe: CheckboxNamesPipe ) { }
+        private checkboxNamesPipe: CheckboxNamesPipe,
+        private momentService: MomentService) { }
 
     /**
      * returns conversion report.
@@ -77,29 +74,31 @@ export class ReportService {
     }
 
     /**
+     * returns campaign report.
+     * @param {CampaignReportConditions} conditions - the report search condition
+     * @param {Checkbox[]} selectedStatuses - the selected statuses
+     * @return campaign report
+     */
+    getCampaignReport( conditions: CampaignReportConditions,  selectedStatuses: Checkbox[] ): Observable<CampaignReport> {
+        let parameters: string[] = [
+            `fromDate=` + this.createDateParameter( conditions.fromDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
+            `periodBase=${conditions.selectedPeriodBase}`];
+
+        this.createSelectedStatusesParameter( selectedStatuses, parameters );
+
+        return this.apiService.getData( `/v1/staff/reports/campaign?${parameters.join( apiParamSeparator )}` );
+    }
+
+    /**
      * returns date parameter.
      * @param {string} date - the raw date parameter
+     * @param {number} numberOfDays - number of days need to be added.
      * @return encoded date with timezone
      */
-    createDateParameter( date: string ): string {
-        let zonedDateTime: string = this.getZonedDateTime( date );
-        return this.encodeURIComponent( zonedDateTime );
-    }
-
-    /**
-     * returns date with timezone.
-     * @param {string} date - the date to format
-     * @return date with timezone
-     */
-    getZonedDateTime( date: string ): string {
-        return momentTz.tz( date, this.getTimeZone() ).format();
-    }
-
-    /**
-     * Made public for testing.
-     */
-    getTimeZone(): string {
-        return env.timeZone;
+    createDateParameter( date: string, numberOfDays: number = 0 ): string {
+        const dateTime = this.momentService.addDays( date, numberOfDays );
+        return this.encodeURIComponent( dateTime.format() );
     }
 
     /**
@@ -284,7 +283,21 @@ export class ReportService {
     createDeviceTypesParameter( selectedDeviceTypes: Checkbox[], parameters: string[] ): void {
         if ( selectedDeviceTypes && selectedDeviceTypes.length > 0 ) {
             let formattedDeviceTypes: string = this.checkboxNamesPipe.transform( selectedDeviceTypes, apiParamValueSeparator );
-        parameters.push( `deviceTypes=${formattedDeviceTypes}` );
+            parameters.push( `deviceTypes=${formattedDeviceTypes}` );
+        }
+    }
+
+    /**
+     * Use toFixed function to round number
+     * @param {({[index: number]: Object } | any[][])} report
+     * @param {number} fractionalDigitCount - the number of number want to round
+     */
+    roundNumericReportData( report: ( { [index: number]: Object } | any[][] ), fractionalDigitCount: number ) {
+        for ( let index1 in report ) {
+            for ( let index2 in report[index1] ) {
+                let numberToRound = report[index1][index2];
+                report[index1][index2] = typeof numberToRound === "number" && !Number.isInteger( numberToRound ) ? numberToRound.toFixed( fractionalDigitCount ) : numberToRound;
+            }
         }
     }
 }

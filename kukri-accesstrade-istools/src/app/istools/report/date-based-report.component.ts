@@ -1,7 +1,7 @@
 import { BaseReportComponent } from './base-report.component';
 import { DateRangePickerService, MomentService, MerchantAccountService,
     PublisherAccountService, CampaignService,
-    SiteService } from '../../shared/services';
+    SiteService, ReportService, GoogleChartsService } from '../../shared/services';
 import { LocalizationService } from '../../shared/services/common/localization.service';
 import { FileService } from '../../shared/services/common/file.service';
 
@@ -18,16 +18,18 @@ export class DateBasedReportComponent extends BaseReportComponent {
         protected merchantAccountService: MerchantAccountService,
         protected publisherAccountService: PublisherAccountService,
         protected campaignService: CampaignService,
-        protected siteService: SiteService) {
-        super( localizationService, fileService, merchantAccountService, publisherAccountService, campaignService, siteService );
+        protected siteService: SiteService,
+        protected reportService: ReportService,
+        protected googleChartsService: GoogleChartsService) {
+        super( localizationService, fileService, merchantAccountService, publisherAccountService, campaignService, siteService, reportService, googleChartsService );
     }
 
-    initDateRangePicker( fromDate: string, toDate: string ): void {
-        this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate );
+    initDateRangePicker( fromDate: string, toDate: string, dailyReportMaxDays: number ): void {
+        this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, dailyReportMaxDays );
     }
 
-    initComparisonDateRangePicker( compareFromDate: string, compareToDate: string ): void {
-        this.compareDateRangePicker = this.dateRangePickerService.generateOptions( compareFromDate, compareToDate );
+    initComparisonDateRangePicker( compareFromDate: string, compareToDate: string, dailyReportMaxDays: number ): void {
+        this.compareDateRangePicker = this.dateRangePickerService.generateOptions( compareFromDate, compareToDate, dailyReportMaxDays );
     }
 
     onDateRangeSelected( momentRange: any ): void {
