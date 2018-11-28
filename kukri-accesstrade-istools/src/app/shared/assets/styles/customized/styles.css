@@ -485,6 +485,12 @@ table.table-fixed-header thead.thead-sm th {
     min-height: 36px;
     height: 100%;
 }
+
+/*Make table row stays in single line*/
+.table-single-line th, .table-single-line tr {
+    white-space: nowrap;
+}
+
 div.wrapper {
   padding: 10px;
 }
@@ -549,4 +555,7 @@ pre.pre-wrapped {
 .height250-scrollable {
   max-height: 250px;
   overflow-y: scroll;
+}
+.overflow-auto {
+  overflow:auto;
 }

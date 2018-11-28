@@ -1,16 +1,15 @@
 export module conversionStatus {
-    export const all: string = 'ALL';
     export const approved: string = 'APPROVED';
     export const pending: string = 'PENDING';
     export const rejected: string = 'REJECTED';
 };
 
 export module deviceType {
-    export const all: string = 'ALL';
+    export const unknown: string = 'UNKNOWN';
     export const desktop: string = 'DESKTOP';
     export const android: string = 'ANDROID';
-    export const iphone: string = 'IPHONE';
     export const androidTab: string = 'ANDROID_TAB';
+    export const iphone: string = 'IPHONE';
     export const ipad: string = 'IPAD';
 };
 
@@ -19,7 +18,22 @@ export module periodBase {
     export const confirmationDate: string = 'CONFIRMATION_DATE';
 }
 
-export const deviceTypes: string[] = [deviceType.all, deviceType.desktop, deviceType.android, deviceType.iphone, deviceType.androidTab, deviceType.ipad];
+export const conversionStatuses: string[] = [conversionStatus.approved, conversionStatus.pending, conversionStatus.rejected];
+export module conversionStatusNames{
+    export const APPROVED: string = 'Approved';
+    export const PENDING: string = 'Pending';
+    export const REJECTED: string = 'Rejected';
+}
+
+export const deviceTypes: string[] = [deviceType.unknown, deviceType.desktop, deviceType.android, deviceType.androidTab, deviceType.iphone, deviceType.ipad];
+export module deviceTypeNames{
+    export const UNKNOWN: string = 'Unknown';
+    export const DESKTOP: string = 'PC';
+    export const ANDROID: string = 'Android Phone';
+    export const ANDROID_TAB: string = 'Android Tablet';
+    export const IPHONE: string = 'iPhone';
+    export const IPAD: string = 'iPad';
+}
 
 export const defaultPeriodForDailyReport: number = 6;
 export const dailyReportMaxDays: number = 180;
@@ -33,3 +47,6 @@ export module periodExportLocalizationNames{
     export const periodTo: string = "periodTo";
 }
 
+export module exportFileLocalizationNames{
+    export const campaignReport: string = "CampaignReport {}";
+}

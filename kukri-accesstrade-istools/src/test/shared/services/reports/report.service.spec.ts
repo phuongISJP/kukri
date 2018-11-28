@@ -1,0 +1,721 @@
+import { TestBed, inject } from '@angular/core/testing';
+import { ReportService, ApiService, LocalizationService, CheckboxNamesPipe,
+    ConversionReportConditions, Checkbox, CampaignReportConditions, MomentService } from '../../../../app';
+import * as momentTz from 'moment-timezone';
+import { Observable } from 'rxjs/Observable';
+import { Assert } from '../../../assert';
+
+export class MockApiService {
+    getData( path: string ): Observable<any> {
+        return Observable.of(path);
+    }
+}
+
+export class MockLocalizationService {
+    localizeMultiple( messages: string[] ): void {
+    }
+}
+
+export class MockMomentService {
+    addDays( date: string , duration: number ): string {
+        return null;
+    }
+}
+
+describe('ReportService Test', () => {
+    let underTest: ReportService;
+    let mockApiService = new MockApiService();
+    let mockLocalizationService = new MockLocalizationService();
+    let mockMomentService = new MockMomentService();
+    let checkboxNamesPipe: CheckboxNamesPipe;
+
+    beforeEach(() => {
+        TestBed.configureTestingModule({
+            providers: [ReportService, CheckboxNamesPipe,
+                { provide: ApiService, useValue: mockApiService },
+                { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: MomentService, useValue: mockMomentService }]
+        });
+    });
+
+    beforeEach(inject([ReportService, CheckboxNamesPipe], (
+            reportService: ReportService, checkboxNamesPipeInjection: CheckboxNamesPipe) => {
+        underTest = reportService;
+        checkboxNamesPipe = checkboxNamesPipeInjection;
+    }));
+
+  it('Method encodeURIComponent SHOULD return encoded string WHEN called', () => {
+      // given
+      let zonedDateTime = '2018-08-01T00:00:00+07:00';
+      let expected = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+
+      // when
+      let actual = underTest.encodeURIComponent( zonedDateTime );
+
+      // then
+      Assert.assertSame( expected, actual );
+  });
+
+  it('Method createDateParameter SHOULD return correct data WHEN numberOfDays is set', () => {
+      // given
+      let date = '2018-08-01';
+      let numberOfDays = 1;
+      let addedDays = momentTz.parseZone( "2018-08-02T00:00:00+07:00" )
+      let expected = '2018%2d08%2d02T00%3A00%3A00%2B07%3A00';
+
+      spyOn( mockMomentService, 'addDays' ).and.returnValue( addedDays );
+      spyOn( underTest, 'encodeURIComponent' ).and.returnValue( expected );
+
+      // when
+      let actual = underTest.createDateParameter( date, numberOfDays );
+
+      // then
+      Assert.assertSame( expected, actual );
+  });
+
+  it('Method createDateParameter SHOULD return correct data WHEN numberOfDays is not set', () => {
+      // given
+      let date = '2018-08-01';
+      let addedDays = momentTz.parseZone( "2018-08-01T00:00:00+07:00" )
+      let expected = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+
+      spyOn( mockMomentService, 'addDays' ).and.returnValue( addedDays );
+      spyOn( underTest, 'encodeURIComponent' ).and.returnValue( expected );
+
+      // when
+      let actual = underTest.createDateParameter( date );
+
+      // then
+      Assert.assertSame( expected, actual );
+  });
+
+  it('Method createConversionIdsParameter SHOULD create correct parameters WHEN given conversion IDs', () => {
+      // given
+      let conversionIds: string = '1\n2\n3';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'conversionIds=1|2|3' ];
+
+      // when
+      underTest.createConversionIdsParameter( conversionIds, parameters);
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createConversionIdsParameter SHOULD create empty parameters WHEN given empty conversion IDs', () => {
+      // given
+      let conversionIds: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createConversionIdsParameter( conversionIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createSelectedStatusesParameter SHOULD create correct parameters WHEN given selected conversion statuses', () => {
+      // given
+      let selectedStatuses: Checkbox[] = [ new Checkbox( 'Pending', true ),
+                                           new Checkbox( 'Approved', true ),
+                                           new Checkbox( 'Rejected', false ) ];
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'conversionStatuses=Pending|Approved|' ];
+
+      // when
+      underTest.createSelectedStatusesParameter( selectedStatuses, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createSelectedStatusesParameter SHOULD create empty parameters WHEN given empty selected conversion statuses', () => {
+      // given
+      let selectedStatuses: Checkbox[] = [];
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createSelectedStatusesParameter( selectedStatuses, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createMerchantIdsParameter SHOULD create correct parameters WHEN given merchant IDs and selected merchants', () => {
+      // given
+      let merchantIds: string = '1\n2\n3';
+      let selectedMerchants: string = '10|15';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'merchantIds=1|2|3|10|15' ];
+
+      // when
+      underTest.createMerchantIdsParameter( merchantIds, selectedMerchants, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createMerchantIdsParameter SHOULD create correct parameters WHEN given merchant IDs and empty selected merchants', () => {
+      // given
+      let merchantIds: string = '1\n2\n3';
+      let selectedMerchants: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'merchantIds=1|2|3' ];
+
+      // when
+      underTest.createMerchantIdsParameter( merchantIds, selectedMerchants, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createMerchantIdsParameter SHOULD create correct parameters WHEN given empty merchant IDs and selected merchants', () => {
+      // given
+      let merchantIds: string = '';
+      let selectedMerchants: string = '10|15';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'merchantIds=10|15' ];
+
+      // when
+      underTest.createMerchantIdsParameter( merchantIds, selectedMerchants, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createMerchantIdsParameter SHOULD create empty parameters WHEN given empty merchant IDs and empty selected merchants', () => {
+      // given
+      let merchantIds: string = '';
+      let selectedMerchants: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createMerchantIdsParameter( merchantIds, selectedMerchants, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createPublisherIdsParameter SHOULD create correct parameters WHEN given publisher IDs and selected publishers', () => {
+      // given
+      let publisherIds: string = '1\n2\n3';
+      let selectedPublishers: string = '10|15';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'publisherIds=1|2|3|10|15' ];
+
+      // when
+      underTest.createPublisherIdsParameter( publisherIds, selectedPublishers, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createPublisherIdsParameter SHOULD create correct parameters WHEN given publisher IDs and empty selected publishers', () => {
+      // given
+      let publisherIds: string = '1\n2\n3';
+      let selectedPublishers: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'publisherIds=1|2|3' ];
+
+      // when
+      underTest.createPublisherIdsParameter( publisherIds, selectedPublishers, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createPublisherIdsParameter SHOULD create correct parameters WHEN given empty publisher IDs and selected publishers', () => {
+      // given
+      let publisherIds: string = '';
+      let selectedPublishers: string = '10|15';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'publisherIds=10|15' ];
+
+      // when
+      underTest.createPublisherIdsParameter( publisherIds, selectedPublishers, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createPublisherIdsParameter SHOULD create empty parameters WHEN given empty publisher IDs and empty selected publishers', () => {
+      // given
+      let publisherIds: string = '';
+      let selectedPublishers: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createPublisherIdsParameter( publisherIds, selectedPublishers, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createCampaignIdsParameter SHOULD create correct parameters WHEN given campaign IDs and selected campaigns', () => {
+      // given
+      let campaignIds: string = '1\n2\n3';
+      let selectedCampaigns: string = '10|15';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'campaignIds=1|2|3|10|15' ];
+
+      // when
+      underTest.createCampaignIdsParameter( campaignIds, selectedCampaigns, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createCampaignIdsParameter SHOULD create correct parameters WHEN given campaign IDs and empty selected campaigns', () => {
+      // given
+      let campaignIds: string = '1\n2\n3';
+      let selectedCampaigns: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'campaignIds=1|2|3' ];
+
+      // when
+      underTest.createCampaignIdsParameter( campaignIds, selectedCampaigns, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createCampaignIdsParameter SHOULD create correct parameters WHEN given empty campaign IDs and selected campaigns', () => {
+      // given
+      let campaignIds: string = '';
+      let selectedCampaigns: string = '10|15';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'campaignIds=10|15' ];
+
+      // when
+      underTest.createCampaignIdsParameter( campaignIds, selectedCampaigns, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createCampaignIdsParameter SHOULD create empty parameters WHEN given empty campaign IDs and empty selected campaigns', () => {
+      // given
+      let campaignIds: string = '';
+      let selectedCampaigns: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createCampaignIdsParameter( campaignIds, selectedCampaigns, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createSiteIdsParameter SHOULD create correct parameters WHEN given site IDs and selected sites', () => {
+      // given
+      let siteIds: string = '1\n2\n3';
+      let selectedSites: string = '10|15';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'siteIds=1|2|3|10|15' ];
+
+      // when
+      underTest.createSiteIdsParameter( siteIds, selectedSites, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createSiteIdsParameter SHOULD create correct parameters WHEN given site IDs and empty selected sites', () => {
+      // given
+      let siteIds: string = '1\n2\n3';
+      let selectedSites: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'siteIds=1|2|3' ];
+
+      // when
+      underTest.createSiteIdsParameter( siteIds, selectedSites, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createSiteIdsParameter SHOULD create correct parameters WHEN given empty site IDs and selected sites', () => {
+      // given
+      let siteIds: string = '';
+      let selectedSites: string = '10|15';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'siteIds=10|15' ];
+
+      // when
+      underTest.createSiteIdsParameter( siteIds, selectedSites, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createSiteIdsParameter SHOULD create empty parameters WHEN given empty site IDs and empty selected sites', () => {
+      // given
+      let siteIds: string = '';
+      let selectedSites: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createSiteIdsParameter( siteIds, selectedSites, parameters );
+
+      //
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createTransactionIdsParameter SHOULD create correct parameters WHEN given transaction IDs', () => {
+      // given
+      let transactionIds: string = '1\n2\n3';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'transactionIds=1|2|3' ];
+
+      // when
+      underTest.createTransactionIdsParameter( transactionIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createTransactionIdsParameter SHOULD create empty parameters WHEN given empty transaction IDs', () => {
+      // given
+      let transactionIds: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createTransactionIdsParameter( transactionIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createProductIdsParameter SHOULD create correct parameters WHEN given product IDs', () => {
+      // given
+      let productIds: string = '1\n2\n3';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'productIds=1|2|3' ];
+
+      // when
+      underTest.createProductIdsParameter( productIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createProductIdsParameter SHOULD create empty parameters WHEN given empty product IDs', () => {
+      // given
+      let productIds: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createProductIdsParameter( productIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createCreativeIdsParameter SHOULD create correct parameters WHEN given creative IDs', () => {
+      // given
+      let creativeIds: string = '1\n2\n3';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'creativeIds=1|2|3' ];
+
+      // when
+      underTest.createCreativeIdsParameter( creativeIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createCreativeIdsParameter SHOULD create empty parameters WHEN given empty creative IDs', () => {
+      // given
+      let creativeIds: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createCreativeIdsParameter( creativeIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createResultIdsParameter SHOULD create correct paramters when given result IDs', () => {
+      // given
+      let resultIds: string = '1\n2\n3';
+      let parameters: string[] = []
+      let expectedParameters: string[] = [ 'resultIds=1|2|3' ];
+
+      // when
+      underTest.createResultIdsParameter( resultIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createResultIdsParameter SHOULD create empty paramters when given empty result IDs', () => {
+      // given
+      let resultIds: string = '';
+      let parameters: string[] = []
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createResultIdsParameter( resultIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createRanksParameter SHOULD create correct parameters when given ranks', () => {
+      // given
+      let ranks: string = '1\n2\n3';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'ranks=1|2|3' ];
+
+      // when
+      underTest.createRanksParameter( ranks, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createRanksParameter SHOULD create empty parameters when given empty ranks', () => {
+      // given
+      let ranks: string = '';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createRanksParameter( ranks, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createDeviceTypesParameter SHOULD create correct parameters when given selected device types', () => {
+      // given
+      let selectedDeviceTypes: Checkbox[] = [ new Checkbox( 'Android', true ),
+                                              new Checkbox( 'PC', false ),
+                                              new Checkbox( 'Ios', true )];
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'deviceTypes=Android||Ios' ];
+
+      // when
+      underTest.createDeviceTypesParameter( selectedDeviceTypes, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method getConversionReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
+      // given
+      let fromDate = '2018-07-01';
+      let toDate = '2018-07-31';
+      let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+      let toDateParameter = '2018%2d07%2d31T00%3A00%3A00%2B07%3A00';
+      let conditions: ConversionReportConditions =
+          new ConversionReportConditions( fromDate, toDate );
+      let selectedStatuses = [];
+      let selectedDeviceTypes = [];
+      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
+      let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+                                  'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
+                                  'periodBase=CONVERSION_DATE'];
+
+      spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
+          if ( arg === fromDate ) {
+              return fromDateParameter;
+          } else if ( arg === toDate ) {
+              return toDateParameter;
+          }
+      });
+      spyOn( underTest, 'createConversionIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createMerchantIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createPublisherIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSiteIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createTransactionIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createProductIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createCreativeIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createResultIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createRanksParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createDeviceTypesParameter' ).and.returnValue( parameters );
+
+      // when
+      let actual = underTest.getConversionReport( conditions, selectedStatuses, '',
+          '', '', '', selectedDeviceTypes );
+
+      // then
+      actual.subscribe( value => {
+          Assert.assertSame( expected, value );
+      });
+
+      expect( underTest.createDateParameter ).toHaveBeenCalledTimes( 2 );
+      expect( underTest.createConversionIdsParameter ).toHaveBeenCalledWith( conditions.conversionIds, parameters );
+      expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
+      expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, '', parameters );
+      expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, '', parameters );
+      expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, '', parameters );
+      expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, '', parameters );
+      expect( underTest.createTransactionIdsParameter ).toHaveBeenCalledWith( conditions.transactionIds, parameters );
+      expect( underTest.createProductIdsParameter ).toHaveBeenCalledWith( conditions.productIds, parameters );
+      expect( underTest.createCreativeIdsParameter ).toHaveBeenCalledWith( conditions.creativeIds, parameters );
+      expect( underTest.createResultIdsParameter ).toHaveBeenCalledWith( conditions.resultIds, parameters );
+      expect( underTest.createRanksParameter ).toHaveBeenCalledWith( conditions.ranks, parameters );
+      expect( underTest.createDeviceTypesParameter ).toHaveBeenCalledWith( selectedDeviceTypes, parameters );
+  });
+
+  it('Method getConversionReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
+      // given
+      let fromDate = '2018-07-01';
+      let toDate = '2018-07-31';
+      let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+      let toDateParameter = '2018%2d07%2d31T00%3A00%3A00%2B07%3A00';
+      let conditions: ConversionReportConditions =
+          new ConversionReportConditions( fromDate, toDate );
+      conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
+      let selectedStatuses = [];
+      let selectedDeviceTypes = [];
+      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+          + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
+      let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+                                  'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
+                                  'periodBase=CONFIRMATION_DATE'];
+
+      spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
+          if ( arg === fromDate ) {
+              return fromDateParameter;
+          } else if ( arg === toDate ) {
+              return toDateParameter;
+          }
+      });
+      spyOn( underTest, 'createConversionIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createMerchantIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createPublisherIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSiteIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createTransactionIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createProductIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createCreativeIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createResultIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createRanksParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createDeviceTypesParameter' ).and.returnValue( parameters );
+
+      // when
+      let actual = underTest.getConversionReport( conditions, selectedStatuses, '',
+          '', '', '', selectedDeviceTypes );
+
+      // then
+      actual.subscribe( value => {
+          Assert.assertSame( expected, value );
+      });
+
+      expect( underTest.createConversionIdsParameter ).toHaveBeenCalledWith( conditions.conversionIds, parameters );
+      expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
+      expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, '', parameters );
+      expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, '', parameters );
+      expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, '', parameters );
+      expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, '', parameters );
+      expect( underTest.createTransactionIdsParameter ).toHaveBeenCalledWith( conditions.transactionIds, parameters );
+      expect( underTest.createProductIdsParameter ).toHaveBeenCalledWith( conditions.productIds, parameters );
+      expect( underTest.createCreativeIdsParameter ).toHaveBeenCalledWith( conditions.creativeIds, parameters );
+      expect( underTest.createResultIdsParameter ).toHaveBeenCalledWith( conditions.resultIds, parameters );
+      expect( underTest.createRanksParameter ).toHaveBeenCalledWith( conditions.ranks, parameters );
+      expect( underTest.createDeviceTypesParameter ).toHaveBeenCalledWith( selectedDeviceTypes, parameters );
+  });
+
+  it('Method getCampaignReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
+      // given
+      let fromDate = '2018-07-01';
+      let toDate = '2018-07-31';
+      let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+      let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+      let conditions: CampaignReportConditions =
+          new ConversionReportConditions( fromDate, toDate );
+      conditions.selectedPeriodBase = 'CONVERSION_DATE';
+      let selectedStatuses = [];
+      let expected = '/v1/staff/reports/campaign?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+          + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
+      let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+                                  'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
+                                  'periodBase=CONVERSION_DATE'];
+
+      spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
+          if ( arg === fromDate ) {
+              return fromDateParameter;
+          } else if ( arg === toDate ) {
+              return toDateParameter;
+          }
+      });
+      spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+
+      // when
+      let actual = underTest.getCampaignReport( conditions, selectedStatuses );
+
+      // then
+      actual.subscribe( value => {
+          Assert.assertSame( expected, value );
+      });
+
+      expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
+  });
+
+  it('Method getCampaignReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
+      // given
+      let fromDate = '2018-07-01';
+      let toDate = '2018-07-31';
+      let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+      let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+      let conditions: CampaignReportConditions =
+          new ConversionReportConditions( fromDate, toDate );
+      conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
+      let selectedStatuses = [];
+      let expected = '/v1/staff/reports/campaign?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+          + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
+      let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+                                  'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
+                                  'periodBase=CONFIRMATION_DATE'];
+
+      spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
+          if ( arg === fromDate ) {
+              return fromDateParameter;
+          } else if ( arg === toDate ) {
+              return toDateParameter;
+          }
+      });
+      spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+
+      // when
+      let actual = underTest.getCampaignReport(conditions, selectedStatuses);
+
+      // then
+      actual.subscribe( value => {
+          Assert.assertSame( expected, value );
+      });
+
+      expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
+  });
+
+  it('Method roundNumericReportData SHOULD return correct rounded number WHEN called', () => {
+      // given
+      let report: { [index: number]: Object } = { 0: { conversionId: 123456, id: 'someProductId', rate: 15.12345, productConversionId: 123456 } };
+      let fractionalDigitCountInExportedReport: number = 4;
+
+      // when
+      underTest.roundNumericReportData(report, fractionalDigitCountInExportedReport);
+
+      // then
+      expect( report[0]['id'] ).toBe( 'someProductId' );
+      expect( report[0]['rate'] ).toBe( '15.1235' );
+      expect( report[0]['productConversionId'] ).toBe( 123456 );
+      expect( report[0]['conversionId'] ).toBe( 123456 );
+  });
+});

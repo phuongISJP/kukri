@@ -1,15 +1,23 @@
 import { TestBed, async } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
-import { AppComponent } from '../app';
+import { AppComponent, LocalizationService } from '../app';
 
-describe('App: KukriAccesstradeIstools', () => {
+export class MockLocalizationService {
+
+};
+
+describe( 'App: KukriAccesstradeIstools', () => {
+  let mockLocalizationService = new MockLocalizationService();
   beforeEach(() => {
-    TestBed.configureTestingModule({
-      declarations: [
-        AppComponent
-      ],
-      imports: [RouterTestingModule]
-    });
+      TestBed.configureTestingModule( {
+          providers: [
+              { provide: LocalizationService, useValue: mockLocalizationService }
+          ],
+          declarations: [
+              AppComponent
+          ],
+          imports: [RouterTestingModule]
+      });
   });
 
   it('should create the app', async(() => {

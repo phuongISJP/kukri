@@ -33,7 +33,7 @@ describe('DateRangePickerService Test', () => {
       });
 
       // when
-      let actual = underTest.generateOptions(startDate, endDate);
+      let actual = underTest.generateOptions(startDate, endDate, dailyReportMaxDays);
 
       // then
       expect(actual).not.toBeNull();

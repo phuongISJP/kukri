@@ -1,4 +1,3 @@
-import { TestBed, async } from '@angular/core/testing';
 import { ReportComponent } from '../../../app';
 
 describe('Component: Report', () => {
