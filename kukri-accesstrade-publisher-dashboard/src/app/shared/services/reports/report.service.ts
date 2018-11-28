@@ -336,7 +336,7 @@ export class ReportService {
       }
 
     /**
-     *  Add headers to Export Data and base on headers to get suitable data;
+     * Add headers to Export Data and base on headers to get suitable data;
      * @param rawReport
      * @param exportHeader
      * @returns {string[][]}
@@ -358,7 +358,7 @@ export class ReportService {
     }
 
     /**
-     * returns date parameter for day.
+     * Returns date parameter for day.
      * @param {string} date - the raw date.
      * @param {number} numberOfDays - number of days need to be added.
      * @return encoded date with timezone
@@ -367,9 +367,9 @@ export class ReportService {
         const dateTime = this.momentService.addDays( date, numberOfDays );
         return this.encodeURIComponent( dateTime.format() );
     }
-    
+
     /**
-     * returns date parameter for month.
+     * Returns date parameter for month.
      * @param {string} date - the raw date.
      * @param {number} numberOfMonths - number of months need to be added.
      * @return encoded date with timezone
@@ -380,7 +380,7 @@ export class ReportService {
     }
 
     /**
-     * returns encoded string.
+     * Returns encoded string.
      * @param {string} str - the string to encode
      * @return encoded string
      */

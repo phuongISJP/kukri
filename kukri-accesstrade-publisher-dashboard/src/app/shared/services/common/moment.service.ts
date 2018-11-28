@@ -258,7 +258,7 @@ export class MomentService {
     }
 
     /**
-     * Get the incremented by months with type 'moment.Moment'.
+     * Get the incremented date by months with type 'moment.Moment'.
      * @param {string} Date in default format.
      * @param {number} duration of months to add.
      * @return the incremented date by months with type 'moment.Moment'.
