@@ -41,13 +41,6 @@ export enum siteReportColumnName {
     mediaSource,
 }
 
-export enum siteStatus {
-    REVIEWING,
-    APPROVED,
-    REJECTED,
-    DELETED
-}
-
 export const reportTableColumnNamesByConversionDate: string[] = [
     reportColumnName[reportColumnName.impressions],
     reportColumnName[reportColumnName.clicks],
