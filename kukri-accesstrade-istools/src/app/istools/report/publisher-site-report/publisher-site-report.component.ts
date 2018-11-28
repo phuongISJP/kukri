@@ -102,7 +102,7 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
 
     drawTable(): void {
         this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.publisherSiteReportTableColumnNames );
-        this.tableOptions.options['frozenColumns'] = 2;
+        this.tableOptions.options[ 'frozenColumns' ] = 2;
         this.currentPageSize = this.tableOptions.options.pageSize;
     }
 

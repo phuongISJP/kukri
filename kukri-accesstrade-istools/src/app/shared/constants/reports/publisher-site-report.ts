@@ -12,7 +12,6 @@ export const reportTableColumnNamesHalfUp: string[] = [
     siteReportColumnName[ siteReportColumnName.publisherType ],
     siteReportColumnName[ siteReportColumnName.publisherReferrerId ],
     siteReportColumnName[ siteReportColumnName.mediaSource ],
-    reportColumnName[ reportColumnName.date ]
 ];
 
 export const reportTableColumnNamesHalfDown: string[] = [

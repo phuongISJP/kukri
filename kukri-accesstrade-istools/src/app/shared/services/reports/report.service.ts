@@ -2,11 +2,9 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from '../common';
 import {
-    Checkbox
-} from '../../../shared/models';
-import {
     CampaignReport,
     CampaignReportConditions,
+    Checkbox,
     ConversionReport,
     ConversionReportConditions,
     PublisherSiteReport,
@@ -103,7 +101,7 @@ export class ReportService {
 
         this.createSelectedStatusesParameter( selectedStatuses, parameters );
 
-        return this.apiService.getData( `/v1/staff/reports/partner-site-report?${parameters.join( apiParamSeparator )}` );
+        return this.apiService.getData( `/v1/staff/reports/publisher-site-report?${parameters.join( apiParamSeparator )}` );
     }
 
     /**
@@ -350,7 +348,7 @@ export class ReportService {
             let originalReportItem: Object = originalReport[originalReportIndex];
             let originalPropertyToFlatten: Object = originalReportItem[propertyToFlatten];
             reportWithFlattenedProperty[currentIndex] = {};
-            if ( originalPropertyToFlatten ) {
+            if ( originalPropertyToFlatten && JSON.stringify(originalPropertyToFlatten) === JSON.stringify({}) ) {
                 for ( let recordIndex in originalPropertyToFlatten ) {
                     reportWithFlattenedProperty[currentIndex++] = this.getFlattenedProperties( originalPropertyToFlatten[recordIndex], originalReportItem, propertyToFlatten );
                 }
@@ -375,6 +373,11 @@ export class ReportService {
                 reportItemWithFlattenedProperty[originalReportPropertyName] = originalReportItem[originalReportPropertyName];
             }
         }
+
+        reportItemWithFlattenedProperty = Object.assign({}, originalReportItem);
+        delete reportItemWithFlattenedProperty[propertyToFlatten];
+
+
         for ( let innerProperty in originalPropertyToFlatten ) {
             reportItemWithFlattenedProperty[innerProperty] = originalPropertyToFlatten[innerProperty];
         }
