@@ -76,14 +76,21 @@ export class ReportService {
     /**
      * returns campaign report.
      * @param {CampaignReportConditions} conditions - the report search condition
+     * @param {string} selectedSiteTypes - the selected site types
+     * @param {string} selectedSiteCategories - the selected site categories
      * @param {Checkbox[]} selectedStatuses - the selected statuses
      * @return campaign report
      */
-    getCampaignReport( conditions: CampaignReportConditions,  selectedStatuses: Checkbox[] ): Observable<CampaignReport> {
+    getCampaignReport( conditions: CampaignReportConditions, selectedSiteTypes: string,
+            selectedSiteCategories: string, selectedStatuses: Checkbox[] ): Observable<CampaignReport> {
         let parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
             `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
+
+        this.createSiteTypesParameter( selectedSiteTypes, parameters );
+
+        this.createSiteCategoriesParameter( selectedSiteCategories, parameters );
 
         this.createSelectedStatusesParameter( selectedStatuses, parameters );
 
@@ -284,6 +291,28 @@ export class ReportService {
         if ( selectedDeviceTypes && selectedDeviceTypes.length > 0 ) {
             let formattedDeviceTypes: string = this.checkboxNamesPipe.transform( selectedDeviceTypes, apiParamValueSeparator );
             parameters.push( `deviceTypes=${formattedDeviceTypes}` );
+        }
+    }
+
+    /**
+     * create site types parameter
+     * @param {string} selectedSiteTypes - the selected site types
+     * @param {string[]} parameters - the collected parameters
+     */
+    createSiteTypesParameter( selectedSiteTypes: string, parameters: string[] ) {
+        if ( selectedSiteTypes.length > 0 ) {
+            parameters.push( `siteTypes=${selectedSiteTypes}` );
+        }
+    }
+
+    /**
+     * create site categories parameter
+     * @param {string} selectedSiteCategories - the selected site categories
+     * @param {string[]} parameters - the collected parameters
+     */
+    createSiteCategoriesParameter( selectedSiteCategories: string, parameters: string[] ) {
+        if ( selectedSiteCategories.length > 0 ) {
+            parameters.push( `siteCategories=${selectedSiteCategories}` );
         }
     }
 
