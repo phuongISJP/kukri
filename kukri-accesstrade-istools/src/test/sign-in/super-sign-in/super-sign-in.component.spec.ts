@@ -38,6 +38,12 @@ describe( 'Test Super-SignIn Component: ', () => {
     let mockCryptoService = new MockCryptoService();
     let mockAuthService = new MockAuthService();
     let mockJwtService = new MockJwtService();
+    
+    const email = 'userEmail';
+    const authorization = `authorizationValue1234567891234567891234567891234567891234567891`;
+    const token = 'jXuiX9p2Tlv0Xe%2FHUj23BUXP26pV5j0Oqh42SCQsp3X';
+    const aes256SuperSignInKey = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
+    const aes256SuperSignInIV = 'iv29V5ziYK3FlV1b';
 
     beforeEach(() => {
 
@@ -74,17 +80,10 @@ describe( 'Test Super-SignIn Component: ', () => {
 
     it( 'Method ngOnInit SHOULD authenticate user and navigate to redirectUri WHEN authentication is sucessful', () => {
         // given
-        const email = 'userEmail';
-        const authorization = `authorizationValue1234567891234567891234567891234567891234567891`;
-        const token = 'jXuiX9p2Tlv0Xe%2FHUj23BUXP26pV5j0Oqh42SCQsp3X';
-        const aes256SuperSignInKey = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
-        const aes256SuperSignInIV = 'iv29V5ziYK3FlV1b';
-
         spyOn( mockCryptoService, 'decryptAES256' ).and.callThrough();
         spyOn( mockAuthService, 'signOut' ).and.stub();
         spyOn( mockAuthService, 'authenticate' ).and.callThrough()
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
-
 
         // when
         underTest.ngOnInit();
@@ -99,12 +98,6 @@ describe( 'Test Super-SignIn Component: ', () => {
 
     it( 'Method ngOnInit SHOULD show errorMessagePopUp WHEN authentication is failed', () => {
         // given
-        const email = 'userEmail';
-        const authorization = `authorizationValue1234567891234567891234567891234567891234567891`;
-        const token = 'jXuiX9p2Tlv0Xe%2FHUj23BUXP26pV5j0Oqh42SCQsp3X';
-        const aes256SuperSignInKey = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
-        const aes256SuperSignInIV = 'iv29V5ziYK3FlV1b';
-
         spyOn( mockCryptoService, 'decryptAES256' ).and.callThrough();
         spyOn( mockAuthService, 'signOut' ).and.stub();
         spyOn( mockAuthService, 'authenticate' ).and.returnValue( Observable.throw( new Error() ) );
@@ -122,17 +115,10 @@ describe( 'Test Super-SignIn Component: ', () => {
 
     it( 'Method ngOnInit SHOULD show errorMessagePopUp WHEN exception occurred', () => {
         // given
-        const email = 'userEmail';
-        const authorization = `authorizationValue1234567891234567891234567891234567891234567891`;
-        const token = 'jXuiX9p2Tlv0Xe%2FHUj23BUXP26pV5j0Oqh42SCQsp3X';
-        const aes256SuperSignInKey = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
-        const aes256SuperSignInIV = 'iv29V5ziYK3FlV1b';
-
         spyOn( mockCryptoService, 'decryptAES256' ).and.callThrough();
         spyOn( mockAuthService, 'signOut' ).and.stub();
         spyOn( mockAuthService, 'authenticate' ).and.throwError( 'Exception' );
         spyOn( underTest, 'errorMessagePopUp' ).and.stub();
-
 
         // when
         underTest.ngOnInit();
