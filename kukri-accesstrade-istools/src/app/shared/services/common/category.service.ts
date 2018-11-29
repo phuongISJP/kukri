@@ -8,7 +8,6 @@ import { ApiService } from "./api.service";
  */
 @Injectable()
 export class CategoryService {
-    siteCategoriesPath = siteCategoriesPath;
     constructor( private apiService: ApiService ) { }
 
     /**

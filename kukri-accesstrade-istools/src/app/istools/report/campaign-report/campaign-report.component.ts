@@ -159,10 +159,6 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     }
 
     translateSiteTypeNames(): void {
-        let index = 0;
-        for ( let siteType of this.siteTypes ) {
-            this.siteTypes[index].name = this.localizationService.localize( siteType.name );
-            index++;
-        }
+        this.siteTypes.forEach( siteType => siteType.name = this.localizationService.localize( siteType.name ) );
     }
 }

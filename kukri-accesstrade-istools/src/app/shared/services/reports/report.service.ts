@@ -300,7 +300,7 @@ export class ReportService {
      * @param {string[]} parameters - the collected parameters
      */
     createSiteTypesParameter( selectedSiteTypes: string, parameters: string[] ) {
-        if ( selectedSiteTypes.length > 0 ) {
+        if ( selectedSiteTypes ) {
             parameters.push( `siteTypes=${selectedSiteTypes}` );
         }
     }
@@ -311,7 +311,7 @@ export class ReportService {
      * @param {string[]} parameters - the collected parameters
      */
     createSiteCategoriesParameter( selectedSiteCategories: string, parameters: string[] ) {
-        if ( selectedSiteCategories.length > 0 ) {
+        if ( selectedSiteCategories ) {
             parameters.push( `siteCategories=${selectedSiteCategories}` );
         }
     }

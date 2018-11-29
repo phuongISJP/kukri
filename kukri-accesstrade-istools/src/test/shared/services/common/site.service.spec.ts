@@ -40,7 +40,7 @@ describe('SiteService Test', () => {
 
   it('Method getSiteTypes SHOULD return correct data WHEN called', () => {
       // given
-      let expected = '/v1/staff/sites/types';
+      let expected = '/v1/sites/types';
 
       // when
       let actual = underTest.getSiteTypes();
