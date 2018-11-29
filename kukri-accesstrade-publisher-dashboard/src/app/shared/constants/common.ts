@@ -12,6 +12,7 @@ export const availableLanguages = [
 {"name": "vn", "value": "Tiếng Việt"} 
 ];
 export const languageCodeSeparator: string = '-';
+export const agencyIdParam: string = 'agency_id';
 
 export module countryCodes {
     export const thailand: string = "TH";

@@ -43,7 +43,7 @@ export class ReportService {
             selectedSites: string, selectedDeviceTypes: Checkbox[]): Observable<ConversionReport[]> {
         let parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
-            `toDate=` + this.createDateParameter( conditions.toDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         this.createConversionIdsParameter( conditions.conversionIds, parameters );
