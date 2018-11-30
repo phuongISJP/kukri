@@ -25,25 +25,25 @@ export class SuperSignInComponent {
             let email = splitToken[0];
             let authorization = splitToken[1].substring( 0, 64 );
 
-            this.authService.signOut();
             this.authService.authenticate( email, authorization ).subscribe(
                 success => {
+                    this.authService.signOut();
                     this.jwtService.loadAuthInfo();
                     this.router.navigate( [this.activatedRoute.snapshot.queryParams['redirectUri']] );
                 },
                 error => {
-                    this.errorMessagePopUp();
+                    this.showErrorMessagePopup();
                 }
             );
         } catch ( e ) {
             console.log( e );
-            this.errorMessagePopUp();
+            this.showErrorMessagePopup();
         }
     }
 
-    errorMessagePopUp(): void {
-        this.popupConfiguration.title = defaultPopupOptions.AuthenticationFailedTitle;
-        this.popupConfiguration.message = defaultPopupOptions.AuthenticationFailedMessage;
+    showErrorMessagePopup(): void {
+        this.popupConfiguration.title = defaultPopupOptions.authenticationFailedTitle;
+        this.popupConfiguration.message = defaultPopupOptions.authenticationFailedMessage;
         this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
         this.popupConfiguration.isActionConfirmationButtonLeft = false;
         this.isVisible = true;

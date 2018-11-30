@@ -96,38 +96,38 @@ describe( 'Test Super-SignIn Component: ', () => {
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['testRedirectUri'] );
     } );
 
-    it( 'Method ngOnInit SHOULD show errorMessagePopUp WHEN authentication is failed', () => {
+    it( 'Method ngOnInit SHOULD call showErrorMessagePopup WHEN authentication is failed', () => {
         // given
         spyOn( mockCryptoService, 'decryptAES256' ).and.callThrough();
-        spyOn( mockAuthService, 'signOut' ).and.stub();
         spyOn( mockAuthService, 'authenticate' ).and.returnValue( Observable.throw( new Error() ) );
-        spyOn( underTest, 'errorMessagePopUp' ).and.stub();
+        spyOn( underTest, 'showErrorMessagePopup' ).and.stub();
+        spyOn( mockAuthService, 'signOut' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect( mockCryptoService.decryptAES256 ).toHaveBeenCalledWith( token, aes256SuperSignInKey, aes256SuperSignInIV );
-        expect( mockAuthService.signOut ).toHaveBeenCalled();
+        expect( mockAuthService.signOut ).not.toHaveBeenCalled();
         expect( mockAuthService.authenticate ).toHaveBeenCalledWith( email, authorization );
-        expect( underTest.errorMessagePopUp ).toHaveBeenCalled();
+        expect( underTest.showErrorMessagePopup ).toHaveBeenCalled();
     } );
 
-    it( 'Method ngOnInit SHOULD show errorMessagePopUp WHEN exception occurred', () => {
+    it( 'Method ngOnInit SHOULD call showErrorMessagePopup WHEN exception occurred', () => {
         // given
         spyOn( mockCryptoService, 'decryptAES256' ).and.callThrough();
-        spyOn( mockAuthService, 'signOut' ).and.stub();
         spyOn( mockAuthService, 'authenticate' ).and.throwError( 'Exception' );
-        spyOn( underTest, 'errorMessagePopUp' ).and.stub();
+        spyOn( underTest, 'showErrorMessagePopup' ).and.stub();
+        spyOn( mockAuthService, 'signOut' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect( mockCryptoService.decryptAES256 ).toHaveBeenCalledWith( token, aes256SuperSignInKey, aes256SuperSignInIV );
-        expect( mockAuthService.signOut ).toHaveBeenCalled();
+        expect( mockAuthService.signOut ).not.toHaveBeenCalled();
         expect( mockAuthService.authenticate ).toHaveBeenCalledWith( email, authorization );
-        expect( underTest.errorMessagePopUp ).toHaveBeenCalled();
+        expect( underTest.showErrorMessagePopup ).toHaveBeenCalled();
     } );
 
     it( 'Method confirmPopup SHOULD close popup and tab WHEN called', () => {
@@ -142,7 +142,7 @@ describe( 'Test Super-SignIn Component: ', () => {
         expect( underTest.closeBrowserWindow ).toHaveBeenCalledTimes( 1 );
     } );
 
-    it( 'Method errorMessagePopUp SHOULD update message details and show popup WHEN called', () => {
+    it( 'Method showErrorMessagePopup SHOULD update message details and show popup WHEN called', () => {
         // given
         const expectedTittle = 'Authentication failed';
         const expectedMessage = 'Unable to authenticate. Please try later.';
@@ -150,7 +150,7 @@ describe( 'Test Super-SignIn Component: ', () => {
         underTest.isVisible = false;
 
         // when
-        underTest.errorMessagePopUp();
+        underTest.showErrorMessagePopup();
 
         // then
         expect( underTest.isVisible ).toEqual( true );
