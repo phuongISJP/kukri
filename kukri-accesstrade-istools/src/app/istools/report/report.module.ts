@@ -3,6 +3,7 @@ import { PercentPipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { ConversionReportModule } from './conversion-report/conversion-report.module';
 import { CampaignReportModule } from './campaign-report/campaign-report.module';
+import { DailyReportModule } from './daily-report/daily-report.module';
 
 import {
     DateRangePickerService,
@@ -30,7 +31,8 @@ import { CheckboxFilterPipe, CheckboxNamesPipe, ItemValuesPipe } from '../../sha
     imports: [
         RouterModule,
         ConversionReportModule,
-        CampaignReportModule
+        CampaignReportModule,
+        DailyReportModule
     ],
     providers: [ DateRangePickerService, MomentService, LocalizationService, FileService, CheckboxService, MerchantAccountService, PublisherAccountService, CampaignService, SiteService, ReportService, ApiService, StringService, JwtService, CheckboxFilterPipe, CheckboxNamesPipe, ItemValuesPipe, GoogleChartsService, PercentPipe, CategoryService ],
     declarations: [ReportComponent],

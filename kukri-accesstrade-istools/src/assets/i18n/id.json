@@ -53,6 +53,7 @@
   "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}",
 
   "__REPORT TABLE HEADER NAME__": "",
+  "date": "Date",
   "campaignId": "Campaign ID",
   "campaignName": "Campaign Name",
   "campaignStatus": "Campaign Status",
@@ -91,5 +92,7 @@
   "COMMUNITY": "COMMUNITY",
   "SOCIAL_NETWORKING": "SOCIAL_NETWORKING",
   "FORUM_SITE": "FORUM_SITE",
-  "VOUCHER_SITE": "VOUCHER_SITE"
+  "VOUCHER_SITE": "VOUCHER_SITE",
+
+  "DailyReport {}": "Daily Report {{periodFrom}}-{{periodTo}}"
 }

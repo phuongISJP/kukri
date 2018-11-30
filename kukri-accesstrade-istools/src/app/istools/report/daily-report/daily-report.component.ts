@@ -1,0 +1,140 @@
+import { Component, OnInit } from '@angular/core';
+import {
+    periodBase,
+    conversionStatusNames,
+    exportFileLocalizationNames,
+    dailyReportTableColumnNamesByConversionDate,
+    dailyReportTableColumnNamesByConfirmationDate,
+    monthlyReportMaxDays
+} from '../../../shared/constants';
+import {
+    DateRangePickerService,
+    MomentService,
+    LocalizationService,
+    FileService,
+    CheckboxService,
+    MerchantAccountService,
+    PublisherAccountService,
+    CampaignService,
+    SiteService,
+    ReportService,
+    GoogleChartsService
+} from '../../../shared/services';
+import {
+    DailyReportConditions,
+    DailyReport,
+    DailyReportItem,
+    Item,
+    ItemGroup,
+    Checkbox,
+    GoogleTableOptions
+} from '../../../shared/models';
+import {
+    DateBasedReportComponent
+} from '../date-based-report.component';
+import { CheckboxFilterPipe } from '../../../shared/pipes';
+@Component({
+    selector: 'app-daily-report',
+    templateUrl: './daily-report.component.html'
+})
+export class DailyReportComponent extends DateBasedReportComponent {
+    conditions: DailyReportConditions;
+    // Initialize by pre-defined constants.
+    periodBase = periodBase;
+    conversionStatusNames = conversionStatusNames;
+
+    // Google charts table
+    reportItems: DailyReportItem[];
+    summary: DailyReportItem;
+    tableOptions: GoogleTableOptions;
+
+    selectedConversionIndex: string = '';
+    currentPageSize: number;
+    dailyReportTableColumnNames: string[] = [];
+
+    conversionStatuses: Checkbox[] = [];
+
+    constructor(
+            dateRangePickerService: DateRangePickerService,
+            momentService: MomentService,
+            protected localizationService: LocalizationService,
+            protected fileService: FileService,
+            protected checkboxService: CheckboxService,
+            protected checkboxFilterPipe: CheckboxFilterPipe,
+            protected merchantAccountService: MerchantAccountService,
+            protected publisherAccountService: PublisherAccountService,
+            protected campaignService: CampaignService,
+            protected siteService: SiteService,
+            protected reportService: ReportService,
+            protected googleChartsService: GoogleChartsService) {
+        super( dateRangePickerService, momentService, localizationService, fileService,
+                merchantAccountService, publisherAccountService, campaignService,
+                siteService, reportService, googleChartsService );
+    }
+
+    ngOnInit(): void {
+        this.initConditions();
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, monthlyReportMaxDays );
+
+        this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
+    }
+
+    initConditions(): void {
+        let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
+        let toDate: string = this.momentService.getDateToday();
+        this.conditions = new DailyReportConditions( fromDate, toDate );
+    }
+
+    showReport(): void {
+        this.isLoading = true;
+        this.isFailed = false;
+
+        let selectedStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.conversionStatuses );
+
+        if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
+            this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConversionDate;
+        } else {
+            this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConfirmationDate;
+        }
+
+        this.reportService.getDailyReport(this.conditions, selectedStatuses).subscribe(
+            (dailyReport: DailyReport) => {
+                this.reportItems = dailyReport.reportItems;
+                this.summary = dailyReport.summary;
+                this.isLoading = false;
+
+                this.drawTable();
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
+    }
+
+    exportDailyReportToCSV() : void {
+        this.summary.date = 'TOTAL:';
+        this.reportItems.push(this.summary);
+        this.exportTableToCSV(this.reportItems, this.dailyReportTableColumnNames,
+                this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.dailyReport);
+    }
+
+    toggleConversion( targetConversionIndex: string ): void {
+        if (this.selectedConversionIndex != targetConversionIndex) {
+            this.selectedConversionIndex = targetConversionIndex;
+        } else {
+            this.selectedConversionIndex = '';
+        }
+    }
+
+    drawTable(): void {
+        this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.dailyReportTableColumnNames );
+        this.tableOptions.options['frozenColumns'] = 1;
+        this.currentPageSize = this.tableOptions.options.pageSize;
+    }
+
+    setTablePageSize( size: number ): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
+    }
+}
