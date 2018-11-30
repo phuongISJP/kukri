@@ -53,6 +53,7 @@ export module siteStatus {
     export const rejected: string = 'REJECTED';
     export const deleted: string = 'DELETED';
 };
+
 export module siteStatusIconClass {
     export const approved: string = "ion-checkmark btn-success";
     export const reviewing: string = "ion-ios-clock btn-primary";

@@ -29,6 +29,7 @@ import {
     PublisherSiteReportItem
 } from "../../../shared/models/";
 import { CheckboxFilterPipe } from "../../../shared/pipes/common/checkbox-filter.pipe";
+import { SiteStatusIconClassPipe } from "../../../shared/pipes/common/site-status-icon-class.pipe";
 
 @Component( {
     templateUrl: 'publisher-site-report.component.html'
@@ -88,11 +89,14 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
         this.reportService.getPartnerSiteReport( this.conditions, selectedStatuses ).subscribe(
             ( report: PublisherSiteReport ) => {
                 this.isLoading = false;
-                this.reportItems = report.reportItem;
+                this.reportItems = report.reportItems;
                 this.summary = report.totalReport;
                 this.drawTable();
+                let x : SiteStatusIconClassPipe
             },
             error => {
+                this.reportItems = [];
+                this.summary = null;
                 this.isFailed = true;
                 this.isLoading = false;
             }
@@ -101,13 +105,14 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
     }
 
     drawTable(): void {
+        console.log(this.reportItems);
         this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.publisherSiteReportTableColumnNames );
         this.tableOptions.options[ 'frozenColumns' ] = 2;
         this.currentPageSize = this.tableOptions.options.pageSize;
     }
 
     exportReportToCSV(): void {
-        this.summary.publisherId = 'TOTAL:';
+        this.summary.siteName = 'TOTAL:';
         this.reportItems.push( this.summary );
         this.exportTableToCSV( this.reportItems, this.publisherSiteReportTableColumnNames,
             this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.partnerSiteReport );
@@ -125,5 +130,10 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
 
     initDateRangePicker( fromDate: string, toDate: string, dailyReportMaxDays: number ): void {
         this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, dailyReportMaxDays );
+    }
+
+    setTablePageSize( size: number ): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
     }
 }

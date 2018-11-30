@@ -2,6 +2,6 @@ import { PublisherSiteReportItem } from "./publisher-site-report-item.model";
 
 export class PublisherSiteReport {
 
-    public reportItem: PublisherSiteReportItem[];
+    public reportItems: PublisherSiteReportItem[];
     public totalReport: PublisherSiteReportItem;
 }
