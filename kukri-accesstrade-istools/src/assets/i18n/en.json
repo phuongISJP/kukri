@@ -53,6 +53,7 @@
   "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}",
 
   "__REPORT TABLE HEADER NAME__": "",
+  "date": "Date",
   "campaignId": "Campaign ID",
   "campaignName": "Campaign Name",
   "campaignStatus": "Campaign Status",
@@ -79,5 +80,6 @@
   "approvalRate": "Approval Rate",
 
   "__CONSTANT__": "",
-  "CampaignReport {}": "Campaign Report {{periodFrom}}-{{periodTo}}"
+  "CampaignReport {}": "Campaign Report {{periodFrom}}-{{periodTo}}",
+  "DailyReport {}": "Daily Report {{periodFrom}}-{{periodTo}}"
 }
