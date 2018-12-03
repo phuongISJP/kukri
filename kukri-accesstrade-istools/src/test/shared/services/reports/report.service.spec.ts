@@ -514,6 +514,32 @@ describe('ReportService Test', () => {
       expect( parameters ).toEqual( expectedParameters );
   });
 
+  it('Method createSiteTypesParameter SHOULD create correct paramters when given selected site types', () => {
+      // given
+      let selectedSiteTypes: string = 'PORTAL';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'siteTypes=PORTAL' ];
+
+      // when
+      underTest.createSiteTypesParameter(selectedSiteTypes, parameters);
+      
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createSiteCategoriesParameter SHOULD create correct paramters when given selected site categories', () => {
+      // given
+      let selectedSiteCategories: string = '0|1';
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'siteCategories=0|1' ];
+      
+      // when
+      underTest.createSiteCategoriesParameter(selectedSiteCategories, parameters);
+      
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
   it('Method getConversionReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
       // given
       let fromDate = '2018-07-01';
@@ -640,8 +666,10 @@ describe('ReportService Test', () => {
       let toDate = '2018-07-31';
       let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
       let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+      let selectedSiteTypes = '';
+      let selectedSiteCategories = '';
       let conditions: CampaignReportConditions =
-          new ConversionReportConditions( fromDate, toDate );
+          new CampaignReportConditions( fromDate, toDate );
       conditions.selectedPeriodBase = 'CONVERSION_DATE';
       let selectedStatuses = [];
       let expected = '/v1/staff/reports/campaign?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
@@ -660,7 +688,8 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
 
       // when
-      let actual = underTest.getCampaignReport( conditions, selectedStatuses );
+      let actual = underTest.getCampaignReport( conditions, selectedSiteTypes,
+              selectedSiteCategories, selectedStatuses );
 
       // then
       actual.subscribe( value => {
@@ -676,8 +705,10 @@ describe('ReportService Test', () => {
       let toDate = '2018-07-31';
       let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
       let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+      let selectedSiteTypes = '';
+      let selectedSiteCategories = '';
       let conditions: CampaignReportConditions =
-          new ConversionReportConditions( fromDate, toDate );
+          new CampaignReportConditions( fromDate, toDate );
       conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
       let selectedStatuses = [];
       let expected = '/v1/staff/reports/campaign?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
@@ -696,7 +727,8 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
 
       // when
-      let actual = underTest.getCampaignReport(conditions, selectedStatuses);
+      let actual = underTest.getCampaignReport(conditions, selectedSiteTypes,
+              selectedSiteCategories, selectedStatuses);
 
       // then
       actual.subscribe( value => {

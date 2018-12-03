@@ -1,4 +1,4 @@
-import { Item } from '../../shared/models';
+import { Item, ItemGroup } from '../../shared/models';
 import {
     conversionStatuses,
     deviceTypes,
@@ -7,6 +7,8 @@ import {
     hasPublisherChildren,
     hasCampaignChildren,
     hasSiteChildren,
+    hasSiteTypeChildren,
+    hasCategoryChildren,
     hasSearchMerchantButton,
     hasSearchPublisherButton,
     hasSearchCampaignButton,
@@ -43,6 +45,8 @@ export class BaseReportComponent {
     hasPublisherChildren: boolean = hasPublisherChildren;
     hasCampaignChildren: boolean = hasCampaignChildren;
     hasSiteChildren: boolean = hasSiteChildren;
+    hasSiteTypeChildren: boolean = hasSiteTypeChildren;
+    hasCategoryChildren: boolean = hasCategoryChildren;
 
     hasSearchMerchantButton: boolean = hasSearchMerchantButton;
     hasSearchPublisherButton: boolean = hasSearchPublisherButton;
@@ -63,6 +67,8 @@ export class BaseReportComponent {
     selectedPublisherNames: Item[] = [];
     selectedCampaignNames: Item[] = [];
     selectedSiteNames: Item[] = [];
+    selectedSiteTypes: Item[] = [];
+    selectedSiteCategories: Item[] = [];
 
     merchantNames: Item[] = [];
     publisherNames: Item[] = [];
@@ -155,6 +161,14 @@ export class BaseReportComponent {
 
     onSiteChanged( selectedSiteNames: Item[] ): void {
         this.selectedSiteNames = selectedSiteNames;
+    }
+
+    onSiteTypeChanged( selectedSiteTypes: Item[] ): void {
+        this.selectedSiteTypes = selectedSiteTypes;
+    }
+
+    onSiteCategoryChanged( selectedSiteCategories: ItemGroup[] ) {
+        this.selectedSiteCategories = selectedSiteCategories;
     }
 
     exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string ): void {

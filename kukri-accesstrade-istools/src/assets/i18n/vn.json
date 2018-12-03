@@ -81,5 +81,18 @@
 
   "__CONSTANT__": "",
   "CampaignReport {}": "Campaign Report {{periodFrom}}-{{periodTo}}",
+
+  "Publisher Site Type": "Publisher Site Type",
+  "Publisher Site Category": "Publisher Site Category",
+
+  "PORTAL": "PORTAL",
+  "BLOG": "BLOG",
+  "POINT": "POINT",
+  "SEARCH_ENGINE": "SEARCH_ENGINE",
+  "COMMUNITY": "COMMUNITY",
+  "SOCIAL_NETWORKING": "SOCIAL_NETWORKING",
+  "FORUM_SITE": "FORUM_SITE",
+  "VOUCHER_SITE": "VOUCHER_SITE",
+
   "DailyReport {}": "Daily Report {{periodFrom}}-{{periodTo}}"
 }

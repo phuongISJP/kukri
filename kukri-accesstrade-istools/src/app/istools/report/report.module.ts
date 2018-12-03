@@ -19,7 +19,8 @@ import {
     ApiService,
     StringService,
     JwtService,
-    GoogleChartsService
+    GoogleChartsService,
+    CategoryService
 } from '../../shared/services';
 
 import { ReportComponent } from './report.component';
@@ -33,7 +34,7 @@ import { CheckboxFilterPipe, CheckboxNamesPipe, ItemValuesPipe } from '../../sha
         CampaignReportModule,
         DailyReportModule
     ],
-    providers: [ DateRangePickerService, MomentService, LocalizationService, FileService, CheckboxService, MerchantAccountService, PublisherAccountService, CampaignService, SiteService, ReportService, ApiService, StringService, JwtService, CheckboxFilterPipe, CheckboxNamesPipe, ItemValuesPipe, GoogleChartsService, PercentPipe ],
+    providers: [ DateRangePickerService, MomentService, LocalizationService, FileService, CheckboxService, MerchantAccountService, PublisherAccountService, CampaignService, SiteService, ReportService, ApiService, StringService, JwtService, CheckboxFilterPipe, CheckboxNamesPipe, ItemValuesPipe, GoogleChartsService, PercentPipe, CategoryService ],
     declarations: [ReportComponent],
     exports: [ReportComponent]
 })
