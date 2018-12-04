@@ -3,4 +3,5 @@ export * from './report-conditions';
 export * from './common-report';
 export * from './conversion-report';
 export * from './campaign-report';
+export * from './daily-report';
 export * from './publisher-site-report';

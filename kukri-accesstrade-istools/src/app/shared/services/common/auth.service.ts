@@ -38,7 +38,7 @@ export class AuthService {
         headers.append( 'Authorization', authorization );
         headers.append( 'Content-Type', apiRequestHeader.contentType );
 
-        return this.http.get( env.apiUrl + `/auth/${id}`, { headers: headers })
+        return this.http.get( env.apiUrl + `/staff/auth/${id}`, { headers: headers })
             .map( this.saveAuthInfo )
             .catch( this.handleError );
     }

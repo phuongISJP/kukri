@@ -33,6 +33,12 @@
                 </a>
               </li>
               <li>
+                  <a (click)="$event.stopPropagation();" routerLink="/istools/report/daily">
+                      <i class="ion ion-android-alarm-clock"></i>
+                      Daily
+                </a>
+              </li>
+              <li>
                 <a (click)="$event.stopPropagation();" routerLink="/istools/report/publisher-site">
                   <i class="ion ion-speakerphone"></i>
                   Publisher site

@@ -4,36 +4,43 @@ import { RouterModule } from '@angular/router';
 import { ConversionReportModule } from './conversion-report/conversion-report.module';
 import { CampaignReportModule } from './campaign-report/campaign-report.module';
 import { PublisherSiteReportModule } from "./publisher-site-report/publisher-site-report.module";
+import { DailyReportModule } from './daily-report/daily-report.module';
 
 import {
-    DateRangePickerService,
-    MomentService,
-    LocalizationService,
-    FileService,
-    CheckboxService,
-    MerchantAccountService,
-    PublisherAccountService,
-    CampaignService,
-    SiteService,
-    ReportService,
     ApiService,
-    StringService,
+    CampaignService,
+    CategoryService,
+    CheckboxService,
+    DateRangePickerService,
+    FileService,
+    GoogleChartsService,
     JwtService,
-    GoogleChartsService
+    LocalizationService,
+    MerchantAccountService,
+    MomentService,
+    PublisherAccountService,
+    ReportService,
+    SiteService,
+    StringService
 } from '../../shared/services';
 
 import { ReportComponent } from './report.component';
 
-import { CheckboxFilterPipe, CheckboxNamesPipe, ItemValuesPipe } from '../../shared/pipes';
+import {
+    CheckboxFilterPipe,
+    CheckboxNamesPipe,
+    ItemValuesPipe
+} from '../../shared/pipes';
 
 @NgModule({
+    providers: [ DateRangePickerService, MomentService, LocalizationService, FileService, CheckboxService, MerchantAccountService, PublisherAccountService, CampaignService, SiteService, ReportService, ApiService, StringService, JwtService, CheckboxFilterPipe, CheckboxNamesPipe, ItemValuesPipe, GoogleChartsService, PercentPipe, CategoryService ],
     imports: [
         RouterModule,
         ConversionReportModule,
         CampaignReportModule,
+        DailyReportModule,
         PublisherSiteReportModule
     ],
-    providers: [ DateRangePickerService, MomentService, LocalizationService, FileService, CheckboxService, MerchantAccountService, PublisherAccountService, CampaignService, SiteService, ReportService, ApiService, StringService, JwtService, CheckboxFilterPipe, CheckboxNamesPipe, ItemValuesPipe, GoogleChartsService, PercentPipe ],
     declarations: [ReportComponent],
     exports: [ReportComponent]
 })
