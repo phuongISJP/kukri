@@ -28,8 +28,7 @@ import {
     PublisherSiteReportConditions,
     PublisherSiteReportItem
 } from "../../../shared/models/";
-import { CheckboxFilterPipe } from "../../../shared/pipes/common/checkbox-filter.pipe";
-import { SiteStatusIconClassPipe } from "../../../shared/pipes/common/site-status-icon-class.pipe";
+import { CheckboxFilterPipe, SiteStatusIconClassPipe } from "../../../shared/pipes/";
 
 @Component( {
     templateUrl: 'publisher-site-report.component.html'
@@ -105,7 +104,6 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
     }
 
     drawTable(): void {
-        console.log(this.reportItems);
         this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.publisherSiteReportTableColumnNames );
         this.tableOptions.options[ 'frozenColumns' ] = 2;
         this.currentPageSize = this.tableOptions.options.pageSize;

@@ -44,7 +44,7 @@ module.exports = function (config) {
             ]
         }
     },
-    singleRun: true,
+    singleRun: false,
     browserNoActivityTimeout: 10000,
     concurrency : 2
   });
