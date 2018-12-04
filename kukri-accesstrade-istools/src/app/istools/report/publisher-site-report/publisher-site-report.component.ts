@@ -54,8 +54,8 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
                  protected momentService: MomentService,
                  protected localizationService: LocalizationService,
                  protected fileService: FileService,
-                 protected checkboxFilterPipe: CheckboxFilterPipe,
                  protected checkboxService: CheckboxService,
+                 protected checkboxFilterPipe: CheckboxFilterPipe,
                  protected merchantAccountService: MerchantAccountService,
                  protected publisherAccountService: PublisherAccountService,
                  protected campaignService: CampaignService,
@@ -86,7 +86,7 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
             this.publisherSiteReportTableColumnNames = reportHeaderByConfirmationDate;
         }
 
-        this.reportService.getPartnerSiteReport( this.conditions, selectedStatuses ).subscribe(
+        this.reportService.getPublisherSiteReport( this.conditions, selectedStatuses ).subscribe(
             ( report: PublisherSiteReport ) => {
                 this.isLoading = false;
                 this.reportItems = report.reportItems;
@@ -115,7 +115,7 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
         this.summary.siteName = 'TOTAL:';
         this.reportItems.push( this.summary );
         this.exportTableToCSV( this.reportItems, this.publisherSiteReportTableColumnNames,
-            this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.partnerSiteReport );
+            this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.publisherSiteReport );
     }
 
     initConditions(): void {

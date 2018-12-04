@@ -49,6 +49,6 @@ export module periodExportLocalizationNames {
 
 export module exportFileLocalizationNames {
     export const campaignReport: string = "CampaignReport {}";
-    export const partnerSiteReport: string = "PartnerSiteReport {}";
+    export const publisherSiteReport: string = "PartnerSiteReport {}";
     export const dailyReport: string = "DailyReport {}";
 }

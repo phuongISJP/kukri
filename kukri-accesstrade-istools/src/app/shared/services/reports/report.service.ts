@@ -116,7 +116,7 @@ export class ReportService {
      * @param {Checkbox[]} selectedStatuses - the selected statuses
      * @return campaign report
      */
-    getPartnerSiteReport( conditions: PublisherSiteReportConditions, selectedStatuses: Checkbox[] ): Observable<PublisherSiteReport> {
+    getPublisherSiteReport( conditions: PublisherSiteReportConditions, selectedStatuses: Checkbox[] ): Observable<PublisherSiteReport> {
         let parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
             `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
