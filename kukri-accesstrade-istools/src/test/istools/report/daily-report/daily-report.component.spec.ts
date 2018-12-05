@@ -7,7 +7,7 @@ import { DailyReportComponent, DateRangePickerService, MomentService,
     DailyReportConditions, DailyReport, GoogleChartsService,
     GoogleTableOptions, googleChartsTable, DailyReportItem,
     dailyReportTableColumnNamesByConversionDate, dailyReportTableColumnNamesByConfirmationDate,
-    periodBase, exportFileLocalizationNames
+    periodBase, exportFileLocalizationNames, CategoryService
 } from '../../../../app';
 
 export class MockDateRangePickerService {
@@ -112,9 +112,9 @@ describe('DailyReportComponent Test', () => {
                      fs: FileService, cs: CheckboxService, cfp: CheckboxFilterPipe,
                      mas: MerchantAccountService, pas: PublisherAccountService,
                      mcs: CampaignService, pss: SiteService, rs: ReportService,
-                     gcs: GoogleChartsService) => {
+                     gcs: GoogleChartsService, ctgrys: CategoryService) => {
       underTest = new DailyReportComponent(dps, ms, ls, fs, cs, cfp, mas, pas, mcs,
-              pss, rs, gcs);
+              pss, rs, gcs, ctgrys);
   }));
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {

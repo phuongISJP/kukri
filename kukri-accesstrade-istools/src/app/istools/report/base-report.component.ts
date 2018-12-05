@@ -1,4 +1,4 @@
-import { Item, ItemGroup } from '../../shared/models';
+import { Item, ItemGroup, Checkbox } from '../../shared/models';
 import {
     conversionStatuses,
     deviceTypes,
@@ -32,7 +32,9 @@ import {
     CampaignService,
     SiteService,
     ReportService,
-    GoogleChartsService
+    GoogleChartsService,
+    CategoryService,
+    CheckboxService
 } from '../../shared/services';
 
 export class BaseReportComponent {
@@ -69,11 +71,17 @@ export class BaseReportComponent {
     selectedSiteNames: Item[] = [];
     selectedSiteTypes: Item[] = [];
     selectedSiteCategories: Item[] = [];
+    selectedCampaignCategories: Item[] = [];
 
     merchantNames: Item[] = [];
     publisherNames: Item[] = [];
     campaignNames: Item[] = [];
     siteNames: Item[] = [];
+
+    siteTypes: Item[] = [];
+    categories: ItemGroup[] = [];
+    campaignTypes: Checkbox[] = [];
+    campaignStatuses: Checkbox[] = [];
 
     conditions: any;
     isLoading: boolean;
@@ -87,7 +95,9 @@ export class BaseReportComponent {
         protected campaignService: CampaignService,
         protected siteService: SiteService,
         protected reportService: ReportService,
-        protected googleChartsService: GoogleChartsService
+        protected googleChartsService: GoogleChartsService,
+        protected categoryService: CategoryService,
+        protected checkboxService: CheckboxService
     ) {
     }
 
@@ -147,6 +157,41 @@ export class BaseReportComponent {
         } );
     }
 
+    loadSiteTypes(): void {
+        this.siteService.getSiteTypes().subscribe(
+            ( siteTypes: Item[] ) => {
+                this.siteTypes = siteTypes;
+                this.translateSiteTypeNames();
+            }
+        );
+    }
+
+    loadCategories(): void {
+        this.categoryService.getCategories().subscribe( categories => {
+            this.categories = categories;
+        } );
+    }
+
+    loadCampaignTypes(): void {
+        this.campaignService.getCampaignTypes().subscribe(
+            ( campaignTypes: Item[] ) => {
+                this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes.map( campaignType => { return campaignType.name.toString(); }) );
+            }
+        );
+    }
+
+    loadCampaignStatuses(): void {
+        this.campaignService.getCampaignStatuses().subscribe(
+            ( campaignStatuses: Item[] ) => {
+                this.campaignStatuses = this.checkboxService.initCheckboxes( campaignStatuses.map( campaignStatus => { return campaignStatus.name.toString(); }) );
+            }
+        );
+    }
+
+    translateSiteTypeNames(): void {
+        this.siteTypes.forEach( siteType => siteType.name = this.localizationService.localize( siteType.name ) );
+    }
+
     onMerchantChanged( selectedMerchantNames: Item[] ): void {
         this.selectedMerchantNames = selectedMerchantNames;
     }
@@ -169,6 +214,10 @@ export class BaseReportComponent {
 
     onSiteCategoryChanged( selectedSiteCategories: ItemGroup[] ) {
         this.selectedSiteCategories = selectedSiteCategories;
+    }
+
+    onCampaignCategoryChanged( selectedCampaignCategories: ItemGroup[] ) {
+        this.selectedCampaignCategories = selectedCampaignCategories;
     }
 
     exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string ): void {

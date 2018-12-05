@@ -56,9 +56,6 @@ export class CampaignReportComponent extends DateBasedReportComponent {
 
     conversionStatuses: Checkbox[] = [];
 
-    siteTypes: Item[] = [];
-    categories: ItemGroup[] = [];
-
     constructor(
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
@@ -72,11 +69,12 @@ export class CampaignReportComponent extends DateBasedReportComponent {
             protected siteService: SiteService,
             protected reportService: ReportService,
             protected googleChartsService: GoogleChartsService,
-            private categoryService: CategoryService,
+            protected categoryService: CategoryService,
             private itemValuesPipe: ItemValuesPipe) {
         super( dateRangePickerService, momentService, localizationService, fileService,
                 merchantAccountService, publisherAccountService, campaignService,
-                siteService, reportService, googleChartsService );
+                siteService, reportService, googleChartsService, categoryService,
+                checkboxService );
     }
 
     ngOnInit(): void {
@@ -90,15 +88,10 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new CampaignReportConditions( fromDate, toDate );
-        this.siteService.getSiteTypes().subscribe(
-            ( siteTypes: Item[] ) => {
-                this.siteTypes = siteTypes;
-                this.translateSiteTypeNames();
-            }
-        );
-        this.categoryService.getCategories().subscribe( categories => {
-            this.categories = categories;
-        } );
+        this.loadSiteTypes();
+        this.loadCategories();
+        this.loadCampaignTypes();
+        this.loadCampaignStatuses();
     }
 
     showReport(): void {
@@ -107,6 +100,10 @@ export class CampaignReportComponent extends DateBasedReportComponent {
 
         let selectedSiteTypes: string = this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
         let selectedSiteCategories: string = this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
+
+        let selectedCampaignTypes: Checkbox[] = this.checkboxFilterPipe.transform( this.campaignTypes );
+        let selectedCampaignCategories: string = this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator );
+        let selectedCampaignStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.campaignStatuses );
 
         let selectedStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.conversionStatuses );
 
@@ -117,7 +114,8 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         }
 
         this.reportService.getCampaignReport(this.conditions, selectedSiteTypes,
-                selectedSiteCategories, selectedStatuses).subscribe(
+                selectedSiteCategories, selectedCampaignTypes, selectedCampaignCategories,
+                selectedCampaignStatuses, selectedStatuses).subscribe(
             (campaignReport: CampaignReport) => {
                 this.reportItems = campaignReport.reportItems;
                 this.summary = campaignReport.summary;
@@ -156,9 +154,5 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     setTablePageSize( size: number ): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
-    }
-
-    translateSiteTypeNames(): void {
-        this.siteTypes.forEach( siteType => siteType.name = this.localizationService.localize( siteType.name ) );
     }
 }

@@ -18,7 +18,8 @@ import {
     CampaignService,
     SiteService,
     ReportService,
-    GoogleChartsService
+    GoogleChartsService,
+    CategoryService
 } from '../../../shared/services';
 import {
     DailyReportConditions,
@@ -66,10 +67,12 @@ export class DailyReportComponent extends DateBasedReportComponent {
             protected campaignService: CampaignService,
             protected siteService: SiteService,
             protected reportService: ReportService,
-            protected googleChartsService: GoogleChartsService) {
+            protected googleChartsService: GoogleChartsService,
+            protected categoryService: CategoryService) {
         super( dateRangePickerService, momentService, localizationService, fileService,
                 merchantAccountService, publisherAccountService, campaignService,
-                siteService, reportService, googleChartsService );
+                siteService, reportService, googleChartsService, categoryService,
+                checkboxService );
     }
 
     ngOnInit(): void {
