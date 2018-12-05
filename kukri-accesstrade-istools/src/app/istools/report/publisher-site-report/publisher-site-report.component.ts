@@ -10,7 +10,8 @@ import {
     MomentService,
     PublisherAccountService,
     ReportService,
-    SiteService
+    SiteService,
+    CategoryService
 } from "../../../shared/services";
 import {
     conversionStatusNames,
@@ -53,18 +54,19 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
                  protected momentService: MomentService,
                  protected localizationService: LocalizationService,
                  protected fileService: FileService,
-                 protected checkboxService: CheckboxService,
                  protected checkboxFilterPipe: CheckboxFilterPipe,
                  protected merchantAccountService: MerchantAccountService,
                  protected publisherAccountService: PublisherAccountService,
                  protected campaignService: CampaignService,
                  protected siteService: SiteService,
                  protected reportService: ReportService,
-                 protected googleChartsService: GoogleChartsService ) {
+                 protected googleChartsService: GoogleChartsService,
+                 protected categoryService: CategoryService,
+                 protected checkboxService: CheckboxService) {
 
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
-            siteService, reportService, googleChartsService );
+            siteService, reportService, googleChartsService, categoryService, checkboxService );
     }
 
     ngOnInit(): void {
