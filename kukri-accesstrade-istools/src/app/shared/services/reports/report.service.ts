@@ -7,8 +7,10 @@ import {
 import {
     ConversionReport,
     CampaignReport,
+    DailyReport,
     ConversionReportConditions,
-    CampaignReportConditions
+    CampaignReportConditions,
+    DailyReportConditions
 } from '../../models';
 import {
     apiParamSeparator,
@@ -76,10 +78,34 @@ export class ReportService {
     /**
      * returns campaign report.
      * @param {CampaignReportConditions} conditions - the report search condition
+     * @param {string} selectedSiteTypes - the selected site types
+     * @param {string} selectedSiteCategories - the selected site categories
      * @param {Checkbox[]} selectedStatuses - the selected statuses
      * @return campaign report
      */
-    getCampaignReport( conditions: CampaignReportConditions,  selectedStatuses: Checkbox[] ): Observable<CampaignReport> {
+    getCampaignReport( conditions: CampaignReportConditions, selectedSiteTypes: string,
+            selectedSiteCategories: string, selectedStatuses: Checkbox[] ): Observable<CampaignReport> {
+        let parameters: string[] = [
+            `fromDate=` + this.createDateParameter( conditions.fromDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
+            `periodBase=${conditions.selectedPeriodBase}`];
+
+        this.createSiteTypesParameter( selectedSiteTypes, parameters );
+
+        this.createSiteCategoriesParameter( selectedSiteCategories, parameters );
+
+        this.createSelectedStatusesParameter( selectedStatuses, parameters );
+
+        return this.apiService.getData( `/v1/staff/reports/campaign?${parameters.join( apiParamSeparator )}` );
+    }
+
+    /**
+     * returns daily report.
+     * @param {DailyReportConditions} conditions - the report search condition
+     * @param {Checkbox[]} selectedStatuses - the selected statuses
+     * @return daily report
+     */
+    getDailyReport( conditions: DailyReportConditions,  selectedStatuses: Checkbox[] ): Observable<DailyReport> {
         let parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
             `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
@@ -87,7 +113,7 @@ export class ReportService {
 
         this.createSelectedStatusesParameter( selectedStatuses, parameters );
 
-        return this.apiService.getData( `/v1/staff/reports/campaign?${parameters.join( apiParamSeparator )}` );
+        return this.apiService.getData( `/v1/staff/reports/daily?${parameters.join( apiParamSeparator )}` );
     }
 
     /**
@@ -284,6 +310,28 @@ export class ReportService {
         if ( selectedDeviceTypes && selectedDeviceTypes.length > 0 ) {
             let formattedDeviceTypes: string = this.checkboxNamesPipe.transform( selectedDeviceTypes, apiParamValueSeparator );
             parameters.push( `deviceTypes=${formattedDeviceTypes}` );
+        }
+    }
+
+    /**
+     * create site types parameter
+     * @param {string} selectedSiteTypes - the selected site types
+     * @param {string[]} parameters - the collected parameters
+     */
+    createSiteTypesParameter( selectedSiteTypes: string, parameters: string[] ) {
+        if ( selectedSiteTypes ) {
+            parameters.push( `siteTypes=${selectedSiteTypes}` );
+        }
+    }
+
+    /**
+     * create site categories parameter
+     * @param {string} selectedSiteCategories - the selected site categories
+     * @param {string[]} parameters - the collected parameters
+     */
+    createSiteCategoriesParameter( selectedSiteCategories: string, parameters: string[] ) {
+        if ( selectedSiteCategories ) {
+            parameters.push( `siteCategories=${selectedSiteCategories}` );
         }
     }
 

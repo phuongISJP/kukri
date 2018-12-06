@@ -9,11 +9,10 @@ import { ItemGroup, Item } from "../../models";
 export class MultiSelectorComponent {
     @Input() itemGroups: ItemGroup[];
     @Input() selectedItemGroup: Item[];
-    @Input() maxItemNumber: number;
     @Input() hasChildren: boolean;
     @Input() hasSearchButton: boolean;
-    @Input() elementId: string;
-    @Input() placeHolder: string;
+    @Input() elementId: string = '';
+    @Input() placeHolder: string = '';
     @Output() onItemChanged: EventEmitter<Item[]> = new EventEmitter<Item[]>();
     @Output() onSearchItemGroup: EventEmitter<string> = new EventEmitter<string>();
     inputCondition: string = '';

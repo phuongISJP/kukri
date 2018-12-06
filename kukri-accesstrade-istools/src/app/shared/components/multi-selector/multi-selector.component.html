@@ -1,6 +1,6 @@
 <div [id]="elementId" class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown form-control" multiple="multiple" tabindex="0" aria-invalid="false">
-  <div class="input-group" data-toggle="dropdown" >
-    <input type="text" autocomplete="off" spellcheck="false" class="ui-select-search" style="padding-left: 10px;" [placeholder]="placeHolder" [readonly]="!hasSearchButton" [(ngModel)]="inputCondition" (keyup.enter)="searchItemGroup();">
+  <div class="input-group" data-toggle="dropdown" style="width: 100%;">
+    <input type="text" autocomplete="off" spellcheck="false" class="ui-select-search" style="padding-left: 10px; min-height: 35px;" [placeholder]="placeHolder" [readonly]="!hasSearchButton" [(ngModel)]="inputCondition" (keyup.enter)="searchItemGroup();">
     <span id="span" *ngIf="hasSearchButton" class="input-group-addon fa fa-search dropdown-toggle" (click)="searchItemGroup()"></span>
   </div>
   <div>
@@ -20,27 +20,23 @@
       <li class="ui-select-choices-group">
         <div class="divider"></div>
         <div class="ui-select-choices-group-label dropdown-header">
-          <a *ngIf="selectedItemGroup.length < maxItemNumber" href="javascript:void(0)" (click)="select(itemGroup)">
-            {{itemGroup.name}}
-          </a>
-          <a *ngIf="selectedItemGroup.length >= maxItemNumber">
-            {{itemGroup.name}}
+          <a href="javascript:void(0)" (click)="select(itemGroup)">
+            [{{itemGroup.value}}] {{itemGroup.name}}
           </a>
         </div>
       </li>
       <div class="ui-select-choices-row" role="button" tabindex="0" *ngFor="let item of itemGroup.items">
-        <a *ngIf="selectedItemGroup.length < maxItemNumber" href="javascript:void(0)" class="ui-select-choices-row-inner" (click)="select(item)">
-          <div>{{item.name}}</div>
-        </a>
-        <a *ngIf="selectedItemGroup.length >= maxItemNumber" class="ui-select-choices-row-inner" >
-          <div>{{item.name}}</div>
+        <a href="javascript:void(0)" class="ui-select-choices-row-inner" (click)="select(item)">
+          <div>[{{item.value}}] {{item.name}}</div>
         </a>
       </div>
     </div>
   </ul>
   <ul *ngIf="!hasChildren" class="ui-select-choices ui-select-choices-content dropdown-menu" role="menu">
     <div class="ui-select-choices-row" role="button" tabindex="0" *ngFor="let itemGroup of itemGroups">
-      <a href="javascript:void(0)" class="ui-select-choices-row-inner" (click)="select(itemGroup)"> [{{itemGroup.value}}] {{itemGroup.name}} </a>
+      <a href="javascript:void(0)" class="ui-select-choices-row-inner" (click)="select(itemGroup)">
+        [{{itemGroup.value}}] {{itemGroup.name}}
+      </a>
     </div>
   </ul>
 </div>

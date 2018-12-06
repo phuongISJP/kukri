@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpModule, Http } from '@angular/http';
 import { RouterModule } from '@angular/router';
 import { IstoolsModule } from './istools/istools.module';
+import { SignInModule } from './sign-in/sign-in.module';
 import { routes } from './app.routes';
 import { APP_BASE_HREF } from '@angular/common';
 
@@ -26,7 +27,8 @@ import { AppComponent } from './app.component';
         useFactory: (http: Http) => new TranslateStaticLoader(http, '/assets/i18n', '.json'),
         deps: [Http]
     }),
-    IstoolsModule
+    IstoolsModule,
+    SignInModule
   ],
   providers: [{
       provide: APP_BASE_HREF,

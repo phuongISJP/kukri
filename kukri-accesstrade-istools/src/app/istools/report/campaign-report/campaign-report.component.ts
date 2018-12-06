@@ -5,7 +5,8 @@ import {
     exportFileLocalizationNames,
     campaignReportTableColumnNamesByConversionDate,
     campaignReportTableColumnNamesByConfirmationDate,
-    monthlyReportMaxDays
+    monthlyReportMaxDays,
+    apiParamValueSeparator
 } from '../../../shared/constants';
 import {
     DateRangePickerService,
@@ -18,7 +19,8 @@ import {
     CampaignService,
     SiteService,
     ReportService,
-    GoogleChartsService
+    GoogleChartsService,
+    CategoryService
 } from '../../../shared/services';
 import {
     CampaignReportConditions,
@@ -32,7 +34,7 @@ import {
 import {
     DateBasedReportComponent
 } from '../date-based-report.component';
-import { CheckboxFilterPipe } from '../../../shared/pipes';
+import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
 @Component({
     selector: 'app-campaign-report',
     templateUrl: './campaign-report.component.html'
@@ -54,6 +56,9 @@ export class CampaignReportComponent extends DateBasedReportComponent {
 
     conversionStatuses: Checkbox[] = [];
 
+    siteTypes: Item[] = [];
+    categories: ItemGroup[] = [];
+
     constructor(
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
@@ -66,7 +71,9 @@ export class CampaignReportComponent extends DateBasedReportComponent {
             protected campaignService: CampaignService,
             protected siteService: SiteService,
             protected reportService: ReportService,
-            protected googleChartsService: GoogleChartsService) {
+            protected googleChartsService: GoogleChartsService,
+            private categoryService: CategoryService,
+            private itemValuesPipe: ItemValuesPipe) {
         super( dateRangePickerService, momentService, localizationService, fileService,
                 merchantAccountService, publisherAccountService, campaignService,
                 siteService, reportService, googleChartsService );
@@ -83,11 +90,23 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new CampaignReportConditions( fromDate, toDate );
+        this.siteService.getSiteTypes().subscribe(
+            ( siteTypes: Item[] ) => {
+                this.siteTypes = siteTypes;
+                this.translateSiteTypeNames();
+            }
+        );
+        this.categoryService.getCategories().subscribe( categories => {
+            this.categories = categories;
+        } );
     }
 
     showReport(): void {
         this.isLoading = true;
         this.isFailed = false;
+
+        let selectedSiteTypes: string = this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
+        let selectedSiteCategories: string = this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
 
         let selectedStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.conversionStatuses );
 
@@ -97,7 +116,8 @@ export class CampaignReportComponent extends DateBasedReportComponent {
             this.campaignReportTableColumnNames = campaignReportTableColumnNamesByConfirmationDate;
         }
 
-        this.reportService.getCampaignReport(this.conditions, selectedStatuses).subscribe(
+        this.reportService.getCampaignReport(this.conditions, selectedSiteTypes,
+                selectedSiteCategories, selectedStatuses).subscribe(
             (campaignReport: CampaignReport) => {
                 this.reportItems = campaignReport.reportItems;
                 this.summary = campaignReport.summary;
@@ -136,5 +156,9 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     setTablePageSize( size: number ): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
+    }
+
+    translateSiteTypeNames(): void {
+        this.siteTypes.forEach( siteType => siteType.name = this.localizationService.localize( siteType.name ) );
     }
 }
