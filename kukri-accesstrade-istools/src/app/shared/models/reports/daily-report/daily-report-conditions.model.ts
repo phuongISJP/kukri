@@ -8,6 +8,8 @@ export class DailyReportConditions {
     public publisherIds: string;
     public campaignIds: string;
     public siteIds: string;
+    public selectedSiteTypes: string;
+    public selectedSiteCategories: string;
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;

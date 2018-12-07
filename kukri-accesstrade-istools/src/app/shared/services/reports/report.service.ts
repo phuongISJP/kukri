@@ -111,7 +111,7 @@ export class ReportService {
      */
     getDailyReport( conditions: DailyReportConditions,  selectedStatuses: Checkbox[],
             selectedPublishers: string, selectedMerchants: string, selectedSites: string,
-            selectedCampaigns: string): Observable<DailyReport> {
+            selectedCampaigns: string ): Observable<DailyReport> {
         let parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
             `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
@@ -124,6 +124,10 @@ export class ReportService {
         this.createMerchantIdsParameter( conditions.merchantIds, selectedMerchants, parameters );
 
         this.createSiteIdsParameter( conditions.siteIds, selectedSites, parameters );
+
+        this.createSiteTypesParameter( conditions.selectedSiteTypes, parameters );
+
+        this.createSiteCategoriesParameter( conditions.selectedSiteCategories, parameters );
 
         this.createCampaignIdsParameter( conditions.campaignIds, selectedCampaigns, parameters );
 

@@ -3,9 +3,9 @@ import { Observable } from 'rxjs';
 import { DailyReportComponent, DateRangePickerService, MomentService,
     LocalizationService, FileService, CheckboxService, CheckboxFilterPipe,
     ItemValuesPipe, MerchantAccountService, PublisherAccountService,
-    CampaignService, SiteService, ReportService, Checkbox,
+    CampaignService, SiteService, ReportService, CategoryService, Checkbox,
     DailyReportConditions, DailyReport, Item, GoogleChartsService,
-    GoogleTableOptions, googleChartsTable, DailyReportItem,
+    GoogleTableOptions, googleChartsTable, DailyReportItem, ItemGroup,
     dailyReportTableColumnNamesByConversionDate, dailyReportTableColumnNamesByConfirmationDate,
     periodBase, exportFileLocalizationNames
 } from '../../../../app';
@@ -64,7 +64,7 @@ export class MockCampaignService {
 };
 
 export class MockSiteService {
-
+    getSiteTypes(): Observable<Item[]> { return Observable.of( null ) };
 };
 
 export class MockReportService {
@@ -78,6 +78,10 @@ export class MockGoogleChartsService {
     getTableOptions( report: any[], columnNames: string[], isPeriodComparison = false ): GoogleTableOptions {
         return null;
     }
+};
+
+export class MockCategoryService {
+    getCategories(): Observable<any> { return Observable.of( null ) };
 };
 
 describe('DailyReportComponent Test', () => {
@@ -95,6 +99,7 @@ describe('DailyReportComponent Test', () => {
   let mockSiteService = new MockSiteService();
   let mockReportService = new MockReportService();
   let mockGoogleChartsService = new MockGoogleChartsService();
+  let mockCategoryService = new MockCategoryService();
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -111,7 +116,8 @@ describe('DailyReportComponent Test', () => {
             { provide: CampaignService, useValue: mockCampaignService },
             { provide: SiteService, useValue: mockSiteService },
             { provide: ReportService, useValue: mockReportService },
-            { provide: GoogleChartsService, useValue: mockGoogleChartsService }
+            { provide: GoogleChartsService, useValue: mockGoogleChartsService },
+            { provide: CategoryService, useValue: mockCategoryService }
             ]
     });
   });
@@ -119,14 +125,15 @@ describe('DailyReportComponent Test', () => {
   beforeEach(inject([DateRangePickerService, MomentService, LocalizationService,
                  FileService, CheckboxService, CheckboxFilterPipe, ItemValuesPipe,
                  MerchantAccountService, PublisherAccountService,
-                 CampaignService, SiteService, ReportService, GoogleChartsService],
+                 CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService],
                  (dps: DateRangePickerService, ms: MomentService, ls: LocalizationService,
                      fs: FileService, cs: CheckboxService, cfp: CheckboxFilterPipe,
                      ivp: ItemValuesPipe, mas: MerchantAccountService,
                      pas: PublisherAccountService, mcs: CampaignService,
-                     pss: SiteService, rs: ReportService, gcs: GoogleChartsService) => {
+                     pss: SiteService, rs: ReportService, gcs: GoogleChartsService,
+                     ctgrys: CategoryService) => {
       underTest = new DailyReportComponent(dps, ms, ls, fs, cs, cfp, ivp, mas, pas, mcs,
-              pss, rs, gcs);
+              pss, rs, gcs, ctgrys);
   }));
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -134,9 +141,14 @@ describe('DailyReportComponent Test', () => {
       let startDateOfThisMonth = '1538319600000';
       let fromDate = '2018-10-01';
       let toDate = '2018-10-17';
+      let siteTypes: Item[] = [new Item()];
+      let categories: ItemGroup[] = [new ItemGroup()];
       spyOn( mockMomentService, 'getMomentStartDateOfThisMonth' ).and.returnValue( startDateOfThisMonth );
       spyOn( mockMomentService, 'formatDate' ).and.returnValue( fromDate );
       spyOn( mockMomentService, 'getDateToday' ).and.returnValue( toDate );
+      spyOn( mockSiteService, 'getSiteTypes' ).and.returnValue( Observable.of( siteTypes ) );
+      spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( categories ) );
+      spyOn( underTest, 'translateSiteTypeNames' ).and.stub();
 
       // when
       underTest.initConditions();
@@ -148,6 +160,9 @@ describe('DailyReportComponent Test', () => {
       expect( mockMomentService.getMomentStartDateOfThisMonth ).toHaveBeenCalled();
       expect( mockMomentService.formatDate ).toHaveBeenCalledWith( startDateOfThisMonth );
       expect( mockMomentService.getDateToday ).toHaveBeenCalled();
+      expect( mockSiteService.getSiteTypes ).toHaveBeenCalled();
+      expect( mockCategoryService.getCategories ).toHaveBeenCalled();
+      expect( underTest.translateSiteTypeNames ).toHaveBeenCalled();
   });
 
   it('Method ngOnInit SHOULD set report items WHEN called', () => {

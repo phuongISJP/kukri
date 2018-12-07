@@ -19,7 +19,8 @@ import {
     CampaignService,
     SiteService,
     ReportService,
-    GoogleChartsService
+    GoogleChartsService,
+    CategoryService
 } from '../../../shared/services';
 import {
     DailyReportConditions,
@@ -58,6 +59,9 @@ export class DailyReportComponent extends DateBasedReportComponent {
 
     conversionStatuses: Checkbox[] = [];
 
+    siteTypes: Item[] = [];
+    categories: ItemGroup[] = [];
+
     constructor(
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
@@ -71,7 +75,8 @@ export class DailyReportComponent extends DateBasedReportComponent {
             protected campaignService: CampaignService,
             protected siteService: SiteService,
             protected reportService: ReportService,
-            protected googleChartsService: GoogleChartsService) {
+            protected googleChartsService: GoogleChartsService,
+            protected categoryService: CategoryService ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
                 merchantAccountService, publisherAccountService, campaignService,
                 siteService, reportService, googleChartsService );
@@ -88,6 +93,15 @@ export class DailyReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new DailyReportConditions( fromDate, toDate );
+        this.siteService.getSiteTypes().subscribe(
+                ( siteTypes: Item[] ) => {
+                    this.siteTypes = siteTypes;
+                    this.translateSiteTypeNames();
+                }
+            );
+        this.categoryService.getCategories().subscribe( categories => {
+                    this.categories = categories;
+            } );
     }
 
     showReport(): void {
@@ -99,6 +113,8 @@ export class DailyReportComponent extends DateBasedReportComponent {
         let selectedPublishers: string = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
         let selectedMerchants: string = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
         let selectedSites: string = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
+        this.conditions.selectedSiteTypes = this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
+        this.conditions.selectedSiteCategories = this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
         let selectedCampaigns: string = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
@@ -108,7 +124,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
         }
 
         this.reportService.getDailyReport(this.conditions, selectedStatuses, selectedPublishers,
-                selectedMerchants, selectedSites, selectedCampaigns).subscribe(
+                selectedMerchants, selectedSites, selectedCampaigns ).subscribe(
             (dailyReport: DailyReport) => {
                 this.reportItems = dailyReport.reportItems;
                 this.summary = dailyReport.summary;
@@ -147,5 +163,9 @@ export class DailyReportComponent extends DateBasedReportComponent {
     setTablePageSize( size: number ): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
+    }
+
+    translateSiteTypeNames(): void {
+        this.siteTypes.forEach( siteType => siteType.name = this.localizationService.localize( siteType.name ) );
     }
 }

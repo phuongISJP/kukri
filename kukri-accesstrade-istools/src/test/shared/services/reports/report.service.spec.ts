@@ -745,7 +745,7 @@ describe('ReportService Test', () => {
       let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
       let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
       let conditions: DailyReportConditions =
-          new ConversionReportConditions( fromDate, toDate );
+          new DailyReportConditions( fromDate, toDate );
       conditions.selectedPeriodBase = 'CONVERSION_DATE';
       let selectedStatuses = [];
       let expected = '/v1/staff/reports/daily?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
@@ -765,6 +765,8 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createPublisherIdsParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createMerchantIdsParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createSiteIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSiteTypesParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSiteCategoriesParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
 
       // when
@@ -779,6 +781,8 @@ describe('ReportService Test', () => {
       expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, '', parameters );
       expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, '', parameters );
       expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, '', parameters );
+      expect( underTest.createSiteTypesParameter ).toHaveBeenCalledWith( conditions.selectedSiteTypes, parameters );
+      expect( underTest.createSiteCategoriesParameter ).toHaveBeenCalledWith( conditions.selectedSiteCategories, parameters );
       expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, '', parameters );
   });
 
@@ -789,7 +793,7 @@ describe('ReportService Test', () => {
       let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
       let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
       let conditions: DailyReportConditions =
-          new ConversionReportConditions( fromDate, toDate );
+          new DailyReportConditions( fromDate, toDate );
       conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
       let selectedStatuses = [];
       let expected = '/v1/staff/reports/daily?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
@@ -809,6 +813,8 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createPublisherIdsParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createMerchantIdsParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createSiteIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSiteTypesParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSiteCategoriesParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
 
       // when
@@ -823,6 +829,8 @@ describe('ReportService Test', () => {
       expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, '', parameters );
       expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, '', parameters );
       expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, '', parameters );
+      expect( underTest.createSiteTypesParameter ).toHaveBeenCalledWith( conditions.selectedSiteTypes, parameters );
+      expect( underTest.createSiteCategoriesParameter ).toHaveBeenCalledWith( conditions.selectedSiteCategories, parameters );
       expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, '', parameters );
   });
 
