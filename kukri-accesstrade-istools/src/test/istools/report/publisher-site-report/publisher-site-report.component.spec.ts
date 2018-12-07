@@ -20,7 +20,8 @@ import {
     PublisherSiteReportConditions,
     PublisherSiteReportItem,
     ReportService,
-    SiteService
+    SiteService,
+    CategoryService
 } from '../../../../app';
 import {
     reportHeaderByConfirmationDate,
@@ -29,6 +30,10 @@ import {
 import { PublisherSiteReportComponent } from "../../../../app/istools/report/publisher-site-report/publisher-site-report.component";
 
 export class MockDateRangePickerService {
+}
+
+export class MockCategoryService {
+
 }
 
 export class MockMomentService {
@@ -101,6 +106,7 @@ describe('PublisherSiteReportComponent Test', () => {
   let mockCampaignService = new MockCampaignService();
   let mockSiteService = new MockSiteService();
   let mockReportService = new MockReportService();
+  let mockCategoryService = new MockCategoryService();
   let mockGoogleChartsService = new MockGoogleChartsService();
 
   beforeEach(() => {
@@ -110,29 +116,30 @@ describe('PublisherSiteReportComponent Test', () => {
             { provide: MomentService, useValue: mockMomentService },
             { provide: LocalizationService, useValue: mockLocalizationService },
             { provide: FileService, useValue: mockFileService },
-            { provide: CheckboxService, useValue: mockCheckboxService },
             { provide: CheckboxFilterPipe, useValue: mockCheckboxFilterPipe },
             { provide: MerchantAccountService, useValue: mockMerchantAccountService },
             { provide: PublisherAccountService, useValue: mockPublisherAccountService },
             { provide: CampaignService, useValue: mockCampaignService },
             { provide: SiteService, useValue: mockSiteService },
             { provide: ReportService, useValue: mockReportService },
+            { provide: CheckboxService, useValue: mockCheckboxService },
+            { provide: CategoryService, useValue: mockCategoryService },
             { provide: GoogleChartsService, useValue: mockGoogleChartsService }
             ]
     });
   });
 
   beforeEach(inject([DateRangePickerService, MomentService, LocalizationService,
-                 FileService, CheckboxService, CheckboxFilterPipe,
+                 FileService, CheckboxFilterPipe,
                  MerchantAccountService, PublisherAccountService,
-                 CampaignService, SiteService, ReportService, GoogleChartsService],
+                 CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService, CheckboxService],
                  (dps: DateRangePickerService, ms: MomentService, ls: LocalizationService,
-                     fs: FileService, cs: CheckboxService, cfp: CheckboxFilterPipe,
+                     fs: FileService, cfp: CheckboxFilterPipe,
                      mas: MerchantAccountService, pas: PublisherAccountService,
                      mcs: CampaignService, pss: SiteService, rs: ReportService,
-                     gcs: GoogleChartsService) => {
-      underTest = new PublisherSiteReportComponent(dps, ms, ls, fs, cs, cfp, mas, pas, mcs,
-              pss, rs, gcs);
+                     gcs: GoogleChartsService, ctgrys: CategoryService, cs: CheckboxService) => {
+      underTest = new PublisherSiteReportComponent(dps, ms, ls, fs, cfp, mas, pas, mcs,
+              pss, rs, gcs, ctgrys, cs);
   }));
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {

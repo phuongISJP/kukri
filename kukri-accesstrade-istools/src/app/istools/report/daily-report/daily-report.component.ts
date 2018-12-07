@@ -5,7 +5,8 @@ import {
     exportFileLocalizationNames,
     dailyReportTableColumnNamesByConversionDate,
     dailyReportTableColumnNamesByConfirmationDate,
-    monthlyReportMaxDays
+    monthlyReportMaxDays,
+    apiParamValueSeparator
 } from '../../../shared/constants';
 import {
     DateRangePickerService,
@@ -33,7 +34,10 @@ import {
 import {
     DateBasedReportComponent
 } from '../date-based-report.component';
-import { CheckboxFilterPipe } from '../../../shared/pipes';
+import {
+    CheckboxFilterPipe,
+    ItemValuesPipe
+} from '../../../shared/pipes';
 @Component({
     selector: 'app-daily-report',
     templateUrl: './daily-report.component.html'
@@ -62,6 +66,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
             protected fileService: FileService,
             protected checkboxService: CheckboxService,
             protected checkboxFilterPipe: CheckboxFilterPipe,
+            protected itemValuesPipe: ItemValuesPipe,
             protected merchantAccountService: MerchantAccountService,
             protected publisherAccountService: PublisherAccountService,
             protected campaignService: CampaignService,
@@ -94,13 +99,19 @@ export class DailyReportComponent extends DateBasedReportComponent {
 
         let selectedStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.conversionStatuses );
 
+        let selectedPublishers: string = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
+        let selectedMerchants: string = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
+        let selectedSites: string = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
+        let selectedCampaigns: string = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
+
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConversionDate;
         } else {
             this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConfirmationDate;
         }
 
-        this.reportService.getDailyReport(this.conditions, selectedStatuses).subscribe(
+        this.reportService.getDailyReport(this.conditions, selectedStatuses, selectedPublishers,
+                selectedMerchants, selectedSites, selectedCampaigns).subscribe(
             (dailyReport: DailyReport) => {
                 this.reportItems = dailyReport.reportItems;
                 this.summary = dailyReport.summary;

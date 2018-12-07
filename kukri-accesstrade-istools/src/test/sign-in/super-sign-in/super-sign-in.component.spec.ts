@@ -108,7 +108,7 @@ describe( 'Test Super-SignIn Component: ', () => {
 
         // then
         expect( mockCryptoService.decryptAES256 ).toHaveBeenCalledWith( token, aes256SuperSignInKey, aes256SuperSignInIV );
-        expect( mockAuthService.signOut ).not.toHaveBeenCalled();
+        expect( mockAuthService.signOut ).toHaveBeenCalled();
         expect( mockAuthService.authenticate ).toHaveBeenCalledWith( email, authorization );
         expect( underTest.showErrorMessagePopup ).toHaveBeenCalled();
     } );
@@ -125,7 +125,7 @@ describe( 'Test Super-SignIn Component: ', () => {
 
         // then
         expect( mockCryptoService.decryptAES256 ).toHaveBeenCalledWith( token, aes256SuperSignInKey, aes256SuperSignInIV );
-        expect( mockAuthService.signOut ).not.toHaveBeenCalled();
+        expect( mockAuthService.signOut ).toHaveBeenCalled();
         expect( mockAuthService.authenticate ).toHaveBeenCalledWith( email, authorization );
         expect( underTest.showErrorMessagePopup ).toHaveBeenCalled();
     } );
