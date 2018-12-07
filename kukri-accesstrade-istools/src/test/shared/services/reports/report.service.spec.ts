@@ -898,9 +898,13 @@ describe('ReportService Test', () => {
           }
       });
       spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createPublisherIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createMerchantIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSiteIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
 
       // when
-      let actual = underTest.getDailyReport( conditions, selectedStatuses );
+      let actual = underTest.getDailyReport( conditions, selectedStatuses, '', '', '', '' );
 
       // then
       actual.subscribe( value => {
@@ -908,6 +912,10 @@ describe('ReportService Test', () => {
       });
 
       expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
+      expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, '', parameters );
+      expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, '', parameters );
+      expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, '', parameters );
+      expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, '', parameters );
   });
 
   it('Method getDailyReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
@@ -934,9 +942,13 @@ describe('ReportService Test', () => {
           }
       });
       spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createPublisherIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createMerchantIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSiteIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
 
       // when
-      let actual = underTest.getDailyReport(conditions, selectedStatuses);
+      let actual = underTest.getDailyReport(conditions, selectedStatuses, '', '', '', '' );
 
       // then
       actual.subscribe( value => {
@@ -944,6 +956,10 @@ describe('ReportService Test', () => {
       });
 
       expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
+      expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, '', parameters );
+      expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, '', parameters );
+      expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, '', parameters );
+      expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, '', parameters );
   });
 
   it('Method roundNumericReportData SHOULD return correct rounded number WHEN called', () => {
