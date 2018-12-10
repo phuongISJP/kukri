@@ -1,7 +1,7 @@
 <div class="col-md-12">
     <div class="panel background mb20 table-responsive">
         <div class="panel-heading">
-            <h4 class="mb5 left">{{"Publisher Site Report" | translate}}</h4>
+            <h4 class="mb5 left">{{"Campaign Report" | translate}}</h4>
         </div>
         <div class="panel-body">
             <hr>
@@ -36,6 +36,36 @@
                         <label class="col-md-1 control-label">{{"Publisher Site Category" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                             <multi-selector name="publisherSiteCategory" [hasChildren]="hasCategoryChildren" [selectedItemGroup]="selectedSiteCategories.slice()" [itemGroups]="categories" (onItemChanged)="onSiteCategoryChanged($event)"></multi-selector>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label class="col-md-1 control-label">{{"Campaign Type" | translate}}</label>
+                        <div class="col-md-3 control-label">
+                            <div class="ui-checkbox ui-checkbox-success text-left">
+                                <label *ngFor="let campaignType of campaignTypes" class="ui-checkbox-inline">
+                                    <input type="checkbox" name="{{campaignType.name}}" [(ngModel)]="campaignType.value">
+                                    <span>{{campaignType.name | translate}}</span>
+                                </label>
+                            </div>
+                        </div>
+                        <label class="col-md-1 control-label">{{"Campaign Category" | translate}}</label>
+                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <multi-selector name="campaignCategory" [hasChildren]="hasCategoryChildren" [selectedItemGroup]="selectedCampaignCategories.slice()" [itemGroups]="categories" (onItemChanged)="onCampaignCategoryChanged($event)"></multi-selector>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label class="col-md-1 control-label">{{"Campaign Status" | translate}}</label>
+                        <div class="col-md-7 control-label">
+                            <div class="ui-checkbox ui-checkbox-success text-left">
+                                <label *ngFor="let campaignStatus of campaignStatuses" class="ui-checkbox-inline">
+                                    <input type="checkbox" name="{{campaignStatus.name}}" [(ngModel)]="campaignStatus.value">
+                                    <span>{{campaignStatus.name | translate}}</span>
+                                </label>
+                            </div>
                         </div>
                     </div>
                 </div>
