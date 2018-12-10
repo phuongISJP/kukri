@@ -250,22 +250,15 @@ describe('DailyReportComponent Test', () => {
       expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( reportItems, dailyReportTableColumnNames );
   });
 
-  it('Method showReport SHOULD set correct daily data WHEN no error occurred and periodBase is conversionDate', () => {
+  it( 'Method showReport SHOULD set correct daily data WHEN no error occurred and periodBase is conversionDate', () => {
       // given
-      let conditions = new DailyReportConditions( '2018-01-01', '2018-01-01' );
-      underTest.conditions = conditions;
-      let selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
-      underTest.conversionStatuses = selectedStatuses;
-      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let selectedPublishers = [new Item('', '1')];
-      underTest.selectedPublisherNames = selectedPublishers;
-      let selectedMerchants = [new Item('', '2')];
-      underTest.selectedMerchantNames = selectedMerchants;
-      let selectedSites = [new Item('', '3')];
-      underTest.selectedSiteNames = selectedSites;
-      let selectedCampaigns = [new Item('', '4')];
-      underTest.selectedCampaignNames = selectedCampaigns;
-      spyOn(mockItemValuesPipe, 'transform').and.callThrough();
+      underTest.conditions = new DailyReportConditions( '2018-01-01', '2018-01-01' );
+      setUpSelectedSearchConditions( underTest );
+
+      const selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.returnValue( selectedStatuses );
+      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+
       let dailyReport: DailyReport = new DailyReport();
       let reportItems: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem()];
       let summary: DailyReportItem = new DailyReportItem();
@@ -278,38 +271,28 @@ describe('DailyReportComponent Test', () => {
       underTest.showReport();
 
       // then
+      assertSelectedSearchConditions( underTest );
       expect( underTest.dailyReportTableColumnNames ).toEqual( dailyReportTableColumnNamesByConversionDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
-      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedPublishers, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedMerchants, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSites, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedCampaigns, '|' );
-      expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( conditions, selectedStatuses,
-              '1', '2', '3', '4' );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.conversionStatuses );
+      verifyMockItemValuesPipeTransform( mockItemValuesPipe, underTest );
+      expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( underTest.conditions );
       expect( underTest.isFailed ).toBe( false );
   });
 
-  it('Method showReport SHOULD set correct daily data WHEN no error occured and periodBase is confirmationDate', () => {
+  it( 'Method showReport SHOULD set correct daily data WHEN no error occured and periodBase is confirmationDate', () => {
       // given
-      let conditions = new DailyReportConditions( '2018-01-01', '2018-01-01' );
-      conditions.selectedPeriodBase = periodBase.confirmationDate;
-      underTest.conditions = conditions;
-      let selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
-      underTest.conversionStatuses = selectedStatuses;
-      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let selectedPublishers = [new Item('', '1')];
-      underTest.selectedPublisherNames = selectedPublishers;
-      let selectedMerchants = [new Item('', '2')];
-      underTest.selectedMerchantNames = selectedMerchants;
-      let selectedSites = [new Item('', '3')];
-      underTest.selectedSiteNames = selectedSites;
-      let selectedCampaigns = [new Item('', '4')];
-      underTest.selectedCampaignNames = selectedCampaigns;
-      spyOn(mockItemValuesPipe, 'transform').and.callThrough();
+      underTest.conditions = new DailyReportConditions( '2018-01-01', '2018-01-01' );
+      underTest.conditions.selectedPeriodBase = periodBase.confirmationDate;
+
+      setUpSelectedSearchConditions( underTest );
+      const selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.returnValue( selectedStatuses );
+      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+
       let dailyReport: DailyReport = new DailyReport();
       let reportItems: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem()];
       let summary: DailyReportItem = new DailyReportItem();
@@ -322,37 +305,27 @@ describe('DailyReportComponent Test', () => {
       underTest.showReport();
 
       // then
+      assertSelectedSearchConditions( underTest );
       expect( underTest.dailyReportTableColumnNames ).toEqual( dailyReportTableColumnNamesByConfirmationDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
-      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedPublishers, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedMerchants, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSites, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedCampaigns, '|' );
-      expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( conditions, selectedStatuses,
-              '1', '2', '3', '4' );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.conversionStatuses );
+      verifyMockItemValuesPipeTransform( mockItemValuesPipe, underTest );
+      expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( underTest.conditions );
       expect( underTest.isFailed ).toBe( false );
   });
 
-  it('Method showReport SHOULD set true on failed WHEN error occured', () => {
+  it( 'Method showReport SHOULD set true on failed WHEN error occured', () => {
       // given
-      let conditions = new DailyReportConditions( '2018-01-01', '2018-01-01' );
-      underTest.conditions = conditions;
-      let selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
-      underTest.conversionStatuses = selectedStatuses;
-      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let selectedPublishers = [new Item('', '1')];
-      underTest.selectedPublisherNames = selectedPublishers;
-      let selectedMerchants = [new Item('', '2')];
-      underTest.selectedMerchantNames = selectedMerchants;
-      let selectedSites = [new Item('', '3')];
-      underTest.selectedSiteNames = selectedSites;
-      let selectedCampaigns = [new Item('', '4')];
-      underTest.selectedCampaignNames = selectedCampaigns;
-      spyOn(mockItemValuesPipe, 'transform').and.callThrough();
+      underTest.conditions = new DailyReportConditions( '2018-01-01', '2018-01-01' );
+
+      setUpSelectedSearchConditions( underTest );
+      const selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.returnValue( selectedStatuses );
+      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+
       let dailyReport: DailyReport = new DailyReport();
       let reportItems: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem()];
       let summary: DailyReportItem = new DailyReportItem();
@@ -367,13 +340,9 @@ describe('DailyReportComponent Test', () => {
       // then
       expect( underTest.isFailed ).toBe( true );
       expect( underTest.isLoading ).toBe( false );
-      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedPublishers, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedMerchants, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSites, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedCampaigns, '|' );
-      expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( conditions, selectedStatuses,
-              '1', '2', '3', '4' );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.conversionStatuses );
+      verifyMockItemValuesPipeTransform( mockItemValuesPipe, underTest );
+      expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( underTest.conditions );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
   });
 
@@ -400,3 +369,30 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.summary.date ).toBe( 'TOTAL:' );
   });
 });
+
+function setUpSelectedSearchConditions( component: DailyReportComponent ): void {
+    component.selectedPublisherNames = [new Item('Publisher1', '1')];
+    component.selectedMerchantNames = [new Item('Merchant2', '2')];
+    component.selectedSiteNames = [new Item('SiteName3', '3')];
+    component.selectedSiteTypes = [new Item('SiteType4', '4')];
+    component.selectedSiteCategories = [new Item('SiteCategory5', '5')];
+    component.selectedCampaignNames = [new Item('CampaignName6', '6')];
+}
+
+function assertSelectedSearchConditions ( component: DailyReportComponent ) : void {
+    expect( component.conditions.selectedPublisherIds ).toBe( '1' );
+    expect( component.conditions.selectedMerchantIds ).toBe( '2' );
+    expect( component.conditions.selectedSiteIds ).toBe( '3' );
+    expect( component.conditions.selectedSiteTypes ).toBe( '4' );
+    expect( component.conditions.selectedSiteCategories ).toBe( '5' );
+    expect( component.conditions.selectedCampaignIds ).toBe( '6' );
+}
+
+function verifyMockItemValuesPipeTransform (mockItemValuesPipe: MockItemValuesPipe, component: DailyReportComponent ) : void {
+    expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( component.selectedPublisherNames, '|' );
+    expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( component.selectedMerchantNames, '|' );
+    expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( component.selectedSiteNames, '|' );
+    expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( component.selectedSiteTypes, '|' );
+    expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( component.selectedSiteCategories, '|' );
+    expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( component.selectedCampaignNames, '|' );
+}
