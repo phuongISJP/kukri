@@ -371,15 +371,15 @@ describe('DailyReportComponent Test', () => {
 });
 
 function setUpSelectedSearchConditions( component: DailyReportComponent ): void {
-    component.selectedPublisherNames = [new Item('Publisher1', '1')];
-    component.selectedMerchantNames = [new Item('Merchant2', '2')];
-    component.selectedSiteNames = [new Item('SiteName3', '3')];
-    component.selectedSiteTypes = [new Item('SiteType4', '4')];
-    component.selectedSiteCategories = [new Item('SiteCategory5', '5')];
-    component.selectedCampaignNames = [new Item('CampaignName6', '6')];
+    component.selectedPublisherNames = [new Item( 'Publisher1', '1' )];
+    component.selectedMerchantNames = [new Item( 'Merchant2', '2' )];
+    component.selectedSiteNames = [new Item( 'SiteName3', '3' )];
+    component.selectedSiteTypes = [new Item( 'SiteType4', '4' )];
+    component.selectedSiteCategories = [new Item( 'SiteCategory5', '5' )];
+    component.selectedCampaignNames = [new Item( 'CampaignName6', '6' )];
 }
 
-function assertSelectedSearchConditions ( component: DailyReportComponent ) : void {
+function assertSelectedSearchConditions( component: DailyReportComponent ): void {
     expect( component.conditions.selectedPublisherIds ).toBe( '1' );
     expect( component.conditions.selectedMerchantIds ).toBe( '2' );
     expect( component.conditions.selectedSiteIds ).toBe( '3' );
@@ -388,7 +388,7 @@ function assertSelectedSearchConditions ( component: DailyReportComponent ) : vo
     expect( component.conditions.selectedCampaignIds ).toBe( '6' );
 }
 
-function verifyMockItemValuesPipeTransform (mockItemValuesPipe: MockItemValuesPipe, component: DailyReportComponent ) : void {
+function verifyMockItemValuesPipeTransform( mockItemValuesPipe: MockItemValuesPipe, component: DailyReportComponent ): void {
     expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( component.selectedPublisherNames, '|' );
     expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( component.selectedMerchantNames, '|' );
     expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( component.selectedSiteNames, '|' );
