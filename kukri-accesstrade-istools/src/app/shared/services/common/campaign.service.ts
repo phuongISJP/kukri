@@ -1,7 +1,8 @@
 import { Injectable } from "@angular/core";
-import { campaignPath, apiParamSeparator } from "../../constants/";
+import { campaignPath, apiParamSeparator, campaignTypesPath, campaignStatusesPath } from "../../constants/";
 import { Observable } from "rxjs/Observable";
 import { ApiService } from "./api.service";
+import { Item } from '../../models';
 
 /**
  * Created by Anthony Ferreras.
@@ -19,5 +20,21 @@ export class CampaignService {
         let parameters: string[] = [
             `searchKeyword=${inputCondition}`];
         return this.apiService.getData( campaignPath + `?${parameters.join( apiParamSeparator )}` );
+    }
+
+    /**
+     * Get campaign types from Gurkha API
+     * @returns {Observable<Item[]>}
+     */
+    getCampaignTypes(): Observable<Item[]> {
+        return this.apiService.getData( campaignTypesPath );
+    }
+
+    /**
+     * Get campaign statuses from Gurkha API
+     * @returns {Observable<Item[]>}
+     */
+    getCampaignStatuses(): Observable<Item[]> {
+        return this.apiService.getData( campaignStatusesPath );
     }
 }

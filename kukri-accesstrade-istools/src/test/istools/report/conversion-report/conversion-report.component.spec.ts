@@ -5,7 +5,7 @@ import { ConversionReportComponent, DateRangePickerService, MomentService,
     ItemValuesPipe, MerchantAccountService, PublisherAccountService,
     CampaignService, SiteService, ReportService, Checkbox,
     ConversionReportConditions, ConversionReport, Item,
-    fixedExportHeaders, GoogleChartsService } from '../../../../app';
+    fixedExportHeaders, GoogleChartsService, CategoryService } from '../../../../app';
 
 export class MockDateRangePickerService {
 };
@@ -119,9 +119,10 @@ describe('ConversionReportComponent Test', () => {
                      fs: FileService, cs: CheckboxService, cfp: CheckboxFilterPipe,
                      ivp: ItemValuesPipe, mas: MerchantAccountService,
                      pas: PublisherAccountService, mcs: CampaignService,
-                     pss: SiteService, rs: ReportService, gcs: GoogleChartsService) => {
+                     pss: SiteService, rs: ReportService, gcs: GoogleChartsService,
+                     ctgrys: CategoryService) => {
       underTest = new ConversionReportComponent(dps, ms, ls, fs, cs, cfp, ivp, mas, pas, mcs,
-              pss, rs, gcs);
+              pss, rs, gcs, ctgrys);
   }));
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {

@@ -80,11 +80,16 @@ export class ReportService {
      * @param {CampaignReportConditions} conditions - the report search condition
      * @param {string} selectedSiteTypes - the selected site types
      * @param {string} selectedSiteCategories - the selected site categories
+     * @param {Checkbox[]} selectedCampaignTypes - the selected campaign types
+     * @param {string} selectedCampaignCategories - the selected campaign categories
+     * @param {Checkbox[]} selectedCampaignStatuses - the selected campaign statuses
      * @param {Checkbox[]} selectedStatuses - the selected statuses
      * @return campaign report
      */
     getCampaignReport( conditions: CampaignReportConditions, selectedSiteTypes: string,
-            selectedSiteCategories: string, selectedStatuses: Checkbox[] ): Observable<CampaignReport> {
+            selectedSiteCategories: string, selectedCampaignTypes: Checkbox[],
+            selectedCampaignCategories: string, selectedCampaignStatuses: Checkbox[],
+            selectedStatuses: Checkbox[] ): Observable<CampaignReport> {
         let parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
             `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
@@ -93,6 +98,12 @@ export class ReportService {
         this.createSiteTypesParameter( selectedSiteTypes, parameters );
 
         this.createSiteCategoriesParameter( selectedSiteCategories, parameters );
+
+        this.createSelectedCampaignTypesParameter( selectedCampaignTypes, parameters );
+
+        this.createCampaignCategoriesParameter( selectedCampaignCategories, parameters );
+
+        this.createSelectedCampaignStatusesParameter( selectedCampaignStatuses, parameters)
 
         this.createSelectedStatusesParameter( selectedStatuses, parameters );
 
@@ -346,6 +357,41 @@ export class ReportService {
     createSiteCategoriesParameter( selectedSiteCategories: string, parameters: string[] ) {
         if ( selectedSiteCategories ) {
             parameters.push( `siteCategories=${selectedSiteCategories}` );
+        }
+    }
+
+    /**
+     * create selected campaign types parameter
+     * @param {Checkbox[]} selectedCampaignTypes - the selected campaign types
+     * @param {string[]} parameters - the collected parameters
+     */
+    createSelectedCampaignTypesParameter( selectedCampaignTypes: Checkbox[], parameters: string[] ): void {
+        if ( selectedCampaignTypes && selectedCampaignTypes.length > 0 ) {
+            let formattedCampaignTypes: string = this.checkboxNamesPipe.transform( selectedCampaignTypes, apiParamValueSeparator );
+            parameters.push( `campaignTypes=${formattedCampaignTypes}` );
+        }
+    }
+
+    /**
+     * create campaign categories parameter
+     * @param {string} selectedCampaignCategories - the selected campaign categories
+     * @param {string[]} parameters - the collected parameters
+     */
+    createCampaignCategoriesParameter( selectedCampaignCategories: string, parameters: string[] ) {
+        if ( selectedCampaignCategories ) {
+            parameters.push( `campaignCategories=${selectedCampaignCategories}` );
+        }
+    }
+
+    /**
+     * create selected campaign statuses parameter
+     * @param {Checkbox[]} selectedCampaignStatuses - the selected campaign statuses
+     * @param {string[]} parameters - the collected parameters
+     */
+    createSelectedCampaignStatusesParameter( selectedCampaignStatuses: Checkbox[], parameters: string[] ): void {
+        if ( selectedCampaignStatuses && selectedCampaignStatuses.length > 0 ) {
+            let formattedCampaignStatuses: string = this.checkboxNamesPipe.transform( selectedCampaignStatuses, apiParamValueSeparator );
+            parameters.push( `campaignStatuses=${formattedCampaignStatuses}` );
         }
     }
 
