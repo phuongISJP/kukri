@@ -71,7 +71,7 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
 
     ngOnInit(): void {
         this.initConditions();
-        this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, monthlyReportMaxDays );
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, monthlyReportMaxDays );
 
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
     }
@@ -93,7 +93,6 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
                 this.reportItems = report.reportItems;
                 this.summary = report.totalReport;
                 this.drawTable();
-                let x : SiteStatusIconClassPipe
             },
             error => {
                 this.reportItems = [];
@@ -112,7 +111,7 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
     }
 
     exportReportToCSV(): void {
-        this.summary.siteName = 'TOTAL:';
+        this.summary.siteName = this.localizationService.localize( 'TOTAL' ) + ':';
         this.reportItems.push( this.summary );
         this.exportTableToCSV( this.reportItems, this.publisherSiteReportTableColumnNames,
             this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.publisherSiteReport );
@@ -122,10 +121,6 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new PublisherSiteReportConditions( fromDate, toDate );
-    }
-
-    getConditions(): PublisherSiteReportConditions {
-        return this.conditions;
     }
 
     initDateRangePicker( fromDate: string, toDate: string, dailyReportMaxDays: number ): void {

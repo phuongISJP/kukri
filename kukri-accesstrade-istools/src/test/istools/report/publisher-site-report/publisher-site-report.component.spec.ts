@@ -49,7 +49,9 @@ export class MockMomentService {
 };
 
 export class MockLocalizationService {
-
+    localize(): string {
+        return "";
+    }
 };
 
 export class MockFileService {
@@ -320,6 +322,7 @@ describe('PublisherSiteReportComponent Test', () => {
       let publisherSiteReportTableColumnNames = [];
       underTest.publisherSiteReportTableColumnNames = publisherSiteReportTableColumnNames;
       spyOn( underTest, 'exportTableToCSV' ).and.stub();
+      spyOn( mockLocalizationService, 'localize').and.returnValue('TOTAL');
 
       // when
       underTest.exportReportToCSV();

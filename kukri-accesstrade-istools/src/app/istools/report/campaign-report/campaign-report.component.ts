@@ -131,7 +131,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     }
 
     exportCampaignReportToCSV() : void {
-        this.summary.campaignId = 'TOTAL:';
+        this.summary.campaignId = this.localizationService.localize( 'TOTAL' ) + ':';
         this.reportItems.push(this.summary);
         this.exportTableToCSV(this.reportItems, this.campaignReportTableColumnNames,
                 this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.campaignReport);

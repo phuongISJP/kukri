@@ -81,6 +81,7 @@
 
   "__CONSTANT__": "",
   "CampaignReport {}": "Campaign Report {{periodFrom}}-{{periodTo}}",
+  "DailyReport {}": "Daily Report {{periodFrom}}-{{periodTo}}",
   "PartnerSiteReport {}": "PartnerSiteReport {{periodFrom}}-{{periodTo}}",
 
   "Publisher Site Type": "Publisher Site Type",
@@ -107,6 +108,5 @@
   "SOCIAL_NETWORKING": "SOCIAL_NETWORKING",
   "FORUM_SITE": "FORUM_SITE",
   "VOUCHER_SITE": "VOUCHER_SITE",
-
-  "DailyReport {}": "Daily Report {{periodFrom}}-{{periodTo}}"
+  "TOTAL": "TOTAL"
 }
