@@ -79,7 +79,8 @@ export class DailyReportComponent extends DateBasedReportComponent {
             protected categoryService: CategoryService ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
                 merchantAccountService, publisherAccountService, campaignService,
-                siteService, reportService, googleChartsService );
+                siteService, reportService, googleChartsService, categoryService,
+                checkboxService );
     }
 
     ngOnInit(): void {

@@ -37,4 +37,30 @@ describe('CampaignService Test', () => {
           expect(value).toBe(expected);
       });
   });
+
+  it('Method getCampaignTypes SHOULD return correct data WHEN called', () => {
+      // given
+      let expected = '/v1/campaigns/types';
+
+      // when
+      let actual = underTest.getCampaignTypes();
+
+      // then
+      actual.subscribe(value => {
+          expect(value).toBe(expected);
+      });
+  });
+
+  it('Method getCampaignStatuses SHOULD return correct data WHEN called', () => {
+      // given
+      let expected = '/v1/campaigns/statuses';
+
+      // when
+      let actual = underTest.getCampaignStatuses();
+
+      // then
+      actual.subscribe(value => {
+          expect(value).toBe(expected);
+      });
+  });
 });

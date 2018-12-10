@@ -131,7 +131,7 @@ describe('DailyReportComponent Test', () => {
                      ivp: ItemValuesPipe, mas: MerchantAccountService,
                      pas: PublisherAccountService, mcs: CampaignService,
                      pss: SiteService, rs: ReportService, gcs: GoogleChartsService,
-                     ctgrys: CategoryService) => {
+                     ctgrys: CategoryService ) => {
       underTest = new DailyReportComponent(dps, ms, ls, fs, cs, cfp, ivp, mas, pas, mcs,
               pss, rs, gcs, ctgrys);
   }));
