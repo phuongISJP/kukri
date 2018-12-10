@@ -19,8 +19,9 @@ import {
     monthlyReportMaxDays,
     periodBase,
     reportHeaderByConfirmationDate,
-    reportHeaderByConversionDate
-} from "../../../shared/constants/reports";
+    reportHeaderByConversionDate,
+    apiParamValueSeparator
+} from "../../../shared/constants";
 import { DateBasedReportComponent } from "../date-based-report.component";
 import {
     Checkbox,
@@ -29,7 +30,7 @@ import {
     PublisherSiteReportConditions,
     PublisherSiteReportItem
 } from "../../../shared/models/";
-import { CheckboxFilterPipe, SiteStatusIconClassPipe } from "../../../shared/pipes/";
+import { CheckboxFilterPipe, SiteStatusIconClassPipe, ItemValuesPipe} from "../../../shared/pipes/";
 
 @Component( {
     templateUrl: 'publisher-site-report.component.html'
@@ -46,7 +47,6 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
     tableOptions: GoogleTableOptions;
     publisherSiteReportTableColumnNames: string[] = [];
 
-
     conversionStatuses: Checkbox[] = [];
     currentPageSize: number;
 
@@ -62,7 +62,8 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
                  protected reportService: ReportService,
                  protected googleChartsService: GoogleChartsService,
                  protected categoryService: CategoryService,
-                 protected checkboxService: CheckboxService) {
+                 protected checkboxService: CheckboxService,
+                 private itemValuesPipe: ItemValuesPipe) {
 
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
@@ -72,14 +73,19 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
     ngOnInit(): void {
         this.initConditions();
         this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, monthlyReportMaxDays );
-
+        this.loadSiteTypes();
+        this.loadCategories();
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
     }
 
     showReport() {
         this.isLoading = true;
         this.isFailed = false;
+
         let selectedStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.conversionStatuses );
+        
+        let selectedSiteTypes: string = this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
+        let selectedSiteCategories: string = this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.publisherSiteReportTableColumnNames = reportHeaderByConversionDate;
@@ -87,7 +93,8 @@ export class PublisherSiteReportComponent extends DateBasedReportComponent {
             this.publisherSiteReportTableColumnNames = reportHeaderByConfirmationDate;
         }
 
-        this.reportService.getPublisherSiteReport( this.conditions, selectedStatuses ).subscribe(
+        this.reportService.getPublisherSiteReport( this.conditions, selectedSiteTypes,
+                selectedSiteCategories, selectedStatuses ).subscribe(
             ( report: PublisherSiteReport ) => {
                 this.isLoading = false;
                 this.reportItems = report.reportItems;

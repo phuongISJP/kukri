@@ -139,17 +139,22 @@ export class ReportService {
     /**
      * returns partner site report.
      * @param {CampaignReportConditions} conditions - the report search condition
+     * @param {string} selectedSiteTypes - the selected site types
+     * @param {string} selectedSiteCategories - the selected site categories
      * @param {Checkbox[]} selectedStatuses - the selected statuses
      * @return campaign report
      */
-    getPublisherSiteReport( conditions: PublisherSiteReportConditions, selectedStatuses: Checkbox[] ): Observable<PublisherSiteReport> {
+    getPublisherSiteReport( conditions: PublisherSiteReportConditions, selectedSiteTypes: string,
+            selectedSiteCategories: string, selectedStatuses: Checkbox[] ): Observable<PublisherSiteReport> {
         let parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
             `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
             `periodBase=${conditions.selectedPeriodBase}` ];
 
-        this.createSelectedStatusesParameter( selectedStatuses, parameters );
+        this.createSiteTypesParameter( selectedSiteTypes, parameters );
+        this.createSiteCategoriesParameter( selectedSiteCategories, parameters );
 
+        this.createSelectedStatusesParameter( selectedStatuses, parameters );
         return this.apiService.getData( `/v1/staff/reports/publisher-site-report?${parameters.join( apiParamSeparator )}` );
     }
 
