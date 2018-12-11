@@ -319,11 +319,6 @@ describe('CampaignReportComponent Test', () => {
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let campaignReport: CampaignReport = new CampaignReport();
-      let reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
-      let summary: CampaignReportItem = new CampaignReportItem();
-      campaignReport.reportItems = reportItems;
-      campaignReport.summary = summary;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( new Error() ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
