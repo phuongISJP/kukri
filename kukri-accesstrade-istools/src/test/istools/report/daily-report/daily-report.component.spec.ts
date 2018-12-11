@@ -64,7 +64,7 @@ export class MockCampaignService {
 };
 
 export class MockSiteService {
-    getSiteTypes(): Observable<Item[]> { return Observable.of( null ) };
+
 };
 
 export class MockReportService {
@@ -81,7 +81,7 @@ export class MockGoogleChartsService {
 };
 
 export class MockCategoryService {
-    getCategories(): Observable<any> { return Observable.of( null ) };
+
 };
 
 describe('DailyReportComponent Test', () => {
@@ -146,9 +146,8 @@ describe('DailyReportComponent Test', () => {
       spyOn( mockMomentService, 'getMomentStartDateOfThisMonth' ).and.returnValue( startDateOfThisMonth );
       spyOn( mockMomentService, 'formatDate' ).and.returnValue( fromDate );
       spyOn( mockMomentService, 'getDateToday' ).and.returnValue( toDate );
-      spyOn( mockSiteService, 'getSiteTypes' ).and.returnValue( Observable.of( siteTypes ) );
-      spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( categories ) );
-      spyOn( underTest, 'translateSiteTypeNames' ).and.stub();
+      spyOn( underTest, 'loadSiteTypes' ).and.stub();
+      spyOn( underTest, 'loadCategories' ).and.stub();
 
       // when
       underTest.initConditions();
@@ -160,9 +159,8 @@ describe('DailyReportComponent Test', () => {
       expect( mockMomentService.getMomentStartDateOfThisMonth ).toHaveBeenCalled();
       expect( mockMomentService.formatDate ).toHaveBeenCalledWith( startDateOfThisMonth );
       expect( mockMomentService.getDateToday ).toHaveBeenCalled();
-      expect( mockSiteService.getSiteTypes ).toHaveBeenCalled();
-      expect( mockCategoryService.getCategories ).toHaveBeenCalled();
-      expect( underTest.translateSiteTypeNames ).toHaveBeenCalled();
+      expect( underTest.loadSiteTypes ).toHaveBeenCalled();
+      expect( underTest.loadCategories ).toHaveBeenCalled();
   });
 
   it('Method ngOnInit SHOULD set report items WHEN called', () => {

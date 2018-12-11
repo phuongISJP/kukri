@@ -94,15 +94,8 @@ export class DailyReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new DailyReportConditions( fromDate, toDate );
-        this.siteService.getSiteTypes().subscribe(
-                ( siteTypes: Item[] ) => {
-                    this.siteTypes = siteTypes;
-                    this.translateSiteTypeNames();
-                }
-            );
-        this.categoryService.getCategories().subscribe( categories => {
-                    this.categories = categories;
-            } );
+        this.loadSiteTypes();
+        this.loadCategories();
     }
 
     showReport(): void {
@@ -169,9 +162,5 @@ export class DailyReportComponent extends DateBasedReportComponent {
     setTablePageSize( size: number ): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
-    }
-
-    translateSiteTypeNames(): void {
-        this.siteTypes.forEach( siteType => siteType.name = this.localizationService.localize( siteType.name ) );
     }
 }
