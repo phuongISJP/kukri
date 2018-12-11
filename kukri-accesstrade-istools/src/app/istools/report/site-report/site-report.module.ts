@@ -8,7 +8,7 @@ import {
     MultiSelectorModule,
     PipesModule
 } from '../../../shared/modules';
-import { PublisherSiteReportComponent } from "./publisher-site-report.component";
+import { SiteReportComponent } from "./site-report.component";
 
 @NgModule( {
     imports: [
@@ -19,9 +19,9 @@ import { PublisherSiteReportComponent } from "./publisher-site-report.component"
         DateRangePickerModule,
         MultiSelectorModule,
         PipesModule ],
-    declarations: [ PublisherSiteReportComponent ],
-    exports: [ PublisherSiteReportComponent ]
+    declarations: [ SiteReportComponent ],
+    exports: [ SiteReportComponent ]
 } )
 
-export class PublisherSiteReportModule {
+export class SiteReportModule {
 }

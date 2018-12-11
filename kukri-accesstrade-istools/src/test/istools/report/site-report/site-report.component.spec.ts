@@ -27,7 +27,7 @@ import {
     reportHeaderByConfirmationDate,
     reportHeaderByConversionDate
 } from "../../../../app/shared/constants/reports/publisher-site-report";
-import { PublisherSiteReportComponent } from "../../../../app/istools/report/publisher-site-report/publisher-site-report.component";
+import { SiteReportComponent } from "../../../../app/istools/report/site-report/site-report.component";
 
 export class MockDateRangePickerService {
 }
@@ -95,8 +95,8 @@ export class MockGoogleChartsService {
     }
 };
 
-describe('PublisherSiteReportComponent Test', () => {
-  let underTest: PublisherSiteReportComponent;
+describe('SiteReportComponent Test', () => {
+  let underTest: SiteReportComponent;
   let mockDateRangePickerService = new MockDateRangePickerService();
   let mockMomentService = new MockMomentService();
   let mockLocalizationService = new MockLocalizationService();
@@ -135,13 +135,13 @@ describe('PublisherSiteReportComponent Test', () => {
                  FileService, CheckboxFilterPipe,
                  MerchantAccountService, PublisherAccountService,
                  CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService, CheckboxService],
-                 (dps: DateRangePickerService, ms: MomentService, ls: LocalizationService,
-                     fs: FileService, cfp: CheckboxFilterPipe,
-                     mas: MerchantAccountService, pas: PublisherAccountService,
-                     mcs: CampaignService, pss: SiteService, rs: ReportService,
-                     gcs: GoogleChartsService, ctgrys: CategoryService, cs: CheckboxService) => {
-      underTest = new PublisherSiteReportComponent(dps, ms, ls, fs, cfp, mas, pas, mcs,
-              pss, rs, gcs, ctgrys, cs);
+                 (dateRangePickerService: DateRangePickerService, momentService: MomentService, localizationService: LocalizationService,
+                     fileService: FileService, checkboxFilterPipe: CheckboxFilterPipe,
+                     merchantAccountService: MerchantAccountService, publisherAccountService: PublisherAccountService,
+                     campaignService: CampaignService, siteService: SiteService, reportService: ReportService,
+                     googleChartsService: GoogleChartsService, categoryService: CategoryService, checkboxService: CheckboxService) => {
+      underTest = new SiteReportComponent( dateRangePickerService, momentService, localizationService, fileService, checkboxFilterPipe, merchantAccountService, publisherAccountService, campaignService,
+              siteService, reportService, googleChartsService, categoryService, checkboxService);
   }));
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -312,24 +312,21 @@ describe('PublisherSiteReportComponent Test', () => {
 
   it('Method exportReportToCSV SHOULD call exportTableToCSV WHEN called', () => {
       // give
-      let conditions = new PublisherSiteReportConditions( '2018-01-01', '2018-01-01' );
-      underTest.conditions = conditions;
-      let reportItems: PublisherSiteReportItem[] = [new PublisherSiteReportItem(), new PublisherSiteReportItem()];
-      underTest.reportItems = reportItems;
-      let summary: PublisherSiteReportItem = new PublisherSiteReportItem();
-      underTest.summary = summary;
-      let publisherSiteReportItemsAndSummary: PublisherSiteReportItem[] = [new PublisherSiteReportItem(), new PublisherSiteReportItem(), summary];
+      underTest.conditions = new PublisherSiteReportConditions( '2018-01-01', '2018-01-01' );
+      underTest.reportItems = [ new PublisherSiteReportItem(), new PublisherSiteReportItem() ];
+      underTest.summary = new PublisherSiteReportItem();
+      let publisherSiteReportItemsAndSummary: PublisherSiteReportItem[] = [ new PublisherSiteReportItem(), new PublisherSiteReportItem(), underTest.summary ];
       let publisherSiteReportTableColumnNames = [];
       underTest.publisherSiteReportTableColumnNames = publisherSiteReportTableColumnNames;
       spyOn( underTest, 'exportTableToCSV' ).and.stub();
-      spyOn( mockLocalizationService, 'localize').and.returnValue('TOTAL');
+      spyOn( mockLocalizationService, 'localize' ).and.returnValue( 'TOTAL' );
 
       // when
       underTest.exportReportToCSV();
 
       // then
       expect( underTest.exportTableToCSV ).toHaveBeenCalledWith( publisherSiteReportItemsAndSummary,
-          publisherSiteReportTableColumnNames, conditions.fromDate, conditions.toDate,
+          publisherSiteReportTableColumnNames, underTest.conditions.fromDate, underTest.conditions.toDate,
           exportFileLocalizationNames.publisherSiteReport );
       expect( underTest.summary.siteName ).toBe( 'TOTAL:' );
   });

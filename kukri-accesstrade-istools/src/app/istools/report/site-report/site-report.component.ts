@@ -14,10 +14,10 @@ import {
     CategoryService
 } from "../../../shared/services";
 import {
-    conversionStatusNames,
+    conversionStatusNames as CONVERSION_STATUS_NAMES,
     exportFileLocalizationNames,
     monthlyReportMaxDays,
-    periodBase,
+    periodBase as PERIOD_BASE,
     reportHeaderByConfirmationDate,
     reportHeaderByConversionDate
 } from "../../../shared/constants/reports";
@@ -29,16 +29,16 @@ import {
     PublisherSiteReportConditions,
     PublisherSiteReportItem
 } from "../../../shared/models/";
-import { CheckboxFilterPipe, SiteStatusIconClassPipe } from "../../../shared/pipes/";
+import { CheckboxFilterPipe } from "../../../shared/pipes/";
 
 @Component( {
-    templateUrl: 'publisher-site-report.component.html'
+    templateUrl: 'site-report.component.html'
 } )
 
-export class PublisherSiteReportComponent extends DateBasedReportComponent {
+export class SiteReportComponent extends DateBasedReportComponent {
     conditions: PublisherSiteReportConditions;
-    periodBase = periodBase;
-    conversionStatusNames = conversionStatusNames;
+    periodBase = PERIOD_BASE;
+    conversionStatusNames = CONVERSION_STATUS_NAMES;
 
     // Google charts table
     reportItems: PublisherSiteReportItem[];

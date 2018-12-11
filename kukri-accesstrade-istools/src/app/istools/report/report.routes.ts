@@ -2,7 +2,7 @@ import { Route } from '@angular/router';
 import { ReportComponent } from './report.component';
 import { ConversionReportComponent } from './conversion-report/conversion-report.component';
 import { CampaignReportComponent } from './campaign-report/campaign-report.component';
-import { PublisherSiteReportComponent } from "./publisher-site-report/publisher-site-report.component";
+import { SiteReportComponent } from "./site-report/site-report.component";
 import { DailyReportComponent } from './daily-report/daily-report.component';
 
 export const ReportRoutes: Route[] = [
@@ -27,7 +27,7 @@ export const ReportRoutes: Route[] = [
             },
             {
                 path: 'publisher-site',
-                component: PublisherSiteReportComponent,
+                component: SiteReportComponent,
                 pathMatch: 'full'
             }
         ]
