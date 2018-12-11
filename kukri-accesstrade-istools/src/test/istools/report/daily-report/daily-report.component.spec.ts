@@ -10,10 +10,10 @@ import { DailyReportComponent, DateRangePickerService, MomentService,
     periodBase, exportFileLocalizationNames
 } from '../../../../app';
 
-export class MockDateRangePickerService {
+class MockDateRangePickerService {
 };
 
-export class MockMomentService {
+class MockMomentService {
     getMomentStartDateOfThisMonth(): string {
         return '';
     }
@@ -25,25 +25,24 @@ export class MockMomentService {
     }
 };
 
-export class MockLocalizationService {
-
+class MockLocalizationService {
 };
 
-export class MockFileService {
+class MockFileService {
     downloadCSVFile(data: (string[][] | {}), fileName: string): void {}
 };
 
-export class MockCheckboxService {
+class MockCheckboxService {
     initCheckboxes( array: string[] ): Checkbox[] {
         return null;
     }
 };
 
-export class MockCheckboxFilterPipe {
+class MockCheckboxFilterPipe {
     transform( checkboxes: Checkbox[] ): Checkbox[] { return checkboxes; };
 };
 
-export class MockItemValuesPipe {
+class MockItemValuesPipe {
     transform(items: Item[], separator: string): string {
         return items.map( function( item: Item ) {
             return item.value.toString();
@@ -51,37 +50,32 @@ export class MockItemValuesPipe {
     }
 };
 
-export class MockMerchantAccountService {
-
+class MockMerchantAccountService {
 };
 
-export class MockPublisherAccountService {
-
+class MockPublisherAccountService {
 };
 
-export class MockCampaignService {
-
+class MockCampaignService {
 };
 
-export class MockSiteService {
-
+class MockSiteService {
 };
 
-export class MockReportService {
+class MockReportService {
     getDailyReport( conditions: DailyReportConditions, selectedStatuses: Checkbox[],
             selectedPublishers: string, selectedMerchants: string, selectedSites: string,
             selectedCampaigns: string ):
         Observable<DailyReport[]> { return Observable.of( null ); };
 };
 
-export class MockGoogleChartsService {
+class MockGoogleChartsService {
     getTableOptions( report: any[], columnNames: string[], isPeriodComparison = false ): GoogleTableOptions {
         return null;
     }
 };
 
-export class MockCategoryService {
-
+class MockCategoryService {
 };
 
 describe('DailyReportComponent Test', () => {
