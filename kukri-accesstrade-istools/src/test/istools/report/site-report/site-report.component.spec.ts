@@ -84,12 +84,12 @@ export class MockSiteService {
 
 };
 
-export class MockReportService {
+class MockReportService {
     getPublisherSiteReport( conditions: PublisherSiteReportConditions, selectedStatuses: Checkbox[] ):
         Observable<PublisherSiteReport[]> { return Observable.of( null ); };
 };
 
-export class MockGoogleChartsService {
+class MockGoogleChartsService {
     getTableOptions( report: any[], columnNames: string[], isPeriodComparison = false ): GoogleTableOptions {
         return null;
     }
@@ -232,6 +232,7 @@ describe('SiteReportComponent Test', () => {
       let selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
       underTest.conversionStatuses = selectedStatuses;
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+      spyOn( underTest, 'concatenatePublisherName').and.stub();
       let publisherSiteReport: PublisherSiteReport = new PublisherSiteReport();
       let reportItems: PublisherSiteReportItem[] = [new PublisherSiteReportItem(), new PublisherSiteReportItem()];
       let summary: PublisherSiteReportItem = new PublisherSiteReportItem();
@@ -262,6 +263,7 @@ describe('SiteReportComponent Test', () => {
       let selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
       underTest.conversionStatuses = selectedStatuses;
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+      spyOn( underTest, 'concatenatePublisherName').and.stub();
       let publisherSiteReport: PublisherSiteReport = new PublisherSiteReport();
       let reportItems: PublisherSiteReportItem[] = [new PublisherSiteReportItem(), new PublisherSiteReportItem()];
       let summary: PublisherSiteReportItem = new PublisherSiteReportItem();
@@ -330,4 +332,18 @@ describe('SiteReportComponent Test', () => {
           exportFileLocalizationNames.publisherSiteReport );
       expect( underTest.summary.siteName ).toBe( 'TOTAL:' );
   });
+
+    it('Method concatenatePublisherName SHOULD set the publisher name correctly WHEN called', () => {
+        // give
+        let reportItem: PublisherSiteReportItem = new PublisherSiteReportItem();
+        reportItem.publisherLastName = "last";
+        reportItem.publisherFirstName = "first";
+        underTest.reportItems = [ reportItem ];
+
+        // when
+        underTest.concatenatePublisherName();
+
+        // then
+        expect(reportItem.publisherName).toBe( 'first last');
+    });
 });
