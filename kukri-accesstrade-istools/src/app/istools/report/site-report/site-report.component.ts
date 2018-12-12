@@ -133,8 +133,6 @@ export class SiteReportComponent extends DateBasedReportComponent {
     }
 
     concatenatePublisherName(): void {
-        for ( let reportItem of this.reportItems ) {
-            reportItem.publisherName = reportItem.publisherFirstName + " " + reportItem.publisherLastName;
-        }
+        this.reportItems.forEach( item => item.publisherName = `${item.publisherFirstName} ${item.publisherLastName}` );
     }
 }
