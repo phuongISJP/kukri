@@ -135,38 +135,34 @@ describe('DailyReportComponent Test', () => {
       let startDateOfThisMonth = '1538319600000';
       let fromDate = '2018-10-01';
       let toDate = '2018-10-17';
-      let siteTypes: Item[] = [new Item()];
-      let categories: ItemGroup[] = [new ItemGroup()];
       spyOn( mockMomentService, 'getMomentStartDateOfThisMonth' ).and.returnValue( startDateOfThisMonth );
       spyOn( mockMomentService, 'formatDate' ).and.returnValue( fromDate );
       spyOn( mockMomentService, 'getDateToday' ).and.returnValue( toDate );
-      spyOn( underTest, 'loadSiteTypes' ).and.stub();
-      spyOn( underTest, 'loadCategories' ).and.stub();
 
       // when
       underTest.initConditions();
 
       // then
-      expect( fromDate ).toBe( underTest.conditions.fromDate );
-      expect( toDate ).toBe( underTest.conditions.toDate );
-
+      expect( underTest.conditions.fromDate ).toBe( fromDate );
+      expect( underTest.conditions.toDate ).toBe( toDate );
+      expect( underTest.conditions.selectedPeriodBase ).toBe( periodBase.conversionDate );
       expect( mockMomentService.getMomentStartDateOfThisMonth ).toHaveBeenCalled();
       expect( mockMomentService.formatDate ).toHaveBeenCalledWith( startDateOfThisMonth );
       expect( mockMomentService.getDateToday ).toHaveBeenCalled();
-      expect( underTest.loadSiteTypes ).toHaveBeenCalled();
-      expect( underTest.loadCategories ).toHaveBeenCalled();
   });
 
   it('Method ngOnInit SHOULD set report items WHEN called', () => {
       // given
-      let checkboxes = [new Checkbox('a', true)];
-      let fromDate = '2018-01-01';
-      let toDate = '2018-01-31';
+      let fromDate = '2018-10-01';
+      let toDate = '2018-10-17';
       let days = 365;
       underTest.conditions = new DailyReportConditions( fromDate, toDate );
+      let checkboxes = [new Checkbox('a', true)];
       spyOn( underTest, 'initConditions' ).and.stub();
-      spyOn( underTest, 'initDateRangePicker' ).and.stub();
       spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
+      spyOn( underTest, 'initDateRangePicker' ).and.stub();
+      spyOn( underTest, 'loadSiteTypes' ).and.stub();
+      spyOn( underTest, 'loadCategories' ).and.stub();
 
       // when
       underTest.ngOnInit();
@@ -174,8 +170,10 @@ describe('DailyReportComponent Test', () => {
       // then
       expect( underTest.initConditions ).toHaveBeenCalled();
       expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, days );
-      expect( mockCheckboxService.initCheckboxes ).toHaveBeenCalledTimes( 1 );
+      expect( mockCheckboxService.initCheckboxes ).toHaveBeenCalledWith( underTest.conversionStatus );
       expect( underTest.conversionStatuses ).toEqual( checkboxes );
+      expect( underTest.loadSiteTypes ).toHaveBeenCalled();
+      expect( underTest.loadCategories ).toHaveBeenCalled();
   });
 
   it('Method toggleConversion SHOULD set correct data WHEN given different value with selectedConversionIndex', () => {
@@ -279,8 +277,8 @@ describe('DailyReportComponent Test', () => {
       // given
       underTest.conditions = new DailyReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions.selectedPeriodBase = periodBase.confirmationDate;
-
       setUpSelectedSearchConditions();
+
       const selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.returnValue( selectedStatuses );
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
@@ -312,17 +310,12 @@ describe('DailyReportComponent Test', () => {
   it( 'Method showReport SHOULD set true on failed WHEN error occured', () => {
       // given
       underTest.conditions = new DailyReportConditions( '2018-01-01', '2018-01-01' );
-
       setUpSelectedSearchConditions();
+
       const selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.returnValue( selectedStatuses );
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
 
-      let dailyReport: DailyReport = new DailyReport();
-      let reportItems: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem()];
-      let summary: DailyReportItem = new DailyReportItem();
-      dailyReport.reportItems = reportItems;
-      dailyReport.summary = summary;
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.throw( new Error() ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
@@ -330,8 +323,10 @@ describe('DailyReportComponent Test', () => {
       underTest.showReport();
 
       // then
+      expect( underTest.conditions.selectedPeriodBase ).toEqual( periodBase.conversionDate );
       expect( underTest.isFailed ).toBe( true );
       expect( underTest.isLoading ).toBe( false );
+      expect( underTest.conditions.selectedPublisherIds ).toBe( '1' );
       expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.conversionStatuses );
       verifyMockItemValuesPipeTransform();
       expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( underTest.conditions );

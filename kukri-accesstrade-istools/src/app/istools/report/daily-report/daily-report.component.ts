@@ -59,9 +59,6 @@ export class DailyReportComponent extends DateBasedReportComponent {
 
     conversionStatuses: Checkbox[] = [];
 
-    siteTypes: Item[] = [];
-    categories: ItemGroup[] = [];
-
     constructor(
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
@@ -86,16 +83,15 @@ export class DailyReportComponent extends DateBasedReportComponent {
     ngOnInit(): void {
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, monthlyReportMaxDays );
-
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
+        this.loadSiteTypes();
+        this.loadCategories();
     }
 
     initConditions(): void {
         let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new DailyReportConditions( fromDate, toDate );
-        this.loadSiteTypes();
-        this.loadCategories();
     }
 
     showReport(): void {
