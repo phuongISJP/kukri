@@ -98,20 +98,21 @@ export class DailyReportComponent extends DateBasedReportComponent {
         this.isLoading = true;
         this.isFailed = false;
 
-        this.conditions.selectedStatuses =
-            this.checkboxFilterPipe.transform( this.conversionStatuses );
-        this.conditions.selectedPublisherIds =
-            this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
-        this.conditions.selectedMerchantIds =
-            this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
-        this.conditions.selectedSiteIds =
-            this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
-        this.conditions.selectedSiteTypes =
-            this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
-        this.conditions.selectedSiteCategories =
-            this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
-        this.conditions.selectedCampaignIds =
-            this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
+        this.conditions = Object.assign( this.conditions, {
+            selectedStatuses: this.checkboxFilterPipe.transform( this.conversionStatuses ),
+            selectedPublisherIds:
+                this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator ),
+            selectedMerchantIds:
+                this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator ),
+            selectedSiteIds:
+                this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator ),
+            selectedSiteTypes:
+                this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator ),
+            selectedSiteCategories:
+                this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator ),
+            selectedCampaignIds:
+                this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator )
+        });
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConversionDate;
