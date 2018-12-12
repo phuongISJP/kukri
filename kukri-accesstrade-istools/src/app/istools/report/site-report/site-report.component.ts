@@ -25,9 +25,9 @@ import { DateBasedReportComponent } from "../date-based-report.component";
 import {
     Checkbox,
     GoogleTableOptions,
-    PublisherSiteReport,
-    PublisherSiteReportConditions,
-    PublisherSiteReportItem
+    SiteReport,
+    SiteReportConditions,
+    SiteReportItem
 } from "../../../shared/models/";
 import { CheckboxFilterPipe } from "../../../shared/pipes/";
 
@@ -36,13 +36,13 @@ import { CheckboxFilterPipe } from "../../../shared/pipes/";
 } )
 
 export class SiteReportComponent extends DateBasedReportComponent {
-    conditions: PublisherSiteReportConditions;
+    conditions: SiteReportConditions;
     periodBase = PERIOD_BASE;
     conversionStatusNames = CONVERSION_STATUS_NAMES;
 
     // Google charts table
-    reportItems: PublisherSiteReportItem[];
-    summary: PublisherSiteReportItem;
+    reportItems: SiteReportItem[];
+    summary: SiteReportItem;
     tableOptions: GoogleTableOptions;
     publisherSiteReportTableColumnNames: string[] = [];
 
@@ -87,8 +87,8 @@ export class SiteReportComponent extends DateBasedReportComponent {
             this.publisherSiteReportTableColumnNames = reportHeaderByConfirmationDate;
         }
 
-        this.reportService.getPublisherSiteReport( this.conditions, selectedStatuses ).subscribe(
-            ( report: PublisherSiteReport ) => {
+        this.reportService.getSiteReport( this.conditions, selectedStatuses ).subscribe(
+            ( report: SiteReport ) => {
                 this.isLoading = false;
                 this.reportItems = report.reportItems;
                 this.summary = report.totalReport;
@@ -114,13 +114,13 @@ export class SiteReportComponent extends DateBasedReportComponent {
     exportReportToCSV(): void {
         this.summary.siteName = this.localizationService.localize( 'TOTAL' ) + ':';
         this.exportTableToCSV( this.reportItems.concat( this.summary ), this.publisherSiteReportTableColumnNames,
-            this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.publisherSiteReport );
+            this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.siteReport );
     }
 
     initConditions(): void {
         let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
         let toDate: string = this.momentService.getDateToday();
-        this.conditions = new PublisherSiteReportConditions( fromDate, toDate );
+        this.conditions = new SiteReportConditions( fromDate, toDate );
     }
 
     initDateRangePicker( fromDate: string, toDate: string, maxPeriodDays: number ): void {

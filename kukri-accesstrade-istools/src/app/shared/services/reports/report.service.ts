@@ -9,8 +9,8 @@ import {
     ConversionReportConditions,
     DailyReport,
     DailyReportConditions,
-    PublisherSiteReport,
-    PublisherSiteReportConditions
+    SiteReport,
+    SiteReportConditions
 } from '../../models';
 import { apiParamSeparator, apiParamValueSeparator } from '../../constants';
 import { MomentService } from "../common/moment.service";
@@ -142,7 +142,7 @@ export class ReportService {
      * @param {Checkbox[]} selectedStatuses - the selected statuses
      * @return campaign report
      */
-    getPublisherSiteReport( conditions: PublisherSiteReportConditions, selectedStatuses: Checkbox[] ): Observable<PublisherSiteReport> {
+    getSiteReport( conditions: SiteReportConditions, selectedStatuses: Checkbox[] ): Observable<SiteReport> {
         let parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
             `toDate=` + this.createDateParameter( conditions.toDate, 1 ),

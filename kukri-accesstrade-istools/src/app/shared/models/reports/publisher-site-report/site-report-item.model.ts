@@ -1,6 +1,6 @@
 import { BaseReport } from '../base-report.model';
 
-export class PublisherSiteReportItem extends BaseReport {
+export class SiteReportItem extends BaseReport {
 
     public  siteId: number;
     public  siteName: string;
