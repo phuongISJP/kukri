@@ -137,10 +137,10 @@ export class ReportService {
     }
 
     /**
-     * Returns partner site report.
+     * Returns site report.
      * @param {CampaignReportConditions} conditions - the report search condition
      * @param {Checkbox[]} selectedStatuses - the selected statuses
-     * @return campaign report
+     * @return site report
      */
     getSiteReport( conditions: SiteReportConditions, selectedStatuses: Checkbox[] ): Observable<SiteReport> {
         let parameters: string[] = [
