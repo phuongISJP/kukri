@@ -251,6 +251,7 @@ describe('SiteReportComponent Test', () => {
       const publisherSiteReport: PublisherSiteReport = new PublisherSiteReport();
       const reportItems: PublisherSiteReportItem[] = [new PublisherSiteReportItem(), new PublisherSiteReportItem()];
       const summary: PublisherSiteReportItem = new PublisherSiteReportItem();
+      spyOn( underTest, 'concatenatePublisherName').and.stub();
       publisherSiteReport.reportItems = reportItems;
       publisherSiteReport.totalReport = summary;
       spyOn( mockReportService, 'getPublisherSiteReport' ).and.returnValue( Observable.of( publisherSiteReport ) );
@@ -284,6 +285,7 @@ describe('SiteReportComponent Test', () => {
       const publisherSiteReport: PublisherSiteReport = new PublisherSiteReport();
       const reportItems: PublisherSiteReportItem[] = [new PublisherSiteReportItem(), new PublisherSiteReportItem()];
       const summary: PublisherSiteReportItem = new PublisherSiteReportItem();
+      spyOn( underTest, 'concatenatePublisherName').and.stub();
       publisherSiteReport.reportItems = reportItems;
       publisherSiteReport.totalReport = summary;
       spyOn( mockReportService, 'getPublisherSiteReport' ).and.returnValue( Observable.of( publisherSiteReport ) );
@@ -353,16 +355,29 @@ describe('SiteReportComponent Test', () => {
           exportFileLocalizationNames.publisherSiteReport );
       expect( underTest.summary.siteName ).toBe( 'TOTAL:' );
   });
-  
-  function setUpSiteTypeAndSiteCategoriesConditions(): void {
-      const selectedSiteTypes = [new Item('', 'PORTAL')];
-      underTest.selectedSiteTypes = selectedSiteTypes;
-      const selectedSiteCategories = [new Item('', '2')];
-      underTest.selectedSiteCategories = selectedSiteCategories;
-  }
-  
-  function verifyMockItemValuesPipeTransform(): void {
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteTypes, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteCategories, '|' );
-  }
+
+    it('Method concatenatePublisherName SHOULD set the publisher name correctly WHEN called', () => {
+        // give
+        let reportItem: PublisherSiteReportItem = new PublisherSiteReportItem();
+        reportItem.publisherLastName = "last";
+        reportItem.publisherFirstName = "first";
+        underTest.reportItems = [ reportItem ];
+
+        // when
+        underTest.concatenatePublisherName();
+
+        // then
+        expect(reportItem.publisherName).toBe( 'first last');
+    });
+
+    function setUpSiteTypeAndSiteCategoriesConditions(): void {
+        underTest.selectedSiteTypes = [new Item( '', 'PORTAL' )];
+        underTest.selectedSiteCategories = [new Item( '', '2' )];
+    }
+
+    function verifyMockItemValuesPipeTransform(): void {
+        expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteTypes, '|' );
+        expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteCategories, '|' );
+    }
+
 });

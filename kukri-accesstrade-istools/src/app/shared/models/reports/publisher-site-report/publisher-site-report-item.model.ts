@@ -11,6 +11,7 @@ export class PublisherSiteReportItem extends BaseReport {
     public  publisherId: number;
     public  publisherFirstName: string;
     public  publisherLastName: string;
+    public  publisherName: string;
     public  publisherType: string;
     public  publisherReferrerId: number;
     public  mediaSource: string;

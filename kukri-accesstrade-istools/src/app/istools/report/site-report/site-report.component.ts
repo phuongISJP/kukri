@@ -100,6 +100,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
                 this.isLoading = false;
                 this.reportItems = report.reportItems;
                 this.summary = report.totalReport;
+                this.concatenatePublisherName();
                 this.drawTable();
             },
             error => {
@@ -120,8 +121,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
 
     exportReportToCSV(): void {
         this.summary.siteName = this.localizationService.localize( 'TOTAL' ) + ':';
-        this.reportItems.push( this.summary );
-        this.exportTableToCSV( this.reportItems, this.publisherSiteReportTableColumnNames,
+        this.exportTableToCSV( this.reportItems.concat( this.summary ), this.publisherSiteReportTableColumnNames,
             this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.publisherSiteReport );
     }
 
@@ -138,5 +138,11 @@ export class SiteReportComponent extends DateBasedReportComponent {
     setTablePageSize( size: number ): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
+    }
+
+    concatenatePublisherName(): void {
+        for ( let reportItem of this.reportItems ) {
+            reportItem.publisherName = reportItem.publisherFirstName.concat( " " ).concat( reportItem.publisherLastName );
+        }
     }
 }

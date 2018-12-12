@@ -137,7 +137,7 @@ export class ReportService {
     }
 
     /**
-     * returns partner site report.
+     * Returns partner site report.
      * @param {CampaignReportConditions} conditions - the report search condition
      * @param {Checkbox[]} selectedStatuses - the selected statuses
      * @return campaign report
