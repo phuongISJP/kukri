@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { ReportService, ApiService, LocalizationService, CheckboxNamesPipe,
     ConversionReportConditions, Checkbox, CampaignReportConditions, MomentService,
-    DailyReportConditions } from '../../../../app';
+    DailyReportConditions, PublisherSiteReportConditions } from '../../../../app';
 import * as momentTz from 'moment-timezone';
 import { Observable } from 'rxjs/Observable';
 import { Assert } from '../../../assert';
@@ -961,6 +961,90 @@ describe('ReportService Test', () => {
       expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, '', parameters );
       expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, '', parameters );
   });
+
+  it( 'Method getPublisherSiteReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
+      // given
+      const fromDate = '2018-07-01';
+      const toDate = '2018-07-31';
+      const fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+      const toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+      const conditions: PublisherSiteReportConditions =
+          new PublisherSiteReportConditions( fromDate, toDate );
+      conditions.selectedPeriodBase = 'CONVERSION_DATE';
+      conditions.selectedSiteTypes = '';
+      conditions.selectedSiteCategories = '';
+      const selectedStatuses = [];
+      const expected = '/v1/staff/reports/site-report?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+          + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
+      const parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+          'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
+          'periodBase=CONVERSION_DATE'];
+
+      spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
+          if ( arg === fromDate ) {
+              return fromDateParameter;
+          } else if ( arg === toDate ) {
+              return toDateParameter;
+          }
+      } );
+      spyOn( underTest, 'createSiteTypesParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSiteCategoriesParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+
+      // when
+      let actual = underTest.getPublisherSiteReport( conditions, selectedStatuses );
+
+      // then
+      actual.subscribe( value => {
+          Assert.assertSame( expected, value );
+      } );
+
+      expect( underTest.createSiteTypesParameter ).toHaveBeenCalledWith( '', parameters );
+      expect( underTest.createSiteCategoriesParameter ).toHaveBeenCalledWith( '', parameters );
+      expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
+  } );
+
+  it( 'Method getPublisherSiteReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
+      // given
+      const fromDate = '2018-07-01';
+      const toDate = '2018-07-31';
+      const fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+      const toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+      const conditions: PublisherSiteReportConditions =
+          new PublisherSiteReportConditions( fromDate, toDate );
+      conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
+      conditions.selectedSiteTypes = '';
+      conditions.selectedSiteCategories = '';
+      const selectedStatuses = [];
+      const expected = '/v1/staff/reports/site-report?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+          + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
+      const parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+          'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
+          'periodBase=CONFIRMATION_DATE'];
+
+      spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
+          if ( arg === fromDate ) {
+              return fromDateParameter;
+          } else if ( arg === toDate ) {
+              return toDateParameter;
+          }
+      } );
+      spyOn( underTest, 'createSiteTypesParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSiteCategoriesParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+
+      // when
+      let actual = underTest.getPublisherSiteReport( conditions, selectedStatuses );
+
+      // then
+      actual.subscribe( value => {
+          Assert.assertSame( expected, value );
+      } );
+
+      expect( underTest.createSiteTypesParameter ).toHaveBeenCalledWith( '', parameters );
+      expect( underTest.createSiteCategoriesParameter ).toHaveBeenCalledWith( '', parameters );
+      expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
+  } );
 
   it('Method roundNumericReportData SHOULD return correct rounded number WHEN called', () => {
       // given

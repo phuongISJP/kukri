@@ -30,7 +30,7 @@ import {
     PublisherSiteReportConditions,
     PublisherSiteReportItem
 } from "../../../shared/models/";
-import { CheckboxFilterPipe, SiteStatusIconClassPipe, ItemValuesPipe} from "../../../shared/pipes/";
+import { CheckboxFilterPipe, SiteStatusIconClassPipe, ItemValuesPipe } from "../../../shared/pipes/";
 
 @Component( {
     templateUrl: 'site-report.component.html'
@@ -72,8 +72,8 @@ export class SiteReportComponent extends DateBasedReportComponent {
 
     ngOnInit(): void {
         this.initConditions();
-    this.loadSiteTypes();
-this.loadCategories();
+        this.loadSiteTypes();
+        this.loadCategories();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, monthlyReportMaxDays );
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
     }
@@ -83,9 +83,11 @@ this.loadCategories();
         this.isFailed = false;
 
         let selectedStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.conversionStatuses );
-        
-        let selectedSiteTypes: string = this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
-        let selectedSiteCategories: string = this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
+
+        this.conditions.selectedSiteTypes =
+            this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
+        this.conditions.selectedSiteCategories =
+            this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.publisherSiteReportTableColumnNames = reportHeaderByConversionDate;
@@ -93,8 +95,7 @@ this.loadCategories();
             this.publisherSiteReportTableColumnNames = reportHeaderByConfirmationDate;
         }
 
-        this.reportService.getPublisherSiteReport( this.conditions, selectedSiteTypes,
-                selectedSiteCategories, selectedStatuses ).subscribe(
+        this.reportService.getPublisherSiteReport( this.conditions, selectedStatuses ).subscribe(
             ( report: PublisherSiteReport ) => {
                 this.isLoading = false;
                 this.reportItems = report.reportItems;

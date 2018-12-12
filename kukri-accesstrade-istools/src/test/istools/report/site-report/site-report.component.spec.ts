@@ -99,9 +99,7 @@ class MockGoogleChartsService {
 
 class MockItemValuesPipe {
     transform( items: Item[], separator: string ): string {
-        return items.map( function( item: Item ) {
-            return item.value.toString();
-        } ).join( separator );
+        return items.map( item => item.value ).join( separator );
     }
 };
 
@@ -243,19 +241,16 @@ describe('SiteReportComponent Test', () => {
 
   it('Method showReport SHOULD set correct publisher site data WHEN no error occurred and periodBase is conversionDate', () => {
       // given
-      let conditions = new PublisherSiteReportConditions( '2018-01-01', '2018-01-01' );
+      const conditions = new PublisherSiteReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
-      let selectedSiteTypes = [new Item('', 'PORTAL')];
-      underTest.selectedSiteTypes = selectedSiteTypes;
-      let selectedSiteCategories = [new Item('', '2')];
-      underTest.selectedSiteCategories = selectedSiteCategories;
-      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
-      let selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
+      setUpSiteTypeAndSiteCategoriesConditions();
+      const selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
       underTest.conversionStatuses = selectedStatuses;
+      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let publisherSiteReport: PublisherSiteReport = new PublisherSiteReport();
-      let reportItems: PublisherSiteReportItem[] = [new PublisherSiteReportItem(), new PublisherSiteReportItem()];
-      let summary: PublisherSiteReportItem = new PublisherSiteReportItem();
+      const publisherSiteReport: PublisherSiteReport = new PublisherSiteReport();
+      const reportItems: PublisherSiteReportItem[] = [new PublisherSiteReportItem(), new PublisherSiteReportItem()];
+      const summary: PublisherSiteReportItem = new PublisherSiteReportItem();
       publisherSiteReport.reportItems = reportItems;
       publisherSiteReport.totalReport = summary;
       spyOn( mockReportService, 'getPublisherSiteReport' ).and.returnValue( Observable.of( publisherSiteReport ) );
@@ -270,29 +265,25 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSiteTypes, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSiteCategories, '|' );
+      verifyMockItemValuesPipeTransform();
       expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
-      expect( mockReportService.getPublisherSiteReport ).toHaveBeenCalledWith( conditions, 'PORTAL', '2', selectedStatuses );
+      expect( mockReportService.getPublisherSiteReport ).toHaveBeenCalledWith( underTest.conditions, selectedStatuses );
       expect( underTest.isFailed ).toBe( false );
   });
 
   it('Method showReport SHOULD set correct publisher site data WHEN no error occured and periodBase is confirmationDate', () => {
       // given
-      let conditions = new PublisherSiteReportConditions( '2018-01-01', '2018-01-01' );
+      const conditions = new PublisherSiteReportConditions( '2018-01-01', '2018-01-01' );
       conditions.selectedPeriodBase = periodBase.confirmationDate;
       underTest.conditions = conditions;
-      let selectedSiteTypes = [new Item('', 'PORTAL')];
-      underTest.selectedSiteTypes = selectedSiteTypes;
-      let selectedSiteCategories = [new Item('', '2')];
-      underTest.selectedSiteCategories = selectedSiteCategories;
+      setUpSiteTypeAndSiteCategoriesConditions();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
-      let selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
+      const selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
       underTest.conversionStatuses = selectedStatuses;
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let publisherSiteReport: PublisherSiteReport = new PublisherSiteReport();
-      let reportItems: PublisherSiteReportItem[] = [new PublisherSiteReportItem(), new PublisherSiteReportItem()];
-      let summary: PublisherSiteReportItem = new PublisherSiteReportItem();
+      const publisherSiteReport: PublisherSiteReport = new PublisherSiteReport();
+      const reportItems: PublisherSiteReportItem[] = [new PublisherSiteReportItem(), new PublisherSiteReportItem()];
+      const summary: PublisherSiteReportItem = new PublisherSiteReportItem();
       publisherSiteReport.reportItems = reportItems;
       publisherSiteReport.totalReport = summary;
       spyOn( mockReportService, 'getPublisherSiteReport' ).and.returnValue( Observable.of( publisherSiteReport ) );
@@ -307,28 +298,24 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSiteTypes, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSiteCategories, '|' );
+      verifyMockItemValuesPipeTransform();
       expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
-      expect( mockReportService.getPublisherSiteReport ).toHaveBeenCalledWith( conditions, 'PORTAL','2', selectedStatuses );
+      expect( mockReportService.getPublisherSiteReport ).toHaveBeenCalledWith( underTest.conditions, selectedStatuses );
       expect( underTest.isFailed ).toBe( false );
   });
 
   it('Method showReport SHOULD set true on failed WHEN error occurred', () => {
       // given
-      let conditions = new PublisherSiteReportConditions( '2018-01-01', '2018-01-01' );
+      const conditions = new PublisherSiteReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
-      let selectedSiteTypes = [new Item('', 'PORTAL')];
-      underTest.selectedSiteTypes = selectedSiteTypes;
-      let selectedSiteCategories = [new Item('', '2')];
-      underTest.selectedSiteCategories = selectedSiteCategories;
+      setUpSiteTypeAndSiteCategoriesConditions();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
-      let selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
+      const selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
       underTest.conversionStatuses = selectedStatuses;
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let publisherSiteReport: PublisherSiteReport = new PublisherSiteReport();
-      let reportItems: PublisherSiteReportItem[] = [new PublisherSiteReportItem(), new PublisherSiteReportItem()];
-      let summary: PublisherSiteReportItem = new PublisherSiteReportItem();
+      const publisherSiteReport: PublisherSiteReport = new PublisherSiteReport();
+      const reportItems: PublisherSiteReportItem[] = [new PublisherSiteReportItem(), new PublisherSiteReportItem()];
+      const summary: PublisherSiteReportItem = new PublisherSiteReportItem();
       publisherSiteReport.reportItems = reportItems;
       publisherSiteReport.totalReport = summary;
       spyOn( mockReportService, 'getPublisherSiteReport' ).and.returnValue( Observable.throw( new Error() ) );
@@ -340,10 +327,9 @@ describe('SiteReportComponent Test', () => {
       // then
       expect( underTest.isFailed ).toBe( true );
       expect( underTest.isLoading ).toBe( false );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSiteTypes, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSiteCategories, '|' );
+      verifyMockItemValuesPipeTransform();
       expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
-      expect( mockReportService.getPublisherSiteReport ).toHaveBeenCalledWith( conditions, 'PORTAL','2', selectedStatuses );
+      expect( mockReportService.getPublisherSiteReport ).toHaveBeenCalledWith( underTest.conditions, selectedStatuses );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
   });
 
@@ -367,4 +353,16 @@ describe('SiteReportComponent Test', () => {
           exportFileLocalizationNames.publisherSiteReport );
       expect( underTest.summary.siteName ).toBe( 'TOTAL:' );
   });
+  
+  function setUpSiteTypeAndSiteCategoriesConditions(): void {
+      const selectedSiteTypes = [new Item('', 'PORTAL')];
+      underTest.selectedSiteTypes = selectedSiteTypes;
+      const selectedSiteCategories = [new Item('', '2')];
+      underTest.selectedSiteCategories = selectedSiteCategories;
+  }
+  
+  function verifyMockItemValuesPipeTransform(): void {
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteTypes, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteCategories, '|' );
+  }
 });
