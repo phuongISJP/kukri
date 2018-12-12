@@ -86,8 +86,6 @@ export class SiteReportComponent extends DateBasedReportComponent {
         } else {
             this.publisherSiteReportTableColumnNames = reportHeaderByConfirmationDate;
         }
-        console.log(reportHeaderByConversionDate);
-        console.log(reportHeaderByConfirmationDate);
 
         this.reportService.getPublisherSiteReport( this.conditions, selectedStatuses ).subscribe(
             ( report: PublisherSiteReport ) => {
