@@ -2,6 +2,7 @@ import { inject, TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import {
     CampaignService,
+    CategoryService,
     Checkbox,
     CheckboxFilterPipe,
     CheckboxService,
@@ -19,24 +20,21 @@ import {
     PublisherSiteReport,
     PublisherSiteReportConditions,
     PublisherSiteReportItem,
-    ReportService,
-    SiteService,
-    CategoryService
-} from '../../../../app';
-import {
     reportHeaderByConfirmationDate,
-    reportHeaderByConversionDate
-} from "../../../../app/shared/constants/reports/publisher-site-report";
+    reportHeaderByConversionDate,
+    ReportService,
+    SiteService
+} from '../../../../app';
 import { SiteReportComponent } from "../../../../app/istools/report/site-report/site-report.component";
 
-export class MockDateRangePickerService {
+class MockDateRangePickerService {
 }
 
-export class MockCategoryService {
+class MockCategoryService {
 
 }
 
-export class MockMomentService {
+class MockMomentService {
     getMomentStartDateOfThisMonth(): string {
         return '';
     }
@@ -48,39 +46,39 @@ export class MockMomentService {
     }
 };
 
-export class MockLocalizationService {
+class MockLocalizationService {
     localize(): string {
         return "";
     }
 };
 
-export class MockFileService {
+class MockFileService {
     downloadCSVFile(data: (string[][] | {}), fileName: string): void {}
 };
 
-export class MockCheckboxService {
+class MockCheckboxService {
     initCheckboxes( array: string[] ): Checkbox[] {
         return null;
     }
 };
 
-export class MockCheckboxFilterPipe {
+class MockCheckboxFilterPipe {
     transform( checkboxes: Checkbox[] ): Checkbox[] { return checkboxes; };
 };
 
-export class MockMerchantAccountService {
+class MockMerchantAccountService {
 
 };
 
-export class MockPublisherAccountService {
+class MockPublisherAccountService {
 
 };
 
-export class MockCampaignService {
+class MockCampaignService {
 
 };
 
-export class MockSiteService {
+class MockSiteService {
 
 };
 

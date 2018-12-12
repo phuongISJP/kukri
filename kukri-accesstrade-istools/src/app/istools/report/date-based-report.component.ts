@@ -31,8 +31,7 @@ export class DateBasedReportComponent extends BaseReportComponent {
         protected reportService: ReportService,
         protected googleChartsService: GoogleChartsService,
         protected categoryService: CategoryService,
-        protected checkboxService: CheckboxService,
-        ) {
+        protected checkboxService: CheckboxService ) {
         super( localizationService, fileService, merchantAccountService, publisherAccountService, campaignService, siteService, reportService, googleChartsService, categoryService, checkboxService );
     }
 
