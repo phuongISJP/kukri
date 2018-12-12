@@ -16,7 +16,7 @@ import {
 import {
     conversionStatusNames as CONVERSION_STATUS_NAMES,
     exportFileLocalizationNames,
-    monthlyReportMaxDays,
+    maxPeriodDays,
     periodBase as PERIOD_BASE,
     reportHeaderByConfirmationDate,
     reportHeaderByConversionDate
@@ -71,7 +71,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
 
     ngOnInit(): void {
         this.initConditions();
-        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, monthlyReportMaxDays );
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxPeriodDays );
 
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
     }
@@ -123,8 +123,8 @@ export class SiteReportComponent extends DateBasedReportComponent {
         this.conditions = new PublisherSiteReportConditions( fromDate, toDate );
     }
 
-    initDateRangePicker( fromDate: string, toDate: string, dailyReportMaxDays: number ): void {
-        this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, dailyReportMaxDays );
+    initDateRangePicker( fromDate: string, toDate: string, maxPeriodDays: number ): void {
+        this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, maxPeriodDays );
     }
 
     setTablePageSize( size: number ): void {
