@@ -150,7 +150,7 @@ export class ReportService {
 
         this.createSelectedStatusesParameter( selectedStatuses, parameters );
 
-        return this.apiService.getData( `/v1/staff/reports/sitet?${parameters.join( apiParamSeparator )}` );
+        return this.apiService.getData( `/v1/staff/reports/site?${parameters.join( apiParamSeparator )}` );
     }
 
     /**
