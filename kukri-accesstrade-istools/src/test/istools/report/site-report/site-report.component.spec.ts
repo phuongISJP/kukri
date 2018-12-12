@@ -313,11 +313,6 @@ describe('SiteReportComponent Test', () => {
       const selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
       underTest.conversionStatuses = selectedStatuses;
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      const publisherSiteReport: PublisherSiteReport = new PublisherSiteReport();
-      const reportItems: PublisherSiteReportItem[] = [new PublisherSiteReportItem(), new PublisherSiteReportItem()];
-      const summary: PublisherSiteReportItem = new PublisherSiteReportItem();
-      publisherSiteReport.reportItems = reportItems;
-      publisherSiteReport.totalReport = summary;
       spyOn( mockReportService, 'getPublisherSiteReport' ).and.returnValue( Observable.throw( new Error() ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
@@ -370,7 +365,8 @@ describe('SiteReportComponent Test', () => {
 
     function setUpSiteTypeAndSiteCategoriesConditions(): void {
         underTest.selectedSiteTypes = [new Item( '', 'PORTAL' )];
-        underTest.selectedSiteCategories = [new Item( '', '2' )];
+        const categoryId = '2';
+        underTest.selectedSiteCategories = [new Item( '', categoryId )];
     }
 
     function verifyMockItemValuesPipeTransform(): void {
