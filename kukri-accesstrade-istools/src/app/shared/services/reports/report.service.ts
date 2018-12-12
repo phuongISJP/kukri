@@ -137,7 +137,7 @@ export class ReportService {
     }
 
     /**
-     * returns partner site report.
+     * Returns partner site report.
      * @param {CampaignReportConditions} conditions - the report search condition
      * @param {Checkbox[]} selectedStatuses - the selected statuses
      * @return campaign report
@@ -154,7 +154,7 @@ export class ReportService {
     }
 
     /**
-     * returns date parameter.
+     * Returns date parameter.
      * @param {string} date - the raw date parameter
      * @param {number} numberOfDays - number of days need to be added.
      * @return encoded date with timezone
@@ -165,7 +165,7 @@ export class ReportService {
     }
 
     /**
-     * returns encoded string.
+     * Returns encoded string.
      * @param {string} str - the string to encode
      * @return encoded string
      */
@@ -176,7 +176,7 @@ export class ReportService {
     }
 
     /**
-     * create conversion IDs parameter
+     * Create conversion IDs parameter
      * @param {string} conversionIds - the conversion IDs
      * @param {string[]} parameters - the collected parameters
      */
@@ -188,7 +188,7 @@ export class ReportService {
     }
 
     /**
-     * create selected statuses parameter
+     * Create selected statuses parameter
      * @param {Checkbox[]} selectedStatuses - the selected statuses
      * @param {string[]} parameters - the collected parameters
      */
@@ -200,7 +200,7 @@ export class ReportService {
     }
 
     /**
-     * create merchant IDs parameter
+     * Create merchant IDs parameter
      * @param {string} merchantIds - the merchant IDs
      * @param {string} selectedMerchants - the selected merchants
      * @param {string[]} parameters - the collected parameters
@@ -220,7 +220,7 @@ export class ReportService {
     }
 
     /**
-     * create publisher IDs parameter
+     * Create publisher IDs parameter
      * @param {string} - the publisher IDs
      * @param {string} selectedPublishers - the selected publishers
      * @param {string[]} parameters - the collected parameters
@@ -240,7 +240,7 @@ export class ReportService {
     }
 
     /**
-     * create campaign IDs parameter
+     * Create campaign IDs parameter
      * @param {string} campaignIds - the campaign IDs
      * @param {string} selectedCampaigns - the selected campaigns
      * @param {string[]} parameters - the collected parameters
@@ -260,7 +260,7 @@ export class ReportService {
     }
 
     /**
-     * create site IDs parameter
+     * Create site IDs parameter
      * @param {string} siteIds - the site IDs
      * @param {string} selectedSites - the selected dites
      * @param {string[]} parameters - the collected parameters
@@ -279,7 +279,7 @@ export class ReportService {
     }
 
     /**
-     * create transaction IDs parameter
+     * Create transaction IDs parameter
      * @param {string} transactionIds - the transaction IDs
      * @param {string[]} parameters - the collected parameters
      */
@@ -291,7 +291,7 @@ export class ReportService {
     }
 
     /**
-     * create product IDs parameter
+     * Create product IDs parameter
      * @param {string} productIds - the product IDs
      * @param {string[]} parameters - the collected parameters
      */
@@ -303,7 +303,7 @@ export class ReportService {
     }
 
     /**
-     * create creative IDs parameter
+     * Create creative IDs parameter
      * @param {string} creativeIds - the creative IDs
      * @param {string[]} parameters - the collected parameters
      */
@@ -315,7 +315,7 @@ export class ReportService {
     }
 
     /**
-     * create result IDs parameter
+     * Create result IDs parameter
      * @param {string} resultIds - the result IDs
      * @param {string[]} parameters - the collected parameters
      */
@@ -327,7 +327,7 @@ export class ReportService {
     }
 
     /**
-     * create ranks parameter
+     * Create ranks parameter
      * @param {string} ranks - the ranks
      * @param {string[]} parameters - the collected parameters
      */
@@ -339,7 +339,7 @@ export class ReportService {
     }
 
     /**
-     * create device types parameter
+     * Create device types parameter
      * @param {Checkbox[]} selectedDeviceTypes - the selected device types
      * @param {string[]} parameters - the collected parameters
      */
@@ -351,7 +351,7 @@ export class ReportService {
     }
 
     /**
-     * create site types parameter
+     * Create site types parameter
      * @param {string} selectedSiteTypes - the selected site types
      * @param {string[]} parameters - the collected parameters
      */
@@ -362,7 +362,7 @@ export class ReportService {
     }
 
     /**
-     * create site categories parameter
+     * Create site categories parameter
      * @param {string} selectedSiteCategories - the selected site categories
      * @param {string[]} parameters - the collected parameters
      */
@@ -373,7 +373,7 @@ export class ReportService {
     }
 
     /**
-     * create selected campaign types parameter
+     * Create selected campaign types parameter
      * @param {Checkbox[]} selectedCampaignTypes - the selected campaign types
      * @param {string[]} parameters - the collected parameters
      */
@@ -385,7 +385,7 @@ export class ReportService {
     }
 
     /**
-     * create campaign categories parameter
+     * Create campaign categories parameter
      * @param {string} selectedCampaignCategories - the selected campaign categories
      * @param {string[]} parameters - the collected parameters
      */
