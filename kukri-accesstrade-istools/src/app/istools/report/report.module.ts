@@ -3,7 +3,7 @@ import { PercentPipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { ConversionReportModule } from './conversion-report/conversion-report.module';
 import { CampaignReportModule } from './campaign-report/campaign-report.module';
-import { PublisherSiteReportModule } from "./publisher-site-report/publisher-site-report.module";
+import { SiteReportModule } from "./site-report/site-report.module";
 import { DailyReportModule } from './daily-report/daily-report.module';
 
 import {
@@ -39,7 +39,7 @@ import {
         ConversionReportModule,
         CampaignReportModule,
         DailyReportModule,
-        PublisherSiteReportModule
+        SiteReportModule
     ],
     declarations: [ReportComponent],
     exports: [ReportComponent]

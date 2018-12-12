@@ -155,7 +155,7 @@ export class ReportService {
         this.createSiteCategoriesParameter( selectedSiteCategories, parameters );
 
         this.createSelectedStatusesParameter( selectedStatuses, parameters );
-        return this.apiService.getData( `/v1/staff/reports/publisher-site-report?${parameters.join( apiParamSeparator )}` );
+        return this.apiService.getData( `/v1/staff/reports/site-report?${parameters.join( apiParamSeparator )}` );
     }
 
     /**

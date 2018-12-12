@@ -9,7 +9,8 @@ export class PublisherSiteReportItem extends BaseReport {
     public  siteUrl: string;
     public  status: string;
     public  publisherId: number;
-    public  publisherName: string;
+    public  publisherFirstName: string;
+    public  publisherLastName: string;
     public  publisherType: string;
     public  publisherReferrerId: number;
     public  mediaSource: string;

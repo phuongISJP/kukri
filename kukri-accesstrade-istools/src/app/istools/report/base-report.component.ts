@@ -175,7 +175,7 @@ export class BaseReportComponent {
     loadCampaignTypes(): void {
         this.campaignService.getCampaignTypes().subscribe(
             ( campaignTypes: Item[] ) => {
-                this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes.map( campaignType => { return campaignType.name.toString(); }) );
+                this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes.map( campaignType => campaignType.name ) );
             }
         );
     }
@@ -183,7 +183,7 @@ export class BaseReportComponent {
     loadCampaignStatuses(): void {
         this.campaignService.getCampaignStatuses().subscribe(
             ( campaignStatuses: Item[] ) => {
-                this.campaignStatuses = this.checkboxService.initCheckboxes( campaignStatuses.map( campaignStatus => { return campaignStatus.name.toString(); }) );
+                this.campaignStatuses = this.checkboxService.initCheckboxes( campaignStatuses.map( campaignStatus => campaignStatus.name ) );
             }
         );
     }
