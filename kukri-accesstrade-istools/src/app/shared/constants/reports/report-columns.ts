@@ -106,6 +106,8 @@ export module reportColumnType {
         reportColumnName[reportColumnName.approvalRate]
     ];
     export const string: string[] = [
+        siteReportColumnName[siteReportColumnName.publisherId],
+        siteReportColumnName[siteReportColumnName.siteId],
         reportColumnName[reportColumnName.campaignId],
         reportColumnName[reportColumnName.campaignName],
         reportColumnName[reportColumnName.campaignStatus],
