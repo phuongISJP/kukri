@@ -974,7 +974,7 @@ describe('ReportService Test', () => {
       conditions.selectedSiteTypes = '';
       conditions.selectedSiteCategories = '';
       const selectedStatuses = [];
-      const expected = '/v1/staff/reports/site-report?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+      const expected = '/v1/staff/reports/site?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
       const parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
           'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
@@ -1016,7 +1016,7 @@ describe('ReportService Test', () => {
       conditions.selectedSiteTypes = '';
       conditions.selectedSiteCategories = '';
       const selectedStatuses = [];
-      const expected = '/v1/staff/reports/site-report?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+      const expected = '/v1/staff/reports/site?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
       const parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
           'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',

@@ -2,6 +2,7 @@ import { inject, TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import {
     CampaignService,
+    CategoryService,
     Checkbox,
     CheckboxFilterPipe,
     CheckboxService,
@@ -19,16 +20,13 @@ import {
     PublisherSiteReport,
     PublisherSiteReportConditions,
     PublisherSiteReportItem,
-    ReportService,
-    SiteService,
-    CategoryService,
-    ItemValuesPipe,
-    Item
-} from '../../../../app';
-import {
     reportHeaderByConfirmationDate,
-    reportHeaderByConversionDate
-} from "../../../../app/shared/constants/reports/publisher-site-report";
+    reportHeaderByConversionDate,
+    ReportService,
+    ItemValuesPipe,
+    Item,
+    SiteService
+} from '../../../../app';
 import { SiteReportComponent } from "../../../../app/istools/report/site-report/site-report.component";
 
 class MockDateRangePickerService {
