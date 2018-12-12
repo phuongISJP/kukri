@@ -89,6 +89,8 @@
   "siteStatus": "Site Status",
   "siteType": "Site Type",
   "siteUrl": "Site Url",
+  "mediaSource": "Media Source",
+  "publisherReferrerId":"Referrer Id",
 
   "__CONSTANT__": "",
   "CampaignReport {}": "Campaign Report {{periodFrom}}-{{periodTo}}",

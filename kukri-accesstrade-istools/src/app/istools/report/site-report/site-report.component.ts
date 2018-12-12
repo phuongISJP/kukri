@@ -86,13 +86,14 @@ export class SiteReportComponent extends DateBasedReportComponent {
         } else {
             this.publisherSiteReportTableColumnNames = reportHeaderByConfirmationDate;
         }
+        console.log(reportHeaderByConversionDate);
+        console.log(reportHeaderByConfirmationDate);
 
         this.reportService.getPublisherSiteReport( this.conditions, selectedStatuses ).subscribe(
             ( report: PublisherSiteReport ) => {
                 this.isLoading = false;
                 this.reportItems = report.reportItems;
                 this.summary = report.totalReport;
-                console.log(this.reportItems);
                 this.concatenatePublisherName();
                 this.drawTable();
             },
@@ -138,7 +139,6 @@ export class SiteReportComponent extends DateBasedReportComponent {
             let firstName: string = item.publisherFirstName ? item.publisherFirstName : "";
             let lastName: string = item.publisherLastName ? item.publisherLastName : "";
             item.publisherName = firstName + ' ' + lastName;
-            return item;
         } );
     }
 }
