@@ -83,7 +83,7 @@ class MockSiteService {
 };
 
 class MockReportService {
-    getPublisherSiteReport( conditions: SiteReportConditions, selectedStatuses: Checkbox[] ):
+    getSiteReport( conditions: SiteReportConditions, selectedStatuses: Checkbox[] ):
         Observable<SiteReport[]> { return Observable.of( null ); };
 };
 
@@ -205,8 +205,8 @@ describe('SiteReportComponent Test', () => {
       // given
       let reportItems: SiteReportItem[];
       underTest.reportItems = reportItems;
-      let publisherSiteReportTableColumnNames: string[] = [];
-      underTest.publisherSiteReportTableColumnNames = publisherSiteReportTableColumnNames;
+      let siteReportTableColumnNames: string[] = [];
+      underTest.siteReportTableColumnNames = siteReportTableColumnNames;
       let expectedFrozenColumns = 2;
       let googleTableOptions = new GoogleTableOptions();
       googleTableOptions.options = googleChartsTable.options;
@@ -220,7 +220,7 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.tableOptions ).toBe( googleTableOptions );
       expect( underTest.tableOptions.options['frozenColumns'] ).toBe( expectedFrozenColumns );
       expect( underTest.currentPageSize ).toBe( googleChartsTable.options.pageSize );
-      expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( reportItems, publisherSiteReportTableColumnNames );
+      expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( reportItems, siteReportTableColumnNames );
   });
 
   it('Method showReport SHOULD set correct publisher site data WHEN no error occurred and periodBase is conversionDate', () => {
@@ -231,25 +231,25 @@ describe('SiteReportComponent Test', () => {
       underTest.conversionStatuses = selectedStatuses;
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       spyOn( underTest, 'concatenatePublisherName').and.stub();
-      let publisherSiteReport: SiteReport = new SiteReport();
+      let siteReport: SiteReport = new SiteReport();
       let reportItems: SiteReportItem[] = [new SiteReportItem(), new SiteReportItem()];
       let summary: SiteReportItem = new SiteReportItem();
-      publisherSiteReport.reportItems = reportItems;
-      publisherSiteReport.totalReport = summary;
-      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.of( publisherSiteReport ) );
+      siteReport.reportItems = reportItems;
+      siteReport.totalReport = summary;
+      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.of( siteReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
       // when
       underTest.showReport();
 
       // then
-      expect( underTest.publisherSiteReportTableColumnNames ).toEqual( reportHeaderByConversionDate );
+      expect( underTest.siteReportTableColumnNames ).toEqual( reportHeaderByConversionDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
-      expect( mockReportService.getPublisherSiteReport ).toHaveBeenCalledWith( conditions, selectedStatuses );
+      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( conditions, selectedStatuses );
       expect( underTest.isFailed ).toBe( false );
   });
 
@@ -262,25 +262,25 @@ describe('SiteReportComponent Test', () => {
       underTest.conversionStatuses = selectedStatuses;
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       spyOn( underTest, 'concatenatePublisherName').and.stub();
-      let publisherSiteReport: SiteReport = new SiteReport();
+      let siteReport: SiteReport = new SiteReport();
       let reportItems: SiteReportItem[] = [new SiteReportItem(), new SiteReportItem()];
       let summary: SiteReportItem = new SiteReportItem();
-      publisherSiteReport.reportItems = reportItems;
-      publisherSiteReport.totalReport = summary;
-      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.of( publisherSiteReport ) );
+      siteReport.reportItems = reportItems;
+      siteReport.totalReport = summary;
+      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.of( siteReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
       // when
       underTest.showReport();
 
       // then
-      expect( underTest.publisherSiteReportTableColumnNames ).toEqual( reportHeaderByConfirmationDate );
+      expect( underTest.siteReportTableColumnNames ).toEqual( reportHeaderByConfirmationDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
-      expect( mockReportService.getPublisherSiteReport ).toHaveBeenCalledWith( conditions, selectedStatuses );
+      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( conditions, selectedStatuses );
       expect( underTest.isFailed ).toBe( false );
   });
 
@@ -291,11 +291,11 @@ describe('SiteReportComponent Test', () => {
       let selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
       underTest.conversionStatuses = selectedStatuses;
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let publisherSiteReport: SiteReport = new SiteReport();
+      let siteReport: SiteReport = new SiteReport();
       let reportItems: SiteReportItem[] = [new SiteReportItem(), new SiteReportItem()];
       let summary: SiteReportItem = new SiteReportItem();
-      publisherSiteReport.reportItems = reportItems;
-      publisherSiteReport.totalReport = summary;
+      siteReport.reportItems = reportItems;
+      siteReport.totalReport = summary;
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.throw( new Error() ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
@@ -306,7 +306,7 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.isFailed ).toBe( true );
       expect( underTest.isLoading ).toBe( false );
       expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
-      expect( mockReportService.getPublisherSiteReport ).toHaveBeenCalledWith( conditions, selectedStatuses );
+      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( conditions, selectedStatuses );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
   });
 
@@ -315,9 +315,9 @@ describe('SiteReportComponent Test', () => {
       underTest.conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
       underTest.reportItems = [ new SiteReportItem(), new SiteReportItem() ];
       underTest.summary = new SiteReportItem();
-      let publisherSiteReportItemsAndSummary: SiteReportItem[] = [ new SiteReportItem(), new SiteReportItem(), underTest.summary ];
-      let publisherSiteReportTableColumnNames = [];
-      underTest.publisherSiteReportTableColumnNames = publisherSiteReportTableColumnNames;
+      let siteReportItemsAndSummary: SiteReportItem[] = [ new SiteReportItem(), new SiteReportItem(), underTest.summary ];
+      let siteReportTableColumnNames = [];
+      underTest.siteReportTableColumnNames = siteReportTableColumnNames;
       spyOn( underTest, 'exportTableToCSV' ).and.stub();
       spyOn( mockLocalizationService, 'localize' ).and.returnValue( 'TOTAL' );
 
@@ -325,8 +325,8 @@ describe('SiteReportComponent Test', () => {
       underTest.exportReportToCSV();
 
       // then
-      expect( underTest.exportTableToCSV ).toHaveBeenCalledWith( publisherSiteReportItemsAndSummary,
-          publisherSiteReportTableColumnNames, underTest.conditions.fromDate, underTest.conditions.toDate,
+      expect( underTest.exportTableToCSV ).toHaveBeenCalledWith( siteReportItemsAndSummary,
+          siteReportTableColumnNames, underTest.conditions.fromDate, underTest.conditions.toDate,
           exportFileLocalizationNames.siteReport );
       expect( underTest.summary.siteName ).toBe( 'TOTAL:' );
   });

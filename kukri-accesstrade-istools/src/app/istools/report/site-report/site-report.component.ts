@@ -44,7 +44,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
     reportItems: SiteReportItem[];
     summary: SiteReportItem;
     tableOptions: GoogleTableOptions;
-    publisherSiteReportTableColumnNames: string[] = [];
+    siteReportTableColumnNames: string[] = [];
 
 
     conversionStatuses: Checkbox[] = [];
@@ -82,9 +82,9 @@ export class SiteReportComponent extends DateBasedReportComponent {
         let selectedStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.conversionStatuses );
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
-            this.publisherSiteReportTableColumnNames = reportHeaderByConversionDate;
+            this.siteReportTableColumnNames = reportHeaderByConversionDate;
         } else {
-            this.publisherSiteReportTableColumnNames = reportHeaderByConfirmationDate;
+            this.siteReportTableColumnNames = reportHeaderByConfirmationDate;
         }
 
         this.reportService.getSiteReport( this.conditions, selectedStatuses ).subscribe(
@@ -106,14 +106,14 @@ export class SiteReportComponent extends DateBasedReportComponent {
     }
 
     drawTable(): void {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.publisherSiteReportTableColumnNames );
+        this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.siteReportTableColumnNames );
         this.tableOptions.options[ 'frozenColumns' ] = 2;
         this.currentPageSize = this.tableOptions.options.pageSize;
     }
 
     exportReportToCSV(): void {
         this.summary.siteName = this.localizationService.localize( 'TOTAL' ) + ':';
-        this.exportTableToCSV( this.reportItems.concat( this.summary ), this.publisherSiteReportTableColumnNames,
+        this.exportTableToCSV( this.reportItems.concat( this.summary ), this.siteReportTableColumnNames,
             this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.siteReport );
     }
 

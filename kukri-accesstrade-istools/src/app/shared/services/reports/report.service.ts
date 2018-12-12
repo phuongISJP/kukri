@@ -138,7 +138,7 @@ export class ReportService {
 
     /**
      * Returns site report.
-     * @param {CampaignReportConditions} conditions - the report search condition
+     * @param {SiteReportConditions} conditions - the report search condition
      * @param {Checkbox[]} selectedStatuses - the selected statuses
      * @return site report
      */
