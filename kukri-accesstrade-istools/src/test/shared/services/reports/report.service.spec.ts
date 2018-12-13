@@ -962,7 +962,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
 
       // when
-      let actual = underTest.getDailyReport(conditions );
+      let actual = underTest.getDailyReport( conditions );
 
       // then
       actual.subscribe( value => {

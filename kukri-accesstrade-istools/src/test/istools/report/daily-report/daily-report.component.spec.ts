@@ -63,9 +63,7 @@ class MockSiteService {
 };
 
 class MockReportService {
-    getDailyReport( conditions: DailyReportConditions, selectedStatuses: Checkbox[],
-            selectedPublishers: string, selectedMerchants: string, selectedSites: string,
-            selectedCampaigns: string ):
+    getDailyReport( conditions: DailyReportConditions ):
         Observable<DailyReport[]> { return Observable.of( null ); };
 };
 
