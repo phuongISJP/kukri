@@ -1,6 +1,6 @@
 import { BaseReportConditions } from "../base-report-conditions.model";
 
-export class PublisherSiteReportConditions extends BaseReportConditions {
+export class SiteReportConditions extends BaseReportConditions {
     public fromDate: string;
     public toDate: string;
     public selectedSiteTypes: string;

@@ -16,7 +16,7 @@ import {
 import {
     conversionStatusNames as CONVERSION_STATUS_NAMES,
     exportFileLocalizationNames,
-    monthlyReportMaxDays,
+    maxPeriodDays,
     periodBase as PERIOD_BASE,
     reportHeaderByConfirmationDate,
     reportHeaderByConversionDate,
@@ -26,9 +26,9 @@ import { DateBasedReportComponent } from "../date-based-report.component";
 import {
     Checkbox,
     GoogleTableOptions,
-    PublisherSiteReport,
-    PublisherSiteReportConditions,
-    PublisherSiteReportItem
+    SiteReport,
+    SiteReportConditions,
+    SiteReportItem
 } from "../../../shared/models/";
 import { CheckboxFilterPipe, SiteStatusIconClassPipe, ItemValuesPipe } from "../../../shared/pipes/";
 
@@ -37,15 +37,15 @@ import { CheckboxFilterPipe, SiteStatusIconClassPipe, ItemValuesPipe } from "../
 } )
 
 export class SiteReportComponent extends DateBasedReportComponent {
-    conditions: PublisherSiteReportConditions;
+    conditions: SiteReportConditions;
     periodBase = PERIOD_BASE;
     conversionStatusNames = CONVERSION_STATUS_NAMES;
 
     // Google charts table
-    reportItems: PublisherSiteReportItem[];
-    summary: PublisherSiteReportItem;
+    reportItems: SiteReportItem[];
+    summary: SiteReportItem;
     tableOptions: GoogleTableOptions;
-    publisherSiteReportTableColumnNames: string[] = [];
+    siteReportTableColumnNames: string[] = [];
 
     conversionStatuses: Checkbox[] = [];
     currentPageSize: number;
@@ -72,9 +72,9 @@ export class SiteReportComponent extends DateBasedReportComponent {
 
     ngOnInit(): void {
         this.initConditions();
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxPeriodDays );
         this.loadSiteTypes();
         this.loadCategories();
-        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, monthlyReportMaxDays );
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
     }
 
@@ -90,16 +90,16 @@ export class SiteReportComponent extends DateBasedReportComponent {
             this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
-            this.publisherSiteReportTableColumnNames = reportHeaderByConversionDate;
+            this.siteReportTableColumnNames = reportHeaderByConversionDate;
         } else {
-            this.publisherSiteReportTableColumnNames = reportHeaderByConfirmationDate;
+            this.siteReportTableColumnNames = reportHeaderByConfirmationDate;
         }
 
-        this.reportService.getPublisherSiteReport( this.conditions, selectedStatuses ).subscribe(
-            ( report: PublisherSiteReport ) => {
+        this.reportService.getSiteReport( this.conditions, selectedStatuses ).subscribe(
+            ( report: SiteReport ) => {
                 this.isLoading = false;
                 this.reportItems = report.reportItems;
-                this.summary = report.totalReport;
+                this.summary = report.summary;
                 this.concatenatePublisherName();
                 this.drawTable();
             },
@@ -114,25 +114,25 @@ export class SiteReportComponent extends DateBasedReportComponent {
     }
 
     drawTable(): void {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.publisherSiteReportTableColumnNames );
+        this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.siteReportTableColumnNames );
         this.tableOptions.options[ 'frozenColumns' ] = 2;
         this.currentPageSize = this.tableOptions.options.pageSize;
     }
 
     exportReportToCSV(): void {
         this.summary.siteName = this.localizationService.localize( 'TOTAL' ) + ':';
-        this.exportTableToCSV( this.reportItems.concat( this.summary ), this.publisherSiteReportTableColumnNames,
-            this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.publisherSiteReport );
+        this.exportTableToCSV( this.reportItems.concat( this.summary ), this.siteReportTableColumnNames,
+            this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.siteReport );
     }
 
     initConditions(): void {
         let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
         let toDate: string = this.momentService.getDateToday();
-        this.conditions = new PublisherSiteReportConditions( fromDate, toDate );
+        this.conditions = new SiteReportConditions( fromDate, toDate );
     }
 
-    initDateRangePicker( fromDate: string, toDate: string, dailyReportMaxDays: number ): void {
-        this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, dailyReportMaxDays );
+    initDateRangePicker( fromDate: string, toDate: string, maxPeriodDays: number ): void {
+        this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, maxPeriodDays );
     }
 
     setTablePageSize( size: number ): void {

@@ -5,7 +5,7 @@ import {
     exportFileLocalizationNames,
     campaignReportTableColumnNamesByConversionDate,
     campaignReportTableColumnNamesByConfirmationDate,
-    monthlyReportMaxDays,
+    maxPeriodDays,
     apiParamValueSeparator
 } from '../../../shared/constants';
 import {
@@ -79,7 +79,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
 
     ngOnInit(): void {
         this.initConditions();
-        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, monthlyReportMaxDays );
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxPeriodDays );
 
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
     }

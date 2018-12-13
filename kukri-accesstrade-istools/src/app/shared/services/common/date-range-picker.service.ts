@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { reportMinDate, monthlyReportMaxDays } from '../../constants';
+import { reportMinDate, maxPeriodDays } from '../../constants';
 import { MomentService } from '../../services/common/moment.service';
 
 @Injectable()
@@ -14,7 +14,7 @@ export class DateRangePickerService {
      * @param {number} Maximum range date.
      * @return {any} Date range picker settings
      */
-    generateOptions( startDate: string, endDate: string, dailyReportMaxDays: number ): any {
+    generateOptions( startDate: string, endDate: string, maxPeriodDays: number ): any {
         const momentDateToday: any = this.momentService.getMoment();
 
         return {
@@ -25,7 +25,7 @@ export class DateRangePickerService {
                 minDate: this.momentService.getMomentDate( reportMinDate ),
                 maxDate: momentDateToday,
                 dateLimit: {
-                    days: dailyReportMaxDays
+                    days: maxPeriodDays
                 },
                 ranges: {
                     "Today": [momentDateToday, momentDateToday],
@@ -68,7 +68,7 @@ export class DateRangePickerService {
                 minDate: this.momentService.getMomentDate( reportMinDate ),
                 maxDate: momentDateToday,
                 dateLimit: {
-                    days: monthlyReportMaxDays
+                    days: maxPeriodDays
                 },
                 ranges: {
                     "Last 12 months": [this.momentService.getMomentStartDateOfLatestMonths( 11 ), momentDateToday],
