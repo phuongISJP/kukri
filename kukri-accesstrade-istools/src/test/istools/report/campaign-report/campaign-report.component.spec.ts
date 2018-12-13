@@ -347,6 +347,7 @@ describe('CampaignReportComponent Test', () => {
       let campaignReportTableColumnNames = [];
       underTest.campaignReportTableColumnNames = campaignReportTableColumnNames;
       spyOn( underTest, 'exportTableToCSV' ).and.stub();
+      spyOn( mockLocalizationService, 'localize' ).and.returnValue( 'TOTAL' );
 
       // when
       underTest.exportCampaignReportToCSV();
