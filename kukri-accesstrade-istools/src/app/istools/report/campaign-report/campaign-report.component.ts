@@ -131,10 +131,9 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     }
 
     exportCampaignReportToCSV() : void {
-        this.summary.campaignId = 'TOTAL:';
-        this.reportItems.push(this.summary);
-        this.exportTableToCSV(this.reportItems, this.campaignReportTableColumnNames,
-                this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.campaignReport);
+        this.summary.campaignId = this.localizationService.localize( 'TOTAL' ) + ':';
+        this.exportTableToCSV( this.reportItems.concat( this.summary ), this.campaignReportTableColumnNames,
+            this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.campaignReport );
     }
 
     toggleConversion( targetConversionIndex: string ): void {
