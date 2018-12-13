@@ -986,6 +986,7 @@ describe('ReportService Test', () => {
         let parameters: string[] = [ 'fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
             'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
             'periodBase=CONVERSION_DATE' ];
+        spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
 
         spyOn( underTest, 'createDateParameter' ).and.callFake( function ( arg ) {
             if ( arg === fromDate ) {
@@ -994,11 +995,6 @@ describe('ReportService Test', () => {
                 return toDateParameter;
             }
         } );
-        spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createPublisherIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createMerchantIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSiteIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
 
         // when
         let actual = underTest.getSiteReport( conditions, selectedStatuses );
@@ -1009,10 +1005,6 @@ describe('ReportService Test', () => {
         } );
 
         expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
-        expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, '', parameters );
-        expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, '', parameters );
-        expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, '', parameters );
-        expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, '', parameters );
     } );
 
     it( 'Method getSiteReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
@@ -1027,9 +1019,10 @@ describe('ReportService Test', () => {
         let selectedStatuses = [];
         let expected = '/v1/staff/reports/site?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
             + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
-        let parameters: string[] = [ 'fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+        let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
             'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
-            'periodBase=CONFIRMATION_DATE' ];
+            'periodBase=CONFIRMATION_DATE'];
+        spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
 
         spyOn( underTest, 'createDateParameter' ).and.callFake( function ( arg ) {
             if ( arg === fromDate ) {
@@ -1038,11 +1031,6 @@ describe('ReportService Test', () => {
                 return toDateParameter;
             }
         } );
-        spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createPublisherIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createMerchantIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSiteIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
 
         // when
         let actual = underTest.getSiteReport( conditions, selectedStatuses );
@@ -1051,12 +1039,7 @@ describe('ReportService Test', () => {
         actual.subscribe( value => {
             Assert.assertSame( expected, value );
         } );
-
         expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
-        expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, '', parameters );
-        expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, '', parameters );
-        expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, '', parameters );
-        expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, '', parameters );
     } );
 
     it('Method roundNumericReportData SHOULD return correct rounded number WHEN called', () => {

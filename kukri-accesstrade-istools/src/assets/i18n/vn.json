@@ -95,7 +95,7 @@
   "__CONSTANT__": "",
   "CampaignReport {}": "Campaign Report {{periodFrom}}-{{periodTo}}",
   "DailyReport {}": "Daily Report {{periodFrom}}-{{periodTo}}",
-  "PartnerSiteReport {}": "PartnerSiteReport {{periodFrom}}-{{periodTo}}",
+  "PublisherSiteReport {}": "PublisherSiteReport {{periodFrom}}-{{periodTo}}",
 
   "Publisher Site Report": "Publisher Site Report",
   "Publisher Site Type": "Publisher Site Type",
