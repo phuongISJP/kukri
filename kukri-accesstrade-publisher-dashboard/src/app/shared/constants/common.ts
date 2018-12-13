@@ -2,7 +2,7 @@ import { TRANSLATIONS_FORMAT } from '@angular/core';
 import { env } from '../../../environments/environment';
 
 export const i18nOptionsBase: Object[] = [{ provide: TRANSLATIONS_FORMAT, useValue: 'xlf' }];
-export const termsOfServiceUrl: string = 'https://s3-ap-southeast-1.amazonaws.com/termsOfService.accesstrade/';
+export const termsOfServiceUrl: string = 'http://accesstrade.global/tos/';
 export const datePipeMonthFormat: string = 'MMM y';
 export const availableLanguages = [
 {"name": "en", "value": "English"}, 
