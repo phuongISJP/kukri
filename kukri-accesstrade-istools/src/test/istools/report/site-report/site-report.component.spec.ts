@@ -203,7 +203,7 @@ describe('SiteReportComponent Test', () => {
 
   it('Method drawTable SHOULD create correct tableOptions and set currentPageSize WHEN called', () => {
       // given
-      let reportItems: SiteReportItem[];
+      let reportItems: SiteReportItem[] = [];
       underTest.reportItems = reportItems;
       let siteReportTableColumnNames: string[] = [];
       underTest.siteReportTableColumnNames = siteReportTableColumnNames;
