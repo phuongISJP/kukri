@@ -16,7 +16,7 @@ import {
 import {
     conversionStatusNames as CONVERSION_STATUS_NAMES,
     exportFileLocalizationNames,
-    maxPeriodDays,
+    maxOneYearPeriod,
     periodBase as PERIOD_BASE,
     reportHeaderByConfirmationDate,
     reportHeaderByConversionDate
@@ -71,7 +71,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
 
     ngOnInit(): void {
         this.initConditions();
-        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxPeriodDays );
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
 
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
     }

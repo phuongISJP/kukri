@@ -37,7 +37,7 @@ export module deviceTypeNames{
 
 export const defaultPeriodForDailyReport: number = 6;
 export const dailyReportMaxDays: number = 180;
-export const maxPeriodDays: number = 365;
+export const maxOneYearPeriod: number = 365;
 export const monthlyReportDefaultFromMonthsBefore: number = 11;
 export const reportMinDate: string = '2013-01-01';
 
