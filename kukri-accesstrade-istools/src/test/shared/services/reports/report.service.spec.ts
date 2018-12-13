@@ -978,7 +978,7 @@ describe('ReportService Test', () => {
         let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
         let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
         let conditions: SiteReportConditions =
-            new ConversionReportConditions( fromDate, toDate );
+            new SiteReportConditions( fromDate, toDate );
         conditions.selectedPeriodBase = 'CONVERSION_DATE';
         let selectedStatuses = [];
         let expected = '/v1/staff/reports/site?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
@@ -1014,7 +1014,7 @@ describe('ReportService Test', () => {
         let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
         let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
         let conditions: SiteReportConditions =
-            new ConversionReportConditions( fromDate, toDate );
+            new SiteReportConditions( fromDate, toDate );
         conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
         let selectedStatuses = [];
         let expected = '/v1/staff/reports/site?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
