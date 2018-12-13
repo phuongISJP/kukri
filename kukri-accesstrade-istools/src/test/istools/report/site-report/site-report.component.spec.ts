@@ -235,7 +235,7 @@ describe('SiteReportComponent Test', () => {
       let reportItems: SiteReportItem[] = [new SiteReportItem(), new SiteReportItem()];
       let summary: SiteReportItem = new SiteReportItem();
       siteReport.reportItems = reportItems;
-      siteReport.totalReport = summary;
+      siteReport.summary = summary;
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.of( siteReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
@@ -266,7 +266,7 @@ describe('SiteReportComponent Test', () => {
       let reportItems: SiteReportItem[] = [new SiteReportItem(), new SiteReportItem()];
       let summary: SiteReportItem = new SiteReportItem();
       siteReport.reportItems = reportItems;
-      siteReport.totalReport = summary;
+      siteReport.summary = summary;
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.of( siteReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
@@ -295,7 +295,7 @@ describe('SiteReportComponent Test', () => {
       let reportItems: SiteReportItem[] = [new SiteReportItem(), new SiteReportItem()];
       let summary: SiteReportItem = new SiteReportItem();
       siteReport.reportItems = reportItems;
-      siteReport.totalReport = summary;
+      siteReport.summary = summary;
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.throw( new Error() ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 

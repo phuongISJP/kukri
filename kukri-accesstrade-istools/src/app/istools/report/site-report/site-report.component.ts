@@ -91,7 +91,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
             ( report: SiteReport ) => {
                 this.isLoading = false;
                 this.reportItems = report.reportItems;
-                this.summary = report.totalReport;
+                this.summary = report.summary;
                 this.concatenatePublisherName();
                 this.drawTable();
             },
