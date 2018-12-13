@@ -71,41 +71,6 @@ export class ReportService {
     }
 
     /**
-     * returns campaign report.
-     * @param {CampaignReportConditions} conditions - the report search condition
-     * @param {string} selectedSiteTypes - the selected site types
-     * @param {string} selectedSiteCategories - the selected site categories
-     * @param {Checkbox[]} selectedCampaignTypes - the selected campaign types
-     * @param {string} selectedCampaignCategories - the selected campaign categories
-     * @param {Checkbox[]} selectedCampaignStatuses - the selected campaign statuses
-     * @param {Checkbox[]} selectedStatuses - the selected statuses
-     * @return campaign report
-     */
-    getCampaignReport( conditions: CampaignReportConditions, selectedSiteTypes: string,
-            selectedSiteCategories: string, selectedCampaignTypes: Checkbox[],
-            selectedCampaignCategories: string, selectedCampaignStatuses: Checkbox[],
-            selectedStatuses: Checkbox[] ): Observable<CampaignReport> {
-        let parameters: string[] = [
-            `fromDate=` + this.createDateParameter( conditions.fromDate ),
-            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
-            `periodBase=${conditions.selectedPeriodBase}`];
-
-        this.createSiteTypesParameter( selectedSiteTypes, parameters );
-
-        this.createSiteCategoriesParameter( selectedSiteCategories, parameters );
-
-        this.createSelectedCampaignTypesParameter( selectedCampaignTypes, parameters );
-
-        this.createCampaignCategoriesParameter( selectedCampaignCategories, parameters );
-
-        this.createSelectedCampaignStatusesParameter( selectedCampaignStatuses, parameters)
-
-        this.createSelectedStatusesParameter( selectedStatuses, parameters );
-
-        return this.apiService.getData( `/v1/staff/reports/campaign?${parameters.join( apiParamSeparator )}` );
-    }
-
-    /**
      * Returns daily report.
      * @param {DailyReportConditions} conditions - the report search condition
      * @param {Checkbox[]} selectedStatuses - the selected statuses
@@ -137,18 +102,53 @@ export class ReportService {
     }
 
     /**
+     * returns campaign report.
+     * @param {CampaignReportConditions} conditions - the report search condition
+     * @param {string} selectedSiteTypes - the selected site types
+     * @param {string} selectedSiteCategories - the selected site categories
+     * @param {Checkbox[]} selectedCampaignTypes - the selected campaign types
+     * @param {string} selectedCampaignCategories - the selected campaign categories
+     * @param {Checkbox[]} selectedCampaignStatuses - the selected campaign statuses
+     * @param {Checkbox[]} selectedStatuses - the selected statuses
+     * @return campaign report
+     */
+    getCampaignReport( conditions: CampaignReportConditions, selectedSiteTypes: string,
+                       selectedSiteCategories: string, selectedCampaignTypes: Checkbox[],
+                       selectedCampaignCategories: string, selectedCampaignStatuses: Checkbox[],
+                       selectedStatuses: Checkbox[] ): Observable<CampaignReport> {
+        let parameters: string[] = [
+            `fromDate=` + this.createDateParameter( conditions.fromDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
+            `periodBase=${conditions.selectedPeriodBase}`];
+
+        this.createSiteTypesParameter( selectedSiteTypes, parameters );
+
+        this.createSiteCategoriesParameter( selectedSiteCategories, parameters );
+
+        this.createSelectedCampaignTypesParameter( selectedCampaignTypes, parameters );
+
+        this.createCampaignCategoriesParameter( selectedCampaignCategories, parameters );
+
+        this.createSelectedCampaignStatusesParameter( selectedCampaignStatuses, parameters)
+
+        this.createSelectedStatusesParameter( selectedStatuses, parameters );
+
+        return this.apiService.getData( `/v1/staff/reports/campaign?${parameters.join( apiParamSeparator )}` );
+    }
+
+    /**
      * Returns site report.
      * @param {SiteReportConditions} conditions - the report search condition
      * @param {Checkbox[]} selectedStatuses - the selected statuses
      * @return site report
      */
-    getSiteReport( conditions: SiteReportConditions, selectedStatuses: Checkbox[] ): Observable<SiteReport> {
+    getSiteReport( conditions: SiteReportConditions ): Observable<SiteReport> {
         let parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
             `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
             `periodBase=${conditions.selectedPeriodBase}` ];
 
-        this.createSelectedStatusesParameter( selectedStatuses, parameters );
+        this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
 
         return this.apiService.getData( `/v1/staff/reports/site?${parameters.join( apiParamSeparator )}` );
     }

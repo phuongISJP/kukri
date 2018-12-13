@@ -79,7 +79,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
     showReport() {
         this.isLoading = true;
         this.isFailed = false;
-        let selectedStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.conversionStatuses );
+        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.siteReportTableColumnNames = reportHeaderByConversionDate;
@@ -87,7 +87,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
             this.siteReportTableColumnNames = reportHeaderByConfirmationDate;
         }
 
-        this.reportService.getSiteReport( this.conditions, selectedStatuses ).subscribe(
+        this.reportService.getSiteReport( this.conditions ).subscribe(
             ( report: SiteReport ) => {
                 this.isLoading = false;
                 this.reportItems = report.reportItems;
