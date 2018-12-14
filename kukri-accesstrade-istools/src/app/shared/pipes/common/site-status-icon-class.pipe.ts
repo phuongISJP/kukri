@@ -16,6 +16,8 @@ export class SiteStatusIconClassPipe implements PipeTransform {
                 return siteStatusIconClass.reviewing;
             case siteStatus.rejected:
                 return siteStatusIconClass.rejected;
+            case siteStatus.deleted:
+                return siteStatusIconClass.deleted;
         }
     }
 }

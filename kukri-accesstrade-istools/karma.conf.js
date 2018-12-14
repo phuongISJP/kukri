@@ -34,7 +34,7 @@ module.exports = function (config) {
     port: 9876,
     colors: true,
     logLevel: config.LOG_INFO,
-    autoWatch: false,
+    autoWatch: true,
     browsers: ['ChromeNoSandBox'],
     customLaunchers: {
         ChromeNoSandBox: {
@@ -44,7 +44,7 @@ module.exports = function (config) {
             ]
         }
     },
-    singleRun: true,
+    singleRun: false,
     browserNoActivityTimeout: 10000,
     concurrency : 2
   });

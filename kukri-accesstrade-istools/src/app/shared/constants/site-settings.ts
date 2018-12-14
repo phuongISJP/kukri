@@ -51,11 +51,14 @@ export module siteStatus {
     export const approved: string = 'APPROVED';
     export const reviewing: string = 'REVIEWING';
     export const rejected: string = 'REJECTED';
+    export const deleted: string = 'DELETED';
 };
+
 export module siteStatusIconClass {
     export const approved: string = "ion-checkmark btn-success";
     export const reviewing: string = "ion-ios-clock btn-primary";
     export const rejected: string = "ion-close btn-danger";
+    export const deleted: string = "ion-close btn-default";
 };
 
 

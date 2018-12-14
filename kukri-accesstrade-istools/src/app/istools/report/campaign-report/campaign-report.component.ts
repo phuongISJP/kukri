@@ -5,7 +5,7 @@ import {
     exportFileLocalizationNames,
     campaignReportTableColumnNamesByConversionDate,
     campaignReportTableColumnNamesByConfirmationDate,
-    monthlyReportMaxDays,
+    maxOneYearPeriod,
     apiParamValueSeparator
 } from '../../../shared/constants';
 import {
@@ -79,7 +79,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
 
     ngOnInit(): void {
         this.initConditions();
-        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, monthlyReportMaxDays );
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
 
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
     }
@@ -133,7 +133,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     exportCampaignReportToCSV() : void {
         this.summary.campaignId = this.localizationService.localize( 'TOTAL' ) + ':';
         this.exportTableToCSV( this.reportItems.concat( this.summary ), this.campaignReportTableColumnNames,
-            this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.campaignReport );
+                this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.campaignReport );
     }
 
     toggleConversion( targetConversionIndex: string ): void {

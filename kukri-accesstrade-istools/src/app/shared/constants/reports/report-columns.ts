@@ -27,6 +27,20 @@ export enum reportColumnName {
     approvalRate
 };
 
+export enum siteReportColumnName {
+    siteId,
+    siteName,
+    siteType,
+    siteCategory,
+    siteUrl,
+    siteStatus,
+    publisherId,
+    publisherName,
+    publisherType,
+    publisherReferrerId,
+    mediaSource,
+}
+
 export const reportTableColumnNamesByConversionDate: string[] = [
     reportColumnName[reportColumnName.impressions],
     reportColumnName[reportColumnName.clicks],
@@ -92,6 +106,8 @@ export module reportColumnType {
         reportColumnName[reportColumnName.approvalRate]
     ];
     export const string: string[] = [
+        siteReportColumnName[siteReportColumnName.publisherId],
+        siteReportColumnName[siteReportColumnName.siteId],
         reportColumnName[reportColumnName.campaignId],
         reportColumnName[reportColumnName.campaignName],
         reportColumnName[reportColumnName.campaignStatus],

@@ -26,8 +26,8 @@ export class MockMomentService {
 };
 
 export class MockLocalizationService {
-    localize( message: string ): string {
-        return null;
+    localize(): string {
+        return "";
     }
 };
 

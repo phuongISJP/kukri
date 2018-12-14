@@ -1,0 +1,339 @@
+import { inject, TestBed } from '@angular/core/testing';
+import { Observable } from 'rxjs';
+import {
+    CampaignService,
+    CategoryService,
+    Checkbox,
+    CheckboxFilterPipe,
+    CheckboxService,
+    DateRangePickerService,
+    exportFileLocalizationNames,
+    FileService,
+    GoogleChartsService,
+    googleChartsTable,
+    GoogleTableOptions,
+    LocalizationService,
+    MerchantAccountService,
+    MomentService,
+    periodBase,
+    PublisherAccountService,
+    SiteReport,
+    SiteReportConditions,
+    SiteReportItem,
+    reportHeaderByConfirmationDate,
+    reportHeaderByConversionDate,
+    ReportService,
+    SiteService
+} from '../../../../app';
+import { SiteReportComponent } from "../../../../app/istools/report/site-report/site-report.component";
+
+class MockDateRangePickerService {
+}
+
+class MockCategoryService {
+
+}
+
+class MockMomentService {
+    getMomentStartDateOfThisMonth(): string {
+        return '';
+    }
+    getDateToday(): string {
+        return '';
+    }
+    formatDate( momentDate: any ) {
+        return '';
+    }
+};
+
+class MockLocalizationService {
+    localize(): string {
+        return "";
+    }
+};
+
+class MockFileService {
+    downloadCSVFile(data: (string[][] | {}), fileName: string): void {}
+};
+
+class MockCheckboxService {
+    initCheckboxes( array: string[] ): Checkbox[] {
+        return null;
+    }
+};
+
+class MockCheckboxFilterPipe {
+    transform( checkboxes: Checkbox[] ): Checkbox[] { return checkboxes; };
+};
+
+class MockMerchantAccountService {
+
+};
+
+class MockPublisherAccountService {
+
+};
+
+class MockCampaignService {
+
+};
+
+class MockSiteService {
+
+};
+
+class MockReportService {
+    getSiteReport( conditions: SiteReportConditions, selectedStatuses: Checkbox[] ):
+        Observable<SiteReport[]> { return Observable.of( null ); };
+};
+
+class MockGoogleChartsService {
+    getTableOptions( report: any[], columnNames: string[], isPeriodComparison = false ): GoogleTableOptions {
+        return null;
+    }
+};
+
+describe('SiteReportComponent Test', () => {
+  let underTest: SiteReportComponent;
+  let mockDateRangePickerService = new MockDateRangePickerService();
+  let mockMomentService = new MockMomentService();
+  let mockLocalizationService = new MockLocalizationService();
+  let mockFileService = new MockFileService();
+  let mockCheckboxService = new MockCheckboxService();
+  let mockCheckboxFilterPipe = new MockCheckboxFilterPipe();
+  let mockMerchantAccountService = new MockMerchantAccountService();
+  let mockPublisherAccountService = new MockPublisherAccountService();
+  let mockCampaignService = new MockCampaignService();
+  let mockSiteService = new MockSiteService();
+  let mockReportService = new MockReportService();
+  let mockCategoryService = new MockCategoryService();
+  let mockGoogleChartsService = new MockGoogleChartsService();
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+        providers: [
+            { provide: DateRangePickerService, useValue: mockDateRangePickerService },
+            { provide: MomentService, useValue: mockMomentService },
+            { provide: LocalizationService, useValue: mockLocalizationService },
+            { provide: FileService, useValue: mockFileService },
+            { provide: CheckboxFilterPipe, useValue: mockCheckboxFilterPipe },
+            { provide: MerchantAccountService, useValue: mockMerchantAccountService },
+            { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+            { provide: CampaignService, useValue: mockCampaignService },
+            { provide: SiteService, useValue: mockSiteService },
+            { provide: ReportService, useValue: mockReportService },
+            { provide: CheckboxService, useValue: mockCheckboxService },
+            { provide: CategoryService, useValue: mockCategoryService },
+            { provide: GoogleChartsService, useValue: mockGoogleChartsService }
+            ]
+    });
+  });
+
+  beforeEach(inject([DateRangePickerService, MomentService, LocalizationService,
+                 FileService, CheckboxFilterPipe,
+                 MerchantAccountService, PublisherAccountService,
+                 CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService, CheckboxService],
+                 (dateRangePickerService: DateRangePickerService, momentService: MomentService, localizationService: LocalizationService,
+                     fileService: FileService, checkboxFilterPipe: CheckboxFilterPipe,
+                     merchantAccountService: MerchantAccountService, publisherAccountService: PublisherAccountService,
+                     campaignService: CampaignService, siteService: SiteService, reportService: ReportService,
+                     googleChartsService: GoogleChartsService, categoryService: CategoryService, checkboxService: CheckboxService) => {
+      underTest = new SiteReportComponent( dateRangePickerService, momentService, localizationService, fileService, checkboxFilterPipe, merchantAccountService, publisherAccountService, campaignService,
+              siteService, reportService, googleChartsService, categoryService, checkboxService);
+  }));
+
+  it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
+      // given
+      let startDateOfThisMonth = '1538319600000';
+      let fromDate = '2018-10-01';
+      let toDate = '2018-10-17';
+      spyOn( mockMomentService, 'getMomentStartDateOfThisMonth' ).and.returnValue( startDateOfThisMonth );
+      spyOn( mockMomentService, 'formatDate' ).and.returnValue( fromDate );
+      spyOn( mockMomentService, 'getDateToday' ).and.returnValue( toDate );
+
+      // when
+      underTest.initConditions();
+
+      // then
+      expect( fromDate ).toBe( underTest.conditions.fromDate );
+      expect( toDate ).toBe( underTest.conditions.toDate );
+
+      expect( mockMomentService.getMomentStartDateOfThisMonth ).toHaveBeenCalled();
+      expect( mockMomentService.formatDate ).toHaveBeenCalledWith( startDateOfThisMonth );
+      expect( mockMomentService.getDateToday ).toHaveBeenCalled();
+  });
+
+  it('Method ngOnInit SHOULD set report items WHEN called', () => {
+      // given
+      let checkboxes = [new Checkbox('a', true)];
+      let fromDate = '2018-01-01';
+      let toDate = '2018-01-31';
+      let days = 365;
+      underTest.conditions = new SiteReportConditions( fromDate, toDate );
+      spyOn( underTest, 'initConditions' ).and.stub();
+      spyOn( underTest, 'initDateRangePicker' ).and.stub();
+      spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
+
+      // when
+      underTest.ngOnInit();
+
+      // then
+      expect( underTest.initConditions ).toHaveBeenCalled();
+      expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, days );
+      expect( mockCheckboxService.initCheckboxes ).toHaveBeenCalledTimes( 1 );
+      expect( underTest.conversionStatuses ).toEqual( checkboxes );
+  });
+
+  it('Method setTablePageSize SHOULD set correct data WHEN called', () => {
+      // given
+      let expected = 15;
+      spyOn(underTest, 'drawTable').and.stub();
+
+      let googleTableOptions = new GoogleTableOptions();
+      googleTableOptions.options = [];
+      underTest.tableOptions = googleTableOptions;
+
+      // when
+      underTest.setTablePageSize( expected );
+
+      // then
+      expect( underTest.tableOptions.options.pageSize ).toBe( expected );
+      expect( underTest.drawTable ).toHaveBeenCalled();
+  });
+
+  it('Method drawTable SHOULD create correct tableOptions and set currentPageSize WHEN called', () => {
+      // given
+      let reportItems: SiteReportItem[] = [];
+      underTest.reportItems = reportItems;
+      let siteReportTableColumnNames: string[] = [];
+      underTest.siteReportTableColumnNames = siteReportTableColumnNames;
+      let expectedFrozenColumns = 2;
+      let googleTableOptions = new GoogleTableOptions();
+      googleTableOptions.options = googleChartsTable.options;
+
+      spyOn( mockGoogleChartsService, 'getTableOptions' ).and.returnValue( googleTableOptions );
+
+      // when
+      underTest.drawTable();
+
+      // then
+      expect( underTest.tableOptions ).toBe( googleTableOptions );
+      expect( underTest.tableOptions.options['frozenColumns'] ).toBe( expectedFrozenColumns );
+      expect( underTest.currentPageSize ).toBe( googleChartsTable.options.pageSize );
+      expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( reportItems, siteReportTableColumnNames );
+  });
+
+  it('Method showReport SHOULD set correct publisher site data WHEN no error occurred and periodBase is conversionDate', () => {
+      // given
+      let conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
+      underTest.conditions = conditions;
+      conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+      spyOn( underTest, 'concatenatePublisherName').and.stub();
+      let siteReport: SiteReport = new SiteReport();
+      let reportItems: SiteReportItem[] = [new SiteReportItem(), new SiteReportItem()];
+      let summary: SiteReportItem = new SiteReportItem();
+      siteReport.reportItems = reportItems;
+      siteReport.summary = summary;
+      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.of( siteReport ) );
+      spyOn( underTest, 'drawTable' ).and.stub();
+
+      // when
+      underTest.showReport();
+
+      // then
+      expect( underTest.siteReportTableColumnNames ).toEqual( reportHeaderByConversionDate );
+      expect( underTest.reportItems ).toEqual( reportItems );
+      expect( underTest.summary ).toEqual( summary );
+      expect( underTest.drawTable ).toHaveBeenCalled();
+      expect( underTest.isLoading ).toBe( false );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( conditions.selectedStatuses );
+      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( conditions );
+      expect( underTest.isFailed ).toBe( false );
+  });
+
+  it('Method showReport SHOULD set correct publisher site data WHEN no error occured and periodBase is confirmationDate', () => {
+      // given
+      let conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
+      conditions.selectedPeriodBase = periodBase.confirmationDate;
+      underTest.conditions = conditions;
+      conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+      spyOn( underTest, 'concatenatePublisherName').and.stub();
+      let siteReport: SiteReport = new SiteReport();
+      let reportItems: SiteReportItem[] = [new SiteReportItem(), new SiteReportItem()];
+      let summary: SiteReportItem = new SiteReportItem();
+      siteReport.reportItems = reportItems;
+      siteReport.summary = summary;
+      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.of( siteReport ) );
+      spyOn( underTest, 'drawTable' ).and.stub();
+
+      // when
+      underTest.showReport();
+
+      // then
+      expect( underTest.siteReportTableColumnNames ).toEqual( reportHeaderByConfirmationDate );
+      expect( underTest.reportItems ).toEqual( reportItems );
+      expect( underTest.summary ).toEqual( summary );
+      expect( underTest.drawTable ).toHaveBeenCalled();
+      expect( underTest.isLoading ).toBe( false );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( conditions.selectedStatuses );
+      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( conditions );
+      expect( underTest.isFailed ).toBe( false );
+  });
+
+  it('Method showReport SHOULD set true on failed WHEN error occurred', () => {
+      // given
+      let conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
+      underTest.conditions = conditions;
+      conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.throw( new Error() ) );
+      spyOn( underTest, 'drawTable' ).and.stub();
+
+      // when
+      underTest.showReport();
+
+      // then
+      expect( underTest.isFailed ).toBe( true );
+      expect( underTest.isLoading ).toBe( false );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( conditions.selectedStatuses );
+      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( conditions );
+      expect( underTest.drawTable ).not.toHaveBeenCalled();
+  });
+
+  it('Method exportReportToCSV SHOULD call exportTableToCSV WHEN called', () => {
+      // give
+      underTest.conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
+      underTest.reportItems = [ new SiteReportItem(), new SiteReportItem() ];
+      underTest.summary = new SiteReportItem();
+      let siteReportItemsAndSummary: SiteReportItem[] = [ new SiteReportItem(), new SiteReportItem(), underTest.summary ];
+      let siteReportTableColumnNames = [];
+      underTest.siteReportTableColumnNames = siteReportTableColumnNames;
+      spyOn( underTest, 'exportTableToCSV' ).and.stub();
+      spyOn( mockLocalizationService, 'localize' ).and.returnValue( 'TOTAL' );
+
+      // when
+      underTest.exportReportToCSV();
+
+      // then
+      expect( underTest.exportTableToCSV ).toHaveBeenCalledWith( siteReportItemsAndSummary,
+          siteReportTableColumnNames, underTest.conditions.fromDate, underTest.conditions.toDate,
+          exportFileLocalizationNames.siteReport );
+      expect( underTest.summary.siteName ).toBe( 'TOTAL:' );
+  });
+
+    it('Method concatenatePublisherName SHOULD set the publisher name correctly WHEN called', () => {
+        // give
+        let reportItem: SiteReportItem = new SiteReportItem();
+        reportItem.publisherLastName = "last";
+        reportItem.publisherFirstName = "first";
+        underTest.reportItems = [ reportItem ];
+
+        // when
+        underTest.concatenatePublisherName();
+
+        // then
+        expect(reportItem.publisherName).toBe( 'first last');
+    });
+});
