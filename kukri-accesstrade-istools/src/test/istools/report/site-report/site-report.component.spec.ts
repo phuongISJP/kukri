@@ -288,11 +288,6 @@ describe('SiteReportComponent Test', () => {
       underTest.conditions = conditions;
       conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let siteReport: SiteReport = new SiteReport();
-      let reportItems: SiteReportItem[] = [new SiteReportItem(), new SiteReportItem()];
-      let summary: SiteReportItem = new SiteReportItem();
-      siteReport.reportItems = reportItems;
-      siteReport.summary = summary;
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.throw( new Error() ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
