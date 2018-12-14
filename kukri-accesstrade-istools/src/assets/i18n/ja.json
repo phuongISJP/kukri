@@ -1,6 +1,7 @@
 {
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "成果レポート",
+  "Daily Report": "Daily Report",
   "Period": "期間",
   "Date Type": "日付タイプ",
   "Conversion Date": "発生日",
@@ -25,6 +26,7 @@
   "Page size": "1ページのデータ数",
   "No report data is available for these criteria at the moment.": "参照できるレポートデータはありません。",
   "Failed to show conversion report.": "成果レポート参照に失敗しました。",
+  "Failed to show daily report.": "Failed to show daily report.",
   "Click Time": "クリック日",
   "Conversion Time": "成果日時",
   "Confirmation Time": "確定日時",

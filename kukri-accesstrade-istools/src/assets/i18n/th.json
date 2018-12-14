@@ -1,6 +1,7 @@
 {
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "รายงาน conversion",
+  "Daily Report": "Daily Report",
   "Period": "ระยะเวลา",
   "Date Type": "แสดงรายงาน",
   "Conversion Date": "วันที่เกิดผล",
@@ -25,6 +26,7 @@
   "Page size": "ขนาดของหน้า",
   "No report data is available for these criteria at the moment.": "ไม่พบการรายงานข้อมูลในขณะนี้",
   "Failed to show conversion report.": "การแสดงการเปลี่ยนแปลงล้มเหลว",
+  "Failed to show daily report.": "Failed to show daily report.",
   "Click Time": "เวลาคลิก",
   "Conversion Time": "เวลาที่เกิดผล",
   "Confirmation Time": "เวลาการอนุมัติ",
