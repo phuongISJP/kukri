@@ -1,7 +1,16 @@
-import { TestBed, inject } from '@angular/core/testing';
-import { ReportService, ApiService, LocalizationService, CheckboxNamesPipe,
-    ConversionReportConditions, Checkbox, CampaignReportConditions, MomentService,
-    DailyReportConditions } from '../../../../app';
+import { inject, TestBed } from '@angular/core/testing';
+import {
+    ApiService,
+    CampaignReportConditions,
+    Checkbox,
+    CheckboxNamesPipe,
+    ConversionReportConditions,
+    DailyReportConditions,
+    LocalizationService,
+    MomentService,
+    ReportService,
+    SiteReportConditions
+} from '../../../../app';
 import * as momentTz from 'moment-timezone';
 import { Observable } from 'rxjs/Observable';
 import { Assert } from '../../../assert';
@@ -881,7 +890,7 @@ describe('ReportService Test', () => {
       let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
       let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
       let conditions: DailyReportConditions =
-          new ConversionReportConditions( fromDate, toDate );
+          new DailyReportConditions( fromDate, toDate );
       conditions.selectedPeriodBase = 'CONVERSION_DATE';
       let selectedStatuses = [];
       let expected = '/v1/staff/reports/daily?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
@@ -962,7 +971,78 @@ describe('ReportService Test', () => {
       expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, '', parameters );
   });
 
-  it('Method roundNumericReportData SHOULD return correct rounded number WHEN called', () => {
+    it( 'Method getSiteReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
+        // given
+        let fromDate = '2018-07-01';
+        let toDate = '2018-07-31';
+        let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+        let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+        let conditions: SiteReportConditions =
+            new SiteReportConditions( fromDate, toDate );
+        conditions.selectedPeriodBase = 'CONVERSION_DATE';
+        conditions.selectedStatuses = [];
+        let expected = '/v1/staff/reports/site?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+            + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
+        let parameters: string[] = [ 'fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+            'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
+            'periodBase=CONVERSION_DATE' ];
+        spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+
+        spyOn( underTest, 'createDateParameter' ).and.callFake( function ( arg ) {
+            if ( arg === fromDate ) {
+                return fromDateParameter;
+            } else if ( arg === toDate ) {
+                return toDateParameter;
+            }
+        } );
+
+        // when
+        let actual = underTest.getSiteReport( conditions );
+
+        // then
+        actual.subscribe( value => {
+            Assert.assertSame( expected, value );
+        } );
+
+        expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( conditions.selectedStatuses, parameters );
+    } );
+
+    it( 'Method getSiteReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
+        // given
+        let fromDate = '2018-07-01';
+        let toDate = '2018-07-31';
+        let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+        let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+        let conditions: SiteReportConditions =
+            new SiteReportConditions( fromDate, toDate );
+        conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
+        conditions.selectedStatuses = [];
+        let expected = '/v1/staff/reports/site?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+            + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
+        let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+            'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
+            'periodBase=CONFIRMATION_DATE'];
+        spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+
+        spyOn( underTest, 'createDateParameter' ).and.callFake( function ( arg ) {
+            if ( arg === fromDate ) {
+                return fromDateParameter;
+            } else if ( arg === toDate ) {
+                return toDateParameter;
+            }
+        } );
+
+        // when
+        let actual = underTest.getSiteReport( conditions );
+
+        // then
+        actual.subscribe( value => {
+            Assert.assertSame( expected, value );
+        } );
+        expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( conditions.selectedStatuses, parameters );
+    } );
+
+    it('Method roundNumericReportData SHOULD return correct rounded number WHEN called', () => {
       // given
       let report: { [index: number]: Object } = { 0: { conversionId: 123456, id: 'someProductId',
           rate: 15.12345, productConversionId: 123456 } };

@@ -1,10 +1,18 @@
 import { BaseReportComponent } from './base-report.component';
-import { DateRangePickerService, MomentService, MerchantAccountService,
-    PublisherAccountService, CampaignService,
-    SiteService, ReportService, GoogleChartsService,
-    CategoryService, CheckboxService } from '../../shared/services';
-import { LocalizationService } from '../../shared/services/common/localization.service';
-import { FileService } from '../../shared/services/common/file.service';
+import {
+    CampaignService,
+    CategoryService,
+    CheckboxService,
+    DateRangePickerService,
+    FileService,
+    GoogleChartsService,
+    LocalizationService,
+    MerchantAccountService,
+    MomentService,
+    PublisherAccountService,
+    ReportService,
+    SiteService
+} from '../../shared/services';
 
 export class DateBasedReportComponent extends BaseReportComponent {
     dateRangePicker: any;
@@ -23,7 +31,7 @@ export class DateBasedReportComponent extends BaseReportComponent {
         protected reportService: ReportService,
         protected googleChartsService: GoogleChartsService,
         protected categoryService: CategoryService,
-        protected checkboxService: CheckboxService) {
+        protected checkboxService: CheckboxService ) {
         super( localizationService, fileService, merchantAccountService, publisherAccountService, campaignService, siteService, reportService, googleChartsService, categoryService, checkboxService );
     }
 

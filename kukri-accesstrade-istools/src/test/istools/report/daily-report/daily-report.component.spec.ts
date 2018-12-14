@@ -26,7 +26,9 @@ export class MockMomentService {
 };
 
 export class MockLocalizationService {
-
+    localize(): string {
+        return "";
+    }
 };
 
 export class MockFileService {
@@ -124,8 +126,7 @@ describe('DailyReportComponent Test', () => {
                      fs: FileService, cs: CheckboxService, cfp: CheckboxFilterPipe,
                      ivp: ItemValuesPipe, mas: MerchantAccountService,
                      pas: PublisherAccountService, mcs: CampaignService,
-                     pss: SiteService, rs: ReportService, gcs: GoogleChartsService
-                     , ctgrys: CategoryService) => {
+                     pss: SiteService, rs: ReportService, gcs: GoogleChartsService, ctgrys: CategoryService) => {
       underTest = new DailyReportComponent(dps, ms, ls, fs, cs, cfp, ivp, mas, pas, mcs,
               pss, rs, gcs, ctgrys);
   }));
@@ -375,6 +376,7 @@ describe('DailyReportComponent Test', () => {
       let dailyReportTableColumnNames = [];
       underTest.dailyReportTableColumnNames = dailyReportTableColumnNames;
       spyOn( underTest, 'exportTableToCSV' ).and.stub();
+      spyOn( mockLocalizationService, 'localize').and.returnValue('TOTAL');
 
       // when
       underTest.exportDailyReportToCSV();
