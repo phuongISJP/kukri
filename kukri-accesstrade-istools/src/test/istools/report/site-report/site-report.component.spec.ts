@@ -217,7 +217,7 @@ describe('SiteReportComponent Test', () => {
 
   it('Method drawTable SHOULD create correct tableOptions and set currentPageSize WHEN called', () => {
       // given
-      let reportItems: SiteReportItem[];
+      let reportItems: SiteReportItem[] = [];
       underTest.reportItems = reportItems;
       let siteReportTableColumnNames: string[] = [];
       underTest.siteReportTableColumnNames = siteReportTableColumnNames;
@@ -242,9 +242,8 @@ describe('SiteReportComponent Test', () => {
       const conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
       setUpSiteTypeAndSiteCategoriesConditions();
-      const selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
-      underTest.conversionStatuses = selectedStatuses;
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+      underTest.conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       const siteReport: SiteReport = new SiteReport();
       const reportItems: SiteReportItem[] = [new SiteReportItem(), new SiteReportItem()];
@@ -265,8 +264,8 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
-      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
-      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions, selectedStatuses );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.conditions.selectedStatuses );
+      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions );
       expect( underTest.isFailed ).toBe( false );
   });
 
@@ -277,8 +276,7 @@ describe('SiteReportComponent Test', () => {
       underTest.conditions = conditions;
       setUpSiteTypeAndSiteCategoriesConditions();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
-      const selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
-      underTest.conversionStatuses = selectedStatuses;
+      underTest.conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       const siteReport: SiteReport = new SiteReport();
       const reportItems: SiteReportItem[] = [new SiteReportItem(), new SiteReportItem()];
@@ -299,8 +297,8 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
-      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
-      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions, selectedStatuses );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.conditions.selectedStatuses );
+      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions );
       expect( underTest.isFailed ).toBe( false );
   });
 
@@ -310,8 +308,7 @@ describe('SiteReportComponent Test', () => {
       underTest.conditions = conditions;
       setUpSiteTypeAndSiteCategoriesConditions();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
-      const selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
-      underTest.conversionStatuses = selectedStatuses;
+      conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.throw( new Error() ) );
       spyOn( underTest, 'drawTable' ).and.stub();
@@ -323,8 +320,8 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.isFailed ).toBe( true );
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
-      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
-      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions, selectedStatuses );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.conditions.selectedStatuses );
+      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
   });
 

@@ -16,7 +16,7 @@ import {
 import {
     conversionStatusNames as CONVERSION_STATUS_NAMES,
     exportFileLocalizationNames,
-    maxPeriodDays,
+    maxOneYearPeriod,
     periodBase as PERIOD_BASE,
     reportHeaderByConfirmationDate,
     reportHeaderByConversionDate,
@@ -72,7 +72,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
 
     ngOnInit(): void {
         this.initConditions();
-        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxPeriodDays );
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.loadSiteTypes();
         this.loadCategories();
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
@@ -81,8 +81,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
     showReport() {
         this.isLoading = true;
         this.isFailed = false;
-
-        let selectedStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.conversionStatuses );
+        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
 
         this.conditions.selectedSiteTypes =
             this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
@@ -95,7 +94,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
             this.siteReportTableColumnNames = reportHeaderByConfirmationDate;
         }
 
-        this.reportService.getSiteReport( this.conditions, selectedStatuses ).subscribe(
+        this.reportService.getSiteReport( this.conditions ).subscribe(
             ( report: SiteReport ) => {
                 this.isLoading = false;
                 this.reportItems = report.reportItems;

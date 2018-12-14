@@ -1,13 +1,16 @@
-import { BaseReportConditions } from "../base-report-conditions.model";
+import { Checkbox } from "../../common/checkbox.model";
+import { periodBase } from '../../../constants/reports';
 
-export class SiteReportConditions extends BaseReportConditions {
+export class SiteReportConditions {
+    public selectedPeriodBase: string;
+    public selectedStatuses: Checkbox[];
     public fromDate: string;
     public toDate: string;
     public selectedSiteTypes: string;
     public selectedSiteCategories: string;
 
     constructor( fromDate: string, toDate: string ) {
-        super();
+        this.selectedPeriodBase = periodBase.conversionDate;
         this.fromDate = fromDate;
         this.toDate = toDate;
     }
