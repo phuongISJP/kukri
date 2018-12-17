@@ -1,23 +1,10 @@
 import { periodBase } from '../../../constants/reports';
-import { Checkbox } from '../../../../shared';
 
 export class CampaignReportConditions {
     public fromDate: string;
     public toDate: string;
-    public selectedPublishers: string;
-    public selectedSites: string;
-    public publisherIds: string;
-    public siteIds: string;
-    public selectedSiteTypes: string;
-    public selectedSiteCategories: string;
-    public selectedMerchants: string;
-    public selectedCampaigns: string;
-    public merchantIds: string;
-    public campaignIds: string;
-    public selectedCampaignTypes: Checkbox[];
-    public selectedCampaignCategories: string;
-    public selectedCampaignStatuses: Checkbox[];
-    public selectedStatuses: Checkbox[];
+    public siteTypes: string;
+    public siteCategories: string;
     public selectedPeriodBase: string;
 
     constructor( fromDate: string, toDate: string ) {

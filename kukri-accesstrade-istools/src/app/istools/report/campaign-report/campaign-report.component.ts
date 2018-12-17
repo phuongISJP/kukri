@@ -98,16 +98,14 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         this.isLoading = true;
         this.isFailed = false;
 
-        this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
-        this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
-        this.conditions.selectedSiteTypes = this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
-        this.conditions.selectedSiteCategories = this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
-        this.conditions.selectedMerchants = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
-        this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
-        this.conditions.selectedCampaignTypes = this.checkboxFilterPipe.transform( this.campaignTypes );
-        this.conditions.selectedCampaignCategories = this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator );
-        this.conditions.selectedCampaignStatuses = this.checkboxFilterPipe.transform( this.campaignStatuses );
-        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
+        let selectedSiteTypes: string = this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
+        let selectedSiteCategories: string = this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
+
+        let selectedCampaignTypes: Checkbox[] = this.checkboxFilterPipe.transform( this.campaignTypes );
+        let selectedCampaignCategories: string = this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator );
+        let selectedCampaignStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.campaignStatuses );
+
+        let selectedStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.conversionStatuses );
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.campaignReportTableColumnNames = campaignReportTableColumnNamesByConversionDate;
@@ -115,7 +113,9 @@ export class CampaignReportComponent extends DateBasedReportComponent {
             this.campaignReportTableColumnNames = campaignReportTableColumnNamesByConfirmationDate;
         }
 
-        this.reportService.getCampaignReport( this.conditions ).subscribe(
+        this.reportService.getCampaignReport(this.conditions, selectedSiteTypes,
+                selectedSiteCategories, selectedCampaignTypes, selectedCampaignCategories,
+                selectedCampaignStatuses, selectedStatuses).subscribe(
             (campaignReport: CampaignReport) => {
                 this.reportItems = campaignReport.reportItems;
                 this.summary = campaignReport.summary;
@@ -132,8 +132,9 @@ export class CampaignReportComponent extends DateBasedReportComponent {
 
     exportCampaignReportToCSV() : void {
         this.summary.campaignId = this.localizationService.localize( 'TOTAL' ) + ':';
-        this.exportTableToCSV( this.reportItems.concat( this.summary ), this.campaignReportTableColumnNames,
-                this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.campaignReport );
+        this.reportItems.push(this.summary);
+        this.exportTableToCSV(this.reportItems, this.campaignReportTableColumnNames,
+                this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.campaignReport);
     }
 
     toggleConversion( targetConversionIndex: string ): void {

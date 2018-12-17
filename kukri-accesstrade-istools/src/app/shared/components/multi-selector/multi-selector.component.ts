@@ -40,7 +40,7 @@ export class MultiSelectorComponent {
         }
     }
 
-    searchItemGroup( event: Event ): void {
+    searchItemGroup(): void {
         this.inputCondition = this.inputCondition.trim();
 
         if ( this.inputCondition.length >= this.minimumCharacterLength ) {
