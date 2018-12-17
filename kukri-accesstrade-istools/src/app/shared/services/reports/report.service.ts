@@ -104,36 +104,63 @@ export class ReportService {
     /**
      * returns campaign report.
      * @param {CampaignReportConditions} conditions - the report search condition
-     * @param {string} selectedSiteTypes - the selected site types
-     * @param {string} selectedSiteCategories - the selected site categories
-     * @param {Checkbox[]} selectedCampaignTypes - the selected campaign types
-     * @param {string} selectedCampaignCategories - the selected campaign categories
-     * @param {Checkbox[]} selectedCampaignStatuses - the selected campaign statuses
-     * @param {Checkbox[]} selectedStatuses - the selected statuses
      * @return campaign report
      */
-    getCampaignReport( conditions: CampaignReportConditions, selectedSiteTypes: string,
-                       selectedSiteCategories: string, selectedCampaignTypes: Checkbox[],
-                       selectedCampaignCategories: string, selectedCampaignStatuses: Checkbox[],
-                       selectedStatuses: Checkbox[] ): Observable<CampaignReport> {
+    getCampaignReport( conditions: CampaignReportConditions ): Observable<CampaignReport> {
         let parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
             `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
-        this.createSiteTypesParameter( selectedSiteTypes, parameters );
+        this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublishers, parameters );
 
-        this.createSiteCategoriesParameter( selectedSiteCategories, parameters );
+        this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSites, parameters );
 
-        this.createSelectedCampaignTypesParameter( selectedCampaignTypes, parameters );
+        this.createSiteTypesParameter( conditions.selectedSiteTypes, parameters );
 
-        this.createCampaignCategoriesParameter( selectedCampaignCategories, parameters );
+        this.createSiteCategoriesParameter( conditions.selectedSiteCategories, parameters );
 
-        this.createSelectedCampaignStatusesParameter( selectedCampaignStatuses, parameters)
+        this.createMerchantIdsParameter( conditions.merchantIds, conditions.selectedMerchants, parameters );
 
-        this.createSelectedStatusesParameter( selectedStatuses, parameters );
+        this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaigns, parameters );
+
+        this.createSelectedCampaignTypesParameter( conditions.selectedCampaignTypes, parameters );
+
+        this.createCampaignCategoriesParameter( conditions.selectedCampaignCategories, parameters );
+
+        this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters)
+
+        this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
 
         return this.apiService.getData( `/v1/staff/reports/campaign?${parameters.join( apiParamSeparator )}` );
+    }
+
+    /**
+     * Returns daily report.
+     * @param {DailyReportConditions} conditions - the report search condition
+     * @return daily report
+     */
+    getDailyReport( conditions: DailyReportConditions ): Observable<DailyReport> {
+        let parameters: string[] = [
+            `fromDate=` + this.createDateParameter( conditions.fromDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
+            `periodBase=${conditions.selectedPeriodBase}`];
+
+        this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
+
+        this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublisherIds, parameters );
+
+        this.createMerchantIdsParameter( conditions.merchantIds, conditions.selectedMerchantIds, parameters );
+
+        this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSiteIds, parameters );
+
+        this.createSiteTypesParameter( conditions.selectedSiteTypes, parameters );
+
+        this.createSiteCategoriesParameter( conditions.selectedSiteCategories, parameters );
+
+        this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaignIds, parameters );
+
+        return this.apiService.getData( `/v1/staff/reports/daily?${parameters.join( apiParamSeparator )}` );
     }
 
     /**
