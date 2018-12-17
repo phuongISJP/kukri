@@ -30,7 +30,7 @@ import {
     SiteReportConditions,
     SiteReportItem
 } from "../../../shared/models/";
-import { CheckboxFilterPipe, SiteStatusIconClassPipe, ItemValuesPipe } from "../../../shared/pipes/";
+import { CheckboxFilterPipe, ItemValuesPipe } from "../../../shared/pipes/";
 
 @Component( {
     templateUrl: 'site-report.component.html'
@@ -63,7 +63,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
                  protected googleChartsService: GoogleChartsService,
                  protected categoryService: CategoryService,
                  protected checkboxService: CheckboxService,
-                 private itemValuesPipe: ItemValuesPipe) {
+                 private itemValuesPipe: ItemValuesPipe ) {
 
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
