@@ -1,13 +1,23 @@
 import { periodBase } from '../../../constants/reports';
+import {
+    Checkbox
+} from '../../../models';
 
 export class DailyReportConditions {
     public fromDate: string;
     public toDate: string;
     public selectedPeriodBase: string;
     public merchantIds: string;
+    public selectedMerchantIds: string;
     public publisherIds: string;
+    public selectedPublisherIds: string;
     public campaignIds: string;
+    public selectedCampaignIds: string;
     public siteIds: string;
+    public selectedSiteIds: string;
+    public selectedSiteTypes: string;
+    public selectedSiteCategories: string;
+    public selectedStatuses: Checkbox[];
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;

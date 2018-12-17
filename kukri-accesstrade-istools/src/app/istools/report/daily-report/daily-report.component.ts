@@ -73,7 +73,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
             protected siteService: SiteService,
             protected reportService: ReportService,
             protected googleChartsService: GoogleChartsService,
-            protected categoryService: CategoryService) {
+            protected categoryService: CategoryService ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
                 merchantAccountService, publisherAccountService, campaignService,
                 siteService, reportService, googleChartsService, categoryService,
@@ -83,8 +83,9 @@ export class DailyReportComponent extends DateBasedReportComponent {
     ngOnInit(): void {
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
-
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
+        this.loadSiteTypes();
+        this.loadCategories();
     }
 
     initConditions(): void {
@@ -97,12 +98,21 @@ export class DailyReportComponent extends DateBasedReportComponent {
         this.isLoading = true;
         this.isFailed = false;
 
-        let selectedStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.conversionStatuses );
-
-        let selectedPublishers: string = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
-        let selectedMerchants: string = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
-        let selectedSites: string = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
-        let selectedCampaigns: string = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
+        this.conditions = Object.assign( this.conditions, {
+            selectedStatuses: this.checkboxFilterPipe.transform( this.conversionStatuses ),
+            selectedPublisherIds:
+                this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator ),
+            selectedMerchantIds:
+                this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator ),
+            selectedSiteIds:
+                this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator ),
+            selectedSiteTypes:
+                this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator ),
+            selectedSiteCategories:
+                this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator ),
+            selectedCampaignIds:
+                this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator )
+        });
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConversionDate;
@@ -110,9 +120,8 @@ export class DailyReportComponent extends DateBasedReportComponent {
             this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConfirmationDate;
         }
 
-        this.reportService.getDailyReport(this.conditions, selectedStatuses, selectedPublishers,
-                selectedMerchants, selectedSites, selectedCampaigns).subscribe(
-            (dailyReport: DailyReport) => {
+        this.reportService.getDailyReport( this.conditions ).subscribe(
+            ( dailyReport: DailyReport ) => {
                 this.reportItems = dailyReport.reportItems;
                 this.summary = dailyReport.summary;
                 this.isLoading = false;
