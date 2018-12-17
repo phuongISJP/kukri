@@ -136,6 +136,34 @@ export class ReportService {
     }
 
     /**
+     * Returns daily report.
+     * @param {DailyReportConditions} conditions - the report search condition
+     * @return daily report
+     */
+    getDailyReport( conditions: DailyReportConditions ): Observable<DailyReport> {
+        let parameters: string[] = [
+            `fromDate=` + this.createDateParameter( conditions.fromDate ),
+            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
+            `periodBase=${conditions.selectedPeriodBase}`];
+
+        this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
+
+        this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublisherIds, parameters );
+
+        this.createMerchantIdsParameter( conditions.merchantIds, conditions.selectedMerchantIds, parameters );
+
+        this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSiteIds, parameters );
+
+        this.createSiteTypesParameter( conditions.selectedSiteTypes, parameters );
+
+        this.createSiteCategoriesParameter( conditions.selectedSiteCategories, parameters );
+
+        this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaignIds, parameters );
+
+        return this.apiService.getData( `/v1/staff/reports/daily?${parameters.join( apiParamSeparator )}` );
+    }
+
+    /**
      * Returns site report.
      * @param {SiteReportConditions} conditions - the report search condition
      * @param {Checkbox[]} selectedStatuses - the selected statuses

@@ -1,6 +1,7 @@
 {
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "Conversion Report",
+  "Daily Report": "Daily Report",
   "Period": "Period",
   "Date Type": "Date Type",
   "Conversion Date": "Conversion Date",
@@ -25,6 +26,7 @@
   "Page size": "Page size",
   "No report data is available for these criteria at the moment.": "No report data is available for these criteria at the moment.",
   "Failed to show conversion report.": "Failed to show conversion report.",
+  "Failed to show daily report.": "Failed to show daily report.",
   "Click Time": "Click Time",
   "Conversion Time": "Conversion Time",
   "Confirmation Time": "Confirmation Time",
