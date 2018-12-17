@@ -97,7 +97,7 @@ class MockGoogleChartsService {
 
 class MockItemValuesPipe {
     transform( items: Item[], separator: string ): string {
-        return items.map( item => item.value ).join( separator );
+        return "";
     }
 };
 
