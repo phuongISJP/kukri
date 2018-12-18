@@ -245,7 +245,7 @@ describe('SiteReportComponent Test', () => {
       // given
       const conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
-      setUpSiteTypeAndSiteCategoriesConditions();
+      setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       underTest.conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
@@ -279,7 +279,7 @@ describe('SiteReportComponent Test', () => {
       const conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
       conditions.selectedPeriodBase = periodBase.confirmationDate;
       underTest.conditions = conditions;
-      setUpSiteTypeAndSiteCategoriesConditions();
+      setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       underTest.conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
@@ -311,7 +311,7 @@ describe('SiteReportComponent Test', () => {
       // given
       const conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
-      setUpSiteTypeAndSiteCategoriesConditions();
+      setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
@@ -365,7 +365,7 @@ describe('SiteReportComponent Test', () => {
         expect(reportItem.publisherName).toBe( 'first last');
     });
 
-    function setUpSiteTypeAndSiteCategoriesConditions(): void {
+    function setSelectedItems(): void {
         underTest.selectedSiteTypes = [new Item( '', 'PORTAL' )];
         const categoryId = '2';
         underTest.selectedSiteCategories = [new Item( '', categoryId )];

@@ -148,7 +148,7 @@ export class ReportService {
         this.createSiteCategoriesParameter( conditions.selectedSiteCategories, parameters );
         this.createSelectedCampaignTypesParameter( conditions.selectedCampaignTypes, parameters );
         this.createCampaignCategoriesParameter( conditions.selectedCampaignCategories, parameters );
-        this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters)
+        this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters );
         this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
 
         return this.apiService.getData( `/v1/staff/reports/site?${parameters.join( apiParamSeparator )}` );
