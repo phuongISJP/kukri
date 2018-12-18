@@ -71,37 +71,6 @@ export class ReportService {
     }
 
     /**
-     * Returns daily report.
-     * @param {DailyReportConditions} conditions - the report search condition
-     * @param {Checkbox[]} selectedStatuses - the selected statuses
-     * @param {string} selectedPublishers - the selected publishers
-     * @param {string} selectedMerchants - the selected merchants
-     * @param {string} selectedSites - the selected sites
-     * @param {string} selectedCampaigns - the selected campaigns
-     * @return daily report
-     */
-    getDailyReport( conditions: DailyReportConditions,  selectedStatuses: Checkbox[],
-            selectedPublishers: string, selectedMerchants: string, selectedSites: string,
-            selectedCampaigns: string): Observable<DailyReport> {
-        let parameters: string[] = [
-            `fromDate=` + this.createDateParameter( conditions.fromDate ),
-            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
-            `periodBase=${conditions.selectedPeriodBase}` ];
-
-        this.createSelectedStatusesParameter( selectedStatuses, parameters );
-
-        this.createPublisherIdsParameter( conditions.publisherIds, selectedPublishers, parameters );
-
-        this.createMerchantIdsParameter( conditions.merchantIds, selectedMerchants, parameters );
-
-        this.createSiteIdsParameter( conditions.siteIds, selectedSites, parameters );
-
-        this.createCampaignIdsParameter( conditions.campaignIds, selectedCampaigns, parameters );
-
-        return this.apiService.getData( `/v1/staff/reports/daily?${parameters.join( apiParamSeparator )}` );
-    }
-
-    /**
      * returns campaign report.
      * @param {CampaignReportConditions} conditions - the report search condition
      * @return campaign report
@@ -175,6 +144,8 @@ export class ReportService {
             `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
             `periodBase=${conditions.selectedPeriodBase}` ];
 
+        this.createSiteTypesParameter( conditions.selectedSiteTypes, parameters );
+        this.createSiteCategoriesParameter( conditions.selectedSiteCategories, parameters );
         this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
 
         return this.apiService.getData( `/v1/staff/reports/site?${parameters.join( apiParamSeparator )}` );

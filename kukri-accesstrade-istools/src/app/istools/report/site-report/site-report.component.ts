@@ -19,8 +19,9 @@ import {
     maxOneYearPeriod,
     periodBase as PERIOD_BASE,
     reportHeaderByConfirmationDate,
-    reportHeaderByConversionDate
-} from "../../../shared/constants/reports";
+    reportHeaderByConversionDate,
+    apiParamValueSeparator
+} from "../../../shared/constants";
 import { DateBasedReportComponent } from "../date-based-report.component";
 import {
     Checkbox,
@@ -29,7 +30,7 @@ import {
     SiteReportConditions,
     SiteReportItem
 } from "../../../shared/models/";
-import { CheckboxFilterPipe } from "../../../shared/pipes/";
+import { CheckboxFilterPipe, ItemValuesPipe } from "../../../shared/pipes/";
 
 @Component( {
     templateUrl: 'site-report.component.html'
@@ -46,7 +47,6 @@ export class SiteReportComponent extends DateBasedReportComponent {
     tableOptions: GoogleTableOptions;
     siteReportTableColumnNames: string[] = [];
 
-
     conversionStatuses: Checkbox[] = [];
     currentPageSize: number;
 
@@ -62,7 +62,8 @@ export class SiteReportComponent extends DateBasedReportComponent {
                  protected reportService: ReportService,
                  protected googleChartsService: GoogleChartsService,
                  protected categoryService: CategoryService,
-                 protected checkboxService: CheckboxService) {
+                 protected checkboxService: CheckboxService,
+                 private itemValuesPipe: ItemValuesPipe ) {
 
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
@@ -72,7 +73,8 @@ export class SiteReportComponent extends DateBasedReportComponent {
     ngOnInit(): void {
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
-
+        this.loadSiteTypes();
+        this.loadCategories();
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
     }
 
@@ -80,6 +82,11 @@ export class SiteReportComponent extends DateBasedReportComponent {
         this.isLoading = true;
         this.isFailed = false;
         this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
+
+        this.conditions.selectedSiteTypes =
+            this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
+        this.conditions.selectedSiteCategories =
+            this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.siteReportTableColumnNames = reportHeaderByConversionDate;

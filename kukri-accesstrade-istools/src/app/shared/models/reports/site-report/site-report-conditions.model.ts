@@ -6,6 +6,8 @@ export class SiteReportConditions {
     public selectedStatuses: Checkbox[];
     public fromDate: string;
     public toDate: string;
+    public selectedSiteTypes: string;
+    public selectedSiteCategories: string;
 
     constructor( fromDate: string, toDate: string ) {
         this.selectedPeriodBase = periodBase.conversionDate;
