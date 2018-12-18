@@ -1,0 +1,149 @@
+import { Component } from "@angular/core";
+import {
+    CampaignService,
+    CheckboxService,
+    DateRangePickerService,
+    FileService,
+    GoogleChartsService,
+    LocalizationService,
+    MerchantAccountService,
+    MomentService,
+    PublisherAccountService,
+    ReportService,
+    SiteService,
+    CategoryService
+} from "../../../shared/services";
+import {
+    conversionStatusNames as CONVERSION_STATUS_NAMES,
+    exportFileLocalizationNames,
+    maxOneYearPeriod,
+    periodBase as PERIOD_BASE,
+    reportHeaderByConfirmationDate,
+    reportHeaderByConversionDate,
+    apiParamValueSeparator
+} from "../../../shared/constants";
+import { DateBasedReportComponent } from "../date-based-report.component";
+import {
+    Checkbox,
+    GoogleTableOptions,
+    SiteReport,
+    SiteReportConditions,
+    SiteReportItem
+} from "../../../shared/models/";
+import { CheckboxFilterPipe, ItemValuesPipe } from "../../../shared/pipes/";
+
+@Component( {
+    templateUrl: 'site-report.component.html'
+} )
+
+export class SiteReportComponent extends DateBasedReportComponent {
+    conditions: SiteReportConditions;
+    periodBase = PERIOD_BASE;
+    conversionStatusNames = CONVERSION_STATUS_NAMES;
+
+    // Google charts table
+    reportItems: SiteReportItem[];
+    summary: SiteReportItem;
+    tableOptions: GoogleTableOptions;
+    siteReportTableColumnNames: string[] = [];
+
+    conversionStatuses: Checkbox[] = [];
+    currentPageSize: number;
+
+    constructor( protected dateRangePickerService: DateRangePickerService,
+                 protected momentService: MomentService,
+                 protected localizationService: LocalizationService,
+                 protected fileService: FileService,
+                 protected checkboxFilterPipe: CheckboxFilterPipe,
+                 protected merchantAccountService: MerchantAccountService,
+                 protected publisherAccountService: PublisherAccountService,
+                 protected campaignService: CampaignService,
+                 protected siteService: SiteService,
+                 protected reportService: ReportService,
+                 protected googleChartsService: GoogleChartsService,
+                 protected categoryService: CategoryService,
+                 protected checkboxService: CheckboxService,
+                 private itemValuesPipe: ItemValuesPipe ) {
+
+        super( dateRangePickerService, momentService, localizationService, fileService,
+            merchantAccountService, publisherAccountService, campaignService,
+            siteService, reportService, googleChartsService, categoryService, checkboxService );
+    }
+
+    ngOnInit(): void {
+        this.initConditions();
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
+        this.loadSiteTypes();
+        this.loadCategories();
+        this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
+    }
+
+    showReport() {
+        this.isLoading = true;
+        this.isFailed = false;
+        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
+
+        this.conditions.selectedSiteTypes =
+            this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
+        this.conditions.selectedSiteCategories =
+            this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
+
+        if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
+            this.siteReportTableColumnNames = reportHeaderByConversionDate;
+        } else {
+            this.siteReportTableColumnNames = reportHeaderByConfirmationDate;
+        }
+
+        this.reportService.getSiteReport( this.conditions ).subscribe(
+            ( report: SiteReport ) => {
+                this.isLoading = false;
+                this.reportItems = report.reportItems;
+                this.summary = report.summary;
+                this.concatenatePublisherName();
+                this.drawTable();
+            },
+            error => {
+                this.reportItems = [];
+                this.summary = null;
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        )
+
+    }
+
+    drawTable(): void {
+        this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.siteReportTableColumnNames );
+        this.tableOptions.options[ 'frozenColumns' ] = 2;
+        this.currentPageSize = this.tableOptions.options.pageSize;
+    }
+
+    exportReportToCSV(): void {
+        this.summary.siteName = this.localizationService.localize( 'TOTAL' ) + ':';
+        this.exportTableToCSV( this.reportItems.concat( this.summary ), this.siteReportTableColumnNames,
+            this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.siteReport );
+    }
+
+    initConditions(): void {
+        let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
+        let toDate: string = this.momentService.getDateToday();
+        this.conditions = new SiteReportConditions( fromDate, toDate );
+    }
+
+    initDateRangePicker( fromDate: string, toDate: string, maxPeriodDays: number ): void {
+        this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, maxPeriodDays );
+    }
+
+    setTablePageSize( size: number ): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
+    }
+
+    concatenatePublisherName(): void {
+        this.reportItems.forEach( item => {
+            let firstName: string = item.publisherFirstName ? item.publisherFirstName : "";
+            let lastName: string = item.publisherLastName ? item.publisherLastName : "";
+            item.publisherName = firstName + ' ' + lastName;
+        } );
+    }
+}

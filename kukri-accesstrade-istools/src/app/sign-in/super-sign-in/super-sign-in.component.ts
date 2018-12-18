@@ -25,9 +25,9 @@ export class SuperSignInComponent {
             let email = splitToken[0];
             let authorization = splitToken[1].substring( 0, 64 );
 
+            this.authService.signOut();
             this.authService.authenticate( email, authorization ).subscribe(
                 success => {
-                    this.authService.signOut();
                     this.jwtService.loadAuthInfo();
                     this.router.navigate( [this.activatedRoute.snapshot.queryParams['redirectUri']] );
                 },

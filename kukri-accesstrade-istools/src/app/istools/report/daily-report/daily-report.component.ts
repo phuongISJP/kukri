@@ -5,7 +5,8 @@ import {
     exportFileLocalizationNames,
     dailyReportTableColumnNamesByConversionDate,
     dailyReportTableColumnNamesByConfirmationDate,
-    monthlyReportMaxDays
+    maxOneYearPeriod,
+    apiParamValueSeparator
 } from '../../../shared/constants';
 import {
     DateRangePickerService,
@@ -18,7 +19,8 @@ import {
     CampaignService,
     SiteService,
     ReportService,
-    GoogleChartsService
+    GoogleChartsService,
+    CategoryService
 } from '../../../shared/services';
 import {
     DailyReportConditions,
@@ -32,7 +34,10 @@ import {
 import {
     DateBasedReportComponent
 } from '../date-based-report.component';
-import { CheckboxFilterPipe } from '../../../shared/pipes';
+import {
+    CheckboxFilterPipe,
+    ItemValuesPipe
+} from '../../../shared/pipes';
 @Component({
     selector: 'app-daily-report',
     templateUrl: './daily-report.component.html'
@@ -61,22 +66,26 @@ export class DailyReportComponent extends DateBasedReportComponent {
             protected fileService: FileService,
             protected checkboxService: CheckboxService,
             protected checkboxFilterPipe: CheckboxFilterPipe,
+            protected itemValuesPipe: ItemValuesPipe,
             protected merchantAccountService: MerchantAccountService,
             protected publisherAccountService: PublisherAccountService,
             protected campaignService: CampaignService,
             protected siteService: SiteService,
             protected reportService: ReportService,
-            protected googleChartsService: GoogleChartsService) {
+            protected googleChartsService: GoogleChartsService,
+            protected categoryService: CategoryService ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
                 merchantAccountService, publisherAccountService, campaignService,
-                siteService, reportService, googleChartsService );
+                siteService, reportService, googleChartsService, categoryService,
+                checkboxService );
     }
 
     ngOnInit(): void {
         this.initConditions();
-        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, monthlyReportMaxDays );
-
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
+        this.loadSiteTypes();
+        this.loadCategories();
     }
 
     initConditions(): void {
@@ -89,7 +98,21 @@ export class DailyReportComponent extends DateBasedReportComponent {
         this.isLoading = true;
         this.isFailed = false;
 
-        let selectedStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.conversionStatuses );
+        this.conditions = Object.assign( this.conditions, {
+            selectedStatuses: this.checkboxFilterPipe.transform( this.conversionStatuses ),
+            selectedPublisherIds:
+                this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator ),
+            selectedMerchantIds:
+                this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator ),
+            selectedSiteIds:
+                this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator ),
+            selectedSiteTypes:
+                this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator ),
+            selectedSiteCategories:
+                this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator ),
+            selectedCampaignIds:
+                this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator )
+        });
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConversionDate;
@@ -97,8 +120,8 @@ export class DailyReportComponent extends DateBasedReportComponent {
             this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConfirmationDate;
         }
 
-        this.reportService.getDailyReport(this.conditions, selectedStatuses).subscribe(
-            (dailyReport: DailyReport) => {
+        this.reportService.getDailyReport( this.conditions ).subscribe(
+            ( dailyReport: DailyReport ) => {
                 this.reportItems = dailyReport.reportItems;
                 this.summary = dailyReport.summary;
                 this.isLoading = false;
@@ -113,7 +136,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
     }
 
     exportDailyReportToCSV() : void {
-        this.summary.date = 'TOTAL:';
+        this.summary.date = this.localizationService.localize( 'TOTAL' ) + ':';
         this.reportItems.push(this.summary);
         this.exportTableToCSV(this.reportItems, this.dailyReportTableColumnNames,
                 this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.dailyReport);

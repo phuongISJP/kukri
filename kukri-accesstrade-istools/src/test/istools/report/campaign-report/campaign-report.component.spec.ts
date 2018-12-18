@@ -26,8 +26,8 @@ export class MockMomentService {
 };
 
 export class MockLocalizationService {
-    localize( message: string ): string {
-        return null;
+    localize(): string {
+        return "";
     }
 };
 
@@ -66,7 +66,7 @@ export class MockCampaignService {
 };
 
 export class MockSiteService {
-    getSiteTypes(): Observable<Item[]> { return Observable.of( null ) }
+
 };
 
 export class MockReportService {
@@ -81,7 +81,7 @@ export class MockGoogleChartsService {
 };
 
 export class MockCategoryService {
-    getCategories(): Observable<any> { return Observable.of( null ) };
+
 };
 
 describe('CampaignReportComponent Test', () => {
@@ -147,9 +147,10 @@ describe('CampaignReportComponent Test', () => {
       spyOn( mockMomentService, 'getMomentStartDateOfThisMonth' ).and.returnValue( startDateOfThisMonth );
       spyOn( mockMomentService, 'formatDate' ).and.returnValue( fromDate );
       spyOn( mockMomentService, 'getDateToday' ).and.returnValue( toDate );
-      spyOn( mockSiteService, 'getSiteTypes' ).and.returnValue( Observable.of( siteTypes ) );
-      spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( categories ) );
-      spyOn( underTest, 'translateSiteTypeNames' ).and.stub();
+      spyOn( underTest, 'loadSiteTypes' ).and.stub();
+      spyOn( underTest, 'loadCategories' ).and.stub();
+      spyOn( underTest, 'loadCampaignTypes' ).and.stub();
+      spyOn( underTest, 'loadCampaignStatuses' ).and.stub();
 
       // when
       underTest.initConditions();
@@ -161,9 +162,10 @@ describe('CampaignReportComponent Test', () => {
       expect( mockMomentService.getMomentStartDateOfThisMonth ).toHaveBeenCalled();
       expect( mockMomentService.formatDate ).toHaveBeenCalledWith( startDateOfThisMonth );
       expect( mockMomentService.getDateToday ).toHaveBeenCalled();
-      expect( mockSiteService.getSiteTypes ).toHaveBeenCalled();
-      expect( mockCategoryService.getCategories ).toHaveBeenCalled();
-      expect( underTest.translateSiteTypeNames ).toHaveBeenCalled();
+      expect( underTest.loadSiteTypes ).toHaveBeenCalled();
+      expect( underTest.loadCategories ).toHaveBeenCalled();
+      expect( underTest.loadCampaignTypes ).toHaveBeenCalled();
+      expect( underTest.loadCampaignStatuses ).toHaveBeenCalled();
   });
 
   it('Method ngOnInit SHOULD set report items WHEN called', () => {
@@ -253,15 +255,9 @@ describe('CampaignReportComponent Test', () => {
 
   it('Method showReport SHOULD set correct campaign data WHEN no error occurred and periodBase is conversionDate', () => {
       // given
-      let conditions = new CampaignReportConditions( '2018-01-01', '2018-01-01' );
-      underTest.conditions = conditions;
-      let selectedSiteTypes = [new Item('', 'PORTAL')];
-      underTest.selectedSiteTypes = selectedSiteTypes;
-      let selectedSiteCategories = [new Item('', '2')];
-      underTest.selectedSiteCategories = selectedSiteCategories;
+      let conditions = createCampaignReportConditions( periodBase.conversionDate );
+      setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
-      let selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
-      underTest.conversionStatuses = selectedStatuses;
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       let campaignReport: CampaignReport = new CampaignReport();
       let reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
@@ -280,25 +276,18 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSiteTypes, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSiteCategories, '|' );
-      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
-      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, 'PORTAL', '2', selectedStatuses );
+      verifyMockItemValuesPipeTransform();
+      verifyMockCheckboxFilterPipeTransform();
+      assertSelectedSearchConditions();
+      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions );
       expect( underTest.isFailed ).toBe( false );
   });
 
   it('Method showReport SHOULD set correct campaign data WHEN no error occured and periodBase is confirmationDate', () => {
       // given
-      let conditions = new CampaignReportConditions( '2018-01-01', '2018-01-01' );
-      conditions.selectedPeriodBase = periodBase.confirmationDate;
-      underTest.conditions = conditions;
-      let selectedSiteTypes = [new Item('', 'PORTAL')];
-      underTest.selectedSiteTypes = selectedSiteTypes;
-      let selectedSiteCategories = [new Item('', '2')];
-      underTest.selectedSiteCategories = selectedSiteCategories;
+      let conditions = createCampaignReportConditions( periodBase.confirmationDate );
+      setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
-      let selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
-      underTest.conversionStatuses = selectedStatuses;
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       let campaignReport: CampaignReport = new CampaignReport();
       let reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
@@ -317,30 +306,19 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSiteTypes, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSiteCategories, '|' );
-      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
-      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, 'PORTAL', '2', selectedStatuses );
+      verifyMockItemValuesPipeTransform();
+      verifyMockCheckboxFilterPipeTransform();
+      assertSelectedSearchConditions();
+      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions );
       expect( underTest.isFailed ).toBe( false );
   });
 
   it('Method showReport SHOULD set true on failed WHEN error occured', () => {
       // given
-      let conditions = new CampaignReportConditions( '2018-01-01', '2018-01-01' );
-      underTest.conditions = conditions;
-      let selectedSiteTypes = [new Item('', 'PORTAL')];
-      underTest.selectedSiteTypes = selectedSiteTypes;
-      let selectedSiteCategories = [new Item('', '2')];
-      underTest.selectedSiteCategories = selectedSiteCategories;
+      let conditions = createCampaignReportConditions( periodBase.conversionDate );
+      setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
-      let selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
-      underTest.conversionStatuses = selectedStatuses;
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let campaignReport: CampaignReport = new CampaignReport();
-      let reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
-      let summary: CampaignReportItem = new CampaignReportItem();
-      campaignReport.reportItems = reportItems;
-      campaignReport.summary = summary;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( new Error() ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
@@ -350,8 +328,10 @@ describe('CampaignReportComponent Test', () => {
       // then
       expect( underTest.isFailed ).toBe( true );
       expect( underTest.isLoading ).toBe( false );
-      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
-      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, 'PORTAL', '2', selectedStatuses );
+      verifyMockItemValuesPipeTransform();
+      verifyMockCheckboxFilterPipeTransform();
+      assertSelectedSearchConditions();
+      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
   });
 
@@ -367,6 +347,7 @@ describe('CampaignReportComponent Test', () => {
       let campaignReportTableColumnNames = [];
       underTest.campaignReportTableColumnNames = campaignReportTableColumnNames;
       spyOn( underTest, 'exportTableToCSV' ).and.stub();
+      spyOn( mockLocalizationService, 'localize' ).and.returnValue( 'TOTAL' );
 
       // when
       underTest.exportCampaignReportToCSV();
@@ -378,20 +359,62 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.summary.campaignId ).toBe( 'TOTAL:' );
   });
 
-  it('Method translateSiteTypeNames SHOULD ', () => {
-      // given
-      let nameBeforeTranslation = 'name';
-      let siteTypes: Item[] = [new Item( nameBeforeTranslation, 1 )];
-      underTest.siteTypes = siteTypes;
-      let nameAfterTranslation = '名前';
-      spyOn( mockLocalizationService, 'localize' ).and.returnValue( nameAfterTranslation );
-      let expectedSiteTypes: Item[] = [new Item( nameAfterTranslation, 1 )];
+  function createCampaignReportConditions( confirmationDate: string ): CampaignReportConditions {
+      let conditions = new CampaignReportConditions( '2018-01-01', '2018-01-01' );
+      conditions.selectedPeriodBase = confirmationDate;
+      underTest.conditions = conditions;
+      return conditions;
+  }
 
-      // when
-      underTest.translateSiteTypeNames();
+  function setSelectedItems(): void {
+      let selectedPublishers = [new Item( '', '1' )];
+      underTest.selectedPublisherNames = selectedPublishers;
+      let selectedSites = [new Item( '', '2' )];
+      underTest.selectedSiteNames = selectedSites;
+      let selectedSiteTypes = [new Item( '', 'PORTAL' )];
+      underTest.selectedSiteTypes = selectedSiteTypes;
+      let selectedSiteCategories = [new Item( '', '3' )];
+      underTest.selectedSiteCategories = selectedSiteCategories;
+      let selectedMerchants = [new Item( '', '4' )];
+      underTest.selectedMerchantNames = selectedMerchants;
+      let selectedCampaigns = [new Item( '', '5' )];
+      underTest.selectedCampaignNames = selectedCampaigns;
+      let selectedCampaignTypes: Checkbox[] = [new Checkbox( 'CPA', true )];
+      underTest.campaignTypes = selectedCampaignTypes;
+      let selectedCampaignCategories = [new Item( '', 7 )];
+      underTest.selectedCampaignCategories = selectedCampaignCategories;
+      let selectedCampaignStatuses = [new Checkbox( 'RUNNING', true )];
+      underTest.campaignStatuses = selectedCampaignStatuses;
+      let selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
+      underTest.conversionStatuses = selectedStatuses;
+  }
 
-      // then
-      expect( underTest.siteTypes ).toEqual( expectedSiteTypes );
-      expect( mockLocalizationService.localize ).toHaveBeenCalledWith( nameBeforeTranslation );
-  });
+  function verifyMockItemValuesPipeTransform(): void {
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedPublisherNames, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteNames, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteTypes, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteCategories, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedMerchantNames, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedCampaignNames, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedCampaignCategories, '|' );
+  }
+
+  function verifyMockCheckboxFilterPipeTransform(): void {
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.campaignTypes );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.campaignStatuses );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.conversionStatuses );
+  }
+
+  function assertSelectedSearchConditions () : void {
+      expect( underTest.conditions.selectedPublishers ).toBe( '1' );
+      expect( underTest.conditions.selectedSites ).toBe( '2' );
+      expect( underTest.conditions.selectedSiteTypes ).toBe( 'PORTAL' );
+      expect( underTest.conditions.selectedSiteCategories ).toBe( '3' );
+      expect( underTest.conditions.selectedMerchants ).toBe( '4' );
+      expect( underTest.conditions.selectedCampaigns ).toBe( '5' );
+      expect( underTest.conditions.selectedCampaignTypes ).toBe( underTest.campaignTypes );
+      expect( underTest.conditions.selectedCampaignCategories ).toBe( '7' );
+      expect( underTest.conditions.selectedCampaignStatuses ).toBe( underTest.campaignStatuses );
+      expect( underTest.conditions.selectedStatuses ).toBe( underTest.conversionStatuses );
+  }
 });

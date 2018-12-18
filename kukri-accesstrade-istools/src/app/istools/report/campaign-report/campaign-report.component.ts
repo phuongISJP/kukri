@@ -5,7 +5,7 @@ import {
     exportFileLocalizationNames,
     campaignReportTableColumnNamesByConversionDate,
     campaignReportTableColumnNamesByConfirmationDate,
-    monthlyReportMaxDays,
+    maxOneYearPeriod,
     apiParamValueSeparator
 } from '../../../shared/constants';
 import {
@@ -56,9 +56,6 @@ export class CampaignReportComponent extends DateBasedReportComponent {
 
     conversionStatuses: Checkbox[] = [];
 
-    siteTypes: Item[] = [];
-    categories: ItemGroup[] = [];
-
     constructor(
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
@@ -72,16 +69,17 @@ export class CampaignReportComponent extends DateBasedReportComponent {
             protected siteService: SiteService,
             protected reportService: ReportService,
             protected googleChartsService: GoogleChartsService,
-            private categoryService: CategoryService,
+            protected categoryService: CategoryService,
             private itemValuesPipe: ItemValuesPipe) {
         super( dateRangePickerService, momentService, localizationService, fileService,
                 merchantAccountService, publisherAccountService, campaignService,
-                siteService, reportService, googleChartsService );
+                siteService, reportService, googleChartsService, categoryService,
+                checkboxService );
     }
 
     ngOnInit(): void {
         this.initConditions();
-        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, monthlyReportMaxDays );
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
 
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
     }
@@ -90,25 +88,26 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new CampaignReportConditions( fromDate, toDate );
-        this.siteService.getSiteTypes().subscribe(
-            ( siteTypes: Item[] ) => {
-                this.siteTypes = siteTypes;
-                this.translateSiteTypeNames();
-            }
-        );
-        this.categoryService.getCategories().subscribe( categories => {
-            this.categories = categories;
-        } );
+        this.loadSiteTypes();
+        this.loadCategories();
+        this.loadCampaignTypes();
+        this.loadCampaignStatuses();
     }
 
     showReport(): void {
         this.isLoading = true;
         this.isFailed = false;
 
-        let selectedSiteTypes: string = this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
-        let selectedSiteCategories: string = this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
-
-        let selectedStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.conversionStatuses );
+        this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
+        this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
+        this.conditions.selectedSiteTypes = this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
+        this.conditions.selectedSiteCategories = this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
+        this.conditions.selectedMerchants = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
+        this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
+        this.conditions.selectedCampaignTypes = this.checkboxFilterPipe.transform( this.campaignTypes );
+        this.conditions.selectedCampaignCategories = this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator );
+        this.conditions.selectedCampaignStatuses = this.checkboxFilterPipe.transform( this.campaignStatuses );
+        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.campaignReportTableColumnNames = campaignReportTableColumnNamesByConversionDate;
@@ -116,8 +115,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
             this.campaignReportTableColumnNames = campaignReportTableColumnNamesByConfirmationDate;
         }
 
-        this.reportService.getCampaignReport(this.conditions, selectedSiteTypes,
-                selectedSiteCategories, selectedStatuses).subscribe(
+        this.reportService.getCampaignReport( this.conditions ).subscribe(
             (campaignReport: CampaignReport) => {
                 this.reportItems = campaignReport.reportItems;
                 this.summary = campaignReport.summary;
@@ -133,10 +131,9 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     }
 
     exportCampaignReportToCSV() : void {
-        this.summary.campaignId = 'TOTAL:';
-        this.reportItems.push(this.summary);
-        this.exportTableToCSV(this.reportItems, this.campaignReportTableColumnNames,
-                this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.campaignReport);
+        this.summary.campaignId = this.localizationService.localize( 'TOTAL' ) + ':';
+        this.exportTableToCSV( this.reportItems.concat( this.summary ), this.campaignReportTableColumnNames,
+                this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.campaignReport );
     }
 
     toggleConversion( targetConversionIndex: string ): void {
@@ -156,9 +153,5 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     setTablePageSize( size: number ): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
-    }
-
-    translateSiteTypeNames(): void {
-        this.siteTypes.forEach( siteType => siteType.name = this.localizationService.localize( siteType.name ) );
     }
 }
