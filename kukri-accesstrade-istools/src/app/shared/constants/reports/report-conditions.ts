@@ -1,3 +1,5 @@
+import { Item, ItemGroup} from '../../models';
+
 export module conversionStatus {
     export const approved: string = 'APPROVED';
     export const pending: string = 'PENDING';
@@ -52,3 +54,13 @@ export module exportFileLocalizationNames {
     export const siteReport: string = "PublisherSiteReport {}";
     export const dailyReport: string = "DailyReport {}";
 }
+
+export module publisherAgency {
+    export const notSelectedName: string = 'Not selected';
+    export const notSelectedValue: number = -1;
+}
+
+export const defalutPublisherAgency: Item = {
+    value: publisherAgency.notSelectedValue,
+    name: publisherAgency.notSelectedName,
+};

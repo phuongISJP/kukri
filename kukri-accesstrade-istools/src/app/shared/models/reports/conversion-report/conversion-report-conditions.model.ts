@@ -15,6 +15,7 @@ export class ConversionReportConditions {
     public resultIds: string;
     public ranks: string;
     public deviceTypes: string;
+    public publisherAgencyId: number;
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;

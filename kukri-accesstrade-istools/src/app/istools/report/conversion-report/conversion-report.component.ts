@@ -8,7 +8,8 @@ import {
     periodExportLocalizationNames,
     conversionStatusNames,
     deviceTypeNames,
-    dailyReportMaxDays
+    dailyReportMaxDays,
+    defalutPublisherAgency
 } from '../../../shared/constants';
 import {
     DateRangePickerService,
@@ -22,12 +23,14 @@ import {
     SiteService,
     ReportService,
     GoogleChartsService,
-    CategoryService
+    CategoryService,
+    PublisherAgencyService
 } from '../../../shared/services';
 import {
     ConversionReportConditions,
     ConversionReport,
     Item,
+    ItemGroup,
     Checkbox
 } from '../../../shared/models';
 import {
@@ -58,6 +61,10 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     conversionStatuses: Checkbox[] = [];
     deviceTypes: Checkbox[] = [];
 
+    hasPublisherAgencyChildren: boolean = false;
+    publisherAgencyForSelector: Item[] = [];
+    selectedPublisherAgency : Item;
+
     constructor(
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
@@ -72,7 +79,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             protected siteService: SiteService,
             protected reportService: ReportService,
             protected googleChartsService: GoogleChartsService,
-            protected categoryService: CategoryService) {
+            protected categoryService: CategoryService,
+            protected publisherAgencyService: PublisherAgencyService) {
         super( dateRangePickerService, momentService, localizationService, fileService,
                 merchantAccountService, publisherAccountService, campaignService,
                 siteService, reportService, googleChartsService, categoryService,
@@ -85,12 +93,17 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
         this.conversionStatuses = this.checkboxService.initCheckboxesAllChecked( this.conversionStatus );
         this.deviceTypes = this.checkboxService.initCheckboxesAllChecked( this.deviceType );
+
+        this.loadPublisherAgency();
     }
 
     initConditions(): void {
         let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new ConversionReportConditions( fromDate, toDate );
+
+        this.conditions.publisherAgencyId = Number( defalutPublisherAgency.value );
+        this.selectedPublisherAgency = defalutPublisherAgency;
     }
 
     showReport(): void {
@@ -231,5 +244,29 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
     getConditions(): ConversionReportConditions {
         return this.conditions;
+    }
+
+    loadPublisherAgency(): void {
+        this.publisherAgencyService.getPublisherAgency()
+            .subscribe(( publisherAgencies: Item[] ) => {
+                this.publisherAgencyForSelector.push(defalutPublisherAgency);
+                for (let publisherAgency of publisherAgencies) {
+                    this.publisherAgencyForSelector.push(
+                            new Item(publisherAgency.name, publisherAgency.value));
+                }
+                this.isLoading = false;
+        }, error => { 
+            this.isFailed = true;
+            this.isLoading = false;
+        });
+    }
+
+    onPublisherAgencyChanged( selectedPublisherAgency: Item ) {
+        this.selectedPublisherAgency = selectedPublisherAgency;
+        if ( selectedPublisherAgency != null ) {
+            this.conditions.publisherAgencyId = Number( selectedPublisherAgency.value );
+        } else {
+            this.conditions.publisherAgencyId = Number( defalutPublisherAgency.value );
+        }
     }
 }

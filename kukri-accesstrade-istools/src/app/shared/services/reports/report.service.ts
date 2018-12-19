@@ -25,7 +25,7 @@ export class ReportService {
         private momentService: MomentService) { }
 
     /**
-     * returns conversion report.
+     * Returns conversion report.
      * @param {ConversionReportConditions} conditions - the report search condition
      * @param {Checkbox[]} selectedStatuses - the selected statuses
      * @param {string} selectedMerchants - the selected merchants
@@ -67,6 +67,8 @@ export class ReportService {
 
         this.createDeviceTypesParameter( selectedDeviceTypes, parameters );
 
+        this.createSelectedPublisherAgencyIdParameter( conditions.publisherAgencyId, parameters );
+
         return this.apiService.getData( `/v1/staff/reports/conversion?${parameters.join( apiParamSeparator )}` );
     }
 
@@ -80,6 +82,7 @@ export class ReportService {
      * @param {string} selectedCampaigns - the selected campaigns
      * @return daily report
      */
+/*
     getDailyReport( conditions: DailyReportConditions,  selectedStatuses: Checkbox[],
             selectedPublishers: string, selectedMerchants: string, selectedSites: string,
             selectedCampaigns: string): Observable<DailyReport> {
@@ -100,7 +103,7 @@ export class ReportService {
 
         return this.apiService.getData( `/v1/staff/reports/daily?${parameters.join( apiParamSeparator )}` );
     }
-
+*/
     /**
      * returns campaign report.
      * @param {CampaignReportConditions} conditions - the report search condition
@@ -445,6 +448,17 @@ export class ReportService {
                 let numberToRound = report[index1][index2];
                 report[index1][index2] = typeof numberToRound === "number" && !Number.isInteger( numberToRound ) ? numberToRound.toFixed( fractionalDigitCount ) : numberToRound;
             }
+        }
+    }
+
+    /**
+     * Creates selected publisher agency id parameter
+     * @param {string} selectedPublisherAgencyId - the selected publisher agency ID
+     * @param {string[]} parameters - the collected parameters
+     */
+    createSelectedPublisherAgencyIdParameter( selectedPublisherAgencyId: number, parameters: string[] ): void {
+        if ( selectedPublisherAgencyId && Number( selectedPublisherAgencyId ) > 0 ) {
+            parameters.push( `publisherAgencyId=${selectedPublisherAgencyId}` );
         }
     }
 }
