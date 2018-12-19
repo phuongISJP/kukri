@@ -241,7 +241,7 @@ describe('SiteReportComponent Test', () => {
       // given
       const conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
-      setUpSiteTypeAndSiteCategoriesConditions();
+      setupSearchConditions();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       underTest.conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
@@ -274,7 +274,7 @@ describe('SiteReportComponent Test', () => {
       const conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
       conditions.selectedPeriodBase = periodBase.confirmationDate;
       underTest.conditions = conditions;
-      setUpSiteTypeAndSiteCategoriesConditions();
+      setupSearchConditions();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       underTest.conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
@@ -306,7 +306,7 @@ describe('SiteReportComponent Test', () => {
       // given
       const conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
-      setUpSiteTypeAndSiteCategoriesConditions();
+      setupSearchConditions();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
@@ -360,15 +360,22 @@ describe('SiteReportComponent Test', () => {
         expect(reportItem.publisherName).toBe( 'first last');
     });
 
-    function setUpSiteTypeAndSiteCategoriesConditions(): void {
+    function setupSearchConditions(): void {
+        underTest.selectedPublisherNames = [new Item( '', '1' )];
+        underTest.selectedSiteNames = [new Item( '', '2' )];
         underTest.selectedSiteTypes = [new Item( '', 'PORTAL' )];
-        const categoryId = '2';
-        underTest.selectedSiteCategories = [new Item( '', categoryId )];
+        underTest.selectedSiteCategories = [new Item( '', '3' )];
+        underTest.selectedMerchantNames = [new Item( '', '4' )];
+        underTest.selectedCampaignNames = [new Item( '', '5' )];
     }
 
     function verifyMockItemValuesPipeTransform(): void {
+        expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedPublisherNames, '|' );
+        expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteNames, '|' );
         expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteTypes, '|' );
         expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteCategories, '|' );
+        expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedMerchantNames, '|' );
+        expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedCampaignNames, '|' );
     }
 
 });
