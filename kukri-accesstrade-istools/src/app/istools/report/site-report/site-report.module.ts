@@ -6,7 +6,8 @@ import {
     BaseModule,
     DateRangePickerModule,
     MultiSelectorModule,
-    PipesModule
+    PipesModule,
+    MultilineNumberValidatorModule
 } from '../../../shared/modules';
 import { SiteReportComponent } from "./site-report.component";
 
@@ -18,7 +19,8 @@ import { SiteReportComponent } from "./site-report.component";
         SingleAutocompleteModule,
         DateRangePickerModule,
         MultiSelectorModule,
-        PipesModule ],
+        PipesModule,
+        MultilineNumberValidatorModule ],
     declarations: [ SiteReportComponent ],
     exports: [ SiteReportComponent ]
 } )
