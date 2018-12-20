@@ -23,7 +23,6 @@ import {
     GoogleTableOptions,
     googleChartsTable,
     DailyReportItem,
-    ItemGroup,
     dailyReportTableColumnNamesByConversionDate,
     dailyReportTableColumnNamesByConfirmationDate,
     periodBase,
