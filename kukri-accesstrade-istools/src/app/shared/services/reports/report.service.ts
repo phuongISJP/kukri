@@ -129,6 +129,12 @@ export class ReportService {
 
         this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaignIds, parameters );
 
+        this.createSelectedCampaignTypesParameter( conditions.selectedCampaignTypes, parameters );
+
+        this.createCampaignCategoriesParameter( conditions.selectedCampaignCategories, parameters );
+
+        this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters );
+
         return this.apiService.getData( `/v1/staff/reports/daily?${parameters.join( apiParamSeparator )}` );
     }
 
