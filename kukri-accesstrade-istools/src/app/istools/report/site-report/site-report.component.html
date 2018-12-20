@@ -82,6 +82,7 @@
                         <label class="col-md-1 control-label">{{"Campaign Name" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                             <multi-selector name="merchantCampaignName" [hasChildren]="hasCampaignChildren" [selectedItemGroup]="selectedCampaignNames.slice()" [itemGroups]="campaignNames" [hasSearchButton]="hasSearchCampaignButton" [elementId]="campaignElementId" [placeHolder]="campaignPlaceHolder" (onSearchItemGroup)="loadCampaigns($event)" (onItemChanged)="onCampaignChanged($event)"></multi-selector>
+                        </div>
                         <label class="col-md-1 control-label">{{"Campaign Type" | translate}}</label>
                         <div class="col-md-3 control-label">
                             <div class="ui-checkbox ui-checkbox-success text-left">
@@ -115,6 +116,8 @@
                               <div *ngIf="campaignIds.errors.numericalInvalid">
                                 Not valid numbers.
                               </div>
+                            </div>
+                        </div>
                         <label class="col-md-1 control-label">{{"Campaign Status" | translate}}</label>
                         <div class="col-md-7 control-label">
                             <div class="ui-checkbox ui-checkbox-success text-left">
