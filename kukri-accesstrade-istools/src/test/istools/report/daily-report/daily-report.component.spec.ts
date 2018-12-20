@@ -61,18 +61,14 @@ class MockCheckboxService {
 };
 
 class MockCheckboxFilterPipe {
-    transform( checkboxes: Checkbox[] ): string {
-        return checkboxes.map( function( checkbox: Checkbox ) {
-            return checkbox.value ? checkbox.name.toString() : '';
-        }).join();
+    transform( checkboxes: Checkbox[] ): Checkbox[] {
+        return null;
     }
 };
 
 class MockItemValuesPipe {
     transform( items: Item[], separator: string ): string {
-        return items.map( function( item: Item ) {
-            return item.value.toString();
-        }).join( separator );
+        return "";
     }
 };
 
@@ -272,8 +268,8 @@ describe('DailyReportComponent Test', () => {
       // given
       underTest.conditions = new DailyReportConditions( '2018-01-01', '2018-01-01' );
       setUpSelectedSearchConditions();
-      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+      spyItemMockPipe();
+      spyCheckBoxMockPipe();
 
       let dailyReport: DailyReport = new DailyReport();
       let reportItems: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem()];
@@ -304,8 +300,8 @@ describe('DailyReportComponent Test', () => {
       underTest.conditions = new DailyReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions.selectedPeriodBase = periodBase.confirmationDate;
       setUpSelectedSearchConditions();
-      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+      spyItemMockPipe();
+      spyCheckBoxMockPipe();
 
       let dailyReport: DailyReport = new DailyReport();
       let reportItems: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem()];
@@ -335,8 +331,8 @@ describe('DailyReportComponent Test', () => {
       // given
       underTest.conditions = new DailyReportConditions( '2018-01-01', '2018-01-01' );
       setUpSelectedSearchConditions();
-      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+      spyItemMockPipe();
+      spyCheckBoxMockPipe();
 
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.throw( new Error() ) );
       spyOn( underTest, 'drawTable' ).and.stub();
@@ -419,5 +415,41 @@ describe('DailyReportComponent Test', () => {
       expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.conversionStatuses );
       expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.campaignTypes );
       expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.campaignStatuses );
+  }
+
+  function spyItemMockPipe() {
+      spyOn( mockItemValuesPipe, 'transform' ).and.callFake( function( args: Item[], saparator: string ) {
+          switch ( args[0].name ) {
+              case 'Publisher1':
+                  return '1';
+              case 'Merchant2':
+                  return '2';
+              case 'SiteName3':
+                  return '3';
+              case 'SiteType4':
+                  return '4';
+              case 'SiteCategory5':
+                  return '5';
+              case 'CampaignName6':
+                  return '6';
+              case 'CampaignCategories7':
+                  return '7';
+          }
+      })
+  }
+
+  function spyCheckBoxMockPipe() {
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callFake( function( args: Checkbox[] ) {
+          if ( args[0].value == true ) {
+              switch ( args[0].name ) {
+                  case 'APPROVED':
+                      return 'APPROVED';
+                  case 'CPA':
+                      return 'CPA';
+                  case 'RUNNING':
+                      return 'RUNNING';
+              }
+          }
+      })
   }
 });
