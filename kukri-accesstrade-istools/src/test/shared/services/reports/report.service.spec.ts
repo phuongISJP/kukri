@@ -1038,6 +1038,9 @@ describe('ReportService Test', () => {
         conditions.selectedPeriodBase = 'CONVERSION_DATE';
         conditions.selectedSiteTypes = '';
         conditions.selectedSiteCategories = '';
+        conditions.selectedCampaignTypes = [];
+        conditions.selectedCampaignCategories = '';
+        conditions.selectedCampaignStatuses = [];
         conditions.selectedStatuses = [];
         let expected = '/v1/staff/reports/site?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
             + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
@@ -1046,6 +1049,9 @@ describe('ReportService Test', () => {
             'periodBase=CONVERSION_DATE' ];
         spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
         spyOn( underTest, 'createSiteTypesParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createSelectedCampaignTypesParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createCampaignCategoriesParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createSelectedCampaignStatusesParameter' ).and.returnValue( parameters );
         spyOn( underTest, 'createSiteCategoriesParameter' ).and.returnValue( parameters );
 
         spyOn( underTest, 'createDateParameter' ).and.callFake( function ( arg ) {
@@ -1066,6 +1072,9 @@ describe('ReportService Test', () => {
 
         expect( underTest.createSiteTypesParameter ).toHaveBeenCalledWith( '', parameters );
         expect( underTest.createSiteCategoriesParameter ).toHaveBeenCalledWith( '', parameters );
+        expect( underTest.createSelectedCampaignTypesParameter ).toHaveBeenCalledWith( conditions.selectedCampaignTypes, parameters );
+        expect( underTest.createCampaignCategoriesParameter ).toHaveBeenCalledWith( '', parameters );
+        expect( underTest.createSelectedCampaignStatusesParameter ).toHaveBeenCalledWith( conditions.selectedCampaignStatuses, parameters );
         expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( conditions.selectedStatuses, parameters );
     } );
 
@@ -1080,6 +1089,9 @@ describe('ReportService Test', () => {
         conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
         conditions.selectedSiteTypes = '';
         conditions.selectedSiteCategories = '';
+        conditions.selectedCampaignTypes = [];
+        conditions.selectedCampaignCategories = '';
+        conditions.selectedCampaignStatuses = [];
         conditions.selectedStatuses = [];
         let expected = '/v1/staff/reports/site?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
             + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
@@ -1088,6 +1100,9 @@ describe('ReportService Test', () => {
             'periodBase=CONFIRMATION_DATE'];
         spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
         spyOn( underTest, 'createSiteTypesParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createSelectedCampaignTypesParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createCampaignCategoriesParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createSelectedCampaignStatusesParameter' ).and.returnValue( parameters );
         spyOn( underTest, 'createSiteCategoriesParameter' ).and.returnValue( parameters );
 
         spyOn( underTest, 'createDateParameter' ).and.callFake( function ( arg ) {
@@ -1107,6 +1122,9 @@ describe('ReportService Test', () => {
         } );
         expect( underTest.createSiteTypesParameter ).toHaveBeenCalledWith( '', parameters );
         expect( underTest.createSiteCategoriesParameter ).toHaveBeenCalledWith( '', parameters );
+        expect( underTest.createSelectedCampaignTypesParameter ).toHaveBeenCalledWith( conditions.selectedCampaignTypes, parameters );
+        expect( underTest.createCampaignCategoriesParameter ).toHaveBeenCalledWith( '', parameters );
+        expect( underTest.createSelectedCampaignStatusesParameter ).toHaveBeenCalledWith( conditions.selectedCampaignStatuses, parameters );
         expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( conditions.selectedStatuses, parameters );
     } );
 

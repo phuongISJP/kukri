@@ -185,6 +185,8 @@ describe('SiteReportComponent Test', () => {
       spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
       spyOn( underTest, 'loadSiteTypes' ).and.stub();
       spyOn( underTest, 'loadCategories' ).and.stub();
+      spyOn( underTest, 'loadCampaignTypes' ).and.stub();
+      spyOn( underTest, 'loadCampaignStatuses' ).and.stub();
 
       // when
       underTest.ngOnInit();
@@ -194,6 +196,8 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, days );
       expect( underTest.loadSiteTypes ).toHaveBeenCalled();
       expect( underTest.loadCategories ).toHaveBeenCalled();
+      expect( underTest.loadCampaignTypes ).toHaveBeenCalled();
+      expect( underTest.loadCampaignStatuses ).toHaveBeenCalled();
       expect( mockCheckboxService.initCheckboxes ).toHaveBeenCalledTimes( 1 );
       expect( underTest.conversionStatuses ).toEqual( checkboxes );
   });
@@ -241,7 +245,7 @@ describe('SiteReportComponent Test', () => {
       // given
       const conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
-      setUpSiteTypeAndSiteCategoriesConditions();
+      setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       underTest.conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
@@ -264,6 +268,7 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
+      verifyMockCheckboxFilterPipeTransform();
       expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.conditions.selectedStatuses );
       expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions );
       expect( underTest.isFailed ).toBe( false );
@@ -274,7 +279,7 @@ describe('SiteReportComponent Test', () => {
       const conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
       conditions.selectedPeriodBase = periodBase.confirmationDate;
       underTest.conditions = conditions;
-      setUpSiteTypeAndSiteCategoriesConditions();
+      setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       underTest.conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
@@ -297,7 +302,7 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
-      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.conditions.selectedStatuses );
+      verifyMockCheckboxFilterPipeTransform();
       expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions );
       expect( underTest.isFailed ).toBe( false );
   });
@@ -306,7 +311,7 @@ describe('SiteReportComponent Test', () => {
       // given
       const conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
-      setUpSiteTypeAndSiteCategoriesConditions();
+      setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
@@ -320,7 +325,7 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.isFailed ).toBe( true );
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
-      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.conditions.selectedStatuses );
+      verifyMockCheckboxFilterPipeTransform();
       expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
   });
@@ -360,15 +365,24 @@ describe('SiteReportComponent Test', () => {
         expect(reportItem.publisherName).toBe( 'first last');
     });
 
-    function setUpSiteTypeAndSiteCategoriesConditions(): void {
+    function setSelectedItems(): void {
         underTest.selectedSiteTypes = [new Item( '', 'PORTAL' )];
         const categoryId = '2';
         underTest.selectedSiteCategories = [new Item( '', categoryId )];
+        underTest.campaignTypes = [new Checkbox( 'CPA', true )];
+        underTest.selectedCampaignCategories = [new Item( '', 7 )];
+        underTest.campaignStatuses = [new Checkbox( 'RUNNING', true )];
     }
 
     function verifyMockItemValuesPipeTransform(): void {
         expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteTypes, '|' );
         expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteCategories, '|' );
+        expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedCampaignCategories, '|' );
     }
 
+    function verifyMockCheckboxFilterPipeTransform(): void {
+        expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.campaignTypes );
+        expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.campaignStatuses );
+        expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.conversionStatuses );
+    }
 });
