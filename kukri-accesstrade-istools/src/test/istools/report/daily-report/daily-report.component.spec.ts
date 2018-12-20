@@ -325,7 +325,6 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
-      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.conversionStatuses );
       verifyMockItemValuesPipeTransform();
       verifyMockCheckboxFilterPipeTransform();
       expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( underTest.conditions );
@@ -350,7 +349,6 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.isFailed ).toBe( true );
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.conditions.selectedPublisherIds ).toBe( '1' );
-      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.conversionStatuses );
       verifyMockItemValuesPipeTransform();
       verifyMockCheckboxFilterPipeTransform();
       expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( underTest.conditions );
