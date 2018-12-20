@@ -18,6 +18,9 @@ export class DailyReportConditions {
     public selectedSiteTypes: string;
     public selectedSiteCategories: string;
     public selectedStatuses: Checkbox[];
+    public selectedCampaignTypes: Checkbox[];
+    public selectedCampaignCategories: string;
+    public selectedCampaignStatuses: Checkbox[];
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;

@@ -16,6 +16,9 @@ export class SiteReportConditions {
     public selectedCampaigns: string;
     public merchantIds: string;
     public campaignIds: string;
+    public selectedCampaignTypes: Checkbox[];
+    public selectedCampaignCategories: string;
+    public selectedCampaignStatuses: Checkbox[];
 
     constructor( fromDate: string, toDate: string ) {
         this.selectedPeriodBase = periodBase.conversionDate;

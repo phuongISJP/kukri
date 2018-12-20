@@ -75,6 +75,8 @@ export class SiteReportComponent extends DateBasedReportComponent {
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.loadSiteTypes();
         this.loadCategories();
+        this.loadCampaignTypes();
+        this.loadCampaignStatuses();
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
     }
 
@@ -89,6 +91,9 @@ export class SiteReportComponent extends DateBasedReportComponent {
             selectedSiteCategories: this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator ),
             selectedMerchants: this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator ),
             selectedCampaigns: this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator ),
+            selectedCampaignTypes: this.checkboxFilterPipe.transform( this.campaignTypes ),
+            selectedCampaignCategories: this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator ),
+            selectedCampaignStatuses: this.checkboxFilterPipe.transform( this.campaignStatuses )
         }); 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.siteReportTableColumnNames = reportHeaderByConversionDate;
