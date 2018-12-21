@@ -1,4 +1,4 @@
-import { periodBase } from '../../../constants/reports';
+import { periodBase, notSelectedItem } from '../../../constants/reports';
 import { Checkbox } from '../../../models';
 
 export class ConversionReportConditions {
@@ -28,5 +28,6 @@ export class ConversionReportConditions {
         this.fromDate = fromDate;
         this.toDate = toDate;
         this.selectedPeriodBase = periodBase.conversionDate;
+        this.publisherAgencyId = Number( notSelectedItem.value );
     }
 }

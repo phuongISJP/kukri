@@ -30,7 +30,6 @@ import {
     ConversionReportConditions,
     ConversionReport,
     Item,
-    ItemGroup,
     Checkbox
 } from '../../../shared/models';
 import {
@@ -102,8 +101,6 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new ConversionReportConditions( fromDate, toDate );
-
-        this.conditions.publisherAgencyId = Number( notSelectedItem.value );
     }
 
     showReport(): void {

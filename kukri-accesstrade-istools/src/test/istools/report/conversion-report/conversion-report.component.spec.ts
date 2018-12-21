@@ -173,7 +173,6 @@ describe('ConversionReportComponent Test', () => {
       // then
       expect(fromDate).toBe(underTest.conditions.fromDate);
       expect(toDate).toBe(underTest.conditions.toDate);
-      expect(notSelectedItem.value).toBe(underTest.conditions.publisherAgencyId);
 
       expect(mockMomentService.getMomentStartDateOfThisMonth).toHaveBeenCalled();
       expect(mockMomentService.formatDate).toHaveBeenCalledWith(startDateOfThisMonth);
@@ -203,6 +202,7 @@ describe('ConversionReportComponent Test', () => {
       expect(underTest.conversionStatuses).toEqual(checkboxes);
       expect(underTest.deviceTypes).toEqual(checkboxes);
       expect(underTest.loadPublisherAgency).toHaveBeenCalled();
+      expect(underTest.selectedPublisherAgency).toEqual(notSelectedItem);
   });
 
   it('Method toggleConversion SHOULD set correct data WHEN given difference value with selectedConversionIndex', () => {
