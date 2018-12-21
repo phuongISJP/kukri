@@ -19,8 +19,9 @@ import {
     maxOneYearPeriod,
     periodBase as PERIOD_BASE,
     reportHeaderByConfirmationDate,
-    reportHeaderByConversionDate
-} from "../../../shared/constants/reports";
+    reportHeaderByConversionDate,
+    apiParamValueSeparator
+} from "../../../shared/constants";
 import { DateBasedReportComponent } from "../date-based-report.component";
 import {
     Checkbox,
@@ -29,7 +30,7 @@ import {
     SiteReportConditions,
     SiteReportItem
 } from "../../../shared/models/";
-import { CheckboxFilterPipe } from "../../../shared/pipes/";
+import { CheckboxFilterPipe, ItemValuesPipe } from "../../../shared/pipes/";
 
 @Component( {
     templateUrl: 'site-report.component.html'
@@ -46,7 +47,6 @@ export class SiteReportComponent extends DateBasedReportComponent {
     tableOptions: GoogleTableOptions;
     siteReportTableColumnNames: string[] = [];
 
-
     conversionStatuses: Checkbox[] = [];
     currentPageSize: number;
 
@@ -62,7 +62,8 @@ export class SiteReportComponent extends DateBasedReportComponent {
                  protected reportService: ReportService,
                  protected googleChartsService: GoogleChartsService,
                  protected categoryService: CategoryService,
-                 protected checkboxService: CheckboxService) {
+                 protected checkboxService: CheckboxService,
+                 private itemValuesPipe: ItemValuesPipe ) {
 
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
@@ -72,15 +73,28 @@ export class SiteReportComponent extends DateBasedReportComponent {
     ngOnInit(): void {
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
-
+        this.loadSiteTypes();
+        this.loadCategories();
+        this.loadCampaignTypes();
+        this.loadCampaignStatuses();
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
     }
 
     showReport() {
         this.isLoading = true;
         this.isFailed = false;
-        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
-
+        this.conditions = Object.assign(this.conditions, {
+            selectedStatuses: this.checkboxFilterPipe.transform( this.conversionStatuses ),
+            selectedPublishers: this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator ),
+            selectedSites: this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator ),
+            selectedSiteTypes: this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator ),
+            selectedSiteCategories: this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator ),
+            selectedMerchants: this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator ),
+            selectedCampaigns: this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator ),
+            selectedCampaignTypes: this.checkboxFilterPipe.transform( this.campaignTypes ),
+            selectedCampaignCategories: this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator ),
+            selectedCampaignStatuses: this.checkboxFilterPipe.transform( this.campaignStatuses )
+        }); 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.siteReportTableColumnNames = reportHeaderByConversionDate;
         } else {

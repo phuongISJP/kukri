@@ -29,6 +29,116 @@
                 </div>
                 <div class="row">
                     <div class="form-group">
+                        <label class="col-md-1 control-label">{{"Publisher Name" | translate}}</label>
+                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <multi-selector name="publisherAccountName" [hasChildren]="hasPublisherChildren" [selectedItemGroup]="selectedPublisherNames.slice()" [itemGroups]="publisherNames" [hasSearchButton]="hasSearchPublisherButton" [elementId]="publisherElementId" [placeHolder]="publisherPlaceHolder" (onSearchItemGroup)="loadPublishers($event)" (onItemChanged)="onPublisherChanged($event)"></multi-selector>
+                        </div>
+                        <label class="col-md-1 control-label">{{"Publisher Site Name" | translate}}</label>
+                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <multi-selector name="publisherSiteName" [hasChildren]="hasSiteChildren" [selectedItemGroup]="selectedSiteNames.slice()" [itemGroups]="siteNames" [hasSearchButton]="hasSearchSiteButton" [elementId]="siteElementId" [placeHolder]="sitePlaceHolder" (onSearchItemGroup)="loadSites($event)" (onItemChanged)="onSiteChanged($event)"></multi-selector>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label class="col-md-1 control-label">{{"Publisher ID" | translate}}</label>
+                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <textarea name="publisherIds" class="form-control resize-v overflow-auto" placeholder="Publisher ID" [(ngModel)]="conditions.publisherIds" multilineNumberValidator #publisherIds="ngModel"></textarea>
+                            <div *ngIf="publisherIds.invalid && (publisherIds.dirty || publisherIds.touched)" class="alert alert-danger">
+                              <div *ngIf="publisherIds.errors.numericalInvalid">
+                                Not valid numbers.
+                              </div>
+                            </div>
+                        </div>
+                        <label class="col-md-1 control-label">{{"Publisher Site ID" | translate}}</label>
+                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <textarea name="siteIds" class="form-control resize-v overflow-auto" placeholder="Publisher Site ID" [(ngModel)]="conditions.siteIds" multilineNumberValidator #siteIds="ngModel"></textarea>
+                            <div *ngIf="siteIds.invalid && (siteIds.dirty || siteIds.touched)" class="alert alert-danger">
+                              <div *ngIf="siteIds.errors.numericalInvalid">
+                                Not valid numbers.
+                              </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label class="col-md-1 control-label">{{"Publisher Site Type" | translate}}</label>
+                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <multi-selector name="publisherSiteType" [hasChildren]="hasSiteTypeChildren" [selectedItemGroup]="selectedSiteTypes.slice()" [itemGroups]="siteTypes" (onItemChanged)="onSiteTypeChanged($event)"></multi-selector>
+                        </div>
+                        <label class="col-md-1 control-label">{{"Publisher Site Category" | translate}}</label>
+                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <multi-selector name="publisherSiteCategory" [hasChildren]="hasCategoryChildren" [selectedItemGroup]="selectedSiteCategories.slice()" [itemGroups]="categories" (onItemChanged)="onSiteCategoryChanged($event)"></multi-selector>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label class="col-md-1 control-label">{{"Merchant Name" | translate}}</label>
+                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <multi-selector name="merchantAccountName" [hasChildren]="hasMerchantChildren" [selectedItemGroup]="selectedMerchantNames.slice()" [itemGroups]="merchantNames" [hasSearchButton]="hasSearchMerchantButton" [elementId]="merchantElementId" [placeHolder]="merchantPlaceHolder" (onSearchItemGroup)="loadMerchants($event)" (onItemChanged)="onMerchantChanged($event)"></multi-selector>
+                        </div>
+                        <label class="col-md-1 control-label">{{"Campaign Name" | translate}}</label>
+                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <multi-selector name="merchantCampaignName" [hasChildren]="hasCampaignChildren" [selectedItemGroup]="selectedCampaignNames.slice()" [itemGroups]="campaignNames" [hasSearchButton]="hasSearchCampaignButton" [elementId]="campaignElementId" [placeHolder]="campaignPlaceHolder" (onSearchItemGroup)="loadCampaigns($event)" (onItemChanged)="onCampaignChanged($event)"></multi-selector>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label class="col-md-1 control-label">{{"Merchant ID" | translate}}</label>
+                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <textarea name="merchantIds" class="form-control resize-v overflow-auto" placeholder="Merchant ID" [(ngModel)]="conditions.merchantIds" multilineNumberValidator #merchantIds="ngModel"></textarea>
+                            <div *ngIf="merchantIds.invalid && (merchantIds.dirty || merchantIds.touched)" class="alert alert-danger">
+                              <div *ngIf="merchantIds.errors.numericalInvalid">
+                                Not valid numbers.
+                              </div>
+                            </div>
+                        </div>
+                        <label class="col-md-1 control-label">{{"Campaign ID" | translate}}</label>
+                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <textarea name="campaignIds" class="form-control resize-v overflow-auto" placeholder="Campaign ID" [(ngModel)]="conditions.campaignIds" multilineNumberValidator #campaignIds="ngModel"></textarea>
+                            <div *ngIf="campaignIds.invalid && (campaignIds.dirty || campaignIds.touched)" class="alert alert-danger">
+                              <div *ngIf="campaignIds.errors.numericalInvalid">
+                                Not valid numbers.
+                              </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label class="col-md-1 control-label">{{"Campaign Type" | translate}}</label>
+                        <div class="col-md-3 control-label">
+                            <div class="ui-checkbox ui-checkbox-success text-left">
+                                <label *ngFor="let campaignType of campaignTypes" class="ui-checkbox-inline">
+                                    <input type="checkbox" name="{{campaignType.name}}" [(ngModel)]="campaignType.value">
+                                    <span>{{campaignType.name | translate}}</span>
+                                </label>
+                            </div>
+                        </div>
+                        <label class="col-md-1 control-label">{{"Campaign Category" | translate}}</label>
+                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <multi-selector name="campaignCategory" [hasChildren]="hasCategoryChildren" [selectedItemGroup]="selectedCampaignCategories.slice()" [itemGroups]="categories" (onItemChanged)="onCampaignCategoryChanged($event)"></multi-selector>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label class="col-md-1 control-label">{{"Campaign Status" | translate}}</label>
+                        <div class="col-md-7 control-label">
+                            <div class="ui-checkbox ui-checkbox-success text-left">
+                                <label *ngFor="let campaignStatus of campaignStatuses" class="ui-checkbox-inline">
+                                    <input type="checkbox" name="{{campaignStatus.name}}" [(ngModel)]="campaignStatus.value">
+                                    <span>{{campaignStatus.name | translate}}</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
                         <label class="col-md-1 control-label">{{"Conversion Status" | translate}}</label>
                         <div class="col-md-7 control-label">
                             <div class="ui-checkbox ui-checkbox-success text-left">
@@ -39,7 +149,8 @@
                             </div>
                         </div>
                         <div class="col-md-1 control-label">
-                            <button class="btn btn-success" type="button" (click)="showReport()" >
+                            <button class="btn btn-success" type="button" (click)="showReport()"
+                              [disabled]="merchantIds.invalid || publisherIds.invalid || campaignIds.invalid || siteIds.invalid">
                                 {{"Show Report" | translate}}</button>
                         </div>
                     </div>
