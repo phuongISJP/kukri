@@ -366,17 +366,24 @@ describe('SiteReportComponent Test', () => {
     });
 
     function setSelectedItems(): void {
+        underTest.selectedPublisherNames = [new Item( '', '1' )];
+        underTest.selectedSiteNames = [new Item( '', '2' )];
         underTest.selectedSiteTypes = [new Item( '', 'PORTAL' )];
-        const categoryId = '2';
-        underTest.selectedSiteCategories = [new Item( '', categoryId )];
+        underTest.selectedSiteCategories = [new Item( '', '3' )];
+        underTest.selectedMerchantNames = [new Item( '', '4' )];
+        underTest.selectedCampaignNames = [new Item( '', '5' )];
         underTest.campaignTypes = [new Checkbox( 'CPA', true )];
         underTest.selectedCampaignCategories = [new Item( '', 7 )];
         underTest.campaignStatuses = [new Checkbox( 'RUNNING', true )];
     }
 
     function verifyMockItemValuesPipeTransform(): void {
+        expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedPublisherNames, '|' );
+        expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteNames, '|' );
         expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteTypes, '|' );
         expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteCategories, '|' );
+        expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedMerchantNames, '|' );
+        expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedCampaignNames, '|' );
         expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedCampaignCategories, '|' );
     }
 

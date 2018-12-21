@@ -150,8 +150,12 @@ export class ReportService {
             `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
             `periodBase=${conditions.selectedPeriodBase}` ];
 
+        this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublishers, parameters );
+        this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSites, parameters );
         this.createSiteTypesParameter( conditions.selectedSiteTypes, parameters );
         this.createSiteCategoriesParameter( conditions.selectedSiteCategories, parameters );
+        this.createMerchantIdsParameter( conditions.merchantIds, conditions.selectedMerchants, parameters );
+        this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaigns, parameters );
         this.createSelectedCampaignTypesParameter( conditions.selectedCampaignTypes, parameters );
         this.createCampaignCategoriesParameter( conditions.selectedCampaignCategories, parameters );
         this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters );

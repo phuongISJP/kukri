@@ -83,19 +83,18 @@ export class SiteReportComponent extends DateBasedReportComponent {
     showReport() {
         this.isLoading = true;
         this.isFailed = false;
-        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
-
-        this.conditions.selectedSiteTypes =
-            this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
-        this.conditions.selectedSiteCategories =
-            this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
-        this.conditions.selectedCampaignTypes =
-            this.checkboxFilterPipe.transform( this.campaignTypes );
-        this.conditions.selectedCampaignCategories =
-            this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator );
-        this.conditions.selectedCampaignStatuses =
-            this.checkboxFilterPipe.transform( this.campaignStatuses );
-
+        this.conditions = Object.assign(this.conditions, {
+            selectedStatuses: this.checkboxFilterPipe.transform( this.conversionStatuses ),
+            selectedPublishers: this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator ),
+            selectedSites: this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator ),
+            selectedSiteTypes: this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator ),
+            selectedSiteCategories: this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator ),
+            selectedMerchants: this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator ),
+            selectedCampaigns: this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator ),
+            selectedCampaignTypes: this.checkboxFilterPipe.transform( this.campaignTypes ),
+            selectedCampaignCategories: this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator ),
+            selectedCampaignStatuses: this.checkboxFilterPipe.transform( this.campaignStatuses )
+        }); 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.siteReportTableColumnNames = reportHeaderByConversionDate;
         } else {
