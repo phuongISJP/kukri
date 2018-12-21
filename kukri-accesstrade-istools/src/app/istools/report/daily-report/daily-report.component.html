@@ -149,7 +149,8 @@
                             </div>
                         </div>
                         <div class="col-md-1 control-label">
-                            <button class="btn btn-success" type="button" (click)="showReport()" >
+                            <button class="btn btn-success" type="button" (click)="showReport()"
+                              [disabled]="merchantIds.invalid || publisherIds.invalid || campaignIds.invalid || siteIds.invalid">
                                 {{"Show Report" | translate}}</button>
                         </div>
                     </div>
