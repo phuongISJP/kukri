@@ -9,7 +9,7 @@ import {
     conversionStatusNames,
     deviceTypeNames,
     dailyReportMaxDays,
-    defalutPublisherAgency
+    notSelectedItem
 } from '../../../shared/constants';
 import {
     DateRangePickerService,
@@ -95,6 +95,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.deviceTypes = this.checkboxService.initCheckboxesAllChecked( this.deviceType );
 
         this.loadPublisherAgency();
+        this.selectedPublisherAgency = notSelectedItem;
     }
 
     initConditions(): void {
@@ -102,24 +103,22 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new ConversionReportConditions( fromDate, toDate );
 
-        this.conditions.publisherAgencyId = Number( defalutPublisherAgency.value );
-        this.selectedPublisherAgency = defalutPublisherAgency;
+        this.conditions.publisherAgencyId = Number( notSelectedItem.value );
     }
 
     showReport(): void {
         this.isLoading = true;
         this.isFailed = false;
 
-        let selectedStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.conversionStatuses );
-        let selectedDeviceTypes: Checkbox[] = this.checkboxFilterPipe.transform( this.deviceTypes );
+        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
+        this.conditions.selectedDeviceTypes = this.checkboxFilterPipe.transform( this.deviceTypes );
 
-        let selectedMerchants: string = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
-        let selectedPublishers: string = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
-        let selectedCampaigns: string = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
-        let selectedSites: string = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
+        this.conditions.selectedMerchants = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
+        this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
+        this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
+        this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
 
-        this.reportService.getConversionReport(this.conditions, selectedStatuses, selectedMerchants, selectedPublishers,
-                selectedCampaigns, selectedSites, selectedDeviceTypes).subscribe(
+        this.reportService.getConversionReport(this.conditions).subscribe(
             (conversionReports: ConversionReport[]) => {
                 this.conversionReports = conversionReports;
                 this.totalItems = this.conversionReports.length;
@@ -247,9 +246,9 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     }
 
     loadPublisherAgency(): void {
-        this.publisherAgencyService.getPublisherAgency()
+        this.publisherAgencyForSelector.push(notSelectedItem);
+        this.publisherAgencyService.getPublisherAgencies()
             .subscribe(( publisherAgencies: Item[] ) => {
-                this.publisherAgencyForSelector.push(defalutPublisherAgency);
                 for (let publisherAgency of publisherAgencies) {
                     this.publisherAgencyForSelector.push(
                             new Item(publisherAgency.name, publisherAgency.value));
@@ -266,7 +265,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         if ( selectedPublisherAgency != null ) {
             this.conditions.publisherAgencyId = Number( selectedPublisherAgency.value );
         } else {
-            this.conditions.publisherAgencyId = Number( defalutPublisherAgency.value );
+            this.conditions.publisherAgencyId = Number( notSelectedItem.value );
         }
     }
 }

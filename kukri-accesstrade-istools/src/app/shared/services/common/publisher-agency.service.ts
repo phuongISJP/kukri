@@ -16,7 +16,7 @@ export class PublisherAgencyService {
      * Get publisher agencies from Gurkha API.
      * @returns {Observable<Item[]>}
      */
-    getPublisherAgency(): Observable<Item[]> {
+    getPublisherAgencies(): Observable<Item[]> {
         return this.apiService.getData( publisherAgencyPath );
     }
 }

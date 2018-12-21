@@ -35,9 +35,7 @@ export class ReportService {
      * @param {Checkbox[]} selectedDeviceTypes - the selected device types
      * @return conversion report
      */
-    getConversionReport( conditions: ConversionReportConditions,  selectedStatuses: Checkbox[],
-            selectedMerchants: string, selectedPublishers: string, selectedCampaigns: string,
-            selectedSites: string, selectedDeviceTypes: Checkbox[]): Observable<ConversionReport[]> {
+    getConversionReport( conditions: ConversionReportConditions): Observable<ConversionReport[]> {
         let parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
             `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
@@ -45,15 +43,15 @@ export class ReportService {
 
         this.createConversionIdsParameter( conditions.conversionIds, parameters );
 
-        this.createSelectedStatusesParameter( selectedStatuses, parameters );
+        this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
 
-        this.createMerchantIdsParameter( conditions.merchantIds, selectedMerchants, parameters );
+        this.createMerchantIdsParameter( conditions.merchantIds, conditions.selectedMerchants, parameters );
 
-        this.createPublisherIdsParameter( conditions.publisherIds, selectedPublishers, parameters );
+        this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublishers, parameters );
 
-        this.createCampaignIdsParameter( conditions.campaignIds, selectedCampaigns, parameters );
+        this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaigns, parameters );
 
-        this.createSiteIdsParameter( conditions.siteIds, selectedSites, parameters );
+        this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSites, parameters );
 
         this.createTransactionIdsParameter( conditions.transactionIds, parameters );
 
@@ -65,7 +63,7 @@ export class ReportService {
 
         this.createRanksParameter( conditions.ranks, parameters );
 
-        this.createDeviceTypesParameter( selectedDeviceTypes, parameters );
+        this.createDeviceTypesParameter( conditions.selectedDeviceTypes, parameters );
 
         this.createSelectedPublisherAgencyIdParameter( conditions.publisherAgencyId, parameters );
 
@@ -457,7 +455,7 @@ export class ReportService {
      * @param {string[]} parameters - the collected parameters
      */
     createSelectedPublisherAgencyIdParameter( selectedPublisherAgencyId: number, parameters: string[] ): void {
-        if ( selectedPublisherAgencyId && Number( selectedPublisherAgencyId ) > 0 ) {
+        if ( selectedPublisherAgencyId > 0 ) {
             parameters.push( `publisherAgencyId=${selectedPublisherAgencyId}` );
         }
     }

@@ -55,12 +55,7 @@ export module exportFileLocalizationNames {
     export const dailyReport: string = "DailyReport {}";
 }
 
-export module publisherAgency {
-    export const notSelectedName: string = 'Not selected';
-    export const notSelectedValue: number = -1;
-}
-
-export const defalutPublisherAgency: Item = {
-    value: publisherAgency.notSelectedValue,
-    name: publisherAgency.notSelectedName,
+export const notSelectedItem: Item = {
+    value: -1,
+    name: 'Not selected',
 };
