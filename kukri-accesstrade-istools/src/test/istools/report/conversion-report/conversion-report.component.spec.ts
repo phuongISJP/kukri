@@ -85,7 +85,7 @@ class MockSiteService {
 
 class MockReportService {
     getConversionReport( conditions: ConversionReportConditions):
-        Observable<ConversionReport[]> { return Observable.of(null) };
+        Observable<ConversionReport[]> { return null };
 };
 
 class MockGoogleChartsService {

@@ -243,10 +243,10 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.publisherAgencyForSelector.push(notSelectedItem);
         this.publisherAgencyService.getPublisherAgencies()
             .subscribe(( publisherAgencies: Item[] ) => {
-                for (let publisherAgency of publisherAgencies) {
-                    this.publisherAgencyForSelector.push(
-                            new Item(publisherAgency.name, publisherAgency.value));
-                }
+                this.publisherAgencyForSelector = 
+                    this.publisherAgencyForSelector.concat(
+                            publisherAgencies.map(
+                                    item => new Item(item.name, item.value)));
                 this.isLoading = false;
         }, error => { 
             this.isFailed = true;
