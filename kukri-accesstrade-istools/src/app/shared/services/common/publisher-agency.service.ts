@@ -9,7 +9,6 @@ import { ApiService } from "./api.service";
  */
 @Injectable()
 export class PublisherAgencyService {
-    publisherAgencyPath = publisherAgencyPath;
     constructor( private apiService: ApiService ) {}
 
     /**

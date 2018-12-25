@@ -1,11 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import {
-    localStorageName,
-    defaultPeriodForDailyReport,
     periodBase,
     apiParamValueSeparator,
     fixedExportHeaders,
-    periodExportLocalizationNames,
     conversionStatusNames,
     deviceTypeNames,
     dailyReportMaxDays,
@@ -257,7 +254,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         });
     }
 
-    onPublisherAgencyChanged( selectedPublisherAgency: Item ) {
+    onPublisherAgencyChanged( selectedPublisherAgency: Item ): void {
         this.selectedPublisherAgency = selectedPublisherAgency;
         if ( selectedPublisherAgency != null ) {
             this.conditions.publisherAgencyId = Number( selectedPublisherAgency.value );

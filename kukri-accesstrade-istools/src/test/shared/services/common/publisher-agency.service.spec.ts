@@ -2,7 +2,7 @@ import { TestBed, inject } from '@angular/core/testing';
 import { ApiService, PublisherAgencyService } from '../../../../app';
 import { Observable } from 'rxjs/Observable';
 
-export class MockApiService {
+class MockApiService {
     getData( path: string ): Observable<any> {
         return Observable.of(path);
     }
