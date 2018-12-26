@@ -18,3 +18,4 @@ export * from './publisher.account.service';
 export * from './campaign.service';
 export * from './site.service';
 export * from './category.service';
+export * from './publisher-agency.service';

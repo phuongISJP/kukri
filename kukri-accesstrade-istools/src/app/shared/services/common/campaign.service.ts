@@ -9,7 +9,6 @@ import { Item } from '../../models';
  */
 @Injectable()
 export class CampaignService {
-    campaignPath = campaignPath;
     constructor(private apiService: ApiService){}
 
     /**
