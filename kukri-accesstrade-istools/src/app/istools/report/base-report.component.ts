@@ -22,7 +22,9 @@ import {
     campaignPlaceHolder,
     sitePlaceHolder,
     periodExportLocalizationNames,
-    fractionalDigitCountInExportedReport
+    fractionalDigitCountInExportedReport,
+    campaignsNotFoundErrorMessage,
+    sitesNotFoundErrorMessage
 } from '../../shared/constants';
 import {
     FileService,
@@ -36,6 +38,7 @@ import {
     CategoryService,
     CheckboxService
 } from '../../shared/services';
+import { Response } from "@angular/http";
 
 export class BaseReportComponent {
 
@@ -235,5 +238,14 @@ export class BaseReportComponent {
             fileName => {
                 this.fileService.downloadCSVFile( reportToExport, fileName );
             } );
+    }
+
+    processError( error: any ): void {
+        if ( !(error instanceof Response)
+                || ( error.json().errorMessage != campaignsNotFoundErrorMessage
+                        && error.json().errorMessage != sitesNotFoundErrorMessage ) ) {
+            this.isFailed = true;
+        }
+        this.isLoading = false;
     }
 }

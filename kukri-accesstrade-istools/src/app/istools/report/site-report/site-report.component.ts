@@ -112,8 +112,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
             error => {
                 this.reportItems = [];
                 this.summary = null;
-                this.isFailed = true;
-                this.isLoading = false;
+                this.processError( error );
             }
         )
 

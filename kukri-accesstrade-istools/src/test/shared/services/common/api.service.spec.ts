@@ -601,22 +601,4 @@ describe('ApiService Test', () => {
           expect(underTest.routerNavigate).not.toHaveBeenCalled();
       }
   });
-
-  it('Method handleError SHOULD throw error WHEN given response status is 200', () => {
-      // given
-      let response = new Response(new ResponseOptions());
-      response.status = 200;
-      spyOn(underTest, 'routerNavigate');
-
-      // when
-      let actual = underTest.handleError(response);
-
-      // then
-      try {
-          actual.subscribe();
-          fail();
-      } catch (e) {
-          expect(e).toEqual(new Error('Error from Server'));
-      }
-  });
 });

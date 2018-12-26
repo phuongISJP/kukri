@@ -334,8 +334,10 @@ describe('DailyReportComponent Test', () => {
       spyItemMockPipe();
       spyCheckBoxMockPipe();
 
-      spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.throw( new Error() ) );
+      let error = new Error();
+      spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.throw( error ) );
       spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn(underTest, 'processError').and.callThrough();
 
       // when
       underTest.showReport();
@@ -349,6 +351,7 @@ describe('DailyReportComponent Test', () => {
       verifyMockCheckboxFilterPipeTransform();
       expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( underTest.conditions );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
+      expect( underTest.processError ).toHaveBeenCalledWith( error );
   });
 
   it('Method exportDailyReportToCSV SHOULD call exportTableToCSV WHEN called', () => {

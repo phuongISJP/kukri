@@ -319,8 +319,10 @@ describe('CampaignReportComponent Test', () => {
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( new Error() ) );
+      let error = new Error();
+      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( error ) );
       spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn(underTest, 'processError').and.callThrough();
 
       // when
       underTest.showReport();
@@ -333,6 +335,7 @@ describe('CampaignReportComponent Test', () => {
       assertSelectedSearchConditions();
       expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
+      expect( underTest.processError ).toHaveBeenCalledWith( error );
   });
 
   it('Method exportCampaignReportToCSV SHOULD call exportTableToCSV WHEN called', () => {

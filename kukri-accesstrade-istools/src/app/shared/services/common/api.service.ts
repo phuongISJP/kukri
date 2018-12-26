@@ -189,10 +189,7 @@ export class ApiService {
         if ( response.status == 400 ) {
             this.routerNavigate('/sign-in');
         }
-        if( response instanceof Error ){
-            return Observable.throw( response );
-        }
-        return Observable.throw( new Error("Error from Server") );
+        return Observable.throw( response );
     }
 
     /**

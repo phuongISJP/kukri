@@ -5,7 +5,7 @@ import { ConversionReportComponent, DateRangePickerService, MomentService,
     ItemValuesPipe, MerchantAccountService, PublisherAccountService,
     CampaignService, SiteService, ReportService, Checkbox,
     ConversionReportConditions, ConversionReport, Item,
-    fixedExportHeaders, GoogleChartsService, CategoryService } from '../../../../app';
+    fixedExportHeaders, GoogleChartsService, CategoryService} from '../../../../app';
 
 export class MockDateRangePickerService {
 };
@@ -494,7 +494,9 @@ describe('ConversionReportComponent Test', () => {
       spyOn(mockItemValuesPipe, 'transform').and.callThrough();
       let conditions = new ConversionReportConditions('2018-01-01', '2018-01-01');
       underTest.conditions = conditions;
-      spyOn(mockReportService, 'getConversionReport').and.returnValue(Observable.throw(new Error()));
+      let error = new Error();
+      spyOn(mockReportService, 'getConversionReport').and.returnValue(Observable.throw(error));
+      spyOn(underTest, 'processError').and.callThrough();
 
       // when
       underTest.showReport();
@@ -510,5 +512,84 @@ describe('ConversionReportComponent Test', () => {
       expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSites, '|' );
       expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions,
           selectedStatuses, '1', '2', '3', '4', selectedDeviceTypes );
+      expect( underTest.processError ).toHaveBeenCalledWith( error );
   });
+
+  /*it('Method showReport SHOULD set false on failed WHEN occurred error and message is campaignsNotFoundErrorMessage', () => {
+      // given
+      let selectedStatuses: Checkbox[] = [new Checkbox('APPROVED', true)];
+      underTest.conversionStatuses = selectedStatuses;
+      let selectedDeviceTypes: Checkbox[] = [];
+      underTest.deviceTypes = selectedDeviceTypes;
+      spyOn(mockCheckboxFilterPipe, 'transform').and.callThrough();
+      let selectedMerchants = [new Item('', '1')];
+      underTest.selectedMerchantNames = selectedMerchants;
+      let selectedPublishers = [new Item('', '2')];
+      underTest.selectedPublisherNames = selectedPublishers;
+      let selectedCampaigns = [new Item('', '3')];
+      underTest.selectedCampaignNames = selectedCampaigns;
+      let selectedSites = [new Item('', '4')];
+      underTest.selectedSiteNames = selectedSites;
+      spyOn(mockItemValuesPipe, 'transform').and.callThrough();
+      let conditions = new ConversionReportConditions('2018-01-01', '2018-01-01');
+      underTest.conditions = conditions;
+      let response = new Response(new ResponseOptions());
+      let expectedJson = { errorMessage: campaignsNotFoundErrorMessage };
+      response['json'] = () => expectedJson;
+      spyOn(mockReportService, 'getConversionReport').and.returnValue(Observable.throw(response));
+
+      // when
+      underTest.showReport();
+
+      // then
+      expect( underTest.isFailed ).toBe( false );
+      expect( underTest.isLoading ).toBe( false );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedDeviceTypes );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedMerchants, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedPublishers, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedCampaigns, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSites, '|' );
+      expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions,
+          selectedStatuses, '1', '2', '3', '4', selectedDeviceTypes );
+  });
+
+  it('Method showReport SHOULD set false on failed WHEN occurred error and message is sitesNotFoundErrorMessage', () => {
+      // given
+      let selectedStatuses: Checkbox[] = [new Checkbox('APPROVED', true)];
+      underTest.conversionStatuses = selectedStatuses;
+      let selectedDeviceTypes: Checkbox[] = [];
+      underTest.deviceTypes = selectedDeviceTypes;
+      spyOn(mockCheckboxFilterPipe, 'transform').and.callThrough();
+      let selectedMerchants = [new Item('', '1')];
+      underTest.selectedMerchantNames = selectedMerchants;
+      let selectedPublishers = [new Item('', '2')];
+      underTest.selectedPublisherNames = selectedPublishers;
+      let selectedCampaigns = [new Item('', '3')];
+      underTest.selectedCampaignNames = selectedCampaigns;
+      let selectedSites = [new Item('', '4')];
+      underTest.selectedSiteNames = selectedSites;
+      spyOn(mockItemValuesPipe, 'transform').and.callThrough();
+      let conditions = new ConversionReportConditions('2018-01-01', '2018-01-01');
+      underTest.conditions = conditions;
+      let response = new Response(new ResponseOptions());
+      let expectedJson = { errorMessage: sitesNotFoundErrorMessage };
+      response['json'] = () => expectedJson;
+      spyOn(mockReportService, 'getConversionReport').and.returnValue(Observable.throw(response));
+
+      // when
+      underTest.showReport();
+
+      // then
+      expect( underTest.isFailed ).toBe( false );
+      expect( underTest.isLoading ).toBe( false );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedDeviceTypes );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedMerchants, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedPublishers, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedCampaigns, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSites, '|' );
+      expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions,
+          selectedStatuses, '1', '2', '3', '4', selectedDeviceTypes );
+  });*/
 });

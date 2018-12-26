@@ -124,8 +124,9 @@ export class CampaignReportComponent extends DateBasedReportComponent {
                 this.drawTable();
             },
             error => {
-                this.isFailed = true;
-                this.isLoading = false;
+                this.reportItems = [];
+                this.summary = null;
+                this.processError( error );
             }
         );
     }

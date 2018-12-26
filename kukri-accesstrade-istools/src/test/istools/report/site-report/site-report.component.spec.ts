@@ -315,8 +315,10 @@ describe('SiteReportComponent Test', () => {
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.throw( new Error() ) );
+      let error = new Error();
+      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.throw( error ) );
       spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn(underTest, 'processError').and.callThrough();
 
       // when
       underTest.showReport();
@@ -328,6 +330,7 @@ describe('SiteReportComponent Test', () => {
       verifyMockCheckboxFilterPipeTransform();
       expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
+      expect( underTest.processError ).toHaveBeenCalledWith( error );
   });
 
   it('Method exportReportToCSV SHOULD call exportTableToCSV WHEN called', () => {
