@@ -657,6 +657,32 @@ describe('ReportService Test', () => {
       expect( parameters ).toEqual( expectedParameters );
   });
 
+  it('Method createSelectedPublisherAgencyIdParameter SHOULD create correct parameters WHEN publisher agency ID is greater than zero', () => {
+      // given
+      let selectedPublisherAgencyID: number = 1;
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [ 'publisherAgencyId=1' ];
+
+      // when
+      underTest.createSelectedPublisherAgencyIdParameter( selectedPublisherAgencyID, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createSelectedPublisherAgencyIdParameter SHOULD create correct parameters WHEN publisher agency ID is less than one', () => {
+      // given
+      let selectedPublisherAgencyID: number = 0;
+      let parameters: string[] = [];
+      let expectedParameters: string[] = [];
+
+      // when
+      underTest.createSelectedPublisherAgencyIdParameter( selectedPublisherAgencyID, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
   it('Method getConversionReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
       // given
       let fromDate = '2018-07-01';
@@ -665,8 +691,18 @@ describe('ReportService Test', () => {
       let toDateParameter = '2018%2d07%2d31T00%3A00%3A00%2B07%3A00';
       let conditions: ConversionReportConditions =
           new ConversionReportConditions( fromDate, toDate );
+      let selectedMerchants = '';
+      conditions.selectedMerchants = selectedMerchants;
+      let selectedPublishers = '';
+      conditions.selectedPublishers = selectedPublishers;
+      let selectedCampaigns = '';
+      conditions.selectedCampaigns = selectedCampaigns;
+      let selectedSites = '';
+      conditions.selectedSites = selectedSites;
       let selectedStatuses = [];
+      conditions.selectedStatuses = selectedStatuses;
       let selectedDeviceTypes = [];
+      conditions.selectedDeviceTypes = selectedDeviceTypes;
       let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
       let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
@@ -692,10 +728,10 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createResultIdsParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createRanksParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createDeviceTypesParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSelectedPublisherAgencyIdParameter' ).and.returnValue( parameters );
 
       // when
-      let actual = underTest.getConversionReport( conditions, selectedStatuses, '',
-          '', '', '', selectedDeviceTypes );
+      let actual = underTest.getConversionReport( conditions );
 
       // then
       actual.subscribe( value => {
@@ -705,16 +741,17 @@ describe('ReportService Test', () => {
       expect( underTest.createDateParameter ).toHaveBeenCalledTimes( 2 );
       expect( underTest.createConversionIdsParameter ).toHaveBeenCalledWith( conditions.conversionIds, parameters );
       expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
-      expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, '', parameters );
-      expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, '', parameters );
-      expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, '', parameters );
-      expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, '', parameters );
+      expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, selectedMerchants, parameters );
+      expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, selectedPublishers, parameters );
+      expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, selectedCampaigns, parameters );
+      expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, selectedSites, parameters );
       expect( underTest.createTransactionIdsParameter ).toHaveBeenCalledWith( conditions.transactionIds, parameters );
       expect( underTest.createProductIdsParameter ).toHaveBeenCalledWith( conditions.productIds, parameters );
       expect( underTest.createCreativeIdsParameter ).toHaveBeenCalledWith( conditions.creativeIds, parameters );
       expect( underTest.createResultIdsParameter ).toHaveBeenCalledWith( conditions.resultIds, parameters );
       expect( underTest.createRanksParameter ).toHaveBeenCalledWith( conditions.ranks, parameters );
       expect( underTest.createDeviceTypesParameter ).toHaveBeenCalledWith( selectedDeviceTypes, parameters );
+      expect( underTest.createSelectedPublisherAgencyIdParameter ).toHaveBeenCalledWith( conditions.publisherAgencyId, parameters );
   });
 
   it('Method getConversionReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
@@ -726,8 +763,18 @@ describe('ReportService Test', () => {
       let conditions: ConversionReportConditions =
           new ConversionReportConditions( fromDate, toDate );
       conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
+      let selectedMerchants = '';
+      conditions.selectedMerchants = selectedMerchants;
+      let selectedPublishers = '';
+      conditions.selectedPublishers = selectedPublishers;
+      let selectedCampaigns = '';
+      conditions.selectedCampaigns = selectedCampaigns;
+      let selectedSites = '';
+      conditions.selectedSites = selectedSites;
       let selectedStatuses = [];
+      conditions.selectedStatuses = selectedStatuses;
       let selectedDeviceTypes = [];
+      conditions.selectedDeviceTypes = selectedDeviceTypes;
       let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
       let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
@@ -753,10 +800,10 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createResultIdsParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createRanksParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createDeviceTypesParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSelectedPublisherAgencyIdParameter' ).and.returnValue( parameters );
 
       // when
-      let actual = underTest.getConversionReport( conditions, selectedStatuses, '',
-          '', '', '', selectedDeviceTypes );
+      let actual = underTest.getConversionReport( conditions );
 
       // then
       actual.subscribe( value => {
@@ -765,16 +812,17 @@ describe('ReportService Test', () => {
 
       expect( underTest.createConversionIdsParameter ).toHaveBeenCalledWith( conditions.conversionIds, parameters );
       expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
-      expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, '', parameters );
-      expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, '', parameters );
-      expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, '', parameters );
-      expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, '', parameters );
+      expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, selectedMerchants, parameters );
+      expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, selectedPublishers, parameters );
+      expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, selectedCampaigns, parameters );
+      expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, selectedSites, parameters );
       expect( underTest.createTransactionIdsParameter ).toHaveBeenCalledWith( conditions.transactionIds, parameters );
       expect( underTest.createProductIdsParameter ).toHaveBeenCalledWith( conditions.productIds, parameters );
       expect( underTest.createCreativeIdsParameter ).toHaveBeenCalledWith( conditions.creativeIds, parameters );
       expect( underTest.createResultIdsParameter ).toHaveBeenCalledWith( conditions.resultIds, parameters );
       expect( underTest.createRanksParameter ).toHaveBeenCalledWith( conditions.ranks, parameters );
       expect( underTest.createDeviceTypesParameter ).toHaveBeenCalledWith( selectedDeviceTypes, parameters );
+      expect( underTest.createSelectedPublisherAgencyIdParameter ).toHaveBeenCalledWith( conditions.publisherAgencyId, parameters );
   });
 
   it('Method getCampaignReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {

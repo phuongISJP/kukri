@@ -1,16 +1,35 @@
 import { TestBed, inject, ComponentFixture } from '@angular/core/testing';
 import { Observable } from 'rxjs';
-import { ConversionReportComponent, DateRangePickerService, MomentService,
-    LocalizationService, FileService, CheckboxService, CheckboxFilterPipe,
-    ItemValuesPipe, MerchantAccountService, PublisherAccountService,
-    CampaignService, SiteService, ReportService, Checkbox,
-    ConversionReportConditions, ConversionReport, Item,
-    fixedExportHeaders, GoogleChartsService, CategoryService } from '../../../../app';
+import {
+    CampaignService,
+    CategoryService,
+    Checkbox,
+    CheckboxFilterPipe,
+    CheckboxService,
+    ConversionReport,
+    ConversionReportComponent,
+    ConversionReportConditions,
+    DateRangePickerService,
+    FileService,
+    fixedExportHeaders,
+    GoogleChartsService,
+    Item,
+    ItemValuesPipe,
+    LocalizationService,
+    MomentService,
+    MerchantAccountService,
+    notSelectedItem,
+    periodBase,
+    PublisherAccountService,
+    PublisherAgencyService,
+    ReportService,
+    SiteService
+} from '../../../../app';
 
-export class MockDateRangePickerService {
+class MockDateRangePickerService {
 };
 
-export class MockMomentService {
+class MockMomentService {
     getMomentStartDateOfThisMonth(): string {
         return '';
     }
@@ -22,15 +41,15 @@ export class MockMomentService {
     }
 };
 
-export class MockLocalizationService {
+class MockLocalizationService {
 
 };
 
-export class MockFileService {
+class MockFileService {
     downloadCSVFile(data: (string[][] | {}), fileName: string): void {}
 };
 
-export class MockCheckboxService {
+class MockCheckboxService {
     initCheckboxesAllChecked( array: string[] ): Checkbox[] {
         return null;
     }
@@ -40,7 +59,7 @@ export class MockCheckboxFilterPipe {
     transform( checkboxes: Checkbox[] ): Checkbox[] { return checkboxes; };
 };
 
-export class MockItemValuesPipe {
+class MockItemValuesPipe {
     transform(items: Item[], separator: string): string {
         return items.map( function( item: Item ) {
             return item.value.toString();
@@ -48,30 +67,36 @@ export class MockItemValuesPipe {
     }
 };
 
-export class MockMerchantAccountService {
+class MockMerchantAccountService {
 
 };
 
-export class MockPublisherAccountService {
+class MockPublisherAccountService {
 
 };
 
-export class MockCampaignService {
+class MockCampaignService {
 
 };
 
-export class MockSiteService {
+class MockSiteService {
 
 };
 
-export class MockReportService {
-    getConversionReport( conditions: ConversionReportConditions,  selectedStatuses: Checkbox[],
-            selectedMerchants: string, selectedPublishers: string, selectedCampaigns: string,
-            selectedSites: string, selectedDeviceTypes: Checkbox[]):
-                Observable<ConversionReport[]> { return Observable.of(null) };
+class MockReportService {
+    getConversionReport( conditions: ConversionReportConditions):
+        Observable<ConversionReport[]> { return null };
 };
 
-export class MockGoogleChartsService {
+class MockGoogleChartsService {
+
+};
+
+class MockCategoryService {
+
+}
+
+class MockPublisherAgencyService {
 
 };
 
@@ -90,6 +115,8 @@ describe('ConversionReportComponent Test', () => {
   let mockSiteService = new MockSiteService();
   let mockReportService = new MockReportService();
   let mockGoogleChartsService = new MockGoogleChartsService();
+  let mockCategoryService = new MockCategoryService();
+  let mockPublisherAgencyService = new MockPublisherAgencyService();
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -106,7 +133,9 @@ describe('ConversionReportComponent Test', () => {
             { provide: CampaignService, useValue: mockCampaignService },
             { provide: SiteService, useValue: mockSiteService },
             { provide: ReportService, useValue: mockReportService },
-            { provide: GoogleChartsService, useValue: mockGoogleChartsService }
+            { provide: GoogleChartsService, useValue: mockGoogleChartsService },
+            { provide: CategoryService, useValue: mockCategoryService },
+            { provide: PublisherAgencyService, useValue: mockPublisherAgencyService }
             ]
     });
   });
@@ -115,14 +144,18 @@ describe('ConversionReportComponent Test', () => {
                  FileService, CheckboxService, CheckboxFilterPipe,
                  ItemValuesPipe, MerchantAccountService, PublisherAccountService,
                  CampaignService, SiteService, ReportService],
-                 (dps: DateRangePickerService, ms: MomentService, ls: LocalizationService,
-                     fs: FileService, cs: CheckboxService, cfp: CheckboxFilterPipe,
-                     ivp: ItemValuesPipe, mas: MerchantAccountService,
-                     pas: PublisherAccountService, mcs: CampaignService,
-                     pss: SiteService, rs: ReportService, gcs: GoogleChartsService,
-                     ctgrys: CategoryService) => {
-      underTest = new ConversionReportComponent(dps, ms, ls, fs, cs, cfp, ivp, mas, pas, mcs,
-              pss, rs, gcs, ctgrys);
+                 (dateRangePickerService: DateRangePickerService, momentService: MomentService,
+                     localizationService: LocalizationService, fileService: FileService,
+                     checkboxService: CheckboxService, checkboxFilterPipe: CheckboxFilterPipe,
+                     itemValuesPipe: ItemValuesPipe, merchantAccountService: MerchantAccountService,
+                     publisherAccountService: PublisherAccountService, campaignService: CampaignService,
+                     siteService: SiteService, reportService: ReportService,
+                     googleChartsService: GoogleChartsService, categoryService: CategoryService,
+                     publisherAgencyService: PublisherAgencyService) => {
+      underTest = new ConversionReportComponent(dateRangePickerService, momentService, localizationService,
+              fileService, checkboxService, checkboxFilterPipe, itemValuesPipe, merchantAccountService,
+              publisherAccountService, campaignService, siteService, reportService, googleChartsService,
+              categoryService, publisherAgencyService);
   }));
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -157,6 +190,7 @@ describe('ConversionReportComponent Test', () => {
       spyOn(underTest, 'initConditions').and.stub();
       spyOn(underTest, 'initDateRangePicker').and.stub();
       spyOn(mockCheckboxService, 'initCheckboxesAllChecked').and.returnValue(checkboxes);
+      spyOn(underTest, 'loadPublisherAgency' ).and.stub();
 
       // when
       underTest.ngOnInit();
@@ -167,6 +201,8 @@ describe('ConversionReportComponent Test', () => {
       expect(mockCheckboxService.initCheckboxesAllChecked).toHaveBeenCalledTimes(2);
       expect(underTest.conversionStatuses).toEqual(checkboxes);
       expect(underTest.deviceTypes).toEqual(checkboxes);
+      expect(underTest.loadPublisherAgency).toHaveBeenCalled();
+      expect(underTest.selectedPublisherAgency).toEqual(notSelectedItem);
   });
 
   it('Method toggleConversion SHOULD set correct data WHEN given difference value with selectedConversionIndex', () => {
@@ -438,22 +474,11 @@ describe('ConversionReportComponent Test', () => {
 
   it('Method showReport SHOULD set correct conversion data WHEN not occurred error', () => {
       // given
-      let selectedStatuses: Checkbox[] = [new Checkbox('APPROVED', true)];
-      underTest.conversionStatuses = selectedStatuses;
-      let selectedDeviceTypes: Checkbox[] = [];
-      underTest.deviceTypes = selectedDeviceTypes;
+      let conditions = createConversionReportConditions();
+      setSelectedItems();
       spyOn(mockCheckboxFilterPipe, 'transform').and.callThrough();
-      let selectedMerchants = [new Item('', '1')];
-      underTest.selectedMerchantNames = selectedMerchants;
-      let selectedPublishers = [new Item('', '2')];
-      underTest.selectedPublisherNames = selectedPublishers;
-      let selectedCampaigns = [new Item('', '3')];
-      underTest.selectedCampaignNames = selectedCampaigns;
-      let selectedSites = [new Item('', '4')];
-      underTest.selectedSiteNames = selectedSites;
       spyOn(mockItemValuesPipe, 'transform').and.callThrough();
-      let conditions = new ConversionReportConditions('2018-01-01', '2018-01-01');
-      underTest.conditions = conditions;
+
       let conversionReports: ConversionReport[] = [new ConversionReport(), new ConversionReport()];
       spyOn(mockReportService, 'getConversionReport').and.returnValue(Observable.of(conversionReports));
       spyOn(underTest, 'setPage').and.stub();
@@ -466,34 +491,19 @@ describe('ConversionReportComponent Test', () => {
       expect(underTest.totalItems).toBe(2);
       expect(underTest.setPage).toHaveBeenCalled();
       expect(underTest.isLoading).toBe(false);
-      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
-      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedDeviceTypes );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedMerchants, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedPublishers, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedCampaigns, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSites, '|' );
-      expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions,
-          selectedStatuses, '1', '2', '3', '4', selectedDeviceTypes );
+
+      verifyMockItemValuesPipeTransform();
+      verifyMockCheckboxFilterPipeTransform();
+      assertSelectedSearchConditions();
+      expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions );
   });
 
   it('Method showReport SHOULD set true on failed WHEN occurred error', () => {
       // given
-      let selectedStatuses: Checkbox[] = [new Checkbox('APPROVED', true)];
-      underTest.conversionStatuses = selectedStatuses;
-      let selectedDeviceTypes: Checkbox[] = [];
-      underTest.deviceTypes = selectedDeviceTypes;
-      spyOn(mockCheckboxFilterPipe, 'transform').and.callThrough();
-      let selectedMerchants = [new Item('', '1')];
-      underTest.selectedMerchantNames = selectedMerchants;
-      let selectedPublishers = [new Item('', '2')];
-      underTest.selectedPublisherNames = selectedPublishers;
-      let selectedCampaigns = [new Item('', '3')];
-      underTest.selectedCampaignNames = selectedCampaigns;
-      let selectedSites = [new Item('', '4')];
-      underTest.selectedSiteNames = selectedSites;
+      let conditions = createConversionReportConditions();
+      setSelectedItems();
       spyOn(mockItemValuesPipe, 'transform').and.callThrough();
-      let conditions = new ConversionReportConditions('2018-01-01', '2018-01-01');
-      underTest.conditions = conditions;
+      spyOn(mockCheckboxFilterPipe, 'transform').and.callThrough();
       spyOn(mockReportService, 'getConversionReport').and.returnValue(Observable.throw(new Error()));
 
       // when
@@ -502,13 +512,77 @@ describe('ConversionReportComponent Test', () => {
       // then
       expect( underTest.isFailed ).toBe( true );
       expect( underTest.isLoading ).toBe( false );
-      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedStatuses );
-      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( selectedDeviceTypes );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedMerchants, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedPublishers, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedCampaigns, '|' );
-      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( selectedSites, '|' );
-      expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions,
-          selectedStatuses, '1', '2', '3', '4', selectedDeviceTypes );
+      verifyMockItemValuesPipeTransform();
+      verifyMockCheckboxFilterPipeTransform();
+      assertSelectedSearchConditions();
+      expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions );
   });
+
+  it('Method onPublisherAgencyChanged SHOULD set notSelected item WHEN selected Publisher Agency is null', () => {
+      // given
+      let conditions = createConversionReportConditions();
+      let selectedPublisherAgency: Item = null;
+
+      // when
+      underTest.onPublisherAgencyChanged(selectedPublisherAgency);
+
+      // then
+      expect( underTest.selectedPublisherAgency ).toBeNull();
+      expect( underTest.conditions.publisherAgencyId ).toBe( notSelectedItem.value );
+  });
+
+  it('Method onPublisherAgencyChanged SHOULD set selected publisher agency item WHEN selected Publisher Agency is not null', () => {
+      // given
+      let conditions = createConversionReportConditions();
+      let selectedPublisherAgency: Item = new Item('PUBLISHER_AGENCY', 1);
+
+      // when
+      underTest.onPublisherAgencyChanged(selectedPublisherAgency);
+
+      // then
+      expect( underTest.selectedPublisherAgency ).toBe( selectedPublisherAgency );
+      expect( underTest.conditions.publisherAgencyId ).toBe( Number( selectedPublisherAgency.value ) );
+  });
+
+  function createConversionReportConditions(): ConversionReportConditions {
+      let conditions = new ConversionReportConditions( '2018-01-01', '2018-01-01' );
+      underTest.conditions = conditions;
+      return conditions;
+  }
+
+  function setSelectedItems(): void {
+      let selectedStatuses: Checkbox[] = [new Checkbox('APPROVED', true)];
+      underTest.conversionStatuses = selectedStatuses;
+      let selectedDeviceTypes: Checkbox[] = [];
+      underTest.deviceTypes = selectedDeviceTypes;
+      let selectedMerchants = [new Item('', '1')];
+      underTest.selectedMerchantNames = selectedMerchants;
+      let selectedPublishers = [new Item('', '2')];
+      underTest.selectedPublisherNames = selectedPublishers;
+      let selectedCampaigns = [new Item('', '3')];
+      underTest.selectedCampaignNames = selectedCampaigns;
+      let selectedSites = [new Item('', '4')];
+      underTest.selectedSiteNames = selectedSites;
+  }
+
+  function verifyMockItemValuesPipeTransform(): void {
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedMerchantNames, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedPublisherNames, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedCampaignNames, '|' );
+      expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteNames, '|' );
+  }
+
+  function verifyMockCheckboxFilterPipeTransform(): void {
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.conversionStatuses );
+      expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.deviceTypes );
+  }
+
+  function assertSelectedSearchConditions() : void {
+      expect( underTest.conditions.selectedStatuses ).toBe( underTest.conversionStatuses );
+      expect( underTest.conditions.selectedDeviceTypes ).toBe( underTest.deviceTypes );
+      expect( underTest.conditions.selectedMerchants ).toBe( '1' );
+      expect( underTest.conditions.selectedPublishers ).toBe( '2' );
+      expect( underTest.conditions.selectedCampaigns ).toBe( '3' );
+      expect( underTest.conditions.selectedSites ).toBe( '4' );
+  }
 });
