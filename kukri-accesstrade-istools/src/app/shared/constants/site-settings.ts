@@ -66,5 +66,3 @@ export module siteStatusIconClass {
  *  SUB ID 
  */
 export const siteSubIdLimit: number = 8;
-
-export const sitesNotFoundErrorMessage : string = "No sites were found for the given criteria.";
