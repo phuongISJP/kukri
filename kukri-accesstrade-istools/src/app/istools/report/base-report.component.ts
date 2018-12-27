@@ -23,8 +23,7 @@ import {
     sitePlaceHolder,
     periodExportLocalizationNames,
     fractionalDigitCountInExportedReport,
-    campaignsNotFoundErrorMessage,
-    sitesNotFoundErrorMessage
+    ResponseStatusCodes
 } from '../../shared/constants';
 import {
     FileService,
@@ -241,9 +240,7 @@ export class BaseReportComponent {
     }
 
     processError( error: any ): void {
-        if ( !(error instanceof Response)
-                || ( error.json().errorMessage != campaignsNotFoundErrorMessage
-                        && error.json().errorMessage != sitesNotFoundErrorMessage ) ) {
+        if ( !(error instanceof Response) || error.status != ResponseStatusCodes.notFound ) {
             this.isFailed = true;
         }
         this.isLoading = false;
