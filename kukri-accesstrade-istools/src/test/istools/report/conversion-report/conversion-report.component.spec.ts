@@ -1,4 +1,4 @@
-import { TestBed, inject, ComponentFixture } from '@angular/core/testing';
+import { TestBed, inject } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import {
     CampaignService,
@@ -526,9 +526,9 @@ describe('ConversionReportComponent Test', () => {
       // given
       let conditions = createConversionReportConditions();
       setSelectedItems();
-      spyOn(mockItemValuesPipe, 'transform').and.callThrough();
-      spyOn(mockCheckboxFilterPipe, 'transform').and.callThrough();
-      let response = new Response(new ResponseOptions());
+      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+      let response = new Response( new ResponseOptions() );
       response.status = 404;
       spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( response ) );
       spyOn( underTest, 'processError' ).and.callThrough();
@@ -550,9 +550,9 @@ describe('ConversionReportComponent Test', () => {
       // given
       let conditions = createConversionReportConditions();
       setSelectedItems();
-      spyOn(mockItemValuesPipe, 'transform').and.callThrough();
-      spyOn(mockCheckboxFilterPipe, 'transform').and.callThrough();
-      let response = new Response(new ResponseOptions());
+      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+      let response = new Response( new ResponseOptions() );
       response.status = 500;
       spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( response ) );
       spyOn( underTest, 'processError' ).and.callThrough();

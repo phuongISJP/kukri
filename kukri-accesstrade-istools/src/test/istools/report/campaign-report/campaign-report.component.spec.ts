@@ -1,11 +1,11 @@
-import { TestBed, inject, ComponentFixture } from '@angular/core/testing';
+import { TestBed, inject } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import { CampaignReportComponent, DateRangePickerService, MomentService,
     LocalizationService, FileService, CheckboxService, CheckboxFilterPipe,
     MerchantAccountService, PublisherAccountService,
     CampaignService, SiteService, ReportService, Checkbox,
     CampaignReportConditions, CampaignReport, Item,
-    fixedExportHeaders, GoogleChartsService, GoogleTableOptions, googleChartsTable,
+    GoogleChartsService, GoogleTableOptions, googleChartsTable,
     CampaignReportItem, campaignReportTableColumnNamesByConversionDate,
     campaignReportTableColumnNamesByConfirmationDate, periodBase,
     exportFileLocalizationNames, CategoryService, ItemValuesPipe, ItemGroup} from '../../../../app';
@@ -345,7 +345,7 @@ describe('CampaignReportComponent Test', () => {
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let response = new Response(new ResponseOptions());
+      let response = new Response( new ResponseOptions() );
       response.status = 404;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
@@ -371,7 +371,7 @@ describe('CampaignReportComponent Test', () => {
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let response = new Response(new ResponseOptions());
+      let response = new Response( new ResponseOptions() );
       response.status = 500;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
