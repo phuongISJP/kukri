@@ -323,7 +323,7 @@ describe('CampaignReportComponent Test', () => {
       let error = new Error();
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( error ) );
       spyOn( underTest, 'drawTable' ).and.stub();
-      spyOn(underTest, 'processError').and.callThrough();
+      spyOn( underTest, 'processError' ).and.callThrough();
 
       // when
       underTest.showReport();
@@ -349,7 +349,7 @@ describe('CampaignReportComponent Test', () => {
       response.status = 404;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
-      spyOn(underTest, 'processError').and.callThrough();
+      spyOn( underTest, 'processError' ).and.callThrough();
 
       // when
       underTest.showReport();
@@ -375,7 +375,7 @@ describe('CampaignReportComponent Test', () => {
       response.status = 500;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
-      spyOn(underTest, 'processError').and.callThrough();
+      spyOn( underTest, 'processError' ).and.callThrough();
 
       // when
       underTest.showReport();

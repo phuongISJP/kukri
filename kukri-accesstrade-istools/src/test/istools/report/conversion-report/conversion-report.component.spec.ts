@@ -506,8 +506,8 @@ describe('ConversionReportComponent Test', () => {
       spyOn(mockItemValuesPipe, 'transform').and.callThrough();
       spyOn(mockCheckboxFilterPipe, 'transform').and.callThrough();
       let error = new Error();
-      spyOn(mockReportService, 'getConversionReport').and.returnValue(Observable.throw(error));
-      spyOn(underTest, 'processError').and.callThrough();
+      spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( error ) );
+      spyOn( underTest, 'processError' ).and.callThrough();
 
       // when
       underTest.showReport();
@@ -530,8 +530,8 @@ describe('ConversionReportComponent Test', () => {
       spyOn(mockCheckboxFilterPipe, 'transform').and.callThrough();
       let response = new Response(new ResponseOptions());
       response.status = 404;
-      spyOn(mockReportService, 'getConversionReport').and.returnValue(Observable.throw(response));
-      spyOn(underTest, 'processError').and.callThrough();
+      spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( response ) );
+      spyOn( underTest, 'processError' ).and.callThrough();
 
       // when
       underTest.showReport();
@@ -554,8 +554,8 @@ describe('ConversionReportComponent Test', () => {
       spyOn(mockCheckboxFilterPipe, 'transform').and.callThrough();
       let response = new Response(new ResponseOptions());
       response.status = 500;
-      spyOn(mockReportService, 'getConversionReport').and.returnValue(Observable.throw(response));
-      spyOn(underTest, 'processError').and.callThrough();
+      spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( response ) );
+      spyOn( underTest, 'processError' ).and.callThrough();
 
       // when
       underTest.showReport();

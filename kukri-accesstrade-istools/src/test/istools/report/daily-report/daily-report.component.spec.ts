@@ -338,7 +338,7 @@ describe('DailyReportComponent Test', () => {
       let error = new Error();
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.throw( error ) );
       spyOn( underTest, 'drawTable' ).and.stub();
-      spyOn(underTest, 'processError').and.callThrough();
+      spyOn( underTest, 'processError' ).and.callThrough();
 
       // when
       underTest.showReport();
@@ -362,11 +362,11 @@ describe('DailyReportComponent Test', () => {
       spyItemMockPipe();
       spyCheckBoxMockPipe();
 
-      let response = new Response(new ResponseOptions());
+      let response = new Response( new ResponseOptions() );
       response.status = 404;
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.throw( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
-      spyOn(underTest, 'processError').and.callThrough();
+      spyOn( underTest, 'processError' ).and.callThrough();
 
       // when
       underTest.showReport();
@@ -390,11 +390,11 @@ describe('DailyReportComponent Test', () => {
       spyItemMockPipe();
       spyCheckBoxMockPipe();
 
-      let response = new Response(new ResponseOptions());
+      let response = new Response( new ResponseOptions() );
       response.status = 500;
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.throw( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
-      spyOn(underTest, 'processError').and.callThrough();
+      spyOn( underTest, 'processError' ).and.callThrough();
 
       // when
       underTest.showReport();
