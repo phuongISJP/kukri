@@ -9,6 +9,7 @@ import { CampaignReportComponent, DateRangePickerService, MomentService,
     CampaignReportItem, campaignReportTableColumnNamesByConversionDate,
     campaignReportTableColumnNamesByConfirmationDate, periodBase,
     exportFileLocalizationNames, CategoryService, ItemValuesPipe, ItemGroup} from '../../../../app';
+import { Response, ResponseOptions } from "@angular/http";
 
 export class MockDateRangePickerService {
 };
@@ -313,7 +314,7 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.isFailed ).toBe( false );
   });
 
-  it('Method showReport SHOULD set true on failed WHEN error occured', () => {
+  it('Method showReport SHOULD set true on failed WHEN error occured and error instance is Error', () => {
       // given
       let conditions = createCampaignReportConditions( periodBase.conversionDate );
       setSelectedItems();
@@ -336,6 +337,58 @@ describe('CampaignReportComponent Test', () => {
       expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
       expect( underTest.processError ).toHaveBeenCalledWith( error );
+  });
+
+  it('Method showReport SHOULD set true on failed WHEN error occured and error instance is Response and error status is 404', () => {
+      // given
+      let conditions = createCampaignReportConditions( periodBase.conversionDate );
+      setSelectedItems();
+      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+      let response = new Response(new ResponseOptions());
+      response.status = 404;
+      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( response ) );
+      spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn(underTest, 'processError').and.callThrough();
+
+      // when
+      underTest.showReport();
+
+      // then
+      expect( underTest.isFailed ).toBe( false );
+      expect( underTest.isLoading ).toBe( false );
+      verifyMockItemValuesPipeTransform();
+      verifyMockCheckboxFilterPipeTransform();
+      assertSelectedSearchConditions();
+      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions );
+      expect( underTest.drawTable ).not.toHaveBeenCalled();
+      expect( underTest.processError ).toHaveBeenCalledWith( response );
+  });
+
+  it('Method showReport SHOULD set true on failed WHEN error occured and error instance is Response and error status is 500', () => {
+      // given
+      let conditions = createCampaignReportConditions( periodBase.conversionDate );
+      setSelectedItems();
+      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+      let response = new Response(new ResponseOptions());
+      response.status = 500;
+      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( response ) );
+      spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn(underTest, 'processError').and.callThrough();
+
+      // when
+      underTest.showReport();
+
+      // then
+      expect( underTest.isFailed ).toBe( true );
+      expect( underTest.isLoading ).toBe( false );
+      verifyMockItemValuesPipeTransform();
+      verifyMockCheckboxFilterPipeTransform();
+      assertSelectedSearchConditions();
+      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions );
+      expect( underTest.drawTable ).not.toHaveBeenCalled();
+      expect( underTest.processError ).toHaveBeenCalledWith( response );
   });
 
   it('Method exportCampaignReportToCSV SHOULD call exportTableToCSV WHEN called', () => {

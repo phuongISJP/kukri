@@ -28,6 +28,7 @@ import {
     SiteService
 } from '../../../../app';
 import { SiteReportComponent } from "../../../../app/istools/report/site-report/site-report.component";
+import { Response, ResponseOptions } from "@angular/http";
 
 class MockDateRangePickerService {
 }
@@ -307,7 +308,7 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.isFailed ).toBe( false );
   });
 
-  it('Method showReport SHOULD set true on failed WHEN error occurred', () => {
+  it('Method showReport SHOULD set true on failed WHEN error occurred and error instance is Error', () => {
       // given
       const conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
@@ -331,6 +332,60 @@ describe('SiteReportComponent Test', () => {
       expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
       expect( underTest.processError ).toHaveBeenCalledWith( error );
+  });
+
+  it('Method showReport SHOULD set true on failed WHEN error occurred and error instance is Response and error status is 404', () => {
+      // given
+      const conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
+      underTest.conditions = conditions;
+      setSelectedItems();
+      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+      conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+      let response = new Response(new ResponseOptions());
+      response.status = 404;
+      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.throw( response ) );
+      spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn(underTest, 'processError').and.callThrough();
+
+      // when
+      underTest.showReport();
+
+      // then
+      expect( underTest.isFailed ).toBe( false );
+      expect( underTest.isLoading ).toBe( false );
+      verifyMockItemValuesPipeTransform();
+      verifyMockCheckboxFilterPipeTransform();
+      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions );
+      expect( underTest.drawTable ).not.toHaveBeenCalled();
+      expect( underTest.processError ).toHaveBeenCalledWith( response );
+  });
+
+  it('Method showReport SHOULD set true on failed WHEN error occurred and error instance is Response and error status is 500', () => {
+      // given
+      const conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
+      underTest.conditions = conditions;
+      setSelectedItems();
+      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+      conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+      let response = new Response(new ResponseOptions());
+      response.status = 500;
+      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.throw( response ) );
+      spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn(underTest, 'processError').and.callThrough();
+
+      // when
+      underTest.showReport();
+
+      // then
+      expect( underTest.isFailed ).toBe( true );
+      expect( underTest.isLoading ).toBe( false );
+      verifyMockItemValuesPipeTransform();
+      verifyMockCheckboxFilterPipeTransform();
+      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions );
+      expect( underTest.drawTable ).not.toHaveBeenCalled();
+      expect( underTest.processError ).toHaveBeenCalledWith( response );
   });
 
   it('Method exportReportToCSV SHOULD call exportTableToCSV WHEN called', () => {
