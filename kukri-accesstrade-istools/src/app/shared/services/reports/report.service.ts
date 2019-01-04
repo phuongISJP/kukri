@@ -25,7 +25,7 @@ export class ReportService {
         private momentService: MomentService) { }
 
     /**
-     * returns conversion report.
+     * Returns conversion report.
      * @param {ConversionReportConditions} conditions - the report search condition
      * @param {Checkbox[]} selectedStatuses - the selected statuses
      * @param {string} selectedMerchants - the selected merchants
@@ -35,9 +35,7 @@ export class ReportService {
      * @param {Checkbox[]} selectedDeviceTypes - the selected device types
      * @return conversion report
      */
-    getConversionReport( conditions: ConversionReportConditions,  selectedStatuses: Checkbox[],
-            selectedMerchants: string, selectedPublishers: string, selectedCampaigns: string,
-            selectedSites: string, selectedDeviceTypes: Checkbox[]): Observable<ConversionReport[]> {
+    getConversionReport( conditions: ConversionReportConditions): Observable<ConversionReport[]> {
         let parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate ),
             `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
@@ -45,15 +43,15 @@ export class ReportService {
 
         this.createConversionIdsParameter( conditions.conversionIds, parameters );
 
-        this.createSelectedStatusesParameter( selectedStatuses, parameters );
+        this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
 
-        this.createMerchantIdsParameter( conditions.merchantIds, selectedMerchants, parameters );
+        this.createMerchantIdsParameter( conditions.merchantIds, conditions.selectedMerchants, parameters );
 
-        this.createPublisherIdsParameter( conditions.publisherIds, selectedPublishers, parameters );
+        this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublishers, parameters );
 
-        this.createCampaignIdsParameter( conditions.campaignIds, selectedCampaigns, parameters );
+        this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaigns, parameters );
 
-        this.createSiteIdsParameter( conditions.siteIds, selectedSites, parameters );
+        this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSites, parameters );
 
         this.createTransactionIdsParameter( conditions.transactionIds, parameters );
 
@@ -65,7 +63,9 @@ export class ReportService {
 
         this.createRanksParameter( conditions.ranks, parameters );
 
-        this.createDeviceTypesParameter( selectedDeviceTypes, parameters );
+        this.createDeviceTypesParameter( conditions.selectedDeviceTypes, parameters );
+
+        this.createSelectedPublisherAgencyIdParameter( conditions.publisherAgencyId, parameters );
 
         return this.apiService.getData( `/v1/staff/reports/conversion?${parameters.join( apiParamSeparator )}` );
     }
@@ -129,6 +129,12 @@ export class ReportService {
 
         this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaignIds, parameters );
 
+        this.createSelectedCampaignTypesParameter( conditions.selectedCampaignTypes, parameters );
+
+        this.createCampaignCategoriesParameter( conditions.selectedCampaignCategories, parameters );
+
+        this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters );
+
         return this.apiService.getData( `/v1/staff/reports/daily?${parameters.join( apiParamSeparator )}` );
     }
 
@@ -144,8 +150,15 @@ export class ReportService {
             `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
             `periodBase=${conditions.selectedPeriodBase}` ];
 
+        this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublishers, parameters );
+        this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSites, parameters );
         this.createSiteTypesParameter( conditions.selectedSiteTypes, parameters );
         this.createSiteCategoriesParameter( conditions.selectedSiteCategories, parameters );
+        this.createMerchantIdsParameter( conditions.merchantIds, conditions.selectedMerchants, parameters );
+        this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaigns, parameters );
+        this.createSelectedCampaignTypesParameter( conditions.selectedCampaignTypes, parameters );
+        this.createCampaignCategoriesParameter( conditions.selectedCampaignCategories, parameters );
+        this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters );
         this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
 
         return this.apiService.getData( `/v1/staff/reports/site?${parameters.join( apiParamSeparator )}` );
@@ -416,6 +429,17 @@ export class ReportService {
                 let numberToRound = report[index1][index2];
                 report[index1][index2] = typeof numberToRound === "number" && !Number.isInteger( numberToRound ) ? numberToRound.toFixed( fractionalDigitCount ) : numberToRound;
             }
+        }
+    }
+
+    /**
+     * Creates selected publisher agency id parameter
+     * @param {string} selectedPublisherAgencyId - the selected publisher agency ID
+     * @param {string[]} parameters - the collected parameters
+     */
+    createSelectedPublisherAgencyIdParameter( selectedPublisherAgencyId: number, parameters: string[] ): void {
+        if ( selectedPublisherAgencyId > 0 ) {
+            parameters.push( `publisherAgencyId=${selectedPublisherAgencyId}` );
         }
     }
 }

@@ -86,6 +86,8 @@ export class DailyReportComponent extends DateBasedReportComponent {
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
         this.loadSiteTypes();
         this.loadCategories();
+        this.loadCampaignTypes();
+        this.loadCampaignStatuses();
     }
 
     initConditions(): void {
@@ -99,7 +101,12 @@ export class DailyReportComponent extends DateBasedReportComponent {
         this.isFailed = false;
 
         this.conditions = Object.assign( this.conditions, {
-            selectedStatuses: this.checkboxFilterPipe.transform( this.conversionStatuses ),
+            selectedStatuses:
+                this.checkboxFilterPipe.transform( this.conversionStatuses ),
+            selectedCampaignTypes:
+                this.checkboxFilterPipe.transform( this.campaignTypes ),
+            selectedCampaignStatuses:
+                this.checkboxFilterPipe.transform( this.campaignStatuses ),
             selectedPublisherIds:
                 this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator ),
             selectedMerchantIds:
@@ -111,7 +118,9 @@ export class DailyReportComponent extends DateBasedReportComponent {
             selectedSiteCategories:
                 this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator ),
             selectedCampaignIds:
-                this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator )
+                this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator ),
+            selectedCampaignCategories:
+                this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator )
         });
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
@@ -129,16 +138,16 @@ export class DailyReportComponent extends DateBasedReportComponent {
                 this.drawTable();
             },
             error => {
-                this.isFailed = true;
-                this.isLoading = false;
+                this.reportItems = [];
+                this.summary = null;
+                this.processError( error );
             }
         );
     }
 
     exportDailyReportToCSV() : void {
         this.summary.date = this.localizationService.localize( 'TOTAL' ) + ':';
-        this.reportItems.push(this.summary);
-        this.exportTableToCSV(this.reportItems, this.dailyReportTableColumnNames,
+        this.exportTableToCSV( this.reportItems.concat( this.summary ), this.dailyReportTableColumnNames,
                 this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.dailyReport);
     }
 

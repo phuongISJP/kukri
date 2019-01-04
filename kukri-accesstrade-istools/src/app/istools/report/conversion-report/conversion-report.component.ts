@@ -1,14 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import {
-    localStorageName,
-    defaultPeriodForDailyReport,
     periodBase,
     apiParamValueSeparator,
     fixedExportHeaders,
-    periodExportLocalizationNames,
     conversionStatusNames,
     deviceTypeNames,
-    dailyReportMaxDays
+    dailyReportMaxDays,
+    notSelectedItem
 } from '../../../shared/constants';
 import {
     DateRangePickerService,
@@ -22,7 +20,8 @@ import {
     SiteService,
     ReportService,
     GoogleChartsService,
-    CategoryService
+    CategoryService,
+    PublisherAgencyService
 } from '../../../shared/services';
 import {
     ConversionReportConditions,
@@ -58,6 +57,10 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     conversionStatuses: Checkbox[] = [];
     deviceTypes: Checkbox[] = [];
 
+    hasPublisherAgencyChildren: boolean = false;
+    publisherAgencyForSelector: Item[] = [];
+    selectedPublisherAgency : Item;
+
     constructor(
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
@@ -72,7 +75,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             protected siteService: SiteService,
             protected reportService: ReportService,
             protected googleChartsService: GoogleChartsService,
-            protected categoryService: CategoryService) {
+            protected categoryService: CategoryService,
+            protected publisherAgencyService: PublisherAgencyService) {
         super( dateRangePickerService, momentService, localizationService, fileService,
                 merchantAccountService, publisherAccountService, campaignService,
                 siteService, reportService, googleChartsService, categoryService,
@@ -85,6 +89,9 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
         this.conversionStatuses = this.checkboxService.initCheckboxesAllChecked( this.conversionStatus );
         this.deviceTypes = this.checkboxService.initCheckboxesAllChecked( this.deviceType );
+
+        this.loadPublisherAgency();
+        this.selectedPublisherAgency = notSelectedItem;
     }
 
     initConditions(): void {
@@ -97,16 +104,15 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.isLoading = true;
         this.isFailed = false;
 
-        let selectedStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.conversionStatuses );
-        let selectedDeviceTypes: Checkbox[] = this.checkboxFilterPipe.transform( this.deviceTypes );
+        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
+        this.conditions.selectedDeviceTypes = this.checkboxFilterPipe.transform( this.deviceTypes );
 
-        let selectedMerchants: string = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
-        let selectedPublishers: string = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
-        let selectedCampaigns: string = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
-        let selectedSites: string = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
+        this.conditions.selectedMerchants = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
+        this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
+        this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
+        this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
 
-        this.reportService.getConversionReport(this.conditions, selectedStatuses, selectedMerchants, selectedPublishers,
-                selectedCampaigns, selectedSites, selectedDeviceTypes).subscribe(
+        this.reportService.getConversionReport(this.conditions).subscribe(
             (conversionReports: ConversionReport[]) => {
                 this.conversionReports = conversionReports;
                 this.totalItems = this.conversionReports.length;
@@ -114,8 +120,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
                 this.isLoading = false;
             },
             error => {
-                this.isFailed = true;
-                this.isLoading = false;
+                this.currentPageData = [];
+                this.processError( error );
             }
         );
     }
@@ -231,5 +237,29 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
     getConditions(): ConversionReportConditions {
         return this.conditions;
+    }
+
+    loadPublisherAgency(): void {
+        this.publisherAgencyForSelector.push(notSelectedItem);
+        this.publisherAgencyService.getPublisherAgencies()
+            .subscribe(( publisherAgencies: Item[] ) => {
+                this.publisherAgencyForSelector = 
+                    this.publisherAgencyForSelector.concat(
+                            publisherAgencies.map(
+                                    item => new Item(item.name, item.value)));
+                this.isLoading = false;
+        }, error => { 
+            this.isFailed = true;
+            this.isLoading = false;
+        });
+    }
+
+    onPublisherAgencyChanged( selectedPublisherAgency: Item ): void {
+        this.selectedPublisherAgency = selectedPublisherAgency;
+        if ( selectedPublisherAgency != null ) {
+            this.conditions.publisherAgencyId = Number( selectedPublisherAgency.value );
+        } else {
+            this.conditions.publisherAgencyId = Number( notSelectedItem.value );
+        }
     }
 }

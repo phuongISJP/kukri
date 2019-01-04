@@ -162,6 +162,10 @@
                               </div>
                             </div>
                         </div>
+                        <label class="col-md-1 control-label">{{"Publisher Agency" | translate}}</label>
+                        <div class="col-md-3  ng-valid ng-dirty ng-valid-parse">
+                            <single-autocomplete name="publisherAgencyId" [hasChildren]="hasPublisherAgencyChildren" [selectedItem]="selectedPublisherAgency" [itemGroups]="publisherAgencyForSelector" (onItemChanged)="onPublisherAgencyChanged($event)"></single-autocomplete>
+                        </div>
                     </div>
                 </div>
                 <div class="row">

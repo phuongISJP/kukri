@@ -14,3 +14,4 @@ export * from './merchant-campaign';
 export * from './publisher.site';
 export * from './category-groups';
 export * from './campaign';
+export * from './publisher-agency';
