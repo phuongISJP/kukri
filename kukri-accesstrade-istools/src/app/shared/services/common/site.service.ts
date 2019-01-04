@@ -9,7 +9,6 @@ import { Item } from '../../models';
  */
 @Injectable()
 export class SiteService {
-    sitePath = sitePath;
     constructor(private apiService: ApiService){}
 
     /**

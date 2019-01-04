@@ -120,8 +120,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
                 this.isLoading = false;
             },
             error => {
-                this.isFailed = true;
-                this.isLoading = false;
+                this.currentPageData = [];
+                this.processError( error );
             }
         );
     }

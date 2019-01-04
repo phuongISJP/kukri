@@ -1,4 +1,4 @@
-import { TestBed, inject, ComponentFixture } from '@angular/core/testing';
+import { TestBed, inject } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import {
     CampaignService,
@@ -25,6 +25,7 @@ import {
     ReportService,
     SiteService
 } from '../../../../app';
+import { Response, ResponseOptions } from "@angular/http";
 
 class MockDateRangePickerService {
 };
@@ -498,13 +499,15 @@ describe('ConversionReportComponent Test', () => {
       expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions );
   });
 
-  it('Method showReport SHOULD set true on failed WHEN occurred error', () => {
+  it('Method showReport SHOULD set true on failed WHEN occurred error and error instance is Error', () => {
       // given
       let conditions = createConversionReportConditions();
       setSelectedItems();
       spyOn(mockItemValuesPipe, 'transform').and.callThrough();
       spyOn(mockCheckboxFilterPipe, 'transform').and.callThrough();
-      spyOn(mockReportService, 'getConversionReport').and.returnValue(Observable.throw(new Error()));
+      let error = new Error();
+      spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( error ) );
+      spyOn( underTest, 'processError' ).and.callThrough();
 
       // when
       underTest.showReport();
@@ -516,6 +519,55 @@ describe('ConversionReportComponent Test', () => {
       verifyMockCheckboxFilterPipeTransform();
       assertSelectedSearchConditions();
       expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions );
+      expect( underTest.processError ).toHaveBeenCalledWith( error );
+  });
+
+  it('Method showReport SHOULD set true on failed WHEN occurred error and error instance is Response and error status is 404', () => {
+      // given
+      let conditions = createConversionReportConditions();
+      setSelectedItems();
+      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+      let response = new Response( new ResponseOptions() );
+      response.status = 404;
+      spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( response ) );
+      spyOn( underTest, 'processError' ).and.callThrough();
+
+      // when
+      underTest.showReport();
+
+      // then
+      expect( underTest.isFailed ).toBe( false );
+      expect( underTest.isLoading ).toBe( false );
+      verifyMockItemValuesPipeTransform();
+      verifyMockCheckboxFilterPipeTransform();
+      assertSelectedSearchConditions();
+      expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions );
+      expect( underTest.processError ).toHaveBeenCalledWith( response );
+  });
+
+  it('Method showReport SHOULD set true on failed WHEN occurred error and error instance is Response and error status is 500', () => {
+      // given
+      let conditions = createConversionReportConditions();
+      setSelectedItems();
+      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+      let response = new Response( new ResponseOptions() );
+      response.status = 500;
+      spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( response ) );
+      spyOn( underTest, 'processError' ).and.callThrough();
+
+      // when
+      underTest.showReport();
+
+      // then
+      expect( underTest.isFailed ).toBe( true );
+      expect( underTest.isLoading ).toBe( false );
+      verifyMockItemValuesPipeTransform();
+      verifyMockCheckboxFilterPipeTransform();
+      assertSelectedSearchConditions();
+      expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions );
+      expect( underTest.processError ).toHaveBeenCalledWith( response );
   });
 
   it('Method onPublisherAgencyChanged SHOULD set notSelected item WHEN selected Publisher Agency is null', () => {
