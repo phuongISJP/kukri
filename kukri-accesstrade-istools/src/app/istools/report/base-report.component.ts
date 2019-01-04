@@ -13,6 +13,7 @@ import {
     hasSearchPublisherButton,
     hasSearchCampaignButton,
     hasSearchSiteButton,
+    hasPublisherAgencyChildren,
     merchantElementId,
     publisherElementId,
     campaignElementId,
@@ -23,7 +24,8 @@ import {
     sitePlaceHolder,
     periodExportLocalizationNames,
     fractionalDigitCountInExportedReport,
-    ResponseStatusCodes
+    ResponseStatusCodes,
+    notSelectedItem
 } from '../../shared/constants';
 import {
     FileService,
@@ -35,7 +37,8 @@ import {
     ReportService,
     GoogleChartsService,
     CategoryService,
-    CheckboxService
+    CheckboxService,
+    PublisherAgencyService
 } from '../../shared/services';
 import { Response } from "@angular/http";
 
@@ -51,6 +54,7 @@ export class BaseReportComponent {
     hasSiteChildren: boolean = hasSiteChildren;
     hasSiteTypeChildren: boolean = hasSiteTypeChildren;
     hasCategoryChildren: boolean = hasCategoryChildren;
+    hasPublisherAgencyChildren: boolean = hasPublisherAgencyChildren;
 
     hasSearchMerchantButton: boolean = hasSearchMerchantButton;
     hasSearchPublisherButton: boolean = hasSearchPublisherButton;
@@ -74,6 +78,7 @@ export class BaseReportComponent {
     selectedSiteTypes: Item[] = [];
     selectedSiteCategories: Item[] = [];
     selectedCampaignCategories: Item[] = [];
+    selectedPublisherAgency : Item;
 
     merchantNames: Item[] = [];
     publisherNames: Item[] = [];
@@ -84,6 +89,8 @@ export class BaseReportComponent {
     categories: ItemGroup[] = [];
     campaignTypes: Checkbox[] = [];
     campaignStatuses: Checkbox[] = [];
+
+    publisherAgencyForSelector: Item[] = [];
 
     conditions: any;
     isLoading: boolean;
@@ -99,7 +106,8 @@ export class BaseReportComponent {
         protected reportService: ReportService,
         protected googleChartsService: GoogleChartsService,
         protected categoryService: CategoryService,
-        protected checkboxService: CheckboxService
+        protected checkboxService: CheckboxService,
+        protected publisherAgencyService: PublisherAgencyService
     ) {
     }
 
@@ -190,6 +198,21 @@ export class BaseReportComponent {
         );
     }
 
+    loadPublisherAgency(): void {
+        this.publisherAgencyForSelector.push(notSelectedItem);
+        this.publisherAgencyService.getPublisherAgencies()
+            .subscribe(( publisherAgencies: Item[] ) => {
+                this.publisherAgencyForSelector = 
+                    this.publisherAgencyForSelector.concat(
+                            publisherAgencies.map(
+                                    item => new Item(item.name, item.value)));
+                this.isLoading = false;
+        }, error => { 
+            this.isFailed = true;
+            this.isLoading = false;
+        });
+    }
+
     translateSiteTypeNames(): void {
         this.siteTypes.forEach( siteType => siteType.name = this.localizationService.localize( siteType.name ) );
     }
@@ -220,6 +243,15 @@ export class BaseReportComponent {
 
     onCampaignCategoryChanged( selectedCampaignCategories: ItemGroup[] ) {
         this.selectedCampaignCategories = selectedCampaignCategories;
+    }
+
+    onPublisherAgencyChanged( selectedPublisherAgency: Item ): void {
+        this.selectedPublisherAgency = selectedPublisherAgency;
+        if ( selectedPublisherAgency != null ) {
+            this.conditions.publisherAgencyId = Number( selectedPublisherAgency.value );
+        } else {
+            this.conditions.publisherAgencyId = Number( notSelectedItem.value );
+        }
     }
 
     exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string ): void {

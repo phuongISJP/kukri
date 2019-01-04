@@ -1,20 +1,41 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable } from 'rxjs';
-import { CampaignReportComponent, DateRangePickerService, MomentService,
-    LocalizationService, FileService, CheckboxService, CheckboxFilterPipe,
-    MerchantAccountService, PublisherAccountService,
-    CampaignService, SiteService, ReportService, Checkbox,
-    CampaignReportConditions, CampaignReport, Item,
-    GoogleChartsService, GoogleTableOptions, googleChartsTable,
-    CampaignReportItem, campaignReportTableColumnNamesByConversionDate,
-    campaignReportTableColumnNamesByConfirmationDate, periodBase,
-    exportFileLocalizationNames, CategoryService, ItemValuesPipe, ItemGroup} from '../../../../app';
+import {
+    CampaignReportComponent,
+    DateRangePickerService,
+    MomentService,
+    LocalizationService,
+    FileService,
+    CheckboxService,
+    CheckboxFilterPipe,
+    MerchantAccountService,
+    PublisherAccountService,
+    CampaignService,
+    SiteService,
+    ReportService,
+    Checkbox,
+    CampaignReportConditions,
+    CampaignReport,
+    Item,
+    GoogleChartsService,
+    GoogleTableOptions,
+    googleChartsTable,
+    CampaignReportItem,
+    campaignReportTableColumnNamesByConversionDate,
+    campaignReportTableColumnNamesByConfirmationDate,
+    periodBase,
+    exportFileLocalizationNames,
+    CategoryService,
+    ItemValuesPipe,
+    ItemGroup,
+    PublisherAgencyService
+} from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 
-export class MockDateRangePickerService {
+class MockDateRangePickerService {
 };
 
-export class MockMomentService {
+class MockMomentService {
     getMomentStartDateOfThisMonth(): string {
         return '';
     }
@@ -26,27 +47,27 @@ export class MockMomentService {
     }
 };
 
-export class MockLocalizationService {
+class MockLocalizationService {
     localize(): string {
         return "";
     }
 };
 
-export class MockFileService {
+class MockFileService {
     downloadCSVFile(data: (string[][] | {}), fileName: string): void {}
 };
 
-export class MockCheckboxService {
+class MockCheckboxService {
     initCheckboxes( array: string[] ): Checkbox[] {
         return null;
     }
 };
 
-export class MockCheckboxFilterPipe {
+class MockCheckboxFilterPipe {
     transform( checkboxes: Checkbox[] ): Checkbox[] { return checkboxes; };
 };
 
-export class MockItemValuesPipe {
+class MockItemValuesPipe {
     transform(items: Item[], separator: string): string {
         return items.map( function( item: Item ) {
             return item.value.toString();
@@ -54,34 +75,38 @@ export class MockItemValuesPipe {
     }
 };
 
-export class MockMerchantAccountService {
+class MockMerchantAccountService {
 
 };
 
-export class MockPublisherAccountService {
+class MockPublisherAccountService {
 
 };
 
-export class MockCampaignService {
+class MockCampaignService {
 
 };
 
-export class MockSiteService {
+class MockSiteService {
 
 };
 
-export class MockReportService {
+class MockReportService {
     getCampaignReport( conditions: CampaignReportConditions, selectedStatuses: Checkbox[] ):
         Observable<CampaignReport[]> { return Observable.of( null ) };
 };
 
-export class MockGoogleChartsService {
+class MockGoogleChartsService {
     getTableOptions( report: any[], columnNames: string[], isPeriodComparison: boolean = false ): GoogleTableOptions {
         return null;
     }
 };
 
-export class MockCategoryService {
+class MockCategoryService {
+
+};
+
+class MockPublisherAgencyService {
 
 };
 
@@ -101,6 +126,7 @@ describe('CampaignReportComponent Test', () => {
   let mockGoogleChartsService = new MockGoogleChartsService();
   let mockCategoryService = new MockCategoryService();
   let mockItemValuesPipe = new MockItemValuesPipe();
+  let mockPublisherAgencyService = new MockPublisherAgencyService();
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -118,24 +144,37 @@ describe('CampaignReportComponent Test', () => {
             { provide: ReportService, useValue: mockReportService },
             { provide: GoogleChartsService, useValue: mockGoogleChartsService },
             { provide: CategoryService, useValue: mockCategoryService },
-            { provide: ItemValuesPipe, useValue: mockItemValuesPipe }
+            { provide: ItemValuesPipe, useValue: mockItemValuesPipe },
+            { provide: PublisherAgencyService, useValue: mockPublisherAgencyService }
             ]
     });
   });
 
-  beforeEach(inject([DateRangePickerService, MomentService, LocalizationService,
-                 FileService, CheckboxService, CheckboxFilterPipe,
-                 MerchantAccountService, PublisherAccountService,
-                 CampaignService, SiteService, ReportService, GoogleChartsService,
-                 CategoryService, ItemValuesPipe],
-                 (dps: DateRangePickerService, ms: MomentService, ls: LocalizationService,
-                     fs: FileService, cs: CheckboxService, cfp: CheckboxFilterPipe,
-                     mas: MerchantAccountService, pas: PublisherAccountService,
-                     mcs: CampaignService, pss: SiteService, rs: ReportService,
-                     gcs: GoogleChartsService, ctgrys: CategoryService,
-                     ivp: ItemValuesPipe) => {
-      underTest = new CampaignReportComponent(dps, ms, ls, fs, cs, cfp, mas, pas, mcs,
-              pss, rs, gcs, ctgrys, ivp);
+  beforeEach( inject( [DateRangePickerService, MomentService, LocalizationService,
+      FileService, CheckboxService, CheckboxFilterPipe,
+      MerchantAccountService, PublisherAccountService,
+      CampaignService, SiteService, ReportService, GoogleChartsService,
+      CategoryService, ItemValuesPipe, PublisherAgencyService],
+      ( dateRangePickerService: DateRangePickerService,
+          momentService: MomentService,
+          localizationService: LocalizationService,
+          fileService: FileService,
+          checkboxService: CheckboxService,
+          checkboxFilterPipe: CheckboxFilterPipe,
+          merchantAccountService: MerchantAccountService,
+          publisherAccountService: PublisherAccountService,
+          campaignService: CampaignService,
+          siteService: SiteService,
+          reportService: ReportService,
+          googleChartsService: GoogleChartsService,
+          categoryService: CategoryService,
+          itemValuesPipe: ItemValuesPipe,
+          publisherAgencyService: PublisherAgencyService ) => {
+              underTest = new CampaignReportComponent( dateRangePickerService, momentService,
+                  localizationService, fileService, checkboxService, checkboxFilterPipe,
+                  merchantAccountService, publisherAccountService, campaignService,
+                  siteService, reportService, googleChartsService, categoryService,
+                  publisherAgencyService, itemValuesPipe );
   }));
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {

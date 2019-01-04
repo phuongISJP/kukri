@@ -57,10 +57,6 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     conversionStatuses: Checkbox[] = [];
     deviceTypes: Checkbox[] = [];
 
-    hasPublisherAgencyChildren: boolean = false;
-    publisherAgencyForSelector: Item[] = [];
-    selectedPublisherAgency : Item;
-
     constructor(
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
@@ -80,7 +76,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         super( dateRangePickerService, momentService, localizationService, fileService,
                 merchantAccountService, publisherAccountService, campaignService,
                 siteService, reportService, googleChartsService, categoryService,
-                checkboxService );
+                checkboxService, publisherAgencyService );
     }
 
     ngOnInit(): void {

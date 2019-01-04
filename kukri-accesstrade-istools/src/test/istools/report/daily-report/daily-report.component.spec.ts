@@ -26,7 +26,8 @@ import {
     dailyReportTableColumnNamesByConversionDate,
     dailyReportTableColumnNamesByConfirmationDate,
     periodBase,
-    exportFileLocalizationNames
+    exportFileLocalizationNames,
+    PublisherAgencyService
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 
@@ -99,6 +100,9 @@ class MockGoogleChartsService {
 class MockCategoryService {
 };
 
+class MockPublisherAgencyService {
+};
+
 describe('DailyReportComponent Test', () => {
   let underTest: DailyReportComponent;
   let mockDateRangePickerService = new MockDateRangePickerService();
@@ -115,6 +119,7 @@ describe('DailyReportComponent Test', () => {
   let mockReportService = new MockReportService();
   let mockGoogleChartsService = new MockGoogleChartsService();
   let mockCategoryService = new MockCategoryService();
+  let mockPublisherAgencyService = new MockPublisherAgencyService();
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -132,23 +137,37 @@ describe('DailyReportComponent Test', () => {
             { provide: SiteService, useValue: mockSiteService },
             { provide: ReportService, useValue: mockReportService },
             { provide: GoogleChartsService, useValue: mockGoogleChartsService },
-            { provide: CategoryService, useValue: mockCategoryService }
+            { provide: CategoryService, useValue: mockCategoryService },
+            { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
             ]
     });
   });
 
-  beforeEach(inject([DateRangePickerService, MomentService, LocalizationService,
-                 FileService, CheckboxService, CheckboxFilterPipe, ItemValuesPipe,
-                 MerchantAccountService, PublisherAccountService,
-                 CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService],
-                 (dps: DateRangePickerService, ms: MomentService, ls: LocalizationService,
-                     fs: FileService, cs: CheckboxService, cfp: CheckboxFilterPipe,
-                     ivp: ItemValuesPipe, mas: MerchantAccountService,
-                     pas: PublisherAccountService, mcs: CampaignService,
-                     pss: SiteService, rs: ReportService, gcs: GoogleChartsService,
-                     ctgrys: CategoryService ) => {
-      underTest = new DailyReportComponent(dps, ms, ls, fs, cs, cfp, ivp, mas, pas, mcs,
-              pss, rs, gcs, ctgrys);
+  beforeEach( inject( [DateRangePickerService, MomentService, LocalizationService,
+      FileService, CheckboxService, CheckboxFilterPipe, ItemValuesPipe,
+      MerchantAccountService, PublisherAccountService,
+      CampaignService, SiteService, ReportService, GoogleChartsService,
+      CategoryService],
+      ( dateRangePickerService: DateRangePickerService,
+          momentService: MomentService,
+          localizationService: LocalizationService,
+          fileService: FileService,
+          checkboxService: CheckboxService,
+          checkboxFilterPipe: CheckboxFilterPipe,
+          itemValuesPipe: ItemValuesPipe,
+          merchantAccountService: MerchantAccountService,
+          publisherAccountService: PublisherAccountService,
+          campaignService: CampaignService,
+          siteService: SiteService,
+          reportService: ReportService,
+          googleChartsService: GoogleChartsService,
+          categoryService: CategoryService,
+          publisherAgencyService: PublisherAgencyService ) => {
+              underTest = new DailyReportComponent( dateRangePickerService, momentService,
+                  localizationService, fileService, checkboxService, checkboxFilterPipe,
+                  itemValuesPipe, merchantAccountService, publisherAccountService,
+                  campaignService, siteService, reportService, googleChartsService,
+                  categoryService, publisherAgencyService );
   }));
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {

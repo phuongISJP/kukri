@@ -11,7 +11,8 @@ import {
     PublisherAccountService,
     ReportService,
     SiteService,
-    CategoryService
+    CategoryService,
+    PublisherAgencyService
 } from "../../../shared/services";
 import {
     conversionStatusNames as CONVERSION_STATUS_NAMES,
@@ -20,7 +21,8 @@ import {
     periodBase as PERIOD_BASE,
     reportHeaderByConfirmationDate,
     reportHeaderByConversionDate,
-    apiParamValueSeparator
+    apiParamValueSeparator,
+    notSelectedItem
 } from "../../../shared/constants";
 import { DateBasedReportComponent } from "../date-based-report.component";
 import {
@@ -63,11 +65,12 @@ export class SiteReportComponent extends DateBasedReportComponent {
                  protected googleChartsService: GoogleChartsService,
                  protected categoryService: CategoryService,
                  protected checkboxService: CheckboxService,
+                 protected publisherAgencyService: PublisherAgencyService,
                  private itemValuesPipe: ItemValuesPipe ) {
-
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
-            siteService, reportService, googleChartsService, categoryService, checkboxService );
+            siteService, reportService, googleChartsService, categoryService, checkboxService,
+            publisherAgencyService );
     }
 
     ngOnInit(): void {
@@ -78,6 +81,8 @@ export class SiteReportComponent extends DateBasedReportComponent {
         this.loadCampaignTypes();
         this.loadCampaignStatuses();
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
+        this.loadPublisherAgency();
+        this.selectedPublisherAgency = notSelectedItem;
     }
 
     showReport() {

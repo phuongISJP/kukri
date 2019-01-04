@@ -25,7 +25,9 @@ import {
     ReportService,
     ItemValuesPipe,
     Item,
-    SiteService
+    SiteService,
+    PublisherAgencyService,
+    notSelectedItem
 } from '../../../../app';
 import { SiteReportComponent } from "../../../../app/istools/report/site-report/site-report.component";
 import { Response, ResponseOptions } from "@angular/http";
@@ -102,6 +104,10 @@ class MockItemValuesPipe {
     }
 };
 
+class MockPublisherAgencyService {
+
+};
+
 describe('SiteReportComponent Test', () => {
   let underTest: SiteReportComponent;
   let mockDateRangePickerService = new MockDateRangePickerService();
@@ -118,6 +124,7 @@ describe('SiteReportComponent Test', () => {
   let mockCategoryService = new MockCategoryService();
   let mockGoogleChartsService = new MockGoogleChartsService();
   let mockItemValuesPipe = new MockItemValuesPipe();
+  let mockPublisherAgencyService = new MockPublisherAgencyService();
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -135,7 +142,8 @@ describe('SiteReportComponent Test', () => {
             { provide: CheckboxService, useValue: mockCheckboxService },
             { provide: CategoryService, useValue: mockCategoryService },
             { provide: GoogleChartsService, useValue: mockGoogleChartsService },
-            { provide: ItemValuesPipe, useValue: mockItemValuesPipe }
+            { provide: ItemValuesPipe, useValue: mockItemValuesPipe },
+            { provide: PublisherAgencyService, useValue: mockPublisherAgencyService }
             ]
     });
   });
@@ -148,9 +156,10 @@ describe('SiteReportComponent Test', () => {
           fileService: FileService, checkboxFilterPipe: CheckboxFilterPipe,
           merchantAccountService: MerchantAccountService, publisherAccountService: PublisherAccountService,
           campaignService: CampaignService, siteService: SiteService, reportService: ReportService,
-          googleChartsService: GoogleChartsService, categoryService: CategoryService, checkboxService: CheckboxService, itemValuesPipe: ItemValuesPipe ) => {
+          googleChartsService: GoogleChartsService, categoryService: CategoryService, checkboxService: CheckboxService,
+          itemValuesPipe: ItemValuesPipe, publisherAgencyService: PublisherAgencyService ) => {
           underTest = new SiteReportComponent( dateRangePickerService, momentService, localizationService, fileService, checkboxFilterPipe, merchantAccountService, publisherAccountService, campaignService,
-              siteService, reportService, googleChartsService, categoryService, checkboxService, itemValuesPipe );
+              siteService, reportService, googleChartsService, categoryService, checkboxService, publisherAgencyService, itemValuesPipe );
       } ) );
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -188,6 +197,7 @@ describe('SiteReportComponent Test', () => {
       spyOn( underTest, 'loadCategories' ).and.stub();
       spyOn( underTest, 'loadCampaignTypes' ).and.stub();
       spyOn( underTest, 'loadCampaignStatuses' ).and.stub();
+      spyOn( underTest, 'loadPublisherAgency' ).and.stub();
 
       // when
       underTest.ngOnInit();
@@ -201,6 +211,8 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.loadCampaignStatuses ).toHaveBeenCalled();
       expect( mockCheckboxService.initCheckboxes ).toHaveBeenCalledTimes( 1 );
       expect( underTest.conversionStatuses ).toEqual( checkboxes );
+      expect( underTest.loadPublisherAgency ).toHaveBeenCalled();
+      expect( underTest.selectedPublisherAgency).toEqual( notSelectedItem );
   });
 
   it('Method setTablePageSize SHOULD set correct data WHEN called', () => {
