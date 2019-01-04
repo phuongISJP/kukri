@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { TranslateService } from 'ng2-translate';
 
 import { termsOfServiceUrl, availableLanguages, agencyIdParam } from '../shared/constants';
-import { SignUpIndividual, SignUpCorporation } from '../shared/models';
+import { SignUpIndividual, SignUpCorporation, Country } from '../shared/models';
 import { AuthService, StringService} from '../shared/services';
+import { CountryService } from '../shared/services/account-settings';
 import { env } from '../../environments/environment';
 import {LocalizationService} from "../shared/services/common/localization.service";
 
@@ -22,9 +22,11 @@ export class SignUpComponent {
     password: string = '';
     passwordConfirmation: string = '';
     isAgreed: boolean = true;
-    publisherTermsOfServiceUrl: string = `${termsOfServiceUrl}ACCESSTRADE_${env.countryCode}_TOS_FOR_PUBLISHER.pdf`;
     currentLanguageName: string;
+    selectedCountryCode: string;
     langAvailable:{};
+    isCountrySelectionDisplayed = env.isCountrySelectionDisplayed;
+    countries: Country[] = [];
 
     isLoading: boolean = false;
     isFailed: boolean = false;
@@ -34,11 +36,26 @@ export class SignUpComponent {
         private route: ActivatedRoute,
         private stringService: StringService,
         private authService: AuthService,
-        private translate: TranslateService,
+        private countryService: CountryService,
         private localizationService: LocalizationService
     ) {
         this.setCurrentLanguageName();
         this.langAvailable = availableLanguages;
+    }
+
+    ngOnInit() {
+        if (this.isCountrySelectionDisplayed) {
+            this.isLoading = true;
+            this.countryService.getCountries().subscribe(
+                ( countries: Country[] ) => {
+                    this.countries = countries;
+                    this.isLoading = false;
+                },
+                error => { this.isFailed = true; this.isLoading = false; }
+            );
+        
+        }
+        this.selectedCountryCode = env.findCountryCodeByLocale();
     }
 
     signUpCorporation() {
@@ -54,6 +71,7 @@ export class SignUpComponent {
         account.email = this.email;
         account.password = this.stringService.hashMd5(this.password);
         account.agencyId = this.getAgencyId();
+        account.countryCode = this.selectedCountryCode;
 
         this.authService.signUpCorporation( account ).subscribe(
             ( isSignedUp: boolean ) => {
@@ -76,6 +94,7 @@ export class SignUpComponent {
         account.email = this.email;
         account.password = this.stringService.hashMd5(this.password);
         account.agencyId = this.getAgencyId();
+        account.countryCode = this.selectedCountryCode;
 
         this.authService.signUpIndividual( account ).subscribe(
             ( isSignedUp: boolean ) => {
@@ -100,4 +119,8 @@ export class SignUpComponent {
     getAgencyId(): string {
         return this.route.snapshot.queryParams[agencyIdParam];
     }
+
+    get publisherTermsOfServiceUrl(): string {
+        return `${termsOfServiceUrl}ACCESSTRADE_${this.selectedCountryCode}_TOS_FOR_PUBLISHER.pdf`;
+    } 
 }

@@ -5,6 +5,7 @@ export class SignUpIndividual {
     public email: string = '';
     public password: string = '';
     public agencyId: string;
+    public countryCode: string;
 
     constructor(
     ) { }

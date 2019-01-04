@@ -44,6 +44,21 @@
                 <a routerLink="/sign-in/forgot-password">{{"Reset now" | translate}}</a>
               </div>
               <div class="form-group form-group-lg">
+                <div *ngIf="isCountrySelectionDisplayed">
+                  <div>
+                      {{"Our team in the selected country will support you in starting affiliate marketing. Looking for other countries?" | translate}}
+                    <a href="https://accesstrade.global/#country" target="_blank">{{"Check now" | translate}}</a>
+                  </div>
+                  <label class="control-label">{{"Country" | translate}}</label>
+                  <div>
+                    <div class="ui-radio ui-radio-success text-left">
+                      <label class="ui-radio-inline" *ngFor="let country of countries">
+                        <input type="radio" name="country" value="{{country.code}}" [(ngModel)]="selectedCountryCode">
+                        <span>{{country.name}}</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
                 <label class="control-label">{{"Site Name" | translate}}</label>
                 <input type="text" class="form-control" name="siteName" [(ngModel)]="siteName" #siteNameValidation="ngModel" required>
                 <p *ngIf="siteNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
@@ -86,6 +101,21 @@
                 <a routerLink="/sign-in/forgot-password">{{"Reset now" | translate}}</a>
               </div>
               <div class="form-group form-group-lg">
+                  <div *ngIf="isCountrySelectionDisplayed">
+                    <div>
+                      {{"Our team in the selected country will support you in starting affiliate marketing. Looking for other countries?" | translate}}
+                      <a href="https://accesstrade.global/#country" target="_blank">{{"Check now" | translate}}</a>
+                    </div>
+                    <label class="control-label">{{"Country" | translate}}</label>
+                    <div>
+                      <div class="ui-radio ui-radio-success text-left">
+                        <label class="ui-radio-inline" *ngFor="let country of countries">
+                          <input type="radio" name="country" value="{{country.code}}" [(ngModel)]="selectedCountryCode">
+                          <span>{{country.name}}</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
                 <label class="control-label">{{"Corporate Name" | translate}}</label>
                 <input type="text" class="form-control" name="corporateName" [(ngModel)]="corporateName" #corporateNameValidation="ngModel" required>
                 <p *ngIf="corporateNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>

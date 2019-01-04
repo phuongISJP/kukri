@@ -25,4 +25,9 @@ export module env {
     export const companySecondAddress: string = '';
     export const companySecondMapSource: string = '';
     export const timeZone: string = 'Asia/Jakarta';
+    export const isCountrySelectionDisplayed: boolean = true;
+    export const findCountryCodeByLocale = () => {
+        const locale = navigator.language.toLowerCase();
+        return locale === 'id' ? 'ID' : locale.startsWith('en') ? 'SG' : 'MY';
+    };
 }
