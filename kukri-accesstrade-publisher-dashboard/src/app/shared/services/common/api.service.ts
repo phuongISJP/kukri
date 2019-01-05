@@ -36,11 +36,11 @@ export class ApiService {
     }
 
     /**
-     * Send request by GET method without JWT and check response status.
+     * Send request by GET method without JWT and parse response to json.
      * @param {string} path - API url path.
      * @return {Observable<any>}
      */
-    getDataAndExtractResultWithoutJwt( path: string ): Observable<any> {
+    getDataAndExtractDataWithoutJwt( path: string ): Observable<any> {
         return this.http.get( this.getBaseApiUrl() + path )
                 .map( ( response: Response ) => this.extractData( response ) )
                 .catch( this.handleError );

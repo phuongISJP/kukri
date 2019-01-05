@@ -8,6 +8,6 @@ export class CountryService {
     constructor( private apiService: ApiService ) { }
 
     getCountries(): Observable<Country[]> {
-        return this.apiService.getDataAndExtractResultWithoutJwt( '/countries' );
+        return this.apiService.getDataAndExtractDataWithoutJwt( '/countries' );
     }
 }
