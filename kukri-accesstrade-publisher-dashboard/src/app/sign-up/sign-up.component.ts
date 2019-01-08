@@ -51,7 +51,10 @@ export class SignUpComponent {
                     this.countries = countries;
                     this.isLoading = false;
                 },
-                error => { this.isFailed = true; this.isLoading = false; }
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
             );
         
         }
