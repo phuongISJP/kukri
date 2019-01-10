@@ -25,7 +25,7 @@ export class SignUpComponent {
     currentLanguageName: string;
     selectedCountryCode: string;
     langAvailable:{};
-    isCountrySelectionDisplayed = env.isCountrySelectionDisplayed;
+    isCountrySelectionEnabled = env.isCountrySelectionEnabled;
     countries: Country[] = [];
 
     isLoading: boolean = false;
@@ -44,7 +44,7 @@ export class SignUpComponent {
     }
 
     ngOnInit() {
-        if (this.isCountrySelectionDisplayed) {
+        if (this.isCountrySelectionEnabled) {
             this.isLoading = true;
             this.countryService.getCountries().subscribe(
                 ( countries: Country[] ) => {

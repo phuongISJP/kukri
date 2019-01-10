@@ -25,6 +25,6 @@ export module env {
     export const companySecondAddress: string = '';
     export const companySecondMapSource: string = '';
     export const timeZone: string = '';
-    export const isCountrySelectionDisplayed: boolean = false;
+    export const isCountrySelectionEnabled: boolean = false;
     export const findCountryCodeByLocale = () => countryCode;
 }
