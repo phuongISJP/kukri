@@ -107,6 +107,42 @@ describe( 'Test ApiService: ', () => {
         expect( underTest.handleError ).toHaveBeenCalled();
     } );
 
+    it( 'Method getDataAndExtractDataWithoutJwt: SHOULD get the correct response without JWT token WHEN no error occurs', () => {
+        // given
+        let responseMock: Response = new Response( new ResponseOptions );
+        let expectedJson = { data: 'json data' };
+        responseMock[ 'json' ] = () => expectedJson;
+        spyOn( http, 'get' ).and.returnValue( Observable.of( responseMock ) );
+
+        // when
+        underTest.getDataAndExtractDataWithoutJwt( urlPath ).subscribe( actual => {
+
+            // then
+            expect( http.get ).toHaveBeenCalledWith( expectedUrl );
+            expect( actual ).toEqual( expectedJson );
+        } );
+    } );
+
+    it( 'Method getDataAndExtractDataWithoutJwt: SHOULD handle error WHEN error occurs', () => {
+        //given
+        spyOn( http, 'get' ).and.callThrough();
+        spyOn( underTest, 'handleError' ).and.returnValue( {} );
+        mockBackend.connections.subscribe(
+            ( connection: MockConnection ) => {
+                connection.mockError( new Error );
+            }
+        );
+
+        // when
+        underTest.getDataAndExtractDataWithoutJwt( urlPath ).subscribe(
+            actual => {}, error => {}
+        );
+
+        // then
+        expect( http.get ).toHaveBeenCalledWith( expectedUrl );
+        expect( underTest.handleError ).toHaveBeenCalled();
+    } );
+
     it( 'Method getBinaryFileData: SHOULD call other functions with right parameters WHEN get binary Response ', () => {
         // given
         let fileName: string = 'test';

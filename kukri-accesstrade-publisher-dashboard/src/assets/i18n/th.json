@@ -72,6 +72,12 @@
   "I agree to the terms and conditions.": "ยอมรับเงื่อนไขและข้อตกลง",
   "Sign Up": "สมัครสมาชิก",
   "Corporate Name": "ชื่อองค์กร",
+  "Our team in the selected country will support you in starting affiliate marketing. Looking for other countries?": "ทีมงานของเราในประเทศที่เลือกจะคอยสนับสนุนคุณในการเริ่มต้นการตลาด Affiliate. กำลังมองหาประเทศอื่นหรือไม่?",
+  "Check now": "ตรวจสอบได้เลยที่นี่",
+  "Country": "ประเทศ",
+  "Indonesia": "อินโดนีเซีย",
+  "Malaysia": "มาเลเซีย",
+  "Singapore": "สิงคโปร์",
 
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "กู้บัญชี",
