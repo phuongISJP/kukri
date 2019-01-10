@@ -570,32 +570,6 @@ describe('ConversionReportComponent Test', () => {
       expect( underTest.processError ).toHaveBeenCalledWith( response );
   });
 
-  it('Method onPublisherAgencyChanged SHOULD set notSelected item WHEN selected Publisher Agency is null', () => {
-      // given
-      let conditions = createConversionReportConditions();
-      let selectedPublisherAgency: Item = null;
-
-      // when
-      underTest.onPublisherAgencyChanged(selectedPublisherAgency);
-
-      // then
-      expect( underTest.selectedPublisherAgency ).toBeNull();
-      expect( underTest.conditions.publisherAgencyId ).toBe( notSelectedItem.value );
-  });
-
-  it('Method onPublisherAgencyChanged SHOULD set selected publisher agency item WHEN selected Publisher Agency is not null', () => {
-      // given
-      let conditions = createConversionReportConditions();
-      let selectedPublisherAgency: Item = new Item('PUBLISHER_AGENCY', 1);
-
-      // when
-      underTest.onPublisherAgencyChanged(selectedPublisherAgency);
-
-      // then
-      expect( underTest.selectedPublisherAgency ).toBe( selectedPublisherAgency );
-      expect( underTest.conditions.publisherAgencyId ).toBe( Number( selectedPublisherAgency.value ) );
-  });
-
   function createConversionReportConditions(): ConversionReportConditions {
       let conditions = new ConversionReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
