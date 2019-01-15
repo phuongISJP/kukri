@@ -1,32 +1,34 @@
 import { Component } from '@angular/core';
-
-import { AboutUsContact } from '../../shared/models';
+import { CountryCompany } from '../../shared/models';
 import { env } from '../../../environments/environment';
 import { DomSanitizer } from '@angular/platform-browser';
+import { CountryService } from "../../shared/services/account-settings/country.service";
 
 @Component( {
     templateUrl: 'about-us.component.html'
-})
+} )
 
 export class AboutUsComponent {
 
-    aboutUs: AboutUsContact;
+    aboutUs: CountryCompany = new CountryCompany;
+    isLoading: boolean = false;
+    isFalse: boolean = false;
 
-    constructor(public sanitizer: DomSanitizer) {
+    constructor( public sanitizer: DomSanitizer, private countryService: CountryService ) {
     }
 
     ngOnInit() {
-        this.aboutUs = new AboutUsContact;
-        this.aboutUs.name = env.companyName;
-        this.aboutUs.website = env.companyWebsite;
-        this.aboutUs.phone = env.companyPhone;
-        this.aboutUs.email = env.companyContactEmail;
-        this.aboutUs.facebook = env.companyFacebook;
-        this.aboutUs.twitterHandle = env.companyTwitterHandle;
-        this.aboutUs.twitterLink = env.companyTwitterLink;
-        this.aboutUs.firstAddress = env.companyFirstAddress;
-        this.aboutUs.firstMapSource = env.companyFirstMapSource;
-        this.aboutUs.secondAddress = env.companySecondAddress;
-        this.aboutUs.secondMapSource = env.companySecondMapSource;
+        this.isLoading = true;
+        let countryCode: string = env.findCountryCodeByLocale();
+        this.countryService.getCountryCompany( countryCode ).subscribe(
+            ( countryCompany: CountryCompany ) => {
+                this.aboutUs = countryCompany;
+                this.isLoading = false;
+            },
+            error => {
+                this.isLoading = false;
+                this.isFalse = true;
+            }
+        )
     }
 }

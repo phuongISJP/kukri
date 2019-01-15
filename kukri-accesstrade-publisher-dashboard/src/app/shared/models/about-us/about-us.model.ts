@@ -1,16 +1,15 @@
 /**
  * Created by Gregory Chong on 2017/12/25.
  */
-export class AboutUsContact{
+import { CountryOffice } from "./country-office.model";
+
+export class CountryCompany{
     public name: string;
-    public phone: string;
     public email: string;
+    public phone: string;
     public website: string;
     public facebook: string;
     public twitterHandle: string;
     public twitterLink: string;
-    public firstAddress: string;
-    public secondAddress: string;
-    public firstMapSource: string;
-    public secondMapSource: string;
+    public offices: CountryOffice[] = [];
 }

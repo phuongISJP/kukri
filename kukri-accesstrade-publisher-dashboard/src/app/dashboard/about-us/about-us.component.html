@@ -5,7 +5,7 @@
                 <div class="panel-body">
                   <h3>{{"About Us" | translate}}</h3>
                   <hr>
-
+                    <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show information." | translate}}</div>
                   <div class="form-group col-xs-12">
                     <div class="form-group col-sm-12 col-md-6">
                         <div class="col-md-12"><h3><label>{{aboutUs.name}}</label></h3></div>
@@ -48,30 +48,30 @@
                             <div class="col-md-12 icon-text">
                                 <i class="btn btn-primary ion ion-ios-location btn-icon-circle icon left"></i>
                                 &nbsp;&nbsp;&nbsp;&nbsp;
-                                <label class="width300">{{aboutUs.firstAddress}}</label>
+                                <label class="width300">{{aboutUs?.offices[0]?.address}}</label>
                             </div>
                         </div>
                             
                         <div class="col-md-12">&nbsp;</div>
         
-                        <div class="col-md-12 google-maps">
-                            <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(aboutUs.firstMapSource)" width="600" height="450" frameborder="0" style="border:0" allowfullscreen></iframe>
+                        <div class="col-md-12 google-maps" *ngIf="aboutUs?.offices[0] && aboutUs?.offices[0]?.mapSource" >
+                            <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(aboutUs?.offices[0]?.mapSource)" width="600" height="450" frameborder="0" style="border:0" allowfullscreen></iframe>
                         </div>
                     </div>
                     <div class="form-group col-sm-12 col-md-6">
                         <div class="col-md-12 space-holder">                          
                         </div>
-                        <div *ngIf="aboutUs.secondAddress != '' && aboutUs.secondMapSource != ''">
+                        <div *ngIf="aboutUs?.offices[1] && aboutUs?.offices[1]?.address && aboutUs?.offices[1]?.mapSource">
                             <div class="col-md-12">
                                 <div class="col-md-12 icon-text">
                                     <i class="btn btn-primary ion ion-ios-location btn-icon-circle icon left"></i>
                                     &nbsp;&nbsp;&nbsp;&nbsp;  
-                                    <label class="width300">{{aboutUs.secondAddress}}</label>
+                                    <label class="width300">{{aboutUs.offices[1].address}}</label>
                                 </div>
                             </div>
                             <div class="col-md-12">&nbsp;</div>
-                            <div class="col-md-12 google-maps">
-                                <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(aboutUs.secondMapSource)" width="600" height="450" frameborder="0" style="border:0;" allowfullscreen></iframe>
+                           <div class="col-md-12 google-maps">
+                                <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(aboutUs.offices[1].mapSource)" width="600" height="450" frameborder="0" style="border:0;" allowfullscreen></iframe>
                             </div>
                         </div>
                     </div>
@@ -81,3 +81,4 @@
         </div>
     </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>
