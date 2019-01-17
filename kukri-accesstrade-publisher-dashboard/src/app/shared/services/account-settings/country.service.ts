@@ -13,6 +13,6 @@ export class CountryService {
     }
 
     getCountryCompany(): Observable<CountryCompany> {
-        return this.apiService.getData( '/v1/countries/company?countryCode' );
+        return this.apiService.getData( '/v1/countries/company' );
     }
 }
