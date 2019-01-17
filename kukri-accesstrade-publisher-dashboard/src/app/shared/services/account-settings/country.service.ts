@@ -12,7 +12,7 @@ export class CountryService {
         return this.apiService.getDataAndExtractDataWithoutJwt( '/countries' );
     }
 
-    getCountryCompany( countryCode: string ): Observable<CountryCompany> {
-        return this.apiService.getData( `/v1/countries/company?countryCode=${countryCode}` );
+    getCountryCompany(): Observable<CountryCompany> {
+        return this.apiService.getData( '/v1/countries/company?countryCode' );
     }
 }

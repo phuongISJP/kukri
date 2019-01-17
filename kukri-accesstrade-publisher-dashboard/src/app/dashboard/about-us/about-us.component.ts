@@ -19,8 +19,7 @@ export class AboutUsComponent {
 
     ngOnInit() {
         this.isLoading = true;
-        let countryCode: string = env.findCountryCodeByLocale();
-        this.countryService.getCountryCompany( countryCode ).subscribe(
+        this.countryService.getCountryCompany().subscribe(
             ( countryCompany: CountryCompany ) => {
                 this.aboutUs = countryCompany;
                 this.isLoading = false;
