@@ -10,7 +10,7 @@ import { CountryService } from "../../shared/services/account-settings/country.s
 
 export class AboutUsComponent {
 
-    aboutUs: CountryCompany = new CountryCompany;
+    countryCompany: CountryCompany = new CountryCompany;
     isLoading: boolean = false;
     isFalse: boolean = false;
 
@@ -21,7 +21,7 @@ export class AboutUsComponent {
         this.isLoading = true;
         this.countryService.getCountryCompany().subscribe(
             ( countryCompany: CountryCompany ) => {
-                this.aboutUs = countryCompany;
+                this.countryCompany = countryCompany;
                 this.isLoading = false;
             },
             error => {

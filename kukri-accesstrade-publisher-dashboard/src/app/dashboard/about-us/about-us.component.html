@@ -8,70 +8,70 @@
                     <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show information." | translate}}</div>
                   <div class="form-group col-xs-12">
                     <div class="form-group col-sm-12 col-md-6">
-                        <div class="col-md-12"><h3><label>{{aboutUs.name}}</label></h3></div>
+                        <div class="col-md-12"><h3><label>{{countryCompany.name}}</label></h3></div>
                         <div class="col-md-12">
                             <div class="col-sx-10 col-md-12 icon-text">
                                 <i class="btn btn-info ion ion-android-globe btn-icon-circle icon"></i>
                                 &nbsp;&nbsp;&nbsp;&nbsp;
-                                <a [href]="aboutUs.website">{{aboutUs.website}}</a>
+                                <a [href]="countryCompany.website">{{countryCompany.website}}</a>
                             </div>
                         </div>
                         <div class="col-md-12">
                             <div class="col-sx-10 col-md-12 icon-text">
                                 <i class="btn btn-success ion ion-ios-telephone icon btn-icon-circle"></i>
                                 &nbsp;&nbsp;&nbsp;&nbsp;
-                                <label>{{aboutUs.phone}}</label>
+                                <label>{{countryCompany.phone}}</label>
                             </div>
                         </div>
                         <div class="col-md-12">
                             <div class="col-md-12 icon-text">
                                 <i class="btn btn-gplus ion ion-android-mail btn-icon-circle icon icon-font24"></i>
                                 &nbsp;&nbsp;&nbsp;&nbsp;
-                                <label>{{aboutUs.email}}</label>
+                                <label>{{countryCompany.email}}</label>
                             </div>
                         </div>
-                        <div class="col-md-12" *ngIf="aboutUs.facebook">
+                        <div class="col-md-12" *ngIf="countryCompany.facebook">
                             <div class="col-md-12 icon-text">
                                 <i class="btn btn-facebook ion ion-social-facebook btn-icon-circle icon icon-font24"></i>
                                 &nbsp;&nbsp;&nbsp;&nbsp;
-                                <a [href]="aboutUs.facebook">{{aboutUs.facebook}}</a>
+                                <a [href]="countryCompany.facebook">{{countryCompany.facebook}}</a>
                             </div>
                         </div>
-                        <div class="col-md-12" *ngIf="aboutUs.twitterLink">
+                        <div class="col-md-12" *ngIf="countryCompany.twitterLink">
                             <div class="col-md-12 icon-text">
                                 <i class="btn btn-twitter ion ion-social-twitter btn-icon-circle icon icon-font24"></i>
                                 &nbsp;&nbsp;&nbsp;&nbsp;
-                                <a [href]="aboutUs.twitterLink">{{aboutUs.twitterHandle}}</a>
+                                <a [href]="countryCompany.twitterLink">{{countryCompany.twitterHandle}}</a>
                             </div>
                         </div>
                         <div class="col-md-12">
                             <div class="col-md-12 icon-text">
                                 <i class="btn btn-primary ion ion-ios-location btn-icon-circle icon left"></i>
                                 &nbsp;&nbsp;&nbsp;&nbsp;
-                                <label class="width300">{{aboutUs?.offices[0]?.address}}</label>
+                                <label class="width300">{{countryCompany?.offices[0]?.address}}</label>
                             </div>
                         </div>
                             
                         <div class="col-md-12">&nbsp;</div>
         
-                        <div class="col-md-12 google-maps" *ngIf="aboutUs?.offices[0] && aboutUs?.offices[0]?.mapSource" >
-                            <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(aboutUs?.offices[0]?.mapSource)" width="600" height="450" frameborder="0" style="border:0" allowfullscreen></iframe>
+                        <div class="col-md-12 google-maps" *ngIf="countryCompany?.offices[0] && countryCompany?.offices[0]?.mapSource" >
+                            <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(countryCompany?.offices[0]?.mapSource)" width="600" height="450" frameborder="0" style="border:0" allowfullscreen></iframe>
                         </div>
                     </div>
                     <div class="form-group col-sm-12 col-md-6">
                         <div class="col-md-12 space-holder">                          
                         </div>
-                        <div *ngIf="aboutUs?.offices[1] && aboutUs?.offices[1]?.address && aboutUs?.offices[1]?.mapSource">
+                        <div *ngIf="countryCompany?.offices[1] && countryCompany?.offices[1]?.address && countryCompany?.offices[1]?.mapSource">
                             <div class="col-md-12">
                                 <div class="col-md-12 icon-text">
                                     <i class="btn btn-primary ion ion-ios-location btn-icon-circle icon left"></i>
                                     &nbsp;&nbsp;&nbsp;&nbsp;  
-                                    <label class="width300">{{aboutUs.offices[1].address}}</label>
+                                    <label class="width300">{{countryCompany.offices[1].address}}</label>
                                 </div>
                             </div>
                             <div class="col-md-12">&nbsp;</div>
                            <div class="col-md-12 google-maps">
-                                <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(aboutUs.offices[1].mapSource)" width="600" height="450" frameborder="0" style="border:0;" allowfullscreen></iframe>
+                                <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(countryCompany.offices[1].mapSource)" width="600" height="450" frameborder="0" style="border:0;" allowfullscreen></iframe>
                             </div>
                         </div>
                     </div>
