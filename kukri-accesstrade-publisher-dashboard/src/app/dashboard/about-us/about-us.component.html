@@ -30,14 +30,14 @@
                                 <label>{{aboutUs.email}}</label>
                             </div>
                         </div>
-                        <div class="col-md-12">
+                        <div class="col-md-12" *ngIf="aboutUs.facebook">
                             <div class="col-md-12 icon-text">
                                 <i class="btn btn-facebook ion ion-social-facebook btn-icon-circle icon icon-font24"></i>
                                 &nbsp;&nbsp;&nbsp;&nbsp;
                                 <a [href]="aboutUs.facebook">{{aboutUs.facebook}}</a>
                             </div>
                         </div>
-                        <div class="col-md-12">
+                        <div class="col-md-12" *ngIf="aboutUs.twitterLink">
                             <div class="col-md-12 icon-text">
                                 <i class="btn btn-twitter ion ion-social-twitter btn-icon-circle icon icon-font24"></i>
                                 &nbsp;&nbsp;&nbsp;&nbsp;
