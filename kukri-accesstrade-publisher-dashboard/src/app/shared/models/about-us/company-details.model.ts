@@ -1,9 +1,9 @@
 /**
  * Created by Gregory Chong on 2017/12/25.
  */
-import { CountryOffice } from "./country-office.model";
+import { AddressDetails } from "./address-details.model";
 
-export class CountryCompany{
+export class CompanyDetails{
     public name: string;
     public email: string;
     public phone: string;
@@ -11,5 +11,5 @@ export class CountryCompany{
     public facebook: string;
     public twitterHandle: string;
     public twitterLink: string;
-    public offices: CountryOffice[] = [];
+    public offices: AddressDetails[] = [];
 }
