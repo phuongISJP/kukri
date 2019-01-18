@@ -11,5 +11,5 @@ export class CompanyDetails{
     public facebook: string;
     public twitterHandle: string;
     public twitterLink: string;
-    public offices: AddressDetails[] = [];
+    public addresses: AddressDetails[] = [];
 }

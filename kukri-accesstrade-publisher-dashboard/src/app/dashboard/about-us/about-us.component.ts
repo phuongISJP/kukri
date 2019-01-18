@@ -11,7 +11,7 @@ import { AddressDetails } from "../../shared/models/about-us/address-details.mod
 
 export class AboutUsComponent {
 
-    countryCompany: CompanyDetails = new CompanyDetails();
+    companyDetails: CompanyDetails = new CompanyDetails();
     isLoading: boolean = false;
     isFalse: boolean = false;
     firstAddressDetails: AddressDetails;
@@ -23,11 +23,11 @@ export class AboutUsComponent {
     ngOnInit() {
         this.isLoading = true;
 
-        this.countryService.getCountryCompany().subscribe(
+        this.countryService.getCompanyDetails().subscribe(
             ( countryCompany: CompanyDetails ) => {
-                this.countryCompany = countryCompany;
-                this.firstAddressDetails = this.countryCompany.offices[ 0 ];
-                this.secondAddressDetails = this.countryCompany.offices[ 1 ] ? this.countryCompany.offices[ 1 ] : null;
+                this.companyDetails = countryCompany;
+                this.firstAddressDetails = this.companyDetails.addresses[ 0 ];
+                this.secondAddressDetails = this.companyDetails.addresses[ 1 ] ? this.companyDetails.addresses[ 1 ] : null;
                 this.isLoading = false;
             },
             error => {
