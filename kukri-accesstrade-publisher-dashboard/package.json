@@ -4,7 +4,12 @@
   "license": "MIT",
   "angular-cli": {},
   "scripts": {
-    "start": "ng serve",
+    "start VN dev": "ng serve -e dev.vn -p 4200",
+    "start ID dev": "ng serve -e dev.id -p 4300",
+    "start TH dev": "ng serve -e dev.th -p 4400",
+    "start VN staging": "ng serve -e staging.vn -p 4201",
+    "start ID staging": "ng serve -e staging.id -p 4301",
+    "start TH staging": "ng serve -e staging.th -p 4401",
     "lint": "tslint \"src/**/*.ts\"",
     "test": "ng test",
     "pree2e": "webdriver-manager update",
