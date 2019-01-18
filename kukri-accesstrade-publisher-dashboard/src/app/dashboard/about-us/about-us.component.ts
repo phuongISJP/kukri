@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { CompanyDetails } from '../../shared/models';
-import { env } from '../../../environments/environment';
 import { DomSanitizer } from '@angular/platform-browser';
 import { CountryService } from "../../shared/services/account-settings/country.service";
 import { AddressDetails } from "../../shared/models/about-us/address-details.model";
@@ -11,9 +10,10 @@ import { AddressDetails } from "../../shared/models/about-us/address-details.mod
 
 export class AboutUsComponent {
 
-    companyDetails: CompanyDetails = new CompanyDetails();
     isLoading: boolean = false;
     isFalse: boolean = false;
+
+    companyDetails: CompanyDetails = new CompanyDetails();
     firstAddressDetails: AddressDetails;
     secondAddressDetails: AddressDetails;
 
