@@ -24,8 +24,8 @@ export class AboutUsComponent {
         this.isLoading = true;
 
         this.countryService.getCompanyDetails().subscribe(
-            ( countryCompany: CompanyDetails ) => {
-                this.companyDetails = countryCompany;
+            ( companyDetails: CompanyDetails ) => {
+                this.companyDetails = companyDetails;
                 this.firstAddressDetails = this.companyDetails.addresses[ 0 ];
                 this.secondAddressDetails = this.companyDetails.addresses[ 1 ] ? this.companyDetails.addresses[ 1 ] : null;
                 this.isLoading = false;

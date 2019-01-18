@@ -48,13 +48,13 @@
                             <div class="col-md-12 icon-text">
                                 <i class="btn btn-primary ion ion-ios-location btn-icon-circle icon left"></i>
                                 &nbsp;&nbsp;&nbsp;&nbsp;
-                                <label class="width300">{{firstAddressDetails?.address}}</label>
+                                <label class="width300">{{firstAddressDetails.address}}</label>
                             </div>
                         </div>
                             
                         <div class="col-md-12">&nbsp;</div>
         
-                        <div class="col-md-12 google-maps" *ngIf="firstAddressDetails && firstAddressDetails.mapSource" >
+                        <div class="col-md-12 google-maps" *ngIf="firstAddressDetails.mapSource" >
                             <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(firstAddressDetails.mapSource)" width="600" height="450" frameborder="0" style="border:0" allowfullscreen></iframe>
                         </div>
                     </div>
