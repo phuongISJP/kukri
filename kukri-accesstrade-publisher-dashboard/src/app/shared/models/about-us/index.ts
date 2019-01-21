@@ -1,1 +1,1 @@
-export * from './about-us.model';
+export * from './company-details.model';

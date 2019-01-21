@@ -552,5 +552,6 @@
   "faqQuestion8VN": "How do I contact ACCESSTRADE?",
   "faqAnswer8VN": "You can send an email to {{param}}.",
 
-  "About Us": "About Us"
+  "About Us": "About Us",
+  "Failed to show information.": "Failed to show information."
 }

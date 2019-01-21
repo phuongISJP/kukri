@@ -1,32 +1,39 @@
 import { Component } from '@angular/core';
-
-import { AboutUsContact } from '../../shared/models';
-import { env } from '../../../environments/environment';
+import { CompanyDetails } from '../../shared/models';
 import { DomSanitizer } from '@angular/platform-browser';
+import { CountryService } from "../../shared/services/account-settings/country.service";
+import { Address } from "../../shared/models/about-us/address-details.model";
 
 @Component( {
     templateUrl: 'about-us.component.html'
-})
+} )
 
 export class AboutUsComponent {
 
-    aboutUs: AboutUsContact;
+    isLoading: boolean = false;
+    isFalse: boolean = false;
 
-    constructor(public sanitizer: DomSanitizer) {
+    companyDetails: CompanyDetails = new CompanyDetails();
+    firstAddress: Address;
+    secondAddress: Address;
+
+    constructor( private sanitizer: DomSanitizer, private countryService: CountryService ) {
     }
 
     ngOnInit() {
-        this.aboutUs = new AboutUsContact;
-        this.aboutUs.name = env.companyName;
-        this.aboutUs.website = env.companyWebsite;
-        this.aboutUs.phone = env.companyPhone;
-        this.aboutUs.email = env.companyContactEmail;
-        this.aboutUs.facebook = env.companyFacebook;
-        this.aboutUs.twitterHandle = env.companyTwitterHandle;
-        this.aboutUs.twitterLink = env.companyTwitterLink;
-        this.aboutUs.firstAddress = env.companyFirstAddress;
-        this.aboutUs.firstMapSource = env.companyFirstMapSource;
-        this.aboutUs.secondAddress = env.companySecondAddress;
-        this.aboutUs.secondMapSource = env.companySecondMapSource;
+        this.isLoading = true;
+
+        this.countryService.getCompanyDetails().subscribe(
+            ( companyDetails: CompanyDetails ) => {
+                this.companyDetails = companyDetails;
+                this.firstAddress = this.companyDetails.addresses[ 0 ];
+                this.secondAddress = this.companyDetails.addresses[ 1 ] ? this.companyDetails.addresses[ 1 ] : null;
+                this.isLoading = false;
+            },
+            error => {
+                this.isLoading = false;
+                this.isFalse = true;
+            }
+        )
     }
 }

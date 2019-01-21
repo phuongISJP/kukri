@@ -3,81 +3,90 @@
         <div class="col-md-12">
             <div class="panel panel-default panel-hovered panel-stacked mb20">
                 <div class="panel-body">
-                  <h3>{{"About Us" | translate}}</h3>
-                  <hr>
-
-                  <div class="form-group col-xs-12">
-                    <div class="form-group col-sm-12 col-md-6">
-                        <div class="col-md-12"><h3><label>{{aboutUs.name}}</label></h3></div>
-                        <div class="col-md-12">
-                            <div class="col-sx-10 col-md-12 icon-text">
-                                <i class="btn btn-info ion ion-android-globe btn-icon-circle icon"></i>
-                                &nbsp;&nbsp;&nbsp;&nbsp;
-                                <a [href]="aboutUs.website">{{aboutUs.website}}</a>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <div class="col-sx-10 col-md-12 icon-text">
-                                <i class="btn btn-success ion ion-ios-telephone icon btn-icon-circle"></i>
-                                &nbsp;&nbsp;&nbsp;&nbsp;
-                                <label>{{aboutUs.phone}}</label>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <div class="col-md-12 icon-text">
-                                <i class="btn btn-gplus ion ion-android-mail btn-icon-circle icon icon-font24"></i>
-                                &nbsp;&nbsp;&nbsp;&nbsp;
-                                <label>{{aboutUs.email}}</label>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <div class="col-md-12 icon-text">
-                                <i class="btn btn-facebook ion ion-social-facebook btn-icon-circle icon icon-font24"></i>
-                                &nbsp;&nbsp;&nbsp;&nbsp;
-                                <a [href]="aboutUs.facebook">{{aboutUs.facebook}}</a>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <div class="col-md-12 icon-text">
-                                <i class="btn btn-twitter ion ion-social-twitter btn-icon-circle icon icon-font24"></i>
-                                &nbsp;&nbsp;&nbsp;&nbsp;
-                                <a [href]="aboutUs.twitterLink">{{aboutUs.twitterHandle}}</a>
-                            </div>
-                        </div>
-                        <div class="col-md-12">
-                            <div class="col-md-12 icon-text">
-                                <i class="btn btn-primary ion ion-ios-location btn-icon-circle icon left"></i>
-                                &nbsp;&nbsp;&nbsp;&nbsp;
-                                <label class="width300">{{aboutUs.firstAddress}}</label>
-                            </div>
-                        </div>
-                            
-                        <div class="col-md-12">&nbsp;</div>
-        
-                        <div class="col-md-12 google-maps">
-                            <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(aboutUs.firstMapSource)" width="600" height="450" frameborder="0" style="border:0" allowfullscreen></iframe>
-                        </div>
+                    <h3>{{"About Us" | translate}}</h3>
+                    <hr>
+                    <div *ngIf="isFailed" class="alert alert-danger">
+                        {{"Failed to show information." | translate}}
                     </div>
-                    <div class="form-group col-sm-12 col-md-6">
-                        <div class="col-md-12 space-holder">                          
-                        </div>
-                        <div *ngIf="aboutUs.secondAddress != '' && aboutUs.secondMapSource != ''">
+                    <div class="form-group col-xs-12">
+                        <div class="form-group col-sm-12 col-md-6">
+                            <div class="col-md-12"><h3>
+                                <label>{{companyDetails.name}}</label></h3></div>
+                            <div class="col-md-12">
+                                <div class="col-sx-10 col-md-12 icon-text">
+                                    <i class="btn btn-info ion ion-android-globe btn-icon-circle icon"></i>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;
+                                    <a target="_blank" [href]="companyDetails.website">{{companyDetails.website}}</a>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="col-sx-10 col-md-12 icon-text">
+                                    <i class="btn btn-success ion ion-ios-telephone icon btn-icon-circle"></i>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;
+                                    <label>{{companyDetails.phone}}</label>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="col-md-12 icon-text">
+                                    <i class="btn btn-gplus ion ion-android-mail btn-icon-circle icon icon-font24"></i>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;
+                                    <label>{{companyDetails.email}}</label>
+                                </div>
+                            </div>
+                            <div class="col-md-12" *ngIf="companyDetails.facebook">
+                                <div class="col-md-12 icon-text">
+                                    <i class="btn btn-facebook ion ion-social-facebook btn-icon-circle icon icon-font24"></i>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;
+                                    <a target="_blank" [href]="companyDetails.facebook">{{companyDetails.facebook}}</a>
+                                </div>
+                            </div>
+                            <div class="col-md-12" *ngIf="companyDetails.twitterLink">
+                                <div class="col-md-12 icon-text">
+                                    <i class="btn btn-twitter ion ion-social-twitter btn-icon-circle icon icon-font24"></i>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;
+                                    <a target="_blank" [href]="companyDetails.twitterLink">{{companyDetails.twitterHandle}}</a>
+                                </div>
+                            </div>
                             <div class="col-md-12">
                                 <div class="col-md-12 icon-text">
                                     <i class="btn btn-primary ion ion-ios-location btn-icon-circle icon left"></i>
-                                    &nbsp;&nbsp;&nbsp;&nbsp;  
-                                    <label class="width300">{{aboutUs.secondAddress}}</label>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;
+                                    <label class="width300">{{firstAddress?.address}}</label>
                                 </div>
                             </div>
+
                             <div class="col-md-12">&nbsp;</div>
-                            <div class="col-md-12 google-maps">
-                                <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(aboutUs.secondMapSource)" width="600" height="450" frameborder="0" style="border:0;" allowfullscreen></iframe>
+
+                            <div class="col-md-12 google-maps"
+                                 *ngIf="firstAddress && firstAddress.mapSource">
+                                <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(firstAddress.mapSource)"
+                                        width="600" height="450" frameborder="0"
+                                        style="border:0" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="form-group col-sm-12 col-md-6">
+                            <div class="col-md-12 space-holder">
+                            </div>
+                            <div *ngIf="secondAddress && secondAddress.address && secondAddress.mapSource">
+                                <div class="col-md-12">
+                                    <div class="col-md-12 icon-text">
+                                        <i class="btn btn-primary ion ion-ios-location btn-icon-circle icon left"></i>
+                                        &nbsp;&nbsp;&nbsp;&nbsp;
+                                        <label class="width300">{{secondAddress.address}}</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">&nbsp;</div>
+                                <div class="col-md-12 google-maps">
+                                    <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(secondAddress.mapSource)"
+                                            width="600" height="450" frameborder="0"
+                                            style="border:0;" allowfullscreen></iframe>
+                                </div>
                             </div>
                         </div>
                     </div>
-                  </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>
