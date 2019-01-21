@@ -551,5 +551,6 @@
   "faqQuestion8VN": "Làm thế nào để liên hệ với ACCESSTRADE?",
   "faqAnswer8VN": "Bạn có thể gửi mail đến địa chỉ: {{param}}",
 
-  "About Us": "Thông tin công ty"
+  "About Us": "Thông tin công ty",
+  "Failed to show information.": "Không thể hiển thị thông tin."
 }

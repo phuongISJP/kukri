@@ -551,5 +551,6 @@
   "faqQuestion8VN": "他の質問をしたい場合、どこに連絡をすればいいですか？",
   "faqAnswer8VN": "{{param}}までお気軽にご連絡ください。",
 
-  "About Us": "会社情報"
+  "About Us": "会社情報",
+  "Failed to show information.": "情報を表示できませんでした。"
 }

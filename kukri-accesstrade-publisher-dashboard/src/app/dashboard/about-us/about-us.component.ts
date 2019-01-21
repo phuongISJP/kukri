@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CompanyDetails } from '../../shared/models';
 import { DomSanitizer } from '@angular/platform-browser';
 import { CountryService } from "../../shared/services/account-settings/country.service";
-import { AddressDetails } from "../../shared/models/about-us/address-details.model";
+import { Address } from "../../shared/models/about-us/address-details.model";
 
 @Component( {
     templateUrl: 'about-us.component.html'
@@ -14,8 +14,8 @@ export class AboutUsComponent {
     isFalse: boolean = false;
 
     companyDetails: CompanyDetails = new CompanyDetails();
-    firstAddressDetails: AddressDetails;
-    secondAddressDetails: AddressDetails;
+    firstAddress: Address;
+    secondAddress: Address;
 
     constructor( private sanitizer: DomSanitizer, private countryService: CountryService ) {
     }
@@ -26,8 +26,8 @@ export class AboutUsComponent {
         this.countryService.getCompanyDetails().subscribe(
             ( companyDetails: CompanyDetails ) => {
                 this.companyDetails = companyDetails;
-                this.firstAddressDetails = this.companyDetails.addresses[ 0 ];
-                this.secondAddressDetails = this.companyDetails.addresses[ 1 ] ? this.companyDetails.addresses[ 1 ] : null;
+                this.firstAddress = this.companyDetails.addresses[ 0 ];
+                this.secondAddress = this.companyDetails.addresses[ 1 ] ? this.companyDetails.addresses[ 1 ] : null;
                 this.isLoading = false;
             },
             error => {

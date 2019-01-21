@@ -1,4 +1,4 @@
-export class AddressDetails {
+export class Address {
 
     public address: string;
     public mapSource: string;

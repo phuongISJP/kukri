@@ -51,15 +51,15 @@
                                 <div class="col-md-12 icon-text">
                                     <i class="btn btn-primary ion ion-ios-location btn-icon-circle icon left"></i>
                                     &nbsp;&nbsp;&nbsp;&nbsp;
-                                    <label class="width300">{{firstAddressDetails?.address}}</label>
+                                    <label class="width300">{{firstAddress?.address}}</label>
                                 </div>
                             </div>
 
                             <div class="col-md-12">&nbsp;</div>
 
                             <div class="col-md-12 google-maps"
-                                 *ngIf="firstAddressDetails && firstAddressDetails.mapSource">
-                                <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(firstAddressDetails.mapSource)"
+                                 *ngIf="firstAddress && firstAddress.mapSource">
+                                <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(firstAddress.mapSource)"
                                         width="600" height="450" frameborder="0"
                                         style="border:0" allowfullscreen></iframe>
                             </div>
@@ -67,17 +67,17 @@
                         <div class="form-group col-sm-12 col-md-6">
                             <div class="col-md-12 space-holder">
                             </div>
-                            <div *ngIf="secondAddressDetails && secondAddressDetails.address && secondAddressDetails.mapSource">
+                            <div *ngIf="secondAddress && secondAddress.address && secondAddress.mapSource">
                                 <div class="col-md-12">
                                     <div class="col-md-12 icon-text">
                                         <i class="btn btn-primary ion ion-ios-location btn-icon-circle icon left"></i>
                                         &nbsp;&nbsp;&nbsp;&nbsp;
-                                        <label class="width300">{{secondAddressDetails.address}}</label>
+                                        <label class="width300">{{secondAddress.address}}</label>
                                     </div>
                                 </div>
                                 <div class="col-md-12">&nbsp;</div>
                                 <div class="col-md-12 google-maps">
-                                    <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(secondAddressDetails.mapSource)"
+                                    <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(secondAddress.mapSource)"
                                             width="600" height="450" frameborder="0"
                                             style="border:0;" allowfullscreen></iframe>
                                 </div>
