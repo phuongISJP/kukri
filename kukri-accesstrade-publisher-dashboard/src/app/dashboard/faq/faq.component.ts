@@ -13,7 +13,7 @@ export class FaqComponent {
     FAQ: FAQ[] = [];
     faqDetails: FaqDetails = new FaqDetails();
     isLoading: boolean = false;
-    isFalse: boolean = false;
+    isFailed: boolean = false;
 
     constructor( private translateService: TranslateService, private countryService: CountryService ) {
     }
@@ -29,7 +29,7 @@ export class FaqComponent {
             },
             error => {
                 this.isLoading = false;
-                this.isFalse = true;
+                this.isFailed = true;
             }
         )
     }
