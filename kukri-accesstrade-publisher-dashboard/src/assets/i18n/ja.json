@@ -553,7 +553,7 @@
   "faqQuestion7VN": "媒体に対しての支払いはどのようなフローですか？",
   "faqAnswer7VN_VN": "広告主より承認された成果報酬は、毎月15日から月末にかけて、ご登録いただいた口座へ振り込まれます。\n     尚、お支払は最低{{param}}ドン以上の報酬が確定した時点となります。",
   "faqQuestion8VN": "他の質問をしたい場合、どこに連絡をすればいいですか？",
-  "faqAnswer8VN_VN": "{{param}}までお気軽にご連絡ください",
+  "faqAnswer8VN_VN": "{{param}}までお気軽にご連絡ください。",
 
   "About Us": "会社情報",
   "Failed to show information.": "情報を表示できませんでした。"
