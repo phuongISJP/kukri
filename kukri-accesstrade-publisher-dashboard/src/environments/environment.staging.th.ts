@@ -13,6 +13,6 @@ export module env {
     export const isVATNumberEnabled: boolean = true;
     export const isChatEnabled: boolean = false;
     export const timeZone: string = 'Asia/Bangkok';
-    export const isCountrySelectionEnabled: boolean = true;
+    export const isCountrySelectionEnabled: boolean = false;
     export const findCountryCodeByLocale = () => countryCode;
 }
