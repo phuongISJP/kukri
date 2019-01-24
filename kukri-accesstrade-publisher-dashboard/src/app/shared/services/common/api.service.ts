@@ -35,14 +35,14 @@ export class ApiService {
     }
 
     /**
-     * Send request by GET method and parse response to text.
+     * Send request by GET method and receives response as text.
      * @param {string} path - API url path.
      * @return {Observable<any>}
      */
     getPlainText( path: string ): Observable<any> {
         return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
             return this.http.get( this.getBaseApiUrl() + path, requestOptions )
-                .map( ( response: Response ) => this.extractDataToText( response ) )
+                .map( ( response: Response ) => this.extractToText( response ) )
                 .catch( this.handleError );
         } );
     }
@@ -233,7 +233,7 @@ export class ApiService {
         return response.json();
     }
 
-    private extractDataToText( response: Response ) {
+    private extractToText( response: Response ) {
         return response.text();
     }
 

@@ -1,29 +1,29 @@
 import { Component } from '@angular/core';
 
 import {
-    SummaryReports,
     Campaign,
     Notification,
-    PopupConfiguration
+    PopupConfiguration,
+    Site,
+    SummaryReports
 } from "../../shared/models";
 import {
-    ReportService,
-    NumberService,
     CampaignService,
+    CountryService,
     NotificationService,
+    NumberService,
+    ReportService,
     SiteService
 } from '../../shared/services';
 import {
-    summaryReportDecimalFormat,
-    summaryReportPercentageFormat,
-    notificationType,
-    localStorageName,
     defaultPopupActionsButtonName,
-    defaultPopupOptions
+    defaultPopupOptions,
+    localStorageName,
+    notificationType,
+    siteStatus,
+    summaryReportDecimalFormat,
+    summaryReportPercentageFormat
 } from '../../shared/constants';
-import { Site } from "../../shared/models/account-settings/site.model";
-import { siteStatus } from "../../shared/constants/account-settings";
-import { CountryService } from "../../shared/services/account-settings/country.service";
 
 @Component({
   templateUrl: 'top.component.html'
