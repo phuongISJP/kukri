@@ -535,7 +535,7 @@
   "faqQuestion6TH": "Does ACCESSTRADE provide voucher code from e-commerce campaigns?",
   "faqAnswer6TH": "Yes, but only for publishers selected by the merchant.",
   "faqQuestion7TH": "How do I get my reward?",
-  "faqAnswer7TH_TH": "Reward will be transferred to your bank account on 15th every month (credit term 45 days). If it happens to be on a weekend or public holiday, the reward will be transferred the next day.\n     The minimum amount for bank transfer is {{param}} THB.",
+  "faqAnswer7TH_TH": "Reward will be transferred to your bank account on 15th every month (credit term 45 days).\n     If it happens to be on a weekend or public holiday, the reward will be transferred the next day.\n     The minimum amount for bank transfer is {{param}} THB.",
   "faqQuestion8TH": "How do I contact ACCESSTRADE?",
   "faqAnswer8TH_TH": "You can send an email to {{param}}.",
 
