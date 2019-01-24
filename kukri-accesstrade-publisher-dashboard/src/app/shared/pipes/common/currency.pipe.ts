@@ -7,10 +7,10 @@ import { Pipe, PipeTransform, Injectable } from '@angular/core';
 @Injectable()
 export class CurrencyPipe implements PipeTransform {
 
-    transform( amountOfMoney: number, currencyName: string ): string {
+    transform( amountOfMoney: number, currency: string ): string {
         if ( !amountOfMoney ) {
             return '';
         }
-        return amountOfMoney.toString() + currencyName;
+        return amountOfMoney.toString() + currency;
     }
 }

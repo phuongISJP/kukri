@@ -27,11 +27,7 @@ export class ApiService {
      * @return {Observable<any>}
      */
     getData( path: string ): Observable<any> {
-        return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
-            return this.http.get( this.getBaseApiUrl() + path, requestOptions )
-                .map( ( response: Response ) => this.extractData( response ) )
-                .catch( this.handleError );
-        } );
+        return this.get(path, this.extractData);
     }
 
     /**
@@ -40,11 +36,7 @@ export class ApiService {
      * @return {Observable<any>}
      */
     getPlainText( path: string ): Observable<any> {
-        return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
-            return this.http.get( this.getBaseApiUrl() + path, requestOptions )
-                .map( ( response: Response ) => this.extractToText( response ) )
-                .catch( this.handleError );
-        } );
+        return this.get(path, this.extractToText);
     }
 
     /**
@@ -253,5 +245,13 @@ export class ApiService {
 
     private generateRequestOptionsByHeaders( headerList: Headers ): RequestOptions {
         return new RequestOptions( { headers: headerList } );
+    }
+
+    private get( path: string, parse: ( response: Response ) => any ): Observable<any> {
+        return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
+            return this.http.get( this.getBaseApiUrl() + path, requestOptions )
+                .map( ( response: Response ) => parse( response ) )
+                .catch( this.handleError );
+        } );
     }
 }
