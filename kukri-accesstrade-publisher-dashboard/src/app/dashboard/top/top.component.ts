@@ -23,6 +23,7 @@ import {
 } from '../../shared/constants';
 import { Site } from "../../shared/models/account-settings/site.model";
 import { siteStatus } from "../../shared/constants/account-settings";
+import { CountryService } from "../../shared/services/account-settings/country.service";
 
 @Component({
   templateUrl: 'top.component.html'
@@ -42,6 +43,7 @@ export class TopComponent {
   hasApprovedSite: boolean = false;
   allSitesHaveBeenRejected: boolean = true;
   isShowPopupAllow: boolean = false;
+  currencyName: string;
 
 
   constructor(
@@ -49,7 +51,8 @@ export class TopComponent {
     protected numberService: NumberService,
     private campaignService: CampaignService,
     private notificationService: NotificationService,
-    private siteService: SiteService) {
+    private siteService: SiteService,
+    private countryService: CountryService) {
   }
 
   ngOnInit() {
@@ -78,6 +81,7 @@ export class TopComponent {
         this.isLoading = false;
       });
 
+    this.setCurrency();
   }
 
   setPopupConfiguration() {
@@ -118,6 +122,14 @@ export class TopComponent {
         }
       }
     );
+  }
+
+  setCurrency(){
+      this.countryService.getCurrency().subscribe(
+          ( currency: string ) => {
+              this.currencyName = currency;
+          }
+      );
   }
 
   closePopup() {

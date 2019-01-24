@@ -10,8 +10,7 @@ import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import 'rxjs/add/operator/map';
 import 'rxjs/Rx' ;
-import { localStorageName, apiRequestHeader } from '../../constants';
-import { StringService } from './string.service';
+import { apiRequestHeader } from '../../constants';
 import { JwtService } from './jwt.service';
 import { FileService } from './file.service';
 import { env } from '../../../../environments/environment';
@@ -19,7 +18,7 @@ import { env } from '../../../../environments/environment';
 @Injectable()
 export class ApiService {
 
-    constructor( private http: Http, private router: Router, private stringService: StringService, private jwtService: JwtService, private fileService: FileService ) {
+    constructor( private http: Http, private router: Router, private jwtService: JwtService, private fileService: FileService ) {
     }
 
     /**
@@ -31,6 +30,19 @@ export class ApiService {
         return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
             return this.http.get( this.getBaseApiUrl() + path, requestOptions )
                 .map( ( response: Response ) => this.extractData( response ) )
+                .catch( this.handleError );
+        } );
+    }
+
+    /**
+     * Send request by GET method and parse response to text.
+     * @param {string} path - API url path.
+     * @return {Observable<any>}
+     */
+    getPlainText( path: string ): Observable<any> {
+        return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
+            return this.http.get( this.getBaseApiUrl() + path, requestOptions )
+                .map( ( response: Response ) => this.extractDataToText( response ) )
                 .catch( this.handleError );
         } );
     }
@@ -219,6 +231,10 @@ export class ApiService {
 
     private extractData( response: Response ) {
         return response.json();
+    }
+
+    private extractDataToText( response: Response ) {
+        return response.text();
     }
 
     private extractDataWithStatus( response: Response ) {

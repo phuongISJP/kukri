@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { Router, CanActivate } from '@angular/router';
-import { localStorageName } from '../../constants';
 import { AuthService } from './auth.service';
 
 @Injectable()
