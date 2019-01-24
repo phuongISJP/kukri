@@ -3,20 +3,19 @@ import { FaqComponent, CountryService, FaqDetails } from '../../../app';
 import { TranslateService } from 'ng2-translate';
 import { Observable } from 'rxjs/Observable';
 
-export class MockTranslateService {
+class MockTranslateService {
     get onLangChange() { return Observable.of( { lang: 'en' } ) }
-
 }
 
-export class MockCountryService {
+class MockCountryService {
     getFaqDetails():
         Observable<FaqDetails> { return };
 }
 
 describe( 'FaqComponent Test', () => {
     let underTest: FaqComponent;
-    let mockCountryService = new MockCountryService();
-    let mockTranslateService = new MockTranslateService();
+    const mockCountryService = new MockCountryService();
+    const mockTranslateService = new MockTranslateService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -34,9 +33,8 @@ describe( 'FaqComponent Test', () => {
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct data of FAQ details WHEN API call is successful', () => {
-
         // given
-        let faqDetails = new FaqDetails();
+        const faqDetails = new FaqDetails();
         faqDetails.countryCode = "TH";
         faqDetails.supportTeamEmailAddress = "obs-dev@interspace.ne.jp";
         faqDetails.minimumAmount = "60";
@@ -52,15 +50,14 @@ describe( 'FaqComponent Test', () => {
         expect( underTest.setFAQTemplateKeys ).toHaveBeenCalled();
         expect( underTest.updateFAQTemplateKeysOnLanguageChange ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
-        expect( underTest.faqDetails.countryCode ).toBe( "TH" );
-        expect( underTest.faqDetails.supportTeamEmailAddress ).toBe( "obs-dev@interspace.ne.jp" );
-        expect( underTest.faqDetails.minimumAmount ).toBe( "60" );
+        expect( underTest.faqDetails.countryCode ).toBe( faqDetails.countryCode );
+        expect( underTest.faqDetails.supportTeamEmailAddress ).toBe( faqDetails.supportTeamEmailAddress );
+        expect( underTest.faqDetails.minimumAmount ).toBe( faqDetails.minimumAmount );
     } );
 
     it( 'Method ngOnInit SHOULD set isFailed to true WHEN API call is failed', () => {
-
         // given
-        let error = new Error();
+        const error = new Error();
         spyOn( mockCountryService, 'getFaqDetails' ).and.returnValue( Observable.throw( error ) );
         spyOn( underTest, 'setFAQTemplateKeys' ).and.stub();
         spyOn( underTest, 'updateFAQTemplateKeysOnLanguageChange' ).and.stub();
@@ -76,7 +73,6 @@ describe( 'FaqComponent Test', () => {
     } );
 
     it( 'Method updateFAQTemplateKeysOnLanguageChange SHOULD call setFAQTemplateKeys WHEN called', () => {
-
         // given
         spyOn( mockTranslateService, 'onLangChange' ).and.callThrough();
         spyOn( underTest, 'setFAQTemplateKeys' ).and.stub();
@@ -89,9 +85,8 @@ describe( 'FaqComponent Test', () => {
     } );
 
     it( 'Method setFAQTemplateKeys SHOULD set question and answer key to FAQ WHEN called', () => {
-
         // given
-        let environmentCountryCode = 'ID';
+        const environmentCountryCode = 'ID';
         spyOn( underTest, 'getEnvironmentCountryCode' ).and.returnValue( environmentCountryCode );
         underTest.faqDetails.countryCode = "SG";
         underTest.faqDetails.supportTeamEmailAddress = "obs-dev@interspace.ne.jp";
