@@ -43,7 +43,7 @@ export class TopComponent {
   hasApprovedSite: boolean = false;
   allSitesHaveBeenRejected: boolean = true;
   isShowPopupAllow: boolean = false;
-  currencyName: string;
+  currencyCode: string;
 
 
   constructor(
@@ -127,7 +127,7 @@ export class TopComponent {
   setCurrency(){
       this.countryService.getCurrency().subscribe(
           ( currency: string ) => {
-              this.currencyName = currency;
+              this.currencyCode = currency;
           }
       );
   }
