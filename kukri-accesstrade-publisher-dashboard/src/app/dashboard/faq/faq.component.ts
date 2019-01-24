@@ -45,7 +45,7 @@ export class FaqComponent {
         let totalFaqQuestions: number = 8;
         let minimumAmountParamIndex: number = 6;
         let emailParamIndex: number = 7;
-        let countryCode: string = env.countryCode;
+        let countryCode: string = this.getEnvironmentCountryCode();
         let publisherCountryCode: string = this.faqDetails.countryCode;
         
         for ( let i: number = 0; i < totalFaqQuestions; i++ ) {
@@ -64,4 +64,10 @@ export class FaqComponent {
 
     }
 
+    /**
+     * Made public for testing.
+     */
+    getEnvironmentCountryCode(): string {
+        return env.countryCode;
+    }
 }
