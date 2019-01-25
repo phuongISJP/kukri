@@ -11,7 +11,7 @@ import { Address } from "../../shared/models/about-us/address-details.model";
 export class AboutUsComponent {
 
     isLoading: boolean = false;
-    isFalse: boolean = false;
+    isFailed: boolean = false;
 
     companyDetails: CompanyDetails = new CompanyDetails();
     firstAddress: Address;
@@ -32,7 +32,7 @@ export class AboutUsComponent {
             },
             error => {
                 this.isLoading = false;
-                this.isFalse = true;
+                this.isFailed = true;
             }
         )
     }

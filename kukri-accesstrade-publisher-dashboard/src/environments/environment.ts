@@ -12,7 +12,6 @@ export module env {
     export const isCommercialRegistrationNumberEnabled: boolean = false;
     export const isVATNumberEnabled: boolean = false;
     export const isChatEnabled: boolean = false;
-    export const supportTeamEmailAddress: string = '';
     export const timeZone: string = '';
     export const isCountrySelectionEnabled: boolean = false;
     export const findCountryCodeByLocale = () => countryCode;
