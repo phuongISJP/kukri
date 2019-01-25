@@ -4,7 +4,7 @@ import { TranslateService } from 'ng2-translate';
 import { Observable } from 'rxjs/Observable';
 
 class MockTranslateService {
-    get onLangChange() { return Observable.of( null ) }
+    onLangChange: Observable<any> = null;
 }
 
 class MockCountryService {
@@ -74,7 +74,7 @@ describe( 'FaqComponent Test', () => {
 
     it( 'Method updateFAQTemplateKeysOnLanguageChange SHOULD call setFAQTemplateKeys WHEN called', () => {
         // given
-        spyOn( mockTranslateService, 'onLangChange' ).and.returnValue( Observable.of( { lang: 'en' } ) );
+        mockTranslateService.onLangChange = Observable.of( { lang: 'en' } );
         spyOn( underTest, 'setFAQTemplateKeys' ).and.stub();
 
         // when
