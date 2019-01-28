@@ -18,12 +18,12 @@ export class CountryService {
         return this.apiService.getData( '/v1/countries/company' );
     }
 
-    getFaqDetails(): Observable<FaqDetails> {
-        return this.apiService.getData( '/v1/countries/faq-details' );
-    }
-
     getCurrency(): Observable<string> {
         return this.apiService.getPlainText( '/v1/countries/currency' );
+    }
+
+    getFaqDetails(): Observable<FaqDetails> {
+        return this.apiService.getData( '/v1/countries/faq-details' );
     }
 
     getMinimumPaymentDetails(): Observable<MinimumPaymentDetails> {

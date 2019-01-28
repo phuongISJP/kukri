@@ -50,7 +50,7 @@ export class PaymentsComponent {
         private dateRangePickerService: DateRangePickerService,
         private countryService: CountryService ) {
     }
-    
+
     ngOnInit() {
         this.initMonthRangePicker();
         this.searchPayments();
@@ -66,7 +66,7 @@ export class PaymentsComponent {
             }
         );
     }
-    
+
     searchPayments() {
         this.isLoading = true;
         this.isFailed = false;
