@@ -1,28 +1,29 @@
 import { Component } from '@angular/core';
 
 import {
-    SummaryReports,
     Campaign,
     Notification,
-    PopupConfiguration
+    PopupConfiguration,
+    Site,
+    SummaryReports
 } from "../../shared/models";
 import {
-    ReportService,
-    NumberService,
     CampaignService,
+    CountryService,
     NotificationService,
+    NumberService,
+    ReportService,
     SiteService
 } from '../../shared/services';
 import {
-    summaryReportDecimalFormat,
-    summaryReportPercentageFormat,
-    notificationType,
-    localStorageName,
     defaultPopupActionsButtonName,
-    defaultPopupOptions
+    defaultPopupOptions,
+    localStorageName,
+    notificationType,
+    siteStatus,
+    summaryReportDecimalFormat,
+    summaryReportPercentageFormat
 } from '../../shared/constants';
-import { Site } from "../../shared/models/account-settings/site.model";
-import { siteStatus } from "../../shared/constants/account-settings";
 
 @Component({
   templateUrl: 'top.component.html'
@@ -42,6 +43,7 @@ export class TopComponent {
   hasApprovedSite: boolean = false;
   allSitesHaveBeenRejected: boolean = true;
   isShowPopupAllow: boolean = false;
+  currencyCode: string;
 
 
   constructor(
@@ -49,7 +51,8 @@ export class TopComponent {
     protected numberService: NumberService,
     private campaignService: CampaignService,
     private notificationService: NotificationService,
-    private siteService: SiteService) {
+    private siteService: SiteService,
+    private countryService: CountryService) {
   }
 
   ngOnInit() {
@@ -78,6 +81,7 @@ export class TopComponent {
         this.isLoading = false;
       });
 
+    this.setCurrency();
   }
 
   setPopupConfiguration() {
@@ -118,6 +122,14 @@ export class TopComponent {
         }
       }
     );
+  }
+
+  setCurrency(){
+      this.countryService.getCurrency().subscribe(
+          ( currency: string ) => {
+              this.currencyCode = currency;
+          }
+      );
   }
 
   closePopup() {

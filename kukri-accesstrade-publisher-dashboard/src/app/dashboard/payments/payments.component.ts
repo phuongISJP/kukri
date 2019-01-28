@@ -4,9 +4,10 @@ import {
     PaymentsService,
     MomentService,
     DateRangePickerService,
-    LocalizationService
+    LocalizationService,
+    CountryService
 } from '../../shared/services';
-import { Payment, Month } from '../../shared/models';
+import { Payment, Month, MinimumPaymentDetails } from '../../shared/models';
 import { ThousandsSeparatorPipe } from '../../shared/pipes';
 import { env } from '../../../environments/environment';
 import {
@@ -24,7 +25,6 @@ import {
 export class PaymentsComponent {
 
     payments: Payment[];
-    minimumAmount: number = env.minimumAmount;
     paymentStatus = PaymentStatus;
     isProblemReported: boolean;
     isPaymentRequested: boolean;
@@ -36,6 +36,7 @@ export class PaymentsComponent {
     errorMessage: string;
     isDownloadAllow: boolean = false;
     monthRangePicker: any;
+    minimumPaymentDetails: MinimumPaymentDetails = new MinimumPaymentDetails();
     // Others
     isLoading: boolean;
     isFailed: boolean;
@@ -46,12 +47,24 @@ export class PaymentsComponent {
         private thousandsSeparatorPipe: ThousandsSeparatorPipe,
         private momentService: MomentService,
         private localizationService: LocalizationService,
-        private dateRangePickerService: DateRangePickerService ) {
+        private dateRangePickerService: DateRangePickerService,
+        private countryService: CountryService ) {
     }
     
     ngOnInit() {
         this.initMonthRangePicker();
         this.searchPayments();
+        this.isLoading = true;
+        this.countryService.getMinimumPaymentDetails().subscribe(
+            ( minimumPaymentDetails: MinimumPaymentDetails ) => {
+                this.minimumPaymentDetails = minimumPaymentDetails;
+                this.isLoading = false;
+            },
+            error => {
+                this.isLoading = false;
+                this.isFailed = true;
+            }
+        );
     }
     
     searchPayments() {

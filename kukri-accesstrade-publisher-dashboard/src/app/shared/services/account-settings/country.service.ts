@@ -4,6 +4,7 @@ import { Country } from '../../models';
 import { ApiService } from '../common';
 import { CompanyDetails } from "../../models/about-us/company-details.model";
 import { FaqDetails } from "../../models/faq/faq-details.model";
+import { MinimumPaymentDetails } from "../../models/payments/minimum-payment-details.model";
 
 @Injectable()
 export class CountryService {
@@ -19,5 +20,13 @@ export class CountryService {
 
     getFaqDetails(): Observable<FaqDetails> {
         return this.apiService.getData( '/v1/countries/faq-details' );
+    }
+
+    getCurrency(): Observable<string> {
+        return this.apiService.getPlainText( '/v1/countries/currency' );
+    }
+
+    getMinimumPaymentDetails(): Observable<MinimumPaymentDetails> {
+        return this.apiService.getData( '/v1/countries/minimum-payment-details' );
     }
 }
