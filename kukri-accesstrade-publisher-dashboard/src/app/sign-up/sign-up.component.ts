@@ -46,7 +46,7 @@ export class SignUpComponent {
     ngOnInit() {
         if (this.isCountrySelectionEnabled) {
             this.isLoading = true;
-            this.countryService.getCountries().subscribe(
+            this.countryService.getActivatedCountries().subscribe(
                 ( countries: Country[] ) => {
                     this.countries = countries;
                     this.isLoading = false;
