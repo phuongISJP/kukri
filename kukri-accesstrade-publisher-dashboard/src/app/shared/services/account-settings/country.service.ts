@@ -9,7 +9,7 @@ import { FaqDetails } from "../../models/faq/faq-details.model";
 export class CountryService {
     constructor( private apiService: ApiService ) { }
 
-    getActivatedCountries(): Observable<Country[]> {
+    getActiveCountries(): Observable<Country[]> {
         return this.apiService.getDataAndExtractDataWithoutJwt( '/countries/active' );
     }
 
