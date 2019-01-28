@@ -10,7 +10,7 @@ export class CountryService {
     constructor( private apiService: ApiService ) { }
 
     getActivatedCountries(): Observable<Country[]> {
-        return this.apiService.getDataAndExtractDataWithoutJwt( '/countries/activated' );
+        return this.apiService.getDataAndExtractDataWithoutJwt( '/countries/active' );
     }
 
     getCompanyDetails(): Observable<CompanyDetails> {
