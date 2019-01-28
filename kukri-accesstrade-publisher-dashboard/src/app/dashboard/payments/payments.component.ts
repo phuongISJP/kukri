@@ -9,7 +9,6 @@ import {
 } from '../../shared/services';
 import { Payment, Month, MinimumPaymentDetails } from '../../shared/models';
 import { ThousandsSeparatorPipe } from '../../shared/pipes';
-import { env } from '../../../environments/environment';
 import {
     PaymentStatus,
     monthlyReportDefaultFromMonthsBefore,
@@ -17,6 +16,7 @@ import {
     PaymentLocalizationNames,
     PaymentLocalizationParameterNames
 } from '../../shared/constants'
+import { forkJoin } from 'rxjs/observable/forkJoin';
 
 @Component( {
     templateUrl: 'payments.component.html'
@@ -53,16 +53,17 @@ export class PaymentsComponent {
 
     ngOnInit() {
         this.initMonthRangePicker();
-        this.searchPayments();
         this.isLoading = true;
-        this.countryService.getMinimumPaymentDetails().subscribe(
-            ( minimumPaymentDetails: MinimumPaymentDetails ) => {
-                this.minimumPaymentDetails = minimumPaymentDetails;
+        forkJoin( [this.paymentsService.getPayments( this.fromMonth, this.toMonth ), this.countryService.getMinimumPaymentDetails()] )
+            .subscribe( data => {
+                this.payments = data[0];
+                this.setPaymentFlags(this.payments);
+                this.minimumPaymentDetails = data[1];
                 this.isLoading = false;
             },
             error => {
-                this.isLoading = false;
                 this.isFailed = true;
+                this.isLoading = false;
             }
         );
     }
