@@ -17,6 +17,10 @@ export class CountryService {
         return this.apiService.getData( '/v1/countries/company' );
     }
 
+    getCurrency(): Observable<string> {
+        return this.apiService.getPlainText( '/v1/countries/currency' );
+    }
+
     getFaqDetails(): Observable<FaqDetails> {
         return this.apiService.getData( '/v1/countries/faq-details' );
     }
