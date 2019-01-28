@@ -3,7 +3,6 @@ export module env {
     export const apiUrl: string = 'http://localhost:8338';
     export const countryCode: string = 'VN';
     export const currencyCode: string = 'VND';
-    export const minimumAmount: number = 200000;
     export const googleAnalyticsTrackingId: string = 'UA-103851839-3';
     export const isBankPassbookEnabled: boolean = false;
     export const isIdCardEnabled: boolean = false;
