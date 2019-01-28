@@ -12,9 +12,8 @@ export module env {
     export const isCommercialRegistrationNumberEnabled: boolean = false;
     export const isVATNumberEnabled: boolean = false;
     export const isChatEnabled: boolean = false;
-    export const supportTeamEmailAddress: string = 'info@accesstrade.co.id';
     export const timeZone: string = 'Asia/Jakarta';
-    export const isCountrySelectionEnabled: boolean = false;
+    export const isCountrySelectionEnabled: boolean = true;
     export const findCountryCodeByLocale = () => {
         const locale = navigator.language.toLowerCase();
         return locale === 'id' ? 'ID' : locale.startsWith('en') ? 'SG' : 'MY';
