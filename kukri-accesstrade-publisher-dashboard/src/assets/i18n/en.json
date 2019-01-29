@@ -72,6 +72,12 @@
   "I agree to the terms and conditions.": "I agree to the terms and conditions.",
   "Sign Up": "Sign Up",
   "Corporate Name": "Corporate Name",
+  "Our team in the selected country will support you in starting affiliate marketing. Looking for other countries?": "Our team in the selected country will support you in starting affiliate marketing. Looking for other countries?",
+  "Check now": "Check now",
+  "Country": "Country",
+  "Indonesia": "Indonesia / Singapore",
+  "Malaysia": "Malaysia",
+  "Singapore": "Singapore",
 
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "Account Recovery",
@@ -508,9 +514,13 @@
   "faqQuestion6ID": "Does ACCESSTRADE provide voucher code from e-commerce campaigns?",
   "faqAnswer6ID": "Yes, but only for publishers selected by the merchant.",
   "faqQuestion7ID": "How do I get my reward?",
-  "faqAnswer7ID": "Your monthly rewards will be transferred to the registered bank account between the 15th and the 31st of the month.\n     The minimum amount for bank transfer is {{param}} IDR.",
+  "faqAnswer7ID_ID": "Reward will be transferred to your bank account between 15th and 31st every month.\n     The minimum amount for bank transfer is {{param}} IDR.",
+  "faqAnswer7ID_MY": "Your monthly rewards will be transferred to the registered bank account on the 15th of the month (credit term 45 days).\n     If it happens to be on a weekend or public holiday, the reward will be transferred the next day.\n     The minimum amount of bank transfer is {{param}} MYR for Malaysia publishers and 500 MYR for oversea publishers.\n     Transfer fee is basically free of charge but we will charge 50 MYR per oversea transfer with amount less than 1000 MYR.",
+  "faqAnswer7ID_SG": "Your monthly rewards will be transferred to the registered bank account on the 15th of the month (credit term 45 days).\n     If it happens to be on a weekend or public holiday, the reward will be transferred the next day.\n     The minimum amount for bank transfer is {{param}} SGD.",
   "faqQuestion8ID": "How do I contact ACCESSTRADE?",
-  "faqAnswer8ID": "You can send an email to {{param}}.\n     Live support chat is also available on the publisher dashboard from 9:00 to 18:00 on weekdays.",
+  "faqAnswer8ID_ID": "You can send an email to {{param}}\n     You can also chat with us in our publisher dashboard.\n     Live chat is available on weekdays from 9:00 to 18:00.",
+  "faqAnswer8ID_MY": "You can send an email to {{param}}",
+  "faqAnswer8ID_SG": "You can send an email to {{param}}",
 
   "faqQuestion1TH": "What should I do before starting a promotion with ACCESSTRADE?",
   "faqAnswer1TH": "Please fill out your profile, bank account and add your website under 'Account Settings'.\n     \n     1. Go to 'Account Settings' > 'Profile' \n     2. Go to 'Account Settings' > 'Bank Account' \n     3. Go to 'Account Settings' > 'Sites' \n     \n     After your website has been approved, you can start to apply and promote campaigns.",
@@ -525,9 +535,9 @@
   "faqQuestion6TH": "Does ACCESSTRADE provide voucher code from e-commerce campaigns?",
   "faqAnswer6TH": "Yes, but only for publishers selected by the merchant.",
   "faqQuestion7TH": "How do I get my reward?",
-  "faqAnswer7TH": "Your monthly rewards will be transferred to the registered bank account on the 15th of the month (credit term 45 days). If it happens to be on a weekend or public holiday, the reward will be transferred the next day.\n     The minimum amount for bank transfer is {{param}} THB.",
+  "faqAnswer7TH_TH": "Reward will be transferred to your bank account on 15th every month (credit term 45 days).\n     If it happens to be on a weekend or public holiday, the reward will be transferred the next day.\n     The minimum amount for bank transfer is {{param}} THB.",
   "faqQuestion8TH": "How do I contact ACCESSTRADE?",
-  "faqAnswer8TH": "You can send an email to {{param}}.",
+  "faqAnswer8TH_TH": "You can send an email to {{param}}",
 
   "faqQuestion1VN": "What should I do before starting a promotion with ACCESSTRADE?",
   "faqAnswer1VN": "Please fill out your profile, bank account and add your website under 'Account Settings'.\n     \n     1. Go to 'Account Settings' > 'Profile' \n     2. Go to 'Account Settings' > 'Bank Account' \n     3. Go to 'Account Settings' > 'Sites' \n  \n  After your website has been approved, you can start to apply and promote campaigns.",
@@ -542,9 +552,10 @@
   "faqQuestion6VN": "Does ACCESSTRADE provide voucher code from e-commerce campaigns?",
   "faqAnswer6VN": "Yes, but only for publishers selected by the merchant.",
   "faqQuestion7VN": "How do I get my reward?",
-  "faqAnswer7VN": "Your monthly rewards will be transferred to the registered bank account between the 15th and the 31st of the month.\n     The minimum amount for bank transfer is {{param}} VND.",
+  "faqAnswer7VN_VN": "Reward will be transferred to your bank account between 15th and 31st every month.\n     The minimum amount for bank transfer is {{param}} VND.",
   "faqQuestion8VN": "How do I contact ACCESSTRADE?",
-  "faqAnswer8VN": "You can send an email to {{param}}.",
+  "faqAnswer8VN_VN": "You can send an email to {{param}}",
 
-  "About Us": "About Us"
+  "About Us": "About Us",
+  "Failed to show information.": "Failed to show information."
 }

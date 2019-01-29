@@ -1045,7 +1045,7 @@ describe('ReportService Test', () => {
       conditions.selectedPublisherIds = '';
       conditions.selectedMerchantIds = '';
       conditions.selectedSiteIds = '';
-      conditions.selectedCampaignIds = ''
+      conditions.selectedCampaignIds = '';
       conditions.selectedCampaignTypes = [];
       conditions.selectedCampaignCategories = '';
       conditions.selectedCampaignStatuses = [];
@@ -1119,6 +1119,7 @@ describe('ReportService Test', () => {
         spyOn( underTest, 'createCampaignCategoriesParameter' ).and.returnValue( parameters );
         spyOn( underTest, 'createSelectedCampaignStatusesParameter' ).and.returnValue( parameters );
         spyOn( underTest, 'createSiteCategoriesParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createSelectedPublisherAgencyIdParameter' ).and.returnValue( parameters );
 
         spyOn( underTest, 'createDateParameter' ).and.callFake( function ( arg ) {
             if ( arg === fromDate ) {
@@ -1142,6 +1143,7 @@ describe('ReportService Test', () => {
         expect( underTest.createCampaignCategoriesParameter ).toHaveBeenCalledWith( '', parameters );
         expect( underTest.createSelectedCampaignStatusesParameter ).toHaveBeenCalledWith( conditions.selectedCampaignStatuses, parameters );
         expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( conditions.selectedStatuses, parameters );
+        expect( underTest.createSelectedPublisherAgencyIdParameter ).toHaveBeenCalledWith( conditions.publisherAgencyId, parameters );
     } );
 
     it( 'Method getSiteReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
@@ -1170,6 +1172,7 @@ describe('ReportService Test', () => {
         spyOn( underTest, 'createCampaignCategoriesParameter' ).and.returnValue( parameters );
         spyOn( underTest, 'createSelectedCampaignStatusesParameter' ).and.returnValue( parameters );
         spyOn( underTest, 'createSiteCategoriesParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createSelectedPublisherAgencyIdParameter' ).and.returnValue( parameters );
 
         spyOn( underTest, 'createDateParameter' ).and.callFake( function ( arg ) {
             if ( arg === fromDate ) {
@@ -1192,6 +1195,7 @@ describe('ReportService Test', () => {
         expect( underTest.createCampaignCategoriesParameter ).toHaveBeenCalledWith( '', parameters );
         expect( underTest.createSelectedCampaignStatusesParameter ).toHaveBeenCalledWith( conditions.selectedCampaignStatuses, parameters );
         expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( conditions.selectedStatuses, parameters );
+        expect( underTest.createSelectedPublisherAgencyIdParameter ).toHaveBeenCalledWith( conditions.publisherAgencyId, parameters );
     } );
 
     it('Method roundNumericReportData SHOULD return correct rounded number WHEN called', () => {

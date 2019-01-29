@@ -72,6 +72,12 @@
   "I agree to the terms and conditions.": "Saya Menyatakan Setuju dengan Syarat dan Ketentuan Yang Berlaku",
   "Sign Up": "Daftar",
   "Corporate Name": "Nama Perusahaan",
+  "Our team in the selected country will support you in starting affiliate marketing. Looking for other countries?": "Tim ACCESSTRADE dari negara yang anda pilih akan membantu anda untuk memulai Campaign Affiliate Marketing. Apakah anda mencari negara lain?",
+  "Check now": "Cek di sini sekarang",
+  "Country": "Negara",
+  "Indonesia": "Indonesia / Singapore",
+  "Malaysia": "Malaysia",
+  "Singapore": "Singapura",
 
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "Recovery Akun",
@@ -506,9 +512,13 @@
   "faqQuestion6ID": "Apakah ACCESSTRADE memiliki kode voucher dari e-commerce?",
   "faqAnswer6ID": "ACCESSTRADE memiliki beberapa kode voucher, namun kode voucher hanya kami berikan bagi website publisher yang memiliki konten mengenai kode voucher.",
   "faqQuestion7ID": "Bagaimana sistem pembayaran komisi publisher?",
-  "faqAnswer7ID": "Komisi akan dibayarkan melalui transfer bank dalam rentang antara tanggal 15 hingga 30/31 setiap bulannya, dengan syarat nilai Komisi Disetujui yang terdapat dalam Laporan Bulanan mencapai sedikitnya Rp. {{param}}.",
+  "faqAnswer7ID_ID": "Komisi akan dibayarkan melalui transfer bank dalam rentang antara tanggal 15 hingga 30/31 setiap bulannya, dengan syarat nilai Komisi Disetujui yang terdapat dalam Laporan Bulanan mencapai sedikitnya Rp. {{param}}.",
+  "faqAnswer7ID_MY": "Komisi yang sudah disetujui oleh advertiser akan dibayarkan setiap tanggal 15 setiap bulannya ke rekekning bank yang anda daftarkan (maksimum approve 45 hari).\n     Jika tanggal 15 jatuh di hari libur, maka akan dibayarkan pada hari kerja berikutnya.\n     Jumlah transfer minimum adalah {{param}}MYR untuk publisher dari Malaysia dan 500MYR untuk publisher diluar malaysia.\n     Pada dasarnya transfer ini tidak dipungut biaya, namun untuk transfer kurang dari 1000MYR dari luar negeri akan dikenakan biaya 50MYR per transaksi.",
+  "faqAnswer7ID_SG": "Komisi yang sudah disetujui oleh advertiser akan dibayarkan setiap tanggal 15 setiap bulannya ke rekekning bank yang anda daftarkan (maksimum approve 45 hari).\n     Jika tanggal 15 jatuh di hari libur, maka akan dibayarkan pada hari kerja berikutnya.\n     Dengan syarat nilai Komisi Disetujui yang terdapat dalam Laporan Bulanan mencapai sedikitnya {{param}} SGD.",
   "faqQuestion8ID": "Ke mana saya harus menghubungi apabila ingin mengajukan pertanyaan lainnya?",
-  "faqAnswer8ID": "Anda dapat menghubungi kami melalui layanan Chat yang tersedia pada hari kerja Senin - Jumat pukul 9.00-18.00. Anda juga dapat mengirimkan pertanyaan atau masukan kepada kami melalui email ke {{param}}.",
+  "faqAnswer8ID_ID": "Anda dapat menghubungi kami melalui layanan Chat yang tersedia pada hari kerja Senin - Jumat pukul 9.00-18.00.\n     Anda juga dapat mengirimkan pertanyaan atau masukan kepada kami melalui email ke {{param}}",
+  "faqAnswer8ID_MY": "Anda juga dapat mengirimkan pertanyaan atau masukan kepada kami melalui email ke {{param}}",
+  "faqAnswer8ID_SG": "Anda juga dapat mengirimkan pertanyaan atau masukan kepada kami melalui email ke {{param}}",
 
   "faqQuestion1TH": "Apa yang harus dilakukan sebelum memulai?",
   "faqAnswer1TH": "Pertama-tama, Anda isi dan lengkapi Profil, yaitu Data Diri, Info Bank, dan Info Website. \n\n     1. Masuk ke seting akun > Profil \n     2. Masuk ke seting akun > Info Bank \n     3. Masuk ke seting akun > Info website \n\n     Selanjutnya, web/blog Anda akan direview oleh tim kami. Proses ini berlangsung selama 2 hari kerja. \n     Apabila diterima, Anda akan mendapat email pemberitahuan untuk aktivasi akun Anda, dan dapat mulai mendaftar campaign (iklan) pada menu Campaign.",
@@ -523,9 +533,9 @@
   "faqQuestion6TH": "Apakah ACCESSTRADE memiliki kode voucher dari e-commerce?",
   "faqAnswer6TH": "ACCESSTRADE memiliki beberapa kode voucher, namun kode voucher hanya kami berikan bagi website publisher yang memiliki konten mengenai kode voucher.",
   "faqQuestion7TH": "Bagaimana sistem pembayaran komisi publisher?",
-  "faqAnswer7TH": "Komisi yang sudah disetujui oleh advertiser akan dibayarkan setiap tanggal 15 setiap bulannya ke rekekning bank yang anda daftarkan (maksimum approve 45 hari). Jika tanggal 15 jatuh di hari libur, maka akan dibayarkan pada hari kerja berikutnya. Dengan syarat nilai Komisi Disetujui yang terdapat dalam Laporan Bulanan mencapai sedikitnya {{param}} THB.",
+  "faqAnswer7TH_TH": "Komisi yang sudah disetujui oleh advertiser akan dibayarkan setiap tanggal 15 setiap bulannya ke rekekning bank yang anda daftarkan (maksimum approve 45 hari).\n     Jika tanggal 15 jatuh di hari libur, maka akan dibayarkan pada hari kerja berikutnya.\n     Dengan syarat nilai Komisi Disetujui yang terdapat dalam Laporan Bulanan mencapai sedikitnya {{param}} THB.",
   "faqQuestion8TH": "Ke mana saya harus menghubungi apabila ingin mengajukan pertanyaan lainnya?",
-  "faqAnswer8TH": "Anda juga dapat mengirimkan pertanyaan atau masukan kepada kami melalui email ke {{param}}.",
+  "faqAnswer8TH_TH": "Anda juga dapat mengirimkan pertanyaan atau masukan kepada kami melalui email ke {{param}}",
 
   "faqQuestion1VN": "Apa yang harus dilakukan sebelum memulai?",
   "faqAnswer1VN": "Pertama-tama, Anda isi dan lengkapi Profil, yaitu Data Diri, Info Bank, dan Info Website. \n\n     1. Masuk ke seting akun > Profil \n     2. Masuk ke seting akun > Info Bank \n     3. Masuk ke seting akun > Info website \n\n     Selanjutnya, web/blog Anda akan direview oleh tim kami. Proses ini berlangsung selama 2 hari kerja. \n     Apabila diterima, Anda akan mendapat email pemberitahuan untuk aktivasi akun Anda, dan dapat mulai mendaftar campaign (iklan) pada menu Campaign.",
@@ -540,9 +550,10 @@
   "faqQuestion6VN": "Apakah ACCESSTRADE memiliki kode voucher dari e-commerce?",
   "faqAnswer6VN": "ACCESSTRADE memiliki beberapa kode voucher, namun kode voucher hanya kami berikan bagi website publisher yang memiliki konten mengenai kode voucher.",
   "faqQuestion7VN": "Bagaimana sistem pembayaran komisi publisher?",
-  "faqAnswer7VN": "Komisi akan dibayarkan melalui transfer bank dalam rentang antara tanggal 15 hingga 30/31 setiap bulannya, dengan syarat nilai Komisi Disetujui yang terdapat dalam Laporan Bulanan mencapai sedikitnya {{param}} VND.",
+  "faqAnswer7VN_VN": "Komisi akan dibayarkan melalui transfer bank dalam rentang antara tanggal 15 hingga 30/31 setiap bulannya, dengan syarat nilai Komisi Disetujui yang terdapat dalam Laporan Bulanan mencapai sedikitnya {{param}} VND.",
   "faqQuestion8VN": "Ke mana saya harus menghubungi apabila ingin mengajukan pertanyaan lainnya?",
-  "faqAnswer8VN": "Anda juga dapat mengirimkan pertanyaan atau masukan kepada kami melalui email ke {{param}}.",
+  "faqAnswer8VN_VN": "Anda juga dapat mengirimkan pertanyaan atau masukan kepada kami melalui email ke {{param}}",
 
-  "About Us": "Tentang Kami"
+  "About Us": "Tentang Kami",
+  "Failed to show information.": "Gagal Memuat Konten"
 }

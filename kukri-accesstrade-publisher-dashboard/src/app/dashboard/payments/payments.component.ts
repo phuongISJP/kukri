@@ -4,11 +4,11 @@ import {
     PaymentsService,
     MomentService,
     DateRangePickerService,
-    LocalizationService
+    LocalizationService,
+    CountryService
 } from '../../shared/services';
-import { Payment, Month } from '../../shared/models';
+import { Payment, Month, MinimumPaymentDetails } from '../../shared/models';
 import { ThousandsSeparatorPipe } from '../../shared/pipes';
-import { env } from '../../../environments/environment';
 import {
     PaymentStatus,
     monthlyReportDefaultFromMonthsBefore,
@@ -16,6 +16,7 @@ import {
     PaymentLocalizationNames,
     PaymentLocalizationParameterNames
 } from '../../shared/constants'
+import { forkJoin } from 'rxjs/observable/forkJoin';
 
 @Component( {
     templateUrl: 'payments.component.html'
@@ -24,7 +25,6 @@ import {
 export class PaymentsComponent {
 
     payments: Payment[];
-    minimumAmount: number = env.minimumAmount;
     paymentStatus = PaymentStatus;
     isProblemReported: boolean;
     isPaymentRequested: boolean;
@@ -36,6 +36,7 @@ export class PaymentsComponent {
     errorMessage: string;
     isDownloadAllow: boolean = false;
     monthRangePicker: any;
+    minimumPaymentDetails: MinimumPaymentDetails = new MinimumPaymentDetails();
     // Others
     isLoading: boolean;
     isFailed: boolean;
@@ -46,14 +47,27 @@ export class PaymentsComponent {
         private thousandsSeparatorPipe: ThousandsSeparatorPipe,
         private momentService: MomentService,
         private localizationService: LocalizationService,
-        private dateRangePickerService: DateRangePickerService ) {
+        private dateRangePickerService: DateRangePickerService,
+        private countryService: CountryService ) {
     }
-    
+
     ngOnInit() {
         this.initMonthRangePicker();
-        this.searchPayments();
+        this.isLoading = true;
+        forkJoin( [this.paymentsService.getPayments( this.fromMonth, this.toMonth ), this.countryService.getMinimumPaymentDetails()] )
+            .subscribe( data => {
+                this.payments = data[0];
+                this.setPaymentFlags(this.payments);
+                this.minimumPaymentDetails = data[1];
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
     }
-    
+
     searchPayments() {
         this.isLoading = true;
         this.isFailed = false;

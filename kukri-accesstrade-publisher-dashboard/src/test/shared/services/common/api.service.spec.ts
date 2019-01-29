@@ -64,7 +64,7 @@ describe( 'Test ApiService: ', () => {
                 http = httpInjection;
 
                 spyOn( JwtService.prototype, 'generateRequestOptions' ).and.returnValue( Observable.of( expectedRequestOptions ) );
-                underTest = new ApiService( http, Router.prototype, stringService, jwtService, fileService );
+                underTest = new ApiService( http, Router.prototype, jwtService, fileService );
                 spyOn( underTest, 'getBaseApiUrl' ).and.returnValue( baseApiUrl );
             } ) );
 
@@ -104,6 +104,81 @@ describe( 'Test ApiService: ', () => {
 
         // then
         expect( http.get ).toHaveBeenCalledWith( expectedUrl, expectedRequestOptions );
+        expect( underTest.handleError ).toHaveBeenCalled();
+    } );
+
+    it( 'Method getPlainText: SHOULD get the correct response WHEN no error occurs', () => {
+        // given
+        let expected = "plain text";
+        let responseMock: Response = new Response( new ResponseOptions );
+        responseMock[ 'text' ] = () => expected;
+        spyOn( http, 'get' ).and.returnValue( Observable.of( responseMock ) );
+
+        // when
+        underTest.getPlainText( urlPath ).subscribe( actual => {
+
+            // then
+            expect( http.get ).toHaveBeenCalledWith( expectedUrl, expectedRequestOptions );
+            expect( actual ).toEqual( expected );
+        } );
+    } );
+
+    it( 'Method getPlainText: SHOULD handle error WHEN error occurs', () => {
+        //given
+        spyOn( http, 'get' ).and.callThrough();
+        spyOn( underTest, 'handleError' ).and.returnValue( {} );
+        mockBackend.connections.subscribe(
+            ( connection: MockConnection ) => {
+                connection.mockError( new Error );
+            }
+        );
+
+        // when
+        underTest.getPlainText( urlPath ).subscribe(
+            actual => {
+            },
+            error => {
+            }
+        );
+
+        // then
+        expect( http.get ).toHaveBeenCalledWith( expectedUrl, expectedRequestOptions );
+        expect( underTest.handleError ).toHaveBeenCalled();
+    } );
+
+    it( 'Method getDataAndExtractDataWithoutJwt: SHOULD get the correct response without JWT token WHEN no error occurs', () => {
+        // given
+        let responseMock: Response = new Response( new ResponseOptions );
+        let expectedJson = { data: 'json data' };
+        responseMock[ 'json' ] = () => expectedJson;
+        spyOn( http, 'get' ).and.returnValue( Observable.of( responseMock ) );
+
+        // when
+        underTest.getDataAndExtractDataWithoutJwt( urlPath ).subscribe( actual => {
+
+            // then
+            expect( http.get ).toHaveBeenCalledWith( expectedUrl );
+            expect( actual ).toEqual( expectedJson );
+        } );
+    } );
+
+    it( 'Method getDataAndExtractDataWithoutJwt: SHOULD handle error WHEN error occurs', () => {
+        //given
+        spyOn( http, 'get' ).and.callThrough();
+        spyOn( underTest, 'handleError' ).and.returnValue( {} );
+        mockBackend.connections.subscribe(
+            ( connection: MockConnection ) => {
+                connection.mockError( new Error );
+            }
+        );
+
+        // when
+        underTest.getDataAndExtractDataWithoutJwt( urlPath ).subscribe(
+            actual => {}, error => {}
+        );
+
+        // then
+        expect( http.get ).toHaveBeenCalledWith( expectedUrl );
         expect( underTest.handleError ).toHaveBeenCalled();
     } );
 

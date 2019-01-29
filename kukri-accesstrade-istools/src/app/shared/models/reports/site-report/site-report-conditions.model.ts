@@ -1,5 +1,5 @@
 import { Checkbox } from "../../common/checkbox.model";
-import { periodBase } from '../../../constants/reports';
+import { periodBase, notSelectedItem } from '../../../constants/reports';
 
 export class SiteReportConditions {
     public selectedPeriodBase: string;
@@ -19,10 +19,12 @@ export class SiteReportConditions {
     public selectedCampaignTypes: Checkbox[];
     public selectedCampaignCategories: string;
     public selectedCampaignStatuses: Checkbox[];
+    public publisherAgencyId: number;
 
     constructor( fromDate: string, toDate: string ) {
         this.selectedPeriodBase = periodBase.conversionDate;
         this.fromDate = fromDate;
         this.toDate = toDate;
+        this.publisherAgencyId = Number( notSelectedItem.value );
     }
 }

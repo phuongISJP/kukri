@@ -11,7 +11,9 @@
                         </div>
                         <div class="clearfix"></div>
                     </div>
-                    
+                    <div *ngIf="isFailed" class="alert alert-danger">
+                      {{"Failed to show information." | translate}}
+                    </div>
                     <div class="wrapper wrapper-content">
                         <div class="row animated fadeInRight">
                             <div class="col-md-12 p5">

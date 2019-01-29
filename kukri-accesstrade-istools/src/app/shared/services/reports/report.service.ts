@@ -27,12 +27,6 @@ export class ReportService {
     /**
      * Returns conversion report.
      * @param {ConversionReportConditions} conditions - the report search condition
-     * @param {Checkbox[]} selectedStatuses - the selected statuses
-     * @param {string} selectedMerchants - the selected merchants
-     * @param {string} selectedPublishers - the selected publishers
-     * @param {string} selectedCampaigns - the selected campaigns
-     * @param {string} selectedSites - the selected sites
-     * @param {Checkbox[]} selectedDeviceTypes - the selected device types
      * @return conversion report
      */
     getConversionReport( conditions: ConversionReportConditions): Observable<ConversionReport[]> {
@@ -160,6 +154,7 @@ export class ReportService {
         this.createCampaignCategoriesParameter( conditions.selectedCampaignCategories, parameters );
         this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters );
         this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
+        this.createSelectedPublisherAgencyIdParameter( conditions.publisherAgencyId, parameters );
 
         return this.apiService.getData( `/v1/staff/reports/site?${parameters.join( apiParamSeparator )}` );
     }

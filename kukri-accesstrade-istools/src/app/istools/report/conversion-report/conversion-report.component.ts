@@ -57,10 +57,6 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     conversionStatuses: Checkbox[] = [];
     deviceTypes: Checkbox[] = [];
 
-    hasPublisherAgencyChildren: boolean = false;
-    publisherAgencyForSelector: Item[] = [];
-    selectedPublisherAgency : Item;
-
     constructor(
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
@@ -80,7 +76,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         super( dateRangePickerService, momentService, localizationService, fileService,
                 merchantAccountService, publisherAccountService, campaignService,
                 siteService, reportService, googleChartsService, categoryService,
-                checkboxService );
+                checkboxService, publisherAgencyService );
     }
 
     ngOnInit(): void {
@@ -237,29 +233,5 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
     getConditions(): ConversionReportConditions {
         return this.conditions;
-    }
-
-    loadPublisherAgency(): void {
-        this.publisherAgencyForSelector.push(notSelectedItem);
-        this.publisherAgencyService.getPublisherAgencies()
-            .subscribe(( publisherAgencies: Item[] ) => {
-                this.publisherAgencyForSelector = 
-                    this.publisherAgencyForSelector.concat(
-                            publisherAgencies.map(
-                                    item => new Item(item.name, item.value)));
-                this.isLoading = false;
-        }, error => { 
-            this.isFailed = true;
-            this.isLoading = false;
-        });
-    }
-
-    onPublisherAgencyChanged( selectedPublisherAgency: Item ): void {
-        this.selectedPublisherAgency = selectedPublisherAgency;
-        if ( selectedPublisherAgency != null ) {
-            this.conditions.publisherAgencyId = Number( selectedPublisherAgency.value );
-        } else {
-            this.conditions.publisherAgencyId = Number( notSelectedItem.value );
-        }
     }
 }
