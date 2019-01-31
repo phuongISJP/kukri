@@ -17,6 +17,8 @@ export class Campaign {
     budgetType: string;
     budget: number;
     description: string;
+    englishDescription: string;
+    displayDescription: string;
     affiliationStatus: string;
     affiliatedDate: Date;
     appliedDate: Date;
