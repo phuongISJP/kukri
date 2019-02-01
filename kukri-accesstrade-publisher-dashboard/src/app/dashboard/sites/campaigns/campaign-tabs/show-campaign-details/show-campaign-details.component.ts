@@ -110,9 +110,9 @@ export class ShowCampaignDetailsComponent {
         }
     }
 
-    getDisplayDescription( description: string, englishDescription): string {
+    getDisplayDescription( description: string, englishDescription: string ): string {
         let displayDescription = '';
-        if ( env.countryCode.toLowerCase() == this.localStorageService.getStringItem(
+        if ( this.getLocalCountryCode().toLowerCase() == this.localStorageService.getStringItem(
                 localStorageName.locale ) ) {
             if ( description ) {
                 displayDescription = description;
@@ -125,5 +125,9 @@ export class ShowCampaignDetailsComponent {
             }
         }
         return displayDescription;
+    }
+
+    getLocalCountryCode(): string {
+        return env.countryCode;
     }
 }
