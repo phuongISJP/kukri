@@ -7,7 +7,8 @@ import { Campaign, PopupConfiguration } from "../../../../shared/models";
 import {
 	CampaignTabService,
 	SiteService,
-	CampaignService
+	CampaignService,
+	CountryService
 } from '../../../../shared/services';
 
 export class MultiCampaignApplicationComponent {
@@ -18,8 +19,9 @@ export class MultiCampaignApplicationComponent {
 	isFailed: boolean;
 	isApplicationConfirmationPopupAllowed: boolean;
 	applicationConfirmationPopupConfiguration: PopupConfiguration;
+    currencyCode: string;
 
-	constructor( protected siteService: SiteService, protected  campaignService: CampaignService, protected campaignTabService: CampaignTabService ) {
+	constructor( protected siteService: SiteService, protected  campaignService: CampaignService, protected campaignTabService: CampaignTabService, protected countryService: CountryService ) {
 		this.isApplicationConfirmationPopupAllowed = false;
 		this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
 	}
@@ -83,5 +85,13 @@ export class MultiCampaignApplicationComponent {
 	showCampaign( id: number, name: string, tab: string, isAffiliated: boolean = false ) {
 		this.campaignTabService.selectCampaign( id, name, tab, isAffiliated );
 	}
+
+    setCurrency() {
+        this.countryService.getCurrency().subscribe(
+            ( currency: string ) => {
+                this.currencyCode = currency;
+            }
+        );
+	  }
 
 }

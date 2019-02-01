@@ -1,6 +1,11 @@
 import { Component } from '@angular/core';
 import { Campaign } from '../../../../shared/models';
-import { CampaignService, SiteService, CampaignTabService } from '../../../../shared/services';
+import {
+    CampaignService,
+    CampaignTabService,
+    CountryService,
+    SiteService
+} from '../../../../shared/services';
 import { selfConversionRestriction, campaignTab } from '../../../../shared/constants';
 import { TranslateService } from 'ng2-translate';
 
@@ -15,8 +20,9 @@ export class AppliedCampaignsComponent {
     keyword: string;
     isLoading: boolean;
     isFailed: boolean;
+    currencyCode: string;
 
-    constructor( private campaignTabService: CampaignTabService, private campaignService: CampaignService, private siteService: SiteService, private translate: TranslateService ) { }
+    constructor( private campaignTabService: CampaignTabService, private campaignService: CampaignService, private siteService: SiteService, private translate: TranslateService, private countryService: CountryService ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -24,6 +30,7 @@ export class AppliedCampaignsComponent {
         this.campaignService.listAppliedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
             ( campaigns: Campaign[] ) => {
                 this.campaigns = campaigns;
+                this.setCurrency();
                 this.isLoading = false;
             },
             error => {
@@ -36,4 +43,13 @@ export class AppliedCampaignsComponent {
     showCampaign(id: number, name: string, tab: string) {
         this.campaignTabService.selectCampaign(id, name, tab);
     }
+
+    setCurrency() {
+        this.countryService.getCurrency().subscribe(
+            ( currency: string ) => {
+                this.currencyCode = currency;
+            }
+        );
+    }
+
 }

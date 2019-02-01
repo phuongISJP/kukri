@@ -3,6 +3,7 @@ import { Campaign } from '../../../../shared/models';
 import {
     CampaignService,
     CampaignTabService,
+    CountryService,
     SiteService
 } from '../../../../shared/services';
 import { campaignTab } from '../../../../shared/constants';
@@ -18,9 +19,10 @@ export class AffiliatedCampaignsComponent {
     isLoading: boolean;
     isFailed: boolean;
     readonly isAffiliated: boolean = true;
+    currencyCode: string;
 
     constructor( private campaignService: CampaignService, private siteService: SiteService,
-                 private campaignTabService: CampaignTabService ) {
+        private campaignTabService: CampaignTabService, private countryService: CountryService ) {
     }
 
     ngOnInit() {
@@ -29,6 +31,7 @@ export class AffiliatedCampaignsComponent {
         this.campaignService.listAffiliatedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
             ( campaigns: Campaign[] ) => {
                 this.campaigns = campaigns;
+                this.setCurrency();
                 this.isLoading = false;
             },
             error => {
@@ -40,6 +43,14 @@ export class AffiliatedCampaignsComponent {
 
     showCampaign( id: number, name: string, tab: string ) {
         this.campaignTabService.selectCampaign( id, name, tab, this.isAffiliated );
+    }
+
+    setCurrency() {
+        this.countryService.getCurrency().subscribe(
+            ( currency: string ) => {
+                this.currencyCode = currency;
+            }
+        );
     }
 
 }

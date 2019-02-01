@@ -1,7 +1,11 @@
 import { Component } from '@angular/core';
 import { Response } from "@angular/http";
 import { Campaign, PopupConfiguration } from '../../../../../shared/models';
-import { CampaignService, SiteService } from '../../../../../shared/services';
+import {
+    CampaignService,
+    CountryService,
+    SiteService
+} from '../../../../../shared/services';
 import {
     affiliationStatus,
     budgetType,
@@ -26,8 +30,9 @@ export class ShowCampaignDetailsComponent {
     responseMessage: string;
     isApplicationConfirmationPopupAllowed: boolean;
     applicationConfirmationPopupConfiguration: PopupConfiguration;
+    currencyCode: string;
 
-    constructor( private campaignService: CampaignService, private siteService: SiteService ) {
+    constructor( private campaignService: CampaignService, private siteService: SiteService, private countryService: CountryService ) {
     }
 
     ngOnInit() {
@@ -38,6 +43,7 @@ export class ShowCampaignDetailsComponent {
             .subscribe((campaign: Campaign) => {
                 this.campaign = campaign;
                 this.removeCategoryRewardWithoutName();
+                this.setCurrency();
                 this.isLoading = false;
             }, error => {
                 this.isFailed = true;
@@ -104,4 +110,13 @@ export class ShowCampaignDetailsComponent {
             this.apply();
         }
     }
+
+    setCurrency() {
+        this.countryService.getCurrency().subscribe(
+            ( currency: string ) => {
+                this.currencyCode = currency;
+            }
+        );
+    }
+
 }

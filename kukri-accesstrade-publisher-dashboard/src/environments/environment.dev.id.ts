@@ -2,7 +2,6 @@ export module env {
     export const isProduction: boolean = false;
     export const apiUrl: string = 'http://localhost:8338';
     export const countryCode: string = 'ID';
-    export const currencyCode: string = 'IDR';
     export const googleAnalyticsTrackingId: string = 'UA-103851839-1';
     export const isBankPassbookEnabled: boolean = false;
     export const isIdCardEnabled: boolean = false;
