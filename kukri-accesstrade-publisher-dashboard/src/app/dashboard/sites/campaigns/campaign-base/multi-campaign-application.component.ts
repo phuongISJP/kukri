@@ -92,6 +92,5 @@ export class MultiCampaignApplicationComponent {
                 this.currencyCode = currency;
             }
         );
-	  }
-
+    }
 }

@@ -52,5 +52,4 @@ export class AffiliatedCampaignsComponent {
             }
         );
     }
-
 }

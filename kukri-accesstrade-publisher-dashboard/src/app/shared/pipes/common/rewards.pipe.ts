@@ -17,7 +17,7 @@ export class RewardsPipe implements PipeTransform {
 
         return rewards.map( function( reward: Reward ) {
             if ( reward.type == rewardType.cpaSales ) {
-                return reward.name + ' ' + `(${reward.reward}%)`;
+                return reward.name + `(${reward.reward}%)`;
             }
 
             return reward.name + `(${reward.reward}` + ' ' + currency + `)`;
