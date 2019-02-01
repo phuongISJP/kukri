@@ -71,7 +71,7 @@ describe( 'RejectedCampaignsComponent Test', () => {
         const campaignID = 15;
         const campaignName = "Test campaign";
         const expectedCampaigns: Campaign[] = [new Campaign( campaignID, campaignName )];
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( Observable.of( expectedSiteID ) );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'listRejectedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
         spyOn( underTest, 'setCurrency' ).and.stub();
 
@@ -79,7 +79,8 @@ describe( 'RejectedCampaignsComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( mockCampaignService.listRejectedCampaigns ).toHaveBeenCalled();
+        expect( mockCampaignService.listRejectedCampaigns ).toHaveBeenCalledWith( expectedSiteID );
+        expect( underTest.campaigns ).not.toBeNull();
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( underTest.campaigns ).toBe( expectedCampaigns );
         expect( underTest.setCurrency ).toHaveBeenCalled();
@@ -90,7 +91,7 @@ describe( 'RejectedCampaignsComponent Test', () => {
         //given
         const expectedSiteID = 13;
         const error = new Error();
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( Observable.of( expectedSiteID ) );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'listRejectedCampaigns' ).and.returnValue( Observable.throw( error ) );
         spyOn( underTest, 'setCurrency' ).and.stub();
 
@@ -98,7 +99,7 @@ describe( 'RejectedCampaignsComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( mockCampaignService.listRejectedCampaigns ).toHaveBeenCalled();
+        expect( mockCampaignService.listRejectedCampaigns ).toHaveBeenCalledWith( expectedSiteID );
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
@@ -110,7 +111,7 @@ describe( 'RejectedCampaignsComponent Test', () => {
         const expectedSiteID = 14;
         const expectedResponse = new Response( new ResponseOptions() );
         expectedResponse.status = 404;
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( Observable.of( expectedSiteID ) );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'listRejectedCampaigns' ).and.returnValue( Observable.throw( expectedResponse ) );
         spyOn( underTest, 'setCurrency' ).and.stub();
 
@@ -118,7 +119,7 @@ describe( 'RejectedCampaignsComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( mockCampaignService.listRejectedCampaigns ).toHaveBeenCalled();
+        expect( mockCampaignService.listRejectedCampaigns ).toHaveBeenCalledWith( expectedSiteID );
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
@@ -130,7 +131,7 @@ describe( 'RejectedCampaignsComponent Test', () => {
         const expectedSiteID = 15;
         const expectedResponse = new Response( new ResponseOptions() );
         expectedResponse.status = 500;
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( Observable.of( expectedSiteID ) );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'listRejectedCampaigns' ).and.returnValue( Observable.throw( expectedResponse ) );
         spyOn( underTest, 'setCurrency' ).and.stub();
 
@@ -138,7 +139,7 @@ describe( 'RejectedCampaignsComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( mockCampaignService.listRejectedCampaigns ).toHaveBeenCalled();
+        expect( mockCampaignService.listRejectedCampaigns ).toHaveBeenCalledWith( expectedSiteID );
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );

@@ -18,7 +18,7 @@ class MockActivatedRoute {
 };
 
 class MockCampaignService {
-    listUnaffiliatedCampaigns(): Observable<Campaign[]> { return null };
+    listUnaffiliatedCampaigns(): Observable<any> { return null };
 };
 
 class MockSiteService {
@@ -86,7 +86,7 @@ describe( 'AvailableCampaignsComponent Test', () => {
         const details: string = 'details';
         const campaigns: Campaign[] = [new Campaign( campaignID, campaignName )];
         const expectedResponse = new MockResponse( campaigns );
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( Observable.of( expectedSiteID ) );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.of( expectedResponse ) );
         spyOn( underTest, 'showCampaign' ).and.stub();
         spyOn( underTest, 'setCurrency' ).and.stub();
@@ -96,7 +96,8 @@ describe( 'AvailableCampaignsComponent Test', () => {
 
         // then
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( mockCampaignService.listUnaffiliatedCampaigns ).toHaveBeenCalled();
+        expect( mockCampaignService.listUnaffiliatedCampaigns ).toHaveBeenCalledWith( expectedSiteID );
+        expect( underTest.campaigns ).not.toBeNull();
         expect( underTest.campaigns ).toBe( campaigns );
         expect( underTest.showCampaign ).toHaveBeenCalledWith( campaignID, campaignName, details );
         expect( underTest.setCurrency ).toHaveBeenCalled();
@@ -107,7 +108,7 @@ describe( 'AvailableCampaignsComponent Test', () => {
         //given
         const expectedSiteID = 13;
         const error = new Error();
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( Observable.of( expectedSiteID ) );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.throw( error ) );
         spyOn( underTest, 'showCampaign' ).and.stub();
         spyOn( underTest, 'setCurrency' ).and.stub();
@@ -117,7 +118,7 @@ describe( 'AvailableCampaignsComponent Test', () => {
 
         // then
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( mockCampaignService.listUnaffiliatedCampaigns ).toHaveBeenCalled();
+        expect( mockCampaignService.listUnaffiliatedCampaigns ).toHaveBeenCalledWith( expectedSiteID );
         expect( underTest.showCampaign ).not.toHaveBeenCalled();
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
@@ -129,7 +130,7 @@ describe( 'AvailableCampaignsComponent Test', () => {
         const expectedSiteID = 14;
         const expectedResponse = new Response( new ResponseOptions() );
         expectedResponse.status = 404;
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( Observable.of( expectedSiteID ) );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.throw( expectedResponse ) );
         spyOn( underTest, 'showCampaign' ).and.stub();
         spyOn( underTest, 'setCurrency' ).and.stub();
@@ -139,7 +140,7 @@ describe( 'AvailableCampaignsComponent Test', () => {
 
         // then
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( mockCampaignService.listUnaffiliatedCampaigns ).toHaveBeenCalled();
+        expect( mockCampaignService.listUnaffiliatedCampaigns ).toHaveBeenCalledWith( expectedSiteID );
         expect( underTest.showCampaign ).not.toHaveBeenCalled();
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
@@ -151,7 +152,7 @@ describe( 'AvailableCampaignsComponent Test', () => {
         const expectedSiteID = 15;
         const expectedResponse = new Response( new ResponseOptions() );
         expectedResponse.status = 500;
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( Observable.of( expectedSiteID ) );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.throw( expectedResponse ) );
         spyOn( underTest, 'showCampaign' ).and.stub();
         spyOn( underTest, 'setCurrency' ).and.stub();
@@ -161,7 +162,7 @@ describe( 'AvailableCampaignsComponent Test', () => {
 
         // then
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( mockCampaignService.listUnaffiliatedCampaigns ).toHaveBeenCalled();
+        expect( mockCampaignService.listUnaffiliatedCampaigns ).toHaveBeenCalledWith( expectedSiteID );
         expect( underTest.showCampaign ).not.toHaveBeenCalled();
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );

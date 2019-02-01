@@ -10,7 +10,7 @@ import { Observable } from 'rxjs/Observable';
 import { Response, ResponseOptions } from "@angular/http";
 
 class MockCampaignService {
-    getCampaignDetails(): Observable<Campaign[]> { return null };
+    getCampaignDetails(): Observable<Campaign> { return null };
 };
 
 class MockSiteService {
@@ -50,8 +50,8 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         const campaignID = 15;
         const campaignName = "Test campaign";
         const expectedCampaign = new Campaign( campaignID, campaignName );
-        underTest.campaignId = campaignID; 
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( Observable.of( expectedSiteID ) );
+        underTest.campaignId = campaignID;
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( expectedCampaign ) );
         spyOn( underTest, 'removeCategoryRewardWithoutName' ).and.stub();
         spyOn( underTest, 'setCurrency' ).and.stub();
@@ -60,8 +60,9 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalled();
+        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalledWith( expectedSiteID, campaignID );
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
+        expect( underTest.campaign ).not.toBeNull();
         expect( underTest.campaign ).toBe( expectedCampaign );
         expect( underTest.setCurrency ).toHaveBeenCalled();
         expect( underTest.removeCategoryRewardWithoutName ).toHaveBeenCalled();
@@ -71,8 +72,10 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
     it( 'Method ngOnInit SHOULD set true on failed WHEN error occured and error instance is Error', () => {
         //given
         const expectedSiteID = 13;
+        const campaignID = 16;
+        underTest.campaignId = campaignID;
         const error = new Error();
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( Observable.of( expectedSiteID ) );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.throw( error ) );
         spyOn( underTest, 'removeCategoryRewardWithoutName' ).and.stub();
         spyOn( underTest, 'setCurrency' ).and.stub();
@@ -81,7 +84,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalled();
+        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalledWith( expectedSiteID, campaignID );
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.removeCategoryRewardWithoutName ).not.toHaveBeenCalled();
@@ -92,9 +95,11 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
     it( 'Method ngOnInit SHOULD set true on failed WHEN error occured and error instance is Response and error status is 404', () => {
         //given
         const expectedSiteID = 14;
+        const campaignID = 17;
+        underTest.campaignId = campaignID;
         const expectedResponse = new Response( new ResponseOptions() );
         expectedResponse.status = 404;
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( Observable.of( expectedSiteID ) );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.throw( expectedResponse ) );
         spyOn( underTest, 'removeCategoryRewardWithoutName' ).and.stub();
         spyOn( underTest, 'setCurrency' ).and.stub();
@@ -103,7 +108,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalled();
+        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalledWith( expectedSiteID, campaignID );
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.removeCategoryRewardWithoutName ).not.toHaveBeenCalled();
@@ -114,9 +119,11 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
     it( 'Method ngOnInit SHOULD set true on failed WHEN error occured and error instance is Response and error status is 500', () => {
         //given
         const expectedSiteID = 15;
+        const campaignID = 18;
+        underTest.campaignId = campaignID;
         const expectedResponse = new Response( new ResponseOptions() );
         expectedResponse.status = 500;
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( Observable.of( expectedSiteID ) );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.throw( expectedResponse ) );
         spyOn( underTest, 'removeCategoryRewardWithoutName' ).and.stub();
         spyOn( underTest, 'setCurrency' ).and.stub();
@@ -125,7 +132,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalled();
+        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalledWith( expectedSiteID, campaignID );
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.removeCategoryRewardWithoutName ).not.toHaveBeenCalled();
