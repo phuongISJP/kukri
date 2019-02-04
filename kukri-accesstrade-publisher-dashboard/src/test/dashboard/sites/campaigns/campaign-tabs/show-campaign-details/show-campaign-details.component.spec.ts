@@ -8,6 +8,7 @@ import {
     ShowCampaignDetailsComponent,
     SiteService
 } from '../../../../../../app';
+import { Assert } from '../../../../../assert';
 
 class MockLocalStorageService {
     getStringItem( key: string ): string | null {
@@ -79,7 +80,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.campaign ).not.toBeNull();
         expect( underTest.applicationConfirmationPopupConfiguration ).not.toBeNull();
 
-        assertSame( underTest.campaign.displayDescription, displayDescription );
+        Assert.assertSame( underTest.campaign.displayDescription, displayDescription );
     } );
 
     it( 'Method ngOnInit SHOULD set no campaign details and true on failed WHEN occurred error', () => {
@@ -116,10 +117,10 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         let actual = underTest.getDisplayDescription( description, englishDescription );
 
         // then
-        assertSame( description, actual );
+        Assert.assertSame( description, actual );
     } );
 
-    it( 'Method getDisplayDescription SHOULD return englishDescription WHEN localLanguageCode is lowercase of localCountyrCode and discription is empy string', () => {
+    it( 'Method getDisplayDescription SHOULD return english description WHEN localLanguageCode is lowercase of localCountyrCode and discription is empy string', () => {
         // given
         let localLanguageCode = 'id';
         let localCountryCode = 'ID';
@@ -133,7 +134,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         let actual = underTest.getDisplayDescription( description, englishDescription );
 
         // then
-        assertSame( englishDescription, actual );
+        Assert.assertSame( englishDescription, actual );
     } );
 
     it( 'Method getDisplayDescription SHOULD return empty string WHEN languageCode is lowercase of localCountyrCode and both descriptions is empty string', () => {
@@ -153,7 +154,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         assertEmptyString( actual );
     } );
 
-    it( 'Method getDisplayDescription SHOULD return english description WHEN languageCode is not localCountyrCode and english descriptions is not empty string', () => {
+    it( 'Method getDisplayDescription SHOULD return english description WHEN languageCode is not lowercase of localCountyrCode and english description is not empty string', () => {
         // given
         let localLanguageCode = 'jp';
         let localCountryCode = 'ID';
@@ -167,10 +168,10 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         let actual = underTest.getDisplayDescription( description, englishDescription );
 
         // then
-        assertSame( englishDescription, actual );
+        Assert.assertSame( englishDescription, actual );
     } );
 
-    it( 'Method getDisplayDescription SHOULD return empty string WHEN languageCode is not localCountyrCode and english descriptions is empty string', () => {
+    it( 'Method getDisplayDescription SHOULD return description WHEN languageCode is not lowercase of localCountyrCode and english description is empty string', () => {
         // given
         let localLanguageCode = 'jp';
         let localCountryCode = 'ID';
@@ -184,16 +185,28 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         let actual = underTest.getDisplayDescription( description, englishDescription );
 
         // then
+        Assert.assertSame( description, actual );
+    } );
+
+    it( 'Method getDisplayDescription SHOULD return empty string WHEN languageCode is not lowercase of localCountyrCode and both descriptions is empty string', () => {
+        // given
+        let localLanguageCode = 'jp';
+        let localCountryCode = 'ID';
+        spyOn( underTest, 'getLocalCountryCode' ).and.returnValue( localCountryCode );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( localLanguageCode );
+
+        let description = '';
+        let englishDescription = '';
+
+        // when
+        let actual = underTest.getDisplayDescription( description, englishDescription );
+
+        // then
         assertEmptyString( actual );
     } );
 
     function assertEmptyString( actual: string ) {
         expect( actual ).not.toBeNull();
         expect( actual.length ).toBe( 0 );
-    }
-
-    function assertSame( expected: any, actual: any ) {
-        expect( actual ).not.toBeNull();
-        expect( actual ).toBe( expected );
     }
 } );
