@@ -111,10 +111,10 @@ export class ShowCampaignDetailsComponent {
     }
 
     getDisplayDescription( description: string, englishDescription: string ): string {
-        return description && this.getLocalCountryCode().toLowerCase() ==
+        return ( ( description && this.getLocalCountryCode().toLowerCase() ==
             this.localStorageService.getStringItem(
-                localStorageName.locale ) ? description :
-                    englishDescription ? englishDescription : description;
+                localStorageName.locale ) ) || !englishDescription ) ?
+                        description : englishDescription;
     }
 
     getLocalCountryCode(): string {

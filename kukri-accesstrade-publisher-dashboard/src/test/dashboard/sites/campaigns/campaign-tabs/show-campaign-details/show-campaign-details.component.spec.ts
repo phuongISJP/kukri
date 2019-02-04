@@ -103,7 +103,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.applicationConfirmationPopupConfiguration ).not.toBeNull();
     } );
 
-    it( 'Method getDisplayDescription SHOULD return description WHEN localLanguageCode is lowercase of localCountyrCode and both descriptions is not empty string', () => {
+    it( 'Method getDisplayDescription SHOULD return description WHEN localLanguageCode is lowercase of localCountyrCode and both descriptions are not empty string', () => {
         // given
         let localLanguageCode = 'id';
         let localCountryCode = 'ID';
@@ -137,7 +137,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         Assert.assertSame( englishDescription, actual );
     } );
 
-    it( 'Method getDisplayDescription SHOULD return empty string WHEN languageCode is lowercase of localCountyrCode and both descriptions is empty string', () => {
+    it( 'Method getDisplayDescription SHOULD return empty string WHEN languageCode is lowercase of localCountyrCode and both descriptions are empty string', () => {
         // given
         let localLanguageCode = 'id';
         let localCountryCode = 'ID';
@@ -154,7 +154,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         assertEmptyString( actual );
     } );
 
-    it( 'Method getDisplayDescription SHOULD return english description WHEN languageCode is not lowercase of localCountyrCode and english description is not empty string', () => {
+    it( 'Method getDisplayDescription SHOULD return english description WHEN languageCode is not lowercase of localCountyrCode and both descriptions are not empty string', () => {
         // given
         let localLanguageCode = 'jp';
         let localCountryCode = 'ID';
@@ -188,7 +188,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         Assert.assertSame( description, actual );
     } );
 
-    it( 'Method getDisplayDescription SHOULD return empty string WHEN languageCode is not lowercase of localCountyrCode and both descriptions is empty string', () => {
+    it( 'Method getDisplayDescription SHOULD return empty string WHEN languageCode is not lowercase of localCountyrCode and both descriptions are empty string', () => {
         // given
         let localLanguageCode = 'jp';
         let localCountryCode = 'ID';
