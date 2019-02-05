@@ -21,7 +21,7 @@ import {
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
 import { TranslateService } from 'ng2-translate';
 import { Response } from "@angular/http";
-import { MultiCampaignApplicationComponent } from "../campaign-base";
+import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campaign-application.component";
 
 @Component( {
     templateUrl: 'campaign-advanced-search.component.html',
