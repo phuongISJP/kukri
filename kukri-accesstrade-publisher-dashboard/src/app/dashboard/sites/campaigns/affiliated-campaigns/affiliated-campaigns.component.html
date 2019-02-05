@@ -23,14 +23,14 @@
         <tbody>
           <tr *ngFor="let campaign of campaigns | campaignFilter :keyword">
             <td class="col-md-2"><span class="image-logo">
-                <a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">
+                <a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, isAffiliated)">
                   <img src="{{campaign.imageUrl}}">
                 </a>
               </span></td>
-            <td class="col-md-2 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">{{campaign.name}}</a></td>
+            <td class="col-md-2 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, isAffiliated)">{{campaign.name}}</a></td>
             <td class="col-md-2 hidden-xs">
               <h3>
-                <button type="button" class="btn btn-primary fa fa-link icon" title='{{"Quick Link" | translate}}'  (click)="showCampaign(campaign.id, campaign.name, campaignTab.quickLink)"></button>
+                <button type="button" class="btn btn-primary fa fa-link icon" title='{{"Quick Link" | translate}}'  (click)="showCampaign(campaign.id, campaign.name, campaignTab.quickLink, isAffiliated)"></button>
               </h3>
             </td>
             <td class="col-md-2 hidden-xs" [innerHtml]="campaign.defaultRewards | rewards: currencyCode"></td>

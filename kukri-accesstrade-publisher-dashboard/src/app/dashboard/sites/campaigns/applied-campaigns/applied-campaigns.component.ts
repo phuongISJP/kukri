@@ -8,21 +8,23 @@ import {
 } from '../../../../shared/services';
 import { selfConversionRestriction, campaignTab } from '../../../../shared/constants';
 import { TranslateService } from 'ng2-translate';
+import { CampaignBaseComponent } from "../campaign-base";
 
 @Component( {
     templateUrl: 'applied-campaigns.component.html'
 })
 
-export class AppliedCampaignsComponent {
+export class AppliedCampaignsComponent extends CampaignBaseComponent {
     selfConversionRestriction: any = selfConversionRestriction;
     campaignTab: any = campaignTab;
     campaigns: Campaign[];
     keyword: string;
     isLoading: boolean;
     isFailed: boolean;
-    currencyCode: string;
 
-    constructor( private campaignTabService: CampaignTabService, private campaignService: CampaignService, private siteService: SiteService, private translate: TranslateService, private countryService: CountryService ) { }
+    constructor( protected campaignTabService: CampaignTabService, private campaignService: CampaignService, private siteService: SiteService, private translate: TranslateService, protected countryService: CountryService ) {
+        super( campaignTabService, countryService );
+    }
 
     ngOnInit() {
         this.isLoading = true;
@@ -36,18 +38,6 @@ export class AppliedCampaignsComponent {
             error => {
                 this.isFailed = true;
                 this.isLoading = false;
-            }
-        );
-    }
-    
-    showCampaign(id: number, name: string, tab: string) {
-        this.campaignTabService.selectCampaign(id, name, tab);
-    }
-
-    setCurrency() {
-        this.countryService.getCurrency().subscribe(
-            ( currency: string ) => {
-                this.currencyCode = currency;
             }
         );
     }

@@ -69,7 +69,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.isLoading ).toBe( false );
     } );
 
-    it( 'Method ngOnInit SHOULD set true on failed WHEN error occured and error instance is Error', () => {
+    it( 'Method ngOnInit SHOULD set true on failed WHEN error occurred and error instance is Error', () => {
         //given
         const expectedSiteID = 13;
         const campaignID = 16;
@@ -92,7 +92,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.isFailed ).toBe( true );
     } );
 
-    it( 'Method ngOnInit SHOULD set true on failed WHEN error occured and error instance is Response and error status is 404', () => {
+    it( 'Method ngOnInit SHOULD set true on failed WHEN error occurred and error instance is Response and error status is 404', () => {
         //given
         const expectedSiteID = 14;
         const campaignID = 17;
@@ -116,7 +116,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.isFailed ).toBe( true );
     } );
 
-    it( 'Method ngOnInit SHOULD set true on failed WHEN error occured and error instance is Response and error status is 500', () => {
+    it( 'Method ngOnInit SHOULD set true on failed WHEN error occurred and error instance is Response and error status is 500', () => {
         //given
         const expectedSiteID = 15;
         const campaignID = 18;
@@ -142,7 +142,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
 
     it( 'Method setCurrency SHOULD set correct CurrencyCode WHEN API call is successful', () => {
         //given
-        const expectedCurrencyCode = "THB"
+        const expectedCurrencyCode = "THB";
         spyOn( mockCountryService, 'getCurrency' ).and.returnValue( Observable.of( expectedCurrencyCode ) );
 
         // when

@@ -10,8 +10,9 @@ import {
 	CampaignService,
 	CountryService
 } from '../../../../shared/services';
+import { CampaignBaseComponent } from "../campaign-base";
 
-export class MultiCampaignApplicationComponent {
+export class MultiCampaignApplicationComponent extends CampaignBaseComponent {
 	campaigns: Campaign[];
 	responseMessage: string;
 	isLoading: boolean = false;
@@ -19,10 +20,10 @@ export class MultiCampaignApplicationComponent {
 	isFailed: boolean;
 	isApplicationConfirmationPopupAllowed: boolean;
 	applicationConfirmationPopupConfiguration: PopupConfiguration;
-    currencyCode: string;
 
 	constructor( protected siteService: SiteService, protected  campaignService: CampaignService, protected campaignTabService: CampaignTabService, protected countryService: CountryService ) {
-		this.isApplicationConfirmationPopupAllowed = false;
+        super( campaignTabService, countryService );
+        this.isApplicationConfirmationPopupAllowed = false;
 		this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
 	}
 

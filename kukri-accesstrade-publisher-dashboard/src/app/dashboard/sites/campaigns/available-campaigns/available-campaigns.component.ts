@@ -10,7 +10,7 @@ import { TranslateService } from 'ng2-translate';
 
 
 import { campaignTab } from "../../../../shared/constants/campaigns";
-import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campaign-application.component";
+import { MultiCampaignApplicationComponent } from "../campaign-base";
 
 @Component( {
     templateUrl: 'available-campaigns.component.html'

@@ -1,6 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import {
-    MultiCampaignApplicationComponent,
+    CampaignBaseComponent,
     CampaignService,
     SiteService,
     CampaignTabService,
@@ -8,45 +8,37 @@ import {
 } from '../../../../../app';
 import { Observable } from 'rxjs/Observable';
 
-class MockCampaignService { };
-
-class MockSiteService { };
-
-class MockCampaignTabService { };
+class MockCampaignTabService { 
+    selectCampaign(): void { };
+};
 
 class MockCountryService {
     getCurrency(): Observable<String> { return null };
 };
 
-describe( 'MultiCampaignApplicationComponent Test', () => {
-    let underTest: MultiCampaignApplicationComponent;
-    const mockCampaignService = new MockCampaignService();
-    const mockSiteService = new MockSiteService();
+describe( 'CampaignBaseComponent Test', () => {
+    let underTest: CampaignBaseComponent;
     const mockCampaignTabService = new MockCampaignTabService();
     const mockCountryService = new MockCountryService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
-                { provide: CampaignService, useValue: mockCampaignService },
-                { provide: SiteService, useValue: mockSiteService },
                 { provide: CampaignTabService, useValue: mockCampaignTabService },
                 { provide: CountryService, useValue: mockCountryService }
             ]
         } );
     } );
 
-    beforeEach( inject( [SiteService, CampaignService, CampaignTabService, CountryService],
-        ( siteService: SiteService,
-            campaignService: CampaignService,
-            campaignTabService: CampaignTabService,
+    beforeEach( inject( [CampaignTabService, CountryService],
+        ( campaignTabService: CampaignTabService,
             countryService: CountryService ) => {
-            underTest = new MultiCampaignApplicationComponent( siteService, campaignService, campaignTabService, countryService );
+            underTest = new CampaignBaseComponent( campaignTabService, countryService );
         } ) );
 
     it( 'Method setCurrency SHOULD set correct CurrencyCode WHEN API call is successful', () => {
         //given
-        const expectedCurrencyCode = "THB"
+        const expectedCurrencyCode = "THB";
         spyOn( mockCountryService, 'getCurrency' ).and.returnValue( Observable.of( expectedCurrencyCode ) );
 
         // when
@@ -55,5 +47,20 @@ describe( 'MultiCampaignApplicationComponent Test', () => {
         // then
         expect( mockCountryService.getCurrency ).toHaveBeenCalled();
         expect( underTest.currencyCode ).toBe( expectedCurrencyCode );
+    } );
+
+    it( 'Method showCampaign SHOULD call campaignTabService`s selectCampaign WHEN called', () => {
+        //given
+        const id = 1;
+        const name = "test name";
+        const tab = "tab";
+        const isAffiliated = false;
+        spyOn( mockCampaignTabService, 'selectCampaign' ).and.stub();
+
+        // when
+        underTest.showCampaign( id, name, tab, isAffiliated );
+
+        // then
+        expect( mockCampaignTabService.selectCampaign ).toHaveBeenCalledWith( id, name, tab, isAffiliated );
     } );
 } );

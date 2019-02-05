@@ -126,7 +126,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         expect( underTest.isLoading ).toBe( false );
     } );
 
-    it( 'Method search SHOULD set true on failed WHEN error occured and error instance is Error', () => {
+    it( 'Method search SHOULD set true on failed WHEN error occurred and error instance is Error', () => {
         //given
         const expectedCampaignTypesAndAffiliationStatuses: Checkbox[] = [];
         const expectedSiteID = 13;
@@ -150,7 +150,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         expect( underTest.isFailed ).toBe( true );
     } );
 
-    it( 'Method search SHOULD set true on failed WHEN error occured and error instance is Response and error status is 404', () => {
+    it( 'Method search SHOULD set true on failed WHEN error occurred and error instance is Response and error status is 404', () => {
         //given
         const expectedCampaignTypesAndAffiliationStatuses: Checkbox[] = [];
         const expectedSiteID = 14;
@@ -175,7 +175,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         expect( underTest.isFailed ).toBe( true );
     } );
 
-    it( 'Method search SHOULD set true on failed WHEN error occured and error instance is Response and error status is 500', () => {
+    it( 'Method search SHOULD set true on failed WHEN error occurred and error instance is Response and error status is 500', () => {
         //given
         const expectedCampaignTypesAndAffiliationStatuses: Checkbox[] = [];
         const expectedSiteID = 15;

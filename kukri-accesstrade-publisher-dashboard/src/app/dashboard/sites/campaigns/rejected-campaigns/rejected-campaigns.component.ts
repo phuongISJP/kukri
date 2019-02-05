@@ -9,7 +9,7 @@ import {
 } from '../../../../shared/services';
 import { campaignTab } from '../../../../shared/constants';
 import { TranslateService } from 'ng2-translate';
-import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campaign-application.component";
+import { MultiCampaignApplicationComponent } from "../campaign-base";
 
 @Component( {
     templateUrl: 'rejected-campaigns.component.html'
