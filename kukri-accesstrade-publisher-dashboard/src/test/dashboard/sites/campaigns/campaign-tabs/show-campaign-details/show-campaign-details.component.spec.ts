@@ -1,5 +1,4 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { TranslateService } from 'ng2-translate';
 import { Observable } from 'rxjs/Observable';
 import {
     Campaign,
@@ -56,13 +55,13 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
 
     it( 'Method ngOnInit SHOULD set campaign details and display description WHEN not occurred error', () => {
         // given
-        let siteId = 101;
+        const siteId = 101;
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of(Campaign) );
 
-        let displayDescription = 'This is a display description.';
+        const displayDescription = 'This is a display description.';
         spyOn( underTest, 'getDisplayDescription' ).and.returnValue( displayDescription );
-        spyOn( underTest, 'removeCategoryRewardWithoutName').and.callThrough();
+        spyOn( underTest, 'removeCategoryRewardWithoutName').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -85,9 +84,9 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
 
     it( 'Method ngOnInit SHOULD set no campaign details and true on failed WHEN occurred error', () => {
         // given
-        let siteId = 101;
+        const siteId = 101;
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
-        let error = new Error();
+        const error = new Error();
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.throw( error ) );
 
         // when
@@ -105,16 +104,16 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
 
     it( 'Method getDisplayDescription SHOULD return description WHEN localLanguageCode is lowercase of localCountyrCode and both descriptions are not empty string', () => {
         // given
-        let localLanguageCode = 'id';
-        let localCountryCode = 'ID';
+        const localLanguageCode = 'id';
+        const localCountryCode = 'ID';
         spyOn( underTest, 'getLocalCountryCode' ).and.returnValue( localCountryCode );
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( localLanguageCode );
 
-        let description = 'This is a local description.';
-        let englishDescription = 'This is an english description.';
+        const description = 'This is a local description.';
+        const englishDescription = 'This is an english description.';
 
         // when
-        let actual = underTest.getDisplayDescription( description, englishDescription );
+        const actual = underTest.getDisplayDescription( description, englishDescription );
 
         // then
         Assert.assertSame( description, actual );
@@ -122,16 +121,16 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
 
     it( 'Method getDisplayDescription SHOULD return english description WHEN localLanguageCode is lowercase of localCountyrCode and discription is empy string', () => {
         // given
-        let localLanguageCode = 'id';
-        let localCountryCode = 'ID';
+        const localLanguageCode = 'id';
+        const localCountryCode = 'ID';
         spyOn( underTest, 'getLocalCountryCode' ).and.returnValue( localCountryCode );
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( localLanguageCode );
 
-        let description = '';
-        let englishDescription = 'This is an english description.';
+        const description = '';
+        const englishDescription = 'This is an english description.';
 
         // when
-        let actual = underTest.getDisplayDescription( description, englishDescription );
+        const actual = underTest.getDisplayDescription( description, englishDescription );
 
         // then
         Assert.assertSame( englishDescription, actual );
@@ -139,16 +138,16 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
 
     it( 'Method getDisplayDescription SHOULD return empty string WHEN languageCode is lowercase of localCountyrCode and both descriptions are empty string', () => {
         // given
-        let localLanguageCode = 'id';
-        let localCountryCode = 'ID';
+        const localLanguageCode = 'id';
+        const localCountryCode = 'ID';
         spyOn( underTest, 'getLocalCountryCode' ).and.returnValue( localCountryCode );
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( localLanguageCode );
 
-        let description = '';
-        let englishDescription = '';
+        const description = '';
+        const englishDescription = '';
 
         // when
-        let actual = underTest.getDisplayDescription( description, englishDescription );
+        const actual = underTest.getDisplayDescription( description, englishDescription );
 
         // then
         assertEmptyString( actual );
@@ -156,16 +155,16 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
 
     it( 'Method getDisplayDescription SHOULD return english description WHEN languageCode is not lowercase of localCountyrCode and both descriptions are not empty string', () => {
         // given
-        let localLanguageCode = 'jp';
-        let localCountryCode = 'ID';
+        const localLanguageCode = 'jp';
+        const localCountryCode = 'ID';
         spyOn( underTest, 'getLocalCountryCode' ).and.returnValue( localCountryCode );
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( localLanguageCode );
 
-        let description = 'This is a local description.';
-        let englishDescription = 'This is an english description.';
+        const description = 'This is a local description.';
+        const englishDescription = 'This is an english description.';
 
         // when
-        let actual = underTest.getDisplayDescription( description, englishDescription );
+        const actual = underTest.getDisplayDescription( description, englishDescription );
 
         // then
         Assert.assertSame( englishDescription, actual );
@@ -173,16 +172,16 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
 
     it( 'Method getDisplayDescription SHOULD return description WHEN languageCode is not lowercase of localCountyrCode and english description is empty string', () => {
         // given
-        let localLanguageCode = 'jp';
-        let localCountryCode = 'ID';
+        const localLanguageCode = 'jp';
+        const localCountryCode = 'ID';
         spyOn( underTest, 'getLocalCountryCode' ).and.returnValue( localCountryCode );
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( localLanguageCode );
 
-        let description = 'This is a description.';
-        let englishDescription = '';
+        const description = 'This is a description.';
+        const englishDescription = '';
 
         // when
-        let actual = underTest.getDisplayDescription( description, englishDescription );
+        const actual = underTest.getDisplayDescription( description, englishDescription );
 
         // then
         Assert.assertSame( description, actual );
@@ -190,16 +189,16 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
 
     it( 'Method getDisplayDescription SHOULD return empty string WHEN languageCode is not lowercase of localCountyrCode and both descriptions are empty string', () => {
         // given
-        let localLanguageCode = 'jp';
-        let localCountryCode = 'ID';
+        const localLanguageCode = 'jp';
+        const localCountryCode = 'ID';
         spyOn( underTest, 'getLocalCountryCode' ).and.returnValue( localCountryCode );
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( localLanguageCode );
 
-        let description = '';
-        let englishDescription = '';
+        const description = '';
+        const englishDescription = '';
 
         // when
-        let actual = underTest.getDisplayDescription( description, englishDescription );
+        const actual = underTest.getDisplayDescription( description, englishDescription );
 
         // then
         assertEmptyString( actual );
