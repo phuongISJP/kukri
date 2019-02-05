@@ -29,9 +29,9 @@ class MockSiteService {
 
 describe( 'ShowCampaignDetailsComponent Test', () => {
     let underTest: ShowCampaignDetailsComponent;
-    let mockCampaignService = new MockCampaignService();
-    let mockLocalStorageService = new MockLocalStorageService();
-    let mockSiteService = new MockSiteService();
+    const mockCampaignService = new MockCampaignService();
+    const mockLocalStorageService = new MockLocalStorageService();
+    const mockSiteService = new MockSiteService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
