@@ -1,21 +1,32 @@
 import { TestBed, inject } from '@angular/core/testing';
-import {
-    ShowCampaignDetailsComponent,
-    CampaignService,
-    SiteService,
-    CountryService,
-    Campaign
-} from '../../../../../../app';
 import { Observable } from 'rxjs/Observable';
-import { Response, ResponseOptions } from "@angular/http";
+import {
+    Campaign,
+    CampaignService,
+    LocalStorageService,
+    ShowCampaignDetailsComponent,
+    SiteService,
+    CountryService
+} from '../../../../../../app';
+import { Assert } from '../../../../../assert';
+
+class MockLocalStorageService {
+    getStringItem( key: string ): string | null {
+        return '';
+    }
+}
 
 class MockCampaignService {
-    getCampaignDetails(): Observable<Campaign> { return null };
-};
+    getCampaignDetails( siteId: number, campaignId: number ): Observable<Campaign> {
+        return null;
+    }
+}
 
 class MockSiteService {
-    getCurrentSiteId(): number { return null };
-};
+    getCurrentSiteId(): number {
+        return 0;
+    }
+}
 
 class MockCountryService {
     getCurrency(): Observable<String> { return null };
@@ -24,6 +35,7 @@ class MockCountryService {
 describe( 'ShowCampaignDetailsComponent Test', () => {
     let underTest: ShowCampaignDetailsComponent;
     const mockCampaignService = new MockCampaignService();
+    const mockLocalStorageService = new MockLocalStorageService();
     const mockSiteService = new MockSiteService();
     const mockCountryService = new MockCountryService();
 
@@ -31,113 +43,175 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: CampaignService, useValue: mockCampaignService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CountryService, useValue: mockCountryService }
             ]
         } );
     } );
 
-    beforeEach( inject( [CampaignService, SiteService, CountryService],
+    beforeEach( inject( [ CampaignService, SiteService, LocalStorageService, CountryService ],
         ( campaignService: CampaignService,
             siteService: SiteService,
-            countryService: CountryService ) => {
-            underTest = new ShowCampaignDetailsComponent( campaignService, siteService, countryService );
+            localStorageService: LocalStorageService,
+            countryService: CountryService) => {
+            underTest = new ShowCampaignDetailsComponent(
+                    campaignService,
+                    siteService,
+                    localStorageService,
+                    countryService);
         } ) );
 
-    it( 'Method ngOnInit SHOULD set correct campaign details WHEN API call is successful', () => {
-        //given
-        const expectedSiteID = 12;
-        const campaignID = 15;
-        const campaignName = "Test campaign";
-        const expectedCampaign = new Campaign( campaignID, campaignName );
-        underTest.campaignId = campaignID;
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
-        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( expectedCampaign ) );
-        spyOn( underTest, 'removeCategoryRewardWithoutName' ).and.stub();
+    it( 'Method ngOnInit SHOULD set campaign details and display description WHEN not occurred error', () => {
+        // given
+        const siteId = 101;
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of(Campaign) );
+
+        const displayDescription = 'This is a display description.';
+        spyOn( underTest, 'getDisplayDescription' ).and.returnValue( displayDescription );
+        spyOn( underTest, 'removeCategoryRewardWithoutName').and.stub();
         spyOn( underTest, 'setCurrency' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalledWith( expectedSiteID, campaignID );
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( underTest.campaign ).not.toBeNull();
-        expect( underTest.campaign ).toBe( expectedCampaign );
-        expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalledWith( siteId, underTest.campaignId );
+        expect( underTest.getDisplayDescription ).toHaveBeenCalledWith(
+                underTest.campaign.description, underTest.campaign.englishDescription );
         expect( underTest.removeCategoryRewardWithoutName ).toHaveBeenCalled();
+        expect( underTest.setCurrency ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
+        expect( underTest.isFailed ).toBe( false );
+        expect( underTest.isApplicationConfirmationPopupAllowed ).toBe( false );
+        expect( underTest.campaign ).not.toBeNull();
+        expect( underTest.applicationConfirmationPopupConfiguration ).not.toBeNull();
+
+        Assert.assertSame( underTest.campaign.displayDescription, displayDescription );
     } );
 
-    it( 'Method ngOnInit SHOULD set true on failed WHEN error occurred and error instance is Error', () => {
-        //given
-        const expectedSiteID = 13;
-        const campaignID = 16;
-        underTest.campaignId = campaignID;
+    it( 'Method ngOnInit SHOULD set no campaign details and true on failed WHEN occurred error', () => {
+        // given
+        const siteId = 101;
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         const error = new Error();
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.throw( error ) );
-        spyOn( underTest, 'removeCategoryRewardWithoutName' ).and.stub();
-        spyOn( underTest, 'setCurrency' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalledWith( expectedSiteID, campaignID );
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( underTest.setCurrency ).not.toHaveBeenCalled();
-        expect( underTest.removeCategoryRewardWithoutName ).not.toHaveBeenCalled();
+        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalledWith( siteId, underTest.campaignId );
+
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isFailed ).toBe( true );
+        expect( underTest.isApplicationConfirmationPopupAllowed ).toBe( false );
+        expect( underTest.applicationConfirmationPopupConfiguration ).not.toBeNull();
     } );
 
-    it( 'Method ngOnInit SHOULD set true on failed WHEN error occurred and error instance is Response and error status is 404', () => {
-        //given
-        const expectedSiteID = 14;
-        const campaignID = 17;
-        underTest.campaignId = campaignID;
-        const expectedResponse = new Response( new ResponseOptions() );
-        expectedResponse.status = 404;
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
-        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.throw( expectedResponse ) );
-        spyOn( underTest, 'removeCategoryRewardWithoutName' ).and.stub();
-        spyOn( underTest, 'setCurrency' ).and.stub();
+    it( 'Method getDisplayDescription SHOULD return description WHEN localLanguageCode is lowercase of localCountyrCode and both descriptions are not empty string', () => {
+        // given
+        const localLanguageCode = 'id';
+        const localCountryCode = 'ID';
+        spyOn( underTest, 'getLocalCountryCode' ).and.returnValue( localCountryCode );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( localLanguageCode );
+
+        const description = 'This is a local description.';
+        const englishDescription = 'This is an english description.';
 
         // when
-        underTest.ngOnInit();
+        const actual = underTest.getDisplayDescription( description, englishDescription );
 
         // then
-        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalledWith( expectedSiteID, campaignID );
-        expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( underTest.setCurrency ).not.toHaveBeenCalled();
-        expect( underTest.removeCategoryRewardWithoutName ).not.toHaveBeenCalled();
-        expect( underTest.isLoading ).toBe( false );
-        expect( underTest.isFailed ).toBe( true );
+        Assert.assertSame( description, actual );
     } );
 
-    it( 'Method ngOnInit SHOULD set true on failed WHEN error occurred and error instance is Response and error status is 500', () => {
-        //given
-        const expectedSiteID = 15;
-        const campaignID = 18;
-        underTest.campaignId = campaignID;
-        const expectedResponse = new Response( new ResponseOptions() );
-        expectedResponse.status = 500;
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
-        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.throw( expectedResponse ) );
-        spyOn( underTest, 'removeCategoryRewardWithoutName' ).and.stub();
-        spyOn( underTest, 'setCurrency' ).and.stub();
+    it( 'Method getDisplayDescription SHOULD return english description WHEN localLanguageCode is lowercase of localCountyrCode and discription is empy string', () => {
+        // given
+        const localLanguageCode = 'id';
+        const localCountryCode = 'ID';
+        spyOn( underTest, 'getLocalCountryCode' ).and.returnValue( localCountryCode );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( localLanguageCode );
+
+        const description = '';
+        const englishDescription = 'This is an english description.';
 
         // when
-        underTest.ngOnInit();
+        const actual = underTest.getDisplayDescription( description, englishDescription );
 
         // then
-        expect( mockCampaignService.getCampaignDetails ).toHaveBeenCalledWith( expectedSiteID, campaignID );
-        expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( underTest.setCurrency ).not.toHaveBeenCalled();
-        expect( underTest.removeCategoryRewardWithoutName ).not.toHaveBeenCalled();
-        expect( underTest.isLoading ).toBe( false );
-        expect( underTest.isFailed ).toBe( true );
+        Assert.assertSame( englishDescription, actual );
+    } );
+
+    it( 'Method getDisplayDescription SHOULD return empty string WHEN languageCode is lowercase of localCountyrCode and both descriptions are empty string', () => {
+        // given
+        const localLanguageCode = 'id';
+        const localCountryCode = 'ID';
+        spyOn( underTest, 'getLocalCountryCode' ).and.returnValue( localCountryCode );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( localLanguageCode );
+
+        const description = '';
+        const englishDescription = '';
+
+        // when
+        const actual = underTest.getDisplayDescription( description, englishDescription );
+
+        // then
+        assertEmptyString( actual );
+    } );
+
+    it( 'Method getDisplayDescription SHOULD return english description WHEN languageCode is not lowercase of localCountyrCode and both descriptions are not empty string', () => {
+        // given
+        const localLanguageCode = 'jp';
+        const localCountryCode = 'ID';
+        spyOn( underTest, 'getLocalCountryCode' ).and.returnValue( localCountryCode );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( localLanguageCode );
+
+        const description = 'This is a local description.';
+        const englishDescription = 'This is an english description.';
+
+        // when
+        const actual = underTest.getDisplayDescription( description, englishDescription );
+
+        // then
+        Assert.assertSame( englishDescription, actual );
+    } );
+
+    it( 'Method getDisplayDescription SHOULD return description WHEN languageCode is not lowercase of localCountyrCode and english description is empty string', () => {
+        // given
+        const localLanguageCode = 'jp';
+        const localCountryCode = 'ID';
+        spyOn( underTest, 'getLocalCountryCode' ).and.returnValue( localCountryCode );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( localLanguageCode );
+
+        const description = 'This is a description.';
+        const englishDescription = '';
+
+        // when
+        const actual = underTest.getDisplayDescription( description, englishDescription );
+
+        // then
+        Assert.assertSame( description, actual );
+    } );
+
+    it( 'Method getDisplayDescription SHOULD return empty string WHEN languageCode is not lowercase of localCountyrCode and both descriptions are empty string', () => {
+        // given
+        const localLanguageCode = 'jp';
+        const localCountryCode = 'ID';
+        spyOn( underTest, 'getLocalCountryCode' ).and.returnValue( localCountryCode );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( localLanguageCode );
+
+        const description = '';
+        const englishDescription = '';
+
+        // when
+        const actual = underTest.getDisplayDescription( description, englishDescription );
+
+        // then
+        assertEmptyString( actual );
     } );
 
     it( 'Method setCurrency SHOULD set correct CurrencyCode WHEN API call is successful', () => {
@@ -152,4 +226,9 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( mockCountryService.getCurrency ).toHaveBeenCalled();
         expect( underTest.currencyCode ).toBe( expectedCurrencyCode );
     } );
+
+    function assertEmptyString( actual: string ) {
+        expect( actual ).not.toBeNull();
+        expect( actual.length ).toBe( 0 );
+    }
 } );

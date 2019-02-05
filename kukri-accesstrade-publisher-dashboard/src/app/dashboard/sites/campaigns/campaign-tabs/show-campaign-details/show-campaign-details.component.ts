@@ -1,11 +1,9 @@
 import { Component } from '@angular/core';
 import { Response } from "@angular/http";
+import { env } from '../../../../../../environments/environment';
+import { localStorageName } from "../../../../../shared/constants/";
 import { Campaign, PopupConfiguration } from '../../../../../shared/models';
-import {
-    CampaignService,
-    CountryService,
-    SiteService
-} from '../../../../../shared/services';
+import { CampaignService, SiteService, LocalStorageService, CountryService } from '../../../../../shared/services';
 import {
     affiliationStatus,
     budgetType,
@@ -32,7 +30,8 @@ export class ShowCampaignDetailsComponent {
     applicationConfirmationPopupConfiguration: PopupConfiguration;
     currencyCode: string;
 
-    constructor( private campaignService: CampaignService, private siteService: SiteService, private countryService: CountryService ) {
+    constructor( private campaignService: CampaignService, private siteService: SiteService,
+            private localStorageService: LocalStorageService, private countryService: CountryService) {
     }
 
     ngOnInit() {
@@ -42,6 +41,8 @@ export class ShowCampaignDetailsComponent {
         this.campaignService.getCampaignDetails(this.siteService.getCurrentSiteId(), this.campaignId)
             .subscribe((campaign: Campaign) => {
                 this.campaign = campaign;
+                this.campaign.displayDescription = this.getDisplayDescription( 
+                        this.campaign.description, this.campaign.englishDescription );
                 this.removeCategoryRewardWithoutName();
                 this.setCurrency();
                 this.isLoading = false;
@@ -109,6 +110,17 @@ export class ShowCampaignDetailsComponent {
         if ( isConfirmed ) {
             this.apply();
         }
+    }
+
+    getDisplayDescription( description: string, englishDescription: string ): string {
+        return ( ( description && this.getLocalCountryCode().toLowerCase() ==
+            this.localStorageService.getStringItem(
+                localStorageName.locale ) ) || !englishDescription ) ?
+                        description : englishDescription;
+    }
+
+    getLocalCountryCode(): string {
+        return env.countryCode;
     }
 
     setCurrency() {
