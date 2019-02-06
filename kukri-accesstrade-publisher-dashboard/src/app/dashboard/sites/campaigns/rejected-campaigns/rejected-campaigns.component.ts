@@ -5,6 +5,7 @@ import {
     CampaignService,
     SiteService,
     CampaignTabService,
+    CountryService
 } from '../../../../shared/services';
 import { campaignTab } from '../../../../shared/constants';
 import { TranslateService } from 'ng2-translate';
@@ -23,8 +24,9 @@ export class RejectedCampaignsComponent extends MultiCampaignApplicationComponen
         protected route: ActivatedRoute,
         protected campaignService: CampaignService,
         protected siteService: SiteService,
-        protected translate: TranslateService ) {
-        super( siteService, campaignService, campaignTabService );
+        protected translate: TranslateService,
+        protected countryService: CountryService) {
+        super( siteService, campaignService, campaignTabService, countryService );
     }
 
     ngOnInit() {
@@ -32,6 +34,7 @@ export class RejectedCampaignsComponent extends MultiCampaignApplicationComponen
         this.campaignService.listRejectedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
             ( campaigns: Campaign[] ) => {
                 this.campaigns = campaigns;
+                this.setCurrency();
                 this.isLoading = false;
             },
             error => {

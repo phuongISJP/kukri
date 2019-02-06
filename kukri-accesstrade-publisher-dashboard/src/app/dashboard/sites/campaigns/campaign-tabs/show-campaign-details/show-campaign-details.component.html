@@ -63,13 +63,13 @@
     </div>
     <label class="col-md-2 control-label">{{"Rewards (by default)" | translate}}</label>
     <div class="col-md-3 control-label">
-      <p class="text-left" [innerHtml]="campaign.defaultRewards | rewards"></p>
+      <p class="text-left" [innerHtml]="campaign.defaultRewards | rewards: currencyCode"></p>
     </div>
   </div>
   <div *ngIf="campaign.categoryRewards && campaign.categoryRewards.length > 0" class="form-group display-only">
     <label class="col-md-2 control-label">{{"Rewards (by categories)" | translate}}</label>
     <div class="col-md-6 control-label">
-      <pre class="text-left" [innerHtml]="campaign.categoryRewards | rewards"></pre>
+      <pre class="text-left" [innerHtml]="campaign.categoryRewards | rewards: currencyCode"></pre>
     </div>
   </div>
   <div class="form-group display-only">

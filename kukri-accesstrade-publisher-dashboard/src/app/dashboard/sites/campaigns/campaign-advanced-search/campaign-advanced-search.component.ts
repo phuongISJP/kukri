@@ -15,7 +15,8 @@ import {
     SiteService,
     CheckboxService,
     CampaignTabService,
-    CategoryService
+    CategoryService,
+    CountryService
 } from '../../../../shared/services';
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
 import { TranslateService } from 'ng2-translate';
@@ -45,8 +46,9 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         protected checkboxService: CheckboxService,
         protected checkboxFilterPipe: CheckboxFilterPipe,
         protected translate: TranslateService,
-        private categoryService: CategoryService ) {
-        super( siteService, campaignService, campaignTabService );
+        protected countryService: CountryService,
+        private categoryService: CategoryService) {
+        super( siteService, campaignService, campaignTabService, countryService );
     }
 
     ngOnInit() {
@@ -81,6 +83,7 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
             selectedAffiliationStatuses ).subscribe(
             ( response: any ) => {
                 this.campaigns = response.content;
+                this.setCurrency();
                 this.isLoading = false;
             },
             error => {

@@ -1,6 +1,11 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { CampaignService, SiteService, CampaignTabService } from '../../../../shared/services';
+import {
+    CampaignService,
+    CampaignTabService,
+    CountryService,
+    SiteService
+} from '../../../../shared/services';
 import { TranslateService } from 'ng2-translate';
 
 
@@ -19,8 +24,9 @@ export class AvailableCampaignsComponent extends MultiCampaignApplicationCompone
         protected campaignService: CampaignService,
         protected siteService: SiteService,
         protected campaignTabService: CampaignTabService,
+        protected countryService: CountryService,
         private translate: TranslateService) {
-        super(siteService, campaignService, campaignTabService);
+        super(siteService, campaignService, campaignTabService, countryService);
     }
 
     ngOnInit() {
@@ -32,7 +38,7 @@ export class AvailableCampaignsComponent extends MultiCampaignApplicationCompone
             this.campaignService.listUnaffiliatedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
                 ( response: any ) => {
                     this.campaigns = response.content;
-
+                    this.setCurrency();
                     if ( campaignId && keyword ) {
                         this.showCampaign( campaignId, keyword, this.campaignTab.details );
                     }

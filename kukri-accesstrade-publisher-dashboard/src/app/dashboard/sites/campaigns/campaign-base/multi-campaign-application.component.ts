@@ -7,10 +7,12 @@ import { Campaign, PopupConfiguration } from "../../../../shared/models";
 import {
 	CampaignTabService,
 	SiteService,
-	CampaignService
+	CampaignService,
+	CountryService
 } from '../../../../shared/services';
+import { CampaignSearchBaseComponent } from "../campaign-base";
 
-export class MultiCampaignApplicationComponent {
+export class MultiCampaignApplicationComponent extends CampaignSearchBaseComponent {
 	campaigns: Campaign[];
 	responseMessage: string;
 	isLoading: boolean = false;
@@ -19,8 +21,9 @@ export class MultiCampaignApplicationComponent {
 	isApplicationConfirmationPopupAllowed: boolean;
 	applicationConfirmationPopupConfiguration: PopupConfiguration;
 
-	constructor( protected siteService: SiteService, protected  campaignService: CampaignService, protected campaignTabService: CampaignTabService ) {
-		this.isApplicationConfirmationPopupAllowed = false;
+	constructor( protected siteService: SiteService, protected  campaignService: CampaignService, protected campaignTabService: CampaignTabService, protected countryService: CountryService ) {
+        super( campaignTabService, countryService );
+        this.isApplicationConfirmationPopupAllowed = false;
 		this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
 	}
 
@@ -79,9 +82,4 @@ export class MultiCampaignApplicationComponent {
 			this.apply();
 		}
 	}
-
-	showCampaign( id: number, name: string, tab: string, isAffiliated: boolean = false ) {
-		this.campaignTabService.selectCampaign( id, name, tab, isAffiliated );
-	}
-
 }

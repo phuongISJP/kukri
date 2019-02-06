@@ -2,7 +2,6 @@ export module env {
     export const isProduction: boolean = true;
     export const apiUrl: string = 'https://gurkha.accesstrade.vn';
     export const countryCode: string = 'VN';
-    export const currencyCode: string = 'VND';
     export const googleAnalyticsTrackingId: string = 'UA-99603987-3';
     export const isBankPassbookEnabled: boolean = false;
     export const isIdCardEnabled: boolean = false;

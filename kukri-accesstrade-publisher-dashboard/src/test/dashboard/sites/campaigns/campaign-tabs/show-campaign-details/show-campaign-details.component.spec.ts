@@ -5,7 +5,8 @@ import {
     CampaignService,
     LocalStorageService,
     ShowCampaignDetailsComponent,
-    SiteService
+    SiteService,
+    CountryService
 } from '../../../../../../app';
 import { Assert } from '../../../../../assert';
 
@@ -27,30 +28,38 @@ class MockSiteService {
     }
 }
 
+class MockCountryService {
+    getCurrency(): Observable<String> { return null };
+};
+
 describe( 'ShowCampaignDetailsComponent Test', () => {
     let underTest: ShowCampaignDetailsComponent;
     const mockCampaignService = new MockCampaignService();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockSiteService = new MockSiteService();
+    const mockCountryService = new MockCountryService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
-                { provide: SiteService, useValue: mockSiteService }
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: CountryService, useValue: mockCountryService }
             ]
         } );
     } );
 
-    beforeEach( inject( [ CampaignService, SiteService, LocalStorageService ],
+    beforeEach( inject( [ CampaignService, SiteService, LocalStorageService, CountryService ],
         ( campaignService: CampaignService,
             siteService: SiteService,
-            localStorageService: LocalStorageService ) => {
+            localStorageService: LocalStorageService,
+            countryService: CountryService) => {
             underTest = new ShowCampaignDetailsComponent(
                     campaignService,
                     siteService,
-                    localStorageService );
+                    localStorageService,
+                    countryService);
         } ) );
 
     it( 'Method ngOnInit SHOULD set campaign details and display description WHEN not occurred error', () => {
@@ -62,6 +71,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         const displayDescription = 'This is a display description.';
         spyOn( underTest, 'getDisplayDescription' ).and.returnValue( displayDescription );
         spyOn( underTest, 'removeCategoryRewardWithoutName').and.stub();
+        spyOn( underTest, 'setCurrency' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -72,7 +82,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.getDisplayDescription ).toHaveBeenCalledWith(
                 underTest.campaign.description, underTest.campaign.englishDescription );
         expect( underTest.removeCategoryRewardWithoutName ).toHaveBeenCalled();
-
+        expect( underTest.setCurrency ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isFailed ).toBe( false );
         expect( underTest.isApplicationConfirmationPopupAllowed ).toBe( false );
@@ -202,6 +212,19 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
 
         // then
         assertEmptyString( actual );
+    } );
+
+    it( 'Method setCurrency SHOULD set correct CurrencyCode WHEN API call is successful', () => {
+        //given
+        const expectedCurrencyCode = "THB";
+        spyOn( mockCountryService, 'getCurrency' ).and.returnValue( Observable.of( expectedCurrencyCode ) );
+
+        // when
+        underTest.setCurrency();
+
+        // then
+        expect( mockCountryService.getCurrency ).toHaveBeenCalled();
+        expect( underTest.currencyCode ).toBe( expectedCurrencyCode );
     } );
 
     function assertEmptyString( actual: string ) {
