@@ -49,7 +49,6 @@ describe( 'AvailableCampaignsComponent Test', () => {
     const mockCountryService = new MockCountryService();
     const mockTranslateService = new MockTranslateService();
 
-
     beforeEach(() => {
 
         mockActivatedRoute = {

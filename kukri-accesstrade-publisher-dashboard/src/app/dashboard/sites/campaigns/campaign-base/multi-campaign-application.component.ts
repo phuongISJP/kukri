@@ -82,16 +82,4 @@ export class MultiCampaignApplicationComponent extends CampaignBaseComponent {
 			this.apply();
 		}
 	}
-
-	showCampaign( id: number, name: string, tab: string, isAffiliated: boolean = false ) {
-		this.campaignTabService.selectCampaign( id, name, tab, isAffiliated );
-	}
-
-    setCurrency() {
-        this.countryService.getCurrency().subscribe(
-            ( currency: string ) => {
-                this.currencyCode = currency;
-            }
-        );
-    }
 }

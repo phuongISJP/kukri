@@ -15,7 +15,7 @@ export class CampaignBaseComponent {
         this.campaignTabService.selectCampaign( id, name, tab, isAffiliated );
     }
 
-    setCurrency() {
+    setCurrency(): void {
         this.countryService.getCurrency().subscribe(
             ( currency: string ) => {
                 this.currencyCode = currency;
