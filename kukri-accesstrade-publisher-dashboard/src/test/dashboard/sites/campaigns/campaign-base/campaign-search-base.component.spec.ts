@@ -1,6 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import {
-    CampaignBaseComponent,
+    CampaignSearchBaseComponent,
     CampaignService,
     SiteService,
     CampaignTabService,
@@ -16,8 +16,8 @@ class MockCountryService {
     getCurrency(): Observable<String> { return null };
 };
 
-describe( 'CampaignBaseComponent Test', () => {
-    let underTest: CampaignBaseComponent;
+describe( 'CampaignSearchBaseComponent Test', () => {
+    let underTest: CampaignSearchBaseComponent;
     const mockCampaignTabService = new MockCampaignTabService();
     const mockCountryService = new MockCountryService();
 
@@ -33,7 +33,7 @@ describe( 'CampaignBaseComponent Test', () => {
     beforeEach( inject( [CampaignTabService, CountryService],
         ( campaignTabService: CampaignTabService,
             countryService: CountryService ) => {
-            underTest = new CampaignBaseComponent( campaignTabService, countryService );
+            underTest = new CampaignSearchBaseComponent( campaignTabService, countryService );
         } ) );
 
     it( 'Method setCurrency SHOULD set correct CurrencyCode WHEN API call is successful', () => {

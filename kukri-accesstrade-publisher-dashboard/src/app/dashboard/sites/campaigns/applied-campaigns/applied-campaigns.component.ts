@@ -8,13 +8,13 @@ import {
 } from '../../../../shared/services';
 import { selfConversionRestriction, campaignTab } from '../../../../shared/constants';
 import { TranslateService } from 'ng2-translate';
-import { CampaignBaseComponent } from "../campaign-base";
+import { CampaignSearchBaseComponent } from "../campaign-base";
 
 @Component( {
     templateUrl: 'applied-campaigns.component.html'
 })
 
-export class AppliedCampaignsComponent extends CampaignBaseComponent {
+export class AppliedCampaignsComponent extends CampaignSearchBaseComponent {
     selfConversionRestriction: any = selfConversionRestriction;
     campaignTab: any = campaignTab;
     campaigns: Campaign[];

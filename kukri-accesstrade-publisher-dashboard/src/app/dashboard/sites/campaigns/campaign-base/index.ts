@@ -1,2 +1,2 @@
-export * from './campaign-base.component';
+export * from './campaign-search-base.component';
 export * from './multi-campaign-application.component';

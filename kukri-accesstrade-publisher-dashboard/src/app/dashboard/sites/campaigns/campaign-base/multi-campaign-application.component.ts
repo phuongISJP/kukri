@@ -10,9 +10,9 @@ import {
 	CampaignService,
 	CountryService
 } from '../../../../shared/services';
-import { CampaignBaseComponent } from "../campaign-base";
+import { CampaignSearchBaseComponent } from "../campaign-base";
 
-export class MultiCampaignApplicationComponent extends CampaignBaseComponent {
+export class MultiCampaignApplicationComponent extends CampaignSearchBaseComponent {
 	campaigns: Campaign[];
 	responseMessage: string;
 	isLoading: boolean = false;

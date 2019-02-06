@@ -3,7 +3,7 @@ import {
     CountryService
 } from '../../../../shared/services';
 
-export class CampaignBaseComponent {
+export class CampaignSearchBaseComponent {
     currencyCode: string;
 
     constructor( protected campaignTabService: CampaignTabService, protected countryService: CountryService ) {

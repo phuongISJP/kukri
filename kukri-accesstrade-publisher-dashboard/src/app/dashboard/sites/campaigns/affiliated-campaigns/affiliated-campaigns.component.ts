@@ -7,13 +7,13 @@ import {
     SiteService
 } from '../../../../shared/services';
 import { campaignTab } from '../../../../shared/constants';
-import { CampaignBaseComponent } from "../campaign-base";
+import { CampaignSearchBaseComponent } from "../campaign-base";
 
 @Component( {
     templateUrl: 'affiliated-campaigns.component.html'
 })
 
-export class AffiliatedCampaignsComponent extends CampaignBaseComponent {
+export class AffiliatedCampaignsComponent extends CampaignSearchBaseComponent {
     campaignTab: any = campaignTab;
     campaigns: Campaign[];
     keyword: string;
