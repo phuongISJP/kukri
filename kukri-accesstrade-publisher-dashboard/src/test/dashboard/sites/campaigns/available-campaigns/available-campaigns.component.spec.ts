@@ -50,7 +50,6 @@ describe( 'AvailableCampaignsComponent Test', () => {
     const mockTranslateService = new MockTranslateService();
 
     beforeEach(() => {
-
         mockActivatedRoute = {
             'params': Observable.from( [{ 'id': 15, 'name': "Test campaign" }] )
         };
