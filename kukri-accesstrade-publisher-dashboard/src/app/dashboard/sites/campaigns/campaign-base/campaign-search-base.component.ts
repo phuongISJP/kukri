@@ -11,7 +11,7 @@ export class CampaignSearchBaseComponent {
 
     ngOnInit() { };
 
-    showCampaign( id: number, name: string, tab: string, isAffiliated: boolean = false ) {
+    showCampaign( id: number, name: string, tab: string, isAffiliated: boolean = false ): void {
         this.campaignTabService.selectCampaign( id, name, tab, isAffiliated );
     }
 

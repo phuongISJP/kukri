@@ -123,7 +123,7 @@ export class ShowCampaignDetailsComponent {
         return env.countryCode;
     }
 
-    setCurrency() {
+    setCurrency(): void {
         this.countryService.getCurrency().subscribe(
             ( currency: string ) => {
                 this.currencyCode = currency;
