@@ -57,6 +57,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     conversionStatuses: Checkbox[] = [];
     deviceTypes: Checkbox[] = [];
 
+    readonly isDirectDownload: boolean = true;
+
     constructor(
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
@@ -96,7 +98,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.conditions = new ConversionReportConditions( fromDate, toDate );
     }
 
-    showReport(): void {
+    showReport( isDirectDownload: boolean = false ): void {
         this.isLoading = true;
         this.isFailed = false;
 
@@ -112,8 +114,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             (conversionReports: ConversionReport[]) => {
                 this.conversionReports = conversionReports;
                 this.totalItems = this.conversionReports.length;
-                this.setPage(1);
                 this.isLoading = false;
+                isDirectDownload ? this.exportConversionReportDataToCSV() : this.setPage( 1 );
             },
             error => {
                 this.currentPageData = [];

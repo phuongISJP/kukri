@@ -103,21 +103,21 @@ class MockPublisherAgencyService {
 
 describe('ConversionReportComponent Test', () => {
   let underTest: ConversionReportComponent;
-  let mockDateRangePickerService = new MockDateRangePickerService();
-  let mockMomentService = new MockMomentService();
-  let mockLocalizationService = new MockLocalizationService();
-  let mockFileService = new MockFileService();
-  let mockCheckboxService = new MockCheckboxService();
-  let mockCheckboxFilterPipe = new MockCheckboxFilterPipe();
-  let mockItemValuesPipe = new MockItemValuesPipe();
-  let mockMerchantAccountService = new MockMerchantAccountService();
-  let mockPublisherAccountService = new MockPublisherAccountService();
-  let mockCampaignService = new MockCampaignService();
-  let mockSiteService = new MockSiteService();
-  let mockReportService = new MockReportService();
-  let mockGoogleChartsService = new MockGoogleChartsService();
-  let mockCategoryService = new MockCategoryService();
-  let mockPublisherAgencyService = new MockPublisherAgencyService();
+  const mockDateRangePickerService = new MockDateRangePickerService();
+  const mockMomentService = new MockMomentService();
+  const mockLocalizationService = new MockLocalizationService();
+  const mockFileService = new MockFileService();
+  const mockCheckboxService = new MockCheckboxService();
+  const mockCheckboxFilterPipe = new MockCheckboxFilterPipe();
+  const mockItemValuesPipe = new MockItemValuesPipe();
+  const mockMerchantAccountService = new MockMerchantAccountService();
+  const mockPublisherAccountService = new MockPublisherAccountService();
+  const mockCampaignService = new MockCampaignService();
+  const mockSiteService = new MockSiteService();
+  const mockReportService = new MockReportService();
+  const mockGoogleChartsService = new MockGoogleChartsService();
+  const mockCategoryService = new MockCategoryService();
+  const mockPublisherAgencyService = new MockPublisherAgencyService();
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -161,9 +161,9 @@ describe('ConversionReportComponent Test', () => {
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
       // given
-      let startDateOfThisMonth = '1538319600000'
-      let fromDate = '2018-10-01';
-      let toDate = '2018-10-17';
+      const startDateOfThisMonth = '1538319600000'
+      const fromDate = '2018-10-01';
+      const toDate = '2018-10-17';
       spyOn(mockMomentService, 'getMomentStartDateOfThisMonth').and.returnValue(startDateOfThisMonth);
       spyOn(mockMomentService, 'formatDate').and.returnValue(fromDate);
       spyOn(mockMomentService, 'getDateToday').and.returnValue(toDate);
@@ -182,11 +182,11 @@ describe('ConversionReportComponent Test', () => {
 
   it('Method ngOnInit SHOULD set report items WHEN called', () => {
       // given
-      let checkboxes = [new Checkbox('a', true)];
-      let fromDate = '2018-01-01';
-      let toDate = '2018-01-31';
-      let dailyReportMaxDays = 180;
-      let conditions = new ConversionReportConditions(fromDate, toDate);
+      const checkboxes = [new Checkbox('a', true)];
+      const fromDate = '2018-01-01';
+      const toDate = '2018-01-31';
+      const dailyReportMaxDays = 180;
+      const conditions = new ConversionReportConditions(fromDate, toDate);
       spyOn(underTest, 'getConditions').and.returnValue(conditions);
       spyOn(underTest, 'initConditions').and.stub();
       spyOn(underTest, 'initDateRangePicker').and.stub();
@@ -208,7 +208,7 @@ describe('ConversionReportComponent Test', () => {
 
   it('Method toggleConversion SHOULD set correct data WHEN given difference value with selectedConversionIndex', () => {
       // given
-      let expected = 'index1';
+      const expected = 'index1';
 
       // when
       underTest.toggleConversion(expected);
@@ -220,8 +220,8 @@ describe('ConversionReportComponent Test', () => {
   it('Method toggleConversion SHOULD set empty WHEN given same value with selectedConversionIndex', () => {
       // given
       underTest.selectedConversionIndex = 'index1';
-      let targetConversionIndex = 'index1';
-      let expected = '';
+      const targetConversionIndex = 'index1';
+      const expected = '';
 
       // when
       underTest.toggleConversion(targetConversionIndex);
@@ -232,7 +232,7 @@ describe('ConversionReportComponent Test', () => {
 
   it('Method setTablePageSize SHOULD set correct data WHEN called', () => {
       // given
-      let expected = 15;
+      const expected = 15;
       spyOn(underTest, 'setPage').and.stub();
 
       // when
@@ -245,7 +245,7 @@ describe('ConversionReportComponent Test', () => {
 
   it('Method setPage SHOULD set correct data WHEN called', () => {
       // given
-      let expected = 15;
+      const expected = 15;
       spyOn(underTest, 'setCurrentPageData').and.stub();
 
       // when
@@ -260,15 +260,15 @@ describe('ConversionReportComponent Test', () => {
       // given
       underTest.currentPage = 2;
       underTest.currentPageSize = 2;
-      let conversion1 = new ConversionReport();
+      const conversion1 = new ConversionReport();
       conversion1.conversionId = 1;
-      let conversion2 = new ConversionReport();
+      const conversion2 = new ConversionReport();
       conversion2.conversionId = 2;
-      let conversion3 = new ConversionReport();
+      const conversion3 = new ConversionReport();
       conversion3.conversionId = 3;
-      let conversion4 = new ConversionReport();
+      const conversion4 = new ConversionReport();
       conversion4.conversionId = 4;
-      let conversion5 = new ConversionReport();
+      const conversion5 = new ConversionReport();
       conversion5.conversionId = 5;
       underTest.conversionReports = [conversion1, conversion2, conversion3, conversion4,
                                      conversion5];
@@ -282,7 +282,7 @@ describe('ConversionReportComponent Test', () => {
 
   it('Method pageChanged SHOULD call set page WHEN called', () => {
       // given
-      let event = { currentPage: 10 };
+      const event = { currentPage: 10 };
       spyOn(underTest, 'setPage').and.stub();
 
       // when
@@ -294,12 +294,12 @@ describe('ConversionReportComponent Test', () => {
 
   it('Method exportConversionReportDataToCSV SHOULD call downloadCSVFile WHEN called', () => {
       // given
-      let fromDate = '2018-01-01';
-      let toDate = '2018-01-02';
-      let fileName = 'ConversionReport_2018-01-01-2018-01-02';
-      let conditions: ConversionReportConditions = new ConversionReportConditions(fromDate, toDate);
-      let dataWithFlattenedParameters: { [index: number]: Object } = ['test'];
-      let dataForExport: { [index: number]: Object } = ['dataForExport'];
+      const fromDate = '2018-01-01';
+      const toDate = '2018-01-02';
+      const fileName = 'ConversionReport_2018-01-01-2018-01-02';
+      const conditions: ConversionReportConditions = new ConversionReportConditions(fromDate, toDate);
+      const dataWithFlattenedParameters: { [index: number]: Object } = ['test'];
+      const dataForExport: { [index: number]: Object } = ['dataForExport'];
       let conversionReports: ConversionReport[];
       spyOn(underTest, 'getConditions').and.returnValue(conditions);
       spyOn(underTest, 'addAllParametersNameToHeader').and.stub();
@@ -320,14 +320,14 @@ describe('ConversionReportComponent Test', () => {
 
   it('Method addAllParametersNameToHeader SHOULD set correct data WHEN called', () => {
       // given
-      let parameters1: Item[] = [new Item('c1', 'v1')];
-      let parameters3: Item[] = [new Item('c3-1', 'v3-1'), new Item('c3-2', 'v3-2')];
-      let conversion1 = new ConversionReport();
+      const parameters1: Item[] = [new Item('c1', 'v1')];
+      const parameters3: Item[] = [new Item('c3-1', 'v3-1'), new Item('c3-2', 'v3-2')];
+      const conversion1 = new ConversionReport();
       conversion1.conversionId = 1;
       conversion1.parameters = parameters1;
-      let conversion2 = new ConversionReport();
+      const conversion2 = new ConversionReport();
       conversion2.conversionId = 2;
-      let conversion3 = new ConversionReport();
+      const conversion3 = new ConversionReport();
       conversion3.conversionId = 3;
       conversion3.parameters = parameters3;
 
@@ -378,21 +378,21 @@ describe('ConversionReportComponent Test', () => {
 
   it('Method flattenParametersOf SHOULD return correct data WHEN called', () => {
       // given
-      let parameters1: Item[] = [new Item('c1', 'v1')];
-      let parameters3: Item[] = [new Item('c3-1', 'v3-1'), new Item('c3-2', 'v3-2')];
-      let conversion1 = new ConversionReport();
+      const parameters1: Item[] = [new Item('c1', 'v1')];
+      const parameters3: Item[] = [new Item('c3-1', 'v3-1'), new Item('c3-2', 'v3-2')];
+      const conversion1 = new ConversionReport();
       conversion1.conversionId = 1;
       conversion1.parameters = parameters1;
-      let conversion2 = new ConversionReport();
+      const conversion2 = new ConversionReport();
       conversion2.conversionId = 2;
-      let conversion3 = new ConversionReport();
+      const conversion3 = new ConversionReport();
       conversion3.conversionId = 3;
       conversion3.parameters = parameters3;
 
       spyOn(underTest, 'convertReportItem').and.returnValue('ConvertedValue');
 
       // when
-      let actual = underTest.flattenParametersOf([conversion1, conversion2, conversion3]);
+      const actual = underTest.flattenParametersOf([conversion1, conversion2, conversion3]);
 
       // then
       expect(actual).toEqual([{c1:'v1', conversionId:'ConvertedValue'}, {conversionId:'ConvertedValue'},
@@ -404,11 +404,11 @@ describe('ConversionReportComponent Test', () => {
 
   it('Method convertReportItem SHOULD return the value converted by conversionStatusName WHEN given column name is status', () => {
       // given
-      let conversion = new ConversionReport();
+      const conversion = new ConversionReport();
       conversion.status='APPROVED';
 
       // when
-      let actual = underTest.convertReportItem(conversion, 'status');
+      const actual = underTest.convertReportItem(conversion, 'status');
 
       // then
       expect(actual).toEqual('Approved');
@@ -416,11 +416,11 @@ describe('ConversionReportComponent Test', () => {
 
   it('Method convertReportItem SHOULD return the value converted by deviceTypeNames WHEN given column name is deviceType', () => {
       // given
-      let conversion = new ConversionReport();
+      const conversion = new ConversionReport();
       conversion.deviceType='UNKNOWN';
 
       // when
-      let actual = underTest.convertReportItem(conversion, 'deviceType');
+      const actual = underTest.convertReportItem(conversion, 'deviceType');
 
       // then
       expect(actual).toEqual('Unknown');
@@ -428,11 +428,11 @@ describe('ConversionReportComponent Test', () => {
 
   it('Method convertReportItem SHOULD return conversion data WHEN given column name is not status and deviceType', () => {
       // given
-      let conversion = new ConversionReport();
+      const conversion = new ConversionReport();
       conversion.conversionId=1;
 
       // when
-      let actual = underTest.convertReportItem(conversion, 'conversionId');
+      const actual = underTest.convertReportItem(conversion, 'conversionId');
 
       // then
       expect(actual).toBe(1);
@@ -440,19 +440,19 @@ describe('ConversionReportComponent Test', () => {
 
   it('Method addHeadersToExportData SHOULD return correct data WHEN called', () => {
       // given
-      let parameters1: Item[] = [new Item('c1', 'v1')];
-      let parameters3: Item[] = [new Item('c3-1', 'v3-1'), new Item('c3-2', 'v3-2')];
-      let conversion1 = new ConversionReport();
+      const parameters1: Item[] = [new Item('c1', 'v1')];
+      const parameters3: Item[] = [new Item('c3-1', 'v3-1'), new Item('c3-2', 'v3-2')];
+      const conversion1 = new ConversionReport();
       conversion1.conversionId = 1;
       conversion1.parameters = parameters1;
-      let conversion2 = new ConversionReport();
+      const conversion2 = new ConversionReport();
       conversion2.conversionId = 2;
-      let conversion3 = new ConversionReport();
+      const conversion3 = new ConversionReport();
       conversion3.conversionId = 3;
       conversion3.parameters = parameters3;
 
       // when
-      let actual = underTest.addHeadersToExportData([{conversionId:1, c1:'v1'}, {conversionId:2},
+      const actual = underTest.addHeadersToExportData([{conversionId:1, c1:'v1'}, {conversionId:2},
               {conversionId:3, 'c3-1':'v3-1', 'c3-2':'v3-2'}],
               {conversionId:'Seq Number', c1:'c1', 'c3-1': 'c3-1', 'c3-2':'c3-2'});
 
@@ -473,16 +473,17 @@ describe('ConversionReportComponent Test', () => {
       expect(actual[3]['c3-2']).toBe('v3-2');
   });
 
-  it('Method showReport SHOULD set correct conversion data WHEN not occurred error', () => {
+  it('Method showReport SHOULD set correct conversion data WHEN not occurred error and isDirectDownload is not set', () => {
       // given
-      let conditions = createConversionReportConditions();
+      const conditions = createConversionReportConditions();
       setSelectedItems();
       spyOn(mockCheckboxFilterPipe, 'transform').and.callThrough();
       spyOn(mockItemValuesPipe, 'transform').and.callThrough();
 
-      let conversionReports: ConversionReport[] = [new ConversionReport(), new ConversionReport()];
+      const conversionReports: ConversionReport[] = [new ConversionReport(), new ConversionReport()];
       spyOn(mockReportService, 'getConversionReport').and.returnValue(Observable.of(conversionReports));
       spyOn(underTest, 'setPage').and.stub();
+      spyOn( underTest, 'exportConversionReportDataToCSV' ).and.stub();
 
       // when
       underTest.showReport();
@@ -491,6 +492,7 @@ describe('ConversionReportComponent Test', () => {
       expect(underTest.conversionReports).toEqual(conversionReports);
       expect(underTest.totalItems).toBe(2);
       expect(underTest.setPage).toHaveBeenCalled();
+      expect(underTest.exportConversionReportDataToCSV).not.toHaveBeenCalled();
       expect(underTest.isLoading).toBe(false);
 
       verifyMockItemValuesPipeTransform();
@@ -499,13 +501,42 @@ describe('ConversionReportComponent Test', () => {
       expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions );
   });
 
+  it( 'Method showReport SHOULD set correct conversion data WHEN not occurred error and isDirectDownload is set to true', () => {
+      // given
+      const conditions = createConversionReportConditions();
+      setSelectedItems();
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+
+      const conversionReports: ConversionReport[] = [new ConversionReport(), new ConversionReport()];
+      spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.of( conversionReports ) );
+      spyOn( underTest, 'setPage' ).and.stub();
+      spyOn( underTest, 'exportConversionReportDataToCSV' ).and.stub();
+      const isDirectDownload = true;
+
+      // when
+      underTest.showReport(isDirectDownload);
+
+      // then
+      expect( underTest.conversionReports ).toEqual( conversionReports );
+      expect( underTest.totalItems ).toBe( 2 );
+      expect( underTest.setPage ).not.toHaveBeenCalled();
+      expect( underTest.exportConversionReportDataToCSV ).toHaveBeenCalled();
+      expect( underTest.isLoading ).toBe( false );
+
+      verifyMockItemValuesPipeTransform();
+      verifyMockCheckboxFilterPipeTransform();
+      assertSelectedSearchConditions();
+      expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions );
+  } );
+
   it('Method showReport SHOULD set true on failed WHEN occurred error and error instance is Error', () => {
       // given
-      let conditions = createConversionReportConditions();
+      const conditions = createConversionReportConditions();
       setSelectedItems();
       spyOn(mockItemValuesPipe, 'transform').and.callThrough();
       spyOn(mockCheckboxFilterPipe, 'transform').and.callThrough();
-      let error = new Error();
+      const error = new Error();
       spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( error ) );
       spyOn( underTest, 'processError' ).and.callThrough();
 
@@ -524,11 +555,11 @@ describe('ConversionReportComponent Test', () => {
 
   it('Method showReport SHOULD set true on failed WHEN occurred error and error instance is Response and error status is 404', () => {
       // given
-      let conditions = createConversionReportConditions();
+      const conditions = createConversionReportConditions();
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let response = new Response( new ResponseOptions() );
+      const response = new Response( new ResponseOptions() );
       response.status = 404;
       spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( response ) );
       spyOn( underTest, 'processError' ).and.callThrough();
@@ -548,11 +579,11 @@ describe('ConversionReportComponent Test', () => {
 
   it('Method showReport SHOULD set true on failed WHEN occurred error and error instance is Response and error status is 500', () => {
       // given
-      let conditions = createConversionReportConditions();
+      const conditions = createConversionReportConditions();
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let response = new Response( new ResponseOptions() );
+      const response = new Response( new ResponseOptions() );
       response.status = 500;
       spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( response ) );
       spyOn( underTest, 'processError' ).and.callThrough();
@@ -571,23 +602,23 @@ describe('ConversionReportComponent Test', () => {
   });
 
   function createConversionReportConditions(): ConversionReportConditions {
-      let conditions = new ConversionReportConditions( '2018-01-01', '2018-01-01' );
+      const conditions = new ConversionReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
       return conditions;
   }
 
   function setSelectedItems(): void {
-      let selectedStatuses: Checkbox[] = [new Checkbox('APPROVED', true)];
+      const selectedStatuses: Checkbox[] = [new Checkbox('APPROVED', true)];
       underTest.conversionStatuses = selectedStatuses;
-      let selectedDeviceTypes: Checkbox[] = [];
+      const selectedDeviceTypes: Checkbox[] = [];
       underTest.deviceTypes = selectedDeviceTypes;
-      let selectedMerchants = [new Item('', '1')];
+      const selectedMerchants = [new Item('', '1')];
       underTest.selectedMerchantNames = selectedMerchants;
-      let selectedPublishers = [new Item('', '2')];
+      const selectedPublishers = [new Item('', '2')];
       underTest.selectedPublisherNames = selectedPublishers;
-      let selectedCampaigns = [new Item('', '3')];
+      const selectedCampaigns = [new Item('', '3')];
       underTest.selectedCampaignNames = selectedCampaigns;
-      let selectedSites = [new Item('', '4')];
+      const selectedSites = [new Item('', '4')];
       underTest.selectedSiteNames = selectedSites;
   }
 
