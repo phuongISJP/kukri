@@ -337,7 +337,7 @@ describe( 'ConversionReportComponent Test', () => {
         // then
         expect( underTest.exportHeaders['conversionId'] ).toBe( 'Conversion ID' );
         expect( underTest.exportHeaders['status'] ).toBe( 'Status' );
-        expect( underTest.exportHeaders['transactionId'] ).toBe( 'Transaction ID' );
+        expect( underTest.exportHeaders['verificationId'] ).toBe( 'Transaction ID' );
         expect( underTest.exportHeaders['clickTime'] ).toBe( 'Click Time' );
         expect( underTest.exportHeaders['conversionTime'] ).toBe( 'Conversion Time' );
         expect( underTest.exportHeaders['confirmationTime'] ).toBe( 'Confirmation Time' );
@@ -473,7 +473,7 @@ describe( 'ConversionReportComponent Test', () => {
         expect( actual[3]['c3-2'] ).toBe( 'v3-2' );
     } );
 
-    it( 'Method showReport SHOULD set correct conversion data WHEN not occurred error and isDirectDownload is not set', () => {
+    it( 'Method showReport SHOULD set correct conversion data WHEN not occurred error', () => {
         // given
         const conditions = createConversionReportConditions();
         setSelectedItems();
@@ -483,7 +483,6 @@ describe( 'ConversionReportComponent Test', () => {
         const conversionReports: ConversionReport[] = [new ConversionReport(), new ConversionReport()];
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.of( conversionReports ) );
         spyOn( underTest, 'setPage' ).and.stub();
-        spyOn( underTest, 'exportConversionReportDataToCSV' ).and.stub();
 
         // when
         underTest.showReport();
@@ -492,7 +491,6 @@ describe( 'ConversionReportComponent Test', () => {
         expect( underTest.conversionReports ).toEqual( conversionReports );
         expect( underTest.totalItems ).toBe( 2 );
         expect( underTest.setPage ).toHaveBeenCalled();
-        expect( underTest.exportConversionReportDataToCSV ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
 
         verifyMockItemValuesPipeTransform();

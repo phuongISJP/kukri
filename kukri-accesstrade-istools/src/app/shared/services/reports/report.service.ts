@@ -47,7 +47,7 @@ export class ReportService {
 
         this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSites, parameters );
 
-        this.createTransactionIdsParameter( conditions.transactionIds, parameters );
+        this.createVerificationIdsParameter( conditions.verificationIds, parameters );
 
         this.createProductIdsParameter( conditions.productIds, parameters );
 
@@ -285,14 +285,14 @@ export class ReportService {
     }
 
     /**
-     * Create transaction IDs parameter
-     * @param {string} transactionIds - the transaction IDs
+     * Create verification IDs parameter
+     * @param {string} verificationIds - the verification IDs
      * @param {string[]} parameters - the collected parameters
      */
-    createTransactionIdsParameter( transactionIds: string, parameters: string[] ): void {
-        if ( transactionIds && transactionIds.length > 0 ) {
-            let formattedTransactionIds = transactionIds.replace( /\n/gi, apiParamValueSeparator );
-            parameters.push( `transactionIds=${formattedTransactionIds}` );
+    createVerificationIdsParameter( verificationIds: string, parameters: string[] ): void {
+        if ( verificationIds && verificationIds.length > 0 ) {
+            let formattedVerificationIds = verificationIds.replace( /\n/gi, apiParamValueSeparator );
+            parameters.push( `verificationIds=${formattedVerificationIds}` );
         }
     }
 
