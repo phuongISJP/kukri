@@ -151,7 +151,7 @@ describe('LocalizationService Test', () => {
       let value1 = 'value1';
       let key2 = 'key2';
       let value2 = 'value2';
-      let expected = 'key1';
+      let expected = 'key2';
       localStorage.setItem(key1, value1);
       localStorage.setItem(key2, value2);
 
