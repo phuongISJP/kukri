@@ -378,27 +378,27 @@ describe('ReportService Test', () => {
       expect( parameters ).toEqual( expectedParameters );
   });
 
-  it('Method createTransactionIdsParameter SHOULD create correct parameters WHEN given transaction IDs', () => {
+  it('Method createVerificationIdsParameter SHOULD create correct parameters WHEN given verification IDs', () => {
       // given
-      let transactionIds = '1\n2\n3';
+      let verificationIds = '1\n2\n3';
       let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'transactionIds=1|2|3' ];
+      let expectedParameters: string[] = [ 'verificationIds=1|2|3' ];
 
       // when
-      underTest.createTransactionIdsParameter( transactionIds, parameters );
+      underTest.createVerificationIdsParameter( verificationIds, parameters );
 
       // then
       expect( parameters ).toEqual( expectedParameters );
   });
 
-  it('Method createTransactionIdsParameter SHOULD create empty parameters WHEN given empty transaction IDs', () => {
+  it('Method createVerificationIdsParameter SHOULD create empty parameters WHEN given empty verification IDs', () => {
       // given
-      let transactionIds = '';
+      let verificationIds = '';
       let parameters: string[] = [];
       let expectedParameters: string[] = [];
 
       // when
-      underTest.createTransactionIdsParameter( transactionIds, parameters );
+      underTest.createVerificationIdsParameter( verificationIds, parameters );
 
       // then
       expect( parameters ).toEqual( expectedParameters );
@@ -722,7 +722,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createPublisherIdsParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createSiteIdsParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createTransactionIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createVerificationIdsParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createProductIdsParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createCreativeIdsParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createResultIdsParameter' ).and.returnValue( parameters );
@@ -745,7 +745,7 @@ describe('ReportService Test', () => {
       expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, selectedPublishers, parameters );
       expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, selectedCampaigns, parameters );
       expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, selectedSites, parameters );
-      expect( underTest.createTransactionIdsParameter ).toHaveBeenCalledWith( conditions.transactionIds, parameters );
+      expect( underTest.createVerificationIdsParameter ).toHaveBeenCalledWith( conditions.verificationIds, parameters );
       expect( underTest.createProductIdsParameter ).toHaveBeenCalledWith( conditions.productIds, parameters );
       expect( underTest.createCreativeIdsParameter ).toHaveBeenCalledWith( conditions.creativeIds, parameters );
       expect( underTest.createResultIdsParameter ).toHaveBeenCalledWith( conditions.resultIds, parameters );
@@ -794,7 +794,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createPublisherIdsParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createSiteIdsParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createTransactionIdsParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createVerificationIdsParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createProductIdsParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createCreativeIdsParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createResultIdsParameter' ).and.returnValue( parameters );
@@ -816,7 +816,7 @@ describe('ReportService Test', () => {
       expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, selectedPublishers, parameters );
       expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, selectedCampaigns, parameters );
       expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, selectedSites, parameters );
-      expect( underTest.createTransactionIdsParameter ).toHaveBeenCalledWith( conditions.transactionIds, parameters );
+      expect( underTest.createVerificationIdsParameter ).toHaveBeenCalledWith( conditions.verificationIds, parameters );
       expect( underTest.createProductIdsParameter ).toHaveBeenCalledWith( conditions.productIds, parameters );
       expect( underTest.createCreativeIdsParameter ).toHaveBeenCalledWith( conditions.creativeIds, parameters );
       expect( underTest.createResultIdsParameter ).toHaveBeenCalledWith( conditions.resultIds, parameters );

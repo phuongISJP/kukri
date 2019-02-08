@@ -4,7 +4,7 @@ export class ConversionReport {
 
     public conversionId: number;
     public status: string;
-    public transactionId: string;
+    public verificationId: string;
     public clickTime: Date;
     public conversionTime: Date;
     public confirmationTime: Date;

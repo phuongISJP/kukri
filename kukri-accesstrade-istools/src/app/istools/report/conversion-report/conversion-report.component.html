@@ -121,7 +121,7 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Transaction ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea name="transactionId" class="form-control resize-v overflow-auto" placeholder="Transaction ID" [(ngModel)]="conditions.transactionIds"></textarea>
+                            <textarea name="verificationId" class="form-control resize-v overflow-auto" placeholder="Transaction ID" [(ngModel)]="conditions.verificationIds"></textarea>
                         </div>
                         <label class="col-md-1 control-label">{{"Creative ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
@@ -259,7 +259,7 @@
                             <tr>
                                 <td class="text-left">{{conversionReport.conversionId}}</td>
                                 <td class="text-left">{{conversionStatusNames[conversionReport.status]}}</td>
-                                <td class="text-left">{{conversionReport.transactionId}}</td>
+                                <td class="text-left">{{conversionReport.verificationId}}</td>
                                 <td class="text-left">{{conversionReport.clickTime}}</td>
                                 <td class="text-left">{{conversionReport.conversionTime}}</td>
                                 <td class="text-left">{{conversionReport.confirmationTime}}</td>
