@@ -14,7 +14,7 @@ export class ConversionReportConditions {
     public selectedCampaigns: string;
     public siteIds: string;
     public selectedSites: string;
-    public transactionIds: string;
+    public verificationIds: string;
     public productIds: string;
     public creativeIds: string;
     public resultIds: string;

@@ -337,7 +337,7 @@ describe('ConversionReportComponent Test', () => {
       // then
       expect(underTest.exportHeaders['conversionId']).toBe('Conversion ID');
       expect(underTest.exportHeaders['status']).toBe('Status');
-      expect(underTest.exportHeaders['transactionId']).toBe('Transaction ID');
+      expect(underTest.exportHeaders['verificationId']).toBe('Transaction ID');
       expect(underTest.exportHeaders['clickTime']).toBe('Click Time');
       expect(underTest.exportHeaders['conversionTime']).toBe('Conversion Time');
       expect(underTest.exportHeaders['confirmationTime']).toBe('Confirmation Time');

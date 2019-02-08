@@ -1,7 +1,7 @@
 export enum exportConversionHeaderKeys {
     conversionId,
     status,
-    transactionId,
+    verificationId,
     clickTime,
     conversionTime,
     confirmationTime,
@@ -40,7 +40,7 @@ export enum exportConversionHeaderKeys {
 export const fixedExportHeaders: { [key: string]: string } = {
     [exportConversionHeaderKeys[exportConversionHeaderKeys.conversionId]]: 'Conversion ID',
     [exportConversionHeaderKeys[exportConversionHeaderKeys.status]]: 'Status',
-    [exportConversionHeaderKeys[exportConversionHeaderKeys.transactionId]]: 'Transaction ID',
+    [exportConversionHeaderKeys[exportConversionHeaderKeys.verificationId]]: 'Transaction ID',
     [exportConversionHeaderKeys[exportConversionHeaderKeys.clickTime]]: 'Click Time',
     [exportConversionHeaderKeys[exportConversionHeaderKeys.conversionTime]]: 'Conversion Time',
     [exportConversionHeaderKeys[exportConversionHeaderKeys.confirmationTime]]: 'Confirmation Time',
