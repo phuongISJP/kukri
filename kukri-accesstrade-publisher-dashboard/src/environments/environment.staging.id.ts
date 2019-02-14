@@ -2,7 +2,6 @@ export module env {
     export const isProduction: boolean = true;
     export const apiUrl: string = 'https://gurkha-staging.accesstrade.co.id';
     export const countryCode: string = 'ID';
-    export const currencyCode: string = 'IDR';
     export const googleAnalyticsTrackingId: string = 'UA-98899313-1';
     export const isBankPassbookEnabled: boolean = false;
     export const isIdCardEnabled: boolean = false;

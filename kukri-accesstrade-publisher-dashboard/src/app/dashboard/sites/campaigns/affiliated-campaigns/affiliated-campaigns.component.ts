@@ -3,15 +3,17 @@ import { Campaign } from '../../../../shared/models';
 import {
     CampaignService,
     CampaignTabService,
+    CountryService,
     SiteService
 } from '../../../../shared/services';
 import { campaignTab } from '../../../../shared/constants';
+import { CampaignSearchBaseComponent } from "../campaign-base";
 
 @Component( {
     templateUrl: 'affiliated-campaigns.component.html'
 })
 
-export class AffiliatedCampaignsComponent {
+export class AffiliatedCampaignsComponent extends CampaignSearchBaseComponent {
     campaignTab: any = campaignTab;
     campaigns: Campaign[];
     keyword: string;
@@ -20,7 +22,8 @@ export class AffiliatedCampaignsComponent {
     readonly isAffiliated: boolean = true;
 
     constructor( private campaignService: CampaignService, private siteService: SiteService,
-                 private campaignTabService: CampaignTabService ) {
+            protected campaignTabService: CampaignTabService, protected countryService: CountryService ) {
+        super( campaignTabService, countryService );
     }
 
     ngOnInit() {
@@ -29,6 +32,7 @@ export class AffiliatedCampaignsComponent {
         this.campaignService.listAffiliatedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
             ( campaigns: Campaign[] ) => {
                 this.campaigns = campaigns;
+                this.setCurrency();
                 this.isLoading = false;
             },
             error => {
@@ -37,9 +41,4 @@ export class AffiliatedCampaignsComponent {
             }
         );
     }
-
-    showCampaign( id: number, name: string, tab: string ) {
-        this.campaignTabService.selectCampaign( id, name, tab, this.isAffiliated );
-    }
-
 }
