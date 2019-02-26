@@ -95,6 +95,8 @@ export class ReportService {
 
         this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
 
+        this.createSelectedCountryCode( conditions.selectedCountryCode, parameters );
+
         return this.apiService.getData( `/v1/staff/reports/campaign?${parameters.join( apiParamSeparator )}` );
     }
 
@@ -410,6 +412,20 @@ export class ReportService {
         if ( selectedCampaignStatuses && selectedCampaignStatuses.length > 0 ) {
             let formattedCampaignStatuses: string = this.checkboxNamesPipe.transform( selectedCampaignStatuses, apiParamValueSeparator );
             parameters.push( `campaignStatuses=${formattedCampaignStatuses}` );
+        }
+    }
+
+    /**
+     * Create selected country code parameter.
+     *
+     * @param {string} selectedCountryCode
+     *          given country code
+     * @param {string[]} parameters
+     *          the collected parameters
+     */
+    createSelectedCountryCode( selectedCountryCode: string, parameters: string[] ) {
+        if ( selectedCountryCode && selectedCountryCode.length > 0 ) {
+            parameters.push( `countryCode=${selectedCountryCode}` );
         }
     }
 

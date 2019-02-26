@@ -24,7 +24,7 @@ describe( 'Permission Test', () => {
         underTest = permissionService;
     } ) );
 
-    it( "Method isAllCountryDataAccessPermitted SHOULD return the correct WHEN called", () => {
+    it( "Method isAllCountryDataAccessPermitted SHOULD return the correct value WHEN called", () => {
         // given
         let expected = "Result";
 
