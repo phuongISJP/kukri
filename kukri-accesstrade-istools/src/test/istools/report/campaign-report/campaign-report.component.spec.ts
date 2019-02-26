@@ -1,34 +1,35 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import {
-    CampaignReportComponent,
-    DateRangePickerService,
-    MomentService,
-    LocalizationService,
-    FileService,
-    CheckboxService,
-    CheckboxFilterPipe,
-    MerchantAccountService,
-    PublisherAccountService,
-    CampaignService,
-    SiteService,
-    ReportService,
-    Checkbox,
-    CampaignReportConditions,
     CampaignReport,
-    Item,
-    GoogleChartsService,
-    GoogleTableOptions,
-    googleChartsTable,
+    CampaignReportComponent,
+    CampaignReportConditions,
     CampaignReportItem,
-    campaignReportTableColumnNamesByConversionDate,
     campaignReportTableColumnNamesByConfirmationDate,
-    periodBase,
-    exportFileLocalizationNames,
+    campaignReportTableColumnNamesByConversionDate,
+    CampaignService,
     CategoryService,
-    ItemValuesPipe,
+    Checkbox,
+    CheckboxFilterPipe,
+    CheckboxService,
+    DateRangePickerService,
+    exportFileLocalizationNames,
+    FileService,
+    GoogleChartsService,
+    googleChartsTable,
+    GoogleTableOptions,
+    Item,
     ItemGroup,
-    PublisherAgencyService
+    ItemValuesPipe,
+    LocalizationService,
+    MerchantAccountService,
+    MomentService,
+    periodBase,
+    PermissionService,
+    PublisherAccountService,
+    PublisherAgencyService,
+    ReportService,
+    SiteService
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 
@@ -110,6 +111,10 @@ class MockPublisherAgencyService {
 
 };
 
+class MockPermissionService {
+
+}
+
 describe('CampaignReportComponent Test', () => {
   let underTest: CampaignReportComponent;
   let mockDateRangePickerService = new MockDateRangePickerService();
@@ -127,6 +132,7 @@ describe('CampaignReportComponent Test', () => {
   let mockCategoryService = new MockCategoryService();
   let mockItemValuesPipe = new MockItemValuesPipe();
   let mockPublisherAgencyService = new MockPublisherAgencyService();
+  let mockPermissionService = new MockPermissionService();
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -145,7 +151,8 @@ describe('CampaignReportComponent Test', () => {
             { provide: GoogleChartsService, useValue: mockGoogleChartsService },
             { provide: CategoryService, useValue: mockCategoryService },
             { provide: ItemValuesPipe, useValue: mockItemValuesPipe },
-            { provide: PublisherAgencyService, useValue: mockPublisherAgencyService }
+            { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
+            { provide: PermissionService, useValue: mockPermissionService }
             ]
     });
   });
@@ -169,12 +176,13 @@ describe('CampaignReportComponent Test', () => {
           googleChartsService: GoogleChartsService,
           categoryService: CategoryService,
           itemValuesPipe: ItemValuesPipe,
-          publisherAgencyService: PublisherAgencyService ) => {
+          publisherAgencyService: PublisherAgencyService,
+          permissionService: PermissionService ) => {
               underTest = new CampaignReportComponent( dateRangePickerService, momentService,
                   localizationService, fileService, checkboxService, checkboxFilterPipe,
                   merchantAccountService, publisherAccountService, campaignService,
                   siteService, reportService, googleChartsService, categoryService,
-                  publisherAgencyService, itemValuesPipe );
+                  publisherAgencyService, itemValuesPipe, permissionService );
   }));
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -217,6 +225,7 @@ describe('CampaignReportComponent Test', () => {
       underTest.conditions = new CampaignReportConditions( fromDate, toDate );
       spyOn( underTest, 'initConditions' ).and.stub();
       spyOn( underTest, 'initDateRangePicker' ).and.stub();
+      spyOn( underTest, 'checkAllCountryDataAccessPermitted' ).and.stub();
       spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
 
       // when
@@ -226,6 +235,7 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.initConditions ).toHaveBeenCalled();
       expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, days );
       expect( mockCheckboxService.initCheckboxes ).toHaveBeenCalledTimes( 1 );
+      expect( underTest.checkAllCountryDataAccessPermitted ).toHaveBeenCalledTimes( 1 );
       expect( underTest.conversionStatuses ).toEqual( checkboxes );
   });
 

@@ -12,22 +12,23 @@ import {
     GoogleChartsService,
     googleChartsTable,
     GoogleTableOptions,
+    Item,
+    ItemValuesPipe,
     LocalizationService,
     MerchantAccountService,
     MomentService,
+    notSelectedItem,
     periodBase,
+    PermissionService,
     PublisherAccountService,
-    SiteReport,
-    SiteReportConditions,
-    SiteReportItem,
+    PublisherAgencyService,
     reportHeaderByConfirmationDate,
     reportHeaderByConversionDate,
     ReportService,
-    ItemValuesPipe,
-    Item,
-    SiteService,
-    PublisherAgencyService,
-    notSelectedItem
+    SiteReport,
+    SiteReportConditions,
+    SiteReportItem,
+    SiteService
 } from '../../../../app';
 import { SiteReportComponent } from "../../../../app/istools/report/site-report/site-report.component";
 import { Response, ResponseOptions } from "@angular/http";
@@ -108,6 +109,10 @@ class MockPublisherAgencyService {
 
 };
 
+class MockPermissionService {
+
+}
+
 describe('SiteReportComponent Test', () => {
   let underTest: SiteReportComponent;
   let mockDateRangePickerService = new MockDateRangePickerService();
@@ -125,6 +130,7 @@ describe('SiteReportComponent Test', () => {
   let mockGoogleChartsService = new MockGoogleChartsService();
   let mockItemValuesPipe = new MockItemValuesPipe();
   let mockPublisherAgencyService = new MockPublisherAgencyService();
+  let mockPermissionService = new MockPermissionService();
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -143,23 +149,25 @@ describe('SiteReportComponent Test', () => {
             { provide: CategoryService, useValue: mockCategoryService },
             { provide: GoogleChartsService, useValue: mockGoogleChartsService },
             { provide: ItemValuesPipe, useValue: mockItemValuesPipe },
-            { provide: PublisherAgencyService, useValue: mockPublisherAgencyService }
+            { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
+            { provide: PermissionService, useValue: mockPermissionService }
             ]
     });
   });
 
-  beforeEach( inject( [DateRangePickerService, MomentService, LocalizationService,
-      FileService, CheckboxFilterPipe,
-      MerchantAccountService, PublisherAccountService,
-      CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService, CheckboxService, ItemValuesPipe],
-      ( dateRangePickerService: DateRangePickerService, momentService: MomentService, localizationService: LocalizationService,
+    beforeEach( inject( [ DateRangePickerService, MomentService, LocalizationService,
+            FileService, CheckboxFilterPipe,
+            MerchantAccountService, PublisherAccountService,
+            CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService, CheckboxService, ItemValuesPipe ],
+        ( dateRangePickerService: DateRangePickerService, momentService: MomentService, localizationService: LocalizationService,
           fileService: FileService, checkboxFilterPipe: CheckboxFilterPipe,
           merchantAccountService: MerchantAccountService, publisherAccountService: PublisherAccountService,
           campaignService: CampaignService, siteService: SiteService, reportService: ReportService,
           googleChartsService: GoogleChartsService, categoryService: CategoryService, checkboxService: CheckboxService,
-          itemValuesPipe: ItemValuesPipe, publisherAgencyService: PublisherAgencyService ) => {
+          itemValuesPipe: ItemValuesPipe, publisherAgencyService: PublisherAgencyService,
+          permissionService: PermissionService ) => {
           underTest = new SiteReportComponent( dateRangePickerService, momentService, localizationService, fileService, checkboxFilterPipe, merchantAccountService, publisherAccountService, campaignService,
-              siteService, reportService, googleChartsService, categoryService, checkboxService, publisherAgencyService, itemValuesPipe );
+              siteService, reportService, googleChartsService, categoryService, checkboxService, publisherAgencyService, itemValuesPipe, permissionService );
       } ) );
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {

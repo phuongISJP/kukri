@@ -22,6 +22,7 @@ import {
     ReportService,
     SiteService,
     StringService,
+    PermissionService,
     PublisherAgencyService
 } from '../../shared/services';
 
@@ -34,7 +35,7 @@ import {
 } from '../../shared/pipes';
 
 @NgModule({
-    providers: [ DateRangePickerService, MomentService, LocalizationService, FileService, CheckboxService, MerchantAccountService, PublisherAccountService, CampaignService, SiteService, ReportService, ApiService, StringService, JwtService, CheckboxFilterPipe, CheckboxNamesPipe, ItemValuesPipe, GoogleChartsService, PercentPipe, CategoryService, PublisherAgencyService ],
+    providers: [ DateRangePickerService, MomentService, LocalizationService, FileService, CheckboxService, MerchantAccountService, PublisherAccountService, CampaignService, SiteService, ReportService, ApiService, StringService, JwtService, CheckboxFilterPipe, CheckboxNamesPipe, ItemValuesPipe, GoogleChartsService, PercentPipe, CategoryService, PermissionService, PublisherAgencyService ],
     imports: [
         RouterModule,
         ConversionReportModule,

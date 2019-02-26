@@ -1,53 +1,58 @@
-import { Item, ItemGroup, Checkbox } from '../../shared/models';
+import { Checkbox, Item, ItemGroup } from '../../shared/models';
 import {
+    campaignElementId,
+    campaignPlaceHolder,
     conversionStatuses,
+    countriesSelector,
     deviceTypes,
-    tablePageSizes,
-    hasMerchantChildren,
-    hasPublisherChildren,
+    fractionalDigitCountInExportedReport,
     hasCampaignChildren,
-    hasSiteChildren,
-    hasSiteTypeChildren,
     hasCategoryChildren,
+    hasMerchantChildren,
+    hasPublisherAgencyChildren,
+    hasPublisherChildren,
+    hasSearchCampaignButton,
     hasSearchMerchantButton,
     hasSearchPublisherButton,
-    hasSearchCampaignButton,
     hasSearchSiteButton,
-    hasPublisherAgencyChildren,
+    hasSiteChildren,
+    hasSiteTypeChildren,
     merchantElementId,
-    publisherElementId,
-    campaignElementId,
-    siteElementId,
     merchantPlaceHolder,
-    publisherPlaceHolder,
-    campaignPlaceHolder,
-    sitePlaceHolder,
+    notSelectedItem,
     periodExportLocalizationNames,
-    fractionalDigitCountInExportedReport,
+    publisherElementId,
+    publisherPlaceHolder,
     ResponseStatusCodes,
-    notSelectedItem
+    siteElementId,
+    sitePlaceHolder,
+    tablePageSizes
 } from '../../shared/constants';
 import {
-    FileService,
-    LocalizationService,
-    MerchantAccountService,
-    PublisherAccountService,
     CampaignService,
-    SiteService,
-    ReportService,
-    GoogleChartsService,
     CategoryService,
     CheckboxService,
-    PublisherAgencyService
+    FileService,
+    GoogleChartsService,
+    LocalizationService,
+    MerchantAccountService,
+    PermissionService,
+    PublisherAccountService,
+    PublisherAgencyService,
+    ReportService,
+    SiteService
 } from '../../shared/services';
 import { Response } from "@angular/http";
+import { env } from "../../../environments/environment";
 
 export class BaseReportComponent {
 
     conversionStatus = conversionStatuses;
     deviceType = deviceTypes;
     tablePageSizes = tablePageSizes;
+    countriesSelector = countriesSelector;
 
+    isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
     hasMerchantChildren: boolean = hasMerchantChildren;
     hasPublisherChildren: boolean = hasPublisherChildren;
     hasCampaignChildren: boolean = hasCampaignChildren;
@@ -60,6 +65,7 @@ export class BaseReportComponent {
     hasSearchPublisherButton: boolean = hasSearchPublisherButton;
     hasSearchCampaignButton: boolean = hasSearchCampaignButton;
     hasSearchSiteButton: boolean = hasSearchSiteButton;
+    isAllCountryDataAccessPermitted: boolean = false;
 
     merchantElementId: string = merchantElementId;
     publisherElementId: string = publisherElementId;
@@ -95,6 +101,7 @@ export class BaseReportComponent {
     conditions: any;
     isLoading: boolean;
     isFailed: boolean;
+    selectedCountryCode: string = "";
 
     constructor(
         protected localizationService: LocalizationService,
@@ -107,8 +114,24 @@ export class BaseReportComponent {
         protected googleChartsService: GoogleChartsService,
         protected categoryService: CategoryService,
         protected checkboxService: CheckboxService,
-        protected publisherAgencyService: PublisherAgencyService
+        protected publisherAgencyService: PublisherAgencyService,
+        protected permissionService: PermissionService
     ) {
+    }
+
+    checkAllCountryDataAccessPermitted(): void {
+        this.isLoading = true;
+        this.permissionService.isAllCountryDataAccessPermitted().subscribe(
+            isAllCountryDataAccessPermitted => {
+                this.isAllCountryDataAccessPermitted = isAllCountryDataAccessPermitted;
+                this.selectedCountryCode = this.isAllCountryDataAccessPermitted ? this.countriesSelector.INDONESIA.code : "";
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        )
     }
 
     saveConditions( localStorageName: string ): void {

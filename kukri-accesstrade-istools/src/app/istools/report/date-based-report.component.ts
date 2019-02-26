@@ -9,10 +9,11 @@ import {
     LocalizationService,
     MerchantAccountService,
     MomentService,
+    PermissionService,
     PublisherAccountService,
+    PublisherAgencyService,
     ReportService,
-    SiteService,
-    PublisherAgencyService
+    SiteService
 } from '../../shared/services';
 
 export class DateBasedReportComponent extends BaseReportComponent {
@@ -20,21 +21,21 @@ export class DateBasedReportComponent extends BaseReportComponent {
     compareDateRangePicker: any;
     isInDateRangeComparison: boolean;
 
-    constructor(
-        protected dateRangePickerService: DateRangePickerService,
-        protected momentService: MomentService,
-        protected localizationService: LocalizationService,
-        protected fileService: FileService,
-        protected merchantAccountService: MerchantAccountService,
-        protected publisherAccountService: PublisherAccountService,
-        protected campaignService: CampaignService,
-        protected siteService: SiteService,
-        protected reportService: ReportService,
-        protected googleChartsService: GoogleChartsService,
-        protected categoryService: CategoryService,
-        protected checkboxService: CheckboxService,
-        protected publisherAgencyService: PublisherAgencyService ) {
-        super( localizationService, fileService, merchantAccountService, publisherAccountService, campaignService, siteService, reportService, googleChartsService, categoryService, checkboxService, publisherAgencyService );
+    constructor( protected dateRangePickerService: DateRangePickerService,
+                 protected momentService: MomentService,
+                 protected localizationService: LocalizationService,
+                 protected fileService: FileService,
+                 protected merchantAccountService: MerchantAccountService,
+                 protected publisherAccountService: PublisherAccountService,
+                 protected campaignService: CampaignService,
+                 protected siteService: SiteService,
+                 protected reportService: ReportService,
+                 protected googleChartsService: GoogleChartsService,
+                 protected categoryService: CategoryService,
+                 protected checkboxService: CheckboxService,
+                 protected publisherAgencyService: PublisherAgencyService,
+                 protected permissionService: PermissionService ) {
+        super( localizationService, fileService, merchantAccountService, publisherAccountService, campaignService, siteService, reportService, googleChartsService, categoryService, checkboxService, publisherAgencyService, permissionService );
     }
 
     initDateRangePicker( fromDate: string, toDate: string, dailyReportMaxDays: number ): void {

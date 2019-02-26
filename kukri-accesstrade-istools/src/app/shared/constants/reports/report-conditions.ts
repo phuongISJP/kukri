@@ -27,6 +27,21 @@ export module conversionStatusNames{
     export const REJECTED: string = 'Rejected';
 }
 
+export module countriesSelector {
+    export module INDONESIA {
+        export const name: string = "Indonesia";
+        export const code: string = "ID";
+    }
+    export module MALAYSIA {
+        export const name: string = "Malaysia";
+        export const code: string = "MY";
+    }
+    export module SINGAPORE {
+        export const name: string = "Singapore";
+        export const code: string = "SG";
+    }
+}
+
 export const deviceTypes: string[] = [deviceType.unknown, deviceType.desktop, deviceType.android, deviceType.androidTab, deviceType.iphone, deviceType.ipad];
 export module deviceTypeNames{
     export const UNKNOWN: string = 'Unknown';

@@ -4,4 +4,5 @@ export module env {
     export const countryCode: string = '';
     export const currencyCode: string = '';
     export const timeZone: string = '';
+    export const isCountrySelectionEnabled: boolean = false;
 };

@@ -1,4 +1,4 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import {
     CampaignService,
@@ -16,10 +16,10 @@ import {
     Item,
     ItemValuesPipe,
     LocalizationService,
-    MomentService,
     MerchantAccountService,
+    MomentService,
     notSelectedItem,
-    periodBase,
+    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
@@ -101,6 +101,10 @@ class MockPublisherAgencyService {
 
 };
 
+class MockPermissionService {
+
+}
+
 describe( 'ConversionReportComponent Test', () => {
     let underTest: ConversionReportComponent;
     const mockDateRangePickerService = new MockDateRangePickerService();
@@ -118,6 +122,7 @@ describe( 'ConversionReportComponent Test', () => {
     const mockGoogleChartsService = new MockGoogleChartsService();
     const mockCategoryService = new MockCategoryService();
     const mockPublisherAgencyService = new MockPublisherAgencyService();
+    const mockPermissionService = new MockPermissionService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -136,7 +141,8 @@ describe( 'ConversionReportComponent Test', () => {
                 { provide: ReportService, useValue: mockReportService },
                 { provide: GoogleChartsService, useValue: mockGoogleChartsService },
                 { provide: CategoryService, useValue: mockCategoryService },
-                { provide: PublisherAgencyService, useValue: mockPublisherAgencyService }
+                { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
+                { provide: PermissionService, useValue: mockPermissionService }
             ]
         } );
     } );
@@ -152,11 +158,12 @@ describe( 'ConversionReportComponent Test', () => {
             publisherAccountService: PublisherAccountService, campaignService: CampaignService,
             siteService: SiteService, reportService: ReportService,
             googleChartsService: GoogleChartsService, categoryService: CategoryService,
-            publisherAgencyService: PublisherAgencyService ) => {
+            publisherAgencyService: PublisherAgencyService,
+            permissionService: PermissionService) => {
             underTest = new ConversionReportComponent( dateRangePickerService, momentService, localizationService,
                 fileService, checkboxService, checkboxFilterPipe, itemValuesPipe, merchantAccountService,
                 publisherAccountService, campaignService, siteService, reportService, googleChartsService,
-                categoryService, publisherAgencyService );
+                categoryService, publisherAgencyService, permissionService );
         } ) );
 
     it( 'Method initConditions SHOULD set value to from date and to date WHEN called', () => {
