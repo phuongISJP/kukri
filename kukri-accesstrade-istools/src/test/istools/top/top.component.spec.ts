@@ -1,4 +1,3 @@
-import { TestBed, async } from '@angular/core/testing';
 import { TopComponent } from '../../../app';
 
 describe('Component: Top', () => {

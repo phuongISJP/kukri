@@ -1,0 +1,41 @@
+import { inject, TestBed } from '@angular/core/testing';
+import { ApiService, PermissionService } from "../../../../app/";
+import { Observable } from "rxjs/Observable";
+
+export class MockApiService {
+    getPlainText( path: string ): Observable<any> {
+        return Observable.of( "Result" );
+    }
+}
+
+describe( 'Permission Test', () => {
+    let underTest: PermissionService;
+    let mockApiService: MockApiService = new MockApiService();
+
+    beforeEach( () => {
+        TestBed.configureTestingModule( {
+            providers: [ PermissionService,
+                { provide: ApiService, useValue: mockApiService }
+            ]
+        } )
+    } );
+
+    beforeEach( inject( [ PermissionService ], ( permissionService: PermissionService ) => {
+        underTest = permissionService;
+    } ) );
+
+    it( "Method isAllCountryDataAccessPermitted SHOULD return the correct WHEN called", () => {
+        // given
+        let expected = "Result";
+
+        // when
+        let actual = underTest.isAllCountryDataAccessPermitted();
+
+        // then
+        actual.subscribe(
+            value => {
+                expect( value ).toBe( expected )
+            }
+        )
+    } )
+} );

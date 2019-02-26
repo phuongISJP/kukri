@@ -161,7 +161,7 @@ describe('CampaignReportComponent Test', () => {
       FileService, CheckboxService, CheckboxFilterPipe,
       MerchantAccountService, PublisherAccountService,
       CampaignService, SiteService, ReportService, GoogleChartsService,
-      CategoryService, ItemValuesPipe, PublisherAgencyService],
+      CategoryService, ItemValuesPipe, PublisherAgencyService, PermissionService],
       ( dateRangePickerService: DateRangePickerService,
           momentService: MomentService,
           localizationService: LocalizationService,
@@ -305,6 +305,7 @@ describe('CampaignReportComponent Test', () => {
 
   it('Method showReport SHOULD set correct campaign data WHEN no error occurred and periodBase is conversionDate', () => {
       // given
+      underTest.selectedCountryCode = "ID";
       let conditions = createCampaignReportConditions( periodBase.conversionDate );
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
@@ -321,6 +322,7 @@ describe('CampaignReportComponent Test', () => {
       underTest.showReport();
 
       // then
+      expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
       expect( underTest.campaignReportTableColumnNames ).toEqual( campaignReportTableColumnNamesByConversionDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
@@ -335,6 +337,7 @@ describe('CampaignReportComponent Test', () => {
 
   it('Method showReport SHOULD set correct campaign data WHEN no error occured and periodBase is confirmationDate', () => {
       // given
+      underTest.selectedCountryCode = "ID";
       let conditions = createCampaignReportConditions( periodBase.confirmationDate );
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
@@ -351,6 +354,7 @@ describe('CampaignReportComponent Test', () => {
       underTest.showReport();
 
       // then
+      expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
       expect( underTest.campaignReportTableColumnNames ).toEqual( campaignReportTableColumnNamesByConfirmationDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
@@ -365,6 +369,7 @@ describe('CampaignReportComponent Test', () => {
 
   it('Method showReport SHOULD set true on failed WHEN error occured and error instance is Error', () => {
       // given
+      underTest.selectedCountryCode = "ID";
       let conditions = createCampaignReportConditions( periodBase.conversionDate );
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
@@ -378,6 +383,7 @@ describe('CampaignReportComponent Test', () => {
       underTest.showReport();
 
       // then
+      expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
       expect( underTest.isFailed ).toBe( true );
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
@@ -390,6 +396,7 @@ describe('CampaignReportComponent Test', () => {
 
   it('Method showReport SHOULD set true on failed WHEN error occured and error instance is Response and error status is 404', () => {
       // given
+      underTest.selectedCountryCode = "ID";
       let conditions = createCampaignReportConditions( periodBase.conversionDate );
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
@@ -404,6 +411,7 @@ describe('CampaignReportComponent Test', () => {
       underTest.showReport();
 
       // then
+      expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
       expect( underTest.isFailed ).toBe( false );
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
@@ -416,6 +424,7 @@ describe('CampaignReportComponent Test', () => {
 
   it('Method showReport SHOULD set true on failed WHEN error occured and error instance is Response and error status is 500', () => {
       // given
+      underTest.selectedCountryCode = "ID";
       let conditions = createCampaignReportConditions( periodBase.conversionDate );
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
@@ -430,6 +439,7 @@ describe('CampaignReportComponent Test', () => {
       underTest.showReport();
 
       // then
+      expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
       expect( underTest.isFailed ).toBe( true );
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
