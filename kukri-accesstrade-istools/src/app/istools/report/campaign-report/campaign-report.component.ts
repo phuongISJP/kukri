@@ -12,6 +12,7 @@ import {
     CampaignService,
     CategoryService,
     CheckboxService,
+    CountryService,
     DateRangePickerService,
     FileService,
     GoogleChartsService,
@@ -72,11 +73,12 @@ export class CampaignReportComponent extends DateBasedReportComponent {
             protected categoryService: CategoryService,
             protected publisherAgencyService: PublisherAgencyService,
             private itemValuesPipe: ItemValuesPipe,
-            protected permissionService: PermissionService) {
+            protected permissionService: PermissionService,
+            protected countryService: CountryService) {
         super( dateRangePickerService, momentService, localizationService, fileService,
                 merchantAccountService, publisherAccountService, campaignService,
                 siteService, reportService, googleChartsService, categoryService,
-                checkboxService, publisherAgencyService, permissionService );
+                checkboxService, publisherAgencyService, permissionService, countryService );
     }
 
     ngOnInit(): void {

@@ -17,7 +17,7 @@ export class SiteService {
      */
     getSites( inputCondition: string ): Observable<any> {
         let parameters: string[] = [
-            `searchKeyword=${inputCondition}`];
+            `searchKeyword=${inputCondition}` ];
         return this.apiService.getData( sitePath + `?${parameters.join( apiParamSeparator )}` );
     }
 

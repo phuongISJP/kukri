@@ -9,6 +9,7 @@ import {
     ConversionReport,
     ConversionReportComponent,
     ConversionReportConditions,
+    CountryService,
     DateRangePickerService,
     FileService,
     fixedExportHeaders,
@@ -105,6 +106,10 @@ class MockPermissionService {
 
 }
 
+class MockCountryService {
+
+}
+
 describe( 'ConversionReportComponent Test', () => {
     let underTest: ConversionReportComponent;
     const mockDateRangePickerService = new MockDateRangePickerService();
@@ -123,6 +128,7 @@ describe( 'ConversionReportComponent Test', () => {
     const mockCategoryService = new MockCategoryService();
     const mockPublisherAgencyService = new MockPublisherAgencyService();
     const mockPermissionService = new MockPermissionService();
+    const mockCountryService = new MockCountryService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -142,7 +148,8 @@ describe( 'ConversionReportComponent Test', () => {
                 { provide: GoogleChartsService, useValue: mockGoogleChartsService },
                 { provide: CategoryService, useValue: mockCategoryService },
                 { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
-                { provide: PermissionService, useValue: mockPermissionService }
+                { provide: PermissionService, useValue: mockPermissionService },
+                { provide: CountryService, useValue: mockCountryService },
             ]
         } );
     } );
@@ -150,7 +157,7 @@ describe( 'ConversionReportComponent Test', () => {
     beforeEach( inject( [DateRangePickerService, MomentService, LocalizationService,
         FileService, CheckboxService, CheckboxFilterPipe,
         ItemValuesPipe, MerchantAccountService, PublisherAccountService,
-        CampaignService, SiteService, ReportService],
+        CampaignService, SiteService, ReportService, CountryService, PermissionService, CountryService],
         ( dateRangePickerService: DateRangePickerService, momentService: MomentService,
             localizationService: LocalizationService, fileService: FileService,
             checkboxService: CheckboxService, checkboxFilterPipe: CheckboxFilterPipe,
@@ -159,11 +166,12 @@ describe( 'ConversionReportComponent Test', () => {
             siteService: SiteService, reportService: ReportService,
             googleChartsService: GoogleChartsService, categoryService: CategoryService,
             publisherAgencyService: PublisherAgencyService,
-            permissionService: PermissionService) => {
+            permissionService: PermissionService,
+            countryService: CountryService) => {
             underTest = new ConversionReportComponent( dateRangePickerService, momentService, localizationService,
                 fileService, checkboxService, checkboxFilterPipe, itemValuesPipe, merchantAccountService,
                 publisherAccountService, campaignService, siteService, reportService, googleChartsService,
-                categoryService, publisherAgencyService, permissionService );
+                categoryService, publisherAgencyService, permissionService, countryService );
         } ) );
 
     it( 'Method initConditions SHOULD set value to from date and to date WHEN called', () => {

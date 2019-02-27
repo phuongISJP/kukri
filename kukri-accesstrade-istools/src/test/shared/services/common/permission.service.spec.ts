@@ -10,7 +10,7 @@ export class MockApiService {
 
 describe( 'Permission Test', () => {
     let underTest: PermissionService;
-    let mockApiService: MockApiService = new MockApiService();
+    const mockApiService: MockApiService = new MockApiService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {

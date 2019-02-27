@@ -32,6 +32,7 @@ import {
     SiteService
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
+import { CountryService } from "../../../../app/shared/services/common/country.service";
 
 class MockDateRangePickerService {
 };
@@ -115,24 +116,29 @@ class MockPermissionService {
 
 }
 
+class MockCountryService {
+
+}
+
 describe('CampaignReportComponent Test', () => {
   let underTest: CampaignReportComponent;
-  let mockDateRangePickerService = new MockDateRangePickerService();
-  let mockMomentService = new MockMomentService();
-  let mockLocalizationService = new MockLocalizationService();
-  let mockFileService = new MockFileService();
-  let mockCheckboxService = new MockCheckboxService();
-  let mockCheckboxFilterPipe = new MockCheckboxFilterPipe();
-  let mockMerchantAccountService = new MockMerchantAccountService();
-  let mockPublisherAccountService = new MockPublisherAccountService();
-  let mockCampaignService = new MockCampaignService();
-  let mockSiteService = new MockSiteService();
-  let mockReportService = new MockReportService();
-  let mockGoogleChartsService = new MockGoogleChartsService();
-  let mockCategoryService = new MockCategoryService();
-  let mockItemValuesPipe = new MockItemValuesPipe();
-  let mockPublisherAgencyService = new MockPublisherAgencyService();
-  let mockPermissionService = new MockPermissionService();
+  const mockDateRangePickerService = new MockDateRangePickerService();
+  const mockMomentService = new MockMomentService();
+  const mockLocalizationService = new MockLocalizationService();
+  const mockFileService = new MockFileService();
+  const mockCheckboxService = new MockCheckboxService();
+  const mockCheckboxFilterPipe = new MockCheckboxFilterPipe();
+  const mockMerchantAccountService = new MockMerchantAccountService();
+  const mockPublisherAccountService = new MockPublisherAccountService();
+  const mockCampaignService = new MockCampaignService();
+  const mockSiteService = new MockSiteService();
+  const mockReportService = new MockReportService();
+  const mockGoogleChartsService = new MockGoogleChartsService();
+  const mockCategoryService = new MockCategoryService();
+  const mockItemValuesPipe = new MockItemValuesPipe();
+  const mockPublisherAgencyService = new MockPublisherAgencyService();
+  const mockPermissionService = new MockPermissionService();
+  const mockCountryService = new MockCountryService();
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -152,7 +158,8 @@ describe('CampaignReportComponent Test', () => {
             { provide: CategoryService, useValue: mockCategoryService },
             { provide: ItemValuesPipe, useValue: mockItemValuesPipe },
             { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
-            { provide: PermissionService, useValue: mockPermissionService }
+            { provide: PermissionService, useValue: mockPermissionService },
+            { provide: CountryService, useValue: mockCountryService },
             ]
     });
   });
@@ -161,7 +168,7 @@ describe('CampaignReportComponent Test', () => {
       FileService, CheckboxService, CheckboxFilterPipe,
       MerchantAccountService, PublisherAccountService,
       CampaignService, SiteService, ReportService, GoogleChartsService,
-      CategoryService, ItemValuesPipe, PublisherAgencyService, PermissionService],
+      CategoryService, ItemValuesPipe, PublisherAgencyService, PermissionService, PermissionService, CountryService],
       ( dateRangePickerService: DateRangePickerService,
           momentService: MomentService,
           localizationService: LocalizationService,
@@ -177,12 +184,13 @@ describe('CampaignReportComponent Test', () => {
           categoryService: CategoryService,
           itemValuesPipe: ItemValuesPipe,
           publisherAgencyService: PublisherAgencyService,
-          permissionService: PermissionService ) => {
+          permissionService: PermissionService,
+          countryService: CountryService) => {
               underTest = new CampaignReportComponent( dateRangePickerService, momentService,
                   localizationService, fileService, checkboxService, checkboxFilterPipe,
                   merchantAccountService, publisherAccountService, campaignService,
                   siteService, reportService, googleChartsService, categoryService,
-                  publisherAgencyService, itemValuesPipe, permissionService );
+                  publisherAgencyService, itemValuesPipe, permissionService, countryService );
   }));
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {

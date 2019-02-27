@@ -1,9 +1,8 @@
-import { Checkbox, Item, ItemGroup } from '../../shared/models';
+import { Checkbox, Country, Item, ItemGroup } from '../../shared/models';
 import {
     campaignElementId,
     campaignPlaceHolder,
     conversionStatuses,
-    countriesSelector,
     deviceTypes,
     fractionalDigitCountInExportedReport,
     hasCampaignChildren,
@@ -44,13 +43,15 @@ import {
 } from '../../shared/services';
 import { Response } from "@angular/http";
 import { env } from "../../../environments/environment";
+import { forkJoin } from "rxjs/observable/forkJoin";
+import { CountryService } from "../../shared/services/common/country.service";
 
 export class BaseReportComponent {
 
     conversionStatus = conversionStatuses;
     deviceType = deviceTypes;
     tablePageSizes = tablePageSizes;
-    countriesSelector = countriesSelector;
+    countriesSelector: Country[] = [];
 
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
     hasMerchantChildren: boolean = hasMerchantChildren;
@@ -103,35 +104,39 @@ export class BaseReportComponent {
     isFailed: boolean;
     selectedCountryCode: string = "";
 
-    constructor(
-        protected localizationService: LocalizationService,
-        protected fileService: FileService,
-        protected merchantAccountService: MerchantAccountService,
-        protected publisherAccountService: PublisherAccountService,
-        protected campaignService: CampaignService,
-        protected siteService: SiteService,
-        protected reportService: ReportService,
-        protected googleChartsService: GoogleChartsService,
-        protected categoryService: CategoryService,
-        protected checkboxService: CheckboxService,
-        protected publisherAgencyService: PublisherAgencyService,
-        protected permissionService: PermissionService
-    ) {
+    constructor( protected localizationService: LocalizationService,
+                 protected fileService: FileService,
+                 protected merchantAccountService: MerchantAccountService,
+                 protected publisherAccountService: PublisherAccountService,
+                 protected campaignService: CampaignService,
+                 protected siteService: SiteService,
+                 protected reportService: ReportService,
+                 protected googleChartsService: GoogleChartsService,
+                 protected categoryService: CategoryService,
+                 protected checkboxService: CheckboxService,
+                 protected publisherAgencyService: PublisherAgencyService,
+                 protected permissionService: PermissionService,
+                 protected countryService: CountryService) {
     }
 
     checkAllCountryDataAccessPermitted(): void {
         this.isLoading = true;
-        this.permissionService.isAllCountryDataAccessPermitted().subscribe(
-            isAllCountryDataAccessPermitted => {
-                this.isAllCountryDataAccessPermitted = isAllCountryDataAccessPermitted;
-                this.selectedCountryCode = this.isAllCountryDataAccessPermitted ? this.countriesSelector.INDONESIA.code : "";
-                this.isLoading = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            }
-        )
+        let countriesIndex: number = 0;
+        let isAccessDataPermittedIndex: number = 1;
+        let indonesiaIndex: number = 0;
+        forkJoin([this.countryService.getCountries(), this.permissionService.isAllCountryDataAccessPermitted()])
+            .subscribe(
+                responseData => {
+                    this.countriesSelector = responseData[countriesIndex];
+                    this.isAllCountryDataAccessPermitted = JSON.parse(responseData[isAccessDataPermittedIndex]);
+                    this.selectedCountryCode = this.isAllCountryDataAccessPermitted ? this.countriesSelector[indonesiaIndex].code : "";
+                    this.isLoading = false;
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
+            )
     }
 
     saveConditions( localStorageName: string ): void {

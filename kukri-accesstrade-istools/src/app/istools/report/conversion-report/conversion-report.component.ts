@@ -12,6 +12,7 @@ import {
     CampaignService,
     CategoryService,
     CheckboxService,
+    CountryService,
     DateRangePickerService,
     FileService,
     GoogleChartsService,
@@ -75,11 +76,12 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             protected googleChartsService: GoogleChartsService,
             protected categoryService: CategoryService,
             protected publisherAgencyService: PublisherAgencyService,
-            protected permissionService: PermissionService) {
+            protected permissionService: PermissionService,
+            protected countryService: CountryService) {
         super( dateRangePickerService, momentService, localizationService, fileService,
                 merchantAccountService, publisherAccountService, campaignService,
                 siteService, reportService, googleChartsService, categoryService,
-                checkboxService, publisherAgencyService, permissionService );
+                checkboxService, publisherAgencyService, permissionService, countryService );
     }
 
     ngOnInit(): void {
