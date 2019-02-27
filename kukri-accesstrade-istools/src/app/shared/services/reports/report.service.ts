@@ -409,7 +409,7 @@ export class ReportService {
      * @param {string[]} parameters - the collected parameters
      */
     createSelectedCampaignStatusesParameter( selectedCampaignStatuses: Checkbox[], parameters: string[] ): void {
-        if ( selectedCampaignStatuses && selectedCampaignStatuses.length > 0 ) {
+        if ( selectedCampaignStatuses ) {
             let formattedCampaignStatuses: string = this.checkboxNamesPipe.transform( selectedCampaignStatuses, apiParamValueSeparator );
             parameters.push( `campaignStatuses=${formattedCampaignStatuses}` );
         }

@@ -59,8 +59,7 @@ class MockPublisherAgencyService {
 
 class MockPermissionService {
 
-    isAllCountryDataAccessPermitted(): Observable<any> {
-        return Observable.of( true );
+    isAllCountryDataAccessPermitted() {
     }
 }
 
@@ -69,10 +68,7 @@ class MockCountryService {
     }
 }
 
-const countries = Observable.of( [ { code: "ID", name: "Indonesia" }, {
-    code: "MY",
-    name: "Malaysia"
-} ] );
+const countries = Observable.of( [ { code: "ID", name: "Indonesia" }, { code: "MY", name: "Malaysia" } ] );
 
 describe( 'CampaignReportComponent Test', () => {
     let underTest: BaseReportComponent;
