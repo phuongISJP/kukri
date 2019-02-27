@@ -123,13 +123,12 @@ export class BaseReportComponent {
         this.isLoading = true;
         let countriesIndex: number = 0;
         let isAccessDataPermittedIndex: number = 1;
-        let indonesiaIndex: number = 0;
         forkJoin([this.countryService.getCountries(), this.permissionService.isAllCountryDataAccessPermitted()])
             .subscribe(
                 responseData => {
                     this.countriesSelector = responseData[countriesIndex];
                     this.isAllCountryDataAccessPermitted = JSON.parse(responseData[isAccessDataPermittedIndex]);
-                    this.selectedCountryCode = this.isAllCountryDataAccessPermitted ? this.countriesSelector[indonesiaIndex].code : "";
+                    this.selectedCountryCode = this.isAllCountryDataAccessPermitted ? env.defaultCountryCode : "";
                     this.isLoading = false;
                 },
                 error => {
