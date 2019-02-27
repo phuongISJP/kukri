@@ -409,7 +409,7 @@ export class ReportService {
      * @param {string[]} parameters - the collected parameters
      */
     createSelectedCampaignStatusesParameter( selectedCampaignStatuses: Checkbox[], parameters: string[] ): void {
-        if ( selectedCampaignStatuses ) {
+        if ( selectedCampaignStatuses && selectedCampaignStatuses.length > 0 ) {
             let formattedCampaignStatuses: string = this.checkboxNamesPipe.transform( selectedCampaignStatuses, apiParamValueSeparator );
             parameters.push( `campaignStatuses=${formattedCampaignStatuses}` );
         }
@@ -424,7 +424,7 @@ export class ReportService {
      *          the collected parameters
      */
     createSelectedCountryCode( selectedCountryCode: string, parameters: string[] ) {
-        if ( selectedCountryCode && selectedCountryCode.length > 0 ) {
+        if ( selectedCountryCode ) {
             parameters.push( `countryCode=${selectedCountryCode}` );
         }
     }

@@ -123,12 +123,12 @@ export class BaseReportComponent {
         this.isLoading = true;
         let countriesIndex: number = 0;
         let isAccessDataPermittedIndex: number = 1;
-        forkJoin([this.countryService.getCountries(), this.permissionService.isAllCountryDataAccessPermitted()])
+        forkJoin( [ this.countryService.getCountries(), this.permissionService.isAllCountryDataAccessPermitted() ] )
             .subscribe(
                 responseData => {
-                    this.countriesSelector = responseData[countriesIndex];
-                    this.isAllCountryDataAccessPermitted = JSON.parse(responseData[isAccessDataPermittedIndex]);
-                    this.selectedCountryCode = this.isAllCountryDataAccessPermitted ? env.defaultCountryCode : "";
+                    this.countriesSelector = responseData[ countriesIndex ];
+                    this.isAllCountryDataAccessPermitted = JSON.parse( responseData[ isAccessDataPermittedIndex ] );
+                    this.selectedCountryCode = this.isAllCountryDataAccessPermitted ? this.getDefaultCountryCode() : "";
                     this.isLoading = false;
                 },
                 error => {
@@ -238,6 +238,10 @@ export class BaseReportComponent {
             this.isFailed = true;
             this.isLoading = false;
         });
+    }
+
+    getDefaultCountryCode() {
+        return env.defaultCountryCode;
     }
 
     translateSiteTypeNames(): void {

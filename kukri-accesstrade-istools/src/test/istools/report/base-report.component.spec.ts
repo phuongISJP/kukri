@@ -134,7 +134,7 @@ describe( 'CampaignReportComponent Test', () => {
 
     it( "Method checkAllCountryDataAccessPermitted SHOULD set correct values for some variables WHEN staff has global data access permission", () => {
         // when
-
+        spyOn( underTest, "getDefaultCountryCode").and.returnValue("ID");
         spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( Observable.of( true ) );
         underTest.checkAllCountryDataAccessPermitted();
@@ -148,6 +148,7 @@ describe( 'CampaignReportComponent Test', () => {
 
     it( "Method checkAllCountryDataAccessPermitted SHOULD set correct values for some variables WHEN staff does not have global data access permission", () => {
         // given
+        spyOn( underTest, "getDefaultCountryCode").and.returnValue("ID");
         spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( Observable.of( false ) );
 
@@ -163,6 +164,7 @@ describe( 'CampaignReportComponent Test', () => {
 
     it( "Method checkAllCountryDataAccessPermitted SHOULD handle error correctly WHEN error occurs", () => {
         // given
+        spyOn( underTest, "getDefaultCountryCode").and.returnValue("ID");
         spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( Observable.throw( new Error() ) );
 
