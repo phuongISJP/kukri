@@ -2,16 +2,12 @@ import { inject, TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import {
     BaseReportComponent,
-    CampaignReport,
-    CampaignReportConditions,
     CampaignService,
     CategoryService,
-    Checkbox,
     CheckboxService,
     CountryService,
     FileService,
     GoogleChartsService,
-    GoogleTableOptions,
     LocalizationService,
     MerchantAccountService,
     PermissionService,
@@ -22,20 +18,12 @@ import {
 } from '../../../app';
 
 class MockLocalizationService {
-    localize(): string {
-        return "";
-    }
 };
 
 class MockFileService {
-    downloadCSVFile( data: (string[][] | {}), fileName: string ): void {
-    }
 };
 
 class MockCheckboxService {
-    initCheckboxes( array: string[] ): Checkbox[] {
-        return null;
-    }
 };
 
 
@@ -56,15 +44,9 @@ class MockSiteService {
 };
 
 class MockReportService {
-    getCampaignReport( conditions: CampaignReportConditions, selectedStatuses: Checkbox[] ): Observable<CampaignReport[]> {
-        return Observable.of( null )
-    };
 };
 
 class MockGoogleChartsService {
-    getTableOptions( report: any[], columnNames: string[], isPeriodComparison: boolean = false ): GoogleTableOptions {
-        return null;
-    }
 };
 
 class MockCategoryService {
@@ -87,7 +69,10 @@ class MockCountryService {
     }
 }
 
-const country = Observable.of( [ { code: "ID", name: "Indonesia" }, { code: "MY", name: "Malaysia" } ] );
+const countries = Observable.of( [ { code: "ID", name: "Indonesia" }, {
+    code: "MY",
+    name: "Malaysia"
+} ] );
 
 describe( 'CampaignReportComponent Test', () => {
     let underTest: BaseReportComponent;
@@ -145,7 +130,7 @@ describe( 'CampaignReportComponent Test', () => {
           categoryService: CategoryService,
           publisherAgencyService: PublisherAgencyService,
           permissionService: PermissionService,
-          countryService: CountryService) => {
+          countryService: CountryService ) => {
             underTest = new BaseReportComponent( localizationService, fileService, merchantAccountService,
                 publisherAccountService, campaignService, siteService, reportService, googleChartsService,
                 categoryService, checkboxService, publisherAgencyService, permissionService, countryService );
@@ -154,7 +139,7 @@ describe( 'CampaignReportComponent Test', () => {
     it( "Method checkAllCountryDataAccessPermitted SHOULD set correct values for some variables WHEN staff has global data access permission", () => {
         // when
 
-        spyOn( mockCountryService, "getCountries" ).and.returnValue( country );
+        spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( Observable.of( true ) );
         underTest.checkAllCountryDataAccessPermitted();
 
@@ -167,7 +152,7 @@ describe( 'CampaignReportComponent Test', () => {
 
     it( "Method checkAllCountryDataAccessPermitted SHOULD set correct values for some variables WHEN staff does not have global data access permission", () => {
         // given
-        spyOn( mockCountryService, "getCountries" ).and.returnValue( country );
+        spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( Observable.of( false ) );
 
         // when
@@ -182,7 +167,7 @@ describe( 'CampaignReportComponent Test', () => {
 
     it( "Method checkAllCountryDataAccessPermitted SHOULD handle error correctly WHEN error occurs", () => {
         // given
-        spyOn( mockCountryService, "getCountries" ).and.returnValue( country );
+        spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( Observable.throw( new Error() ) );
 
         // when

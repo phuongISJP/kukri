@@ -4,8 +4,7 @@ import { ApiService } from "../../../../app/shared/services/common/api.service";
 import { Observable } from "rxjs/Observable";
 
 export class MockApiService {
-    getDataAndExtractDataWithoutJwt( path: string ): Observable<any> {
-        return Observable.of( "All Countries" );
+    getDataAndExtractDataWithoutJwt() {
     }
 }
 
@@ -27,6 +26,7 @@ describe( 'CheckboxService Test', () => {
     it( 'Method getCountries SHOULD return all countries WHEN called', () => {
         // given
         let expected: string = "All Countries";
+        spyOn( mockApiService, 'getDataAndExtractDataWithoutJwt' ).and.returnValue( Observable.of( "All Countries" ) );
 
         // when
         let actual = underTest.getCountries();
