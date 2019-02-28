@@ -95,7 +95,7 @@ export class ReportService {
 
         this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
 
-        this.createSelectedCountryCode( conditions.selectedCountryCode, parameters );
+        this.createSelectedCountryCodeParameter( conditions.selectedCountryCode, parameters );
 
         return this.apiService.getData( `/v1/staff/reports/campaign?${parameters.join( apiParamSeparator )}` );
     }
@@ -423,7 +423,7 @@ export class ReportService {
      * @param {string[]} parameters
      *          the collected parameters
      */
-    createSelectedCountryCode( selectedCountryCode: string, parameters: string[] ) {
+    createSelectedCountryCodeParameter( selectedCountryCode: string, parameters: string[] ) {
         if ( selectedCountryCode ) {
             parameters.push( `countryCode=${selectedCountryCode}` );
         }

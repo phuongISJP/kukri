@@ -657,27 +657,27 @@ describe('ReportService Test', () => {
       expect( parameters ).toEqual( expectedParameters );
   });
 
-  it( 'Method createSelectedCountryCode SHOULD create correct parameters WHEN given selected country code is valid', () => {
+  it( 'Method createSelectedCountryCodeParameter SHOULD create correct parameters WHEN given selected country code is valid', () => {
       // given
       let selectedCountryCode: string = "SG";
       let expected: string[] = ['countryCode=SG'];
       let parameters: string[] = [];
 
       // when
-      underTest.createSelectedCountryCode( selectedCountryCode, parameters );
+      underTest.createSelectedCountryCodeParameter( selectedCountryCode, parameters );
 
        // then
       expect( expected ).toEqual( parameters );
     } );
 
-    it( 'Method createSelectedCountryCode SHOULD create correct parameters WHEN given selected country code is empty', () => {
+    it( 'Method createSelectedCountryCodeParameter SHOULD create correct parameters WHEN given selected country code is empty', () => {
         // given
         let selectedCountryCode: string = "";
         let expected: string[] = [];
         let parameters: string[] = [];
 
         // when
-        underTest.createSelectedCountryCode( selectedCountryCode, parameters );
+        underTest.createSelectedCountryCodeParameter( selectedCountryCode, parameters );
 
         // then
         expect( expected ).toEqual( parameters );

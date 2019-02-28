@@ -51,7 +51,7 @@ export class BaseReportComponent {
     conversionStatus = conversionStatuses;
     deviceType = deviceTypes;
     tablePageSizes = tablePageSizes;
-    countriesSelector: Country[] = [];
+    countries: Country[] = [];
 
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
     hasMerchantChildren: boolean = hasMerchantChildren;
@@ -121,12 +121,12 @@ export class BaseReportComponent {
 
     checkAllCountryDataAccessPermitted(): void {
         this.isLoading = true;
-        let countriesIndex: number = 0;
-        let isAccessDataPermittedIndex: number = 1;
+        const countriesIndex: number = 0;
+        const isAccessDataPermittedIndex: number = 1;
         forkJoin( [ this.countryService.getCountries(), this.permissionService.isAllCountryDataAccessPermitted() ] )
             .subscribe(
                 responseData => {
-                    this.countriesSelector = responseData[ countriesIndex ];
+                    this.countries = responseData[ countriesIndex ];
                     this.isAllCountryDataAccessPermitted = JSON.parse( responseData[ isAccessDataPermittedIndex ] );
                     this.selectedCountryCode = this.isAllCountryDataAccessPermitted ? this.getDefaultCountryCode() : "";
                     this.isLoading = false;
@@ -241,7 +241,7 @@ export class BaseReportComponent {
     }
 
     getDefaultCountryCode() {
-        return env.defaultCountryCode;
+        return env.defaultSelectedCountryCode;
     }
 
     translateSiteTypeNames(): void {

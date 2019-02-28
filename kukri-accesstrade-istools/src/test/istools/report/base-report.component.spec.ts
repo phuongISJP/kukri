@@ -28,7 +28,6 @@ class MockCheckboxService {
 
 
 class MockMerchantAccountService {
-
 };
 
 class MockPublisherAccountService {
@@ -50,11 +49,9 @@ class MockGoogleChartsService {
 };
 
 class MockCategoryService {
-
 };
 
 class MockPublisherAgencyService {
-
 };
 
 class MockPermissionService {

@@ -5,5 +5,5 @@ export module env {
     export const currencyCode: string = 'IDR';
     export const timeZone: string = 'Asia/Jakarta';
     export const isCountrySelectionEnabled: boolean = true;
-    export const defaultCountryCode: string = 'ID';
+    export const defaultSelectedCountryCode: string = 'ID';
 }

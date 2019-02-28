@@ -5,5 +5,5 @@ export module env {
     export const currencyCode: string = 'VND';
     export const timeZone: string = 'Asia/Ho_Chi_Minh';
     export const isCountrySelectionEnabled: boolean = false;
-    export const defaultCountryCode: string = '';
+    export const defaultSelectedCountryCode: string = '';
 };

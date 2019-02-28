@@ -2,9 +2,6 @@ import { Injectable } from "@angular/core";
 import { ApiService } from "./api.service";
 import { Observable } from "rxjs/Observable";
 
-/**
- * Created by n_go
- */
 @Injectable()
 export class PermissionService {
 

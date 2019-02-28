@@ -5,5 +5,5 @@ export module env {
     export const currencyCode: string = 'THB';
     export const timeZone: string = 'Asia/Bangkok';
     export const isCountrySelectionEnabled: boolean = false;
-    export const defaultCountryCode: string = '';
+    export const defaultSelectedCountryCode: string = '';
 }

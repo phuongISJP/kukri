@@ -11,9 +11,9 @@
                         <label class="col-sm-1 control-label">{{"Country" | translate}}</label>
                         <div class="col-sm-5 control-label">
                             <div class="col-md-5 ui-radio ui-radio-success text-left">
-                                <label class="ui-radio-inline" *ngFor="let country of countriesSelector">
+                                <label class="ui-radio-inline" *ngFor="let country of countries">
                                     <input type="radio" name="selectedCountry" value="{{country.code}}" [(ngModel)]="selectedCountryCode">
-                                    <span>{{ country.name | translate}}</span>
+                                    <span>{{country.name | translate}}</span>
                                 </label>
                             </div>
                         </div>
