@@ -1,47 +1,47 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import {
-    periodBase,
+    apiParamValueSeparator,
+    campaignReportTableColumnNamesByConfirmationDate,
+    campaignReportTableColumnNamesByConversionDate,
     conversionStatusNames,
     exportFileLocalizationNames,
-    campaignReportTableColumnNamesByConversionDate,
-    campaignReportTableColumnNamesByConfirmationDate,
     maxOneYearPeriod,
-    apiParamValueSeparator
+    periodBase
 } from '../../../shared/constants';
 import {
-    DateRangePickerService,
-    MomentService,
-    LocalizationService,
-    FileService,
-    CheckboxService,
-    MerchantAccountService,
-    PublisherAccountService,
     CampaignService,
-    SiteService,
-    ReportService,
-    GoogleChartsService,
     CategoryService,
-    PublisherAgencyService
+    CheckboxService,
+    CountryService,
+    DateRangePickerService,
+    FileService,
+    GoogleChartsService,
+    LocalizationService,
+    MerchantAccountService,
+    MomentService,
+    PermissionService,
+    PublisherAccountService,
+    PublisherAgencyService,
+    ReportService,
+    SiteService
 } from '../../../shared/services';
 import {
-    CampaignReportConditions,
     CampaignReport,
+    CampaignReportConditions,
     CampaignReportItem,
-    Item,
-    ItemGroup,
     Checkbox,
     GoogleTableOptions
 } from '../../../shared/models';
-import {
-    DateBasedReportComponent
-} from '../date-based-report.component';
+import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
+
 @Component({
     selector: 'app-campaign-report',
     templateUrl: './campaign-report.component.html'
 })
 export class CampaignReportComponent extends DateBasedReportComponent {
     conditions: CampaignReportConditions;
+
     // Initialize by pre-defined constants.
     periodBase = periodBase;
     conversionStatusNames = conversionStatusNames;
@@ -72,17 +72,19 @@ export class CampaignReportComponent extends DateBasedReportComponent {
             protected googleChartsService: GoogleChartsService,
             protected categoryService: CategoryService,
             protected publisherAgencyService: PublisherAgencyService,
-            private itemValuesPipe: ItemValuesPipe) {
+            private itemValuesPipe: ItemValuesPipe,
+            protected permissionService: PermissionService,
+            protected countryService: CountryService) {
         super( dateRangePickerService, momentService, localizationService, fileService,
                 merchantAccountService, publisherAccountService, campaignService,
                 siteService, reportService, googleChartsService, categoryService,
-                checkboxService, publisherAgencyService );
+                checkboxService, publisherAgencyService, permissionService, countryService );
     }
 
     ngOnInit(): void {
+        this.checkAllCountryDataAccessPermitted();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
-
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
     }
 
@@ -100,6 +102,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         this.isLoading = true;
         this.isFailed = false;
 
+        this.conditions.selectedCountryCode = this.selectedCountryCode;
         this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
         this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
         this.conditions.selectedSiteTypes = this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );

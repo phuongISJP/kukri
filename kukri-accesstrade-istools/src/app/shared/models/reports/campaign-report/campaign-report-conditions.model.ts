@@ -19,6 +19,7 @@ export class CampaignReportConditions {
     public selectedCampaignStatuses: Checkbox[];
     public selectedStatuses: Checkbox[];
     public selectedPeriodBase: string;
+    public selectedCountryCode: string;
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;

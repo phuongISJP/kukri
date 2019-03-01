@@ -3,16 +3,18 @@ import {
     CampaignService,
     CategoryService,
     CheckboxService,
+    CountryService,
     DateRangePickerService,
     FileService,
     GoogleChartsService,
     LocalizationService,
     MerchantAccountService,
     MomentService,
+    PermissionService,
     PublisherAccountService,
+    PublisherAgencyService,
     ReportService,
-    SiteService,
-    PublisherAgencyService
+    SiteService
 } from '../../shared/services';
 
 export class DateBasedReportComponent extends BaseReportComponent {
@@ -33,8 +35,10 @@ export class DateBasedReportComponent extends BaseReportComponent {
         protected googleChartsService: GoogleChartsService,
         protected categoryService: CategoryService,
         protected checkboxService: CheckboxService,
-        protected publisherAgencyService: PublisherAgencyService ) {
-        super( localizationService, fileService, merchantAccountService, publisherAccountService, campaignService, siteService, reportService, googleChartsService, categoryService, checkboxService, publisherAgencyService );
+        protected publisherAgencyService: PublisherAgencyService,
+        protected permissionService: PermissionService,
+        protected countryService: CountryService) {
+        super( localizationService, fileService, merchantAccountService, publisherAccountService, campaignService, siteService, reportService, googleChartsService, categoryService, checkboxService, publisherAgencyService, permissionService, countryService );
     }
 
     initDateRangePicker( fromDate: string, toDate: string, dailyReportMaxDays: number ): void {
