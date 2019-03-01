@@ -660,7 +660,7 @@ describe('ReportService Test', () => {
   it( 'Method createSelectedCountryCodeParameter SHOULD create correct parameters WHEN given selected country code is valid', () => {
       // given
       let selectedCountryCode: string = "SG";
-      let expected: string[] = ['countryCode=SG'];
+      let expected: string[] = ['selectedCountryCode=SG'];
       let parameters: string[] = [];
 
       // when

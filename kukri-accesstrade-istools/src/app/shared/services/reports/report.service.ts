@@ -425,7 +425,7 @@ export class ReportService {
      */
     createSelectedCountryCodeParameter( selectedCountryCode: string, parameters: string[] ) {
         if ( selectedCountryCode ) {
-            parameters.push( `countryCode=${selectedCountryCode}` );
+            parameters.push( `selectedCountryCode=${selectedCountryCode}` );
         }
     }
 
