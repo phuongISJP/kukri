@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import {
     apiParamValueSeparator,
-    fixedExportHeaderLabels,
-    fixedExportHeaders,
     conversionStatusNames,
     dailyReportMaxDays,
     deviceTypeNames,
+    fixedExportHeaderLabels,
+    fixedExportHeaders,
     notSelectedItem,
     periodBase
 } from '../../../shared/constants';
