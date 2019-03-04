@@ -155,7 +155,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     exportConversionReportDataToCSV(): void {
         this.addAllParametersNameToHeader(this.conversionReports);
         let dataWithFlattenedParameters: Object[] = this.flattenParametersOf(this.conversionReports);
-        let dataForExport: Object[] = this.addHeadersToExportData(dataWithFlattenedParameters);
+        let dataForExport: Object[] = this.addHeadersToExportData(dataWithFlattenedParameters, this.exportHeaders, this.exportHeaderLabels);
 
         let periodFrom = this.getConditions().fromDate;
         let periodTo = this.getConditions().toDate;
@@ -208,12 +208,12 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         return convertedItem;
     }
 
-    addHeadersToExportData(flattenedData: Object[]): Object[] {
-        const exportData = flattenedData.map(item => this.exportHeaderLabels.map(label => {
-            const key = this.exportHeaders[label];
+    addHeadersToExportData(flattenedData: Object[], exportHeaders: { [key: string]: string }, exportHeaderLabels: string[]): Object[] {
+        const exportData = flattenedData.map(item => exportHeaderLabels.map(label => {
+            const key = exportHeaders[label];
             return item[key] ? item[key] : ' -- ';
         }));
-        return [].concat([this.exportHeaderLabels]).concat(exportData);
+        return [].concat([exportHeaderLabels]).concat(exportData);
     }
 
     getConditions(): ConversionReportConditions {

@@ -454,7 +454,7 @@ describe( 'ConversionReportComponent Test', () => {
         // when
         const actual = underTest.addHeadersToExportData( [{ conversionId: 1, c1: 'v1' }, { conversionId: 2 },
         { conversionId: 3, 'c3-1': 'v3-1', 'c3-2': 'v3-2' }],
-            { conversionId: 'Seq Number', c1: 'c1', 'c3-1': 'c3-1', 'c3-2': 'c3-2' } );
+            { conversionId: 'Seq Number', c1: 'c1', 'c3-1': 'c3-1', 'c3-2': 'c3-2' }, ["Seq Number", "c1", "c3-1", "c3-2"] );
 
         // then
         expect( actual ).not.toBeNull();
