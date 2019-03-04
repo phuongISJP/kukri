@@ -1,44 +1,40 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import {
-    periodBase,
+    apiParamValueSeparator,
     conversionStatusNames,
-    exportFileLocalizationNames,
-    dailyReportTableColumnNamesByConversionDate,
     dailyReportTableColumnNamesByConfirmationDate,
+    dailyReportTableColumnNamesByConversionDate,
+    exportFileLocalizationNames,
     maxOneYearPeriod,
-    apiParamValueSeparator
+    periodBase
 } from '../../../shared/constants';
 import {
-    DateRangePickerService,
-    MomentService,
-    LocalizationService,
-    FileService,
-    CheckboxService,
-    MerchantAccountService,
-    PublisherAccountService,
     CampaignService,
-    SiteService,
-    ReportService,
-    GoogleChartsService,
     CategoryService,
-    PublisherAgencyService
+    CheckboxService,
+    CountryService,
+    DateRangePickerService,
+    FileService,
+    GoogleChartsService,
+    LocalizationService,
+    MerchantAccountService,
+    MomentService,
+    PermissionService,
+    PublisherAccountService,
+    PublisherAgencyService,
+    ReportService,
+    SiteService
 } from '../../../shared/services';
 import {
-    DailyReportConditions,
-    DailyReport,
-    DailyReportItem,
-    Item,
-    ItemGroup,
     Checkbox,
+    DailyReport,
+    DailyReportConditions,
+    DailyReportItem,
     GoogleTableOptions
 } from '../../../shared/models';
-import {
-    DateBasedReportComponent
-} from '../date-based-report.component';
-import {
-    CheckboxFilterPipe,
-    ItemValuesPipe
-} from '../../../shared/pipes';
+import { DateBasedReportComponent } from '../date-based-report.component';
+import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
+
 @Component({
     selector: 'app-daily-report',
     templateUrl: './daily-report.component.html'
@@ -75,11 +71,13 @@ export class DailyReportComponent extends DateBasedReportComponent {
             protected reportService: ReportService,
             protected googleChartsService: GoogleChartsService,
             protected categoryService: CategoryService,
-            protected publisherAgencyService: PublisherAgencyService ) {
+            protected publisherAgencyService: PublisherAgencyService,
+            protected permissionService: PermissionService,
+            protected countryService: CountryService) {
         super( dateRangePickerService, momentService, localizationService, fileService,
                 merchantAccountService, publisherAccountService, campaignService,
                 siteService, reportService, googleChartsService, categoryService,
-                checkboxService, publisherAgencyService );
+                checkboxService, publisherAgencyService, permissionService, countryService );
     }
 
     ngOnInit(): void {

@@ -30,9 +30,30 @@ export class ApiService {
     getData( path: string ): Observable<any> {
         return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
             return this.http.get( this.getBaseApiUrl() + path, requestOptions )
-                .map( ( response: Response ) => this.extractData( response ) )
+                .map( ( response: Response ) => this.extractToJson( response ) )
                 .catch( this.handleError );
         } );
+    }
+
+    /**
+     * Send request by GET method and receives response as text.
+     *
+     * @param {string} path - API url path.
+     * @return {Observable<any>}
+     */
+    getPlainText( path: string ): Observable<any> {
+        return this.get(path, this.extractToText);
+    }
+
+    /**
+     * Send request by GET method without JWT and parse response to json.
+     * @param {string} path - API url path.
+     * @return {Observable<any>}
+     */
+    getDataAndExtractDataWithoutJwt( path: string ): Observable<any> {
+        return this.http.get( this.getBaseApiUrl() + path )
+            .map( ( response: Response ) => this.extractToJson( response ) )
+            .catch( this.handleError );
     }
 
     /**
@@ -61,7 +82,7 @@ export class ApiService {
         return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
 
             return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions )
-                .map( ( response: Response ) => this.extractData( response ) )
+                .map( ( response: Response ) => this.extractToJson( response ) )
                 .catch( this.handleError );
         } );
     }
@@ -121,7 +142,7 @@ export class ApiService {
         return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
 
             return this.http.put( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions )
-                .map( ( response: Response ) => this.extractData( response ) )
+                .map( ( response: Response ) => this.extractToJson( response ) )
                 .catch( this.handleError );
         } );
     }
@@ -210,13 +231,17 @@ export class ApiService {
         return response.status == 200;
     }
 
-    private extractData( response: Response ) {
+    private extractToJson( response: Response ) {
         return response.json();
+    }
+
+    private extractToText( response: Response ) {
+        return response.text();
     }
 
     private extractDataWithStatus( response: Response ) {
         return {
-            data: this.extractData( response ),
+            data: this.extractToJson( response ),
             isStatusOk: this.extractResult( response )
         };
     }
@@ -230,5 +255,13 @@ export class ApiService {
 
     private generateRequestOptionsByHeaders( headerList: Headers ): RequestOptions {
         return new RequestOptions( { headers: headerList } );
+    }
+
+    private get( path: string, parse: ( response: Response ) => any ): Observable<any> {
+        return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
+            return this.http.get( this.getBaseApiUrl() + path, requestOptions )
+                .map( ( response: Response ) => parse( response ) )
+                .catch( this.handleError );
+        } );
     }
 }
