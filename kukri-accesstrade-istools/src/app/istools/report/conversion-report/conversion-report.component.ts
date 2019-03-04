@@ -52,8 +52,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     firstText: string = 'First';
     lastText: string = 'Last';
     indexPrefix: string = 'indexPrefix';
-    exportHeaders = Object.assign({}, fixedExportHeaders);
-    exportHeaderLabels = Object.keys(fixedExportHeaders);
+    exportHeaders = Object.assign( {}, fixedExportHeaders );
+    exportHeaderLabels = Object.keys( fixedExportHeaders );
 
     conversionStatuses: Checkbox[] = [];
     deviceTypes: Checkbox[] = [];
@@ -153,43 +153,43 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     }
 
     exportConversionReportDataToCSV(): void {
-        this.addAllParametersNameToHeader(this.conversionReports);
-        let dataWithFlattenedParameters: Object[] = this.flattenParametersOf(this.conversionReports);
-        let dataForExport: Object[] = this.addHeadersToExportData(dataWithFlattenedParameters, this.exportHeaders, this.exportHeaderLabels);
+        this.addAllParametersNameToHeader( this.conversionReports );
+        const dataWithFlattenedParameters: Object[] = this.flattenParametersOf( this.conversionReports );
+        const dataForExport: Object[] = this.addHeadersToExportData( dataWithFlattenedParameters, this.exportHeaders, this.exportHeaderLabels );
 
-        let periodFrom = this.getConditions().fromDate;
-        let periodTo = this.getConditions().toDate;
-        let fileName = `ConversionReport_${periodFrom}-${periodTo}`;
+        const periodFrom = this.getConditions().fromDate;
+        const periodTo = this.getConditions().toDate;
+        const fileName = `ConversionReport_${periodFrom}-${periodTo}`;
 
-        this.fileService.downloadCSVFile(dataForExport, fileName);
+        this.fileService.downloadCSVFile( dataForExport, fileName );
     }
 
-    addAllParametersNameToHeader(conversionReport: ConversionReport[]): void {
-        conversionReport.forEach(r => r.parameters.forEach(p => {
+    addAllParametersNameToHeader( conversionReport: ConversionReport[] ): void {
+        conversionReport.forEach( r => r.parameters.forEach( p => {
             const parameterName = p.name;
-            if (!this.exportHeaders[parameterName]) {
-                this.exportHeaderLabels.push(parameterName);
+            if ( !this.exportHeaders[parameterName] ) {
+                this.exportHeaderLabels.push( parameterName );
                 this.exportHeaders[parameterName] = parameterName;
             }
-        }));
+        }) );
     }
 
-    flattenParametersOf(conversionReportWithFlattenedParameters: ConversionReport[]): Object[] {
-        return conversionReportWithFlattenedParameters.map(conversionReportItem => {
-            let flattenedConversionReportItem: Object = Object();
-            Object.keys(conversionReportItem).forEach(key => {
+    flattenParametersOf( conversionReportWithFlattenedParameters: ConversionReport[] ): Object[] {
+        return conversionReportWithFlattenedParameters.map( conversionReportItem => {
+            const flattenedConversionReportItem: Object = Object();
+            Object.keys( conversionReportItem ).forEach( key => {
                 const conversionReportItemAttribute = conversionReportItem[key];
-                if (conversionReportItemAttribute instanceof Object) {
-                    Object.keys(conversionReportItemAttribute).forEach(attributeKey => {
+                if ( conversionReportItemAttribute instanceof Object ) {
+                    Object.keys( conversionReportItemAttribute ).forEach( attributeKey => {
                         const attributeValue = conversionReportItemAttribute[attributeKey];
-                        if (attributeValue.name) {
+                        if ( attributeValue.name ) {
                             flattenedConversionReportItem[attributeValue.name] = attributeValue.value ? attributeValue.value : '-empty-parameter-';
                         } else {
                             flattenedConversionReportItem[key] = conversionReportItemAttribute;
                         }
                     });
                 } else {
-                    flattenedConversionReportItem[key] = this.convertReportItem(conversionReportItem, key);
+                    flattenedConversionReportItem[key] = this.convertReportItem( conversionReportItem, key );
                 }
             });
             return flattenedConversionReportItem;
@@ -208,12 +208,12 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         return convertedItem;
     }
 
-    addHeadersToExportData(flattenedData: Object[], exportHeaders: { [key: string]: string }, exportHeaderLabels: string[]): Object[] {
-        const exportData = flattenedData.map(item => exportHeaderLabels.map(label => {
+    addHeadersToExportData( flattenedData: Object[], exportHeaders: { [key: string]: string }, exportHeaderLabels: string[] ): Object[] {
+        const exportData = flattenedData.map( item => exportHeaderLabels.map( label => {
             const key = exportHeaders[label];
             return item[key] ? item[key] : ' -- ';
-        }));
-        return [].concat([exportHeaderLabels]).concat(exportData);
+        }) );
+        return [].concat( [exportHeaderLabels] ).concat( exportData );
     }
 
     getConditions(): ConversionReportConditions {
