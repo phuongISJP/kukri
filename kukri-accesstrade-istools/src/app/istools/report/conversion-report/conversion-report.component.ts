@@ -212,7 +212,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     addHeadersToExportData( flattenedData: Object[], exportHeaders: { [key: string]: string }, exportHeaderLabels: string[] ): Object[] {
         const exportData = flattenedData.map( item => exportHeaderLabels.map( label => {
             const key = exportHeaders[label];
-            return item[key] ? item[key] : ' -- ';
+            return item[key] != null ? item[key] : ' -- ';
         }) );
         return [].concat( [exportHeaderLabels] ).concat( exportData );
     }
