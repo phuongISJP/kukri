@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import {
     periodBase,
     apiParamValueSeparator,
+    fixedExportHeaderLabels,
     fixedExportHeaders,
     conversionStatusNames,
     deviceTypeNames,
@@ -53,7 +54,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     lastText: string = 'Last';
     indexPrefix: string = 'indexPrefix';
     exportHeaders = Object.assign( {}, fixedExportHeaders );
-    exportHeaderLabels = Object.keys( fixedExportHeaders );
+    exportHeaderLabels = [].concat( fixedExportHeaderLabels );
 
     conversionStatuses: Checkbox[] = [];
     deviceTypes: Checkbox[] = [];

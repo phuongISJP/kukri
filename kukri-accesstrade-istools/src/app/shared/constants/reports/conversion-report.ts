@@ -36,3 +36,5 @@ export const fixedExportHeaders: { [key: string]: string } = {
     'Click URL': 'clickUrl',
     'Click User Agent': 'clickUserAgent'
 };
+
+export const fixedExportHeaderLabels = Object.keys(fixedExportHeaders);
