@@ -33,20 +33,23 @@ export enum exportConversionHeaderKeys {
 }
 
 export const fixedExportHeaders: { [key: string]: string } = {
-    [exportConversionHeaderKeys[exportConversionHeaderKeys.siteName]]: 'Site',
-    [exportConversionHeaderKeys[exportConversionHeaderKeys.campaignName]]: 'Campaign Name',
-    [exportConversionHeaderKeys[exportConversionHeaderKeys.verificationId]]: 'Transaction ID',
-    [exportConversionHeaderKeys[exportConversionHeaderKeys.status]]: 'Status',
-    [exportConversionHeaderKeys[exportConversionHeaderKeys.clickTime]]: 'Click Time',
-    [exportConversionHeaderKeys[exportConversionHeaderKeys.conversionTime]]: 'Conversion Time',
-    [exportConversionHeaderKeys[exportConversionHeaderKeys.confirmationTime]]: 'Confirmation Time',
-    [exportConversionHeaderKeys[exportConversionHeaderKeys.categoryId]]: 'Category ID',
-    [exportConversionHeaderKeys[exportConversionHeaderKeys.id]]: 'Product ID',
-    [exportConversionHeaderKeys[exportConversionHeaderKeys.unitPrice]]: 'Unit Price',
-    [exportConversionHeaderKeys[exportConversionHeaderKeys.quantity]]: 'Quantity',
-    [exportConversionHeaderKeys[exportConversionHeaderKeys.totalPrice]]: 'Total Price',
-    [exportConversionHeaderKeys[exportConversionHeaderKeys.reward]]: 'Reward',
-    [exportConversionHeaderKeys[exportConversionHeaderKeys.productConversionId]]: 'Sequence Number',
-    [exportConversionHeaderKeys[exportConversionHeaderKeys.creativeId]]: 'Creative ID',
-    [exportConversionHeaderKeys[exportConversionHeaderKeys.sessionId]]: 'Session ID',
+    'Site': exportConversionHeaderKeys[exportConversionHeaderKeys.siteName],
+    'Campaign Name': exportConversionHeaderKeys[exportConversionHeaderKeys.campaignName],
+    'Transaction ID': exportConversionHeaderKeys[exportConversionHeaderKeys.verificationId],
+    'Status': exportConversionHeaderKeys[exportConversionHeaderKeys.status],
+    'Click Time': exportConversionHeaderKeys[exportConversionHeaderKeys.clickTime],
+    'Conversion Time': exportConversionHeaderKeys[exportConversionHeaderKeys.conversionTime],
+    'Confirmation Time': exportConversionHeaderKeys[exportConversionHeaderKeys.confirmationTime],
+    'Category ID': exportConversionHeaderKeys[exportConversionHeaderKeys.categoryId],
+    'Product ID': exportConversionHeaderKeys[exportConversionHeaderKeys.id],
+    'Unit Price': exportConversionHeaderKeys[exportConversionHeaderKeys.unitPrice],
+    'Quantity': exportConversionHeaderKeys[exportConversionHeaderKeys.quantity],
+    'Total Price': exportConversionHeaderKeys[exportConversionHeaderKeys.totalPrice],
+    'Reward': exportConversionHeaderKeys[exportConversionHeaderKeys.reward],
+    'Sequence Number': exportConversionHeaderKeys[exportConversionHeaderKeys.productConversionId],
+    'Creative ID': exportConversionHeaderKeys[exportConversionHeaderKeys.creativeId],
+    'Session ID': exportConversionHeaderKeys[exportConversionHeaderKeys.sessionId],
 };
+
+export const fixedExportHeaderLabels = Object.keys(fixedExportHeaders);
+ 
