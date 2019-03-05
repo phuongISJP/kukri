@@ -53,8 +53,6 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     firstText: string = 'First';
     lastText: string = 'Last';
     indexPrefix: string = 'indexPrefix';
-    exportHeaders = Object.assign( {}, fixedExportHeaders );
-    exportHeaderLabels = [].concat( fixedExportHeaderLabels );
 
     conversionStatuses: Checkbox[] = [];
     deviceTypes: Checkbox[] = [];
@@ -156,25 +154,26 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     }
 
     exportConversionReportDataToCSV(): void {
-        this.addAllParametersNameToHeader( this.conversionReports );
         const dataWithFlattenedParameters: Object[] = this.flattenParametersOf( this.conversionReports );
-        const dataForExport: Object[] = this.addHeadersToExportData( dataWithFlattenedParameters, this.exportHeaders, this.exportHeaderLabels );
-
+        const [exportHeaders, exportHeaderLabels] = this.addAllParametersNameToHeader( this.conversionReports );
+        const dataForExport: Object[] = this.addHeadersToExportData( dataWithFlattenedParameters, exportHeaders, exportHeaderLabels );
         const periodFrom = this.getConditions().fromDate;
         const periodTo = this.getConditions().toDate;
         const fileName = `ConversionReport_${periodFrom}-${periodTo}`;
-
         this.fileService.downloadCSVFile( dataForExport, fileName );
     }
 
-    addAllParametersNameToHeader( conversionReport: ConversionReport[] ): void {
+    addAllParametersNameToHeader( conversionReport: ConversionReport[] ): any[] {
+        const exportHeaders = Object.assign( {}, fixedExportHeaders );
+        const exportHeaderLabels = [].concat( fixedExportHeaderLabels );
         conversionReport.forEach( r => r.parameters.forEach( p => {
             const parameterName = p.name;
-            if ( !this.exportHeaders[parameterName] ) {
-                this.exportHeaderLabels.push( parameterName );
-                this.exportHeaders[parameterName] = parameterName;
+            if ( !exportHeaders[parameterName] ) {
+                exportHeaderLabels.push( parameterName );
+                exportHeaders[parameterName] = parameterName;
             }
         }) );
+        return [exportHeaders, exportHeaderLabels];
     }
 
     flattenParametersOf( conversionReportWithFlattenedParameters: ConversionReport[] ): Object[] {

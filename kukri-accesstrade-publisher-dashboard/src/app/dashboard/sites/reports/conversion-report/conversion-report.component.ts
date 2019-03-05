@@ -39,8 +39,6 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     periodBase = periodBase;
     conversionStatus = conversionStatus;
     selectedConversionIndex: string = "";
-    exportHeaders = Object.assign( {}, fixedExportHeaders );
-    exportHeaderLabels = [].concat( fixedExportHeaderLabels );
     currentPageSize: number = 10;
     currentPage: number = 1;
     currentPageData:ConversionReport[];
@@ -102,10 +100,10 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     }
 
     exportConversionReportDataToCSV() {
-        this.addAllParametersNameToHeader(this.conversionReports);
         const dataWithFlattenedParameters: Object[] = this.flattenParametersOf(this.conversionReports);
         const flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport( dataWithFlattenedParameters, exportConversionHeaderKeys[exportConversionHeaderKeys.products] );
-        const dataForExport: { [index: number]: Object } = this.addHeadersToExportData( flattenData, this.exportHeaders, this.exportHeaderLabels );
+        const [exportHeaders, exportHeaderLabels] = this.addAllParametersNameToHeader(this.conversionReports);
+        const dataForExport: { [index: number]: Object } = this.addHeadersToExportData( flattenData, exportHeaders, exportHeaderLabels );
 
         const localizationParameters: { [key: string]: string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
@@ -151,14 +149,17 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         return [].concat( [localizedExportHeaderLabels] ).concat( exportData );
     }
 
-    addAllParametersNameToHeader( conversionReport: ConversionReport[] ): void {
+    addAllParametersNameToHeader( conversionReport: ConversionReport[] ): any[] {
+        const exportHeaders = Object.assign( {}, fixedExportHeaders );
+        const exportHeaderLabels = [].concat( fixedExportHeaderLabels );
         conversionReport.forEach( r => r.parameters.forEach( p => {
             const parameterName = p.name;
-            if ( !this.exportHeaders[parameterName] ) {
-                this.exportHeaderLabels.push( parameterName );
-                this.exportHeaders[parameterName] = parameterName;
+            if ( !exportHeaders[parameterName] ) {
+                exportHeaderLabels.push( parameterName );
+                exportHeaders[parameterName] = parameterName;
             }
         }) );
+        return [exportHeaders, exportHeaderLabels];
     }
 
     changePendingStatusToAll() {
