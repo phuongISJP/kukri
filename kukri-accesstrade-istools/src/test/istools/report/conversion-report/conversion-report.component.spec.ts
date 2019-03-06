@@ -24,7 +24,8 @@ import {
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    SiteService
+    SiteService,
+    fixedExportHeaderLabels
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 
@@ -317,7 +318,7 @@ describe( 'ConversionReportComponent Test', () => {
         const dataForExport: { [index: number]: Object } = ['dataForExport'];
         let conversionReports: ConversionReport[];
         spyOn( underTest, 'getConditions' ).and.returnValue( conditions );
-        spyOn( underTest, 'addAllParametersNameToHeader' ).and.stub();
+        spyOn( underTest, 'addAllParametersNameToHeader' ).and.returnValue( [fixedExportHeaders, fixedExportHeaderLabels] );
         spyOn( underTest, 'flattenParametersOf' ).and.returnValue( dataWithFlattenedParameters );
         spyOn( underTest, 'addHeadersToExportData' ).and.returnValue( dataForExport );
         spyOn( mockFileService, 'downloadCSVFile' ).and.stub();
@@ -329,13 +330,13 @@ describe( 'ConversionReportComponent Test', () => {
         expect( underTest.getConditions ).toHaveBeenCalled();
         expect( underTest.addAllParametersNameToHeader ).toHaveBeenCalledWith( conversionReports );
         expect( underTest.flattenParametersOf ).toHaveBeenCalledWith( conversionReports );
-        expect( underTest.addHeadersToExportData ).toHaveBeenCalledWith( dataWithFlattenedParameters, fixedExportHeaders );
+        expect( underTest.addHeadersToExportData ).toHaveBeenCalledWith( dataWithFlattenedParameters, fixedExportHeaders, fixedExportHeaderLabels );
         expect( mockFileService.downloadCSVFile ).toHaveBeenCalledWith( dataForExport, fileName );
     } );
 
     it( 'Method addAllParametersNameToHeader SHOULD set correct data WHEN called', () => {
         // given
-        const parameters1: Item[] = [new Item( 'c1', 'v1' )];
+        const parameters1: Item[] = [new Item( 'c1', 'v1' ), new Item( '2', 'test' )];
         const parameters3: Item[] = [new Item( 'c3-1', 'v3-1' ), new Item( 'c3-2', 'v3-2' )];
         const conversion1 = new ConversionReport();
         conversion1.conversionId = 1;
@@ -347,48 +348,90 @@ describe( 'ConversionReportComponent Test', () => {
         conversion3.parameters = parameters3;
 
         // when
-        underTest.addAllParametersNameToHeader( [conversion1, conversion2, conversion3] );
+        const [exportHeaders, exportHeaderLabels] = underTest.addAllParametersNameToHeader( [conversion1, conversion2, conversion3] );
 
         // then
-        expect( underTest.exportHeaders['conversionId'] ).toBe( 'Conversion ID' );
-        expect( underTest.exportHeaders['status'] ).toBe( 'Status' );
-        expect( underTest.exportHeaders['verificationId'] ).toBe( 'Transaction ID' );
-        expect( underTest.exportHeaders['clickTime'] ).toBe( 'Click Time' );
-        expect( underTest.exportHeaders['conversionTime'] ).toBe( 'Conversion Time' );
-        expect( underTest.exportHeaders['confirmationTime'] ).toBe( 'Confirmation Time' );
-        expect( underTest.exportHeaders['transactionAmount'] ).toBe( 'Transaction Amount' );
-        expect( underTest.exportHeaders['discountAmount'] ).toBe( 'Discount Amount' );
-        expect( underTest.exportHeaders['rewardType'] ).toBe( 'Commission Type' );
-        expect( underTest.exportHeaders['reward'] ).toBe( 'Publisher Reward' );
-        expect( underTest.exportHeaders['atCommission'] ).toBe( 'AT Commission' );
-        expect( underTest.exportHeaders['merchantAgentCommission'] ).toBe( 'Merchant Agent Commission' );
-        expect( underTest.exportHeaders['publisherAgentCommission'] ).toBe( 'Publisher Agent Commission' );
-        expect( underTest.exportHeaders['totalCommission'] ).toBe( 'Total Commission' );
-        expect( underTest.exportHeaders['campaignId'] ).toBe( 'Campaign ID' );
-        expect( underTest.exportHeaders['campaignName'] ).toBe( 'Campaign Name' );
-        expect( underTest.exportHeaders['resultId'] ).toBe( 'Campaign Result ID' );
-        expect( underTest.exportHeaders['resultName'] ).toBe( 'Campaign Result Name' );
-        expect( underTest.exportHeaders['productId'] ).toBe( 'Product ID' );
-        expect( underTest.exportHeaders['productCategoryId'] ).toBe( 'Product Category ID' );
-        expect( underTest.exportHeaders['siteId'] ).toBe( 'Publisher Site ID' );
-        expect( underTest.exportHeaders['siteName'] ).toBe( 'Publisher Site Name' );
-        expect( underTest.exportHeaders['rank'] ).toBe( 'Publisher Site Rank' );
-        expect( underTest.exportHeaders['creativeId'] ).toBe( 'Creative ID' );
-        expect( underTest.exportHeaders['creativeType'] ).toBe( 'Creative Type' );
-        expect( underTest.exportHeaders['creativeGroupId'] ).toBe( 'Banner Group ID' );
-        expect( underTest.exportHeaders['creativeGroupName'] ).toBe( 'Banner Group Name' );
-        expect( underTest.exportHeaders['creativeSize'] ).toBe( 'Banner Size' );
-        expect( underTest.exportHeaders['postbackStatus'] ).toBe( 'Postback Status' );
-        expect( underTest.exportHeaders['postbackErrorCount'] ).toBe( 'Postback Error Count' );
-        expect( underTest.exportHeaders['latestPostbackTime'] ).toBe( 'Postback Time' );
-        expect( underTest.exportHeaders['deviceType'] ).toBe( 'Device Type' );
-        expect( underTest.exportHeaders['pointbackId'] ).toBe( 'Publisher Site User ID' );
-        expect( underTest.exportHeaders['clickReferer'] ).toBe( 'Click Referer' );
-        expect( underTest.exportHeaders['clickUrl'] ).toBe( 'Click URL' );
-        expect( underTest.exportHeaders['clickUserAgent'] ).toBe( 'Click User Agent' );
-        expect( underTest.exportHeaders['c1'] ).toBe( 'c1' );
-        expect( underTest.exportHeaders['c3-1'] ).toBe( 'c3-1' );
-        expect( underTest.exportHeaders['c3-2'] ).toBe( 'c3-2' );
+        expect( exportHeaders['Conversion ID'] ).toBe( 'conversionId' );
+        expect( exportHeaders['Status'] ).toBe( 'status' );
+        expect( exportHeaders['Transaction ID'] ).toBe( 'verificationId' );
+        expect( exportHeaders['Click Time'] ).toBe( 'clickTime' );
+        expect( exportHeaders['Conversion Time'] ).toBe( 'conversionTime' );
+        expect( exportHeaders['Confirmation Time'] ).toBe( 'confirmationTime' );
+        expect( exportHeaders['Transaction Amount'] ).toBe( 'transactionAmount' );
+        expect( exportHeaders['Discount Amount'] ).toBe( 'discountAmount' );
+        expect( exportHeaders['Commission Type'] ).toBe( 'rewardType' );
+        expect( exportHeaders['Publisher Reward'] ).toBe( 'reward' );
+        expect( exportHeaders['AT Commission'] ).toBe( 'atCommission' );
+        expect( exportHeaders['Merchant Agent Commission'] ).toBe( 'merchantAgentCommission' );
+        expect( exportHeaders['Publisher Agent Commission'] ).toBe( 'publisherAgentCommission' );
+        expect( exportHeaders['Total Commission'] ).toBe( 'totalCommission' );
+        expect( exportHeaders['Campaign ID'] ).toBe( 'campaignId' );
+        expect( exportHeaders['Campaign Name'] ).toBe( 'campaignName' );
+        expect( exportHeaders['Campaign Result ID'] ).toBe( 'resultId' );
+        expect( exportHeaders['Campaign Result Name'] ).toBe( 'resultName' );
+        expect( exportHeaders['Product ID'] ).toBe( 'productId' );
+        expect( exportHeaders['Product Category ID'] ).toBe( 'productCategoryId' );
+        expect( exportHeaders['Publisher Site ID'] ).toBe( 'siteId' );
+        expect( exportHeaders['Publisher Site Name'] ).toBe( 'siteName' );
+        expect( exportHeaders['Publisher Site Rank'] ).toBe( 'rank' );
+        expect( exportHeaders['Creative ID'] ).toBe( 'creativeId' );
+        expect( exportHeaders['Creative Type'] ).toBe( 'creativeType' );
+        expect( exportHeaders['Banner Group ID'] ).toBe( 'creativeGroupId' );
+        expect( exportHeaders['Banner Group Name'] ).toBe( 'creativeGroupName' );
+        expect( exportHeaders['Banner Size'] ).toBe( 'creativeSize' );
+        expect( exportHeaders['Postback Status'] ).toBe( 'postbackStatus' );
+        expect( exportHeaders['Postback Error Count'] ).toBe( 'postbackErrorCount' );
+        expect( exportHeaders['Postback Time'] ).toBe( 'latestPostbackTime' );
+        expect( exportHeaders['Device Type'] ).toBe( 'deviceType' );
+        expect( exportHeaders['Publisher Site User ID'] ).toBe( 'pointbackId' );
+        expect( exportHeaders['Click Referer'] ).toBe( 'clickReferer' );
+        expect( exportHeaders['Click URL'] ).toBe( 'clickUrl' );
+        expect( exportHeaders['Click User Agent'] ).toBe( 'clickUserAgent' );
+        expect( exportHeaders['c1'] ).toBe( 'c1' );
+        expect( exportHeaders['c3-1'] ).toBe( 'c3-1' );
+        expect( exportHeaders['c3-2'] ).toBe( 'c3-2' );
+        expect( exportHeaders['2'] ).toBe( '2' );
+        
+        expect( exportHeaderLabels[0] ).toBe( 'Conversion ID' );
+        expect( exportHeaderLabels[1] ).toBe( 'Status' );
+        expect( exportHeaderLabels[2] ).toBe( 'Transaction ID' );
+        expect( exportHeaderLabels[3] ).toBe( 'Click Time' );
+        expect( exportHeaderLabels[4] ).toBe( 'Conversion Time' );
+        expect( exportHeaderLabels[5] ).toBe( 'Confirmation Time' );
+        expect( exportHeaderLabels[6] ).toBe( 'Transaction Amount' );
+        expect( exportHeaderLabels[7] ).toBe( 'Discount Amount' );
+        expect( exportHeaderLabels[8] ).toBe( 'Commission Type' );
+        expect( exportHeaderLabels[9] ).toBe( 'Publisher Reward' );
+        expect( exportHeaderLabels[10] ).toBe( 'AT Commission' );
+        expect( exportHeaderLabels[11] ).toBe( 'Merchant Agent Commission' );
+        expect( exportHeaderLabels[12] ).toBe( 'Publisher Agent Commission' );
+        expect( exportHeaderLabels[13] ).toBe( 'Total Commission' );
+        expect( exportHeaderLabels[14] ).toBe( 'Campaign ID' );
+        expect( exportHeaderLabels[15] ).toBe( 'Campaign Name' );
+        expect( exportHeaderLabels[16] ).toBe( 'Campaign Result ID' );
+        expect( exportHeaderLabels[17] ).toBe( 'Campaign Result Name' );
+        expect( exportHeaderLabels[18] ).toBe( 'Product ID' );
+        expect( exportHeaderLabels[19] ).toBe( 'Product Category ID' );
+        expect( exportHeaderLabels[20] ).toBe( 'Publisher Site ID' );
+        expect( exportHeaderLabels[21] ).toBe( 'Publisher Site Name' );
+        expect( exportHeaderLabels[22] ).toBe( 'Publisher Site Rank' );
+        expect( exportHeaderLabels[23] ).toBe( 'Creative ID' );
+        expect( exportHeaderLabels[24] ).toBe( 'Creative Type' );
+        expect( exportHeaderLabels[25] ).toBe( 'Banner Group ID' );
+        expect( exportHeaderLabels[26] ).toBe( 'Banner Group Name' );
+        expect( exportHeaderLabels[27] ).toBe( 'Banner Size' );
+        expect( exportHeaderLabels[28] ).toBe( 'Postback Status' );
+        expect( exportHeaderLabels[29] ).toBe( 'Postback Error Count' );
+        expect( exportHeaderLabels[30] ).toBe( 'Postback Time' );
+        expect( exportHeaderLabels[31] ).toBe( 'Device Type' );
+        expect( exportHeaderLabels[32] ).toBe( 'Publisher Site User ID' );
+        expect( exportHeaderLabels[33] ).toBe( 'Click Referer' );
+        expect( exportHeaderLabels[34] ).toBe( 'Click URL' );
+        expect( exportHeaderLabels[35] ).toBe( 'Click User Agent' );
+        expect( exportHeaderLabels[36] ).toBe( 'c1' );
+        expect( exportHeaderLabels[37] ).toBe( '2' );
+        expect( exportHeaderLabels[38] ).toBe( 'c3-1' );
+        expect( exportHeaderLabels[39] ).toBe( 'c3-2' );
     } );
 
     it( 'Method flattenParametersOf SHOULD return correct data WHEN called', () => {
@@ -455,37 +498,31 @@ describe( 'ConversionReportComponent Test', () => {
 
     it( 'Method addHeadersToExportData SHOULD return correct data WHEN called', () => {
         // given
-        const parameters1: Item[] = [new Item( 'c1', 'v1' )];
-        const parameters3: Item[] = [new Item( 'c3-1', 'v3-1' ), new Item( 'c3-2', 'v3-2' )];
-        const conversion1 = new ConversionReport();
-        conversion1.conversionId = 1;
-        conversion1.parameters = parameters1;
-        const conversion2 = new ConversionReport();
-        conversion2.conversionId = 2;
-        const conversion3 = new ConversionReport();
-        conversion3.conversionId = 3;
-        conversion3.parameters = parameters3;
-
+        const flattenedData = [{ conversionId: 1, c1: 'v1' }, { conversionId: 2, additionalParameter: 'test' }, { conversionId: 3, 'c3-1': 'v3-1', 'c3-2': 'v3-2' }];
+        const exportHeaders = { 'Seq Number': 'conversionId', 'c1': 'c1', 'c3-1': 'c3-1', 'c3-2': 'c3-2', '2': 'additionalParameter' };
+        const exportHeaderLabels = ['Seq Number', 'c1', 'c3-1', 'c3-2', '2'];
+        
         // when
-        const actual = underTest.addHeadersToExportData( [{ conversionId: 1, c1: 'v1' }, { conversionId: 2 },
-        { conversionId: 3, 'c3-1': 'v3-1', 'c3-2': 'v3-2' }],
-            { conversionId: 'Seq Number', c1: 'c1', 'c3-1': 'c3-1', 'c3-2': 'c3-2' } );
+        const actual = underTest.addHeadersToExportData( flattenedData, exportHeaders, exportHeaderLabels );
 
         // then
         expect( actual ).not.toBeNull();
-        expect( actual[0] ).toEqual( { conversionId: 'Seq Number', c1: 'c1', 'c3-1': 'c3-1', 'c3-2': 'c3-2' } );
-        expect( actual[1]['conversionId'] ).toBe( 1 );
-        expect( actual[1]['c1'] ).toBe( 'v1' );
-        expect( actual[1]['c3-1'] ).toBe( ' -- ' );
-        expect( actual[1]['c3-2'] ).toBe( ' -- ' );
-        expect( actual[2]['conversionId'] ).toBe( 2 );
-        expect( actual[2]['c1'] ).toBe( ' -- ' );
-        expect( actual[2]['c3-1'] ).toBe( ' -- ' );
-        expect( actual[2]['c3-2'] ).toBe( ' -- ' );
-        expect( actual[3]['conversionId'] ).toBe( 3 );
-        expect( actual[3]['c1'] ).toBe( ' -- ' );
-        expect( actual[3]['c3-1'] ).toBe( 'v3-1' );
-        expect( actual[3]['c3-2'] ).toBe( 'v3-2' );
+        expect( actual[0] ).toEqual( ['Seq Number', 'c1', 'c3-1', 'c3-2', '2'] );
+        expect( actual[1][0] ).toBe( 1 );
+        expect( actual[1][1] ).toBe( 'v1' );
+        expect( actual[1][2] ).toBe( ' -- ' );
+        expect( actual[1][3] ).toBe( ' -- ' );
+        expect( actual[1][4] ).toBe( ' -- ' );
+        expect( actual[2][0] ).toBe( 2 );
+        expect( actual[2][1] ).toBe( ' -- ' );
+        expect( actual[2][2] ).toBe( ' -- ' );
+        expect( actual[2][3] ).toBe( ' -- ' );
+        expect( actual[2][4] ).toBe( 'test' );
+        expect( actual[3][0] ).toBe( 3 );
+        expect( actual[3][1] ).toBe( ' -- ' );
+        expect( actual[3][2] ).toBe( 'v3-1' );
+        expect( actual[3][3] ).toBe( 'v3-2' );
+        expect( actual[3][4] ).toBe( ' -- ' );
     } );
 
     it( 'Method showReport SHOULD set correct conversion data WHEN not occurred error', () => {
