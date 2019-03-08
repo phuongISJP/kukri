@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 
 import { IndividualAccount, CorporateAccount } from '../../../../shared/models';
 import { accountTypes, CertificateApprovalStatus } from '../../../../shared/constants';
-import { PublisherAccountService } from '../../../../shared/services';
+import { PublisherAccountService, CountryService } from '../../../../shared/services';
 import { env } from '../../../../../environments/environment';
 
 @Component({
@@ -16,10 +16,11 @@ export class ShowAccountDetailsComponent {
     isFailed: boolean = false;
     accountType: string;
     isIndividual: boolean;
+    isDisplayLegacyPublisherIdentificationData : boolean = false;
     env = env;
     certificateApprovalStatus = CertificateApprovalStatus;
     
-    constructor( private publisherAccountService: PublisherAccountService ) {}
+    constructor( private publisherAccountService: PublisherAccountService, private countryService: CountryService ) {}
 
     ngOnInit() {
         this.isLoading = true;
@@ -34,8 +35,11 @@ export class ShowAccountDetailsComponent {
                 } else {
                     this.corporate = account;
                     this.isIndividual = false;
+                    this.countryService.getDisplayLegacyPublisherIdentificationData().subscribe(
+                        ( isDisplayLegacyPublisherIdentificationData: boolean ) => {
+                            this.isDisplayLegacyPublisherIdentificationData = isDisplayLegacyPublisherIdentificationData;}
+                    );
                 }
-                
                 this.isLoading = false;
             },
             error => {

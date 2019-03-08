@@ -29,4 +29,9 @@ export class CountryService {
     getMinimumPaymentDetails(): Observable<MinimumPaymentDetails> {
         return this.apiService.getData( '/v1/countries/minimum-payment-details' );
     }
+    
+    getDisplayLegacyPublisherIdentificationData():Observable<boolean>{
+        return this.apiService.getData('/v1/countries/displayLegacyPublisherIdentificationData');
+    }
+    
 }
