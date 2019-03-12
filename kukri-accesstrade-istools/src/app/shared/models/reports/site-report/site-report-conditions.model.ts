@@ -16,6 +16,7 @@ export class SiteReportConditions {
     public selectedCampaigns: string;
     public merchantIds: string;
     public campaignIds: string;
+    public countryCode: string;
     public selectedCampaignTypes: Checkbox[];
     public selectedCampaignCategories: string;
     public selectedCampaignStatuses: Checkbox[];
