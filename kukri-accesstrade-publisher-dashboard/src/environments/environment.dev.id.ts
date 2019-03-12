@@ -5,8 +5,6 @@ export module env {
     export const googleAnalyticsTrackingId: string = 'UA-103851839-1';
     export const isBankPassbookEnabled: boolean = false;
     export const isIdCardEnabled: boolean = false;
-    export const isNpwpEnabled: boolean = true;
-    export const isPkpEnabled: boolean = true;
     export const isCommercialRegistrationNumberEnabled: boolean = false;
     export const isVATNumberEnabled: boolean = false;
     export const isChatEnabled: boolean = false;

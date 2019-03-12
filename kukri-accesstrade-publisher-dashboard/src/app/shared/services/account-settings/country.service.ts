@@ -30,8 +30,7 @@ export class CountryService {
         return this.apiService.getData( '/v1/countries/minimum-payment-details' );
     }
     
-    getDisplayLegacyPublisherIdentificationData():Observable<boolean>{
-        return this.apiService.getData('/v1/countries/display-legacy-publisher-identification-data');
+    isLegacyPublisherIdentificationDataEnabled():Observable<boolean>{
+        return this.apiService.getData('/v1/countries/is-legacy-publisher-identification-data-enabled');
     }
-    
 }
