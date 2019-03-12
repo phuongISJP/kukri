@@ -38,7 +38,6 @@ export class ShowAccountDetailsComponent {
                     this.isIndividual = false;
                     this.countryService.getDisplayLegacyPublisherIdentificationData().subscribe(
                         ( isLegacyPublisherIdentificationDataDisplayed: boolean ) => {
-                            console.log('display');
                             this.isLegacyPublisherIdentificationDataDisplayed = isLegacyPublisherIdentificationDataDisplayed;
                             console.log(this.isLegacyPublisherIdentificationDataDisplayed);
                             }
@@ -47,7 +46,6 @@ export class ShowAccountDetailsComponent {
                 this.isLoading = false;
             },
             error => {
-                console.log('error');
                 this.isFailed = true;
                 this.isLoading = false;
             }
