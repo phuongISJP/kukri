@@ -206,6 +206,7 @@ describe('SiteReportComponent Test', () => {
       let toDate = '2018-01-31';
       let days = 365;
       underTest.conditions = new SiteReportConditions( fromDate, toDate );
+      spyOn( underTest, 'checkAllCountryDataAccessPermitted' ).and.stub();
       spyOn( underTest, 'initConditions' ).and.stub();
       spyOn( underTest, 'initDateRangePicker' ).and.stub();
       spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
@@ -219,6 +220,7 @@ describe('SiteReportComponent Test', () => {
       underTest.ngOnInit();
 
       // then
+      expect( underTest.checkAllCountryDataAccessPermitted ).toHaveBeenCalled();
       expect( underTest.initConditions ).toHaveBeenCalled();
       expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, days );
       expect( underTest.loadSiteTypes ).toHaveBeenCalled();

@@ -94,7 +94,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
         this.isLoading = true;
         this.isFailed = false;
         this.conditions = Object.assign(this.conditions, {
-            countryCode: this.selectedCountryCode,
+            selectedCountryCode: this.selectedCountryCode,
             selectedStatuses: this.checkboxFilterPipe.transform( this.conversionStatuses ),
             selectedPublishers: this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator ),
             selectedSites: this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator ),
