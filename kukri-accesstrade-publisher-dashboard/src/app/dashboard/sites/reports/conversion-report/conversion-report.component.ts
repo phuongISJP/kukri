@@ -6,6 +6,7 @@ import {
     conversionStatus,
     exportFileLocalizationNames,
     periodExportLocalizationNames,
+    fixedExportHeaderLabels,
     fixedExportHeaders,
     exportConversionHeaderKeys
 } from '../../../../shared/constants';
@@ -38,7 +39,6 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     periodBase = periodBase;
     conversionStatus = conversionStatus;
     selectedConversionIndex: string = "";
-    exportHeaders = fixedExportHeaders;
     currentPageSize: number = 10;
     currentPage: number = 1;
     currentPageData:ConversionReport[];
@@ -100,12 +100,12 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     }
 
     exportConversionReportDataToCSV() {
-        this.addAllParametersNameToHeader(this.conversionReports);
-        let dataWithFlattenedParameters: { [index: number]: Object } = this.flattenParametersOf(this.conversionReports);
-        let flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport( dataWithFlattenedParameters, exportConversionHeaderKeys[exportConversionHeaderKeys.products] );
-        let dataForExport: { [index: number]: Object } = this.addHeadersToExportData(flattenData, this.exportHeaders);
+        const dataWithFlattenedParameters: Object[] = this.flattenParametersOf(this.conversionReports);
+        const flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport( dataWithFlattenedParameters, exportConversionHeaderKeys[exportConversionHeaderKeys.products] );
+        const [exportHeaders, exportHeaderLabels] = this.addAllParametersNameToHeader(this.conversionReports);
+        const dataForExport: { [index: number]: Object } = this.addHeadersToExportData( flattenData, exportHeaders, exportHeaderLabels );
 
-        let localizationParameters: { [key: string]: string } = {};
+        const localizationParameters: { [key: string]: string } = {};
         localizationParameters [periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
         localizationParameters [periodExportLocalizationNames.periodTo] = this.conditions.toDate;
 
@@ -115,69 +115,51 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             });
     }
 
-
-    flattenParametersOf(conversionReportWithFlattenedParameters: ConversionReport[]): { [index: number]: Object } {
-        let flattenedParameters: { [index: number]: Object } = [];
-        let currentIndex: number = 0;
-        for (let conversionReportItem in conversionReportWithFlattenedParameters) {
-            let flattenedConversionReportItem: Object = Object();
-            for (let columnName in conversionReportWithFlattenedParameters[conversionReportItem]) {
-                if (conversionReportWithFlattenedParameters[conversionReportItem][columnName] instanceof Object) {
-                    for (let index in conversionReportWithFlattenedParameters[conversionReportItem][columnName]) {
-                        if (conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].name) {
-                            flattenedConversionReportItem[conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].name] = conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].value ? conversionReportWithFlattenedParameters[conversionReportItem][columnName][index].value: "-empty-parameter-";
+    flattenParametersOf(conversionReportWithFlattenedParameters: ConversionReport[]): Object[] {
+        return conversionReportWithFlattenedParameters.map( conversionReportItem => {
+            const flattenedConversionReportItem: Object = Object();
+            Object.keys( conversionReportItem ).forEach( key => {
+                const conversionReportItemAttribute = conversionReportItem[key];
+                if ( conversionReportItemAttribute instanceof Object ) {
+                    Object.keys( conversionReportItemAttribute ).forEach( attributeKey => {
+                        const attributeValue = conversionReportItemAttribute[attributeKey];
+                        if ( attributeValue.name ) {
+                            flattenedConversionReportItem[attributeValue.name] = attributeValue.value ? attributeValue.value : '-empty-parameter-';
                         } else {
-                            flattenedConversionReportItem[columnName] = conversionReportWithFlattenedParameters[conversionReportItem][columnName];
+                            flattenedConversionReportItem[key] = conversionReportItemAttribute;
                         }
-                    }
+                    });
                 } else {
-                    flattenedConversionReportItem[columnName] = conversionReportWithFlattenedParameters[conversionReportItem][columnName];
+                    flattenedConversionReportItem[key] = conversionReportItemAttribute;
                 }
-            }
-            flattenedParameters[currentIndex++] = flattenedConversionReportItem;
-        }
-        return flattenedParameters;
+            });
+            return flattenedConversionReportItem;
+        });
     }
 
-    addHeadersToExportData(flattenedData: { [index: number]: Object }, exportHeader: { [key: string]: string }): { [index: number]: Object } {
-        let exportData: { [index: number]: Object } = [];
-        let exportDataIndex: number = 1;
-        exportData[0] = this.localizeExportHeader(exportHeader);
-
-        for (let flattenedDataIndex in flattenedData) {
-            exportData[exportDataIndex] = [];
-            for (let headerIndex in exportHeader) {
-                exportData[exportDataIndex][headerIndex] = flattenedData[flattenedDataIndex][headerIndex] != null ? flattenedData[flattenedDataIndex][headerIndex] : " -- ";
-            }
-            exportDataIndex++;
-        }
-        return exportData;
+    addHeadersToExportData( flattenedData: { [index: number]: Object }, exportHeaders: { [key: string]: string }, exportHeaderLabels: string[] ): Object[] {
+        const exportData = Object.keys( flattenedData ).map( index => {
+            const item = flattenedData[index];
+            return exportHeaderLabels.map( label => {
+                const key = exportHeaders[label];
+                return item[key] != null ? item[key] : ' -- ';
+            })
+        });
+        const localizedExportHeaderLabels = exportHeaderLabels.map( label => this.localizationService.localize( label ) );
+        return [].concat( [localizedExportHeaderLabels] ).concat( exportData );
     }
 
-    localizeExportHeader(exportHeader: { [key: string]: string }): { [key: string]: string } {
-        let translatedHeader: { [key: string]: string } = {};
-        for (let index in exportHeader) {
-            translatedHeader[index] = this.localizationService.localize(exportHeader[index]);
-        }
-        return translatedHeader;
-    }
-
-    addAllParametersNameToHeader(conversionReport: ConversionReport[]): void {
-        for (let index in conversionReport) {
-            for (let parameterIndex in conversionReport[index]["parameters"]) {
-              let parameterItem: Item = conversionReport[index]["parameters"][parameterIndex];
-              let isParameterNameNotInExportHeadersYet: boolean = true;
-                for (let currentHeaderName in this.exportHeaders) {
-                    if (this.exportHeaders[currentHeaderName] == parameterItem.name) {
-                        isParameterNameNotInExportHeadersYet = false;
-                        break;
-                    }
-                }
-                if(isParameterNameNotInExportHeadersYet){
-                    this.exportHeaders[parameterItem.name] = parameterItem.name;
-                } 
+    addAllParametersNameToHeader( conversionReport: ConversionReport[] ): any[] {
+        const exportHeaders = Object.assign( {}, fixedExportHeaders );
+        const exportHeaderLabels = [].concat( fixedExportHeaderLabels );
+        conversionReport.forEach( r => r.parameters.forEach( p => {
+            const parameterName = p.name;
+            if ( !exportHeaders[parameterName] ) {
+                exportHeaderLabels.push( parameterName );
+                exportHeaders[parameterName] = parameterName;
             }
-        }
+        }) );
+        return [exportHeaders, exportHeaderLabels];
     }
 
     changePendingStatusToAll() {

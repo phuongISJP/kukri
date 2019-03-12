@@ -1,28 +1,30 @@
 import { Component } from "@angular/core";
 import {
     CampaignService,
+    CategoryService,
     CheckboxService,
+    CountryService,
     DateRangePickerService,
     FileService,
     GoogleChartsService,
     LocalizationService,
     MerchantAccountService,
     MomentService,
+    PermissionService,
     PublisherAccountService,
+    PublisherAgencyService,
     ReportService,
-    SiteService,
-    CategoryService,
-    PublisherAgencyService
+    SiteService
 } from "../../../shared/services";
 import {
+    apiParamValueSeparator,
     conversionStatusNames as CONVERSION_STATUS_NAMES,
     exportFileLocalizationNames,
     maxOneYearPeriod,
+    notSelectedItem,
     periodBase as PERIOD_BASE,
     reportHeaderByConfirmationDate,
-    reportHeaderByConversionDate,
-    apiParamValueSeparator,
-    notSelectedItem
+    reportHeaderByConversionDate
 } from "../../../shared/constants";
 import { DateBasedReportComponent } from "../date-based-report.component";
 import {
@@ -66,11 +68,13 @@ export class SiteReportComponent extends DateBasedReportComponent {
                  protected categoryService: CategoryService,
                  protected checkboxService: CheckboxService,
                  protected publisherAgencyService: PublisherAgencyService,
-                 private itemValuesPipe: ItemValuesPipe ) {
+                 private itemValuesPipe: ItemValuesPipe,
+                 protected permissionService: PermissionService,
+                 protected countryService: CountryService) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
             siteService, reportService, googleChartsService, categoryService, checkboxService,
-            publisherAgencyService );
+            publisherAgencyService, permissionService, countryService );
     }
 
     ngOnInit(): void {

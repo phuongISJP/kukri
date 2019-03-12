@@ -1,35 +1,37 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import {
-    DailyReportComponent,
-    DateRangePickerService,
-    MomentService,
-    LocalizationService,
-    FileService,
-    CheckboxService,
-    CheckboxFilterPipe,
-    ItemValuesPipe,
-    MerchantAccountService,
-    PublisherAccountService,
     CampaignService,
-    SiteService,
-    ReportService,
     CategoryService,
     Checkbox,
-    DailyReportConditions,
+    CheckboxFilterPipe,
+    CheckboxService,
     DailyReport,
-    Item,
-    GoogleChartsService,
-    GoogleTableOptions,
-    googleChartsTable,
+    DailyReportComponent,
+    DailyReportConditions,
     DailyReportItem,
-    dailyReportTableColumnNamesByConversionDate,
     dailyReportTableColumnNamesByConfirmationDate,
-    periodBase,
+    dailyReportTableColumnNamesByConversionDate,
+    DateRangePickerService,
     exportFileLocalizationNames,
-    PublisherAgencyService
+    FileService,
+    GoogleChartsService,
+    googleChartsTable,
+    GoogleTableOptions,
+    Item,
+    ItemValuesPipe,
+    LocalizationService,
+    MerchantAccountService,
+    MomentService,
+    periodBase,
+    PermissionService,
+    PublisherAccountService,
+    PublisherAgencyService,
+    ReportService,
+    SiteService
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
+import { CountryService } from "../../../../app/shared/services/common/country.service";
 
 class MockDateRangePickerService {
 };
@@ -103,23 +105,33 @@ class MockCategoryService {
 class MockPublisherAgencyService {
 };
 
+class MockPermissionService {
+
+}
+
+class MockCountryService {
+
+}
+
 describe('DailyReportComponent Test', () => {
   let underTest: DailyReportComponent;
-  let mockDateRangePickerService = new MockDateRangePickerService();
-  let mockMomentService = new MockMomentService();
-  let mockLocalizationService = new MockLocalizationService();
-  let mockFileService = new MockFileService();
-  let mockCheckboxService = new MockCheckboxService();
-  let mockCheckboxFilterPipe = new MockCheckboxFilterPipe();
-  let mockItemValuesPipe = new MockItemValuesPipe();
-  let mockMerchantAccountService = new MockMerchantAccountService();
-  let mockPublisherAccountService = new MockPublisherAccountService();
-  let mockCampaignService = new MockCampaignService();
-  let mockSiteService = new MockSiteService();
-  let mockReportService = new MockReportService();
-  let mockGoogleChartsService = new MockGoogleChartsService();
-  let mockCategoryService = new MockCategoryService();
-  let mockPublisherAgencyService = new MockPublisherAgencyService();
+  const mockDateRangePickerService = new MockDateRangePickerService();
+  const mockMomentService = new MockMomentService();
+  const mockLocalizationService = new MockLocalizationService();
+  const mockFileService = new MockFileService();
+  const mockCheckboxService = new MockCheckboxService();
+  const mockCheckboxFilterPipe = new MockCheckboxFilterPipe();
+  const mockItemValuesPipe = new MockItemValuesPipe();
+  const mockMerchantAccountService = new MockMerchantAccountService();
+  const mockPublisherAccountService = new MockPublisherAccountService();
+  const mockCampaignService = new MockCampaignService();
+  const mockSiteService = new MockSiteService();
+  const mockReportService = new MockReportService();
+  const mockGoogleChartsService = new MockGoogleChartsService();
+  const mockCategoryService = new MockCategoryService();
+  const mockPublisherAgencyService = new MockPublisherAgencyService();
+  const mockPermissionService = new MockPermissionService();
+  const mockCountryService = new MockCountryService();
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -139,6 +151,8 @@ describe('DailyReportComponent Test', () => {
             { provide: GoogleChartsService, useValue: mockGoogleChartsService },
             { provide: CategoryService, useValue: mockCategoryService },
             { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
+            { provide: PermissionService, useValue: mockPermissionService },
+            { provide: CountryService, useValue: mockCountryService },
             ]
     });
   });
@@ -147,7 +161,7 @@ describe('DailyReportComponent Test', () => {
       FileService, CheckboxService, CheckboxFilterPipe, ItemValuesPipe,
       MerchantAccountService, PublisherAccountService,
       CampaignService, SiteService, ReportService, GoogleChartsService,
-      CategoryService],
+      CategoryService, PermissionService, CountryService],
       ( dateRangePickerService: DateRangePickerService,
           momentService: MomentService,
           localizationService: LocalizationService,
@@ -162,12 +176,14 @@ describe('DailyReportComponent Test', () => {
           reportService: ReportService,
           googleChartsService: GoogleChartsService,
           categoryService: CategoryService,
-          publisherAgencyService: PublisherAgencyService ) => {
+          publisherAgencyService: PublisherAgencyService,
+          permissionService: PermissionService,
+          countryService: CountryService) => {
               underTest = new DailyReportComponent( dateRangePickerService, momentService,
                   localizationService, fileService, checkboxService, checkboxFilterPipe,
                   itemValuesPipe, merchantAccountService, publisherAccountService,
                   campaignService, siteService, reportService, googleChartsService,
-                  categoryService, publisherAgencyService );
+                  categoryService, publisherAgencyService, permissionService, countryService );
   }));
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {

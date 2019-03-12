@@ -1,53 +1,59 @@
-import { Item, ItemGroup, Checkbox } from '../../shared/models';
+import { Checkbox, Country, Item, ItemGroup } from '../../shared/models';
 import {
+    campaignElementId,
+    campaignPlaceHolder,
     conversionStatuses,
     deviceTypes,
-    tablePageSizes,
-    hasMerchantChildren,
-    hasPublisherChildren,
+    fractionalDigitCountInExportedReport,
     hasCampaignChildren,
-    hasSiteChildren,
-    hasSiteTypeChildren,
     hasCategoryChildren,
+    hasMerchantChildren,
+    hasPublisherAgencyChildren,
+    hasPublisherChildren,
+    hasSearchCampaignButton,
     hasSearchMerchantButton,
     hasSearchPublisherButton,
-    hasSearchCampaignButton,
     hasSearchSiteButton,
-    hasPublisherAgencyChildren,
+    hasSiteChildren,
+    hasSiteTypeChildren,
     merchantElementId,
-    publisherElementId,
-    campaignElementId,
-    siteElementId,
     merchantPlaceHolder,
-    publisherPlaceHolder,
-    campaignPlaceHolder,
-    sitePlaceHolder,
+    notSelectedItem,
     periodExportLocalizationNames,
-    fractionalDigitCountInExportedReport,
+    publisherElementId,
+    publisherPlaceHolder,
     ResponseStatusCodes,
-    notSelectedItem
+    siteElementId,
+    sitePlaceHolder,
+    tablePageSizes
 } from '../../shared/constants';
 import {
-    FileService,
-    LocalizationService,
-    MerchantAccountService,
-    PublisherAccountService,
     CampaignService,
-    SiteService,
-    ReportService,
-    GoogleChartsService,
     CategoryService,
     CheckboxService,
-    PublisherAgencyService
+    FileService,
+    GoogleChartsService,
+    LocalizationService,
+    MerchantAccountService,
+    PermissionService,
+    PublisherAccountService,
+    PublisherAgencyService,
+    ReportService,
+    SiteService
 } from '../../shared/services';
 import { Response } from "@angular/http";
+import { env } from "../../../environments/environment";
+import { forkJoin } from "rxjs/observable/forkJoin";
+import { CountryService } from "../../shared/services/common/country.service";
 
 export class BaseReportComponent {
 
     conversionStatus = conversionStatuses;
     deviceType = deviceTypes;
     tablePageSizes = tablePageSizes;
+    countries: Country[] = [];
 
+    isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
     hasMerchantChildren: boolean = hasMerchantChildren;
     hasPublisherChildren: boolean = hasPublisherChildren;
     hasCampaignChildren: boolean = hasCampaignChildren;
@@ -60,6 +66,7 @@ export class BaseReportComponent {
     hasSearchPublisherButton: boolean = hasSearchPublisherButton;
     hasSearchCampaignButton: boolean = hasSearchCampaignButton;
     hasSearchSiteButton: boolean = hasSearchSiteButton;
+    isAllCountryDataAccessPermitted: boolean = false;
 
     merchantElementId: string = merchantElementId;
     publisherElementId: string = publisherElementId;
@@ -95,20 +102,40 @@ export class BaseReportComponent {
     conditions: any;
     isLoading: boolean;
     isFailed: boolean;
+    selectedCountryCode: string = "";
 
-    constructor(
-        protected localizationService: LocalizationService,
-        protected fileService: FileService,
-        protected merchantAccountService: MerchantAccountService,
-        protected publisherAccountService: PublisherAccountService,
-        protected campaignService: CampaignService,
-        protected siteService: SiteService,
-        protected reportService: ReportService,
-        protected googleChartsService: GoogleChartsService,
-        protected categoryService: CategoryService,
-        protected checkboxService: CheckboxService,
-        protected publisherAgencyService: PublisherAgencyService
-    ) {
+    constructor( protected localizationService: LocalizationService,
+                 protected fileService: FileService,
+                 protected merchantAccountService: MerchantAccountService,
+                 protected publisherAccountService: PublisherAccountService,
+                 protected campaignService: CampaignService,
+                 protected siteService: SiteService,
+                 protected reportService: ReportService,
+                 protected googleChartsService: GoogleChartsService,
+                 protected categoryService: CategoryService,
+                 protected checkboxService: CheckboxService,
+                 protected publisherAgencyService: PublisherAgencyService,
+                 protected permissionService: PermissionService,
+                 protected countryService: CountryService) {
+    }
+
+    checkAllCountryDataAccessPermitted(): void {
+        this.isLoading = true;
+        const countriesIndex: number = 0;
+        const isAccessDataPermittedIndex: number = 1;
+        forkJoin( [ this.countryService.getCountries(), this.permissionService.isAllCountryDataAccessPermitted() ] )
+            .subscribe(
+                responseData => {
+                    this.countries = responseData[ countriesIndex ];
+                    this.isAllCountryDataAccessPermitted = JSON.parse( responseData[ isAccessDataPermittedIndex ] );
+                    this.selectedCountryCode = this.isAllCountryDataAccessPermitted ? this.getDefaultCountryCode() : "";
+                    this.isLoading = false;
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
+            )
     }
 
     saveConditions( localStorageName: string ): void {
@@ -211,6 +238,10 @@ export class BaseReportComponent {
             this.isFailed = true;
             this.isLoading = false;
         });
+    }
+
+    getDefaultCountryCode() {
+        return env.defaultSelectedCountryCode;
     }
 
     translateSiteTypeNames(): void {
