@@ -31,7 +31,7 @@ export class CountryService {
     }
     
     getDisplayLegacyPublisherIdentificationData():Observable<boolean>{
-        return this.apiService.getData('/v1/countries/displayLegacyPublisherIdentificationData');
+        return this.apiService.getData('/v1/countries/display-legacy-publisher-identification-data');
     }
     
 }

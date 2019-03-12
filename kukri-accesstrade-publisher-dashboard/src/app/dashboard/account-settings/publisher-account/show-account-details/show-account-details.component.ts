@@ -16,7 +16,7 @@ export class ShowAccountDetailsComponent {
     isFailed: boolean = false;
     accountType: string;
     isIndividual: boolean;
-    isDisplayLegacyPublisherIdentificationData : boolean = false;
+    isLegacyPublisherIdentificationDataDisplayed : boolean = false;
     env = env;
     certificateApprovalStatus = CertificateApprovalStatus;
     
@@ -28,6 +28,7 @@ export class ShowAccountDetailsComponent {
             account => {
                 this.isFailed = false;
                 this.accountType = account.accountType; 
+                console.log(this.accountType);
                 if (accountTypes.INDIVIDUAL == accountTypes[this.accountType]
                     || accountTypes.OVERSEAS_INDIVIDUAL == accountTypes[this.accountType]) {
                     this.individual = account;
@@ -36,13 +37,17 @@ export class ShowAccountDetailsComponent {
                     this.corporate = account;
                     this.isIndividual = false;
                     this.countryService.getDisplayLegacyPublisherIdentificationData().subscribe(
-                        ( isDisplayLegacyPublisherIdentificationData: boolean ) => {
-                            this.isDisplayLegacyPublisherIdentificationData = isDisplayLegacyPublisherIdentificationData;}
+                        ( isLegacyPublisherIdentificationDataDisplayed: boolean ) => {
+                            console.log('display');
+                            this.isLegacyPublisherIdentificationDataDisplayed = isLegacyPublisherIdentificationDataDisplayed;
+                            console.log(this.isLegacyPublisherIdentificationDataDisplayed);
+                            }
                     );
                 }
                 this.isLoading = false;
             },
             error => {
+                console.log('error');
                 this.isFailed = true;
                 this.isLoading = false;
             }
