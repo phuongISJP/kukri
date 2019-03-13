@@ -34,7 +34,7 @@ export class UpdateAccountDetailsComponent {
 
     genderTypes4Selector: ItemGroup[] = genderTypes;
     selectedGenderType: ItemGroup = new ItemGroup();
-    isDisplayLegacyPublisherIdentificationData : boolean = false;
+    isLegacyPublisherIdentificationDataEnabled : boolean = false;
     env = env;
     accountType: string;
     isIndividual: boolean;
@@ -72,9 +72,9 @@ export class UpdateAccountDetailsComponent {
                 } else {
                     this.corporate = account;
                     this.isIndividual = false;
-                    this.countryService.getDisplayLegacyPublisherIdentificationData().subscribe(
-                            ( isDisplayLegacyPublisherIdentificationData: boolean ) => {
-                                this.isDisplayLegacyPublisherIdentificationData = isDisplayLegacyPublisherIdentificationData;
+                    this.countryService.isLegacyPublisherIdentificationDataEnabled().subscribe(
+                            ( isLegacyPublisherIdentificationDataEnabled: boolean ) => {
+                                this.isLegacyPublisherIdentificationDataEnabled = isLegacyPublisherIdentificationDataEnabled;
                             }
                         );
                 }
