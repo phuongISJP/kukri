@@ -11,6 +11,7 @@ import { accountTypes, genderTypes } from '../../../../shared/constants';
 import {
     PublisherAccountService,
     DateRangePickerService,
+    CountryService,
     MomentService
 } from '../../../../shared/services';
 import * as moment from 'moment';
@@ -33,6 +34,7 @@ export class UpdateAccountDetailsComponent {
 
     genderTypes4Selector: ItemGroup[] = genderTypes;
     selectedGenderType: ItemGroup = new ItemGroup();
+    isLegacyPublisherIdentificationDataEnabled : boolean = false;
     env = env;
     accountType: string;
     isIndividual: boolean;
@@ -41,6 +43,7 @@ export class UpdateAccountDetailsComponent {
 
     constructor( private router: Router,
             private publisherAccountService: PublisherAccountService,
+            private countryService: CountryService,
             private momentService: MomentService,
             private dateRangePickerService: DateRangePickerService,
     ) {}
@@ -69,8 +72,12 @@ export class UpdateAccountDetailsComponent {
                 } else {
                     this.corporate = account;
                     this.isIndividual = false;
+                    this.countryService.isLegacyPublisherIdentificationDataEnabled().subscribe(
+                            ( isLegacyPublisherIdentificationDataEnabled: boolean ) => {
+                                this.isLegacyPublisherIdentificationDataEnabled = isLegacyPublisherIdentificationDataEnabled;
+                            }
+                        );
                 }
-                
                 this.isLoading = false;
             },
             error => {
