@@ -1027,16 +1027,17 @@ describe('ReportService Test', () => {
               return toDateParameter;
           }
       });
-      spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createPublisherIdsParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createMerchantIdsParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createSiteIdsParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createSiteTypesParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createSiteCategoriesParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createSelectedCampaignTypesParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createCampaignCategoriesParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createSelectedCampaignStatusesParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSelectedStatusesParameter' ).and.stub();
+      spyOn( underTest, 'createPublisherIdsParameter' ).and.stub();
+      spyOn( underTest, 'createMerchantIdsParameter' ).and.stub();
+      spyOn( underTest, 'createSiteIdsParameter' ).and.stub();
+      spyOn( underTest, 'createSiteTypesParameter' ).and.stub();
+      spyOn( underTest, 'createSiteCategoriesParameter' ).and.stub();
+      spyOn( underTest, 'createCampaignIdsParameter' ).and.stub();
+      spyOn( underTest, 'createSelectedCampaignTypesParameter' ).and.stub();
+      spyOn( underTest, 'createCampaignCategoriesParameter' ).and.stub();
+      spyOn( underTest, 'createSelectedCampaignStatusesParameter' ).and.stub();
+      spyOn( underTest, 'createCountryCodeParameter' ).and.stub();
 
       // when
       let actual = underTest.getDailyReport( conditions );
@@ -1056,6 +1057,7 @@ describe('ReportService Test', () => {
       expect( underTest.createSelectedCampaignTypesParameter ).toHaveBeenCalledWith( conditions.selectedCampaignTypes, parameters );
       expect( underTest.createCampaignCategoriesParameter ).toHaveBeenCalledWith( conditions.selectedCampaignCategories, parameters );
       expect( underTest.createSelectedCampaignStatusesParameter ).toHaveBeenCalledWith( conditions.selectedCampaignStatuses, parameters );
+      expect( underTest.createCountryCodeParameter ).toHaveBeenCalledWith( conditions.selectedCountryCode, parameters );
   });
 
   it('Method getDailyReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
@@ -1088,16 +1090,17 @@ describe('ReportService Test', () => {
               return toDateParameter;
           }
       });
-      spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createPublisherIdsParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createMerchantIdsParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createSiteIdsParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createSiteTypesParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createSiteCategoriesParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createSelectedCampaignTypesParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createCampaignCategoriesParameter' ).and.returnValue( parameters );
-      spyOn( underTest, 'createSelectedCampaignStatusesParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createSelectedStatusesParameter' ).and.stub();
+      spyOn( underTest, 'createPublisherIdsParameter' ).and.stub();
+      spyOn( underTest, 'createMerchantIdsParameter' ).and.stub();
+      spyOn( underTest, 'createSiteIdsParameter' ).and.stub();
+      spyOn( underTest, 'createSiteTypesParameter' ).and.stub();
+      spyOn( underTest, 'createSiteCategoriesParameter' ).and.stub();
+      spyOn( underTest, 'createCampaignIdsParameter' ).and.stub();
+      spyOn( underTest, 'createSelectedCampaignTypesParameter' ).and.stub();
+      spyOn( underTest, 'createCampaignCategoriesParameter' ).and.stub();
+      spyOn( underTest, 'createSelectedCampaignStatusesParameter' ).and.stub();
+      spyOn( underTest, 'createCountryCodeParameter' ).and.stub();
 
       // when
       let actual = underTest.getDailyReport( conditions );
@@ -1117,6 +1120,7 @@ describe('ReportService Test', () => {
       expect( underTest.createSelectedCampaignTypesParameter ).toHaveBeenCalledWith( conditions.selectedCampaignTypes, parameters );
       expect( underTest.createCampaignCategoriesParameter ).toHaveBeenCalledWith( conditions.selectedCampaignCategories, parameters );
       expect( underTest.createSelectedCampaignStatusesParameter ).toHaveBeenCalledWith( conditions.selectedCampaignStatuses, parameters );
+      expect( underTest.createCountryCodeParameter ).toHaveBeenCalledWith( conditions.selectedCountryCode, parameters );
   });
 
     it( 'Method getSiteReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
