@@ -8,8 +8,3 @@ export enum PublisherOnboardingEmailType {
     Day6,
     Day7
 }
-
-export enum ViewType {
-    DETAILS,
-    EDIT
-}
