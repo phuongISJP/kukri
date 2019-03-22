@@ -559,14 +559,12 @@ pre.pre-wrapped {
 .overflow-auto {
   overflow:auto;
 }
-
-/*================== START - Hide left menu for kukri insight. ==================*/
-#app .main-container .content-container.nav-expand {
-    width: 100%;
-    margin: 0;
+.padding-top-7 {
+  padding-top: 7px;
 }
-
-#app .main-container .nav-wrap.nav-expand {
-    display: none;
+.cursor-pointer {
+  cursor: pointer;
 }
-/*===================== END - Hide left menu for kukri insight. =====================*/
+.cursor-default {
+  cursor: default;
+}

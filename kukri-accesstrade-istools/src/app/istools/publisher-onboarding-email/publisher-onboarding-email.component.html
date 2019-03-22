@@ -1,0 +1,49 @@
+<div class="panel">
+  <div class="panel-heading">
+    <h4 class="mb5 left">
+      Publisher-Onboarding-Email
+    </h4>
+  </div>
+  <div class="panel-body">
+    <hr>
+    <div class="form-container tabs-fill">
+        <ul class="nav nav-tabs nav-primary">
+          <li [class.active]="countryCode == 'ID'">
+            <a href="javascript:;" [class.cursor-default]="currentViewType == viewType.EDIT" (click)="currentViewType == viewType.DETAILS && selectCountryTab('ID')">
+              Indonesia
+            </a>
+          </li>
+          <li [class.active]="countryCode == 'MY'">
+            <a href="javascript:;" [class.cursor-default]="currentViewType == viewType.EDIT" (click)="currentViewType == viewType.DETAILS && selectCountryTab('MY')">
+              Malaysia
+            </a>
+          </li>
+          <li [class.active]="countryCode == 'SG'">
+            <a href="javascript:;" [class.cursor-default]="currentViewType == viewType.EDIT" (click)="currentViewType == viewType.DETAILS && selectCountryTab('SG')">
+              Singapore
+            </a>
+          </li>
+        </ul>
+        <div class="tab-content">
+        <div *ngIf="isFailed" class="alert alert-danger">Failed to show the account details. Please try again.</div>
+          <div class="tab-pane active" id="tab-vertical-individual">
+            <ul class="list-unstyled form-wizard-tabs mb20">
+              <li *ngFor="let type of types" [class.active]="selectedOnboardingType == publisherOnboardingEmailType[type]">
+                <span class="text" [class.cursor-pointer]="currentViewType == viewType.DETAILS"
+                        [class.cursor-default]="currentViewType == viewType.EDIT"
+                        (click)="currentViewType == viewType.DETAILS && selectType(publisherOnboardingEmailType[type])">
+                    {{type}}
+                </span>
+                <i *ngIf="type != lastOnboardingType" class="fa fa-long-arrow-right"></i>
+              </li>
+            </ul>
+            <div class="tab-content">
+              <div class="tab-pane active" id="tab-vertical-individual">
+                <router-outlet (activate)='onActivate($event)'></router-outlet>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+</div>
