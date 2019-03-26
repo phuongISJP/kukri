@@ -131,7 +131,7 @@ export class ReportService {
 
         this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters );
 
-        this.createCountryCodeParameter(conditions.selectedCountryCode, parameters);
+        this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
 
         return this.apiService.getData( `/v1/staff/reports/daily?${parameters.join( apiParamSeparator )}` );
     }

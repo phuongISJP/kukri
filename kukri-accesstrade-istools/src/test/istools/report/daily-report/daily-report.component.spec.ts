@@ -221,7 +221,7 @@ describe('DailyReportComponent Test', () => {
       spyOn( underTest, 'loadCategories' ).and.stub();
       spyOn( underTest, 'loadCampaignTypes' ).and.stub();
       spyOn( underTest, 'loadCampaignStatuses' ).and.stub();
-      spyOn( underTest, 'checkAllCountryDataAccessPermitted').and.stub();
+      spyOn( underTest, 'checkAllCountryDataAccessPermitted' ).and.stub();
 
       // when
       underTest.ngOnInit();
