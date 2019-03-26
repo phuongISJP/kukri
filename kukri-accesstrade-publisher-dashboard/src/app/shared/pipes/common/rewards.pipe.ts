@@ -2,6 +2,7 @@ import { Pipe, PipeTransform, Injectable } from '@angular/core';
 import { Reward } from '../../models'
 import { rewardType } from '../../constants';
 import * as moment from 'moment';
+import { ThousandsSeparatorPipe } from './thousands-separator.pipe';
 
 /**
  * Join names of an reward array by a separator.
@@ -16,14 +17,17 @@ export class RewardsPipe implements PipeTransform {
         }
 
         return rewards.map( function( reward: Reward ) {
+            const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
+            const rewardAmount = thousandsSeparatorPipe.transform( reward.reward );
             if ( reward.type == rewardType.cpaSales ) {
-                return `${reward.name}(${reward.reward}%)`;
+                return `${reward.name}(${rewardAmount}%)`;
             }
-            if (reward.rewardByPublisherCountryCurrency != null) {
-                const now = moment().format('MMM YYYY');
-                return `${reward.name}(${reward.reward} ${merchantCountryCurrencyCode} = ${reward.rewardByPublisherCountryCurrency} ${publisherCountryCurrencyCode}, ${now})`
+            if ( reward.rewardByPublisherCountryCurrency != null ) {
+                const now = moment().format( 'MMM YYYY' );
+                const rewardByPublisherCountryCurrency = thousandsSeparatorPipe.transform( reward.rewardByPublisherCountryCurrency );
+                return `${reward.name}(${rewardAmount} ${merchantCountryCurrencyCode} = ${rewardByPublisherCountryCurrency} ${publisherCountryCurrencyCode}, ${now})`
             }
-            return `${reward.name}(${reward.reward} ${merchantCountryCurrencyCode})`;
+            return `${reward.name}(${rewardAmount} ${merchantCountryCurrencyCode})`;
         } ).join( separator );
     }
 }
