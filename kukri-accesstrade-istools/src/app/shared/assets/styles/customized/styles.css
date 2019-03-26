@@ -568,3 +568,7 @@ pre.pre-wrapped {
 .cursor-default {
   cursor: default;
 }
+.ql-editor {
+  min-height: 200px;
+  padding-bottom: 1rem;
+}
