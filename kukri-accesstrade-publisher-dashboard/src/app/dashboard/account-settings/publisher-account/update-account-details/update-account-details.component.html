@@ -135,7 +135,7 @@
                       <input type="text" class="form-control" name="address" [(ngModel)]="corporate.address">
                   </div>
               </div>
-              <div *ngIf="env.isNpwpEnabled">
+              <div *ngIf="isLegacyPublisherIdentificationDataEnabled">
                 <div class="form-group">
                     <label class="col-md-2 control-label">{{"NPWP Number" | translate}}</label>
                     <div class="col-md-4">
@@ -155,8 +155,6 @@
                         <img src="{{corporate.npwpImageUrl}}" *ngIf="corporate.npwpImageUrl" class="certificate-image">
                     </div>
                 </div>
-              </div>
-              <div *ngIf="env.isPkpEnabled">
                 <div class="form-group">
                     <label class="col-md-2 control-label">{{"PKP Number" | translate}}</label>
                     <div class="col-md-4">

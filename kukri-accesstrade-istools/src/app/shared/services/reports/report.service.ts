@@ -95,7 +95,7 @@ export class ReportService {
 
         this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
 
-        this.createSelectedCountryCodeParameter( conditions.selectedCountryCode, parameters );
+        this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
 
         return this.apiService.getData( `/v1/staff/reports/campaign?${parameters.join( apiParamSeparator )}` );
     }
@@ -131,6 +131,8 @@ export class ReportService {
 
         this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters );
 
+        this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
+
         return this.apiService.getData( `/v1/staff/reports/daily?${parameters.join( apiParamSeparator )}` );
     }
 
@@ -157,6 +159,7 @@ export class ReportService {
         this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters );
         this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
         this.createSelectedPublisherAgencyIdParameter( conditions.publisherAgencyId, parameters );
+        this.createCountryCodeParameter(conditions.selectedCountryCode, parameters);
 
         return this.apiService.getData( `/v1/staff/reports/site?${parameters.join( apiParamSeparator )}` );
     }
@@ -416,16 +419,16 @@ export class ReportService {
     }
 
     /**
-     * Create selected country code parameter.
+     * Create country code parameter.
      *
-     * @param {string} selectedCountryCode
+     * @param {string} countryCode
      *          given country code
      * @param {string[]} parameters
      *          the collected parameters
      */
-    createSelectedCountryCodeParameter( selectedCountryCode: string, parameters: string[] ) {
-        if ( selectedCountryCode ) {
-            parameters.push( `selectedCountryCode=${selectedCountryCode}` );
+    createCountryCodeParameter( countryCode: string, parameters: string[] ) {
+        if ( countryCode ) {
+            parameters.push( `countryCode=${countryCode}` );
         }
     }
 

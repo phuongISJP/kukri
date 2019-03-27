@@ -78,6 +78,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
     }
 
     ngOnInit(): void {
+        this.checkAllCountryDataAccessPermitted();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.loadSiteTypes();
@@ -93,6 +94,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
         this.isLoading = true;
         this.isFailed = false;
         this.conditions = Object.assign(this.conditions, {
+            selectedCountryCode: this.selectedCountryCode,
             selectedStatuses: this.checkboxFilterPipe.transform( this.conversionStatuses ),
             selectedPublishers: this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator ),
             selectedSites: this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator ),

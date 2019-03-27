@@ -5,11 +5,9 @@ export module env {
     export const googleAnalyticsTrackingId: string = 'UA-98899313-1';
     export const isBankPassbookEnabled: boolean = false;
     export const isIdCardEnabled: boolean = false;
-    export const isNpwpEnabled: boolean = true;
-    export const isPkpEnabled: boolean = true;
     export const isCommercialRegistrationNumberEnabled: boolean = false;
     export const isVATNumberEnabled: boolean = false;
-    export const isChatEnabled: boolean = false;
+    export const isChatEnabled: boolean = true;
     export const timeZone: string = 'Asia/Jakarta';
     export const isCountrySelectionEnabled: boolean = true;
     export const findCountryCodeByLocale = () => {
