@@ -14,6 +14,7 @@ export class DailyReportConditions {
     public campaignIds: string;
     public selectedCampaignIds: string;
     public siteIds: string;
+    public selectedCountryCode: string;
     public selectedSiteIds: string;
     public selectedSiteTypes: string;
     public selectedSiteCategories: string;
