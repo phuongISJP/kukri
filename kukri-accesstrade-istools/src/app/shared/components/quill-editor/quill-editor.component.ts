@@ -32,7 +32,7 @@ const Quill = require('quill');
 export class QuillEditorComponent implements AfterViewInit, ControlValueAccessor, OnChanges {
 
   quillEditor: any;
-  editorElem: HTMLElement;
+  editorElement: HTMLElement;
   content: any;
   defaultModules = {
     toolbar: [
@@ -71,9 +71,9 @@ export class QuillEditorComponent implements AfterViewInit, ControlValueAccessor
   constructor(private elementRef: ElementRef) { }
 
   ngAfterViewInit() {
-    this.editorElem = this.elementRef.nativeElement.children[0];
+    this.editorElement = this.elementRef.nativeElement.children[0];
 
-    this.quillEditor = new Quill(this.editorElem, Object.assign({
+    this.quillEditor = new Quill(this.editorElement, Object.assign({
       modules: this.defaultModules,
       placeholder: 'Insert text here ...',
       readOnly: false,
@@ -88,20 +88,19 @@ export class QuillEditorComponent implements AfterViewInit, ControlValueAccessor
     this.ready.emit(this.quillEditor);
 
     this.quillEditor.on('selection-change', (range: any) => {
-      if (!range) {
+      if (range) {
+        this.focus.emit(this.quillEditor);
+      } else {
         this.onModelTouched();
         this.blur.emit(this.quillEditor);
-      } else {
-        this.focus.emit(this.quillEditor);
       }
     });
 
     this.quillEditor.on('text-change', (delta: any, oldDelta: any, source: any) => {
       if (this.quillEditor.hasFocus()) {
-        let html = this.editorElem.children[0].innerHTML;
         const text = this.quillEditor.getText();
-
-        if (html === '<p><br></p>') html = null;
+        let html = this.editorElement.children[0].innerHTML;
+        html = html !== '<p><br></p>' ? html : null;
 
         this.onModelChange(html);
 
@@ -126,9 +125,9 @@ export class QuillEditorComponent implements AfterViewInit, ControlValueAccessor
     if (this.quillEditor) {
       if (currentValue) {
         this.quillEditor.root.innerHTML = currentValue;
-        return;
+      } else {
+        this.quillEditor.setText('');
       }
-      this.quillEditor.setText('');
     }
   }
 
