@@ -572,3 +572,14 @@ pre.pre-wrapped {
   min-height: 200px;
   padding-bottom: 1rem;
 }
+
+/*================== START - Hide left menu for kukri insight. ==================*/
+#app .main-container .content-container.nav-expand {
+    width: 100%;
+    margin: 0;
+}
+
+#app .main-container .nav-wrap.nav-expand {
+    display: none;
+}
+/*===================== END - Hide left menu for kukri insight. =====================*/
