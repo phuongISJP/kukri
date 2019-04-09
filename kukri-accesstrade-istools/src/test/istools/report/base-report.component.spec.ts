@@ -63,6 +63,9 @@ class MockPermissionService {
 class MockCountryService {
     getCountries() {
     }
+
+    getCountryCode() {
+    }
 }
 
 const countries = Observable.of( [ { code: "ID", name: "Indonesia" }, { code: "MY", name: "Malaysia" } ] );
@@ -130,47 +133,50 @@ describe( 'CampaignReportComponent Test', () => {
         } ) );
 
     it( "Method checkAllCountryDataAccessPermitted SHOULD set correct values for some variables WHEN staff has global data access permission", () => {
-        // when
-        spyOn( underTest, "getDefaultCountryCode").and.returnValue("ID");
+        // given
+        let countryCode: string = "countryCode";
         spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
+        spyOn( mockCountryService, "getCountryCode" ).and.returnValue( Observable.of( countryCode ) );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( Observable.of( true ) );
+
+        // when
         underTest.checkAllCountryDataAccessPermitted();
 
         // then
-        expect( mockCountryService.getCountries ).toHaveBeenCalledTimes( 1 );
-        expect( mockPermissionService.isAllCountryDataAccessPermitted ).toHaveBeenCalledTimes( 1 );
+        expect( mockCountryService.getCountries ).toHaveBeenCalled();
+        expect( mockPermissionService.isAllCountryDataAccessPermitted ).toHaveBeenCalled();
         expect( underTest.isAllCountryDataAccessPermitted ).toBe( true );
-        expect( underTest.selectedCountryCode ).toBe( "ID" );
+        expect( underTest.selectedCountryCode ).toBe( "countryCode" );
     } );
 
     it( "Method checkAllCountryDataAccessPermitted SHOULD set correct values for some variables WHEN staff does not have global data access permission", () => {
         // given
-        spyOn( underTest, "getDefaultCountryCode").and.returnValue("ID");
         spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
+        spyOn( mockCountryService, "getCountryCode" ).and.returnValue( Observable.of( "countryCode" ) );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( Observable.of( false ) );
 
         // when
         underTest.checkAllCountryDataAccessPermitted();
 
         // then
-        expect( mockCountryService.getCountries ).toHaveBeenCalledTimes( 1 );
-        expect( mockPermissionService.isAllCountryDataAccessPermitted ).toHaveBeenCalledTimes( 1 );
+        expect( mockCountryService.getCountries ).toHaveBeenCalled();
+        expect( mockPermissionService.isAllCountryDataAccessPermitted ).toHaveBeenCalled();
         expect( underTest.isAllCountryDataAccessPermitted ).toBe( false );
         expect( underTest.selectedCountryCode ).toBe( "" );
     } );
 
     it( "Method checkAllCountryDataAccessPermitted SHOULD handle error correctly WHEN error occurs", () => {
         // given
-        spyOn( underTest, "getDefaultCountryCode").and.returnValue("ID");
         spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
+        spyOn( mockCountryService, "getCountryCode" ).and.returnValue( Observable.of( "MY" ) );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( Observable.throw( new Error() ) );
 
         // when
         underTest.checkAllCountryDataAccessPermitted();
 
         // then
-        expect( mockCountryService.getCountries ).toHaveBeenCalledTimes( 1 );
-        expect( mockPermissionService.isAllCountryDataAccessPermitted ).toHaveBeenCalledTimes( 1 );
+        expect( mockCountryService.getCountries ).toHaveBeenCalled();
+        expect( mockPermissionService.isAllCountryDataAccessPermitted ).toHaveBeenCalled();
         expect( underTest.isAllCountryDataAccessPermitted ).toBe( false );
         expect( underTest.selectedCountryCode ).toBe( "" );
     } );

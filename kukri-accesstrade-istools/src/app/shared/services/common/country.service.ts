@@ -11,4 +11,8 @@ export class CountryService {
     getCountries(): Observable<Country[]> {
         return this.apiService.getDataAndExtractDataWithoutJwt( '/countries' );
     }
+
+    getCountryCode(): Observable<string> {
+        return this.apiService.getPlainText( '/v1/staff/country/country-code' );
+    }
 }
