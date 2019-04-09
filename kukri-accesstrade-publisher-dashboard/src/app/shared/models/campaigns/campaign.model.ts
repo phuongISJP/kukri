@@ -27,6 +27,7 @@ export class Campaign {
     seoContentAvailable: boolean;
     productFeedAvailable: boolean;
     isSelected: boolean = false;
+    currency: string;
 
     constructor( id: number, name: string ) {
         this.id = id;
