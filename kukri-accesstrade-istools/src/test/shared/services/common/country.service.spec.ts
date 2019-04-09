@@ -46,7 +46,7 @@ describe( 'CheckboxService Test', () => {
     it( 'Method getCountryCode SHOULD return correct country code WHEN called', () => {
         // given
         let expected: string = "CountryCode";
-        spyOn( mockApiService, 'getPlainText' ).and.returnValue( Observable.of( "CountryCode" ) );
+        spyOn( mockApiService, 'getPlainText' ).and.returnValue( Observable.of( expected ) );
 
         // when
         let actual = underTest.getCountryCode();

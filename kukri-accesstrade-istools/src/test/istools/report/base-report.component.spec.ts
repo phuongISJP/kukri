@@ -134,7 +134,7 @@ describe( 'CampaignReportComponent Test', () => {
 
     it( "Method checkAllCountryDataAccessPermitted SHOULD set correct values for some variables WHEN staff has global data access permission", () => {
         // given
-        let countryCode: string = "countryCode";
+        const countryCode: string = "countryCode";
         spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
         spyOn( mockCountryService, "getCountryCode" ).and.returnValue( Observable.of( countryCode ) );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( Observable.of( true ) );
