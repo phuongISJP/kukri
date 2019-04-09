@@ -12,6 +12,6 @@ export module env {
     export const isCountrySelectionEnabled: boolean = true;
     export const findCountryCodeByLocale = () => {
         const locale = navigator.language.toLowerCase();
-        return locale === 'id' ? 'ID' : locale.startsWith('en') ? 'SG' : 'MY';
+        return locale === 'id' ? 'ID' : locale.startsWith( 'en' ) ? 'SG' : 'MY';
     };
 }
