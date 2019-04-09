@@ -7,7 +7,7 @@ import {
     LocalizationService,
     Country,
     SignUpIndividual,
-    SignUpCorporation,
+    SignUpCorporation
 } from '../../app';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
@@ -93,7 +93,6 @@ describe( 'SignUpComponent Test', () => {
 
     it( 'Method ngOnInit SHOULD execute getActiveCountries and set correct default country data WHEN country selection is enabled and getAtiveCountries success ', () => {
         // given
-       
         const activeCountriesObservable: Observable<Country[]> = Observable.of( activeCountries );
         underTest.isCountrySelectionEnabled = true;
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( activeCountriesObservable );
@@ -231,8 +230,6 @@ describe( 'SignUpComponent Test', () => {
     });
 
     function setUpSignUpCorporation() {
-
-        const account: SignUpCorporation = new SignUpCorporation();
         underTest.corporateName = 'corporateName';
         underTest.lastName = 'lastName';
         underTest.firstName = 'firstName';
@@ -246,8 +243,6 @@ describe( 'SignUpComponent Test', () => {
     }
 
     function setUpSignUpIndividual() {
-
-        const account: SignUpIndividual = new SignUpIndividual();
         underTest.siteName = 'siteName';
         underTest.siteUrl = 'siteUrl';
         underTest.email = 'email';
