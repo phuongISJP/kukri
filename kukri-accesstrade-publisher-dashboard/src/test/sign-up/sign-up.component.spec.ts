@@ -52,11 +52,16 @@ class MockLocalizationService {
 describe( 'SignUpComponent Test', () => {
     let underTest: SignUpComponent;
     let mockRouter = new MockRouter();
-    let mockActivatedRoute = new MockActivatedRoute();
-    let mockStringService = new MockStringService();
-    let mockAuthService = new MockAuthService();
-    let mockCountryService = new MockCountryService();
-    let mockLocalizationService = new MockLocalizationService();
+    const mockActivatedRoute = new MockActivatedRoute();
+    const mockStringService = new MockStringService();
+    const mockAuthService = new MockAuthService();
+    const mockCountryService = new MockCountryService();
+    const mockLocalizationService = new MockLocalizationService();
+    
+    const country1: Country = new Country( "SG", "Singapore" );
+    const country2: Country = new Country( "ID", "Indonesia" );
+    const country3: Country = new Country( "MY", "Malaysia" );
+    const activeCountries: Country[] = [country1, country2, country3];
 
     beforeEach(() => {
 
@@ -88,10 +93,8 @@ describe( 'SignUpComponent Test', () => {
 
     it( 'Method ngOnInit SHOULD execute getActiveCountries and set correct default country data WHEN country selection is enabled and getAtiveCountries success ', () => {
         // given
-        let country1: Country = new Country( "MY", "Malaysia" );
-        let country2: Country = new Country( "ID", "Indonesia" );
-        let activeCountries: Country[] = [country1, country2];
-        let activeCountriesObservable: Observable<Country[]> = Observable.of( activeCountries );
+       
+        const activeCountriesObservable: Observable<Country[]> = Observable.of( activeCountries );
         underTest.isCountrySelectionEnabled = true;
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( activeCountriesObservable );
         spyOn( underTest, 'setDefaultCountryCodeByParameter' ).and.stub();
@@ -191,11 +194,7 @@ describe( 'SignUpComponent Test', () => {
 
     it( 'Method setDefaultCountryCodeByParameter SHOULD set parameter country code  in signup page radio button WHEN country parameter included in url and in active countries', () => {
         //given
-        let countryCodeParameter = 'SG';
-        let country1: Country = new Country( "SG", "Singapore" );
-        let country2: Country = new Country( "ID", "Indonesia" );
-
-        let activeCountries: Country[] = [country1, country2];
+        const countryCodeParameter = 'SG';
         underTest.countries = activeCountries;
         mockActivatedRoute.queryParams = Observable.of( { country: countryCodeParameter });
 
@@ -208,12 +207,7 @@ describe( 'SignUpComponent Test', () => {
     
     it( 'Method setDefaultCountryCodeByParameter SHOULD set specified default value in signup page radio button when country parameter is included in url but not in active countries', () => {
         //given
-        let countryCodeParameter = 'UK';
-        let country1: Country = new Country( "SG", "Singapore" );
-        let country2: Country = new Country( "ID", "Indonesia" );
-        let country3: Country = new Country( "MY", "Malaysia" );
-
-        let activeCountries: Country[] = [country1, country2, country3];
+        const countryCodeParameter = 'UK';
         underTest.countries = activeCountries;
         mockActivatedRoute.queryParams = Observable.of( { country: countryCodeParameter });
         underTest.countryCodeByLocale = "MY"; 
@@ -238,7 +232,7 @@ describe( 'SignUpComponent Test', () => {
 
     function setUpSignUpCorporation() {
 
-        let account: SignUpCorporation = new SignUpCorporation();
+        const account: SignUpCorporation = new SignUpCorporation();
         underTest.corporateName = 'corporateName';
         underTest.lastName = 'lastName';
         underTest.firstName = 'firstName';
@@ -253,7 +247,7 @@ describe( 'SignUpComponent Test', () => {
 
     function setUpSignUpIndividual() {
 
-        let account: SignUpIndividual = new SignUpIndividual();
+        const account: SignUpIndividual = new SignUpIndividual();
         underTest.siteName = 'siteName';
         underTest.siteUrl = 'siteUrl';
         underTest.email = 'email';
