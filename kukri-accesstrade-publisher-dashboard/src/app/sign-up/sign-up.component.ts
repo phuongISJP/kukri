@@ -3,10 +3,10 @@ import { Router, ActivatedRoute } from '@angular/router';
 
 import { termsOfServiceUrl, availableLanguages, agencyIdParam } from '../shared/constants';
 import { SignUpIndividual, SignUpCorporation, Country } from '../shared/models';
-import { AuthService, StringService} from '../shared/services';
+import { AuthService, StringService } from '../shared/services';
 import { CountryService } from '../shared/services/account-settings';
 import { env } from '../../environments/environment';
-import {LocalizationService} from "../shared/services/common/localization.service";
+import { LocalizationService } from "../shared/services/common/localization.service";
 
 @Component( {
     templateUrl: 'sign-up.component.html'
@@ -24,8 +24,9 @@ export class SignUpComponent {
     isAgreed: boolean = true;
     currentLanguageName: string;
     selectedCountryCode: string;
-    langAvailable:{};
+    langAvailable: {};
     isCountrySelectionEnabled = env.isCountrySelectionEnabled;
+    countryCodeByLocale: string = env.findCountryCodeByLocale();
     countries: Country[] = [];
 
     isLoading: boolean = false;
@@ -44,41 +45,40 @@ export class SignUpComponent {
     }
 
     ngOnInit() {
-        if (this.isCountrySelectionEnabled) {
+        if ( this.isCountrySelectionEnabled ) {
             this.isLoading = true;
             this.countryService.getActiveCountries().subscribe(
                 ( countries: Country[] ) => {
                     this.countries = countries;
                     this.isLoading = false;
+                    this.setDefaultCountryCodeByParameter();
                 },
                 error => {
                     this.isFailed = true;
                     this.isLoading = false;
                 }
             );
-        
         }
-        this.selectedCountryCode = env.findCountryCodeByLocale();
     }
 
     signUpCorporation() {
         this.isLoading = true;
         this.isFailed = false;
 
-        let account: SignUpCorporation = new SignUpCorporation(); 
+        let account: SignUpCorporation = new SignUpCorporation();
         account.corporateName = this.corporateName;
         account.lastName = this.lastName;
         account.firstName = this.firstName;
         account.siteName = this.siteName;
         account.siteUrl = this.siteUrl;
         account.email = this.email;
-        account.password = this.stringService.hashMd5(this.password);
+        account.password = this.stringService.hashMd5( this.password );
         account.agencyId = this.getAgencyId();
         account.countryCode = this.selectedCountryCode;
 
         this.authService.signUpCorporation( account ).subscribe(
             ( isSignedUp: boolean ) => {
-                this.router.navigate(['/sign-up/activate-account']);
+                this.router.navigate( ['/sign-up/activate-account'] );
             },
             error => {
                 this.isFailed = true;
@@ -86,7 +86,7 @@ export class SignUpComponent {
             }
         );
     }
-    
+
     signUpIndividual() {
         this.isLoading = true;
         this.isFailed = false;
@@ -95,13 +95,13 @@ export class SignUpComponent {
         account.siteName = this.siteName;
         account.siteUrl = this.siteUrl;
         account.email = this.email;
-        account.password = this.stringService.hashMd5(this.password);
+        account.password = this.stringService.hashMd5( this.password );
         account.agencyId = this.getAgencyId();
         account.countryCode = this.selectedCountryCode;
 
         this.authService.signUpIndividual( account ).subscribe(
             ( isSignedUp: boolean ) => {
-                this.router.navigate(['/sign-up/activate-account']);
+                this.router.navigate( ['/sign-up/activate-account'] );
             },
             error => {
                 this.isFailed = true;
@@ -110,12 +110,12 @@ export class SignUpComponent {
         );
     }
 
-    setCurrentLanguageName(){
+    setCurrentLanguageName() {
         this.currentLanguageName = this.localizationService.getCurrentLanguageName();
     }
 
-    setLanguage(toLang : string):void{
-        this.localizationService.setLanguage(toLang);
+    setLanguage( toLang: string ): void {
+        this.localizationService.setLanguage( toLang );
         this.setCurrentLanguageName();
     }
 
@@ -125,5 +125,17 @@ export class SignUpComponent {
 
     get publisherTermsOfServiceUrl(): string {
         return `${termsOfServiceUrl}ACCESSTRADE_${this.selectedCountryCode}_TOS_FOR_PUBLISHER.pdf`;
-    } 
+    }
+
+    setDefaultCountryCodeByParameter() {
+        this.route.queryParams.subscribe( param => {
+            if ( param['country'] ) {
+                let countryCodeParameter = param['country'].toUpperCase();
+                this.selectedCountryCode = this.countries.filter( country => country.code == countryCodeParameter ).map( country => country.code )[0];
+            }
+            if ( !this.selectedCountryCode ) {
+                this.selectedCountryCode = this.countryCodeByLocale;
+            }
+        });
+    }
 }
