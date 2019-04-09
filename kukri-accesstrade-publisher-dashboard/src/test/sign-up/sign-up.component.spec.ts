@@ -66,8 +66,8 @@ describe( 'SignUpComponent Test', () => {
     beforeEach(() => {
 
         mockRouter = {
-                navigate: jasmine.createSpy( 'navigate' ),
-            };
+            navigate: jasmine.createSpy( 'navigate' ),
+        };
 
         TestBed.configureTestingModule( {
             providers: [
