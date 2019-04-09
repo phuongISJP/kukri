@@ -26,6 +26,7 @@ export class SignUpComponent {
     selectedCountryCode: string;
     langAvailable: {};
     isCountrySelectionEnabled = env.isCountrySelectionEnabled;
+    countryCodeByLocale: string = env.findCountryCodeByLocale();
     countries: Country[] = [];
 
     isLoading: boolean = false;
@@ -128,20 +129,12 @@ export class SignUpComponent {
 
     setDefaultCountryCodeByParameter() {
         this.route.queryParams.subscribe( param => {
-            let countryCodeExit: boolean;
             if ( param['country'] ) {
-                let paramCountryCode = param['country'].toUpperCase();
-                for ( let country of this.countries ) {
-                    if ( country.code === paramCountryCode ) {
-                        this.selectedCountryCode = paramCountryCode;
-                        countryCodeExit = true;
-                    }
-                }
-                if ( countryCodeExit !== true ) {
-                    this.selectedCountryCode = env.findCountryCodeByLocale();
-                }
-            } else {
-                this.selectedCountryCode = env.findCountryCodeByLocale();
+                let countryCodeParameter = param['country'].toUpperCase();
+                this.selectedCountryCode = this.countries.filter( country => country.code == countryCodeParameter ).map( country => country.code )[0];
+            }
+            if ( !this.selectedCountryCode ) {
+                this.selectedCountryCode = this.countryCodeByLocale;
             }
         });
     }
