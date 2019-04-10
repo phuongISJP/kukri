@@ -121,7 +121,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.ngOnInit();
 
         //then
-        expect(underTest.selectedCountryCode).toEqual(defaultCountry);
+        expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isLoading ).toBe( false );
         expect( mockCountryService.getActiveCountries ).toHaveBeenCalled();
@@ -139,7 +139,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.ngOnInit();
 
         //then
-        expect(underTest.selectedCountryCode).toEqual(defaultCountry);
+        expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
         expect( mockCountryService.getActiveCountries ).not.toHaveBeenCalled();
     });
 
@@ -210,8 +210,10 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.selectedCountryCode ).toEqual( countryCodeParameter );
     } );
 
-    it( 'Method setCountryCodeByParameter SHOULD not set selected country WHEN country parameter is included in url but not in active countries', () => {
+    it( 'Method setCountryCodeByParameter SHOULD not default selected country WHEN country parameter is included in url but not in active countries', () => {
         //given
+        const defaultCountry: string = 'defaultCountry';
+        underTest.countryCodeByLocale = defaultCountry;
         const countryCodeParameter = 'UK';
         underTest.countries = activeCountries;
         mockActivatedRoute.queryParams = Observable.of( { country: countryCodeParameter } );
@@ -220,18 +222,20 @@ describe( 'SignUpComponent Test', () => {
         underTest.setCountryCodeByParameter();
 
         //then
-        expect( underTest.selectedCountryCode ).toBeUndefined();
+        expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
     } );
 
-    it( 'Method setCountryCodeByParameter SHOULD not set selected country WHEN country parameter is not included in url', () => {
+    it( 'Method setCountryCodeByParameter SHOULD set default selected country WHEN country parameter is not included in url', () => {
         //given
+        const defaultCountry: string = 'defaultCountry';
+        underTest.countryCodeByLocale = defaultCountry;
         mockActivatedRoute.queryParams = Observable.of( {} );
 
         //when
         underTest.setCountryCodeByParameter();
 
         //then
-        expect( underTest.selectedCountryCode ).toBeUndefined();
+        expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
     } );
 
     function setUpSignUpCorporation() {

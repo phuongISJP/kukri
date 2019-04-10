@@ -61,9 +61,7 @@ export class SignUpComponent {
                 }
             );
         }
-        if ( !this.selectedCountryCode ) {
-            this.selectedCountryCode = this.countryCodeByLocale;
-        }
+        this.setDefaultCountryCode();
     }
 
     signUpCorporation() {
@@ -140,6 +138,13 @@ export class SignUpComponent {
                     .filter( country => country.code == countryCodeParameter )
                     .map( country => country.code )[ 0 ];
             }
+            this.setDefaultCountryCode();
         } );
+    }
+
+    private setDefaultCountryCode() {
+        if ( !this.selectedCountryCode ) {
+            this.selectedCountryCode = this.countryCodeByLocale;
+        }
     }
 }
