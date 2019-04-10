@@ -53,7 +53,7 @@ export class SignUpComponent {
                 ( countries: Country[] ) => {
                     this.countries = countries;
                     this.isLoading = false;
-                    this.setDefaultCountryCodeByParameter();
+                    this.setCountryCodeByParameter();
                 },
                 error => {
                     this.isFailed = true;
@@ -132,7 +132,7 @@ export class SignUpComponent {
         return `${termsOfServiceUrl}ACCESSTRADE_${this.selectedCountryCode}_TOS_FOR_PUBLISHER.pdf`;
     }
 
-    setDefaultCountryCodeByParameter() {
+    setCountryCodeByParameter() {
         this.route.queryParams.subscribe( param => {
             if ( param[ 'country' ] ) {
                 let countryCodeParameter = param[ 'country' ].toUpperCase();
