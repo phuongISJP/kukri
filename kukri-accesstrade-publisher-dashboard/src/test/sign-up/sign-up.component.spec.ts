@@ -210,7 +210,7 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.selectedCountryCode ).toEqual( countryCodeParameter );
     } );
 
-    it( 'Method setCountryCodeByParameter SHOULD not default selected country WHEN country parameter is included in url but not in active countries', () => {
+    it( 'Method setCountryCodeByParameter SHOULD set default selected country WHEN country parameter is included in url but not in active countries', () => {
         //given
         const defaultCountry: string = 'defaultCountry';
         underTest.countryCodeByLocale = defaultCountry;
