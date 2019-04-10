@@ -28,7 +28,7 @@ describe( 'CheckboxService Test', () => {
 
     it( 'Method getCountries SHOULD return all countries WHEN called', () => {
         // given
-        let expected: string = "All Countries";
+        const expected: string = "All Countries";
         spyOn( mockApiService, 'getDataAndExtractDataWithoutJwt' ).and.returnValue( Observable.of( "All Countries" ) );
 
         // when
@@ -44,7 +44,7 @@ describe( 'CheckboxService Test', () => {
 
     it( 'Method getCountryCode SHOULD return correct country code WHEN called', () => {
         // given
-        let expected: string = "CountryCode";
+        const expected: string = "CountryCode";
         spyOn( mockApiService, 'getPlainText' ).and.returnValue( Observable.of( expected ) );
 
         // when

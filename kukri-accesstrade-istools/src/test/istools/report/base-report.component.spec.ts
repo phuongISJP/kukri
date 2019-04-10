@@ -149,7 +149,7 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.selectedCountryCode ).toBe( "countryCode" );
     } );
 
-    it( "Method checkAllCountryDataAccessPermitted SHOULD set correct values for some variables WHEN staff does not have global data access permission", () => {
+    it( "Method checkAllCountryDataAccessPermitted SHOULD set correct default values for some variables WHEN staff does not have global data access permission", () => {
         // given
         spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
         spyOn( mockCountryService, "getCountryCode" ).and.returnValue( Observable.of( "countryCode" ) );
