@@ -84,6 +84,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     }
 
     ngOnInit(): void {
+        this.checkAllCountryDataAccessPermitted();
         this.initConditions();
         this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays );
 
@@ -104,9 +105,9 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.isLoading = true;
         this.isFailed = false;
 
+        this.conditions.selectedCountryCode = this.selectedCountryCode;
         this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
         this.conditions.selectedDeviceTypes = this.checkboxFilterPipe.transform( this.deviceTypes );
-
         this.conditions.selectedMerchants = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
         this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
         this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );

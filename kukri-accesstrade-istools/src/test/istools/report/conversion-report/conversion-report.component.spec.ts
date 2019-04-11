@@ -208,6 +208,7 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( underTest, 'initDateRangePicker' ).and.stub();
         spyOn( mockCheckboxService, 'initCheckboxesAllChecked' ).and.returnValue( checkboxes );
         spyOn( underTest, 'loadPublisherAgency' ).and.stub();
+        spyOn( underTest, 'checkAllCountryDataAccessPermitted' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -220,6 +221,7 @@ describe( 'ConversionReportComponent Test', () => {
         expect( underTest.deviceTypes ).toEqual( checkboxes );
         expect( underTest.loadPublisherAgency ).toHaveBeenCalled();
         expect( underTest.selectedPublisherAgency ).toEqual( notSelectedItem );
+        expect( underTest.checkAllCountryDataAccessPermitted ).toHaveBeenCalled();
     } );
 
     it( 'Method toggleConversion SHOULD set correct data WHEN given difference value with selectedConversionIndex', () => {
