@@ -91,12 +91,12 @@ describe( 'SignUpComponent Test', () => {
                     authService, countryService, mockLocalizationService )
             }) );
 
-    it( 'Method ngOnInit SHOULD execute getActiveCountries and set correct default country data WHEN country selection is enabled and getAtiveCountries success ', () => {
+    it( 'Method ngOnInit SHOULD execute getActiveCountries and set correct default country data WHEN country selection is enabled and getActiveCountries success ', () => {
         // given
         const activeCountriesObservable: Observable<Country[]> = Observable.of( activeCountries );
         underTest.isCountrySelectionEnabled = true;
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( activeCountriesObservable );
-        spyOn( underTest, 'setDefaultCountryCodeByParameter' ).and.stub();
+        spyOn( underTest, 'setCountryCodeByParameter' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -105,28 +105,33 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.countries ).toEqual( activeCountries );
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isFailed ).toBe( false );
-        expect( underTest.setDefaultCountryCodeByParameter ).toHaveBeenCalled();
+        expect( underTest.setCountryCodeByParameter ).toHaveBeenCalled();
         expect( mockCountryService.getActiveCountries ).toHaveBeenCalled();
     });
 
     it( 'Method ngOnInit SHOULD set correct variables WHEN country selection is enabled and getActiveCountries failed ', () => {
         //given
+        const defaultCountry: string = 'defaultCountry';
+        underTest.countryCodeByLocale = defaultCountry;
         underTest.isCountrySelectionEnabled = true;
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
-        spyOn( underTest, 'setDefaultCountryCodeByParameter' ).and.stub();
+        spyOn( underTest, 'setCountryCodeByParameter' ).and.stub();
 
         //when
         underTest.ngOnInit();
 
         //then
+        expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isLoading ).toBe( false );
         expect( mockCountryService.getActiveCountries ).toHaveBeenCalled();
-        expect( underTest.setDefaultCountryCodeByParameter ).not.toHaveBeenCalled();
+        expect( underTest.setCountryCodeByParameter ).not.toHaveBeenCalled();
     });
 
-    it( 'Method ngOnInit SHOULD not execute getActiveCountries WHEN　country selection is not enabled', () => {
+    it( 'Method ngOnInit SHOULD not execute getActiveCountries and set correct default selected country WHEN country selection is not enabled', () => {
         //given
+        const defaultCountry: string = 'defaultCountry';
+        underTest.countryCodeByLocale = defaultCountry;
         underTest.isCountrySelectionEnabled = false;
         spyOn( mockCountryService, 'getActiveCountries' ).and.stub();
 
@@ -134,6 +139,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.ngOnInit();
 
         //then
+        expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
         expect( mockCountryService.getActiveCountries ).not.toHaveBeenCalled();
     });
 
@@ -191,43 +197,46 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.isLoading ).toBe( false );
     });
 
-    it( 'Method setDefaultCountryCodeByParameter SHOULD set parameter country code  in signup page radio button WHEN country parameter included in url and in active countries', () => {
+    it( 'Method setCountryCodeByParameter SHOULD set parameter country code  in signup page radio button WHEN country parameter included in url and in active countries', () => {
         //given
         const countryCodeParameter = 'SG';
         underTest.countries = activeCountries;
         mockActivatedRoute.queryParams = Observable.of( { country: countryCodeParameter });
 
         //when
-        underTest.setDefaultCountryCodeByParameter();
+        underTest.setCountryCodeByParameter();
 
         //then
         expect( underTest.selectedCountryCode ).toEqual( countryCodeParameter );
-    });
-    
-    it( 'Method setDefaultCountryCodeByParameter SHOULD set specified default value in signup page radio button when country parameter is included in url but not in active countries', () => {
+    } );
+
+    it( 'Method setCountryCodeByParameter SHOULD set default selected country WHEN country parameter is included in url but not in active countries', () => {
         //given
+        const defaultCountry: string = 'defaultCountry';
+        underTest.countryCodeByLocale = defaultCountry;
         const countryCodeParameter = 'UK';
         underTest.countries = activeCountries;
-        mockActivatedRoute.queryParams = Observable.of( { country: countryCodeParameter });
-        underTest.countryCodeByLocale = "MY"; 
+        mockActivatedRoute.queryParams = Observable.of( { country: countryCodeParameter } );
 
         //when
-        underTest.setDefaultCountryCodeByParameter();
+        underTest.setCountryCodeByParameter();
 
         //then
-        expect( underTest.selectedCountryCode ).toEqual( underTest.countryCodeByLocale );
-    });
-    
-    it( 'Method setDefaultCountryCodeByParameter SHOULD set specified default value in signup page radio button when country parameter is not included in url', () => {
+        expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
+    } );
+
+    it( 'Method setCountryCodeByParameter SHOULD set default selected country WHEN country parameter is not included in url', () => {
         //given
-        underTest.countryCodeByLocale = "MY"; 
+        const defaultCountry: string = 'defaultCountry';
+        underTest.countryCodeByLocale = defaultCountry;
+        mockActivatedRoute.queryParams = Observable.of( {} );
 
         //when
-        underTest.setDefaultCountryCodeByParameter();
+        underTest.setCountryCodeByParameter();
 
         //then
-        expect( underTest.selectedCountryCode ).toEqual( underTest.countryCodeByLocale );
-    });
+        expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
+    } );
 
     function setUpSignUpCorporation() {
         underTest.corporateName = 'corporateName';

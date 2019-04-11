@@ -1,7 +1,11 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 
-import { termsOfServiceUrl, availableLanguages, agencyIdParam } from '../shared/constants';
+import {
+    termsOfServiceUrl,
+    availableLanguages,
+    agencyIdParam
+} from '../shared/constants';
 import { SignUpIndividual, SignUpCorporation, Country } from '../shared/models';
 import { AuthService, StringService } from '../shared/services';
 import { CountryService } from '../shared/services/account-settings';
@@ -10,7 +14,7 @@ import { LocalizationService } from "../shared/services/common/localization.serv
 
 @Component( {
     templateUrl: 'sign-up.component.html'
-})
+} )
 
 export class SignUpComponent {
     corporateName: string = '';
@@ -32,14 +36,12 @@ export class SignUpComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
 
-    constructor(
-        private router: Router,
-        private route: ActivatedRoute,
-        private stringService: StringService,
-        private authService: AuthService,
-        private countryService: CountryService,
-        private localizationService: LocalizationService
-    ) {
+    constructor( private router: Router,
+                 private route: ActivatedRoute,
+                 private stringService: StringService,
+                 private authService: AuthService,
+                 private countryService: CountryService,
+                 private localizationService: LocalizationService ) {
         this.setCurrentLanguageName();
         this.langAvailable = availableLanguages;
     }
@@ -51,7 +53,7 @@ export class SignUpComponent {
                 ( countries: Country[] ) => {
                     this.countries = countries;
                     this.isLoading = false;
-                    this.setDefaultCountryCodeByParameter();
+                    this.setCountryCodeByParameter();
                 },
                 error => {
                     this.isFailed = true;
@@ -59,6 +61,7 @@ export class SignUpComponent {
                 }
             );
         }
+        this.setDefaultCountryCode();
     }
 
     signUpCorporation() {
@@ -78,7 +81,7 @@ export class SignUpComponent {
 
         this.authService.signUpCorporation( account ).subscribe(
             ( isSignedUp: boolean ) => {
-                this.router.navigate( ['/sign-up/activate-account'] );
+                this.router.navigate( [ '/sign-up/activate-account' ] );
             },
             error => {
                 this.isFailed = true;
@@ -101,7 +104,7 @@ export class SignUpComponent {
 
         this.authService.signUpIndividual( account ).subscribe(
             ( isSignedUp: boolean ) => {
-                this.router.navigate( ['/sign-up/activate-account'] );
+                this.router.navigate( [ '/sign-up/activate-account' ] );
             },
             error => {
                 this.isFailed = true;
@@ -120,22 +123,28 @@ export class SignUpComponent {
     }
 
     getAgencyId(): string {
-        return this.route.snapshot.queryParams[agencyIdParam];
+        return this.route.snapshot.queryParams[ agencyIdParam ];
     }
 
     get publisherTermsOfServiceUrl(): string {
         return `${termsOfServiceUrl}ACCESSTRADE_${this.selectedCountryCode}_TOS_FOR_PUBLISHER.pdf`;
     }
 
-    setDefaultCountryCodeByParameter() {
+    setCountryCodeByParameter() {
         this.route.queryParams.subscribe( param => {
-            if ( param['country'] ) {
-                let countryCodeParameter = param['country'].toUpperCase();
-                this.selectedCountryCode = this.countries.filter( country => country.code == countryCodeParameter ).map( country => country.code )[0];
+            if ( param[ 'country' ] ) {
+                let countryCodeParameter = param[ 'country' ].toUpperCase();
+                this.selectedCountryCode = this.countries
+                    .filter( country => country.code == countryCodeParameter )
+                    .map( country => country.code )[ 0 ];
             }
-            if ( !this.selectedCountryCode ) {
-                this.selectedCountryCode = this.countryCodeByLocale;
-            }
-        });
+            this.setDefaultCountryCode();
+        } );
+    }
+
+    private setDefaultCountryCode() {
+        if ( !this.selectedCountryCode ) {
+            this.selectedCountryCode = this.countryCodeByLocale;
+        }
     }
 }
