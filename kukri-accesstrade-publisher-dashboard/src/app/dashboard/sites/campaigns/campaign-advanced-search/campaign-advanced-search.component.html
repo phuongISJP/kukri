@@ -40,8 +40,8 @@
                 </div>
               </div>
             </div>
-            <div class="col-md-1 control-label">
-              <button class="btn btn-success" type="button" (click)="search()">{{"Search" | translate}}</button>
+            <div class="col-md-1 control-label center">
+              <button class="btn btn-success btn-smart-phone" type="button" (click)="search()">{{"Search" | translate}}</button>
             </div>
           </div>
         </div>
@@ -49,22 +49,22 @@
       <div *ngIf="isApplied" class="alert alert-success">{{responseMessage | translate}}</div>
       <div *ngIf="isFailed" class="alert alert-danger">{{responseMessage | translate}} {{"Please try again." | translate}}</div>
       <table *ngIf="campaigns?.length > 0" class="table table-hover table-fixed-header">
-        <thead>
+        <thead class="hidden-xs">
           <tr>
             <th class="col-md-2 text-center"><button class="btn btn-success" type="button" (click)="showConfirmationBeforeApplying()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button></th>
             <th class="col-md-2">{{"Campaign" | translate}}</th>
-            <th class="col-md-2 hidden-xs">{{"Name" | translate}}</th>
-            <th class="col-md-1 hidden-xs">{{"Status" | translate}}</th>
-            <th class="col-md-1 hidden-xs">{{"Creatives" | translate}}</th>
-            <th class="col-md-2 hidden-xs">{{"Reward" | translate}}</th>
-            <th class="col-md-2 hidden-xs">{{"Categories" | translate}}</th>
+            <th class="col-md-2">{{"Name" | translate}}</th>
+            <th class="col-md-1">{{"Status" | translate}}</th>
+            <th class="col-md-1">{{"Creatives" | translate}}</th>
+            <th class="col-md-2">{{"Reward" | translate}}</th>
+            <th class="col-md-2">{{"Categories" | translate}}</th>
           </tr>
         </thead>
         <tbody class="tbody-sm">
           <tr *ngFor="let campaign of campaigns">
             <td class="col-md-2">
               <div *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated" class="ui-checkbox ui-checkbox-success ui-checkbox-center">
-                <label>
+                <label class="center">
                   <input type="checkbox" name="isSelected{{campaign.id}}" [(ngModel)]="campaign.isSelected">
                   <span></span>
                 </label>
@@ -93,6 +93,13 @@
             <td colspan="6">{{"No campaigns found at the moment." | translate}}</td>
           </tr>
         </tbody>
+      </table>
+      <table *ngIf="campaigns?.length > 0" class="center">
+        <thead class="visible-xs">
+          <tr>
+            <th class="col-md-2"><button class="btn btn-success btn-smart-phone" type="button" (click)="showConfirmationBeforeApplying()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button></th>
+          </tr>
+        </thead>
       </table>
       <table *ngIf="campaigns?.length == 0" class="table">
         <thead>

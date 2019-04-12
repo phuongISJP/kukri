@@ -89,6 +89,14 @@
   top: 0;
 }
 
+/*
+  Smart phone buttons styles
+*/
+.btn-smart-phone {
+  margin: 20px;
+  font-size: 14px;
+  padding: 6px, 0px, 6px, 0px;
+}
 
 /*
   Icon styles.
@@ -539,6 +547,15 @@ div.panel div.panel-default {
     height: 30px;
   }
 }
+
+@media screen and (max-width:768px) {
+  .center {
+    margin: auto;
+    width: 50%;
+    padding: 10px;
+  }
+}
+
 pre.pre-wrapped {
   white-space: pre-wrap;       /* css-3 */
   white-space: -moz-pre-wrap;  /* Mozilla, since 1999 */

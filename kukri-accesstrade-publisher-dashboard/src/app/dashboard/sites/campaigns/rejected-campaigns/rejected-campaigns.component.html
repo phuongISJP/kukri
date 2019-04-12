@@ -7,25 +7,25 @@
       </div>
     </div>
     <div class="panel-body">
-      <hr>
+      <hr class="hidden-xs">
       <div *ngIf="isApplied" class="alert alert-success">{{responseMessage | translate}}</div>
       <div *ngIf="isFailed" class="alert alert-danger">{{responseMessage | translate}} {{"Please try again." | translate}}</div>
       <table *ngIf="campaigns?.length > 0" class="table table-hover table-fixed-header">
-        <thead>
+        <thead class="hidden-xs">
           <tr>
             <th class="col-md-2 text-center"><button class="btn btn-success" type="button" (click)="showConfirmationBeforeApplying()" [disabled]="!(campaigns | campaignSelected)">{{"Apply Again" | translate}}</button></th>
             <th class="col-md-2">{{"Campaign" | translate}}</th>
-            <th class="col-md-2 hidden-xs">{{"Name" | translate}}</th>
-            <th class="col-md-2 hidden-xs">{{"Reward" | translate}}</th>
-            <th class="col-md-2 hidden-xs">{{"Categories" | translate}}</th>
-            <th class="col-md-2 hidden-xs">{{"Rejected On" | translate}}</th>
+            <th class="col-md-2">{{"Name" | translate}}</th>
+            <th class="col-md-2">{{"Reward" | translate}}</th>
+            <th class="col-md-2">{{"Categories" | translate}}</th>
+            <th class="col-md-2">{{"Rejected On" | translate}}</th>
           </tr>
         </thead>
         <tbody>
           <tr *ngFor="let campaign of campaigns | campaignFilter :keyword">
             <td class="col-md-2">
               <div class="ui-checkbox ui-checkbox-success ui-checkbox-center">
-                <label>
+                <label class="center">
                   <input type="checkbox" name="isSelected{{campaign.id}}" [(ngModel)]="campaign.isSelected">
                   <span></span>
                 </label>
@@ -42,6 +42,13 @@
             <td class="col-md-2 hidden-xs">{{campaign.rejectedDate | date}}</td>
           </tr>
         </tbody>
+      </table>
+      <table *ngIf="campaigns?.length > 0" class="center">
+        <thead class="visible-xs">
+          <tr>
+            <th class="col-md-2"><button class="btn btn-success btn-smart-phone" type="button" (click)="showConfirmationBeforeApplying()" [disabled]="!(campaigns | campaignSelected)">{{"Apply Again" | translate}}</button></th>
+          </tr>
+        </thead>
       </table>
       <table *ngIf="campaigns?.length == 0" class="table">
         <thead>
