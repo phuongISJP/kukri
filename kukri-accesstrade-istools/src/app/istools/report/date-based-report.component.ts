@@ -21,6 +21,7 @@ export class DateBasedReportComponent extends BaseReportComponent {
     dateRangePicker: any;
     compareDateRangePicker: any;
     isInDateRangeComparison: boolean;
+    currency: string;
 
     constructor(
         protected dateRangePickerService: DateRangePickerService,
