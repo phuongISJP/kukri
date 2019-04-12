@@ -548,7 +548,7 @@ div.panel div.panel-default {
   }
 }
 
-@media screen and (max-width:768px) {
+@media screen and (max-width:767px) {
   .center {
     margin: auto;
     width: 50%;
