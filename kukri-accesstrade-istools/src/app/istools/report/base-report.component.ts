@@ -124,7 +124,7 @@ export class BaseReportComponent {
         const countriesIndex: number = 0;
         const isAccessDataPermittedIndex: number = 1;
         const countryCodeIndex: number = 2;
-        forkJoin( [ this.countryService.getCountries(), this.permissionService.isAllCountryDataAccessPermitted(), this.countryService.getCountryCode() ] )
+        forkJoin( [ this.countryService.getCountries(), this.permissionService.isAllCountryDataAccessPermitted(), this.countryService.getStaffCountryCode() ] )
             .subscribe(
                 ( responseData: any[] ) => {
                     this.countries = responseData[ countriesIndex ];

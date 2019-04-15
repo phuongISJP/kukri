@@ -136,7 +136,7 @@ describe( 'CampaignReportComponent Test', () => {
         // given
         const countryCode: string = "countryCode";
         spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
-        spyOn( mockCountryService, "getCountryCode" ).and.returnValue( Observable.of( countryCode ) );
+        spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( Observable.of( countryCode ) );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( Observable.of( true ) );
 
         // when
@@ -152,7 +152,7 @@ describe( 'CampaignReportComponent Test', () => {
     it( "Method checkAllCountryDataAccessPermitted SHOULD set correct default values for some variables WHEN staff does not have global data access permission", () => {
         // given
         spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
-        spyOn( mockCountryService, "getCountryCode" ).and.returnValue( Observable.of( "countryCode" ) );
+        spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( Observable.of( "countryCode" ) );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( Observable.of( false ) );
 
         // when
@@ -168,7 +168,7 @@ describe( 'CampaignReportComponent Test', () => {
     it( "Method checkAllCountryDataAccessPermitted SHOULD handle error correctly WHEN error occurs", () => {
         // given
         spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
-        spyOn( mockCountryService, "getCountryCode" ).and.returnValue( Observable.of( "MY" ) );
+        spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( Observable.of( "MY" ) );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( Observable.throw( new Error() ) );
 
         // when
