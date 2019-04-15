@@ -41,7 +41,7 @@
               </div>
             </div>
             <div class="col-xs-12 col-sm-2 col-md-1 control-label center">
-              <button class="col-xs-12 btn btn-success btn-smart-phone" type="button" (click)="search()">{{"Search" | translate}}</button>
+              <button class="col-xs-12 btn btn-success mt20" type="button" (click)="search()">{{"Search" | translate}}</button>
             </div>
           </div>
         </div>
@@ -96,7 +96,7 @@
       </table>
       <div class="row" *ngIf="campaigns?.length > 0">
         <div class="visible-xs center">
-          <button class="col-xs-12 btn btn-success btn-smart-phone" type="button" (click)="showConfirmationBeforeApplying()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button>
+          <button class="col-xs-12 btn btn-success mt20" type="button" (click)="showConfirmationBeforeApplying()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button>
         </div>
       </div>
       <table *ngIf="campaigns?.length == 0" class="table">

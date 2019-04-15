@@ -45,7 +45,7 @@
       </table>
       <div class="row" *ngIf="campaigns?.length > 0">
         <div class="visible-xs center">
-          <button class="col-xs-12 btn btn-success btn-smart-phone" type="button" (click)="showConfirmationBeforeApplying()" [disabled]="!(campaigns | campaignSelected)">{{"Apply Again" | translate}}</button>
+          <button class="col-xs-12 btn btn-success mt20" type="button" (click)="showConfirmationBeforeApplying()" [disabled]="!(campaigns | campaignSelected)">{{"Apply Again" | translate}}</button>
         </div>
       </div>
       <table *ngIf="campaigns?.length == 0" class="table">
