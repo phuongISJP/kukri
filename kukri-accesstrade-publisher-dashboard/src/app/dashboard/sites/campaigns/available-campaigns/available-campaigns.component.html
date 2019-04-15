@@ -41,13 +41,11 @@
           </tr>
         </tbody>
       </table>
-      <table *ngIf="campaigns?.length > 0" class="center">
-        <thead class="visible-xs">
-          <tr>
-            <th class="col-md-2"><button class="btn btn-success btn-smart-phone" type="button" (click)="showConfirmationBeforeApplying()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button></th>
-          </tr>
-        </thead>
-      </table>
+      <div class="row" *ngIf="campaigns?.length > 0">
+        <div class="visible-xs center">
+          <button class="col-xs-12 btn btn-success btn-smart-phone" type="button" (click)="showConfirmationBeforeApplying()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button>
+        </div>
+      </div>
       <table *ngIf="campaigns?.length == 0" class="table">
         <thead>
           <tr>
