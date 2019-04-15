@@ -15,7 +15,7 @@
 }
 .theme-zero .ui-toggle label > input + span,
 .theme-zero .ui-toggle label > input + i {
-  background-color: #3f51b5;
+  background-color: #4CAF50;
 }
 .theme-zero .main-container .nav-wrap .site-nav .nav-list li.active a {
   background: #3f51b5; color: #fff;
@@ -558,6 +558,19 @@ pre.pre-wrapped {
 }
 .overflow-auto {
   overflow:auto;
+}
+.padding-top-7 {
+  padding-top: 7px;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.cursor-default {
+  cursor: default;
+}
+.ql-editor {
+  min-height: 200px;
+  padding-bottom: 1rem;
 }
 
 /*================== START - Hide left menu for kukri insight. ==================*/

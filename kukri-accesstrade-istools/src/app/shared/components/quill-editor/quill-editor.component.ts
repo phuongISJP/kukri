@@ -1,0 +1,141 @@
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  EventEmitter,
+  forwardRef,
+  Input,
+  OnChanges,
+  Output,
+  SimpleChanges,
+  ViewEncapsulation
+} from '@angular/core';
+import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
+declare var require: any;
+const Quill = require('quill');
+
+@Component({
+  selector: 'quill-editor',
+  template: `<div class="quill-editor"></div>`,
+  styleUrls: [
+    '../../../../../node_modules/quill/dist/quill.core.css',
+    '../../../../../node_modules/quill/dist/quill.snow.css',
+    '../../../../../node_modules/quill/dist/quill.bubble.css'
+  ],
+  providers: [{
+    provide: NG_VALUE_ACCESSOR,
+    useExisting: forwardRef(() => QuillEditorComponent),
+    multi: true
+  }],
+  encapsulation: ViewEncapsulation.None
+})
+export class QuillEditorComponent implements AfterViewInit, ControlValueAccessor, OnChanges {
+
+  quillEditor: any;
+  editorElement: HTMLElement;
+  content: any;
+  defaultModules = {
+    toolbar: [
+      ['bold', 'italic', 'underline', 'strike'],        // toggled buttons
+      ['blockquote', 'code-block'],
+
+      [{ 'header': 1 }, { 'header': 2 }],               // custom button values
+      [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+      [{ 'script': 'sub'}, { 'script': 'super' }],      // superscript/subscript
+      [{ 'indent': '-1'}, { 'indent': '+1' }],          // outdent/indent
+      [{ 'direction': 'rtl' }],                         // text direction
+
+      [{ 'size': ['small', false, 'large', 'huge'] }],  // custom dropdown
+      [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
+
+      [{ 'color': new Array<any>() }, { 'background': new Array<any>() }],          // dropdown with defaults from theme
+      [{ 'font': new Array<any>() }],
+      [{ 'align': new Array<any>() }],
+
+      ['clean'],                                         // remove formatting button
+
+      ['link', 'image', 'video']                         // link and image, video
+    ]
+  };
+
+  @Input() options: Object;
+
+  @Output() blur: EventEmitter<any> = new EventEmitter();
+  @Output() focus: EventEmitter<any> = new EventEmitter();
+  @Output() ready: EventEmitter<any> = new EventEmitter();
+  @Output() change: EventEmitter<any> = new EventEmitter();
+
+  onModelChange: Function = () => {};
+  onModelTouched: Function = () => {};
+
+  constructor(private elementRef: ElementRef) { }
+
+  ngAfterViewInit() {
+    this.editorElement = this.elementRef.nativeElement.children[0];
+
+    this.quillEditor = new Quill(this.editorElement, Object.assign({
+      modules: this.defaultModules,
+      placeholder: 'Insert text here ...',
+      readOnly: false,
+      theme: 'snow',
+      boundary: document.body
+    }, this.options || {}));
+
+    if (this.content) {
+      this.quillEditor.pasteHTML(this.content);
+    }
+
+    this.ready.emit(this.quillEditor);
+
+    this.quillEditor.on('selection-change', (range: any) => {
+      if (range) {
+        this.focus.emit(this.quillEditor);
+      } else {
+        this.onModelTouched();
+        this.blur.emit(this.quillEditor);
+      }
+    });
+
+    this.quillEditor.on('text-change', (delta: any, oldDelta: any, source: any) => {
+      if (this.quillEditor.hasFocus()) {
+        const text = this.quillEditor.getText();
+        let html = this.editorElement.children[0].innerHTML;
+        html = html !== '<p><br></p>' ? html : null;
+
+        this.onModelChange(html);
+
+        this.change.emit({
+          editor: this.quillEditor,
+          html: html,
+          text: text
+        });
+      };
+    });
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['readOnly'] && this.quillEditor) {
+      this.quillEditor.enable(!changes['readOnly'].currentValue);
+    }
+  }
+
+  writeValue(currentValue: any) {
+    this.content = currentValue;
+
+    if (this.quillEditor) {
+      if (currentValue) {
+        this.quillEditor.root.innerHTML = currentValue;
+      } else {
+        this.quillEditor.setText('');
+      }
+    }
+  }
+
+  registerOnChange(fn: Function): void {
+    this.onModelChange = fn;
+  }
+
+  registerOnTouched(fn: Function): void {
+    this.onModelTouched = fn;
+  }
+}
