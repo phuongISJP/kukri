@@ -135,7 +135,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
             ( dailyReport: DailyReport ) => {
                 this.reportItems = dailyReport.reportItems;
                 this.summary = dailyReport.summary;
-                this.currency = dailyReport.currency;
+                this.currencyCode = dailyReport.currency;
                 this.isLoading = false;
 
                 this.drawTable();

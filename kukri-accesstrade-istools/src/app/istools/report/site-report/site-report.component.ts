@@ -117,7 +117,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
                 this.isLoading = false;
                 this.reportItems = report.reportItems;
                 this.summary = report.summary;
-                this.currency = report.currency;
+                this.currencyCode = report.currency;
                 this.concatenatePublisherName();
                 this.drawTable();
             },
