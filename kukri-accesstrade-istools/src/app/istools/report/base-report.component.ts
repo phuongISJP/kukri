@@ -125,7 +125,7 @@ export class BaseReportComponent {
             .subscribe(
                 ( responseData: any[] ) => {
                     this.countries = responseData[ countriesIndex ];
-                    this.selectedCountryCode = responseData[ countryCodeIndex ];
+                    this.selectedCountryCode = this.isCountrySelectionEnabled ? responseData[ countryCodeIndex ] : '';
                     this.isLoading = false;
                 },
                 error => {
