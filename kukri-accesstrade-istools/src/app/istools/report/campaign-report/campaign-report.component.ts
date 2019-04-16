@@ -19,7 +19,6 @@ import {
     LocalizationService,
     MerchantAccountService,
     MomentService,
-    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
@@ -73,16 +72,15 @@ export class CampaignReportComponent extends DateBasedReportComponent {
             protected categoryService: CategoryService,
             protected publisherAgencyService: PublisherAgencyService,
             private itemValuesPipe: ItemValuesPipe,
-            protected permissionService: PermissionService,
             protected countryService: CountryService) {
         super( dateRangePickerService, momentService, localizationService, fileService,
                 merchantAccountService, publisherAccountService, campaignService,
                 siteService, reportService, googleChartsService, categoryService,
-                checkboxService, publisherAgencyService, permissionService, countryService );
+                checkboxService, publisherAgencyService, countryService );
     }
 
     ngOnInit(): void {
-        this.checkAllCountryDataAccessPermitted();
+        this.getCountriesAndSetDefaultSelectedCountryCode();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );

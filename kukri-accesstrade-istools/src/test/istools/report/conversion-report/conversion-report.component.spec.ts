@@ -20,7 +20,6 @@ import {
     MerchantAccountService,
     MomentService,
     notSelectedItem,
-    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
@@ -103,10 +102,6 @@ class MockPublisherAgencyService {
 
 };
 
-class MockPermissionService {
-
-}
-
 class MockCountryService {
 
 }
@@ -128,7 +123,6 @@ describe( 'ConversionReportComponent Test', () => {
     const mockGoogleChartsService = new MockGoogleChartsService();
     const mockCategoryService = new MockCategoryService();
     const mockPublisherAgencyService = new MockPublisherAgencyService();
-    const mockPermissionService = new MockPermissionService();
     const mockCountryService = new MockCountryService();
 
     beforeEach(() => {
@@ -149,7 +143,6 @@ describe( 'ConversionReportComponent Test', () => {
                 { provide: GoogleChartsService, useValue: mockGoogleChartsService },
                 { provide: CategoryService, useValue: mockCategoryService },
                 { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
-                { provide: PermissionService, useValue: mockPermissionService },
                 { provide: CountryService, useValue: mockCountryService },
             ]
         } );
@@ -158,7 +151,7 @@ describe( 'ConversionReportComponent Test', () => {
     beforeEach( inject( [DateRangePickerService, MomentService, LocalizationService,
         FileService, CheckboxService, CheckboxFilterPipe,
         ItemValuesPipe, MerchantAccountService, PublisherAccountService,
-        CampaignService, SiteService, ReportService, CountryService, PermissionService, CountryService],
+        CampaignService, SiteService, ReportService, CountryService, CountryService],
         ( dateRangePickerService: DateRangePickerService, momentService: MomentService,
             localizationService: LocalizationService, fileService: FileService,
             checkboxService: CheckboxService, checkboxFilterPipe: CheckboxFilterPipe,
@@ -167,12 +160,11 @@ describe( 'ConversionReportComponent Test', () => {
             siteService: SiteService, reportService: ReportService,
             googleChartsService: GoogleChartsService, categoryService: CategoryService,
             publisherAgencyService: PublisherAgencyService,
-            permissionService: PermissionService,
             countryService: CountryService) => {
             underTest = new ConversionReportComponent( dateRangePickerService, momentService, localizationService,
                 fileService, checkboxService, checkboxFilterPipe, itemValuesPipe, merchantAccountService,
                 publisherAccountService, campaignService, siteService, reportService, googleChartsService,
-                categoryService, publisherAgencyService, permissionService, countryService );
+                categoryService, publisherAgencyService, countryService );
         } ) );
 
     it( 'Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -208,7 +200,7 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( underTest, 'initDateRangePicker' ).and.stub();
         spyOn( mockCheckboxService, 'initCheckboxesAllChecked' ).and.returnValue( checkboxes );
         spyOn( underTest, 'loadPublisherAgency' ).and.stub();
-        spyOn( underTest, 'checkAllCountryDataAccessPermitted' ).and.stub();
+        spyOn( underTest, 'getCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -221,7 +213,7 @@ describe( 'ConversionReportComponent Test', () => {
         expect( underTest.deviceTypes ).toEqual( checkboxes );
         expect( underTest.loadPublisherAgency ).toHaveBeenCalled();
         expect( underTest.selectedPublisherAgency ).toEqual( notSelectedItem );
-        expect( underTest.checkAllCountryDataAccessPermitted ).toHaveBeenCalled();
+        expect( underTest.getCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
     } );
 
     it( 'Method toggleConversion SHOULD set correct data WHEN given difference value with selectedConversionIndex', () => {
