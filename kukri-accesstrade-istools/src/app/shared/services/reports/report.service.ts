@@ -14,15 +14,21 @@ import {
 } from '../../models';
 import { apiParamSeparator, apiParamValueSeparator } from '../../constants';
 import { MomentService } from "../common/moment.service";
+import { CountryService } from "../common/country.service";
 import { CheckboxNamesPipe } from '../../pipes';
 
 @Injectable()
 export class ReportService {
 
+    timeZone: string;
+
     constructor(
         private apiService: ApiService,
         private checkboxNamesPipe: CheckboxNamesPipe,
-        private momentService: MomentService) { }
+        private momentService: MomentService,
+        private countryService: CountryService) {
+        this.setTimeZone();
+    }
 
     /**
      * Returns conversion report.
@@ -170,8 +176,9 @@ export class ReportService {
      * @param {number} numberOfDays - number of days need to be added.
      * @return encoded date with timezone
      */
-    createDateParameter( date: string, numberOfDays: number = 0 ): string {
-        const dateTime = this.momentService.addDays( date, numberOfDays );
+    createDateParameter( date: string, numberOfDays: number = 0): string {
+        
+        const dateTime = this.momentService.addDays( date, numberOfDays, this.getTimeZone());
         return this.encodeURIComponent( dateTime.format() );
     }
 
@@ -456,4 +463,19 @@ export class ReportService {
             parameters.push( `publisherAgencyId=${selectedPublisherAgencyId}` );
         }
     }
+
+    /**
+     * Made public for testing.
+     */
+    getTimeZone(): string {
+        return this.timeZone;
+    }
+
+    setTimeZone() {
+    this.countryService.getTimeZone().subscribe (
+        ( timeZone: string ) => {
+            this.timeZone = timeZone;
+        }
+    );
+}
 }

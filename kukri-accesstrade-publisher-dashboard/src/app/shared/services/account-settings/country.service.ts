@@ -10,10 +10,6 @@ import { MinimumPaymentDetails } from "../../models/payments/minimum-payment-det
 export class CountryService {
     constructor( private apiService: ApiService ) { }
 
-    getActiveCountries(): Observable<Country[]> {
-        return this.apiService.getDataAndExtractDataWithoutJwt( '/countries/active' );
-    }
-
     getCompanyDetails(): Observable<CompanyDetails> {
         return this.apiService.getData( '/v1/countries/company' );
     }
