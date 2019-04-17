@@ -314,15 +314,17 @@ describe('CampaignReportComponent Test', () => {
   it('Method showReport SHOULD set correct campaign data WHEN no error occurred and periodBase is conversionDate', () => {
       // given
       underTest.selectedCountryCode = "ID";
-      let conditions = createCampaignReportConditions( periodBase.conversionDate );
+      const conditions = createCampaignReportConditions( periodBase.conversionDate );
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let campaignReport: CampaignReport = new CampaignReport();
-      let reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
-      let summary: CampaignReportItem = new CampaignReportItem();
+      const campaignReport: CampaignReport = new CampaignReport();
+      const reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
+      const summary: CampaignReportItem = new CampaignReportItem();
+      const currencyCode = 'SGD';
       campaignReport.reportItems = reportItems;
       campaignReport.summary = summary;
+      campaignReport.currency = currencyCode;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.of( campaignReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
@@ -334,6 +336,7 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.campaignReportTableColumnNames ).toEqual( campaignReportTableColumnNamesByConversionDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
+      expect( underTest.currencyCode ).toEqual( currencyCode );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
@@ -346,15 +349,17 @@ describe('CampaignReportComponent Test', () => {
   it('Method showReport SHOULD set correct campaign data WHEN no error occured and periodBase is confirmationDate', () => {
       // given
       underTest.selectedCountryCode = "ID";
-      let conditions = createCampaignReportConditions( periodBase.confirmationDate );
+      const conditions = createCampaignReportConditions( periodBase.confirmationDate );
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let campaignReport: CampaignReport = new CampaignReport();
-      let reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
-      let summary: CampaignReportItem = new CampaignReportItem();
+      const campaignReport: CampaignReport = new CampaignReport();
+      const reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
+      const summary: CampaignReportItem = new CampaignReportItem();
+      const currencyCode = 'SGD';
       campaignReport.reportItems = reportItems;
       campaignReport.summary = summary;
+      campaignReport.currency = currencyCode;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.of( campaignReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
@@ -366,6 +371,7 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.campaignReportTableColumnNames ).toEqual( campaignReportTableColumnNamesByConfirmationDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
+      expect( underTest.currencyCode ).toEqual( currencyCode );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();

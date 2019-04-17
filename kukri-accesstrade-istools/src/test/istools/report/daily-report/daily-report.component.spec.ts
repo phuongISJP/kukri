@@ -309,11 +309,13 @@ describe('DailyReportComponent Test', () => {
       spyItemMockPipe();
       spyCheckBoxMockPipe();
 
-      let dailyReport: DailyReport = new DailyReport();
-      let reportItems: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem()];
-      let summary: DailyReportItem = new DailyReportItem();
+      const dailyReport: DailyReport = new DailyReport();
+      const reportItems: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem()];
+      const summary: DailyReportItem = new DailyReportItem();
+      const currencyCode = 'SGD';
       dailyReport.reportItems = reportItems;
       dailyReport.summary = summary;
+      dailyReport.currency = currencyCode;
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.of( dailyReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
@@ -325,6 +327,7 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.dailyReportTableColumnNames ).toEqual( dailyReportTableColumnNamesByConversionDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
+      expect( underTest.currencyCode ).toEqual( currencyCode );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
@@ -341,11 +344,13 @@ describe('DailyReportComponent Test', () => {
       spyItemMockPipe();
       spyCheckBoxMockPipe();
 
-      let dailyReport: DailyReport = new DailyReport();
-      let reportItems: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem()];
-      let summary: DailyReportItem = new DailyReportItem();
+      const dailyReport: DailyReport = new DailyReport();
+      const reportItems: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem()];
+      const summary: DailyReportItem = new DailyReportItem();
+      const currencyCode = 'SGD';
       dailyReport.reportItems = reportItems;
       dailyReport.summary = summary;
+      dailyReport.currency = currencyCode;
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.of( dailyReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
@@ -357,6 +362,7 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.dailyReportTableColumnNames ).toEqual( dailyReportTableColumnNamesByConfirmationDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
+      expect( underTest.currencyCode ).toEqual( currencyCode );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
