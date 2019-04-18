@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { CountryService } from "./country.service";
 import * as moment from 'moment';
 import * as momentTz from 'moment-timezone';
 
@@ -252,6 +251,7 @@ export class MomentService {
      * Get the incremented date by days with type 'moment.Moment'.
      * @param {string} Date in default format.
      * @param {number} duration of days to add
+     * @param {string} time zone of the country
      * @return the incremented date by days with type 'moment.Moment'.
      */
     addDays( date: string , duration: number , timeZone:string ): moment.Moment {

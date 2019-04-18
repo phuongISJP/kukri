@@ -472,10 +472,10 @@ export class ReportService {
     }
 
     setTimeZone() {
-    this.countryService.getTimeZone().subscribe (
-        ( timeZone: string ) => {
-            this.timeZone = timeZone;
-        }
+        this.countryService.getTimeZone().subscribe (
+            ( timeZone: string ) => {
+                this.timeZone = timeZone;
+            }
     );
 }
 }

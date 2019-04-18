@@ -66,6 +66,9 @@ class MockCountryService {
 
     getCountryCode() {
     }
+
+    getStaffCountryCode() {
+    }
 }
 
 const countries = Observable.of( [ { code: "ID", name: "Indonesia" }, { code: "MY", name: "Malaysia" } ] );

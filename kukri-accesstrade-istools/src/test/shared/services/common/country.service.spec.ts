@@ -57,4 +57,20 @@ describe( 'CheckboxService Test', () => {
             }
         )
     } );
+    
+    it( 'Method getTimeZone SHOULD return correct time zone WHEN called', () => {
+        // given
+        const expected: string = "TimeZone";
+        spyOn( mockApiService, 'getPlainText' ).and.returnValue( Observable.of( expected ) );
+
+        // when
+        let actual = underTest.getTimeZone();
+
+        // then
+        actual.subscribe(
+            value => {
+                expect( value ).toBe( expected );
+            }
+        )
+    } );
 } );

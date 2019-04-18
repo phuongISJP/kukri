@@ -7,6 +7,7 @@ import {
     ConversionReportConditions,
     DailyReportConditions,
     LocalizationService,
+    CountryService,
     MomentService,
     ReportService,
     SiteReportConditions
@@ -27,8 +28,14 @@ export class MockLocalizationService {
 }
 
 export class MockMomentService {
-    addDays( date: string , duration: number ): string {
+    addDays( date: string , duration: number , timeZone: string ): string {
         return null;
+    }
+}
+
+export class MockCountryService {
+    getTimeZone() : Observable<String> {
+        return Observable.of('Asia/Jakarta');
     }
 }
 
@@ -37,6 +44,7 @@ describe('ReportService Test', () => {
     let mockApiService = new MockApiService();
     let mockLocalizationService = new MockLocalizationService();
     let mockMomentService = new MockMomentService();
+    let mockCountryService = new MockCountryService();
     let checkboxNamesPipe: CheckboxNamesPipe;
 
     beforeEach(() => {
@@ -44,12 +52,14 @@ describe('ReportService Test', () => {
             providers: [ReportService, CheckboxNamesPipe,
                 { provide: ApiService, useValue: mockApiService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: MomentService, useValue: mockMomentService }]
+                { provide: MomentService, useValue: mockMomentService },
+                { provide: CountryService, useValue: mockCountryService}]
         });
     });
 
     beforeEach(inject([ReportService, CheckboxNamesPipe], (
-            reportService: ReportService, checkboxNamesPipeInjection: CheckboxNamesPipe) => {
+            reportService: ReportService, checkboxNamesPipeInjection: CheckboxNamesPipe,
+            momentService: MomentService, countryService: CountryService) => {
         underTest = reportService;
         checkboxNamesPipe = checkboxNamesPipeInjection;
     }));
@@ -72,15 +82,19 @@ describe('ReportService Test', () => {
       let numberOfDays = 1;
       let addedDays = momentTz.parseZone( '2018-08-02T00:00:00+07:00' );
       let expected = '2018%2d08%2d02T00%3A00%3A00%2B07%3A00';
+      const timeZone = "Asia/Jakarta";
 
       spyOn( mockMomentService, 'addDays' ).and.returnValue( addedDays );
+      spyOn( underTest, 'getTimeZone').and.returnValue( timeZone );
       spyOn( underTest, 'encodeURIComponent' ).and.returnValue( expected );
 
       // when
-      let actual = underTest.createDateParameter( date, numberOfDays );
+      let actual = underTest.createDateParameter( date, numberOfDays);
 
       // then
       Assert.assertSame( expected, actual );
+      expect( mockMomentService.addDays ).toHaveBeenCalledWith( date, numberOfDays, timeZone );
+      expect( underTest.encodeURIComponent ).toHaveBeenCalledWith( addedDays.format() );
   });
 
   it('Method createDateParameter SHOULD return correct data WHEN numberOfDays is not set', () => {
