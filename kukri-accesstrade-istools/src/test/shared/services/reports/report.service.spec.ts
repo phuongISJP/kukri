@@ -729,7 +729,7 @@ describe('ReportService Test', () => {
       conditions.selectedStatuses = selectedStatuses;
       let selectedDeviceTypes = [];
       conditions.selectedDeviceTypes = selectedDeviceTypes;
-      conditions.selectedCountryCode = 'countryCode';
+      conditions.selectedCountryCode = 'SG';
       let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
       let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
@@ -804,7 +804,7 @@ describe('ReportService Test', () => {
       conditions.selectedStatuses = selectedStatuses;
       let selectedDeviceTypes = [];
       conditions.selectedDeviceTypes = selectedDeviceTypes;
-      conditions.selectedCountryCode = 'countryCode';
+      conditions.selectedCountryCode = 'SG';
       let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
       let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
