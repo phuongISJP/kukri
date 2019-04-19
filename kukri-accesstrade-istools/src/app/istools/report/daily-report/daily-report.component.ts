@@ -83,6 +83,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
     ngOnInit(): void {
         this.checkAllCountryDataAccessPermitted();
         this.initConditions();
+        console.log("timeZone : " + this.conditions.timeZone);
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
         this.loadSiteTypes();
@@ -95,6 +96,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new DailyReportConditions( fromDate, toDate );
+        this.conditions.timeZone = this.timeZone;
     }
 
     showReport(): void {

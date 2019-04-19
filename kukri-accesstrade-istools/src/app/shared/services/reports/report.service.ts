@@ -14,20 +14,16 @@ import {
 } from '../../models';
 import { apiParamSeparator, apiParamValueSeparator } from '../../constants';
 import { MomentService } from "../common/moment.service";
-import { CountryService } from "../common/country.service";
+
 import { CheckboxNamesPipe } from '../../pipes';
 
 @Injectable()
 export class ReportService {
 
-    timeZone: string;
-
     constructor(
         private apiService: ApiService,
         private checkboxNamesPipe: CheckboxNamesPipe,
-        private momentService: MomentService,
-        private countryService: CountryService) {
-        this.setTimeZone();
+        private momentService: MomentService) {
     }
 
     /**
@@ -37,8 +33,8 @@ export class ReportService {
      */
     getConversionReport( conditions: ConversionReportConditions): Observable<ConversionReport[]> {
         let parameters: string[] = [
-            `fromDate=` + this.createDateParameter( conditions.fromDate ),
-            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
+            `fromDate=` + this.createDateParameter( conditions.fromDate, 0, conditions.timeZone ),
+            `toDate=` + this.createDateParameter( conditions.toDate, 1, conditions.timeZone ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         this.createConversionIdsParameter( conditions.conversionIds, parameters );
@@ -77,8 +73,8 @@ export class ReportService {
      */
     getCampaignReport( conditions: CampaignReportConditions ): Observable<CampaignReport> {
         let parameters: string[] = [
-            `fromDate=` + this.createDateParameter( conditions.fromDate ),
-            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
+            `fromDate=` + this.createDateParameter( conditions.fromDate, 0, conditions.timeZone ),
+            `toDate=` + this.createDateParameter( conditions.toDate, 1, conditions.timeZone ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublishers, parameters );
@@ -113,8 +109,8 @@ export class ReportService {
      */
     getDailyReport( conditions: DailyReportConditions ): Observable<DailyReport> {
         let parameters: string[] = [
-            `fromDate=` + this.createDateParameter( conditions.fromDate ),
-            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
+            `fromDate=` + this.createDateParameter( conditions.fromDate, 0, conditions.timeZone),
+            `toDate=` + this.createDateParameter( conditions.toDate, 1, conditions.timeZone ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
@@ -150,8 +146,8 @@ export class ReportService {
      */
     getSiteReport( conditions: SiteReportConditions ): Observable<SiteReport> {
         let parameters: string[] = [
-            `fromDate=` + this.createDateParameter( conditions.fromDate ),
-            `toDate=` + this.createDateParameter( conditions.toDate, 1 ),
+            `fromDate=` + this.createDateParameter( conditions.fromDate, 0, conditions.timeZone),
+            `toDate=` + this.createDateParameter( conditions.toDate, 1, conditions.timeZone),
             `periodBase=${conditions.selectedPeriodBase}` ];
 
         this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublishers, parameters );
@@ -176,9 +172,8 @@ export class ReportService {
      * @param {number} numberOfDays - number of days need to be added.
      * @return encoded date with timezone
      */
-    createDateParameter( date: string, numberOfDays: number = 0): string {
-        
-        const dateTime = this.momentService.addDays( date, numberOfDays, this.getTimeZone());
+    createDateParameter( date: string, numberOfDays: number = 0, timeZone: string): string {
+        const dateTime = this.momentService.addDays( date, numberOfDays, timeZone );
         return this.encodeURIComponent( dateTime.format() );
     }
 
@@ -463,19 +458,4 @@ export class ReportService {
             parameters.push( `publisherAgencyId=${selectedPublisherAgencyId}` );
         }
     }
-
-    /**
-     * Made public for testing.
-     */
-    getTimeZone(): string {
-        return this.timeZone;
-    }
-
-    setTimeZone() {
-        this.countryService.getTimeZone().subscribe (
-            ( timeZone: string ) => {
-                this.timeZone = timeZone;
-            }
-    );
-}
 }

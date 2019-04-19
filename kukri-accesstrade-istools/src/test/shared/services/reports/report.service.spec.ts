@@ -7,7 +7,6 @@ import {
     ConversionReportConditions,
     DailyReportConditions,
     LocalizationService,
-    CountryService,
     MomentService,
     ReportService,
     SiteReportConditions
@@ -33,18 +32,11 @@ export class MockMomentService {
     }
 }
 
-export class MockCountryService {
-    getTimeZone() : Observable<String> {
-        return Observable.of('Asia/Jakarta');
-    }
-}
-
 describe('ReportService Test', () => {
     let underTest: ReportService;
     let mockApiService = new MockApiService();
     let mockLocalizationService = new MockLocalizationService();
     let mockMomentService = new MockMomentService();
-    let mockCountryService = new MockCountryService();
     let checkboxNamesPipe: CheckboxNamesPipe;
 
     beforeEach(() => {
@@ -52,14 +44,13 @@ describe('ReportService Test', () => {
             providers: [ReportService, CheckboxNamesPipe,
                 { provide: ApiService, useValue: mockApiService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: MomentService, useValue: mockMomentService },
-                { provide: CountryService, useValue: mockCountryService}]
+                { provide: MomentService, useValue: mockMomentService } ]
         });
     });
 
     beforeEach(inject([ReportService, CheckboxNamesPipe], (
             reportService: ReportService, checkboxNamesPipeInjection: CheckboxNamesPipe,
-            momentService: MomentService, countryService: CountryService) => {
+            momentService: MomentService) => {
         underTest = reportService;
         checkboxNamesPipe = checkboxNamesPipeInjection;
     }));
@@ -89,7 +80,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'encodeURIComponent' ).and.returnValue( expected );
 
       // when
-      let actual = underTest.createDateParameter( date, numberOfDays);
+      let actual = underTest.createDateParameter( date, numberOfDays, timeZone);
 
       // then
       Assert.assertSame( expected, actual );
@@ -102,12 +93,14 @@ describe('ReportService Test', () => {
       let date = '2018-08-01';
       let addedDays = momentTz.parseZone( '2018-08-01T00:00:00+07:00' );
       let expected = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+      const numberOfDays: number = 0;
+      const timeZone = "Asia/Jakarta";
 
       spyOn( mockMomentService, 'addDays' ).and.returnValue( addedDays );
       spyOn( underTest, 'encodeURIComponent' ).and.returnValue( expected );
 
       // when
-      let actual = underTest.createDateParameter( date );
+      let actual = underTest.createDateParameter( date, numberOfDays, timeZone);
 
       // then
       Assert.assertSame( expected, actual );

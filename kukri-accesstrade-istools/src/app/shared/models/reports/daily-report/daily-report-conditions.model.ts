@@ -22,6 +22,7 @@ export class DailyReportConditions {
     public selectedCampaignTypes: Checkbox[];
     public selectedCampaignCategories: string;
     public selectedCampaignStatuses: Checkbox[];
+    public timeZone : string;
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;

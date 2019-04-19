@@ -103,6 +103,7 @@ export class BaseReportComponent {
     isLoading: boolean;
     isFailed: boolean;
     selectedCountryCode: string = "";
+    timeZone: string;
 
     constructor( protected localizationService: LocalizationService,
                  protected fileService: FileService,
@@ -124,12 +125,14 @@ export class BaseReportComponent {
         const countriesIndex: number = 0;
         const isAccessDataPermittedIndex: number = 1;
         const countryCodeIndex: number = 2;
-        forkJoin( [ this.countryService.getCountries(), this.permissionService.isAllCountryDataAccessPermitted(), this.countryService.getStaffCountryCode() ] )
+        const timeZoneIndex: number = 3;
+        forkJoin( [ this.countryService.getCountries(), this.permissionService.isAllCountryDataAccessPermitted(), this.countryService.getStaffCountryCode(), this.countryService.getTimeZone() ] )
             .subscribe(
                 ( responseData: any[] ) => {
                     this.countries = responseData[ countriesIndex ];
                     this.isAllCountryDataAccessPermitted = JSON.parse( responseData[ isAccessDataPermittedIndex ] );
                     this.selectedCountryCode = this.isAllCountryDataAccessPermitted ? responseData[ countryCodeIndex ] : '';
+                    this.timeZone = responseData[ timeZoneIndex ];
                     this.isLoading = false;
                 },
                 error => {
