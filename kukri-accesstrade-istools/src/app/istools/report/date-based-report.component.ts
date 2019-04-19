@@ -10,7 +10,6 @@ import {
     LocalizationService,
     MerchantAccountService,
     MomentService,
-    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
@@ -36,9 +35,8 @@ export class DateBasedReportComponent extends BaseReportComponent {
         protected categoryService: CategoryService,
         protected checkboxService: CheckboxService,
         protected publisherAgencyService: PublisherAgencyService,
-        protected permissionService: PermissionService,
         protected countryService: CountryService) {
-        super( localizationService, fileService, merchantAccountService, publisherAccountService, campaignService, siteService, reportService, googleChartsService, categoryService, checkboxService, publisherAgencyService, permissionService, countryService );
+        super( localizationService, fileService, merchantAccountService, publisherAccountService, campaignService, siteService, reportService, googleChartsService, categoryService, checkboxService, publisherAgencyService, countryService );
     }
 
     initDateRangePicker( fromDate: string, toDate: string, dailyReportMaxDays: number ): void {

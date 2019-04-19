@@ -23,6 +23,7 @@ export class ConversionReportConditions {
     public publisherAgencyId: number;
     public selectedStatuses: Checkbox[];
     public selectedDeviceTypes: Checkbox[];
+    public selectedCountryCode: string;
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;
