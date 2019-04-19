@@ -24,7 +24,6 @@ import {
     MerchantAccountService,
     MomentService,
     periodBase,
-    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
@@ -105,10 +104,6 @@ class MockCategoryService {
 class MockPublisherAgencyService {
 };
 
-class MockPermissionService {
-
-}
-
 class MockCountryService {
 
 }
@@ -130,7 +125,6 @@ describe('DailyReportComponent Test', () => {
   const mockGoogleChartsService = new MockGoogleChartsService();
   const mockCategoryService = new MockCategoryService();
   const mockPublisherAgencyService = new MockPublisherAgencyService();
-  const mockPermissionService = new MockPermissionService();
   const mockCountryService = new MockCountryService();
 
   beforeEach(() => {
@@ -151,7 +145,6 @@ describe('DailyReportComponent Test', () => {
             { provide: GoogleChartsService, useValue: mockGoogleChartsService },
             { provide: CategoryService, useValue: mockCategoryService },
             { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
-            { provide: PermissionService, useValue: mockPermissionService },
             { provide: CountryService, useValue: mockCountryService },
             ]
     });
@@ -161,7 +154,7 @@ describe('DailyReportComponent Test', () => {
       FileService, CheckboxService, CheckboxFilterPipe, ItemValuesPipe,
       MerchantAccountService, PublisherAccountService,
       CampaignService, SiteService, ReportService, GoogleChartsService,
-      CategoryService, PermissionService, CountryService],
+      CategoryService, CountryService],
       ( dateRangePickerService: DateRangePickerService,
           momentService: MomentService,
           localizationService: LocalizationService,
@@ -177,13 +170,12 @@ describe('DailyReportComponent Test', () => {
           googleChartsService: GoogleChartsService,
           categoryService: CategoryService,
           publisherAgencyService: PublisherAgencyService,
-          permissionService: PermissionService,
           countryService: CountryService) => {
               underTest = new DailyReportComponent( dateRangePickerService, momentService,
                   localizationService, fileService, checkboxService, checkboxFilterPipe,
                   itemValuesPipe, merchantAccountService, publisherAccountService,
                   campaignService, siteService, reportService, googleChartsService,
-                  categoryService, publisherAgencyService, permissionService, countryService );
+                  categoryService, publisherAgencyService, countryService );
   }));
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -221,7 +213,7 @@ describe('DailyReportComponent Test', () => {
       spyOn( underTest, 'loadCategories' ).and.stub();
       spyOn( underTest, 'loadCampaignTypes' ).and.stub();
       spyOn( underTest, 'loadCampaignStatuses' ).and.stub();
-      spyOn( underTest, 'checkAllCountryDataAccessPermitted' ).and.stub();
+      spyOn( underTest, 'getCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
 
       // when
       underTest.ngOnInit();
@@ -235,7 +227,7 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.loadCategories ).toHaveBeenCalled();
       expect( underTest.loadCampaignTypes ).toHaveBeenCalled();
       expect( underTest.loadCampaignStatuses ).toHaveBeenCalled();
-      expect( underTest.checkAllCountryDataAccessPermitted ).toHaveBeenCalled();
+      expect( underTest.getCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
   });
 
   it('Method toggleConversion SHOULD set correct data WHEN given different value with selectedConversionIndex', () => {
@@ -309,11 +301,13 @@ describe('DailyReportComponent Test', () => {
       spyItemMockPipe();
       spyCheckBoxMockPipe();
 
-      let dailyReport: DailyReport = new DailyReport();
-      let reportItems: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem()];
-      let summary: DailyReportItem = new DailyReportItem();
+      const dailyReport: DailyReport = new DailyReport();
+      const reportItems: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem()];
+      const summary: DailyReportItem = new DailyReportItem();
+      const currencyCode = 'SGD';
       dailyReport.reportItems = reportItems;
       dailyReport.summary = summary;
+      dailyReport.currency = currencyCode;
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.of( dailyReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
@@ -325,6 +319,7 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.dailyReportTableColumnNames ).toEqual( dailyReportTableColumnNamesByConversionDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
+      expect( underTest.currencyCode ).toEqual( currencyCode );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
@@ -341,11 +336,13 @@ describe('DailyReportComponent Test', () => {
       spyItemMockPipe();
       spyCheckBoxMockPipe();
 
-      let dailyReport: DailyReport = new DailyReport();
-      let reportItems: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem()];
-      let summary: DailyReportItem = new DailyReportItem();
+      const dailyReport: DailyReport = new DailyReport();
+      const reportItems: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem()];
+      const summary: DailyReportItem = new DailyReportItem();
+      const currencyCode = 'SGD';
       dailyReport.reportItems = reportItems;
       dailyReport.summary = summary;
+      dailyReport.currency = currencyCode;
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.of( dailyReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
@@ -357,6 +354,7 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.dailyReportTableColumnNames ).toEqual( dailyReportTableColumnNamesByConfirmationDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
+      expect( underTest.currencyCode ).toEqual( currencyCode );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();

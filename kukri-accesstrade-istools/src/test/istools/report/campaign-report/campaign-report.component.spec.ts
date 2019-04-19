@@ -25,7 +25,6 @@ import {
     MerchantAccountService,
     MomentService,
     periodBase,
-    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
@@ -112,10 +111,6 @@ class MockPublisherAgencyService {
 
 };
 
-class MockPermissionService {
-
-}
-
 class MockCountryService {
 
 }
@@ -137,7 +132,6 @@ describe('CampaignReportComponent Test', () => {
   const mockCategoryService = new MockCategoryService();
   const mockItemValuesPipe = new MockItemValuesPipe();
   const mockPublisherAgencyService = new MockPublisherAgencyService();
-  const mockPermissionService = new MockPermissionService();
   const mockCountryService = new MockCountryService();
 
   beforeEach(() => {
@@ -158,7 +152,6 @@ describe('CampaignReportComponent Test', () => {
             { provide: CategoryService, useValue: mockCategoryService },
             { provide: ItemValuesPipe, useValue: mockItemValuesPipe },
             { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
-            { provide: PermissionService, useValue: mockPermissionService },
             { provide: CountryService, useValue: mockCountryService },
             ]
     });
@@ -168,7 +161,7 @@ describe('CampaignReportComponent Test', () => {
       FileService, CheckboxService, CheckboxFilterPipe,
       MerchantAccountService, PublisherAccountService,
       CampaignService, SiteService, ReportService, GoogleChartsService,
-      CategoryService, ItemValuesPipe, PublisherAgencyService, PermissionService, PermissionService, CountryService],
+      CategoryService, ItemValuesPipe, PublisherAgencyService, CountryService],
       ( dateRangePickerService: DateRangePickerService,
           momentService: MomentService,
           localizationService: LocalizationService,
@@ -184,13 +177,12 @@ describe('CampaignReportComponent Test', () => {
           categoryService: CategoryService,
           itemValuesPipe: ItemValuesPipe,
           publisherAgencyService: PublisherAgencyService,
-          permissionService: PermissionService,
           countryService: CountryService) => {
               underTest = new CampaignReportComponent( dateRangePickerService, momentService,
                   localizationService, fileService, checkboxService, checkboxFilterPipe,
                   merchantAccountService, publisherAccountService, campaignService,
                   siteService, reportService, googleChartsService, categoryService,
-                  publisherAgencyService, itemValuesPipe, permissionService, countryService );
+                  publisherAgencyService, itemValuesPipe, countryService );
   }));
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -233,7 +225,7 @@ describe('CampaignReportComponent Test', () => {
       underTest.conditions = new CampaignReportConditions( fromDate, toDate );
       spyOn( underTest, 'initConditions' ).and.stub();
       spyOn( underTest, 'initDateRangePicker' ).and.stub();
-      spyOn( underTest, 'checkAllCountryDataAccessPermitted' ).and.stub();
+      spyOn( underTest, 'getCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
       spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
 
       // when
@@ -243,7 +235,7 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.initConditions ).toHaveBeenCalled();
       expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, days );
       expect( mockCheckboxService.initCheckboxes ).toHaveBeenCalledTimes( 1 );
-      expect( underTest.checkAllCountryDataAccessPermitted ).toHaveBeenCalledTimes( 1 );
+      expect( underTest.getCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalledTimes( 1 );
       expect( underTest.conversionStatuses ).toEqual( checkboxes );
   });
 
@@ -314,15 +306,17 @@ describe('CampaignReportComponent Test', () => {
   it('Method showReport SHOULD set correct campaign data WHEN no error occurred and periodBase is conversionDate', () => {
       // given
       underTest.selectedCountryCode = "ID";
-      let conditions = createCampaignReportConditions( periodBase.conversionDate );
+      const conditions = createCampaignReportConditions( periodBase.conversionDate );
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let campaignReport: CampaignReport = new CampaignReport();
-      let reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
-      let summary: CampaignReportItem = new CampaignReportItem();
+      const campaignReport: CampaignReport = new CampaignReport();
+      const reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
+      const summary: CampaignReportItem = new CampaignReportItem();
+      const currencyCode = 'SGD';
       campaignReport.reportItems = reportItems;
       campaignReport.summary = summary;
+      campaignReport.currency = currencyCode;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.of( campaignReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
@@ -334,6 +328,7 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.campaignReportTableColumnNames ).toEqual( campaignReportTableColumnNamesByConversionDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
+      expect( underTest.currencyCode ).toEqual( currencyCode );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
@@ -346,15 +341,17 @@ describe('CampaignReportComponent Test', () => {
   it('Method showReport SHOULD set correct campaign data WHEN no error occured and periodBase is confirmationDate', () => {
       // given
       underTest.selectedCountryCode = "ID";
-      let conditions = createCampaignReportConditions( periodBase.confirmationDate );
+      const conditions = createCampaignReportConditions( periodBase.confirmationDate );
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let campaignReport: CampaignReport = new CampaignReport();
-      let reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
-      let summary: CampaignReportItem = new CampaignReportItem();
+      const campaignReport: CampaignReport = new CampaignReport();
+      const reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
+      const summary: CampaignReportItem = new CampaignReportItem();
+      const currencyCode = 'SGD';
       campaignReport.reportItems = reportItems;
       campaignReport.summary = summary;
+      campaignReport.currency = currencyCode;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.of( campaignReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
@@ -366,6 +363,7 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.campaignReportTableColumnNames ).toEqual( campaignReportTableColumnNamesByConfirmationDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
+      expect( underTest.currencyCode ).toEqual( currencyCode );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();

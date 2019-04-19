@@ -63,6 +63,8 @@ export class ReportService {
 
         this.createSelectedPublisherAgencyIdParameter( conditions.publisherAgencyId, parameters );
 
+        this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
+
         return this.apiService.getData( `/v1/staff/reports/conversion?${parameters.join( apiParamSeparator )}` );
     }
 

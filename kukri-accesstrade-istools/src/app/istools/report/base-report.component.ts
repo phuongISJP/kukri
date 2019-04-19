@@ -66,7 +66,6 @@ export class BaseReportComponent {
     hasSearchPublisherButton: boolean = hasSearchPublisherButton;
     hasSearchCampaignButton: boolean = hasSearchCampaignButton;
     hasSearchSiteButton: boolean = hasSearchSiteButton;
-    isAllCountryDataAccessPermitted: boolean = false;
 
     merchantElementId: string = merchantElementId;
     publisherElementId: string = publisherElementId;
@@ -116,22 +115,19 @@ export class BaseReportComponent {
                  protected categoryService: CategoryService,
                  protected checkboxService: CheckboxService,
                  protected publisherAgencyService: PublisherAgencyService,
-                 protected permissionService: PermissionService,
                  protected countryService: CountryService) {
     }
 
-    checkAllCountryDataAccessPermitted(): void {
+    getCountriesAndSetDefaultSelectedCountryCode(): void {
         this.isLoading = true;
         const countriesIndex: number = 0;
-        const isAccessDataPermittedIndex: number = 1;
-        const countryCodeIndex: number = 2;
-        const timeZoneIndex: number = 3;
-        forkJoin( [ this.countryService.getCountries(), this.permissionService.isAllCountryDataAccessPermitted(), this.countryService.getStaffCountryCode(), this.countryService.getTimeZone() ] )
+        const countryCodeIndex: number = 1;
+        const timeZoneIndex: number = 2;
+        forkJoin( [ this.countryService.getCountries(), this.countryService.getStaffCountryCode(), this.countryService.getTimeZone() ] )
             .subscribe(
                 ( responseData: any[] ) => {
                     this.countries = responseData[ countriesIndex ];
-                    this.isAllCountryDataAccessPermitted = JSON.parse( responseData[ isAccessDataPermittedIndex ] );
-                    this.selectedCountryCode = this.isAllCountryDataAccessPermitted ? responseData[ countryCodeIndex ] : '';
+                    this.selectedCountryCode = this.isCountrySelectionEnabled ? responseData[ countryCodeIndex ] : '';
                     this.timeZone = responseData[ timeZoneIndex ];
                     this.isLoading = false;
                 },

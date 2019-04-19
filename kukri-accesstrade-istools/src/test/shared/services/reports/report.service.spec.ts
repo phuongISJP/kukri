@@ -736,6 +736,7 @@ describe('ReportService Test', () => {
       conditions.selectedStatuses = selectedStatuses;
       let selectedDeviceTypes = [];
       conditions.selectedDeviceTypes = selectedDeviceTypes;
+      conditions.selectedCountryCode = 'SG';
       let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
       let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
@@ -762,6 +763,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createRanksParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createDeviceTypesParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createSelectedPublisherAgencyIdParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createCountryCodeParameter' ).and.returnValue( parameters );
 
       // when
       let actual = underTest.getConversionReport( conditions );
@@ -785,6 +787,7 @@ describe('ReportService Test', () => {
       expect( underTest.createRanksParameter ).toHaveBeenCalledWith( conditions.ranks, parameters );
       expect( underTest.createDeviceTypesParameter ).toHaveBeenCalledWith( selectedDeviceTypes, parameters );
       expect( underTest.createSelectedPublisherAgencyIdParameter ).toHaveBeenCalledWith( conditions.publisherAgencyId, parameters );
+      expect( underTest.createCountryCodeParameter ).toHaveBeenCalledWith( conditions.selectedCountryCode, parameters );
   });
 
   it('Method getConversionReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
@@ -808,6 +811,7 @@ describe('ReportService Test', () => {
       conditions.selectedStatuses = selectedStatuses;
       let selectedDeviceTypes = [];
       conditions.selectedDeviceTypes = selectedDeviceTypes;
+      conditions.selectedCountryCode = 'SG';
       let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
       let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
@@ -834,6 +838,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createRanksParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createDeviceTypesParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createSelectedPublisherAgencyIdParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createCountryCodeParameter' ).and.returnValue( parameters );
 
       // when
       let actual = underTest.getConversionReport( conditions );
@@ -856,6 +861,7 @@ describe('ReportService Test', () => {
       expect( underTest.createRanksParameter ).toHaveBeenCalledWith( conditions.ranks, parameters );
       expect( underTest.createDeviceTypesParameter ).toHaveBeenCalledWith( selectedDeviceTypes, parameters );
       expect( underTest.createSelectedPublisherAgencyIdParameter ).toHaveBeenCalledWith( conditions.publisherAgencyId, parameters );
+      expect( underTest.createCountryCodeParameter ).toHaveBeenCalledWith( conditions.selectedCountryCode, parameters );
   });
 
   it('Method getCampaignReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
