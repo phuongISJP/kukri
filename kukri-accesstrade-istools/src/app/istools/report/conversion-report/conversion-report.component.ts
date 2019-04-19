@@ -20,7 +20,6 @@ import {
     LocalizationService,
     MerchantAccountService,
     MomentService,
-    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
@@ -75,15 +74,15 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             protected googleChartsService: GoogleChartsService,
             protected categoryService: CategoryService,
             protected publisherAgencyService: PublisherAgencyService,
-            protected permissionService: PermissionService,
-            protected countryService: CountryService) {
+            protected countryService: CountryService ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
-                merchantAccountService, publisherAccountService, campaignService,
-                siteService, reportService, googleChartsService, categoryService,
-                checkboxService, publisherAgencyService, permissionService, countryService );
+            merchantAccountService, publisherAccountService, campaignService,
+            siteService, reportService, googleChartsService, categoryService,
+            checkboxService, publisherAgencyService, countryService );
     }
 
     ngOnInit(): void {
+        this.getCountriesAndSetDefaultSelectedCountryCode();
         this.initConditions();
         this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays );
 
@@ -104,9 +103,9 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.isLoading = true;
         this.isFailed = false;
 
+        this.conditions.selectedCountryCode = this.selectedCountryCode;
         this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
         this.conditions.selectedDeviceTypes = this.checkboxFilterPipe.transform( this.deviceTypes );
-
         this.conditions.selectedMerchants = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
         this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
         this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
