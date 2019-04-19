@@ -122,6 +122,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
             (campaignReport: CampaignReport) => {
                 this.reportItems = campaignReport.reportItems;
                 this.summary = campaignReport.summary;
+                this.currencyCode = campaignReport.currency;
                 this.isLoading = false;
 
                 this.drawTable();

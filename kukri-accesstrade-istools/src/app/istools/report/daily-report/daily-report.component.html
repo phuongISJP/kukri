@@ -203,7 +203,7 @@
                         <div class="panel-body">
                             <div class="clearfix">
                                 <div class="info left">
-                                    <h4 class="mt0 text-pink text-bold">{{summary.atCommission | number: summaryReportDecimalFormat | currency}}</h4>
+                                    <h4 class="mt0 text-pink text-bold">{{summary.atCommission | number: summaryReportDecimalFormat | currency: currencyCode}}</h4>
                                     <h5 class="text-light mb0">{{"AT Commission" | translate}}</h5>
                                 </div>
                                 <div class="right ion ion-social-usd icon icon-pink"></div>
@@ -216,7 +216,7 @@
                         <div class="panel-body">
                             <div class="clearfix">
                                 <div class="info left">
-                                    <h4 class="mt0 text-primary text-bold">{{summary.reward | number: summaryReportDecimalFormat | currency}}</h4>
+                                    <h4 class="mt0 text-primary text-bold">{{summary.reward | number: summaryReportDecimalFormat | currency: currencyCode}}</h4>
                                     <h5 class="text-light mb0">{{"Publisher Reward" | translate}}</h5>
                                 </div>
                                 <div class="right ion ion-cash icon icon-primary"></div>

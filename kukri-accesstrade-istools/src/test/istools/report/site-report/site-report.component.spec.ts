@@ -275,9 +275,11 @@ describe('SiteReportComponent Test', () => {
       const siteReport: SiteReport = new SiteReport();
       const reportItems: SiteReportItem[] = [new SiteReportItem(), new SiteReportItem()];
       const summary: SiteReportItem = new SiteReportItem();
+      const currencyCode = 'SGD';
       spyOn( underTest, 'concatenatePublisherName').and.stub();
       siteReport.reportItems = reportItems;
       siteReport.summary = summary;
+      siteReport.currency = currencyCode;
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.of( siteReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
@@ -288,6 +290,7 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.siteReportTableColumnNames ).toEqual( reportHeaderByConversionDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
+      expect( underTest.currencyCode ).toEqual( currencyCode );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
@@ -309,9 +312,11 @@ describe('SiteReportComponent Test', () => {
       const siteReport: SiteReport = new SiteReport();
       const reportItems: SiteReportItem[] = [new SiteReportItem(), new SiteReportItem()];
       const summary: SiteReportItem = new SiteReportItem();
+      const currencyCode = 'SGD';
       spyOn( underTest, 'concatenatePublisherName').and.stub();
       siteReport.reportItems = reportItems;
       siteReport.summary = summary;
+      siteReport.currency = currencyCode;
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.of( siteReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
@@ -322,6 +327,7 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.siteReportTableColumnNames ).toEqual( reportHeaderByConfirmationDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
+      expect( underTest.currencyCode ).toEqual( currencyCode );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();

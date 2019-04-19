@@ -4,4 +4,5 @@ export class CampaignReport {
 
     public reportItems: CampaignReportItem[];
     public summary: CampaignReportItem;
+    public currency: string;
 }

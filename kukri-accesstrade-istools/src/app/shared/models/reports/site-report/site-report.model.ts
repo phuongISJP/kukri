@@ -4,4 +4,5 @@ export class SiteReport {
 
     public reportItems: SiteReportItem[];
     public summary: SiteReportItem;
+    public currency: string;
 }
