@@ -20,7 +20,7 @@ export class CampaignReportConditions {
     public selectedStatuses: Checkbox[];
     public selectedPeriodBase: string;
     public selectedCountryCode: string;
-    public timeZone: string;
+    public zoneId: string;
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;

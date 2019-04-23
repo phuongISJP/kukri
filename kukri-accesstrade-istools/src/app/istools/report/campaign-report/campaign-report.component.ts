@@ -90,7 +90,6 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new CampaignReportConditions( fromDate, toDate );
-        this.conditions.timeZone = this.timeZone;
         this.loadSiteTypes();
         this.loadCategories();
         this.loadCampaignTypes();
@@ -101,6 +100,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         this.isLoading = true;
         this.isFailed = false;
 
+        this.conditions.zoneId = this.getZoneIdFromCountries();
         this.conditions.selectedCountryCode = this.selectedCountryCode;
         this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
         this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );

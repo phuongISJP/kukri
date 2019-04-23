@@ -19,8 +19,4 @@ export class CountryService {
     getActiveCountries(): Observable<Country[]> {
         return this.apiService.getDataAndExtractDataWithoutJwt( '/countries/active' );
     }
-
-    getTimeZone(): Observable<String> {
-        return this.apiService.getPlainText( '/v1/countries/timeZone' ); 
-    } 
 }

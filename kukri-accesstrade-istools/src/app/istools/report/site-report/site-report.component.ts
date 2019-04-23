@@ -78,7 +78,6 @@ export class SiteReportComponent extends DateBasedReportComponent {
     ngOnInit(): void {
         this.getCountriesAndSetDefaultSelectedCountryCode();
         this.initConditions();
-        console.log("timeZone : " + this.conditions.timeZone);
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.loadSiteTypes();
         this.loadCategories();
@@ -145,7 +144,6 @@ export class SiteReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new SiteReportConditions( fromDate, toDate );
-        this.conditions.timeZone = this.timeZone;
     }
 
     initDateRangePicker( fromDate: string, toDate: string, maxPeriodDays: number ): void {

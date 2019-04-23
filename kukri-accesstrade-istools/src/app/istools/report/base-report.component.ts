@@ -52,6 +52,7 @@ export class BaseReportComponent {
     deviceType = deviceTypes;
     tablePageSizes = tablePageSizes;
     countries: Country[] = [];
+    selectedCountry: Country;
 
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
     hasMerchantChildren: boolean = hasMerchantChildren;
@@ -102,7 +103,7 @@ export class BaseReportComponent {
     isLoading: boolean;
     isFailed: boolean;
     selectedCountryCode: string = "";
-    timeZone: string;
+    zoneId: string;
 
     constructor( protected localizationService: LocalizationService,
                  protected fileService: FileService,
@@ -122,13 +123,11 @@ export class BaseReportComponent {
         this.isLoading = true;
         const countriesIndex: number = 0;
         const countryCodeIndex: number = 1;
-        const timeZoneIndex: number = 2;
-        forkJoin( [ this.countryService.getCountries(), this.countryService.getStaffCountryCode(), this.countryService.getTimeZone() ] )
+        forkJoin( [ this.countryService.getCountries(), this.countryService.getStaffCountryCode()] )
             .subscribe(
                 ( responseData: any[] ) => {
                     this.countries = responseData[ countriesIndex ];
-                    this.selectedCountryCode = this.isCountrySelectionEnabled ? responseData[ countryCodeIndex ] : '';
-                    this.timeZone = responseData[ timeZoneIndex ];
+                    this.selectedCountryCode = responseData[ countryCodeIndex ];
                     this.isLoading = false;
                 },
                 error => {
@@ -303,5 +302,14 @@ export class BaseReportComponent {
             this.isFailed = true;
         }
         this.isLoading = false;
+    }
+
+    getZoneIdFromCountries(): string {
+        for (let i = 0; i < this.countries.length; i++) {
+            let country = this.countries[i];
+            if (country.code == this.selectedCountryCode) {
+                return country.zoneId;
+            }
+        }
     }
 }

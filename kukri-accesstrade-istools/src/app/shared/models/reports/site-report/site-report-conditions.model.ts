@@ -21,7 +21,7 @@ export class SiteReportConditions {
     public selectedCampaignCategories: string;
     public selectedCampaignStatuses: Checkbox[];
     public publisherAgencyId: number;
-    public timeZone: string;
+    public zoneId: string;
 
     constructor( fromDate: string, toDate: string ) {
         this.selectedPeriodBase = periodBase.conversionDate;

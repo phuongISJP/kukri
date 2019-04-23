@@ -103,6 +103,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.isLoading = true;
         this.isFailed = false;
 
+        this.conditions.zoneId = this.getZoneIdFromCountries();
         this.conditions.selectedCountryCode = this.selectedCountryCode;
         this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
         this.conditions.selectedDeviceTypes = this.checkboxFilterPipe.transform( this.deviceTypes );
