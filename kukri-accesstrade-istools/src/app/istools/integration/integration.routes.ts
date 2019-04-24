@@ -4,7 +4,7 @@ import { AppsflyerRoutes } from "./appsflyer/appsflyer.routes";
 
 export const IntegrationRoutes: Route[] = [
     {
-        path: 'integration',
+        path: '',
         component: IntegrationComponent,
         children: [
             ...AppsflyerRoutes
