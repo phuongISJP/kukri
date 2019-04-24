@@ -52,6 +52,22 @@
               <span class="text">Onboarding Email</span>
             </a>
           </li>
+          <li class="dropdown">
+            <a href="javascript:;" data-toggle="dropdown">
+              <i class="ion ion-connection-bars"></i>
+              <span class="text">Integration</span>
+              <i class="arrow ion-chevron-left"></i>
+            </a>
+            <ul id="integration" class="inner-drop list-unstyled">
+              <li id="it1">
+                <a (click)="$event.stopPropagation();" routerLink="/istools/integration/appsflyer/conversion-field-mapping/show/test123">
+                  <i class="ion ion-map"></i>
+                  Fields Mapping
+                </a>
+              </li>
+            </ul>
+          </li>
+
         </ul>
         <!-- #end navigation -->
       </nav>

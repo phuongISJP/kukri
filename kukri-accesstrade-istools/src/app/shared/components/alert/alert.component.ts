@@ -14,6 +14,8 @@ export class AlertComponent {
 
     @Input() messages: string;
 
+    @Input() autoHide: string = 'true';
+
     @Input( "alertClassName" )
     set setClassName( alertClassName: string ) {
         this.alertClassName = alertClassName;
@@ -30,9 +32,11 @@ export class AlertComponent {
         if ( this.isActive ) {
             clearTimeout( this.timeOutSession );
         }
-        if ( typeof this.alertSwitch != 'undefined') {
+        if ( typeof this.alertSwitch != 'undefined' ) {
             this.isActive = true;
-            this.setDelayAlert();
+            if (  JSON.parse(this.autoHide) ) {
+                this.setDelayAlert();
+            }
         }
     };
 
