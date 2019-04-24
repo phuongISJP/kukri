@@ -59,9 +59,6 @@ class MockCountryService {
 
     getStaffCountryCode() {
     }
-
-    getStaffCountryCode() {
-    }
 }
 
 const countries = [ { code: "ID", name: "Indonesia" }, { code: "MY", name: "Malaysia" } ];
@@ -143,7 +140,7 @@ describe( 'CampaignReportComponent Test', () => {
     it( "Method getCountriesAndSetDefaultSelectedCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is not enabled", () => {
         // given
         underTest.isCountrySelectionEnabled = false;
-        const countryCode: string = "countryCode";
+        const countryCode: string = "";
         spyOn( mockCountryService, "getCountries" ).and.returnValue( Observable.of( countries ) );
         spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( Observable.of( countryCode ) );
 

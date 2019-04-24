@@ -305,12 +305,14 @@ describe('DailyReportComponent Test', () => {
       const reportItems: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem()];
       const summary: DailyReportItem = new DailyReportItem();
       const currencyCode = 'SGD';
+      const zoneId = 'Asia/Singapore';
       dailyReport.reportItems = reportItems;
       dailyReport.summary = summary;
       dailyReport.currency = currencyCode;
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.of( dailyReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
-
+      spyOn( underTest, 'getZoneIdFromCountries' ).and.returnValue( zoneId );
+      
       // when
       underTest.showReport();
 
@@ -324,7 +326,7 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
       verifyMockCheckboxFilterPipeTransform();
-      expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( underTest.conditions );
+      expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( underTest.conditions, zoneId );
       expect( underTest.isFailed ).toBe( false );
   });
 
@@ -340,11 +342,13 @@ describe('DailyReportComponent Test', () => {
       const reportItems: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem()];
       const summary: DailyReportItem = new DailyReportItem();
       const currencyCode = 'SGD';
+      const zoneId = 'Asia/Singapore';
       dailyReport.reportItems = reportItems;
       dailyReport.summary = summary;
       dailyReport.currency = currencyCode;
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.of( dailyReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn( underTest, 'getZoneIdFromCountries' ).and.returnValue( zoneId );
 
       // when
       underTest.showReport();
@@ -359,7 +363,7 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
       verifyMockCheckboxFilterPipeTransform();
-      expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( underTest.conditions );
+      expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( underTest.conditions, zoneId );
       expect( underTest.isFailed ).toBe( false );
   });
 
@@ -371,10 +375,12 @@ describe('DailyReportComponent Test', () => {
       spyCheckBoxMockPipe();
 
       let error = new Error();
+      const zoneId = 'Asia/Singapore';
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.throw( error ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'processError' ).and.callThrough();
-
+      spyOn( underTest, 'getZoneIdFromCountries' ).and.returnValue( zoneId );
+      
       // when
       underTest.showReport();
 
@@ -385,7 +391,7 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.conditions.selectedPublisherIds ).toBe( '1' );
       verifyMockItemValuesPipeTransform();
       verifyMockCheckboxFilterPipeTransform();
-      expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( underTest.conditions );
+      expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( underTest.conditions, zoneId );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
       expect( underTest.processError ).toHaveBeenCalledWith( error );
   });
@@ -398,10 +404,12 @@ describe('DailyReportComponent Test', () => {
       spyCheckBoxMockPipe();
 
       let response = new Response( new ResponseOptions() );
+      const zoneId = 'Asia/Singapore';
       response.status = 404;
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.throw( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'processError' ).and.callThrough();
+      spyOn( underTest, 'getZoneIdFromCountries' ).and.returnValue( zoneId );
 
       // when
       underTest.showReport();
@@ -413,7 +421,7 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.conditions.selectedPublisherIds ).toBe( '1' );
       verifyMockItemValuesPipeTransform();
       verifyMockCheckboxFilterPipeTransform();
-      expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( underTest.conditions );
+      expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( underTest.conditions, zoneId );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
       expect( underTest.processError ).toHaveBeenCalledWith( response );
   });
@@ -426,10 +434,12 @@ describe('DailyReportComponent Test', () => {
       spyCheckBoxMockPipe();
 
       let response = new Response( new ResponseOptions() );
+      const zoneId = 'Asia/Singapore';
       response.status = 500;
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.throw( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'processError' ).and.callThrough();
+      spyOn( underTest, 'getZoneIdFromCountries' ).and.returnValue( zoneId );
 
       // when
       underTest.showReport();
@@ -441,7 +451,7 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.conditions.selectedPublisherIds ).toBe( '1' );
       verifyMockItemValuesPipeTransform();
       verifyMockCheckboxFilterPipeTransform();
-      expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( underTest.conditions );
+      expect( mockReportService.getDailyReport ).toHaveBeenCalledWith( underTest.conditions, zoneId );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
       expect( underTest.processError ).toHaveBeenCalledWith( response );
   });

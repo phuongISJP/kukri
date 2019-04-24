@@ -23,7 +23,7 @@ export class ReportService {
     constructor(
         private apiService: ApiService,
         private checkboxNamesPipe: CheckboxNamesPipe,
-        private momentService: MomentService) {
+        private momentService: MomentService ) {
     }
 
     /**
@@ -31,10 +31,10 @@ export class ReportService {
      * @param {ConversionReportConditions} conditions - the report search condition
      * @return conversion report
      */
-    getConversionReport( conditions: ConversionReportConditions): Observable<ConversionReport[]> {
+    getConversionReport( conditions: ConversionReportConditions, zoneId : string ): Observable<ConversionReport[]> {
         let parameters: string[] = [
-            `fromDate=` + this.createDateParameter( conditions.fromDate, 0, conditions.zoneId ),
-            `toDate=` + this.createDateParameter( conditions.toDate, 1, conditions.zoneId ),
+            `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
+            `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         this.createConversionIdsParameter( conditions.conversionIds, parameters );
@@ -73,12 +73,12 @@ export class ReportService {
      * @param {CampaignReportConditions} conditions - the report search condition
      * @return campaign report
      */
-    getCampaignReport( conditions: CampaignReportConditions ): Observable<CampaignReport> {
+    getCampaignReport( conditions: CampaignReportConditions, zoneId : string ): Observable<CampaignReport> {
         let parameters: string[] = [
-            `fromDate=` + this.createDateParameter( conditions.fromDate, 0, conditions.zoneId ),
-            `toDate=` + this.createDateParameter( conditions.toDate, 1, conditions.zoneId ),
+            `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
+            `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
-
+    
         this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublishers, parameters );
 
         this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSites, parameters );
@@ -95,7 +95,7 @@ export class ReportService {
 
         this.createCampaignCategoriesParameter( conditions.selectedCampaignCategories, parameters );
 
-        this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters)
+        this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters )
 
         this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
 
@@ -109,10 +109,10 @@ export class ReportService {
      * @param {DailyReportConditions} conditions - the report search condition
      * @return daily report
      */
-    getDailyReport( conditions: DailyReportConditions ): Observable<DailyReport> {
+    getDailyReport( conditions: DailyReportConditions, zoneId : string ): Observable<DailyReport> {
         let parameters: string[] = [
-            `fromDate=` + this.createDateParameter( conditions.fromDate, 0, conditions.zoneId ),
-            `toDate=` + this.createDateParameter( conditions.toDate, 1, conditions.zoneId ),
+            `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId , 0 ),
+            `toDate=` + this.createDateParameter( conditions.toDate, zoneId , 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
@@ -146,11 +146,11 @@ export class ReportService {
      * @param {Checkbox[]} selectedStatuses - the selected statuses
      * @return site report
      */
-    getSiteReport( conditions: SiteReportConditions ): Observable<SiteReport> {
+    getSiteReport( conditions: SiteReportConditions, zoneId : string ): Observable<SiteReport> {
         let parameters: string[] = [
-            `fromDate=` + this.createDateParameter( conditions.fromDate, 0, conditions.zoneId ),
-            `toDate=` + this.createDateParameter( conditions.toDate, 1, conditions.zoneId ),
-            `periodBase=${conditions.selectedPeriodBase}` ];
+            `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId , 0 ),
+            `toDate=` + this.createDateParameter( conditions.toDate, zoneId , 1 ),
+            `periodBase=${conditions.selectedPeriodBase}`];
 
         this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublishers, parameters );
         this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSites, parameters );
@@ -163,7 +163,7 @@ export class ReportService {
         this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters );
         this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
         this.createSelectedPublisherAgencyIdParameter( conditions.publisherAgencyId, parameters );
-        this.createCountryCodeParameter(conditions.selectedCountryCode, parameters);
+        this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
 
         return this.apiService.getData( `/v1/staff/reports/site?${parameters.join( apiParamSeparator )}` );
     }
@@ -171,11 +171,12 @@ export class ReportService {
     /**
      * Returns date parameter.
      * @param {string} date - the raw date parameter
+     * @param {zoneId} zoneId - zone id of country
      * @param {number} numberOfDays - number of days need to be added.
-     * @return encoded date with timezone
+     * @return encoded date with zoneId
      */
-    createDateParameter( date: string, numberOfDays: number = 0, timeZone: string): string {
-        const dateTime = this.momentService.addDays( date, numberOfDays, timeZone );
+    createDateParameter( date: string, zoneId: string, numberOfDays: number = 0 ): string {
+        const dateTime = this.momentService.addDays( date, zoneId, numberOfDays );
         return this.encodeURIComponent( dateTime.format() );
     }
 
@@ -185,9 +186,9 @@ export class ReportService {
      * @return encoded string
      */
     encodeURIComponent( str: string ): string {
-        return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, function ( c ) {
+        return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, function( c ) {
             return '%' + c.charCodeAt( 0 ).toString( 16 );
-        } );
+        });
     }
 
     /**
@@ -227,7 +228,7 @@ export class ReportService {
         }
         if ( selectedMerchants && selectedMerchants.length > 0 ) {
             formattedMerchantIds += formattedMerchantIds.length > 0 ?
-                    apiParamValueSeparator + selectedMerchants : selectedMerchants;
+                apiParamValueSeparator + selectedMerchants : selectedMerchants;
         }
         if ( formattedMerchantIds.length > 0 ) {
             parameters.push( `merchantIds=${formattedMerchantIds}` );
@@ -247,7 +248,7 @@ export class ReportService {
         }
         if ( selectedPublishers && selectedPublishers.length > 0 ) {
             formattedPublisherIds += formattedPublisherIds.length > 0 ?
-                    apiParamValueSeparator + selectedPublishers : selectedPublishers;
+                apiParamValueSeparator + selectedPublishers : selectedPublishers;
         }
         if ( formattedPublisherIds.length > 0 ) {
             parameters.push( `publisherIds=${formattedPublisherIds}` );
@@ -267,7 +268,7 @@ export class ReportService {
         }
         if ( selectedCampaigns && selectedCampaigns.length > 0 ) {
             formattedCampaignIds += formattedCampaignIds.length > 0 ?
-                    apiParamValueSeparator + selectedCampaigns : selectedCampaigns;
+                apiParamValueSeparator + selectedCampaigns : selectedCampaigns;
         }
         if ( formattedCampaignIds.length > 0 ) {
             parameters.push( `campaignIds=${formattedCampaignIds}` );

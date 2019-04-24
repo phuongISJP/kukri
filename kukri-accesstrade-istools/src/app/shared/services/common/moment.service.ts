@@ -250,11 +250,11 @@ export class MomentService {
     /**
      * Get the incremented date by days with type 'moment.Moment'.
      * @param {string} Date in default format.
+     * @param {string} zone Id of the country
      * @param {number} duration of days to add
-     * @param {string} time zone of the country
      * @return the incremented date by days with type 'moment.Moment'.
      */
-    addDays( date: string , duration: number , timeZone:string ): moment.Moment {
-        return momentTz.tz( date, timeZone ).add( duration, 'days' );
+    addDays( date: string , zoneId:string , duration: number ): moment.Moment {
+        return momentTz.tz( date, zoneId ).add( duration, 'days' );
     }
 }
