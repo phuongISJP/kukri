@@ -30,7 +30,8 @@ import {
     DateRangePickerService,
     MomentService,
     FileService,
-    LocalizationService
+    LocalizationService,
+    CountryService
 } from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
 import { TranslateService } from 'ng2-translate';
@@ -70,8 +71,9 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
          protected googleChartsService: GoogleChartsService,
          protected reportService: ReportService,
          protected localizationService: LocalizationService,
-         protected fileService: FileService ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
+         protected fileService: FileService,
+         protected countryService: CountryService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.month];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
@@ -85,6 +87,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         this.initComparisonMonthRangePicker( this.conditions.compareFromMonth, this.conditions.compareToMonth );
         this.loadCampaigns();
         this.updateReportTableAndChartOnLanguageChange();
+        this.loadZoneId();
     }
 
     initConditions() {
@@ -119,7 +122,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
             this.monthlyReportTableColumnNames = monthlyReportTableColumnNames;
             this.chartSeriesNames = monthlyReportChartSeriesNames;
         }
-        this.reportService.getMonthlyReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isMonthRangeComparison ).subscribe(
+        this.reportService.getMonthlyReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isMonthRangeComparison, this.zoneId ).subscribe(
             ( monthlyReports: MonthlyReports ) => {
                 this.report = monthlyReports.report;
                 this.saveConditions( localStorageName.monthlyReport );
