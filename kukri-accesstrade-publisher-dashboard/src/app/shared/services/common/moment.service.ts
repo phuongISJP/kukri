@@ -247,6 +247,7 @@ export class MomentService {
     /**
      * Get the incremented date by days with type 'moment.Moment'.
      * @param {string} Date in default format.
+     * @param {string} zoneId of publisher's country.
      * @param {number} duration of days to add
      * @return the incremented date by days with type 'moment.Moment'.
      */
@@ -257,6 +258,7 @@ export class MomentService {
     /**
      * Get the incremented date by months with type 'moment.Moment'.
      * @param {string} Date in default format.
+     * @param {string} zoneId of publisher's country.
      * @param {number} duration of months to add.
      * @return the incremented date by months with type 'moment.Moment'.
      */

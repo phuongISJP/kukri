@@ -8,7 +8,6 @@ export module env {
     export const isCommercialRegistrationNumberEnabled: boolean = false;
     export const isVATNumberEnabled: boolean = false;
     export const isChatEnabled: boolean = true;
-    export const timeZone: string = 'Asia/Jakarta';
     export const isCountrySelectionEnabled: boolean = true;
     export const findCountryCodeByLocale = () => {
         const locale = navigator.language.toLowerCase();
