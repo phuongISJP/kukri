@@ -142,7 +142,11 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             const item = flattenedData[index];
             return exportHeaderLabels.map( label => {
                 const key = exportHeaders[label];
-                return item[key] != null ? item[key] : ' -- ';
+                let value = item[key];
+                if ( !value && key === exportConversionHeaderKeys[exportConversionHeaderKeys.totalPrice] ) {
+                    value = item[exportConversionHeaderKeys[exportConversionHeaderKeys.transactionAmount]];
+                }
+                return value != null ? value : ' -- ';
             })
         });
         const localizedExportHeaderLabels = exportHeaderLabels.map( label => this.localizationService.localize( label ) );

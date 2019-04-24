@@ -44,7 +44,7 @@ export const fixedExportHeaders: { [key: string]: string } = {
     'Product ID': exportConversionHeaderKeys[exportConversionHeaderKeys.id],
     'Unit Price': exportConversionHeaderKeys[exportConversionHeaderKeys.unitPrice],
     'Quantity': exportConversionHeaderKeys[exportConversionHeaderKeys.quantity],
-    'Total Price': exportConversionHeaderKeys[exportConversionHeaderKeys.transactionAmount],
+    'Total Price': exportConversionHeaderKeys[exportConversionHeaderKeys.totalPrice],
     'Reward': exportConversionHeaderKeys[exportConversionHeaderKeys.reward],
     'Sequence Number': exportConversionHeaderKeys[exportConversionHeaderKeys.productConversionId],
     'Creative ID': exportConversionHeaderKeys[exportConversionHeaderKeys.creativeId],
