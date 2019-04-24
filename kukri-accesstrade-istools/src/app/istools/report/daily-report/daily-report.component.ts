@@ -19,7 +19,6 @@ import {
     LocalizationService,
     MerchantAccountService,
     MomentService,
-    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
@@ -72,16 +71,15 @@ export class DailyReportComponent extends DateBasedReportComponent {
             protected googleChartsService: GoogleChartsService,
             protected categoryService: CategoryService,
             protected publisherAgencyService: PublisherAgencyService,
-            protected permissionService: PermissionService,
             protected countryService: CountryService) {
         super( dateRangePickerService, momentService, localizationService, fileService,
-                merchantAccountService, publisherAccountService, campaignService,
-                siteService, reportService, googleChartsService, categoryService,
-                checkboxService, publisherAgencyService, permissionService, countryService );
+            merchantAccountService, publisherAccountService, campaignService,
+            siteService, reportService, googleChartsService, categoryService,
+            checkboxService, publisherAgencyService, countryService );
     }
 
     ngOnInit(): void {
-        this.checkAllCountryDataAccessPermitted();
+        this.getCountriesAndSetDefaultSelectedCountryCode();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
@@ -135,6 +133,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
             ( dailyReport: DailyReport ) => {
                 this.reportItems = dailyReport.reportItems;
                 this.summary = dailyReport.summary;
+                this.currencyCode = dailyReport.currency;
                 this.isLoading = false;
 
                 this.drawTable();

@@ -20,7 +20,6 @@ import {
     MomentService,
     notSelectedItem,
     periodBase,
-    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     reportHeaderByConfirmationDate,
@@ -110,10 +109,6 @@ class MockPublisherAgencyService {
 
 };
 
-class MockPermissionService {
-
-}
-
 class MockCountryService {
 
 }
@@ -135,7 +130,6 @@ describe('SiteReportComponent Test', () => {
   const mockGoogleChartsService = new MockGoogleChartsService();
   const mockItemValuesPipe = new MockItemValuesPipe();
   const mockPublisherAgencyService = new MockPublisherAgencyService();
-  const mockPermissionService = new MockPermissionService();
   const mockCountryService = new MockCountryService();
 
   beforeEach(() => {
@@ -156,7 +150,6 @@ describe('SiteReportComponent Test', () => {
             { provide: GoogleChartsService, useValue: mockGoogleChartsService },
             { provide: ItemValuesPipe, useValue: mockItemValuesPipe },
             { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
-            { provide: PermissionService, useValue: mockPermissionService },
             { provide: CountryService, useValue: mockCountryService },
             ]
     });
@@ -165,17 +158,16 @@ describe('SiteReportComponent Test', () => {
     beforeEach( inject( [ DateRangePickerService, MomentService, LocalizationService,
             FileService, CheckboxFilterPipe,
             MerchantAccountService, PublisherAccountService,
-            CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService, CheckboxService, ItemValuesPipe, PermissionService, CountryService ],
+            CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService, CheckboxService, ItemValuesPipe,  CountryService ],
         ( dateRangePickerService: DateRangePickerService, momentService: MomentService, localizationService: LocalizationService,
           fileService: FileService, checkboxFilterPipe: CheckboxFilterPipe,
           merchantAccountService: MerchantAccountService, publisherAccountService: PublisherAccountService,
           campaignService: CampaignService, siteService: SiteService, reportService: ReportService,
           googleChartsService: GoogleChartsService, categoryService: CategoryService, checkboxService: CheckboxService,
           itemValuesPipe: ItemValuesPipe, publisherAgencyService: PublisherAgencyService,
-          permissionService: PermissionService,
           countryService: CountryService) => {
           underTest = new SiteReportComponent( dateRangePickerService, momentService, localizationService, fileService, checkboxFilterPipe, merchantAccountService, publisherAccountService, campaignService,
-              siteService, reportService, googleChartsService, categoryService, checkboxService, publisherAgencyService, itemValuesPipe, permissionService, countryService );
+              siteService, reportService, googleChartsService, categoryService, checkboxService, publisherAgencyService, itemValuesPipe, countryService );
       } ) );
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -206,7 +198,7 @@ describe('SiteReportComponent Test', () => {
       let toDate = '2018-01-31';
       let days = 365;
       underTest.conditions = new SiteReportConditions( fromDate, toDate );
-      spyOn( underTest, 'checkAllCountryDataAccessPermitted' ).and.stub();
+      spyOn( underTest, 'getCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
       spyOn( underTest, 'initConditions' ).and.stub();
       spyOn( underTest, 'initDateRangePicker' ).and.stub();
       spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
@@ -220,7 +212,7 @@ describe('SiteReportComponent Test', () => {
       underTest.ngOnInit();
 
       // then
-      expect( underTest.checkAllCountryDataAccessPermitted ).toHaveBeenCalled();
+      expect( underTest.getCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
       expect( underTest.initConditions ).toHaveBeenCalled();
       expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, days );
       expect( underTest.loadSiteTypes ).toHaveBeenCalled();
@@ -283,9 +275,11 @@ describe('SiteReportComponent Test', () => {
       const siteReport: SiteReport = new SiteReport();
       const reportItems: SiteReportItem[] = [new SiteReportItem(), new SiteReportItem()];
       const summary: SiteReportItem = new SiteReportItem();
+      const currencyCode = 'SGD';
       spyOn( underTest, 'concatenatePublisherName').and.stub();
       siteReport.reportItems = reportItems;
       siteReport.summary = summary;
+      siteReport.currency = currencyCode;
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.of( siteReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
@@ -296,6 +290,7 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.siteReportTableColumnNames ).toEqual( reportHeaderByConversionDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
+      expect( underTest.currencyCode ).toEqual( currencyCode );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
@@ -317,9 +312,11 @@ describe('SiteReportComponent Test', () => {
       const siteReport: SiteReport = new SiteReport();
       const reportItems: SiteReportItem[] = [new SiteReportItem(), new SiteReportItem()];
       const summary: SiteReportItem = new SiteReportItem();
+      const currencyCode = 'SGD';
       spyOn( underTest, 'concatenatePublisherName').and.stub();
       siteReport.reportItems = reportItems;
       siteReport.summary = summary;
+      siteReport.currency = currencyCode;
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.of( siteReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
 
@@ -330,6 +327,7 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.siteReportTableColumnNames ).toEqual( reportHeaderByConfirmationDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
+      expect( underTest.currencyCode ).toEqual( currencyCode );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();

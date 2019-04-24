@@ -8,11 +8,11 @@ import { env } from '../../../../environments/environment';
 @Injectable()
 export class CurrencyPipe implements PipeTransform {
 
-    transform(amountOfMoney: number): string {
+    transform(amountOfMoney: number, currencyCode: string): string {
         if (!amountOfMoney) {
             return '';
         }
         
-        return amountOfMoney.toString() + env.currencyCode; 
+        return amountOfMoney.toString() + currencyCode; 
     }
 }

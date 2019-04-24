@@ -10,7 +10,6 @@ import {
     LocalizationService,
     MerchantAccountService,
     MomentService,
-    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
@@ -69,16 +68,15 @@ export class SiteReportComponent extends DateBasedReportComponent {
                  protected checkboxService: CheckboxService,
                  protected publisherAgencyService: PublisherAgencyService,
                  private itemValuesPipe: ItemValuesPipe,
-                 protected permissionService: PermissionService,
-                 protected countryService: CountryService) {
+                 protected countryService: CountryService ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
             siteService, reportService, googleChartsService, categoryService, checkboxService,
-            publisherAgencyService, permissionService, countryService );
+            publisherAgencyService, countryService );
     }
 
     ngOnInit(): void {
-        this.checkAllCountryDataAccessPermitted();
+        this.getCountriesAndSetDefaultSelectedCountryCode();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.loadSiteTypes();
@@ -117,6 +115,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
                 this.isLoading = false;
                 this.reportItems = report.reportItems;
                 this.summary = report.summary;
+                this.currencyCode = report.currency;
                 this.concatenatePublisherName();
                 this.drawTable();
             },
