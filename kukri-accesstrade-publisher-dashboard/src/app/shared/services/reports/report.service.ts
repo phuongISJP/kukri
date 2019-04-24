@@ -358,6 +358,7 @@ export class ReportService {
     /**
      * Returns date parameter for day.
      * @param {string} date - the raw date.
+     * @param {string} zoneId of publisher's country.
      * @param {number} numberOfDays - number of days need to be added.
      * @return encoded date with timezone
      */
@@ -369,6 +370,7 @@ export class ReportService {
     /**
      * Returns date parameter for month.
      * @param {string} date - the raw date.
+     * @param {string} zoneId of publisher's country.
      * @param {number} numberOfMonths - number of months need to be added.
      * @return encoded date with timezone
      */

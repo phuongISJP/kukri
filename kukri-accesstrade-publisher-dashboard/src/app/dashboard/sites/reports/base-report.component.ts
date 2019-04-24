@@ -194,8 +194,7 @@ export class BaseReportComponent {
                 error => {
                     this.isFailed = true;
                     this.isLoading = false;
-                }
-            )
+                } )
         }
     }
 
