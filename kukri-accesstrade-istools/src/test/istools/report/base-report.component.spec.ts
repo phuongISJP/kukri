@@ -61,7 +61,7 @@ class MockCountryService {
     }
 }
 
-const countries = [ { code: "ID", name: "Indonesia" }, { code: "MY", name: "Malaysia" } ];
+const countries = [ { code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" }, { code: "MY", name: "Malaysia", zoneId: "Asia/Kuala_Lumpur" } ];
 
 describe( 'CampaignReportComponent Test', () => {
     let underTest: BaseReportComponent;
@@ -165,4 +165,17 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.countries ).toEqual( [] );
         expect( underTest.selectedCountryCode ).toBe( "" );
     } );
+    
+    it( "Method loadZoneId SHOULD return correct zoneId WHEN selected country code exists", () => {
+        // given
+        const zoneId: string = "Asia/Jakarta";
+        underTest.countries = countries;
+        underTest.selectedCountryCode = "ID";
+
+        // when
+        let expected = underTest.loadZoneId();
+
+        // then
+        expect( zoneId ).toEqual( expected );
+    });
 } );

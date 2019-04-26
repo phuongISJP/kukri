@@ -110,7 +110,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
             this.siteReportTableColumnNames = reportHeaderByConfirmationDate;
         }
 
-        this.reportService.getSiteReport( this.conditions, this.getZoneIdFromCountries() ).subscribe(
+        this.reportService.getSiteReport( this.conditions, this.loadZoneId() ).subscribe(
             ( report: SiteReport ) => {
                 this.isLoading = false;
                 this.reportItems = report.reportItems;

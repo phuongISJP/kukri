@@ -303,9 +303,7 @@ export class BaseReportComponent {
         this.isLoading = false;
     }
 
-    getZoneIdFromCountries(): string {
-        for ( let i = 0; i < this.countries.length; i++ ) {
-            return this.countries.filter( country => country.code === this.selectedCountryCode )[0].zoneId;
-        }
+    loadZoneId(): string {
+        return this.countries.filter( country => country.code === this.selectedCountryCode )[0].zoneId;
     }
 }

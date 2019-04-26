@@ -129,7 +129,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
             this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConfirmationDate;
         }
 
-        this.reportService.getDailyReport( this.conditions, this.getZoneIdFromCountries() ).subscribe(
+        this.reportService.getDailyReport( this.conditions, this.loadZoneId() ).subscribe(
             ( dailyReport: DailyReport ) => {
                 this.reportItems = dailyReport.reportItems;
                 this.summary = dailyReport.summary;
