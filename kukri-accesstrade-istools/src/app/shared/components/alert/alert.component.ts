@@ -14,7 +14,7 @@ export class AlertComponent {
 
     @Input() messages: string;
 
-    @Input() autoHide: string = 'true';
+    @Input() autoHide: boolean = true;
 
     @Input( "alertClassName" )
     set setClassName( alertClassName: string ) {
@@ -34,7 +34,7 @@ export class AlertComponent {
         }
         if ( typeof this.alertSwitch != 'undefined' ) {
             this.isActive = true;
-            if ( JSON.parse( this.autoHide ) ) {
+            if ( this.autoHide ) {
                 this.setDelayAlert();
             }
         }
