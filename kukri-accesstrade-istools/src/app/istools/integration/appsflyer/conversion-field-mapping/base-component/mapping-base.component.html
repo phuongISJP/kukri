@@ -59,12 +59,11 @@
                            [(ngModel)]="mappingField.targetIndex"
                            value="{{mappingField.isSplittable?mappingField.targetIndex:''}}"
                            name="{{mappingField.conversionField+mappingField.targetIndex}}"
-                           #targetIndex="ngModel" maxlength="2"
+                           #targetIndex="ngModel"
                            [required]="mappingField.isSplittable"
                            [disabled]="!mappingField.isSplittable"
                     />
                     <p *ngIf="mappingField.isSplittable && targetIndex?.errors?.required " class="text-danger text-center xsmall">Required</p>
-                    <p *ngIf="mappingField.isSplittable && targetIndex?.errors?.maxlength" class="text-danger text-center xsmall">The maximum length is 2</p>
                 </div>
             </div>
             <div class="col-xs-12 pd20 text-right">
