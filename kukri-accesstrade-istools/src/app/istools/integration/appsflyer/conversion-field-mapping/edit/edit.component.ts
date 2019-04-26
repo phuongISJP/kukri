@@ -9,12 +9,12 @@ import { ConversionFieldMappingComponent } from "../conversion-field-mapping.com
 
 export class EditComponent extends ConversionFieldMappingComponent {
     private mappingFields: FieldMappingDetails[] = [];
-    private alertFailSwitch: boolean = false;
+    private isFailed: boolean = false;
     private buttonName: string = 'Update';
 
     constructor( protected route: ActivatedRoute ) {
         super( route );
-        this.alertFailSwitch = true;
+        this.isFailed = true;
     }
 
     ngOnInit() {

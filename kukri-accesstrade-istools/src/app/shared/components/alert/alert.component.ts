@@ -6,11 +6,17 @@ import { Component, Input } from "@angular/core";
 } )
 
 export class AlertComponent {
-    private isActive: boolean = false;
+    private isActivated: boolean = false;
     private timeOut: number = 5000;
     private timeOutSession: any;
     private alertClassName: string;
     private alertSwitch: boolean;
+
+    @Input( "isActivated" )
+    set setIsActivated( isActivated ) {
+        this.isActivated = isActivated;
+        this.updateAlertStatus();
+    }
 
     @Input() messages: string;
 
@@ -29,11 +35,11 @@ export class AlertComponent {
     };
 
     updateAlertStatus() {
-        if ( this.isActive ) {
+        if ( this.isActivated ) {
             clearTimeout( this.timeOutSession );
         }
         if ( typeof this.alertSwitch != 'undefined' ) {
-            this.isActive = true;
+            this.isActivated = true;
             if ( this.autoHide ) {
                 this.setDelayAlert();
             }
@@ -42,7 +48,7 @@ export class AlertComponent {
 
     setDelayAlert() {
         this.timeOutSession = setTimeout( () => {
-            this.isActive = false;
+            this.isActivated = false;
         }, this.timeOut );
     }
 }

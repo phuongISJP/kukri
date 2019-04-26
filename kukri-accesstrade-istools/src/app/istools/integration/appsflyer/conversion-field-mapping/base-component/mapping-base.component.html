@@ -1,4 +1,5 @@
-<alert [alertClassName]="'alert-danger'" [alertSwitch]="alertFailSwitch" messages="Failed to update Please try again." [autoHide]="false" ></alert>
+<alert [alertClassName]="'alert-danger'" [isActivated]="isFailed" messages="Failed to update Please try again." [autoHide]="false" ></alert>
+<alert [alertClassName]="'alert-success'" [isActivated]="!isFailed" messages="Operation successfully." [autoHide]="true" ></alert>
 <div class="col-xs-12 pd20 text-bold">
     <div class="col-xs-3 col-md-2">
         ACCESSTRADE Conversion Field

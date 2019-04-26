@@ -8,7 +8,7 @@ import { ConversionFieldMappingComponent } from "../conversion-field-mapping.com
 } )
 export class NewComponent extends ConversionFieldMappingComponent {
     private mappingFields: FieldMappingDetails[] = [];
-    private alertFailSwitch: boolean = false;
+    private isFailed: boolean = false;
     private buttonName: string = 'Create';
 
     constructor( protected route: ActivatedRoute ) {
