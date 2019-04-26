@@ -52,8 +52,10 @@
                     <p *ngIf="mappingField.isSplittable && separator?.errors?.maxlength" class="text-danger text-center xsmall">The maximum length is 1</p>
                 </div>
                 <div class="col-xs-2 col-sm-1 text-center">
-                    <input class="form-control sm-no-padding disabled-input w50px label-inline-block"
-                           type="text"
+                    <input class="form-control sm-no-padding disabled-input w60px label-inline-block"
+                           type="number"
+                           min="0"
+                           max="99"
                            [(ngModel)]="mappingField.targetIndex"
                            value="{{mappingField.isSplittable?mappingField.targetIndex:''}}"
                            name="{{mappingField.conversionField+mappingField.targetIndex}}"

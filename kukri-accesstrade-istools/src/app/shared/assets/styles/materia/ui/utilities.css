@@ -167,6 +167,9 @@
 .w50px {
   width: 50px;
 }
+.w60px {
+  width: 60px;
+}
 .ps-left-0 {
   left: 0;
 }
@@ -178,10 +181,4 @@
 }
 .ps-bottom-0 {
   bottom: 0;
-}
-.position-abs {
-  position: absolute;
-}
-.position-rls {
-  position: absolute;
 }
