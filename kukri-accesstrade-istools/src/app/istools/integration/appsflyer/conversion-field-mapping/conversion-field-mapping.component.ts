@@ -6,10 +6,10 @@ import { ActivatedRoute } from "@angular/router";
 } )
 
 export class ConversionFieldMappingComponent {
-    private campaignId: number;
-    private campaignName: string;
+    protected campaignId: number;
+    protected campaignName: string;
 
-    constructor( private route: ActivatedRoute ) {
+    constructor( protected route: ActivatedRoute ) {
     }
 
     ngOnInit() {

@@ -1,17 +1,18 @@
 import { Component } from "@angular/core";
 import { FieldMappingDetails } from "../../../../../shared/models/integration/appsflyer/field-mapping-details";
 import { ActivatedRoute } from "@angular/router";
+import { ConversionFieldMappingComponent } from "../conversion-field-mapping.component";
 
 @Component( {
-    templateUrl: 'new.component.html'
+    templateUrl: '../base-component/mapping-base.component.html'
 } )
-export class NewComponent {
-    private campaignId: number;
-    private campaignName: string;
-    private fieldsMapping: FieldMappingDetails[] = [];
+export class NewComponent extends ConversionFieldMappingComponent {
+    private mappingFields: FieldMappingDetails[] = [];
+    private alertFailSwitch: boolean = false;
+    private buttonName: string = 'Create';
 
-    constructor( private route: ActivatedRoute ) {
-
+    constructor( protected route: ActivatedRoute ) {
+        super( route );
     }
 
     ngOnInit() {
@@ -19,16 +20,16 @@ export class NewComponent {
             parameter => {
                 this.campaignId = parameter[ 'campaignId' ];
                 this.campaignName = this.findCampaignName( this.campaignId );
-                this.setFieldsMappingDefault();
+                this.setDefaultMappingFields();
             }
         )
     }
 
-    submitFieldMapping() {
-        console.log( this.fieldsMapping );
+    submitMappingField() {
+        console.log( this.mappingFields );
     }
 
-    setFieldsMappingDefault() {
+    setDefaultMappingFields() {
         let transactionId = new FieldMappingDetails( 'Transaction ID', 'af_order_id' );
         let salesAmount = new FieldMappingDetails( 'Sales Amount', 'af_revenue' );
         let productId = new FieldMappingDetails( 'Product ID', 'af_content_id' );
@@ -36,16 +37,12 @@ export class NewComponent {
         let productQuantity = new FieldMappingDetails( 'Product Quantity', 'af_quantity' );
         let productUnitPrice = new FieldMappingDetails( 'Product Unit Price', 'af_price' );
         let transactionDiscount = new FieldMappingDetails( 'Transaction Discount', 'af_discount' );
-        this.fieldsMapping[ 0 ] = transactionId;
-        this.fieldsMapping[ 1 ] = salesAmount;
-        this.fieldsMapping[ 2 ] = productId;
-        this.fieldsMapping[ 3 ] = productCategoryId;
-        this.fieldsMapping[ 4 ] = productQuantity;
-        this.fieldsMapping[ 5 ] = productUnitPrice;
-        this.fieldsMapping[ 6 ] = transactionDiscount;
-    }
-
-    findCampaignName( campaignId: number ): string {
-        return "Shopee Malaysia";
+        this.mappingFields[ 0 ] = transactionId;
+        this.mappingFields[ 1 ] = salesAmount;
+        this.mappingFields[ 2 ] = productId;
+        this.mappingFields[ 3 ] = productCategoryId;
+        this.mappingFields[ 4 ] = productQuantity;
+        this.mappingFields[ 5 ] = productUnitPrice;
+        this.mappingFields[ 6 ] = transactionDiscount;
     }
 }

@@ -34,7 +34,7 @@ export class AlertComponent {
         }
         if ( typeof this.alertSwitch != 'undefined' ) {
             this.isActive = true;
-            if (  JSON.parse(this.autoHide) ) {
+            if ( JSON.parse( this.autoHide ) ) {
                 this.setDelayAlert();
             }
         }
