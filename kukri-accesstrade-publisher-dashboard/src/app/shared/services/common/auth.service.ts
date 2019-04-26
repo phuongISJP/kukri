@@ -78,6 +78,7 @@ export class AuthService {
         localStorage.removeItem( localStorageName.accountId );
         localStorage.removeItem( localStorageName.userUid );
         localStorage.removeItem( localStorageName.secretKey );
+        localStorage.removeItem( localStorageName.zoneId );
         localStorage.removeItem( localStorageName.currentSiteId );
         localStorage.removeItem( localStorageName.customReport );
         localStorage.removeItem( localStorageName.dailyReport );
