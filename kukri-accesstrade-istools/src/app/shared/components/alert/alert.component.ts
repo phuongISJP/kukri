@@ -30,19 +30,17 @@ export class AlertComponent {
 
     @Input( 'alertSwitch' )
     set switchAlert( alertSwitch: boolean ) {
-        this.alertSwitch = alertSwitch;
         this.updateAlertStatus();
     };
 
     updateAlertStatus() {
+        clearTimeout( this.timeOutSession );
         if ( this.isActivated ) {
-            clearTimeout( this.timeOutSession );
+            this.alertSwitch = !this.alertSwitch;
         }
-        if ( typeof this.alertSwitch != 'undefined' ) {
+        if ( typeof this.alertSwitch != 'undefined' && this.autoHide ) {
             this.isActivated = true;
-            if ( this.autoHide ) {
-                this.setDelayAlert();
-            }
+            this.setDelayAlert();
         }
     };
 
