@@ -1,4 +1,4 @@
-<alert [alertClassName]="'alert-danger'" [isActivated]="isFailed" messages="Failed to update Please try again." [autoHide]="false" ></alert>
+<alert [alertClassName]="'alert-danger'" [isActivated]="isFailed" messages="{{errorMessage}}" [autoHide]="false" ></alert>
 <alert [alertClassName]="'alert-success'" [isActivated]="!isFailed" messages="Operation successfully." ></alert>
 <div class="col-xs-12 pd20 text-bold">
     <div class="col-xs-3 col-md-2">
@@ -35,7 +35,7 @@
                 <div class="col-xs-2 col-sm-1">
                     <div class="ui-checkbox ui-checkbox-success text-center">
                         <label class="ui-checkbox">
-                            <input type="checkbox" [(ngModel)]="mappingField.isSplittable" [ngModelOptions]="{standalone: true}" />
+                            <input type="checkbox" [(ngModel)]="mappingField.splitValues" [ngModelOptions]="{standalone: true}" />
                             <span></span>
                         </label>
                     </div>
@@ -44,13 +44,13 @@
                     <input class="form-control sm-no-padding disabled-input w50px label-inline-block" type="text"
                            name="{{mappingField.conversionField+mappingField.separator}}"
                            [(ngModel)]="mappingField.separator"
-                           value="{{mappingField.isSplittable?mappingField.separator:''}}"
+                           value="{{mappingField.splitValues?mappingField.separator:''}}"
                            maxlength="1" #separator="ngModel"
-                           [required]="mappingField.isSplittable"
-                           [disabled]="!mappingField.isSplittable"
+                           [required]="mappingField.splitValues"
+                           [disabled]="!mappingField.splitValues"
                     />
-                    <p *ngIf="mappingField.isSplittable && separator?.errors?.required " class="text-danger text-center xsmall">Required</p>
-                    <p *ngIf="mappingField.isSplittable && separator?.errors?.maxlength" class="text-danger text-center xsmall">The maximum length is 1</p>
+                    <p *ngIf="mappingField.splitValues && separator?.errors?.required " class="text-danger text-center xsmall">Required</p>
+                    <p *ngIf="mappingField.splitValues && separator?.errors?.maxlength" class="text-danger text-center xsmall">The maximum length is 1</p>
                 </div>
                 <div class="col-xs-2 col-sm-1 text-center">
                     <input class="form-control sm-no-padding disabled-input w60px label-inline-block"
@@ -58,13 +58,13 @@
                            min="0"
                            max="99"
                            [(ngModel)]="mappingField.targetIndex"
-                           value="{{mappingField.isSplittable?mappingField.targetIndex:''}}"
+                           value="{{mappingField.splitValues?mappingField.targetIndex:''}}"
                            name="{{mappingField.conversionField+mappingField.targetIndex}}"
                            #targetIndex="ngModel"
-                           [required]="mappingField.isSplittable"
-                           [disabled]="!mappingField.isSplittable"
+                           [required]="mappingField.splitValues"
+                           [disabled]="!mappingField.splitValues"
                     />
-                    <p *ngIf="mappingField.isSplittable && targetIndex?.errors?.required " class="text-danger text-center xsmall">Required</p>
+                    <p *ngIf="mappingField.splitValues && targetIndex?.errors?.required " class="text-danger text-center xsmall">Required</p>
                 </div>
             </div>
             <div class="col-xs-12 pd20 text-right">

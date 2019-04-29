@@ -1,4 +1,4 @@
-<alert [alertClassName]="'alert-danger'" [alertSwitch]="alertFailSwitch" messages="Failed to update Please try again." autoHide="false" ></alert>
+<alert [alertClassName]="'alert-danger'" [alertSwitch]="alertFailSwitch" messages="{{errorMessage}}" [autoHide]="false"></alert>
 <div class="col-xs-12 pd20 text-bold">
     <div class="col-xs-3 col-md-2">
         ACCESSTRADE Conversion Field
@@ -28,7 +28,7 @@
             <div class="col-xs-2 col-sm-1">
                 <div class="ui-checkbox ui-checkbox-success text-center">
                     <label class="ui-checkbox cursor-default">
-                        <input type="checkbox" name="" [(ngModel)]="mappingField.isSplittable" disabled>
+                        <input type="checkbox" name="" [(ngModel)]="mappingField.splitValues" disabled>
                         <span></span>
                     </label>
                 </div>

@@ -8,7 +8,6 @@ import { ConversionFieldMappingComponent } from "../conversion-field-mapping.com
 } )
 export class NewComponent extends ConversionFieldMappingComponent {
     private mappingFields: FieldMappingDetails[] = [];
-    private isFailed: boolean = false;
     private buttonName: string = 'Create';
 
     constructor( protected route: ActivatedRoute ) {
@@ -16,11 +15,16 @@ export class NewComponent extends ConversionFieldMappingComponent {
     }
 
     ngOnInit() {
+        this.setCampaignIdAndName();
+        this.setDefaultMappingFields();
+    }
+
+    setCampaignIdAndName() {
         this.route.params.subscribe(
             parameter => {
                 this.campaignId = parameter[ 'campaignId' ];
                 this.campaignName = this.findCampaignName( this.campaignId );
-                this.setDefaultMappingFields();
+                this.validateCampaignIdAndName();
             }
         )
     }

@@ -9,7 +9,6 @@ import { ConversionFieldMappingComponent } from "../conversion-field-mapping.com
 
 export class EditComponent extends ConversionFieldMappingComponent {
     private mappingFields: FieldMappingDetails[] = [];
-    private isFailed: boolean = false;
     private buttonName: string = 'Update';
 
     constructor( protected route: ActivatedRoute ) {
@@ -18,11 +17,16 @@ export class EditComponent extends ConversionFieldMappingComponent {
     }
 
     ngOnInit() {
+        this.setCampaignIdAndName();
+        this.setMappingFieldsDefault();
+    }
+
+    setCampaignIdAndName() {
         this.route.params.subscribe(
             parameter => {
                 this.campaignId = parameter[ 'campaignId' ];
                 this.campaignName = this.findCampaignName( this.campaignId );
-                this.setMappingFieldsDefault();
+                this.validateCampaignIdAndName();
             }
         )
     }

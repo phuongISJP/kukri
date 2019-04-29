@@ -14,11 +14,16 @@ export class DetailComponent extends ConversionFieldMappingComponent {
     }
 
     ngOnInit() {
+        this.setCampaignIdAndName();
+        this.setMappingFieldsDefault();
+    }
+
+    setCampaignIdAndName() {
         this.route.params.subscribe(
             parameter => {
                 this.campaignId = parameter[ 'campaignId' ];
                 this.campaignName = this.findCampaignName( this.campaignId );
-                this.setMappingFieldsDefault();
+                this.validateCampaignIdAndName();
             }
         )
     }
