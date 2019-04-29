@@ -14,6 +14,7 @@ export class EditComponent extends ConversionFieldMappingComponent {
     constructor( protected route: ActivatedRoute ) {
         super( route );
         this.isFailed = true;
+        this.errorMessage = "The operation has failed, please try again.";
     }
 
     ngOnInit() {
