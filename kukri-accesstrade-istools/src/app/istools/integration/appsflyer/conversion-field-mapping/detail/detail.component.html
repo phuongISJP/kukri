@@ -1,4 +1,4 @@
-<alert [alertClassName]="'alert-danger'" [alertSwitch]="alertFailSwitch" messages="{{errorMessage}}" [autoHide]="false"></alert>
+<alert [alertClassName]="'alert-danger'" [isActivated]="isFailed || !doesCampaignExist" messages="{{errorMessage}}" [autoHide]="false" ></alert>
 <div class="col-xs-12 pd20 text-bold">
     <div class="col-xs-3 col-md-2">
         ACCESSTRADE Conversion Field
@@ -16,9 +16,9 @@
         Target Index
     </div>
 </div>
-<div class="col-xs-12 pd20" *ngIf="mappingFields && mappingFields?.length > 0">
+<div class="col-xs-12 pd20" *ngIf="fieldMappingItems && fieldMappingItems?.length > 0">
     <div class="row">
-        <div class="col-xs-12 form-group" *ngFor="let mappingField of mappingFields">
+        <div class="col-xs-12 form-group" *ngFor="let mappingField of fieldMappingItems">
             <div class="col-xs-3 col-md-2">
                 <span *ngIf="mappingField.conversionField" class="text-bold">{{mappingField.conversionField}}</span>
             </div>
@@ -45,6 +45,7 @@
         </div>
     </div>
 </div>
-<div class="col-xs-12 pd20" *ngIf="!mappingFields || mappingFields?.length == 0">
+<div class="col-xs-12 pd20" *ngIf="!fieldMappingItems || fieldMappingItems?.length == 0">
     <button routerLink="/istools/appsflyer/conversion-field-mapping/new/{{campaignId}}" class="btn btn-success">New</button>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

@@ -1,52 +1,25 @@
 import { Component } from "@angular/core";
-import { FieldMappingDetails } from "../../../../../shared/models/integration/appsflyer/field-mapping-details";
 import { ActivatedRoute } from "@angular/router";
-import { ConversionFieldMappingComponent } from "../conversion-field-mapping.component";
+import { CampaignService, FieldMappingService } from "../../../../../shared/services/";
+import { MappingBaseComponent } from "../base-component/mapping-base.component";
 
 @Component( {
     templateUrl: '../base-component/mapping-base.component.html'
 } )
-export class NewComponent extends ConversionFieldMappingComponent {
-    private mappingFields: FieldMappingDetails[] = [];
-    private buttonName: string = 'Create';
 
-    constructor( protected route: ActivatedRoute ) {
-        super( route );
+export class NewComponent extends MappingBaseComponent {
+    private buttonName: string = 'Create';
+    protected isNew: boolean = true;
+
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService ) {
+        super( route, campaignService, fieldMappingService );
     }
 
     ngOnInit() {
-        this.setCampaignIdAndName();
-        this.setDefaultMappingFields();
-    }
-
-    setCampaignIdAndName() {
-        this.route.params.subscribe(
-            parameter => {
-                this.campaignId = parameter[ 'campaignId' ];
-                this.campaignName = this.findCampaignName( this.campaignId );
-                this.validateCampaignIdAndName();
-            }
-        )
+        this.setCampaignDetails();
     }
 
     submitMappingField() {
-        console.log( this.mappingFields );
-    }
-
-    setDefaultMappingFields() {
-        let transactionId = new FieldMappingDetails( 'Transaction ID', 'af_order_id' );
-        let salesAmount = new FieldMappingDetails( 'Sales Amount', 'af_revenue' );
-        let productId = new FieldMappingDetails( 'Product ID', 'af_content_id' );
-        let productCategoryId = new FieldMappingDetails( 'Product Category ID', 'af_content_type', true, '|', 0 );
-        let productQuantity = new FieldMappingDetails( 'Product Quantity', 'af_quantity' );
-        let productUnitPrice = new FieldMappingDetails( 'Product Unit Price', 'af_price' );
-        let transactionDiscount = new FieldMappingDetails( 'Transaction Discount', 'af_discount' );
-        this.mappingFields[ 0 ] = transactionId;
-        this.mappingFields[ 1 ] = salesAmount;
-        this.mappingFields[ 2 ] = productId;
-        this.mappingFields[ 3 ] = productCategoryId;
-        this.mappingFields[ 4 ] = productQuantity;
-        this.mappingFields[ 5 ] = productUnitPrice;
-        this.mappingFields[ 6 ] = transactionDiscount;
+        console.log( this.fieldMappingItems );
     }
 }

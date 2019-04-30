@@ -1,4 +1,4 @@
-export class FieldMappingDetails {
+export class FieldMappingSettingItem {
     public conversionField: string;
     public fieldName: string;
     public splitValues: boolean = false;

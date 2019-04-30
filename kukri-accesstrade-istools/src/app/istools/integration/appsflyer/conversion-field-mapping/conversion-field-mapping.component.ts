@@ -1,5 +1,6 @@
 import { Component } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
+import { CampaignService } from "../../../../shared/services/";
 
 @Component( {
     templateUrl: "conversion-field-mapping.component.html"
@@ -8,34 +9,26 @@ import { ActivatedRoute } from "@angular/router";
 export class ConversionFieldMappingComponent {
     protected campaignId: number;
     protected campaignName: string;
-    protected errorMessage: string = '';
-    protected isFailed: boolean = false;
 
-    constructor( protected route: ActivatedRoute ) {
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService ) {
     }
 
     ngOnInit() {
-        this.setCampaignIdAndName();
+        this.setCampaignDetails();
     }
 
-    setCampaignIdAndName() {
+    setCampaignDetails() {
         this.route.firstChild.params.subscribe(
             parameter => {
+                console.log("change param");
                 this.campaignId = parameter[ 'campaignId' ];
-                this.campaignName = this.findCampaignName( this.campaignId );
-                this.validateCampaignIdAndName();
+                this.campaignService.getCampaignName( this.campaignId )
+                    .subscribe(
+                        ( campaignName: string ) => {
+                            this.campaignName = campaignName;
+                        } );
+
             }
-        )
-    }
-
-    findCampaignName( campaignId: number ): string {
-        return "Shopee Malaysia";
-    }
-
-    validateCampaignIdAndName() {
-        if ( !this.campaignId || !this.campaignName ) {
-            this.errorMessage = 'Campaign does not exist!';
-            this.isFailed = true;
-        }
+        );
     }
 }

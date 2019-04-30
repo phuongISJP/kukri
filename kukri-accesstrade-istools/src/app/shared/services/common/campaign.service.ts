@@ -1,5 +1,11 @@
 import { Injectable } from "@angular/core";
-import { campaignPath, apiParamSeparator, campaignTypesPath, campaignStatusesPath } from "../../constants/";
+import {
+    apiParamSeparator,
+    campaignNamePath,
+    campaignPath,
+    campaignStatusesPath,
+    campaignTypesPath
+} from "../../constants/";
 import { Observable } from "rxjs/Observable";
 import { ApiService } from "./api.service";
 import { Item } from '../../models';
@@ -19,6 +25,13 @@ export class CampaignService {
         let parameters: string[] = [
             `searchKeyword=${inputCondition}`];
         return this.apiService.getData( campaignPath + `?${parameters.join( apiParamSeparator )}` );
+    }
+
+    /**
+     * Gets campaign name from Gurkha API.
+     */
+    getCampaignName( campaignId: number ): Observable<string> {
+        return this.apiService.getPlainText( `${campaignNamePath}/${campaignId}` );
     }
 
     /**
