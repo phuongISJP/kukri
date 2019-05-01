@@ -7,7 +7,7 @@ export class MappingBaseComponent {
     protected campaignId: number;
     protected campaignName: string;
     protected errorMessage: string = '';
-    protected doesCampaignExist: boolean = true;
+    protected isCampaignExistence: boolean = true;
     protected isSuccess: boolean;
     protected isFailed: boolean = false;
     protected isLoading: boolean = false;
@@ -20,29 +20,29 @@ export class MappingBaseComponent {
     setCampaignDetails() {
         this.route.params.subscribe(
             parameter => {
-                this.setValid();
+                this.setAllValid();
                 this.campaignId = parameter[ 'campaignId' ];
-                if ( isNaN( this.campaignId ) ) {
-                    this.setErrorMessage( 'Campaign id is not a number' );
-                    return;
+
+                if ( isNaN( this.campaignId ) || !this.campaignId ) {
+                    this.isCampaignExistence = false;
+                    this.setErrorMessage( 'Campaign id is not valid!' );
+                } else {
+                    this.campaignService.getCampaignName( this.campaignId )
+                        .subscribe( ( campaignName: string ) => {
+                                this.campaignName = campaignName;
+
+                                if ( this.doesCampaignExist() ) {
+                                    if ( this.isNew ) {
+                                        this.setFieldMappingItemsDefault();
+                                    } else {
+                                        this.setFieldMappingItems();
+                                    }
+                                }
+                            },
+                            error => {
+                                this.setErrorMessage( 'Campaign does not exist!' );
+                            } )
                 }
-                this.campaignService.getCampaignName( this.campaignId )
-                    .subscribe( ( campaignName: string ) => {
-                            this.campaignName = campaignName;
-                            this.validateCampaignIdAndName();
-                            if ( this.isFailed || !this.doesCampaignExist ) {
-                                this.fieldMappingItems = [];
-                                return;
-                            }
-                            if ( this.isNew ) {
-                                this.setFieldMappingItemsDefault();
-                            } else {
-                                this.setFieldMappingItems();
-                            }
-                        },
-                        error => {
-                            this.setErrorMessage( 'Campaign does not exist!' );
-                        } )
             }
         )
     }
@@ -63,7 +63,7 @@ export class MappingBaseComponent {
         );
     }
 
-    setFieldMappingItemsDefault() {
+    setFieldMappingItemsDefault(): void {
         this.isLoading = true;
         const fieldMappingDataIndex: number = 0;
         forkJoin( [ this.fieldMappingService.getFieldMappingSettingDefault() ] ).subscribe(
@@ -79,20 +79,22 @@ export class MappingBaseComponent {
         );
     }
 
-    validateCampaignIdAndName() {
-        if ( !this.campaignId || !this.campaignName ) {
+    doesCampaignExist(): boolean {
+        if ( !this.campaignName ) {
             this.setErrorMessage( 'Campaign does not exist!' );
-            this.doesCampaignExist = false;
+            this.isCampaignExistence = false;
+            this.fieldMappingItems = [];
         }
+        return this.isCampaignExistence;
     }
 
-    setErrorMessage( context: string ) {
+    setErrorMessage( context: string ): void {
         this.errorMessage = context;
         this.isFailed = true;
     }
 
-    setValid() {
+    setAllValid(): void {
         this.isFailed = false;
-        this.doesCampaignExist = true;
+        this.isCampaignExistence = true;
     }
 }

@@ -20,14 +20,12 @@ export class ConversionFieldMappingComponent {
     setCampaignDetails() {
         this.route.firstChild.params.subscribe(
             parameter => {
-                console.log("change param");
                 this.campaignId = parameter[ 'campaignId' ];
                 this.campaignService.getCampaignName( this.campaignId )
                     .subscribe(
                         ( campaignName: string ) => {
                             this.campaignName = campaignName;
                         } );
-
             }
         );
     }
