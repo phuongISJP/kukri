@@ -1,7 +1,12 @@
 import { FieldMappingSettingItem } from "../../../../../shared/models/integration/appsflyer/field-mapping-details";
-import { CampaignService, FieldMappingService } from "../../../../../shared/services/";
+import {
+    CampaignService,
+    FieldMappingService,
+    PermissionService
+} from "../../../../../shared/services/";
 import { ActivatedRoute } from "@angular/router";
 import { forkJoin } from "rxjs/observable/forkJoin";
+import { Permissions } from "../../../../../shared/constants";
 
 export class MappingBaseComponent {
     protected campaignId: number;
@@ -13,8 +18,15 @@ export class MappingBaseComponent {
     protected isLoading: boolean = false;
     protected fieldMappingItems: FieldMappingSettingItem[] = [];
     protected isNew: boolean = false;
+    protected isCampaignEditPermitted = false;
+    private merchantCampaignEditName: string = Permissions.merchantCampaignEdit;
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService ) {
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService ) {
+        this.permissionService.hasPermission( this.merchantCampaignEditName ).subscribe(
+            hasPermission => {
+                this.isCampaignEditPermitted = JSON.parse( hasPermission );
+            }
+        );
     }
 
     setCampaignDetails() {

@@ -1,6 +1,10 @@
 import { Component } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
-import { CampaignService, FieldMappingService } from "../../../../../shared/services/";
+import {
+    CampaignService,
+    FieldMappingService,
+    PermissionService
+} from "../../../../../shared/services/";
 import { MappingBaseComponent } from "../base-component/mapping-base.component";
 
 @Component( {
@@ -11,8 +15,8 @@ export class NewComponent extends MappingBaseComponent {
     private buttonName: string = 'Create';
     protected isNew: boolean = true;
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService ) {
-        super( route, campaignService, fieldMappingService );
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService) {
+        super( route, campaignService, fieldMappingService, permissionService );
     }
 
     ngOnInit() {

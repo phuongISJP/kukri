@@ -3,10 +3,18 @@ import { ConversionFieldMappingComponent } from "./conversion-field-mapping.comp
 import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
 import { BaseModule } from "../../../../shared/modules/base.module";
-import { CampaignService, FieldMappingService } from "../../../../shared/services/";
+import {
+    CampaignService,
+    FieldMappingService,
+    PermissionService
+} from "../../../../shared/services/";
 
 @NgModule( {
-    providers: [ CampaignService, FieldMappingService ],
+    providers: [
+        CampaignService,
+        FieldMappingService,
+        PermissionService
+    ],
     imports: [
         BaseModule,
         FormsModule

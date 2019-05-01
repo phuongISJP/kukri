@@ -67,8 +67,8 @@
                 </div>
             </div>
             <div class="col-xs-12 pd20 text-right">
-                <button routerLink="/istools/appsflyer/conversion-field-mapping/detail/{{campaignId}}" class="btn btn-danger">Cancel</button>
-                <button type="submit" [disabled]="!mappingFieldForm.form.valid" class="btn btn-success" >{{buttonName}}</button>
+                <button routerLink="/istools/appsflyer/conversion-field-mapping/detail/{{campaignId}}" class="btn btn-danger" >Cancel</button>
+                <button type="submit" [disabled]="!mappingFieldForm.form.valid" class="btn btn-success" *ngIf="isCampaignEditPermitted" >{{buttonName}}</button>
             </div>
         </form>
     </div>
