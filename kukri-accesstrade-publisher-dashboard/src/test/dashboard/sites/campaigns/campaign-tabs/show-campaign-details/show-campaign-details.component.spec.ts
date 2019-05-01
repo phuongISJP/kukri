@@ -66,7 +66,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         // given
         const siteId = 101;
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
-        spyOn( mockCampaignService, 'setFieldMappingItems' ).and.returnValue( Observable.of(Campaign) );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of(Campaign) );
 
         const displayDescription = 'This is a display description.';
         spyOn( underTest, 'getDisplayDescription' ).and.returnValue( displayDescription );
@@ -97,7 +97,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         const siteId = 101;
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         const error = new Error();
-        spyOn( mockCampaignService, 'setFieldMappingItems' ).and.returnValue( Observable.throw( error ) );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.throw( error ) );
 
         // when
         underTest.ngOnInit();
