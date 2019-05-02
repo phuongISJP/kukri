@@ -9,17 +9,17 @@ import { forkJoin } from "rxjs/observable/forkJoin";
 import { Permissions } from "../../../../../shared/constants";
 
 export class MappingBaseComponent {
-    protected campaignId: number;
-    protected campaignName: string;
-    protected errorMessage: string = '';
-    protected isCampaignExistence: boolean = true;
-    protected isSuccess: boolean;
-    protected isFailed: boolean = false;
-    protected isLoading: boolean = false;
-    protected fieldMappingItems: FieldMappingSettingItem[] = [];
-    protected isNew: boolean = false;
-    protected isCampaignEditPermitted = false;
-    private merchantCampaignEditName: string = Permissions.merchantCampaignEdit;
+    campaignId: number;
+    campaignName: string;
+    errorMessage: string = '';
+    isCampaignExistence: boolean = true;
+    isSuccess: boolean;
+    isFailed: boolean = false;
+    isLoading: boolean = false;
+    fieldMappingItems: FieldMappingSettingItem[] = [];
+    isNew: boolean = false;
+    isCampaignEditPermitted = false;
+    merchantCampaignEditName: string = Permissions.merchantCampaignEdit;
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService ) {
         this.permissionService.hasPermission( this.merchantCampaignEditName ).subscribe(
@@ -52,7 +52,7 @@ export class MappingBaseComponent {
                                 }
                             },
                             error => {
-                                this.setErrorMessage( 'Campaign does not exist!' );
+                                this.setErrorMessage( 'Error from server: ' + error.toString() );
                             } )
                 }
             }
@@ -61,15 +61,14 @@ export class MappingBaseComponent {
 
     setFieldMappingItems(): void {
         this.isLoading = true;
-        const fieldMappingDataIndex: number = 0;
-        forkJoin( [ this.fieldMappingService.getFieldMappingSetting( this.campaignId ) ] ).subscribe(
-            ( responseData: any ) => {
+        this.fieldMappingService.getFieldMappingSetting( this.campaignId ).subscribe(
+            ( fieldMappingItems: FieldMappingSettingItem[] ) => {
 
-                this.fieldMappingItems = responseData[ fieldMappingDataIndex ];
+                this.fieldMappingItems = fieldMappingItems;
                 this.isLoading = false;
             },
             error => {
-                this.setErrorMessage( 'Could not get the field mapping setting!' );
+                this.setErrorMessage( 'Error from server: ' + error.toString() );
                 this.isLoading = false;
             }
         );
@@ -77,21 +76,20 @@ export class MappingBaseComponent {
 
     setFieldMappingItemsDefault(): void {
         this.isLoading = true;
-        const fieldMappingDataIndex: number = 0;
-        forkJoin( [ this.fieldMappingService.getFieldMappingSettingDefault() ] ).subscribe(
-            ( responseData: any ) => {
+        this.fieldMappingService.getFieldMappingSettingDefault().subscribe(
+            ( fieldMappingItems: FieldMappingSettingItem[] ) => {
 
-                this.fieldMappingItems = responseData[ fieldMappingDataIndex ];
+                this.fieldMappingItems = fieldMappingItems;
                 this.isLoading = false;
             },
             error => {
-                this.setErrorMessage( 'Could not get the field mapping setting default!' );
+                this.setErrorMessage( 'Error from server: ' + error.toString() );
                 this.isLoading = false;
             }
         );
     }
 
-    doesCampaignExist(): boolean {
+    protected doesCampaignExist(): boolean {
         if ( !this.campaignName ) {
             this.setErrorMessage( 'Campaign does not exist!' );
             this.isCampaignExistence = false;
@@ -100,13 +98,13 @@ export class MappingBaseComponent {
         return this.isCampaignExistence;
     }
 
-    setErrorMessage( context: string ): void {
-        this.errorMessage = context;
-        this.isFailed = true;
-    }
-
-    setAllValid(): void {
+    protected setAllValid(): void {
         this.isFailed = false;
         this.isCampaignExistence = true;
+    }
+
+    protected setErrorMessage( context: string ): void {
+        this.errorMessage = context;
+        this.isFailed = true;
     }
 }

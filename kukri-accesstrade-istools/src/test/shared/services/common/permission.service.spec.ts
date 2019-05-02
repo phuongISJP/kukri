@@ -37,5 +37,22 @@ describe( 'Permission Test', () => {
                 expect( value ).toBe( expected )
             }
         )
-    } )
+    } );
+
+    it( "Method hasPermission SHOULD return the correct value WHEN called", () => {
+        // given
+        let expected = true;
+        let permissionName = "permission_name";
+        spyOn( mockApiService, 'getPlainText' ).and.returnValue( Observable.of( true ) );
+
+        // when
+        let actual = underTest.hasPermission(permissionName);
+
+        // then
+        actual.subscribe(
+            value => {
+                expect( value ).toBe( expected )
+            }
+        )
+    } );
 } );

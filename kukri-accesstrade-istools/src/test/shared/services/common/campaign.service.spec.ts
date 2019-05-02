@@ -6,6 +6,10 @@ export class MockApiService {
     getData( path: string ): Observable<any> {
         return Observable.of(path);
     }
+
+    getPlainText(): Observable<any> {
+        return Observable.of( null );
+    }
 }
 
 describe('CampaignService Test', () => {
@@ -38,7 +42,38 @@ describe('CampaignService Test', () => {
       });
   });
 
-  it('Method getCampaignTypes SHOULD return correct data WHEN called', () => {
+    it('Method getCampaignName SHOULD return correct data WHEN given campaign Id is a number', () => {
+        // given
+        let campaignId = 123;
+        let expectedCampaignName = "campaignName";
+        spyOn(mockApiService, 'getPlainText').and.returnValue(Observable.of(expectedCampaignName));
+
+        // when
+        let actual = underTest.getCampaignName(campaignId);
+
+        // then
+        actual.subscribe(value => {
+            expect(value).toBe(expectedCampaignName);
+        });
+    });
+
+    it('Method getCampaignName SHOULD return empty string WHEN given campaign Id is not a number', () => {
+        // given
+        let campaignId = null;
+        let expectedCampaignName = "";
+        spyOn(mockApiService, 'getPlainText').and.stub();
+
+        // when
+        let actual = underTest.getCampaignName(campaignId);
+
+        // then
+        actual.subscribe(value => {
+            expect(value).toBe(expectedCampaignName);
+            expect(mockApiService.getPlainText).not.toHaveBeenCalled();
+        });
+    });
+
+    it('Method getCampaignTypes SHOULD return correct data WHEN called', () => {
       // given
       let expected = '/v1/campaigns/types';
 
