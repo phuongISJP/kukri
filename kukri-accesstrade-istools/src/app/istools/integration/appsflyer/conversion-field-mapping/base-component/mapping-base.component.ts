@@ -38,7 +38,7 @@ export class MappingBaseComponent {
                     .subscribe( ( campaignName: string ) => {
                             this.campaignName = campaignName;
 
-                            if ( this.doesCampaignExist() ) {
+                            if ( this.isValidCampaignName() ) {
                                 if ( this.isNew ) {
                                     this.setFieldMappingItemsDefault();
                                 } else {
@@ -81,7 +81,7 @@ export class MappingBaseComponent {
         );
     }
 
-    protected doesCampaignExist(): boolean {
+    protected isValidCampaignName(): boolean {
         if ( !this.campaignName ) {
             this.setErrorMessage( 'Campaign does not exist!' );
             this.isCampaignExistence = false;
