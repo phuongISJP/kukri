@@ -18,6 +18,6 @@ export class DetailComponent extends MappingBaseComponent {
 
 
     ngOnInit() {
-        this.setCampaignDetails();
+        this.loadCampaignDetails();
     }
 }

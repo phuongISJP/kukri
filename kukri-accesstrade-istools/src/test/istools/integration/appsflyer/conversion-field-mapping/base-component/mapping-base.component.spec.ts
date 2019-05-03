@@ -84,44 +84,14 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( mockPermissionParameter.hasPermission ).toHaveBeenCalled();
     } );
 
-    it( 'Method setCampaignDetails SHOULD set correct data details WHEN url parameter is empty', () => {
-        // given
-        let urlParams = {};
-        mockActivatedParameter.params = Observable.of( urlParams );
-
-        // when
-        underTest.setCampaignDetails();
-
-        // then
-        expect( underTest.isLoading ).toBe( false );
-        expect( underTest.isCampaignExistence ).toBe( false );
-        expect( underTest.errorMessage ).toBe( 'Campaign id is not valid!' );
-        expect( underTest.fieldMappingItems.length ).toBe( 0 );
-    } );
-
-    it( 'Method setCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is not a number', () => {
-        // given
-        let urlParams = { 'campaignId': 'ab123' };
-        mockActivatedParameter.params = Observable.of( urlParams );
-
-        // when
-        underTest.setCampaignDetails();
-
-        // then
-        expect( underTest.isLoading ).toBe( false );
-        expect( underTest.isCampaignExistence ).toBe( false );
-        expect( underTest.errorMessage ).toBe( 'Campaign id is not valid!' );
-        expect( underTest.fieldMappingItems.length ).toBe( 0 );
-    } );
-
-    it( 'Method setCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number but campaign name is not found', () => {
+    it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number but campaign name is not found', () => {
         // given
         let urlParams = { 'campaignId': 123 };
         mockActivatedParameter.params = Observable.of( urlParams );
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( Observable.of( '' ) );
 
         // when
-        underTest.setCampaignDetails();
+        underTest.loadCampaignDetails();
 
         // then
         expect( underTest.isLoading ).toBe( false );
@@ -130,7 +100,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.fieldMappingItems.length ).toBe( 0 );
     } );
 
-    it( 'Method setCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number and campaign name is found and new flag is true', () => {
+    it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number and campaign name is found and new flag is true', () => {
         // given
         let urlParams = { 'campaignId': 123 };
         underTest.isNew = true;
@@ -140,7 +110,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         spyOn( underTest, 'setFieldMappingItems' ).and.stub();
 
         // when
-        underTest.setCampaignDetails();
+        underTest.loadCampaignDetails();
 
         // then
         expect( underTest.isLoading ).toBe( false );
@@ -152,7 +122,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.setFieldMappingItems ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method setCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number and campaign name is found and new flag is false', () => {
+    it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number and campaign name is found and new flag is false', () => {
         // given
         let urlParams = { 'campaignId': 123 };
         underTest.isNew = false;
@@ -162,7 +132,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         spyOn( underTest, 'setFieldMappingItems' ).and.stub();
 
         // when
-        underTest.setCampaignDetails();
+        underTest.loadCampaignDetails();
 
         // then
         expect( underTest.isLoading ).toBe( false );
@@ -174,7 +144,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.setFieldMappingItemsDefault ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method setCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number but getting campaign by id get error ', () => {
+    it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number but getting campaign by id get error ', () => {
         // given
         let urlParams = { 'campaignId': 123 };
         underTest.isNew = true;
@@ -184,7 +154,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         spyOn( underTest, 'setFieldMappingItems' ).and.stub();
 
         // when
-        underTest.setCampaignDetails();
+        underTest.loadCampaignDetails();
 
         // then
         expect( underTest.isLoading ).toBe( false );

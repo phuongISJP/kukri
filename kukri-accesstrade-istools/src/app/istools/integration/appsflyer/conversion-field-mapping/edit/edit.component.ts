@@ -19,10 +19,9 @@ export class EditComponent extends MappingBaseComponent {
     }
 
     ngOnInit() {
-        this.setCampaignDetails();
+        this.loadCampaignDetails();
     }
 
-    submitMappingField() {
-        console.log( this.fieldMappingItems );
+    submitFieldMapping() {
     }
 }

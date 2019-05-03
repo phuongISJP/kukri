@@ -5,7 +5,6 @@ import {
     PermissionService
 } from "../../../../../shared/services/";
 import { ActivatedRoute } from "@angular/router";
-import { forkJoin } from "rxjs/observable/forkJoin";
 import { Permissions } from "../../../../../shared/constants";
 
 export class MappingBaseComponent {
@@ -29,32 +28,27 @@ export class MappingBaseComponent {
         );
     }
 
-    setCampaignDetails() {
+    loadCampaignDetails() {
         this.route.params.subscribe(
             parameter => {
                 this.setAllValid();
                 this.campaignId = parameter[ 'campaignId' ];
 
-                if ( isNaN( this.campaignId ) || !this.campaignId ) {
-                    this.isCampaignExistence = false;
-                    this.setErrorMessage( 'Campaign id is not valid!' );
-                } else {
-                    this.campaignService.getCampaignName( this.campaignId )
-                        .subscribe( ( campaignName: string ) => {
-                                this.campaignName = campaignName;
+                this.campaignService.getCampaignName( this.campaignId )
+                    .subscribe( ( campaignName: string ) => {
+                            this.campaignName = campaignName;
 
-                                if ( this.doesCampaignExist() ) {
-                                    if ( this.isNew ) {
-                                        this.setFieldMappingItemsDefault();
-                                    } else {
-                                        this.setFieldMappingItems();
-                                    }
+                            if ( this.doesCampaignExist() ) {
+                                if ( this.isNew ) {
+                                    this.setFieldMappingItemsDefault();
+                                } else {
+                                    this.setFieldMappingItems();
                                 }
-                            },
-                            error => {
-                                this.setErrorMessage( 'Error from server: ' + error.toString() );
-                            } )
-                }
+                            }
+                        },
+                        error => {
+                            this.setErrorMessage( 'Error from server: ' + error.toString() );
+                        } )
             }
         )
     }
@@ -69,7 +63,6 @@ export class MappingBaseComponent {
             },
             error => {
                 this.setErrorMessage( 'Error from server: ' + error.toString() );
-                this.isLoading = false;
             }
         );
     }
@@ -84,7 +77,6 @@ export class MappingBaseComponent {
             },
             error => {
                 this.setErrorMessage( 'Error from server: ' + error.toString() );
-                this.isLoading = false;
             }
         );
     }
@@ -103,8 +95,9 @@ export class MappingBaseComponent {
         this.isCampaignExistence = true;
     }
 
-    protected setErrorMessage( context: string ): void {
-        this.errorMessage = context;
+    protected setErrorMessage( errorMessage: string ): void {
+        this.errorMessage = errorMessage;
         this.isFailed = true;
+        this.isLoading = false;
     }
 }

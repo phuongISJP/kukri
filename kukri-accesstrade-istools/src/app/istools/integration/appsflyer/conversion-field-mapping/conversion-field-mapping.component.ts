@@ -1,32 +1,21 @@
 import { Component } from "@angular/core";
-import { ActivatedRoute } from "@angular/router";
-import { CampaignService } from "../../../../shared/services/";
 
 @Component( {
     templateUrl: "conversion-field-mapping.component.html"
 } )
 
 export class ConversionFieldMappingComponent {
-    protected campaignId: number;
-    protected campaignName: string;
+    private componentRef;
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService ) {
+    private get campaignId() {
+        return this.componentRef && this.componentRef.campaignId
     }
 
-    ngOnInit() {
-        this.setCampaignDetails();
+    private get campaignName() {
+        return this.componentRef && this.componentRef.campaignName;
     }
 
-    setCampaignDetails() {
-        this.route.firstChild.params.subscribe(
-            parameter => {
-                this.campaignId = parameter[ 'campaignId' ];
-                this.campaignService.getCampaignName( this.campaignId )
-                    .subscribe(
-                        ( campaignName: string ) => {
-                            this.campaignName = campaignName;
-                        } );
-            }
-        );
+    onActivate( componentRef ) {
+        this.componentRef = componentRef;
     }
 }

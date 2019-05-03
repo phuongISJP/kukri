@@ -31,8 +31,8 @@ export class CampaignService {
      * Gets campaign name from Gurkha API.
      */
     getCampaignName( campaignId: number ): Observable<string> {
-        if ( isNaN( campaignId ) || !campaignId ) {
-            return Observable.of("");
+        if ( !campaignId || isNaN( campaignId ) ) {
+            return Observable.of( "" );
         }
         return this.apiService.getPlainText( `${campaignNamePath}/${campaignId}` );
     }

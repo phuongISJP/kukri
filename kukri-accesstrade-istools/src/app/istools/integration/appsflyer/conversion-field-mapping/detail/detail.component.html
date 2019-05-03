@@ -18,26 +18,26 @@
 </div>
 <div class="col-xs-12 pd20" *ngIf="fieldMappingItems && fieldMappingItems?.length > 0">
     <div class="row">
-        <div class="col-xs-12 form-group" *ngFor="let mappingField of fieldMappingItems">
+        <div class="col-xs-12 form-group" *ngFor="let fieldMapping of fieldMappingItems">
             <div class="col-xs-3 col-md-2">
-                <span *ngIf="mappingField.conversionField" class="text-bold">{{mappingField.conversionField}}</span>
+                <span *ngIf="fieldMapping.conversionField" class="text-bold">{{fieldMapping.conversionField}}</span>
             </div>
             <div class="col-xs-3 col-md-2">
-                <span *ngIf="mappingField.fieldName">{{mappingField.fieldName}}</span>
+                <span *ngIf="fieldMapping.fieldName">{{fieldMapping.fieldName}}</span>
             </div>
             <div class="col-xs-2 col-sm-1">
                 <div class="ui-checkbox ui-checkbox-success text-center">
                     <label class="ui-checkbox cursor-default">
-                        <input type="checkbox" name="" [(ngModel)]="mappingField.splitValues" disabled>
+                        <input type="checkbox" name="" [(ngModel)]="fieldMapping.splitValues" disabled>
                         <span></span>
                     </label>
                 </div>
             </div>
             <div class="col-xs-2 col-sm-1">
-                <span *ngIf="mappingField.separator">{{mappingField.separator}}</span>
+                <span *ngIf="fieldMapping.separator">{{fieldMapping.separator}}</span>
             </div>
             <div class="col-xs-2 col-sm-1">
-                <span *ngIf="mappingField?.targetIndex >= 0">{{mappingField.targetIndex}}</span>
+                <span *ngIf="fieldMapping?.targetIndex >= 0">{{fieldMapping.targetIndex}}</span>
             </div>
         </div>
         <div class="col-xs-12 pd20 text-right">

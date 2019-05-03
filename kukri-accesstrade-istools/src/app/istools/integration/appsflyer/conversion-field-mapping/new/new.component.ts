@@ -20,10 +20,9 @@ export class NewComponent extends MappingBaseComponent {
     }
 
     ngOnInit() {
-        this.setCampaignDetails();
+        this.loadCampaignDetails();
     }
 
-    submitMappingField() {
-        console.log( this.fieldMappingItems );
+    submitFieldMapping() {
     }
 }

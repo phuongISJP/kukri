@@ -19,7 +19,7 @@
 </div>
 <div class="col-xs-12 pd20" *ngIf="fieldMappingItems.length > 0">
     <div class="row">
-        <form (ngSubmit)="submitMappingField()" #mappingFieldForm="ngForm" class="form-horizontal ng-pristine ng-valid">
+        <form (ngSubmit)="submitFieldMapping()" #fieldMappingForm="ngForm" class="form-horizontal ng-pristine ng-valid">
             <div class="col-xs-12 form-group" *ngFor="let fieldMappingItem of fieldMappingItems">
                 <div class="col-xs-3 col-md-2">
                     <span *ngIf="fieldMappingItem.conversionField" class="text-bold">{{fieldMappingItem.conversionField}}</span>
@@ -68,7 +68,7 @@
             </div>
             <div class="col-xs-12 pd20 text-right">
                 <button routerLink="/istools/appsflyer/conversion-field-mapping/detail/{{campaignId}}" class="btn btn-danger" >Cancel</button>
-                <button type="submit" [disabled]="!mappingFieldForm.form.valid" class="btn btn-success" *ngIf="isCampaignEditPermitted" >{{buttonName}}</button>
+                <button type="submit" [disabled]="!fieldMappingForm.form.valid" class="btn btn-success" *ngIf="isCampaignEditPermitted" >{{buttonName}}</button>
             </div>
         </form>
     </div>
