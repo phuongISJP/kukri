@@ -13,6 +13,6 @@ export class PermissionService {
     }
 
     hasPermission( permissionName: string ): Observable<any> {
-        return this.apiService.getPlainText( `/v1/staff/permission/check/${permissionName}` );
+        return this.apiService.getData( `/v1/staff/permission/check/${permissionName}` );
     }
 }

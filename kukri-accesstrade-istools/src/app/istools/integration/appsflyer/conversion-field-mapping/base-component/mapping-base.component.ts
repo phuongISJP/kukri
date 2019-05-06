@@ -12,18 +12,15 @@ export class MappingBaseComponent {
     campaignName: string;
     errorMessage: string = '';
     isCampaignExistence: boolean = true;
-    isSuccess: boolean;
-    isFailed: boolean = false;
     isLoading: boolean = false;
     fieldMappingItems: FieldMappingSettingItem[] = [];
     isNew: boolean = false;
     isCampaignEditPermitted = false;
-    merchantCampaignEditName: string = Permissions.merchantCampaignEdit;
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService ) {
-        this.permissionService.hasPermission( this.merchantCampaignEditName ).subscribe(
+        this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
             hasPermission => {
-                this.isCampaignEditPermitted = JSON.parse( hasPermission );
+                this.isCampaignEditPermitted = hasPermission;
             }
         );
     }
@@ -31,7 +28,7 @@ export class MappingBaseComponent {
     loadCampaignDetails() {
         this.route.params.subscribe(
             parameter => {
-                this.setAllValid();
+                this.resetAll();
                 this.campaignId = parameter[ 'campaignId' ];
 
                 this.campaignService.getCampaignName( this.campaignId )
@@ -90,14 +87,13 @@ export class MappingBaseComponent {
         return this.isCampaignExistence;
     }
 
-    protected setAllValid(): void {
-        this.isFailed = false;
+    protected resetAll(): void {
         this.isCampaignExistence = true;
+        this.errorMessage = "";
     }
 
     protected setErrorMessage( errorMessage: string ): void {
         this.errorMessage = errorMessage;
-        this.isFailed = true;
         this.isLoading = false;
     }
 }

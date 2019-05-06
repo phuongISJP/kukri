@@ -43,7 +43,7 @@ describe( 'Permission Test', () => {
         // given
         let expected = true;
         let permissionName = "permission_name";
-        spyOn( mockApiService, 'getPlainText' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of( true ) );
 
         // when
         let actual = underTest.hasPermission(permissionName);

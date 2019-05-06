@@ -8,7 +8,7 @@ export class ConversionFieldMappingComponent {
     private componentRef;
 
     private get campaignId() {
-        return this.componentRef && this.componentRef.campaignId
+        return this.componentRef && this.componentRef.campaignId;
     }
 
     private get campaignName() {
