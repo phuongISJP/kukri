@@ -32,7 +32,7 @@ export class CampaignService {
      */
     getCampaignName( campaignId: number ): Observable<string> {
         if ( !campaignId || isNaN( campaignId ) ) {
-            return Observable.of( "" );
+            return Observable.of( null );
         }
         return this.apiService.getPlainText( `${campaignNamePath}/${campaignId}` );
     }

@@ -60,7 +60,7 @@ describe('CampaignService Test', () => {
     it('Method getCampaignName SHOULD return empty string WHEN given campaign Id is not a number', () => {
         // given
         let campaignId = null;
-        let expectedCampaignName = "";
+        let expectedCampaignName = null;
         spyOn(mockApiService, 'getPlainText').and.stub();
 
         // when
