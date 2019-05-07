@@ -13,7 +13,7 @@ export class AlertComponent {
     private alertSwitch: boolean;
 
     @Input( "isActivated" )
-    set setIsActivated( isActivated ) {
+    set setActivated( isActivated ) {
         this.isActivated = isActivated;
         this.updateAlertStatus();
     }
