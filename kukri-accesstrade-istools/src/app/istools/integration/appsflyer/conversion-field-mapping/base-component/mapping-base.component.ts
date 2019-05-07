@@ -34,17 +34,14 @@ export class MappingBaseComponent {
                 this.campaignService.getCampaignName( this.campaignId )
                     .subscribe( ( campaignName: string ) => {
                             this.campaignName = campaignName;
-
-                            if ( this.isValidCampaignName() ) {
-                                if ( this.isNew ) {
-                                    this.setFieldMappingItemsDefault();
-                                } else {
-                                    this.setFieldMappingItems();
-                                }
+                            if ( this.isNew ) {
+                                this.setFieldMappingItemsDefault();
+                            } else {
+                                this.setFieldMappingItems();
                             }
                         },
                         error => {
-                            this.setErrorMessage( 'Error from server: ' + error.toString() );
+                            this.handleError( 'Error from server: ' + error.toString() );
                         } )
             }
         )
@@ -59,7 +56,7 @@ export class MappingBaseComponent {
                 this.isLoading = false;
             },
             error => {
-                this.setErrorMessage( 'Error from server: ' + error.toString() );
+                this.handleError( 'Error from server: ' + error.toString() );
             }
         );
     }
@@ -73,18 +70,9 @@ export class MappingBaseComponent {
                 this.isLoading = false;
             },
             error => {
-                this.setErrorMessage( 'Error from server: ' + error.toString() );
+                this.handleError( 'Error from server: ' + error.toString() );
             }
         );
-    }
-
-    protected isValidCampaignName(): boolean {
-        if ( this.campaignName == null) {
-            this.setErrorMessage( 'Campaign does not exist!' );
-            this.isCampaignExistence = false;
-            this.fieldMappingItems = [];
-        }
-        return this.isCampaignExistence;
     }
 
     protected resetAll(): void {
@@ -92,8 +80,10 @@ export class MappingBaseComponent {
         this.errorMessage = "";
     }
 
-    protected setErrorMessage( errorMessage: string ): void {
+    protected handleError( errorMessage: string ): void {
         this.errorMessage = errorMessage;
         this.isLoading = false;
+        this.fieldMappingItems = [];
+        this.isCampaignExistence = false;
     }
 }

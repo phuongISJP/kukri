@@ -84,22 +84,6 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( mockPermissionParameter.hasPermission ).toHaveBeenCalled();
     } );
 
-    it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number but campaign name is not found', () => {
-        // given
-        let urlParams = { 'campaignId': 123 };
-        mockActivatedParameter.params = Observable.of( urlParams );
-        spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( Observable.of( '' ) );
-
-        // when
-        underTest.loadCampaignDetails();
-
-        // then
-        expect( underTest.isLoading ).toBe( false );
-        expect( underTest.isCampaignExistence ).toBe( false );
-        expect( underTest.errorMessage ).toBe( 'Campaign does not exist!' );
-        expect( underTest.fieldMappingItems.length ).toBe( 0 );
-    } );
-
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number and campaign name is found and new flag is true', () => {
         // given
         let urlParams = { 'campaignId': 123 };
