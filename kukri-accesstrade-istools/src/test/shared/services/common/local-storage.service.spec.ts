@@ -144,21 +144,4 @@ describe('LocalizationService Test', () => {
       // then
       Assert.assertSame(expected, actual);
   });
-
-  it('Method getKey SHOULD get correct key WHEN called', () => {
-      // given
-      let key1 = 'key1';
-      let value1 = 'value1';
-      let key2 = 'key2';
-      let value2 = 'value2';
-      let expected = 'key2';
-      localStorage.setItem(key1, value1);
-      localStorage.setItem(key2, value2);
-
-      // when
-      let actual = underTest.getKey(1);
-
-      // then
-      Assert.assertSame(expected, actual);
-  });
 });
