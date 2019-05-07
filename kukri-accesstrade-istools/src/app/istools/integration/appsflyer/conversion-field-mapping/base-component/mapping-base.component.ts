@@ -79,7 +79,7 @@ export class MappingBaseComponent {
     }
 
     protected isValidCampaignName(): boolean {
-        if ( !this.campaignName ) {
+        if ( this.campaignName == null) {
             this.setErrorMessage( 'Campaign does not exist!' );
             this.isCampaignExistence = false;
             this.fieldMappingItems = [];
