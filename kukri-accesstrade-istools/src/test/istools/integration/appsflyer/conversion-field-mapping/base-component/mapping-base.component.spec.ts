@@ -131,7 +131,7 @@ describe( 'Component: MappingBaseComponent test', () => {
 
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number but getting campaign by id get error ', () => {
         // given
-        let expectedErrorMessage = "Error from server: <br>A request has been sent to but has failed";
+        let expectedErrorMessage = ` Please try again. <br><br>{"errorMessage": "A request has been sent to but has failed"}`
         let errorResponse = getErrorResponse( "A request has been sent to but has failed" );
         let urlParams = { 'campaignId': 123 };
         underTest.isNew = true;
@@ -170,7 +170,7 @@ describe( 'Component: MappingBaseComponent test', () => {
 
     it( 'Method setFieldMappingItems SHOULD set correct field mapping items WHEN error occurred', () => {
         // given
-        let expectedErrorMessage = "Error from server: <br>A request has been sent to but has failed";
+        let expectedErrorMessage = ` Please try again. <br><br>{"errorMessage": "A request has been sent to but has failed"}`
         let errorResponse = getErrorResponse( "A request has been sent to but has failed" );
         underTest.campaignId = 123;
         spyOn( mockFieldMappingService, 'getFieldMappingSetting' ).and.returnValue( Observable.throw( errorResponse ) );
@@ -205,7 +205,7 @@ describe( 'Component: MappingBaseComponent test', () => {
 
     it( 'Method setFieldMappingItemsDefault SHOULD set correct field mapping items WHEN error occurred', () => {
         // given
-        let expectedErrorMessage = "Error from server: <br>A request has been sent to but has failed";
+        let expectedErrorMessage = ` Please try again. <br><br>{"errorMessage": "A request has been sent to but has failed"}`
         let errorResponse = getErrorResponse( "A request has been sent to but has failed" );
         underTest.campaignId = 123;
         spyOn( mockFieldMappingService, 'getDefaultFieldMappingSetting' ).and.returnValue( Observable.throw( errorResponse ) );

@@ -81,8 +81,8 @@ export class MappingBaseComponent {
         this.errorMessage = "";
     }
 
-    protected handleError( error: Response ): void {
-        this.errorMessage = `Error from server: <br>` + error.json().errorMessage;
+    protected handleError( error: Response, errorMessage: string = "" ): void {
+        this.errorMessage = `${errorMessage} Please try again. <br><br>${error.text()}`;
         this.isLoading = false;
         this.fieldMappingItems = [];
         this.isCampaignExistence = false;
