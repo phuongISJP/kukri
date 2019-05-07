@@ -31,7 +31,7 @@ export class ReportService {
      * @param {ConversionReportConditions} conditions - the report search condition
      * @return conversion report
      */
-    getConversionReport( conditions: ConversionReportConditions, zoneId : string ): Observable<ConversionReport[]> {
+    getConversionReport( conditions: ConversionReportConditions, zoneId: string ): Observable<ConversionReport[]> {
         let parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
             `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
@@ -73,12 +73,12 @@ export class ReportService {
      * @param {CampaignReportConditions} conditions - the report search condition
      * @return campaign report
      */
-    getCampaignReport( conditions: CampaignReportConditions, zoneId : string ): Observable<CampaignReport> {
+    getCampaignReport( conditions: CampaignReportConditions, zoneId: string ): Observable<CampaignReport> {
         let parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
             `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
-    
+
         this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublishers, parameters );
 
         this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSites, parameters );
@@ -109,10 +109,10 @@ export class ReportService {
      * @param {DailyReportConditions} conditions - the report search condition
      * @return daily report
      */
-    getDailyReport( conditions: DailyReportConditions, zoneId : string ): Observable<DailyReport> {
+    getDailyReport( conditions: DailyReportConditions, zoneId: string ): Observable<DailyReport> {
         let parameters: string[] = [
-            `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId , 0 ),
-            `toDate=` + this.createDateParameter( conditions.toDate, zoneId , 1 ),
+            `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
+            `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
@@ -146,10 +146,10 @@ export class ReportService {
      * @param {Checkbox[]} selectedStatuses - the selected statuses
      * @return site report
      */
-    getSiteReport( conditions: SiteReportConditions, zoneId : string ): Observable<SiteReport> {
+    getSiteReport( conditions: SiteReportConditions, zoneId: string ): Observable<SiteReport> {
         let parameters: string[] = [
-            `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId , 0 ),
-            `toDate=` + this.createDateParameter( conditions.toDate, zoneId , 1 ),
+            `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
+            `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
         this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublishers, parameters );

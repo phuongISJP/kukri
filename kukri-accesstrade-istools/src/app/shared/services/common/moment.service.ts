@@ -16,9 +16,6 @@ export class MomentService {
     readonly defaultMonthFormat: string = 'YYYY-MM';
     readonly dateRangeSeparator: string = ' ~ ';
 
-    constructor( ) {
-    }
-
     /**
      * Generate a number of unix time in seconds.
      * @return {number} A number of unix time in seconds.
