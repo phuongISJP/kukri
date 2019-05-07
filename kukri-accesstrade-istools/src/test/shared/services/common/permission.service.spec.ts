@@ -3,7 +3,7 @@ import { ApiService, PermissionService } from "../../../../app/";
 import { Observable } from "rxjs/Observable";
 
 export class MockApiService {
-    getPlainText() {
+    getData() {
     }
 }
 
@@ -26,7 +26,7 @@ describe( 'Permission Test', () => {
     it( "Method isAllCountryDataAccessPermitted SHOULD return the correct value WHEN called", () => {
         // given
         let expected = "Result";
-        spyOn( mockApiService, 'getPlainText' ).and.returnValue( Observable.of( "Result" ) );
+        spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of( "Result" ) );
 
         // when
         let actual = underTest.isAllCountryDataAccessPermitted();

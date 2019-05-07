@@ -66,7 +66,7 @@ export class MappingBaseComponent {
 
     setFieldMappingItemsDefault(): void {
         this.isLoading = true;
-        this.fieldMappingService.getFieldMappingSettingDefault().subscribe(
+        this.fieldMappingService.getDefaultFieldMappingSetting().subscribe(
             ( fieldMappingItems: FieldMappingSettingItem[] ) => {
 
                 this.fieldMappingItems = fieldMappingItems;

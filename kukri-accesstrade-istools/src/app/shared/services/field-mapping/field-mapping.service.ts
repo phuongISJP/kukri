@@ -14,7 +14,7 @@ export class FieldMappingService {
         return this.apiService.getData( `/v1/integration/field-mapping/${campaignId}` );
     }
 
-    public getFieldMappingSettingDefault(): Observable<FieldMappingSettingItem[]> {
+    public getDefaultFieldMappingSetting(): Observable<FieldMappingSettingItem[]> {
         return this.apiService.getData( `/v1/integration/field-mapping/default` );
     }
 }

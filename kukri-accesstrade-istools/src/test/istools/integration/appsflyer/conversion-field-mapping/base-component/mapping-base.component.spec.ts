@@ -24,7 +24,7 @@ class MockFieldMappingService {
 
     }
 
-    getFieldMappingSettingDefault() {
+    getDefaultFieldMappingSetting() {
 
     }
 }
@@ -158,7 +158,6 @@ describe( 'Component: MappingBaseComponent test', () => {
 
         // then
         expect( underTest.isLoading ).toBe( false );
-        expect( underTest.isFailed ).toBe( true );
         expect( underTest.errorMessage ).toBe( 'Error from server: Error: Unknown Error' );
     } );
 
@@ -192,7 +191,6 @@ describe( 'Component: MappingBaseComponent test', () => {
 
         // then
         expect( underTest.isLoading ).toBe( false );
-        expect( underTest.isFailed ).toBe( true );
         expect( underTest.errorMessage ).toBe( 'Error from server: Error: Unknown Error' );
     } );
 
@@ -206,7 +204,7 @@ describe( 'Component: MappingBaseComponent test', () => {
             'separator': 's',
             'targetIndex': 1
         } ];
-        spyOn( mockFieldMappingService, 'getFieldMappingSettingDefault' ).and.returnValue( Observable.of( fieldMappingItems ) );
+        spyOn( mockFieldMappingService, 'getDefaultFieldMappingSetting' ).and.returnValue( Observable.of( fieldMappingItems ) );
 
         // when
         underTest.setFieldMappingItemsDefault();
@@ -219,14 +217,13 @@ describe( 'Component: MappingBaseComponent test', () => {
     it( 'Method setFieldMappingItemsDefault SHOULD set correct field mapping items WHEN error occurred', () => {
         // given
         underTest.campaignId = 123;
-        spyOn( mockFieldMappingService, 'getFieldMappingSettingDefault' ).and.returnValue( Observable.throw( new Error( "Unknown Error" ) ) );
+        spyOn( mockFieldMappingService, 'getDefaultFieldMappingSetting' ).and.returnValue( Observable.throw( new Error( "Unknown Error" ) ) );
 
         // when
         underTest.setFieldMappingItemsDefault();
 
         // then
         expect( underTest.isLoading ).toBe( false );
-        expect( underTest.isFailed ).toBe( true );
         expect( underTest.errorMessage ).toBe( 'Error from server: Error: Unknown Error' );
     } );
 

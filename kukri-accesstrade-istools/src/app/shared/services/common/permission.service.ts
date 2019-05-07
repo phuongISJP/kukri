@@ -9,7 +9,7 @@ export class PermissionService {
     }
 
     isAllCountryDataAccessPermitted(): Observable<boolean> {
-        return this.apiService.getPlainText( "/v1/staff/permission/is-all-country-data-access-permitted" );
+        return this.apiService.getData( "/v1/staff/permission/is-all-country-data-access-permitted" );
     }
 
     hasPermission( permissionName: string ): Observable<any> {
