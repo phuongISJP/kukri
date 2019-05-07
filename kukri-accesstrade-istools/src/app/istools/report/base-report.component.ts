@@ -303,7 +303,7 @@ export class BaseReportComponent {
         this.isLoading = false;
     }
 
-    loadZoneId(): string {
+    findZoneId(): string {
         return this.countries.filter( country => country.code === this.selectedCountryCode )[0].zoneId;
     }
 }

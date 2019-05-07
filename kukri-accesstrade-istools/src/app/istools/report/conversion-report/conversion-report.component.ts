@@ -111,7 +111,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
         this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
 
-        this.reportService.getConversionReport( this.conditions, this.loadZoneId()).subscribe (
+        this.reportService.getConversionReport( this.conditions, this.findZoneId()).subscribe (
             ( conversionReports: ConversionReport[] ) => {
                 this.conversionReports = conversionReports;
                 this.totalItems = this.conversionReports.length;

@@ -118,7 +118,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
             this.campaignReportTableColumnNames = campaignReportTableColumnNamesByConfirmationDate;
         }
 
-        this.reportService.getCampaignReport( this.conditions, this.loadZoneId() ).subscribe (
+        this.reportService.getCampaignReport( this.conditions, this.findZoneId() ).subscribe (
             ( campaignReport: CampaignReport ) => {
                 this.reportItems = campaignReport.reportItems;
                 this.summary = campaignReport.summary;

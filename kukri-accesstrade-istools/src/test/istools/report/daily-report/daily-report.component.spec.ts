@@ -311,7 +311,7 @@ describe('DailyReportComponent Test', () => {
       dailyReport.currency = currencyCode;
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.of( dailyReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
-      spyOn( underTest, 'getZoneIdFromCountries' ).and.returnValue( zoneId );
+      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       
       // when
       underTest.showReport();
@@ -348,7 +348,7 @@ describe('DailyReportComponent Test', () => {
       dailyReport.currency = currencyCode;
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.of( dailyReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
-      spyOn( underTest, 'getZoneIdFromCountries' ).and.returnValue( zoneId );
+      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
 
       // when
       underTest.showReport();
@@ -379,7 +379,7 @@ describe('DailyReportComponent Test', () => {
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.throw( error ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'processError' ).and.callThrough();
-      spyOn( underTest, 'getZoneIdFromCountries' ).and.returnValue( zoneId );
+      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       
       // when
       underTest.showReport();
@@ -409,7 +409,7 @@ describe('DailyReportComponent Test', () => {
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.throw( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'processError' ).and.callThrough();
-      spyOn( underTest, 'getZoneIdFromCountries' ).and.returnValue( zoneId );
+      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
 
       // when
       underTest.showReport();
@@ -439,7 +439,7 @@ describe('DailyReportComponent Test', () => {
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.throw( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'processError' ).and.callThrough();
-      spyOn( underTest, 'getZoneIdFromCountries' ).and.returnValue( zoneId );
+      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
 
       // when
       underTest.showReport();

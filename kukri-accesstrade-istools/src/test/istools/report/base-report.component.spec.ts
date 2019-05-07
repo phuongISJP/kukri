@@ -166,14 +166,14 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.selectedCountryCode ).toBe( "" );
     } );
     
-    it( "Method loadZoneId SHOULD return correct zoneId WHEN selected country code exists", () => {
+    it( "Method findZoneId SHOULD return correct zoneId WHEN selected country code exists", () => {
         // given
         const zoneId: string = "Asia/Jakarta";
         underTest.countries = countries;
         underTest.selectedCountryCode = "ID";
 
         // when
-        let expected = underTest.loadZoneId();
+        let expected = underTest.findZoneId();
 
         // then
         expect( zoneId ).toEqual( expected );

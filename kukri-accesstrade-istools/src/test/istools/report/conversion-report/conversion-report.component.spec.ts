@@ -530,7 +530,7 @@ describe( 'ConversionReportComponent Test', () => {
         const conversionReports: ConversionReport[] = [new ConversionReport(), new ConversionReport()];
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.of( conversionReports ) );
         spyOn( underTest, 'setPage' ).and.stub();
-        spyOn( underTest, 'getZoneIdFromCountries' ).and.returnValue( zoneId );
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
 
         // when
         underTest.showReport();
@@ -557,7 +557,7 @@ describe( 'ConversionReportComponent Test', () => {
         const conversionReports: ConversionReport[] = [new ConversionReport(), new ConversionReport()];
         const zoneId = 'Asia/Jakarta';
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.of( conversionReports ) );
-        spyOn( underTest, 'getZoneIdFromCountries' ).and.returnValue( zoneId );
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'setPage' ).and.stub();
         spyOn( underTest, 'exportConversionReportDataToCSV' ).and.stub();
         const isDirectDownload = true;
@@ -587,7 +587,7 @@ describe( 'ConversionReportComponent Test', () => {
         const error = new Error();
         const zoneId = 'Asia/Jakarta';
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( error ) );
-        spyOn( underTest, 'getZoneIdFromCountries' ).and.returnValue( zoneId );
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'processError' ).and.callThrough();
 
         // when
@@ -613,7 +613,7 @@ describe( 'ConversionReportComponent Test', () => {
         const zoneId = 'Asia/Jakarta';
         response.status = 404;
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( response ) );
-        spyOn( underTest, 'getZoneIdFromCountries' ).and.returnValue( zoneId );
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'processError' ).and.callThrough();
 
         // when
@@ -639,7 +639,7 @@ describe( 'ConversionReportComponent Test', () => {
         const response = new Response( new ResponseOptions() );
         response.status = 500;
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( response ) );
-        spyOn( underTest, 'getZoneIdFromCountries' ).and.returnValue( zoneId );
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'processError' ).and.callThrough();
 
         // when
