@@ -8,6 +8,7 @@ import {
     PermissionService
 } from "../../../../../../app/shared/services/";
 import { FieldMappingSettingItem } from "../../../../../../app/shared/models/integration/";
+import { Response, ResponseOptions } from "@angular/http";
 
 class MockActivatedRoute {
     params: Observable<any> = null;
@@ -130,10 +131,12 @@ describe( 'Component: MappingBaseComponent test', () => {
 
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number but getting campaign by id get error ', () => {
         // given
+        let expectedErrorMessage = "Error from server: <br>A request has been sent to but has failed";
+        let errorResponse = getErrorResponse( "A request has been sent to but has failed" );
         let urlParams = { 'campaignId': 123 };
         underTest.isNew = true;
         mockActivatedParameter.params = Observable.of( urlParams );
-        spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( Observable.throw( new Error( "Unknown Error" ) ) );
+        spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( Observable.throw( errorResponse ) );
         spyOn( underTest, 'setFieldMappingItemsDefault' ).and.stub();
         spyOn( underTest, 'setFieldMappingItems' ).and.stub();
 
@@ -142,7 +145,7 @@ describe( 'Component: MappingBaseComponent test', () => {
 
         // then
         expect( underTest.isLoading ).toBe( false );
-        expect( underTest.errorMessage ).toBe( 'Error from server: Error: Unknown Error' );
+        expect( underTest.errorMessage ).toBe( expectedErrorMessage );
     } );
 
     it( 'Method setFieldMappingItems SHOULD set correct field mapping items WHEN field mapping setting items found', () => {
@@ -167,15 +170,17 @@ describe( 'Component: MappingBaseComponent test', () => {
 
     it( 'Method setFieldMappingItems SHOULD set correct field mapping items WHEN error occurred', () => {
         // given
+        let expectedErrorMessage = "Error from server: <br>A request has been sent to but has failed";
+        let errorResponse = getErrorResponse( "A request has been sent to but has failed" );
         underTest.campaignId = 123;
-        spyOn( mockFieldMappingService, 'getFieldMappingSetting' ).and.returnValue( Observable.throw( new Error( "Unknown Error" ) ) );
+        spyOn( mockFieldMappingService, 'getFieldMappingSetting' ).and.returnValue( Observable.throw( errorResponse ) );
 
         // when
         underTest.setFieldMappingItems();
 
         // then
         expect( underTest.isLoading ).toBe( false );
-        expect( underTest.errorMessage ).toBe( 'Error from server: Error: Unknown Error' );
+        expect( underTest.errorMessage ).toBe( expectedErrorMessage );
     } );
 
     it( 'Method setFieldMappingItemsDefault SHOULD set correct field mapping items WHEN field mapping setting items found', () => {
@@ -200,15 +205,22 @@ describe( 'Component: MappingBaseComponent test', () => {
 
     it( 'Method setFieldMappingItemsDefault SHOULD set correct field mapping items WHEN error occurred', () => {
         // given
+        let expectedErrorMessage = "Error from server: <br>A request has been sent to but has failed";
+        let errorResponse = getErrorResponse( "A request has been sent to but has failed" );
         underTest.campaignId = 123;
-        spyOn( mockFieldMappingService, 'getDefaultFieldMappingSetting' ).and.returnValue( Observable.throw( new Error( "Unknown Error" ) ) );
+        spyOn( mockFieldMappingService, 'getDefaultFieldMappingSetting' ).and.returnValue( Observable.throw( errorResponse ) );
 
         // when
         underTest.setFieldMappingItemsDefault();
 
         // then
         expect( underTest.isLoading ).toBe( false );
-        expect( underTest.errorMessage ).toBe( 'Error from server: Error: Unknown Error' );
+        expect( underTest.errorMessage ).toBe( expectedErrorMessage );
     } );
-
 } );
+
+function getErrorResponse( errorMessage: string ): Response {
+    let responseOptions: ResponseOptions = new ResponseOptions();
+    responseOptions.body = `{"errorMessage": "${errorMessage}"}`;
+    return new Response( responseOptions )
+}

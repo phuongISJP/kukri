@@ -4,6 +4,7 @@ import {
     FieldMappingService,
     PermissionService
 } from "../../../../../shared/services/";
+import { Response } from "@angular/http";
 import { ActivatedRoute } from "@angular/router";
 import { Permissions } from "../../../../../shared/constants";
 
@@ -41,7 +42,7 @@ export class MappingBaseComponent {
                             }
                         },
                         error => {
-                            this.handleError( 'Error from server: ' + error.toString() );
+                            this.handleError( error );
                         } )
             }
         )
@@ -56,7 +57,7 @@ export class MappingBaseComponent {
                 this.isLoading = false;
             },
             error => {
-                this.handleError( 'Error from server: ' + error.toString() );
+                this.handleError( error );
             }
         );
     }
@@ -70,7 +71,7 @@ export class MappingBaseComponent {
                 this.isLoading = false;
             },
             error => {
-                this.handleError( 'Error from server: ' + error.toString() );
+                this.handleError( error );
             }
         );
     }
@@ -80,8 +81,8 @@ export class MappingBaseComponent {
         this.errorMessage = "";
     }
 
-    protected handleError( errorMessage: string ): void {
-        this.errorMessage = errorMessage;
+    protected handleError( error: Response ): void {
+        this.errorMessage = `Error from server: <br>` + error.json().errorMessage;
         this.isLoading = false;
         this.fieldMappingItems = [];
         this.isCampaignExistence = false;

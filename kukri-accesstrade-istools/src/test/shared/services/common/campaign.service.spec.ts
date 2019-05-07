@@ -1,6 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { CampaignService, ApiService } from '../../../../app';
 import { Observable } from 'rxjs/Observable';
+import { Response, ResponseOptions } from "@angular/http";
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
@@ -57,21 +58,26 @@ describe('CampaignService Test', () => {
         });
     });
 
-    it('Method getCampaignName SHOULD return empty string WHEN given campaign Id is not a number', () => {
+    it( 'Method getCampaignName SHOULD return empty string WHEN given campaign Id is not a number', () => {
         // given
         let campaignId = null;
-        let expectedCampaignName = null;
-        spyOn(mockApiService, 'getPlainText').and.stub();
+        let responseOptions: ResponseOptions = new ResponseOptions();
+        let errorMessage: string = "Campaign Id is not a number!";
+        responseOptions.body = `{"errorMessage": "${errorMessage}"}`;
+        let expected = new Response( responseOptions );
+        spyOn( mockApiService, 'getPlainText' ).and.stub();
 
         // when
-        let actual = underTest.getCampaignName(campaignId);
+        let actual = underTest.getCampaignName( campaignId );
 
         // then
-        actual.subscribe(value => {
-            expect(value).toBe(expectedCampaignName);
-            expect(mockApiService.getPlainText).not.toHaveBeenCalled();
-        });
-    });
+        actual.subscribe( value => {
+            },
+            error => {
+                expect( error.json().errorMessage ).toBe( expected.json().errorMessage );
+                expect( mockApiService.getPlainText ).not.toHaveBeenCalled();
+            } );
+    } );
 
     it('Method getCampaignTypes SHOULD return correct data WHEN called', () => {
       // given
