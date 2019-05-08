@@ -284,6 +284,7 @@ describe('SiteReportComponent Test', () => {
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.of( siteReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
+
       // when
       underTest.showReport();
 

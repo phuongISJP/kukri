@@ -29,6 +29,7 @@ export class ReportService {
     /**
      * Returns conversion report.
      * @param {ConversionReportConditions} conditions - the report search condition
+     * @param {zoneId} zoneId - zoneId of the country
      * @return conversion report
      */
     getConversionReport( conditions: ConversionReportConditions, zoneId: string ): Observable<ConversionReport[]> {
@@ -71,6 +72,7 @@ export class ReportService {
     /**
      * returns campaign report.
      * @param {CampaignReportConditions} conditions - the report search condition
+     * @param {zoneId} zoneId - zoneId of the country
      * @return campaign report
      */
     getCampaignReport( conditions: CampaignReportConditions, zoneId: string ): Observable<CampaignReport> {
@@ -107,6 +109,7 @@ export class ReportService {
     /**
      * Returns daily report.
      * @param {DailyReportConditions} conditions - the report search condition
+     * @param {zoneId} zoneId - zoneId of the country
      * @return daily report
      */
     getDailyReport( conditions: DailyReportConditions, zoneId: string ): Observable<DailyReport> {
@@ -143,7 +146,7 @@ export class ReportService {
     /**
      * Returns site report.
      * @param {SiteReportConditions} conditions - the report search condition
-     * @param {Checkbox[]} selectedStatuses - the selected statuses
+     * @param {zoneId} zoneId - zoneId of the country
      * @return site report
      */
     getSiteReport( conditions: SiteReportConditions, zoneId: string ): Observable<SiteReport> {
@@ -171,7 +174,7 @@ export class ReportService {
     /**
      * Returns date parameter.
      * @param {string} date - the raw date parameter
-     * @param {zoneId} zoneId - zone id of country
+     * @param {zoneId} zoneId - zoneId of the country
      * @param {number} numberOfDays - number of days need to be added.
      * @return encoded date with zoneId
      */
