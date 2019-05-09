@@ -27,7 +27,7 @@ export class MockLocalizationService {
 }
 
 export class MockMomentService {
-    addDays( date: string , duration: number ): string {
+    addDays( date: string , zoneId: string , duration: number ): string {
         return null;
     }
 }
@@ -44,12 +44,13 @@ describe('ReportService Test', () => {
             providers: [ReportService, CheckboxNamesPipe,
                 { provide: ApiService, useValue: mockApiService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: MomentService, useValue: mockMomentService }]
+                { provide: MomentService, useValue: mockMomentService } ]
         });
     });
 
     beforeEach(inject([ReportService, CheckboxNamesPipe], (
-            reportService: ReportService, checkboxNamesPipeInjection: CheckboxNamesPipe) => {
+            reportService: ReportService, checkboxNamesPipeInjection: CheckboxNamesPipe,
+            momentService: MomentService) => {
         underTest = reportService;
         checkboxNamesPipe = checkboxNamesPipeInjection;
     }));
@@ -72,15 +73,18 @@ describe('ReportService Test', () => {
       let numberOfDays = 1;
       let addedDays = momentTz.parseZone( '2018-08-02T00:00:00+07:00' );
       let expected = '2018%2d08%2d02T00%3A00%3A00%2B07%3A00';
+      const zoneId = "Asia/Jakarta";
 
       spyOn( mockMomentService, 'addDays' ).and.returnValue( addedDays );
       spyOn( underTest, 'encodeURIComponent' ).and.returnValue( expected );
 
       // when
-      let actual = underTest.createDateParameter( date, numberOfDays );
+      let actual = underTest.createDateParameter( date, zoneId, numberOfDays );
 
       // then
       Assert.assertSame( expected, actual );
+      expect( mockMomentService.addDays ).toHaveBeenCalledWith( date, zoneId, numberOfDays);
+      expect( underTest.encodeURIComponent ).toHaveBeenCalledWith( addedDays.format() );
   });
 
   it('Method createDateParameter SHOULD return correct data WHEN numberOfDays is not set', () => {
@@ -88,12 +92,14 @@ describe('ReportService Test', () => {
       let date = '2018-08-01';
       let addedDays = momentTz.parseZone( '2018-08-01T00:00:00+07:00' );
       let expected = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+      const numberOfDays: number = 0;
+      const zoneId = "Asia/Jakarta";
 
       spyOn( mockMomentService, 'addDays' ).and.returnValue( addedDays );
       spyOn( underTest, 'encodeURIComponent' ).and.returnValue( expected );
 
       // when
-      let actual = underTest.createDateParameter( date );
+      let actual = underTest.createDateParameter( date, zoneId, numberOfDays );
 
       // then
       Assert.assertSame( expected, actual );
@@ -730,6 +736,7 @@ describe('ReportService Test', () => {
       let selectedDeviceTypes = [];
       conditions.selectedDeviceTypes = selectedDeviceTypes;
       conditions.selectedCountryCode = 'SG';
+      const zoneId = "Asia/Singapore";
       let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
       let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
@@ -759,7 +766,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createCountryCodeParameter' ).and.returnValue( parameters );
 
       // when
-      let actual = underTest.getConversionReport( conditions );
+      let actual = underTest.getConversionReport( conditions, zoneId );
 
       // then
       actual.subscribe( value => {
@@ -805,6 +812,7 @@ describe('ReportService Test', () => {
       let selectedDeviceTypes = [];
       conditions.selectedDeviceTypes = selectedDeviceTypes;
       conditions.selectedCountryCode = 'SG';
+      const zoneId = 'Asia/Singapore';
       let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
       let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
@@ -834,7 +842,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createCountryCodeParameter' ).and.returnValue( parameters );
 
       // when
-      let actual = underTest.getConversionReport( conditions );
+      let actual = underTest.getConversionReport( conditions, zoneId );
 
       // then
       actual.subscribe( value => {
@@ -891,6 +899,7 @@ describe('ReportService Test', () => {
       let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
                                   'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
                                   'periodBase=CONVERSION_DATE'];
+      const zoneId = 'Asia/Singapore';
 
       spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
           if ( arg === fromDate ) {
@@ -911,7 +920,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
 
       // when
-      let actual = underTest.getCampaignReport( conditions );
+      let actual = underTest.getCampaignReport( conditions, zoneId );
 
       // then
       actual.subscribe( value => {
@@ -964,6 +973,7 @@ describe('ReportService Test', () => {
       let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
                                   'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
                                   'periodBase=CONFIRMATION_DATE'];
+      const zoneId = 'Asia/Singapore';
 
       spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
           if ( arg === fromDate ) {
@@ -984,7 +994,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
 
       // when
-      let actual = underTest.getCampaignReport( conditions );
+      let actual = underTest.getCampaignReport( conditions, zoneId );
 
       // then
       actual.subscribe( value => {
@@ -1025,6 +1035,7 @@ describe('ReportService Test', () => {
       let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
                                   'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
                                   'periodBase=CONVERSION_DATE'];
+      let zoneId = 'Asia/Singapore';
 
       spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
           if ( arg === fromDate ) {
@@ -1046,7 +1057,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createCountryCodeParameter' ).and.stub();
 
       // when
-      let actual = underTest.getDailyReport( conditions );
+      let actual = underTest.getDailyReport( conditions, zoneId );
 
       // then
       actual.subscribe( value => {
@@ -1088,6 +1099,7 @@ describe('ReportService Test', () => {
       let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
                                   'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
                                   'periodBase=CONFIRMATION_DATE'];
+      const zoneId = 'Asia/Singapore';
 
       spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
           if ( arg === fromDate ) {
@@ -1109,7 +1121,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createCountryCodeParameter' ).and.stub();
 
       // when
-      let actual = underTest.getDailyReport( conditions );
+      let actual = underTest.getDailyReport( conditions, zoneId );
 
       // then
       actual.subscribe( value => {
@@ -1151,6 +1163,8 @@ describe('ReportService Test', () => {
         let parameters: string[] = [ 'fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
             'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
             'periodBase=CONVERSION_DATE' ];
+        const zoneId = 'Asia/Singapore';
+
         spyOn( underTest, 'createSelectedStatusesParameter' ).and.stub();
         spyOn( underTest, 'createSiteTypesParameter' ).and.stub();
         spyOn( underTest, 'createSelectedCampaignTypesParameter' ).and.stub();
@@ -1169,7 +1183,7 @@ describe('ReportService Test', () => {
         } );
 
         // when
-        let actual = underTest.getSiteReport( conditions );
+        let actual = underTest.getSiteReport( conditions, zoneId );
 
         // then
         actual.subscribe( value => {
@@ -1207,6 +1221,8 @@ describe('ReportService Test', () => {
         let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
             'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
             'periodBase=CONFIRMATION_DATE'];
+        const zoneId = 'Asia/Singapore';
+        
         spyOn( underTest, 'createSelectedStatusesParameter' ).and.stub();
         spyOn( underTest, 'createSiteTypesParameter' ).and.stub();
         spyOn( underTest, 'createSelectedCampaignTypesParameter' ).and.stub();
@@ -1225,7 +1241,7 @@ describe('ReportService Test', () => {
         } );
 
         // when
-        let actual = underTest.getSiteReport( conditions );
+        let actual = underTest.getSiteReport( conditions, zoneId );
 
         // then
         actual.subscribe( value => {

@@ -33,7 +33,7 @@ import {
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
 
-@Component({
+@Component( {
     selector: 'app-conversion-report',
     templateUrl: './conversion-report.component.html'
 })
@@ -47,7 +47,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     selectedConversionIndex: string = '';
     currentPageSize: number = 10;
     currentPage: number = 1;
-    currentPageData:ConversionReport[];
+    currentPageData: ConversionReport[];
     totalItems: number = 0;
     firstText: string = 'First';
     lastText: string = 'Last';
@@ -59,22 +59,22 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     readonly isDirectDownload: boolean = true;
 
     constructor(
-            dateRangePickerService: DateRangePickerService,
-            momentService: MomentService,
-            protected localizationService: LocalizationService,
-            protected fileService: FileService,
-            protected checkboxService: CheckboxService,
-            protected checkboxFilterPipe: CheckboxFilterPipe,
-            protected itemValuesPipe: ItemValuesPipe,
-            protected merchantAccountService: MerchantAccountService,
-            protected publisherAccountService: PublisherAccountService,
-            protected campaignService: CampaignService,
-            protected siteService: SiteService,
-            protected reportService: ReportService,
-            protected googleChartsService: GoogleChartsService,
-            protected categoryService: CategoryService,
-            protected publisherAgencyService: PublisherAgencyService,
-            protected countryService: CountryService ) {
+        dateRangePickerService: DateRangePickerService,
+        momentService: MomentService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService,
+        protected checkboxService: CheckboxService,
+        protected checkboxFilterPipe: CheckboxFilterPipe,
+        protected itemValuesPipe: ItemValuesPipe,
+        protected merchantAccountService: MerchantAccountService,
+        protected publisherAccountService: PublisherAccountService,
+        protected campaignService: CampaignService,
+        protected siteService: SiteService,
+        protected reportService: ReportService,
+        protected googleChartsService: GoogleChartsService,
+        protected categoryService: CategoryService,
+        protected publisherAgencyService: PublisherAgencyService,
+        protected countryService: CountryService ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
             siteService, reportService, googleChartsService, categoryService,
@@ -111,8 +111,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
         this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
 
-        this.reportService.getConversionReport(this.conditions).subscribe(
-            (conversionReports: ConversionReport[]) => {
+        this.reportService.getConversionReport( this.conditions, this.findZoneId()).subscribe (
+            ( conversionReports: ConversionReport[] ) => {
                 this.conversionReports = conversionReports;
                 this.totalItems = this.conversionReports.length;
                 this.isLoading = false;
@@ -126,7 +126,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     }
 
     toggleConversion( targetConversionIndex: string ): void {
-        if (this.selectedConversionIndex != targetConversionIndex) {
+        if ( this.selectedConversionIndex != targetConversionIndex ) {
             this.selectedConversionIndex = targetConversionIndex;
         } else {
             this.selectedConversionIndex = '';
@@ -135,7 +135,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
     setTablePageSize( size: number ): void {
         this.currentPageSize = size;
-        this.setPage(1);
+        this.setPage( 1 );
     }
 
     setPage( pageNo: number ): void {
@@ -197,11 +197,11 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         });
     }
 
-    convertReportItem(reportRow: Object, columnName: string): any {
+    convertReportItem( reportRow: Object, columnName: string ): any {
         let convertedItem: any;
-        if (columnName == 'status') {
+        if ( columnName == 'status' ) {
             convertedItem = conversionStatusNames[reportRow[columnName]];
-        } else if (columnName == 'deviceType') {
+        } else if ( columnName == 'deviceType' ) {
             convertedItem = deviceTypeNames[reportRow[columnName]];
         } else {
             convertedItem = reportRow[columnName];

@@ -93,7 +93,7 @@ class MockSiteService {
 };
 
 class MockReportService {
-    getCampaignReport( conditions: CampaignReportConditions, selectedStatuses: Checkbox[] ):
+    getCampaignReport( conditions: CampaignReportConditions, zoneId: string ):
         Observable<CampaignReport[]> { return Observable.of( null ) };
 };
 
@@ -313,12 +313,14 @@ describe('CampaignReportComponent Test', () => {
       const campaignReport: CampaignReport = new CampaignReport();
       const reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
       const summary: CampaignReportItem = new CampaignReportItem();
-      const currencyCode = 'SGD';
+      const currencyCode = 'IDR';
+      const zoneId = 'Asia/Jakarta';
       campaignReport.reportItems = reportItems;
       campaignReport.summary = summary;
       campaignReport.currency = currencyCode;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.of( campaignReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
 
       // when
       underTest.showReport();
@@ -334,7 +336,7 @@ describe('CampaignReportComponent Test', () => {
       verifyMockItemValuesPipeTransform();
       verifyMockCheckboxFilterPipeTransform();
       assertSelectedSearchConditions();
-      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions );
+      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );
       expect( underTest.isFailed ).toBe( false );
   });
 
@@ -348,12 +350,14 @@ describe('CampaignReportComponent Test', () => {
       const campaignReport: CampaignReport = new CampaignReport();
       const reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
       const summary: CampaignReportItem = new CampaignReportItem();
-      const currencyCode = 'SGD';
+      const currencyCode = 'IDR';
+      const zoneId = 'Asia/Jakarta';
       campaignReport.reportItems = reportItems;
       campaignReport.summary = summary;
       campaignReport.currency = currencyCode;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.of( campaignReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
 
       // when
       underTest.showReport();
@@ -369,7 +373,7 @@ describe('CampaignReportComponent Test', () => {
       verifyMockItemValuesPipeTransform();
       verifyMockCheckboxFilterPipeTransform();
       assertSelectedSearchConditions();
-      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions );
+      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );
       expect( underTest.isFailed ).toBe( false );
   });
 
@@ -381,8 +385,10 @@ describe('CampaignReportComponent Test', () => {
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       let error = new Error();
+      const zoneId = 'Asia/Jakarta';
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( error ) );
       spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'processError' ).and.callThrough();
 
       // when
@@ -395,7 +401,7 @@ describe('CampaignReportComponent Test', () => {
       verifyMockItemValuesPipeTransform();
       verifyMockCheckboxFilterPipeTransform();
       assertSelectedSearchConditions();
-      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions );
+      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
       expect( underTest.processError ).toHaveBeenCalledWith( error );
   });
@@ -408,9 +414,11 @@ describe('CampaignReportComponent Test', () => {
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       let response = new Response( new ResponseOptions() );
+      const zoneId = 'Asia/Jakarta';
       response.status = 404;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'processError' ).and.callThrough();
 
       // when
@@ -423,7 +431,7 @@ describe('CampaignReportComponent Test', () => {
       verifyMockItemValuesPipeTransform();
       verifyMockCheckboxFilterPipeTransform();
       assertSelectedSearchConditions();
-      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions );
+      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
       expect( underTest.processError ).toHaveBeenCalledWith( response );
   });
@@ -436,9 +444,11 @@ describe('CampaignReportComponent Test', () => {
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       let response = new Response( new ResponseOptions() );
+      const zoneId = 'Asia/Jakarta';
       response.status = 500;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'processError' ).and.callThrough();
 
       // when
@@ -451,7 +461,7 @@ describe('CampaignReportComponent Test', () => {
       verifyMockItemValuesPipeTransform();
       verifyMockCheckboxFilterPipeTransform();
       assertSelectedSearchConditions();
-      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions );
+      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
       expect( underTest.processError ).toHaveBeenCalledWith( response );
   });
@@ -463,6 +473,7 @@ describe('CampaignReportComponent Test', () => {
       let reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
       underTest.reportItems = reportItems;
       let summary: CampaignReportItem = new CampaignReportItem();
+      const zoneId = 'Asia/Jakarta';
       underTest.summary = summary;
       let campaignReportItemsAndSummary: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem(), summary];
       let campaignReportTableColumnNames = [];
