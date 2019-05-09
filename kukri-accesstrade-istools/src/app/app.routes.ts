@@ -5,7 +5,11 @@ import { SignInRoutes } from './sign-in/sign-in.routes';
 
 
 export const routes: Routes = [
-    { path: '', redirectTo: 'istools', pathMatch: 'full' },
+    {
+        path: '',
+        redirectTo: 'istools',
+        pathMatch: 'full'
+    },
     ...IstoolsRoutes,
     ...SignInRoutes
 ];

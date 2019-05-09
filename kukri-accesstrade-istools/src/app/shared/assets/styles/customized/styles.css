@@ -566,11 +566,18 @@ pre.pre-wrapped {
   cursor: pointer;
 }
 .cursor-default {
-  cursor: default;
+    cursor: default !important;
 }
 .ql-editor {
   min-height: 200px;
   padding-bottom: 1rem;
+}
+.no-padding {
+    padding: 0;
+}
+input.disabled-input[disabled] {
+    background-color: transparent;
+    cursor: default;
 }
 
 /*================== START - Hide left menu for kukri insight. ==================*/
@@ -583,3 +590,9 @@ pre.pre-wrapped {
     display: none;
 }
 /*===================== END - Hide left menu for kukri insight. =====================*/
+
+@media screen and (max-width: 991px) {
+    .sm-no-padding {
+        padding: 0;
+    }
+}
