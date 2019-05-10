@@ -1,0 +1,50 @@
+<alert [alertClassName]="'alert-danger'" [alertSwitch]="alertFailSwitch" messages="{{errorMessage}}" [autoHide]="false"></alert>
+<div class="col-xs-12 pd20 text-bold">
+    <div class="col-xs-3 col-md-2">
+        ACCESSTRADE Conversion Field
+    </div>
+    <div class="col-xs-3 col-md-2">
+        Field Name
+    </div>
+    <div class="col-xs-2 col-sm-1 text-center">
+        Split values
+    </div>
+    <div class="col-xs-2 col-sm-1">
+        Separator
+    </div>
+    <div class="col-xs-2 col-sm-1">
+        Target Index
+    </div>
+</div>
+<div class="col-xs-12 pd20" *ngIf="mappingFields && mappingFields?.length > 0">
+    <div class="row">
+        <div class="col-xs-12 form-group" *ngFor="let mappingField of mappingFields">
+            <div class="col-xs-3 col-md-2">
+                <span *ngIf="mappingField.conversionField" class="text-bold">{{mappingField.conversionField}}</span>
+            </div>
+            <div class="col-xs-3 col-md-2">
+                <span *ngIf="mappingField.fieldName">{{mappingField.fieldName}}</span>
+            </div>
+            <div class="col-xs-2 col-sm-1">
+                <div class="ui-checkbox ui-checkbox-success text-center">
+                    <label class="ui-checkbox cursor-default">
+                        <input type="checkbox" name="" [(ngModel)]="mappingField.splitValues" disabled>
+                        <span></span>
+                    </label>
+                </div>
+            </div>
+            <div class="col-xs-2 col-sm-1">
+                <span *ngIf="mappingField.separator">{{mappingField.separator}}</span>
+            </div>
+            <div class="col-xs-2 col-sm-1">
+                <span *ngIf="mappingField?.targetIndex >= 0">{{mappingField.targetIndex}}</span>
+            </div>
+        </div>
+        <div class="col-xs-12 col-sm-9 col-md-7 pd20 text-right">
+            <button routerLink="/istools/appsflyer/conversion-field-mapping/edit/{{campaignId}}" class="btn btn-success">Edit</button>
+        </div>
+    </div>
+</div>
+<div class="col-xs-12 pd20" *ngIf="!mappingFields || mappingFields?.length == 0">
+    <button routerLink="/istools/appsflyer/conversion-field-mapping/new/{{campaignId}}" class="btn btn-success">New</button>
+</div>

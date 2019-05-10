@@ -20,7 +20,6 @@ import {
     MomentService,
     notSelectedItem,
     periodBase,
-    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     reportHeaderByConfirmationDate,
@@ -90,7 +89,7 @@ class MockSiteService {
 };
 
 class MockReportService {
-    getSiteReport( conditions: SiteReportConditions, selectedStatuses: Checkbox[] ):
+    getSiteReport( conditions: SiteReportConditions, zoneId: string ):
         Observable<SiteReport[]> { return Observable.of( null ); };
 };
 
@@ -109,10 +108,6 @@ class MockItemValuesPipe {
 class MockPublisherAgencyService {
 
 };
-
-class MockPermissionService {
-
-}
 
 class MockCountryService {
 
@@ -135,7 +130,6 @@ describe('SiteReportComponent Test', () => {
   const mockGoogleChartsService = new MockGoogleChartsService();
   const mockItemValuesPipe = new MockItemValuesPipe();
   const mockPublisherAgencyService = new MockPublisherAgencyService();
-  const mockPermissionService = new MockPermissionService();
   const mockCountryService = new MockCountryService();
 
   beforeEach(() => {
@@ -156,7 +150,6 @@ describe('SiteReportComponent Test', () => {
             { provide: GoogleChartsService, useValue: mockGoogleChartsService },
             { provide: ItemValuesPipe, useValue: mockItemValuesPipe },
             { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
-            { provide: PermissionService, useValue: mockPermissionService },
             { provide: CountryService, useValue: mockCountryService },
             ]
     });
@@ -165,17 +158,16 @@ describe('SiteReportComponent Test', () => {
     beforeEach( inject( [ DateRangePickerService, MomentService, LocalizationService,
             FileService, CheckboxFilterPipe,
             MerchantAccountService, PublisherAccountService,
-            CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService, CheckboxService, ItemValuesPipe, PermissionService, CountryService ],
+            CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService, CheckboxService, ItemValuesPipe,  CountryService ],
         ( dateRangePickerService: DateRangePickerService, momentService: MomentService, localizationService: LocalizationService,
           fileService: FileService, checkboxFilterPipe: CheckboxFilterPipe,
           merchantAccountService: MerchantAccountService, publisherAccountService: PublisherAccountService,
           campaignService: CampaignService, siteService: SiteService, reportService: ReportService,
           googleChartsService: GoogleChartsService, categoryService: CategoryService, checkboxService: CheckboxService,
           itemValuesPipe: ItemValuesPipe, publisherAgencyService: PublisherAgencyService,
-          permissionService: PermissionService,
           countryService: CountryService) => {
           underTest = new SiteReportComponent( dateRangePickerService, momentService, localizationService, fileService, checkboxFilterPipe, merchantAccountService, publisherAccountService, campaignService,
-              siteService, reportService, googleChartsService, categoryService, checkboxService, publisherAgencyService, itemValuesPipe, permissionService, countryService );
+              siteService, reportService, googleChartsService, categoryService, checkboxService, publisherAgencyService, itemValuesPipe, countryService );
       } ) );
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -206,7 +198,7 @@ describe('SiteReportComponent Test', () => {
       let toDate = '2018-01-31';
       let days = 365;
       underTest.conditions = new SiteReportConditions( fromDate, toDate );
-      spyOn( underTest, 'checkAllCountryDataAccessPermitted' ).and.stub();
+      spyOn( underTest, 'getCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
       spyOn( underTest, 'initConditions' ).and.stub();
       spyOn( underTest, 'initDateRangePicker' ).and.stub();
       spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
@@ -220,7 +212,7 @@ describe('SiteReportComponent Test', () => {
       underTest.ngOnInit();
 
       // then
-      expect( underTest.checkAllCountryDataAccessPermitted ).toHaveBeenCalled();
+      expect( underTest.getCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
       expect( underTest.initConditions ).toHaveBeenCalled();
       expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, days );
       expect( underTest.loadSiteTypes ).toHaveBeenCalled();
@@ -283,11 +275,15 @@ describe('SiteReportComponent Test', () => {
       const siteReport: SiteReport = new SiteReport();
       const reportItems: SiteReportItem[] = [new SiteReportItem(), new SiteReportItem()];
       const summary: SiteReportItem = new SiteReportItem();
+      const currencyCode = 'IDR';
+      const zoneId = 'Asia/Jakarta';
       spyOn( underTest, 'concatenatePublisherName').and.stub();
       siteReport.reportItems = reportItems;
       siteReport.summary = summary;
+      siteReport.currency = currencyCode;
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.of( siteReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
 
       // when
       underTest.showReport();
@@ -296,12 +292,13 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.siteReportTableColumnNames ).toEqual( reportHeaderByConversionDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
+      expect( underTest.currencyCode ).toEqual( currencyCode );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
       verifyMockCheckboxFilterPipeTransform();
       expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.conditions.selectedStatuses );
-      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions );
+      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions, zoneId );
       expect( underTest.isFailed ).toBe( false );
   });
 
@@ -317,11 +314,15 @@ describe('SiteReportComponent Test', () => {
       const siteReport: SiteReport = new SiteReport();
       const reportItems: SiteReportItem[] = [new SiteReportItem(), new SiteReportItem()];
       const summary: SiteReportItem = new SiteReportItem();
+      const currencyCode = 'SGD';
+      const zoneId = 'Asia/Singapore';
       spyOn( underTest, 'concatenatePublisherName').and.stub();
       siteReport.reportItems = reportItems;
       siteReport.summary = summary;
+      siteReport.currency = currencyCode;
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.of( siteReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
 
       // when
       underTest.showReport();
@@ -330,17 +331,19 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.siteReportTableColumnNames ).toEqual( reportHeaderByConfirmationDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
+      expect( underTest.currencyCode ).toEqual( currencyCode );
       expect( underTest.drawTable ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
       verifyMockCheckboxFilterPipeTransform();
-      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions );
+      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions, zoneId );
       expect( underTest.isFailed ).toBe( false );
   });
 
   it('Method showReport SHOULD set true on failed WHEN error occurred and error instance is Error', () => {
       // given
       const conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
+      const zoneId = 'Asia/Jakarta';
       underTest.conditions = conditions;
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
@@ -350,7 +353,8 @@ describe('SiteReportComponent Test', () => {
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.throw( error ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'processError' ).and.callThrough();
-
+      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
+      
       // when
       underTest.showReport();
 
@@ -359,7 +363,7 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
       verifyMockCheckboxFilterPipeTransform();
-      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions );
+      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions, zoneId );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
       expect( underTest.processError ).toHaveBeenCalledWith( error );
   });
@@ -367,6 +371,7 @@ describe('SiteReportComponent Test', () => {
   it('Method showReport SHOULD set true on failed WHEN error occurred and error instance is Response and error status is 404', () => {
       // given
       const conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
+      const zoneId = 'Asia/Jakarta';
       underTest.conditions = conditions;
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
@@ -377,6 +382,7 @@ describe('SiteReportComponent Test', () => {
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.throw( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'processError' ).and.callThrough();
+      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
 
       // when
       underTest.showReport();
@@ -386,7 +392,7 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
       verifyMockCheckboxFilterPipeTransform();
-      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions );
+      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions, zoneId );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
       expect( underTest.processError ).toHaveBeenCalledWith( response );
   });
@@ -394,6 +400,7 @@ describe('SiteReportComponent Test', () => {
   it('Method showReport SHOULD set true on failed WHEN error occurred and error instance is Response and error status is 500', () => {
       // given
       const conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
+      const zoneId = 'Asia/Jakarta';
       underTest.conditions = conditions;
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
@@ -403,6 +410,7 @@ describe('SiteReportComponent Test', () => {
       response.status = 500;
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.throw( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'processError' ).and.callThrough();
 
       // when
@@ -413,7 +421,7 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
       verifyMockCheckboxFilterPipeTransform();
-      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions );
+      expect( mockReportService.getSiteReport ).toHaveBeenCalledWith( underTest.conditions, zoneId );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
       expect( underTest.processError ).toHaveBeenCalledWith( response );
   });

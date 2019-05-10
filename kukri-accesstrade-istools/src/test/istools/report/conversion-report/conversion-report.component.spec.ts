@@ -20,7 +20,6 @@ import {
     MerchantAccountService,
     MomentService,
     notSelectedItem,
-    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
@@ -87,7 +86,7 @@ class MockSiteService {
 };
 
 class MockReportService {
-    getConversionReport( conditions: ConversionReportConditions ):
+    getConversionReport( conditions: ConversionReportConditions, zoneId: string ):
         Observable<ConversionReport[]> { return null };
 };
 
@@ -102,10 +101,6 @@ class MockCategoryService {
 class MockPublisherAgencyService {
 
 };
-
-class MockPermissionService {
-
-}
 
 class MockCountryService {
 
@@ -128,7 +123,6 @@ describe( 'ConversionReportComponent Test', () => {
     const mockGoogleChartsService = new MockGoogleChartsService();
     const mockCategoryService = new MockCategoryService();
     const mockPublisherAgencyService = new MockPublisherAgencyService();
-    const mockPermissionService = new MockPermissionService();
     const mockCountryService = new MockCountryService();
 
     beforeEach(() => {
@@ -149,7 +143,6 @@ describe( 'ConversionReportComponent Test', () => {
                 { provide: GoogleChartsService, useValue: mockGoogleChartsService },
                 { provide: CategoryService, useValue: mockCategoryService },
                 { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
-                { provide: PermissionService, useValue: mockPermissionService },
                 { provide: CountryService, useValue: mockCountryService },
             ]
         } );
@@ -158,7 +151,7 @@ describe( 'ConversionReportComponent Test', () => {
     beforeEach( inject( [DateRangePickerService, MomentService, LocalizationService,
         FileService, CheckboxService, CheckboxFilterPipe,
         ItemValuesPipe, MerchantAccountService, PublisherAccountService,
-        CampaignService, SiteService, ReportService, CountryService, PermissionService, CountryService],
+        CampaignService, SiteService, ReportService, CountryService, CountryService],
         ( dateRangePickerService: DateRangePickerService, momentService: MomentService,
             localizationService: LocalizationService, fileService: FileService,
             checkboxService: CheckboxService, checkboxFilterPipe: CheckboxFilterPipe,
@@ -167,12 +160,11 @@ describe( 'ConversionReportComponent Test', () => {
             siteService: SiteService, reportService: ReportService,
             googleChartsService: GoogleChartsService, categoryService: CategoryService,
             publisherAgencyService: PublisherAgencyService,
-            permissionService: PermissionService,
             countryService: CountryService) => {
             underTest = new ConversionReportComponent( dateRangePickerService, momentService, localizationService,
                 fileService, checkboxService, checkboxFilterPipe, itemValuesPipe, merchantAccountService,
                 publisherAccountService, campaignService, siteService, reportService, googleChartsService,
-                categoryService, publisherAgencyService, permissionService, countryService );
+                categoryService, publisherAgencyService, countryService );
         } ) );
 
     it( 'Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -208,6 +200,7 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( underTest, 'initDateRangePicker' ).and.stub();
         spyOn( mockCheckboxService, 'initCheckboxesAllChecked' ).and.returnValue( checkboxes );
         spyOn( underTest, 'loadPublisherAgency' ).and.stub();
+        spyOn( underTest, 'getCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -220,6 +213,7 @@ describe( 'ConversionReportComponent Test', () => {
         expect( underTest.deviceTypes ).toEqual( checkboxes );
         expect( underTest.loadPublisherAgency ).toHaveBeenCalled();
         expect( underTest.selectedPublisherAgency ).toEqual( notSelectedItem );
+        expect( underTest.getCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
     } );
 
     it( 'Method toggleConversion SHOULD set correct data WHEN given difference value with selectedConversionIndex', () => {
@@ -528,6 +522,7 @@ describe( 'ConversionReportComponent Test', () => {
     it( 'Method showReport SHOULD set correct conversion data WHEN not occurred error', () => {
         // given
         const conditions = createConversionReportConditions();
+        const zoneId = 'Asia/Jakarta';
         setSelectedItems();
         spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
         spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
@@ -535,6 +530,7 @@ describe( 'ConversionReportComponent Test', () => {
         const conversionReports: ConversionReport[] = [new ConversionReport(), new ConversionReport()];
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.of( conversionReports ) );
         spyOn( underTest, 'setPage' ).and.stub();
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
 
         // when
         underTest.showReport();
@@ -548,7 +544,7 @@ describe( 'ConversionReportComponent Test', () => {
         verifyMockItemValuesPipeTransform();
         verifyMockCheckboxFilterPipeTransform();
         assertSelectedSearchConditions();
-        expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions );
+        expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions, zoneId );
     } );
 
     it( 'Method showReport SHOULD set correct conversion data WHEN not occurred error and isDirectDownload is set to true', () => {
@@ -559,7 +555,9 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
 
         const conversionReports: ConversionReport[] = [new ConversionReport(), new ConversionReport()];
+        const zoneId = 'Asia/Jakarta';
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.of( conversionReports ) );
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'setPage' ).and.stub();
         spyOn( underTest, 'exportConversionReportDataToCSV' ).and.stub();
         const isDirectDownload = true;
@@ -577,7 +575,7 @@ describe( 'ConversionReportComponent Test', () => {
         verifyMockItemValuesPipeTransform();
         verifyMockCheckboxFilterPipeTransform();
         assertSelectedSearchConditions();
-        expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions );
+        expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions, zoneId );
     } );
 
     it( 'Method showReport SHOULD set true on failed WHEN occurred error and error instance is Error', () => {
@@ -587,7 +585,9 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
         spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
         const error = new Error();
+        const zoneId = 'Asia/Jakarta';
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( error ) );
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'processError' ).and.callThrough();
 
         // when
@@ -599,7 +599,7 @@ describe( 'ConversionReportComponent Test', () => {
         verifyMockItemValuesPipeTransform();
         verifyMockCheckboxFilterPipeTransform();
         assertSelectedSearchConditions();
-        expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions );
+        expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions, zoneId );
         expect( underTest.processError ).toHaveBeenCalledWith( error );
     } );
 
@@ -610,8 +610,10 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
         spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
         const response = new Response( new ResponseOptions() );
+        const zoneId = 'Asia/Jakarta';
         response.status = 404;
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( response ) );
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'processError' ).and.callThrough();
 
         // when
@@ -623,19 +625,21 @@ describe( 'ConversionReportComponent Test', () => {
         verifyMockItemValuesPipeTransform();
         verifyMockCheckboxFilterPipeTransform();
         assertSelectedSearchConditions();
-        expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions );
+        expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions, zoneId );
         expect( underTest.processError ).toHaveBeenCalledWith( response );
     } );
 
     it( 'Method showReport SHOULD set true on failed WHEN occurred error and error instance is Response and error status is 500', () => {
         // given
         const conditions = createConversionReportConditions();
+        const zoneId = 'Asia/Jakarta';
         setSelectedItems();
         spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
         spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
         const response = new Response( new ResponseOptions() );
         response.status = 500;
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( response ) );
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'processError' ).and.callThrough();
 
         // when
@@ -647,7 +651,7 @@ describe( 'ConversionReportComponent Test', () => {
         verifyMockItemValuesPipeTransform();
         verifyMockCheckboxFilterPipeTransform();
         assertSelectedSearchConditions();
-        expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions );
+        expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions, zoneId );
         expect( underTest.processError ).toHaveBeenCalledWith( response );
     } );
 

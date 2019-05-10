@@ -52,6 +52,7 @@ export class BaseReportComponent {
     deviceType = deviceTypes;
     tablePageSizes = tablePageSizes;
     countries: Country[] = [];
+    selectedCountry: Country;
 
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
     hasMerchantChildren: boolean = hasMerchantChildren;
@@ -66,7 +67,6 @@ export class BaseReportComponent {
     hasSearchPublisherButton: boolean = hasSearchPublisherButton;
     hasSearchCampaignButton: boolean = hasSearchCampaignButton;
     hasSearchSiteButton: boolean = hasSearchSiteButton;
-    isAllCountryDataAccessPermitted: boolean = false;
 
     merchantElementId: string = merchantElementId;
     publisherElementId: string = publisherElementId;
@@ -85,7 +85,7 @@ export class BaseReportComponent {
     selectedSiteTypes: Item[] = [];
     selectedSiteCategories: Item[] = [];
     selectedCampaignCategories: Item[] = [];
-    selectedPublisherAgency : Item;
+    selectedPublisherAgency: Item;
 
     merchantNames: Item[] = [];
     publisherNames: Item[] = [];
@@ -105,36 +105,34 @@ export class BaseReportComponent {
     selectedCountryCode: string = "";
 
     constructor( protected localizationService: LocalizationService,
-                 protected fileService: FileService,
-                 protected merchantAccountService: MerchantAccountService,
-                 protected publisherAccountService: PublisherAccountService,
-                 protected campaignService: CampaignService,
-                 protected siteService: SiteService,
-                 protected reportService: ReportService,
-                 protected googleChartsService: GoogleChartsService,
-                 protected categoryService: CategoryService,
-                 protected checkboxService: CheckboxService,
-                 protected publisherAgencyService: PublisherAgencyService,
-                 protected permissionService: PermissionService,
-                 protected countryService: CountryService) {
+        protected fileService: FileService,
+        protected merchantAccountService: MerchantAccountService,
+        protected publisherAccountService: PublisherAccountService,
+        protected campaignService: CampaignService,
+        protected siteService: SiteService,
+        protected reportService: ReportService,
+        protected googleChartsService: GoogleChartsService,
+        protected categoryService: CategoryService,
+        protected checkboxService: CheckboxService,
+        protected publisherAgencyService: PublisherAgencyService,
+        protected countryService: CountryService ) {
     }
 
-    checkAllCountryDataAccessPermitted(): void {
+    getCountriesAndSetDefaultSelectedCountryCode(): void {
         this.isLoading = true;
         const countriesIndex: number = 0;
-        const isAccessDataPermittedIndex: number = 1;
-        forkJoin( [ this.countryService.getCountries(), this.permissionService.isAllCountryDataAccessPermitted() ] )
+        const countryCodeIndex: number = 1;
+        forkJoin( [this.countryService.getCountries(), this.countryService.getStaffCountryCode()] )
             .subscribe(
-                responseData => {
-                    this.countries = responseData[ countriesIndex ];
-                    this.isAllCountryDataAccessPermitted = JSON.parse( responseData[ isAccessDataPermittedIndex ] );
-                    this.selectedCountryCode = this.isAllCountryDataAccessPermitted ? this.getDefaultCountryCode() : "";
-                    this.isLoading = false;
-                },
-                error => {
-                    this.isFailed = true;
-                    this.isLoading = false;
-                }
+            ( responseData: any[] ) => {
+                this.countries = responseData[countriesIndex];
+                this.selectedCountryCode = responseData[countryCodeIndex];
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
             )
     }
 
@@ -145,53 +143,53 @@ export class BaseReportComponent {
     loadMerchants( inputCondition: string ): void {
         this.isLoading = true;
         this.merchantAccountService.getMerchantAccounts( inputCondition )
-        .subscribe( merchantNames => {
-            this.merchantNames = merchantNames;
-            this.isLoading = false;
-        },
-        error => {
-            this.isFailed = true;
-            this.isLoading = false;
-        } );
+            .subscribe( merchantNames => {
+                this.merchantNames = merchantNames;
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            });
     }
 
     loadPublishers( inputCondition: string ): void {
         this.isLoading = true;
         this.publisherAccountService.getPublisherAccounts( inputCondition )
-        .subscribe( publisherNames => {
-            this.publisherNames = publisherNames;
-            this.isLoading = false;
-        },
-        error => {
-            this.isFailed = true;
-            this.isLoading = false;
-        } );
+            .subscribe( publisherNames => {
+                this.publisherNames = publisherNames;
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            });
     }
 
     loadCampaigns( inputCondition: string ): void {
         this.isLoading = true;
         this.campaignService.getCampaigns( inputCondition )
-        .subscribe( campaignNames => {
-            this.campaignNames = campaignNames;
-            this.isLoading = false;
-        },
-        error => {
-            this.isFailed = true;
-            this.isLoading = false;
-        } );
+            .subscribe( campaignNames => {
+                this.campaignNames = campaignNames;
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            });
     }
 
     loadSites( inputCondition: string ): void {
         this.isLoading = true;
         this.siteService.getSites( inputCondition )
-        .subscribe( siteNames => {
-            this.siteNames = siteNames;
-            this.isLoading = false;
-        },
-        error => {
-            this.isFailed = true;
-            this.isLoading = false;
-        } );
+            .subscribe( siteNames => {
+                this.siteNames = siteNames;
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            });
     }
 
     loadSiteTypes(): void {
@@ -206,7 +204,7 @@ export class BaseReportComponent {
     loadCategories(): void {
         this.categoryService.getCategories().subscribe( categories => {
             this.categories = categories;
-        } );
+        });
     }
 
     loadCampaignTypes(): void {
@@ -226,22 +224,18 @@ export class BaseReportComponent {
     }
 
     loadPublisherAgency(): void {
-        this.publisherAgencyForSelector.push(notSelectedItem);
+        this.publisherAgencyForSelector.push( notSelectedItem );
         this.publisherAgencyService.getPublisherAgencies()
             .subscribe(( publisherAgencies: Item[] ) => {
-                this.publisherAgencyForSelector = 
+                this.publisherAgencyForSelector =
                     this.publisherAgencyForSelector.concat(
-                            publisherAgencies.map(
-                                    item => new Item(item.name, item.value)));
+                        publisherAgencies.map(
+                            item => new Item( item.name, item.value ) ) );
                 this.isLoading = false;
-        }, error => { 
-            this.isFailed = true;
-            this.isLoading = false;
-        });
-    }
-
-    getDefaultCountryCode() {
-        return env.defaultSelectedCountryCode;
+            }, error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            });
     }
 
     translateSiteTypeNames(): void {
@@ -293,19 +287,23 @@ export class BaseReportComponent {
         this.reportService.roundNumericReportData( reportToExport, fractionalDigitCountInExportedReport );
 
         let localizationParameters: { [key: string]: string } = {};
-        localizationParameters [ periodExportLocalizationNames.periodFrom ] = periodFrom;
-        localizationParameters [ periodExportLocalizationNames.periodTo ] = periodTo;
+        localizationParameters[periodExportLocalizationNames.periodFrom] = periodFrom;
+        localizationParameters[periodExportLocalizationNames.periodTo] = periodTo;
 
         this.localizationService.localizeWithParameters( exportFileName, localizationParameters ).subscribe(
             fileName => {
                 this.fileService.downloadCSVFile( reportToExport, fileName );
-            } );
+            });
     }
 
     processError( error: any ): void {
-        if ( !(error instanceof Response) || error.status != ResponseStatusCodes.notFound ) {
+        if ( !( error instanceof Response ) || error.status != ResponseStatusCodes.notFound ) {
             this.isFailed = true;
         }
         this.isLoading = false;
+    }
+
+    findZoneId(): string {
+        return this.countries.filter( country => country.code === this.selectedCountryCode )[0].zoneId;
     }
 }

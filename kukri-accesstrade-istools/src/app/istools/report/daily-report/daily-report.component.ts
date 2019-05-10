@@ -19,7 +19,6 @@ import {
     LocalizationService,
     MerchantAccountService,
     MomentService,
-    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
@@ -35,7 +34,7 @@ import {
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
 
-@Component({
+@Component( {
     selector: 'app-daily-report',
     templateUrl: './daily-report.component.html'
 })
@@ -57,31 +56,30 @@ export class DailyReportComponent extends DateBasedReportComponent {
     conversionStatuses: Checkbox[] = [];
 
     constructor(
-            dateRangePickerService: DateRangePickerService,
-            momentService: MomentService,
-            protected localizationService: LocalizationService,
-            protected fileService: FileService,
-            protected checkboxService: CheckboxService,
-            protected checkboxFilterPipe: CheckboxFilterPipe,
-            protected itemValuesPipe: ItemValuesPipe,
-            protected merchantAccountService: MerchantAccountService,
-            protected publisherAccountService: PublisherAccountService,
-            protected campaignService: CampaignService,
-            protected siteService: SiteService,
-            protected reportService: ReportService,
-            protected googleChartsService: GoogleChartsService,
-            protected categoryService: CategoryService,
-            protected publisherAgencyService: PublisherAgencyService,
-            protected permissionService: PermissionService,
-            protected countryService: CountryService) {
+        dateRangePickerService: DateRangePickerService,
+        momentService: MomentService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService,
+        protected checkboxService: CheckboxService,
+        protected checkboxFilterPipe: CheckboxFilterPipe,
+        protected itemValuesPipe: ItemValuesPipe,
+        protected merchantAccountService: MerchantAccountService,
+        protected publisherAccountService: PublisherAccountService,
+        protected campaignService: CampaignService,
+        protected siteService: SiteService,
+        protected reportService: ReportService,
+        protected googleChartsService: GoogleChartsService,
+        protected categoryService: CategoryService,
+        protected publisherAgencyService: PublisherAgencyService,
+        protected countryService: CountryService ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
-                merchantAccountService, publisherAccountService, campaignService,
-                siteService, reportService, googleChartsService, categoryService,
-                checkboxService, publisherAgencyService, permissionService, countryService );
+            merchantAccountService, publisherAccountService, campaignService,
+            siteService, reportService, googleChartsService, categoryService,
+            checkboxService, publisherAgencyService, countryService );
     }
 
     ngOnInit(): void {
-        this.checkAllCountryDataAccessPermitted();
+        this.getCountriesAndSetDefaultSelectedCountryCode();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
@@ -104,25 +102,25 @@ export class DailyReportComponent extends DateBasedReportComponent {
         this.conditions = Object.assign( this.conditions, {
             selectedCountryCode: this.selectedCountryCode,
             selectedStatuses:
-                this.checkboxFilterPipe.transform( this.conversionStatuses ),
+            this.checkboxFilterPipe.transform( this.conversionStatuses ),
             selectedCampaignTypes:
-                this.checkboxFilterPipe.transform( this.campaignTypes ),
+            this.checkboxFilterPipe.transform( this.campaignTypes ),
             selectedCampaignStatuses:
-                this.checkboxFilterPipe.transform( this.campaignStatuses ),
+            this.checkboxFilterPipe.transform( this.campaignStatuses ),
             selectedPublisherIds:
-                this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator ),
+            this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator ),
             selectedMerchantIds:
-                this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator ),
+            this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator ),
             selectedSiteIds:
-                this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator ),
+            this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator ),
             selectedSiteTypes:
-                this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator ),
+            this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator ),
             selectedSiteCategories:
-                this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator ),
+            this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator ),
             selectedCampaignIds:
-                this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator ),
+            this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator ),
             selectedCampaignCategories:
-                this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator )
+            this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator )
         });
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
@@ -131,10 +129,11 @@ export class DailyReportComponent extends DateBasedReportComponent {
             this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConfirmationDate;
         }
 
-        this.reportService.getDailyReport( this.conditions ).subscribe(
+        this.reportService.getDailyReport( this.conditions, this.findZoneId() ).subscribe(
             ( dailyReport: DailyReport ) => {
                 this.reportItems = dailyReport.reportItems;
                 this.summary = dailyReport.summary;
+                this.currencyCode = dailyReport.currency;
                 this.isLoading = false;
 
                 this.drawTable();
@@ -147,14 +146,14 @@ export class DailyReportComponent extends DateBasedReportComponent {
         );
     }
 
-    exportDailyReportToCSV() : void {
+    exportDailyReportToCSV(): void {
         this.summary.date = this.localizationService.localize( 'TOTAL' ) + ':';
         this.exportTableToCSV( this.reportItems.concat( this.summary ), this.dailyReportTableColumnNames,
-                this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.dailyReport);
+            this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.dailyReport );
     }
 
     toggleConversion( targetConversionIndex: string ): void {
-        if (this.selectedConversionIndex != targetConversionIndex) {
+        if ( this.selectedConversionIndex != targetConversionIndex ) {
             this.selectedConversionIndex = targetConversionIndex;
         } else {
             this.selectedConversionIndex = '';

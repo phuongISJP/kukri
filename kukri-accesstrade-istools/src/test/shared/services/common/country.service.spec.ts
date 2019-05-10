@@ -6,6 +6,9 @@ import { Observable } from "rxjs/Observable";
 export class MockApiService {
     getDataAndExtractDataWithoutJwt() {
     }
+
+    getPlainText() {
+    }
 }
 
 describe( 'CheckboxService Test', () => {
@@ -25,11 +28,27 @@ describe( 'CheckboxService Test', () => {
 
     it( 'Method getCountries SHOULD return all countries WHEN called', () => {
         // given
-        let expected: string = "All Countries";
+        const expected: string = "All Countries";
         spyOn( mockApiService, 'getDataAndExtractDataWithoutJwt' ).and.returnValue( Observable.of( "All Countries" ) );
 
         // when
         let actual = underTest.getCountries();
+
+        // then
+        actual.subscribe(
+            value => {
+                expect( value ).toBe( expected );
+            }
+        )
+    } );
+
+    it( 'Method getStaffCountryCode SHOULD return correct country code WHEN called', () => {
+        // given
+        const expected: string = "CountryCode";
+        spyOn( mockApiService, 'getPlainText' ).and.returnValue( Observable.of( expected ) );
+
+        // when
+        let actual = underTest.getStaffCountryCode();
 
         // then
         actual.subscribe(

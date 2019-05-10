@@ -10,7 +10,6 @@ import {
     GoogleChartsService,
     LocalizationService,
     MerchantAccountService,
-    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
@@ -54,18 +53,15 @@ class MockCategoryService {
 class MockPublisherAgencyService {
 };
 
-class MockPermissionService {
-
-    isAllCountryDataAccessPermitted() {
-    }
-}
-
 class MockCountryService {
     getCountries() {
     }
+
+    getStaffCountryCode() {
+    }
 }
 
-const countries = Observable.of( [ { code: "ID", name: "Indonesia" }, { code: "MY", name: "Malaysia" } ] );
+const countries = [ { code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" }, { code: "MY", name: "Malaysia", zoneId: "Asia/Kuala_Lumpur" } ];
 
 describe( 'CampaignReportComponent Test', () => {
     let underTest: BaseReportComponent;
@@ -80,7 +76,6 @@ describe( 'CampaignReportComponent Test', () => {
     const mockGoogleChartsService = new MockGoogleChartsService();
     const mockCategoryService = new MockCategoryService();
     const mockPublisherAgencyService = new MockPublisherAgencyService();
-    const mockPermissionService = new MockPermissionService();
     const mockCountryService = new MockCountryService();
 
     beforeEach( () => {
@@ -100,7 +95,6 @@ describe( 'CampaignReportComponent Test', () => {
                 { provide: GoogleChartsService, useValue: mockGoogleChartsService },
                 { provide: CategoryService, useValue: mockCategoryService },
                 { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
-                { provide: PermissionService, useValue: mockPermissionService },
                 { provide: CountryService, useValue: mockCountryService },
             ]
         } );
@@ -110,7 +104,7 @@ describe( 'CampaignReportComponent Test', () => {
             FileService, CheckboxService,
             MerchantAccountService, PublisherAccountService,
             CampaignService, SiteService, ReportService, GoogleChartsService,
-            CategoryService, PublisherAgencyService, PermissionService, CountryService ],
+            CategoryService, PublisherAgencyService, CountryService ],
         ( localizationService: LocalizationService,
           fileService: FileService,
           checkboxService: CheckboxService,
@@ -122,56 +116,66 @@ describe( 'CampaignReportComponent Test', () => {
           googleChartsService: GoogleChartsService,
           categoryService: CategoryService,
           publisherAgencyService: PublisherAgencyService,
-          permissionService: PermissionService,
           countryService: CountryService ) => {
             underTest = new BaseReportComponent( localizationService, fileService, merchantAccountService,
                 publisherAccountService, campaignService, siteService, reportService, googleChartsService,
-                categoryService, checkboxService, publisherAgencyService, permissionService, countryService );
+                categoryService, checkboxService, publisherAgencyService, countryService );
         } ) );
 
-    it( "Method checkAllCountryDataAccessPermitted SHOULD set correct values for some variables WHEN staff has global data access permission", () => {
+    it( "Method getCountriesAndSetDefaultSelectedCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled", () => {
+        // given
+        underTest.isCountrySelectionEnabled = true;
+        const countryCode: string = "countryCode";
+        spyOn( mockCountryService, "getCountries" ).and.returnValue( Observable.of( countries ) );
+        spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( Observable.of( countryCode ) );
+
         // when
-        spyOn( underTest, "getDefaultCountryCode").and.returnValue("ID");
-        spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
-        spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( Observable.of( true ) );
-        underTest.checkAllCountryDataAccessPermitted();
+        underTest.getCountriesAndSetDefaultSelectedCountryCode();
 
         // then
-        expect( mockCountryService.getCountries ).toHaveBeenCalledTimes( 1 );
-        expect( mockPermissionService.isAllCountryDataAccessPermitted ).toHaveBeenCalledTimes( 1 );
-        expect( underTest.isAllCountryDataAccessPermitted ).toBe( true );
-        expect( underTest.selectedCountryCode ).toBe( "ID" );
+        expect( underTest.selectedCountryCode ).toBe( "countryCode" );
+        expect( underTest.countries ).toEqual( countries );
     } );
 
-    it( "Method checkAllCountryDataAccessPermitted SHOULD set correct values for some variables WHEN staff does not have global data access permission", () => {
+    it( "Method getCountriesAndSetDefaultSelectedCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is not enabled", () => {
         // given
-        spyOn( underTest, "getDefaultCountryCode").and.returnValue("ID");
-        spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
-        spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( Observable.of( false ) );
+        underTest.isCountrySelectionEnabled = false;
+        const countryCode: string = "";
+        spyOn( mockCountryService, "getCountries" ).and.returnValue( Observable.of( countries ) );
+        spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( Observable.of( countryCode ) );
 
         // when
-        underTest.checkAllCountryDataAccessPermitted();
+        underTest.getCountriesAndSetDefaultSelectedCountryCode();
 
         // then
-        expect( mockCountryService.getCountries ).toHaveBeenCalledTimes( 1 );
-        expect( mockPermissionService.isAllCountryDataAccessPermitted ).toHaveBeenCalledTimes( 1 );
-        expect( underTest.isAllCountryDataAccessPermitted ).toBe( false );
+        expect( underTest.selectedCountryCode ).toBe( "" );
+        expect( underTest.countries ).toEqual( countries );
+    } );
+
+    it( "Method getCountriesAndSetDefaultSelectedCountryCode SHOULD set correct values for some variables WHEN error occurs", () => {
+        // given
+        spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
+        spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( Observable.throw( new Error() ) );
+
+        // when
+        underTest.getCountriesAndSetDefaultSelectedCountryCode();
+
+        // then
+        expect( underTest.isFailed ).toBe( true );
+        expect( underTest.countries ).toEqual( [] );
         expect( underTest.selectedCountryCode ).toBe( "" );
     } );
-
-    it( "Method checkAllCountryDataAccessPermitted SHOULD handle error correctly WHEN error occurs", () => {
+    
+    it( "Method findZoneId SHOULD return correct zoneId WHEN selected country code exists", () => {
         // given
-        spyOn( underTest, "getDefaultCountryCode").and.returnValue("ID");
-        spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
-        spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( Observable.throw( new Error() ) );
+        const zoneId: string = "Asia/Jakarta";
+        underTest.countries = countries;
+        underTest.selectedCountryCode = "ID";
 
         // when
-        underTest.checkAllCountryDataAccessPermitted();
+        let expected = underTest.findZoneId();
 
         // then
-        expect( mockCountryService.getCountries ).toHaveBeenCalledTimes( 1 );
-        expect( mockPermissionService.isAllCountryDataAccessPermitted ).toHaveBeenCalledTimes( 1 );
-        expect( underTest.isAllCountryDataAccessPermitted ).toBe( false );
-        expect( underTest.selectedCountryCode ).toBe( "" );
-    } );
+        expect( zoneId ).toEqual( expected );
+    });
 } );

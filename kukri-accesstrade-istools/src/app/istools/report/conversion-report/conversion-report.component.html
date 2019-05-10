@@ -7,6 +7,17 @@
             <hr>
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                 <div class="row">
+                    <div class="form-group" *ngIf="isCountrySelectionEnabled">
+                        <label class="col-sm-1 control-label">{{"Country" | translate}}</label>
+                        <div class="col-sm-11 control-label">
+                            <div class="col-sm-12 ui-radio ui-radio-success text-left">
+                                <label class="ui-radio-inline" *ngFor="let country of countries">
+                                    <input type="radio" name="selectedCountry" value="{{country.code}}" [(ngModel)]="selectedCountryCode">
+                                    <span>{{country.name | translate}}</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Period" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">

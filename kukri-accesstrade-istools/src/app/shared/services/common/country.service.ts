@@ -11,4 +11,12 @@ export class CountryService {
     getCountries(): Observable<Country[]> {
         return this.apiService.getDataAndExtractDataWithoutJwt( '/countries' );
     }
+
+    getStaffCountryCode(): Observable<string> {
+        return this.apiService.getPlainText( '/v1/staff/country/country-code' );
+    }
+
+    getActiveCountries(): Observable<Country[]> {
+        return this.apiService.getDataAndExtractDataWithoutJwt( '/countries/active' );
+    }
 }

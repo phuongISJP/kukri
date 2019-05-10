@@ -10,7 +10,6 @@ import {
     LocalizationService,
     MerchantAccountService,
     MomentService,
-    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
@@ -38,7 +37,7 @@ import { CheckboxFilterPipe, ItemValuesPipe } from "../../../shared/pipes/";
 
 @Component( {
     templateUrl: 'site-report.component.html'
-} )
+})
 
 export class SiteReportComponent extends DateBasedReportComponent {
     conditions: SiteReportConditions;
@@ -55,30 +54,29 @@ export class SiteReportComponent extends DateBasedReportComponent {
     currentPageSize: number;
 
     constructor( protected dateRangePickerService: DateRangePickerService,
-                 protected momentService: MomentService,
-                 protected localizationService: LocalizationService,
-                 protected fileService: FileService,
-                 protected checkboxFilterPipe: CheckboxFilterPipe,
-                 protected merchantAccountService: MerchantAccountService,
-                 protected publisherAccountService: PublisherAccountService,
-                 protected campaignService: CampaignService,
-                 protected siteService: SiteService,
-                 protected reportService: ReportService,
-                 protected googleChartsService: GoogleChartsService,
-                 protected categoryService: CategoryService,
-                 protected checkboxService: CheckboxService,
-                 protected publisherAgencyService: PublisherAgencyService,
-                 private itemValuesPipe: ItemValuesPipe,
-                 protected permissionService: PermissionService,
-                 protected countryService: CountryService) {
+        protected momentService: MomentService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService,
+        protected checkboxFilterPipe: CheckboxFilterPipe,
+        protected merchantAccountService: MerchantAccountService,
+        protected publisherAccountService: PublisherAccountService,
+        protected campaignService: CampaignService,
+        protected siteService: SiteService,
+        protected reportService: ReportService,
+        protected googleChartsService: GoogleChartsService,
+        protected categoryService: CategoryService,
+        protected checkboxService: CheckboxService,
+        protected publisherAgencyService: PublisherAgencyService,
+        private itemValuesPipe: ItemValuesPipe,
+        protected countryService: CountryService ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
             siteService, reportService, googleChartsService, categoryService, checkboxService,
-            publisherAgencyService, permissionService, countryService );
+            publisherAgencyService, countryService );
     }
 
     ngOnInit(): void {
-        this.checkAllCountryDataAccessPermitted();
+        this.getCountriesAndSetDefaultSelectedCountryCode();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.loadSiteTypes();
@@ -93,7 +91,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
     showReport() {
         this.isLoading = true;
         this.isFailed = false;
-        this.conditions = Object.assign(this.conditions, {
+        this.conditions = Object.assign( this.conditions, {
             selectedCountryCode: this.selectedCountryCode,
             selectedStatuses: this.checkboxFilterPipe.transform( this.conversionStatuses ),
             selectedPublishers: this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator ),
@@ -105,18 +103,19 @@ export class SiteReportComponent extends DateBasedReportComponent {
             selectedCampaignTypes: this.checkboxFilterPipe.transform( this.campaignTypes ),
             selectedCampaignCategories: this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator ),
             selectedCampaignStatuses: this.checkboxFilterPipe.transform( this.campaignStatuses )
-        }); 
+        });
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.siteReportTableColumnNames = reportHeaderByConversionDate;
         } else {
             this.siteReportTableColumnNames = reportHeaderByConfirmationDate;
         }
 
-        this.reportService.getSiteReport( this.conditions ).subscribe(
+        this.reportService.getSiteReport( this.conditions, this.findZoneId() ).subscribe(
             ( report: SiteReport ) => {
                 this.isLoading = false;
                 this.reportItems = report.reportItems;
                 this.summary = report.summary;
+                this.currencyCode = report.currency;
                 this.concatenatePublisherName();
                 this.drawTable();
             },
@@ -131,7 +130,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
 
     drawTable(): void {
         this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.siteReportTableColumnNames );
-        this.tableOptions.options[ 'frozenColumns' ] = 2;
+        this.tableOptions.options['frozenColumns'] = 2;
         this.currentPageSize = this.tableOptions.options.pageSize;
     }
 
@@ -161,6 +160,6 @@ export class SiteReportComponent extends DateBasedReportComponent {
             let firstName: string = item.publisherFirstName ? item.publisherFirstName : "";
             let lastName: string = item.publisherLastName ? item.publisherLastName : "";
             item.publisherName = firstName + ' ' + lastName;
-        } );
+        });
     }
 }

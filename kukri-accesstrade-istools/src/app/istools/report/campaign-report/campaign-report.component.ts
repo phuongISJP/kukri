@@ -19,7 +19,6 @@ import {
     LocalizationService,
     MerchantAccountService,
     MomentService,
-    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
@@ -35,7 +34,7 @@ import {
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
 
-@Component({
+@Component( {
     selector: 'app-campaign-report',
     templateUrl: './campaign-report.component.html'
 })
@@ -58,31 +57,30 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     conversionStatuses: Checkbox[] = [];
 
     constructor(
-            dateRangePickerService: DateRangePickerService,
-            momentService: MomentService,
-            protected localizationService: LocalizationService,
-            protected fileService: FileService,
-            protected checkboxService: CheckboxService,
-            protected checkboxFilterPipe: CheckboxFilterPipe,
-            protected merchantAccountService: MerchantAccountService,
-            protected publisherAccountService: PublisherAccountService,
-            protected campaignService: CampaignService,
-            protected siteService: SiteService,
-            protected reportService: ReportService,
-            protected googleChartsService: GoogleChartsService,
-            protected categoryService: CategoryService,
-            protected publisherAgencyService: PublisherAgencyService,
-            private itemValuesPipe: ItemValuesPipe,
-            protected permissionService: PermissionService,
-            protected countryService: CountryService) {
+        dateRangePickerService: DateRangePickerService,
+        momentService: MomentService,
+        protected localizationService: LocalizationService,
+        protected fileService: FileService,
+        protected checkboxService: CheckboxService,
+        protected checkboxFilterPipe: CheckboxFilterPipe,
+        protected merchantAccountService: MerchantAccountService,
+        protected publisherAccountService: PublisherAccountService,
+        protected campaignService: CampaignService,
+        protected siteService: SiteService,
+        protected reportService: ReportService,
+        protected googleChartsService: GoogleChartsService,
+        protected categoryService: CategoryService,
+        protected publisherAgencyService: PublisherAgencyService,
+        private itemValuesPipe: ItemValuesPipe,
+        protected countryService: CountryService ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
-                merchantAccountService, publisherAccountService, campaignService,
-                siteService, reportService, googleChartsService, categoryService,
-                checkboxService, publisherAgencyService, permissionService, countryService );
+            merchantAccountService, publisherAccountService, campaignService,
+            siteService, reportService, googleChartsService, categoryService,
+            checkboxService, publisherAgencyService, countryService );
     }
 
     ngOnInit(): void {
-        this.checkAllCountryDataAccessPermitted();
+        this.getCountriesAndSetDefaultSelectedCountryCode();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
@@ -120,10 +118,11 @@ export class CampaignReportComponent extends DateBasedReportComponent {
             this.campaignReportTableColumnNames = campaignReportTableColumnNamesByConfirmationDate;
         }
 
-        this.reportService.getCampaignReport( this.conditions ).subscribe(
-            (campaignReport: CampaignReport) => {
+        this.reportService.getCampaignReport( this.conditions, this.findZoneId() ).subscribe (
+            ( campaignReport: CampaignReport ) => {
                 this.reportItems = campaignReport.reportItems;
                 this.summary = campaignReport.summary;
+                this.currencyCode = campaignReport.currency;
                 this.isLoading = false;
 
                 this.drawTable();
@@ -136,14 +135,14 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         );
     }
 
-    exportCampaignReportToCSV() : void {
+    exportCampaignReportToCSV(): void {
         this.summary.campaignId = this.localizationService.localize( 'TOTAL' ) + ':';
         this.exportTableToCSV( this.reportItems.concat( this.summary ), this.campaignReportTableColumnNames,
-                this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.campaignReport );
+            this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.campaignReport );
     }
 
     toggleConversion( targetConversionIndex: string ): void {
-        if (this.selectedConversionIndex != targetConversionIndex) {
+        if ( this.selectedConversionIndex != targetConversionIndex ) {
             this.selectedConversionIndex = targetConversionIndex;
         } else {
             this.selectedConversionIndex = '';

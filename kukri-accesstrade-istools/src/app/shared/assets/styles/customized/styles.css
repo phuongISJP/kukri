@@ -15,7 +15,7 @@
 }
 .theme-zero .ui-toggle label > input + span,
 .theme-zero .ui-toggle label > input + i {
-  background-color: #3f51b5;
+  background-color: #4CAF50;
 }
 .theme-zero .main-container .nav-wrap .site-nav .nav-list li.active a {
   background: #3f51b5; color: #fff;
@@ -559,6 +559,26 @@ pre.pre-wrapped {
 .overflow-auto {
   overflow:auto;
 }
+.padding-top-7 {
+  padding-top: 7px;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.cursor-default {
+    cursor: default !important;
+}
+.ql-editor {
+  min-height: 200px;
+  padding-bottom: 1rem;
+}
+.no-padding {
+    padding: 0;
+}
+input.disabled-input[disabled] {
+    background-color: transparent;
+    cursor: default;
+}
 
 /*================== START - Hide left menu for kukri insight. ==================*/
 #app .main-container .content-container.nav-expand {
@@ -570,3 +590,9 @@ pre.pre-wrapped {
     display: none;
 }
 /*===================== END - Hide left menu for kukri insight. =====================*/
+
+@media screen and (max-width: 991px) {
+    .sm-no-padding {
+        padding: 0;
+    }
+}
