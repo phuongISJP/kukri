@@ -38,20 +38,4 @@ describe( 'FieldMappingService Test', () => {
             }
         )
     } );
-
-    it( 'Method getDefaultFieldMappingSetting SHOULD return correct data WHEN called', () => {
-        // given
-        let expected = "data";
-        spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of( "data" ) );
-
-        // when
-        let actual = underTest.getDefaultFieldMappingSetting();
-
-        // then
-        actual.subscribe(
-            data => {
-                expect( data ).toBe( expected );
-            }
-        )
-    } );
 } );

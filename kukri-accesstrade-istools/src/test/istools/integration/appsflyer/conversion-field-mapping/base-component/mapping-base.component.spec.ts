@@ -1,14 +1,14 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { Observable } from "rxjs/Observable";
 import { ActivatedRoute } from "@angular/router";
+import { Response, ResponseOptions } from "@angular/http";
 import { MappingBaseComponent } from "../../../../../../app/istools/";
 import {
     CampaignService,
     FieldMappingService,
     PermissionService
 } from "../../../../../../app/shared/services/";
-import { FieldMappingSettingItem } from "../../../../../../app/shared/models/integration/";
-import { Response, ResponseOptions } from "@angular/http";
+import { defaultFieldMapping, FieldMappingSetting } from "../../../../../../app/shared/";
 
 class MockActivatedRoute {
     params: Observable<any> = null;
@@ -36,6 +36,11 @@ class MockPermissionService {
     }
 }
 
+class MockFieldMappingSetting {
+    constructor() {
+    }
+}
+
 describe( 'Component: MappingBaseComponent test', () => {
 
     let underTest: MappingBaseComponent;
@@ -43,6 +48,7 @@ describe( 'Component: MappingBaseComponent test', () => {
     const mockCampaignService = new MockCampaignService();
     const mockFieldMappingService = new MockFieldMappingService();
     const mockPermissionService = new MockPermissionService();
+    const mockFieldMappingSetting = new MockFieldMappingSetting();
     let mockActivatedParameter: ActivatedRoute;
     let mockCampaignParameter: CampaignService;
     let mockFieldMappingParameter: FieldMappingService;
@@ -55,7 +61,8 @@ describe( 'Component: MappingBaseComponent test', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: FieldMappingService, useValue: mockFieldMappingService },
-                { provide: PermissionService, useValue: mockPermissionService }
+                { provide: PermissionService, useValue: mockPermissionService },
+                { provide: FieldMappingSetting, useValue: mockFieldMappingSetting }
             ]
         } )
     } );
@@ -91,7 +98,6 @@ describe( 'Component: MappingBaseComponent test', () => {
         underTest.isNew = true;
         mockActivatedParameter.params = Observable.of( urlParams );
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( Observable.of( 'campaignName' ) );
-        spyOn( underTest, 'setFieldMappingItemsDefault' ).and.stub();
         spyOn( underTest, 'setFieldMappingItems' ).and.stub();
 
         // when
@@ -103,7 +109,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.errorMessage ).toBe( '' );
         expect( underTest.campaignName ).toBe( 'campaignName' );
         expect( underTest.campaignId ).toBe( 123 );
-        expect( underTest.setFieldMappingItemsDefault ).toHaveBeenCalled();
+        expect( underTest.fieldMappingItems ).toBe( defaultFieldMapping );
         expect( underTest.setFieldMappingItems ).not.toHaveBeenCalled();
     } );
 
@@ -113,7 +119,6 @@ describe( 'Component: MappingBaseComponent test', () => {
         underTest.isNew = false;
         mockActivatedParameter.params = Observable.of( urlParams );
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( Observable.of( 'campaignName' ) );
-        spyOn( underTest, 'setFieldMappingItemsDefault' ).and.stub();
         spyOn( underTest, 'setFieldMappingItems' ).and.stub();
 
         // when
@@ -126,7 +131,6 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.campaignName ).toBe( 'campaignName' );
         expect( underTest.campaignId ).toBe( 123 );
         expect( underTest.setFieldMappingItems ).toHaveBeenCalled();
-        expect( underTest.setFieldMappingItemsDefault ).not.toHaveBeenCalled();
     } );
 
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number but getting campaign by id get error ', () => {
@@ -151,13 +155,7 @@ describe( 'Component: MappingBaseComponent test', () => {
     it( 'Method setFieldMappingItems SHOULD set correct field mapping items WHEN field mapping setting items found', () => {
         // given
         underTest.campaignId = 123;
-        let fieldMappingItems: FieldMappingSettingItem[] = [ {
-            'conversionField': 'conversionField',
-            'fieldName': 'fieldName',
-            'splitValues': false,
-            'separator': 's',
-            'targetIndex': 1
-        } ];
+        let fieldMappingItems: FieldMappingSetting = new FieldMappingSetting();
         spyOn( mockFieldMappingService, 'getFieldMappingSetting' ).and.returnValue( Observable.of( fieldMappingItems ) );
 
         // when
@@ -168,54 +166,17 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.fieldMappingItems ).toBe( fieldMappingItems );
     } );
 
-    it( 'Method setFieldMappingItems SHOULD set correct field mapping items WHEN error occurred', () => {
+    it( 'Method setFieldMappingItems SHOULD set field mapping to be null WHEN error occurred', () => {
         // given
-        let expectedErrorMessage = ` Please try again. <br><br>{"errorMessage": "A request has been sent to but has failed"}`
-        let errorResponse = getErrorResponse( "A request has been sent to but has failed" );
         underTest.campaignId = 123;
-        spyOn( mockFieldMappingService, 'getFieldMappingSetting' ).and.returnValue( Observable.throw( errorResponse ) );
+        spyOn( mockFieldMappingService, 'getFieldMappingSetting' ).and.returnValue( Observable.throw( "error" ) );
 
         // when
         underTest.setFieldMappingItems();
 
         // then
         expect( underTest.isLoading ).toBe( false );
-        expect( underTest.errorMessage ).toBe( expectedErrorMessage );
-    } );
-
-    it( 'Method setFieldMappingItemsDefault SHOULD set correct field mapping items WHEN field mapping setting items found', () => {
-        // given
-        underTest.campaignId = 123;
-        let fieldMappingItems: FieldMappingSettingItem[] = [ {
-            'conversionField': 'conversionField',
-            'fieldName': 'fieldName',
-            'splitValues': false,
-            'separator': 's',
-            'targetIndex': 1
-        } ];
-        spyOn( mockFieldMappingService, 'getDefaultFieldMappingSetting' ).and.returnValue( Observable.of( fieldMappingItems ) );
-
-        // when
-        underTest.setFieldMappingItemsDefault();
-
-        // then
-        expect( underTest.isLoading ).toBe( false );
-        expect( underTest.fieldMappingItems ).toBe( fieldMappingItems );
-    } );
-
-    it( 'Method setFieldMappingItemsDefault SHOULD set correct field mapping items WHEN error occurred', () => {
-        // given
-        let expectedErrorMessage = ` Please try again. <br><br>{"errorMessage": "A request has been sent to but has failed"}`
-        let errorResponse = getErrorResponse( "A request has been sent to but has failed" );
-        underTest.campaignId = 123;
-        spyOn( mockFieldMappingService, 'getDefaultFieldMappingSetting' ).and.returnValue( Observable.throw( errorResponse ) );
-
-        // when
-        underTest.setFieldMappingItemsDefault();
-
-        // then
-        expect( underTest.isLoading ).toBe( false );
-        expect( underTest.errorMessage ).toBe( expectedErrorMessage );
+        expect( underTest.fieldMappingItems ).toBe( null );
     } );
 } );
 

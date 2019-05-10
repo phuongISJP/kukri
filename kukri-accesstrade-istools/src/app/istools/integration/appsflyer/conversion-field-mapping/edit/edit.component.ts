@@ -14,7 +14,7 @@ import { MappingBaseComponent } from "../base-component/mapping-base.component";
 export class EditComponent extends MappingBaseComponent {
     private buttonName: string = 'Update';
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService) {
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService ) {
         super( route, campaignService, fieldMappingService, permissionService );
     }
 
@@ -23,5 +23,6 @@ export class EditComponent extends MappingBaseComponent {
     }
 
     submitFieldMapping() {
+        console.log( this.fieldMappingItems );
     }
 }

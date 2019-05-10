@@ -5,7 +5,6 @@ import { DetailModule, EditModule, NewModule } from "./conversion-field-mapping/
 import { BaseModule } from "../../../shared/modules/base.module";
 
 @NgModule( {
-    providers: [],
     imports: [
         BaseModule,
         ConversionFieldMappingModule,
