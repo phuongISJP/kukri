@@ -33,4 +33,8 @@ export class CountryService {
     isLegacyPublisherIdentificationDataEnabled(): Observable<boolean> {
         return this.apiService.getData('/v1/countries/is-legacy-publisher-identification-data-enabled');
     }
+
+    getZoneId(): Observable<String> {
+        return this.apiService.getPlainText( '/v1/countries/zone-id' );
+    }
 }

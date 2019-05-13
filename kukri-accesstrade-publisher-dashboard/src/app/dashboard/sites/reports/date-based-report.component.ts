@@ -1,9 +1,16 @@
 import { BaseReportComponent } from './base-report.component';
-import { CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService } from '../../../shared/services';
+import {
+    CreativeService,
+    SiteService,
+    CampaignService,
+    DateRangePickerService,
+    MomentService,
+    ReportService,
+    LocalizationService,
+    FileService,
+    CountryService
+} from '../../../shared/services';
 import { GoogleChartsService } from "../../../shared/services/common/google-charts.service";
-import { ReportService } from "../../../shared/services/reports/report.service";
-import { LocalizationService } from "../../../shared/services/common/localization.service";
-import { FileService } from "../../../shared/services/common/file.service";
 
 export class DateBasedReportComponent extends BaseReportComponent {
     dateRangePicker: any;
@@ -19,8 +26,9 @@ export class DateBasedReportComponent extends BaseReportComponent {
         protected googleChartsService: GoogleChartsService,
         protected reportService: ReportService,
         protected localizationService: LocalizationService,
-        protected fileService: FileService) {
-        super( creativeService, siteService, campaignService, googleChartsService, reportService, localizationService, fileService );
+        protected fileService: FileService,
+        protected countryService: CountryService ) {
+        super( creativeService, siteService, campaignService, googleChartsService, reportService, localizationService, fileService, countryService );
     }
     
     initDateRangePicker( fromDate: string, toDate: string ) {

@@ -18,7 +18,8 @@ import {
     DateRangePickerService,
     MomentService,
     LocalizationService,
-    FileService
+    FileService,
+    CountryService
 } from '../../../../shared/services';
 import {
     ConversionReportConditions,
@@ -56,8 +57,9 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             protected googleChartsService: GoogleChartsService,
             protected reportService: ReportService,
             protected localizationService: LocalizationService,
-            protected fileService: FileService ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
+            protected fileService: FileService,
+            protected countryService: CountryService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
     }
 
     ngOnInit() {
@@ -65,6 +67,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.loadConditions( localStorageName.conversionReport );
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.loadCampaigns();
+        this.loadZoneId();
     }
 
     initConditions() {
@@ -76,7 +79,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     showReport() {
         this.isLoading = true;
         this.isFailed = false;
-        this.reportService.getConversionReport(this.siteService.getCurrentSiteId(), this.conditions).subscribe(
+        this.reportService.getConversionReport(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
             (conversionReports: ConversionReport[]) => {
                 localStorage.setItem(localStorageName.conversionReport, JSON.stringify(this.conditions));
                 this.conversionReports = conversionReports;

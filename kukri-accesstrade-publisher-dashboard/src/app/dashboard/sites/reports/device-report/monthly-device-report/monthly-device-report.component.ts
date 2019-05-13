@@ -23,7 +23,8 @@ import {
     DateRangePickerService,
     MomentService,
     LocalizationService,
-    FileService
+    FileService,
+    CountryService
 } from '../../../../../shared/services';
 import { MonthBasedReportComponent } from '../../month-based-report.component';
 import { TranslateService } from 'ng2-translate';
@@ -62,8 +63,9 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         protected googleChartsService: GoogleChartsService,
         protected reportService: ReportService,
         protected localizationService: LocalizationService,
-        protected fileService: FileService ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
+        protected fileService: FileService,
+        protected countryService: CountryService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.month];
         this.chartSeriesName = reportColumnName[reportColumnName.impressions];
@@ -76,6 +78,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         this.initMonthRangePicker( this.conditions.fromMonth, this.conditions.toMonth );
         this.loadCampaigns();
         this.updateReportTableAndChartOnLanguageChange();
+        this.loadZoneId();
     }
 
     initConditions() {
@@ -105,7 +108,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
             this.chartSeriesName = reportColumnName[reportColumnName.conversions];
             this.comparisonChartSeriesName = reportColumnName[reportColumnName.reward];
         }
-        this.reportService.getMonthlyDeviceReport( this.siteService.getCurrentSiteId(), this.conditions ).subscribe(
+        this.reportService.getMonthlyDeviceReport( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
             ( monthlyDeviceReports: MonthlyDeviceReport[] ) => {
                 this.report = monthlyDeviceReports;
                 this.saveConditions( localStorageName.monthlyDeviceReport );
