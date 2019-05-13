@@ -136,12 +136,11 @@ describe( 'Component: MappingBaseComponent test', () => {
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number but getting campaign by id get error ', () => {
         // given
         let expectedErrorMessage = ` Please try again. <br><br>{"errorMessage": "A request has been sent to but has failed"}`
-        let errorResponse = getErrorResponse( "A request has been sent to but has failed" );
+        let errorResponse = createErrorResponse( "A request has been sent to but has failed" );
         let urlParams = { 'campaignId': 123 };
         underTest.isNew = true;
         mockActivatedParameter.params = Observable.of( urlParams );
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( Observable.throw( errorResponse ) );
-        spyOn( underTest, 'setFieldMappingItemsDefault' ).and.stub();
         spyOn( underTest, 'setFieldMappingItems' ).and.stub();
 
         // when
@@ -180,8 +179,6 @@ describe( 'Component: MappingBaseComponent test', () => {
     } );
 } );
 
-function getErrorResponse( errorMessage: string ): Response {
-    let responseOptions: ResponseOptions = new ResponseOptions();
-    responseOptions.body = `{"errorMessage": "${errorMessage}"}`;
-    return new Response( responseOptions )
+function createErrorResponse( errorMessage: string ): Response {
+    return new Response( new ResponseOptions( { body: `{"errorMessage": "${errorMessage}"}` } ) )
 }

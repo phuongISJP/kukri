@@ -33,7 +33,7 @@ export class CampaignService {
      */
     getCampaignName( campaignId: number ): Observable<string> {
         if ( !campaignId || isNaN( campaignId ) ) {
-            return Observable.throw( this.getErrorResponse( "Campaign Id is not a number!" ) );
+            return Observable.throw( this.createErrorResponse( "Campaign Id is not a number!" ) );
         }
         return this.apiService.getPlainText( `${campaignNamePath}/${campaignId}` );
     }
@@ -54,9 +54,7 @@ export class CampaignService {
         return this.apiService.getData( campaignStatusesPath );
     }
 
-    private getErrorResponse( errorMessage: string ): Response {
-        let responseOptions: ResponseOptions = new ResponseOptions();
-        responseOptions.body = `{"errorMessage": "${errorMessage}"}`;
-        return new Response( responseOptions )
+    private createErrorResponse( errorMessage: string ): Response {
+        return new Response( new ResponseOptions( { body: `{"errorMessage": "${errorMessage}"}` } ) )
     }
 }

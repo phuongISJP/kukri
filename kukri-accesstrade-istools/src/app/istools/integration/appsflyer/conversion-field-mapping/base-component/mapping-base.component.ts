@@ -17,13 +17,13 @@ export class MappingBaseComponent {
     isLoading: boolean = false;
     fieldMappingItems: FieldMappingSetting = null;
     isNew: boolean = false;
-    isCampaignEditPermitted = false;
+    isCampaignPermissibleToEdit = false;
     fieldMappingNames = FieldMappingNames;
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService ) {
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
             hasPermission => {
-                this.isCampaignEditPermitted = hasPermission;
+                this.isCampaignPermissibleToEdit = hasPermission;
             }
         );
     }
@@ -61,20 +61,6 @@ export class MappingBaseComponent {
             error => {
                 this.fieldMappingItems = null;
                 this.isLoading = false;
-            }
-        );
-    }
-
-    setFieldMappingItemsDefault(): void {
-        this.isLoading = true;
-        this.fieldMappingService.getDefaultFieldMappingSetting().subscribe(
-            ( fieldMappingItems: FieldMappingSetting ) => {
-
-                this.fieldMappingItems = fieldMappingItems;
-                this.isLoading = false;
-            },
-            error => {
-                this.handleError( error );
             }
         );
     }
