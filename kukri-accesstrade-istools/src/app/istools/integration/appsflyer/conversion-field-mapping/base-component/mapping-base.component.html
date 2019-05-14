@@ -27,7 +27,7 @@
                     <input class="form-control"
                            [ngModelOptions]="{standalone: true}"
                            type="text" [(ngModel)]="fieldMappingItem.value.value"
-                           value="{{fieldMappingItem.value.value}}" #fieldName="ngModel"
+                           #fieldName="ngModel"
                            maxlength="128"/>
                     <p *ngIf="fieldName?.errors?.maxlength" class="text-danger text-right xsmall">The maximum length is 128</p>
                 </div>
