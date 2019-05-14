@@ -58,7 +58,7 @@ describe('CampaignService Test', () => {
         });
     });
 
-    it( 'Method getCampaignName SHOULD return empty string WHEN given campaign Id is not a number', () => {
+    it( 'Method getCampaignName SHOULD set correct error message WHEN given campaign Id is not a number', () => {
         // given
         let campaignId = null;
         let responseOptions: ResponseOptions = new ResponseOptions();
