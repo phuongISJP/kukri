@@ -25,7 +25,7 @@
                 </div>
                 <div class="col-xs-3 col-md-2">
                     <input class="form-control"
-                           name="{{fieldMappingItem.key+fieldMappingItem.value.value}}"
+                           [ngModelOptions]="{standalone: true}"
                            type="text" [(ngModel)]="fieldMappingItem.value.value"
                            value="{{fieldMappingItem.value.value}}" #fieldName="ngModel"
                            maxlength="128"/>
@@ -42,7 +42,7 @@
                 <div class="col-xs-2 col-sm-1 text-center">
                     <input class="form-control sm-no-padding disabled-input w50px label-inline-block" type="text"
                            [(ngModel)]="fieldMappingItem.value.separator"
-                           name="{{fieldMappingItem.key+fieldMappingItem.value.separator}}"
+                           [ngModelOptions]="{standalone: true}"
                            value="{{fieldMappingItem.value.isSplit?fieldMappingItem.value.separator:''}}"
                            maxlength="1" #separator="ngModel"
                            [required]="fieldMappingItem.value.isSplit"
@@ -56,7 +56,7 @@
                            min="0"
                            max="99"
                            [(ngModel)]="fieldMappingItem.value.targetIndex"
-                           name="{{fieldMappingItem.key+fieldMappingItem.value.targetIndex}}-target-index"
+                           [ngModelOptions]="{standalone: true}"
                            value="{{fieldMappingItem.value.isSplit?fieldMappingItem.value.targetIndex:''}}"
                            #targetIndex="ngModel"
                            [required]="fieldMappingItem.value.isSplit"

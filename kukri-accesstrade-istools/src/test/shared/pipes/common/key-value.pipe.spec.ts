@@ -15,11 +15,11 @@ describe( 'CheckboxNamesPipe Test', () => {
 
     it( 'Method transform SHOULD return correct data WHEN called', () => {
         // given
-        let object: Object = { "key1": "value1", "key2": "value2", "key3": "value3" };
+        let object: Object = { "key4": "value1", "key0": "value2", "abc": "value3" };
         let expected: any[] = [
-            { key: "key1", value: "value1" },
-            { key: "key2", value: "value2" },
-            { key: "key3", value: "value3" },
+            { key: "key4", value: "value1" },
+            { key: "key0", value: "value2" },
+            { key: "abc", value: "value3" },
         ];
         // when
         let actual = underTest.transform( object );
