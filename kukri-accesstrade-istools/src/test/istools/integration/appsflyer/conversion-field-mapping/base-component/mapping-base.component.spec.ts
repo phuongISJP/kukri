@@ -105,7 +105,7 @@ describe( 'Component: MappingBaseComponent test', () => {
 
         // then
         expect( underTest.isLoading ).toBe( false );
-        expect( underTest.isCampaignExistence ).toBe( true );
+        expect( underTest.doesCampaignExist ).toBe( true );
         expect( underTest.errorMessage ).toBe( '' );
         expect( underTest.campaignName ).toBe( 'campaignName' );
         expect( underTest.campaignId ).toBe( 123 );
@@ -126,7 +126,7 @@ describe( 'Component: MappingBaseComponent test', () => {
 
         // then
         expect( underTest.isLoading ).toBe( false );
-        expect( underTest.isCampaignExistence ).toBe( true );
+        expect( underTest.doesCampaignExist ).toBe( true );
         expect( underTest.errorMessage ).toBe( '' );
         expect( underTest.campaignName ).toBe( 'campaignName' );
         expect( underTest.campaignId ).toBe( 123 );

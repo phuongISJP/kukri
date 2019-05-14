@@ -1,19 +1,22 @@
-import { FieldMappingSetting } from "../../../../../shared/models/integration/appsflyer/field-mapping-details";
+import { Response } from "@angular/http";
+import { ActivatedRoute } from "@angular/router";
+import { FieldMappingSetting } from "../../../../../shared/models/";
 import {
     CampaignService,
     FieldMappingService,
     PermissionService
 } from "../../../../../shared/services/";
-import { Response } from "@angular/http";
-import { ActivatedRoute } from "@angular/router";
-import { FieldMappingNames, Permissions } from "../../../../../shared/constants";
-import { defaultFieldMapping } from "../../../../../shared/constants/field-mapping";
+import {
+    defaultFieldMapping,
+    FieldMappingNames,
+    Permissions
+} from "../../../../../shared/constants";
 
 export class MappingBaseComponent {
     campaignId: number;
     campaignName: string;
     errorMessage: string = '';
-    isCampaignExistence: boolean = true;
+    doesCampaignExist: boolean = true;
     isLoading: boolean = false;
     fieldMappingItems: FieldMappingSetting = null;
     isNew: boolean = false;
@@ -66,7 +69,7 @@ export class MappingBaseComponent {
     }
 
     protected resetAll(): void {
-        this.isCampaignExistence = true;
+        this.doesCampaignExist = true;
         this.errorMessage = "";
     }
 
@@ -74,6 +77,6 @@ export class MappingBaseComponent {
         this.errorMessage = `${errorMessage} Please try again. <br><br>${error.text()}`;
         this.isLoading = false;
         this.fieldMappingItems = null;
-        this.isCampaignExistence = false;
+        this.doesCampaignExist = false;
     }
 }
