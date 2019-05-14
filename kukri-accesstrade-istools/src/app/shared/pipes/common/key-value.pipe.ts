@@ -4,10 +4,8 @@ import { Pipe, PipeTransform } from "@angular/core";
 export class KeyValuePipe implements PipeTransform {
 
     transform( object: any ): any {
-        let array = [];
-        Object.keys( object ).map( key => {
-            array.push( { key: key, value: object[ key ] } );
-        } );
-        return array;
+        return Object.keys( object ).map( key => {
+            return { key: key, value: object[ key ] };
+        } )
     }
 }
