@@ -1,6 +1,7 @@
-
-import { FieldMappingSetting } from "../models/integration/appsflyer/";
-import { FieldMappingSettingItem } from "../models/integration/appsflyer/";
+import {
+    FieldMappingSetting,
+    FieldMappingSettingItem
+} from "../models/integration/appsflyer/";
 
 export module FieldMappingNames {
 
