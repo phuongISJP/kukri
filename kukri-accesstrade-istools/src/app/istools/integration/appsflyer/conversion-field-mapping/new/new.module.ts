@@ -1,14 +1,17 @@
 import { NgModule } from "@angular/core";
 import { NewComponent } from "./new.component";
 import { FormsModule } from "@angular/forms";
-import { BaseModule } from "../../../../../shared/modules/base.module";
+import { BaseModule, PipesModule } from "../../../../../shared/modules/";
+import { KeyValuePipe } from "../../../../../shared/pipes/common/key-value.pipe";
 
 @NgModule( {
     imports: [
         BaseModule,
-        FormsModule
+        FormsModule,
+        PipesModule
     ],
     declarations: [ NewComponent ],
+    providers: [KeyValuePipe],
     exports: [ NewComponent ]
 } )
 

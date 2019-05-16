@@ -9,6 +9,7 @@ import {
     CheckboxNamesPipe,
     ThousandsSeparatorPipe,
 } from '../pipes';
+import { KeyValuePipe } from "../pipes/common/key-value.pipe";
 
 @NgModule( {
     declarations: [
@@ -18,7 +19,9 @@ import {
         SiteStatusIconClassPipe,
         CheckboxFilterPipe,
         CheckboxNamesPipe,
-        ThousandsSeparatorPipe],
+        ThousandsSeparatorPipe,
+        KeyValuePipe
+    ],
     exports: [
         CurrencyPipe,
         ItemNamesPipe,
@@ -26,7 +29,9 @@ import {
         SiteStatusIconClassPipe,
         CheckboxFilterPipe,
         CheckboxNamesPipe,
-        ThousandsSeparatorPipe]
+        ThousandsSeparatorPipe,
+        KeyValuePipe
+    ]
 })
 
 export class PipesModule { }

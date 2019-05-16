@@ -1,15 +1,12 @@
-export class FieldMappingDetails {
-    public conversionField: string;
-    public fieldName: string;
-    public splitValues: boolean = false;
-    public separator: string;
-    public targetIndex: number;
+import { FieldMappingSettingItem } from "./field-mapping-setting-item";
 
-    public constructor( conversionField: string = "", fieldName: string = "", splitValues: boolean = false, separator: string = "", targetIndex: number = null ) {
-        this.conversionField = conversionField;
-        this.fieldName = fieldName;
-        this.splitValues = splitValues;
-        this.separator = separator;
-        this.targetIndex = targetIndex;
-    }
+export class FieldMappingSetting {
+
+    public transactionId: FieldMappingSettingItem;
+    public salesAmount: FieldMappingSettingItem;
+    public productId: FieldMappingSettingItem;
+    public productCategoryId: FieldMappingSettingItem;
+    public productQuantity: FieldMappingSettingItem;
+    public productUnitPrice: FieldMappingSettingItem;
+    public transactionDiscount: FieldMappingSettingItem;
 }

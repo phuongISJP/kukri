@@ -1,12 +1,13 @@
 import { NgModule } from "@angular/core";
 import { EditComponent } from "./edit.component";
-import { BaseModule } from "../../../../../shared/modules/base.module";
+import { BaseModule, PipesModule } from "../../../../../shared/modules/";
 import { FormsModule } from "@angular/forms";
 
 @NgModule( {
     imports: [
         BaseModule,
-        FormsModule
+        FormsModule,
+        PipesModule
     ],
     declarations: [ EditComponent ],
     exports: [ EditComponent ]

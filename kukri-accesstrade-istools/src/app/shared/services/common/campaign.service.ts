@@ -1,5 +1,12 @@
 import { Injectable } from "@angular/core";
-import { campaignPath, apiParamSeparator, campaignTypesPath, campaignStatusesPath } from "../../constants/";
+import {
+    apiParamSeparator,
+    campaignNamePath,
+    campaignPath,
+    campaignStatusesPath,
+    campaignTypesPath
+} from "../../constants/";
+import { Response, ResponseOptions } from "@angular/http";
 import { Observable } from "rxjs/Observable";
 import { ApiService } from "./api.service";
 import { Item } from '../../models';
@@ -22,6 +29,16 @@ export class CampaignService {
     }
 
     /**
+     * Gets campaign name from Gurkha API.
+     */
+    getCampaignName( campaignId: number ): Observable<string> {
+        if ( !campaignId || isNaN( campaignId ) ) {
+            return Observable.throw( this.createErrorResponse( "Campaign Id is not a number!" ) );
+        }
+        return this.apiService.getPlainText( `${campaignNamePath}/${campaignId}` );
+    }
+
+    /**
      * Get campaign types from Gurkha API
      * @returns {Observable<Item[]>}
      */
@@ -35,5 +52,9 @@ export class CampaignService {
      */
     getCampaignStatuses(): Observable<Item[]> {
         return this.apiService.getData( campaignStatusesPath );
+    }
+
+    private createErrorResponse( errorMessage: string ): Response {
+        return new Response( new ResponseOptions( { body: `{"errorMessage": "${errorMessage}"}` } ) )
     }
 }
