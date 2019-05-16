@@ -1,3 +1,5 @@
+import { availableLanguages } from "../app/shared/constants/common";
+
 export module env {
     export const isProduction: boolean = true;
     export const apiUrl: string = 'https://gurkha.accesstrade.in.th';
@@ -10,4 +12,7 @@ export module env {
     export const isChatEnabled: boolean = false;
     export const isCountrySelectionEnabled: boolean = false;
     export const findCountryCodeByLocale = () => countryCode;
+    export const availableLanguagesByCountry = [
+        { countryCode: "TH", availableLanguages: availableLanguages },
+    ];
 }

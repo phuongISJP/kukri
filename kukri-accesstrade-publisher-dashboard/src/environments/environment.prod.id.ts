@@ -1,3 +1,5 @@
+import { availableLanguages } from "../app/shared/constants/common";
+
 export module env {
     export const isProduction: boolean = true;
     export const apiUrl: string = 'https://gurkha.accesstrade.co.id';
@@ -13,4 +15,16 @@ export module env {
         const locale = navigator.language.toLowerCase();
         return locale === 'id' ? 'ID' : locale.startsWith( 'en' ) ? 'SG' : 'MY';
     };
+    export const availableLanguagesByCountry = [
+        { countryCode: "ID", availableLanguages: availableLanguages },
+        { countryCode: "SG", availableLanguages: availableLanguages },
+        {
+            countryCode: "MY", availableLanguages: [
+            { "name": "en", "value": "English" },
+            { "name": "ja", "value": "日本語" },
+            { "name": "th", "value": "ภาษาไทย" },
+            { "name": "vn", "value": "Tiếng Việt" }
+        ]
+        },
+    ];
 }

@@ -37,4 +37,8 @@ export class CountryService {
     getZoneId(): Observable<String> {
         return this.apiService.getPlainText( '/v1/countries/zone-id' );
     }
+
+    getPublisherCountryCode(): Observable<string> {
+        return this.apiService.getPlainText( '/v1/publishers/me/country/country-code' );
+    }
 }

@@ -3,8 +3,6 @@ import { Component } from '@angular/core';
 import { siteStatus, availableLanguages, localStorageName } from "../shared/constants";
 import { Site } from "../shared/models";
 import { AuthService, SiteService } from '../shared/services';
-import { LocalizationService } from "../shared/services/common/localization.service";
-import { env } from "../../environments/environment";
 
 @Component( {
     selector: 'body',
@@ -16,18 +14,15 @@ export class DashboardComponent {
     isLoading: boolean;
     isFailed: boolean;
     hasApprovedSite: boolean = false;
-    currentLanguageName: string;
     langAvailable:{};
 
     constructor(
         private siteService: SiteService,
-        private authService: AuthService,
-        private localizationService: LocalizationService) {
+        private authService: AuthService) {
         this.langAvailable = availableLanguages;
     }
 
     ngOnInit() {
-        this.setCurrentLanguageName();
         localStorage[localStorageName.canShowNoActiveSitePopup] = Number(true);
         if ( this.siteService.getCurrentSiteId() ) {
             this.hasApprovedSite = true;
@@ -52,21 +47,10 @@ export class DashboardComponent {
                 this.isLoading = false;
             }
         );
-
     }
 
     signOut() {
         this.authService.signOut();
         location.reload();
     }
-
-    setCurrentLanguageName(){
-        this.currentLanguageName = this.localizationService.getCurrentLanguageName();
-    }
-
-    setLanguage(toLang : string):void{
-        this.localizationService.setLanguage(toLang);
-        this.setCurrentLanguageName();
-    }
-
 }
