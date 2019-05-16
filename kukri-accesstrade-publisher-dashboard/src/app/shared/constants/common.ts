@@ -1,6 +1,8 @@
+import { Item } from "../models/common/item.model";
+
 export const termsOfServiceUrl: string = 'http://accesstrade.global/tos/';
 export const datePipeMonthFormat: string = 'MMM y';
-export const availableLanguages = [
+export const availableLanguages: Item[] = [
     { "name": "en", "value": "English" },
     { "name": "id", "value": "Bahasa" },
     { "name": "ja", "value": "日本語" },

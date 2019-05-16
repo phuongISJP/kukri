@@ -81,7 +81,7 @@ export class LocalizationService {
         }
         for ( let language of availableLanguages ) {
             if ( language.name === currentLanguageCode ) {
-                return language.value;
+                return language.value.toString();
             }
         }
     }

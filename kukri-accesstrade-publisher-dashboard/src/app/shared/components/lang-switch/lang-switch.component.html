@@ -4,8 +4,8 @@
             <i class="fa fa-globe"></i>
             <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentLanguageName}}</span>
         </a>
-        <ul class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang" *ngIf="langAvailable">
-            <li *ngFor="let index of langAvailable">
+        <ul class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang" *ngIf="availableLanguages">
+            <li *ngFor="let index of availableLanguages">
                 <a href="javascript:;" (click)="setLanguage(index.name)">{{index.value}}</a>
             </li>
         </ul>

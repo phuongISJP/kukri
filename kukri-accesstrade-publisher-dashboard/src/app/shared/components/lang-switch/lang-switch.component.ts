@@ -1,8 +1,8 @@
 import { Component } from "@angular/core";
 import { AuthService, CountryService, LocalizationService } from "../../services/";
 import { availableLanguages } from "../../constants/common";
-import { env } from "../../../../environments/environment.dev.id";
-import languageAvailable = env.availableLanguagesByCountry;
+import { Item } from "../../models/common/item.model";
+import { env } from "../../../../environments/environment";
 
 @Component( {
     selector: 'lang-switch',
@@ -10,15 +10,19 @@ import languageAvailable = env.availableLanguagesByCountry;
 } )
 
 export class LangSwitchComponent {
+    availableLanguagesByCountry = env.availableLanguagesByCountry;
     currentLanguageName: string;
-    langAvailable: {};
+    availableLanguages: Item[];
 
     constructor( private localizationService: LocalizationService, private countryService: CountryService, private authenticateService: AuthService ) {
+    }
+
+    ngOnInit() {
         this.setCurrentLanguageName();
         this.loadAvailableLanguage();
     }
 
-    setLanguage( toLang: string ): void {
+    private setLanguage( toLang: string ): void {
         this.localizationService.setLanguage( toLang );
         this.setCurrentLanguageName();
     }
@@ -31,13 +35,13 @@ export class LangSwitchComponent {
         if ( this.authenticateService.isSignedIn() ) {
             this.countryService.getPublisherCountryCode().subscribe(
                 ( countryCode: string ) => {
-                    this.langAvailable = languageAvailable.filter( lang => {
+                    this.availableLanguages = this.availableLanguagesByCountry.filter( lang => {
                         return lang.countryCode == countryCode;
                     } ).map( lang => lang.availableLanguages )[ 0 ];
                 }
             )
         } else {
-            this.langAvailable = availableLanguages;
+            this.availableLanguages = availableLanguages;
         }
     }
 }

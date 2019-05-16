@@ -4,7 +4,6 @@ import {
     StringService,
     AuthService,
     CountryService,
-    LocalizationService,
     Country,
     SignUpIndividual,
     SignUpCorporation
@@ -43,12 +42,6 @@ class MockCountryService {
     }
 };
 
-class MockLocalizationService {
-    getCurrentLanguageName(): string {
-        return '';
-    }
-}
-
 describe( 'SignUpComponent Test', () => {
     let underTest: SignUpComponent;
     let mockRouter = new MockRouter();
@@ -56,8 +49,7 @@ describe( 'SignUpComponent Test', () => {
     const mockStringService = new MockStringService();
     const mockAuthService = new MockAuthService();
     const mockCountryService = new MockCountryService();
-    const mockLocalizationService = new MockLocalizationService();
-    
+
     const country1: Country = new Country( "SG", "Singapore" );
     const country2: Country = new Country( "ID", "Indonesia" );
     const country3: Country = new Country( "MY", "Malaysia" );
@@ -75,20 +67,17 @@ describe( 'SignUpComponent Test', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: StringService, useValue: mockStringService },
                 { provide: AuthService, useValue: mockAuthService },
-                { provide: CountryService, useValue: mockCountryService },
-                { provide: LocalizationService, useValue: mockLocalizationService }
+                { provide: CountryService, useValue: mockCountryService }
             ]
         });
     });
 
-    beforeEach( inject( [Router, ActivatedRoute, StringService, AuthService, CountryService,
-        LocalizationService],
+    beforeEach( inject( [Router, ActivatedRoute, StringService, AuthService, CountryService],
         ( router: Router, activatedRoute: ActivatedRoute, stringService: StringService,
-            authService: AuthService, countryService: CountryService,
-            mockLocalizationService: LocalizationService
+            authService: AuthService, countryService: CountryService
         ) => {
             underTest = new SignUpComponent( router, activatedRoute, stringService,
-                    authService, countryService, mockLocalizationService )
+                    authService, countryService );
             }) );
 
     it( 'Method ngOnInit SHOULD execute getActiveCountries and set correct default country data WHEN country selection is enabled and getActiveCountries success ', () => {
