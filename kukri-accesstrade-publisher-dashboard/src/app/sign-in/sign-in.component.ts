@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService, JwtService } from '../shared/services';
-import { localStorageName, availableLanguages } from '../shared/constants';
+import { availableLanguages, localStorageName } from '../shared/constants';
 import { SignIn } from '../shared/models';
 
 @Component( {

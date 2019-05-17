@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 
-import { siteStatus, availableLanguages, localStorageName } from "../shared/constants";
+import { siteStatus, localStorageName } from "../shared/constants";
 import { Site } from "../shared/models";
 import { AuthService, SiteService } from '../shared/services';
 
@@ -14,12 +14,10 @@ export class DashboardComponent {
     isLoading: boolean;
     isFailed: boolean;
     hasApprovedSite: boolean = false;
-    langAvailable:{};
 
     constructor(
         private siteService: SiteService,
         private authService: AuthService) {
-        this.langAvailable = availableLanguages;
     }
 
     ngOnInit() {

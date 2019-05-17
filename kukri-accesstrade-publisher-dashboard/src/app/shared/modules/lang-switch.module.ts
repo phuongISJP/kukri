@@ -1,6 +1,6 @@
 import { NgModule } from "@angular/core";
 import { BaseModule } from "./base.module";
-import { LangSwitchComponent } from "../components/lang-switch/lang-switch.component";
+import { LangSwitchComponent } from "../components/language-switch/language-switch.component";
 
 @NgModule( {
     imports: [ BaseModule ],

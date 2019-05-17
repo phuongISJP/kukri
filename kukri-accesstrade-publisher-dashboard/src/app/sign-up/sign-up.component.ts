@@ -1,11 +1,8 @@
 import { Component } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
-import {
-    termsOfServiceUrl,
-    agencyIdParam
-} from '../shared/constants';
-import { SignUpIndividual, SignUpCorporation, Country } from '../shared/models';
+import { agencyIdParam, termsOfServiceUrl } from '../shared/constants';
+import { Country, SignUpCorporation, SignUpIndividual } from '../shared/models';
 import { AuthService, StringService } from '../shared/services';
 import { CountryService } from '../shared/services/account-settings';
 import { env } from '../../environments/environment';

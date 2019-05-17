@@ -5,8 +5,8 @@ import { Item } from "../../models/common/item.model";
 import { env } from "../../../../environments/environment";
 
 @Component( {
-    selector: 'lang-switch',
-    templateUrl: './lang-switch.component.html'
+    selector: 'language-switch',
+    templateUrl: './language-switch.component.html'
 } )
 
 export class LangSwitchComponent {
@@ -35,9 +35,9 @@ export class LangSwitchComponent {
         if ( this.authenticateService.isSignedIn() ) {
             this.countryService.getPublisherCountryCode().subscribe(
                 ( countryCode: string ) => {
-                    this.availableLanguages = this.availableLanguagesByCountry.filter( lang => {
-                        return lang.countryCode == countryCode;
-                    } ).map( lang => lang.availableLanguages )[ 0 ];
+                    this.availableLanguages = this.availableLanguagesByCountry.filter( language => {
+                        return language.countryCode == countryCode;
+                    } ).map( language => language.availableLanguages )[ 0 ];
                 }
             )
         } else {
