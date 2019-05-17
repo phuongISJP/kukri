@@ -7,5 +7,5 @@ import { LanguageSwitchComponent } from "../components/language-switch/language-
     declarations: [ LanguageSwitchComponent ],
     exports: [ LanguageSwitchComponent ]
 } )
-export class LangSwitchModule {
+export class LanguageSwitchModule {
 }

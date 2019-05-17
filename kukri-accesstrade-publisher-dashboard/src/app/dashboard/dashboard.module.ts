@@ -19,7 +19,7 @@ import {
     MomentService,
     NumberService
 } from '../shared/services';
-import { BaseModule, LangSwitchModule } from '../shared/modules';
+import { BaseModule, LanguageSwitchModule } from '../shared/modules';
 
 @NgModule({
     imports: [
@@ -31,7 +31,7 @@ import { BaseModule, LangSwitchModule } from '../shared/modules';
         SupportModule,
         FaqModule,
         AboutUsModule,
-        LangSwitchModule
+        LanguageSwitchModule
     ],
     providers: [ GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, DateRangePickerService, FileService, CategoryService ],
     declarations: [DashboardComponent],

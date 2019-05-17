@@ -7,4 +7,4 @@ export * from './date-range-picker.module';
 export * from './base.module';
 export * from './popup.module';
 export * from './pagination.module';
-export * from './lang-switch.module';
+export * from './language-switch.module';
