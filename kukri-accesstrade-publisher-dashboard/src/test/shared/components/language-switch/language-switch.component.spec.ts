@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { LangSwitchComponent } from "../../../../app/shared/components/";
+import { LanguageSwitchComponent } from "../../../../app/shared/components/";
 import {
     AuthService,
     CountryService,
@@ -29,9 +29,9 @@ class MockAuthService {
     }
 }
 
-describe( "LangSwitchComponent Test", () => {
+describe( "LanguageSwitchComponent Test", () => {
 
-    let underTest: LangSwitchComponent;
+    let underTest: LanguageSwitchComponent;
     const mockLocalizationService = new MockLocalizationService();
     const mockCountryService = new MockCountryService();
     const mockAuthService = new MockAuthService();
@@ -48,7 +48,7 @@ describe( "LangSwitchComponent Test", () => {
 
     beforeEach( inject( [ LocalizationService, CountryService, AuthService ],
         ( localizationService: LocalizationService, countryService: CountryService, authService: AuthService ) => {
-            underTest = new LangSwitchComponent( localizationService, countryService, authService );
+            underTest = new LanguageSwitchComponent( localizationService, countryService, authService );
         } ) );
 
     it( "Method ngOnInit SHOULD call correct method WHEN called", () => {

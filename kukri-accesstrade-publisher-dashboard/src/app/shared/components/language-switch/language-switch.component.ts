@@ -9,7 +9,7 @@ import { env } from "../../../../environments/environment";
     templateUrl: './language-switch.component.html'
 } )
 
-export class LangSwitchComponent {
+export class LanguageSwitchComponent {
     availableLanguagesByCountry = env.availableLanguagesByCountry;
     currentLanguageName: string;
     availableLanguages: Item[];
