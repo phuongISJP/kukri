@@ -12,7 +12,5 @@ export module env {
     export const isChatEnabled: boolean = false;
     export const isCountrySelectionEnabled: boolean = false;
     export const findCountryCodeByLocale = () => countryCode;
-    export const availableLanguagesByCountry = [
-        { countryCode: "VN", availableLanguages: availableLanguages },
-    ];
+    export const availableLanguagesByCountry = { VN: availableLanguages };
 }
