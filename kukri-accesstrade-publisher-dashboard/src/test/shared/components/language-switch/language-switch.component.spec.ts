@@ -84,21 +84,23 @@ describe( "LanguageSwitchComponent Test", () => {
         // given
         spyOn( mockAuthService, 'isSignedIn' ).and.returnValue( true );
         spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( "MY" ) );
-        underTest.availableLanguagesByCountry = [
-            { countryCode: "ID", availableLanguages: [] },
-            { countryCode: "SG", availableLanguages: [] },
-            {
-                countryCode: "MY", availableLanguages: [
+        underTest.availableLanguagesByCountry = {
+            "ID": [
+                { "name": "id", "value": "Indonesia" }
+            ],
+            "SG": [
+                { "name": "sg", "value": "Singapore" }
+            ],
+            "MY": [
                 { "name": "en", "value": "English" }
             ]
-            },
-        ];
+        };
 
         // when
         underTest.loadAvailableLanguage();
 
         // then
-        assertFields( underTest.availableLanguages[ 0 ], underTest.availableLanguagesByCountry[ 2 ].availableLanguages[ 0 ] );
+        assertFields( underTest.availableLanguages[ 0 ], underTest.availableLanguagesByCountry[ "MY" ][ 0 ] );
     } );
 } );
 

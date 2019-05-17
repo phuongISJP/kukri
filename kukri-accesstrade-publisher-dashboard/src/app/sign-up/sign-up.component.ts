@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-
 import { agencyIdParam, termsOfServiceUrl } from '../shared/constants';
 import { Country, SignUpCorporation, SignUpIndividual } from '../shared/models';
 import { AuthService, StringService } from '../shared/services';

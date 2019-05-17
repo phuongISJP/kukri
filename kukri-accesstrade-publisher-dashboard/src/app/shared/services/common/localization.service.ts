@@ -79,10 +79,8 @@ export class LocalizationService {
         } else {
             currentLanguageCode = this.localStorageService.getStringItem( localStorageName.locale );
         }
-        for ( let language of availableLanguages ) {
-            if ( language.name === currentLanguageCode ) {
-                return language.value.toString();
-            }
-        }
+        return availableLanguages.filter(
+            language => language.name === currentLanguageCode
+        ).map( language => language.value.toString() )[ 0 ];
     }
 }

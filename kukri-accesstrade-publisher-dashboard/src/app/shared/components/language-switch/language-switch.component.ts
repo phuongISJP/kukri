@@ -10,7 +10,7 @@ import { env } from "../../../../environments/environment";
 } )
 
 export class LanguageSwitchComponent {
-    availableLanguagesByCountry = env.availableLanguagesByCountry;
+    availableLanguagesByCountry: any = env.availableLanguagesByCountry;
     currentLanguageName: string;
     availableLanguages: Item[];
 
@@ -35,9 +35,7 @@ export class LanguageSwitchComponent {
         if ( this.authenticateService.isSignedIn() ) {
             this.countryService.getPublisherCountryCode().subscribe(
                 ( countryCode: string ) => {
-                    this.availableLanguages = this.availableLanguagesByCountry.filter( language => {
-                        return language.countryCode == countryCode;
-                    } ).map( language => language.availableLanguages )[ 0 ];
+                    this.availableLanguages = this.availableLanguagesByCountry[ countryCode ];
                 }
             )
         } else {
