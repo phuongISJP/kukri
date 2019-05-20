@@ -723,6 +723,44 @@ describe( 'Test ApiService: ', () => {
         expect( http.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedHeaderRequestOption );
     } );
 
+    it( 'Method postDataAndExtractTextWithoutJwt: SHOULD post data without JWT token and return correct response WHEN no error occurs', () => {
+        // given
+        let dataInput: any = 'data';
+        let jsonStringifiedData: any = '"data"';
+        let responseMock: Response = new Response( new ResponseOptions );
+        responseMock[ 'text' ] = () => expected;
+        let expected = "plain text";
+        let headerList: Headers = new Headers();
+        headerList.append( 'Content-Type', 'application/json' );
+        let expectedHeaderRequestOption = new RequestOptions( { headers: headerList } );
+
+        spyOn( http, 'post' ).and.returnValue( Observable.of( responseMock ) );
+
+        // when
+        underTest.postDataAndExtractTextWithoutJwt( urlPath, dataInput ).subscribe( ( actual ) => {
+
+            // then
+            expect( actual ).toBe( expected );
+        } );
+        expect( http.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedHeaderRequestOption );
+        
+        
+        
+        /*// given
+        let expected = "plain text";
+        let responseMock: Response = new Response( new ResponseOptions );
+        responseMock[ 'text' ] = () => expected;
+        spyOn( http, 'get' ).and.returnValue( Observable.of( responseMock ) );
+
+        // when
+        underTest.getPlainText( urlPath ).subscribe( actual => {
+
+            // then
+            expect( http.get ).toHaveBeenCalledWith( expectedUrl, expectedRequestOptions );
+            expect( actual ).toEqual( expected );
+        } );*/
+    } );
+
     it( 'Method handleError: SHOULD navigate to sign-in page WHEN received response status is 400 Bad Request', () => {
         // given
         let responseOptions: ResponseOptions = new ResponseOptions( {

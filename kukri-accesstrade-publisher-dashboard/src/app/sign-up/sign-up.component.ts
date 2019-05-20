@@ -65,15 +65,15 @@ export class SignUpComponent extends BaseTrackingComponent {
             });
 
         [activeCountries, countryCodeByParameter, publisherRegistrationCampaignDetails,
-                 trackPublisherRegistrationCampaign].reduce((promiseChain, currentTask) => {
-            return promiseChain.then(chainResults => {
-                const inputData = chainResults && chainResults[chainResults.length -1];
-                return currentTask(inputData).then(currentResult => [ ...chainResults, currentResult ])
+            trackPublisherRegistrationCampaign].reduce(( promiseChain, currentTask ) => {
+                return promiseChain.then( chainResults => {
+                    const inputData = chainResults && chainResults[chainResults.length - 1];
+                    return currentTask( inputData ).then( currentResult => [...chainResults, currentResult] )
+                });
+            }, Promise.resolve( [] ) ).then( finalResult => {
+                this.countries = finalResult[0];
+                this.selectedCountryCode = finalResult[1] ? finalResult[1] : this.countryCodeByLocale;
             });
-        }, Promise.resolve([])).then(finalResult => {
-            this.countries = finalResult[0];
-            this.selectedCountryCode = finalResult[1] ? finalResult[1] : this.countryCodeByLocale;
-        });
     }
 
     getActiveCountries() {
@@ -102,24 +102,22 @@ export class SignUpComponent extends BaseTrackingComponent {
                     resolve( countries.filter( country => country.code == countryCodeParameter )
                         .map( country => country.code )[ 0 ] );
                 } else {
-                    resolve();
+                    resolve( this.countryCodeByLocale );
                 }
             });
         });
     }
 
     trackPublisherRegistrationCampaign( tackingDetails: PublisherRegistrationCampaignDetails ) {
-        console.log(tackingDetails);
         if ( tackingDetails
             && tackingDetails.isPublisherRegistrationCampaignEnabled
             && tackingDetails.trackerDomain ) {
-            console.log("okay");
             const timestamp = new Date().getTime();
-            const s = document.createElement('script');
+            const s = document.createElement( 'script' );
             s.src = `http://click.${tackingDetails.trackerDomain}/js/nct/lp.js?cb=${timestamp}`;
             s.async = true;
-            var e = document.getElementsByTagName('script')[0];
-            e.parentNode.insertBefore(s, e);
+            var e = document.getElementsByTagName( 'script' )[0];
+            e.parentNode.insertBefore( s, e );
         }
     }
 
