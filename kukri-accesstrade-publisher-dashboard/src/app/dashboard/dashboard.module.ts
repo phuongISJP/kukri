@@ -9,17 +9,17 @@ import { SupportModule } from './support/support.module';
 import { FaqModule } from './faq/faq.module';
 import { AboutUsModule } from './about-us/about-us.module';
 import {
-    GuardService,
     ApiService,
-    MomentService,
-    JwtService,
     AuthService,
-    NumberService,
+    CategoryService,
     DateRangePickerService,
     FileService,
-    CategoryService
+    GuardService,
+    JwtService,
+    MomentService,
+    NumberService
 } from '../shared/services';
-import { BaseModule } from '../shared/modules';
+import { BaseModule, LanguageSwitchModule } from '../shared/modules';
 
 @NgModule({
     imports: [
@@ -30,7 +30,8 @@ import { BaseModule } from '../shared/modules';
         PaymentsModule,
         SupportModule,
         FaqModule,
-        AboutUsModule
+        AboutUsModule,
+        LanguageSwitchModule
     ],
     providers: [ GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, DateRangePickerService, FileService, CategoryService ],
     declarations: [DashboardComponent],
