@@ -5,7 +5,6 @@ import {
     CountryService,
     LocalizationService
 } from "../../../../app/shared/services";
-import { Item } from "../../../../app/shared/";
 import { availableLanguages } from "../../../../app/shared/constants/";
 import { Observable } from "rxjs/Observable";
 
@@ -73,7 +72,7 @@ describe( "LanguageSwitchComponent Test", () => {
         underTest.loadAvailableLanguage();
 
         // then
-        expect(underTest.availableLanguages).toBe(availableLanguages);
+        expect( underTest.availableLanguages ).toBe( availableLanguages );
     } );
 
     it( "Method loadAvailableLanguage SHOULD set correct availableLanguage WHEN logged in user is from Malaysia", () => {
@@ -96,7 +95,7 @@ describe( "LanguageSwitchComponent Test", () => {
         underTest.loadAvailableLanguage();
 
         // then
-        expect(underTest.availableLanguages.length).toBe(1);
-        expect(underTest.availableLanguages).toBe( underTest.availableLanguagesByCountry["MY"]);
+        expect( underTest.availableLanguages.length ).toBe( 1 );
+        expect( underTest.availableLanguages ).toBe( underTest.availableLanguagesByCountry[ "MY" ] );
     } );
 } );
