@@ -6,17 +6,18 @@ import {
     availableLanguages,
     agencyIdParam
 } from '../shared/constants';
-import { SignUpIndividual, SignUpCorporation, Country } from '../shared/models';
+import { SignUpIndividual, SignUpCorporation, Country, PublisherRegistrationCampaignDetails } from '../shared/models';
 import { AuthService, StringService } from '../shared/services';
 import { CountryService } from '../shared/services/account-settings';
 import { env } from '../../environments/environment';
 import { LocalizationService } from "../shared/services/common/localization.service";
+import { BaseTrackingComponent } from './base-tracking.component';
 
 @Component( {
     templateUrl: 'sign-up.component.html'
 } )
 
-export class SignUpComponent {
+export class SignUpComponent extends BaseTrackingComponent {
     corporateName: string = '';
     lastName: string = '';
     firstName: string = '';
@@ -40,28 +41,86 @@ export class SignUpComponent {
                  private route: ActivatedRoute,
                  private stringService: StringService,
                  private authService: AuthService,
-                 private countryService: CountryService,
+                 countryService: CountryService,
                  private localizationService: LocalizationService ) {
+        super( countryService );
         this.setCurrentLanguageName();
         this.langAvailable = availableLanguages;
     }
 
     ngOnInit() {
-        if ( this.isCountrySelectionEnabled ) {
-            this.isLoading = true;
-            this.countryService.getActiveCountries().subscribe(
-                ( countries: Country[] ) => {
-                    this.countries = countries;
-                    this.isLoading = false;
-                    this.setCountryCodeByParameter();
-                },
-                error => {
-                    this.isFailed = true;
-                    this.isLoading = false;
+        const activeCountries =
+            () => this.getActiveCountries();
+
+        const countryCodeByParameter =
+            ( countries ) => this.getCountryCodeByParameter( countries );
+
+        const publisherRegistrationCampaignDetails =
+            ( countryCode ) => this.getPublisherRegistrationCampaignDetails( countryCode );
+
+        const trackPublisherRegistrationCampaign =
+            ( tackingDetails ) => new Promise( resolve => {
+                this.trackPublisherRegistrationCampaign( tackingDetails );
+                resolve();
+            });
+
+        [activeCountries, countryCodeByParameter, publisherRegistrationCampaignDetails,
+                 trackPublisherRegistrationCampaign].reduce((promiseChain, currentTask) => {
+            return promiseChain.then(chainResults => {
+                const inputData = chainResults && chainResults[chainResults.length -1];
+                return currentTask(inputData).then(currentResult => [ ...chainResults, currentResult ])
+            });
+        }, Promise.resolve([])).then(finalResult => {
+            this.countries = finalResult[0];
+            this.selectedCountryCode = finalResult[1] ? finalResult[1] : this.countryCodeByLocale;
+        });
+    }
+
+    getActiveCountries() {
+        return new Promise(resolve => {
+            if ( this.isCountrySelectionEnabled ) {
+                this.isLoading = true;
+                this.countryService.getActiveCountries().subscribe(
+                    ( countries: Country[] ) => {
+                        this.isLoading = false;
+                        resolve( countries );
+                    },
+                    error => {
+                        this.isFailed = true;
+                        this.isLoading = false;
+                    }
+                );
+            }
+        });
+    }
+
+    getCountryCodeByParameter( countries: Country[] ) {
+        return new Promise( resolve => {
+            this.route.queryParams.subscribe( param => {
+                if ( param[ 'country' ] ) {
+                    let countryCodeParameter = param[ 'country' ].toUpperCase();
+                    resolve( countries.filter( country => country.code == countryCodeParameter )
+                        .map( country => country.code )[ 0 ] );
+                } else {
+                    resolve();
                 }
-            );
+            });
+        });
+    }
+
+    trackPublisherRegistrationCampaign( tackingDetails: PublisherRegistrationCampaignDetails ) {
+        console.log(tackingDetails);
+        if ( tackingDetails
+            && tackingDetails.isPublisherRegistrationCampaignEnabled
+            && tackingDetails.trackerDomain ) {
+            console.log("okay");
+            const timestamp = new Date().getTime();
+            const s = document.createElement('script');
+            s.src = `http://click.${tackingDetails.trackerDomain}/js/nct/lp.js?cb=${timestamp}`;
+            s.async = true;
+            var e = document.getElementsByTagName('script')[0];
+            e.parentNode.insertBefore(s, e);
         }
-        this.setDefaultCountryCode();
     }
 
     signUpCorporation() {
@@ -80,8 +139,8 @@ export class SignUpComponent {
         account.countryCode = this.selectedCountryCode;
 
         this.authService.signUpCorporation( account ).subscribe(
-            ( isSignedUp: boolean ) => {
-                this.router.navigate( [ '/sign-up/activate-account' ] );
+            ( accountId: string ) => {
+                this.router.navigate( [ '/sign-up/activate-account' ], { queryParams: { accountId: accountId } } );
             },
             error => {
                 this.isFailed = true;
@@ -103,8 +162,8 @@ export class SignUpComponent {
         account.countryCode = this.selectedCountryCode;
 
         this.authService.signUpIndividual( account ).subscribe(
-            ( isSignedUp: boolean ) => {
-                this.router.navigate( [ '/sign-up/activate-account' ] );
+            ( accountId: string ) => {
+                this.router.navigate( [ '/sign-up/activate-account' ], { queryParams: { accountId: accountId } } );
             },
             error => {
                 this.isFailed = true;
@@ -128,23 +187,5 @@ export class SignUpComponent {
 
     get publisherTermsOfServiceUrl(): string {
         return `${termsOfServiceUrl}ACCESSTRADE_${this.selectedCountryCode}_TOS_FOR_PUBLISHER.pdf`;
-    }
-
-    setCountryCodeByParameter() {
-        this.route.queryParams.subscribe( param => {
-            if ( param[ 'country' ] ) {
-                let countryCodeParameter = param[ 'country' ].toUpperCase();
-                this.selectedCountryCode = this.countries
-                    .filter( country => country.code == countryCodeParameter )
-                    .map( country => country.code )[ 0 ];
-            }
-            this.setDefaultCountryCode();
-        } );
-    }
-
-    private setDefaultCountryCode() {
-        if ( !this.selectedCountryCode ) {
-            this.selectedCountryCode = this.countryCodeByLocale;
-        }
     }
 }

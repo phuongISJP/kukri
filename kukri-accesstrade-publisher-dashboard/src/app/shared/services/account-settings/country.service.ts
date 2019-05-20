@@ -5,6 +5,7 @@ import { ApiService } from '../common';
 import { CompanyDetails } from "../../models/about-us/company-details.model";
 import { FaqDetails } from "../../models/faq/faq-details.model";
 import { MinimumPaymentDetails } from "../../models/payments/minimum-payment-details.model";
+import { PublisherRegistrationCampaignDetails } from "../../models/sign-up/publisher-registration-campaign-details.model";
 
 @Injectable()
 export class CountryService {
@@ -36,5 +37,9 @@ export class CountryService {
 
     getZoneId(): Observable<String> {
         return this.apiService.getPlainText( '/v1/countries/zone-id' );
+    }
+
+    getPublisherRegistrationCampaignDetails( countryCode: string ): Observable<PublisherRegistrationCampaignDetails> {
+        return this.apiService.getDataAndExtractDataWithoutJwt( `/countries/publisher-registration-campaign-details?countryCode=${countryCode}` );
     }
 }

@@ -46,19 +46,19 @@ export class AuthService {
     /**
      * Sign up a corporation account.
      * @param {SignUpCorporation} Sign up info.
-     * @return {Observable<boolean>}
+     * @return {Observable<string>}
      */
-    signUpCorporation( account: SignUpCorporation ): Observable<boolean> {
-        return this.apiService.postDataAndExtractResultWithoutJwt( '/signup/corporation', account );
+    signUpCorporation( account: SignUpCorporation ): Observable<string> {
+        return this.apiService.postDataAndExtractTextWithoutJwt( '/signup/corporation', account );
     }
     
     /**
      * Sign up an individual account.
      * @param {SignUpIndividual} Sign up info.
-     * @return {Observable<boolean>}
+     * @return {Observable<string>}
      */
-    signUpIndividual( account: SignUpIndividual ): Observable<boolean> {
-        return this.apiService.postDataAndExtractResultWithoutJwt( '/signup/individual', account );
+    signUpIndividual( account: SignUpIndividual ): Observable<string> {
+        return this.apiService.postDataAndExtractTextWithoutJwt( '/signup/individual', account );
     }
     
     /**
