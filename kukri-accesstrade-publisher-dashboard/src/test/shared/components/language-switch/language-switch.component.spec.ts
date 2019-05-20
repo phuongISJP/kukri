@@ -73,12 +73,7 @@ describe( "LanguageSwitchComponent Test", () => {
         underTest.loadAvailableLanguage();
 
         // then
-        expect(underTest.availableLanguages.length).toBe(5);
-        assertFields( underTest.availableLanguages[ 0 ], availableLanguages[ 0 ] );
-        assertFields( underTest.availableLanguages[ 1 ], availableLanguages[ 1 ] );
-        assertFields( underTest.availableLanguages[ 2 ], availableLanguages[ 2 ] );
-        assertFields( underTest.availableLanguages[ 3 ], availableLanguages[ 3 ] );
-        assertFields( underTest.availableLanguages[ 4 ], availableLanguages[ 4 ] );
+        expect(underTest.availableLanguages).toBe(availableLanguages);
     } );
 
     it( "Method loadAvailableLanguage SHOULD set correct availableLanguage WHEN logged in user is from Malaysia", () => {
@@ -102,11 +97,6 @@ describe( "LanguageSwitchComponent Test", () => {
 
         // then
         expect(underTest.availableLanguages.length).toBe(1);
-        assertFields( underTest.availableLanguages[ 0 ], underTest.availableLanguagesByCountry[ "MY" ][ 0 ] );
+        expect(underTest.availableLanguages).toBe( underTest.availableLanguagesByCountry["MY"]);
     } );
 } );
-
-function assertFields( actual: Item, expected: Item ) {
-    expect( actual.name ).toBe( expected.name );
-    expect( actual.value ).toBe( expected.value );
-}
