@@ -73,6 +73,7 @@ describe( "LanguageSwitchComponent Test", () => {
         underTest.loadAvailableLanguage();
 
         // then
+        expect(underTest.availableLanguages.length).toBe(5);
         assertFields( underTest.availableLanguages[ 0 ], availableLanguages[ 0 ] );
         assertFields( underTest.availableLanguages[ 1 ], availableLanguages[ 1 ] );
         assertFields( underTest.availableLanguages[ 2 ], availableLanguages[ 2 ] );
@@ -100,6 +101,7 @@ describe( "LanguageSwitchComponent Test", () => {
         underTest.loadAvailableLanguage();
 
         // then
+        expect(underTest.availableLanguages.length).toBe(1);
         assertFields( underTest.availableLanguages[ 0 ], underTest.availableLanguagesByCountry[ "MY" ][ 0 ] );
     } );
 } );
