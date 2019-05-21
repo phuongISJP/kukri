@@ -25,7 +25,7 @@ export class PublisherAccountService {
         return this.apiService.putFormDataAndExtractResult('/v1/publishers/me/account/corporate', formData);
     }
 
-    getCountryCodeBy( accountId: string ): Observable<String> {
-        return this.apiService.getPlainText(`/publishers/account/country-code?accountId=${accountId}` );
+    getCountryCodeBy( accountId: string ): Observable<string> {
+        return this.apiService.getPlainTextWithoutJwt( `/publishers/account/country-code?accountId=${accountId}` );
     }
 }

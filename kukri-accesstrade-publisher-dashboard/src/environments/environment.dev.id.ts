@@ -13,4 +13,5 @@ export module env {
         const locale = navigator.language.toLowerCase();
         return locale === 'id' ? 'ID' : locale.startsWith( 'en' ) ? 'SG' : 'MY';
     };
+    export const trackingProtocol: string = 'http';
 }

@@ -10,4 +10,5 @@ export module env {
     export const isChatEnabled: boolean = false;
     export const isCountrySelectionEnabled: boolean = false;
     export const findCountryCodeByLocale = () => countryCode;
+    export const trackingProtocol: string = 'https';
 }

@@ -40,6 +40,16 @@ export class ApiService {
     }
 
     /**
+     * Send request by GET method without JWT and receives response as text.
+     * @param {string} path - API url path.
+     * @return {Observable<any>}
+     */
+    getPlainTextWithoutJwt( path: string ): Observable<any> {
+        return this.http.get( this.getBaseApiUrl() + path )
+            .map(( response: Response ) => this.extractToText( response ) );
+    }
+
+    /**
      * Send request by GET method without JWT and parse response to json.
      * @param {string} path - API url path.
      * @return {Observable<any>}

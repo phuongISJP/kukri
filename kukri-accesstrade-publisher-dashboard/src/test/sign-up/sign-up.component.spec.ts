@@ -42,6 +42,10 @@ class MockCountryService {
     getActiveCountries(): Observable<Country[]> {
         return null;
     }
+    
+    getPublisherRegistrationCampaignDetails( countryCode: string ): Observable<PublisherRegistrationCampaignDetails> {
+        return null;
+    }
 };
 
 class MockLocalizationService {
@@ -97,26 +101,55 @@ describe( 'SignUpComponent Test', () => {
     it( 'Method ngOnInit SHOULD execute getActiveCountries and set correct default country data WHEN country selection is enabled and getActiveCountries success ', () => {
         // given
         const activeCountriesObservable: Observable<Country[]> = Observable.of( activeCountries );
-        const countryCode = "ID";
-        const tackingDetails: PublisherRegistrationCampaignDetails =
-            new PublisherRegistrationCampaignDetails( true, "trackerDomain", "campaignId" );
         underTest.isCountrySelectionEnabled = true;
-        spyOn( underTest, 'getActiveCountries' ).and.returnValue( Promise.resolve( activeCountries ) );
-        spyOn( underTest, 'getCountryCodeByParameter' ).and.returnValue( Promise.resolve( countryCode ) );
-        spyOn( underTest, 'getPublisherRegistrationCampaignDetails' ).and.returnValue( Promise.resolve( PublisherRegistrationCampaignDetails ) );
-        spyOn( underTest, 'trackPublisherRegistrationCampaign' ).and.returnValue( Promise.resolve() );
+        spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( activeCountriesObservable );
+        spyOn( underTest, 'setCountryCodeByParameter' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         //then
-        /*expect( underTest.countries ).toEqual( activeCountries );
+        expect( underTest.countries ).toEqual( activeCountries );
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isFailed ).toBe( false );
-        expect( underTest.getActiveCountries ).toHaveBeenCalled();
-        expect( underTest.getCountryCodeByParameter ).toHaveBeenCalledWith( activeCountries );
-        expect( underTest.getPublisherRegistrationCampaignDetails ).toHaveBeenCalledWith( countryCode );
-        expect( underTest.trackPublisherRegistrationCampaign ).toHaveBeenCalledWith( tackingDetails );*/
+        expect( underTest.setCountryCodeByParameter ).toHaveBeenCalled();
+        expect( mockCountryService.getActiveCountries ).toHaveBeenCalled();
+    });
+
+    it( 'Method ngOnInit SHOULD set correct variables WHEN country selection is enabled and getActiveCountries failed ', () => {
+        //given
+        const defaultCountry: string = 'defaultCountry';
+        underTest.countryCodeByLocale = defaultCountry;
+        underTest.isCountrySelectionEnabled = true;
+        spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( underTest, 'setCountryCodeByParameter' ).and.stub();
+
+        //when
+        underTest.ngOnInit();
+
+        //then
+        expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
+        expect( underTest.isFailed ).toBe( true );
+        expect( underTest.isLoading ).toBe( false );
+        expect( mockCountryService.getActiveCountries ).toHaveBeenCalled();
+        expect( underTest.setCountryCodeByParameter ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method ngOnInit SHOULD not execute getActiveCountries and set correct default selected country and track publisher registartion campaign WHEN country selection is not enabled', () => {
+        //given
+        const defaultCountry: string = 'defaultCountry';
+        underTest.countryCodeByLocale = defaultCountry;
+        underTest.isCountrySelectionEnabled = false;
+        spyOn( mockCountryService, 'getActiveCountries' ).and.stub();
+        spyOn( underTest, 'trackPublisherRegistrationCampaign' ).and.stub();
+
+        //when
+        underTest.ngOnInit();
+
+        //then
+        expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
+        expect( mockCountryService.getActiveCountries ).not.toHaveBeenCalled();
+        expect( underTest.trackPublisherRegistrationCampaign ).toHaveBeenCalled();
     });
 
     it( 'Method signUpCorporation SHOULD execute signUp corporation and redirect correctly WHEN sign up successfully', () => {
@@ -172,6 +205,155 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isLoading ).toBe( false );
     });
+
+    it( 'Method setCountryCodeByParameter SHOULD set parameter country code  in signup page radio button and track publisher registration campaign WHEN country parameter included in url and in active countries', () => {
+        //given
+        const countryCodeParameter = 'SG';
+        underTest.countries = activeCountries;
+        mockActivatedRoute.queryParams = Observable.of( { country: countryCodeParameter });
+        spyOn( underTest, 'trackPublisherRegistrationCampaign' ).and.stub();
+
+        //when
+        underTest.setCountryCodeByParameter();
+
+        //then
+        expect( underTest.selectedCountryCode ).toEqual( countryCodeParameter );
+        expect( underTest.trackPublisherRegistrationCampaign ).toHaveBeenCalled();
+    } );
+
+    it( 'Method setCountryCodeByParameter SHOULD set default selected country and track publisher registration campaign WHEN country parameter is included in url but not in active countries', () => {
+        //given
+        const defaultCountry: string = 'defaultCountry';
+        underTest.countryCodeByLocale = defaultCountry;
+        const countryCodeParameter = 'UK';
+        underTest.countries = activeCountries;
+        mockActivatedRoute.queryParams = Observable.of( { country: countryCodeParameter } );
+        spyOn( underTest, 'trackPublisherRegistrationCampaign' ).and.stub();
+
+        //when
+        underTest.setCountryCodeByParameter();
+
+        //then
+        expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
+        expect( underTest.trackPublisherRegistrationCampaign ).toHaveBeenCalled();
+    } );
+
+    it( 'Method setCountryCodeByParameter SHOULD set default selected country and track publisher registration campaign WHEN country parameter is not included in url', () => {
+        //given
+        const defaultCountry: string = 'defaultCountry';
+        underTest.countryCodeByLocale = defaultCountry;
+        mockActivatedRoute.queryParams = Observable.of( {} );
+        spyOn( underTest, 'trackPublisherRegistrationCampaign' ).and.stub();
+
+        //when
+        underTest.setCountryCodeByParameter();
+
+        //then
+        expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
+        expect( underTest.trackPublisherRegistrationCampaign ).toHaveBeenCalled();
+    } );
+
+    it ( 'Method trackPublisherRegistrationCampaign SHOULD get tracking details and track publisher registration campaign WHEN tracking details is available and tracking is enabled and tracker domain is present' , () => {
+        // given
+        underTest.selectedCountryCode = 'SG';
+        const isPublisherRegistrationCampaignEnabled: boolean = true;
+        const trackerDomain: string = 'trackerDomain';
+        const publisherRegistrationCampaignId: string = "publisherRegistrationCampaignId";
+        const trackingDetails: PublisherRegistrationCampaignDetails =
+            new PublisherRegistrationCampaignDetails(isPublisherRegistrationCampaignEnabled,
+                    trackerDomain, publisherRegistrationCampaignId);
+        const url = 'http:sample.url';
+        spyOn( mockCountryService, 'getPublisherRegistrationCampaignDetails' ).and.returnValue( Observable.of( trackingDetails ) );
+        spyOn( underTest, 'createTrackingUrl' ).and.returnValue( url );
+        spyOn( underTest, 'insertScript' ).and.stub();
+
+        // when
+        underTest.trackPublisherRegistrationCampaign();
+
+        // then
+        expect( mockCountryService.getPublisherRegistrationCampaignDetails ).toHaveBeenCalledWith( underTest.selectedCountryCode );
+        expect( underTest.createTrackingUrl ).toHaveBeenCalledWith( trackerDomain );
+        expect( underTest.insertScript ).toHaveBeenCalledWith( url );
+    } );
+
+    it ( 'Method trackPublisherRegistrationCampaign SHOULD get tracking details and not track publisher registration campaign WHEN tracking details is available and tracking is enabled and tracker domain is not present' , () => {
+        // given
+        underTest.selectedCountryCode = 'SG';
+        const isPublisherRegistrationCampaignEnabled: boolean = false;
+        const trackerDomain: string = '';
+        const publisherRegistrationCampaignId: string = "publisherRegistrationCampaignId";
+        const trackingDetails: PublisherRegistrationCampaignDetails =
+            new PublisherRegistrationCampaignDetails(isPublisherRegistrationCampaignEnabled,
+                    trackerDomain, publisherRegistrationCampaignId);
+        const url = 'http:sample.url';
+        spyOn( mockCountryService, 'getPublisherRegistrationCampaignDetails' ).and.returnValue( Observable.of( trackingDetails ) );
+        spyOn( underTest, 'createTrackingUrl' ).and.returnValue( url );
+        spyOn( underTest, 'insertScript' ).and.stub();
+
+        // when
+        underTest.trackPublisherRegistrationCampaign();
+
+        // then
+        expect( mockCountryService.getPublisherRegistrationCampaignDetails ).toHaveBeenCalledWith( underTest.selectedCountryCode );
+        expect( underTest.createTrackingUrl ).not.toHaveBeenCalled();
+        expect( underTest.insertScript ).not.toHaveBeenCalled();
+    } );
+
+    it ( 'Method trackPublisherRegistrationCampaign SHOULD get tracking details and not track publisher registration campaign WHEN tracking details is available and tracking is disabled' , () => {
+        // given
+        underTest.selectedCountryCode = 'SG';
+        const isPublisherRegistrationCampaignEnabled: boolean = false;
+        const trackerDomain: string = 'trackerDomain';
+        const publisherRegistrationCampaignId: string = "publisherRegistrationCampaignId";
+        const trackingDetails: PublisherRegistrationCampaignDetails =
+            new PublisherRegistrationCampaignDetails(isPublisherRegistrationCampaignEnabled,
+                    trackerDomain, publisherRegistrationCampaignId);
+        const url = 'http:sample.url';
+        spyOn( mockCountryService, 'getPublisherRegistrationCampaignDetails' ).and.returnValue( Observable.of( trackingDetails ) );
+        spyOn( underTest, 'createTrackingUrl' ).and.returnValue( url );
+        spyOn( underTest, 'insertScript' ).and.stub();
+
+        // when
+        underTest.trackPublisherRegistrationCampaign();
+
+        // then
+        expect( mockCountryService.getPublisherRegistrationCampaignDetails ).toHaveBeenCalledWith( underTest.selectedCountryCode );
+        expect( underTest.createTrackingUrl ).not.toHaveBeenCalled();
+        expect( underTest.insertScript ).not.toHaveBeenCalled();
+    } );
+
+    it ( 'Method trackPublisherRegistrationCampaign SHOULD get tracking details and not track publisher registration campaign WHEN tracking details is not available' , () => {
+        // given
+        underTest.selectedCountryCode = 'SG';
+        const url = 'http:sample.url';
+        spyOn( mockCountryService, 'getPublisherRegistrationCampaignDetails' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( underTest, 'createTrackingUrl' ).and.returnValue( url );
+        spyOn( underTest, 'insertScript' ).and.stub();
+
+        // when
+        underTest.trackPublisherRegistrationCampaign();
+
+        // then
+        expect( mockCountryService.getPublisherRegistrationCampaignDetails ).toHaveBeenCalledWith( underTest.selectedCountryCode );
+        expect( underTest.createTrackingUrl ).not.toHaveBeenCalled();
+        expect( underTest.insertScript ).not.toHaveBeenCalled();
+    } );
+
+    it ( 'Method createTrackingUrl SHOULD create correct url when called', () => {
+        // given
+        underTest.trackingProtocol = 'http';
+        const trackerDomain: string = 'trackerDomain';
+        const dateTime: number = 1558431082157;
+        const expected: string = 'http://click.trackerDomain/js/nct/lp.js?cb=1558431082157';
+        spyOn( underTest, 'getDateTime' ).and.returnValue( dateTime );
+
+        // when
+        let actual = underTest.createTrackingUrl(trackerDomain);
+
+        // then
+        expect( expected ).toEqual( actual );
+        expect( underTest.getDateTime ).toHaveBeenCalled();
+    } );
 
     function setUpSignUpCorporation() {
         underTest.corporateName = 'corporateName';
