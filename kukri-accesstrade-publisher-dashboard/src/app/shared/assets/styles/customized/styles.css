@@ -486,8 +486,8 @@ table.table-fixed-header thead.thead-sm th {
     height: 100%;
 }
 
-.table-responsive.static-table {
-    height: calc(100vh - 390px);
+.table-responsive.static-table-scroll {
+    height: calc(100vh - 320px);
     min-height: 250px;
     overflow-y: scroll;
 }
@@ -548,11 +548,17 @@ div.panel div.panel-default {
 }
 
 @media screen and (max-width: 767px) {
-  .center {
-    margin: auto;
-    padding: 10px;
-    text-align: center;
-  }
+    .center {
+        margin: auto;
+        padding: 10px;
+        text-align: center;
+    }
+
+    .table-responsive.static-table-scroll {
+        height: calc(100vh - 441px);
+        min-height: 250px;
+        overflow-y: scroll;
+    }
 }
 
 pre.pre-wrapped {
