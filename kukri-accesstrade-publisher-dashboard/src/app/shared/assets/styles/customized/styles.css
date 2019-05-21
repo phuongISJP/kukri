@@ -467,6 +467,7 @@ table.table-fixed-header tbody {
 }
 table.table-fixed-header tbody.tbody-sm {
     height: calc(100vh - 580px);
+    overflow-y: scroll;
 }
 table.table-fixed-header thead {
     width: 97%;
@@ -484,6 +485,13 @@ table.table-fixed-header thead.thead-sm th {
     min-height: 36px;
     height: 100%;
 }
+
+.table-responsive.static-table {
+    height: calc(100vh - 390px);
+    min-height: 250px;
+    overflow-y: scroll;
+}
+
 div.wrapper {
   padding: 10px;
 }

@@ -21,17 +21,17 @@
                         <input daterangepicker name="monthRangePicker" class="form-control" [options]="monthRangePicker.options" [ngModel]="monthRangePicker.range" (selected)="onMonthRangeSelected($event)" />
                       </div>
                       <div class="col-md-1">
-                        <button class="btn btn-success" type="button" (click)="searchPayments()">{{"Show Report" | translate}}</button>
+                        <button class="btn btn-success mt5" type="button" (click)="searchPayments()">{{"Show Report" | translate}}</button>
                       </div>
 
                     </div>
-                    <div class="panel-body">
+                    <div class="panel-body table-responsive static-table">
                     <table class="table table-striped">
 
                         <thead>
                         <tr>
                           <th class="text-center">
-                            <button class="btn btn-success" type="button" [disabled]="!isDownloadAllow" (click)="download()">{{"Download" | translate}}</button>
+                            <button class="btn btn-success hidden-xs" type="button" [disabled]="!isDownloadAllow" (click)="download()">{{"Download" | translate}}</button>
                           </th>
                           <th class="text-right">{{"Month" | translate}}</th>
                           <th class="text-right">{{"Reward" | translate}}</th>
@@ -81,6 +81,11 @@
                           </tr>
                         </tbody>
                     </table>
+                    </div>
+                    <div class="row">
+                      <div class="visible-xs center">
+                        <button class="col-xs-12 btn btn-success" type="button" [disabled]="!isDownloadAllow" (click)="download()">{{"Download" | translate}}</button>
+                      </div>
                     </div>
                   </form>
                 </div>
