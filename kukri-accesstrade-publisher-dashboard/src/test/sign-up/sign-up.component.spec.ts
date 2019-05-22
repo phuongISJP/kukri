@@ -144,13 +144,13 @@ describe( 'SignUpComponent Test', () => {
     it( 'Method signUpCorporation SHOULD execute signUp corporation and redirect correctly WHEN sign up successfully', () => {
         //given
         setUpSignUpCorporation();
-        spyOn( mockAuthService, 'signUpCorporation' ).and.returnValue( Observable.of( accountId ) );
+        spyOn( mockAuthService, 'signUpCorporation' ).and.returnValue( Observable.of( true ) );
 
         //when
         underTest.signUpCorporation();
 
         //then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/sign-up/activate-account'], { queryParams: { accountId: accountId } } );
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/sign-up/activate-account'] );
         expect( underTest.isFailed ).toBe( false );
     });
 
@@ -163,7 +163,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.signUpCorporation();
 
         //then
-        expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/sign-up/activate-account'], { queryParams: { accountId: accountId } } );
+        expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/sign-up/activate-account'] );
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isLoading ).toBe( false );
     });
@@ -171,13 +171,13 @@ describe( 'SignUpComponent Test', () => {
     it( 'Method signUpIndividual SHOULD execute signUp Individual and redirect correctly WHEN sign up successfully', () => {
         //given
         setUpSignUpIndividual();
-        spyOn( mockAuthService, 'signUpIndividual' ).and.returnValue( Observable.of( accountId ) );
+        spyOn( mockAuthService, 'signUpIndividual' ).and.returnValue( Observable.of( true ) );
 
         //when
         underTest.signUpIndividual();
 
         //then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/sign-up/activate-account'], { queryParams: { accountId: accountId } } );
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/sign-up/activate-account'] );
         expect( underTest.isFailed ).toBe( false );
     });
 
@@ -190,7 +190,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.signUpIndividual();
 
         //then
-        expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/sign-up/activate-account'], { queryParams: { accountId: accountId } } );
+        expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/sign-up/activate-account'] );
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isLoading ).toBe( false );
     });

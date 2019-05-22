@@ -739,13 +739,13 @@ describe( 'Test ApiService: ', () => {
         expect( http.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedHeaderRequestOption );
     } );
 
-    it( 'Method postDataAndExtractTextWithoutJwt: SHOULD post data without JWT token and return correct response WHEN no error occurs', () => {
+    it( 'Method postDataAndExtractJsonWithoutJwt: SHOULD post data without JWT token and return correct response WHEN no error occurs', () => {
         // given
         const dataInput: any = 'data';
         const jsonStringifiedData: any = '"data"';
         const responseMock: Response = new Response( new ResponseOptions );
-        responseMock[ 'text' ] = () => expected;
-        const expected = "plain text";
+        const expected = { data: 'json data json json json' };
+        responseMock['json'] = () => expected;
         const headerList: Headers = new Headers();
         headerList.append( 'Content-Type', 'application/json' );
         const expectedHeaderRequestOption = new RequestOptions( { headers: headerList } );
@@ -753,7 +753,7 @@ describe( 'Test ApiService: ', () => {
         spyOn( http, 'post' ).and.returnValue( Observable.of( responseMock ) );
 
         // when
-        underTest.postDataAndExtractTextWithoutJwt( urlPath, dataInput ).subscribe( ( actual ) => {
+        underTest.postDataAndExtractJsonWithoutJwt( urlPath, dataInput ).subscribe( ( actual ) => {
 
             // then
             expect( http.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedHeaderRequestOption );

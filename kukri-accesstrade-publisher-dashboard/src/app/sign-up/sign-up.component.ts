@@ -73,8 +73,8 @@ export class SignUpComponent {
         account.countryCode = this.selectedCountryCode;
 
         this.authService.signUpCorporation( account ).subscribe(
-            ( accountId: string ) => {
-                this.router.navigate( [ '/sign-up/activate-account' ], { queryParams: { accountId: accountId } } );
+            ( isSignedUp: boolean ) => {
+                this.router.navigate( [ '/sign-up/activate-account' ] );
             },
             error => {
                 this.isFailed = true;
@@ -96,8 +96,8 @@ export class SignUpComponent {
         account.countryCode = this.selectedCountryCode;
 
         this.authService.signUpIndividual( account ).subscribe(
-            ( accountId: string ) => {
-                this.router.navigate( [ '/sign-up/activate-account' ], { queryParams: { accountId: accountId } } );
+            ( isSignedUp: boolean ) => {
+                this.router.navigate( [ '/sign-up/activate-account' ] );
             },
             error => {
                 this.isFailed = true;

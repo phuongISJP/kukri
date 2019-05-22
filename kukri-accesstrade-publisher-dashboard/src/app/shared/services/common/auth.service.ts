@@ -3,7 +3,7 @@ import { Http, Headers, Response } from '@angular/http';
 import { Observable } from 'rxjs';
 import 'rxjs/add/operator/map';
 import { localStorageName, apiRequestHeader } from '../../constants';
-import { SignUpIndividual, SignUpCorporation, Email, Recovery } from '../../models';
+import { ActivatedAccount, SignUpIndividual, SignUpCorporation, Email, Recovery } from '../../models';
 import { StringService } from './string.service';
 import { ApiService } from './api.service';
 import { env } from '../../../../environments/environment';
@@ -46,28 +46,28 @@ export class AuthService {
     /**
      * Sign up a corporation account.
      * @param {SignUpCorporation} Sign up info.
-     * @return {Observable<string>}
+     * @return {Observable<boolean>}
      */
-    signUpCorporation( account: SignUpCorporation ): Observable<string> {
-        return this.apiService.postDataAndExtractTextWithoutJwt( '/signup/corporation', account );
+    signUpCorporation( account: SignUpCorporation ): Observable<boolean> {
+        return this.apiService.postDataAndExtractResultWithoutJwt( '/signup/corporation', account );
     }
     
     /**
      * Sign up an individual account.
      * @param {SignUpIndividual} Sign up info.
-     * @return {Observable<string>}
+     * @return {Observable<boolean>}
      */
-    signUpIndividual( account: SignUpIndividual ): Observable<string> {
-        return this.apiService.postDataAndExtractTextWithoutJwt( '/signup/individual', account );
+    signUpIndividual( account: SignUpIndividual ): Observable<boolean> {
+        return this.apiService.postDataAndExtractResultWithoutJwt( '/signup/individual', account );
     }
     
     /**
      * Activate an publisher account.
      * @param {string} An activation code.
-     * @return {Observable<boolean>}
+     * @return {Observable<string>}
      */
-    activate( activationCode: string ): Observable<boolean> {
-        return this.apiService.postDataAndExtractResultWithoutJwt('/activateaccount', { 'activationCode': activationCode });
+    activate( activationCode: string ): Observable<ActivatedAccount> {
+        return this.apiService.postDataAndExtractJsonWithoutJwt('/activateaccount', { 'activationCode': activationCode });
     }
 
     /**
