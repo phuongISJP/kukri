@@ -1,3 +1,5 @@
+import { availableLanguages } from "../app/shared/constants/common";
+
 export module env {
     export const isProduction: boolean = false;
     export const apiUrl: string = 'http://localhost:8338';
@@ -10,5 +12,6 @@ export module env {
     export const isChatEnabled: boolean = false;
     export const isCountrySelectionEnabled: boolean = false;
     export const findCountryCodeByLocale = () => countryCode;
+    export const availableLanguagesByCountry = { VN: availableLanguages };
     export const trackingProtocol: string = 'http';
 }

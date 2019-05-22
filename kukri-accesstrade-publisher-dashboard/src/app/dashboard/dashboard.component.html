@@ -12,27 +12,14 @@
       </li>
       <!-- #end site-logo -->
     </ul>
-
     <ul class="list-unstyled right-elems ng-scope ">
-      <li class="floating-sidebar dropdown">
-        <a title="Change language" href="javascript:;"data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="dropdown-toggle" id="lang">
-          <i class="fa fa-globe"></i>
-          <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentLanguageName}}</span>
-        </a>
-        <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang" *ngIf="langAvailable" >
-          <li  *ngFor="let index of langAvailable" >
-            <a  href="javascript:;" (click)="setLanguage(index.name)" >{{index.value}}</a>
-          </li>
-
-        </ul>
-      </li>
-
       <li class="floating-sidebar">
         <a href="javascript:;" title="Sign out">
           <i class="ion ion-android-exit" (click)="signOut()"></i>
         </a>
       </li>
     </ul>
+    <language-switch></language-switch>
   </header>
   <!-- #end header -->
   <!--     main-container -->

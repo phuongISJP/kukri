@@ -39,6 +39,10 @@ export class CountryService {
         return this.apiService.getPlainText( '/v1/countries/zone-id' );
     }
 
+    getPublisherCountryCode(): Observable<string> {
+        return this.apiService.getPlainText( '/v1/publishers/me/country/country-code' );
+    }
+
     getPublisherRegistrationCampaignDetails( countryCode: string ): Observable<PublisherRegistrationCampaignDetails> {
         return this.apiService.getDataAndExtractDataWithoutJwt( `/countries/publisher-registration-campaign-details?countryCode=${countryCode}` );
     }

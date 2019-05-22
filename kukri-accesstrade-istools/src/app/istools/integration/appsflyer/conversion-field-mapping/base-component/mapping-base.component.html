@@ -1,5 +1,4 @@
-<alert [alertClassName]="'alert-danger'" [isActivated]="isFailed" messages="{{errorMessage}}" [autoHide]="false" ></alert>
-<alert [alertClassName]="'alert-success'" [isActivated]="!isFailed" messages="Operation successfully." ></alert>
+<alert [alertClassName]="'alert-danger'" [isActivated]="errorMessage" messages="{{errorMessage}}" [autoHide]="false" ></alert>
 <div class="col-xs-12 pd20 text-bold">
     <div class="col-xs-3 col-md-2">
         ACCESSTRADE Conversion Field
@@ -17,60 +16,60 @@
         Target Index
     </div>
 </div>
-<div class="col-xs-12 pd20" *ngIf="mappingFields.length > 0">
+<div class="col-xs-12 pd20" *ngIf="fieldMappingItems">
     <div class="row">
-        <form (ngSubmit)="submitMappingField()" #mappingFieldForm="ngForm" class="form-horizontal ng-pristine ng-valid">
-            <div class="col-xs-12 form-group" *ngFor="let mappingField of mappingFields">
+        <form (ngSubmit)="submitFieldMapping()" #fieldMappingForm="ngForm" class="form-horizontal ng-pristine ng-valid">
+            <div class="col-xs-12 form-group" *ngFor="let fieldMappingItem of (fieldMappingItems | keyValue)">
                 <div class="col-xs-3 col-md-2">
-                    <span *ngIf="mappingField.conversionField" class="text-bold">{{mappingField.conversionField}}</span>
+                    <span class="text-bold">{{fieldMappingNames[fieldMappingItem.key]}}</span>
                 </div>
                 <div class="col-xs-3 col-md-2">
                     <input class="form-control"
-                           name="{{mappingField.conversionField+mappingField.fieldName}}"
-                           type="text" [(ngModel)]="mappingField.fieldName"
-                           value="{{mappingField.fieldName}}" #fieldName="ngModel"
+                           [ngModelOptions]="{standalone: true}"
+                           type="text" [(ngModel)]="fieldMappingItem.value.value"
+                           #fieldName="ngModel"
                            maxlength="128"/>
                     <p *ngIf="fieldName?.errors?.maxlength" class="text-danger text-right xsmall">The maximum length is 128</p>
                 </div>
                 <div class="col-xs-2 col-sm-1">
                     <div class="ui-checkbox ui-checkbox-success text-center">
                         <label class="ui-checkbox label-inline-block">
-                            <input type="checkbox" [(ngModel)]="mappingField.splitValues" [ngModelOptions]="{standalone: true}" />
+                            <input type="checkbox" [(ngModel)]="fieldMappingItem.value.isSplit" [ngModelOptions]="{standalone: true}" />
                             <span></span>
                         </label>
                     </div>
                 </div>
                 <div class="col-xs-2 col-sm-1 text-center">
                     <input class="form-control sm-no-padding disabled-input w50px label-inline-block" type="text"
-                           name="{{mappingField.conversionField+mappingField.separator}}"
-                           [(ngModel)]="mappingField.separator"
-                           value="{{mappingField.splitValues?mappingField.separator:''}}"
+                           [(ngModel)]="fieldMappingItem.value.separator"
+                           [ngModelOptions]="{standalone: true}"
+                           value="{{fieldMappingItem.value.isSplit?fieldMappingItem.value.separator:''}}"
                            maxlength="1" #separator="ngModel"
-                           [required]="mappingField.splitValues"
-                           [disabled]="!mappingField.splitValues"
+                           [required]="fieldMappingItem.value.isSplit"
+                           [disabled]="!fieldMappingItem.value.isSplit"
                     />
-                    <p *ngIf="mappingField.splitValues && separator?.errors?.required " class="text-danger text-center xsmall">Required</p>
-                    <p *ngIf="mappingField.splitValues && separator?.errors?.maxlength" class="text-danger text-center xsmall">The maximum length is 1</p>
+                    <p *ngIf="fieldMappingItem.value.isSplit && separator?.errors?.required " class="text-danger text-center xsmall">Required</p>
+                    <p *ngIf="fieldMappingItem.value.isSplit && separator?.errors?.maxlength" class="text-danger text-center xsmall">The maximum length is 1</p>
                 </div>
                 <div class="col-xs-2 col-sm-1 text-center">
-                    <input class="form-control sm-no-padding disabled-input w60px label-inline-block"
-                           type="number"
+                    <input class="form-control sm-no-padding disabled-input w60px label-inline-block" type="number"
                            min="0"
                            max="99"
-                           [(ngModel)]="mappingField.targetIndex"
-                           value="{{mappingField.splitValues?mappingField.targetIndex:''}}"
-                           name="{{mappingField.conversionField+mappingField.targetIndex}}"
+                           [(ngModel)]="fieldMappingItem.value.targetIndex"
+                           [ngModelOptions]="{standalone: true}"
+                           value="{{fieldMappingItem.value.isSplit?fieldMappingItem.value.targetIndex:''}}"
                            #targetIndex="ngModel"
-                           [required]="mappingField.splitValues"
-                           [disabled]="!mappingField.splitValues"
+                           [required]="fieldMappingItem.value.isSplit"
+                           [disabled]="!fieldMappingItem.value.isSplit"
                     />
-                    <p *ngIf="mappingField.splitValues && targetIndex?.errors?.required " class="text-danger text-center xsmall">Required</p>
+                    <p *ngIf="fieldMappingItem.value.isSplit && targetIndex?.errors?.required " class="text-danger text-center xsmall">Required</p>
                 </div>
             </div>
             <div class="col-xs-12 col-sm-9 col-md-7 pd20 text-right">
-                <button routerLink="/istools/appsflyer/conversion-field-mapping/detail/{{campaignId}}" class="btn btn-danger">Cancel</button>
-                <button type="submit" [disabled]="!mappingFieldForm.form.valid" class="btn btn-success" >{{buttonName}}</button>
+                <button routerLink="/istools/appsflyer/conversion-field-mapping/detail/{{campaignId}}" class="btn btn-danger" >Cancel</button>
+                <button type="submit" [disabled]="!fieldMappingForm.form.valid" class="btn btn-success" *ngIf="isCampaignPermissibleToEdit" >{{buttonName}}</button>
             </div>
         </form>
     </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

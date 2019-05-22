@@ -1,16 +1,10 @@
 import { Component } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
-
-import {
-    termsOfServiceUrl,
-    availableLanguages,
-    agencyIdParam
-} from '../shared/constants';
-import { SignUpIndividual, SignUpCorporation, Country, PublisherRegistrationCampaignDetails } from '../shared/models';
+import { ActivatedRoute, Router } from '@angular/router';
+import { agencyIdParam, termsOfServiceUrl } from '../shared/constants';
+import { Country, PublisherRegistrationCampaignDetails, SignUpCorporation, SignUpIndividual } from '../shared/models';
 import { AuthService, StringService } from '../shared/services';
 import { CountryService } from '../shared/services/account-settings';
 import { env } from '../../environments/environment';
-import { LocalizationService } from "../shared/services/common/localization.service";
 
 @Component( {
     templateUrl: 'sign-up.component.html'
@@ -26,9 +20,7 @@ export class SignUpComponent {
     password: string = '';
     passwordConfirmation: string = '';
     isAgreed: boolean = true;
-    currentLanguageName: string;
     selectedCountryCode: string;
-    langAvailable: {};
     isCountrySelectionEnabled = env.isCountrySelectionEnabled;
     countryCodeByLocale: string = env.findCountryCodeByLocale();
     trackingProtocol: string = env.trackingProtocol;
@@ -41,10 +33,7 @@ export class SignUpComponent {
                  private route: ActivatedRoute,
                  private stringService: StringService,
                  private authService: AuthService,
-                 private countryService: CountryService,
-                 private localizationService: LocalizationService ) {
-        this.setCurrentLanguageName();
-        this.langAvailable = availableLanguages;
+                 private countryService: CountryService ) {
     }
 
     ngOnInit() {
@@ -115,15 +104,6 @@ export class SignUpComponent {
                 this.isLoading = false;
             }
         );
-    }
-
-    setCurrentLanguageName() {
-        this.currentLanguageName = this.localizationService.getCurrentLanguageName();
-    }
-
-    setLanguage( toLang: string ): void {
-        this.localizationService.setLanguage( toLang );
-        this.setCurrentLanguageName();
     }
 
     getAgencyId(): string {

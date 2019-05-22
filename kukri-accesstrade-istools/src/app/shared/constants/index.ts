@@ -16,3 +16,5 @@ export * from './category-groups';
 export * from './campaign';
 export * from './publisher-agency';
 export * from './publisher-onboarding-email';
+export * from './permission';
+export * from './field-mapping';
