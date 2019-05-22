@@ -60,7 +60,7 @@ describe( 'SignUpComponent Test', () => {
     const country3: Country = new Country( "MY", "Malaysia" );
     const activeCountries: Country[] = [country1, country2, country3];
 
-    const accountId: string = "1";
+    const accountId: string = "123456";
 
     beforeEach(() => {
 

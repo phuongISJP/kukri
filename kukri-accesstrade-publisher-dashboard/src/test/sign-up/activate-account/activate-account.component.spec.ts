@@ -65,7 +65,7 @@ describe( 'ActivateAccountComponent Test', () => {
         // when
         underTest.ngOnInit();
 
-        //then
+        // then
         expect( underTest.getAccountIdFromQueryParameters ).toHaveBeenCalled();
     });
 
@@ -78,7 +78,7 @@ describe( 'ActivateAccountComponent Test', () => {
         // when
         underTest.activate();
 
-        //then
+        // then
         expect( underTest.isFailed ).toBe( false );
         expect( underTest.isActivated ).toBe( isActivated );
         expect( underTest.trackPublisherRegistrationCampaign ).toHaveBeenCalled();
@@ -93,7 +93,7 @@ describe( 'ActivateAccountComponent Test', () => {
         // when
         underTest.activate();
 
-        //then
+        // then
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isActivated ).toBe( isActivated );
         expect( underTest.trackPublisherRegistrationCampaign ).not.toHaveBeenCalled();
@@ -107,7 +107,7 @@ describe( 'ActivateAccountComponent Test', () => {
         // when
         underTest.getAccountIdFromQueryParameters();
 
-        //then
+        // then
         expect( expected ).toEqual( underTest.accountId );
     });
 
@@ -119,7 +119,7 @@ describe( 'ActivateAccountComponent Test', () => {
         // when
         underTest.getAccountIdFromQueryParameters();
 
-        //then
+        // then
         expect( expected ).toEqual( underTest.accountId );
     });
 
@@ -144,7 +144,7 @@ describe( 'ActivateAccountComponent Test', () => {
         // when
         underTest.trackPublisherRegistrationCampaign();
 
-        //then
+        // then
         expect( mockPublisherAccountService.getCountryCodeBy ).toHaveBeenCalledWith( underTest.accountId );
         expect( mockCountryService.getPublisherRegistrationCampaignDetails ).toHaveBeenCalledWith( countryCode );
         expect( underTest.createAtw ).toHaveBeenCalledWith( publisherRegistrationCampaignId );
@@ -164,7 +164,7 @@ describe( 'ActivateAccountComponent Test', () => {
         // when
         underTest.trackPublisherRegistrationCampaign();
 
-        //then
+        // then
         expect( mockPublisherAccountService.getCountryCodeBy ).toHaveBeenCalledWith( underTest.accountId );
         expect( mockCountryService.getPublisherRegistrationCampaignDetails ).not.toHaveBeenCalled();
         expect( underTest.createAtw ).not.toHaveBeenCalled();
@@ -185,7 +185,7 @@ describe( 'ActivateAccountComponent Test', () => {
         // when
         underTest.trackPublisherRegistrationCampaign();
 
-        //then
+        // then
         expect( mockPublisherAccountService.getCountryCodeBy ).toHaveBeenCalledWith( underTest.accountId );
         expect( mockCountryService.getPublisherRegistrationCampaignDetails ).toHaveBeenCalledWith( countryCode );
         expect( underTest.createAtw ).not.toHaveBeenCalled();
@@ -212,7 +212,7 @@ describe( 'ActivateAccountComponent Test', () => {
         // when
         underTest.trackPublisherRegistrationCampaign();
 
-        //then
+        // then
         expect( mockPublisherAccountService.getCountryCodeBy ).toHaveBeenCalledWith( underTest.accountId );
         expect( mockCountryService.getPublisherRegistrationCampaignDetails ).toHaveBeenCalledWith( countryCode );
         expect( underTest.createAtw ).not.toHaveBeenCalled();
@@ -241,7 +241,7 @@ describe( 'ActivateAccountComponent Test', () => {
         // when
         underTest.trackPublisherRegistrationCampaign();
 
-        //then
+        // then
         expect( mockPublisherAccountService.getCountryCodeBy ).toHaveBeenCalledWith( underTest.accountId );
         expect( mockCountryService.getPublisherRegistrationCampaignDetails ).toHaveBeenCalledWith( countryCode );
         expect( underTest.createAtw ).not.toHaveBeenCalled();
@@ -270,7 +270,7 @@ describe( 'ActivateAccountComponent Test', () => {
         // when
         underTest.trackPublisherRegistrationCampaign();
 
-        //then
+        // then
         expect( mockPublisherAccountService.getCountryCodeBy ).toHaveBeenCalledWith( underTest.accountId );
         expect( mockCountryService.getPublisherRegistrationCampaignDetails ).toHaveBeenCalledWith( countryCode );
         expect( underTest.createAtw ).not.toHaveBeenCalled();
@@ -287,7 +287,7 @@ describe( 'ActivateAccountComponent Test', () => {
         // when
         let actual = underTest.createAtw( publisherRegistrationCampaignId );
 
-        //then
+        // then
         expect( expected ).toEqual( actual );
     });
 
