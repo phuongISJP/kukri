@@ -112,6 +112,7 @@ export class CampaignService {
         this.applicationConfirmationPopupConfiguration.message = defaultPopupOptions.affiliateApplicationConfirmationMessage;
         this.applicationConfirmationPopupConfiguration.actionConfirmationButtonName = "yes";
         this.applicationConfirmationPopupConfiguration.actionCancellationButtonName = "no";
+        this.applicationConfirmationPopupConfiguration.actionConfirmationButtonClass = 'xs-text-center xs-buttons xs-width-30';
         return this.applicationConfirmationPopupConfiguration;
     }
 
