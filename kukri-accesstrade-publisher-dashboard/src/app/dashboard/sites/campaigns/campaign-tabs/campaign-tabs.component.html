@@ -1,9 +1,9 @@
-<div tabindex="-1" role="dialog" class="modal modal-fullscreen center-block">
+<div tabindex="-1" role="dialog" class="modal modal-fullscreen modal-fullscreen-xs center-block">
   <div class="panel table-responsive">
-    <div class="panel-heading">
-      <h4 class="mb5 left">{{campaignName}}</h4>
+    <div class="panel-heading d-flex h0">
+      <h4 class="mb5 left w100 ml1">{{campaignName}}</h4>
       <h4 class="right">
-        <button class="btn btn-danger" type="button" (click)="close()">{{"Close" | translate}}</button>
+        <div class="btn-danger text-center pd5" (click)="close()"><i class=ion-close></i></div>
       </h4>
     </div>
     <div class="panel-body">
