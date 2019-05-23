@@ -558,3 +558,9 @@ pre.pre-wrapped {
   max-height: 250px;
   overflow-y: scroll;
 }
+
+@media screen and (max-width: 767px) {
+   .scrollable {
+  overflow: scroll !important;
+  }
+}
