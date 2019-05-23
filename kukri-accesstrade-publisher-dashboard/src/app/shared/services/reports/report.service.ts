@@ -9,6 +9,7 @@ import { env } from '../../../../environments/environment';
 import * as momentTz from 'moment-timezone';
 import {
     SummaryReports,
+    SummaryReportConditions,
     CustomReports,
     CustomReportConditions,
     DailyReports,
@@ -120,8 +121,13 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/reports/custom?${parameters.join( apiParamSeparator )}` );
     }
 
-    getSummaryReport(): Observable<SummaryReports> {
-        return this.apiService.getData( `/v1/publishers/me/reports/summary` );
+    getSummaryReport( conditions: SummaryReportConditions, zoneId: string ): Observable<SummaryReports> {
+        let parameters: string[] = [
+            `fromDate=` + this.createDateParameterForDays( conditions.fromDate, zoneId ),
+            `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 1 ),
+            `compareFromDate=` + this.createDateParameterForDays( conditions.compareFromDate, zoneId ),
+            `compareToDate=` + this.createDateParameterForDays( conditions.compareToDate, zoneId, 1 ) ];
+        return this.apiService.getData( `/v1/publishers/me/reports/summary?${parameters.join( apiParamSeparator )}` );
     }
 
     getConversionReport( siteId: number, conditions: ConversionReportConditions, zoneId: string ): Observable<ConversionReport[]> {

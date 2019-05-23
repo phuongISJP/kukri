@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
-
+import { Observable } from 'rxjs';
 import {
     Campaign,
     Notification,
     PopupConfiguration,
     Site,
-    SummaryReports
+    SummaryReports,
+    SummaryReportConditions
 } from "../../shared/models";
 import {
     CampaignService,
@@ -13,7 +14,9 @@ import {
     NotificationService,
     NumberService,
     ReportService,
-    SiteService
+    SiteService,
+    MomentService,
+    DateRangePickerService
 } from '../../shared/services';
 import {
     defaultPopupActionsButtonName,
@@ -44,7 +47,9 @@ export class TopComponent {
   allSitesHaveBeenRejected: boolean = true;
   isShowPopupAllow: boolean = false;
   currencyCode: string;
-
+  conditions: SummaryReportConditions;
+  dateRangePicker: any;
+  zoneId: string;
 
   constructor(
     private reportService: ReportService,
@@ -52,12 +57,16 @@ export class TopComponent {
     private campaignService: CampaignService,
     private notificationService: NotificationService,
     private siteService: SiteService,
-    private countryService: CountryService) {
+    private countryService: CountryService,
+    private momentService: MomentService,
+    private dateRangePickerService: DateRangePickerService) {
   }
 
   ngOnInit() {
     this.isLoading = true;
     this.popupConfiguration = new PopupConfiguration();
+    this.initConditions();
+    this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
     this.checkSite();
     this.notificationService.listNotifications()
       .flatMap((notifications: Notification[]) => {
@@ -70,7 +79,11 @@ export class TopComponent {
       })
       .flatMap((promotedCampaigns: Campaign[]) => {
         this.promotedCampaigns = promotedCampaigns;
-        return this.reportService.getSummaryReport();
+        return this.countryService.getZoneId();
+      })
+      .flatMap((zoneId: string) => {
+        this.zoneId = zoneId;
+        return this.reportService.getSummaryReport( this.conditions, this.zoneId );
       })
       .subscribe((summaryReports: SummaryReports) => {
         this.summaryReports = summaryReports;
@@ -82,6 +95,25 @@ export class TopComponent {
       });
 
     this.setCurrency();
+  }
+
+  initConditions() {
+      const fromDate: string = this.momentService.getDateToday();
+      const toDate: string = this.momentService.getDateToday();
+      const compareFromDate: string = this.momentService.getDateDaysBefore( 1 );
+      const compareToDate: string = this.momentService.getDateDaysBefore( 1 );
+      this.conditions = new SummaryReportConditions( fromDate, toDate, compareFromDate, compareToDate );
+  }
+
+  initDateRangePicker( fromDate: string, toDate: string ) {
+      this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate );
+      console.log( this.dateRangePicker );
+  }
+
+  onDateRangeSelected( momentRange: any ) {
+      this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
+      this.conditions.toDate = this.momentService.formatDate( momentRange.end );
+      this.showReport();
   }
 
   setPopupConfiguration() {
@@ -135,6 +167,18 @@ export class TopComponent {
   closePopup() {
     this.isShowPopupAllow = false;
     localStorage[localStorageName.canShowNoActiveSitePopup] = Number(this.isShowPopupAllow);
+  }
+
+  showReport() {
+      this.isLoading = true;
+      this.reportService.getSummaryReport( this.conditions, this.zoneId ).subscribe((summaryReports: SummaryReports) => {
+          this.summaryReports = summaryReports;
+          this.isLoading = false;
+        },
+        error => {
+          this.isFailed = true;
+          this.isLoading = false;
+        });
   }
 }
 

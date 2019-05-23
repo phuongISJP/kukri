@@ -5,6 +5,7 @@ import { ApiService } from '../common';
 import { CompanyDetails } from "../../models/about-us/company-details.model";
 import { FaqDetails } from "../../models/faq/faq-details.model";
 import { MinimumPaymentDetails } from "../../models/payments/minimum-payment-details.model";
+import { localStorageName } from '../../../shared/constants';
 
 @Injectable()
 export class CountryService {
@@ -29,12 +30,22 @@ export class CountryService {
     getMinimumPaymentDetails(): Observable<MinimumPaymentDetails> {
         return this.apiService.getData( '/v1/countries/minimum-payment-details' );
     }
-    
+
     isLegacyPublisherIdentificationDataEnabled(): Observable<boolean> {
-        return this.apiService.getData('/v1/countries/is-legacy-publisher-identification-data-enabled');
+        return this.apiService.getData( '/v1/countries/is-legacy-publisher-identification-data-enabled' );
     }
 
     getZoneId(): Observable<String> {
-        return this.apiService.getPlainText( '/v1/countries/zone-id' );
+        let localStorageZoneId: string = localStorage.getItem( localStorageName.zoneId );
+        if ( localStorageZoneId ) {
+            return Observable.of( localStorageZoneId );
+        }
+        return this.apiService.getPlainText( '/v1/countries/zone-id' )
+            .map( this.saveZoneId );
+    }
+
+    private saveZoneId( zoneId: string ): string {
+        localStorage.setItem( localStorageName.zoneId, zoneId );
+        return zoneId;
     }
 }

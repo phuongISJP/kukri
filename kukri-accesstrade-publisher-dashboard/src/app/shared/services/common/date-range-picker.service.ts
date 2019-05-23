@@ -44,7 +44,7 @@ export class DateRangePickerService {
                 locale: {
                     format: this.momentService.longDateFormat
                 },
-                alwaysShowCalendars: true
+                alwaysShowCalendars: false
             },
             range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat )
         };
