@@ -123,22 +123,6 @@ describe( 'Test ApiService: ', () => {
         } );
     } );
 
-    it( 'Method getPlainTextWithoutJwt: SHOULD get the correct response WHEN no error occurs', () => {
-        // given
-        const expected = "plain text without jwt";
-        const responseMock: Response = new Response( new ResponseOptions );
-        responseMock[ 'text' ] = () => expected;
-        spyOn( http, 'get' ).and.returnValue( Observable.of( responseMock ) );
-
-        // when
-        underTest.getPlainTextWithoutJwt( urlPath ).subscribe( actual => {
-
-            // then
-            expect( http.get ).toHaveBeenCalledWith( expectedUrl );
-            expect( actual ).toEqual( expected );
-        } );
-    } );
-
     it( 'Method getPlainText: SHOULD handle error WHEN error occurs', () => {
         //given
         spyOn( http, 'get' ).and.callThrough();

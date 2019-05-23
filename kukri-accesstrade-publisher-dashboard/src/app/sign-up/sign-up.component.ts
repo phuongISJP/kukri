@@ -138,7 +138,7 @@ export class SignUpComponent {
             ( trackingDetails: PublisherRegistrationCampaignDetails ) => {
                 if ( trackingDetails && trackingDetails.isPublisherRegistrationCampaignEnabled
                     && trackingDetails.trackerDomain ) {
-                    let url = this.createTrackingUrl( trackingDetails.trackerDomain );
+                    const url = this.createTrackingUrl( trackingDetails.trackerDomain );
                     this.insertScript( url );
                 }
             },
@@ -158,7 +158,7 @@ export class SignUpComponent {
         const s = document.createElement( 'script' );
         s.src = url;
         s.async = true;
-        var e = document.getElementsByTagName( 'script' )[0];
+        const e = document.getElementsByTagName( 'script' )[0];
         e.parentNode.insertBefore( s, e );
     }
 }

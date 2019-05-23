@@ -16,8 +16,7 @@ export class ActivateAccountComponent {
     isActivated: boolean = false;
     trackingProtocol: string = env.trackingProtocol;
 
-    constructor( private authService: AuthService, /*private route: ActivatedRoute,*/
-            private countryService: CountryService ) {}
+    constructor( private authService: AuthService, private countryService: CountryService ) {}
 
     activate() {
         this.isLoading = true;
@@ -42,8 +41,8 @@ export class ActivateAccountComponent {
             ( trackingDetails: PublisherRegistrationCampaignDetails ) => {
                 if ( trackingDetails && trackingDetails.isPublisherRegistrationCampaignEnabled
                     && trackingDetails.trackerDomain && trackingDetails.publisherRegistrationCampaignId ) {
-                    let atw = this.createAtw( activatedAccount.accountId, trackingDetails.publisherRegistrationCampaignId );
-                    let url = this.createTrackingUrl( trackingDetails.trackerDomain );
+                    const atw = this.createAtw( activatedAccount.accountId, trackingDetails.publisherRegistrationCampaignId );
+                    const url = this.createTrackingUrl( trackingDetails.trackerDomain );
                     this.insertScript( atw, url );
                 }
             },
@@ -67,11 +66,10 @@ export class ActivateAccountComponent {
         const __atw = window['__atw'] || [];
         __atw.push( atw );
         window['__atw'] = __atw;
-        const timestamp = new Date().getTime();
         const s = document.createElement( 'script' );
         s.src = url;
         s.async = true;
-        var e = document.getElementsByTagName( 'script' )[0];
+        const e = document.getElementsByTagName( 'script' )[0];
         e.parentNode.insertBefore( s, e );
     }
 }
