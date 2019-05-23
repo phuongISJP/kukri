@@ -2,8 +2,8 @@
 <div *ngIf="isApplied" class="alert alert-success">{{responseMessage | translate}}</div>
 <form *ngIf="campaign" role="form" class="form-horizontal ng-pristine ng-valid">
   <div class="form-group display-only">
-    <div class="col-md-12 text-center xs-buttons">
-      <button class="btn btn-success xs-w90" type="button" (click)="showConfirmationBeforeApplying()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}</button>
+    <div class="col-md-12 text-center buttons-xs">
+      <button class="btn btn-success w90-xs" type="button" (click)="showConfirmationBeforeApplying()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}</button>
     </div>
   </div>
   <div class="form-group display-only">
@@ -90,8 +90,8 @@
     </div>
   </div>
   <div class="form-group display-only">
-    <div class="col-md-12 text-center xs-buttons">
-      <button class="btn btn-success xs-w90" type="button" (click)="showConfirmationBeforeApplying()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}</button>
+    <div class="col-md-12 text-center buttons-xs">
+      <button class="btn btn-success w90-xs" type="button" (click)="showConfirmationBeforeApplying()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}</button>
     </div>
   </div>
 </form>
