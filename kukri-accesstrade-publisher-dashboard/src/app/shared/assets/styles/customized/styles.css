@@ -572,3 +572,7 @@ pre.pre-wrapped {
   max-height: 250px;
   overflow-y: scroll;
 }
+
+.d-flex {
+  display: flex;
+}

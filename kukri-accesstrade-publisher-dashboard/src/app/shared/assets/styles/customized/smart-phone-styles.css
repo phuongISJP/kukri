@@ -1,0 +1,28 @@
+@media screen and (max-width: 767px) {
+  .modal-fullscreen-xs {
+    height: 100%;
+    top: 0px;
+    bottom: 0px;
+    left: 0px;
+    right: 0px;
+  }
+
+  .w90-xs {
+    width: 90%;
+  }
+
+  .text-center-xs {
+    text-align: center;
+  }
+
+  .buttons-xs button {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    font-size: 14px;
+    margin: 20px;
+  }
+
+  .w30-xs button {
+    width: 30%;
+  }
+}
