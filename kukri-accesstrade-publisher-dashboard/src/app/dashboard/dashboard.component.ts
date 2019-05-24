@@ -14,7 +14,7 @@ export class DashboardComponent {
     isLoading: boolean;
     isFailed: boolean;
     hasApprovedSite: boolean = false;
-    isNavExpanded: boolean;
+    isNavigationExpanded: boolean;
 
     constructor(
         private siteService: SiteService,
@@ -25,7 +25,7 @@ export class DashboardComponent {
         localStorage[localStorageName.canShowNoActiveSitePopup] = Number(true);
         if ( this.siteService.getCurrentSiteId() ) {
             this.hasApprovedSite = true;
-            this.isNavExpanded = false;
+            this.isNavigationExpanded = false;
             this.isLoading = false;
             return;
         }
@@ -52,5 +52,12 @@ export class DashboardComponent {
     signOut() {
         this.authService.signOut();
         location.reload();
+    }
+
+    toggle( event ) {
+        if ( !event.target.hasAttribute( 'data-toggle' ) &&
+            !event.target.parentNode.hasAttribute( 'data-toggle' ) ) {
+            this.isNavigationExpanded = !this.isNavigationExpanded;
+        }
     }
 }

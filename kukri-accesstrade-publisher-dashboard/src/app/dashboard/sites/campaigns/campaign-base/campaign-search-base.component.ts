@@ -5,6 +5,7 @@ import {
 
 export class CampaignSearchBaseComponent {
     currencyCode: string;
+    noImagePath = 'assets/images/no-image.png';
 
     constructor( protected campaignTabService: CampaignTabService, protected countryService: CountryService ) {
     }

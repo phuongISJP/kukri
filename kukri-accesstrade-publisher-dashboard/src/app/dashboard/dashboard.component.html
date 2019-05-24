@@ -1,12 +1,9 @@
-<div id="app" class="app off-canvas theme-zero background " [class.nav-expand]="isNavExpanded">
+<div id="app" class="app off-canvas theme-zero background " [class.nav-expand]="isNavigationExpanded">
   <!-- header -->
   <header class="site-head fixedHeader" id="site-head">
     <ul class="list-unstyled left-elems">
-      <li *ngIf="!isNavExpanded">
-        <a (click)="isNavExpanded = !isNavExpanded;" class="nav-trigger ion ion-drag visible-xs"></a>
-      </li>
-      <li *ngIf="isNavExpanded">
-        <a (click)="isNavExpanded = !isNavExpanded;" class="nav-trigger ion ion-android-close visible-xs"></a>
+      <li>
+        <a (click)="isNavigationExpanded = !isNavigationExpanded;" class="nav-trigger ion visible-xs" [class.ion-drag]="!isNavigationExpanded" [class.ion-android-close]="isNavigationExpanded"></a>
       </li>
       <!-- site-logo for mobile nav -->
       <li>
@@ -31,7 +28,7 @@
   <!--     main-container -->
   <div class="main-container theme-zero clearfix">
     <!--         main-navigation -->
-    <aside class="nav-wrap ps-container nav-expand scrollable" [class.nav-offcanvas]="isNavExpanded" id="site-nav" data-perfect-scrollbar="">
+    <aside class="nav-wrap ps-container nav-expand scrollable-xs" [class.nav-offcanvas]="isNavigationExpanded" id="site-nav" data-perfect-scrollbar="">
       <div class="nav-head">
         <!-- site logo -->
         <a href="#/dashboard" class="site-logo text-uppercase">
@@ -41,9 +38,9 @@
       <!-- Site nav (vertical) -->
       <nav class="site-nav clearfix" role="navigation">
         <!-- navigation -->
-        <ul class="list-unstyled clearfix nav-list mb15 keep-open">
+        <ul class="list-unstyled clearfix nav-list mb15 keep-open" (click)="toggle($event)">
           <li>
-            <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard">
+            <a routerLink="/dashboard">
               <i class="ion ion-arrow-graph-up-right"></i>
               <span class="text">{{"Dashboard" | translate}}</span>
             </a>
@@ -56,31 +53,31 @@
             </a>
             <ul id="1" class="inner-drop list-unstyled">
               <li id="2">
-                <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/sites/campaigns/available">
+                <a routerLink="/dashboard/sites/campaigns/available">
                   <i class="ion ion-star"></i>
                   {{"Available Campaigns" | translate}}
                 </a>
               </li>
               <li>
-                <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/sites/campaigns/affiliated">
+                <a routerLink="/dashboard/sites/campaigns/affiliated">
                   <i class="ion ion-checkmark-circled"></i>
                   {{"Affiliated Campaigns" | translate}}
                 </a>
               </li>
               <li>
-                <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/sites/campaigns/applied">
+                <a routerLink="/dashboard/sites/campaigns/applied">
                   <i class="ion ion-ios-clock-outline"></i>
                   {{"Applied Campaigns" | translate}}
                 </a>
               </li>
               <li>
-                <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/sites/campaigns/rejected">
+                <a routerLink="/dashboard/sites/campaigns/rejected">
                   <i class="ion ion-close-circled"></i>
                   {{"Rejected Campaigns" | translate}}
                 </a>
               </li>
               <li>
-                <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/sites/campaigns/search">
+                <a routerLink="/dashboard/sites/campaigns/search">
                   <i class="ion ion-search"></i>
                   {{"Advanced Search" | translate}}
                 </a>
@@ -95,49 +92,49 @@
             </a>
             <ul class="inner-drop list-unstyled">
               <li>
-                <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/sites/reports/conversion">
+                <a routerLink="/dashboard/sites/reports/conversion">
                   <i class="ion ion-android-cart"></i>
                   {{"Conversion" | translate}}
                 </a>
               </li>
               <li>
-                <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/sites/reports/daily">
+                <a routerLink="/dashboard/sites/reports/daily">
                   <i class="ion ion-android-alarm-clock"></i>
                   {{"Daily" | translate}}
                 </a>
               </li>
               <li>
-                <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/sites/reports/monthly">
+                <a routerLink="/dashboard/sites/reports/monthly">
                   <i class="ion ion-android-calendar"></i>
                   {{"Monthly" | translate}}
                 </a>
               </li>
               <li>
-                <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/sites/reports/campaign">
+                <a routerLink="/dashboard/sites/reports/campaign">
                   <i class="ion ion-speakerphone"></i>
                   {{"Campaign" | translate}}
                 </a>
               </li>
               <li>
-                <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/sites/reports/creative">
+                <a routerLink="/dashboard/sites/reports/creative">
                   <i class="ion ion-image"></i>
                   {{"Creative" | translate}}
                 </a>
               </li>
               <li>
-                <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/sites/reports/device/monthly">
+                <a routerLink="/dashboard/sites/reports/device/monthly">
                   <i class="ion ion-android-phone-portrait"></i>
                   {{"Monthly Device" | translate}}
                 </a>
               </li>
               <li>
-                <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/sites/reports/device/daily">
+                <a routerLink="/dashboard/sites/reports/device/daily">
                   <i class="ion ion-android-phone-portrait"></i>
                   {{"Daily Device" | translate}}
                 </a>
               </li>
               <li>
-                <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/sites/reports/custom">
+                <a routerLink="/dashboard/sites/reports/custom">
                   <i class="ion ion-search"></i>
                   {{"Custom" | translate}}
                 </a>
@@ -145,7 +142,7 @@
             </ul>
           </li>
           <li>
-            <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/payments">
+            <a routerLink="/dashboard/payments">
               <i class="ion ion-social-usd"></i>
               <span class="text">{{"Payments" | translate}}</span>
             </a>
@@ -158,13 +155,13 @@
             </a>
             <ul class="inner-drop list-unstyled">
               <li>
-                <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/account-settings/publisher-account/show">
+                <a routerLink="/dashboard/account-settings/publisher-account/show">
                   <i class="ion ion-android-person"></i>
                   {{"Profile" | translate}}
                 </a>
               </li>
               <li>
-                <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/account-settings/publisher-account/update-password">
+                <a routerLink="/dashboard/account-settings/publisher-account/update-password">
                   <i class="ion ion-locked"></i>
                   {{"Change Password" | translate}}
                 </a>
@@ -176,7 +173,7 @@
                 </a>
               </li>
               <li>
-                <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/account-settings/sites/list">
+                <a routerLink="/dashboard/account-settings/sites/list">
                   <i class="ion ion-android-bookmark"></i>
                   {{"Sites" | translate}}
                 </a>
@@ -184,19 +181,19 @@
             </ul>
           </li>
           <li>
-            <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/support">
+            <a routerLink="/dashboard/support">
               <i class="ion ion-android-mail"></i>
               <span class="text">{{"Support" | translate}}</span>
             </a>
           </li>
           <li>
-            <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/faq">
+            <a routerLink="/dashboard/faq">
               <i class="ion ion-chatbubble-working"></i>
               <span class="text">{{"FAQ" | translate}}</span>
             </a>
           </li>
           <li>
-            <a (click)="$event.stopPropagation(); isNavExpanded = !isNavExpanded;" routerLink="/dashboard/about-us">
+            <a routerLink="/dashboard/about-us">
               <i class="ion ion-social-rss"></i>
               <span class="text">{{"About Us" | translate}}</span>
             </a>

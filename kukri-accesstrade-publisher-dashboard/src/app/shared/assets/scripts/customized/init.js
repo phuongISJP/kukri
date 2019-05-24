@@ -6,7 +6,15 @@ jQuery(function() {
 
 	$('.keep-open').on({
 	    "shown.bs.dropdown": function() { this.closable = false; },
-	    "click":             function() { this.closable = true; },
+      "click" : function(event) {
+        var target = $(event.target);
+        var attribute = 'data-toggle';
+          if (target.attr(attribute)
+              || target.parent().attr(attribute))
+            this.closable = true;
+          else
+            this.closable = false;
+        },
 	    "hide.bs.dropdown":  function() { return this.closable; }
 	});
 });

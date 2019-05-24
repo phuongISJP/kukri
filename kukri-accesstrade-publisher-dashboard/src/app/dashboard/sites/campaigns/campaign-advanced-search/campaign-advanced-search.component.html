@@ -72,7 +72,7 @@
             </td>
             <td class="col-md-2"><span class="image-logo">
                 <a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, campaign.affiliationStatus == affiliationStatus.approved)">
-                  <img src="{{campaign.imageUrl}}">
+                  <img src="{{campaign.imageUrl || noImagePath}}">
                 </a>
               </span></td>
             <td class="col-md-2 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, campaign.affiliationStatus == affiliationStatus.approved)">{{campaign.name}}</a></td>
