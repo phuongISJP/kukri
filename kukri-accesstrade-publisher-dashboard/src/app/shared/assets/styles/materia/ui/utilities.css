@@ -160,5 +160,9 @@
 }
 
 .h0 {
-  height: 0px;
+  height: 0;
+}
+
+.min-w200px {
+  min-width: 200px;
 }
