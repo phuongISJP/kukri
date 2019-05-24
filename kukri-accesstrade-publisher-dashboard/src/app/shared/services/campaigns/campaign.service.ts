@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from '../common';
 import { CheckboxNamesPipe, ItemValuesPipe } from '../../pipes';
-import { Campaign, Checkbox, ItemGroup } from '../../models';
+import { Campaign, Checkbox, ItemGroup, TrackingDetails } from '../../models';
 import { apiParamSeparator, apiParamValueSeparator } from '../../constants';
 import { PopupConfiguration } from '../../models/popup/popup-configuration.model';
 import { defaultPopupOptions } from '../../constants/popup';
@@ -115,5 +115,11 @@ export class CampaignService {
         return this.applicationConfirmationPopupConfiguration;
     }
 
+    getLandingPageTrackingDetails( countryCode: string, trackingName: string ): Observable<TrackingDetails> {
+        return this.apiService.getDataAndExtractDataWithoutJwt( `/campaigns/landing-page-tracking-details?countryCode=${countryCode}&trackingName=${trackingName}` );
+    }
 
+    getConversionTrackingDetails( countryCode: string, trackingName: string ): Observable<TrackingDetails> {
+        return this.apiService.getDataAndExtractDataWithoutJwt( `/campaigns/conversion-tracking-details?countryCode=${countryCode}&trackingName=${trackingName}` );
+    }
 }

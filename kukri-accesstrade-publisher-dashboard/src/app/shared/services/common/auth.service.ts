@@ -64,7 +64,7 @@ export class AuthService {
     /**
      * Activate an publisher account.
      * @param {string} An activation code.
-     * @return {Observable<string>}
+     * @return {Observable<ActivatedAccount>}
      */
     activate( activationCode: string ): Observable<ActivatedAccount> {
         return this.apiService.postDataAndExtractJsonWithoutJwt('/activateaccount', { 'activationCode': activationCode });

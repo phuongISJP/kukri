@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { agencyIdParam, termsOfServiceUrl } from '../shared/constants';
-import { Country, PublisherRegistrationCampaignDetails, SignUpCorporation, SignUpIndividual } from '../shared/models';
+import { agencyIdParam, termsOfServiceUrl, publisherRegistrationCampaign } from '../shared/constants';
+import { Country, TrackingDetails, SignUpCorporation, SignUpIndividual } from '../shared/models';
 import { AuthService, StringService } from '../shared/services';
 import { CountryService } from '../shared/services/account-settings';
+import { CampaignService } from '../shared/services/campaigns';
 import { env } from '../../environments/environment';
 
 @Component( {
@@ -33,7 +34,8 @@ export class SignUpComponent {
                  private route: ActivatedRoute,
                  private stringService: StringService,
                  private authService: AuthService,
-                 private countryService: CountryService ) {
+                 private countryService: CountryService,
+                 private campaignService: CampaignService ) {
     }
 
     ngOnInit() {
@@ -134,20 +136,16 @@ export class SignUpComponent {
     }
 
     trackPublisherRegistrationCampaign() {
-        this.countryService.getPublisherRegistrationCampaignDetails( this.selectedCountryCode ).subscribe(
-            ( trackingDetails: PublisherRegistrationCampaignDetails ) => {
-                if ( trackingDetails && trackingDetails.isPublisherRegistrationCampaignEnabled
-                    && trackingDetails.trackerDomain ) {
-                    const url = this.createTrackingUrl( trackingDetails.trackerDomain );
-                    this.insertScript( url );
+        this.campaignService.getLandingPageTrackingDetails( this.selectedCountryCode,
+                publisherRegistrationCampaign ).subscribe(
+            ( trackingDetails: TrackingDetails ) => {
+                if ( trackingDetails && trackingDetails.isTrackingEnabled
+                    && trackingDetails.url ) {
+                    this.insertScript( trackingDetails.url );
                 }
             },
             error => {}
         );
-    }
-
-    createTrackingUrl( trackerDomain: string ) {
-        return `${this.trackingProtocol}://click.${trackerDomain}/js/nct/lp.js?cb=${this.getDateTime()}`;
     }
 
     getDateTime() {

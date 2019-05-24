@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 
-import { AuthService, CountryService } from '../../shared/services';
-import { ActivatedAccount, PublisherRegistrationCampaignDetails } from '../../shared/models';
+import { AuthService, CampaignService } from '../../shared/services';
+import { ActivatedAccount, TrackingDetails } from '../../shared/models';
 import { env } from '../../../environments/environment';
+import { publisherRegistrationCampaign } from '../../shared/constants';
 
 @Component( {
     templateUrl: 'activate-account.component.html'
@@ -16,7 +17,7 @@ export class ActivateAccountComponent {
     isActivated: boolean = false;
     trackingProtocol: string = env.trackingProtocol;
 
-    constructor( private authService: AuthService, private countryService: CountryService ) {}
+    constructor( private authService: AuthService, private campaignService: CampaignService ) {}
 
     activate() {
         this.isLoading = true;
@@ -24,7 +25,6 @@ export class ActivateAccountComponent {
 
         this.authService.activate( this.activationCode ).subscribe(
             ( activatedAccount: ActivatedAccount ) => {
-                this.isFailed = false;
                 this.isActivated = true;
                 this.isLoading = false;
                 this.trackPublisherRegistrationCampaign( activatedAccount );
@@ -37,13 +37,13 @@ export class ActivateAccountComponent {
     }
 
     trackPublisherRegistrationCampaign( activatedAccount: ActivatedAccount ) {
-        this.countryService.getPublisherRegistrationCampaignDetails( activatedAccount.countryCode ).subscribe(
-            ( trackingDetails: PublisherRegistrationCampaignDetails ) => {
-                if ( trackingDetails && trackingDetails.isPublisherRegistrationCampaignEnabled
-                    && trackingDetails.trackerDomain && trackingDetails.publisherRegistrationCampaignId ) {
-                    const atw = this.createAtw( activatedAccount.accountId, trackingDetails.publisherRegistrationCampaignId );
-                    const url = this.createTrackingUrl( trackingDetails.trackerDomain );
-                    this.insertScript( atw, url );
+        this.campaignService.getConversionTrackingDetails( activatedAccount.countryCode,
+                publisherRegistrationCampaign ).subscribe(
+            ( trackingDetails: TrackingDetails ) => {
+                if ( trackingDetails && trackingDetails.isTrackingEnabled
+                    && trackingDetails.md5CampaignId && trackingDetails.url ) {
+                    const atw = this.createAtw( activatedAccount.accountId, trackingDetails.md5CampaignId );
+                    this.insertScript( atw, trackingDetails.url );
                 }
             },
             error => { }
@@ -52,10 +52,6 @@ export class ActivateAccountComponent {
 
     createAtw( accountId: number, publisherRegistrationCampaignId: string ) {
         return { "mcn": publisherRegistrationCampaignId, "param": { "result_id": "1", "identifier": accountId.toString() } };
-    }
-
-    createTrackingUrl(trackerDomain: string) {
-        return `${this.trackingProtocol}://cv.${trackerDomain}/js/nct/cv.js?cb=${this.getDateTime()}`;
     }
 
     getDateTime() {
