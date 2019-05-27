@@ -14,7 +14,7 @@ export class DashboardComponent {
     isLoading: boolean;
     isFailed: boolean;
     hasApprovedSite: boolean = false;
-    isNavigationExpanded: boolean;
+    isNavigationExpanded: boolean = false;
 
     constructor(
         private siteService: SiteService,
@@ -25,7 +25,6 @@ export class DashboardComponent {
         localStorage[localStorageName.canShowNoActiveSitePopup] = Number(true);
         if ( this.siteService.getCurrentSiteId() ) {
             this.hasApprovedSite = true;
-            this.isNavigationExpanded = false;
             this.isLoading = false;
             return;
         }

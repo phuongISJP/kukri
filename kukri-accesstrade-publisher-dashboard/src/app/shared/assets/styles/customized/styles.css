@@ -562,9 +562,3 @@ pre.pre-wrapped {
 .d-flex {
   display: flex;
 }
-
-@media screen and (max-width: 767px) {
-  .scrollable-xs {
-    overflow: scroll !important;
-  }
-}
