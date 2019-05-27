@@ -37,4 +37,8 @@
     min-height: 250px;
     overflow-y: scroll;
   }
+
+  .scrollable-xs {
+    overflow: scroll !important;
+  }
 }

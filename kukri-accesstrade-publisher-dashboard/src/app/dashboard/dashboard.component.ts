@@ -14,6 +14,7 @@ export class DashboardComponent {
     isLoading: boolean;
     isFailed: boolean;
     hasApprovedSite: boolean = false;
+    isNavigationExpanded: boolean = false;
 
     constructor(
         private siteService: SiteService,
@@ -50,5 +51,12 @@ export class DashboardComponent {
     signOut() {
         this.authService.signOut();
         location.reload();
+    }
+
+    toggle( event ) {
+        if ( !event.target.hasAttribute( 'data-toggle' ) &&
+            !event.target.parentNode.hasAttribute( 'data-toggle' ) ) {
+            this.isNavigationExpanded = !this.isNavigationExpanded;
+        }
     }
 }
