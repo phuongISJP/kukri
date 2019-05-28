@@ -15,7 +15,7 @@ class MockAuthService {
 };
 
 class MockCampaignService {
-    getConversionTrackingDetails( countryCode: string, trackingName: string ): Observable<TrackingDetails> {
+    getEnabledConversionTrackingDetails( countryCode: string, trackingName: string ): Observable<TrackingDetails> {
         return null;
     }
 }
@@ -72,7 +72,7 @@ describe( 'ActivateAccountComponent Test', () => {
         expect( underTest.trackPublisherRegistrationCampaignConversion ).not.toHaveBeenCalled();
     });
 
-    it( 'Method trackPublisherRegistrationCampaignConversion SHOULD get tracking details and track publisher registration campaign WHEN tracking details is available and tracking is enabled', () => {
+    it( 'Method trackPublisherRegistrationCampaignConversion SHOULD get enabled tracking details and track publisher registration campaign WHEN enabled tracking details is available', () => {
         // given
         const isPublisherRegistrationCampaignEnabled: boolean = true;
         const isTrackingEnabled: boolean = true;
@@ -80,7 +80,7 @@ describe( 'ActivateAccountComponent Test', () => {
         const url: string = 'http://url';
         const trackingDetails: TrackingDetails = new TrackingDetails( isTrackingEnabled, md5CampaignId, url );
         const atw = 'atw';
-        spyOn( mockCampaignService, 'getConversionTrackingDetails' ).and.returnValue( Observable.of( trackingDetails ) );
+        spyOn( mockCampaignService, 'getEnabledConversionTrackingDetails' ).and.returnValue( Observable.of( trackingDetails ) );
         spyOn( underTest, 'createAtw' ).and.returnValue( atw );
         spyOn( underTest, 'insertScript' ).and.stub();
 
@@ -88,14 +88,14 @@ describe( 'ActivateAccountComponent Test', () => {
         underTest.trackPublisherRegistrationCampaignConversion( activatedAccount );
 
         // then
-        expect( mockCampaignService.getConversionTrackingDetails ).toHaveBeenCalledWith( activatedAccount.countryCode, trackingName );
+        expect( mockCampaignService.getEnabledConversionTrackingDetails ).toHaveBeenCalledWith( activatedAccount.countryCode, trackingName );
         expect( underTest.createAtw ).toHaveBeenCalledWith( activatedAccount.accountId, md5CampaignId );
         expect( underTest.insertScript ).toHaveBeenCalledWith( atw, url );
     });
 
-    it( 'Method trackPublisherRegistrationCampaignConversion SHOULD get tracking details and not track publisher registration campaign WHEN tracking details is not available', () => {
+    it( 'Method trackPublisherRegistrationCampaignConversion SHOULD get enabled tracking details and not track publisher registration campaign WHEN enabled tracking details is not available', () => {
         // given
-        spyOn( mockCampaignService, 'getConversionTrackingDetails' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockCampaignService, 'getEnabledConversionTrackingDetails' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'createAtw' ).and.stub();
         spyOn( underTest, 'insertScript' ).and.stub();
 
@@ -103,26 +103,7 @@ describe( 'ActivateAccountComponent Test', () => {
         underTest.trackPublisherRegistrationCampaignConversion( activatedAccount );
 
         // then
-        expect( mockCampaignService.getConversionTrackingDetails ).toHaveBeenCalledWith( activatedAccount.countryCode, trackingName );
-        expect( underTest.createAtw ).not.toHaveBeenCalled();
-        expect( underTest.insertScript ).not.toHaveBeenCalled();
-    });
-
-    it( 'Method trackPublisherRegistrationCampaignConversion SHOULD get tracking details and not track publisher registration campaign WHEN tracking details is available and tracking is disabled', () => {
-        // given
-        const isTrackingEnabled: boolean = false;
-        const md5CampaignId: string = 'md5CampaignId';
-        const url: string = "http://url";
-        const trackingDetails: TrackingDetails = new TrackingDetails( isTrackingEnabled, md5CampaignId, url );
-        spyOn( mockCampaignService, 'getConversionTrackingDetails' ).and.returnValue( Observable.of( trackingDetails ) );
-        spyOn( underTest, 'createAtw' ).and.stub();
-        spyOn( underTest, 'insertScript' ).and.stub();
-
-        // when
-        underTest.trackPublisherRegistrationCampaignConversion( activatedAccount );
-
-        // then
-        expect( mockCampaignService.getConversionTrackingDetails ).toHaveBeenCalledWith( activatedAccount.countryCode, trackingName );
+        expect( mockCampaignService.getEnabledConversionTrackingDetails ).toHaveBeenCalledWith( activatedAccount.countryCode, trackingName );
         expect( underTest.createAtw ).not.toHaveBeenCalled();
         expect( underTest.insertScript ).not.toHaveBeenCalled();
     });

@@ -115,11 +115,11 @@ export class CampaignService {
         return this.applicationConfirmationPopupConfiguration;
     }
 
-    getLandingPageTrackingDetails( countryCode: string, trackingName: string ): Observable<TrackingDetails> {
-        return this.apiService.getDataAndExtractDataWithoutJwt( `/campaigns/landing-page-tracking-details?countryCode=${countryCode}&trackingName=${trackingName}` );
+    getEnabledLandingPageTrackingDetails( countryCode: string, trackingName: string ): Observable<TrackingDetails> {
+        return this.apiService.getDataAndExtractDataWithoutJwt( `/campaigns/landing-page-tracking-details/enabled?countryCode=${countryCode}&trackingName=${trackingName}` );
     }
 
-    getConversionTrackingDetails( countryCode: string, trackingName: string ): Observable<TrackingDetails> {
-        return this.apiService.getDataAndExtractDataWithoutJwt( `/campaigns/conversion-tracking-details?countryCode=${countryCode}&trackingName=${trackingName}` );
+    getEnabledConversionTrackingDetails( countryCode: string, trackingName: string ): Observable<TrackingDetails> {
+        return this.apiService.getDataAndExtractDataWithoutJwt( `/campaigns/conversion-tracking-details/enabled?countryCode=${countryCode}&trackingName=${trackingName}` );
     }
 }

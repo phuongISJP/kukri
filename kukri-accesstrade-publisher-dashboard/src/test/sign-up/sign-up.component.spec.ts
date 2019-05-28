@@ -45,7 +45,7 @@ class MockCountryService {
 };
 
 class MockCampaignService {
-    getLandingPageTrackingDetails( countryCode: string, trackingName: string ): Observable<TrackingDetails> {
+    getEnabledLandingPageTrackingDetails( countryCode: string, trackingName: string ): Observable<TrackingDetails> {
         return null;
     }
 }
@@ -248,53 +248,35 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.trackPublisherRegistrationCampaignLandingPage ).toHaveBeenCalled();
     } );
 
-   it ( 'Method trackPublisherRegistrationCampaignLandingPage SHOULD get tracking details and track publisher registration campaign WHEN tracking details is available and tracking is enabled' , () => {
+   it ( 'Method trackPublisherRegistrationCampaignLandingPage SHOULD get enabled tracking details and track publisher registration campaign WHEN tracking enabled details is available' , () => {
         // given
         underTest.selectedCountryCode = 'SG';
         const isTrackingEnabled: boolean = true;
         const md5CampaignId: string = 'md5CampaignId';
         const url: string = 'http://url';
         const trackingDetails: TrackingDetails = new TrackingDetails( isTrackingEnabled, md5CampaignId, url );
-        spyOn( mockCampaignService, 'getLandingPageTrackingDetails' ).and.returnValue( Observable.of( trackingDetails ) );
+        spyOn( mockCampaignService, 'getEnabledLandingPageTrackingDetails' ).and.returnValue( Observable.of( trackingDetails ) );
         spyOn( underTest, 'insertScript' ).and.stub();
 
         // when
         underTest.trackPublisherRegistrationCampaignLandingPage();
 
         // then
-        expect( mockCampaignService.getLandingPageTrackingDetails ).toHaveBeenCalledWith( underTest.selectedCountryCode, trackingName );
+        expect( mockCampaignService.getEnabledLandingPageTrackingDetails ).toHaveBeenCalledWith( underTest.selectedCountryCode, trackingName );
         expect( underTest.insertScript ).toHaveBeenCalledWith( url );
     } );
 
-    it ( 'Method trackPublisherRegistrationCampaignLandingPage SHOULD get tracking details and not track publisher registration campaign WHEN tracking details is available and tracking is disabled' , () => {
+    it ( 'Method trackPublisherRegistrationCampaignLandingPage SHOULD get enabled tracking details and not track publisher registration campaign WHEN enabled tracking details is not available' , () => {
         // given
         underTest.selectedCountryCode = 'SG';
-        const isTrackingEnabled: boolean = false;
-        const md5CampaignId: string = 'md5CampaignId';
-        const url: string = "http://url";
-        const trackingDetails: TrackingDetails = new TrackingDetails( isTrackingEnabled, md5CampaignId, url );
-        spyOn( mockCampaignService, 'getLandingPageTrackingDetails' ).and.returnValue( Observable.of( trackingDetails ) );
+        spyOn( mockCampaignService, 'getEnabledLandingPageTrackingDetails' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'insertScript' ).and.stub();
 
         // when
         underTest.trackPublisherRegistrationCampaignLandingPage();
 
         // then
-        expect( mockCampaignService.getLandingPageTrackingDetails ).toHaveBeenCalledWith( underTest.selectedCountryCode, trackingName );
-        expect( underTest.insertScript ).not.toHaveBeenCalled();
-    } );
-
-    it ( 'Method trackPublisherRegistrationCampaignLandingPage SHOULD get tracking details and not track publisher registration campaign WHEN tracking details is not available' , () => {
-        // given
-        underTest.selectedCountryCode = 'SG';
-        spyOn( mockCampaignService, 'getLandingPageTrackingDetails' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
-        spyOn( underTest, 'insertScript' ).and.stub();
-
-        // when
-        underTest.trackPublisherRegistrationCampaignLandingPage();
-
-        // then
-        expect( mockCampaignService.getLandingPageTrackingDetails ).toHaveBeenCalledWith( underTest.selectedCountryCode, trackingName );
+        expect( mockCampaignService.getEnabledLandingPageTrackingDetails ).toHaveBeenCalledWith( underTest.selectedCountryCode, trackingName );
         expect( underTest.insertScript ).not.toHaveBeenCalled();
     } );
 

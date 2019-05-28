@@ -135,20 +135,13 @@ export class SignUpComponent {
     }
 
     trackPublisherRegistrationCampaignLandingPage() {
-        this.campaignService.getLandingPageTrackingDetails( this.selectedCountryCode,
+        this.campaignService.getEnabledLandingPageTrackingDetails( this.selectedCountryCode,
                 publisherRegistrationCampaign ).subscribe(
             ( trackingDetails: TrackingDetails ) => {
-                if ( trackingDetails && trackingDetails.isTrackingEnabled
-                    && trackingDetails.url ) {
-                    this.insertScript( trackingDetails.url );
-                }
+                this.insertScript( trackingDetails.url );
             },
             error => {}
         );
-    }
-
-    getDateTime() {
-        return new Date().getTime();
     }
 
     insertScript( url: string ) {

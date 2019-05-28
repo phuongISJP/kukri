@@ -35,13 +35,11 @@ export class ActivateAccountComponent {
     }
 
     trackPublisherRegistrationCampaignConversion( activatedAccount: ActivatedAccount ) {
-        this.campaignService.getConversionTrackingDetails( activatedAccount.countryCode,
+        this.campaignService.getEnabledConversionTrackingDetails( activatedAccount.countryCode,
                 publisherRegistrationCampaign ).subscribe(
             ( trackingDetails: TrackingDetails ) => {
-                if ( trackingDetails.isTrackingEnabled ) {
-                    const atw = this.createAtw( activatedAccount.accountId, trackingDetails.md5CampaignId );
-                    this.insertScript( atw, trackingDetails.url );
-                }
+                const atw = this.createAtw( activatedAccount.accountId, trackingDetails.md5CampaignId );
+                this.insertScript( atw, trackingDetails.url );
             },
             error => { }
         );
@@ -49,10 +47,6 @@ export class ActivateAccountComponent {
 
     createAtw( accountId: number, publisherRegistrationCampaignId: string ) {
         return { "mcn": publisherRegistrationCampaignId, "param": { "result_id": "1", "identifier": accountId.toString() } };
-    }
-
-    getDateTime() {
-        return new Date().getTime();
     }
 
     insertScript( atw: Object, url: string ) {
