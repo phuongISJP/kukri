@@ -148,6 +148,11 @@ export class SignUpComponent {
         const s = document.createElement( 'script' );
         s.src = url;
         s.async = true;
+        s.id = publisherRegistrationCampaign;
+        const oldScript = document.getElementById( publisherRegistrationCampaign );
+        if ( oldScript ) {
+            oldScript.remove();
+        }
         const e = document.getElementsByTagName( 'script' )[0];
         e.parentNode.insertBefore( s, e );
     }
