@@ -52,10 +52,15 @@ export class ActivateAccountComponent {
     insertScript( atw: Object, url: string ) {
         const __atw = window['__atw'] || [];
         __atw.push( atw );
-        window['__atw'] = __atw;
+        window['__atw'] = [__atw];
         const s = document.createElement( 'script' );
         s.src = url;
         s.async = true;
+        s.id = publisherRegistrationCampaign;
+        const oldScript = document.getElementById( publisherRegistrationCampaign );
+        if ( oldScript ) {
+            oldScript.remove();
+        }
         const e = document.getElementsByTagName( 'script' )[0];
         e.parentNode.insertBefore( s, e );
     }
