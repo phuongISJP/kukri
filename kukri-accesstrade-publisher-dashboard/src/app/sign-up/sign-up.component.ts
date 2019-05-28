@@ -146,10 +146,11 @@ export class SignUpComponent {
 
     insertScript( url: string ) {
         const s = document.createElement( 'script' );
+        const scriptId = publisherRegistrationCampaign + '_lp';
         s.src = url;
         s.async = true;
-        s.id = publisherRegistrationCampaign;
-        const oldScript = document.getElementById( publisherRegistrationCampaign );
+        s.id = scriptId;
+        const oldScript = document.getElementById( scriptId );
         if ( oldScript ) {
             oldScript.remove();
         }

@@ -50,14 +50,13 @@ export class ActivateAccountComponent {
     }
 
     insertScript( atw: Object, url: string ) {
-        const __atw = window['__atw'] || [];
-        __atw.push( atw );
-        window['__atw'] = [__atw];
+        window['__atw'] = [atw];
         const s = document.createElement( 'script' );
+        const scriptId = publisherRegistrationCampaign + '_cv';
         s.src = url;
         s.async = true;
-        s.id = publisherRegistrationCampaign;
-        const oldScript = document.getElementById( publisherRegistrationCampaign );
+        s.id = scriptId;
+        const oldScript = document.getElementById( scriptId );
         if ( oldScript ) {
             oldScript.remove();
         }
