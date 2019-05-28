@@ -24,7 +24,6 @@ export class SignUpComponent {
     selectedCountryCode: string;
     isCountrySelectionEnabled = env.isCountrySelectionEnabled;
     countryCodeByLocale: string = env.findCountryCodeByLocale();
-    trackingProtocol: string = env.trackingProtocol;
     countries: Country[] = [];
 
     isLoading: boolean = false;
@@ -55,7 +54,7 @@ export class SignUpComponent {
         }
         this.setDefaultCountryCode();
         if ( !this.isCountrySelectionEnabled ) {
-            this.trackPublisherRegistrationCampaign();
+            this.trackPublisherRegistrationCampaignLandingPage();
         }
     }
 
@@ -125,7 +124,7 @@ export class SignUpComponent {
                     .map( country => country.code )[ 0 ];
             }
             this.setDefaultCountryCode();
-            this.trackPublisherRegistrationCampaign();
+            this.trackPublisherRegistrationCampaignLandingPage();
         } );
     }
 
@@ -135,7 +134,7 @@ export class SignUpComponent {
         }
     }
 
-    trackPublisherRegistrationCampaign() {
+    trackPublisherRegistrationCampaignLandingPage() {
         this.campaignService.getLandingPageTrackingDetails( this.selectedCountryCode,
                 publisherRegistrationCampaign ).subscribe(
             ( trackingDetails: TrackingDetails ) => {

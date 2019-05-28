@@ -20,5 +20,4 @@ export module env {
         SG: availableLanguages,
         MY: availableLanguages.filter( language => language.name != 'id' )
     };
-    export const trackingProtocol: string = 'http';
 }

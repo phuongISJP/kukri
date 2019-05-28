@@ -13,5 +13,4 @@ export module env {
     export const isCountrySelectionEnabled: boolean = false;
     export const findCountryCodeByLocale = () => countryCode;
     export const availableLanguagesByCountry = { VN: availableLanguages };
-    export const trackingProtocol: string = 'http';
 }

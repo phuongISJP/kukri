@@ -42,11 +42,11 @@ describe( 'ActivateAccountComponent Test', () => {
             underTest = new ActivateAccountComponent( authService, campaignService )
             }) );
 
-    it( 'Method activate SHOULD execute activate and call trackPublisherRegistrationCampaign WHEN account is activated successfully', () => {
+    it( 'Method activate SHOULD execute activate and call trackPublisherRegistrationCampaignConversion WHEN account is activated successfully', () => {
         // given
         const isActivated: boolean = true;
         spyOn( mockAuthService, 'activate' ).and.returnValue( Observable.of( isActivated ) );
-        spyOn( underTest, 'trackPublisherRegistrationCampaign' ).and.stub();
+        spyOn( underTest, 'trackPublisherRegistrationCampaignConversion' ).and.stub();
 
         // when
         underTest.activate();
@@ -54,14 +54,14 @@ describe( 'ActivateAccountComponent Test', () => {
         // then
         expect( underTest.isFailed ).toBe( false );
         expect( underTest.isActivated ).toBe( isActivated );
-        expect( underTest.trackPublisherRegistrationCampaign ).toHaveBeenCalled();
+        expect( underTest.trackPublisherRegistrationCampaignConversion ).toHaveBeenCalled();
     });
 
-    it( 'Method activate SHOULD execute activate and not call trackPublisherRegistrationCampaign WHEN account is not activated successfully', () => {
+    it( 'Method activate SHOULD execute activate and not call trackPublisherRegistrationCampaignConversion WHEN account is not activated successfully', () => {
         // given
         const isActivated: boolean = false;
         spyOn( mockAuthService, 'activate' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
-        spyOn( underTest, 'trackPublisherRegistrationCampaign' ).and.stub();
+        spyOn( underTest, 'trackPublisherRegistrationCampaignConversion' ).and.stub();
 
         // when
         underTest.activate();
@@ -69,10 +69,10 @@ describe( 'ActivateAccountComponent Test', () => {
         // then
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isActivated ).toBe( isActivated );
-        expect( underTest.trackPublisherRegistrationCampaign ).not.toHaveBeenCalled();
+        expect( underTest.trackPublisherRegistrationCampaignConversion ).not.toHaveBeenCalled();
     });
 
-    it( 'Method trackPublisherRegistrationCampaign SHOULD get tracking details and track publisher registration campaign WHEN tracking details is available and tracking is enabled and md5 campaign id and url are present', () => {
+    it( 'Method trackPublisherRegistrationCampaignConversion SHOULD get tracking details and track publisher registration campaign WHEN tracking details is available and tracking is enabled', () => {
         // given
         const isPublisherRegistrationCampaignEnabled: boolean = true;
         const isTrackingEnabled: boolean = true;
@@ -85,7 +85,7 @@ describe( 'ActivateAccountComponent Test', () => {
         spyOn( underTest, 'insertScript' ).and.stub();
 
         // when
-        underTest.trackPublisherRegistrationCampaign( activatedAccount );
+        underTest.trackPublisherRegistrationCampaignConversion( activatedAccount );
 
         // then
         expect( mockCampaignService.getConversionTrackingDetails ).toHaveBeenCalledWith( activatedAccount.countryCode, trackingName );
@@ -93,14 +93,14 @@ describe( 'ActivateAccountComponent Test', () => {
         expect( underTest.insertScript ).toHaveBeenCalledWith( atw, url );
     });
 
-    it( 'Method trackPublisherRegistrationCampaign SHOULD get tracking details and not track publisher registration campaign WHEN tracking details is not available', () => {
+    it( 'Method trackPublisherRegistrationCampaignConversion SHOULD get tracking details and not track publisher registration campaign WHEN tracking details is not available', () => {
         // given
         spyOn( mockCampaignService, 'getConversionTrackingDetails' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'createAtw' ).and.stub();
         spyOn( underTest, 'insertScript' ).and.stub();
 
         // when
-        underTest.trackPublisherRegistrationCampaign( activatedAccount );
+        underTest.trackPublisherRegistrationCampaignConversion( activatedAccount );
 
         // then
         expect( mockCampaignService.getConversionTrackingDetails ).toHaveBeenCalledWith( activatedAccount.countryCode, trackingName );
@@ -108,7 +108,7 @@ describe( 'ActivateAccountComponent Test', () => {
         expect( underTest.insertScript ).not.toHaveBeenCalled();
     });
 
-    it( 'Method trackPublisherRegistrationCampaign SHOULD get tracking details and not track publisher registration campaign WHEN tracking details is available and tracking is disabled', () => {
+    it( 'Method trackPublisherRegistrationCampaignConversion SHOULD get tracking details and not track publisher registration campaign WHEN tracking details is available and tracking is disabled', () => {
         // given
         const isTrackingEnabled: boolean = false;
         const md5CampaignId: string = 'md5CampaignId';
@@ -119,45 +119,7 @@ describe( 'ActivateAccountComponent Test', () => {
         spyOn( underTest, 'insertScript' ).and.stub();
 
         // when
-        underTest.trackPublisherRegistrationCampaign( activatedAccount );
-
-        // then
-        expect( mockCampaignService.getConversionTrackingDetails ).toHaveBeenCalledWith( activatedAccount.countryCode, trackingName );
-        expect( underTest.createAtw ).not.toHaveBeenCalled();
-        expect( underTest.insertScript ).not.toHaveBeenCalled();
-    });
-
-    it( 'Method trackPublisherRegistrationCampaign SHOULD get tracking details and not track publisher registration campaign WHEN tracking details is available and tracking is enabled and md5 campaign id is not present', () => {
-        // given
-        const isTrackingEnabled: boolean = true;
-        const md5CampaignId: string = '';
-        const url: string = "http://url";
-        const trackingDetails: TrackingDetails = new TrackingDetails( isTrackingEnabled, md5CampaignId, url );
-        spyOn( mockCampaignService, 'getConversionTrackingDetails' ).and.returnValue( Observable.of( trackingDetails ) );
-        spyOn( underTest, 'createAtw' ).and.stub();
-        spyOn( underTest, 'insertScript' ).and.stub();
-
-        // when
-        underTest.trackPublisherRegistrationCampaign( activatedAccount );
-
-        // then
-        expect( mockCampaignService.getConversionTrackingDetails ).toHaveBeenCalledWith( activatedAccount.countryCode, trackingName );
-        expect( underTest.createAtw ).not.toHaveBeenCalled();
-        expect( underTest.insertScript ).not.toHaveBeenCalled();
-    });
-
-    it( 'Method trackPublisherRegistrationCampaign SHOULD get tracking details and not track publisher registration campaign WHEN tracking details is available and tracking is enabled and url is not present', () => {
-        // given
-        const isTrackingEnabled: boolean = true;
-        const md5CampaignId: string = 'md5CampaignId';
-        const url: string = '';
-        const trackingDetails: TrackingDetails = new TrackingDetails( isTrackingEnabled, md5CampaignId, url );
-        spyOn( mockCampaignService, 'getConversionTrackingDetails' ).and.returnValue( Observable.of( trackingDetails ) );
-        spyOn( underTest, 'createAtw' ).and.stub();
-        spyOn( underTest, 'insertScript' ).and.stub();
-
-        // when
-        underTest.trackPublisherRegistrationCampaign( activatedAccount );
+        underTest.trackPublisherRegistrationCampaignConversion( activatedAccount );
 
         // then
         expect( mockCampaignService.getConversionTrackingDetails ).toHaveBeenCalledWith( activatedAccount.countryCode, trackingName );

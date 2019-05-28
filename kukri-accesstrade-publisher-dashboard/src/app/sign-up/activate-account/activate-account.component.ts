@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 
 import { AuthService, CampaignService } from '../../shared/services';
 import { ActivatedAccount, TrackingDetails } from '../../shared/models';
-import { env } from '../../../environments/environment';
 import { publisherRegistrationCampaign } from '../../shared/constants';
 
 @Component( {
@@ -15,7 +14,6 @@ export class ActivateAccountComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
     isActivated: boolean = false;
-    trackingProtocol: string = env.trackingProtocol;
 
     constructor( private authService: AuthService, private campaignService: CampaignService ) {}
 
@@ -27,7 +25,7 @@ export class ActivateAccountComponent {
             ( activatedAccount: ActivatedAccount ) => {
                 this.isActivated = true;
                 this.isLoading = false;
-                this.trackPublisherRegistrationCampaign( activatedAccount );
+                this.trackPublisherRegistrationCampaignConversion( activatedAccount );
             },
             error => {
                 this.isFailed = true;
@@ -36,12 +34,11 @@ export class ActivateAccountComponent {
         );
     }
 
-    trackPublisherRegistrationCampaign( activatedAccount: ActivatedAccount ) {
+    trackPublisherRegistrationCampaignConversion( activatedAccount: ActivatedAccount ) {
         this.campaignService.getConversionTrackingDetails( activatedAccount.countryCode,
                 publisherRegistrationCampaign ).subscribe(
             ( trackingDetails: TrackingDetails ) => {
-                if ( trackingDetails && trackingDetails.isTrackingEnabled
-                    && trackingDetails.md5CampaignId && trackingDetails.url ) {
+                if ( trackingDetails.isTrackingEnabled ) {
                     const atw = this.createAtw( activatedAccount.accountId, trackingDetails.md5CampaignId );
                     this.insertScript( atw, trackingDetails.url );
                 }
