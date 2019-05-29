@@ -1,10 +1,10 @@
 export class TrackingDetails {
 
-    public readonly md5CampaignId: string;
+    public readonly trackingCampaignId: string;
     public readonly url: string;
 
-    public constructor( md5CampaignId: string, url: string ) {
-        this.md5CampaignId = md5CampaignId;
+    public constructor( trackingCampaignId: string, url: string ) {
+        this.trackingCampaignId = trackingCampaignId;
         this.url = url;
     }
 }

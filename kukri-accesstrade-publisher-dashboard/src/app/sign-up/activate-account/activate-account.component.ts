@@ -38,15 +38,15 @@ export class ActivateAccountComponent {
         this.campaignService.getEnabledConversionTrackingDetails( activatedAccount.countryCode,
                 publisherRegistrationCampaign ).subscribe(
             ( trackingDetails: TrackingDetails ) => {
-                const atw = this.createAtw( activatedAccount.accountId, trackingDetails.md5CampaignId );
+                const atw = this.createAtw( activatedAccount.accountId, trackingDetails.trackingCampaignId );
                 this.insertScript( atw, trackingDetails.url );
             },
             error => { }
         );
     }
 
-    createAtw( accountId: number, publisherRegistrationCampaignId: string ) {
-        return { "mcn": publisherRegistrationCampaignId, "param": { "result_id": "1", "identifier": accountId.toString() } };
+    createAtw( accountId: number, trackingCampaignId: string ) {
+        return { "mcn": trackingCampaignId, "param": { "result_id": "1", "identifier": accountId.toString() } };
     }
 
     insertScript( atw: Object, url: string ) {
@@ -57,10 +57,9 @@ export class ActivateAccountComponent {
         s.async = true;
         s.id = scriptId;
         const oldScript = document.getElementById( scriptId );
-        if ( oldScript ) {
-            oldScript.remove();
+        if ( !oldScript ) {
+            const e = document.getElementsByTagName( 'script' )[0];
+            e.parentNode.insertBefore( s, e );
         }
-        const e = document.getElementsByTagName( 'script' )[0];
-        e.parentNode.insertBefore( s, e );
     }
 }

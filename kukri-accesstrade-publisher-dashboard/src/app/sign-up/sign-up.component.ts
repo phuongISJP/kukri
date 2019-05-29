@@ -151,10 +151,9 @@ export class SignUpComponent {
         s.async = true;
         s.id = scriptId;
         const oldScript = document.getElementById( scriptId );
-        if ( oldScript ) {
-            oldScript.remove();
+        if ( !oldScript ) {
+            const e = document.getElementsByTagName( 'script' )[0];
+            e.parentNode.insertBefore( s, e );
         }
-        const e = document.getElementsByTagName( 'script' )[0];
-        e.parentNode.insertBefore( s, e );
     }
 }

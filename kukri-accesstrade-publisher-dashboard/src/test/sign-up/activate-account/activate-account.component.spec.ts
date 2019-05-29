@@ -75,9 +75,9 @@ describe( 'ActivateAccountComponent Test', () => {
     it( 'Method trackPublisherRegistrationCampaignConversion SHOULD get enabled tracking details and track publisher registration campaign WHEN enabled tracking details is available', () => {
         // given
         const isPublisherRegistrationCampaignEnabled: boolean = true;
-        const md5CampaignId: string = 'md5CampaignId';
+        const trackingCampaignId: string = 'trackingCampaignId';
         const url: string = 'http://url';
-        const trackingDetails: TrackingDetails = new TrackingDetails( md5CampaignId, url );
+        const trackingDetails: TrackingDetails = new TrackingDetails( trackingCampaignId, url );
         const atw = 'atw';
         spyOn( mockCampaignService, 'getEnabledConversionTrackingDetails' ).and.returnValue( Observable.of( trackingDetails ) );
         spyOn( underTest, 'createAtw' ).and.returnValue( atw );
@@ -88,7 +88,7 @@ describe( 'ActivateAccountComponent Test', () => {
 
         // then
         expect( mockCampaignService.getEnabledConversionTrackingDetails ).toHaveBeenCalledWith( activatedAccount.countryCode, trackingName );
-        expect( underTest.createAtw ).toHaveBeenCalledWith( activatedAccount.accountId, md5CampaignId );
+        expect( underTest.createAtw ).toHaveBeenCalledWith( activatedAccount.accountId, trackingCampaignId );
         expect( underTest.insertScript ).toHaveBeenCalledWith( atw, url );
     });
 

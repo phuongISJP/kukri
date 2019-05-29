@@ -251,9 +251,9 @@ describe( 'SignUpComponent Test', () => {
    it ( 'Method trackPublisherRegistrationCampaignLandingPage SHOULD get enabled tracking details and track publisher registration campaign WHEN tracking enabled details is available' , () => {
         // given
         underTest.selectedCountryCode = 'SG';
-        const md5CampaignId: string = 'md5CampaignId';
+        const trackingCampaignId: string = 'trackingCampaignId';
         const url: string = 'http://url';
-        const trackingDetails: TrackingDetails = new TrackingDetails( md5CampaignId, url );
+        const trackingDetails: TrackingDetails = new TrackingDetails( trackingCampaignId, url );
         spyOn( mockCampaignService, 'getEnabledLandingPageTrackingDetails' ).and.returnValue( Observable.of( trackingDetails ) );
         spyOn( underTest, 'insertScript' ).and.stub();
 
