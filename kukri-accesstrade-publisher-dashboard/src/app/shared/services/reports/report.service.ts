@@ -369,7 +369,7 @@ export class ReportService {
      * @return encoded date with timezone
      */
     createDateParameterForDays( date: string, zoneId: string, numberOfDays: number = 0 ) {
-        const dateTime = this.momentService.addDays( date, zoneId, numberOfDays );
+        const dateTime = this.momentService.addDaysWithTimezone( date, zoneId, numberOfDays );
         return this.encodeURIComponent( dateTime.format() );
     }
 
@@ -381,7 +381,7 @@ export class ReportService {
      * @return encoded date with timezone
      */
     createDateParameterForMonths( date: string, zoneId: string, numberOfMonths: number = 0 ) {
-        const dateTime = this.momentService.addMonths( date, zoneId, numberOfMonths );
+        const dateTime = this.momentService.addMonthsWithTimezone( date, zoneId, numberOfMonths );
         return this.encodeURIComponent( dateTime.format() );
     }
 

@@ -50,6 +50,7 @@ export class TopComponent {
   conditions: SummaryReportConditions;
   dateRangePicker: any;
   zoneId: string;
+  readonly periodDaysForComparation: number = 1;
 
   constructor(
     private reportService: ReportService,
@@ -63,6 +64,7 @@ export class TopComponent {
   }
 
   ngOnInit() {
+    this.isFailed = false;
     this.isLoading = true;
     this.popupConfiguration = new PopupConfiguration();
     this.initConditions();
@@ -98,27 +100,35 @@ export class TopComponent {
   }
 
   initConditions() {
-      const fromDate: string = this.momentService.getDateToday();
-      const toDate: string = this.momentService.getDateToday();
-      const compareFromDate: string = this.momentService.getDateDaysBefore( 1 );
-      const compareToDate: string = this.momentService.getDateDaysBefore( 1 );
-      this.conditions = new SummaryReportConditions( fromDate, toDate, compareFromDate, compareToDate );
+      const localStorageConditions = localStorage.getItem(localStorageName.summaryReport);
+      if (localStorageConditions != null) {
+          this.conditions = JSON.parse(localStorageConditions);
+      } else {
+          const fromDate: string = this.momentService.getDateToday();
+          const toDate: string = this.momentService.getDateToday();
+          const compareFromDate: string = this.momentService.getDateDaysBefore( this.periodDaysForComparation );
+          const compareToDate: string = this.momentService.getDateDaysBefore( this.periodDaysForComparation );
+          this.conditions = new SummaryReportConditions( fromDate, toDate, compareFromDate, compareToDate );
+      }
   }
 
   initDateRangePicker( fromDate: string, toDate: string ) {
-      this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate );
-      console.log( this.dateRangePicker );
+      this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, false );
   }
 
   onDateRangeSelected( momentRange: any ) {
       this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
       this.conditions.toDate = this.momentService.formatDate( momentRange.end );
+      const period: number = this.momentService.getPeriodByDays( this.conditions.fromDate, this.conditions.toDate );
+      this.conditions.compareFromDate = this.momentService.addDays( this.conditions.fromDate, -(period + this.periodDaysForComparation) );
+      this.conditions.compareToDate = this.momentService.addDays( this.conditions.fromDate, -this.periodDaysForComparation );
+      localStorage.setItem(localStorageName.summaryReport, JSON.stringify(this.conditions));
       this.showReport();
   }
 
   setPopupConfiguration() {
     let canShowNoActiveSitePopup: boolean = Boolean(Number(localStorage[localStorageName.canShowNoActiveSitePopup]));
-    if (canShowNoActiveSitePopup && (!this.hasApprovedSite || this.allSitesHaveBeenRejected)) {
+    if (canShowNoActiveSitePopup && !this.hasValidSites()) {
       this.isShowPopupAllow = true;
       this.popupConfiguration.title = defaultPopupOptions.infoTitle;
       this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
@@ -128,6 +138,10 @@ export class TopComponent {
       }
       this.popupConfiguration.message = popupMessage;
     }
+  }
+
+  hasValidSites() {
+     return this.hasApprovedSite || !this.allSitesHaveBeenRejected;
   }
 
   checkSite() {
