@@ -82,3 +82,8 @@ export module budgetType {
  * Regular expression
  */
 export const defaultAcceptedLandingUrlsPattern: string = ".*";
+
+/**
+ * publisher registration campaign tracking name
+ */
+export const publisherRegistrationCampaign = "PUBLISHER_REGISTRATION";

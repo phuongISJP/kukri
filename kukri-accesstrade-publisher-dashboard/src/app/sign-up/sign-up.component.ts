@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { agencyIdParam, termsOfServiceUrl } from '../shared/constants';
-import { Country, SignUpCorporation, SignUpIndividual } from '../shared/models';
+import { agencyIdParam, termsOfServiceUrl, publisherRegistrationCampaign } from '../shared/constants';
+import { Country, TrackingDetails, SignUpCorporation, SignUpIndividual } from '../shared/models';
 import { AuthService, StringService } from '../shared/services';
 import { CountryService } from '../shared/services/account-settings';
+import { CampaignService } from '../shared/services/campaigns';
 import { env } from '../../environments/environment';
 
 @Component( {
@@ -32,7 +33,8 @@ export class SignUpComponent {
                  private route: ActivatedRoute,
                  private stringService: StringService,
                  private authService: AuthService,
-                 private countryService: CountryService ) {
+                 private countryService: CountryService,
+                 private campaignService: CampaignService ) {
     }
 
     ngOnInit() {
@@ -51,6 +53,9 @@ export class SignUpComponent {
             );
         }
         this.setDefaultCountryCode();
+        if ( !this.isCountrySelectionEnabled ) {
+            this.trackPublisherRegistrationCampaignLandingPage();
+        }
     }
 
     signUpCorporation() {
@@ -119,12 +124,36 @@ export class SignUpComponent {
                     .map( country => country.code )[ 0 ];
             }
             this.setDefaultCountryCode();
+            this.trackPublisherRegistrationCampaignLandingPage();
         } );
     }
 
     private setDefaultCountryCode() {
         if ( !this.selectedCountryCode ) {
             this.selectedCountryCode = this.countryCodeByLocale;
+        }
+    }
+
+    trackPublisherRegistrationCampaignLandingPage() {
+        this.campaignService.getEnabledLandingPageTrackingDetails( this.selectedCountryCode,
+                publisherRegistrationCampaign ).subscribe(
+            ( trackingDetails: TrackingDetails ) => {
+                this.insertScript( trackingDetails.url );
+            },
+            error => {}
+        );
+    }
+
+    insertScript( url: string ) {
+        const s = document.createElement( 'script' );
+        const scriptId = publisherRegistrationCampaign + '_lp';
+        s.src = url;
+        s.async = true;
+        s.id = scriptId;
+        const oldScript = document.getElementById( scriptId );
+        if ( !oldScript ) {
+            const e = document.getElementsByTagName( 'script' )[0];
+            e.parentNode.insertBefore( s, e );
         }
     }
 }
