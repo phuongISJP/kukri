@@ -41,11 +41,9 @@ export class CountryService {
             return Observable.of( localStorageZoneId );
         }
         return this.apiService.getPlainText( '/v1/countries/zone-id' )
-            .map( this.saveZoneId );
-    }
-
-    private saveZoneId( zoneId: string ): string {
-        localStorage.setItem( localStorageName.zoneId, zoneId );
-        return zoneId;
+            .map( zoneId => {
+                localStorage.setItem( localStorageName.zoneId, zoneId );
+                return zoneId;
+            } );
     }
 }

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
+import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     Campaign,
     Notification,
@@ -70,31 +71,21 @@ export class TopComponent {
     this.initConditions();
     this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
     this.checkSite();
-    this.notificationService.listNotifications()
-      .flatMap((notifications: Notification[]) => {
-        this.notifications = notifications;
-        return this.campaignService.getLatestCampaigns();
-      })
-      .flatMap((latestCampaigns: Campaign[]) => {
-        this.latestCampaigns = latestCampaigns;
-        return this.campaignService.getPromotedCampaigns();
-      })
-      .flatMap((promotedCampaigns: Campaign[]) => {
-        this.promotedCampaigns = promotedCampaigns;
-        return this.countryService.getZoneId();
-      })
-      .flatMap((zoneId: string) => {
-        this.zoneId = zoneId;
-        return this.reportService.getSummaryReport( this.conditions, this.zoneId );
-      })
-      .subscribe((summaryReports: SummaryReports) => {
-        this.summaryReports = summaryReports;
-        this.isLoading = false;
-      },
-      error => {
-        this.isFailed = true;
-        this.isLoading = false;
-      });
+    forkJoin( [this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
+               this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId()]
+        ).flatMap( data => {
+            this.notifications = data[0];
+            this.latestCampaigns = data[1];
+            this.promotedCampaigns = data[2];
+            this.zoneId = data[3];
+            return this.reportService.getSummaryReport( this.conditions, this.zoneId );
+        }).subscribe(( summaryReports: SummaryReports ) => {
+            this.summaryReports = summaryReports;
+            this.isLoading = false;
+        }, error => {
+            this.isFailed = true;
+            this.isLoading = false;
+        });
 
     this.setCurrency();
   }
@@ -104,11 +95,9 @@ export class TopComponent {
       if (localStorageConditions != null) {
           this.conditions = JSON.parse(localStorageConditions);
       } else {
-          const fromDate: string = this.momentService.getDateToday();
-          const toDate: string = this.momentService.getDateToday();
-          const compareFromDate: string = this.momentService.getDateDaysBefore( this.periodDaysForComparation );
-          const compareToDate: string = this.momentService.getDateDaysBefore( this.periodDaysForComparation );
-          this.conditions = new SummaryReportConditions( fromDate, toDate, compareFromDate, compareToDate );
+          const date: string = this.momentService.getDateToday();
+          const compareDate: string = this.momentService.getDateDaysBefore( this.periodDaysForComparation );
+          this.conditions = new SummaryReportConditions( date, date, compareDate, compareDate );
       }
   }
 
@@ -119,7 +108,7 @@ export class TopComponent {
   onDateRangeSelected( momentRange: any ) {
       this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
       this.conditions.toDate = this.momentService.formatDate( momentRange.end );
-      const period: number = this.momentService.getPeriodByDays( this.conditions.fromDate, this.conditions.toDate );
+      const period: number = this.momentService.getPeriodOfDays( this.conditions.fromDate, this.conditions.toDate );
       this.conditions.compareFromDate = this.momentService.addDays( this.conditions.fromDate, -(period + this.periodDaysForComparation) );
       this.conditions.compareToDate = this.momentService.addDays( this.conditions.fromDate, -this.periodDaysForComparation );
       localStorage.setItem(localStorageName.summaryReport, JSON.stringify(this.conditions));

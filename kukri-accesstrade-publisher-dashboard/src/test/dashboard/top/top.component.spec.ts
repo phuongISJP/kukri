@@ -77,7 +77,7 @@ class MockMomentService {
     getDateDaysBefore( numberOfDaysBefore: number ): string {
         return "";
     }
-    getPeriodByDays( startDate: string, endDate: string ): number {
+    getPeriodOfDays( startDate: string, endDate: string ): number {
         return 0;
     }
     addDays( date: string, duration: number ): string {
@@ -211,7 +211,7 @@ describe( "Test TopComponent: ", () => {
         };
         const expected = new SummaryReportConditions( fromDate, toDate, compareFromDate, compareToDate );
         underTest.conditions = new SummaryReportConditions( "", "", "", "" );
-        spyOn( mockMomentService, "getPeriodByDays" ).and.returnValue( 2 );
+        spyOn( mockMomentService, "getPeriodOfDays" ).and.returnValue( 2 );
         spyOn( mockMomentService, "formatDate" ).and.callFake( function( date: string ) {
             if ( date == "start" ) {
                 return fromDate;
@@ -543,7 +543,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.setCurrency ).toHaveBeenCalled();
     }) );
 
-    it( "Method ngOnInit SHOULD set several data WHEN occurred problem to get notification", fakeAsync(() => {
+    it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get notifications", fakeAsync(() => {
         // given
         const notifications = [new Notification()];
         const latestCampaigns = [new Campaign( 0, "" )];
@@ -556,6 +556,10 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "checkSite" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.throw( notifications ) );
+        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
+        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
+        spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
 
         // when
         underTest.ngOnInit();
@@ -571,7 +575,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.setCurrency ).toHaveBeenCalled();
     }) );
 
-    it( "Method ngOnInit SHOULD set several data WHEN occurred problem to get latest campaigns", fakeAsync(() => {
+    it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get latest campaigns", fakeAsync(() => {
         // given
         const notifications = [new Notification()];
         const latestCampaigns = [new Campaign( 0, "" )];
@@ -585,12 +589,15 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
         spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.throw( latestCampaigns ) );
+        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
+        spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.notifications ).toBe( notifications );
+        expect( underTest.notifications ).toBeUndefined();
         expect( underTest.latestCampaigns ).toBeUndefined();
         expect( underTest.promotedCampaigns ).toBeUndefined();
         expect( underTest.zoneId ).toBeUndefined();
@@ -600,7 +607,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.setCurrency ).toHaveBeenCalled();
     }) );
 
-    it( "Method ngOnInit SHOULD set several data WHEN occurred problem to get promoted campaigns", fakeAsync(() => {
+    it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get promoted campaigns", fakeAsync(() => {
         // given
         const notifications = [new Notification()];
         const latestCampaigns = [new Campaign( 0, "" )];
@@ -615,13 +622,15 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
         spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.throw( promotedCampaigns ) );
+        spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.notifications ).toBe( notifications );
-        expect( underTest.latestCampaigns ).toBe( latestCampaigns );
+        expect( underTest.notifications ).toBeUndefined();
+        expect( underTest.latestCampaigns ).toBeUndefined();
         expect( underTest.promotedCampaigns ).toBeUndefined();
         expect( underTest.zoneId ).toBeUndefined();
         expect( underTest.summaryReports ).toBeUndefined();
@@ -630,7 +639,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.setCurrency ).toHaveBeenCalled();
     }) );
 
-    it( "Method ngOnInit SHOULD set several data WHEN occurred problem to get zone id", fakeAsync(() => {
+    it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get zone ID", fakeAsync(() => {
         // given
         const notifications = [new Notification()];
         const latestCampaigns = [new Campaign( 0, "" )];
@@ -646,14 +655,15 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.throw( zoneId ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.notifications ).toBe( notifications );
-        expect( underTest.latestCampaigns ).toBe( latestCampaigns );
-        expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
+        expect( underTest.notifications ).toBeUndefined();
+        expect( underTest.latestCampaigns ).toBeUndefined();
+        expect( underTest.promotedCampaigns ).toBeUndefined();
         expect( underTest.zoneId ).toBeUndefined();
         expect( underTest.summaryReports ).toBeUndefined();
         expect( underTest.isLoading ).toBeFalsy();
@@ -661,7 +671,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.setCurrency ).toHaveBeenCalled();
     }) );
 
-    it( "Method ngOnInit SHOULD set several data WHEN occurred problem to get summary report", fakeAsync(() => {
+    it( "Method ngOnInit SHOULD set data without summary reports WHEN occurred problem to get summary report data", fakeAsync(() => {
         // given
         const notifications = [new Notification()];
         const latestCampaigns = [new Campaign( 0, "" )];

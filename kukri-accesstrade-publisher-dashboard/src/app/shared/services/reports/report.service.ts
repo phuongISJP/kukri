@@ -122,7 +122,7 @@ export class ReportService {
     }
 
     getSummaryReport( conditions: SummaryReportConditions, zoneId: string ): Observable<SummaryReports> {
-        let parameters: string[] = [
+        const parameters: string[] = [
             `fromDate=` + this.createDateParameterForDays( conditions.fromDate, zoneId ),
             `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 1 ),
             `compareFromDate=` + this.createDateParameterForDays( conditions.compareFromDate, zoneId ),

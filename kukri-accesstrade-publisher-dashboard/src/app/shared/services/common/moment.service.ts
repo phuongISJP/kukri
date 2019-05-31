@@ -268,12 +268,12 @@ export class MomentService {
     }
 
     /**
-     * Returns the period by days between 'startDate' and 'endDate'.
+     * Returns the period of days between 'startDate' and 'endDate'.
      * @param {startDate} the start date
      * @param {endDate} the end date
-     * @return the period by days between 'startDate' and 'endDate'
+     * @return the period of days between 'startDate' and 'endDate'
      */
-    getPeriodByDays( startDate: string, endDate: string ): number {
+    getPeriodOfDays( startDate: string, endDate: string ): number {
         return moment( endDate ).diff( startDate, this.days );
     }
 

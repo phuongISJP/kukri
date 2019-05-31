@@ -380,14 +380,14 @@ describe( "MomentService Test", () => {
         expect( actual.format() ).toBe( expectedDate.format() );
     });
 
-    it( "Method getPeriodByDays SHOULD return correct date WHEN called", () => {
+    it( "Method getPeriodOfDays SHOULD return correct date WHEN called", () => {
         // given
         const startDate: string = "2018-01-01";
         const endDate: string = "2018-01-15";
         const expected: number = 14;
 
         // when
-        const actual = underTest.getPeriodByDays( startDate, endDate );
+        const actual = underTest.getPeriodOfDays( startDate, endDate );
 
         // then
         expect( actual ).toBe( expected );
