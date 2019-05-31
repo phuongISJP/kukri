@@ -395,7 +395,7 @@ describe( "MomentService Test", () => {
 
     it( "Method getMoment SHOULD return moment WHEN called()", () => {
         // when
-        let actual = underTest.getMoment();
+        const actual = underTest.getMoment();
 
         // then
         expect( actual ).not.toBeNull();

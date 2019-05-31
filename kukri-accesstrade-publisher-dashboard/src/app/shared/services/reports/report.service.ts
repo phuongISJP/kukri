@@ -123,10 +123,10 @@ export class ReportService {
 
     getSummaryReport( conditions: SummaryReportConditions, zoneId: string ): Observable<SummaryReports> {
         const parameters: string[] = [
-            `fromDate=` + this.createDateParameterForDays( conditions.fromDate, zoneId ),
-            `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 1 ),
-            `compareFromDate=` + this.createDateParameterForDays( conditions.compareFromDate, zoneId ),
-            `compareToDate=` + this.createDateParameterForDays( conditions.compareToDate, zoneId, 1 ) ];
+            `fromDate=${this.createDateParameterForDays( conditions.fromDate, zoneId )}`,
+            `toDate=${this.createDateParameterForDays( conditions.toDate, zoneId, 1 )}`,
+            `compareFromDate=${this.createDateParameterForDays( conditions.compareFromDate, zoneId )}`,
+            `compareToDate=${this.createDateParameterForDays( conditions.compareToDate, zoneId, 1 )}`];
         return this.apiService.getData( `/v1/publishers/me/reports/summary?${parameters.join( apiParamSeparator )}` );
     }
 
