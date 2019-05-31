@@ -27,6 +27,7 @@ import {
     summaryReportDecimalFormat,
     summaryReportPercentageFormat
 } from "../../../app";
+import * as moment from "moment";
 
 class MockReportService {
     getSummaryReport( conditions: SummaryReportConditions, zoneId: string ): Observable<SummaryReports> {
@@ -86,6 +87,12 @@ class MockMomentService {
     formatDate( momentDate: any, dateFormat: string ): string {
         return "";
     }
+    getStartDateOfPreviousMonth( date: string, numberOfMonthsBefore: number ): string {
+        return "";
+    }
+    getEndDateOfPreviousMonth( date: string, numberOfMonthsBefore: number ): string {
+        return "";
+    }
 };
 
 class MockDateRangePickerService {
@@ -94,7 +101,13 @@ class MockDateRangePickerService {
             options: {
                 startDate: startDate,
                 endDate: endDate,
-                alwaysShowCalendars: alwaysShowCalendars
+                alwaysShowCalendars: alwaysShowCalendars,
+                ranges: {
+                    "This Month": [moment( startDate ).startOf( 'days' ),
+                    moment( startDate ).endOf( 'days' )],
+                    "Last Month": [moment( startDate ).subtract( 1, 'month' ).startOf( 'days' ),
+                    moment( startDate ).subtract( 1, 'month' ).endOf( 'days' )],
+                }
             }
         }
     }
@@ -188,7 +201,13 @@ describe( "Test TopComponent: ", () => {
             options: {
                 startDate: fromDate,
                 endDate: toDate,
-                alwaysShowCalendars: false
+                alwaysShowCalendars: false,
+                ranges: {
+                    "This Month": [moment( fromDate ).startOf( 'days' ),
+                    moment( fromDate ).endOf( 'days' )],
+                    "Last Month": [moment( fromDate ).subtract( 1, 'month' ).startOf( 'days' ),
+                    moment( fromDate ).subtract( 1, 'month' ).endOf( 'days' )],
+                }
             }
         }
 
@@ -199,7 +218,87 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.dateRangePicker ).toEqual( expected );
     });
 
-    it( "Method onDateRangeSelected SHOULD set correct date range picker options WHEN called", () => {
+    it( "Method isMonthlyConditions SHOULD return true WHEN range is this month", () => {
+        // given
+        const startDateOfThisMonth = moment( '2018-04-01' );
+        const endDateOfThisMonth = moment( '2018-04-30' );
+        const startDateOfLastMonth = moment( '2018-03-01' );
+        const endDateOfLastMonth = moment( '2018-03-31' );
+        const momentRange = {
+            start: startDateOfThisMonth,
+            end: endDateOfThisMonth
+        };
+        underTest.thisMonthCondition = [startDateOfThisMonth, endDateOfThisMonth];
+        underTest.lastMonthCondition = [startDateOfLastMonth, endDateOfLastMonth];
+
+        // when
+        const actual = underTest.isMonthlyConditions( momentRange )
+
+        // then
+        expect( actual ).toBeTruthy();
+    });
+
+    it( "Method isMonthlyConditions SHOULD return true WHEN range is last month", () => {
+        // given
+        const startDateOfThisMonth = moment( '2018-04-01' );
+        const endDateOfThisMonth = moment( '2018-04-30' );
+        const startDateOfLastMonth = moment( '2018-03-01' );
+        const endDateOfLastMonth = moment( '2018-03-31' );
+        const momentRange = {
+            start: startDateOfLastMonth,
+            end: endDateOfLastMonth
+        };
+        underTest.thisMonthCondition = [startDateOfThisMonth, endDateOfThisMonth];
+        underTest.lastMonthCondition = [startDateOfLastMonth, endDateOfLastMonth];
+
+        // when
+        const actual = underTest.isMonthlyConditions( momentRange )
+
+        // then
+        expect( actual ).toBeTruthy();
+    });
+
+    it( "Method isMonthlyConditions SHOULD return false WHEN range is not this month", () => {
+        // given
+        const startDateOfThisMonth = moment( '2018-04-01' );
+        const endDateOfThisMonth = moment( '2018-04-30' );
+        const startDateOfLastMonth = moment( '2018-03-01' );
+        const endDateOfLastMonth = moment( '2018-03-31' );
+        const momentRange = {
+            start: startDateOfLastMonth,
+            end: moment( '2018-04-12' )
+        };
+        underTest.thisMonthCondition = [startDateOfThisMonth, endDateOfThisMonth];
+        underTest.lastMonthCondition = [startDateOfLastMonth, endDateOfLastMonth];
+
+        // when
+        const actual = underTest.isMonthlyConditions( momentRange )
+
+        // then
+        expect( actual ).toBeFalsy();
+    });
+
+    it( "Method isMonthlyConditions SHOULD return false WHEN range is not last month", () => {
+        // given
+        const startDateOfThisMonth = moment( '2018-04-01' );
+        const endDateOfThisMonth = moment( '2018-04-30' );
+        const startDateOfLastMonth = moment( '2018-03-01' );
+        const endDateOfLastMonth = moment( '2018-03-31' );
+        const momentRange = {
+            start: moment( '2018-03-14' ),
+            end: endDateOfLastMonth
+        };
+        underTest.thisMonthCondition = [startDateOfThisMonth, endDateOfThisMonth];
+        underTest.lastMonthCondition = [startDateOfLastMonth, endDateOfLastMonth];
+
+        // when
+        const actual = underTest.isMonthlyConditions( momentRange )
+
+        // then
+        expect( actual ).toBeFalsy();
+    });
+
+    it( "Method onDateRangeSelected SHOULD set correct date range picker options WHEN range is not monthly condition", () => {
         // given
         const fromDate = "2018-01-10";
         const toDate = "2018-01-12";
@@ -224,7 +323,10 @@ describe( "Test TopComponent: ", () => {
             }
             return compareToDate;
         });
+        spyOn( mockMomentService, "getStartDateOfPreviousMonth" ).and.stub();
+        spyOn( mockMomentService, "getEndDateOfPreviousMonth" ).and.stub();
         spyOn( underTest, "showReport" ).and.stub();
+        spyOn( underTest, "isMonthlyConditions" ).and.returnValue( false );
 
         // when
         underTest.onDateRangeSelected( momentRange );
@@ -232,6 +334,43 @@ describe( "Test TopComponent: ", () => {
         // then
         expect( underTest.conditions ).toEqual( expected );
         expect( underTest.showReport ).toHaveBeenCalled();
+        expect( mockMomentService.getStartDateOfPreviousMonth ).not.toHaveBeenCalled();
+        expect( mockMomentService.getEndDateOfPreviousMonth ).not.toHaveBeenCalled();
+    });
+
+    it( "Method onDateRangeSelected SHOULD set correct date range picker options WHEN range is monthly condition", () => {
+        // given
+        const fromDate = "2018-04-01";
+        const toDate = "2018-04-30";
+        const compareFromDate = "2018-03-01";
+        const compareToDate = "2018-03-31";
+        const momentRange = {
+            start: "start",
+            end: "end"
+        };
+        const expected = new SummaryReportConditions( fromDate, toDate, compareFromDate, compareToDate );
+        underTest.conditions = new SummaryReportConditions( "", "", "", "" );
+        spyOn( mockMomentService, "getPeriodOfDays" ).and.returnValue( 2 );
+        spyOn( mockMomentService, "formatDate" ).and.callFake( function( date: string ) {
+            if ( date == "start" ) {
+                return fromDate;
+            }
+            return toDate;
+        });
+        spyOn( mockMomentService, "addDays" ).and.stub();
+        spyOn( mockMomentService, "getStartDateOfPreviousMonth" ).and.returnValue( compareFromDate );
+        spyOn( mockMomentService, "getEndDateOfPreviousMonth" ).and.returnValue( compareToDate );
+        spyOn( underTest, "showReport" ).and.stub();
+        spyOn( underTest, "isMonthlyConditions" ).and.returnValue( true );
+
+        // when
+        underTest.onDateRangeSelected( momentRange );
+
+        // then
+        expect( underTest.conditions ).toEqual( expected );
+        expect( underTest.showReport ).toHaveBeenCalled();
+        expect( mockMomentService.getPeriodOfDays ).not.toHaveBeenCalled();
+        expect( mockMomentService.addDays ).not.toHaveBeenCalled();
     });
 
     it( "Method hasValidSites SHOULD return false WHEN no approved site and all sites are rejected", () => {

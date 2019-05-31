@@ -284,4 +284,26 @@ export class MomentService {
     getMoment(): any {
         return moment();
     }
+
+    /**
+     * Returns the formatted start date of previous month by 'numberOfMonthsBefore'.
+     * @param {string} Date in default format
+     * @param {number} duration of month to subtract
+     * @return the formatted start date of previous month by 'numberOfMonthsBefore'
+     */
+    getStartDateOfPreviousMonth( date: string, numberOfMonthsBefore: number ): string {
+        return this.formatDate( this.getMomentDate( date ).subtract( numberOfMonthsBefore,
+                this.month ).startOf( this.month ) );
+    }
+
+    /**
+     * Returns the formatted end date of previous month by 'numberOfMonthsBefore'.
+     * @param {string} Date in default format
+     * @param {number} duration of month to subtract
+     * @return the formatted end date of previous month by 'numberOfMonthsBefore'
+     */
+    getEndDateOfPreviousMonth( date: string, numberOfMonthsBefore: number ): string {
+        return this.formatDate( this.getMomentDate( date ).subtract( numberOfMonthsBefore,
+                this.month ).endOf( this.month ) );
+    }
 }

@@ -28,6 +28,7 @@ import {
     summaryReportDecimalFormat,
     summaryReportPercentageFormat
 } from '../../shared/constants';
+import * as moment from "moment";
 
 @Component({
   templateUrl: 'top.component.html'
@@ -51,7 +52,9 @@ export class TopComponent {
   conditions: SummaryReportConditions;
   dateRangePicker: any;
   zoneId: string;
-  readonly periodDaysForComparation: number = 1;
+  thisMonthCondition: moment.Moment[];
+  lastMonthCondition: moment.Moment[];
+  readonly periodForComparation: number = 1;
 
   constructor(
     private reportService: ReportService,
@@ -96,23 +99,38 @@ export class TopComponent {
           this.conditions = JSON.parse(localStorageConditions);
       } else {
           const date: string = this.momentService.getDateToday();
-          const compareDate: string = this.momentService.getDateDaysBefore( this.periodDaysForComparation );
+          const compareDate: string = this.momentService.getDateDaysBefore( this.periodForComparation );
           this.conditions = new SummaryReportConditions( date, date, compareDate, compareDate );
       }
   }
 
   initDateRangePicker( fromDate: string, toDate: string ) {
       this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, false );
+      this.thisMonthCondition = this.dateRangePicker["options"]["ranges"]["This Month"];
+      this.lastMonthCondition = this.dateRangePicker["options"]["ranges"]["Last Month"];
   }
 
   onDateRangeSelected( momentRange: any ) {
       this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
       this.conditions.toDate = this.momentService.formatDate( momentRange.end );
-      const period: number = this.momentService.getPeriodOfDays( this.conditions.fromDate, this.conditions.toDate );
-      this.conditions.compareFromDate = this.momentService.addDays( this.conditions.fromDate, -(period + this.periodDaysForComparation) );
-      this.conditions.compareToDate = this.momentService.addDays( this.conditions.fromDate, -this.periodDaysForComparation );
+      if ( this.isMonthlyConditions( momentRange ) ) {
+          this.conditions.compareFromDate = this.momentService.getStartDateOfPreviousMonth(this.conditions.fromDate, this.periodForComparation);
+          this.conditions.compareToDate = this.momentService.getEndDateOfPreviousMonth(this.conditions.fromDate, this.periodForComparation);
+      } else {
+          const period: number = this.momentService.getPeriodOfDays( this.conditions.fromDate, this.conditions.toDate );
+          this.conditions.compareFromDate = this.momentService.addDays( this.conditions.fromDate, -(period + this.periodForComparation) );
+          this.conditions.compareToDate = this.momentService.addDays( this.conditions.fromDate, -this.periodForComparation );
+      }
       localStorage.setItem(localStorageName.summaryReport, JSON.stringify(this.conditions));
       this.showReport();
+  }
+
+  isMonthlyConditions( momentRange: any ): boolean {
+      if ( ( this.thisMonthCondition[0].isSame( momentRange.start ) && this.thisMonthCondition[1].isSame( momentRange.end ) )
+          || ( this.lastMonthCondition[0].isSame( momentRange.start ) && this.lastMonthCondition[1].isSame( momentRange.end ) ) ) {
+          return true;
+      }
+      return false;
   }
 
   setPopupConfiguration() {
