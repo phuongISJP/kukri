@@ -1,15 +1,13 @@
-import { TRANSLATIONS_FORMAT } from '@angular/core';
-import { env } from '../../../environments/environment';
+import { Item } from "../models/common/item.model";
 
-export const i18nOptionsBase: Object[] = [{ provide: TRANSLATIONS_FORMAT, useValue: 'xlf' }];
 export const termsOfServiceUrl: string = 'http://accesstrade.global/tos/';
 export const datePipeMonthFormat: string = 'MMM y';
-export const availableLanguages = [
-{"name": "en", "value": "English"}, 
-{"name": "id", "value": "Bahasa"},
-{"name": "ja", "value": "日本語"},  
-{"name": "th", "value": "ภาษาไทย"},
-{"name": "vn", "value": "Tiếng Việt"} 
+export const availableLanguages: Item[] = [
+    { name: "en", value: "English" },
+    { name: "id", value: "Bahasa Indonesia" },
+    { name: "ja", value: "日本語" },
+    { name: "th", value: "ภาษาไทย" },
+    { name: "vn", value: "Tiếng Việt" }
 ];
 export const languageCodeSeparator: string = '-';
 export const agencyIdParam: string = 'agency_id';

@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 
-import { AuthService } from '../../shared/services';
+import { AuthService, CampaignService } from '../../shared/services';
+import { ActivatedAccount, TrackingDetails } from '../../shared/models';
+import { publisherRegistrationCampaign } from '../../shared/constants';
 
 @Component( {
     templateUrl: 'activate-account.component.html'
@@ -13,17 +15,17 @@ export class ActivateAccountComponent {
     isFailed: boolean = false;
     isActivated: boolean = false;
 
-    constructor( private authService: AuthService ) {}
+    constructor( private authService: AuthService, private campaignService: CampaignService ) {}
 
     activate() {
         this.isLoading = true;
         this.isFailed = false;
 
         this.authService.activate( this.activationCode ).subscribe(
-            ( isActivated: boolean ) => {
-                this.isFailed = !isActivated;
-                this.isActivated = isActivated;
+            ( activatedAccount: ActivatedAccount ) => {
+                this.isActivated = true;
                 this.isLoading = false;
+                this.trackPublisherRegistrationCampaignConversion( activatedAccount );
             },
             error => {
                 this.isFailed = true;
@@ -32,4 +34,32 @@ export class ActivateAccountComponent {
         );
     }
 
+    trackPublisherRegistrationCampaignConversion( activatedAccount: ActivatedAccount ) {
+        this.campaignService.getEnabledConversionTrackingDetails( activatedAccount.countryCode,
+                publisherRegistrationCampaign ).subscribe(
+            ( trackingDetails: TrackingDetails ) => {
+                const atw = this.createAtw( activatedAccount.accountId, trackingDetails.trackingCampaignId );
+                this.insertScript( atw, trackingDetails.url );
+            },
+            error => { }
+        );
+    }
+
+    createAtw( accountId: number, trackingCampaignId: string ) {
+        return { "mcn": trackingCampaignId, "param": { "result_id": "1", "identifier": accountId.toString() } };
+    }
+
+    insertScript( atw: Object, url: string ) {
+        window['__atw'] = [atw];
+        const s = document.createElement( 'script' );
+        const scriptId = publisherRegistrationCampaign + '_cv';
+        s.src = url;
+        s.async = true;
+        s.id = scriptId;
+        const oldScript = document.getElementById( scriptId );
+        if ( !oldScript ) {
+            const e = document.getElementsByTagName( 'script' )[0];
+            e.parentNode.insertBefore( s, e );
+        }
+    }
 }

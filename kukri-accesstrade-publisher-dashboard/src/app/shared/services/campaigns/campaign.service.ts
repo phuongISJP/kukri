@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from '../common';
 import { CheckboxNamesPipe, ItemValuesPipe } from '../../pipes';
-import { Campaign, Checkbox, ItemGroup } from '../../models';
+import { Campaign, Checkbox, ItemGroup, TrackingDetails } from '../../models';
 import { apiParamSeparator, apiParamValueSeparator } from '../../constants';
 import { PopupConfiguration } from '../../models/popup/popup-configuration.model';
 import { defaultPopupOptions } from '../../constants/popup';
@@ -112,8 +112,15 @@ export class CampaignService {
         this.applicationConfirmationPopupConfiguration.message = defaultPopupOptions.affiliateApplicationConfirmationMessage;
         this.applicationConfirmationPopupConfiguration.actionConfirmationButtonName = "yes";
         this.applicationConfirmationPopupConfiguration.actionCancellationButtonName = "no";
+        this.applicationConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs w30-xs';
         return this.applicationConfirmationPopupConfiguration;
     }
 
+    getEnabledLandingPageTrackingDetails( countryCode: string, trackingName: string ): Observable<TrackingDetails> {
+        return this.apiService.getDataAndExtractDataWithoutJwt( `/campaigns/landing-page-tracking-details/enabled?countryCode=${countryCode}&trackingName=${trackingName}` );
+    }
 
+    getEnabledConversionTrackingDetails( countryCode: string, trackingName: string ): Observable<TrackingDetails> {
+        return this.apiService.getDataAndExtractDataWithoutJwt( `/campaigns/conversion-tracking-details/enabled?countryCode=${countryCode}&trackingName=${trackingName}` );
+    }
 }

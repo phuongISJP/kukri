@@ -46,4 +46,8 @@ export class CountryService {
                 return zoneId;
             } );
     }
+
+    getPublisherCountryCode(): Observable<string> {
+        return this.apiService.getPlainText( '/v1/publishers/me/country/country-code' );
+    }
 }

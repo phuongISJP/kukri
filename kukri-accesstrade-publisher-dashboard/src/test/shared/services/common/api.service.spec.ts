@@ -723,6 +723,28 @@ describe( 'Test ApiService: ', () => {
         expect( http.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedHeaderRequestOption );
     } );
 
+    it( 'Method postDataAndExtractJsonWithoutJwt: SHOULD post data without JWT token and return correct response WHEN no error occurs', () => {
+        // given
+        const dataInput: any = 'data';
+        const jsonStringifiedData: any = '"data"';
+        const responseMock: Response = new Response( new ResponseOptions );
+        const expected = { data: 'json data json json json' };
+        responseMock['json'] = () => expected;
+        const headerList: Headers = new Headers();
+        headerList.append( 'Content-Type', 'application/json' );
+        const expectedHeaderRequestOption = new RequestOptions( { headers: headerList } );
+
+        spyOn( http, 'post' ).and.returnValue( Observable.of( responseMock ) );
+
+        // when
+        underTest.postDataAndExtractJsonWithoutJwt( urlPath, dataInput ).subscribe( ( actual ) => {
+
+            // then
+            expect( http.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedHeaderRequestOption );
+            expect( actual ).toBe( expected );
+        } );
+    } );
+
     it( 'Method handleError: SHOULD navigate to sign-in page WHEN received response status is 400 Bad Request', () => {
         // given
         let responseOptions: ResponseOptions = new ResponseOptions( {

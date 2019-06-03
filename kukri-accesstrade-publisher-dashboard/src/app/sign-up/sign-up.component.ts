@@ -1,16 +1,11 @@
 import { Component } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
-
-import {
-    termsOfServiceUrl,
-    availableLanguages,
-    agencyIdParam
-} from '../shared/constants';
-import { SignUpIndividual, SignUpCorporation, Country } from '../shared/models';
+import { ActivatedRoute, Router } from '@angular/router';
+import { agencyIdParam, termsOfServiceUrl, publisherRegistrationCampaign } from '../shared/constants';
+import { Country, TrackingDetails, SignUpCorporation, SignUpIndividual } from '../shared/models';
 import { AuthService, StringService } from '../shared/services';
 import { CountryService } from '../shared/services/account-settings';
+import { CampaignService } from '../shared/services/campaigns';
 import { env } from '../../environments/environment';
-import { LocalizationService } from "../shared/services/common/localization.service";
 
 @Component( {
     templateUrl: 'sign-up.component.html'
@@ -26,9 +21,7 @@ export class SignUpComponent {
     password: string = '';
     passwordConfirmation: string = '';
     isAgreed: boolean = true;
-    currentLanguageName: string;
     selectedCountryCode: string;
-    langAvailable: {};
     isCountrySelectionEnabled = env.isCountrySelectionEnabled;
     countryCodeByLocale: string = env.findCountryCodeByLocale();
     countries: Country[] = [];
@@ -41,9 +34,7 @@ export class SignUpComponent {
                  private stringService: StringService,
                  private authService: AuthService,
                  private countryService: CountryService,
-                 private localizationService: LocalizationService ) {
-        this.setCurrentLanguageName();
-        this.langAvailable = availableLanguages;
+                 private campaignService: CampaignService ) {
     }
 
     ngOnInit() {
@@ -62,6 +53,9 @@ export class SignUpComponent {
             );
         }
         this.setDefaultCountryCode();
+        if ( !this.isCountrySelectionEnabled ) {
+            this.trackPublisherRegistrationCampaignLandingPage();
+        }
     }
 
     signUpCorporation() {
@@ -113,15 +107,6 @@ export class SignUpComponent {
         );
     }
 
-    setCurrentLanguageName() {
-        this.currentLanguageName = this.localizationService.getCurrentLanguageName();
-    }
-
-    setLanguage( toLang: string ): void {
-        this.localizationService.setLanguage( toLang );
-        this.setCurrentLanguageName();
-    }
-
     getAgencyId(): string {
         return this.route.snapshot.queryParams[ agencyIdParam ];
     }
@@ -139,12 +124,36 @@ export class SignUpComponent {
                     .map( country => country.code )[ 0 ];
             }
             this.setDefaultCountryCode();
+            this.trackPublisherRegistrationCampaignLandingPage();
         } );
     }
 
     private setDefaultCountryCode() {
         if ( !this.selectedCountryCode ) {
             this.selectedCountryCode = this.countryCodeByLocale;
+        }
+    }
+
+    trackPublisherRegistrationCampaignLandingPage() {
+        this.campaignService.getEnabledLandingPageTrackingDetails( this.selectedCountryCode,
+                publisherRegistrationCampaign ).subscribe(
+            ( trackingDetails: TrackingDetails ) => {
+                this.insertScript( trackingDetails.url );
+            },
+            error => {}
+        );
+    }
+
+    insertScript( url: string ) {
+        const s = document.createElement( 'script' );
+        const scriptId = publisherRegistrationCampaign + '_lp';
+        s.src = url;
+        s.async = true;
+        s.id = scriptId;
+        const oldScript = document.getElementById( scriptId );
+        if ( !oldScript ) {
+            const e = document.getElementsByTagName( 'script' )[0];
+            e.parentNode.insertBefore( s, e );
         }
     }
 }

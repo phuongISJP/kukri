@@ -53,6 +53,7 @@ export class TopComponent {
   dateRangePicker: any;
   zoneId: string;
   readonly periodForComparation: number = 1;
+  readonly day: any = 'day';
   readonly month: any = 'month';
 
   constructor(
@@ -126,7 +127,7 @@ export class TopComponent {
   isMonthlyConditions( momentRange: any ): boolean {
       const startDateOfMonth = momentRange.start.clone().startOf( this.month );
       const endDateOfMonth = momentRange.end.clone().endOf( this.month );
-      if ( startDateOfMonth.isSame( momentRange.start, 'day' ) && endDateOfMonth.isSame( momentRange.end, 'day' ) ) {
+      if ( startDateOfMonth.isSame( momentRange.start, this.day ) && endDateOfMonth.isSame( momentRange.end, this.day ) ) {
           return true;
       }
       return false;
