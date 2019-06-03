@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import * as moment from 'moment';
 import * as momentTz from 'moment-timezone';
-import { env } from '../../../../environments/environment';
 
 @Injectable()
 export class MomentService {
@@ -16,8 +15,6 @@ export class MomentService {
     readonly longMonthFormat: string = 'MMM YYYY';
     readonly defaultMonthFormat: string = 'YYYY-MM';
     readonly dateRangeSeparator: string = ' ~ ';
-
-    timeZone: string = env.timeZone;
 
     /**
      * Generate a number of unix time in seconds.
@@ -250,20 +247,22 @@ export class MomentService {
     /**
      * Get the incremented date by days with type 'moment.Moment'.
      * @param {string} Date in default format.
+     * @param {string} zoneId of publisher's country.
      * @param {number} duration of days to add
      * @return the incremented date by days with type 'moment.Moment'.
      */
-    addDays( date: string , duration: number ): moment.Moment {
-        return momentTz.tz( date, this.timeZone ).add( duration, 'days' );
+    addDays( date: string, zoneId: string, duration: number ): moment.Moment {
+        return momentTz.tz( date, zoneId ).add( duration, 'days' );
     }
 
     /**
      * Get the incremented date by months with type 'moment.Moment'.
      * @param {string} Date in default format.
+     * @param {string} zoneId of publisher's country.
      * @param {number} duration of months to add.
      * @return the incremented date by months with type 'moment.Moment'.
      */
-    addMonths( date: string, duration: number ): moment.Moment {
-        return momentTz.tz( date, this.timeZone ).add( duration, 'months' );
+    addMonths( date: string, zoneId: string, duration: number ): moment.Moment {
+        return momentTz.tz( date, zoneId ).add( duration, 'months' );
     }
 }

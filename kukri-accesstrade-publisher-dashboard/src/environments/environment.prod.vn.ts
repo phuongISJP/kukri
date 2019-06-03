@@ -1,3 +1,5 @@
+import { availableLanguages } from "../app/shared/constants/common";
+
 export module env {
     export const isProduction: boolean = true;
     export const apiUrl: string = 'https://gurkha.accesstrade.vn';
@@ -8,7 +10,7 @@ export module env {
     export const isCommercialRegistrationNumberEnabled: boolean = false;
     export const isVATNumberEnabled: boolean = false;
     export const isChatEnabled: boolean = false;
-    export const timeZone: string = 'Asia/Ho_Chi_Minh';
     export const isCountrySelectionEnabled: boolean = false;
     export const findCountryCodeByLocale = () => countryCode;
+    export const availableLanguagesByCountry = { VN: availableLanguages };
 }

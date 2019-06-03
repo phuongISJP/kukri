@@ -29,7 +29,8 @@ import {
     DateRangePickerService,
     MomentService,
     LocalizationService,
-    FileService
+    FileService,
+    CountryService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
@@ -72,8 +73,9 @@ export class CustomReportComponent extends DateBasedReportComponent {
         protected googleChartsService: GoogleChartsService,
         protected reportService: ReportService,
         protected localizationService: LocalizationService,
-        protected fileService: FileService ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
+        protected fileService: FileService,
+        protected countryService: CountryService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
@@ -87,6 +89,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
         this.initComparisonDateRangePicker( this.conditions.compareFromDate, this.conditions.compareToDate );
         this.loadCampaigns();
         this.updateReportTableAndChartOnLanguageChange();
+        this.loadZoneId();
     }
 
     initConditions() {
@@ -122,7 +125,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
             this.comparisonChartSeriesName = reportColumnName[reportColumnName.reward];
         }
 
-        this.reportService.getCustomReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
+        this.reportService.getCustomReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison, this.zoneId ).subscribe(
             ( customReports: CustomReports ) => {
                 this.report = customReports.report;
                 this.saveConditions( localStorageName.customReport );

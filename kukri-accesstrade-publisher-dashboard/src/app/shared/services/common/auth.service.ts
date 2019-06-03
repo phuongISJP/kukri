@@ -3,7 +3,7 @@ import { Http, Headers, Response } from '@angular/http';
 import { Observable } from 'rxjs';
 import 'rxjs/add/operator/map';
 import { localStorageName, apiRequestHeader } from '../../constants';
-import { SignUpIndividual, SignUpCorporation, Email, Recovery } from '../../models';
+import { ActivatedAccount, SignUpIndividual, SignUpCorporation, Email, Recovery } from '../../models';
 import { StringService } from './string.service';
 import { ApiService } from './api.service';
 import { env } from '../../../../environments/environment';
@@ -64,10 +64,10 @@ export class AuthService {
     /**
      * Activate an publisher account.
      * @param {string} An activation code.
-     * @return {Observable<boolean>}
+     * @return {Observable<ActivatedAccount>}
      */
-    activate( activationCode: string ): Observable<boolean> {
-        return this.apiService.postDataAndExtractResultWithoutJwt('/activateaccount', { 'activationCode': activationCode });
+    activate( activationCode: string ): Observable<ActivatedAccount> {
+        return this.apiService.postDataAndExtractJsonWithoutJwt('/activateaccount', { 'activationCode': activationCode });
     }
 
     /**
@@ -78,6 +78,7 @@ export class AuthService {
         localStorage.removeItem( localStorageName.accountId );
         localStorage.removeItem( localStorageName.userUid );
         localStorage.removeItem( localStorageName.secretKey );
+        localStorage.removeItem( localStorageName.zoneId );
         localStorage.removeItem( localStorageName.currentSiteId );
         localStorage.removeItem( localStorageName.customReport );
         localStorage.removeItem( localStorageName.dailyReport );

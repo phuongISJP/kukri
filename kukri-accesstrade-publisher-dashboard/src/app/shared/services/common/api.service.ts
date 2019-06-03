@@ -198,6 +198,19 @@ export class ApiService {
     }
 
     /**
+     * Send request by POST method without JWT and receives response as text.
+     * @param {string} path - API url path.
+     * @param {any} data.
+     * @return {Observable<any>}
+     */
+    postDataAndExtractJsonWithoutJwt( path: string, data: any ): Observable<any> {
+        return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ),
+            this.generateRequestOptions( apiRequestHeader.contentType ) )
+            .map( ( response: Response ) => this.extractToJson( response ) )
+            .catch( this.handleError );
+    }
+
+    /**
      * Made public for testing.
      */
     handleError( response: Response | any ) {

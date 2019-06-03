@@ -5,7 +5,8 @@ import {
     deviceTypes,
     fractionalDigitCountInExportedReport,
     periodExportLocalizationNames,
-    tablePageSizes
+    tablePageSizes,
+    localStorageName
 } from '../../../shared/constants';
 import {
     CampaignService,
@@ -14,7 +15,8 @@ import {
     GoogleChartsService,
     LocalizationService,
     ReportService,
-    SiteService
+    SiteService,
+    CountryService 
 } from '../../../shared/services';
 
 export class BaseReportComponent {
@@ -38,6 +40,8 @@ export class BaseReportComponent {
     isLoading: boolean;
     isFailed: boolean;
 
+    zoneId: string
+
     constructor(
         protected creativeService: CreativeService,
         protected siteService: SiteService,
@@ -46,6 +50,7 @@ export class BaseReportComponent {
         protected reportService: ReportService,
         protected localizationService: LocalizationService,
         protected fileService: FileService,
+        protected countryService: CountryService,
     ) {
     }
 
@@ -174,6 +179,23 @@ export class BaseReportComponent {
             fileName => {
                 this.fileService.downloadCSVFile( reportToExport, fileName );
             } );
+    }
+
+    loadZoneId() {
+        this.zoneId = localStorage.getItem( localStorageName.zoneId );
+        if ( !this.zoneId ) {
+            this.isLoading = true;
+            this.countryService.getZoneId().subscribe(
+                ( zoneId: string ) => {
+                    this.zoneId = zoneId;
+                    localStorage.setItem( localStorageName.zoneId, this.zoneId );
+                    this.isLoading = false;
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                } )
+        }
     }
 
 }

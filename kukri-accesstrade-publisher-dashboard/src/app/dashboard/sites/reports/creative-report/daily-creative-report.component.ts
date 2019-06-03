@@ -25,7 +25,8 @@ import {
     DateRangePickerService,
     MomentService,
     LocalizationService,
-    FileService
+    FileService,
+    CountryService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from 'ng2-translate';
@@ -63,8 +64,9 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
         protected googleChartsService: GoogleChartsService,
         protected reportService: ReportService,
         protected localizationService: LocalizationService,
-        protected fileService: FileService ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService );
+        protected fileService: FileService,
+        protected countryService: CountryService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
@@ -75,6 +77,7 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
     ngOnInit() {
         this.initConditions();
         this.loadCampaigns();
+        this.loadZoneId();
 
         this.route.params.subscribe( params => {
             let campaignId: string = params['campaignId'];
@@ -122,7 +125,7 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
     showReport() {
         this.isLoading = true;
 
-        this.reportService.getDailyCreativeReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison ).subscribe(
+        this.reportService.getDailyCreativeReport( this.siteService.getCurrentSiteId(), this.conditions, this.conditions.isDateRangeComparison, this.zoneId ).subscribe(
             ( dailyCreativeReports: DailyCreativeReports ) => {
                 this.report = dailyCreativeReports.report;
                 this.saveConditions( localStorageName.dailyCreativeReport );

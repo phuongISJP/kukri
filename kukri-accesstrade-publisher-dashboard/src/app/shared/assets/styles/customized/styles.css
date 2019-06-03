@@ -467,6 +467,7 @@ table.table-fixed-header tbody {
 }
 table.table-fixed-header tbody.tbody-sm {
     height: calc(100vh - 580px);
+    overflow-y: scroll;
 }
 table.table-fixed-header thead {
     width: 97%;
@@ -484,6 +485,13 @@ table.table-fixed-header thead.thead-sm th {
     min-height: 36px;
     height: 100%;
 }
+
+.table-responsive.static-table-scroll {
+    height: calc(100vh - 320px);
+    min-height: 250px;
+    overflow-y: scroll;
+}
+
 div.wrapper {
   padding: 10px;
 }
@@ -539,14 +547,6 @@ div.panel div.panel-default {
   }
 }
 
-@media screen and (max-width: 767px) {
-  .center {
-    margin: auto;
-    padding: 10px;
-    text-align: center;
-  }
-}
-
 pre.pre-wrapped {
   white-space: pre-wrap;       /* css-3 */
   white-space: -moz-pre-wrap;  /* Mozilla, since 1999 */
@@ -557,4 +557,8 @@ pre.pre-wrapped {
 .height250-scrollable {
   max-height: 250px;
   overflow-y: scroll;
+}
+
+.d-flex {
+  display: flex;
 }

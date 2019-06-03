@@ -8,7 +8,8 @@ import {
     GoogleChartsService,
     ReportService,
     LocalizationService,
-    FileService
+    FileService,
+    CountryService
 } from '../../../shared/services';
 
 export class MonthBasedReportComponent extends BaseReportComponent {
@@ -25,8 +26,9 @@ export class MonthBasedReportComponent extends BaseReportComponent {
         protected googleChartsService: GoogleChartsService,
         protected reportService: ReportService,
         protected localizationService: LocalizationService,
-        protected fileService: FileService) {
-        super( creativeService, siteService, campaignService, googleChartsService, reportService, localizationService, fileService );
+        protected fileService: FileService,
+        protected countryService: CountryService ) {
+        super( creativeService, siteService, campaignService, googleChartsService, reportService, localizationService, fileService, countryService );
     }
 
     initMonthRangePicker( fromMonth: string, toMonth: string ) {
