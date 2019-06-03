@@ -81,6 +81,9 @@ class MockMomentService {
     getPeriodOfDays( startDate: string, endDate: string ): number {
         return 0;
     }
+    getPeriodOfMonths( startDate: string, endDate: string ): number {
+        return 0;
+    }
     addDays( date: string, duration: number ): string {
         return "";
     }
@@ -218,18 +221,14 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.dateRangePicker ).toEqual( expected );
     });
 
-    it( "Method isMonthlyConditions SHOULD return true WHEN range is this month", () => {
+    it( "Method isMonthlyConditions SHOULD return true WHEN range is month", () => {
         // given
-        const startDateOfThisMonth = moment( '2018-04-01' );
-        const endDateOfThisMonth = moment( '2018-04-30' );
-        const startDateOfLastMonth = moment( '2018-03-01' );
-        const endDateOfLastMonth = moment( '2018-03-31' );
+        const startDate = moment( '2018-04-01' );
+        const endDate = moment( '2018-04-30' );
         const momentRange = {
-            start: startDateOfThisMonth,
-            end: endDateOfThisMonth
+            start: startDate,
+            end: endDate
         };
-        underTest.thisMonthCondition = [startDateOfThisMonth, endDateOfThisMonth];
-        underTest.lastMonthCondition = [startDateOfLastMonth, endDateOfLastMonth];
 
         // when
         const actual = underTest.isMonthlyConditions( momentRange )
@@ -238,38 +237,14 @@ describe( "Test TopComponent: ", () => {
         expect( actual ).toBeTruthy();
     });
 
-    it( "Method isMonthlyConditions SHOULD return true WHEN range is last month", () => {
+    it( "Method isMonthlyConditions SHOULD return false WHEN end date is not end of month", () => {
         // given
-        const startDateOfThisMonth = moment( '2018-04-01' );
-        const endDateOfThisMonth = moment( '2018-04-30' );
-        const startDateOfLastMonth = moment( '2018-03-01' );
-        const endDateOfLastMonth = moment( '2018-03-31' );
+        const startDate = moment( '2018-04-01' );
+        const endDate = moment( '2018-04-15' );
         const momentRange = {
-            start: startDateOfLastMonth,
-            end: endDateOfLastMonth
+            start: startDate,
+            end: endDate
         };
-        underTest.thisMonthCondition = [startDateOfThisMonth, endDateOfThisMonth];
-        underTest.lastMonthCondition = [startDateOfLastMonth, endDateOfLastMonth];
-
-        // when
-        const actual = underTest.isMonthlyConditions( momentRange )
-
-        // then
-        expect( actual ).toBeTruthy();
-    });
-
-    it( "Method isMonthlyConditions SHOULD return false WHEN range is not this month", () => {
-        // given
-        const startDateOfThisMonth = moment( '2018-04-01' );
-        const endDateOfThisMonth = moment( '2018-04-30' );
-        const startDateOfLastMonth = moment( '2018-03-01' );
-        const endDateOfLastMonth = moment( '2018-03-31' );
-        const momentRange = {
-            start: startDateOfLastMonth,
-            end: moment( '2018-04-12' )
-        };
-        underTest.thisMonthCondition = [startDateOfThisMonth, endDateOfThisMonth];
-        underTest.lastMonthCondition = [startDateOfLastMonth, endDateOfLastMonth];
 
         // when
         const actual = underTest.isMonthlyConditions( momentRange )
@@ -278,18 +253,14 @@ describe( "Test TopComponent: ", () => {
         expect( actual ).toBeFalsy();
     });
 
-    it( "Method isMonthlyConditions SHOULD return false WHEN range is not last month", () => {
+    it( "Method isMonthlyConditions SHOULD return false WHEN start date is not start of month", () => {
         // given
-        const startDateOfThisMonth = moment( '2018-04-01' );
-        const endDateOfThisMonth = moment( '2018-04-30' );
-        const startDateOfLastMonth = moment( '2018-03-01' );
-        const endDateOfLastMonth = moment( '2018-03-31' );
+        const startDate = moment( '2018-04-02' );
+        const endDate = moment( '2018-04-30' );
         const momentRange = {
-            start: moment( '2018-03-14' ),
-            end: endDateOfLastMonth
+            start: startDate,
+            end: endDate
         };
-        underTest.thisMonthCondition = [startDateOfThisMonth, endDateOfThisMonth];
-        underTest.lastMonthCondition = [startDateOfLastMonth, endDateOfLastMonth];
 
         // when
         const actual = underTest.isMonthlyConditions( momentRange )
@@ -350,7 +321,7 @@ describe( "Test TopComponent: ", () => {
         };
         const expected = new SummaryReportConditions( fromDate, toDate, compareFromDate, compareToDate );
         underTest.conditions = new SummaryReportConditions( "", "", "", "" );
-        spyOn( mockMomentService, "getPeriodOfDays" ).and.returnValue( 2 );
+        spyOn( mockMomentService, "getPeriodOfDays" ).and.stub();
         spyOn( mockMomentService, "formatDate" ).and.callFake( function( date: string ) {
             if ( date == "start" ) {
                 return fromDate;
@@ -358,6 +329,7 @@ describe( "Test TopComponent: ", () => {
             return toDate;
         });
         spyOn( mockMomentService, "addDays" ).and.stub();
+        spyOn( mockMomentService, "getPeriodOfMonths" ).and.returnValue( 0 );
         spyOn( mockMomentService, "getStartDateOfPreviousMonth" ).and.returnValue( compareFromDate );
         spyOn( mockMomentService, "getEndDateOfPreviousMonth" ).and.returnValue( compareToDate );
         spyOn( underTest, "showReport" ).and.stub();

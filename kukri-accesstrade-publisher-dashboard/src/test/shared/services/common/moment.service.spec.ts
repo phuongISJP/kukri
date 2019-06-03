@@ -393,6 +393,19 @@ describe( "MomentService Test", () => {
         expect( actual ).toBe( expected );
     });
 
+    it( "Method getPeriodOfMonths SHOULD return correct date WHEN called", () => {
+        // given
+        const startDate: string = "2018-01-01";
+        const endDate: string = "2018-03-31";
+        const expected: number = 2;
+
+        // when
+        const actual = underTest.getPeriodOfMonths( startDate, endDate );
+
+        // then
+        expect( actual ).toBe( expected );
+    });
+
     it( "Method getMoment SHOULD return moment WHEN called()", () => {
         // when
         const actual = underTest.getMoment();

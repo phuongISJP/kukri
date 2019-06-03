@@ -52,9 +52,8 @@ export class TopComponent {
   conditions: SummaryReportConditions;
   dateRangePicker: any;
   zoneId: string;
-  thisMonthCondition: moment.Moment[];
-  lastMonthCondition: moment.Moment[];
   readonly periodForComparation: number = 1;
+  readonly month: any = 'month';
 
   constructor(
     private reportService: ReportService,
@@ -106,15 +105,14 @@ export class TopComponent {
 
   initDateRangePicker( fromDate: string, toDate: string ) {
       this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, false );
-      this.thisMonthCondition = this.dateRangePicker["options"]["ranges"]["This Month"];
-      this.lastMonthCondition = this.dateRangePicker["options"]["ranges"]["Last Month"];
   }
 
   onDateRangeSelected( momentRange: any ) {
       this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
       this.conditions.toDate = this.momentService.formatDate( momentRange.end );
       if ( this.isMonthlyConditions( momentRange ) ) {
-          this.conditions.compareFromDate = this.momentService.getStartDateOfPreviousMonth(this.conditions.fromDate, this.periodForComparation);
+          const period: number = this.momentService.getPeriodOfMonths( momentRange.start, momentRange.end );
+          this.conditions.compareFromDate = this.momentService.getStartDateOfPreviousMonth(this.conditions.fromDate, period + this.periodForComparation);
           this.conditions.compareToDate = this.momentService.getEndDateOfPreviousMonth(this.conditions.fromDate, this.periodForComparation);
       } else {
           const period: number = this.momentService.getPeriodOfDays( this.conditions.fromDate, this.conditions.toDate );
@@ -126,8 +124,9 @@ export class TopComponent {
   }
 
   isMonthlyConditions( momentRange: any ): boolean {
-      if ( ( this.thisMonthCondition[0].isSame( momentRange.start ) && this.thisMonthCondition[1].isSame( momentRange.end ) )
-          || ( this.lastMonthCondition[0].isSame( momentRange.start ) && this.lastMonthCondition[1].isSame( momentRange.end ) ) ) {
+      const startDateOfMonth = momentRange.start.clone().startOf( this.month );
+      const endDateOfMonth = momentRange.end.clone().endOf( this.month );
+      if ( startDateOfMonth.isSame( momentRange.start, 'day' ) && endDateOfMonth.isSame( momentRange.end, 'day' ) ) {
           return true;
       }
       return false;

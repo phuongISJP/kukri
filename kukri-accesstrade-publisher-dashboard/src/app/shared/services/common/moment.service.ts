@@ -278,6 +278,16 @@ export class MomentService {
     }
 
     /**
+     * Returns the period of months between 'startDate' and 'endDate'.
+     * @param {startDate} the start date
+     * @param {endDate} the end date
+     * @return the period of months between 'startDate' and 'endDate'
+     */
+    getPeriodOfMonths( startDate: string, endDate: string ): number {
+        return moment( endDate ).diff( startDate, this.month );
+    }
+
+    /**
      * Get the date of today with type 'moment'.
      * @return {any} Date of today with type 'moment'.
      */
