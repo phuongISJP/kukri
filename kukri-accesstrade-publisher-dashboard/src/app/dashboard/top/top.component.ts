@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef } from '@angular/core';
 import { Observable } from 'rxjs';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
@@ -55,6 +55,8 @@ export class TopComponent {
   readonly periodForComparation: number = 1;
   readonly day: any = 'day';
   readonly month: any = 'month';
+  readonly body: any = 'body';
+  readonly customRange: any = "li[data-range-key='Custom Range']";
 
   constructor(
     private reportService: ReportService,
@@ -64,7 +66,8 @@ export class TopComponent {
     private siteService: SiteService,
     private countryService: CountryService,
     private momentService: MomentService,
-    private dateRangePickerService: DateRangePickerService) {
+    private dateRangePickerService: DateRangePickerService,
+    private element: ElementRef) {
   }
 
   ngOnInit() {
@@ -91,6 +94,13 @@ export class TopComponent {
         });
 
     this.setCurrency();
+  }
+
+  ngAfterViewInit() {
+      const body = this.element.nativeElement.closest(this.body).parentElement;
+      while (body.querySelector(this.customRange) != null) {
+          body.querySelector(this.customRange).remove();
+      }
   }
 
   initConditions() {

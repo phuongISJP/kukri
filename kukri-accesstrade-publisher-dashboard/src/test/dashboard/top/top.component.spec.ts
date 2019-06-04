@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, ElementRef } from "@angular/core";
 import { Observable } from "rxjs";
 import { inject, TestBed, fakeAsync, tick } from "@angular/core/testing";
 import { MockBackend, MockConnection } from "@angular/http/testing";
@@ -140,12 +140,13 @@ describe( "Test TopComponent: ", () => {
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: DateRangePickerService, useValue: mockDateRangePickerService },
+                { provide: ElementRef }
             ]
         });
     });
 
     beforeEach( inject( [ReportService, NumberService, CampaignService, NotificationService,
-        SiteService, CountryService, MomentService, DateRangePickerService], (
+        SiteService, CountryService, MomentService, DateRangePickerService, ElementRef], (
             reportService: ReportService,
             numberService: NumberService,
             campaignService: CampaignService,
@@ -153,11 +154,12 @@ describe( "Test TopComponent: ", () => {
             siteService: SiteService,
             countryService: CountryService,
             momentService: MomentService,
-            dateRangePickerService: DateRangePickerService
+            dateRangePickerService: DateRangePickerService,
+            element: ElementRef
         ) => {
             underTest = new TopComponent( reportService, numberService, campaignService,
                 notificationService, siteService, countryService, momentService,
-                dateRangePickerService );
+                dateRangePickerService, element );
             localStorage.clear();
         }) );
 
