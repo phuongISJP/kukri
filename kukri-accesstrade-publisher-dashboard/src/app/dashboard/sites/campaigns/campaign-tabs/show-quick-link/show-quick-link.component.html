@@ -4,23 +4,28 @@
   <thead>
     <tr>
       <th class="col-md-1">{{"Quick Link URL" | translate}}</th>
-      <th class="col-md-1">{{"Actions" | translate}}</th>
+      <th class="col-md-1 hidden-xs">{{"Actions" | translate}}</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>
-        <ul *ngIf="quickLinkUrl">
-          {{quickLinkUrl}}
-        </ul>
+        <pre *ngIf="quickLinkUrl" class="text-left pre-wrapped mb0">{{quickLinkUrl}}</pre>
         <div *ngIf="!quickLinkUrl" class="alert alert-warning">
           {{"No quick link is available for this campaign." | translate}}
         </div>
       </td>
-      <td>
-        <h3 *ngIf="quickLinkUrl">
+      <td class="hidden-xs">
+        <h3 *ngIf="quickLinkUrl" class="mb0 mt0">
           <button clip="{{quickLinkUrl}}" class="btn btn-info fa fa-copy icon" title='{{"Copy" | translate}}' type="button" (onClip)="onCopy($event)"></button>
         </h3>
+      </td>
+    </tr>
+    <tr class="hidden-sm hidden-md hidden-lg">
+      <td>
+        <div class="text-center buttons-xs">
+          <button clip="{{quickLinkUrl}}" class="btn btn-primary w90-xs" type="button" (click)="onCopy($event)">{{"Copy" | translate}}</button>
+        </div>
       </td>
     </tr>
   </tbody>

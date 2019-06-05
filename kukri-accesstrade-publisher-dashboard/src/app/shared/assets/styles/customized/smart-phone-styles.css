@@ -7,8 +7,41 @@
     right: 0;
   }
 
+  .w45-xs {
+    width: 32%;
+  }
+
   .w90-xs {
     width: 90%;
+  }
+
+  .w100-xs {
+    width: 100%;
+  }
+
+  .font-size-14-xs select {
+    font-size: 14px;
+  }
+
+  .inline-xs {
+    display: inline;
+  }
+  
+
+  .table > tbody > tr > td {
+    border-top: 0px;
+    padding-left: 0px;
+    padding-right: 0px;
+    height: auto;
+  }
+  
+  .table > tbody > tr > td .image-banner img {
+    width: 100%;
+    height: 100%;
+  }
+  
+  .table-hover > tbody > tr:hover {
+    background-color: #ffffff;
   }
 
   .text-center-xs {
@@ -24,6 +57,10 @@
 
   .w30-xs button {
     width: 30%;
+  }
+  
+  .w100-xs button {
+    width: 100%;
   }
 
   .center {
