@@ -55,8 +55,7 @@ export class TopComponent {
   readonly periodForComparation: number = 1;
   readonly day: any = 'day';
   readonly month: any = 'month';
-  readonly body: any = 'body';
-  readonly customRange: any = "li[data-range-key='Custom Range']";
+  readonly fiveMinInSecond: any = 300;
 
   constructor(
     private reportService: ReportService,
@@ -96,9 +95,9 @@ export class TopComponent {
   }
 
   initConditions() {
-      const localStorageConditions = localStorage.getItem(localStorageName.summaryReport);
-      if (localStorageConditions != null) {
-          this.conditions = JSON.parse(localStorageConditions);
+      const storageConditions = this.getAndClearStorageConditionsIfTimeoutFiveMins();
+      if (storageConditions != null) {
+          this.conditions = storageConditions;
       } else {
           const date: string = this.momentService.getDateToday();
           const compareDate: string = this.momentService.getDateDaysBefore( this.periodForComparation );
@@ -122,7 +121,11 @@ export class TopComponent {
           this.conditions.compareFromDate = this.momentService.addDays( this.conditions.fromDate, -(period + this.periodForComparation) );
           this.conditions.compareToDate = this.momentService.addDays( this.conditions.fromDate, -this.periodForComparation );
       }
-      localStorage.setItem(localStorageName.summaryReport, JSON.stringify(this.conditions));
+      const storageData = {
+              time: this.momentService.getUnixTimeInSeconds(),
+              conditions: this.conditions
+      }
+      localStorage.setItem(localStorageName.summaryReport, JSON.stringify(storageData));
       this.showReport();
   }
 
@@ -202,6 +205,19 @@ export class TopComponent {
           this.isFailed = true;
           this.isLoading = false;
         });
+  }
+
+  getAndClearStorageConditionsIfTimeoutFiveMins() {
+      const storageData = localStorage.getItem( localStorageName.summaryReport );
+      if ( storageData != null ) {
+          const parsedData = JSON.parse( storageData );
+          const unixTime = parsedData.time;
+          if ( (unixTime + this.fiveMinInSecond) >= this.momentService.getUnixTimeInSeconds() ) {
+              return parsedData.conditions;
+          }
+          localStorage.removeItem( localStorageName.summaryReport );
+      }
+      return null;
   }
 }
 

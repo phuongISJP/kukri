@@ -96,6 +96,9 @@ class MockMomentService {
     getEndDateOfPreviousMonth( date: string, numberOfMonthsBefore: number ): string {
         return "";
     }
+    getUnixTimeInSeconds(): number {
+        return 0;
+    }
 };
 
 class MockDateRangePickerService {
@@ -169,6 +172,7 @@ describe( "Test TopComponent: ", () => {
         const expected = new SummaryReportConditions( today, today, yesterday, yesterday );
         spyOn( mockMomentService, "getDateToday" ).and.returnValue( today );
         spyOn( mockMomentService, "getDateDaysBefore" ).and.returnValue( yesterday );
+        spyOn( underTest, "getAndClearStorageConditionsIfTimeoutFiveMins" ).and.returnValue( null );
 
         // when
         underTest.initConditions();
@@ -184,15 +188,15 @@ describe( "Test TopComponent: ", () => {
         const today = "2018-01-05";
         const yesterday = "2018-01-04";
         const expected = new SummaryReportConditions( today, today, yesterday, yesterday );
-        localStorage.setItem( localStorageName.summaryReport, JSON.stringify( expected ) );
         spyOn( mockMomentService, "getDateToday" ).and.stub();
         spyOn( mockMomentService, "getDateDaysBefore" ).and.stub();
+        spyOn( underTest, "getAndClearStorageConditionsIfTimeoutFiveMins" ).and.returnValue( expected );
 
         // when
         underTest.initConditions();
 
         // then
-        expect( JSON.stringify( underTest.conditions ) ).toEqual( JSON.stringify( expected ) );
+        expect( underTest.conditions ).toEqual( expected );
         expect( mockMomentService.getDateToday ).not.toHaveBeenCalled();
         expect( mockMomentService.getDateDaysBefore ).not.toHaveBeenCalled();
     });
@@ -815,6 +819,50 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
     }) );
+
+    it( "Method getAndClearStorageConditionsIfTimeoutFiveMins SHOULD return null WHEN local storage is empty", () => {
+        // when
+        const actual = underTest.getAndClearStorageConditionsIfTimeoutFiveMins();
+
+        // then
+        expect( actual ).toBeNull();
+    });
+
+    it( "Method getAndClearStorageConditionsIfTimeoutFiveMins SHOULD return null and clear storage data WHEN storaged time over five mins", () => {
+        // given
+        const conditions = "conditions";
+        const data = {
+                time: 1559700000,
+                conditions: conditions
+        };
+        localStorage.setItem( localStorageName.summaryReport, JSON.stringify( data ) );
+        spyOn( mockMomentService, "getUnixTimeInSeconds" ).and.returnValue( 1559700301 );
+
+        // when
+        const actual = underTest.getAndClearStorageConditionsIfTimeoutFiveMins();
+
+        // then
+        expect( actual ).toBeNull();
+        expect( localStorage.getItem( localStorageName.summaryReport ) ).toBeNull();
+    });
+
+    it( "Method getAndClearStorageConditionsIfTimeoutFiveMins SHOULD return conditions and no clear storage data WHEN storaged time in five mins", () => {
+        // given
+        const conditions = "conditions";
+        const data = {
+                time: 1559700000,
+                conditions: conditions
+        };
+        localStorage.setItem( localStorageName.summaryReport, JSON.stringify( data ) );
+        spyOn( mockMomentService, "getUnixTimeInSeconds" ).and.returnValue( 1559700300 );
+
+        // when
+        const actual = underTest.getAndClearStorageConditionsIfTimeoutFiveMins();
+
+        // then
+        expect( actual ).toEqual( conditions );
+        expect( localStorage.getItem( localStorageName.summaryReport ) ).toEqual( JSON.stringify( data ) );
+    });
 });
 
 function createSite( id: number, status: string ): Site {
