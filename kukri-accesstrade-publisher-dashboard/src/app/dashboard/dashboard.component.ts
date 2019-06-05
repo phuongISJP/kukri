@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { siteStatus, localStorageName } from "../shared/constants";
 import { Site } from "../shared/models";
 import { AuthService, SiteService } from '../shared/services';
+import { CustomNavigationExpansion } from '../shared/assets/scripts/customized/CustomNavigationExpansion';
 
 @Component( {
     selector: 'body',
@@ -22,6 +23,7 @@ export class DashboardComponent {
     }
 
     ngOnInit() {
+        new CustomNavigationExpansion();
         localStorage[localStorageName.canShowNoActiveSitePopup] = Number(true);
         if ( this.siteService.getCurrentSiteId() ) {
             this.hasApprovedSite = true;

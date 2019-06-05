@@ -32,8 +32,7 @@
         "../node_modules/perfect-scrollbar/src/perfect-scrollbar.js",
         "../node_modules/core-js/client/shim.min.js",
         "../node_modules/zone.js/dist/zone.js",
-        "../node_modules/reflect-metadata/Reflect.js",
-        "app/shared/assets/scripts/customized/init.js"
+        "../node_modules/reflect-metadata/Reflect.js"
       ],
       "environments": {
         "dev.th": "environments/environment.dev.th.ts",
