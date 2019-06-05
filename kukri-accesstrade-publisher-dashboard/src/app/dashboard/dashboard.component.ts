@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 import { siteStatus, localStorageName } from "../shared/constants";
 import { Site } from "../shared/models";
 import { AuthService, SiteService } from '../shared/services';
-import { CustomNavigationExpansion } from '../shared/assets/scripts/customized/CustomNavigationExpansion';
+import { CustomNavigationExpansion } from '../shared/assets/scripts/customized/custom-navigation-expansion';
 
 @Component( {
     selector: 'body',
