@@ -1,9 +1,9 @@
 /**
  * Entry point (main) script all the common initialization (plugins, utilities etc).
  */
-jQuery(function() {
-  "use strict";
 
+"use strict";
+var CustomNavigationExpansion = function() {
   $('.keep-open').on(
       {
         "shown.bs.dropdown" : function() {
@@ -19,4 +19,5 @@ jQuery(function() {
           return this.closable;
         }
       });
-});
+}
+exports.CustomNavigationExpansion = CustomNavigationExpansion;
