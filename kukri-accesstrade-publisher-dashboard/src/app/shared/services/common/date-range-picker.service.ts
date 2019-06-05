@@ -14,7 +14,7 @@ export class DateRangePickerService {
      * @param {boolean} (Optional) show calendar condition
      * @return {any} Date range picker settings
      */
-    generateOptions( startDate: string, endDate: string, alwaysShowCalendars: boolean = true ): any {
+    generateOptions( startDate: string, endDate: string, alwaysShowCalendars: boolean = true, showCustomRangeLabel:boolean = true ): any {
         let momentDateToday: any = this.momentService.getMoment();
 
         return {
@@ -45,7 +45,8 @@ export class DateRangePickerService {
                 locale: {
                     format: this.momentService.longDateFormat
                 },
-                alwaysShowCalendars: alwaysShowCalendars
+                alwaysShowCalendars: alwaysShowCalendars,
+                showCustomRangeLabel: showCustomRangeLabel
             },
             range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat )
         };

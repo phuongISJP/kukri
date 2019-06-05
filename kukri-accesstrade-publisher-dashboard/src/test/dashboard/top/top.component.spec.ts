@@ -1,4 +1,4 @@
-import { Component, ElementRef } from "@angular/core";
+import { Component } from "@angular/core";
 import { Observable } from "rxjs";
 import { inject, TestBed, fakeAsync, tick } from "@angular/core/testing";
 import { MockBackend, MockConnection } from "@angular/http/testing";
@@ -99,7 +99,7 @@ class MockMomentService {
 };
 
 class MockDateRangePickerService {
-    generateOptions( startDate: string, endDate: string, alwaysShowCalendars: boolean = true ): any {
+    generateOptions( startDate: string, endDate: string, alwaysShowCalendars: boolean = true, showCustomRangeLabel: boolean = true ): any {
         return {
             options: {
                 startDate: startDate,
@@ -110,7 +110,8 @@ class MockDateRangePickerService {
                     moment( startDate ).endOf( 'days' )],
                     "Last Month": [moment( startDate ).subtract( 1, 'month' ).startOf( 'days' ),
                     moment( startDate ).subtract( 1, 'month' ).endOf( 'days' )],
-                }
+                },
+                showCustomRangeLabel: showCustomRangeLabel
             }
         }
     }
@@ -139,14 +140,13 @@ describe( "Test TopComponent: ", () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: MomentService, useValue: mockMomentService },
-                { provide: DateRangePickerService, useValue: mockDateRangePickerService },
-                { provide: ElementRef }
+                { provide: DateRangePickerService, useValue: mockDateRangePickerService }
             ]
         });
     });
 
     beforeEach( inject( [ReportService, NumberService, CampaignService, NotificationService,
-        SiteService, CountryService, MomentService, DateRangePickerService, ElementRef], (
+        SiteService, CountryService, MomentService, DateRangePickerService], (
             reportService: ReportService,
             numberService: NumberService,
             campaignService: CampaignService,
@@ -154,12 +154,11 @@ describe( "Test TopComponent: ", () => {
             siteService: SiteService,
             countryService: CountryService,
             momentService: MomentService,
-            dateRangePickerService: DateRangePickerService,
-            element: ElementRef
+            dateRangePickerService: DateRangePickerService
         ) => {
             underTest = new TopComponent( reportService, numberService, campaignService,
                 notificationService, siteService, countryService, momentService,
-                dateRangePickerService, element );
+                dateRangePickerService );
             localStorage.clear();
         }) );
 
@@ -212,7 +211,8 @@ describe( "Test TopComponent: ", () => {
                     moment( fromDate ).endOf( 'days' )],
                     "Last Month": [moment( fromDate ).subtract( 1, 'month' ).startOf( 'days' ),
                     moment( fromDate ).subtract( 1, 'month' ).endOf( 'days' )],
-                }
+                },
+                showCustomRangeLabel: false
             }
         }
 

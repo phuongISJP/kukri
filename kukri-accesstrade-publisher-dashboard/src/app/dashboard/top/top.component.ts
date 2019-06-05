@@ -1,4 +1,4 @@
-import { Component, ElementRef } from '@angular/core';
+import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
@@ -66,8 +66,7 @@ export class TopComponent {
     private siteService: SiteService,
     private countryService: CountryService,
     private momentService: MomentService,
-    private dateRangePickerService: DateRangePickerService,
-    private element: ElementRef) {
+    private dateRangePickerService: DateRangePickerService ) {
   }
 
   ngOnInit() {
@@ -96,13 +95,6 @@ export class TopComponent {
     this.setCurrency();
   }
 
-  ngAfterViewInit() {
-      const body = this.element.nativeElement.closest(this.body).parentElement;
-      while (body.querySelector(this.customRange) != null) {
-          body.querySelector(this.customRange).remove();
-      }
-  }
-
   initConditions() {
       const localStorageConditions = localStorage.getItem(localStorageName.summaryReport);
       if (localStorageConditions != null) {
@@ -115,7 +107,7 @@ export class TopComponent {
   }
 
   initDateRangePicker( fromDate: string, toDate: string ) {
-      this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, false );
+      this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, false, false );
   }
 
   onDateRangeSelected( momentRange: any ) {
