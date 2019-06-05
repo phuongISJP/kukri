@@ -3,7 +3,7 @@
  */
 
 "use strict";
-var CustomNavigationExpansion = function getNavigationExpansionStatus() {
+var CustomNavigationExpansion = function() {
   $('.keep-open').on(
       {
         "shown.bs.dropdown" : function() {
