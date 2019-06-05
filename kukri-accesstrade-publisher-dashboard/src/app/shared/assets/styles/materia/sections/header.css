@@ -35,6 +35,7 @@
     transform: translate(-50%, -50%);
     left: 50%;
     top: 50%;
+    z-index: 1;
   }
   .site-head ul.left-elems > li > .site-logo > a {
     font-weight: 900;
