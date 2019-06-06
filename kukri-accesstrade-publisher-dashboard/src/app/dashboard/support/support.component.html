@@ -22,13 +22,13 @@
               <div class="form-group">
                   <label class="col-md-1 control-label">{{"Message" | translate}}</label>
                   <div class="col-md-4">
-                      <textarea name="message" rows="10" cols="60" [(ngModel)]="support.message" #message="ngModel" required></textarea>
+                      <textarea class="textarea-custom" name="message" rows="10" [(ngModel)]="support.message" #message="ngModel" required></textarea>
                       <p *ngIf="message.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                   </div>
               </div>
               <div class="form-group">
                   <div class="col-md-3 control-label">
-                      <button type="submit" class="btn btn-success" [disabled]="!supportForm.form.valid">{{"Send" | translate}}</button>
+                      <button type="submit" class="btn btn-success text-center-xs buttons-xs w100-xs" [disabled]="!supportForm.form.valid">{{"Send" | translate}}</button>
                   </div>
               </div>
         </form>

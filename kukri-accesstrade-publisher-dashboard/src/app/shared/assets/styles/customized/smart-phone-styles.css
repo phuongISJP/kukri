@@ -11,6 +11,10 @@
     width: 90%;
   }
 
+  .w100-xs {
+    width: 100%;
+  }
+
   .text-center-xs {
     text-align: center;
   }

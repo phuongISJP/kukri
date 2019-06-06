@@ -562,3 +562,8 @@ pre.pre-wrapped {
 .d-flex {
   display: flex;
 }
+
+.textarea-custom {
+  width: 100%;
+  margin-top: 3%;
+}
