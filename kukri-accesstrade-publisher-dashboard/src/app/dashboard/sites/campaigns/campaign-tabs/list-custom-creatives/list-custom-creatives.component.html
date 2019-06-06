@@ -97,7 +97,7 @@
       <div *ngIf="selectedCustomCreative" class="modal-style">
         <div class="modal-header d-flex h0">
           <h4 class="mb5 left ml1 w100">{{selectedCustomCreative.name}}</h4>
-          <h4 class="right">
+          <h4 class="right z-index-1-xs">
             <div class="btn-danger text-center pd5"><i class=ion-close (click)="closeModal()"></i></div>
           </h4>
         </div>
@@ -121,8 +121,8 @@
               <label class="col-md-1 control-label hidden-xs">
                 <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="selectedCustomCreative.affiliateLink" (onClip)="onCopy($event, selectedCustomCreative.affiliateLink)"></button>
               </label>
-              <label class="col-xs-12 control-label inline-xs hidden-sm hidden-md hidden-lg">
-                <button class="btn btn-primary w100-xs" type="button" [clip]="selectedCustomCreative.affiliateLink" (onClip)="onCopy($event, selectedCustomCreative.affiliateLink)">{{"Copy" | translate}}</button>
+              <label class="col-xs-12 control-label buttons-xs inline-xs hidden-sm hidden-md hidden-lg">
+                <button class="btn btn-primary w90-xs" type="button" [clip]="selectedCustomCreative.affiliateLink" (onClip)="onCopy($event, selectedCustomCreative.affiliateLink)">{{"Copy" | translate}}</button>
               </label>
             </div>
           </div>
@@ -135,8 +135,8 @@
               <label class="col-md-1 control-label hidden-xs">
                 <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="selectedCustomCreative.textLink" (onClip)="onCopy($event, selectedCustomCreative.textLink)"></button>
               </label>
-              <label class="col-xs-12 control-label inline-xs hidden-sm hidden-md hidden-lg">
-                <button class="btn btn-primary w100-xs" type="button" [clip]="selectedCustomCreative.textLink" (onClip)="onCopy($event, selectedCustomCreative.textLink)">{{"Copy" | translate}}</button>
+              <label class="col-xs-12 control-label buttons-xs inline-xs hidden-sm hidden-md hidden-lg">
+                <button class="btn btn-primary w90-xs" type="button" [clip]="selectedCustomCreative.textLink" (onClip)="onCopy($event, selectedCustomCreative.textLink)">{{"Copy" | translate}}</button>
               </label>
             </div>
           </div>
@@ -149,14 +149,14 @@
               <label class="col-md-1 control-label hidden-xs">
                 <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="selectedCustomCreative.imageLink" (onClip)="onCopy($event, selectedCustomCreative.imageLink)"></button>
               </label>
-              <label class="col-xs-12 control-label inline-xs hidden-sm hidden-md hidden-lg">
-                <button class="btn btn-primary w100-xs" type="button" [clip]="selectedCustomCreative.imageLink" (onClip)="onCopy($event, selectedCustomCreative.imageLink)">{{"Copy" | translate}}</button>
+              <label class="col-xs-12 control-label buttons-xs inline-xs hidden-sm hidden-md hidden-lg">
+                <button class="btn btn-primary w90-xs" type="button" [clip]="selectedCustomCreative.imageLink" (onClip)="onCopy($event, selectedCustomCreative.imageLink)">{{"Copy" | translate}}</button>
               </label>
             </div>
           </div>
           <div class="row form-group hidden-xs">
             <div class="col-md-12 text-center">
-              <button class="btn btn-primary" (click)="closeModal()">{{"Close" | translate}}</button>
+<!--               <button class="btn btn-primary" (click)="closeModal()">{{"Close" | translate}}</button> -->
             </div>
           </div>
         </div>
