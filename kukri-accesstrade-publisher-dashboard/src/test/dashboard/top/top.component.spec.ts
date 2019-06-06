@@ -115,6 +115,9 @@ class MockDateRangePickerService {
             }
         }
     }
+    getDateRanges(): any {
+        return "";
+    }
 };
 
 describe( "Test TopComponent: ", () => {
@@ -181,18 +184,25 @@ describe( "Test TopComponent: ", () => {
 
     it( "Method initConditions SHOULD set correct conditions WHEN conditions have local storage", () => {
         // given
-        const today = "2018-01-05";
-        const yesterday = "2018-01-04";
-        const expected = new SummaryReportConditions( today, today, yesterday, yesterday );
-        localStorage.setItem( localStorageName.summaryReport, JSON.stringify( expected ) );
+        const ranges = {
+            "Today": [moment( "2018-04-02" ), moment( "2018-04-02" )],
+            "Yesterday": [moment( "2018-04-01" ), moment( "2018-04-01" )]
+        };
+        const momentRange = {
+            start: moment( "2018-04-02" ),
+            end: moment( "2018-04-02" )
+        }
+        localStorage.setItem( localStorageName.summaryReport, "Today" );
         spyOn( mockMomentService, "getDateToday" ).and.stub();
         spyOn( mockMomentService, "getDateDaysBefore" ).and.stub();
+        spyOn( mockDateRangePickerService, "getDateRanges" ).and.returnValue( ranges );
+        spyOn( underTest, "onDateRangeSelected" ).and.stub();
 
         // when
         underTest.initConditions();
 
         // then
-        expect( JSON.stringify( underTest.conditions ) ).toEqual( JSON.stringify( expected ) );
+        expect( underTest.onDateRangeSelected ).toHaveBeenCalledWith( momentRange, false );
         expect( mockMomentService.getDateToday ).not.toHaveBeenCalled();
         expect( mockMomentService.getDateDaysBefore ).not.toHaveBeenCalled();
     });
@@ -343,6 +353,42 @@ describe( "Test TopComponent: ", () => {
         // then
         expect( underTest.conditions ).toEqual( expected );
         expect( underTest.showReport ).toHaveBeenCalled();
+        expect( mockMomentService.getPeriodOfDays ).not.toHaveBeenCalled();
+        expect( mockMomentService.addDays ).not.toHaveBeenCalled();
+    });
+
+    it( "Method onDateRangeSelected SHOULD set correct date range picker options and not called show report WHEN given show report option is false", () => {
+        // given
+        const fromDate = "2018-04-01";
+        const toDate = "2018-04-30";
+        const compareFromDate = "2018-03-01";
+        const compareToDate = "2018-03-31";
+        const momentRange = {
+            start: "start",
+            end: "end"
+        };
+        const expected = new SummaryReportConditions( fromDate, toDate, compareFromDate, compareToDate );
+        underTest.conditions = new SummaryReportConditions( "", "", "", "" );
+        spyOn( mockMomentService, "getPeriodOfDays" ).and.stub();
+        spyOn( mockMomentService, "formatDate" ).and.callFake( function( date: string ) {
+            if ( date == "start" ) {
+                return fromDate;
+            }
+            return toDate;
+        });
+        spyOn( mockMomentService, "addDays" ).and.stub();
+        spyOn( mockMomentService, "getPeriodOfMonths" ).and.returnValue( 0 );
+        spyOn( mockMomentService, "getStartDateOfPreviousMonth" ).and.returnValue( compareFromDate );
+        spyOn( mockMomentService, "getEndDateOfPreviousMonth" ).and.returnValue( compareToDate );
+        spyOn( underTest, "showReport" ).and.stub();
+        spyOn( underTest, "isMonthlyConditions" ).and.returnValue( true );
+
+        // when
+        underTest.onDateRangeSelected( momentRange, false );
+
+        // then
+        expect( underTest.conditions ).toEqual( expected );
+        expect( underTest.showReport ).not.toHaveBeenCalled();
         expect( mockMomentService.getPeriodOfDays ).not.toHaveBeenCalled();
         expect( mockMomentService.addDays ).not.toHaveBeenCalled();
     });
@@ -814,6 +860,48 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
+    }) );
+
+    it( "Method setDateKeyToLocalStorage SHOULD set correct local storage data WHEN given date is same range", fakeAsync(() => {
+        // given
+        const startDate = moment( "2018-04-02" );
+        const endDate = moment( "2018-04-02" );
+        const momentRange = {
+            start: startDate,
+            end: endDate
+        };
+        const ranges = {
+            "Today": [moment( "2018-04-02" ), moment( "2018-04-02" )],
+            "Yesterday": [moment( "2018-04-01" ), moment( "2018-04-01" )]
+        };
+        spyOn( mockDateRangePickerService, "getDateRanges" ).and.returnValue( ranges );
+
+        // when
+        underTest.setDateKeyToLocalStorage( momentRange );
+
+        // then
+        expect( localStorage.getItem( localStorageName.summaryReport ) ).toEqual( "Today" );
+    }) );
+
+    it( "Method setDateKeyToLocalStorage SHOULD do nothing WHEN given date is not same range", fakeAsync(() => {
+        // given
+        const startDate = moment( "2018-04-02" );
+        const endDate = moment( "2018-04-03" );
+        const momentRange = {
+            start: startDate,
+            end: endDate
+        };
+        const ranges = {
+            "Today": [moment( "2018-04-02" ), moment( "2018-04-02" )],
+            "Yesterday": [moment( "2018-04-01" ), moment( "2018-04-01" )]
+        };
+        spyOn( mockDateRangePickerService, "getDateRanges" ).and.returnValue( ranges );
+
+        // when
+        underTest.setDateKeyToLocalStorage( momentRange );
+
+        // then
+        expect( localStorage.getItem( localStorageName.summaryReport ) ).toBeNull();
     }) );
 });
 

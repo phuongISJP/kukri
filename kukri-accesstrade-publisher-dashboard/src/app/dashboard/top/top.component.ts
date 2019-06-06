@@ -49,14 +49,12 @@ export class TopComponent {
   allSitesHaveBeenRejected: boolean = true;
   isShowPopupAllow: boolean = false;
   currencyCode: string;
-  conditions: SummaryReportConditions;
+  conditions: SummaryReportConditions = new SummaryReportConditions("", "", "", "");
   dateRangePicker: any;
   zoneId: string;
   readonly periodForComparation: number = 1;
   readonly day: any = 'day';
   readonly month: any = 'month';
-  readonly body: any = 'body';
-  readonly customRange: any = "li[data-range-key='Custom Range']";
 
   constructor(
     private reportService: ReportService,
@@ -96,9 +94,14 @@ export class TopComponent {
   }
 
   initConditions() {
-      const localStorageConditions = localStorage.getItem(localStorageName.summaryReport);
-      if (localStorageConditions != null) {
-          this.conditions = JSON.parse(localStorageConditions);
+      const key = localStorage.getItem( localStorageName.summaryReport );
+      if ( key != null ) {
+          const ranges = this.dateRangePickerService.getDateRanges();
+          const momentRange = {
+              start: ranges[key][0],
+              end: ranges[key][1]
+          };
+          this.onDateRangeSelected(momentRange, false);
       } else {
           const date: string = this.momentService.getDateToday();
           const compareDate: string = this.momentService.getDateDaysBefore( this.periodForComparation );
@@ -110,7 +113,7 @@ export class TopComponent {
       this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, false, false );
   }
 
-  onDateRangeSelected( momentRange: any ) {
+  onDateRangeSelected( momentRange: any, showReport: boolean = true ) {
       this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
       this.conditions.toDate = this.momentService.formatDate( momentRange.end );
       if ( this.isMonthlyConditions( momentRange ) ) {
@@ -122,8 +125,10 @@ export class TopComponent {
           this.conditions.compareFromDate = this.momentService.addDays( this.conditions.fromDate, -(period + this.periodForComparation) );
           this.conditions.compareToDate = this.momentService.addDays( this.conditions.fromDate, -this.periodForComparation );
       }
-      localStorage.setItem(localStorageName.summaryReport, JSON.stringify(this.conditions));
-      this.showReport();
+      this.setDateKeyToLocalStorage( momentRange );
+      if ( showReport ) {
+          this.showReport();
+      }
   }
 
   isMonthlyConditions( momentRange: any ): boolean {
@@ -202,6 +207,18 @@ export class TopComponent {
           this.isFailed = true;
           this.isLoading = false;
         });
+  }
+
+  setDateKeyToLocalStorage( momentRange: any ) {
+      const ranges = this.dateRangePickerService.getDateRanges();
+      for (var key in ranges) {
+          const startDate = ranges[key][0];
+          const endDate = ranges[key][1];
+          if (momentRange.start.isSame(startDate, this.day) && momentRange.end.isSame(endDate, this.day)) {
+              localStorage.setItem(localStorageName.summaryReport, key);
+              break;
+          }
+      }
   }
 }
 
