@@ -6,6 +6,6 @@ export * from './device-report';
 export * from './monthly-report';
 export * from './conversion-report';
 export * from './change-report.model';
-export * from './summary-reports.model';
 export * from './ng2-google-chart';
 export * from './campaign-report';
+export * from './summary-report';
