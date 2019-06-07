@@ -6,7 +6,7 @@
       <th class="col-md-2 hidden-xs">{{"ID" | translate}}</th>
       <th class="col-md-8 hidden-xs">{{"Anchor Text" | translate}}</th>
       <th class="col-md-2 hidden-xs">{{"Html Link Code" | translate}}</th>
-      <th class="col-xs-12 hidden-sm hidden-md hidden-lg">{{"Text Links" | translate}}</th>
+      <th class="col-xs-12 visible-xs">{{"Text Links" | translate}}</th>
     </tr>
   </thead>
   <tbody>
@@ -17,9 +17,9 @@
           <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="textLink.textLink" (onClip)="onCopy( $event, textLink )"></button>
           <button  *ngIf="isCustomCreativeAvailable" class="btn btn-success fa fa-gears icon" title="customize" type="button" (click)="customize( textLink.landingUrl, textLink.text )"></button>
       </td>
-      <td class="col-xs-12 border-top-xs text-center  border-top-0-xs hidden-sm hidden-md hidden-lg">
+      <td class="col-xs-12 border-top-xs text-center  border-top-0-xs visible-xs">
         <button class="btn btn-primary w45-xs mr5" type="button" [clip]="textLink.textLink" (onClip)="onCopy( $event, textLink )">{{"Copy" | translate}}</button>
-        <button *ngIf="isCustomCreativeAvailable" class="btn btn-success w45-xs buttons-padding-xs ml5" type="button" (click)="customize( textLink.landingUrl, textLink.text )">{{"Customize" | translate}}</button>
+        <button *ngIf="isCustomCreativeAvailable" class="btn btn-success w45-xs padding-left-right-3 ml5" type="button" (click)="customize( textLink.landingUrl, textLink.text )">{{"customize" | translate}}</button>
       </td>
     </tr>
     <tr *ngIf="textLinks?.length == 0">

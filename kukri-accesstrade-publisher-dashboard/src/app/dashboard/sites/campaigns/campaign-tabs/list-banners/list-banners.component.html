@@ -27,7 +27,7 @@
         <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="selectedBanners[i].imageLink" (onClip)="onCopy($event, selectedBanners[i], bannerGroup)"></button>
         <button *ngIf="isCustomCreativeAvailable" class="btn btn-success fa fa-gears icon" title="{{'customize' | translate}}" type="button" (click)="customize( selectedBanners[i].landingUrl, selectedBanners[i].imageUrl )"></button>
       </td>
-      <td class="col-xs-12 text-center border-top-0-xs hidden-sm hidden-md hidden-lg">
+      <td class="col-xs-12 text-center border-top-0-xs visible-xs">
         <button class="btn btn-primary w45-xs mr5" type="button" [clip]="selectedBanners[i].imageLink" (onClip)="onCopy($event, selectedBanners[i], bannerGroup)">{{"Copy" | translate}}</button>
         <button *ngIf="isCustomCreativeAvailable" class="btn btn-success w45-xs ml5 padding-left-right-3" type="button" (click)="customize( selectedBanners[i].landingUrl, selectedBanners[i].imageUrl )">{{"customize" | translate}}</button>
       </td>
