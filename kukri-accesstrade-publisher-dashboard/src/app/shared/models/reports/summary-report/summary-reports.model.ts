@@ -1,4 +1,4 @@
-import { ChangeReport } from './change-report.model';
+import { ChangeReport } from '../change-report.model';
 
 export class SummaryReports {
 

@@ -1,4 +1,18 @@
 <div class="page page-dashboard ng-scope">
+  <form role="form" class="form-horizontal ng-pristine ng-valid">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-hovered mb20">
+          <div class="panel-body">
+            <label class="col-md-1 control-label">{{"Period" | translate}}</label>
+            <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+              <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" readonly="readonly" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
   <div *ngIf="summaryReports" class="row">
     <div class="col-md-3 col-sm-6">
       <div class="panel panel-default mb20 mini-box panel-hovered">
@@ -14,7 +28,10 @@
           </div>
         </div>
         <div class="panel-footer clearfix panel-footer-sm panel-footer-primary">
-          <p class="mt0 mb0 left">{{ numberService.getSignumOf(summaryReports.earnings.change) }}{{ numberService.getAbsoluteValueOf(summaryReports.earnings.change) | percent: summaryReportPercentageFormat }} {{"change from last month" | translate}}</p>
+          <p class="mt0 mb0 left">
+            {{ numberService.getSignumOf(summaryReports.earnings.changedValue) }}{{ numberService.getAbsoluteValueOf(summaryReports.earnings.changedValue) | number: summaryReportDecimalFormat }}
+            ({{ numberService.getSignumOf(summaryReports.earnings.changedPercentage) }}{{ numberService.getAbsoluteValueOf(summaryReports.earnings.changedPercentage) | percent: summaryReportPercentageFormat }})
+          </p>
         </div>
       </div>
     </div>
@@ -30,7 +47,10 @@
           </div>
         </div>
         <div class="panel-footer clearfix panel-footer-sm panel-footer-info">
-          <p class="mt0 mb0 left">{{ numberService.getSignumOf(summaryReports.clicks.change) }}{{ numberService.getAbsoluteValueOf(summaryReports.clicks.change) | percent: summaryReportPercentageFormat}} {{"change from last month" | translate}}</p>
+          <p class="mt0 mb0 left">
+            {{ numberService.getSignumOf(summaryReports.clicks.changedValue) }}{{ numberService.getAbsoluteValueOf(summaryReports.clicks.changedValue) }}
+            ({{ numberService.getSignumOf(summaryReports.clicks.changedPercentage) }}{{ numberService.getAbsoluteValueOf(summaryReports.clicks.changedPercentage) | percent: summaryReportPercentageFormat}})
+          </p>
         </div>
       </div>
     </div>
@@ -46,7 +66,10 @@
           </div>
         </div>
         <div class="panel-footer clearfix panel-footer-sm panel-footer-success">
-          <p class="mt0 mb0 left">{{ numberService.getSignumOf(summaryReports.conversions.change) }}{{ numberService.getAbsoluteValueOf(summaryReports.conversions.change) | percent: summaryReportPercentageFormat}} {{"change from last month" | translate}}</p>
+          <p class="mt0 mb0 left">
+          {{ numberService.getSignumOf(summaryReports.conversions.changedValue) }}{{ numberService.getAbsoluteValueOf(summaryReports.conversions.changedValue) }}
+          ({{ numberService.getSignumOf(summaryReports.conversions.changedPercentage) }}{{ numberService.getAbsoluteValueOf(summaryReports.conversions.changedPercentage) | percent: summaryReportPercentageFormat}})
+          </p>
         </div>
       </div>
     </div>
@@ -64,7 +87,10 @@
           </div>
         </div>
         <div class="panel-footer clearfix panel-footer-sm panel-footer-pink">
-          <p class="mt0 mb0 left">{{ numberService.getSignumOf(summaryReports.earningsPerClick.change) }}{{ numberService.getAbsoluteValueOf(summaryReports.earningsPerClick.change) | percent: summaryReportPercentageFormat}} {{"change from last month" | translate}}</p>
+          <p class="mt0 mb0 left">
+            {{ numberService.getSignumOf(summaryReports.earningsPerClick.changedValue) }}{{ numberService.getAbsoluteValueOf(summaryReports.earningsPerClick.changedValue) | number: summaryReportDecimalFormat }}
+            ({{ numberService.getSignumOf(summaryReports.earningsPerClick.changedPercentage) }}{{ numberService.getAbsoluteValueOf(summaryReports.earningsPerClick.changedPercentage) | percent: summaryReportPercentageFormat}})
+          </p>
         </div>
       </div>
     </div>

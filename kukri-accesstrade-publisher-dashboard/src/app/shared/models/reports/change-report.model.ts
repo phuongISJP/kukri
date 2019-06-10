@@ -1,4 +1,5 @@
 export class ChangeReport {
     public current: number;
-    public change: number;
+    public changedPercentage: number;
+    public changedValue: number;
 }

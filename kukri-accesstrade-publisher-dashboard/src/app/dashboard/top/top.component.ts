@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
-
+import { Observable } from 'rxjs';
+import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     Campaign,
     Notification,
     PopupConfiguration,
     Site,
-    SummaryReports
+    SummaryReports,
+    SummaryReportConditions
 } from "../../shared/models";
 import {
     CampaignService,
@@ -13,7 +15,9 @@ import {
     NotificationService,
     NumberService,
     ReportService,
-    SiteService
+    SiteService,
+    MomentService,
+    DateRangePickerService
 } from '../../shared/services';
 import {
     defaultPopupActionsButtonName,
@@ -24,6 +28,7 @@ import {
     summaryReportDecimalFormat,
     summaryReportPercentageFormat
 } from '../../shared/constants';
+import * as moment from "moment";
 
 @Component({
   templateUrl: 'top.component.html'
@@ -44,7 +49,12 @@ export class TopComponent {
   allSitesHaveBeenRejected: boolean = true;
   isShowPopupAllow: boolean = false;
   currencyCode: string;
-
+  conditions: SummaryReportConditions = new SummaryReportConditions("", "", "", "");
+  dateRangePicker: any;
+  zoneId: string;
+  readonly periodForComparation: number = 1;
+  readonly day: any = 'day';
+  readonly month: any = 'month';
 
   constructor(
     private reportService: ReportService,
@@ -52,41 +62,87 @@ export class TopComponent {
     private campaignService: CampaignService,
     private notificationService: NotificationService,
     private siteService: SiteService,
-    private countryService: CountryService) {
+    private countryService: CountryService,
+    private momentService: MomentService,
+    private dateRangePickerService: DateRangePickerService ) {
   }
 
   ngOnInit() {
+    this.isFailed = false;
     this.isLoading = true;
     this.popupConfiguration = new PopupConfiguration();
+    this.initConditions();
+    this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
     this.checkSite();
-    this.notificationService.listNotifications()
-      .flatMap((notifications: Notification[]) => {
-        this.notifications = notifications;
-        return this.campaignService.getLatestCampaigns();
-      })
-      .flatMap((latestCampaigns: Campaign[]) => {
-        this.latestCampaigns = latestCampaigns;
-        return this.campaignService.getPromotedCampaigns();
-      })
-      .flatMap((promotedCampaigns: Campaign[]) => {
-        this.promotedCampaigns = promotedCampaigns;
-        return this.reportService.getSummaryReport();
-      })
-      .subscribe((summaryReports: SummaryReports) => {
-        this.summaryReports = summaryReports;
-        this.isLoading = false;
-      },
-      error => {
-        this.isFailed = true;
-        this.isLoading = false;
-      });
+    forkJoin( [this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
+               this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId()]
+        ).flatMap( data => {
+            this.notifications = data[0];
+            this.latestCampaigns = data[1];
+            this.promotedCampaigns = data[2];
+            this.zoneId = data[3];
+            return this.reportService.getSummaryReport( this.conditions, this.zoneId );
+        }).subscribe(( summaryReports: SummaryReports ) => {
+            this.summaryReports = summaryReports;
+            this.isLoading = false;
+        }, error => {
+            this.isFailed = true;
+            this.isLoading = false;
+        });
 
     this.setCurrency();
   }
 
+  initConditions() {
+      const key = localStorage.getItem( localStorageName.summaryReport );
+      if ( key != null ) {
+          const ranges = this.dateRangePickerService.getDateRanges();
+          const momentRange = {
+              start: ranges[key][0],
+              end: ranges[key][1]
+          };
+          this.onDateRangeSelected(momentRange, false);
+      } else {
+          const date: string = this.momentService.getDateToday();
+          const compareDate: string = this.momentService.getDateDaysBefore( this.periodForComparation );
+          this.conditions = new SummaryReportConditions( date, date, compareDate, compareDate );
+      }
+  }
+
+  initDateRangePicker( fromDate: string, toDate: string ) {
+      this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, false, false );
+  }
+
+  onDateRangeSelected( momentRange: any, showReport: boolean = true ) {
+      this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
+      this.conditions.toDate = this.momentService.formatDate( momentRange.end );
+      if ( this.isMonthlyConditions( momentRange ) ) {
+          const period: number = this.momentService.getPeriodOfMonths( momentRange.start, momentRange.end );
+          this.conditions.compareFromDate = this.momentService.getStartDateOfPreviousMonth(this.conditions.fromDate, period + this.periodForComparation);
+          this.conditions.compareToDate = this.momentService.getEndDateOfPreviousMonth(this.conditions.fromDate, this.periodForComparation);
+      } else {
+          const period: number = this.momentService.getPeriodOfDays( this.conditions.fromDate, this.conditions.toDate );
+          this.conditions.compareFromDate = this.momentService.addDays( this.conditions.fromDate, -(period + this.periodForComparation) );
+          this.conditions.compareToDate = this.momentService.addDays( this.conditions.fromDate, -this.periodForComparation );
+      }
+      this.setDateKeyToLocalStorage( momentRange );
+      if ( showReport ) {
+          this.showReport();
+      }
+  }
+
+  isMonthlyConditions( momentRange: any ): boolean {
+      const startDateOfMonth = momentRange.start.clone().startOf( this.month );
+      const endDateOfMonth = momentRange.end.clone().endOf( this.month );
+      if ( startDateOfMonth.isSame( momentRange.start, this.day ) && endDateOfMonth.isSame( momentRange.end, this.day ) ) {
+          return true;
+      }
+      return false;
+  }
+
   setPopupConfiguration() {
     let canShowNoActiveSitePopup: boolean = Boolean(Number(localStorage[localStorageName.canShowNoActiveSitePopup]));
-    if (canShowNoActiveSitePopup && (!this.hasApprovedSite || this.allSitesHaveBeenRejected)) {
+    if (canShowNoActiveSitePopup && !this.hasValidSites()) {
       this.isShowPopupAllow = true;
       this.popupConfiguration.title = defaultPopupOptions.infoTitle;
       this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
@@ -96,6 +152,10 @@ export class TopComponent {
       }
       this.popupConfiguration.message = popupMessage;
     }
+  }
+
+  hasValidSites() {
+     return this.hasApprovedSite || !this.allSitesHaveBeenRejected;
   }
 
   checkSite() {
@@ -135,6 +195,30 @@ export class TopComponent {
   closePopup() {
     this.isShowPopupAllow = false;
     localStorage[localStorageName.canShowNoActiveSitePopup] = Number(this.isShowPopupAllow);
+  }
+
+  showReport() {
+      this.isLoading = true;
+      this.reportService.getSummaryReport( this.conditions, this.zoneId ).subscribe((summaryReports: SummaryReports) => {
+          this.summaryReports = summaryReports;
+          this.isLoading = false;
+        },
+        error => {
+          this.isFailed = true;
+          this.isLoading = false;
+        });
+  }
+
+  setDateKeyToLocalStorage( momentRange: any ) {
+      const ranges = this.dateRangePickerService.getDateRanges();
+      for (var key in ranges) {
+          const startDate = ranges[key][0];
+          const endDate = ranges[key][1];
+          if (momentRange.start.isSame(startDate, this.day) && momentRange.end.isSame(endDate, this.day)) {
+              localStorage.setItem(localStorageName.summaryReport, key);
+              break;
+          }
+      }
   }
 }
 
