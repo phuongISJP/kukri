@@ -1,6 +1,6 @@
 <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertFailSwitch" messages="{{'Failed to show/copy the text links.' | translate}} {{'Please try again.' | translate}}"></alert>
 <alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSwitch" messages="{{'list_text_link_alert_copied_success' | translate:{list_text_link_copied_text:copiedTextLink.text, list_text_link_copied_id: copiedTextLink.id} }}"></alert>
-<table class="table table-hover table-condensed table-fixed-header">
+<table class="table table-hover table-condensed table-fixed-header table-margin-3-xs">
   <thead class="thead-sm">
     <tr>
       <th class="col-md-2 hidden-xs">{{"ID" | translate}}</th>
@@ -9,8 +9,8 @@
       <th class="col-xs-12 visible-xs">{{"Text Links" | translate}}</th>
     </tr>
   </thead>
-  <tbody>
-    <tr *ngFor="let textLink of textLinks">
+  <tbody class="overflow-y-visible-xs">
+    <tr *ngFor="let textLink of textLinks" class="margin-bottom-12-xs">
       <td class="col-md-2 hidden-xs">{{textLink.id}}</td>
       <td class="col-md-8 col-xs-12 border-top-xs border-top-0-xs">{{textLink.text}}</td>
       <td class="col-md-2 hidden-xs">
@@ -18,7 +18,7 @@
           <button  *ngIf="isCustomCreativeAvailable" class="btn btn-success fa fa-gears icon" title="customize" type="button" (click)="customize( textLink.landingUrl, textLink.text )"></button>
       </td>
       <td class="col-xs-12 border-top-xs text-center  border-top-0-xs visible-xs">
-        <button class="btn btn-primary w45-xs mr5" type="button" [clip]="textLink.textLink" (onClip)="onCopy( $event, textLink )">{{"Copy" | translate}}</button>
+        <button class="btn btn-primary mr5" [class.w45-xs]="isCustomCreativeAvailable" [class.w100-xs]="!isCustomCreativeAvailable" type="button" [clip]="textLink.textLink" (onClip)="onCopy( $event, textLink )">{{"Copy" | translate}}</button>
         <button *ngIf="isCustomCreativeAvailable" class="btn btn-success w45-xs padding-left-right-3 ml5" type="button" (click)="customize( textLink.landingUrl, textLink.text )">{{"customize" | translate}}</button>
       </td>
     </tr>

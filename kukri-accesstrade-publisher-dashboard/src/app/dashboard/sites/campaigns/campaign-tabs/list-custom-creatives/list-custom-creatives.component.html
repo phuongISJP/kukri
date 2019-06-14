@@ -28,8 +28,10 @@
           <input type="text" class="form-control" name="name" [(ngModel)]="newCustomCreative.name" #creativeNameValidation="ngModel" required>
           <p *ngIf="creativeNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
         </div>
-        <label class="col-md-2 control-label inline-xs">
-          <button class="btn btn-success w90-xs" type="button" (click)="generate()" [disabled]="landingUrlValidation.errors || imageUrlValidation.errors || creativeNameValidation.errors || hasInvalidSubId">{{"Generate" | translate}}</button>
+      </div>
+      <div class="form-group">
+        <label class="col-md-2 col-xs-12 control-label inline-xs">
+          <button class="btn btn-success w100-xs" type="button" (click)="generate()" [disabled]="landingUrlValidation.errors || imageUrlValidation.errors || creativeNameValidation.errors || hasInvalidSubId">{{"Generate" | translate}}</button>
         </label>
       </div>
       <div class="form-group">
@@ -121,8 +123,8 @@
               <label class="col-md-1 control-label hidden-xs">
                 <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="selectedCustomCreative.affiliateLink" (onClip)="onCopy($event, selectedCustomCreative.affiliateLink)"></button>
               </label>
-              <label class="col-xs-12 control-label buttons-xs inline-xs visible-xs">
-                <button class="btn btn-primary w90-xs" type="button" [clip]="selectedCustomCreative.affiliateLink" (onClip)="onCopy($event, selectedCustomCreative.affiliateLink)">{{"Copy" | translate}}</button>
+              <label class="col-xs-12 control-label inline-xs visible-xs">
+                <button class="btn btn-primary w100-xs" type="button" [clip]="selectedCustomCreative.affiliateLink" (onClip)="onCopy($event, selectedCustomCreative.affiliateLink)">{{"Copy" | translate}}</button>
               </label>
             </div>
           </div>
@@ -135,8 +137,8 @@
               <label class="col-md-1 control-label hidden-xs">
                 <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="selectedCustomCreative.textLink" (onClip)="onCopy($event, selectedCustomCreative.textLink)"></button>
               </label>
-              <label class="col-xs-12 control-label buttons-xs inline-xs visible-xs">
-                <button class="btn btn-primary w90-xs" type="button" [clip]="selectedCustomCreative.textLink" (onClip)="onCopy($event, selectedCustomCreative.textLink)">{{"Copy" | translate}}</button>
+              <label class="col-xs-12 control-label inline-xs visible-xs">
+                <button class="btn btn-primary w100-xs" type="button" [clip]="selectedCustomCreative.textLink" (onClip)="onCopy($event, selectedCustomCreative.textLink)">{{"Copy" | translate}}</button>
               </label>
             </div>
           </div>
@@ -149,8 +151,8 @@
               <label class="col-md-1 control-label hidden-xs">
                 <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="selectedCustomCreative.imageLink" (onClip)="onCopy($event, selectedCustomCreative.imageLink)"></button>
               </label>
-              <label class="col-xs-12 control-label buttons-xs inline-xs visible-xs">
-                <button class="btn btn-primary w90-xs" type="button" [clip]="selectedCustomCreative.imageLink" (onClip)="onCopy($event, selectedCustomCreative.imageLink)">{{"Copy" | translate}}</button>
+              <label class="col-xs-12 control-label inline-xs visible-xs">
+                <button class="btn btn-primary w100-xs" type="button" [clip]="selectedCustomCreative.imageLink" (onClip)="onCopy($event, selectedCustomCreative.imageLink)">{{"Copy" | translate}}</button>
               </label>
             </div>
           </div>
