@@ -182,20 +182,16 @@ export class BaseReportComponent {
     }
 
     loadZoneId() {
-        this.zoneId = localStorage.getItem( localStorageName.zoneId );
-        if ( !this.zoneId ) {
-            this.isLoading = true;
-            this.countryService.getZoneId().subscribe(
-                ( zoneId: string ) => {
-                    this.zoneId = zoneId;
-                    localStorage.setItem( localStorageName.zoneId, this.zoneId );
-                    this.isLoading = false;
-                },
-                error => {
-                    this.isFailed = true;
-                    this.isLoading = false;
-                } )
-        }
+        this.isLoading = true;
+        this.countryService.getZoneId().subscribe(
+            ( zoneId: string ) => {
+                this.zoneId = zoneId;
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            } )
     }
 
 }

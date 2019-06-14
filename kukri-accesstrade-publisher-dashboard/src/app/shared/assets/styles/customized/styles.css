@@ -562,3 +562,11 @@ pre.pre-wrapped {
 .d-flex {
   display: flex;
 }
+
+.calendar.left {
+  float: none;
+}
+
+.calendar.right {
+  float: none;
+}
