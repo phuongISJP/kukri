@@ -45,4 +45,8 @@
   .scrollable-xs {
     overflow: scroll !important;
   }
+
+  .mt20-xs {
+    margin-top: 20px;
+  }
 }
