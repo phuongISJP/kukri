@@ -1,5 +1,9 @@
 import { googleChartsMediumDateFormat } from './common'
 
+export const googleChartsLineChartAreaLeft: number = 100;
+export const googleChartsLineChartAreaLeftForSmartPhone: number = 15;
+export const googleChartsLineChartAreaRight: number = 200;
+export const googleChartsLineChartAreaRightForSmartPhone: number = 100;
 export enum googleChartsLineChartColumn {
     majorColumn,
     column1
@@ -15,8 +19,8 @@ export module googleChartsLineChart {
         chartArea: {
             top: 20,
             bottom: 50,
-            left: 100,
-            right: 200,
+            left: googleChartsLineChartAreaLeft,
+            right: googleChartsLineChartAreaRight,
             width: "100%",
             height: "100%"
         },

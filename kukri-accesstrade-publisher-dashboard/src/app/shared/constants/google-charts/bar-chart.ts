@@ -1,3 +1,7 @@
+export const googleChartsBarChartAreaLeft: number = 150;
+export const googleChartsBarChartAreaLeftForSmartPhone: number = 100;
+export const googleChartsBarChartAreaRight: number = 100;
+export const googleChartsBarChartAreaRightForSmartPhone: number = 15;
 export enum googleChartsBarChartColumn {
     majorColumn,
     column
@@ -29,8 +33,8 @@ export module googleChartsBarChart {
         chartArea: {
             top: 20,
             bottom: 20,
-            left: 150,
-            right: 100,
+            left: googleChartsBarChartAreaLeft,
+            right: googleChartsBarChartAreaRight,
             width: "100%",
             height: "100%"
         }

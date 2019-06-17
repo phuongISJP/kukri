@@ -11,18 +11,31 @@ import {
     deviceReportDeviceTypes,
     fractionalDigitCountInExportedReport,
     googleChartsBarChart,
+    googleChartsBarChartAreaLeft,
+    googleChartsBarChartAreaLeftForSmartPhone,
+    googleChartsBarChartAreaRight,
+    googleChartsBarChartAreaRightForSmartPhone,
     googleChartsBarChartColumn,
     googleChartsChartIntegerFormat,
     googleChartsChartPercentageDecimalDigit,
     googleChartsChartPercentageFormat,
     googleChartsChartTooltipColumn,
+    gogoleChartsChartWidthForSmartPhone,
     googleChartsComboChart,
     googleChartsComboChartColumn,
     googleChartsComboChartComparisonSeriesColor,
     googleChartsComboChartSeriesColor,
+    googleChartsComboChartAreaLeft,
+    googleChartsComboChartAreaLeftForSmartPhone,
+    googleChartsComboChartAreaRight,
+    googleChartsComboChartAreaRightForSmartPhone,
     googleChartsComboChartVAixsGridlinesOptions,
     googleChartsComboChartVAixsGridNumber,
     googleChartsLineChart,
+    googleChartsLineChartAreaLeft,
+    googleChartsLineChartAreaLeftForSmartPhone,
+    googleChartsLineChartAreaRight,
+    googleChartsLineChartAreaRightForSmartPhone,
     googleChartsLineChartColumn,
     googleChartsMediumDateFormat,
     googleChartsPieChart,
@@ -372,6 +385,14 @@ export class GoogleChartsService {
         }
         options.vAxes = this.generateVAxesOptions( data, isColumnPercentageType, percentageColumnIndexes );
 
+        if ( this.isSmartPhoneWidth() ) {
+            options.chartArea.left = googleChartsLineChartAreaLeftForSmartPhone;
+            options.chartArea.right = googleChartsLineChartAreaRightForSmartPhone;
+        } else {
+            options.chartArea.left = googleChartsLineChartAreaLeft;
+            options.chartArea.right = googleChartsLineChartAreaRight;
+        }
+
         data.unshift( ([chartMajorAxis]).concat( deviceReportDeviceTypes ) );
 
         return {
@@ -595,6 +616,16 @@ export class GoogleChartsService {
         isDateRangeComparison: boolean ): any {
         let options: any = googleChartsComboChart.options;
 
+        if ( this.isSmartPhoneWidth() ) {
+            options.chartArea.left = googleChartsComboChartAreaLeftForSmartPhone;
+            options.chartArea.right = googleChartsComboChartAreaRightForSmartPhone;
+            seriesNameDisplay = '';
+            comparisonSeriesNameDisplay = '';
+        } else {
+            options.chartArea.left = googleChartsComboChartAreaLeft;
+            options.chartArea.right = googleChartsComboChartAreaRight;
+        }
+
         options.vAxes = this.generateVAxesOptionsForComparisonChart( data, isColumnPercentageType, isComparisonColumnPercentageType, seriesNameDisplay, comparisonSeriesNameDisplay, isTheSameSeries, isDateRangeComparison );
         options.hAxis = this.generateHAxisOptionsForComparisonChart( isDateRangeComparison );
 
@@ -617,6 +648,14 @@ export class GoogleChartsService {
         };
 
         options.height = barNumber * googleChartsBarChart.barWidth + googleChartsBarChart.minHeight;
+
+        if ( this.isSmartPhoneWidth() ) {
+            options.chartArea.left = googleChartsBarChartAreaLeftForSmartPhone;
+            options.chartArea.right = googleChartsBarChartAreaRightForSmartPhone;
+        } else {
+            options.chartArea.left = googleChartsBarChartAreaLeft;
+            options.chartArea.right = googleChartsBarChartAreaRight;
+        }
 
         return options;
     }
@@ -716,6 +755,13 @@ export class GoogleChartsService {
         data.sort( function ( a, b ) {
             return ( a[columnIndex] < b[columnIndex] ? 1 : ( a[columnIndex] > b[columnIndex] ? -1 : 0 ) );
         } );
+    }
+
+    /**
+     * Visible for testing.
+     */
+    isSmartPhoneWidth() : boolean {
+        return window.innerWidth <= gogoleChartsChartWidthForSmartPhone
     }
 
     private stripMultiHtmlWrapper( report: any ): string[][] {
