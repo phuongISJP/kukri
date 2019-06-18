@@ -385,13 +385,7 @@ export class GoogleChartsService {
         }
         options.vAxes = this.generateVAxesOptions( data, isColumnPercentageType, percentageColumnIndexes );
 
-        if ( this.isSmartPhoneWidth() ) {
-            options.chartArea.left = googleChartsLineChartAreaLeftForSmartPhone;
-            options.chartArea.right = googleChartsLineChartAreaRightForSmartPhone;
-        } else {
-            options.chartArea.left = googleChartsLineChartAreaLeft;
-            options.chartArea.right = googleChartsLineChartAreaRight;
-        }
+        this.setChartArea( options, googleChartsLineChartAreaLeft, googleChartsLineChartAreaLeftForSmartPhone, googleChartsLineChartAreaRight, googleChartsLineChartAreaRightForSmartPhone);
 
         data.unshift( ([chartMajorAxis]).concat( deviceReportDeviceTypes ) );
 
@@ -616,17 +610,9 @@ export class GoogleChartsService {
         isDateRangeComparison: boolean ): any {
         let options: any = googleChartsComboChart.options;
 
-        if ( this.isSmartPhoneWidth() ) {
-            options.chartArea.left = googleChartsComboChartAreaLeftForSmartPhone;
-            options.chartArea.right = googleChartsComboChartAreaRightForSmartPhone;
-            seriesNameDisplay = '';
-            comparisonSeriesNameDisplay = '';
-        } else {
-            options.chartArea.left = googleChartsComboChartAreaLeft;
-            options.chartArea.right = googleChartsComboChartAreaRight;
-        }
+        this.setChartArea( options, googleChartsComboChartAreaLeft, googleChartsComboChartAreaLeftForSmartPhone, googleChartsComboChartAreaRight, googleChartsComboChartAreaRightForSmartPhone );
 
-        options.vAxes = this.generateVAxesOptionsForComparisonChart( data, isColumnPercentageType, isComparisonColumnPercentageType, seriesNameDisplay, comparisonSeriesNameDisplay, isTheSameSeries, isDateRangeComparison );
+        options.vAxes = this.generateVAxesOptionsForComparisonChart( data, isColumnPercentageType, isComparisonColumnPercentageType, this.getSeriesName(seriesNameDisplay), this.getSeriesName(comparisonSeriesNameDisplay), isTheSameSeries, isDateRangeComparison );
         options.hAxis = this.generateHAxisOptionsForComparisonChart( isDateRangeComparison );
 
         return options;
@@ -649,13 +635,7 @@ export class GoogleChartsService {
 
         options.height = barNumber * googleChartsBarChart.barWidth + googleChartsBarChart.minHeight;
 
-        if ( this.isSmartPhoneWidth() ) {
-            options.chartArea.left = googleChartsBarChartAreaLeftForSmartPhone;
-            options.chartArea.right = googleChartsBarChartAreaRightForSmartPhone;
-        } else {
-            options.chartArea.left = googleChartsBarChartAreaLeft;
-            options.chartArea.right = googleChartsBarChartAreaRight;
-        }
+        this.setChartArea(options, googleChartsBarChartAreaLeft, googleChartsBarChartAreaLeftForSmartPhone, googleChartsBarChartAreaRight, googleChartsBarChartAreaRightForSmartPhone);
 
         return options;
     }
@@ -760,8 +740,31 @@ export class GoogleChartsService {
     /**
      * Visible for testing.
      */
+    setChartArea( options: any, defaultLeftSize: number, smartPhoneLeftSize: number, defaultRightSize: number, smartPhoneRightSize: number): void {
+        if ( this.isSmartPhoneWidth() ) {
+            options.chartArea.left = smartPhoneLeftSize;
+            options.chartArea.right = smartPhoneRightSize;
+        } else {
+            options.chartArea.left = defaultLeftSize;
+            options.chartArea.right = defaultRightSize;
+        }
+    }
+
+    /**
+     * Visible for testing.
+     */
+    getSeriesName( seriesName: string ): string {
+        if ( this.isSmartPhoneWidth() ) {
+            return '';
+        }
+        return seriesName;
+    }
+
+    /**
+     * Visible for testing.
+     */
     isSmartPhoneWidth() : boolean {
-        return window.innerWidth <= gogoleChartsChartWidthForSmartPhone
+        return window.innerWidth <= gogoleChartsChartWidthForSmartPhone;
     }
 
     private stripMultiHtmlWrapper( report: any ): string[][] {
