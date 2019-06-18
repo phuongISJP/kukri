@@ -7,8 +7,8 @@
     right: 0;
   }
 
-  .w45-xs {
-    width: 45%;
+  .w49-xs {
+    width: 49%;
   }
 
   .w90-xs {
@@ -30,8 +30,9 @@
     margin-bottom: 3px;
   }
 
-  .table > tbody > tr > td .image-banner-w100-xs img {
+  .table > tbody > tr > td .image-banner-xs img {
     width: 100%;
+    height: auto;
   }
 
   .text-center-xs {
@@ -63,6 +64,10 @@
     height: calc(100vh - 441px);
     min-height: 250px;
     overflow-y: scroll;
+  }
+  
+  table.table-fixed-header-xs tbody {
+    height: calc(110vh - 370px);
   }
 
   .scrollable-xs {
@@ -96,7 +101,8 @@
     text-align-last: center;
   }
 
-  .overflow-y-visible-xs {
-    overflow-y: visible !important;
+  .modal-xs {
+    height: 100%;
+    overflow-y: scroll;
   }
 }
