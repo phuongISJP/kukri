@@ -1,3 +1,9 @@
+export const googleChartsPieChartAreaBottomForPC = 20;
+export const googleChartsPieChartAreaRightForPC = 50;
+export const googleChartsPieChartAreaWidth = '100%';
+export const googleChartsPieChartAreaHeight = '100%';
+export const googleChartsPieChartAreaWidthForSmartPhone = '60%';
+export const googleChartsPieChartAreaHeightForSmartPhone = '60%';
 export enum googleChartsPieChartColumn {
     majorColumn,
     column
@@ -11,11 +17,9 @@ export module googleChartsPieChart {
         },
         chartArea: {
             top: 20,
-            bottom: 20,
             left: 50,
-            right: 50,
-            width: "100%",
-            height: "100%"
+            width: googleChartsPieChartAreaWidth,
+            height: googleChartsPieChartAreaHeight
         },
         is3D: true
     };

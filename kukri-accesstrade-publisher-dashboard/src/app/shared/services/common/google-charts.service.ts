@@ -39,6 +39,12 @@ import {
     googleChartsLineChartColumn,
     googleChartsMediumDateFormat,
     googleChartsPieChart,
+    googleChartsPieChartAreaBottomForPC,
+    googleChartsPieChartAreaRightForPC,
+    googleChartsPieChartAreaWidth,
+    googleChartsPieChartAreaWidthForSmartPhone,
+    googleChartsPieChartAreaHeight,
+    googleChartsPieChartAreaHeightForSmartPhone,
     googleChartsPieChartColumn,
     googleChartsTable,
     googleChartsTableEmptyValue,
@@ -340,10 +346,13 @@ export class GoogleChartsService {
 
         data.unshift( [chartMajorAxis, chartSeriesName] );
 
+        let options: any = googleChartsPieChart.options;
+        this.setPieChartArea( options );
+
         return {
             chartType: googleChartsPieChart.chartType,
             dataTable: data,
-            options: googleChartsPieChart.options
+            options: options
         };
     }
 
@@ -747,6 +756,23 @@ export class GoogleChartsService {
         } else {
             options.chartArea.left = defaultLeftSize;
             options.chartArea.right = defaultRightSize;
+        }
+    }
+
+    /**
+     * Visible for testing.
+     */
+    setPieChartArea( options:any ): void {
+        if ( this.isSmartPhoneWidth() ) {
+            options.chartArea.width = googleChartsPieChartAreaWidthForSmartPhone;
+            options.chartArea.height = googleChartsPieChartAreaHeightForSmartPhone;
+            delete options.chartArea['bottom'];
+            delete options.chartArea['right'];
+        } else {
+            options.chartArea.width = googleChartsPieChartAreaWidth;
+            options.chartArea.height = googleChartsPieChartAreaHeight;
+            options.chartArea.bottom = googleChartsPieChartAreaBottomForPC;
+            options.chartArea.right = googleChartsPieChartAreaRightForPC;
         }
     }
 
