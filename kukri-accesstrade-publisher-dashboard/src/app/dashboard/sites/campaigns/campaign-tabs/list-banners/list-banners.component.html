@@ -1,7 +1,7 @@
 <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertFailSwitch" messages="{{'Failed to show/copy the banners.' | translate}} {{'Please try again.' | translate}}"></alert>
 <alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSwitch" messages="{{'list_banners_alert_success' | translate:{list_banner_name:copiedBanner.name, list_banner_width:copiedBanner.width,list_banner_height:copiedBanner.height } }}"></alert>
 
-<table class="table table-hover table-condensed table-fixed-header table-fixed-header-xs table-margin-3-xs">
+<table class="table table-hover table-condensed table-fixed-header table-fixed-header-xs">
   <thead class="thead-sm">
     <tr>
       <th class="col-sm-2 hidden-xs">{{"Name" | translate}}</th>
@@ -11,8 +11,8 @@
       <th class="col-sm-2 hidden-xs">{{"Html Link Code" | translate}}</th>
     </tr>
   </thead>
-  <tbody>
-    <tr *ngFor="let bannerGroup of bannerGroups; let i = index" class="margin-bottom-12-xs">
+  <tbody class="table-pt0-pb0-mt3-mb3-xs">
+    <tr *ngFor="let bannerGroup of bannerGroups; let i = index" class="mb12-xs">
       <td class="col-sm-2 col-xs-12 border-top-0-xs">{{bannerGroup.name}}</td>
       <td class="col-sm-3 col-xs-12 border-top-0-xs"><span class="image-banner image-banner-xs">
           <img src="{{bannerGroup.imageUrl}}">

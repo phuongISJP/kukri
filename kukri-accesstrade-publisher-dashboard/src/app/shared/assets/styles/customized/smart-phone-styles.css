@@ -5,6 +5,7 @@
     bottom: 0;
     left: 0;
     right: 0;
+    overflow-y: scroll;
   }
 
   .w49-xs {
@@ -19,11 +20,7 @@
     width: 100%;
   }
 
-  .table-hover > tbody > tr:hover {
-    background-color: #ffffff;
-  }
-
-  .table-margin-3-xs > tbody > tr > td {
+  tbody.table-pt0-pb0-mt3-mb3-xs > tr > td {
     padding-top: 0px;
     padding-bottom: 0px;
     margin-top: 3px;
@@ -79,7 +76,7 @@
     padding-right: 3px;
   }
 
-  .inline-xs {
+  .d-inline-xs {
     display: inline;
   }
 
@@ -91,7 +88,7 @@
     border-top: 0 !important;
   }
   
-  .margin-bottom-12-xs {
+  .mb12-xs {
     margin-bottom: 12px !important;
   }
 
