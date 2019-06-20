@@ -570,3 +570,23 @@ pre.pre-wrapped {
 .calendar.right {
   float: none;
 }
+
+.word-wrap-break {
+  word-wrap: break-word;
+}
+
+.pt0 {
+  padding-top: 0
+}
+
+.pt5 {
+  padding-top: 5px;
+}
+
+.pb0 {
+  padding-bottom: 0;
+}
+
+.w95 {
+  width: 95%
+}
