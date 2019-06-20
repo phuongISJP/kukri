@@ -4,13 +4,22 @@ export const googleChartsPieChartAreaWidth = '100%';
 export const googleChartsPieChartAreaHeight = '100%';
 export const googleChartsPieChartAreaWidthForSmartPhone = '60%';
 export const googleChartsPieChartAreaHeightForSmartPhone = '60%';
+export const googleChartsPieChartLegendTextFontSize = 11;
+export const googleChartsPieChartLegendTextFontSizeForSmartPhone = 9;
+
 export enum googleChartsPieChartColumn {
     majorColumn,
     column
 }
+
 export module googleChartsPieChart {
     export const chartType: string = 'PieChart';
     export const options: any = {
+        legend: {
+            textStyle: {
+                fontSize: googleChartsPieChartLegendTextFontSize
+            }
+        },
         animation: {
             startup: true,
             duration: 300

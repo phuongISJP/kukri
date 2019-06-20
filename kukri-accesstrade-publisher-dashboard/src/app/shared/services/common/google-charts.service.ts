@@ -37,6 +37,8 @@ import {
     googleChartsLineChartAreaRight,
     googleChartsLineChartAreaRightForSmartPhone,
     googleChartsLineChartColumn,
+    googleChartsPieChartLegendTextFontSize,
+    googleChartsPieChartLegendTextFontSizeForSmartPhone,
     googleChartsMediumDateFormat,
     googleChartsPieChart,
     googleChartsPieChartAreaBottomForPC,
@@ -347,7 +349,7 @@ export class GoogleChartsService {
         data.unshift( [chartMajorAxis, chartSeriesName] );
 
         let options: any = googleChartsPieChart.options;
-        this.setPieChartArea( options );
+        this.setPieChartOptions( options );
 
         return {
             chartType: googleChartsPieChart.chartType,
@@ -762,17 +764,19 @@ export class GoogleChartsService {
     /**
      * Visible for testing.
      */
-    setPieChartArea( options:any ): void {
+    setPieChartOptions( options:any ): void {
         if ( this.isSmartPhoneWidth() ) {
             options.chartArea.width = googleChartsPieChartAreaWidthForSmartPhone;
             options.chartArea.height = googleChartsPieChartAreaHeightForSmartPhone;
             delete options.chartArea['bottom'];
             delete options.chartArea['right'];
+            options.legend.textStyle['fontSize'] = googleChartsPieChartLegendTextFontSizeForSmartPhone;
         } else {
             options.chartArea.width = googleChartsPieChartAreaWidth;
             options.chartArea.height = googleChartsPieChartAreaHeight;
             options.chartArea.bottom = googleChartsPieChartAreaBottomForPC;
             options.chartArea.right = googleChartsPieChartAreaRightForPC;
+            options.legend.textStyle['fontSize'] = googleChartsPieChartLegendTextFontSize;
         }
     }
 
