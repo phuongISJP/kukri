@@ -11,19 +11,19 @@
   </thead>
   <tbody class="table-pt0-pb0-mt3-mb3-xs">
     <tr *ngFor="let textLink of textLinks" class="mb12-xs">
-      <td class="col-md-2 hidden-xs">{{textLink.id}}</td>
-      <td class="col-md-8 col-xs-12 border-top-xs border-top-0-xs">{{textLink.text}}</td>
-      <td class="col-md-2 hidden-xs">
+      <td class="col-md-2 border-top-0-md hidden-xs">{{textLink.id}}</td>
+      <td class="col-md-8 col-xs-12 border-top-0-md">{{textLink.text}}</td>
+      <td class="col-md-2 border-top-0-md hidden-xs">
           <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="textLink.textLink" (onClip)="onCopy( $event, textLink )"></button>
           <button  *ngIf="isCustomCreativeAvailable" class="btn btn-success fa fa-gears icon" title="customize" type="button" (click)="customize( textLink.landingUrl, textLink.text )"></button>
       </td>
-      <td class="col-xs-12 border-top-xs border-top-0-xs visible-xs">
+      <td class="col-xs-12 border-top-0-xs visible-xs">
         <button class="btn btn-primary" [class.w49-xs]="isCustomCreativeAvailable" [class.w100-xs]="!isCustomCreativeAvailable" type="button" [clip]="textLink.textLink" (onClip)="onCopy( $event, textLink )">{{"Copy" | translate}}</button>
         <button *ngIf="isCustomCreativeAvailable" class="btn btn-success w49-xs padding-left-right-3" type="button" (click)="customize( textLink.landingUrl, textLink.text )">{{"customize" | translate}}</button>
       </td>
     </tr>
     <tr *ngIf="textLinks?.length == 0">
-      <td colspan="3" class="border-top-0-xs">{{"There are no text links available at the moment." | translate}}</td>
+      <td colspan="3" class="border-top-0">{{"There are no text links available at the moment." | translate}}</td>
     </tr>
   </tbody>
 </table>

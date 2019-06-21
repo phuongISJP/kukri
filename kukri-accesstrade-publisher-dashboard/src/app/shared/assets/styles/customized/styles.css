@@ -545,6 +545,10 @@ div.panel div.panel-default {
   .space-holder {
     height: 30px;
   }
+
+  .border-top-0-md {
+    border-top: 0 !important;
+  }
 }
 
 pre.pre-wrapped {
@@ -589,4 +593,8 @@ pre.pre-wrapped {
 
 .w95 {
   width: 95%
+}
+
+.border-top-0 {
+  border-top: 0 !important;
 }
