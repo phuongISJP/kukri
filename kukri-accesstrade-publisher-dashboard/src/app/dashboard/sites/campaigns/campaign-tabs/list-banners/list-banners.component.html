@@ -28,8 +28,8 @@
         <button *ngIf="isCustomCreativeAvailable" class="btn btn-success fa fa-gears icon" title="{{'customize' | translate}}" type="button" (click)="customize( selectedBanners[i].landingUrl, selectedBanners[i].imageUrl )"></button>
       </td>
       <td class="col-xs-12 border-top-0-xs visible-xs">
-        <button class="btn btn-primary" [class.w49-xs]="isCustomCreativeAvailable" [class.w100-xs]="!isCustomCreativeAvailable" type="button" [clip]="selectedBanners[i].imageLink" (onClip)="onCopy($event, selectedBanners[i], bannerGroup)">{{"Copy" | translate}}</button>
-        <button *ngIf="isCustomCreativeAvailable" class="btn btn-success w49-xs padding-left-right-3" type="button" (click)="customize( selectedBanners[i].landingUrl, selectedBanners[i].imageUrl )">{{"customize" | translate}}</button>
+        <button class="btn btn-primary mr5 left" [class.w47-xs]="isCustomCreativeAvailable" [class.w100-xs]="!isCustomCreativeAvailable" type="button" [clip]="selectedBanners[i].imageLink" (onClip)="onCopy($event, selectedBanners[i], bannerGroup)">{{"Copy" | translate}}</button>
+        <button *ngIf="isCustomCreativeAvailable" class="btn btn-success w47-xs padding-left-right-3 ml5 right" type="button" (click)="customize( selectedBanners[i].landingUrl, selectedBanners[i].imageUrl )">{{"customize" | translate}}</button>
       </td>
     </tr>
     <tr *ngIf="bannerGroups?.length == 0">
