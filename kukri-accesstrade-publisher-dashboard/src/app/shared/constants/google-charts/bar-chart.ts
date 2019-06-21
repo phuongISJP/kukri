@@ -1,5 +1,5 @@
 export const googleChartsBarChartAreaLeft: number = 150;
-export const googleChartsBarChartAreaLeftForSmartPhone: number = 100;
+export const googleChartsBarChartAreaLeftForSmartPhone: number = 150;
 export const googleChartsBarChartAreaRight: number = 100;
 export const googleChartsBarChartAreaRightForSmartPhone: number = 15;
 export enum googleChartsBarChartColumn {

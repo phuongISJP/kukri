@@ -49,4 +49,17 @@
   .mt20-xs {
     margin-top: 20px;
   }
+  
+  .overflow-x-scroll-xs {
+    min-width: 320px;
+    overflow-x: scroll
+  }
+
+  .w500px-xs {
+    width: 500px;
+  }
+
+  .w700px-xs {
+    width: 700px;
+  }
 }

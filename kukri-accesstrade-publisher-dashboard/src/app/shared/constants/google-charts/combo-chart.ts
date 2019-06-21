@@ -1,10 +1,9 @@
-export const googleChartsComboChartSeriesColor: string = '#F44336';
-export const googleChartsComboChartComparisonSeriesColor: string = '#2196F3';
 export const googleChartsComboChartAreaLeft: number = 100;
-export const googleChartsComboChartAreaLeftForSmartPhone: number = 15;
 export const googleChartsComboChartAreaRight: number = 100;
-export const googleChartsComboChartAreaRightForSmartPhone: number = 15;
+export const googleChartsComboChartComparisonSeriesColor: string = '#2196F3';
+export const googleChartsComboChartSeriesColor: string = '#F44336';
 export const googleChartsComboChartVAixsGridNumber: number = 5;
+
 export const googleChartsComboChartVAixsGridlinesOptions: any = {
     count: googleChartsComboChartVAixsGridNumber + 1,
     color: 'transparent',
