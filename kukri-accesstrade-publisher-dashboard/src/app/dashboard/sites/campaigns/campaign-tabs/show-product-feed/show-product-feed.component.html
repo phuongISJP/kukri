@@ -4,24 +4,29 @@
   <thead>
     <tr>
       <th class="col-md-1">{{"Product Feed URL" | translate}}</th>
-      <th class="col-md-1">{{"Actions" | translate}}</th>
+      <th class="col-md-1 hidden-xs">{{"Actions" | translate}}</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>
-        <ul *ngIf="productFeedUrl">
-          {{productFeedUrl}}
-        </ul>
+      <td class="border-top-0-xs">
+        <pre *ngIf="productFeedUrl" class="text-left pre-wrapped mb0">{{productFeedUrl}}</pre>
         <div *ngIf="!productFeedUrl" class="alert alert-warning">
           {{"No product feed is available for this campaign." | translate}}
         </div>
       </td>
-      <td>
-        <h3 *ngIf="productFeedUrl">
+      <td class="hidden-xs">
+        <h3 *ngIf="productFeedUrl" class="mb0 mt0">
           <button clip="{{productFeedUrl}}" class="btn btn-info fa fa-copy icon" title='{{"Copy" | translate}}' type="button" (onClip)="onCopy($event)"></button>
           <a href="{{productFeedUrl}}"><button class="btn btn-success fa fa-download icon" title='{{"Download" | translate}}' type="button"></button></a>
         </h3>
+      </td>
+    </tr>
+    <tr class="visible-xs">
+      <td class="border-top-0-xs">
+        <div class="text-center">
+          <button clip="{{productFeedUrl}}" class="btn btn-primary w100-xs" type="button" (onClip)="onCopy($event)">{{"Copy" | translate}}</button>
+        </div>
       </td>
     </tr>
   </tbody>

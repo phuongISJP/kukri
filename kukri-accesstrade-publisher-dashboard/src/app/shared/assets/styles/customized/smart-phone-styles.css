@@ -5,6 +5,11 @@
     bottom: 0;
     left: 0;
     right: 0;
+    overflow-y: scroll;
+  }
+
+  .w47-xs {
+    width: 47%;
   }
 
   .w90-xs {
@@ -13,6 +18,18 @@
 
   .w100-xs {
     width: 100%;
+  }
+
+  tbody.table-pt0-pb0-mt3-mb3-xs > tr > td {
+    padding-top: 0px;
+    padding-bottom: 0px;
+    margin-top: 3px;
+    margin-bottom: 3px;
+  }
+
+  .table > tbody > tr > td .image-banner-xs img {
+    width: 100%;
+    height: auto;
   }
 
   .text-center-xs {
@@ -30,6 +47,10 @@
     width: 30%;
   }
 
+  .w100-xs button {
+    width: 100%;
+  }
+
   .center {
     margin: auto;
     padding: 10px;
@@ -41,8 +62,44 @@
     min-height: 250px;
     overflow-y: scroll;
   }
+  
+  table.table-fixed-header-xs tbody {
+    height: calc(110vh - 370px);
+  }
 
   .scrollable-xs {
     overflow: scroll !important;
+  }
+
+  .padding-left-right-3 {
+    padding-left: 3px;
+    padding-right: 3px;
+  }
+
+  .d-inline-xs {
+    display: inline;
+  }
+
+  .z-index-1-xs {
+    z-index: 1;
+  }
+
+  .border-top-0-xs {
+    border-top: 0 !important;
+  }
+  
+  .mb12-xs {
+    margin-bottom: 12px !important;
+  }
+
+  .image-select-xs {
+    font-size: x-large;
+    width: 100% !important;
+    text-align-last: center;
+  }
+
+  .modal-xs {
+    height: 100%;
+    overflow-y: scroll;
   }
 }
