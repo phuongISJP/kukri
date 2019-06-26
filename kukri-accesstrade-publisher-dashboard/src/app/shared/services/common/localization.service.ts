@@ -3,7 +3,6 @@ import { TranslateService } from "ng2-translate";
 import { availableLanguages, localStorageName, languageCodeSeparator } from "../../constants/";
 import { LocalStorageService } from "./local-storage.service";
 import { Observable } from 'rxjs';
-import { Item } from "../../models";
 
 @Injectable()
 export class LocalizationService {
@@ -85,14 +84,14 @@ export class LocalizationService {
      * Validate locale language and set language code to locale if locale or navigator have other than supportive language
      */
     validateAndSetSupportiveLanguage(): void {
-        const defualtLanguageCode = 'en'
+        const defaultLanguageCode = 'en';
         let localeLanguageCode = this.localStorageService.getStringItem( localStorageName.locale );
         let languageCodeToValidate = localeLanguageCode ? localeLanguageCode : this.getLanguageCode();
         let language = availableLanguages.find( language => language.name === languageCodeToValidate );
-        let languageToset = language ? languageCodeToValidate : defualtLanguageCode;
+        let languageToSet = language ? languageCodeToValidate : defaultLanguageCode;
 
         if ( !localeLanguageCode || !language ) {
-            this.localStorageService.setItem( localStorageName.locale, languageToset );
+            this.localStorageService.setItem( localStorageName.locale, languageToSet );
         }
     }
 
