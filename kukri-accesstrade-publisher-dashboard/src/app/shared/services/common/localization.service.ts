@@ -3,6 +3,7 @@ import { TranslateService } from "ng2-translate";
 import { availableLanguages, localStorageName, languageCodeSeparator } from "../../constants/";
 import { LocalStorageService } from "./local-storage.service";
 import { Observable } from 'rxjs';
+import { Item } from "../../models";
 
 @Injectable()
 export class LocalizationService {
@@ -61,10 +62,7 @@ export class LocalizationService {
      * Init language setting
      */
     init(): void {
-        if ( !this.localStorageService.getStringItem( localStorageName.locale ) ) {
-            this.localStorageService.setItem( localStorageName.locale, navigator.language.split( languageCodeSeparator )[0] );
-        }
-
+        this.validateAndSetSupportiveLanguage();
         this.translateService.use( this.localStorageService.getStringItem( localStorageName.locale ) );
     }
 
@@ -81,5 +79,27 @@ export class LocalizationService {
         }
 
         return availableLanguages.find( language => language.name === currentLanguageCode ).value.toString();
+    }
+
+    /**
+     * Validate locale language and set language code to locale if locale or navigator have other than supportive language
+     */
+    validateAndSetSupportiveLanguage(): void {
+        const defualtLanguageCode = 'en'
+        let localeLanguageCode = this.localStorageService.getStringItem( localStorageName.locale );
+        let languageCodeToValidate = localeLanguageCode ? localeLanguageCode : this.getLanguageCode();
+        let language = availableLanguages.find( language => language.name === languageCodeToValidate );
+        let languageToset = language ? languageCodeToValidate : defualtLanguageCode;
+
+        if ( !localeLanguageCode || !language ) {
+            this.localStorageService.setItem( localStorageName.locale, languageToset );
+        }
+    }
+
+    /**
+     * Visible for testing.
+     */
+    getLanguageCode(): string {
+        return navigator.language.split( languageCodeSeparator )[0];
     }
 }
