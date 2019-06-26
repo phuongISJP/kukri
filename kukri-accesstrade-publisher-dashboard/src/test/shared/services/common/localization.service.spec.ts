@@ -90,7 +90,7 @@ describe( 'LocalizationService Test', () => {
         const languageCode = 'vi'
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( null );
         spyOn( mockLocalStorageService, 'setItem' );
-        spyOn( underTest, 'getLanguageCode' ).and.returnValue(languageCode);
+        spyOn( underTest, 'getLanguageCode' ).and.returnValue( languageCode );
 
         // when
         underTest.validateAndSetSupportiveLanguage();
