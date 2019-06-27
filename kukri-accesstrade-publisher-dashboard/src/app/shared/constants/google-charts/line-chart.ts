@@ -1,15 +1,21 @@
 import { googleChartsMediumDateFormat } from './common'
 
-export const googleChartsLineChartAreaLeft: number = 100;
-export const googleChartsLineChartAreaLeftForSmartPhone: number = 50;
-export const googleChartsLineChartAreaRight: number = 200;
-export const googleChartsLineChartAreaRightForSmartPhone: number = 110;
-export const googleChartsLineChartLegendTextFontSize = 13;
-export const googleChartsLineChartLegendTextFontSizeForSmartPhone = 8;
-
 export enum googleChartsLineChartColumn {
     majorColumn,
     column1
+};
+
+export const googleChartsLineChartConfiguration = {
+        pc: {
+            chartAreaLeft: 100,
+            chartAreaRight: 200,
+            legendTextFontSize: 13
+        }, 
+        smartPhone: {
+            chartAreaLeft: 100,
+            chartAreaRight: 110,
+            legendTextFontSize: 8
+        }
 };
 
 export module googleChartsLineChart {
@@ -17,7 +23,7 @@ export module googleChartsLineChart {
     export const options: any = {
         legend: {
             textStyle: {
-                fontSize: googleChartsLineChartLegendTextFontSize
+                fontSize: googleChartsLineChartConfiguration.pc.legendTextFontSize
             }
         },
         animation: {
@@ -27,8 +33,8 @@ export module googleChartsLineChart {
         chartArea: {
             top: 20,
             bottom: 50,
-            left: googleChartsLineChartAreaLeft,
-            right: googleChartsLineChartAreaRight,
+            left: googleChartsLineChartConfiguration.pc.chartAreaLeft,
+            right: googleChartsLineChartConfiguration.pc.chartAreaRight,
             width: "100%",
             height: "100%"
         },

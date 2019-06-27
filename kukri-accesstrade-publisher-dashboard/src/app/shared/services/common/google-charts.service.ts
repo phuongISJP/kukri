@@ -11,16 +11,15 @@ import {
     deviceReportDeviceTypes,
     fractionalDigitCountInExportedReport,
     googleChartsBarChart,
-    googleChartsBarChartAreaLeft,
-    googleChartsBarChartAreaLeftForSmartPhone,
-    googleChartsBarChartAreaRight,
-    googleChartsBarChartAreaRightForSmartPhone,
+    googleChartsBarChartConfiguration,
     googleChartsBarChartColumn,
+    googleChartsChartAreaMinimumSideSize,
+    googleChartsChartAreaPercentageColumnSideSize,
     googleChartsChartIntegerFormat,
     googleChartsChartPercentageDecimalDigit,
     googleChartsChartPercentageFormat,
     googleChartsChartTooltipColumn,
-    gogoleChartsChartWidthForSmartPhone,
+    googleChartsChartWidthForSmartPhone,
     googleChartsComboChart,
     googleChartsComboChartAreaLeft,
     googleChartsComboChartAreaRight,
@@ -30,24 +29,12 @@ import {
     googleChartsComboChartVAixsGridlinesOptions,
     googleChartsComboChartVAixsGridNumber,
     googleChartsLineChart,
-    googleChartsLineChartAreaLeft,
-    googleChartsLineChartAreaLeftForSmartPhone,
-    googleChartsLineChartAreaRight,
-    googleChartsLineChartAreaRightForSmartPhone,
-    googleChartsLineChartLegendTextFontSize,
-    googleChartsLineChartLegendTextFontSizeForSmartPhone,
+    googleChartsLineChartConfiguration,
     googleChartsLineChartColumn,
     googleChartsMediumDateFormat,
     googleChartsPieChart,
-    googleChartsPieChartAreaBottomForPC,
-    googleChartsPieChartAreaRightForPC,
-    googleChartsPieChartAreaWidth,
-    googleChartsPieChartAreaWidthForSmartPhone,
-    googleChartsPieChartAreaHeight,
-    googleChartsPieChartAreaHeightForSmartPhone,
+    googleChartsPieChartConfiguration,
     googleChartsPieChartColumn,
-    googleChartsPieChartLegendTextFontSize,
-    googleChartsPieChartLegendTextFontSizeForSmartPhone,
     googleChartsTable,
     googleChartsTableEmptyValue,
     googleChartsTablePercentageNumberFormat,
@@ -390,18 +377,11 @@ export class GoogleChartsService {
 
         this.formatToDate( data, [googleChartsLineChartColumn.majorColumn] );
 
-        let percentageColumnIndexes: number[] = [];
-        if ( isColumnPercentageType ) {
-            percentageColumnIndexes = Array.from( new Array( deviceReportDeviceTypes.length ) ).map( ( v, i ) => i + googleChartsLineChartColumn.column1 );
-        } else {
-            for (let i = 0; i < deviceReportDeviceTypes.length; i++) {
-                percentageColumnIndexes[i] = i + googleChartsLineChartColumn.column1;
-            }
-        }
+        let columnIndexes: number[] = Array.from( new Array( deviceReportDeviceTypes.length ) ).map( ( v, i ) => i + googleChartsLineChartColumn.column1 );
 
-        options.vAxes = this.generateVAxesOptions( data, isColumnPercentageType, percentageColumnIndexes );
-console.log(options.vAxes);
-        this.setLineChartOptions( options );
+        options.vAxes = this.generateVAxesOptions( data, isColumnPercentageType, columnIndexes );
+
+        this.setLineChartOptions( options, isColumnPercentageType );
 
         data.unshift( ([chartMajorAxis]).concat( deviceReportDeviceTypes ) );
 
@@ -628,9 +608,8 @@ console.log(options.vAxes);
 
         options.vAxes = this.generateVAxesOptionsForComparisonChart( data, isColumnPercentageType, isComparisonColumnPercentageType, this.getSeriesName(seriesNameDisplay), this.getSeriesName(comparisonSeriesNameDisplay), isTheSameSeries, isDateRangeComparison );
         options.hAxis = this.generateHAxisOptionsForComparisonChart( isDateRangeComparison );
-console.log(options);
-console.log(options.vAxes);
-      this.setChartArea( options, googleChartsComboChartAreaLeft, googleChartsComboChartAreaRight );
+
+        this.setComboChartArea( options, googleChartsComboChartAreaLeft, isColumnPercentageType, googleChartsComboChartAreaRight, isComparisonColumnPercentageType );
 
         return options;
     }
@@ -757,12 +736,10 @@ console.log(options.vAxes);
     /**
      * Visible for testing.
      */
-    setChartArea( options: any, defaultLeftSize: number, defaultRightSize: number): void {
+    setComboChartArea( options: any,  defaultLeftSize: number, isColumnPercentageType: boolean, defaultRightSize: number, isComparisonColumnPercentageType: boolean ): void {
         if ( this.isSmartPhoneWidth() ) {
-console.log( options.vAxes[0].viewWindow['max'] );
-            options.chartArea.left = this.calculationChartAreaSideSize( options.vAxes[0].viewWindow['max'] );
-console.log( options.vAxes[1].viewWindow['max'] );
-            options.chartArea.right = this.calculationChartAreaSideSize( options.vAxes[1].viewWindow['max'] );
+            options.chartArea.left = this.calculateChartAreaSideSize( options.vAxes[0].viewWindow['max'], isColumnPercentageType );
+            options.chartArea.right = this.calculateChartAreaSideSize( options.vAxes[1].viewWindow['max'], isComparisonColumnPercentageType );
         } else {
             options.chartArea.left = defaultLeftSize;
             options.chartArea.right = defaultRightSize;
@@ -772,51 +749,56 @@ console.log( options.vAxes[1].viewWindow['max'] );
     /**
      * Visible for testing.
      */
-    calculationChartAreaSideSize( maxValue: number ): number {
-        if ( maxValue < 100 ) {
-            return 20;
-        } else if ( maxValue < 10000 ) {
-            return 40;
-        } else if ( maxValue < 1000000 ) {
-            return 50;
-        } else if ( maxValue < 100000000 ) {
-            return 70;
+    calculateChartAreaSideSize( maxValue: number, isColumnPercentageType: boolean ): number {
+        let maxValueLength = 0;
+        if ( maxValue > 0 && maxValue < 1 ) {
+            maxValueLength = maxValue.toString().split(".")[1].length;
+        } else {
+            maxValueLength = maxValue.toFixed(0).toString().length;
+        }
+
+        if( isColumnPercentageType ) {
+            return googleChartsChartAreaPercentageColumnSideSize;
+        } else {
+            if ( maxValueLength < 2 ) {
+                return googleChartsChartAreaMinimumSideSize;
+            } else {
+                return maxValueLength * 10;
+            }
         }
     }
 
     /**
      * Visible for testing.
      */
-    setPieChartOptions( options:any ): void {
+    setPieChartOptions( options: any ): void {
         if ( this.isSmartPhoneWidth() ) {
-            options.chartArea.width = googleChartsPieChartAreaWidthForSmartPhone;
-            options.chartArea.height = googleChartsPieChartAreaHeightForSmartPhone;
             delete options.chartArea['bottom'];
             delete options.chartArea['right'];
-            options.legend.textStyle['fontSize'] = googleChartsPieChartLegendTextFontSizeForSmartPhone;
+            options.chartArea.height = googleChartsPieChartConfiguration.smartPhone.chartAreaHeight;
+            options.chartArea.width = googleChartsPieChartConfiguration.smartPhone.chartAreaWidth;
+            options.legend.textStyle['fontSize'] = googleChartsPieChartConfiguration.smartPhone.legendTextFontSize;
         } else {
-            options.chartArea.width = googleChartsPieChartAreaWidth;
-            options.chartArea.height = googleChartsPieChartAreaHeight;
-            options.chartArea.bottom = googleChartsPieChartAreaBottomForPC;
-            options.chartArea.right = googleChartsPieChartAreaRightForPC;
-            options.legend.textStyle['fontSize'] = googleChartsPieChartLegendTextFontSize;
+            options.chartArea.bottom = googleChartsPieChartConfiguration.pc.chartAreaBottom;
+            options.chartArea.right = googleChartsPieChartConfiguration.pc.chartAreaRight;
+            options.chartArea.height = googleChartsPieChartConfiguration.pc.chartAreaHeight;
+            options.chartArea.width = googleChartsPieChartConfiguration.pc.chartAreaWidth;
+            options.legend.textStyle['fontSize'] = googleChartsPieChartConfiguration.pc.legendTextFontSize;
         }
     }
 
     /**
      * Visible for testing.
      */
-    setLineChartOptions( options:any ): void {
+    setLineChartOptions( options: any, isColumnPercentageType: boolean ): void {
         if ( this.isSmartPhoneWidth() ) {
-console.log( options.vAxes[0].viewWindow[ 'max' ] );
-            options.chartArea.left = this.calculationChartAreaSideSize( options.vAxes[0].viewWindow[ 'max' ] );
-            options.vAxes[0].viewWindow[ 'max' ] = NaN;
-            options.chartArea.right = googleChartsLineChartAreaRightForSmartPhone;
-            options.legend.textStyle['fontSize'] = googleChartsLineChartLegendTextFontSizeForSmartPhone;
+            options.chartArea.left = this.calculateChartAreaSideSize( options.vAxes[0].viewWindow['max'], isColumnPercentageType );
+            options.chartArea.right = googleChartsLineChartConfiguration.smartPhone.chartAreaRight;
+            options.legend.textStyle['fontSize'] = googleChartsLineChartConfiguration.smartPhone.legendTextFontSize;
         } else {
-            options.chartArea.left = googleChartsLineChartAreaLeft;
-            options.chartArea.right = googleChartsLineChartAreaRight;
-            options.legend.textStyle['fontSize'] = googleChartsLineChartLegendTextFontSize;
+            options.chartArea.left = googleChartsLineChartConfiguration.pc.chartAreaLeft;
+            options.chartArea.right = googleChartsLineChartConfiguration.pc.chartAreaRight;
+            options.legend.textStyle['fontSize'] = googleChartsLineChartConfiguration.pc.legendTextFontSize;
         }
     }
 
@@ -825,26 +807,11 @@ console.log( options.vAxes[0].viewWindow[ 'max' ] );
      */
     setBarChartOptions( options: any ): void {
         if ( this.isSmartPhoneWidth() ) {
-            options.chartArea.left = googleChartsBarChartAreaLeftForSmartPhone;
-            options.chartArea.right = googleChartsBarChartAreaRightForSmartPhone;
+            options.chartArea.left = googleChartsBarChartConfiguration.smartPhone.chartAreaLeft;
+            options.chartArea.right = googleChartsBarChartConfiguration.smartPhone.chartAreaRight;
         } else {
-            options.chartArea.left = googleChartsBarChartAreaLeft;
-            options.chartArea.right = googleChartsBarChartAreaRight;
-        }
-    }
-
-    /**
-     * Visible for testing.
-     */
-    calculationBarAreaLeftSize( maxValue: number ): number {
-        if ( maxValue < 100 ) {
-            return 20;
-        } else if ( maxValue < 10000 ) {
-            return 40;
-        } else if ( maxValue < 1000000 ) {
-            return 50;
-        } else if ( maxValue < 100000000 ) {
-            return 70;
+            options.chartArea.left = googleChartsBarChartConfiguration.pc.chartAreaLeft;
+            options.chartArea.right = googleChartsBarChartConfiguration.pc.chartAreaRight;
         }
     }
 
@@ -862,7 +829,23 @@ console.log( options.vAxes[0].viewWindow[ 'max' ] );
      * Visible for testing.
      */
     isSmartPhoneWidth() : boolean {
-        return window.innerWidth <= gogoleChartsChartWidthForSmartPhone;
+        return window.innerWidth <= googleChartsChartWidthForSmartPhone;
+    }
+
+    /**
+     * Visible for testing.
+     */
+    getColumnMaxValuesByColumnIndex( report: any[][], columnIndexes: number[] ): number[] {
+        let columnMaxValues: number[] = new Array( report.length );
+        for ( let i: number = 0; i < report.length; i++ ) {
+            columnMaxValues[ i ] = 0;
+            for ( let columnIndex of columnIndexes ) {
+                 if ( !isNaN( report[ i ][ columnIndex ] ) && columnMaxValues[ i ] < report[ i ][ columnIndex ] ) {
+                     columnMaxValues[ i ] = report[ i ][ columnIndex ];
+                }
+            }
+        }
+        return columnMaxValues;
     }
 
     private stripMultiHtmlWrapper( report: any ): string[][] {
@@ -1031,16 +1014,12 @@ console.log( options.vAxes[0].viewWindow[ 'max' ] );
     }
 
     private generateVAxesOptions( data: any[][], isColumnPercentageType: boolean, columnIndexes: number[] ): any {
-console.log( data );
-        let values: number[] = this.getColumnValuesByColumnIndex2( data, columnIndexes );
-console.log( values );
         return [{
             viewWindow: {
                 min: 0,
-                max: this.generateYAxisMax( values, isColumnPercentageType )
+                max: this.generateYAxisMax( this.getColumnMaxValuesByColumnIndex( data, columnIndexes ), isColumnPercentageType )
             },
-//            gridlines: googleChartsComboChartVAixsGridlinesOptions,
-            gridlines: 6,
+            gridlines: googleChartsComboChartVAixsGridlinesOptions,
             format: this.generateYAxisFormat( isColumnPercentageType )
         }];
     }
@@ -1054,19 +1033,6 @@ console.log( values );
                 }
                 else {
                     columnValues[ i ] = 0;
-                }
-            }
-        }
-        return columnValues;
-    }
-
-    private getColumnValuesByColumnIndex2( data: any[][], columnIndexes: number[] ): number[] {
-        let columnValues: number[] = new Array( data.length );
-        for ( let i: number = 0; i < data.length; i++ ) {
-            columnValues[ i ] = 0;
-            for ( let columnIndex of columnIndexes ) {
-                 if ( !isNaN( data[ i ][ columnIndex ] ) && columnValues[ i ] < data[ i ][ columnIndex ] ) {
-                    columnValues[ i ] = data[ i ][ columnIndex ];
                 }
             }
         }
@@ -1089,13 +1055,10 @@ console.log( values );
         if ( !isPercentageType ) {
             values.push( googleChartsComboChartVAixsGridNumber );
         }
-console.log( googleChartsComboChartVAixsGridNumber );
-console.log( values );
         let maxValue = Math.max.apply( null, values );
         if ( isPercentageType ) {
             return maxValue == 0 ? 1 : maxValue;
         } else {
-console.log( maxValue );
             return maxValue;
         }
     }

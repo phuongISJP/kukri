@@ -1,11 +1,17 @@
-export const googleChartsPieChartAreaBottomForPC = 20;
-export const googleChartsPieChartAreaRightForPC = 50;
-export const googleChartsPieChartAreaWidth = '100%';
-export const googleChartsPieChartAreaHeight = '100%';
-export const googleChartsPieChartAreaWidthForSmartPhone = '60%';
-export const googleChartsPieChartAreaHeightForSmartPhone = '60%';
-export const googleChartsPieChartLegendTextFontSize = 11;
-export const googleChartsPieChartLegendTextFontSizeForSmartPhone = 9;
+export const googleChartsPieChartConfiguration = {
+        pc: {
+            chartAreaBottom: 20,
+            chartAreaRight: 50,
+            chartAreaHeight: '100%',
+            chartAreaWidth: '100%',
+            legendTextFontSize: 11
+        },
+        smartPhone: {
+            chartAreaHeight: '60%',
+            chartAreaWidth: '60%',
+            legendTextFontSize: 9
+        }
+}
 
 export enum googleChartsPieChartColumn {
     majorColumn,
@@ -17,7 +23,7 @@ export module googleChartsPieChart {
     export const options: any = {
         legend: {
             textStyle: {
-                fontSize: googleChartsPieChartLegendTextFontSize
+                fontSize: googleChartsPieChartConfiguration.pc.legendTextFontSize
             }
         },
         animation: {
@@ -27,8 +33,8 @@ export module googleChartsPieChart {
         chartArea: {
             top: 20,
             left: 50,
-            width: googleChartsPieChartAreaWidth,
-            height: googleChartsPieChartAreaHeight
+            height: googleChartsPieChartConfiguration.pc.chartAreaHeight,
+            width: googleChartsPieChartConfiguration.pc.chartAreaWidth,
         },
         is3D: true
     };

@@ -93,7 +93,7 @@
         </div>
       </form>
     </div>
-    <div class="panel-body">
+    <div class="panel-body table-responsive scroll-y-auto-xs">
       <div *ngIf="customReport && customReport.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && chartSeriesNames">
@@ -122,7 +122,7 @@
           </ul>
         </div>
       </label>
-      <div>
+      <div class="w500px-xs">
         <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawComparisonChart()"></google-chart>
       </div>
     </div>

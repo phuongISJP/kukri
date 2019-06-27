@@ -1,11 +1,19 @@
-export const googleChartsBarChartAreaLeft: number = 150;
-export const googleChartsBarChartAreaLeftForSmartPhone: number = 150;
-export const googleChartsBarChartAreaRight: number = 100;
-export const googleChartsBarChartAreaRightForSmartPhone: number = 15;
+export const googleChartsBarChartConfiguration = {
+    pc: {
+        chartAreaLeft: 150,
+        chartAreaRight: 100
+    },
+    smartPhone: {
+        chartAreaLeft: 150,
+        chartAreaRight: 50
+    }
+};
+
 export enum googleChartsBarChartColumn {
     majorColumn,
     column
 };
+
 export module googleChartsBarChart {
     export const chartType: string = 'BarChart';
     export const minHeight: number = 48;
@@ -33,8 +41,8 @@ export module googleChartsBarChart {
         chartArea: {
             top: 20,
             bottom: 20,
-            left: googleChartsBarChartAreaLeft,
-            right: googleChartsBarChartAreaRight,
+            left: googleChartsBarChartConfiguration.pc.chartAreaLeft,
+            right: googleChartsBarChartConfiguration.pc.chartAreaRight,
             width: "100%",
             height: "100%"
         }
