@@ -1,16 +1,8 @@
 import { Response } from "@angular/http";
-import { ActivatedRoute } from "@angular/router";
-import { FieldMappingSetting } from "../../../../../shared/models/";
-import {
-    CampaignService,
-    FieldMappingService,
-    PermissionService
-} from "../../../../../shared/services/";
-import {
-    defaultFieldMapping,
-    FieldMappingNames,
-    Permissions
-} from "../../../../../shared/constants";
+import { ActivatedRoute, Router } from "@angular/router";
+import { defaultFieldMapping, FieldMappingNames, Permissions } from "../../../../../shared/constants";
+import { FieldMappingSetting, FieldMappingSettingItem } from "../../../../../shared/models/";
+import { CampaignService, FieldMappingService, PermissionService } from "../../../../../shared/services/";
 
 export class MappingBaseComponent {
     campaignId: number;
@@ -23,7 +15,7 @@ export class MappingBaseComponent {
     isCampaignPermissibleToEdit = false;
     fieldMappingNames = FieldMappingNames;
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService ) {
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService, protected router: Router ) {
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
             hasPermission => {
                 this.isCampaignPermissibleToEdit = hasPermission;
@@ -68,6 +60,30 @@ export class MappingBaseComponent {
         );
     }
 
+    submitFieldMapping() {
+        this.isLoading = true;
+        this.resetSeparatorAndTargetIndexIfItemIsNotSplitable( this.fieldMappingItems );
+        this.fieldMappingService.save( this.campaignId, this.fieldMappingItems ).subscribe(
+            () => {
+                this.isLoading = false;
+                this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route });
+            },
+            error => {
+                this.handleError(error);
+            }
+        );
+    }
+
+    protected resetSeparatorAndTargetIndexIfItemIsNotSplitable( setting: FieldMappingSetting ) {
+        Object.keys( setting ).forEach( key => {
+            const item: FieldMappingSettingItem = setting[key];
+            if ( !item.isSplit ) {
+                item.separator = null;
+                item.targetIndex = null;
+            }
+        });
+    }
+
     protected resetAll(): void {
         this.doesCampaignExist = true;
         this.errorMessage = "";
@@ -76,7 +92,5 @@ export class MappingBaseComponent {
     protected handleError( error: Response, errorMessage: string = "" ): void {
         this.errorMessage = `${errorMessage} Please try again. <br><br>${error.text()}`;
         this.isLoading = false;
-        this.fieldMappingItems = null;
-        this.doesCampaignExist = false;
     }
 }

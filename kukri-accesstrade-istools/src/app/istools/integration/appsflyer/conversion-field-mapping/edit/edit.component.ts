@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import {
     CampaignService,
     FieldMappingService,
@@ -14,15 +14,11 @@ import { MappingBaseComponent } from "../base-component/mapping-base.component";
 export class EditComponent extends MappingBaseComponent {
     private buttonName: string = 'Update';
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService ) {
-        super( route, campaignService, fieldMappingService, permissionService );
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService, protected router: Router ) {
+        super( route, campaignService, fieldMappingService, permissionService, router );
     }
 
     ngOnInit() {
         this.loadCampaignDetails();
-    }
-
-    submitFieldMapping() {
-        console.log( this.fieldMappingItems );
     }
 }

@@ -13,4 +13,8 @@ export class FieldMappingService {
     public getFieldMappingSetting( campaignId: number ): Observable<FieldMappingSetting> {
         return this.apiService.getData( `/v1/integration/field-mapping/${campaignId}` );
     }
+
+    public save( campaignId: number, setting: FieldMappingSetting ): Observable<boolean> {
+        return this.apiService.postDataAndExtractResult( `/v1/integration/field-mapping/save/${campaignId}`, setting );
+    }
 }
