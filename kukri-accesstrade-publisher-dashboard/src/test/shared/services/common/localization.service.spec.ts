@@ -20,8 +20,8 @@ describe( 'LocalizationService Test', () => {
     let underTest: LocalizationService;
     const mockTranslateService = new MockTranslateService();
     const mockLocalStorageService = new MockLocalStorageService();
-    const locale = 'locale';
-    const defaultLanguageCode = 'en';
+    const locale: string = 'locale';
+    const defaultLanguageCode: string = 'en';
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -37,7 +37,7 @@ describe( 'LocalizationService Test', () => {
 
     it( 'Method init SHOULD call correct methods WHEN called', () => {
         // given
-        const languageCode = 'vi';
+        const languageCode: string = 'vi';
         spyOn( underTest, 'validateAndSetSupportiveLanguage' );
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( languageCode );
         spyOn( mockTranslateService, 'use' );
@@ -53,7 +53,7 @@ describe( 'LocalizationService Test', () => {
 
     it( 'Method validateAndSetSupportiveLanguage SHOULD not call setItem of localStorageService WHEN locale have supportive language code', () => {
         // given
-        const languageCode = 'ja';
+        const languageCode: string = 'ja';
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( languageCode );
         spyOn( mockLocalStorageService, 'setItem' );
         spyOn( underTest, 'getLanguageCode' );
@@ -69,7 +69,7 @@ describe( 'LocalizationService Test', () => {
 
     it( 'Method validateAndSetSupportiveLanguage SHOULD call setItem of localStorageService for default language code WHEN locale have other than supportive language code', () => {
         // given
-        const languageCode = 'uk';
+        const languageCode: string = 'uk';
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( languageCode );
         spyOn( mockLocalStorageService, 'setItem' );
         spyOn( underTest, 'getLanguageCode' );
@@ -85,7 +85,7 @@ describe( 'LocalizationService Test', () => {
 
     it( 'Method validateAndSetSupportiveLanguage SHOULD call setItem of localStorageService WHEN locale does not have language code and navigator have supportive language code', () => {
         // given
-        const languageCode = 'vi';
+        const languageCode: string = 'vi';
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( null );
         spyOn( mockLocalStorageService, 'setItem' );
         spyOn( underTest, 'getLanguageCode' ).and.returnValue( languageCode );
@@ -101,7 +101,7 @@ describe( 'LocalizationService Test', () => {
 
     it( 'Method validateAndSetSupportiveLanguage SHOULD call setItem of localStorageService WHEN locale does not have language code and navigator also does not have supportive language code', () => {
         // given
-        const languageCode = 'vn';
+        const languageCode: string = 'vn';
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( null );
         spyOn( mockLocalStorageService, 'setItem' );
         spyOn( underTest, 'getLanguageCode' ).and.returnValue( languageCode );

@@ -84,13 +84,13 @@ export class LocalizationService {
      * Validate locale language and set language code to locale if locale or navigator have other than supportive language
      */
     validateAndSetSupportiveLanguage(): void {
-        const defaultLanguageCode = 'en';
-        let localeLanguageCode = this.localStorageService.getStringItem( localStorageName.locale );
-        let languageCodeToValidate = localeLanguageCode ? localeLanguageCode : this.getLanguageCode();
-        let language = availableLanguages.find( language => language.name === languageCodeToValidate );
-        let languageToSet = language ? languageCodeToValidate : defaultLanguageCode;
+        const defaultLanguageCode: string = 'en';
+        const localeLanguageCode: string = this.localStorageService.getStringItem( localStorageName.locale );
+        let languageCodeToValidate: string = localeLanguageCode ? localeLanguageCode : this.getLanguageCode();
+        let isValidLanguage: boolean = availableLanguages.some( language => language.name === languageCodeToValidate );
+        let languageToSet: string = isValidLanguage ? languageCodeToValidate : defaultLanguageCode;
 
-        if ( !localeLanguageCode || !language ) {
+        if ( !localeLanguageCode || !isValidLanguage ) {
             this.localStorageService.setItem( localStorageName.locale, languageToSet );
         }
     }
