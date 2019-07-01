@@ -22,7 +22,7 @@ export class DetailComponent extends MappingBaseComponent {
         this.loadCampaignDetails();
     }
 
-    protected handleError( error: Response, errorMessage: string = "" ): void {
+    handleError( error: Response, errorMessage: string = "" ): void {
         super.handleError(error, errorMessage);
         this.fieldMappingItems = null;
         this.doesCampaignExist = false;

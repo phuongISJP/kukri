@@ -1,10 +1,14 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { ApiService, FieldMappingService } from '../../../../app';
+import { ApiService, FieldMappingService, FieldMappingSetting } from '../../../../app';
 import { Observable } from 'rxjs/Observable';
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
         return Observable.of( path );
+    }
+
+    postDataAndExtractResult( path: string, data: any ): Observable<boolean> {
+        return null;
     }
 }
 
@@ -38,4 +42,22 @@ describe( 'FieldMappingService Test', () => {
             }
         )
     } );
+
+    it( 'Method save SHOULD work correctly WHEN called', () => {
+        // given
+        const campaignId: number = 1;
+        const setting: FieldMappingSetting = new FieldMappingSetting();
+        const expected = "expected";
+        spyOn( mockApiService, 'postDataAndExtractResult' ).and.returnValue( Observable.of( expected ) );
+
+        // when
+        const actual = underTest.save( campaignId, setting );
+
+        // then
+        actual.subscribe(
+            data => {
+                expect( data ).toBe( expected );
+            }
+        )
+    });
 } );

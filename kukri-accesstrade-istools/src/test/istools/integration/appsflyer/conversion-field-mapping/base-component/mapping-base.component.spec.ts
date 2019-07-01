@@ -1,14 +1,10 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable } from "rxjs/Observable";
-import { ActivatedRoute } from "@angular/router";
 import { Response, ResponseOptions } from "@angular/http";
+import { ActivatedRoute, Router } from "@angular/router";
+import { Observable } from "rxjs/Observable";
 import { MappingBaseComponent } from "../../../../../../app/istools/";
-import {
-    CampaignService,
-    FieldMappingService,
-    PermissionService
-} from "../../../../../../app/shared/services/";
-import { defaultFieldMapping, FieldMappingSetting } from "../../../../../../app/shared/";
+import { defaultFieldMapping, FieldMappingSetting, FieldMappingSettingItem } from "../../../../../../app/shared/";
+import { CampaignService, FieldMappingService, PermissionService } from "../../../../../../app/shared/services/";
 
 class MockActivatedRoute {
     params: Observable<any> = null;
@@ -28,6 +24,10 @@ class MockFieldMappingService {
     getDefaultFieldMappingSetting() {
 
     }
+
+    save() {
+
+    }
 }
 
 class MockPermissionService {
@@ -41,6 +41,8 @@ class MockFieldMappingSetting {
     }
 }
 
+class MockRouter {}
+
 describe( 'Component: MappingBaseComponent test', () => {
 
     let underTest: MappingBaseComponent;
@@ -49,10 +51,12 @@ describe( 'Component: MappingBaseComponent test', () => {
     const mockFieldMappingService = new MockFieldMappingService();
     const mockPermissionService = new MockPermissionService();
     const mockFieldMappingSetting = new MockFieldMappingSetting();
+    const mockRouter = new MockRouter();
     let mockActivatedParameter: ActivatedRoute;
     let mockCampaignParameter: CampaignService;
     let mockFieldMappingParameter: FieldMappingService;
     let mockPermissionParameter: PermissionService;
+    let mockRouterParameter: Router;
 
 
     beforeEach( () => {
@@ -62,22 +66,26 @@ describe( 'Component: MappingBaseComponent test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: FieldMappingService, useValue: mockFieldMappingService },
                 { provide: PermissionService, useValue: mockPermissionService },
-                { provide: FieldMappingSetting, useValue: mockFieldMappingSetting }
+                { provide: FieldMappingSetting, useValue: mockFieldMappingSetting },
+                { provide: Router, useValue: mockRouter }
             ]
         } )
     } );
 
-    beforeEach( inject( [ ActivatedRoute, CampaignService, FieldMappingService, PermissionService ],
+    beforeEach( inject( [ ActivatedRoute, CampaignService, FieldMappingService, PermissionService, Router ],
         ( activatedRoute: ActivatedRoute,
           campaignService: CampaignService,
           fieldMappingService: FieldMappingService,
-          permissionService: PermissionService ) => {
+          permissionService: PermissionService,
+          router: Router ) => {
 
             mockActivatedParameter = activatedRoute;
             mockCampaignParameter = campaignService;
             mockFieldMappingParameter = fieldMappingService;
             mockPermissionParameter = permissionService;
-            underTest = new MappingBaseComponent( activatedRoute, campaignService, fieldMappingService, permissionService )
+            mockPermissionParameter = permissionService;
+            mockRouterParameter = router;
+            underTest = new MappingBaseComponent( activatedRoute, campaignService, fieldMappingService, permissionService, router )
         }
     ) );
 
@@ -86,7 +94,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         spyOn( mockPermissionParameter, 'hasPermission' ).and.returnValue( Observable.of( true ) );
 
         // when
-        underTest = new MappingBaseComponent( mockActivatedParameter, mockCampaignParameter, mockFieldMappingParameter, mockPermissionParameter );
+        underTest = new MappingBaseComponent( mockActivatedParameter, mockCampaignParameter, mockFieldMappingParameter, mockPermissionParameter, mockRouterParameter );
 
         // then
         expect( mockPermissionParameter.hasPermission ).toHaveBeenCalled();
@@ -177,7 +185,59 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.fieldMappingItems ).toBe( null );
     } );
+
+    it( 'Method resetSeparatorAndTargetIndexIfItemIsNotSplitable SHOULD work correctly WHEN called', () => {
+        // given
+        const setting: FieldMappingSetting = new FieldMappingSetting();
+        setting.productCategoryId = new FieldMappingSettingItem('productCategoryId', true, '|', 0);
+        setting.productId = new FieldMappingSettingItem('productId', false, '+', 10);
+
+        // when
+        underTest.resetSeparatorAndTargetIndexIfItemIsNotSplitable(setting);
+
+        // then
+        assertFieldMappingSetting(setting.productCategoryId, 'productCategoryId', true, '|', 0);
+        assertFieldMappingSetting(setting.productId, 'productId', false, null, null);
+    } );
+
+    it( 'Method submitFieldMapping SHOULD move to detail page WHEN no error occurred', () => {
+        // given
+        underTest.fieldMappingItems = new FieldMappingSetting();
+        spyOn( underTest, 'resetSeparatorAndTargetIndexIfItemIsNotSplitable' ).and.stub();
+        spyOn( underTest, 'moveToDetailPage' ).and.stub();
+        spyOn( mockFieldMappingService, 'save' ).and.returnValue( Observable.of( null ) );
+
+        // when
+        underTest.submitFieldMapping();
+
+        // then
+        expect( underTest.resetSeparatorAndTargetIndexIfItemIsNotSplitable ).toHaveBeenCalled();
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.moveToDetailPage ).toHaveBeenCalled();
+    });
+
+    it( 'Method submitFieldMapping SHOULD handle error WHEN an error occurred', () => {
+        // given
+        underTest.fieldMappingItems = new FieldMappingSetting();
+        spyOn( underTest, 'resetSeparatorAndTargetIndexIfItemIsNotSplitable' ).and.stub();
+        spyOn( mockFieldMappingService, 'save' ).and.returnValue( Observable.throw( "error" ) );
+        spyOn( underTest, 'handleError' ).and.stub();
+
+        // when
+        underTest.submitFieldMapping();
+
+        // then
+        expect( underTest.resetSeparatorAndTargetIndexIfItemIsNotSplitable ).toHaveBeenCalled();
+        expect( underTest.handleError ).toHaveBeenCalled();
+    });
 } );
+
+function assertFieldMappingSetting( settingItem: FieldMappingSettingItem, expectedValue: string, expectedIsSplit: boolean, expectedSeparator: string, expectedTargetIndex: number ): void {
+    expect( settingItem.value ).toBe( expectedValue );
+    expect( settingItem.isSplit ).toBe( expectedIsSplit );
+    expect( settingItem.separator ).toBe( expectedSeparator );
+    expect( settingItem.targetIndex ).toBe( expectedTargetIndex );
+}
 
 function createErrorResponse( errorMessage: string ): Response {
     return new Response( new ResponseOptions( { body: `{"errorMessage": "${errorMessage}"}` } ) )

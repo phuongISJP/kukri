@@ -66,7 +66,7 @@ export class MappingBaseComponent {
         this.fieldMappingService.save( this.campaignId, this.fieldMappingItems ).subscribe(
             () => {
                 this.isLoading = false;
-                this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route });
+                this.moveToDetailPage();
             },
             error => {
                 this.handleError(error);
@@ -74,7 +74,11 @@ export class MappingBaseComponent {
         );
     }
 
-    protected resetSeparatorAndTargetIndexIfItemIsNotSplitable( setting: FieldMappingSetting ) {
+    moveToDetailPage() {
+        this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route });
+    }
+
+    resetSeparatorAndTargetIndexIfItemIsNotSplitable( setting: FieldMappingSetting ) {
         Object.keys( setting ).forEach( key => {
             const item: FieldMappingSettingItem = setting[key];
             if ( !item.isSplit ) {
@@ -89,7 +93,7 @@ export class MappingBaseComponent {
         this.errorMessage = "";
     }
 
-    protected handleError( error: Response, errorMessage: string = "" ): void {
+    handleError( error: Response, errorMessage: string = "" ): void {
         this.errorMessage = `${errorMessage} Please try again. <br><br>${error.text()}`;
         this.isLoading = false;
     }
