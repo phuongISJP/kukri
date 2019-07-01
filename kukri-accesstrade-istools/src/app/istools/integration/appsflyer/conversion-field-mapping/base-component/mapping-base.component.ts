@@ -33,7 +33,7 @@ export class MappingBaseComponent {
                     .subscribe( ( campaignName: string ) => {
                             this.campaignName = campaignName;
                             if ( this.isNew ) {
-                                this.fieldMappingItems = defaultFieldMapping;
+                                this.fieldMappingItems = this.getDefaultFieldMapping();
                             } else {
                                 this.setFieldMappingItems();
                             }
@@ -43,6 +43,10 @@ export class MappingBaseComponent {
                         } )
             }
         )
+    }
+
+    getDefaultFieldMapping() {
+        return Object.assign( {}, defaultFieldMapping );
     }
 
     setFieldMappingItems(): void {

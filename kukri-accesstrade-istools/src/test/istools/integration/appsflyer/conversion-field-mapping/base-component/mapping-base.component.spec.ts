@@ -107,6 +107,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         mockActivatedParameter.params = Observable.of( urlParams );
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( Observable.of( 'campaignName' ) );
         spyOn( underTest, 'setFieldMappingItems' ).and.stub();
+        spyOn( underTest, 'getDefaultFieldMapping' ).and.returnValue(defaultFieldMapping);
 
         // when
         underTest.loadCampaignDetails();
@@ -117,7 +118,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.errorMessage ).toBe( '' );
         expect( underTest.campaignName ).toBe( 'campaignName' );
         expect( underTest.campaignId ).toBe( 123 );
-        expect( underTest.fieldMappingItems ).toBe( defaultFieldMapping );
+        expect( underTest.fieldMappingItems ).toEqual( defaultFieldMapping );
         expect( underTest.setFieldMappingItems ).not.toHaveBeenCalled();
     } );
 
