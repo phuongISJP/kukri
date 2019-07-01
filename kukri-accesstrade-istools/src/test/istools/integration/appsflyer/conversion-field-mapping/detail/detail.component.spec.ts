@@ -5,23 +5,12 @@ import { DetailComponent } from "../../../../../../app/istools/integration/";
 import { CampaignService, FieldMappingService, PermissionService } from "../../../../../../app/shared/services/";
 
 class MockActivatedRoute {
-    params: Observable<any> = null;
 }
 
 class MockCampaignService {
-    getCampaignName() {
-
-    }
 }
 
 class MockFieldMappingService {
-    getFieldMappingSetting() {
-
-    }
-
-    getFieldMappingSettingDefault() {
-
-    }
 }
 
 class MockPermissionService {
@@ -30,7 +19,8 @@ class MockPermissionService {
     }
 }
 
-class MockRouter {}
+class MockRouter {
+}
 
 describe( 'Component: DetailComponent test', () => {
     let underTest: DetailComponent;

@@ -5,23 +5,12 @@ import { NewComponent } from "../../../../../../app/istools/integration/";
 import { CampaignService, FieldMappingService, PermissionService } from "../../../../../../app/shared/services/";
 
 class MockActivatedRoute {
-    params: Observable<any> = null;
 }
 
 class MockCampaignService {
-    getCampaignName() {
-
-    }
 }
 
 class MockFieldMappingService {
-    getFieldMappingSetting() {
-
-    }
-
-    getFieldMappingSettingDefault() {
-
-    }
 }
 
 class MockPermissionService {
@@ -30,32 +19,34 @@ class MockPermissionService {
     }
 }
 
-class MockRouter {}
+class MockRouter {
+}
 
 describe( 'Component: NewComponent test', () => {
     let underTest: NewComponent;
-    const mockActi vatedRoute = new MockActivatedRoute();
+    const mockActivatedRoute = new MockActivatedRoute();
     const mockCampaignService = new MockCampaignService();
     const mockFieldMappingService = new MockFieldMappingService();
     const mockPermissionService = new MockPermissionService();
+    const mockRouter = new MockRouter();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [ NewComponent,
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
-               { provide: CampaignService, useValue: mockCampaignService },
+                { provide: CampaignService, useValue: mockCampaignService },
                 { provide: FieldMappingService, useValue: mockFieldMappingService },
-                { provid: PermissionService, useValue: mockPermissionService },
-                { provide: Router, useValue: mockPermissionService },
+                { provide: PermissionService, useValue: mockPermissionService },
+                { provide: Router, useValue: mockRouter }
             ]
         } );
     } );
 
-    beforeEach( inject( [ NewComponent ], ( component: NewComponent ) => {
-        uderTest = component;
+    beforeEach( inject( [ NewComponent ], ( newComponent: NewComponent ) => {
+        underTest = newComponent;
     }) );
 
-    it( 'Method ngOnInit HOULD call ladCampaignDetails method WHEN called', () => {
+    it( 'Method ngOnInit SHOULD call ladCampaignDetails method WHEN called', () => {
         // given
        spyOn( underTest, 'loadCampaignDetails' ).and.stub();
 

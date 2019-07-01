@@ -5,23 +5,12 @@ import { EditComponent } from "../../../../../../app/istools/integration/";
 import { CampaignService, FieldMappingService, PermissionService } from "../../../../../../app/shared/services/";
 
 class MockActivatedRoute {
-    params: Observable<any> = null;
 }
 
 class MockCampaignService {
-    getCampaignName() {
-
-    }
 }
 
 class MockFieldMappingService {
-    getFieldMappingSetting() {
-
-    }
-
-    getFieldMappingSettingDefault() {
-
-    }
 }
 
 class MockPermissionService {
@@ -30,7 +19,8 @@ class MockPermissionService {
     }
 }
 
-class MockRouter { }
+class MockRouter {
+}
 
 describe( 'Component: EditComponent test', () => {
     let underTest: EditComponent;
@@ -38,6 +28,7 @@ describe( 'Component: EditComponent test', () => {
     const mockCampaignService = new MockCampaignService();
     const mockFieldMappingService = new MockFieldMappingService();
     const mockPermissionService = new MockPermissionService();
+    const mockRouter = new MockRouter();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -46,7 +37,7 @@ describe( 'Component: EditComponent test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: FieldMappingService, useValue: mockFieldMappingService },
                 { provide: PermissionService, useValue: mockPermissionService },
-                { provide: Router, useValue: mockPermissionService },
+                { provide: Router, useValue: mockRouter }
             ]
         });
     });
