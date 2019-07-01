@@ -84,11 +84,11 @@ export class LocalizationService {
      * Validate locale language and set language code to locale if locale or navigator have other than supportive language
      */
     setSupportedLanguageIfNecessary(): void {
-        const defaultLanguage: string = 'en';
         const localStorageLanguage: string = this.localStorageService.getStringItem( localStorageName.locale );
-        let languageToValidate: string = localStorageLanguage ? localStorageLanguage : this.getBrowserLanguage();
-        let isSupportedLanguage: boolean = availableLanguages.some( language => language.name === languageToValidate );
-        let languageToSet: string = isSupportedLanguage ? languageToValidate : defaultLanguage;
+        const languageToValidate: string = localStorageLanguage ? localStorageLanguage : this.getBrowserLanguage();
+        const isSupportedLanguage: boolean = availableLanguages.some( language => language.name === languageToValidate );
+        const defaultLanguage: string = 'en';
+        const languageToSet: string = isSupportedLanguage ? languageToValidate : defaultLanguage;
 
         if ( !localStorageLanguage || !isSupportedLanguage ) {
             this.localStorageService.setItem( localStorageName.locale, languageToSet );
