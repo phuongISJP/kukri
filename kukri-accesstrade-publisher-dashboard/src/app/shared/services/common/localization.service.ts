@@ -61,10 +61,7 @@ export class LocalizationService {
      * Init language setting
      */
     init(): void {
-        if ( !this.localStorageService.getStringItem( localStorageName.locale ) ) {
-            this.localStorageService.setItem( localStorageName.locale, navigator.language.split( languageCodeSeparator )[0] );
-        }
-
+        this.setSupportedLanguageIfNecessary();
         this.translateService.use( this.localStorageService.getStringItem( localStorageName.locale ) );
     }
 
@@ -81,5 +78,27 @@ export class LocalizationService {
         }
 
         return availableLanguages.find( language => language.name === currentLanguageCode ).value.toString();
+    }
+
+    /**
+     * Validate locale language and set language code to locale if locale or navigator have other than supportive language
+     */
+    setSupportedLanguageIfNecessary(): void {
+        const localStorageLanguage: string = this.localStorageService.getStringItem( localStorageName.locale );
+        const languageToValidate: string = localStorageLanguage ? localStorageLanguage : this.getBrowserLanguage();
+        const isSupportedLanguage: boolean = availableLanguages.some( language => language.name === languageToValidate );
+        const defaultLanguage: string = 'en';
+        const languageToSet: string = isSupportedLanguage ? languageToValidate : defaultLanguage;
+
+        if ( !localStorageLanguage || !isSupportedLanguage ) {
+            this.localStorageService.setItem( localStorageName.locale, languageToSet );
+        }
+    }
+
+    /**
+     * Visible for testing.
+     */
+    getBrowserLanguage(): string {
+        return navigator.language.split( languageCodeSeparator )[0];
     }
 }
