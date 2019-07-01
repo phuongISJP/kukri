@@ -38,7 +38,7 @@ describe( 'LocalizationService Test', () => {
     it( 'Method init SHOULD call correct methods WHEN called', () => {
         // given
         const languageCode: string = 'vi';
-        spyOn( underTest, 'validateAndSetSupportiveLanguage' );
+        spyOn( underTest, 'setSupportedLanguageIfNecessary' );
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( languageCode );
         spyOn( mockTranslateService, 'use' );
 
@@ -47,71 +47,71 @@ describe( 'LocalizationService Test', () => {
 
         // then
         expect( mockLocalStorageService.getStringItem ).toHaveBeenCalled();
-        expect( underTest.validateAndSetSupportiveLanguage ).toHaveBeenCalled();
+        expect( underTest.setSupportedLanguageIfNecessary ).toHaveBeenCalled();
         expect( mockTranslateService.use ).toHaveBeenCalledWith( languageCode );
     } );
 
-    it( 'Method validateAndSetSupportiveLanguage SHOULD not call setItem of localStorageService WHEN locale have supportive language code', () => {
+    it( 'Method setSupportedLanguageIfNecessary SHOULD not call setItem of localStorageService WHEN locale have supported language code', () => {
         // given
         const languageCode: string = 'ja';
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( languageCode );
         spyOn( mockLocalStorageService, 'setItem' );
-        spyOn( underTest, 'getLanguageCode' );
+        spyOn( underTest, 'getBrowserLanguage' );
 
         // when
-        underTest.validateAndSetSupportiveLanguage();
+        underTest.setSupportedLanguageIfNecessary();
 
         // then
         expect( mockLocalStorageService.getStringItem ).toHaveBeenCalled();
         expect( mockLocalStorageService.setItem ).not.toHaveBeenCalled();
-        expect( underTest.getLanguageCode ).not.toHaveBeenCalled();
+        expect( underTest.getBrowserLanguage ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method validateAndSetSupportiveLanguage SHOULD call setItem of localStorageService for default language code WHEN locale have other than supportive language code', () => {
+    it( 'Method setSupportedLanguageIfNecessary SHOULD call setItem of localStorageService for default language code WHEN locale have other than supported language code', () => {
         // given
         const languageCode: string = 'uk';
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( languageCode );
         spyOn( mockLocalStorageService, 'setItem' );
-        spyOn( underTest, 'getLanguageCode' );
+        spyOn( underTest, 'getBrowserLanguage' );
 
         // when
-        underTest.validateAndSetSupportiveLanguage();
+        underTest.setSupportedLanguageIfNecessary();
 
         // then
         expect( mockLocalStorageService.getStringItem ).toHaveBeenCalled();
         expect( mockLocalStorageService.setItem ).toHaveBeenCalledWith( locale, defaultLanguageCode );
-        expect( underTest.getLanguageCode ).not.toHaveBeenCalled();
+        expect( underTest.getBrowserLanguage ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method validateAndSetSupportiveLanguage SHOULD call setItem of localStorageService WHEN locale does not have language code and navigator have supportive language code', () => {
+    it( 'Method setSupportedLanguageIfNecessary SHOULD call setItem of localStorageService WHEN locale does not have language code and navigator have supported language code', () => {
         // given
         const languageCode: string = 'vi';
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( null );
         spyOn( mockLocalStorageService, 'setItem' );
-        spyOn( underTest, 'getLanguageCode' ).and.returnValue( languageCode );
+        spyOn( underTest, 'getBrowserLanguage' ).and.returnValue( languageCode );
 
         // when
-        underTest.validateAndSetSupportiveLanguage();
+        underTest.setSupportedLanguageIfNecessary();
 
         // then
         expect( mockLocalStorageService.getStringItem ).toHaveBeenCalled();
         expect( mockLocalStorageService.setItem ).toHaveBeenCalledWith( locale, languageCode );
-        expect( underTest.getLanguageCode ).toHaveBeenCalled();
+        expect( underTest.getBrowserLanguage ).toHaveBeenCalled();
     } );
 
-    it( 'Method validateAndSetSupportiveLanguage SHOULD call setItem of localStorageService WHEN locale does not have language code and navigator also does not have supportive language code', () => {
+    it( 'Method setSupportedLanguageIfNecessary SHOULD call setItem of localStorageService WHEN locale does not have language code and navigator also does not have supported language code', () => {
         // given
         const languageCode: string = 'vn';
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( null );
         spyOn( mockLocalStorageService, 'setItem' );
-        spyOn( underTest, 'getLanguageCode' ).and.returnValue( languageCode );
+        spyOn( underTest, 'getBrowserLanguage' ).and.returnValue( languageCode );
 
         // when
-        underTest.validateAndSetSupportiveLanguage();
+        underTest.setSupportedLanguageIfNecessary();
 
         // then
         expect( mockLocalStorageService.getStringItem ).toHaveBeenCalled();
         expect( mockLocalStorageService.setItem ).toHaveBeenCalledWith( locale, defaultLanguageCode );
-        expect( underTest.getLanguageCode ).toHaveBeenCalled();
+        expect( underTest.getBrowserLanguage ).toHaveBeenCalled();
     } );
 } );

@@ -61,7 +61,7 @@ export class LocalizationService {
      * Init language setting
      */
     init(): void {
-        this.validateAndSetSupportiveLanguage();
+        this.setSupportedLanguageIfNecessary();
         this.translateService.use( this.localStorageService.getStringItem( localStorageName.locale ) );
     }
 
@@ -83,14 +83,14 @@ export class LocalizationService {
     /**
      * Validate locale language and set language code to locale if locale or navigator have other than supportive language
      */
-    validateAndSetSupportiveLanguage(): void {
-        const defaultLanguageCode: string = 'en';
-        const localeLanguageCode: string = this.localStorageService.getStringItem( localStorageName.locale );
-        let languageCodeToValidate: string = localeLanguageCode ? localeLanguageCode : this.getLanguageCode();
-        let isValidLanguage: boolean = availableLanguages.some( language => language.name === languageCodeToValidate );
-        let languageToSet: string = isValidLanguage ? languageCodeToValidate : defaultLanguageCode;
+    setSupportedLanguageIfNecessary(): void {
+        const defaultLanguage: string = 'en';
+        const localStorageLanguage: string = this.localStorageService.getStringItem( localStorageName.locale );
+        let languageToValidate: string = localStorageLanguage ? localStorageLanguage : this.getBrowserLanguage();
+        let isSupportedLanguage: boolean = availableLanguages.some( language => language.name === languageToValidate );
+        let languageToSet: string = isSupportedLanguage ? languageToValidate : defaultLanguage;
 
-        if ( !localeLanguageCode || !isValidLanguage ) {
+        if ( !localStorageLanguage || !isSupportedLanguage ) {
             this.localStorageService.setItem( localStorageName.locale, languageToSet );
         }
     }
@@ -98,7 +98,7 @@ export class LocalizationService {
     /**
      * Visible for testing.
      */
-    getLanguageCode(): string {
+    getBrowserLanguage(): string {
         return navigator.language.split( languageCodeSeparator )[0];
     }
 }
