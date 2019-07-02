@@ -15,6 +15,6 @@ export class FieldMappingService {
     }
 
     public save( campaignId: number, setting: FieldMappingSetting ): Observable<boolean> {
-        return this.apiService.postDataAndExtractResult( `/v1/integration/field-mapping/save/${campaignId}`, setting );
+        return this.apiService.postDataAndExtractResult( `/v1/integration/field-mapping/save`, {campaignId, setting } );
     }
 }

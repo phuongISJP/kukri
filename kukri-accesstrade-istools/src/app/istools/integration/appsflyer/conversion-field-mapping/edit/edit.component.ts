@@ -12,7 +12,7 @@ import { MappingBaseComponent } from "../base-component/mapping-base.component";
 } )
 
 export class EditComponent extends MappingBaseComponent {
-    private buttonName: string = 'Update';
+    buttonName: string = 'Update';
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService, protected router: Router ) {
         super( route, campaignService, fieldMappingService, permissionService, router );

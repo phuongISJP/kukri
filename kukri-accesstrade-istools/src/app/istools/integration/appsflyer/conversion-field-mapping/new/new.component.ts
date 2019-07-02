@@ -8,7 +8,7 @@ import { MappingBaseComponent } from "../base-component/mapping-base.component";
 } )
 
 export class NewComponent extends MappingBaseComponent {
-    private buttonName: string = 'Create';
+    buttonName: string = 'Create';
     isNew: boolean = true;
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService, protected router: Router ) {
