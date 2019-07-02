@@ -335,7 +335,7 @@ export class GoogleChartsService {
 
         data.unshift( [chartMajorAxis, chartSeriesName] );
 
-        const options: any = googleChartsPieChart.options;
+        let options: any = googleChartsPieChart.options;
         this.setPieChartOptions( options );
 
         return {
@@ -750,13 +750,7 @@ export class GoogleChartsService {
      * Visible for testing.
      */
     calculateChartAreaSideSize( maxValue: number, isColumnPercentageType: boolean ): number {
-        let maxValueLength = 0;
-        if ( maxValue > 0 && maxValue < 1 ) {
-            maxValueLength = maxValue.toString().split(".")[1].length;
-        } else {
-            maxValueLength = maxValue.toFixed(0).toString().length;
-        }
-
+        let maxValueLength = maxValue.toString().replace("\.", '').length;
         if( isColumnPercentageType ) {
             return googleChartsChartAreaPercentageColumnSideSize;
         } else {
@@ -819,10 +813,7 @@ export class GoogleChartsService {
      * Visible for testing.
      */
     getSeriesName( seriesName: string ): string {
-        if ( this.isSmartPhoneWidth() ) {
-            return '';
-        }
-        return seriesName;
+        return this.isSmartPhoneWidth() ? '' : seriesName;
     }
 
     /**

@@ -59,9 +59,11 @@ describe('GoogleChartsService Test', () => {
               ],
               chartArea: {
                   left: 0,
-                  right: 0}};
-      const defualtLeftSize = 11;
-      const defualtRightSize = 22;
+                  right: 0
+              }
+      };
+      const defaultLeftSize = 11;
+      const defaultRightSize = 22;
       const isColumnPercentageType = false;
       const isComparisonColumnPercentageType = false;
       const smartPhoneSize = 99;
@@ -69,7 +71,7 @@ describe('GoogleChartsService Test', () => {
       spyOn( underTest, 'calculateChartAreaSideSize' ).and.returnValue( smartPhoneSize );
 
       // when
-      underTest.setComboChartArea( options, defualtLeftSize, isColumnPercentageType, defualtRightSize, isComparisonColumnPercentageType );
+      underTest.setComboChartArea( options, defaultLeftSize, isColumnPercentageType, defaultRightSize, isComparisonColumnPercentageType );
 
       // then
       expect( options.chartArea.left ).toBe( smartPhoneSize );
@@ -92,19 +94,21 @@ describe('GoogleChartsService Test', () => {
               ],
               chartArea: {
                   left: 0,
-                  right: 0}};
-      const defualtLeftSize = 11;
-      const defualtRightSize = 22;
+                  right: 0
+              }
+      };
+      const defaultLeftSize = 11;
+      const defaultRightSize = 22;
       const isColumnPercentageType = false;
       const isComparisonColumnPercentageType = false;
       spyOn( underTest, 'isSmartPhoneWidth' ).and.returnValue( false );
 
       // when
-      underTest.setComboChartArea( options, defualtLeftSize, isColumnPercentageType, defualtRightSize, isComparisonColumnPercentageType );
+      underTest.setComboChartArea( options, defaultLeftSize, isColumnPercentageType, defaultRightSize, isComparisonColumnPercentageType );
 
       // then
-      expect( options.chartArea.left ).toBe( defualtLeftSize );
-      expect( options.chartArea.right ).toBe( defualtRightSize );
+      expect( options.chartArea.left ).toBe( defaultLeftSize );
+      expect( options.chartArea.right ).toBe( defaultRightSize );
   });
   
   it('Method calculateChartAreaSideSize SHOULD return size for percentage WHEN column is percentage type', () => {
@@ -128,7 +132,7 @@ describe('GoogleChartsService Test', () => {
       let actual = underTest.calculateChartAreaSideSize( maxValue, isColumnPercentageType );
 
       // then
-      expect( actual ).toBe( 90 );
+      expect( actual ).toBe( 100 );
   });
   
   it('Method calculateChartAreaSideSize SHOULD return size calculated from max value WHEN max value is greater than one', () => {
@@ -140,12 +144,12 @@ describe('GoogleChartsService Test', () => {
       let actual = underTest.calculateChartAreaSideSize( maxValue, isColumnPercentageType );
 
       // then
-      expect( actual ).toBe( 100 );
+      expect( actual ).toBe( 120 );
   });
 
   it('Method calculateChartAreaSideSize SHOULD return size calculated from max value WHEN max value digits is less than 2', () => {
       // given
-      const maxValue = 9.12;
+      const maxValue = 9.1;
       const isColumnPercentageType = false;
 
       // when
@@ -162,7 +166,8 @@ describe('GoogleChartsService Test', () => {
                   bottom: googleChartsPieChartAreaBottomForPC,
                   right: googleChartsPieChartAreaRightForPC,
                   width: '10%',
-                  height: '10%'},
+                  height: '10%'
+              },
               legend: {
                   textStyle: {
                       fontSize: googleChartsPieChartLegendTextFontSize
@@ -185,13 +190,14 @@ describe('GoogleChartsService Test', () => {
   it('Method setPieChartOptions SHOULD set default setting to options WHEN window width is not smart phone', () => {
       // given
       const width = '99%';
-      const heigth = '88%';
+      const height = '88%';
       let options = {
               chartArea: {
                   bottom: 0,
                   right: 0,
                   width: width,
-                  height: heigth},
+                  height: height
+              },
               legend: {
                   textStyle: {
                       fontSize: googleChartsPieChartLegendTextFontSizeForSmartPhone
@@ -217,7 +223,8 @@ describe('GoogleChartsService Test', () => {
               vAxes: [{
                   viewWindow: {
                       max: 999
-                  }}],
+                  }
+              }],
               chartArea: {
                   left: 11,
                   right: 22
@@ -249,7 +256,8 @@ describe('GoogleChartsService Test', () => {
               vAxes: [{
                   viewWindow: {
                       max: 999
-                  }}],
+                  }
+              }],
               chartArea: {
                   left: 11,
                   right: 22
@@ -277,7 +285,9 @@ describe('GoogleChartsService Test', () => {
       let options = {
               chartArea: {
                   left: 0,
-                  right: 0}};
+                  right: 0
+              }
+      };
       spyOn( underTest, 'isSmartPhoneWidth' ).and.returnValue( true );
 
       // when
@@ -293,7 +303,9 @@ describe('GoogleChartsService Test', () => {
       let options = {
               chartArea: {
                   left: 0,
-                  right: 0}};
+                  right: 0
+              }
+      };
       spyOn( underTest, 'isSmartPhoneWidth' ).and.returnValue( false );
 
       // when

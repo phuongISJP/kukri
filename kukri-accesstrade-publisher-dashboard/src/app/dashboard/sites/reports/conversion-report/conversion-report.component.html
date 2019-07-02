@@ -81,7 +81,7 @@
             </div>
 
         </div>
-        <div class="panel-body">
+        <div class="panel-body table-responsive">
           <div *ngIf="!isFailed && currentPageData && currentPageData.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
           <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
           <table *ngIf="currentPageData && currentPageData.length > 0" class="table table-hover">
