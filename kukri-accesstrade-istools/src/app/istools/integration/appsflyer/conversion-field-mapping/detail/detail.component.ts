@@ -17,7 +17,6 @@ export class DetailComponent extends MappingBaseComponent {
         super( route, campaignService, fieldMappingService, permissionService, router );
     }
 
-
     ngOnInit() {
         this.loadCampaignDetails();
     }

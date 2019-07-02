@@ -187,14 +187,14 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.fieldMappingItems ).toBe( null );
     } );
 
-    it( 'Method resetSeparatorAndTargetIndexIfItemIsNotSplitable SHOULD work correctly WHEN called', () => {
+    it( 'Method resetSeparatorAndTargetIndexIfItemIsNotSplittable SHOULD work correctly WHEN called', () => {
         // given
         const setting: FieldMappingSetting = new FieldMappingSetting();
         setting.productCategoryId = new FieldMappingSettingItem('productCategoryId', true, '|', 0);
         setting.productId = new FieldMappingSettingItem('productId', false, '+', 10);
 
         // when
-        underTest.resetSeparatorAndTargetIndexIfItemIsNotSplitable(setting);
+        underTest.resetSeparatorAndTargetIndexIfItemIsNotSplittable(setting);
 
         // then
         assertFieldMappingSetting(setting.productCategoryId, 'productCategoryId', true, '|', 0);
@@ -204,7 +204,7 @@ describe( 'Component: MappingBaseComponent test', () => {
     it( 'Method submitFieldMapping SHOULD move to detail page WHEN no error occurred', () => {
         // given
         underTest.fieldMappingItems = new FieldMappingSetting();
-        spyOn( underTest, 'resetSeparatorAndTargetIndexIfItemIsNotSplitable' ).and.stub();
+        spyOn( underTest, 'resetSeparatorAndTargetIndexIfItemIsNotSplittable' ).and.stub();
         spyOn( underTest, 'moveToDetailPage' ).and.stub();
         spyOn( mockFieldMappingService, 'save' ).and.returnValue( Observable.of( null ) );
 
@@ -212,7 +212,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         underTest.submitFieldMapping();
 
         // then
-        expect( underTest.resetSeparatorAndTargetIndexIfItemIsNotSplitable ).toHaveBeenCalled();
+        expect( underTest.resetSeparatorAndTargetIndexIfItemIsNotSplittable ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.moveToDetailPage ).toHaveBeenCalled();
     });
@@ -220,7 +220,7 @@ describe( 'Component: MappingBaseComponent test', () => {
     it( 'Method submitFieldMapping SHOULD handle error WHEN an error occurred', () => {
         // given
         underTest.fieldMappingItems = new FieldMappingSetting();
-        spyOn( underTest, 'resetSeparatorAndTargetIndexIfItemIsNotSplitable' ).and.stub();
+        spyOn( underTest, 'resetSeparatorAndTargetIndexIfItemIsNotSplittable' ).and.stub();
         spyOn( mockFieldMappingService, 'save' ).and.returnValue( Observable.throw( "error" ) );
         spyOn( underTest, 'handleError' ).and.stub();
 
@@ -228,7 +228,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         underTest.submitFieldMapping();
 
         // then
-        expect( underTest.resetSeparatorAndTargetIndexIfItemIsNotSplitable ).toHaveBeenCalled();
+        expect( underTest.resetSeparatorAndTargetIndexIfItemIsNotSplittable ).toHaveBeenCalled();
         expect( underTest.handleError ).toHaveBeenCalled();
     });
 } );

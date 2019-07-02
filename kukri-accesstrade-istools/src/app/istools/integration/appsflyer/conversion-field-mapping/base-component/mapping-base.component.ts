@@ -66,7 +66,7 @@ export class MappingBaseComponent {
 
     submitFieldMapping() {
         this.isLoading = true;
-        this.resetSeparatorAndTargetIndexIfItemIsNotSplitable( this.fieldMappingItems );
+        this.resetSeparatorAndTargetIndexIfItemIsNotSplittable( this.fieldMappingItems );
         this.fieldMappingService.save( this.campaignId, this.fieldMappingItems ).subscribe(
             () => {
                 this.isLoading = false;
@@ -82,7 +82,7 @@ export class MappingBaseComponent {
         this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route });
     }
 
-    resetSeparatorAndTargetIndexIfItemIsNotSplitable( setting: FieldMappingSetting ) {
+    resetSeparatorAndTargetIndexIfItemIsNotSplittable( setting: FieldMappingSetting ) {
         Object.keys( setting ).forEach( key => {
             const item: FieldMappingSettingItem = setting[key];
             if ( !item.isSplit ) {
