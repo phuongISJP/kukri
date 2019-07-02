@@ -103,11 +103,7 @@ export class PublisherOnboardingEmailComponent {
             ( responseData: any[] ) => {
                 this.countries = responseData[countriesIndex];
                 if ( !responseData[isAllCountryDataAccessPermittedIndex] ) {
-                    this.countries.forEach( country => {
-                        if ( country.code == this.countryCode ) {
-                            this.countries = [country];
-                        }
-                    });
+                    this.countries = [];
                 }
                 this.isLoading = false;
             },

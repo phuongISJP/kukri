@@ -238,7 +238,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         expect( mockCountryService.getCountries ).toHaveBeenCalled();
         expect( mockPermissionService.isAllCountryDataAccessPermitted ).toHaveBeenCalled();
 
-        expect( underTest.countries ).toEqual( [Object( { code: 'SG', name: 'Singapore', zoneId: 'Asia/Singapore' })] );
+        expect( underTest.countries ).toEqual( [] );
     });
 
     it( 'Method getCountries SHOULD true on failed WHEN error occured', () => {
