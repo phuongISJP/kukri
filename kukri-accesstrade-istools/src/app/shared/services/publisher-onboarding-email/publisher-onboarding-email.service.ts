@@ -22,6 +22,6 @@ export class PublisherOnboardingEmailService {
     updateOnboardingEmailDeliveryBy( countryCode: string, onboardingType: PublisherOnboardingEmailType, isDeliveryEnabled: boolean ): Observable<boolean> {
         let updateDelivery: PublisherOnboardingEmailUpdateDelivery =
             new PublisherOnboardingEmailUpdateDelivery( countryCode, onboardingType, isDeliveryEnabled );
-        return this.apiService.putDataAndExtractResult( '/v1/staff/publisher-onboarding-email/update/delivery', updateDelivery );
+        return this.apiService.putDataAndExtractResult( '/v1/staff/publisher-onboarding-email/delivery', updateDelivery );
     }
 }
