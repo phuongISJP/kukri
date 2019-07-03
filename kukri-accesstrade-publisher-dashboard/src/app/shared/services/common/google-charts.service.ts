@@ -50,6 +50,9 @@ import { BaseReport } from '../../models/reports/base-report.model';
 
 @Injectable()
 export class GoogleChartsService {
+    private googleChartsChartAreaMinimumLength: number = 2;
+    private googleChartsChartAreaSideSizeMultiplier: number = 10;
+
     constructor( private percentPipe: PercentPipe, private momentService: MomentService, private localizationService: LocalizationService) { }
 
     /**
@@ -754,10 +757,10 @@ export class GoogleChartsService {
         if( isColumnPercentageType ) {
             return googleChartsChartAreaPercentageColumnSideSize;
         } else {
-            if ( maxValueLength < 2 ) {
+            if ( maxValueLength < this.googleChartsChartAreaMinimumLength ) {
                 return googleChartsChartAreaMinimumSideSize;
             } else {
-                return maxValueLength * 10;
+                return maxValueLength * this.googleChartsChartAreaSideSizeMultiplier;
             }
         }
     }
@@ -827,16 +830,10 @@ export class GoogleChartsService {
      * Visible for testing.
      */
     getColumnMaxValuesByColumnIndex( report: any[][], columnIndexes: number[] ): number[] {
-        let columnMaxValues: number[] = new Array( report.length );
-        for ( let i: number = 0; i < report.length; i++ ) {
-            columnMaxValues[ i ] = 0;
-            for ( let columnIndex of columnIndexes ) {
-                 if ( !isNaN( report[ i ][ columnIndex ] ) && columnMaxValues[ i ] < report[ i ][ columnIndex ] ) {
-                     columnMaxValues[ i ] = report[ i ][ columnIndex ];
-                }
-            }
-        }
-        return columnMaxValues;
+        return report.map(
+                item => Math.max.apply( Math, columnIndexes
+                            .filter(index => !isNaN(item[index]))
+                                    .map(index => item[index])));
     }
 
     private stripMultiHtmlWrapper( report: any ): string[][] {
