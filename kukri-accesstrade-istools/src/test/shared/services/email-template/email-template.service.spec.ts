@@ -4,8 +4,8 @@ import { Assert } from '../../../assert';
 
 import {
     ApiService,
-    PublisherOnboardingEmailService,
-    PublisherOnboardingEmailType
+    EmailTemplateService,
+    EmailTemplateType
 } from '../../../../app';
 
 class MockApiService {
@@ -18,30 +18,30 @@ class MockApiService {
     }
 }
 
-describe('PublisherOnboardingEmailService Test', () => {
-    let underTest: PublisherOnboardingEmailService;
+describe('EmailTemplateService Test', () => {
+    let underTest: EmailTemplateService;
     let mockApiService = new MockApiService();
     const countryCode = "ID";
-    const onboardingTypeWelcome = PublisherOnboardingEmailType.PUBLISHER_ONBOARDING_WELCOME;
+    const publisherOnboardingWelcome = EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME;
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            providers: [PublisherOnboardingEmailService,
+            providers: [EmailTemplateService,
                 { provide: ApiService, useValue: mockApiService }]
         });
     });
 
-    beforeEach(inject([PublisherOnboardingEmailService], (
-            publisherOnboardingEmailService: PublisherOnboardingEmailService) => {
+    beforeEach(inject([EmailTemplateService], (
+            publisherOnboardingEmailService: EmailTemplateService) => {
         underTest = publisherOnboardingEmailService;
     }));
 
-    it('Method getPublisherOnboardingEmailBy SHOULD return correct uri WHEN called', () => {
+    it('Method getEmailTemplateBy SHOULD return correct uri WHEN called', () => {
         // given
-        const expected = '/v1/staff/publisher-onboarding-email?countryCode=ID&onboardingType=0';
+        const expected = '/v1/staff/email-template?countryCode=ID&emailTemplateType=0';
 
         // when
-        let actual = underTest.getPublisherOnboardingEmailBy(countryCode, onboardingTypeWelcome);
+        let actual = underTest.getEmailTemplateBy( countryCode, publisherOnboardingWelcome );
 
         // then
         actual.subscribe( value => {
@@ -49,13 +49,13 @@ describe('PublisherOnboardingEmailService Test', () => {
         });
     });
 
-    it('Method updateOnboardingEmailDeliveryBy SHOULD return correct response WHEN called', () => {
+    it('Method updateEmailTemplateDeliveryBy SHOULD return correct response WHEN called', () => {
         // given
         const isDeliveryEnabled = true;
         const expected = true;
 
         // when
-        let actual = underTest.updateOnboardingEmailDeliveryBy(countryCode, onboardingTypeWelcome, isDeliveryEnabled);
+        let actual = underTest.updateEmailTemplateDeliveryBy( countryCode, publisherOnboardingWelcome, isDeliveryEnabled );
 
         // then
         actual.subscribe( value => {

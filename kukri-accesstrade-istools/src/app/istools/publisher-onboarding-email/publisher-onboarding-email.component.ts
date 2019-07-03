@@ -1,23 +1,23 @@
 import { Component } from '@angular/core';
 import {
-    PublisherOnboardingEmailType,
-    PublisherOnboardingEmailTypeNames
+    EmailTemplateType,
+    EmailTemplateTypeNames
 } from '../../shared/constants';
 import { DetailsComponent } from './details/details.component';
 
 import { env } from "../../../environments/environment";
 import { forkJoin } from "rxjs/observable/forkJoin";
 import { CountryService, PermissionService } from "../../shared/services/common";
-import { PublisherOnboardingEmailService } from "../../shared/services";
-import { Country, PublisherOnboardingEmail } from '../../shared/models';
+import { EmailTemplateService } from "../../shared/services";
+import { Country, EmailTemplate } from '../../shared/models';
 
 @Component( {
     templateUrl: './publisher-onboarding-email.component.html'
 })
 export class PublisherOnboardingEmailComponent {
     countryCode: string = '';
-    publisherOnboardingEmailType = PublisherOnboardingEmailType;
-    selectedOnboardingType: PublisherOnboardingEmailType = PublisherOnboardingEmailType.PUBLISHER_ONBOARDING_WELCOME;
+    emailTemplateType = EmailTemplateType;
+    selectedOnboardingType: EmailTemplateType = EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME;
     types;
     lastOnboardingType;
     componentRef;
@@ -30,8 +30,8 @@ export class PublisherOnboardingEmailComponent {
     isFailed: boolean = false;
 
     constructor( protected countryService: CountryService,
-            protected permissionService: PermissionService,
-            protected publisherOnboardingEmailService: PublisherOnboardingEmailService) {
+        protected permissionService: PermissionService,
+        protected emailTemplateService: EmailTemplateService ) {
     }
 
     ngOnInit() {
@@ -40,7 +40,7 @@ export class PublisherOnboardingEmailComponent {
     }
 
     setTypes() {
-        this.types = PublisherOnboardingEmailTypeNames;
+        this.types = EmailTemplateTypeNames;
         this.lastOnboardingType = this.types[this.types.length - 1];
     }
 
@@ -49,7 +49,7 @@ export class PublisherOnboardingEmailComponent {
         this.setContents();
     }
 
-    selectType( selectedOnboardingType: PublisherOnboardingEmailType ) {
+    selectType( selectedOnboardingType: EmailTemplateType ) {
         this.selectedOnboardingType = selectedOnboardingType;
         this.setContents();
     }
@@ -70,7 +70,7 @@ export class PublisherOnboardingEmailComponent {
         this.countryService.getStaffCountryCode()
             .subscribe( countryCode => {
                 this.countryCode = this.countryCode ? this.countryCode : countryCode;
-                this.getPublisherOnboardingEmailBy();
+                this.getEmailTemplateBy();
             },
             error => {
                 this.isFailed = true;
@@ -78,14 +78,14 @@ export class PublisherOnboardingEmailComponent {
             });
     }
 
-    getPublisherOnboardingEmailBy() {
-        this.publisherOnboardingEmailService.getPublisherOnboardingEmailBy(
+    getEmailTemplateBy() {
+        this.emailTemplateService.getEmailTemplateBy(
                 this.countryCode, this.componentRef.selectedOnboardingType )
-            .subscribe( publisherOnboardingEmail => {
+            .subscribe( emailTemplate => {
                 this.componentRef.selectedCountryCode = this.countryCode;
-                this.componentRef.isDeliveryEnabled = publisherOnboardingEmail.deliveryEnabled;
-                this.componentRef.subject = publisherOnboardingEmail.subject;
-                this.componentRef.body = publisherOnboardingEmail.body;
+                this.componentRef.isDeliveryEnabled = emailTemplate.deliveryEnabled;
+                this.componentRef.subject = emailTemplate.subject;
+                this.componentRef.body = emailTemplate.body;
                 this.isLoading = false;
             },
             error => {

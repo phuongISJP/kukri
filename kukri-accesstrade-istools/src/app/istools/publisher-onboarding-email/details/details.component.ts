@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import {
-    PublisherOnboardingEmailType
+    EmailTemplateType
 } from '../../../shared/constants';
-import { LocalizationService, PublisherOnboardingEmailService } from "../../../shared/services";
+import { LocalizationService, EmailTemplateService } from "../../../shared/services";
 
 @Component( {
     templateUrl: 'details.component.html'
@@ -11,7 +11,7 @@ import { LocalizationService, PublisherOnboardingEmailService } from "../../../s
 export class DetailsComponent {
 
     selectedCountryCode: string;
-    selectedOnboardingType: PublisherOnboardingEmailType;
+    selectedOnboardingType: EmailTemplateType;
     isDeliveryEnabled: boolean;
     subject: string;
     body: string;
@@ -20,11 +20,11 @@ export class DetailsComponent {
     deliveryUpdateMessage: string = '';
 
     constructor( protected localizationService: LocalizationService,
-            protected publisherOnboardingEmailService: PublisherOnboardingEmailService ) { }
+            protected emailTemplateService: EmailTemplateService ) { }
 
     updateDelivery( event: any ) {
         this.isDeliveryUpdateFailed = false;
-        this.publisherOnboardingEmailService.updateOnboardingEmailDeliveryBy(
+        this.emailTemplateService.updateEmailTemplateDeliveryBy(
             this.selectedCountryCode, this.selectedOnboardingType, event.target.checked )
                 .subscribe( () => {
                     const onboardingTypeName = this.localizationService.localize(this.selectedOnboardingType.toString());

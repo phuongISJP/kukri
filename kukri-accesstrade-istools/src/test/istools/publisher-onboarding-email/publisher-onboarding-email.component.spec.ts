@@ -1,14 +1,14 @@
 import { inject, TestBed, async } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import { Country,
-    PublisherOnboardingEmailType,
-    PublisherOnboardingEmail,
     CountryService,
+    EmailTemplate,
+    EmailTemplateService,
+    EmailTemplateType,
     LocalizationService,
     PermissionService,
-    PublisherOnboardingEmailService,
     PublisherOnboardingEmailComponent
-    } from '../../../app';
+} from '../../../app';
 import { DetailsComponent } from '../../../app/istools/publisher-onboarding-email/details/details.component';
 
 class MockCountryService {
@@ -31,18 +31,18 @@ class MockPermissionService {
     }
 }
 
-class MockPublisherOnboardingEmailService {
-    getPublisherOnboardingEmailBy( countryCode: string, onboardingType: PublisherOnboardingEmailType ): Observable<PublisherOnboardingEmail> {
+class MockEmailTemplateService {
+    getEmailTemplateBy( countryCode: string, onboardingType: EmailTemplateType ): Observable<EmailTemplate> {
         return Observable.of( null );
     }
 }
 
-describe( 'PublisherOnboardingEmailComponent test', () => {
+describe( 'EmailTemplateComponent test', () => {
     let underTest: PublisherOnboardingEmailComponent;
     let detailsComponentRef: DetailsComponent;
     const countryCodeIndonesia = "ID";
     const staffCountryCodeSingapore = "SG";
-    const onboardingTypeWelcome = PublisherOnboardingEmailType.PUBLISHER_ONBOARDING_WELCOME;
+    const publisherOnboardingWelcome = EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME;
     const selectedOnboardingType = 'PUBLISHER_ONBOARDING_WELCOME';
     const types = [ 'PUBLISHER_ONBOARDING_WELCOME', 'PUBLISHER_ONBOARDING_DAY1',
                     'PUBLISHER_ONBOARDING_DAY2', 'PUBLISHER_ONBOARDING_DAY3',
@@ -54,7 +54,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
     const mockCountryService = new MockCountryService();
     const mockLocalizationService = new MockLocalizationService();
     const mockPermissionService = new MockPermissionService();
-    const mockPublisherOnboardingEmailService = new MockPublisherOnboardingEmailService();
+    const mockEmailTemplateService = new MockEmailTemplateService();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -62,18 +62,18 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: PermissionService, useValue: mockPermissionService },
-                { provide: PublisherOnboardingEmailService, useValue: mockPublisherOnboardingEmailService }
+                { provide: EmailTemplateService, useValue: mockEmailTemplateService }
             ]
         });
     });
 
-    beforeEach( inject( [CountryService, LocalizationService, PermissionService, PublisherOnboardingEmailService],
+    beforeEach( inject( [CountryService, LocalizationService, PermissionService, EmailTemplateService],
         ( countryService: CountryService,
                 localizationService : LocalizationService,
                 permissionService: PermissionService,
-                publisherOnboardingEmailService: PublisherOnboardingEmailService ) => {
-            underTest = new PublisherOnboardingEmailComponent( countryService, permissionService, publisherOnboardingEmailService );
-            detailsComponentRef = new DetailsComponent( localizationService, publisherOnboardingEmailService );
+                emailTemplateService: EmailTemplateService ) => {
+            underTest = new PublisherOnboardingEmailComponent( countryService, permissionService, emailTemplateService );
+            detailsComponentRef = new DetailsComponent( localizationService, emailTemplateService );
     }) );
 
     it( 'Method ngOnInit SHOULD call getPermittedCountries and setTypes method WHEN called', () => {
@@ -115,10 +115,10 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         spyOn(underTest, 'setContents').and.stub();
 
         // when
-        underTest.selectType( onboardingTypeWelcome );
+        underTest.selectType( publisherOnboardingWelcome );
 
         // then
-        expect( underTest.selectedOnboardingType ).toEqual( onboardingTypeWelcome );
+        expect( underTest.selectedOnboardingType ).toEqual( publisherOnboardingWelcome );
         expect( underTest.setContents ).toHaveBeenCalled();
     });
 
@@ -135,14 +135,14 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         expect( underTest.setContents ).toHaveBeenCalled();
     });
 
-    it( 'Method setContents SHOULD set correct countryCode and call getPublisherOnboardingEmailBy WHEN staff country code was found', () => {
+    it( 'Method setContents SHOULD set correct countryCode and call getEmailTemplateBy WHEN staff country code was found', () => {
         // given
         underTest.componentRef = detailsComponentRef;
         underTest.types = types;
-        underTest.selectedOnboardingType = onboardingTypeWelcome;
+        underTest.selectedOnboardingType = publisherOnboardingWelcome;
 
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( Observable.of( staffCountryCodeSingapore ) );
-        spyOn( underTest, 'getPublisherOnboardingEmailBy' ).and.stub();
+        spyOn( underTest, 'getEmailTemplateBy' ).and.stub();
 
         // when
         underTest.setContents();
@@ -153,17 +153,17 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         expect( underTest.isFailed ).toBe( false );
 
         expect( mockCountryService.getStaffCountryCode ).toHaveBeenCalled();
-        expect( underTest.getPublisherOnboardingEmailBy ).toHaveBeenCalled();
+        expect( underTest.getEmailTemplateBy ).toHaveBeenCalled();
     });
 
     it( 'Method setContents SHOULD set true on failed WHEN error occured', () => {
         // given
         underTest.componentRef = detailsComponentRef;
         underTest.types = types;
-        underTest.selectedOnboardingType = onboardingTypeWelcome;
+        underTest.selectedOnboardingType = publisherOnboardingWelcome;
 
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
-        spyOn( underTest, 'getPublisherOnboardingEmailBy' ).and.stub();
+        spyOn( underTest, 'getEmailTemplateBy' ).and.stub();
 
         // when
         underTest.setContents();
@@ -173,10 +173,10 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         expect( underTest.isFailed ).toBe( true );
 
         expect( mockCountryService.getStaffCountryCode ).toHaveBeenCalled();
-        expect( underTest.getPublisherOnboardingEmailBy ).not.toHaveBeenCalled();
+        expect( underTest.getEmailTemplateBy ).not.toHaveBeenCalled();
     });
 
-    it( 'Method getPublisherOnboardingEmailBy SHOULD set correct details WHEN publisher onboarding email was found', () => {
+    it( 'Method getEmailTemplateBy SHOULD set correct details WHEN publisher onboarding email was found', () => {
         // given
         underTest.componentRef = detailsComponentRef;
         underTest.countryCode = staffCountryCodeSingapore;
@@ -185,11 +185,11 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         const deliveryEnabled = true;
         const subject = "subject";
         const body = "body";
-        const publisherOnboardingEmail: PublisherOnboardingEmail = new PublisherOnboardingEmail( deliveryEnabled, subject, body );
-        spyOn( mockPublisherOnboardingEmailService, 'getPublisherOnboardingEmailBy' ).and.returnValue( Observable.of( publisherOnboardingEmail ) );
+        const publisherOnboardingEmail: EmailTemplate = new EmailTemplate( deliveryEnabled, subject, body );
+        spyOn( mockEmailTemplateService, 'getEmailTemplateBy' ).and.returnValue( Observable.of( publisherOnboardingEmail ) );
 
         // when
-        underTest.getPublisherOnboardingEmailBy();
+        underTest.getEmailTemplateBy();
 
         // then
         expect( underTest.componentRef.selectedCountryCode ).toBe( staffCountryCodeSingapore );
@@ -197,22 +197,22 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         expect( underTest.componentRef.subject ).toBe( subject );
         expect( underTest.componentRef.body ).toBe( body );
 
-        expect( mockPublisherOnboardingEmailService.getPublisherOnboardingEmailBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, selectedOnboardingType );
+        expect( mockEmailTemplateService.getEmailTemplateBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, selectedOnboardingType );
     });
 
-    it( 'Method getPublisherOnboardingEmailBy SHOULD true on failed WHEN error occured', () => {
+    it( 'Method getEmailTemplateBy SHOULD true on failed WHEN error occured', () => {
         // given
         underTest.componentRef = detailsComponentRef;
         underTest.countryCode = staffCountryCodeSingapore;
         underTest.componentRef.selectedOnboardingType = selectedOnboardingType;
 
-        spyOn( mockPublisherOnboardingEmailService, 'getPublisherOnboardingEmailBy' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockEmailTemplateService, 'getEmailTemplateBy' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
 
         // when
-        underTest.getPublisherOnboardingEmailBy();
+        underTest.getEmailTemplateBy();
 
         // then
-        expect( mockPublisherOnboardingEmailService.getPublisherOnboardingEmailBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, selectedOnboardingType );
+        expect( mockEmailTemplateService.getEmailTemplateBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, selectedOnboardingType );
         expect( underTest.isFailed ).toBe( true );
     });
 

@@ -1,4 +1,4 @@
 export * from './common';
 export * from './field-mapping';
-export * from './publisher-onboarding-email';
+export * from './email-template';
 export * from './reports';

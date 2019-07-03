@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import {
-    PublisherOnboardingEmailType,
+    EmailTemplateType,
 } from '../../../shared/constants';
 
 @Component( {
@@ -9,7 +9,7 @@ import {
 
 export class EditComponent {
 
-    selectedOnboardingType: PublisherOnboardingEmailType;
+    selectedOnboardingType: EmailTemplateType;
     subject: string;
     htmlBody: string;
     constructor() { }

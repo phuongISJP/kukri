@@ -3,12 +3,12 @@ import { Observable } from 'rxjs';
 import { DetailsComponent } from '../../../../app/istools/publisher-onboarding-email/details/details.component';
 import {
     LocalizationService,
-    PublisherOnboardingEmailType,
-    PublisherOnboardingEmailService
+    EmailTemplateType,
+    EmailTemplateService
 } from '../../../../app';
 
-class MockPublisherOnboardingEmailService {
-    updateOnboardingEmailDeliveryBy( countryCode: string, onboardingTypeId: PublisherOnboardingEmailType, isDelivery: boolean ): Observable<boolean> {
+class MockEmailTemplateService {
+    updateEmailTemplateDeliveryBy( countryCode: string, onboardingTypeId: EmailTemplateType, isDelivery: boolean ): Observable<boolean> {
         return Observable.of( true );
     }
 };
@@ -22,21 +22,21 @@ class MockLocalizationService {
 describe( 'DetailsComponent test', () => {
     let underTest: DetailsComponent;
     const countryCode = "ID";
-    const onboardingType = PublisherOnboardingEmailType.PUBLISHER_ONBOARDING_WELCOME;
+    const publisherOnboardingWelcome = EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME;
     const mockLocalizationService = new MockLocalizationService();
-    const mockPublisherOnboardingEmailService = new MockPublisherOnboardingEmailService();
+    const mockEmailTemplateService = new MockEmailTemplateService();
     
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: PublisherOnboardingEmailService, useValue: mockPublisherOnboardingEmailService }
+                { provide: EmailTemplateService, useValue: mockEmailTemplateService }
             ]
         });
     });
 
-    beforeEach( inject( [LocalizationService, PublisherOnboardingEmailService],
-        ( localizationService: LocalizationService, publisherOnboardingEmailService: PublisherOnboardingEmailService ) => {
+    beforeEach( inject( [LocalizationService, EmailTemplateService],
+        ( localizationService: LocalizationService, publisherOnboardingEmailService: EmailTemplateService ) => {
             underTest = new DetailsComponent( localizationService, publisherOnboardingEmailService );
     }) );
 
@@ -46,17 +46,17 @@ describe( 'DetailsComponent test', () => {
         const event = { target: { checked: isDeliveryEnabled } };
         const isDeliveryUpdated = true;
         underTest.selectedCountryCode = countryCode;
-        underTest.selectedOnboardingType = onboardingType;
-        spyOn( mockPublisherOnboardingEmailService, 'updateOnboardingEmailDeliveryBy' ).and.returnValue( Observable.of( isDeliveryUpdated ) );
+        underTest.selectedOnboardingType = publisherOnboardingWelcome;
+        spyOn( mockEmailTemplateService, 'updateEmailTemplateDeliveryBy' ).and.returnValue( Observable.of( isDeliveryUpdated ) );
         spyOn( mockLocalizationService, 'localize' ).and.returnValue( 'Welcome' );
 
         // when
         underTest.updateDelivery( event );
 
         // then
-        expect( mockPublisherOnboardingEmailService.updateOnboardingEmailDeliveryBy ).toHaveBeenCalledWith( countryCode,
-            onboardingType, isDeliveryEnabled );
-        expect( mockLocalizationService.localize ).toHaveBeenCalledWith( onboardingType.toString() );
+        expect( mockEmailTemplateService.updateEmailTemplateDeliveryBy ).toHaveBeenCalledWith( countryCode,
+                publisherOnboardingWelcome, isDeliveryEnabled );
+        expect( mockLocalizationService.localize ).toHaveBeenCalledWith( publisherOnboardingWelcome.toString() );
         expect( underTest.deliveryUpdateMessage ).toBe( 'Welcome email delivery is enabled.' );
         expect( underTest.isDeliveryUpdateFailed ).toBe( false );
     });
@@ -67,17 +67,17 @@ describe( 'DetailsComponent test', () => {
         const event = { target: { checked: isDeliveryEnabled } };
         const isDeliveryUpdated = true;
         underTest.selectedCountryCode = countryCode;
-        underTest.selectedOnboardingType = onboardingType;
-        spyOn( mockPublisherOnboardingEmailService, 'updateOnboardingEmailDeliveryBy' ).and.returnValue( Observable.of( isDeliveryUpdated ) );
+        underTest.selectedOnboardingType = publisherOnboardingWelcome;
+        spyOn( mockEmailTemplateService, 'updateEmailTemplateDeliveryBy' ).and.returnValue( Observable.of( isDeliveryUpdated ) );
         spyOn( mockLocalizationService, 'localize' ).and.returnValue( 'Welcome' );
 
         // when
         underTest.updateDelivery( event );
 
         // then
-        expect( mockPublisherOnboardingEmailService.updateOnboardingEmailDeliveryBy ).toHaveBeenCalledWith( countryCode,
-            onboardingType, isDeliveryEnabled );
-        expect( mockLocalizationService.localize ).toHaveBeenCalledWith( onboardingType.toString() );
+        expect( mockEmailTemplateService.updateEmailTemplateDeliveryBy ).toHaveBeenCalledWith( countryCode,
+                publisherOnboardingWelcome, isDeliveryEnabled );
+        expect( mockLocalizationService.localize ).toHaveBeenCalledWith( publisherOnboardingWelcome.toString() );
         expect( underTest.deliveryUpdateMessage ).toBe( 'Welcome email delivery is disabled.' );
         expect( underTest.isDeliveryUpdateFailed ).toBe( false );
     });
@@ -87,16 +87,16 @@ describe( 'DetailsComponent test', () => {
         const isDeliveryEnabled = true;
         const event = { target: { checked: isDeliveryEnabled } };
         underTest.selectedCountryCode = countryCode;
-        underTest.selectedOnboardingType = onboardingType;
-        spyOn( mockPublisherOnboardingEmailService, 'updateOnboardingEmailDeliveryBy' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        underTest.selectedOnboardingType = publisherOnboardingWelcome;
+        spyOn( mockEmailTemplateService, 'updateEmailTemplateDeliveryBy' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( mockLocalizationService, 'localize' ).and.stub();
 
         // when
         underTest.updateDelivery( event );
 
         // then
-        expect( mockPublisherOnboardingEmailService.updateOnboardingEmailDeliveryBy ).toHaveBeenCalledWith( countryCode,
-            onboardingType, isDeliveryEnabled );
+        expect( mockEmailTemplateService.updateEmailTemplateDeliveryBy ).toHaveBeenCalledWith( countryCode,
+                publisherOnboardingWelcome, isDeliveryEnabled );
         expect( mockLocalizationService.localize ).not.toHaveBeenCalled();
         expect( underTest.deliveryUpdateMessage ).toBe( '' );
         expect( underTest.isDeliveryUpdateFailed ).toBe( true );

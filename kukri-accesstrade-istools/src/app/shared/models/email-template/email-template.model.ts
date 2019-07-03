@@ -1,4 +1,4 @@
-export class PublisherOnboardingEmail {
+export class EmailTemplate {
 
     public deliveryEnabled: boolean;
     public subject: string;
