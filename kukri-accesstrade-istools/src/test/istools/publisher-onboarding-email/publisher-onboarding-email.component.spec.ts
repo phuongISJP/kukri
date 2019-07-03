@@ -4,9 +4,10 @@ import { Country,
     PublisherOnboardingEmailType,
     PublisherOnboardingEmail,
     CountryService,
+    LocalizationService,
     PermissionService,
     PublisherOnboardingEmailService,
-    PublisherOnboardingEmailComponent,
+    PublisherOnboardingEmailComponent
     } from '../../../app';
 import { DetailsComponent } from '../../../app/istools/publisher-onboarding-email/details/details.component';
 
@@ -14,10 +15,14 @@ class MockCountryService {
     getStaffCountryCode(): Observable<string> {
         return Observable.of( null );
     }
-    
-    getCountries(): Observable<Country[]> {
+
+    getPermittedCountries(): Observable<Country[]> {
         return Observable.of( null );
     }
+}
+
+class MockLocalizationService {
+    
 }
 
 class MockPermissionService {
@@ -27,7 +32,7 @@ class MockPermissionService {
 }
 
 class MockPublisherOnboardingEmailService {
-    getPublisherOnboardingEmailBy( countryCode: string, onboardingTypeId: PublisherOnboardingEmailType ): Observable<PublisherOnboardingEmail> {
+    getPublisherOnboardingEmailBy( countryCode: string, onboardingType: PublisherOnboardingEmailType ): Observable<PublisherOnboardingEmail> {
         return Observable.of( null );
     }
 }
@@ -37,11 +42,17 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
     let detailsComponentRef: DetailsComponent;
     const countryCodeIndonesia = "ID";
     const staffCountryCodeSingapore = "SG";
-    const onboardingTypeWelcome = PublisherOnboardingEmailType.Welcome;
-    const types = [ 'Welcome', 'Day1', 'Day2', 'Day3', 'Day4', 'Day5', 'Day6', 'Day7' ];
-    const countries = [ { code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" }, { code: "SG", name: "Singapore", zoneId: "Asia/Singapore" } ];
+    const onboardingTypeWelcome = PublisherOnboardingEmailType.PUBLISHER_ONBOARDING_WELCOME;
+    const selectedOnboardingType = 'PUBLISHER_ONBOARDING_WELCOME';
+    const types = [ 'PUBLISHER_ONBOARDING_WELCOME', 'PUBLISHER_ONBOARDING_DAY1',
+                    'PUBLISHER_ONBOARDING_DAY2', 'PUBLISHER_ONBOARDING_DAY3',
+                    'PUBLISHER_ONBOARDING_DAY4', 'PUBLISHER_ONBOARDING_DAY5',
+                    'PUBLISHER_ONBOARDING_DAY6', 'PUBLISHER_ONBOARDING_DAY7' ];
+    const countries = [ { code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" },
+                        { code: "SG", name: "Singapore", zoneId: "Asia/Singapore" } ];
 
     const mockCountryService = new MockCountryService();
+    const mockLocalizationService = new MockLocalizationService();
     const mockPermissionService = new MockPermissionService();
     const mockPublisherOnboardingEmailService = new MockPublisherOnboardingEmailService();
 
@@ -49,43 +60,42 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: CountryService, useValue: mockCountryService },
+                { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: PublisherOnboardingEmailService, useValue: mockPublisherOnboardingEmailService }
             ]
         });
     });
 
-    beforeEach( inject( [CountryService, PermissionService, PublisherOnboardingEmailService],
+    beforeEach( inject( [CountryService, LocalizationService, PermissionService, PublisherOnboardingEmailService],
         ( countryService: CountryService,
+                localizationService : LocalizationService,
                 permissionService: PermissionService,
                 publisherOnboardingEmailService: PublisherOnboardingEmailService ) => {
             underTest = new PublisherOnboardingEmailComponent( countryService, permissionService, publisherOnboardingEmailService );
-            detailsComponentRef = new DetailsComponent( publisherOnboardingEmailService );
+            detailsComponentRef = new DetailsComponent( localizationService, publisherOnboardingEmailService );
     }) );
 
-    it( 'Method ngOnInit SHOULD call getCountries and setTypes method WHEN called', () => {
+    it( 'Method ngOnInit SHOULD call getPermittedCountries and setTypes method WHEN called', () => {
         // given
-        spyOn( underTest, 'getCountries' ).and.stub();
+        spyOn( underTest, 'getPermittedCountries' ).and.stub();
         spyOn( underTest, 'setTypes' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.getCountries ).toHaveBeenCalled();
+        expect( underTest.getPermittedCountries ).toHaveBeenCalled();
         expect( underTest.setTypes ).toHaveBeenCalled();
     });
 
     it( 'Method setTypes SHOULD set correct types and lastOnboardingType WHEN called', () => {
-        // given
-        const expectedType = [ 'Welcome', 'Day1', 'Day2', 'Day3', 'Day4', 'Day5', 'Day6', 'Day7' ];
-
         // when
         underTest.setTypes();
 
         // then
-        expect( underTest.types ).toEqual( expectedType );
-        expect( underTest.lastOnboardingType ).toBe( 'Day7' );
+        expect( underTest.types ).toEqual( types );
+        expect( underTest.lastOnboardingType ).toBe( 'PUBLISHER_ONBOARDING_DAY7' );
     });
 
     it( 'Method selectCountryTab SHOULD set correct countryCode and call setContents WHEN called', () => {
@@ -130,7 +140,6 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         underTest.componentRef = detailsComponentRef;
         underTest.types = types;
         underTest.selectedOnboardingType = onboardingTypeWelcome;
-        const onboardingType = 'Welcome';
 
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( Observable.of( staffCountryCodeSingapore ) );
         spyOn( underTest, 'getPublisherOnboardingEmailBy' ).and.stub();
@@ -140,7 +149,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
 
         // then
         expect( underTest.countryCode ).toBe( staffCountryCodeSingapore );
-        expect( underTest.componentRef.selectedOnboardingType ).toBe( onboardingType );
+        expect( underTest.componentRef.selectedOnboardingType ).toBe( selectedOnboardingType );
         expect( underTest.isFailed ).toBe( false );
 
         expect( mockCountryService.getStaffCountryCode ).toHaveBeenCalled();
@@ -152,7 +161,6 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         underTest.componentRef = detailsComponentRef;
         underTest.types = types;
         underTest.selectedOnboardingType = onboardingTypeWelcome;
-        const onboardingType = 'Welcome';
 
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'getPublisherOnboardingEmailBy' ).and.stub();
@@ -161,7 +169,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         underTest.setContents();
 
         // then
-        expect( underTest.componentRef.selectedOnboardingType ).toBe( onboardingType );
+        expect( underTest.componentRef.selectedOnboardingType ).toBe( selectedOnboardingType );
         expect( underTest.isFailed ).toBe( true );
 
         expect( mockCountryService.getStaffCountryCode ).toHaveBeenCalled();
@@ -172,12 +180,12 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         // given
         underTest.componentRef = detailsComponentRef;
         underTest.countryCode = staffCountryCodeSingapore;
-        underTest.componentRef.selectedOnboardingType = 'Welcome';
+        underTest.componentRef.selectedOnboardingType = selectedOnboardingType;
 
-        const isDelivery = true;
+        const deliveryEnabled = true;
         const subject = "subject";
-        const htmlBody = "htmlBody";
-        const publisherOnboardingEmail: PublisherOnboardingEmail = new PublisherOnboardingEmail( isDelivery, subject, htmlBody );
+        const body = "body";
+        const publisherOnboardingEmail: PublisherOnboardingEmail = new PublisherOnboardingEmail( deliveryEnabled, subject, body );
         spyOn( mockPublisherOnboardingEmailService, 'getPublisherOnboardingEmailBy' ).and.returnValue( Observable.of( publisherOnboardingEmail ) );
 
         // when
@@ -185,18 +193,18 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
 
         // then
         expect( underTest.componentRef.selectedCountryCode ).toBe( staffCountryCodeSingapore );
-        expect( underTest.componentRef.isDelivery ).toBe( isDelivery );
+        expect( underTest.componentRef.isDeliveryEnabled ).toBe( deliveryEnabled );
         expect( underTest.componentRef.subject ).toBe( subject );
-        expect( underTest.componentRef.htmlBody ).toBe( htmlBody );
+        expect( underTest.componentRef.body ).toBe( body );
 
-        expect( mockPublisherOnboardingEmailService.getPublisherOnboardingEmailBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, underTest.componentRef.selectedOnboardingType );
+        expect( mockPublisherOnboardingEmailService.getPublisherOnboardingEmailBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, selectedOnboardingType );
     });
 
     it( 'Method getPublisherOnboardingEmailBy SHOULD true on failed WHEN error occured', () => {
         // given
         underTest.componentRef = detailsComponentRef;
         underTest.countryCode = staffCountryCodeSingapore;
-        underTest.componentRef.selectedOnboardingType = 'Welcome';
+        underTest.componentRef.selectedOnboardingType = selectedOnboardingType;
 
         spyOn( mockPublisherOnboardingEmailService, 'getPublisherOnboardingEmailBy' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
 
@@ -204,56 +212,31 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         underTest.getPublisherOnboardingEmailBy();
 
         // then
-        expect( mockPublisherOnboardingEmailService.getPublisherOnboardingEmailBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, underTest.componentRef.selectedOnboardingType );
+        expect( mockPublisherOnboardingEmailService.getPublisherOnboardingEmailBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, selectedOnboardingType );
         expect( underTest.isFailed ).toBe( true );
     });
 
-    it( 'Method getCountries SHOULD set correct countries WHEN countries was found and all country data access permitted is permitted', () => {
+    it( 'Method getPermittedCountries SHOULD set correct countries WHEN no error occured', () => {
         // given
-        const isPermitted = true;
-        spyOn( mockCountryService, 'getCountries' ).and.returnValue( Observable.of( countries ) );
-        spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( Observable.of( isPermitted ) );
+        spyOn( mockCountryService, 'getPermittedCountries' ).and.returnValue( Observable.of( countries ) );
 
         // when
-        underTest.getCountries();
+        underTest.getPermittedCountries();
 
         // then
-        expect( mockCountryService.getCountries ).toHaveBeenCalled();
-        expect( mockPermissionService.isAllCountryDataAccessPermitted ).toHaveBeenCalled();
-
+        expect( mockCountryService.getPermittedCountries ).toHaveBeenCalled();
         expect( underTest.countries ).toBe( countries );
-    });
-
-    it( 'Method getCountries SHOULD set correct countries WHEN countries was found and all country data access permitted is not permitted', () => {
-        // given
-        const isPermitted = false;
-        spyOn( mockCountryService, 'getCountries' ).and.returnValue( Observable.of( countries ) );
-        spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( Observable.of( isPermitted ) );
-        underTest.countryCode = staffCountryCodeSingapore;
-
-        // when
-        underTest.getCountries();
-
-        // then
-        expect( mockCountryService.getCountries ).toHaveBeenCalled();
-        expect( mockPermissionService.isAllCountryDataAccessPermitted ).toHaveBeenCalled();
-
-        expect( underTest.countries ).toEqual( [] );
     });
 
     it( 'Method getCountries SHOULD true on failed WHEN error occured', () => {
         // given
-        const isPermitted = false;
-        spyOn( mockCountryService, 'getCountries' ).and.returnValue( Observable.throw( countries ) );
-        spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
-        underTest.countryCode = staffCountryCodeSingapore;
+        spyOn( mockCountryService, 'getPermittedCountries' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
 
         // when
-        underTest.getCountries();
+        underTest.getPermittedCountries();
 
         // then
-        expect( mockCountryService.getCountries ).toHaveBeenCalled();
-        expect( mockPermissionService.isAllCountryDataAccessPermitted ).toHaveBeenCalled();
+        expect( mockCountryService.getPermittedCountries ).toHaveBeenCalled();
         expect( underTest.countries ).toEqual( [] );
 
         expect( underTest.isFailed ).toBe( true );

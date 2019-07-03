@@ -16,8 +16,9 @@
         </ul>
         <div class="tab-content">
         <div *ngIf="isFailed" class="alert alert-danger">Failed to show the email. Please try again.</div>
-        <div *ngIf="!isDeliveryUpdateFailed && isDeliveryUpdated && isDelivery" class="alert alert-success">{{types[selectedOnboardingType]}} email delivery is enabled.</div>
-        <div *ngIf="!isDeliveryUpdateFailed && isDeliveryUpdated && !isDelivery" class="alert alert-warning">{{types[selectedOnboardingType]}} email delivery is disabled.</div>
+        <!-- <div *ngIf="!isDeliveryUpdateFailed && isDeliveryUpdated && isDelivery" class="alert alert-success">{{types[selectedOnboardingType]}} email delivery is enabled.</div>
+        <div *ngIf="!isDeliveryUpdateFailed && isDeliveryUpdated && !isDelivery" class="alert alert-warning">{{types[selectedOnboardingType]}} email delivery is disabled.</div> -->
+        <div *ngIf="!isDeliveryUpdateFailed && deliveryUpdateMessage" class="alert alert-success">{{deliveryUpdateMessage}}</div>
         <div *ngIf="isDeliveryUpdateFailed" class="alert alert-danger">Failed to update {{types[selectedOnboardingType]}} email delivery. Please try again.</div>
           <div class="tab-pane active" id="tab-vertical-individual">
             <ul class="list-unstyled form-wizard-tabs mb20">
@@ -25,7 +26,7 @@
                 <span class="text" [class.cursor-pointer]="isDetailsPage"
                         [class.cursor-default]="!isDetailsPage"
                         (click)="isDetailsPage && selectType(publisherOnboardingEmailType[type])">
-                    {{type}}
+                    {{type | translate}}
                 </span>
                 <i *ngIf="type != lastOnboardingType" class="fa fa-long-arrow-right"></i>
               </li>

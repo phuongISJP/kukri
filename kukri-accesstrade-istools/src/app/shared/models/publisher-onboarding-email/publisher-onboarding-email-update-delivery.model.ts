@@ -4,13 +4,13 @@ import {
 
 export class PublisherOnboardingEmailUpdateDelivery {
 
-    public countryCode: string;
-    public onboardingTypeId: PublisherOnboardingEmailType;
-    public isDelivery: boolean;
+    public readonly countryCode: string;
+    public readonly onboardingType: PublisherOnboardingEmailType;
+    public readonly deliveryEnabled: boolean;
 
-    public constructor( countryCode: string, onboardingTypeId: PublisherOnboardingEmailType, isDelivery: boolean ) {
+    public constructor( countryCode: string, onboardingType: PublisherOnboardingEmailType, deliveryEnabled: boolean ) {
         this.countryCode = countryCode;
-        this.onboardingTypeId = onboardingTypeId;
-        this.isDelivery = isDelivery;
+        this.onboardingType = onboardingType;
+        this.deliveryEnabled = deliveryEnabled;
     }
 }

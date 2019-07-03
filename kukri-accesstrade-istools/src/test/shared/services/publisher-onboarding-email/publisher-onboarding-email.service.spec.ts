@@ -22,7 +22,7 @@ describe('PublisherOnboardingEmailService Test', () => {
     let underTest: PublisherOnboardingEmailService;
     let mockApiService = new MockApiService();
     const countryCode = "ID";
-    const onboardingTypeWelcome = PublisherOnboardingEmailType.Welcome;
+    const onboardingTypeWelcome = PublisherOnboardingEmailType.PUBLISHER_ONBOARDING_WELCOME;
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -38,7 +38,7 @@ describe('PublisherOnboardingEmailService Test', () => {
 
     it('Method getPublisherOnboardingEmailBy SHOULD return correct uri WHEN called', () => {
         // given
-        const expected = '/v1/staff/publisher-onboarding-email?countryCode=ID&onboardingTypeId=0';
+        const expected = '/v1/staff/publisher-onboarding-email?countryCode=ID&onboardingType=0';
 
         // when
         let actual = underTest.getPublisherOnboardingEmailBy(countryCode, onboardingTypeWelcome);
@@ -51,11 +51,11 @@ describe('PublisherOnboardingEmailService Test', () => {
 
     it('Method updateOnboardingEmailDeliveryBy SHOULD return correct response WHEN called', () => {
         // given
-        const isDelivery = true;
+        const isDeliveryEnabled = true;
         const expected = true;
 
         // when
-        let actual = underTest.updateOnboardingEmailDeliveryBy(countryCode, onboardingTypeWelcome, isDelivery);
+        let actual = underTest.updateOnboardingEmailDeliveryBy(countryCode, onboardingTypeWelcome, isDeliveryEnabled);
 
         // then
         actual.subscribe( value => {

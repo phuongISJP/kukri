@@ -12,16 +12,16 @@ export class PublisherOnboardingEmailService {
 
     constructor( private apiService: ApiService ) { }
 
-    getPublisherOnboardingEmailBy( countryCode: string, onboardingTypeId: PublisherOnboardingEmailType ): Observable<PublisherOnboardingEmail> {
+    getPublisherOnboardingEmailBy( countryCode: string, onboardingType: PublisherOnboardingEmailType ): Observable<PublisherOnboardingEmail> {
         let parameters: string[] = [
             `countryCode=${countryCode}`,
-            `onboardingTypeId=${onboardingTypeId}`];
+            `onboardingType=${onboardingType}`];
         return this.apiService.getData( `/v1/staff/publisher-onboarding-email?${parameters.join( apiParamSeparator )}` );
     }
 
-    updateOnboardingEmailDeliveryBy( countryCode: string, onboardingTypeId: PublisherOnboardingEmailType, isDelivery: boolean ): Observable<boolean> {
+    updateOnboardingEmailDeliveryBy( countryCode: string, onboardingType: PublisherOnboardingEmailType, isDeliveryEnabled: boolean ): Observable<boolean> {
         let updateDelivery: PublisherOnboardingEmailUpdateDelivery =
-            new PublisherOnboardingEmailUpdateDelivery( countryCode, onboardingTypeId, isDelivery );
+            new PublisherOnboardingEmailUpdateDelivery( countryCode, onboardingType, isDeliveryEnabled );
         return this.apiService.putDataAndExtractResult( '/v1/staff/publisher-onboarding-email/update/delivery', updateDelivery );
     }
 }

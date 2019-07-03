@@ -1,12 +1,12 @@
 export class PublisherOnboardingEmail {
 
-    public isDelivery: boolean;
+    public deliveryEnabled: boolean;
     public subject: string;
-    public htmlBody: string;
+    public body: string;
 
-    public constructor( isDelivery: boolean, subject: string, htmlBody: string ) {
-        this.isDelivery = isDelivery;
+    public constructor( deliveryEnabled: boolean, subject: string, body: string ) {
+        this.deliveryEnabled = deliveryEnabled;
         this.subject = subject;
-        this.htmlBody = htmlBody;
+        this.body = body;
     }
 }

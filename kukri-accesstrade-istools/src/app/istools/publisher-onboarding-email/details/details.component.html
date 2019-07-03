@@ -3,7 +3,7 @@
     <label class="col-md-1 control-label"><b>{{"Delivery" | translate}}</b></label>
     <div class="col-md-1 ui-toggle ui-toggle-sm mb10 padding-top-7">
       <label class="ui-toggle-inline">
-        <input type="checkbox" [(ngModel)]="isDelivery" (change)="updateDelivery($event)">
+        <input type="checkbox" [(ngModel)]="isDeliveryEnabled" (change)="updateDelivery($event)">
         <span></span>
       </label>
     </div>
@@ -17,7 +17,7 @@
   <div class="form-group">
     <label class="col-md-1 control-label"><b>{{"Body" | translate }}</b></label>
     <div class="col-md-7 padding-top-7">
-      <div [innerHTML]="htmlBody"></div>
+      <div [innerHTML]="body"></div>
     </div>
   </div>
   <div class="form-group">

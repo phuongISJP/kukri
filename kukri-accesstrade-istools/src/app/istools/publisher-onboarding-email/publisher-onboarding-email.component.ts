@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import {
-    PublisherOnboardingEmailType
+    PublisherOnboardingEmailType,
+    PublisherOnboardingEmailTypeNames
 } from '../../shared/constants';
 import { DetailsComponent } from './details/details.component';
 
@@ -16,7 +17,7 @@ import { Country, PublisherOnboardingEmail } from '../../shared/models';
 export class PublisherOnboardingEmailComponent {
     countryCode: string = '';
     publisherOnboardingEmailType = PublisherOnboardingEmailType;
-    selectedOnboardingType: PublisherOnboardingEmailType = PublisherOnboardingEmailType.Welcome;
+    selectedOnboardingType: PublisherOnboardingEmailType = PublisherOnboardingEmailType.PUBLISHER_ONBOARDING_WELCOME;
     types;
     lastOnboardingType;
     componentRef;
@@ -34,13 +35,12 @@ export class PublisherOnboardingEmailComponent {
     }
 
     ngOnInit() {
-        this.getCountries();
+        this.getPermittedCountries();
         this.setTypes();
     }
 
     setTypes() {
-        var keys = Object.keys( this.publisherOnboardingEmailType );
-        this.types = keys.slice( keys.length / 2 );
+        this.types = PublisherOnboardingEmailTypeNames;
         this.lastOnboardingType = this.types[this.types.length - 1];
     }
 
@@ -64,14 +64,13 @@ export class PublisherOnboardingEmailComponent {
         this.isLoading = true;
         this.isFailed = false;
         this.componentRef.isDeliveryUpdateFailed = false;
-        this.componentRef.isDeliveryUpdated = false;
+        this.componentRef.deliveryUpdateMessage = '';
         this.componentRef.selectedOnboardingType = this.types[this.selectedOnboardingType];
 
         this.countryService.getStaffCountryCode()
             .subscribe( countryCode => {
                 this.countryCode = this.countryCode ? this.countryCode : countryCode;
                 this.getPublisherOnboardingEmailBy();
-                this.isLoading = false;
             },
             error => {
                 this.isFailed = true;
@@ -84,27 +83,23 @@ export class PublisherOnboardingEmailComponent {
                 this.countryCode, this.componentRef.selectedOnboardingType )
             .subscribe( publisherOnboardingEmail => {
                 this.componentRef.selectedCountryCode = this.countryCode;
-                this.componentRef.isDelivery = publisherOnboardingEmail.isDelivery;
+                this.componentRef.isDeliveryEnabled = publisherOnboardingEmail.deliveryEnabled;
                 this.componentRef.subject = publisherOnboardingEmail.subject;
-                this.componentRef.htmlBody = publisherOnboardingEmail.htmlBody;
+                this.componentRef.body = publisherOnboardingEmail.body;
+                this.isLoading = false;
             },
             error => {
                 this.isFailed = true;
+                this.isLoading = false;
             });
     }
 
-    getCountries(): void {
+    getPermittedCountries(): void {
         this.isLoading = true;
         this.isFailed = false;
-        const countriesIndex: number = 0;
-        const isAllCountryDataAccessPermittedIndex: number = 1;
-        forkJoin( [this.countryService.getCountries(),
-                   this.permissionService.isAllCountryDataAccessPermitted()] ).subscribe(
-            ( responseData: any[] ) => {
-                this.countries = responseData[countriesIndex];
-                if ( !responseData[isAllCountryDataAccessPermittedIndex] ) {
-                    this.countries = [];
-                }
+        this.countryService.getPermittedCountries().subscribe(
+            ( countries ) => {
+                this.countries = countries;
                 this.isLoading = false;
             },
             error => {
@@ -118,11 +113,7 @@ export class PublisherOnboardingEmailComponent {
         return this.isDetailsPage && this.componentRef && this.componentRef.isDeliveryUpdateFailed;
     }
 
-    private get isDeliveryUpdated() {
-        return this.isDetailsPage && this.componentRef && this.componentRef.isDeliveryUpdated;
-    }
-
-    private get isDelivery() {
-        return this.isDetailsPage && this.componentRef && this.componentRef.isDelivery;
+    private get deliveryUpdateMessage() {
+        return this.isDetailsPage && this.componentRef && this.componentRef.deliveryUpdateMessage;
     }
 }
