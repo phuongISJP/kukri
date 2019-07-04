@@ -1,8 +1,8 @@
 export class EmailTemplate {
 
-    public deliveryEnabled: boolean;
-    public subject: string;
-    public body: string;
+    public readonly deliveryEnabled: boolean;
+    public readonly subject: string;
+    public readonly body: string;
 
     public constructor( deliveryEnabled: boolean, subject: string, body: string ) {
         this.deliveryEnabled = deliveryEnabled;

@@ -109,8 +109,9 @@ export class PublisherOnboardingEmailComponent {
         );
     }
 
-    private get isDeliveryUpdateFailed() {
-        return this.isDetailsPage && this.componentRef && this.componentRef.isDeliveryUpdateFailed;
+    private get errorMessage() {
+        return this.isFailed ? 'Failed to show the email.' :
+            ( this.componentRef && this.componentRef.isDeliveryUpdateFailed ? 'Failed to update delivery settings.' : '' );
     }
 
     private get deliveryUpdateMessage() {

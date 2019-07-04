@@ -1,6 +1,10 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs/Observable';
 import { Assert } from '../../../assert';
+import {
+    EmailTemplate,
+    EmailTemplateDeliveryUpdate
+} from '../../../../app';
 
 import {
     ApiService,
@@ -9,13 +13,10 @@ import {
 } from '../../../../app';
 
 class MockApiService {
-    getData( path: string ): Observable<any> {
-        return Observable.of( path );
+    getData( path: string ) {
     }
 
-    putDataAndExtractResult( path: string, data: any ): Observable<boolean> {
-        return Observable.of( true );
-    }
+    putDataAndExtractResult( path: string, data: any ) { }
 }
 
 describe('EmailTemplateService Test', () => {
@@ -38,12 +39,18 @@ describe('EmailTemplateService Test', () => {
 
     it('Method getEmailTemplateBy SHOULD return correct uri WHEN called', () => {
         // given
-        const expected = '/v1/staff/email-template?countryCode=ID&emailTemplateType=0';
+        const url = '/v1/staff/email-template?countryCode=ID&emailTemplateType=0';
+        const deliveryEnabled = true;
+        const subject = "subject";
+        const body = "body";
+        const expected: EmailTemplate = new EmailTemplate( deliveryEnabled, subject, body );
+        spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of( expected ) );
 
         // when
         let actual = underTest.getEmailTemplateBy( countryCode, publisherOnboardingWelcome );
 
         // then
+        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
         actual.subscribe( value => {
             Assert.assertSame( expected, value );
         });
@@ -51,13 +58,18 @@ describe('EmailTemplateService Test', () => {
 
     it('Method updateEmailTemplateDeliveryBy SHOULD return correct response WHEN called', () => {
         // given
+        const url = '/v1/staff/email-template/delivery';
         const isDeliveryEnabled = true;
         const expected = true;
+        const updateDelivery: EmailTemplateDeliveryUpdate =
+            new EmailTemplateDeliveryUpdate( countryCode, publisherOnboardingWelcome, isDeliveryEnabled );
+        spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( Observable.of( expected ) );
 
         // when
         let actual = underTest.updateEmailTemplateDeliveryBy( countryCode, publisherOnboardingWelcome, isDeliveryEnabled );
 
         // then
+        expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url, updateDelivery );
         actual.subscribe( value => {
             Assert.assertSame( expected, value );
         });

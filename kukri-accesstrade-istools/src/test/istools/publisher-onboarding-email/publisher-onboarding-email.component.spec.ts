@@ -12,29 +12,21 @@ import { Country,
 import { DetailsComponent } from '../../../app/istools/publisher-onboarding-email/details/details.component';
 
 class MockCountryService {
-    getStaffCountryCode(): Observable<string> {
-        return Observable.of( null );
-    }
+    getStaffCountryCode() { }
 
-    getPermittedCountries(): Observable<Country[]> {
-        return Observable.of( null );
-    }
+    getPermittedCountries() { }
 }
 
 class MockLocalizationService {
-    
+
 }
 
 class MockPermissionService {
-    isAllCountryDataAccessPermitted(): Observable<boolean> {
-        return Observable.of( null );
-    }
+    isAllCountryDataAccessPermitted() { }
 }
 
 class MockEmailTemplateService {
-    getEmailTemplateBy( countryCode: string, onboardingType: EmailTemplateType ): Observable<EmailTemplate> {
-        return Observable.of( null );
-    }
+    getEmailTemplateBy( countryCode: string, onboardingType: EmailTemplateType ) { }
 }
 
 describe( 'EmailTemplateComponent test', () => {

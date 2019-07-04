@@ -8,15 +8,11 @@ import {
 } from '../../../../app';
 
 class MockEmailTemplateService {
-    updateEmailTemplateDeliveryBy( countryCode: string, onboardingTypeId: EmailTemplateType, isDelivery: boolean ): Observable<boolean> {
-        return Observable.of( true );
-    }
+    updateEmailTemplateDeliveryBy( countryCode: string, onboardingTypeId: EmailTemplateType, isDelivery: boolean ) { }
 };
 
 class MockLocalizationService {
-    localize( message: string ): string {
-        return null;
-    }
+    localize( message: string ) { }
 }
 
 describe( 'DetailsComponent test', () => {

@@ -10,16 +10,13 @@
         <ul class="nav nav-tabs nav-primary" *ngIf="isCountrySelectionEnabled">
           <li *ngFor="let country of countries" [class.active]="countryCode == country.code">
             <a href="javascript:;" [class.cursor-default]="!isDetailsPage" (click)="isDetailsPage && selectCountryTab(country.code)">
-              <span>{{country.name | translate}}</span>
+              <span>{{country.name}}</span>
             </a>
           </li>
         </ul>
         <div class="tab-content">
-        <div *ngIf="isFailed" class="alert alert-danger">Failed to show the email. Please try again.</div>
-        <!-- <div *ngIf="!isDeliveryUpdateFailed && isDeliveryUpdated && isDelivery" class="alert alert-success">{{types[selectedOnboardingType]}} email delivery is enabled.</div>
-        <div *ngIf="!isDeliveryUpdateFailed && isDeliveryUpdated && !isDelivery" class="alert alert-warning">{{types[selectedOnboardingType]}} email delivery is disabled.</div> -->
-        <div *ngIf="!isDeliveryUpdateFailed && deliveryUpdateMessage" class="alert alert-success">{{deliveryUpdateMessage}}</div>
-        <div *ngIf="isDeliveryUpdateFailed" class="alert alert-danger">Failed to update {{types[selectedOnboardingType]}} email delivery. Please try again.</div>
+        <div *ngIf="errorMessage" class="alert alert-danger">{{errorMessage | translate}} {{"Please try again." | translate}}</div>
+        <div *ngIf="deliveryUpdateMessage" class="alert alert-success">{{deliveryUpdateMessage}}</div>
           <div class="tab-pane active" id="tab-vertical-individual">
             <ul class="list-unstyled form-wizard-tabs mb20">
               <li *ngFor="let type of types" [class.active]="selectedOnboardingType == emailTemplateType[type]">

@@ -134,5 +134,9 @@
   "PUBLISHER_ONBOARDING_DAY4": "Day 4",
   "PUBLISHER_ONBOARDING_DAY5": "Day 5",
   "PUBLISHER_ONBOARDING_DAY6": "Day 6",
-  "PUBLISHER_ONBOARDING_DAY7": "Day 7"
+  "PUBLISHER_ONBOARDING_DAY7": "Day 7",
+
+  "Please try again.": "Please try again.",
+  "Failed to show the email.": "Failed to show the email.",
+  "Failed to update delivery settings.": "Failed to update delivery settings."
 }

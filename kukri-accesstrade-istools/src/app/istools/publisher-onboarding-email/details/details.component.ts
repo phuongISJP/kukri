@@ -27,7 +27,7 @@ export class DetailsComponent {
         this.emailTemplateService.updateEmailTemplateDeliveryBy(
             this.selectedCountryCode, this.selectedOnboardingType, event.target.checked )
                 .subscribe( () => {
-                    const onboardingTypeName = this.localizationService.localize(this.selectedOnboardingType.toString());
+                    const onboardingTypeName = this.localizationService.localize( this.selectedOnboardingType.toString() );
                     const deliveryState = event.target.checked ? 'enabled' : 'disabled';
                     this.deliveryUpdateMessage = `${onboardingTypeName} email delivery is ${deliveryState}.`;
                 },
