@@ -138,5 +138,8 @@
 
   "Please try again.": "Please try again.",
   "Failed to show the email.": "Failed to show the email.",
-  "Failed to update delivery settings.": "Failed to update delivery settings."
+  "Failed to update delivery settings.": "Failed to update delivery settings.",
+  "emailDeliveryUpdated": "{{type}} email delivery is {{deliveryState}}.",
+  "deliveryStateEnabled": "enabled",
+  "deliveryStateDisabled": "disabled"
 }

@@ -11,6 +11,8 @@ import { CountryService, PermissionService } from "../../shared/services/common"
 import { EmailTemplateService } from "../../shared/services";
 import { Country, EmailTemplate } from '../../shared/models';
 
+const localizationShowEmailFailedMessage: string = 'Failed to show the email.';
+
 @Component( {
     templateUrl: './publisher-onboarding-email.component.html'
 })
@@ -63,8 +65,8 @@ export class PublisherOnboardingEmailComponent {
     setContents() {
         this.isLoading = true;
         this.isFailed = false;
-        this.componentRef.isDeliveryUpdateFailed = false;
-        this.componentRef.deliveryUpdateMessage = '';
+        this.componentRef.successMessage = '';
+        this.componentRef.failedMessage = '';
         this.componentRef.selectedOnboardingType = this.types[this.selectedOnboardingType];
 
         this.countryService.getStaffCountryCode()
@@ -110,11 +112,11 @@ export class PublisherOnboardingEmailComponent {
     }
 
     private get errorMessage() {
-        return this.isFailed ? 'Failed to show the email.' :
-            ( this.componentRef && this.componentRef.isDeliveryUpdateFailed ? 'Failed to update delivery settings.' : '' );
+        return this.isFailed ? localizationShowEmailFailedMessage :
+            ( this.isDetailsPage && this.componentRef && this.componentRef.failedMessage ? this.componentRef.failedMessage : '' );
     }
 
-    private get deliveryUpdateMessage() {
-        return this.isDetailsPage && this.componentRef && this.componentRef.deliveryUpdateMessage;
+    private get deliveryUpdateSuccessMessage() {
+        return this.isDetailsPage && this.componentRef && this.componentRef.successMessage;
     }
 }

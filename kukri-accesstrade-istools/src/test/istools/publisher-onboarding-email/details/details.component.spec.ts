@@ -13,6 +13,8 @@ class MockEmailTemplateService {
 
 class MockLocalizationService {
     localize( message: string ) { }
+
+    localizeWithParameters( localizationString: string, parameters? ) { }
 }
 
 describe( 'DetailsComponent test', () => {
@@ -44,7 +46,7 @@ describe( 'DetailsComponent test', () => {
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
         spyOn( mockEmailTemplateService, 'updateEmailTemplateDeliveryBy' ).and.returnValue( Observable.of( isDeliveryUpdated ) );
-        spyOn( mockLocalizationService, 'localize' ).and.returnValue( 'Welcome' );
+        spyOn( underTest, 'createSuccessMessage' ).and.stub();
 
         // when
         underTest.updateDelivery( event );
@@ -52,9 +54,7 @@ describe( 'DetailsComponent test', () => {
         // then
         expect( mockEmailTemplateService.updateEmailTemplateDeliveryBy ).toHaveBeenCalledWith( countryCode,
                 publisherOnboardingWelcome, isDeliveryEnabled );
-        expect( mockLocalizationService.localize ).toHaveBeenCalledWith( publisherOnboardingWelcome.toString() );
-        expect( underTest.deliveryUpdateMessage ).toBe( 'Welcome email delivery is enabled.' );
-        expect( underTest.isDeliveryUpdateFailed ).toBe( false );
+        expect( underTest.createSuccessMessage ).toHaveBeenCalledWith( isDeliveryEnabled );
     });
 
     it( 'Method updateDelivery SHOULD update publisher onboarding email delivery WHEN delivery was disabled successfully', () => {
@@ -65,7 +65,7 @@ describe( 'DetailsComponent test', () => {
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
         spyOn( mockEmailTemplateService, 'updateEmailTemplateDeliveryBy' ).and.returnValue( Observable.of( isDeliveryUpdated ) );
-        spyOn( mockLocalizationService, 'localize' ).and.returnValue( 'Welcome' );
+        spyOn( underTest, 'createSuccessMessage' ).and.stub();
 
         // when
         underTest.updateDelivery( event );
@@ -73,19 +73,18 @@ describe( 'DetailsComponent test', () => {
         // then
         expect( mockEmailTemplateService.updateEmailTemplateDeliveryBy ).toHaveBeenCalledWith( countryCode,
                 publisherOnboardingWelcome, isDeliveryEnabled );
-        expect( mockLocalizationService.localize ).toHaveBeenCalledWith( publisherOnboardingWelcome.toString() );
-        expect( underTest.deliveryUpdateMessage ).toBe( 'Welcome email delivery is disabled.' );
-        expect( underTest.isDeliveryUpdateFailed ).toBe( false );
+        expect( underTest.createSuccessMessage ).toHaveBeenCalledWith( isDeliveryEnabled );
     });
 
-    it( 'Method updateDelivery SHOULD set true to delivery update failed WHEN error occured', () => {
+    it( 'Method updateDelivery SHOULD set correct failed message WHEN error occured', () => {
         // given
         const isDeliveryEnabled = true;
         const event = { target: { checked: isDeliveryEnabled } };
+        const localizationDeliveryUpdatedFailedMessage: string = 'Failed to update delivery settings.';
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
         spyOn( mockEmailTemplateService, 'updateEmailTemplateDeliveryBy' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
-        spyOn( mockLocalizationService, 'localize' ).and.stub();
+        spyOn( underTest, 'createSuccessMessage' ).and.stub();
 
         // when
         underTest.updateDelivery( event );
@@ -93,8 +92,43 @@ describe( 'DetailsComponent test', () => {
         // then
         expect( mockEmailTemplateService.updateEmailTemplateDeliveryBy ).toHaveBeenCalledWith( countryCode,
                 publisherOnboardingWelcome, isDeliveryEnabled );
-        expect( mockLocalizationService.localize ).not.toHaveBeenCalled();
-        expect( underTest.deliveryUpdateMessage ).toBe( '' );
-        expect( underTest.isDeliveryUpdateFailed ).toBe( true );
+        expect( underTest.failedMessage ).toBe( localizationDeliveryUpdatedFailedMessage );
+        expect( underTest.createSuccessMessage ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method createSuccessMessage SHOULD set correct success message WHEN delivert is enabled', () => {
+        // given
+        const deliveryState = 'enabled'
+        const expected = 'Welcome email delivery is enabled.';
+        const isDeliveryEnabled = true;
+        underTest.selectedOnboardingType = publisherOnboardingWelcome;
+        spyOn( mockLocalizationService, 'localize' ).and.stub();
+        spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( Observable.of( expected ) );
+
+        // when
+        underTest.createSuccessMessage( isDeliveryEnabled );
+
+        // then
+        expect( mockLocalizationService.localize ).toHaveBeenCalledWith( publisherOnboardingWelcome.toString() );
+        expect( mockLocalizationService.localize ).toHaveBeenCalledWith( deliveryState );
+        expect( underTest.successMessage ).toBe( expected );
+    });
+
+    it( 'Method createSuccessMessage SHOULD set correct success message WHEN delivert is disabled', () => {
+        // given
+        const deliveryState = 'disabled'
+        const expected = 'Welcome email delivery is disabled.';
+        const isDeliveryEnabled = false;
+        underTest.selectedOnboardingType = publisherOnboardingWelcome;
+        spyOn( mockLocalizationService, 'localize' ).and.stub();
+        spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( Observable.of( expected ) );
+
+        // when
+        underTest.createSuccessMessage( isDeliveryEnabled );
+
+        // then
+        expect( mockLocalizationService.localize ).toHaveBeenCalledWith( publisherOnboardingWelcome.toString() );
+        expect( mockLocalizationService.localize ).toHaveBeenCalledWith( deliveryState );
+        expect( underTest.successMessage ).toBe( expected );
     });
 });
