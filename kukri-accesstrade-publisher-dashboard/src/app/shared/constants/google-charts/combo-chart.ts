@@ -1,6 +1,9 @@
-export const googleChartsComboChartSeriesColor: string = '#F44336';
+export const googleChartsComboChartAreaLeft: number = 100;
+export const googleChartsComboChartAreaRight: number = 100;
 export const googleChartsComboChartComparisonSeriesColor: string = '#2196F3';
+export const googleChartsComboChartSeriesColor: string = '#F44336';
 export const googleChartsComboChartVAixsGridNumber: number = 5;
+
 export const googleChartsComboChartVAixsGridlinesOptions: any = {
     count: googleChartsComboChartVAixsGridNumber + 1,
     color: 'transparent',
@@ -32,8 +35,8 @@ export module googleChartsComboChart {
         chartArea: {
             top: 20,
             bottom: 25,
-            left: 100,
-            right: 100,
+            left: googleChartsComboChartAreaLeft,
+            right: googleChartsComboChartAreaRight,
             width: "100%",
             height: "100%"
         }

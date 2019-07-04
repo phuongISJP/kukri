@@ -102,4 +102,20 @@
     height: 100%;
     overflow-y: scroll;
   }
+
+  .mt20-xs {
+    margin-top: 20px;
+  }
+
+  .w500px-xs {
+    width: 500px;
+  }
+
+  .w700px-xs {
+    width: 700px;
+  }
+
+  .scroll-y-auto-xs {
+    overflow-y: auto;
+  }
 }
