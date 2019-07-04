@@ -1,4 +1,4 @@
-export class FieldMappingSettingItem {
+export class CampaignConversionFieldMappingItem {
 
     value: string;
     isSplit: boolean;

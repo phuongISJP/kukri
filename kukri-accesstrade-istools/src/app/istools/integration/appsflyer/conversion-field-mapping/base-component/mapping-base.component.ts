@@ -1,7 +1,7 @@
 import { Response } from "@angular/http";
 import { ActivatedRoute, Router } from "@angular/router";
 import { defaultFieldMapping, FieldMappingNames, Permissions } from "../../../../../shared/constants";
-import { FieldMappingSetting, FieldMappingSettingItem } from "../../../../../shared/models/";
+import { CampaignConversionFieldMappings, CampaignConversionFieldMappingItem } from "../../../../../shared/models/";
 import { CampaignService, FieldMappingService, PermissionService } from "../../../../../shared/services/";
 
 export class MappingBaseComponent {
@@ -10,7 +10,7 @@ export class MappingBaseComponent {
     errorMessage: string = '';
     doesCampaignExist: boolean = true;
     isLoading: boolean = false;
-    fieldMappingItems: FieldMappingSetting = null;
+    fieldMappingItems: CampaignConversionFieldMappings = null;
     isNew: boolean = false;
     isCampaignPermissibleToEdit = false;
     fieldMappingNames = FieldMappingNames;
@@ -51,8 +51,8 @@ export class MappingBaseComponent {
 
     setFieldMappingItems(): void {
         this.isLoading = true;
-        this.fieldMappingService.getFieldMappingSetting( this.campaignId ).subscribe(
-            ( fieldMappingItems: FieldMappingSetting ) => {
+        this.fieldMappingService.getFieldMappings( this.campaignId ).subscribe(
+            ( fieldMappingItems: CampaignConversionFieldMappings ) => {
 
                 this.fieldMappingItems = fieldMappingItems;
                 this.isLoading = false;
@@ -67,7 +67,7 @@ export class MappingBaseComponent {
     submitFieldMapping() {
         this.isLoading = true;
         this.resetSeparatorAndTargetIndexIfItemIsNotSplittable( this.fieldMappingItems );
-        this.fieldMappingService.save( this.campaignId, this.fieldMappingItems ).subscribe(
+        this.fieldMappingService.upsert( this.campaignId, this.fieldMappingItems ).subscribe(
             () => {
                 this.isLoading = false;
                 this.moveToDetailPage();
@@ -82,9 +82,9 @@ export class MappingBaseComponent {
         this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route });
     }
 
-    resetSeparatorAndTargetIndexIfItemIsNotSplittable( setting: FieldMappingSetting ) {
+    resetSeparatorAndTargetIndexIfItemIsNotSplittable( setting: CampaignConversionFieldMappings ) {
         Object.keys( setting ).forEach( key => {
-            const item: FieldMappingSettingItem = setting[key];
+            const item: CampaignConversionFieldMappingItem = setting[key];
             if ( !item.isSplit ) {
                 item.separator = null;
                 item.targetIndex = null;

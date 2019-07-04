@@ -3,7 +3,7 @@ import { Response, ResponseOptions } from "@angular/http";
 import { ActivatedRoute, Router } from "@angular/router";
 import { Observable } from "rxjs/Observable";
 import { MappingBaseComponent } from "../../../../../../app/istools/";
-import { defaultFieldMapping, FieldMappingSetting, FieldMappingSettingItem } from "../../../../../../app/shared/";
+import { defaultFieldMapping, CampaignConversionFieldMappings, CampaignConversionFieldMappingItem } from "../../../../../../app/shared/";
 import { CampaignService, FieldMappingService, PermissionService } from "../../../../../../app/shared/services/";
 
 class MockActivatedRoute {
@@ -17,15 +17,11 @@ class MockCampaignService {
 }
 
 class MockFieldMappingService {
-    getFieldMappingSetting() {
+    getFieldMappings() {
 
     }
 
-    getDefaultFieldMappingSetting() {
-
-    }
-
-    save() {
+    upsert() {
 
     }
 }
@@ -66,7 +62,7 @@ describe( 'Component: MappingBaseComponent test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: FieldMappingService, useValue: mockFieldMappingService },
                 { provide: PermissionService, useValue: mockPermissionService },
-                { provide: FieldMappingSetting, useValue: mockFieldMappingSetting },
+                { provide: CampaignConversionFieldMappings, useValue: mockFieldMappingSetting },
                 { provide: Router, useValue: mockRouter }
             ]
         } )
@@ -163,8 +159,8 @@ describe( 'Component: MappingBaseComponent test', () => {
     it( 'Method setFieldMappingItems SHOULD set correct field mapping items WHEN field mapping setting items found', () => {
         // given
         underTest.campaignId = 123;
-        let fieldMappingItems: FieldMappingSetting = new FieldMappingSetting();
-        spyOn( mockFieldMappingService, 'getFieldMappingSetting' ).and.returnValue( Observable.of( fieldMappingItems ) );
+        let fieldMappingItems: CampaignConversionFieldMappings = new CampaignConversionFieldMappings();
+        spyOn( mockFieldMappingService, 'getFieldMappings' ).and.returnValue( Observable.of( fieldMappingItems ) );
 
         // when
         underTest.setFieldMappingItems();
@@ -177,7 +173,7 @@ describe( 'Component: MappingBaseComponent test', () => {
     it( 'Method setFieldMappingItems SHOULD set field mapping to be null WHEN error occurred', () => {
         // given
         underTest.campaignId = 123;
-        spyOn( mockFieldMappingService, 'getFieldMappingSetting' ).and.returnValue( Observable.throw( "error" ) );
+        spyOn( mockFieldMappingService, 'getFieldMappings' ).and.returnValue( Observable.throw( "error" ) );
 
         // when
         underTest.setFieldMappingItems();
@@ -189,9 +185,9 @@ describe( 'Component: MappingBaseComponent test', () => {
 
     it( 'Method resetSeparatorAndTargetIndexIfItemIsNotSplittable SHOULD work correctly WHEN called', () => {
         // given
-        const setting: FieldMappingSetting = new FieldMappingSetting();
-        setting.productCategoryId = new FieldMappingSettingItem('productCategoryId', true, '|', 0);
-        setting.productId = new FieldMappingSettingItem('productId', false, '+', 10);
+        const setting: CampaignConversionFieldMappings = new CampaignConversionFieldMappings();
+        setting.productCategoryId = new CampaignConversionFieldMappingItem('productCategoryId', true, '|', 0);
+        setting.productId = new CampaignConversionFieldMappingItem('productId', false, '+', 10);
 
         // when
         underTest.resetSeparatorAndTargetIndexIfItemIsNotSplittable(setting);
@@ -203,10 +199,10 @@ describe( 'Component: MappingBaseComponent test', () => {
 
     it( 'Method submitFieldMapping SHOULD move to detail page WHEN no error occurred', () => {
         // given
-        underTest.fieldMappingItems = new FieldMappingSetting();
+        underTest.fieldMappingItems = new CampaignConversionFieldMappings();
         spyOn( underTest, 'resetSeparatorAndTargetIndexIfItemIsNotSplittable' ).and.stub();
         spyOn( underTest, 'moveToDetailPage' ).and.stub();
-        spyOn( mockFieldMappingService, 'save' ).and.returnValue( Observable.of( null ) );
+        spyOn( mockFieldMappingService, 'upsert' ).and.returnValue( Observable.of( null ) );
 
         // when
         underTest.submitFieldMapping();
@@ -219,9 +215,9 @@ describe( 'Component: MappingBaseComponent test', () => {
 
     it( 'Method submitFieldMapping SHOULD handle error WHEN an error occurred', () => {
         // given
-        underTest.fieldMappingItems = new FieldMappingSetting();
+        underTest.fieldMappingItems = new CampaignConversionFieldMappings();
         spyOn( underTest, 'resetSeparatorAndTargetIndexIfItemIsNotSplittable' ).and.stub();
-        spyOn( mockFieldMappingService, 'save' ).and.returnValue( Observable.throw( "error" ) );
+        spyOn( mockFieldMappingService, 'upsert' ).and.returnValue( Observable.throw( "error" ) );
         spyOn( underTest, 'handleError' ).and.stub();
 
         // when
@@ -233,7 +229,7 @@ describe( 'Component: MappingBaseComponent test', () => {
     });
 } );
 
-function assertFieldMappingSetting( settingItem: FieldMappingSettingItem, expectedValue: string, expectedIsSplit: boolean, expectedSeparator: string, expectedTargetIndex: number ): void {
+function assertFieldMappingSetting( settingItem: CampaignConversionFieldMappingItem, expectedValue: string, expectedIsSplit: boolean, expectedSeparator: string, expectedTargetIndex: number ): void {
     expect( settingItem.value ).toBe( expectedValue );
     expect( settingItem.isSplit ).toBe( expectedIsSplit );
     expect( settingItem.separator ).toBe( expectedSeparator );

@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { ApiService } from "../common/api.service";
 import { Observable } from "rxjs/Observable";
-import { FieldMappingSetting } from "../../models/integration/appsflyer/field-mapping-details";
+import { CampaignConversionFieldMappings as CampaignConversionFieldMappings } from "../../models/integration/appsflyer/field-mapping-details";
 
 @Injectable()
 export class FieldMappingService {
@@ -10,11 +10,11 @@ export class FieldMappingService {
 
     }
 
-    public getFieldMappingSetting( campaignId: number ): Observable<FieldMappingSetting> {
-        return this.apiService.getData( `/v1/campaigns/field-mapping/${campaignId}` );
+    public getFieldMappings( campaignId: number ): Observable<CampaignConversionFieldMappings> {
+        return this.apiService.getData( `/v1/staff/campaigns/${campaignId}/field-mappings` );
     }
 
-    public save( campaignId: number, setting: FieldMappingSetting ): Observable<boolean> {
-        return this.apiService.postDataAndExtractResult( `/v1/campaigns/field-mapping/save`, { campaignId, setting } );
+    public upsert( campaignId: number, mappings: CampaignConversionFieldMappings ): Observable<boolean> {
+        return this.apiService.postDataAndExtractResult( `/v1/staff/campaigns/field-mappings/upsert`, { campaignId, mappings } );
     }
 }
