@@ -3,7 +3,7 @@ import {
     defaultPopupActionsButtonName,
     defaultPopupOptions,
     EmailTemplateType,
-    EmailTemplateTypeNames,
+    EmailTemplateTypes,
     Permissions
 } from '../../shared/constants';
 import { DetailsComponent } from './details/details.component';
@@ -14,14 +14,13 @@ import { CountryService, PermissionService } from "../../shared/services/common"
 import { EmailTemplateService } from "../../shared/services";
 import { Country, EmailTemplate, PopupConfiguration } from '../../shared/models';
 
-const localizationShowEmailFailedMessage: string = 'Failed to show the email.';
-
 @Component( {
     templateUrl: './publisher-onboarding-email.component.html'
 })
 export class PublisherOnboardingEmailComponent {
     countryCode: string = '';
     emailTemplateType = EmailTemplateType;
+    emailTemplateTypes = EmailTemplateTypes;
     selectedOnboardingType: EmailTemplateType = EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME;
     types;
     lastOnboardingType;
@@ -57,7 +56,8 @@ export class PublisherOnboardingEmailComponent {
     }
 
     setTypes() {
-        this.types = EmailTemplateTypeNames;
+        var keys = Object.keys( this.emailTemplateType );
+        this.types = keys.slice( keys.length / 2 );
         this.lastOnboardingType = this.types[this.types.length - 1];
     }
 
@@ -81,7 +81,7 @@ export class PublisherOnboardingEmailComponent {
         this.isFailed = false;
         this.componentRef.successMessage = '';
         this.componentRef.failedMessage = '';
-        this.componentRef.selectedOnboardingType = this.types[this.selectedOnboardingType];
+        this.componentRef.selectedOnboardingType = this.emailTemplateType[this.selectedOnboardingType];
 
         if ( this.countryCode ) {
             this.getEmailTemplateBy();
@@ -146,7 +146,7 @@ export class PublisherOnboardingEmailComponent {
     }
 
     private get errorMessage() {
-        return this.isFailed ? localizationShowEmailFailedMessage :
+        return this.isFailed ? 'Failed to show the email.' :
             ( this.isDetailsPage && this.componentRef && this.componentRef.failedMessage ? this.componentRef.failedMessage : '' );
     }
 

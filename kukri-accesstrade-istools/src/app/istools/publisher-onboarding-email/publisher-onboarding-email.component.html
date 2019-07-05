@@ -15,7 +15,7 @@
           </li>
         </ul>
         <div class="tab-content">
-        <div *ngIf="errorMessage" class="alert alert-danger">{{errorMessage | translate}} {{"Please try again." | translate}}</div>
+        <div *ngIf="errorMessage" class="alert alert-danger">{{errorMessage}} {{"Please try again."}}</div>
         <div *ngIf="successMessage" class="alert alert-success">{{successMessage}}</div>
           <div class="tab-pane active" id="tab-vertical-individual">
             <ul class="list-unstyled form-wizard-tabs mb20">
@@ -23,7 +23,7 @@
                 <span class="text" [class.cursor-pointer]="isDetailsPage"
                         [class.cursor-default]="!isDetailsPage"
                         (click)="isDetailsPage && selectType(emailTemplateType[type])">
-                    {{type | translate}}
+                    {{emailTemplateTypes[emailTemplateType[type]]}}
                 </span>
                 <i *ngIf="type != lastOnboardingType" class="fa fa-long-arrow-right"></i>
               </li>

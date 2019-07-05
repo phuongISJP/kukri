@@ -1,6 +1,6 @@
 <div class="form-horizontal ng-pristine ng-valid">
   <div class="form-group">
-    <label class="col-md-1 control-label"><b>{{"Delivery" | translate}}</b></label>
+    <label class="col-md-1 control-label"><b>{{"Delivery"}}</b></label>
     <div class="col-md-1 ui-toggle ui-toggle-sm mb10 padding-top-7">
       <label class="ui-toggle-inline">
         <input *ngIf="isPermittedToEdit" type="checkbox" [(ngModel)]="isDeliveryEnabled" (change)="updateDelivery($event)">
@@ -9,20 +9,20 @@
     </div>
   </div>
   <div class="form-group">
-    <label class="col-md-1 control-label"><b>{{"Subject" | translate}}</b></label>
+    <label class="col-md-1 control-label"><b>{{"Subject"}}</b></label>
     <div class="col-md-7 padding-top-7">
       <p class="text-left">{{subject}}</p>
     </div>
   </div>
   <div class="form-group">
-    <label class="col-md-1 control-label"><b>{{"Body" | translate }}</b></label>
+    <label class="col-md-1 control-label"><b>{{"Body"}}</b></label>
     <div class="col-md-7 padding-top-7">
       <div [innerHTML]="body"></div>
     </div>
   </div>
   <div class="form-group">
     <div class="col-md-8 control-label">
-      <button *ngIf="isPermittedToEdit" class="btn btn-success" routerLink="/istools/publisher-onboarding-email/edit">{{"Edit" | translate }}</button>
+      <button *ngIf="isPermittedToEdit" class="btn btn-success" routerLink="/istools/publisher-onboarding-email/edit">{{"Edit"}}</button>
     </div>
   </div>
 </div>

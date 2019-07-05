@@ -5,7 +5,6 @@ import { Country,
     EmailTemplate,
     EmailTemplateService,
     EmailTemplateType,
-    LocalizationService,
     PermissionService,
     PublisherOnboardingEmailComponent
 } from '../../../app';
@@ -15,10 +14,6 @@ class MockCountryService {
     getStaffCountryCode() { }
 
     getPermittedCountries() { }
-}
-
-class MockLocalizationService {
-
 }
 
 class MockPermissionService {
@@ -48,7 +43,6 @@ describe( 'EmailTemplateComponent test', () => {
                         { code: "SG", name: "Singapore", zoneId: "Asia/Singapore" } ];
 
     const mockCountryService = new MockCountryService();
-    const mockLocalizationService = new MockLocalizationService();
     const mockPermissionService = new MockPermissionService();
     const mockEmailTemplateService = new MockEmailTemplateService();
 
@@ -57,19 +51,17 @@ describe( 'EmailTemplateComponent test', () => {
             providers: [
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: EmailTemplateService, useValue: mockEmailTemplateService },
-                { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: PermissionService, useValue: mockPermissionService }
             ]
         });
     });
 
-    beforeEach( inject( [CountryService, LocalizationService, EmailTemplateService, PermissionService],
+    beforeEach( inject( [CountryService, EmailTemplateService, PermissionService],
         ( countryService: CountryService,
-                localizationService : LocalizationService,
                 emailTemplateService: EmailTemplateService,
                 permissionService: PermissionService ) => {
             underTest = new PublisherOnboardingEmailComponent( countryService, emailTemplateService, permissionService );
-            detailsComponentRef = new DetailsComponent( localizationService, emailTemplateService, permissionService );
+            detailsComponentRef = new DetailsComponent( emailTemplateService, permissionService );
     }) );
 
     it( 'Method ngOnInit SHOULD call getPermittedCountries and setTypes method WHEN staff has permission', () => {
@@ -137,7 +129,7 @@ describe( 'EmailTemplateComponent test', () => {
         underTest.selectType( publisherOnboardingWelcome );
 
         // then
-        expect( underTest.selectedOnboardingType ).toEqual( publisherOnboardingWelcome );
+        expect( underTest.selectedOnboardingType ).toEqual( EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME );
         expect( underTest.setContents ).toHaveBeenCalled();
     });
 

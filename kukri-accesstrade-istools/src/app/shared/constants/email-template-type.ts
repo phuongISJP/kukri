@@ -9,4 +9,13 @@ export enum EmailTemplateType {
     PUBLISHER_ONBOARDING_DAY7
 }
 
-export const EmailTemplateTypeNames: string[] = Object.keys( EmailTemplateType ).filter( item => isNaN( +item ))
+export const EmailTemplateTypes = {
+    [EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME]: 'Welcome',
+    [EmailTemplateType.PUBLISHER_ONBOARDING_DAY1]: 'Day 1',
+    [EmailTemplateType.PUBLISHER_ONBOARDING_DAY2]: 'Day 2',
+    [EmailTemplateType.PUBLISHER_ONBOARDING_DAY3]: 'Day 3',
+    [EmailTemplateType.PUBLISHER_ONBOARDING_DAY4]: 'Day 4',
+    [EmailTemplateType.PUBLISHER_ONBOARDING_DAY5]: 'Day 5',
+    [EmailTemplateType.PUBLISHER_ONBOARDING_DAY6]: 'Day 6',
+    [EmailTemplateType.PUBLISHER_ONBOARDING_DAY7]: 'Day 7'
+}

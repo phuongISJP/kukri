@@ -1,16 +1,10 @@
 import { Component } from '@angular/core';
 import {
     EmailTemplateType,
+    EmailTemplateTypes,
     Permissions
 } from '../../../shared/constants';
-import { LocalizationService, EmailTemplateService, PermissionService } from "../../../shared/services";
-
-const localizationDeliveryUpdatedMessage: string = 'emailDeliveryUpdated';
-const localizationDeliveryStateEnabled: string = 'enabled';
-const localizationDeliveryStateDisabled: string = 'disabled';
-const localizationTypeParameterName: string = 'type';
-const localizationDeliveryStateParameterName: string = 'deliveryState';
-const localizationDeliveryUpdatedFailedMessage: string = 'Failed to update delivery settings.';
+import { EmailTemplateService, PermissionService } from "../../../shared/services";
 
 @Component( {
     templateUrl: 'details.component.html'
@@ -29,8 +23,7 @@ export class DetailsComponent {
 
     isPermittedToEdit: boolean = false;
 
-    constructor( protected localizationService: LocalizationService,
-            protected emailTemplateService: EmailTemplateService,
+    constructor( protected emailTemplateService: EmailTemplateService,
             protected permissionService: PermissionService ) { 
         this.permissionService.hasPermission( Permissions.publisherOnboardingEmailEdit ).subscribe(
                 hasPermission => {
@@ -49,22 +42,13 @@ export class DetailsComponent {
                     this.createSuccessMessage( isDeliveryChecked );
                 },
                 error => {
-                    this.failedMessage = localizationDeliveryUpdatedFailedMessage;
+                    this.failedMessage = 'Failed to update delivery settings.';
                 });
     }
 
     createSuccessMessage( isDeliveryChecked ) {
-        const typeName = this.localizationService.localize( this.selectedOnboardingType.toString() );
-        const deliveryState = this.localizationService.localize(
-                isDeliveryChecked ? localizationDeliveryStateEnabled : localizationDeliveryStateDisabled );
-
-        let messageParameter: { [key: string]: string } = {};
-        messageParameter[localizationTypeParameterName] = typeName;
-        messageParameter[localizationDeliveryStateParameterName] = deliveryState;
-
-        this.localizationService.localizeWithParameters( localizationDeliveryUpdatedMessage, messageParameter ).subscribe(
-            ( localizedString: string ) => {
-                this.successMessage = localizedString;
-            } );
+        const typeName = EmailTemplateTypes[this.selectedOnboardingType];
+        const deliveryState = isDeliveryChecked ? 'enabled' : 'disabled';
+        this.successMessage = `${typeName} email delivery is ${deliveryState}.`;
     }
 }
