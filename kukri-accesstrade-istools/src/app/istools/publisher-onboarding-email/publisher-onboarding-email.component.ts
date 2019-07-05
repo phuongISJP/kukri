@@ -1,7 +1,10 @@
 import { Component } from '@angular/core';
 import {
+    defaultPopupActionsButtonName,
+    defaultPopupOptions,
     EmailTemplateType,
-    EmailTemplateTypeNames
+    EmailTemplateTypeNames,
+    Permissions
 } from '../../shared/constants';
 import { DetailsComponent } from './details/details.component';
 
@@ -9,7 +12,7 @@ import { env } from "../../../environments/environment";
 import { forkJoin } from "rxjs/observable/forkJoin";
 import { CountryService, PermissionService } from "../../shared/services/common";
 import { EmailTemplateService } from "../../shared/services";
-import { Country, EmailTemplate } from '../../shared/models';
+import { Country, EmailTemplate, PopupConfiguration } from '../../shared/models';
 
 const localizationShowEmailFailedMessage: string = 'Failed to show the email.';
 
@@ -31,14 +34,27 @@ export class PublisherOnboardingEmailComponent {
     isLoading: boolean;
     isFailed: boolean = false;
 
+    popupConfiguration = new PopupConfiguration();
+    isVisible = false;
+    hasPermission = false;
+
     constructor( protected countryService: CountryService,
-        protected permissionService: PermissionService,
-        protected emailTemplateService: EmailTemplateService ) {
+        protected emailTemplateService: EmailTemplateService,
+        protected permissionService: PermissionService ) {
     }
 
     ngOnInit() {
-        this.getPermittedCountries();
-        this.setTypes();
+        this.permissionService.hasPermission( Permissions.publisherOnboardingEmailShow ).subscribe(
+                hasPermission => {
+                    if ( hasPermission ) {
+                        this.getPermittedCountries();
+                        this.setTypes();
+                        this.hasPermission = true;
+                    } else {
+                        this.showErrorMessagePopup();
+                    }
+                }
+            );
     }
 
     setTypes() {
@@ -57,9 +73,11 @@ export class PublisherOnboardingEmailComponent {
     }
 
     onActivate( componentRef ) {
-        this.componentRef = componentRef;
-        this.isDetailsPage = this.componentRef instanceof DetailsComponent;
-        this.setContents();
+        if ( this.hasPermission ) {
+            this.componentRef = componentRef;
+            this.isDetailsPage = this.componentRef instanceof DetailsComponent;
+            this.setContents();
+        }
     }
 
     setContents() {
@@ -69,15 +87,19 @@ export class PublisherOnboardingEmailComponent {
         this.componentRef.failedMessage = '';
         this.componentRef.selectedOnboardingType = this.types[this.selectedOnboardingType];
 
-        this.countryService.getStaffCountryCode()
-            .subscribe( countryCode => {
-                this.countryCode = this.countryCode ? this.countryCode : countryCode;
-                this.getEmailTemplateBy();
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            });
+        if ( this.countryCode ) {
+            this.getEmailTemplateBy();
+        } else {
+            this.countryService.getStaffCountryCode()
+                .subscribe( staffCountryCode => {
+                    this.countryCode = staffCountryCode;
+                    this.getEmailTemplateBy();
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                });
+        }
     }
 
     getEmailTemplateBy() {
@@ -111,12 +133,28 @@ export class PublisherOnboardingEmailComponent {
         );
     }
 
+    showErrorMessagePopup() {
+        this.popupConfiguration.title = defaultPopupOptions.authorizationFailedTitle;
+        this.popupConfiguration.message = defaultPopupOptions.authorizationFailedMessage;
+        this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
+        this.isVisible = true;
+    }
+
+    confirmPopup( isConfirmed: boolean ) {
+        this.isVisible = false;
+        this.closeBrowserWindow();
+    }
+
+    closeBrowserWindow() {
+        window.close();
+    }
+
     private get errorMessage() {
         return this.isFailed ? localizationShowEmailFailedMessage :
             ( this.isDetailsPage && this.componentRef && this.componentRef.failedMessage ? this.componentRef.failedMessage : '' );
     }
 
-    private get deliveryUpdateSuccessMessage() {
+    private get successMessage() {
         return this.isDetailsPage && this.componentRef && this.componentRef.successMessage;
     }
 }

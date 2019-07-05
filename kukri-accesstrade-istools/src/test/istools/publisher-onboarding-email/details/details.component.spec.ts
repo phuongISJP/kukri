@@ -4,7 +4,8 @@ import { DetailsComponent } from '../../../../app/istools/publisher-onboarding-e
 import {
     LocalizationService,
     EmailTemplateType,
-    EmailTemplateService
+    EmailTemplateService,
+    PermissionService
 } from '../../../../app';
 
 class MockEmailTemplateService {
@@ -17,26 +18,53 @@ class MockLocalizationService {
     localizeWithParameters( localizationString: string, parameters? ) { }
 }
 
+class MockPermissionService {
+    hasPermission(): Observable<any> {
+        return Observable.of( null );
+    }
+}
+
 describe( 'DetailsComponent test', () => {
     let underTest: DetailsComponent;
     const countryCode = "ID";
     const publisherOnboardingWelcome = EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME;
     const mockLocalizationService = new MockLocalizationService();
     const mockEmailTemplateService = new MockEmailTemplateService();
-    
+    const mockPermissionService = new MockPermissionService();
+
+    let mockLocalizationServiceParameter: LocalizationService;
+    let mockEmailTemplateServiceParameter: EmailTemplateService;
+    let mockPermissionServiceParameter: PermissionService;
+
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: EmailTemplateService, useValue: mockEmailTemplateService }
+                { provide: EmailTemplateService, useValue: mockEmailTemplateService },
+                { provide: PermissionService, useValue: mockPermissionService }
             ]
         });
     });
 
-    beforeEach( inject( [LocalizationService, EmailTemplateService],
-        ( localizationService: LocalizationService, publisherOnboardingEmailService: EmailTemplateService ) => {
-            underTest = new DetailsComponent( localizationService, publisherOnboardingEmailService );
+    beforeEach( inject( [LocalizationService, EmailTemplateService, PermissionService],
+        ( localizationService: LocalizationService, emailTemplateService: EmailTemplateService,
+                permissionService: PermissionService ) => {
+            mockLocalizationServiceParameter = localizationService;
+            mockEmailTemplateServiceParameter = emailTemplateService;
+            mockPermissionServiceParameter = permissionService;
+            underTest = new DetailsComponent( localizationService, emailTemplateService, permissionService );
     }) );
+
+    it( 'Method constructor SHOULD call hasPermission WHEN called ', () => {
+        // given
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( Observable.of( true ) );
+
+        // when
+        underTest = new DetailsComponent( mockLocalizationServiceParameter, mockEmailTemplateServiceParameter, mockPermissionServiceParameter );
+
+        // then
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
+    } );
 
     it( 'Method updateDelivery SHOULD update publisher onboarding email delivery WHEN delivery was enabled successfully', () => {
         // given

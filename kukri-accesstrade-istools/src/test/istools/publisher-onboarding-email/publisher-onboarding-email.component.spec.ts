@@ -23,6 +23,10 @@ class MockLocalizationService {
 
 class MockPermissionService {
     isAllCountryDataAccessPermitted() { }
+
+    hasPermission(): Observable<any> {
+        return Observable.of( null );
+    }
 }
 
 class MockEmailTemplateService {
@@ -52,26 +56,28 @@ describe( 'EmailTemplateComponent test', () => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: CountryService, useValue: mockCountryService },
+                { provide: EmailTemplateService, useValue: mockEmailTemplateService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: PermissionService, useValue: mockPermissionService },
-                { provide: EmailTemplateService, useValue: mockEmailTemplateService }
+                { provide: PermissionService, useValue: mockPermissionService }
             ]
         });
     });
 
-    beforeEach( inject( [CountryService, LocalizationService, PermissionService, EmailTemplateService],
+    beforeEach( inject( [CountryService, LocalizationService, EmailTemplateService, PermissionService],
         ( countryService: CountryService,
                 localizationService : LocalizationService,
-                permissionService: PermissionService,
-                emailTemplateService: EmailTemplateService ) => {
-            underTest = new PublisherOnboardingEmailComponent( countryService, permissionService, emailTemplateService );
-            detailsComponentRef = new DetailsComponent( localizationService, emailTemplateService );
+                emailTemplateService: EmailTemplateService,
+                permissionService: PermissionService ) => {
+            underTest = new PublisherOnboardingEmailComponent( countryService, emailTemplateService, permissionService );
+            detailsComponentRef = new DetailsComponent( localizationService, emailTemplateService, permissionService );
     }) );
 
-    it( 'Method ngOnInit SHOULD call getPermittedCountries and setTypes method WHEN called', () => {
+    it( 'Method ngOnInit SHOULD call getPermittedCountries and setTypes method WHEN staff has permission', () => {
         // given
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'getPermittedCountries' ).and.stub();
         spyOn( underTest, 'setTypes' ).and.stub();
+        spyOn( underTest, 'showErrorMessagePopup' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -79,6 +85,25 @@ describe( 'EmailTemplateComponent test', () => {
         // then
         expect( underTest.getPermittedCountries ).toHaveBeenCalled();
         expect( underTest.setTypes ).toHaveBeenCalled();
+        expect( underTest.showErrorMessagePopup ).not.toHaveBeenCalled();
+        expect( underTest.hasPermission ).toBe( true );
+    });
+
+    it( 'Method ngOnInit SHOULD call getPermittedCountries and setTypes method WHEN staff has no permission', () => {
+        // given
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( Observable.of( false ) );
+        spyOn( underTest, 'getPermittedCountries' ).and.stub();
+        spyOn( underTest, 'setTypes' ).and.stub();
+        spyOn( underTest, 'showErrorMessagePopup' ).and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.getPermittedCountries ).not.toHaveBeenCalled();
+        expect( underTest.setTypes ).not.toHaveBeenCalled();
+        expect( underTest.showErrorMessagePopup ).toHaveBeenCalled();
+        expect( underTest.hasPermission ).toBe( false );
     });
 
     it( 'Method setTypes SHOULD set correct types and lastOnboardingType WHEN called', () => {
@@ -114,8 +139,9 @@ describe( 'EmailTemplateComponent test', () => {
         expect( underTest.setContents ).toHaveBeenCalled();
     });
 
-    it( 'Method onActivate SHOULD set correct selectedOnboardingType and call setContents WHEN called', () => {
+    it( 'Method onActivate SHOULD set correct selectedOnboardingType and call setContents WHEN staff has permission', () => {
         // given
+        underTest.hasPermission = true;
         spyOn(underTest, 'setContents').and.stub();
 
         // when
@@ -127,7 +153,35 @@ describe( 'EmailTemplateComponent test', () => {
         expect( underTest.setContents ).toHaveBeenCalled();
     });
 
-    it( 'Method setContents SHOULD set correct countryCode and call getEmailTemplateBy WHEN staff country code was found', () => {
+    it( 'Method onActivate SHOULD set correct selectedOnboardingType and call setContents WHEN staff has no permission', () => {
+        // given
+        underTest.hasPermission = false;
+        spyOn(underTest, 'setContents').and.stub();
+
+        // when
+        underTest.onActivate( detailsComponentRef );
+
+        // then
+        expect( underTest.setContents ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method setContents SHOULD set correct countryCode and call getEmailTemplateBy WHEN country code is set', () => {
+        // given
+        underTest.componentRef = detailsComponentRef;
+        underTest.types = types;
+        underTest.selectedOnboardingType = publisherOnboardingWelcome;
+
+        underTest.countryCode = countryCodeIndonesia;
+        spyOn( underTest, 'getEmailTemplateBy' ).and.stub();
+
+        // when
+        underTest.setContents();
+
+        // then
+        expect( underTest.getEmailTemplateBy ).toHaveBeenCalled();
+    });
+
+    it( 'Method setContents SHOULD set correct countryCode and call getEmailTemplateBy WHEN country code is not set', () => {
         // given
         underTest.componentRef = detailsComponentRef;
         underTest.types = types;
@@ -148,7 +202,7 @@ describe( 'EmailTemplateComponent test', () => {
         expect( underTest.getEmailTemplateBy ).toHaveBeenCalled();
     });
 
-    it( 'Method setContents SHOULD set true on failed WHEN error occured', () => {
+    it( 'Method setContents SHOULD set true on failed WHEN country code is not set and error occured', () => {
         // given
         underTest.componentRef = detailsComponentRef;
         underTest.types = types;

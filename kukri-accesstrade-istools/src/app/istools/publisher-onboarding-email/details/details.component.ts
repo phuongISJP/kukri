@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import {
-    EmailTemplateType
+    EmailTemplateType,
+    Permissions
 } from '../../../shared/constants';
-import { LocalizationService, EmailTemplateService } from "../../../shared/services";
+import { LocalizationService, EmailTemplateService, PermissionService } from "../../../shared/services";
 
 const localizationDeliveryUpdatedMessage: string = 'emailDeliveryUpdated';
 const localizationDeliveryStateEnabled: string = 'enabled';
@@ -26,8 +27,17 @@ export class DetailsComponent {
     successMessage: string = '';
     failedMessage: string = '';
 
+    isPermittedToEdit: boolean = false;
+
     constructor( protected localizationService: LocalizationService,
-            protected emailTemplateService: EmailTemplateService ) { }
+            protected emailTemplateService: EmailTemplateService,
+            protected permissionService: PermissionService ) { 
+        this.permissionService.hasPermission( Permissions.publisherOnboardingEmailEdit ).subscribe(
+                hasPermission => {
+                    this.isPermittedToEdit = hasPermission;
+                }
+            );
+    }
 
     updateDelivery( event: any ) {
         this.successMessage = '';

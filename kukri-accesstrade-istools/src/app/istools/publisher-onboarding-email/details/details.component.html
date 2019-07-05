@@ -3,7 +3,7 @@
     <label class="col-md-1 control-label"><b>{{"Delivery" | translate}}</b></label>
     <div class="col-md-1 ui-toggle ui-toggle-sm mb10 padding-top-7">
       <label class="ui-toggle-inline">
-        <input type="checkbox" [(ngModel)]="isDeliveryEnabled" (change)="updateDelivery($event)">
+        <input *ngIf="isPermittedToEdit" type="checkbox" [(ngModel)]="isDeliveryEnabled" (change)="updateDelivery($event)">
         <span></span>
       </label>
     </div>
@@ -22,7 +22,7 @@
   </div>
   <div class="form-group">
     <div class="col-md-8 control-label">
-      <button class="btn btn-success" routerLink="/istools/publisher-onboarding-email/edit">{{"Edit" | translate }}</button>
+      <button *ngIf="isPermittedToEdit" class="btn btn-success" routerLink="/istools/publisher-onboarding-email/edit">{{"Edit" | translate }}</button>
     </div>
   </div>
 </div>
