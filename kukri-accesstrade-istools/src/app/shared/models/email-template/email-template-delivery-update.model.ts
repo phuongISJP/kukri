@@ -5,12 +5,12 @@ import {
 export class EmailTemplateDeliveryUpdate {
 
     public readonly countryCode: string;
-    public readonly emailTemplateType: EmailTemplateType;
+    public readonly type: EmailTemplateType;
     public readonly deliveryEnabled: boolean;
 
-    public constructor( countryCode: string, emailTemplateType: EmailTemplateType, deliveryEnabled: boolean ) {
+    public constructor( countryCode: string, type: EmailTemplateType, deliveryEnabled: boolean ) {
         this.countryCode = countryCode;
-        this.emailTemplateType = emailTemplateType;
+        this.type = type;
         this.deliveryEnabled = deliveryEnabled;
     }
 }

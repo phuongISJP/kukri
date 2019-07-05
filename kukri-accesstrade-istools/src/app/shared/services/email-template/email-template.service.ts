@@ -9,16 +9,16 @@ export class EmailTemplateService {
 
     constructor( private apiService: ApiService ) { }
 
-    getEmailTemplateBy( countryCode: string, emailTemplateType: EmailTemplateType ): Observable<EmailTemplate> {
+    getEmailTemplateBy( countryCode: string, type: EmailTemplateType ): Observable<EmailTemplate> {
         const parameters: string[] = [
             `countryCode=${countryCode}`,
-            `emailTemplateType=${emailTemplateType}`];
+            `type=${type}`];
         return this.apiService.getData( `/v1/staff/email-template?${parameters.join( apiParamSeparator )}` );
     }
 
-    updateEmailTemplateDeliveryBy( countryCode: string, emailTemplateType: EmailTemplateType, isDeliveryEnabled: boolean ): Observable<boolean> {
+    updateEmailTemplateDeliveryBy( countryCode: string, type: EmailTemplateType, isDeliveryEnabled: boolean ): Observable<boolean> {
         const updateDelivery: EmailTemplateDeliveryUpdate =
-            new EmailTemplateDeliveryUpdate( countryCode, emailTemplateType, isDeliveryEnabled );
+            new EmailTemplateDeliveryUpdate( countryCode, type, isDeliveryEnabled );
         return this.apiService.putDataAndExtractResult( '/v1/staff/email-template/delivery', updateDelivery );
     }
 }
