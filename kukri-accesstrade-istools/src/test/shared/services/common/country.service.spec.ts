@@ -63,13 +63,16 @@ describe( 'CheckboxService Test', () => {
 
     it( 'Method getPermittedCountries SHOULD return correct countries WHEN called', () => {
         // given
-        const expected: Country[] = [];
+        const expected: Country[]  = [
+            { code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" },
+            { code: "SG", name: "Singapore", zoneId: "Asia/Singapore" } ];
         spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of( expected ) );
 
         // when
         let actual = underTest.getPermittedCountries();
 
         // then
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/countries/permitted' );
         actual.subscribe(
             value => {
                 expect( value ).toBe( expected );
