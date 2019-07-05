@@ -156,6 +156,7 @@ describe( 'EmailTemplateComponent test', () => {
 
         // then
         expect( underTest.getEmailTemplateBy ).toHaveBeenCalled();
+        expect( underTest.isLoading ).toBe( true );
     });
 
     it( 'Method setContents SHOULD set correct countryCode and call getEmailTemplateBy WHEN country code is not set', () => {
@@ -174,6 +175,7 @@ describe( 'EmailTemplateComponent test', () => {
         expect( underTest.countryCode ).toBe( staffCountryCodeSingapore );
         expect( underTest.componentRef.selectedOnboardingType ).toBe( selectedOnboardingType );
         expect( underTest.isFailed ).toBe( false );
+        expect( underTest.isLoading ).toBe( true );
 
         expect( mockCountryService.getStaffCountryCode ).toHaveBeenCalled();
         expect( underTest.getEmailTemplateBy ).toHaveBeenCalled();
@@ -194,6 +196,7 @@ describe( 'EmailTemplateComponent test', () => {
         // then
         expect( underTest.componentRef.selectedOnboardingType ).toBe( selectedOnboardingType );
         expect( underTest.isFailed ).toBe( true );
+        expect( underTest.isLoading ).toBe( false );
 
         expect( mockCountryService.getStaffCountryCode ).toHaveBeenCalled();
         expect( underTest.getEmailTemplateBy ).not.toHaveBeenCalled();
@@ -219,6 +222,7 @@ describe( 'EmailTemplateComponent test', () => {
         expect( underTest.componentRef.isDeliveryEnabled ).toBe( deliveryEnabled );
         expect( underTest.componentRef.subject ).toBe( subject );
         expect( underTest.componentRef.body ).toBe( body );
+        expect( underTest.isLoading ).toBe( false );
 
         expect( mockEmailTemplateService.getEmailTemplateBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, selectedOnboardingType );
     });
@@ -237,6 +241,7 @@ describe( 'EmailTemplateComponent test', () => {
         // then
         expect( mockEmailTemplateService.getEmailTemplateBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, selectedOnboardingType );
         expect( underTest.isFailed ).toBe( true );
+        expect( underTest.isLoading ).toBe( false );
     });
 
     it( 'Method getPermittedCountries SHOULD set correct countries WHEN no error occured', () => {
@@ -249,6 +254,7 @@ describe( 'EmailTemplateComponent test', () => {
         // then
         expect( mockCountryService.getPermittedCountries ).toHaveBeenCalled();
         expect( underTest.countries ).toBe( countries );
+        expect( underTest.isLoading ).toBe( false );
     });
 
     it( 'Method getCountries SHOULD true on failed WHEN error occured', () => {
@@ -263,5 +269,6 @@ describe( 'EmailTemplateComponent test', () => {
         expect( underTest.countries ).toEqual( [] );
 
         expect( underTest.isFailed ).toBe( true );
+        expect( underTest.isLoading ).toBe( false );
     });
 });
