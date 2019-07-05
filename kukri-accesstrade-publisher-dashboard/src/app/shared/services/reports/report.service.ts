@@ -9,6 +9,7 @@ import { env } from '../../../../environments/environment';
 import * as momentTz from 'moment-timezone';
 import {
     SummaryReports,
+    SummaryReportConditions,
     CustomReports,
     CustomReportConditions,
     DailyReports,
@@ -120,8 +121,13 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/reports/custom?${parameters.join( apiParamSeparator )}` );
     }
 
-    getSummaryReport(): Observable<SummaryReports> {
-        return this.apiService.getData( `/v1/publishers/me/reports/summary` );
+    getSummaryReport( conditions: SummaryReportConditions, zoneId: string ): Observable<SummaryReports> {
+        const parameters: string[] = [
+            `fromDate=${this.createDateParameterForDays( conditions.fromDate, zoneId )}`,
+            `toDate=${this.createDateParameterForDays( conditions.toDate, zoneId, 1 )}`,
+            `compareFromDate=${this.createDateParameterForDays( conditions.compareFromDate, zoneId )}`,
+            `compareToDate=${this.createDateParameterForDays( conditions.compareToDate, zoneId, 1 )}`];
+        return this.apiService.getData( `/v1/publishers/me/reports/summary?${parameters.join( apiParamSeparator )}` );
     }
 
     getConversionReport( siteId: number, conditions: ConversionReportConditions, zoneId: string ): Observable<ConversionReport[]> {
@@ -363,7 +369,7 @@ export class ReportService {
      * @return encoded date with timezone
      */
     createDateParameterForDays( date: string, zoneId: string, numberOfDays: number = 0 ) {
-        const dateTime = this.momentService.addDays( date, zoneId, numberOfDays );
+        const dateTime = this.momentService.addDaysWithTimezone( date, zoneId, numberOfDays );
         return this.encodeURIComponent( dateTime.format() );
     }
 
@@ -375,7 +381,7 @@ export class ReportService {
      * @return encoded date with timezone
      */
     createDateParameterForMonths( date: string, zoneId: string, numberOfMonths: number = 0 ) {
-        const dateTime = this.momentService.addMonths( date, zoneId, numberOfMonths );
+        const dateTime = this.momentService.addMonthsWithTimezone( date, zoneId, numberOfMonths );
         return this.encodeURIComponent( dateTime.format() );
     }
 

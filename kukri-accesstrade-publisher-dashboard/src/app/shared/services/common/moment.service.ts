@@ -21,7 +21,7 @@ export class MomentService {
      * @return {number} A number of unix time in seconds.
      */
     getUnixTimeInSeconds(): number {
-        return moment().unix();
+        return this.getMoment().unix();
     }
 
     /**
@@ -69,7 +69,7 @@ export class MomentService {
      * @return {any} Date of today in default format.
      */
     getDateToday(): string {
-        return this.formatDate( this.getMomentDateToday() );
+        return this.formatDate( this.getMoment() );
     }
 
     /**
@@ -79,14 +79,6 @@ export class MomentService {
      */
     getDateDaysBefore( numberOfDaysBefore: number ): string {
         return this.formatDate( this.getMomentDateDaysBefore( numberOfDaysBefore ) );
-    }
-
-    /**
-     * Get the date of today with type 'moment'.
-     * @return {any} Date of today with type 'moment'.
-     */
-    getMomentDateToday(): any {
-        return moment();
     }
 
     /**
@@ -104,16 +96,15 @@ export class MomentService {
      * @return {any} Date of a day with type 'moment'.
      */
     getMomentDateDaysBefore( numberOfDaysBefore: number ): any {
-        return moment().subtract( numberOfDaysBefore, this.days );
+        return this.getMoment().subtract( numberOfDaysBefore, this.days );
     }
-
 
     /**
      * Get the start date of this week with type 'moment'.
      * @return {any} Date of a day with type 'moment'.
      */
     getMomentStartDateOfThisWeek(): any {
-        return moment().startOf( this.week );
+        return this.getMoment().startOf( this.week );
     }
 
     /**
@@ -121,7 +112,7 @@ export class MomentService {
      * @return {any} Date of a day with type 'moment'.
      */
     getMomentEndDateOfThisWeek(): any {
-        return moment().endOf( this.week );
+        return this.getMoment().endOf( this.week );
     }
 
     /**
@@ -130,7 +121,7 @@ export class MomentService {
      * @return {any} Date of a day with type 'moment'.
      */
     getMomentStartDateOfLatestWeeks( numberOfLatestWeeks: number ): any {
-        return moment().subtract( numberOfLatestWeeks, this.week ).startOf( this.week );
+        return this.getMoment().subtract( numberOfLatestWeeks, this.week ).startOf( this.week );
     }
 
     /**
@@ -139,7 +130,7 @@ export class MomentService {
      * @return {any} Date of a day with type 'moment'.
      */
     getMomentEndDateOfLatestWeeks( numberOfLatestWeeks: number ): any {
-        return moment().subtract( numberOfLatestWeeks, this.week ).endOf( this.week );
+        return this.getMoment().subtract( numberOfLatestWeeks, this.week ).endOf( this.week );
     }
 
     /**
@@ -147,7 +138,7 @@ export class MomentService {
      * @return {any} Date of a day with type 'moment'.
      */
     getMomentStartDateOfThisMonth(): any {
-        return moment().startOf( this.month );
+        return this.getMoment().startOf( this.month );
     }
 
     /**
@@ -155,7 +146,7 @@ export class MomentService {
      * @return {any} Date of a day with type 'moment'.
      */
     getMomentEndDateOfThisMonth(): any {
-        return moment().endOf( this.month );
+        return this.getMoment().endOf( this.month );
     }
 
     /**
@@ -173,7 +164,7 @@ export class MomentService {
      * @return {any} Date of a day with type 'moment'.
      */
     getMomentStartDateOfLatestMonths( numberOfLatestMonths: number ): any {
-        return moment().subtract( numberOfLatestMonths, this.month ).startOf( this.month );
+        return this.getMoment().subtract( numberOfLatestMonths, this.month ).startOf( this.month );
     }
 
     /**
@@ -182,7 +173,7 @@ export class MomentService {
      * @return {any} Date of a day with type 'moment'.
      */
     getMomentEndDateOfLatestMonths( numberOfLatestMonths: number ): any {
-        return moment().subtract( numberOfLatestMonths, this.month ).endOf( this.month );
+        return this.getMoment().subtract( numberOfLatestMonths, this.month ).endOf( this.month );
     }
 
     /**
@@ -190,7 +181,7 @@ export class MomentService {
      * @return {any} Date of a day with type 'moment'.
      */
     getMomentStartDateOfThisYear(): any {
-        return moment().startOf( this.year );
+        return this.getMoment().startOf( this.year );
     }
 
     /**
@@ -198,7 +189,7 @@ export class MomentService {
      * @return {any} Date of a day with type 'moment'.
      */
     getMomentEndDateOfThisYear(): any {
-        return moment().endOf( this.year );
+        return this.getMoment().endOf( this.year );
     }
 
     /**
@@ -207,7 +198,7 @@ export class MomentService {
      * @return {any} Date of a day with type 'moment'.
      */
     getMomentStartDateOfLatestYears( numberOfLatestYears: number ): any {
-        return moment().subtract( numberOfLatestYears, this.year ).startOf( this.year );
+        return this.getMoment().subtract( numberOfLatestYears, this.year ).startOf( this.year );
     }
 
     /**
@@ -216,7 +207,7 @@ export class MomentService {
      * @return {any} Date of a day with type 'moment'.
      */
     getMomentEndDateOfLatestYears( numberOfLatestYears: number ): any {
-        return moment().subtract( numberOfLatestYears, this.year ).endOf( this.year );
+        return this.getMoment().subtract( numberOfLatestYears, this.year ).endOf( this.year );
     }
 
     /**
@@ -233,7 +224,7 @@ export class MomentService {
      * @return {any} Month of today in default format.
      */
     getMonthToday(): string {
-        return this.formatMonth( this.getMomentDateToday() );
+        return this.formatMonth( this.getMoment() );
     }
 
     /**
@@ -245,13 +236,23 @@ export class MomentService {
     }
 
     /**
+     * Returns incremented date by days with formatted string as 'YYYY-MM-DD'.
+     * @param {string} Date in default format
+     * @param {number} duration of days to add
+     * @return incremented date by days with formatted string as 'YYYY-MM-DD'
+     */
+    addDays( date: string, duration: number ): string {
+        return this.formatDate( moment( date ).add( duration, this.days ) );
+    }
+
+    /**
      * Get the incremented date by days with type 'moment.Moment'.
      * @param {string} Date in default format.
      * @param {string} zoneId of publisher's country.
      * @param {number} duration of days to add
      * @return the incremented date by days with type 'moment.Moment'.
      */
-    addDays( date: string, zoneId: string, duration: number ): moment.Moment {
+    addDaysWithTimezone( date: string, zoneId: string, duration: number ): moment.Moment {
         return momentTz.tz( date, zoneId ).add( duration, 'days' );
     }
 
@@ -262,7 +263,57 @@ export class MomentService {
      * @param {number} duration of months to add.
      * @return the incremented date by months with type 'moment.Moment'.
      */
-    addMonths( date: string, zoneId: string, duration: number ): moment.Moment {
+    addMonthsWithTimezone( date: string, zoneId: string, duration: number ): moment.Moment {
         return momentTz.tz( date, zoneId ).add( duration, 'months' );
+    }
+
+    /**
+     * Returns the period of days between 'startDate' and 'endDate'.
+     * @param {startDate} the start date
+     * @param {endDate} the end date
+     * @return the period of days between 'startDate' and 'endDate'
+     */
+    getPeriodOfDays( startDate: string, endDate: string ): number {
+        return moment( endDate ).diff( startDate, this.days );
+    }
+
+    /**
+     * Returns the period of months between 'startDate' and 'endDate'.
+     * @param {startDate} the start date
+     * @param {endDate} the end date
+     * @return the period of months between 'startDate' and 'endDate'
+     */
+    getPeriodOfMonths( startDate: string, endDate: string ): number {
+        return moment( endDate ).diff( startDate, this.month );
+    }
+
+    /**
+     * Get the date of today with type 'moment'.
+     * @return {any} Date of today with type 'moment'.
+     */
+    getMoment(): any {
+        return moment();
+    }
+
+    /**
+     * Returns the formatted start date of previous month by 'numberOfMonthsBefore'.
+     * @param {string} Date in default format
+     * @param {number} duration of month to subtract
+     * @return the formatted start date of previous month by 'numberOfMonthsBefore'
+     */
+    getStartDateOfPreviousMonth( date: string, numberOfMonthsBefore: number ): string {
+        return this.formatDate( this.getMomentDate( date ).subtract( numberOfMonthsBefore,
+                this.month ).startOf( this.month ) );
+    }
+
+    /**
+     * Returns the formatted end date of previous month by 'numberOfMonthsBefore'.
+     * @param {string} Date in default format
+     * @param {number} duration of month to subtract
+     * @return the formatted end date of previous month by 'numberOfMonthsBefore'
+     */
+    getEndDateOfPreviousMonth( date: string, numberOfMonthsBefore: number ): string {
+        return this.formatDate( this.getMomentDate( date ).subtract( numberOfMonthsBefore,
+                this.month ).endOf( this.month ) );
     }
 }

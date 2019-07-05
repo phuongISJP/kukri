@@ -11,10 +11,12 @@ export class DateRangePickerService {
      * Generate the date range picker options.
      * @param {string} Start date in format 'YYYY-MM-DD'. 
      * @param {string} End date in format 'YYYY-MM-DD'.
+     * @param {boolean} (Optional) show calendar condition
      * @return {any} Date range picker settings
      */
-    generateOptions( startDate: string, endDate: string ): any {
-        let momentDateToday: any = this.momentService.getMomentDateToday();
+    generateOptions( startDate: string, endDate: string, alwaysShowCalendars: boolean = true, showCustomRangeLabel:boolean = true ): any {
+        const momentDateToday: any = this.momentService.getMoment();
+        const ranges = this.getDateRanges();
 
         return {
             options: {
@@ -26,17 +28,7 @@ export class DateRangePickerService {
                 dateLimit: {
                     days: dailyReportMaxDays
                 },
-                ranges: {
-                    "Today": [momentDateToday, momentDateToday],
-                    "Yesterday": [this.momentService.getMomentDateDaysBefore( 1 ), this.momentService.getMomentDateDaysBefore( 1 )],
-                    "Last 7 Days": [this.momentService.getMomentDateDaysBefore( 6 ), momentDateToday],
-                    "Last 14 Days": [this.momentService.getMomentDateDaysBefore( 13 ), momentDateToday],
-                    "Last 30 Days": [this.momentService.getMomentDateDaysBefore( 29 ), momentDateToday],
-                    "This Week": [this.momentService.getMomentStartDateOfThisWeek(), this.momentService.getMomentEndDateOfThisWeek()],
-                    "Last Week": [this.momentService.getMomentStartDateOfLatestWeeks( 1 ), this.momentService.getMomentEndDateOfLatestWeeks( 1 )],
-                    "This Month": [this.momentService.getMomentStartDateOfThisMonth(), this.momentService.getMomentEndDateOfThisMonth()],
-                    "Last Month": [this.momentService.getMomentStartDateOfLatestMonths( 1 ), this.momentService.getMomentEndDateOfLatestMonths( 1 )],
-                },
+                ranges: ranges,
                 opens: "center",
                 buttonClasses: ["btn"],
                 format: this.momentService.defaultDateFormat,
@@ -44,10 +36,30 @@ export class DateRangePickerService {
                 locale: {
                     format: this.momentService.longDateFormat
                 },
-                alwaysShowCalendars: true
+                alwaysShowCalendars: alwaysShowCalendars,
+                showCustomRangeLabel: showCustomRangeLabel
             },
             range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat )
         };
+    }
+
+    /**
+     * Returns the ranges for date conditions.
+     * @return the ranges for date conditions
+     */
+    getDateRanges(): any {
+        const momentDateToday: any = this.momentService.getMoment();
+        return {
+            "Today": [momentDateToday, momentDateToday],
+            "Yesterday": [this.momentService.getMomentDateDaysBefore( 1 ), this.momentService.getMomentDateDaysBefore( 1 )],
+            "Last 7 Days": [this.momentService.getMomentDateDaysBefore( 6 ), momentDateToday],
+            "Last 14 Days": [this.momentService.getMomentDateDaysBefore( 13 ), momentDateToday],
+            "Last 30 Days": [this.momentService.getMomentDateDaysBefore( 29 ), momentDateToday],
+            "This Week": [this.momentService.getMomentStartDateOfThisWeek(), this.momentService.getMomentEndDateOfThisWeek()],
+            "Last Week": [this.momentService.getMomentStartDateOfLatestWeeks( 1 ), this.momentService.getMomentEndDateOfLatestWeeks( 1 )],
+            "This Month": [this.momentService.getMomentStartDateOfThisMonth(), this.momentService.getMomentEndDateOfThisMonth()],
+            "Last Month": [this.momentService.getMomentStartDateOfLatestMonths( 1 ), this.momentService.getMomentEndDateOfLatestMonths( 1 )],
+        }
     }
 
     /**
@@ -57,7 +69,7 @@ export class DateRangePickerService {
      * @return {any} Date range picker settings
      */
     generateMonthRangePickerOptions( startDate: string, endDate: string ): any {
-        let momentDateToday: any = this.momentService.getMomentDateToday();
+        let momentDateToday: any = this.momentService.getMoment();
 
         return {
             options: {
@@ -81,7 +93,7 @@ export class DateRangePickerService {
                 locale: {
                     format: this.momentService.longMonthFormat
                 },
-                alwaysShowCalendars: false
+                alwaysShowCalendars: true
             },
             range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longMonthFormat )
         };

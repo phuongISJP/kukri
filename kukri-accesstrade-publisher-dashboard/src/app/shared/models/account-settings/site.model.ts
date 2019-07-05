@@ -11,5 +11,4 @@ export class Site {
     public description?;
 
     constructor() { }
-
 }
