@@ -3,7 +3,6 @@ import { Observable } from 'rxjs';
 import { DetailsComponent } from '../../../../app/istools/publisher-onboarding-email/details/details.component';
 import {
     EmailTemplateType,
-    EmailTemplateTypes,
     EmailTemplateService,
     PermissionService
 } from '../../../../app';
@@ -21,7 +20,7 @@ class MockPermissionService {
 describe( 'DetailsComponent test', () => {
     let underTest: DetailsComponent;
     const countryCode = "ID";
-    const publisherOnboardingWelcome = EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME;
+    const publisherOnboardingWelcome = EmailTemplateType['0'];
     const mockEmailTemplateService = new MockEmailTemplateService();
     const mockPermissionService = new MockPermissionService();
 

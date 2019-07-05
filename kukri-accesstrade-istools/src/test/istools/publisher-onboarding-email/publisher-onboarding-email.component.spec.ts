@@ -129,7 +129,7 @@ describe( 'EmailTemplateComponent test', () => {
         underTest.selectType( publisherOnboardingWelcome );
 
         // then
-        expect( underTest.selectedOnboardingType ).toEqual( EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME );
+        expect( underTest.selectedOnboardingType ).toEqual( publisherOnboardingWelcome );
         expect( underTest.setContents ).toHaveBeenCalled();
     });
 

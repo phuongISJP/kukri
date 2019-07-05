@@ -145,12 +145,12 @@ export class PublisherOnboardingEmailComponent {
         window.close();
     }
 
-    private get errorMessage() {
+    get errorMessage() {
         return this.isFailed ? 'Failed to show the email.' :
             ( this.isDetailsPage && this.componentRef && this.componentRef.failedMessage ? this.componentRef.failedMessage : '' );
     }
 
-    private get successMessage() {
+    get successMessage() {
         return this.isDetailsPage && this.componentRef && this.componentRef.successMessage;
     }
 }

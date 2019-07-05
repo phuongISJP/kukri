@@ -47,7 +47,7 @@ export class DetailsComponent {
     }
 
     createSuccessMessage( isDeliveryChecked ) {
-        const typeName = EmailTemplateTypes[this.selectedOnboardingType];
+        const typeName = EmailTemplateTypes[EmailTemplateType[this.selectedOnboardingType]];
         const deliveryState = isDeliveryChecked ? 'enabled' : 'disabled';
         this.successMessage = `${typeName} email delivery is ${deliveryState}.`;
     }
