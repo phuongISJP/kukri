@@ -78,6 +78,7 @@ describe( 'EmailTemplateComponent test', () => {
         spyOn( underTest, 'getPermittedCountries' ).and.stub();
         spyOn( underTest, 'setTypes' ).and.stub();
         spyOn( underTest, 'showErrorMessagePopup' ).and.stub();
+        spyOn( underTest, 'setContents' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -85,8 +86,8 @@ describe( 'EmailTemplateComponent test', () => {
         // then
         expect( underTest.getPermittedCountries ).toHaveBeenCalled();
         expect( underTest.setTypes ).toHaveBeenCalled();
+        expect( underTest.setContents ).toHaveBeenCalled();
         expect( underTest.showErrorMessagePopup ).not.toHaveBeenCalled();
-        expect( underTest.hasPermission ).toBe( true );
     });
 
     it( 'Method ngOnInit SHOULD call getPermittedCountries and setTypes method WHEN staff has no permission', () => {
@@ -94,6 +95,7 @@ describe( 'EmailTemplateComponent test', () => {
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( Observable.of( false ) );
         spyOn( underTest, 'getPermittedCountries' ).and.stub();
         spyOn( underTest, 'setTypes' ).and.stub();
+        spyOn( underTest, 'setContents' ).and.stub();
         spyOn( underTest, 'showErrorMessagePopup' ).and.stub();
 
         // when
@@ -102,8 +104,8 @@ describe( 'EmailTemplateComponent test', () => {
         // then
         expect( underTest.getPermittedCountries ).not.toHaveBeenCalled();
         expect( underTest.setTypes ).not.toHaveBeenCalled();
+        expect( underTest.setContents ).not.toHaveBeenCalled();
         expect( underTest.showErrorMessagePopup ).toHaveBeenCalled();
-        expect( underTest.hasPermission ).toBe( false );
     });
 
     it( 'Method setTypes SHOULD set correct types and lastOnboardingType WHEN called', () => {
@@ -139,30 +141,13 @@ describe( 'EmailTemplateComponent test', () => {
         expect( underTest.setContents ).toHaveBeenCalled();
     });
 
-    it( 'Method onActivate SHOULD set correct selectedOnboardingType and call setContents WHEN staff has permission', () => {
-        // given
-        underTest.hasPermission = true;
-        spyOn(underTest, 'setContents').and.stub();
-
+    it( 'Method onActivate SHOULD set correct componentRef and set isDetailsPage to true WHEN called', () => {
         // when
         underTest.onActivate( detailsComponentRef );
 
         // then
         expect( underTest.componentRef ).toBe( detailsComponentRef );
         expect( underTest.isDetailsPage ).toBe( true );
-        expect( underTest.setContents ).toHaveBeenCalled();
-    });
-
-    it( 'Method onActivate SHOULD set correct selectedOnboardingType and call setContents WHEN staff has no permission', () => {
-        // given
-        underTest.hasPermission = false;
-        spyOn(underTest, 'setContents').and.stub();
-
-        // when
-        underTest.onActivate( detailsComponentRef );
-
-        // then
-        expect( underTest.setContents ).not.toHaveBeenCalled();
     });
 
     it( 'Method setContents SHOULD set correct countryCode and call getEmailTemplateBy WHEN country code is set', () => {

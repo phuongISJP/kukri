@@ -36,7 +36,6 @@ export class PublisherOnboardingEmailComponent {
 
     popupConfiguration = new PopupConfiguration();
     isVisible = false;
-    hasPermission = false;
 
     constructor( protected countryService: CountryService,
         protected emailTemplateService: EmailTemplateService,
@@ -47,9 +46,9 @@ export class PublisherOnboardingEmailComponent {
         this.permissionService.hasPermission( Permissions.publisherOnboardingEmailShow ).subscribe(
                 hasPermission => {
                     if ( hasPermission ) {
-                        this.getPermittedCountries();
                         this.setTypes();
-                        this.hasPermission = true;
+                        this.getPermittedCountries();
+                        this.setContents();
                     } else {
                         this.showErrorMessagePopup();
                     }
@@ -73,11 +72,8 @@ export class PublisherOnboardingEmailComponent {
     }
 
     onActivate( componentRef ) {
-        if ( this.hasPermission ) {
-            this.componentRef = componentRef;
-            this.isDetailsPage = this.componentRef instanceof DetailsComponent;
-            this.setContents();
-        }
+        this.componentRef = componentRef;
+        this.isDetailsPage = this.componentRef instanceof DetailsComponent;
     }
 
     setContents() {
