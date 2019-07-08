@@ -18,12 +18,10 @@ import { Country, EmailTemplate, PopupConfiguration } from '../../shared/models'
     templateUrl: './publisher-onboarding-email.component.html'
 })
 export class PublisherOnboardingEmailComponent {
-    countryCode: string = '';
     emailTemplateType = EmailTemplateType;
     emailTemplateTypes = EmailTemplateTypes;
     selectedOnboardingType: EmailTemplateType = EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME;
     types;
-    lastOnboardingType;
     componentRef;
 
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
@@ -47,7 +45,6 @@ export class PublisherOnboardingEmailComponent {
                     if ( hasPermission ) {
                         this.setTypes();
                         this.getPermittedCountries();
-                        this.setContents();
                     } else {
                         this.showErrorMessagePopup();
                     }
@@ -58,60 +55,22 @@ export class PublisherOnboardingEmailComponent {
     setTypes() {
         var keys = Object.keys( this.emailTemplateType );
         this.types = keys.slice( keys.length / 2 );
-        this.lastOnboardingType = this.types[this.types.length - 1];
     }
 
     selectCountryTab( countryCode: string ) {
-        this.countryCode = countryCode;
-        this.setContents();
+        this.componentRef.selectedCountryCode = countryCode;
+        this.componentRef.setContents();
     }
 
     selectType( selectedOnboardingType: EmailTemplateType ) {
         this.selectedOnboardingType = selectedOnboardingType;
-        this.setContents();
+        this.componentRef.selectedOnboardingType = selectedOnboardingType;
+        this.componentRef.setContents();
     }
 
     onActivate( componentRef ) {
         this.componentRef = componentRef;
         this.isDetailsPage = this.componentRef instanceof DetailsComponent;
-    }
-
-    setContents() {
-        this.isLoading = true;
-        this.isFailed = false;
-        this.componentRef.successMessage = '';
-        this.componentRef.failedMessage = '';
-        this.componentRef.selectedOnboardingType = this.emailTemplateType[this.selectedOnboardingType];
-
-        if ( this.countryCode ) {
-            this.getEmailTemplateBy();
-        } else {
-            this.countryService.getStaffCountryCode()
-                .subscribe( staffCountryCode => {
-                    this.countryCode = staffCountryCode;
-                    this.getEmailTemplateBy();
-                },
-                error => {
-                    this.isFailed = true;
-                    this.isLoading = false;
-                });
-        }
-    }
-
-    getEmailTemplateBy() {
-        this.emailTemplateService.getEmailTemplateBy(
-                this.countryCode, this.componentRef.selectedOnboardingType )
-            .subscribe( emailTemplate => {
-                this.componentRef.selectedCountryCode = this.countryCode;
-                this.componentRef.isDeliveryEnabled = emailTemplate.deliveryEnabled;
-                this.componentRef.subject = emailTemplate.subject;
-                this.componentRef.body = emailTemplate.body;
-                this.isLoading = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            });
     }
 
     getPermittedCountries(): void {
@@ -147,10 +106,14 @@ export class PublisherOnboardingEmailComponent {
 
     get errorMessage() {
         return this.isFailed ? 'Failed to show the email.' :
-            ( this.isDetailsPage && this.componentRef && this.componentRef.failedMessage ? this.componentRef.failedMessage : '' );
+            ( this.componentRef && this.componentRef.failedMessage ? this.componentRef.failedMessage : '' );
     }
 
     get successMessage() {
-        return this.isDetailsPage && this.componentRef && this.componentRef.successMessage;
+        return this.componentRef && this.componentRef.successMessage;
+    }
+
+    get countryCode() {
+        return this.componentRef && this.componentRef.selectedCountryCode;
     }
 }

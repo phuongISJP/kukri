@@ -19,13 +19,13 @@
         <div *ngIf="successMessage" class="alert alert-success">{{successMessage}}</div>
           <div class="tab-pane active" id="tab-vertical-individual">
             <ul class="list-unstyled form-wizard-tabs mb20">
-              <li *ngFor="let type of types" [class.active]="selectedOnboardingType == emailTemplateType[type]">
+              <li *ngFor="let type of types; let last = last;" [class.active]="selectedOnboardingType == emailTemplateType[type]">
                 <span class="text" [class.cursor-pointer]="isDetailsPage"
                         [class.cursor-default]="!isDetailsPage"
                         (click)="isDetailsPage && selectType(emailTemplateType[type])">
                     {{emailTemplateTypes[emailTemplateType[type]]}}
                 </span>
-                <i *ngIf="type != lastOnboardingType" class="fa fa-long-arrow-right"></i>
+                <i *ngIf="!last" class="fa fa-long-arrow-right"></i>
               </li>
             </ul>
             <div class="tab-pane active">
