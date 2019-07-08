@@ -1,14 +1,18 @@
 export const googleChartsPieChartConfiguration = {
         pc: {
             chartAreaBottom: 20,
-            chartAreaRight: 50,
             chartAreaHeight: '100%',
+            chartAreaRight: 50,
             chartAreaWidth: '100%',
+            chartWidth: 400,
             legendTextFontSize: 11
         },
         smartPhone: {
+            chartAreaBottom: 10,
             chartAreaHeight: '60%',
+            chartAreaRight: 35,
             chartAreaWidth: '60%',
+            chartWidth: 300,
             legendTextFontSize: 9
         }
 }
@@ -32,11 +36,12 @@ export module googleChartsPieChart {
         },
         chartArea: {
             top: 20,
-            left: 50,
+            left: 10,
             height: googleChartsPieChartConfiguration.pc.chartAreaHeight,
             width: googleChartsPieChartConfiguration.pc.chartAreaWidth,
         },
-        is3D: true
+        is3D: true,
+        width: googleChartsPieChartConfiguration.pc.chartWidth
     };
 };
 
