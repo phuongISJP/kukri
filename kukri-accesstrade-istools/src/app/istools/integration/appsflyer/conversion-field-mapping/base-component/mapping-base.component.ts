@@ -66,7 +66,7 @@ export class MappingBaseComponent {
 
     submitFieldMapping() {
         this.isLoading = true;
-        this.resetSeparatorAndTargetIndexIfItemIsNotSplittable( this.fieldMappingItems );
+        this.resetInvalidValues( this.fieldMappingItems );
         this.fieldMappingService.upsert( this.campaignId, this.fieldMappingItems ).subscribe(
             () => {
                 this.isLoading = false;
@@ -82,12 +82,16 @@ export class MappingBaseComponent {
         this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route });
     }
 
-    resetSeparatorAndTargetIndexIfItemIsNotSplittable( setting: CampaignConversionFieldMappings ) {
+    resetInvalidValues( setting: CampaignConversionFieldMappings ) {
         Object.keys( setting ).forEach( key => {
             const item: CampaignConversionFieldMappingItem = setting[key];
-            if ( !item.isSplit ) {
+            if ( !item.isSplit || !item.value ) {
                 item.separator = null;
                 item.targetIndex = null;
+                if (!item.value) {
+                    item.value = null;
+                    item.isSplit = false;
+                }
             }
         });
     }

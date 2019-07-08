@@ -183,24 +183,26 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.fieldMappingItems ).toBe( null );
     } );
 
-    it( 'Method resetSeparatorAndTargetIndexIfItemIsNotSplittable SHOULD work correctly WHEN called', () => {
+    it( 'Method resetInvalidValues SHOULD work correctly WHEN called', () => {
         // given
         const setting: CampaignConversionFieldMappings = new CampaignConversionFieldMappings();
         setting.productCategoryId = new CampaignConversionFieldMappingItem('productCategoryId', true, '|', 0);
         setting.productId = new CampaignConversionFieldMappingItem('productId', false, '+', 10);
+        setting.salesAmount = new CampaignConversionFieldMappingItem('', true, '+', 10);
 
         // when
-        underTest.resetSeparatorAndTargetIndexIfItemIsNotSplittable(setting);
+        underTest.resetInvalidValues(setting);
 
         // then
         assertFieldMappingSetting(setting.productCategoryId, 'productCategoryId', true, '|', 0);
         assertFieldMappingSetting(setting.productId, 'productId', false, null, null);
+        assertFieldMappingSetting(setting.salesAmount, null, false, null, null);
     } );
 
     it( 'Method submitFieldMapping SHOULD move to detail page WHEN no error occurred', () => {
         // given
         underTest.fieldMappingItems = new CampaignConversionFieldMappings();
-        spyOn( underTest, 'resetSeparatorAndTargetIndexIfItemIsNotSplittable' ).and.stub();
+        spyOn( underTest, 'resetInvalidValues' ).and.stub();
         spyOn( underTest, 'moveToDetailPage' ).and.stub();
         spyOn( mockFieldMappingService, 'upsert' ).and.returnValue( Observable.of( null ) );
 
@@ -208,7 +210,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         underTest.submitFieldMapping();
 
         // then
-        expect( underTest.resetSeparatorAndTargetIndexIfItemIsNotSplittable ).toHaveBeenCalled();
+        expect( underTest.resetInvalidValues ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.moveToDetailPage ).toHaveBeenCalled();
     });
@@ -216,7 +218,7 @@ describe( 'Component: MappingBaseComponent test', () => {
     it( 'Method submitFieldMapping SHOULD handle error WHEN an error occurred', () => {
         // given
         underTest.fieldMappingItems = new CampaignConversionFieldMappings();
-        spyOn( underTest, 'resetSeparatorAndTargetIndexIfItemIsNotSplittable' ).and.stub();
+        spyOn( underTest, 'resetInvalidValues' ).and.stub();
         spyOn( mockFieldMappingService, 'upsert' ).and.returnValue( Observable.throw( "error" ) );
         spyOn( underTest, 'handleError' ).and.stub();
 
@@ -224,7 +226,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         underTest.submitFieldMapping();
 
         // then
-        expect( underTest.resetSeparatorAndTargetIndexIfItemIsNotSplittable ).toHaveBeenCalled();
+        expect( underTest.resetInvalidValues ).toHaveBeenCalled();
         expect( underTest.handleError ).toHaveBeenCalled();
     });
 } );
