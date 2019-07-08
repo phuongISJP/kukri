@@ -8,6 +8,7 @@ import {
     CheckboxFilterPipe,
     CheckboxNamesPipe,
     ThousandsSeparatorPipe,
+    SanitizeHtmlPipe
 } from '../pipes';
 import { KeyValuePipe } from "../pipes/common/key-value.pipe";
 
@@ -20,7 +21,8 @@ import { KeyValuePipe } from "../pipes/common/key-value.pipe";
         CheckboxFilterPipe,
         CheckboxNamesPipe,
         ThousandsSeparatorPipe,
-        KeyValuePipe
+        KeyValuePipe,
+        SanitizeHtmlPipe
     ],
     exports: [
         CurrencyPipe,
@@ -30,7 +32,8 @@ import { KeyValuePipe } from "../pipes/common/key-value.pipe";
         CheckboxFilterPipe,
         CheckboxNamesPipe,
         ThousandsSeparatorPipe,
-        KeyValuePipe
+        KeyValuePipe,
+        SanitizeHtmlPipe
     ]
 })
 
