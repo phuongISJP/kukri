@@ -1,7 +1,5 @@
 import { Component } from '@angular/core';
 import {
-    defaultPopupActionsButtonName,
-    defaultPopupOptions,
     EmailTemplateType,
     EmailTemplateTypes,
     Permissions
