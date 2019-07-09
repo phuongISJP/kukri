@@ -96,11 +96,6 @@ export class PublisherOnboardingEmailComponent {
 
     confirmPopup( isConfirmed: boolean ) {
         this.isVisible = false;
-        this.closeBrowserWindow();
-    }
-
-    closeBrowserWindow() {
-        window.close();
     }
 
     get errorMessage() {
