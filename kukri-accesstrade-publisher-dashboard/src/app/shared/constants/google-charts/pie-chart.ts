@@ -10,7 +10,7 @@ export const googleChartsPieChartConfiguration = {
         smartPhone: {
             chartAreaBottom: 10,
             chartAreaHeight: '60%',
-            chartAreaRight: 35,
+            chartAreaRight: 15,
             chartAreaWidth: '60%',
             chartWidth: 300,
             legendTextFontSize: 9
@@ -27,7 +27,6 @@ export module googleChartsPieChart {
     export const options: any = {
         legend: {
             textStyle: {
-                fontSize: googleChartsPieChartConfiguration.pc.legendTextFontSize
             }
         },
         animation: {
@@ -36,12 +35,9 @@ export module googleChartsPieChart {
         },
         chartArea: {
             top: 20,
-            left: 10,
-            height: googleChartsPieChartConfiguration.pc.chartAreaHeight,
-            width: googleChartsPieChartConfiguration.pc.chartAreaWidth,
+            left: 10
         },
-        is3D: true,
-        width: googleChartsPieChartConfiguration.pc.chartWidth
+        is3D: true
     };
 };
 
