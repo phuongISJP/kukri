@@ -11,7 +11,7 @@ import { DetailsComponent } from './details/details.component';
 import { env } from "../../../environments/environment";
 import { CountryService, PermissionService } from "../../shared/services/common";
 import { EmailTemplateService } from "../../shared/services";
-import { Country, PopupConfiguration } from '../../shared/models';
+import { Country } from '../../shared/models';
 
 @Component( {
     templateUrl: './publisher-onboarding-email.component.html'
@@ -30,9 +30,6 @@ export class PublisherOnboardingEmailComponent {
     isLoading: boolean;
     isFailed: boolean = false;
 
-    popupConfiguration = new PopupConfiguration();
-    isVisible = false;
-
     constructor( protected countryService: CountryService,
         protected emailTemplateService: EmailTemplateService,
         protected permissionService: PermissionService ) {
@@ -44,8 +41,6 @@ export class PublisherOnboardingEmailComponent {
                     if ( hasPermission ) {
                         this.setTypes();
                         this.getPermittedCountries();
-                    } else {
-                        this.showErrorMessagePopup();
                     }
                 }
             );
@@ -85,17 +80,6 @@ export class PublisherOnboardingEmailComponent {
                 this.isLoading = false;
             }
         );
-    }
-
-    showErrorMessagePopup() {
-        this.popupConfiguration.title = defaultPopupOptions.authorizationFailedTitle;
-        this.popupConfiguration.message = defaultPopupOptions.authorizationFailedMessage;
-        this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
-        this.isVisible = true;
-    }
-
-    confirmPopup( isConfirmed: boolean ) {
-        this.isVisible = false;
     }
 
     get errorMessage() {

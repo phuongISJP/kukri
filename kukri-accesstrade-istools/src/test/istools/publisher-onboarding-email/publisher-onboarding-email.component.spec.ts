@@ -67,7 +67,6 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'getPermittedCountries' ).and.stub();
         spyOn( underTest, 'setTypes' ).and.stub();
-        spyOn( underTest, 'showErrorMessagePopup' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -75,7 +74,6 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         // then
         expect( underTest.getPermittedCountries ).toHaveBeenCalled();
         expect( underTest.setTypes ).toHaveBeenCalled();
-        expect( underTest.showErrorMessagePopup ).not.toHaveBeenCalled();
     });
 
     it( 'Method ngOnInit SHOULD call getPermittedCountries and setTypes method WHEN staff has no permission', () => {
@@ -83,7 +81,6 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( Observable.of( false ) );
         spyOn( underTest, 'getPermittedCountries' ).and.stub();
         spyOn( underTest, 'setTypes' ).and.stub();
-        spyOn( underTest, 'showErrorMessagePopup' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -91,7 +88,6 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         // then
         expect( underTest.getPermittedCountries ).not.toHaveBeenCalled();
         expect( underTest.setTypes ).not.toHaveBeenCalled();
-        expect( underTest.showErrorMessagePopup ).toHaveBeenCalled();
     });
 
     it( 'Method setTypes SHOULD set correct types and lastOnboardingType WHEN called', () => {

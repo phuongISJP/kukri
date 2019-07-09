@@ -14,6 +14,4 @@ export module defaultPopupOptions{
     export const affiliateApplicationConfirmationMessage: string = "I have read and accepted all promoting conditions of the selected campaigns";
     export const authenticationFailedTitle: string = "Authentication failed";
     export const authenticationFailedMessage: string = "Unable to authenticate. Please try later.";
-    export const authorizationFailedTitle: string = "Authorization failed";
-    export const authorizationFailedMessage: string = "Unable to authorize. Please try later.";
 }
