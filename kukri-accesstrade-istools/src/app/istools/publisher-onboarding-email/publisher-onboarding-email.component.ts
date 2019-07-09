@@ -9,10 +9,9 @@ import {
 import { DetailsComponent } from './details/details.component';
 
 import { env } from "../../../environments/environment";
-import { forkJoin } from "rxjs/observable/forkJoin";
 import { CountryService, PermissionService } from "../../shared/services/common";
 import { EmailTemplateService } from "../../shared/services";
-import { Country, EmailTemplate, PopupConfiguration } from '../../shared/models';
+import { Country, PopupConfiguration } from '../../shared/models';
 
 @Component( {
     templateUrl: './publisher-onboarding-email.component.html'
@@ -53,7 +52,7 @@ export class PublisherOnboardingEmailComponent {
     }
 
     setTypes() {
-        var keys = Object.keys( this.emailTemplateType );
+        const keys = Object.keys( this.emailTemplateType );
         this.types = keys.slice( keys.length / 2 );
     }
 

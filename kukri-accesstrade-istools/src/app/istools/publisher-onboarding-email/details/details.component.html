@@ -17,7 +17,7 @@
   <div class="form-group">
     <label class="col-md-1 control-label"><b>{{"Body"}}</b></label>
     <div class="col-md-7 padding-top-7">
-      <div [innerHTML]="body | sanitizeHtml"></div>
+      <div *ngIf="body" [innerHTML]="body | sanitizeHtml"></div>
     </div>
   </div>
   <div class="form-group">
