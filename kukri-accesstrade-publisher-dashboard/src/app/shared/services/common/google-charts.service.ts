@@ -770,17 +770,19 @@ export class GoogleChartsService {
      */
     setPieChartOptions( options: any ): void {
         if ( this.isSmartPhoneWidth() ) {
-            delete options.chartArea['bottom'];
-            delete options.chartArea['right'];
+            options.chartArea.bottom = googleChartsPieChartConfiguration.smartPhone.chartAreaBottom;
+            options.chartArea.right = googleChartsPieChartConfiguration.smartPhone.chartAreaRight;
             options.chartArea.height = googleChartsPieChartConfiguration.smartPhone.chartAreaHeight;
             options.chartArea.width = googleChartsPieChartConfiguration.smartPhone.chartAreaWidth;
-            options.legend.textStyle['fontSize'] = googleChartsPieChartConfiguration.smartPhone.legendTextFontSize;
+            options.legend.textStyle.fontSize = googleChartsPieChartConfiguration.smartPhone.legendTextFontSize;
+            options.width = googleChartsPieChartConfiguration.smartPhone.chartWidth;
         } else {
             options.chartArea.bottom = googleChartsPieChartConfiguration.pc.chartAreaBottom;
             options.chartArea.right = googleChartsPieChartConfiguration.pc.chartAreaRight;
             options.chartArea.height = googleChartsPieChartConfiguration.pc.chartAreaHeight;
             options.chartArea.width = googleChartsPieChartConfiguration.pc.chartAreaWidth;
-            options.legend.textStyle['fontSize'] = googleChartsPieChartConfiguration.pc.legendTextFontSize;
+            options.legend.textStyle.fontSize = googleChartsPieChartConfiguration.pc.legendTextFontSize;
+            options.width = googleChartsPieChartConfiguration.pc.chartWidth;
         }
     }
 

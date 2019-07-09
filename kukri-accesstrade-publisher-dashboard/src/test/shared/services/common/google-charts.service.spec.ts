@@ -15,11 +15,15 @@ describe('GoogleChartsService Test', () => {
   const googleChartsLineChartLegendTextFontSize = 13;
   const googleChartsLineChartLegendTextFontSizeForSmartPhone = 8;
   const googleChartsPieChartAreaBottomForPC = 20;
+  const googleChartsPieChartAreaBottomForSmartPhone = 10;
   const googleChartsPieChartAreaRightForPC = 50;
+  const googleChartsPieChartAreaRightForSmartPhone = 15;
   const googleChartsPieChartAreaWidth = '100%';
   const googleChartsPieChartAreaWidthForSmartPhone = '60%';
   const googleChartsPieChartAreaHeight = '100%';
   const googleChartsPieChartAreaHeightForSmartPhone = '60%';
+  const googleChartsPieChartWidthForPC = 400;
+  const googleChartsPieChartWidthForSmartPhone = 300;
   const googleChartsPieChartLegendTextFontSize = 11;
   const googleChartsPieChartLegendTextFontSizeForSmartPhone = 9;
 
@@ -172,7 +176,8 @@ describe('GoogleChartsService Test', () => {
                   textStyle: {
                       fontSize: googleChartsPieChartLegendTextFontSize
                   }
-              }
+              },
+              width: 0
       };
       spyOn( underTest, 'isSmartPhoneWidth' ).and.returnValue( true );
 
@@ -180,11 +185,12 @@ describe('GoogleChartsService Test', () => {
       underTest.setPieChartOptions( options );
 
       // then
-      expect( options.chartArea.bottom ).toBeUndefined();
-      expect( options.chartArea.right ).toBeUndefined();
+      expect( options.chartArea.bottom ).toBe( googleChartsPieChartAreaBottomForSmartPhone );
+      expect( options.chartArea.right ).toBe( googleChartsPieChartAreaRightForSmartPhone );
       expect( options.chartArea.width ).toBe( googleChartsPieChartAreaWidthForSmartPhone );
       expect( options.chartArea.height ).toBe( googleChartsPieChartAreaHeightForSmartPhone );
       expect( options.legend.textStyle.fontSize ).toBe( googleChartsPieChartLegendTextFontSizeForSmartPhone );
+      expect( options.width ).toBe( googleChartsPieChartWidthForSmartPhone );
   });
 
   it('Method setPieChartOptions SHOULD set default setting to options WHEN window width is not smart phone', () => {
@@ -193,8 +199,8 @@ describe('GoogleChartsService Test', () => {
       const height = '88%';
       let options = {
               chartArea: {
-                  bottom: 0,
-                  right: 0,
+                  bottom: googleChartsPieChartAreaBottomForSmartPhone,
+                  right: googleChartsPieChartAreaRightForSmartPhone,
                   width: width,
                   height: height
               },
@@ -202,7 +208,8 @@ describe('GoogleChartsService Test', () => {
                   textStyle: {
                       fontSize: googleChartsPieChartLegendTextFontSizeForSmartPhone
                   }
-              }
+              },
+              width: 0
       };
       spyOn( underTest, 'isSmartPhoneWidth' ).and.returnValue( false );
 
@@ -215,6 +222,7 @@ describe('GoogleChartsService Test', () => {
       expect( options.chartArea.width ).toBe( googleChartsPieChartAreaWidth );
       expect( options.chartArea.height ).toBe( googleChartsPieChartAreaHeight );
       expect( options.legend.textStyle.fontSize ).toBe( googleChartsPieChartLegendTextFontSize );
+      expect( options.width ).toBe( googleChartsPieChartWidthForPC );
   });
   
   it('Method setLineChartOptions SHOULD set smart phone setting to options WHEN window width is smart phone', () => {
