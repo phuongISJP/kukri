@@ -1,5 +1,6 @@
 import { Component } from "@angular/core";
-import { ActivatedRoute } from "@angular/router";
+import { Response } from "@angular/http";
+import { ActivatedRoute, Router } from "@angular/router";
 import {
     CampaignService,
     FieldMappingService,
@@ -12,12 +13,17 @@ import { MappingBaseComponent } from "../base-component/mapping-base.component";
 } )
 export class DetailComponent extends MappingBaseComponent {
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService) {
-        super( route, campaignService, fieldMappingService, permissionService );
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService, protected router: Router) {
+        super( route, campaignService, fieldMappingService, permissionService, router );
     }
-
 
     ngOnInit() {
         this.loadCampaignDetails();
+    }
+
+    handleError( error: Response, errorMessage: string = "" ): void {
+        super.handleError(error, errorMessage);
+        this.fieldMappingItems = null;
+        this.doesCampaignExist = false;
     }
 }

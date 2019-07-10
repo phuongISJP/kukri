@@ -1,16 +1,8 @@
 import { Response } from "@angular/http";
-import { ActivatedRoute } from "@angular/router";
-import { FieldMappingSetting } from "../../../../../shared/models/";
-import {
-    CampaignService,
-    FieldMappingService,
-    PermissionService
-} from "../../../../../shared/services/";
-import {
-    defaultFieldMapping,
-    FieldMappingNames,
-    Permissions
-} from "../../../../../shared/constants";
+import { ActivatedRoute, Router } from "@angular/router";
+import { defaultFieldMapping, FieldMappingNames, Permissions } from "../../../../../shared/constants";
+import { CampaignConversionFieldMappings, CampaignConversionFieldMappingItem } from "../../../../../shared/models/";
+import { CampaignService, FieldMappingService, PermissionService } from "../../../../../shared/services/";
 
 export class MappingBaseComponent {
     campaignId: number;
@@ -18,12 +10,12 @@ export class MappingBaseComponent {
     errorMessage: string = '';
     doesCampaignExist: boolean = true;
     isLoading: boolean = false;
-    fieldMappingItems: FieldMappingSetting = null;
+    fieldMappingItems: CampaignConversionFieldMappings = null;
     isNew: boolean = false;
     isCampaignPermissibleToEdit = false;
     fieldMappingNames = FieldMappingNames;
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService ) {
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService, protected router: Router ) {
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
             hasPermission => {
                 this.isCampaignPermissibleToEdit = hasPermission;
@@ -41,7 +33,7 @@ export class MappingBaseComponent {
                     .subscribe( ( campaignName: string ) => {
                             this.campaignName = campaignName;
                             if ( this.isNew ) {
-                                this.fieldMappingItems = defaultFieldMapping;
+                                this.fieldMappingItems = this.getDefaultFieldMapping();
                             } else {
                                 this.setFieldMappingItems();
                             }
@@ -53,10 +45,14 @@ export class MappingBaseComponent {
         )
     }
 
+    getDefaultFieldMapping() {
+        return Object.assign( {}, defaultFieldMapping );
+    }
+
     setFieldMappingItems(): void {
         this.isLoading = true;
-        this.fieldMappingService.getFieldMappingSetting( this.campaignId ).subscribe(
-            ( fieldMappingItems: FieldMappingSetting ) => {
+        this.fieldMappingService.getFieldMappings( this.campaignId ).subscribe(
+            ( fieldMappingItems: CampaignConversionFieldMappings ) => {
 
                 this.fieldMappingItems = fieldMappingItems;
                 this.isLoading = false;
@@ -68,15 +64,45 @@ export class MappingBaseComponent {
         );
     }
 
+    submitFieldMapping() {
+        this.isLoading = true;
+        this.resetInvalidValues( this.fieldMappingItems );
+        this.fieldMappingService.upsert( this.campaignId, this.fieldMappingItems ).subscribe(
+            () => {
+                this.isLoading = false;
+                this.moveToDetailPage();
+            },
+            error => {
+                this.handleError(error);
+            }
+        );
+    }
+
+    moveToDetailPage() {
+        this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route });
+    }
+
+    resetInvalidValues( setting: CampaignConversionFieldMappings ) {
+        Object.keys( setting ).forEach( key => {
+            const item: CampaignConversionFieldMappingItem = setting[key];
+            if ( !item.isSplit || !item.value ) {
+                item.separator = null;
+                item.targetIndex = null;
+                if (!item.value) {
+                    item.value = null;
+                    item.isSplit = false;
+                }
+            }
+        });
+    }
+
     protected resetAll(): void {
         this.doesCampaignExist = true;
         this.errorMessage = "";
     }
 
-    protected handleError( error: Response, errorMessage: string = "" ): void {
+    handleError( error: Response, errorMessage: string = "" ): void {
         this.errorMessage = `${errorMessage} Please try again. <br><br>${error.text()}`;
         this.isLoading = false;
-        this.fieldMappingItems = null;
-        this.doesCampaignExist = false;
     }
 }

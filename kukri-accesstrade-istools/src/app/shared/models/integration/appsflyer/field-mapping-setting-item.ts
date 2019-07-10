@@ -1,9 +1,9 @@
-export class FieldMappingSettingItem {
+export class CampaignConversionFieldMappingItem {
 
-    private value: string;
-    private isSplit: boolean;
-    private separator: string;
-    private targetIndex: number;
+    value: string;
+    isSplit: boolean;
+    separator: string;
+    targetIndex: number;
 
     constructor( value: string = '', isSplit: boolean = false, separator: string = null, targetIndex: number = null ) {
 

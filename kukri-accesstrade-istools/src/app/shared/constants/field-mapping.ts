@@ -1,6 +1,6 @@
 import {
-    FieldMappingSetting,
-    FieldMappingSettingItem
+    CampaignConversionFieldMappings,
+    CampaignConversionFieldMappingItem
 } from "../models/integration/appsflyer/";
 
 export module FieldMappingNames {
@@ -14,11 +14,11 @@ export module FieldMappingNames {
     export const transactionDiscount = 'Transaction Discount';
 }
 
-export const defaultFieldMapping: FieldMappingSetting = new FieldMappingSetting;
-defaultFieldMapping.transactionId = new FieldMappingSettingItem('af_order_id');
-defaultFieldMapping.salesAmount = new FieldMappingSettingItem('af_revenue');
-defaultFieldMapping.productId = new FieldMappingSettingItem('af_content_id');
-defaultFieldMapping.productCategoryId = new FieldMappingSettingItem('af_content_type');
-defaultFieldMapping.productQuantity = new FieldMappingSettingItem('af_quantity');
-defaultFieldMapping.productUnitPrice = new FieldMappingSettingItem('af_price');
-defaultFieldMapping.transactionDiscount = new FieldMappingSettingItem('af_discount');
+export const defaultFieldMapping: CampaignConversionFieldMappings = new CampaignConversionFieldMappings;
+defaultFieldMapping.transactionId = new CampaignConversionFieldMappingItem('af_order_id');
+defaultFieldMapping.salesAmount = new CampaignConversionFieldMappingItem('af_revenue');
+defaultFieldMapping.productId = new CampaignConversionFieldMappingItem('af_content_id');
+defaultFieldMapping.productCategoryId = new CampaignConversionFieldMappingItem('af_content_type');
+defaultFieldMapping.productQuantity = new CampaignConversionFieldMappingItem('af_quantity');
+defaultFieldMapping.productUnitPrice = new CampaignConversionFieldMappingItem('af_price');
+defaultFieldMapping.transactionDiscount = new CampaignConversionFieldMappingItem('af_discount');
