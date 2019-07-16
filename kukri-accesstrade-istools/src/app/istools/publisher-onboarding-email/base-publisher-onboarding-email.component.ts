@@ -1,12 +1,10 @@
 import { CountryService, EmailTemplateService } from "../../shared/services";
-import {
-    EmailTemplateType
-} from '../../shared/constants';
+import { EmailTemplateType } from '../../shared/constants';
 
 export class BasePublisherOnboardingEmailComponent {
 
     selectedCountryCode: string;
-    selectedOnboardingType: EmailTemplateType = EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME;
+    selectedOnboardingType: number = EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME;
     isDeliveryEnabled: boolean;
     subject: string;
     body: string;

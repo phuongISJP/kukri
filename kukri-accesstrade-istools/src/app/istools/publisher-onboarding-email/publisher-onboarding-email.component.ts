@@ -17,7 +17,6 @@ import { Country } from '../../shared/models';
 export class PublisherOnboardingEmailComponent {
     emailTemplateType = EmailTemplateType;
     emailTemplateTypes = EmailTemplateTypes;
-    selectedOnboardingType: EmailTemplateType = EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME;
     types;
     componentRef;
 
@@ -55,7 +54,6 @@ export class PublisherOnboardingEmailComponent {
     }
 
     selectType( selectedOnboardingType: EmailTemplateType ) {
-        this.selectedOnboardingType = selectedOnboardingType;
         this.componentRef.selectedOnboardingType = selectedOnboardingType;
         this.componentRef.setContents();
     }

@@ -120,7 +120,6 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         underTest.selectType( publisherOnboardingWelcome );
 
         // then
-        expect( underTest.selectedOnboardingType ).toEqual( publisherOnboardingWelcome );
         expect( underTest.componentRef.setContents ).toHaveBeenCalled();
     });
 
