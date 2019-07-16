@@ -12,7 +12,7 @@ import { PublisherOnboardingEmailComponent } from './publisher-onboarding-email.
         RouterModule,
         CommonModule,
         DetailsModule,
-        EditModule
+        EditModule,
     ],
     declarations: [PublisherOnboardingEmailComponent],
     exports: [PublisherOnboardingEmailComponent]

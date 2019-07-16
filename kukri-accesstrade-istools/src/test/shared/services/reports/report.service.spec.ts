@@ -9,7 +9,8 @@ import {
     LocalizationService,
     MomentService,
     ReportService,
-    SiteReportConditions
+    SiteReportConditions,
+    PublisherOnboardingEmailReportConditions
 } from '../../../../app';
 import * as momentTz from 'moment-timezone';
 import { Observable } from 'rxjs/Observable';
@@ -1257,19 +1258,54 @@ describe('ReportService Test', () => {
         expect( underTest.createCountryCodeParameter).toHaveBeenCalledWith( conditions.selectedCountryCode, parameters );
     } );
 
-    it('Method roundNumericReportData SHOULD return correct rounded number WHEN called', () => {
-      // given
-      let report: { [index: number]: Object } = { 0: { conversionId: 123456, id: 'someProductId',
-          rate: 15.12345, productConversionId: 123456 } };
-      let fractionalDigitCountInExportedReport: number = 4;
+    it( 'Method roundNumericReportData SHOULD return correct rounded number WHEN called', () => {
+        // given
+        let report: { [index: number]: Object } = {
+            0: {
+                conversionId: 123456, id: 'someProductId',
+                rate: 15.12345, productConversionId: 123456
+            }
+        };
+        let fractionalDigitCountInExportedReport: number = 4;
 
-      // when
-      underTest.roundNumericReportData(report, fractionalDigitCountInExportedReport);
+        // when
+        underTest.roundNumericReportData( report, fractionalDigitCountInExportedReport );
 
-      // then
-      expect( report[0]['id'] ).toBe( 'someProductId' );
-      expect( report[0]['rate'] ).toBe( '15.1235' );
-      expect( report[0]['productConversionId'] ).toBe( 123456 );
-      expect( report[0]['conversionId'] ).toBe( 123456 );
-  });
+        // then
+        expect( report[0]['id'] ).toBe( 'someProductId' );
+        expect( report[0]['rate'] ).toBe( '15.1235' );
+        expect( report[0]['productConversionId'] ).toBe( 123456 );
+        expect( report[0]['conversionId'] ).toBe( 123456 );
+    });
+
+    it( 'Method getPublisherOnboardingEmailReport SHOULD return correct uri number WHEN called', () => {
+        // given
+        const fromDate = '2018-07-01';
+        const toDate = '2018-07-31';
+        const fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+        const toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+        const conditions: PublisherOnboardingEmailReportConditions =
+            new PublisherOnboardingEmailReportConditions( fromDate, toDate );
+        conditions.publisherAgencyId = 1;
+        conditions.countryCode = 'SG';
+        const zoneId = 'Asia/Singapore';
+        const expected = '/v1/staff/reports/publisher-onboarding-email?'
+            + 'fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00&toDate=2018%2d08%2d01T'
+            + '00%3A00%3A00%2B07%3A00&publisherAgencyId=1&countryCode=SG';
+        spyOn( underTest, 'createDateParameter' ).and.callFake( function ( arg ) {
+            if ( arg === fromDate ) {
+                return fromDateParameter;
+            } else if ( arg === toDate ) {
+                return toDateParameter;
+            }
+        } );
+
+        // when
+        const actual = underTest.getPublisherOnboardingEmailReport(conditions, zoneId)
+
+        // then
+        actual.subscribe( value => {
+            Assert.assertSame( expected, value );
+        } );
+    });
 });

@@ -10,7 +10,9 @@ import {
     DailyReport,
     DailyReportConditions,
     SiteReport,
-    SiteReportConditions
+    SiteReportConditions,
+    PublisherOnboardingEmailReport,
+    PublisherOnboardingEmailReportConditions
 } from '../../models';
 import { apiParamSeparator, apiParamValueSeparator } from '../../constants';
 import { MomentService } from "../common/moment.service";
@@ -169,6 +171,23 @@ export class ReportService {
         this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
 
         return this.apiService.getData( `/v1/staff/reports/site?${parameters.join( apiParamSeparator )}` );
+    }
+
+    /**
+     * Returns publisher onboarding email report.
+     * @param {PublisherOnboardingEmailReportConditions} conditions - the report search condition
+     * @param {zoneId} zoneId - zoneId of the country
+     * @return publisher onboarding email report
+     */
+    getPublisherOnboardingEmailReport( conditions: PublisherOnboardingEmailReportConditions, zoneId: string ): Observable<PublisherOnboardingEmailReport[]> {
+        let parameters: string[] = [
+            `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
+            `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
+        ];
+        this.createSelectedPublisherAgencyIdParameter(conditions.publisherAgencyId, parameters);
+        this.createCountryCodeParameter(conditions.countryCode, parameters);
+
+        return this.apiService.getData( `/v1/staff/reports/publisher-onboarding-email?${parameters.join( apiParamSeparator )}` );
     }
 
     /**
