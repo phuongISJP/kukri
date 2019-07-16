@@ -1,14 +1,15 @@
 import { Component } from '@angular/core';
-import {
-    EmailTemplateType,
-    EmailTemplateTypes,
-    Permissions
-} from '../../../shared/constants';
+import { EmailType, EmailTypes, Permissions } from '../../../shared/constants';
 import { CountryService, EmailTemplateService, PermissionService } from "../../../shared/services";
 import { BasePublisherOnboardingEmailComponent } from "../base-publisher-onboarding-email.component";
 
 @Component( {
-    templateUrl: 'details.component.html'
+    templateUrl: 'details.component.html',
+    styleUrls: [
+        '../../../../../node_modules/quill/dist/quill.core.css',
+        '../../../../../node_modules/quill/dist/quill.snow.css',
+        '../../../../../node_modules/quill/dist/quill.bubble.css'
+    ]
 })
 
 export class DetailsComponent extends BasePublisherOnboardingEmailComponent {
@@ -36,7 +37,7 @@ export class DetailsComponent extends BasePublisherOnboardingEmailComponent {
         this.failedMessage = '';
         const isDeliveryChecked = event.target.checked;
         this.emailTemplateService.updateEmailTemplateDeliveryBy(
-            this.selectedCountryCode, EmailTemplateType[this.selectedOnboardingType.toString()], isDeliveryChecked )
+            this.selectedCountryCode, EmailType[this.selectedOnboardingType.toString()], isDeliveryChecked )
                 .subscribe( () => {
                     this.createSuccessMessage( isDeliveryChecked );
                     this.isLoading = false;
@@ -48,7 +49,7 @@ export class DetailsComponent extends BasePublisherOnboardingEmailComponent {
     }
 
     createSuccessMessage( isDeliveryChecked ) {
-        const typeName = EmailTemplateTypes[this.selectedOnboardingType];
+        const typeName = EmailTypes[this.selectedOnboardingType];
         const deliveryState = isDeliveryChecked ? 'enabled' : 'disabled';
         this.successMessage = `${typeName} email delivery is ${deliveryState}.`;
     }

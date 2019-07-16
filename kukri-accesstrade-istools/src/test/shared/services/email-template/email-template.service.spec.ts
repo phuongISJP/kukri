@@ -9,7 +9,7 @@ import {
 import {
     ApiService,
     EmailTemplateService,
-    EmailTemplateType
+    EmailType
 } from '../../../../app';
 
 class MockApiService {
@@ -23,7 +23,7 @@ describe('EmailTemplateService Test', () => {
     let underTest: EmailTemplateService;
     let mockApiService = new MockApiService();
     const countryCode = "ID";
-    const publisherOnboardingWelcome = EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME;
+    const publisherOnboardingWelcome = EmailType.PUBLISHER_ONBOARDING_WELCOME;
 
     beforeEach(() => {
         TestBed.configureTestingModule({

@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 import { CountryService,
     EmailTemplate,
     EmailTemplateService,
-    EmailTemplateType,
+    EmailType,
     BasePublisherOnboardingEmailComponent
 } from '../../../app';
 
@@ -12,15 +12,15 @@ class MockCountryService {
 }
 
 class MockEmailTemplateService {
-    getEmailTemplateBy( countryCode: string, onboardingType: EmailTemplateType ) { }
+    getEmailTemplateBy( countryCode: string, onboardingType: EmailType ) { }
 }
 
 describe( 'BasePublisherOnboardingEmailComponent test', () => {
     let underTest: BasePublisherOnboardingEmailComponent;
     const countryCodeIndonesia = "ID";
     const staffCountryCodeSingapore = "SG";
-    const publisherOnboardingWelcome = EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME;
-    const selectedOnboardingType = EmailTemplateType[EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME.toString()];
+    const publisherOnboardingWelcome = EmailType.PUBLISHER_ONBOARDING_WELCOME;
+    const selectedOnboardingType = EmailType[EmailType.PUBLISHER_ONBOARDING_WELCOME.toString()];
 
     const mockCountryService = new MockCountryService();
     const mockEmailTemplateService = new MockEmailTemplateService();

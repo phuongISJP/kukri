@@ -1,10 +1,10 @@
 import { CountryService, EmailTemplateService } from "../../shared/services";
-import { EmailTemplateType } from '../../shared/constants';
+import { EmailType } from '../../shared/constants';
 
 export class BasePublisherOnboardingEmailComponent {
 
     selectedCountryCode: string;
-    selectedOnboardingType: number = EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME;
+    selectedOnboardingType: number = EmailType.PUBLISHER_ONBOARDING_WELCOME;
     isDeliveryEnabled: boolean;
     subject: string;
     body: string;
@@ -37,7 +37,7 @@ export class BasePublisherOnboardingEmailComponent {
     }
 
     getEmailTemplateBy() {
-        this.emailTemplateService.getEmailTemplateBy( this.selectedCountryCode, EmailTemplateType[this.selectedOnboardingType.toString()] )
+        this.emailTemplateService.getEmailTemplateBy( this.selectedCountryCode, EmailType[this.selectedOnboardingType.toString()] )
             .subscribe( emailTemplate => {
                 this.isDeliveryEnabled = emailTemplate.deliveryEnabled;
                 this.subject = emailTemplate.subject;

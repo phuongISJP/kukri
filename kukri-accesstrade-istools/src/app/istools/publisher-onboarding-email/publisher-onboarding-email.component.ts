@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import {
-    EmailTemplateType,
-    EmailTemplateTypes,
+    EmailType,
+    EmailTypes,
     Permissions
 } from '../../shared/constants';
 import { DetailsComponent } from './details/details.component';
@@ -15,8 +15,8 @@ import { Country } from '../../shared/models';
     templateUrl: './publisher-onboarding-email.component.html'
 })
 export class PublisherOnboardingEmailComponent {
-    emailTemplateType = EmailTemplateType;
-    emailTemplateTypes = EmailTemplateTypes;
+    emailType = EmailType;
+    emailTypes = EmailTypes;
     types;
     componentRef;
 
@@ -44,7 +44,7 @@ export class PublisherOnboardingEmailComponent {
     }
 
     setTypes() {
-        const keys = Object.keys( this.emailTemplateType );
+        const keys = Object.keys( this.emailType );
         this.types = keys.slice( keys.length / 2 );
     }
 
@@ -53,7 +53,7 @@ export class PublisherOnboardingEmailComponent {
         this.componentRef.setContents();
     }
 
-    selectType( selectedOnboardingType: EmailTemplateType ) {
+    selectType( selectedOnboardingType: EmailType ) {
         this.componentRef.selectedOnboardingType = selectedOnboardingType;
         this.componentRef.setContents();
     }

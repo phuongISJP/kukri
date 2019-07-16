@@ -4,7 +4,7 @@ import { Country,
     CountryService,
     EmailTemplate,
     EmailTemplateService,
-    EmailTemplateType,
+    EmailType,
     PermissionService,
     PublisherOnboardingEmailComponent
 } from '../../../app';
@@ -23,7 +23,7 @@ class MockPermissionService {
 }
 
 class MockEmailTemplateService {
-    getEmailTemplateBy( countryCode: string, onboardingType: EmailTemplateType ) { }
+    getEmailTemplateBy( countryCode: string, onboardingType: EmailType ) { }
 }
 
 describe( 'PublisherOnboardingEmailComponent test', () => {
@@ -31,7 +31,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
     let detailsComponentRef: DetailsComponent;
     const countryCodeIndonesia = "ID";
     const staffCountryCodeSingapore = "SG";
-    const publisherOnboardingWelcome = EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME;
+    const publisherOnboardingWelcome = EmailType.PUBLISHER_ONBOARDING_WELCOME;
     const selectedOnboardingType = 'PUBLISHER_ONBOARDING_WELCOME';
     const types = [ 'PUBLISHER_ONBOARDING_WELCOME', 'PUBLISHER_ONBOARDING_DAY1',
                     'PUBLISHER_ONBOARDING_DAY2', 'PUBLISHER_ONBOARDING_DAY3',

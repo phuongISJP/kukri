@@ -1,19 +1,14 @@
 import { inject, TestBed, async } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import { DetailsComponent } from '../../../../app/istools/publisher-onboarding-email/details/details.component';
-import {
-    CountryService,
-    EmailTemplateType,
-    EmailTemplateService,
-    PermissionService
-} from '../../../../app';
+import { CountryService, EmailType, EmailTemplateService, PermissionService } from '../../../../app';
 
 class MockCountryService {
 
 }
 
 class MockEmailTemplateService {
-    updateEmailTemplateDeliveryBy( countryCode: string, onboardingTypeId: EmailTemplateType, isDelivery: boolean ) { }
+    updateEmailTemplateDeliveryBy( countryCode: string, onboardingTypeId: EmailType, isDelivery: boolean ) { }
 };
 
 class MockPermissionService {
@@ -25,8 +20,8 @@ class MockPermissionService {
 describe( 'DetailsComponent test', () => {
     let underTest: DetailsComponent;
     const countryCode = "ID";
-    const publisherOnboardingWelcome = EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME;
-    const selectedOnboardingType = EmailTemplateType[EmailTemplateType.PUBLISHER_ONBOARDING_WELCOME.toString()];
+    const publisherOnboardingWelcome = EmailType.PUBLISHER_ONBOARDING_WELCOME;
+    const selectedOnboardingType = EmailType[EmailType.PUBLISHER_ONBOARDING_WELCOME.toString()];
     const mockCountryService = new MockCountryService();
     const mockEmailTemplateService = new MockEmailTemplateService();
     const mockPermissionService = new MockPermissionService();

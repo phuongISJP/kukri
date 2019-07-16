@@ -1,7 +1,5 @@
 import { Component } from '@angular/core';
-import {
-    EmailTemplateType,
-} from '../../../shared/constants';
+import { EmailType } from '../../../shared/constants';
 
 @Component( {
     templateUrl: 'edit.component.html'
@@ -9,7 +7,7 @@ import {
 
 export class EditComponent {
 
-    selectedOnboardingType: EmailTemplateType;
+    selectedOnboardingType: EmailType;
     subject: string;
     htmlBody: string;
     constructor() { }
