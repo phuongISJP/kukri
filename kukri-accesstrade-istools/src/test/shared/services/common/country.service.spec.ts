@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { CountryService } from '../../../../app';
+import { Country, CountryService } from '../../../../app';
 import { ApiService } from "../../../../app/shared/services/common/api.service";
 import { Observable } from "rxjs/Observable";
 
@@ -8,6 +8,9 @@ export class MockApiService {
     }
 
     getPlainText() {
+    }
+
+    getData() {
     }
 }
 
@@ -51,6 +54,25 @@ describe( 'CheckboxService Test', () => {
         let actual = underTest.getStaffCountryCode();
 
         // then
+        actual.subscribe(
+            value => {
+                expect( value ).toBe( expected );
+            }
+        )
+    } );
+
+    it( 'Method getPermittedCountries SHOULD return correct countries WHEN called', () => {
+        // given
+        const expected: Country[]  = [
+            { code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" },
+            { code: "SG", name: "Singapore", zoneId: "Asia/Singapore" } ];
+        spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of( expected ) );
+
+        // when
+        let actual = underTest.getPermittedCountries();
+
+        // then
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/countries/permitted' );
         actual.subscribe(
             value => {
                 expect( value ).toBe( expected );

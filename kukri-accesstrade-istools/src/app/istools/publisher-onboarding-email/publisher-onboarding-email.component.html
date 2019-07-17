@@ -7,34 +7,25 @@
   <div class="panel-body">
     <hr>
     <div class="form-container tabs-fill">
-        <ul class="nav nav-tabs nav-primary">
-          <li [class.active]="countryCode == 'ID'">
-            <a href="javascript:;" [class.cursor-default]="!isDetailsPage" (click)="isDetailsPage && selectCountryTab('ID')">
-              Indonesia
-            </a>
-          </li>
-          <li [class.active]="countryCode == 'MY'">
-            <a href="javascript:;" [class.cursor-default]="!isDetailsPage" (click)="isDetailsPage && selectCountryTab('MY')">
-              Malaysia
-            </a>
-          </li>
-          <li [class.active]="countryCode == 'SG'">
-            <a href="javascript:;" [class.cursor-default]="!isDetailsPage" (click)="isDetailsPage && selectCountryTab('SG')">
-              Singapore
+        <ul class="nav nav-tabs nav-primary" *ngIf="isCountrySelectionEnabled">
+          <li *ngFor="let country of countries" [class.active]="countryCode == country.code">
+            <a href="javascript:;" [class.cursor-default]="!isDetailsPage" (click)="countryCode != country.code && isDetailsPage && selectCountryTab(country.code)">
+              <span>{{country.name}}</span>
             </a>
           </li>
         </ul>
         <div class="tab-content">
-        <div *ngIf="isFailed" class="alert alert-danger">Failed to show the account details. Please try again.</div>
+        <div *ngIf="errorMessage" class="alert alert-danger">{{errorMessage}} {{"Please try again."}}</div>
+        <div *ngIf="successMessage" class="alert alert-success">{{successMessage}}</div>
           <div class="tab-pane active" id="tab-vertical-individual">
             <ul class="list-unstyled form-wizard-tabs mb20">
-              <li *ngFor="let type of types" [class.active]="selectedOnboardingType == publisherOnboardingEmailType[type]">
+              <li *ngFor="let type of types; let last = last;" [class.active]="componentRef.selectedOnboardingType == emailType[type]">
                 <span class="text" [class.cursor-pointer]="isDetailsPage"
                         [class.cursor-default]="!isDetailsPage"
-                        (click)="isDetailsPage && selectType(publisherOnboardingEmailType[type])">
-                    {{type}}
+                        (click)="componentRef.selectedOnboardingType != emailType[type] && isDetailsPage && selectType(emailType[type])">
+                    {{emailTypes[emailType[type]]}}
                 </span>
-                <i *ngIf="type != lastOnboardingType" class="fa fa-long-arrow-right"></i>
+                <i *ngIf="!last" class="fa fa-long-arrow-right"></i>
               </li>
             </ul>
             <div class="tab-pane active">
@@ -45,3 +36,4 @@
       </div>
   </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

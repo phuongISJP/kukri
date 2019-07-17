@@ -19,4 +19,8 @@ export class CountryService {
     getActiveCountries(): Observable<Country[]> {
         return this.apiService.getDataAndExtractDataWithoutJwt( '/countries/active' );
     }
+
+    getPermittedCountries(): Observable<Country[]> {
+        return this.apiService.getData( '/v1/countries/permitted' );
+    }
 }

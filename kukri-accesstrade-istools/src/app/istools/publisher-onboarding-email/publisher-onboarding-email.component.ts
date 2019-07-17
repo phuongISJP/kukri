@@ -1,55 +1,93 @@
 import { Component } from '@angular/core';
 import {
-    PublisherOnboardingEmailType
+    EmailType,
+    EmailTypes,
+    Permissions
 } from '../../shared/constants';
 import { DetailsComponent } from './details/details.component';
+
+import { env } from "../../../environments/environment";
+import { CountryService, PermissionService } from "../../shared/services/common";
+import { EmailTemplateService } from "../../shared/services";
+import { Country } from '../../shared/models';
 
 @Component( {
     templateUrl: './publisher-onboarding-email.component.html'
 })
 export class PublisherOnboardingEmailComponent {
-    countryCode: string = 'ID';
-    publisherOnboardingEmailType = PublisherOnboardingEmailType;
-    selectedOnboardingType: PublisherOnboardingEmailType = PublisherOnboardingEmailType.Welcome;
-    isDetailsPage: boolean = true;
-    isFailed: boolean = false;
+    emailType = EmailType;
+    emailTypes = EmailTypes;
     types;
-    lastOnboardingType;
     componentRef;
 
-    constructor() {
+    isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
+    countries: Country[] = [];
+
+    isDetailsPage: boolean = true;
+    isLoading: boolean;
+    isFailed: boolean = false;
+
+    constructor( protected countryService: CountryService,
+        protected emailTemplateService: EmailTemplateService,
+        protected permissionService: PermissionService ) {
     }
 
     ngOnInit() {
-        this.setTypes();
+        this.permissionService.hasPermission( Permissions.publisherOnboardingEmailShow ).subscribe(
+                hasPermission => {
+                    if ( hasPermission ) {
+                        this.setTypes();
+                        this.getPermittedCountries();
+                    }
+                }
+            );
     }
 
     setTypes() {
-        var keys = Object.keys( this.publisherOnboardingEmailType );
+        const keys = Object.keys( this.emailType );
         this.types = keys.slice( keys.length / 2 );
-        this.lastOnboardingType = this.types[this.types.length - 1];
     }
 
     selectCountryTab( countryCode: string ) {
-        this.countryCode = countryCode;
-        this.setContents();
+        this.componentRef.selectedCountryCode = countryCode;
+        this.componentRef.setContents();
     }
 
-    selectType( selectedOnboardingType: PublisherOnboardingEmailType ) {
-        this.selectedOnboardingType = selectedOnboardingType;
-        this.setContents();
+    selectType( selectedOnboardingType: EmailType ) {
+        this.componentRef.selectedOnboardingType = selectedOnboardingType;
+        this.componentRef.setContents();
     }
 
     onActivate( componentRef ) {
         this.componentRef = componentRef;
         this.isDetailsPage = this.componentRef instanceof DetailsComponent;
-        this.setContents();
     }
 
-    setContents() {
-        // find data from mongodb
-        this.componentRef.selectedOnboardingType = this.selectedOnboardingType;
-        this.componentRef.subject = `subject ${this.countryCode} - ${this.selectedOnboardingType}`;
-        this.componentRef.htmlBody = `<p>${this.selectedOnboardingType}</p>`;
+    getPermittedCountries(): void {
+        this.isLoading = true;
+        this.isFailed = false;
+        this.countryService.getPermittedCountries().subscribe(
+            ( countries ) => {
+                this.countries = countries;
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
+    }
+
+    get errorMessage() {
+        return this.isFailed ? 'Failed to show the email.' :
+            ( this.componentRef && this.componentRef.failedMessage ? this.componentRef.failedMessage : '' );
+    }
+
+    get successMessage() {
+        return this.componentRef && this.componentRef.successMessage;
+    }
+
+    get countryCode() {
+        return this.componentRef && this.componentRef.selectedCountryCode;
     }
 }
