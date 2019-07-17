@@ -15,6 +15,7 @@ import {
 import * as momentTz from 'moment-timezone';
 import { Observable } from 'rxjs/Observable';
 import { Assert } from '../../../assert';
+import * as moment from 'moment';
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
@@ -29,6 +30,9 @@ export class MockLocalizationService {
 
 export class MockMomentService {
     addDays( date: string , zoneId: string , duration: number ): string {
+        return null;
+    }
+    getMomentDate( date: string ): any {
         return null;
     }
 }
@@ -1282,26 +1286,20 @@ describe('ReportService Test', () => {
         // given
         const fromDate = '2018-07-01';
         const toDate = '2018-07-31';
-        const fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
-        const toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+        const fromDateParameter = '2018%2d07%2d01';
+        const toDateParameter = '2018%2d08%2d01';
+        const toMomentDate = moment( toDate );
         const conditions: PublisherOnboardingEmailReportConditions =
             new PublisherOnboardingEmailReportConditions( fromDate, toDate );
         conditions.publisherAgencyId = 1;
         conditions.countryCode = 'SG';
-        const zoneId = 'Asia/Singapore';
         const expected = '/v1/staff/reports/publisher-onboarding-email?'
-            + 'fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00&toDate=2018%2d08%2d01T'
-            + '00%3A00%3A00%2B07%3A00&publisherAgencyId=1&countryCode=SG';
-        spyOn( underTest, 'createDateParameter' ).and.callFake( function ( arg ) {
-            if ( arg === fromDate ) {
-                return fromDateParameter;
-            } else if ( arg === toDate ) {
-                return toDateParameter;
-            }
-        } );
+            + 'fromDate=2018%2d07%2d01&toDate=2018%2d08%2d01'
+            + '&publisherAgencyId=1&countryCode=SG';
+        spyOn(mockMomentService, 'getMomentDate').and.returnValue( toMomentDate );
 
         // when
-        const actual = underTest.getPublisherOnboardingEmailReport(conditions, zoneId)
+        const actual = underTest.getPublisherOnboardingEmailReport(conditions);
 
         // then
         actual.subscribe( value => {

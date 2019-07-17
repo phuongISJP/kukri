@@ -176,13 +176,13 @@ export class ReportService {
     /**
      * Returns publisher onboarding email report.
      * @param {PublisherOnboardingEmailReportConditions} conditions - the report search condition
-     * @param {zoneId} zoneId - zoneId of the country
      * @return publisher onboarding email report
      */
-    getPublisherOnboardingEmailReport( conditions: PublisherOnboardingEmailReportConditions, zoneId: string ): Observable<PublisherOnboardingEmailReport[]> {
+    getPublisherOnboardingEmailReport( conditions: PublisherOnboardingEmailReportConditions ): Observable<PublisherOnboardingEmailReport[]> {
         let parameters: string[] = [
-            `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
-            `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
+            `fromDate=` + this.encodeURIComponent( conditions.fromDate ),
+            `toDate=` + this.encodeURIComponent(
+                    this.momentService.getMomentDate( conditions.toDate ).add( 1, 'days' ).format( 'YYYY-MM-DD' ) )
         ];
         this.createSelectedPublisherAgencyIdParameter(conditions.publisherAgencyId, parameters);
         this.createCountryCodeParameter(conditions.countryCode, parameters);

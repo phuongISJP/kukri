@@ -83,7 +83,7 @@ export class PublisherOnboardingEmailReportComponent extends DateBasedReportComp
       this.isFailed = false;
 
       this.conditions.countryCode = this.selectedCountryCode;
-      this.reportService.getPublisherOnboardingEmailReport( this.conditions, this.findZoneId() ).subscribe(
+      this.reportService.getPublisherOnboardingEmailReport( this.conditions ).subscribe(
           ( publisherOnboardingEmailReports: PublisherOnboardingEmailReport[] ) => {
               this.reportData = this.convertEmailTypeName(publisherOnboardingEmailReports);
               this.isLoading = false;
