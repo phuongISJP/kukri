@@ -1,28 +1,38 @@
-import { CountryService, EmailTemplateService } from "../../shared/services";
-import { EmailType } from '../../shared/constants';
+import { EmailType, Permissions } from '../../shared/constants';
+import {
+    CountryService, EmailTemplateService,
+    PermissionService
+} from "../../shared/services";
 
 export class BasePublisherOnboardingEmailComponent {
 
     selectedCountryCode: string;
-    selectedOnboardingType: number = EmailType.PUBLISHER_ONBOARDING_WELCOME;
+    selectedOnboardingType: number;
     isDeliveryEnabled: boolean;
+    isPermittedToEdit: boolean = false;
     subject: string;
-    body: string;
 
+    body: string;
     successMessage: string = '';
     failedMessage: string = '';
-
     isLoading: boolean;
 
     constructor( protected countryService: CountryService,
-            protected emailTemplateService: EmailTemplateService) { }
+                 protected emailTemplateService: EmailTemplateService, protected permissionService: PermissionService ) {
+        this.permissionService.hasPermission( Permissions.publisherOnboardingEmailEdit ).subscribe(
+            hasPermission => {
+                this.isPermittedToEdit = hasPermission;
+                this.setContents();
+            }
+        );
+    }
 
     setContents() {
         this.isLoading = true;
         this.successMessage = '';
         this.failedMessage = '';
 
-        if ( this.selectedCountryCode ) {
+        if ( this.selectedCountryCode) {
             this.getEmailTemplateBy();
         } else {
             this.countryService.getStaffCountryCode()

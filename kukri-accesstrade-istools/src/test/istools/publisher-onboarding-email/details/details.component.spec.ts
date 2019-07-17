@@ -1,4 +1,4 @@
-import { inject, TestBed, async } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import { DetailsComponent } from '../../../../app/istools/publisher-onboarding-email/details/details.component';
 import { CountryService, EmailType, EmailTemplateService, PermissionService } from '../../../../app';

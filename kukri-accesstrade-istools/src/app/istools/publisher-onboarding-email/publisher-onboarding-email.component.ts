@@ -4,19 +4,23 @@ import {
     EmailTypes,
     Permissions
 } from '../../shared/constants';
-import { DetailsComponent } from './details/details.component';
 
 import { env } from "../../../environments/environment";
 import { CountryService, PermissionService } from "../../shared/services/common";
 import { EmailTemplateService } from "../../shared/services";
 import { Country } from '../../shared/models';
+import { isNumber } from "util";
+import { BasePublisherOnboardingEmailComponent } from "./base-publisher-onboarding-email.component";
 
 @Component( {
     templateUrl: './publisher-onboarding-email.component.html'
-})
+} )
 export class PublisherOnboardingEmailComponent {
     emailType = EmailType;
     emailTypes = EmailTypes;
+    selectedCountryCode: string;
+    selectedOnboardingType: number = EmailType.PUBLISHER_ONBOARDING_WELCOME;
+
     types;
     componentRef;
 
@@ -28,19 +32,19 @@ export class PublisherOnboardingEmailComponent {
     isFailed: boolean = false;
 
     constructor( protected countryService: CountryService,
-        protected emailTemplateService: EmailTemplateService,
-        protected permissionService: PermissionService ) {
+                 protected emailTemplateService: EmailTemplateService,
+                 protected permissionService: PermissionService ) {
     }
 
     ngOnInit() {
         this.permissionService.hasPermission( Permissions.publisherOnboardingEmailShow ).subscribe(
-                hasPermission => {
-                    if ( hasPermission ) {
-                        this.setTypes();
-                        this.getPermittedCountries();
-                    }
+            hasPermission => {
+                if ( hasPermission ) {
+                    this.setTypes();
+                    this.getPermittedCountries();
                 }
-            );
+            }
+        );
     }
 
     setTypes() {
@@ -60,7 +64,7 @@ export class PublisherOnboardingEmailComponent {
 
     onActivate( componentRef ) {
         this.componentRef = componentRef;
-        this.isDetailsPage = this.componentRef instanceof DetailsComponent;
+        this.isDetailsPage = this.componentRef instanceof BasePublisherOnboardingEmailComponent;
     }
 
     getPermittedCountries(): void {
@@ -87,7 +91,22 @@ export class PublisherOnboardingEmailComponent {
         return this.componentRef && this.componentRef.successMessage;
     }
 
-    get countryCode() {
-        return this.componentRef && this.componentRef.selectedCountryCode;
+    get getSelectedCountryCode() {
+        if ( this.componentRef && this.componentRef.selectedCountryCode ) {
+            this.selectedCountryCode = this.componentRef.selectedCountryCode;
+        } else {
+            this.componentRef.selectedCountryCode = this.selectedCountryCode;
+        }
+        return this.selectedCountryCode
+    }
+
+    get getSelectedOnboardingType() {
+        if ( this.componentRef && isNumber( this.componentRef.selectedOnboardingType ) ) {
+            this.selectedOnboardingType = this.componentRef.selectedOnboardingType;
+        } else {
+            this.componentRef.selectedOnboardingType = this.selectedOnboardingType;
+        }
+
+        return this.selectedOnboardingType;
     }
 }

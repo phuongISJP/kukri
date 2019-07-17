@@ -6,6 +6,7 @@ import { CountryService,
     EmailType,
     BasePublisherOnboardingEmailComponent
 } from '../../../app';
+import { PermissionService } from "../../../app/shared/services/common/permission.service";
 
 class MockCountryService {
     getStaffCountryCode() { }
@@ -15,6 +16,9 @@ class MockEmailTemplateService {
     getEmailTemplateBy( countryCode: string, onboardingType: EmailType ) { }
 }
 
+class MockPermissionService {
+
+}
 describe( 'BasePublisherOnboardingEmailComponent test', () => {
     let underTest: BasePublisherOnboardingEmailComponent;
     const countryCodeIndonesia = "ID";
@@ -24,21 +28,24 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
 
     const mockCountryService = new MockCountryService();
     const mockEmailTemplateService = new MockEmailTemplateService();
+    const mockPermissionService = new MockPermissionService();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: EmailTemplateService, useValue: mockEmailTemplateService }
+                { provide: EmailTemplateService, useValue: mockEmailTemplateService },
+                { provide: PermissionService, useValue: mockPermissionService },
             ]
         });
     });
 
-    beforeEach( inject( [CountryService, EmailTemplateService],
+    beforeEach( inject( [ CountryService, EmailTemplateService, PermissionService ],
         ( countryService: CountryService,
-                emailTemplateService: EmailTemplateService) => {
-            underTest = new BasePublisherOnboardingEmailComponent( countryService, emailTemplateService );
-    }) );
+          emailTemplateService: EmailTemplateService,
+          permissionService: PermissionService ) => {
+            underTest = new BasePublisherOnboardingEmailComponent( countryService, emailTemplateService, permissionService );
+        } ) );
 
     it( 'Method setContents SHOULD set correct countryCode and call getEmailTemplateBy WHEN country code is set', () => {
         // given

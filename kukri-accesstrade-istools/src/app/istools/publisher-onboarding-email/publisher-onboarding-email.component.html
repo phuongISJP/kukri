@@ -8,8 +8,8 @@
     <hr>
     <div class="form-container tabs-fill">
         <ul class="nav nav-tabs nav-primary" *ngIf="isCountrySelectionEnabled">
-          <li *ngFor="let country of countries" [class.active]="countryCode == country.code">
-            <a href="javascript:;" [class.cursor-default]="!isDetailsPage" (click)="countryCode != country.code && isDetailsPage && selectCountryTab(country.code)">
+          <li *ngFor="let country of countries" [class.active]="getSelectedCountryCode == country.code">
+            <a href="javascript:;" [class.cursor-default]="!isDetailsPage" (click)="getSelectedCountryCode != country.code && isDetailsPage && selectCountryTab(country.code)">
               <span>{{country.name}}</span>
             </a>
           </li>
@@ -19,17 +19,17 @@
         <div *ngIf="successMessage" class="alert alert-success">{{successMessage}}</div>
           <div class="tab-pane active" id="tab-vertical-individual">
             <ul class="list-unstyled form-wizard-tabs mb20">
-              <li *ngFor="let type of types; let last = last;" [class.active]="componentRef.selectedOnboardingType == emailType[type]">
+              <li *ngFor="let type of types; let last = last;" [class.active]="getSelectedOnboardingType == emailType[type]">
                 <span class="text" [class.cursor-pointer]="isDetailsPage"
                         [class.cursor-default]="!isDetailsPage"
-                        (click)="componentRef.selectedOnboardingType != emailType[type] && isDetailsPage && selectType(emailType[type])">
+                        (click)="getSelectedOnboardingType != emailType[type] && isDetailsPage && selectType(emailType[type])">
                     {{emailTypes[emailType[type]]}}
                 </span>
                 <i *ngIf="!last" class="fa fa-long-arrow-right"></i>
               </li>
             </ul>
             <div class="tab-pane active">
-              <router-outlet (activate)='onActivate($event)'></router-outlet>
+              <router-outlet (activate)='onActivate($event)' ></router-outlet>
             </div>
           </div>
         </div>

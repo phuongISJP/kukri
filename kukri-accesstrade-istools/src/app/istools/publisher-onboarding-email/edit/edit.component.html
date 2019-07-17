@@ -8,13 +8,13 @@
   <div class="form-group">
     <label class="col-md-1 control-label"><b>Body (rich text)</b></label>
     <div class="col-md-7">
-      <quill-editor [(ngModel)]="htmlBody"></quill-editor>
+      <quill-editor [(ngModel)]="body"></quill-editor>
     </div>
   </div>
   <div class="form-group">
     <label class="col-md-1 control-label"><b>Body (html)</b></label>
     <div class="col-md-7">
-      <textarea [(ngModel)]="htmlBody" class="form-control resize-v overflow-auto ql-editor ql-container ql-snow"></textarea>
+      <textarea [(ngModel)]="body" class="form-control resize-v overflow-auto ql-editor ql-container ql-snow"></textarea>
     </div>
   </div>
   <div class="form-group">
@@ -24,3 +24,4 @@
     </div>
   </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

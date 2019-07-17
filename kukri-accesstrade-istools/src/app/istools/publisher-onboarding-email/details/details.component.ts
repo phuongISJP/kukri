@@ -14,21 +14,10 @@ import { BasePublisherOnboardingEmailComponent } from "../base-publisher-onboard
 
 export class DetailsComponent extends BasePublisherOnboardingEmailComponent {
 
-    isPermittedToEdit: boolean = false;
-
     constructor( protected countryService: CountryService,
             protected emailTemplateService: EmailTemplateService,
             protected permissionService: PermissionService ) {
-        super( countryService, emailTemplateService);
-        this.permissionService.hasPermission( Permissions.publisherOnboardingEmailEdit ).subscribe(
-                hasPermission => {
-                    this.isPermittedToEdit = hasPermission;
-                }
-            );
-    }
-
-    ngOnInit() {
-        this.setContents();
+        super( countryService, emailTemplateService, permissionService );
     }
 
     updateDelivery( event: any ) {
