@@ -2,7 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import {
     notSelectedItem,
     maxOneYearPeriod,
-    publisherOnboardingEmailReportTableColumnNames
+    publisherOnboardingEmailReportTableColumnNames,
+    EmailType,
+    EmailTypes
 } from '../../../shared/constants';
 import {
     Checkbox,
@@ -83,7 +85,7 @@ export class PublisherOnboardingEmailReportComponent extends DateBasedReportComp
       this.conditions.countryCode = this.selectedCountryCode;
       this.reportService.getPublisherOnboardingEmailReport( this.conditions, this.findZoneId() ).subscribe(
           ( publisherOnboardingEmailReports: PublisherOnboardingEmailReport[] ) => {
-              this.reportData = publisherOnboardingEmailReports;
+              this.reportData = this.convertEmailTypeName(publisherOnboardingEmailReports);
               this.isLoading = false;
 
               this.drawTable();
@@ -92,6 +94,16 @@ export class PublisherOnboardingEmailReportComponent extends DateBasedReportComp
               this.processError( error );
           }
       );
+  }
+
+  convertEmailTypeName(reports: PublisherOnboardingEmailReport[]): PublisherOnboardingEmailReport[] {
+      const emailReports: PublisherOnboardingEmailReport[] = [];
+      for (let report of reports) {
+          emailReports.push( new PublisherOnboardingEmailReport(
+                  EmailTypes[EmailType[report.emailType]], report.sendCount, report.openCount,
+                  report.openRate, report.clickCount, report.clickRate ) );
+      }
+      return emailReports;
   }
 
   drawTable(): void {

@@ -94,7 +94,7 @@
   "siteUrl": "Site URL",
   "mediaSource": "Media Source",
   "publisherReferrerId":"Referrer ID",
-  "onboardingEmailType": "Email",
+  "emailType": "Email",
   "sendCount": "Sends",
   "openCount": "Opens",
   "openRate": "Open rate",

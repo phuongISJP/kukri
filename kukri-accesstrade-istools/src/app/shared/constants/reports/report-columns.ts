@@ -42,7 +42,7 @@ export enum siteReportColumnName {
 }
 
 export enum publisherOnboardingEmailReportColumnName {
-    onboardingEmailType,
+    emailType,
     sendCount,
     openCount,
     openRate,

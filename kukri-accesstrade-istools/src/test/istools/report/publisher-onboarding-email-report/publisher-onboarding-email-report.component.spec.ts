@@ -22,7 +22,8 @@ import {
     ReportService,
     SiteService,
     notSelectedItem,
-    maxOneYearPeriod
+    maxOneYearPeriod,
+    EmailType,
 } from "../../../../app";
 import { Response, ResponseOptions } from "@angular/http";
 import { CountryService } from "../../../../app/shared/services/common/country.service";
@@ -201,11 +202,12 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
         underTest.conditions = new PublisherOnboardingEmailReportConditions( fromDate, toDate );
         underTest.selectedCountryCode = countryCode;
         const reportData: PublisherOnboardingEmailReport[] = [
-            new PublisherOnboardingEmailReport()
+            new PublisherOnboardingEmailReport("", 1, 1, 1, 1, 1)
         ];
         spyOn( mockReportService, "getPublisherOnboardingEmailReport" ).and.returnValue( Observable.of( reportData ) );
         spyOn( underTest, "findZoneId" ).and.returnValue( zoneId );
         spyOn( underTest, "drawTable" ).and.stub();
+        spyOn( underTest, "convertEmailTypeName" ).and.returnValue( reportData );
 
         // when
         underTest.showReport();
@@ -214,6 +216,7 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
         expect( underTest.reportData ).toBe( reportData );
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.drawTable ).toHaveBeenCalled();
+        expect( underTest.convertEmailTypeName ).toHaveBeenCalledWith( reportData );
     });
 
     it( "Method showReport SHOULD not call draw table WHEN occurred error", () => {
@@ -229,6 +232,7 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
         spyOn( underTest, "findZoneId" ).and.returnValue( zoneId );
         spyOn( underTest, "drawTable" ).and.stub();
         spyOn( underTest, "processError" ).and.stub();
+        spyOn( underTest, "convertEmailTypeName" ).and.stub();
 
         // when
         underTest.showReport();
@@ -237,13 +241,44 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
         expect( underTest.reportData ).toEqual( [] );
         expect( underTest.drawTable ).not.toHaveBeenCalled();
         expect( underTest.processError ).toHaveBeenCalledWith( error );
+        expect( underTest.convertEmailTypeName ).not.toHaveBeenCalled();
+    });
+
+    it( "Method convertEmailTypeName SHOULD return correct data with type name WHEN called", () => {
+        // given
+        const tableOptions: GoogleTableOptions = new GoogleTableOptions();
+        const reportData: PublisherOnboardingEmailReport[] = [
+            new PublisherOnboardingEmailReport("PUBLISHER_ONBOARDING_WELCOME", 0, 0, 0, 0, 0),
+            new PublisherOnboardingEmailReport("PUBLISHER_ONBOARDING_DAY1", 1, 1, 1, 1, 1),
+            new PublisherOnboardingEmailReport("PUBLISHER_ONBOARDING_DAY2", 2, 2, 2, 2, 2),
+            new PublisherOnboardingEmailReport("PUBLISHER_ONBOARDING_DAY3", 3, 3, 3, 3, 3),
+            new PublisherOnboardingEmailReport("PUBLISHER_ONBOARDING_DAY4", 4, 4, 4, 4, 4),
+            new PublisherOnboardingEmailReport("PUBLISHER_ONBOARDING_DAY5", 5, 5, 5, 5, 5),
+            new PublisherOnboardingEmailReport("PUBLISHER_ONBOARDING_DAY6", 6, 6, 6, 6, 6),
+            new PublisherOnboardingEmailReport("PUBLISHER_ONBOARDING_DAY7", 7, 7, 7, 7, 7),
+        ];
+
+        // when
+        const actual = underTest.convertEmailTypeName( reportData );
+
+        // then
+        expect(actual).not.toBeNull();
+        expect(actual.length).toBe(8);
+        expect(actual[0]).toEqual(new PublisherOnboardingEmailReport("Welcome", 0, 0, 0, 0, 0));
+        expect(actual[1]).toEqual(new PublisherOnboardingEmailReport("Day 1", 1, 1, 1, 1, 1));
+        expect(actual[2]).toEqual(new PublisherOnboardingEmailReport("Day 2", 2, 2, 2, 2, 2));
+        expect(actual[3]).toEqual(new PublisherOnboardingEmailReport("Day 3", 3, 3, 3, 3, 3));
+        expect(actual[4]).toEqual(new PublisherOnboardingEmailReport("Day 4", 4, 4, 4, 4, 4));
+        expect(actual[5]).toEqual(new PublisherOnboardingEmailReport("Day 5", 5, 5, 5, 5, 5));
+        expect(actual[6]).toEqual(new PublisherOnboardingEmailReport("Day 6", 6, 6, 6, 6, 6));
+        expect(actual[7]).toEqual(new PublisherOnboardingEmailReport("Day 7", 7, 7, 7, 7, 7));
     });
 
     it( "Method drawTable SHOULD set correct table options WHEN called", () => {
         // given
         const tableOptions: GoogleTableOptions = new GoogleTableOptions();
         const reportData: PublisherOnboardingEmailReport[] = [
-            new PublisherOnboardingEmailReport()
+            new PublisherOnboardingEmailReport("", 1, 1, 1, 1, 1)
         ];
         underTest.reportData = reportData;
         spyOn( mockGoogleChartsService, "getTableOptions" ).and.returnValue( tableOptions );
