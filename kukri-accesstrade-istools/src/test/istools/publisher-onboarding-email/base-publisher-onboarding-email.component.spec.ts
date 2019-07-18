@@ -1,12 +1,15 @@
-import { inject, TestBed, async } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs';
-import { CountryService,
+import { Router } from "@angular/router";
+import {
+    BasePublisherOnboardingEmailComponent,
+    CountryService,
     EmailTemplate,
     EmailTemplateService,
     EmailType,
-    BasePublisherOnboardingEmailComponent
+    PermissionService
 } from '../../../app';
-import { PermissionService } from "../../../app/shared/services/common/permission.service";
+
 
 class MockCountryService {
     getStaffCountryCode() { }
@@ -17,8 +20,16 @@ class MockEmailTemplateService {
 }
 
 class MockPermissionService {
-
+    hasPermission(): Observable<any> {
+        return Observable.of( null );
+    }
 }
+
+class MockRouter {
+    navigate( url: string ) {
+    }
+}
+
 describe( 'BasePublisherOnboardingEmailComponent test', () => {
     let underTest: BasePublisherOnboardingEmailComponent;
     const countryCodeIndonesia = "ID";
@@ -29,6 +40,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
     const mockCountryService = new MockCountryService();
     const mockEmailTemplateService = new MockEmailTemplateService();
     const mockPermissionService = new MockPermissionService();
+    const mockRouter = new MockRouter();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -36,16 +48,65 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: EmailTemplateService, useValue: mockEmailTemplateService },
                 { provide: PermissionService, useValue: mockPermissionService },
+                { provide: Router, useValue: mockRouter },
             ]
-        });
+        } );
     });
 
     beforeEach( inject( [ CountryService, EmailTemplateService, PermissionService ],
         ( countryService: CountryService,
           emailTemplateService: EmailTemplateService,
-          permissionService: PermissionService ) => {
-            underTest = new BasePublisherOnboardingEmailComponent( countryService, emailTemplateService, permissionService );
+          permissionService: PermissionService,
+          router: Router ) => {
+            underTest = new BasePublisherOnboardingEmailComponent( countryService, emailTemplateService, permissionService, router );
         } ) );
+
+        it( 'Method ngOnInit SHOULD call hasPermission and setContents and not call redirectToDetailPage method WHEN user has permission', () => {
+            // given
+            spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( Observable.of( true ) );
+            spyOn(underTest, 'setContents').and.stub();
+            spyOn( underTest, 'redirectToDetailPage').and.stub();
+
+            // when
+            underTest.ngOnInit();
+
+            // then
+            expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
+            expect( underTest.setContents ).toHaveBeenCalled();
+            expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
+        } );
+
+    it( 'Method ngOnInit SHOULD not call setContents and call redirectToDetailPage WHEN user does not have permission and is not detail page', () => {
+        // given
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( Observable.throw( new Error() ) );
+        spyOn( underTest, 'setContents' ).and.stub();
+        spyOn( underTest, 'redirectToDetailPage').and.stub();
+        underTest.isDetailsPage = false;
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
+        expect( underTest.setContents ).not.toHaveBeenCalled();
+        expect( underTest.redirectToDetailPage ).toHaveBeenCalled();
+    } );
+
+    it( 'Method ngOnInit SHOULD call setContents and not call redirectToDetailPage WHEN user does not have permission and is detail page', () => {
+        // given
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( Observable.throw( new Error() ) );
+        spyOn( underTest, 'setContents' ).and.stub();
+        spyOn( underTest, 'redirectToDetailPage').and.stub();
+        underTest.isDetailsPage = true;
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
+        expect( underTest.setContents ).toHaveBeenCalled();
+        expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
+    } );
 
     it( 'Method setContents SHOULD set correct countryCode and call getEmailTemplateBy WHEN country code is set', () => {
         // given
@@ -135,7 +196,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
 
         // then
         expect( mockEmailTemplateService.getEmailTemplateBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, selectedOnboardingType );
-        expect( underTest.failedMessage ).toBe( 'Failed to show the email.' );
+        expect( underTest.errorMessage ).toBe( 'Failed to show the email. Please try again.' );
         expect( underTest.isLoading ).toBe( false );
     });
 });

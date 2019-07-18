@@ -1,27 +1,34 @@
-<div class="form-horizontal ng-pristine ng-valid">
-  <div class="form-group">
-    <label class="col-md-1 control-label"><b>Subject</b></label>
-    <div class="col-md-7">
-      <input type="text" class="form-control" [(ngModel)]="subject">
+<form #emailTemplateForm="ngForm" (submit)="submitEmailTemplate()">
+  <div class="form-horizontal ng-pristine ng-valid">
+    <div class="form-group">
+      <label class="col-md-1 control-label"><b>Subject</b></label>
+      <div class="col-md-7">
+        <input type="text" class="form-control" name="subject" [(ngModel)]="subject" maxlength="{{maxSubjectLength}}" required>
+        <p *ngIf="isSubjectLengthInvalid" class="text-danger text-right">Subject length should not be more than {{maxSubjectLength}} characters</p>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="col-md-1 control-label" ><b>Body (rich text)</b></label>
+      <div class="col-md-7">
+        <quill-editor [(ngModel)]="body" name="quill-body" required></quill-editor>
+        <p *ngIf="isBodyInnerTextRequired" class="text-danger text-right">Required</p>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="col-md-1 control-label"><b>Body (html)</b></label>
+      <div class="col-md-7">
+        <textarea [(ngModel)]="body" name="body" #bodyVariable="ngModel" class="form-control resize-v overflow-auto ql-editor ql-container ql-snow" maxlength="{{maxBodyLength}}" required></textarea>
+        <p *ngIf="bodyVariable?.errors?.required " class="text-danger text-right">Required</p>
+        <p *ngIf="isBodyLengthInvalid" class="text-danger text-right">Body length should not be more than 80k characters</p>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="col-md-8 control-label">
+        <button class="btn btn-danger" routerLink="/istools/publisher-onboarding-email/details">Cancel</button>
+        <button type="submit" class="btn btn-success" [disabled]="!emailTemplateForm.form.valid || isBodyInnerTextRequired" > Update </button>
+      </div>
     </div>
   </div>
-  <div class="form-group">
-    <label class="col-md-1 control-label"><b>Body (rich text)</b></label>
-    <div class="col-md-7">
-      <quill-editor [(ngModel)]="body"></quill-editor>
-    </div>
-  </div>
-  <div class="form-group">
-    <label class="col-md-1 control-label"><b>Body (html)</b></label>
-    <div class="col-md-7">
-      <textarea [(ngModel)]="body" class="form-control resize-v overflow-auto ql-editor ql-container ql-snow"></textarea>
-    </div>
-  </div>
-  <div class="form-group">
-    <div class="col-md-8 control-label">
-      <button class="btn btn-success">Update</button>
-      <button class="btn btn-danger" routerLink="/istools/publisher-onboarding-email/details">Cancel</button>
-    </div>
-  </div>
-</div>
+</form>
+
 <loader [isLoaderVisible]="isLoading"></loader>

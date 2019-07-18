@@ -30,6 +30,7 @@ export class AlertComponent {
 
     @Input( 'alertSwitch' )
     set switchAlert( alertSwitch: boolean ) {
+        this.alertSwitch = alertSwitch;
         this.updateAlertStatus();
     };
 

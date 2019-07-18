@@ -1,11 +1,20 @@
-import { EmailType, Permissions } from '../../shared/constants';
 import {
-    CountryService, EmailTemplateService,
+    EmailTemplateDetailPageURL,
+    EmailType,
+    Permissions
+} from '../../shared/constants';
+import {
+    CountryService,
+    EmailTemplateService,
     PermissionService
 } from "../../shared/services";
+import { Router } from "@angular/router";
 
 export class BasePublisherOnboardingEmailComponent {
 
+    errorAlertSwitch: boolean = false;
+    successAlertSwitch: boolean = false;
+    isDetailsPage: boolean = false;
     selectedCountryCode: string;
     selectedOnboardingType: number;
     isDeliveryEnabled: boolean;
@@ -14,15 +23,24 @@ export class BasePublisherOnboardingEmailComponent {
 
     body: string;
     successMessage: string = '';
-    failedMessage: string = '';
+    errorMessage: string = '';
     isLoading: boolean;
 
-    constructor( protected countryService: CountryService,
-                 protected emailTemplateService: EmailTemplateService, protected permissionService: PermissionService ) {
+    constructor( protected countryService: CountryService, protected emailTemplateService: EmailTemplateService, protected permissionService: PermissionService, protected router: Router ) {
+    }
+
+    ngOnInit() {
         this.permissionService.hasPermission( Permissions.publisherOnboardingEmailEdit ).subscribe(
             hasPermission => {
                 this.isPermittedToEdit = hasPermission;
                 this.setContents();
+            },
+            error => {
+                if ( this.isDetailsPage ) {
+                    this.setContents();
+                } else {
+                    this.redirectToDetailPage();
+                }
             }
         );
     }
@@ -30,7 +48,7 @@ export class BasePublisherOnboardingEmailComponent {
     setContents() {
         this.isLoading = true;
         this.successMessage = '';
-        this.failedMessage = '';
+        this.errorMessage = '';
 
         if ( this.selectedCountryCode) {
             this.getEmailTemplateBy();
@@ -55,8 +73,27 @@ export class BasePublisherOnboardingEmailComponent {
                 this.isLoading = false;
             },
             error => {
-                this.failedMessage = 'Failed to show the email.';
-                this.isLoading = false;
+                this.setErrorMessage('Failed to show the email. Please try again.');
             });
+    }
+
+    setErrorMessage( message: string ) {
+        this.errorMessage = message;
+        this.errorAlertSwitch = !this.errorAlertSwitch;
+        this.isLoading = false;
+    }
+
+    setSuccessMessage( message: string ) {
+        this.successMessage = message;
+        this.successAlertSwitch = !this.successAlertSwitch;
+        this.isLoading = false;
+    }
+
+    redirectToDetailPage() {
+        this.redirectTo( EmailTemplateDetailPageURL );
+    }
+
+    redirectTo( url: string ) {
+        this.router.navigate( [url]);
     }
 }

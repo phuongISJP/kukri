@@ -11,6 +11,7 @@ import { EmailTemplateService } from "../../shared/services";
 import { Country } from '../../shared/models';
 import { isNumber } from "util";
 import { BasePublisherOnboardingEmailComponent } from "./base-publisher-onboarding-email.component";
+import { DetailsComponent } from "./details/details.component";
 
 @Component( {
     templateUrl: './publisher-onboarding-email.component.html'
@@ -20,9 +21,8 @@ export class PublisherOnboardingEmailComponent {
     emailTypes = EmailTypes;
     selectedCountryCode: string;
     selectedOnboardingType: number = EmailType.PUBLISHER_ONBOARDING_WELCOME;
-
     types;
-    componentRef;
+    componentRef: BasePublisherOnboardingEmailComponent;
 
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
     countries: Country[] = [];
@@ -64,7 +64,7 @@ export class PublisherOnboardingEmailComponent {
 
     onActivate( componentRef ) {
         this.componentRef = componentRef;
-        this.isDetailsPage = this.componentRef instanceof BasePublisherOnboardingEmailComponent;
+        this.isDetailsPage = this.componentRef instanceof DetailsComponent;
     }
 
     getPermittedCountries(): void {
@@ -83,8 +83,8 @@ export class PublisherOnboardingEmailComponent {
     }
 
     get errorMessage() {
-        return this.isFailed ? 'Failed to show the email.' :
-            ( this.componentRef && this.componentRef.failedMessage ? this.componentRef.failedMessage : '' );
+        return this.isFailed ? 'Failed to show the email. Please try again.' :
+            ( this.componentRef && this.componentRef.errorMessage ? this.componentRef.errorMessage : '' );
     }
 
     get successMessage() {
@@ -97,6 +97,7 @@ export class PublisherOnboardingEmailComponent {
         } else {
             this.componentRef.selectedCountryCode = this.selectedCountryCode;
         }
+
         return this.selectedCountryCode
     }
 
@@ -108,5 +109,13 @@ export class PublisherOnboardingEmailComponent {
         }
 
         return this.selectedOnboardingType;
+    }
+
+    get getErrorAlertSwitch() {
+        return this.componentRef && this.componentRef.errorAlertSwitch;
+    }
+
+    get getSuccessAlertSwitch() {
+        return this.componentRef && this.componentRef.successAlertSwitch;
     }
 }

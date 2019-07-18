@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { EmailType, EmailTypes, Permissions } from '../../../shared/constants';
+import { Router } from "@angular/router";
+import { EmailType, EmailTypes } from '../../../shared/constants';
 import { CountryService, EmailTemplateService, PermissionService } from "../../../shared/services";
 import { BasePublisherOnboardingEmailComponent } from "../base-publisher-onboarding-email.component";
 
@@ -14,16 +15,17 @@ import { BasePublisherOnboardingEmailComponent } from "../base-publisher-onboard
 
 export class DetailsComponent extends BasePublisherOnboardingEmailComponent {
 
+    isDetailsPage: boolean = true;
     constructor( protected countryService: CountryService,
             protected emailTemplateService: EmailTemplateService,
-            protected permissionService: PermissionService ) {
-        super( countryService, emailTemplateService, permissionService );
+            protected permissionService: PermissionService, protected router: Router ) {
+        super( countryService, emailTemplateService, permissionService, router );
     }
 
     updateDelivery( event: any ) {
         this.isLoading = true;
         this.successMessage = '';
-        this.failedMessage = '';
+        this.errorMessage = '';
         const isDeliveryChecked = event.target.checked;
         this.emailTemplateService.updateEmailTemplateDeliveryBy(
             this.selectedCountryCode, EmailType[this.selectedOnboardingType.toString()], isDeliveryChecked )
@@ -32,8 +34,7 @@ export class DetailsComponent extends BasePublisherOnboardingEmailComponent {
                     this.isLoading = false;
                 },
                 error => {
-                    this.failedMessage = 'Failed to update delivery settings.';
-                    this.isLoading = false;
+                    this.setErrorMessage('Failed to update delivery settings. Please try again.');
                 });
     }
 
@@ -41,5 +42,6 @@ export class DetailsComponent extends BasePublisherOnboardingEmailComponent {
         const typeName = EmailTypes[this.selectedOnboardingType];
         const deliveryState = isDeliveryChecked ? 'enabled' : 'disabled';
         this.successMessage = `${typeName} email delivery is ${deliveryState}.`;
+        this.successAlertSwitch = !this.successAlertSwitch;
     }
 }
