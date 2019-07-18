@@ -1,14 +1,10 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable } from "rxjs/Observable";
-import { ActivatedRoute } from "@angular/router";
 import { Response, ResponseOptions } from "@angular/http";
+import { ActivatedRoute, Router } from "@angular/router";
+import { Observable } from "rxjs/Observable";
 import { MappingBaseComponent } from "../../../../../../app/istools/";
-import {
-    CampaignService,
-    FieldMappingService,
-    PermissionService
-} from "../../../../../../app/shared/services/";
-import { defaultFieldMapping, FieldMappingSetting } from "../../../../../../app/shared/";
+import { defaultFieldMapping, CampaignConversionFieldMappings, CampaignConversionFieldMappingItem } from "../../../../../../app/shared/";
+import { CampaignService, FieldMappingService, PermissionService } from "../../../../../../app/shared/services/";
 
 class MockActivatedRoute {
     params: Observable<any> = null;
@@ -21,11 +17,11 @@ class MockCampaignService {
 }
 
 class MockFieldMappingService {
-    getFieldMappingSetting() {
+    getFieldMappings() {
 
     }
 
-    getDefaultFieldMappingSetting() {
+    upsert() {
 
     }
 }
@@ -41,6 +37,8 @@ class MockFieldMappingSetting {
     }
 }
 
+class MockRouter {}
+
 describe( 'Component: MappingBaseComponent test', () => {
 
     let underTest: MappingBaseComponent;
@@ -49,10 +47,12 @@ describe( 'Component: MappingBaseComponent test', () => {
     const mockFieldMappingService = new MockFieldMappingService();
     const mockPermissionService = new MockPermissionService();
     const mockFieldMappingSetting = new MockFieldMappingSetting();
+    const mockRouter = new MockRouter();
     let mockActivatedParameter: ActivatedRoute;
     let mockCampaignParameter: CampaignService;
     let mockFieldMappingParameter: FieldMappingService;
     let mockPermissionParameter: PermissionService;
+    let mockRouterParameter: Router;
 
 
     beforeEach( () => {
@@ -62,22 +62,26 @@ describe( 'Component: MappingBaseComponent test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: FieldMappingService, useValue: mockFieldMappingService },
                 { provide: PermissionService, useValue: mockPermissionService },
-                { provide: FieldMappingSetting, useValue: mockFieldMappingSetting }
+                { provide: CampaignConversionFieldMappings, useValue: mockFieldMappingSetting },
+                { provide: Router, useValue: mockRouter }
             ]
         } )
     } );
 
-    beforeEach( inject( [ ActivatedRoute, CampaignService, FieldMappingService, PermissionService ],
+    beforeEach( inject( [ ActivatedRoute, CampaignService, FieldMappingService, PermissionService, Router ],
         ( activatedRoute: ActivatedRoute,
           campaignService: CampaignService,
           fieldMappingService: FieldMappingService,
-          permissionService: PermissionService ) => {
+          permissionService: PermissionService,
+          router: Router ) => {
 
             mockActivatedParameter = activatedRoute;
             mockCampaignParameter = campaignService;
             mockFieldMappingParameter = fieldMappingService;
             mockPermissionParameter = permissionService;
-            underTest = new MappingBaseComponent( activatedRoute, campaignService, fieldMappingService, permissionService )
+            mockPermissionParameter = permissionService;
+            mockRouterParameter = router;
+            underTest = new MappingBaseComponent( activatedRoute, campaignService, fieldMappingService, permissionService, router )
         }
     ) );
 
@@ -86,7 +90,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         spyOn( mockPermissionParameter, 'hasPermission' ).and.returnValue( Observable.of( true ) );
 
         // when
-        underTest = new MappingBaseComponent( mockActivatedParameter, mockCampaignParameter, mockFieldMappingParameter, mockPermissionParameter );
+        underTest = new MappingBaseComponent( mockActivatedParameter, mockCampaignParameter, mockFieldMappingParameter, mockPermissionParameter, mockRouterParameter );
 
         // then
         expect( mockPermissionParameter.hasPermission ).toHaveBeenCalled();
@@ -99,6 +103,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         mockActivatedParameter.params = Observable.of( urlParams );
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( Observable.of( 'campaignName' ) );
         spyOn( underTest, 'setFieldMappingItems' ).and.stub();
+        spyOn( underTest, 'getDefaultFieldMapping' ).and.returnValue(defaultFieldMapping);
 
         // when
         underTest.loadCampaignDetails();
@@ -109,7 +114,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.errorMessage ).toBe( '' );
         expect( underTest.campaignName ).toBe( 'campaignName' );
         expect( underTest.campaignId ).toBe( 123 );
-        expect( underTest.fieldMappingItems ).toBe( defaultFieldMapping );
+        expect( underTest.fieldMappingItems ).toEqual( defaultFieldMapping );
         expect( underTest.setFieldMappingItems ).not.toHaveBeenCalled();
     } );
 
@@ -154,8 +159,8 @@ describe( 'Component: MappingBaseComponent test', () => {
     it( 'Method setFieldMappingItems SHOULD set correct field mapping items WHEN field mapping setting items found', () => {
         // given
         underTest.campaignId = 123;
-        let fieldMappingItems: FieldMappingSetting = new FieldMappingSetting();
-        spyOn( mockFieldMappingService, 'getFieldMappingSetting' ).and.returnValue( Observable.of( fieldMappingItems ) );
+        let fieldMappingItems: CampaignConversionFieldMappings = new CampaignConversionFieldMappings();
+        spyOn( mockFieldMappingService, 'getFieldMappings' ).and.returnValue( Observable.of( fieldMappingItems ) );
 
         // when
         underTest.setFieldMappingItems();
@@ -168,7 +173,7 @@ describe( 'Component: MappingBaseComponent test', () => {
     it( 'Method setFieldMappingItems SHOULD set field mapping to be null WHEN error occurred', () => {
         // given
         underTest.campaignId = 123;
-        spyOn( mockFieldMappingService, 'getFieldMappingSetting' ).and.returnValue( Observable.throw( "error" ) );
+        spyOn( mockFieldMappingService, 'getFieldMappings' ).and.returnValue( Observable.throw( "error" ) );
 
         // when
         underTest.setFieldMappingItems();
@@ -177,7 +182,61 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.fieldMappingItems ).toBe( null );
     } );
+
+    it( 'Method resetInvalidValues SHOULD work correctly WHEN called', () => {
+        // given
+        const setting: CampaignConversionFieldMappings = new CampaignConversionFieldMappings();
+        setting.productCategoryId = new CampaignConversionFieldMappingItem('productCategoryId', true, '|', 0);
+        setting.productId = new CampaignConversionFieldMappingItem('productId', false, '+', 10);
+        setting.salesAmount = new CampaignConversionFieldMappingItem('', true, '+', 10);
+
+        // when
+        underTest.resetInvalidValues(setting);
+
+        // then
+        assertFieldMappingSetting(setting.productCategoryId, 'productCategoryId', true, '|', 0);
+        assertFieldMappingSetting(setting.productId, 'productId', false, null, null);
+        assertFieldMappingSetting(setting.salesAmount, null, false, null, null);
+    } );
+
+    it( 'Method submitFieldMapping SHOULD move to detail page WHEN no error occurred', () => {
+        // given
+        underTest.fieldMappingItems = new CampaignConversionFieldMappings();
+        spyOn( underTest, 'resetInvalidValues' ).and.stub();
+        spyOn( underTest, 'moveToDetailPage' ).and.stub();
+        spyOn( mockFieldMappingService, 'upsert' ).and.returnValue( Observable.of( null ) );
+
+        // when
+        underTest.submitFieldMapping();
+
+        // then
+        expect( underTest.resetInvalidValues ).toHaveBeenCalled();
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.moveToDetailPage ).toHaveBeenCalled();
+    });
+
+    it( 'Method submitFieldMapping SHOULD handle error WHEN an error occurred', () => {
+        // given
+        underTest.fieldMappingItems = new CampaignConversionFieldMappings();
+        spyOn( underTest, 'resetInvalidValues' ).and.stub();
+        spyOn( mockFieldMappingService, 'upsert' ).and.returnValue( Observable.throw( "error" ) );
+        spyOn( underTest, 'handleError' ).and.stub();
+
+        // when
+        underTest.submitFieldMapping();
+
+        // then
+        expect( underTest.resetInvalidValues ).toHaveBeenCalled();
+        expect( underTest.handleError ).toHaveBeenCalled();
+    });
 } );
+
+function assertFieldMappingSetting( settingItem: CampaignConversionFieldMappingItem, expectedValue: string, expectedIsSplit: boolean, expectedSeparator: string, expectedTargetIndex: number ): void {
+    expect( settingItem.value ).toBe( expectedValue );
+    expect( settingItem.isSplit ).toBe( expectedIsSplit );
+    expect( settingItem.separator ).toBe( expectedSeparator );
+    expect( settingItem.targetIndex ).toBe( expectedTargetIndex );
+}
 
 function createErrorResponse( errorMessage: string ): Response {
     return new Response( new ResponseOptions( { body: `{"errorMessage": "${errorMessage}"}` } ) )
