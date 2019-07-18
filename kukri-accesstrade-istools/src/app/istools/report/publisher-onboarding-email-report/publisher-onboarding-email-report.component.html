@@ -40,8 +40,7 @@
             </form>
         </div>
         <div class="panel-body">
-            <div *ngIf="!isFailed && !reportData?.length">{{"No report data is available for these criteria at the moment." | translate}}</div>
-            <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
+            <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show publisher onboarding email report." | translate}} {{"Please try again." | translate}}</div>
             <div *ngIf="reportData && reportData.length > 0" class="panel-body">
                 <div class="panel-body">
                     <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>

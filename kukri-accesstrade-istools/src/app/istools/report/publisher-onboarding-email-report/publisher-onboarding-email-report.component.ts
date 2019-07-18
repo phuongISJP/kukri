@@ -73,8 +73,8 @@ export class PublisherOnboardingEmailReportComponent extends DateBasedReportComp
   }
 
   initConditions(): void {
-      let fromDate: string = this.momentService.getDateDaysBefore( 30 );
-      let toDate: string = this.momentService.getDateToday();
+      const fromDate: string = this.momentService.getDateDaysBefore( 30 );
+      const toDate: string = this.momentService.getDateToday();
       this.conditions = new PublisherOnboardingEmailReportConditions( fromDate, toDate );
   }
 
@@ -97,13 +97,9 @@ export class PublisherOnboardingEmailReportComponent extends DateBasedReportComp
   }
 
   convertEmailTypeName(reports: PublisherOnboardingEmailReport[]): PublisherOnboardingEmailReport[] {
-      const emailReports: PublisherOnboardingEmailReport[] = [];
-      for (let report of reports) {
-          emailReports.push( new PublisherOnboardingEmailReport(
-                  EmailTypes[EmailType[report.emailType]], report.sendCount, report.openCount,
-                  report.openRate, report.clickCount, report.clickRate ) );
-      }
-      return emailReports;
+      return reports.map(report => new PublisherOnboardingEmailReport(
+              EmailTypes[EmailType[report.emailType]], report.sendCount, report.openCount,
+              report.openRate, report.clickCount, report.clickRate ));
   }
 
   drawTable(): void {

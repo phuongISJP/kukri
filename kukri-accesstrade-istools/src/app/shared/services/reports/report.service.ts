@@ -35,7 +35,7 @@ export class ReportService {
      * @return conversion report
      */
     getConversionReport( conditions: ConversionReportConditions, zoneId: string ): Observable<ConversionReport[]> {
-        let parameters: string[] = [
+        const parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
             `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
@@ -180,9 +180,9 @@ export class ReportService {
      */
     getPublisherOnboardingEmailReport( conditions: PublisherOnboardingEmailReportConditions ): Observable<PublisherOnboardingEmailReport[]> {
         let parameters: string[] = [
-            `fromDate=` + this.encodeURIComponent( conditions.fromDate ),
-            `toDate=` + this.encodeURIComponent(
-                    this.momentService.getMomentDate( conditions.toDate ).add( 1, 'days' ).format( 'YYYY-MM-DD' ) )
+            `fromDate=${this.encodeURIComponent( conditions.fromDate )}`,
+            `toDate=${this.encodeURIComponent(
+                    this.momentService.getMomentDate( conditions.toDate ).add( 1, 'days' ).format( 'YYYY-MM-DD' ) )}`
         ];
         this.createSelectedPublisherAgencyIdParameter(conditions.publisherAgencyId, parameters);
         this.createCountryCodeParameter(conditions.countryCode, parameters);
