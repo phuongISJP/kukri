@@ -214,6 +214,7 @@ describe( 'SignUpComponent Test', () => {
         //then
         expect( underTest.selectedCountryCode ).toEqual( countryCodeParameter );
         expect( underTest.trackPublisherRegistrationCampaignLandingPage ).toHaveBeenCalled();
+        expect( underTest.hasCorrectCountryParameter ).toBeTruthy();
     } );
 
     it( 'Method setCountryCodeByParameter SHOULD set default selected country and track publisher registration campaign WHEN country parameter is included in url but not in active countries', () => {
@@ -231,6 +232,7 @@ describe( 'SignUpComponent Test', () => {
         //then
         expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
         expect( underTest.trackPublisherRegistrationCampaignLandingPage ).toHaveBeenCalled();
+        expect( underTest.hasCorrectCountryParameter ).toBeFalsy();
     } );
 
    it( 'Method setCountryCodeByParameter SHOULD set default selected country and track publisher registration campaign WHEN country parameter is not included in url', () => {
@@ -246,6 +248,7 @@ describe( 'SignUpComponent Test', () => {
         //then
         expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
         expect( underTest.trackPublisherRegistrationCampaignLandingPage ).toHaveBeenCalled();
+        expect( underTest.hasCorrectCountryParameter ).toBeFalsy();
     } );
 
    it ( 'Method trackPublisherRegistrationCampaignLandingPage SHOULD get enabled tracking details and track publisher registration campaign WHEN tracking enabled details is available' , () => {
