@@ -25,7 +25,7 @@ export class SignUpComponent {
     isCountrySelectionEnabled = env.isCountrySelectionEnabled;
     countryCodeByLocale: string = env.findCountryCodeByLocale();
     countries: Country[] = [];
-    hasCorrectCountryParameter: boolean = false;
+    isCountryParameterCorrect: boolean = false;
 
     isLoading: boolean = false;
     isFailed: boolean = false;
@@ -123,15 +123,11 @@ export class SignUpComponent {
                 this.selectedCountryCode = this.countries
                     .filter( country => country.code == countryCodeParameter )
                     .map( country => country.code )[ 0 ];
-                this.checkCorrectCountryParameter();
+                this.isCountryParameterCorrect = this.selectedCountryCode !== undefined;
             }
             this.setDefaultCountryCode();
             this.trackPublisherRegistrationCampaignLandingPage();
         } );
-    }
-
-    private checkCorrectCountryParameter() {
-        this.hasCorrectCountryParameter = this.selectedCountryCode !== undefined;
     }
 
     private setDefaultCountryCode() {
