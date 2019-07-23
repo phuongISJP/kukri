@@ -1293,9 +1293,11 @@ describe('ReportService Test', () => {
             new PublisherOnboardingEmailReportConditions( fromDate, toDate );
         conditions.publisherAgencyId = 1;
         conditions.countryCode = 'SG';
-        const expected = '/v1/staff/reports/publisher-onboarding-email?'
-            + 'fromDate=2018%2d07%2d01&toDate=2018%2d08%2d01'
-            + '&publisherAgencyId=1&countryCode=SG';
+        const expected = '/v1/staff/reports/email?'
+            + 'fromDate=2018%2d07%2d01&toDate=2018%2d08%2d01&emailTypes=PUBLISHER_ONBOARDING_WELCOME,'
+            + 'PUBLISHER_ONBOARDING_DAY1,PUBLISHER_ONBOARDING_DAY2,PUBLISHER_ONBOARDING_DAY3,'
+            + 'PUBLISHER_ONBOARDING_DAY4,PUBLISHER_ONBOARDING_DAY5,PUBLISHER_ONBOARDING_DAY6,'
+            + 'PUBLISHER_ONBOARDING_DAY7&publisherAgencyId=1&countryCode=SG';
         spyOn(mockMomentService, 'getMomentDate').and.returnValue( toMomentDate );
 
         // when

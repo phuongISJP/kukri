@@ -14,7 +14,7 @@ import {
     PublisherOnboardingEmailReport,
     PublisherOnboardingEmailReportConditions
 } from '../../models';
-import { apiParamSeparator, apiParamValueSeparator } from '../../constants';
+import { apiParamSeparator, apiParamValueSeparator, EmailType } from '../../constants';
 import { MomentService } from "../common/moment.service";
 
 import { CheckboxNamesPipe } from '../../pipes';
@@ -182,12 +182,13 @@ export class ReportService {
         let parameters: string[] = [
             `fromDate=${this.encodeURIComponent( conditions.fromDate )}`,
             `toDate=${this.encodeURIComponent(
-                    this.momentService.getMomentDate( conditions.toDate ).add( 1, 'days' ).format( 'YYYY-MM-DD' ) )}`
+                    this.momentService.getMomentDate( conditions.toDate ).add( 1, 'days' ).format( 'YYYY-MM-DD' ) )}`,
+            `emailTypes=${Object.keys( EmailType ).map(key => EmailType[key]).filter(value => typeof value === 'string').toString()}`
         ];
         this.createSelectedPublisherAgencyIdParameter(conditions.publisherAgencyId, parameters);
         this.createCountryCodeParameter(conditions.countryCode, parameters);
 
-        return this.apiService.getData( `/v1/staff/reports/publisher-onboarding-email?${parameters.join( apiParamSeparator )}` );
+        return this.apiService.getData( `/v1/staff/reports/email?${parameters.join( apiParamSeparator )}` );
     }
 
     /**
