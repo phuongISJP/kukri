@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ViewEncapsulation } from '@angular/core';
 import { Router } from "@angular/router";
 import { EmailType, EmailTypes } from '../../../shared/constants';
 import { CountryService, EmailTemplateService, PermissionService } from "../../../shared/services";
@@ -8,9 +8,9 @@ import { BasePublisherOnboardingEmailComponent } from "../base-publisher-onboard
     templateUrl: 'details.component.html',
     styleUrls: [
         '../../../../../node_modules/quill/dist/quill.core.css',
-        '../../../../../node_modules/quill/dist/quill.snow.css',
-        '../../../../../node_modules/quill/dist/quill.bubble.css'
-    ]
+        '../../../../../node_modules/quill/dist/quill.snow.css'
+    ],
+    encapsulation: ViewEncapsulation.None
 })
 
 export class DetailsComponent extends BasePublisherOnboardingEmailComponent {
@@ -31,7 +31,6 @@ export class DetailsComponent extends BasePublisherOnboardingEmailComponent {
             this.selectedCountryCode, EmailType[this.selectedOnboardingType.toString()], isDeliveryChecked )
                 .subscribe( () => {
                     this.createSuccessMessage( isDeliveryChecked );
-                    this.isLoading = false;
                 },
                 error => {
                     this.setErrorMessage('Failed to update delivery settings. Please try again.');
@@ -39,9 +38,8 @@ export class DetailsComponent extends BasePublisherOnboardingEmailComponent {
     }
 
     createSuccessMessage( isDeliveryChecked ) {
-        const typeName = EmailTypes[this.selectedOnboardingType];
+        const typeName = EmailTypes[ this.selectedOnboardingType ];
         const deliveryState = isDeliveryChecked ? 'enabled' : 'disabled';
-        this.successMessage = `${typeName} email delivery is ${deliveryState}.`;
-        this.successAlertSwitch = !this.successAlertSwitch;
+        this.setSuccessMessage( `${typeName} email delivery is ${deliveryState}.` )
     }
 }

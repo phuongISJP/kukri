@@ -9,6 +9,11 @@ import {
     EmailType,
     PermissionService
 } from '../../../app';
+import {
+    ChildSpecificEditorClassName,
+    EditorCoreCSSFileUrl,
+    EditorSnowThemeCSSFileUrl, ParentsSpecificEditorClassNames
+} from "../../../app/shared/constants/email-template/common";
 
 
 class MockCountryService {
@@ -199,4 +204,94 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         expect( underTest.errorMessage ).toBe( 'Failed to show the email. Please try again.' );
         expect( underTest.isLoading ).toBe( false );
     });
-});
+
+    it( 'Method convertDOMToString SHOULD return correct string WHEN called', () => {
+        // given
+        let divTag: HTMLElement = document.createElement( 'div' );
+        divTag.innerText = 'content';
+        const expected: string = '<div>content</div><link href="core"><link href="snow">';
+        spyOn( underTest, 'generateCssTagBy' ).and.callFake( ( param ) => {
+            if ( param == EditorCoreCSSFileUrl ) {
+                const tag: HTMLElement = document.createElement( 'link' );
+                tag.setAttribute( 'href', 'core' );
+                return tag;
+            } else if ( param == EditorSnowThemeCSSFileUrl ) {
+                const tag: HTMLElement = document.createElement( 'link' );
+                tag.setAttribute( 'href', 'snow' );
+                return tag;
+            }
+        } );
+
+        // when
+        let actual: string = underTest.convertDOMToString( divTag );
+
+        // then
+        expect( actual ).toBe( expected );
+    } );
+
+    it( 'Method generateCssTagBy SHOULD return correct css tag WHEN called', () => {
+        //  given
+        const expectedCssUrl: string = 'http://local.host';
+        const expectedRel: string = 'stylesheet';
+
+        // when
+        let actual: HTMLElement = underTest.generateCssTagBy( expectedCssUrl );
+
+        // then
+        expect( actual.getAttribute( 'href' ) ).toBe( expectedCssUrl );
+        expect( actual.getAttribute( 'rel' ) ).toBe( expectedRel );
+    } );
+
+    it( 'Method generateDivTagBy SHOULD return correct div tag WHEN called', () => {
+        //  given
+        const expectedClassName: string = 'class-name';
+
+        // when
+        let actual: HTMLElement = underTest.generateDivTagBy( expectedClassName );
+
+        // then
+        expect( actual.getAttribute( 'class' ) ).toBe( expectedClassName );
+    } );
+
+    it( 'Method stripEditorElement SHOULD return html string that does not contain editor element WHEN it contains specific editor class name', () => {
+        // given
+        const inputHtml: string = `<div class="ql-container ql-snow" ><div class="${ChildSpecificEditorClassName}"><p>content</p></div></div><link rel="stylesheet" href="core"><link rel="stylesheet" href="snow">`;
+        const expectedOutputHtml: string = '<p>content</p>';
+
+        // when
+        let actual: string = underTest.stripEditorElement( inputHtml );
+
+        // then
+        expect( actual ).toBe( expectedOutputHtml );
+    } );
+
+    it( 'Method stripEditorElement SHOULD return html string itself WHEN it does not contain specific editor class name', () => {
+        // given
+        const inputHtml: string = `<p>content1</p><p>content2</p>`;
+        const expectedOutputHtml: string = '<p>content1</p><p>content2</p>';
+
+        // when
+        let actual: string = underTest.stripEditorElement( inputHtml );
+
+        // then
+        expect( actual ).toBe( expectedOutputHtml );
+    } );
+
+    it( 'Method wrapBodyByEditorElement SHOULD return correct html WHEN called', () => {
+        // given
+        const inputHtml: string = '<p>content</p>';
+        const expectedHtml: string = 'output html';
+        spyOn( underTest, 'generateDivTagBy' ).and.callFake( () => {
+            return document.createElement( 'div' );
+        } );
+        spyOn( underTest, 'convertDOMToString' ).and.returnValue( expectedHtml );
+
+        // when
+        let actual: string = underTest.wrapBodyByEditorElement( inputHtml );
+
+        // then
+        expect( actual ).toBe( expectedHtml );
+        expect( underTest.generateDivTagBy ).toHaveBeenCalledWith( ChildSpecificEditorClassName );
+        expect( underTest.generateDivTagBy ).toHaveBeenCalledWith( ParentsSpecificEditorClassNames );
+    } );
+} );

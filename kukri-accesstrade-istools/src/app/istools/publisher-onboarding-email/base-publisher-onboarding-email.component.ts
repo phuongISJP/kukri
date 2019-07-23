@@ -1,7 +1,11 @@
 import {
+    ChildSpecificEditorClassName,
+    EditorCoreCSSFileUrl,
     EmailTemplateDetailPageURL,
     EmailType,
-    Permissions
+    ParentsSpecificEditorClassNames,
+    Permissions,
+    EditorSnowThemeCSSFileUrl
 } from '../../shared/constants';
 import {
     CountryService,
@@ -69,7 +73,7 @@ export class BasePublisherOnboardingEmailComponent {
             .subscribe( emailTemplate => {
                 this.isDeliveryEnabled = emailTemplate.deliveryEnabled;
                 this.subject = emailTemplate.subject;
-                this.body = emailTemplate.body;
+                this.body = this.stripEditorElement(emailTemplate.body);
                 this.isLoading = false;
             },
             error => {
@@ -95,5 +99,43 @@ export class BasePublisherOnboardingEmailComponent {
 
     redirectTo( url: string ) {
         this.router.navigate( [url]);
+    }
+
+    convertDOMToString( htmlElement: HTMLElement ): string {
+        let htmlWrapper: HTMLElement = document.createElement( 'div' );
+        htmlWrapper.appendChild( htmlElement );
+        htmlWrapper.appendChild( this.generateCssTagBy( EditorCoreCSSFileUrl ) );
+        htmlWrapper.appendChild( this.generateCssTagBy( EditorSnowThemeCSSFileUrl ) );
+        return htmlWrapper.innerHTML;
+    }
+
+    generateCssTagBy( cssUrl: string ): HTMLElement {
+        let styleTag: HTMLElement = document.createElement( 'link' );
+        styleTag.setAttribute( 'rel', 'stylesheet' );
+        styleTag.setAttribute( 'href', cssUrl );
+        return styleTag;
+    }
+
+    generateDivTagBy( className: string ): HTMLElement {
+        let divTag: HTMLElement = document.createElement( 'div' );
+        divTag.setAttribute( 'class', className );
+        return divTag;
+    }
+
+    stripEditorElement( html: string ): string {
+        let htmlParser = new DOMParser();
+        let htmlElement = htmlParser.parseFromString( html, 'text/html' );
+        let specificElement: HTMLCollection = htmlElement.getElementsByClassName( ChildSpecificEditorClassName );
+        return specificElement && specificElement.item( 0 ) ? specificElement.item( 0 ).innerHTML : html;
+    };
+
+    wrapBodyByEditorElement( html: string ): string {
+        let childSpecificTag: HTMLElement = this.generateDivTagBy( ChildSpecificEditorClassName );
+        childSpecificTag.innerHTML = html;
+
+        let parentSpecificTag: HTMLElement = this.generateDivTagBy( ParentsSpecificEditorClassNames );
+        parentSpecificTag.setAttribute( 'style', 'border-width: 0' );
+        parentSpecificTag.appendChild( childSpecificTag );
+        return this.convertDOMToString( parentSpecificTag );
     }
 }

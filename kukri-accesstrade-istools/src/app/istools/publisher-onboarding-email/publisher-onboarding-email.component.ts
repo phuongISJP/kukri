@@ -87,10 +87,6 @@ export class PublisherOnboardingEmailComponent {
             ( this.componentRef && this.componentRef.errorMessage ? this.componentRef.errorMessage : '' );
     }
 
-    get successMessage() {
-        return this.componentRef && this.componentRef.successMessage;
-    }
-
     get getSelectedCountryCode() {
         if ( this.componentRef && this.componentRef.selectedCountryCode ) {
             this.selectedCountryCode = this.componentRef.selectedCountryCode;
@@ -113,9 +109,5 @@ export class PublisherOnboardingEmailComponent {
 
     get getErrorAlertSwitch() {
         return this.componentRef && this.componentRef.errorAlertSwitch;
-    }
-
-    get getSuccessAlertSwitch() {
-        return this.componentRef && this.componentRef.successAlertSwitch;
     }
 }

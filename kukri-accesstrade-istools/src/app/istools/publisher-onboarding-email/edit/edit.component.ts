@@ -2,11 +2,16 @@ import { Component } from '@angular/core';
 import { Router } from "@angular/router";
 import { BasePublisherOnboardingEmailComponent } from "../base-publisher-onboarding-email.component";
 import {
+    EmailType,
+    MaxBodyLength,
+    MaxSubjectLength,
+    ChildSpecificEditorClassName
+} from "../../../shared/constants";
+import {
     CountryService,
     EmailTemplateService,
     PermissionService
 } from "../../../shared/services/";
-import { MaxBodyLength, MaxSubjectLength } from "../../../shared/constants";
 
 @Component( {
     templateUrl: 'edit.component.html'
@@ -27,14 +32,13 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
     }
 
     submitEmailTemplate() {
-        this.emailTemplateService.submitEmailTemplateBy( this.subject, this.body, this.selectedCountryCode, this.selectedOnboardingType ).subscribe(
+        this.emailTemplateService.submitEmailTemplateBy( this.subject, this.wrapBodyByEditorElement( this.body ), this.selectedCountryCode, EmailType[ this.selectedOnboardingType.toString() ] ).subscribe(
             result => {
                 this.redirectToDetailPage();
             },
             error => {
                 this.setErrorMessage( 'Failed to update the email. Please try again.' )
-            }
-        )
+            } )
     }
 
     ngDoCheck() {
@@ -44,7 +48,7 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
     }
 
     validateBodyInnerText() {
-        let bodyInner: string = document.querySelector( '.ql-editor' ).textContent;
+        let bodyInner: string = document.querySelector( '.ql-editor' ) ? document.querySelector( '.ql-editor' ).textContent : '';
         this.isBodyInnerTextRequired = !bodyInner || bodyInner.trim().length == 0;
     }
 
