@@ -130,6 +130,7 @@
 
   .icon-text > i.ion {
     float: none;
+    margin: 0;
   }
 
   .icon-text > a, .icon-text > label {
