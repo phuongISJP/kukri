@@ -9,77 +9,61 @@
                         {{"Failed to show information." | translate}}
                     </div>
                     <div class="form-group col-xs-12">
-                        <div class="form-group col-sm-12 col-md-6">
-                            <div class="col-md-12"><h3>
+                        <div class="form-group col-xs-12">
+                            <div class="col-xs-12 hidden-xs"><h3>
                                 <label>{{companyDetails.name}}</label></h3></div>
-                            <div class="col-md-12">
-                                <div class="col-sx-10 col-md-12 icon-text">
+                            <div class="col-xs-12">
+                                <div class=" col-xs-12 icon-text">
                                     <i class="btn btn-info ion ion-android-globe btn-icon-circle icon"></i>
-                                    &nbsp;&nbsp;&nbsp;&nbsp;
                                     <a target="_blank" [href]="companyDetails.website">{{companyDetails.website}}</a>
                                 </div>
                             </div>
-                            <div class="col-md-12">
-                                <div class="col-sx-10 col-md-12 icon-text">
+                            <div class="col-xs-12">
+                                <div class=" col-xs-12 icon-text">
                                     <i class="btn btn-success ion ion-ios-telephone icon btn-icon-circle"></i>
-                                    &nbsp;&nbsp;&nbsp;&nbsp;
                                     <label>{{companyDetails.phone}}</label>
                                 </div>
                             </div>
-                            <div class="col-md-12">
-                                <div class="col-md-12 icon-text">
+                            <div class="col-xs-12">
+                                <div class="col-xs-12 icon-text">
                                     <i class="btn btn-gplus ion ion-android-mail btn-icon-circle icon icon-font24"></i>
-                                    &nbsp;&nbsp;&nbsp;&nbsp;
                                     <label>{{companyDetails.email}}</label>
                                 </div>
                             </div>
-                            <div class="col-md-12" *ngIf="companyDetails.facebook">
-                                <div class="col-md-12 icon-text">
+                            <div class="col-xs-12" *ngIf="companyDetails.facebook">
+                                <div class="col-xs-12 icon-text">
                                     <i class="btn btn-facebook ion ion-social-facebook btn-icon-circle icon icon-font24"></i>
-                                    &nbsp;&nbsp;&nbsp;&nbsp;
                                     <a target="_blank" [href]="companyDetails.facebook">{{companyDetails.facebook}}</a>
                                 </div>
                             </div>
-                            <div class="col-md-12" *ngIf="companyDetails.twitterLink">
-                                <div class="col-md-12 icon-text">
+                            <div class="col-xs-12" *ngIf="companyDetails.twitterLink">
+                                <div class="col-xs-12 icon-text">
                                     <i class="btn btn-twitter ion ion-social-twitter btn-icon-circle icon icon-font24"></i>
-                                    &nbsp;&nbsp;&nbsp;&nbsp;
                                     <a target="_blank" [href]="companyDetails.twitterLink">{{companyDetails.twitterHandle}}</a>
                                 </div>
                             </div>
-                            <div class="col-md-12">
-                                <div class="col-md-12 icon-text">
+                            <div class="col-xs-12">
+                                <div class="col-xs-12 icon-text">
                                     <i class="btn btn-primary ion ion-ios-location btn-icon-circle icon left"></i>
-                                    &nbsp;&nbsp;&nbsp;&nbsp;
                                     <label class="width300">{{firstAddress?.address}}</label>
                                 </div>
                             </div>
-
-                            <div class="col-md-12">&nbsp;</div>
-
-                            <div class="col-md-12 google-maps"
-                                 *ngIf="firstAddress && firstAddress.mapSource">
-                                <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(firstAddress.mapSource)"
-                                        width="600" height="450" frameborder="0"
-                                        style="border:0" allowfullscreen></iframe>
+                            <div class="col-xs-12">&nbsp;</div>
+                            <div class="col-xs-12 google-maps" *ngIf="firstAddress && firstAddress.mapSource">
+                                <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(firstAddress.mapSource)" width="100%" height="450" frameborder="0" style="border:0" allowfullscreen></iframe>
                             </div>
                         </div>
-                        <div class="form-group col-sm-12 col-md-6">
-                            <div class="col-md-12 space-holder">
-                            </div>
+                        <div class="form-group col-sm-12">
                             <div *ngIf="secondAddress && secondAddress.address && secondAddress.mapSource">
-                                <div class="col-md-12">
-                                    <div class="col-md-12 icon-text">
+                                <div class="col-xs-12">
+                                    <div class="col-xs-12 icon-text">
                                         <i class="btn btn-primary ion ion-ios-location btn-icon-circle icon left"></i>
-                                        &nbsp;&nbsp;&nbsp;&nbsp;
                                         <label class="width300">{{secondAddress.address}}</label>
                                     </div>
                                 </div>
-                                <div class="col-md-12">&nbsp;</div>
-                                <div class="col-md-12 google-maps">
-                                    <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(secondAddress.mapSource)"
-                                            width="600" height="450" frameborder="0"
-                                            style="border:0;" allowfullscreen></iframe>
+                                <div class="col-xs-12">&nbsp;</div>
+                                <div class="col-xs-12 google-maps">
+                                    <iframe [src]="sanitizer.bypassSecurityTrustResourceUrl(secondAddress.mapSource)" width="100%" height="450" frameborder="0" style="border:0;" allowfullscreen></iframe>
                                 </div>
                             </div>
                         </div>
