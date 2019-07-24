@@ -225,6 +225,8 @@
   "BANNER_ID": "ไอดีแบนเนอร์",
   "CLICK_DATE": "วันที่คลิ๊ก",
   "GOODS_ID": "ไอดีผลิตภัณฑ์",
+  "CATEGORY_ID": "ไอดีของหมวดหมู่",
+  "CATEGORY_NAME": "ชื่อหมวดหมู่",
   "MERCHANT_CAMPAIGN_NAME": "ชื่อแคมเปญ",
   "MERCHANT_CAMPAIGN_NO": "ไอดีแคมเปญ",
   "PARTNER_SITE_NAME": "ชื่อเว็บไซท์",
