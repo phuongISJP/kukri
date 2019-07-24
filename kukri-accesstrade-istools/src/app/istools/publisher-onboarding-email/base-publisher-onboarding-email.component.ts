@@ -93,7 +93,7 @@ export class BasePublisherOnboardingEmailComponent {
     }
 
     redirectToDetailPage() {
-        this.router.navigate( [ '../../detail' ], { relativeTo: this.route } )
+        this.router.navigate( [ '../detail' ], { relativeTo: this.route } )
     }
 
 

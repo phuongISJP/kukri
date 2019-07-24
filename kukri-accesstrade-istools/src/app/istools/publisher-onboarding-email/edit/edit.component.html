@@ -3,7 +3,8 @@
     <div class="form-group">
       <label class="col-md-1 control-label"><b>Subject</b></label>
       <div class="col-md-7">
-        <input type="text" class="form-control" name="subject" [(ngModel)]="subject" maxlength="{{maxSubjectLength}}" required>
+        <input type="text" class="form-control" name="subject" #subjectVariable="ngModel" [(ngModel)]="subject" maxlength="{{maxSubjectLength}}" required>
+        <p *ngIf="subjectVariable?.errors?.required " class="text-danger text-right">Required</p>
         <p *ngIf="isSubjectLengthInvalid" class="text-danger text-right">Subject length should not be more than {{maxSubjectLength}} characters</p>
       </div>
     </div>
