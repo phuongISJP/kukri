@@ -2,7 +2,7 @@ import { inject, TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import { DetailsComponent } from '../../../../app/istools/publisher-onboarding-email/details/details.component';
 import { CountryService, EmailType, EmailTemplateService, PermissionService } from '../../../../app';
-import { Router } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 
 class MockCountryService {
 
@@ -17,6 +17,9 @@ class MockPermissionService {
 
 class MockRouter {
 }
+class MockActivatedRoute {
+
+}
 
 describe( 'DetailsComponent test', () => {
     let underTest: DetailsComponent;
@@ -27,6 +30,7 @@ describe( 'DetailsComponent test', () => {
     const mockEmailTemplateService = new MockEmailTemplateService();
     const mockPermissionService = new MockPermissionService();
     const mockRouter = new MockRouter();
+    const mockActivatedRoute = new MockActivatedRoute();
 
 
     beforeEach(() => {
@@ -36,14 +40,15 @@ describe( 'DetailsComponent test', () => {
                 { provide: EmailTemplateService, useValue: mockEmailTemplateService },
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: Router, useValue: mockRouter },
+                { provide: ActivatedRoute, useValue: mockActivatedRoute }
             ]
         });
     });
 
-    beforeEach( inject( [CountryService, EmailTemplateService, PermissionService, Router],
+    beforeEach( inject( [CountryService, EmailTemplateService, PermissionService, Router, ActivatedRoute],
         ( countryService: CountryService, emailTemplateService: EmailTemplateService,
-                permissionService: PermissionService, router: Router ) => {
-            underTest = new DetailsComponent( countryService, emailTemplateService, permissionService, router );
+                permissionService: PermissionService, router: Router, route: ActivatedRoute ) => {
+            underTest = new DetailsComponent( countryService, emailTemplateService, permissionService, router, route );
     }) );
 
     it( 'Method updateDelivery SHOULD update publisher onboarding email delivery WHEN delivery was enabled successfully', () => {

@@ -1,5 +1,5 @@
 import { Component, ViewEncapsulation } from '@angular/core';
-import { Router } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { EmailType, EmailTypes } from '../../../shared/constants';
 import { CountryService, EmailTemplateService, PermissionService } from "../../../shared/services";
 import { BasePublisherOnboardingEmailComponent } from "../base-publisher-onboarding-email.component";
@@ -16,10 +16,12 @@ import { BasePublisherOnboardingEmailComponent } from "../base-publisher-onboard
 export class DetailsComponent extends BasePublisherOnboardingEmailComponent {
 
     isDetailsPage: boolean = true;
+
     constructor( protected countryService: CountryService,
-            protected emailTemplateService: EmailTemplateService,
-            protected permissionService: PermissionService, protected router: Router ) {
-        super( countryService, emailTemplateService, permissionService, router );
+                 protected emailTemplateService: EmailTemplateService,
+                 protected permissionService: PermissionService, protected router: Router,
+                 protected route: ActivatedRoute ) {
+        super( countryService, emailTemplateService, permissionService, router, route );
     }
 
     updateDelivery( event: any ) {

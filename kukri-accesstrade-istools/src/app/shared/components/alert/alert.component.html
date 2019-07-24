@@ -1,4 +1,4 @@
-<div [hidden]="!isActivated || !(this.messages && this.messages.trim().length > 0)"
-     class="alert-constant {{alertClassName}}"
+<div class="alert-constant {{alertClassName}}"
+     [hidden]="!isActivated || !this.messages"
      [innerHTML]="messages">
 </div>

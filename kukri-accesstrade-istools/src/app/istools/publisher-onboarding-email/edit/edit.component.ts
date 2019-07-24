@@ -1,11 +1,10 @@
 import { Component } from '@angular/core';
-import { Router } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { BasePublisherOnboardingEmailComponent } from "../base-publisher-onboarding-email.component";
 import {
     EmailType,
     MaxBodyLength,
     MaxSubjectLength,
-    ChildSpecificEditorClassName
 } from "../../../shared/constants";
 import {
     CountryService,
@@ -27,8 +26,9 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
 
     constructor( protected countryService: CountryService,
                  protected emailTemplateService: EmailTemplateService,
-                 protected permissionService: PermissionService, protected router: Router ) {
-        super( countryService, emailTemplateService, permissionService, router );
+                 protected permissionService: PermissionService, protected router: Router,
+                 protected route: ActivatedRoute ) {
+        super( countryService, emailTemplateService, permissionService, router, route );
     }
 
     submitEmailTemplate() {
@@ -48,7 +48,7 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
     }
 
     validateBodyInnerText() {
-        let bodyInner: string = document.querySelector( '.ql-editor' ) ? document.querySelector( '.ql-editor' ).textContent : '';
+        const bodyInner: string = document.querySelector( '.ql-editor' ) ? document.querySelector( '.ql-editor' ).textContent : '';
         this.isBodyInnerTextRequired = !bodyInner || bodyInner.trim().length == 0;
     }
 

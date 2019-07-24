@@ -6,7 +6,7 @@ import {
     EmailType,
     PermissionService
 } from '../../../../app';
-import { Router } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { EditComponent } from "../../../../app/istools/publisher-onboarding-email/edit/edit.component";
 
 class MockCountryService {
@@ -27,6 +27,10 @@ class MockPermissionService {
 class MockRouter {
 }
 
+class MockActivatedRoute {
+
+}
+
 describe( 'DetailsComponent test', () => {
     let underTest: EditComponent;
     const countryCode = "ID";
@@ -35,6 +39,7 @@ describe( 'DetailsComponent test', () => {
     const mockEmailTemplateService = new MockEmailTemplateService();
     const mockPermissionService = new MockPermissionService();
     const mockRouter = new MockRouter();
+    const mockActivatedRoute = new MockActivatedRoute();
 
 
     beforeEach( () => {
@@ -44,14 +49,15 @@ describe( 'DetailsComponent test', () => {
                 { provide: EmailTemplateService, useValue: mockEmailTemplateService },
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: Router, useValue: mockRouter },
+                { provide: ActivatedRoute, useValue: mockActivatedRoute }
             ]
         } );
     } );
 
     beforeEach( inject( [ CountryService, EmailTemplateService, PermissionService, Router ],
         ( countryService: CountryService, emailTemplateService: EmailTemplateService,
-          permissionService: PermissionService, router: Router ) => {
-            underTest = new EditComponent( countryService, emailTemplateService, permissionService, router );
+          permissionService: PermissionService, router: Router, route: ActivatedRoute ) => {
+            underTest = new EditComponent( countryService, emailTemplateService, permissionService, router, route );
         } ) );
 
     it( 'Method submitEmailTemplate SHOULD update email template and redirect to detail page WHEN submit email template successfully', () => {

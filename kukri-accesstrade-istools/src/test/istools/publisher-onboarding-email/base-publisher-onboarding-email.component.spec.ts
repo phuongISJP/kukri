@@ -1,6 +1,6 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs';
-import { Router } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import {
     BasePublisherOnboardingEmailComponent,
     CountryService,
@@ -26,13 +26,17 @@ class MockEmailTemplateService {
 
 class MockPermissionService {
     hasPermission(): Observable<any> {
-        return Observable.of( null );
+        return null;
     }
 }
 
 class MockRouter {
     navigate( url: string ) {
     }
+}
+
+class MockActivatedRoute {
+
 }
 
 describe( 'BasePublisherOnboardingEmailComponent test', () => {
@@ -46,6 +50,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
     const mockEmailTemplateService = new MockEmailTemplateService();
     const mockPermissionService = new MockPermissionService();
     const mockRouter = new MockRouter();
+    const mockActivatedRoute = new MockActivatedRoute();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -54,16 +59,17 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
                 { provide: EmailTemplateService, useValue: mockEmailTemplateService },
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: Router, useValue: mockRouter },
+                { provide: ActivatedRoute, useValue: mockActivatedRoute }
             ]
         } );
     });
 
-    beforeEach( inject( [ CountryService, EmailTemplateService, PermissionService ],
+    beforeEach( inject( [ CountryService, EmailTemplateService, PermissionService, Router, ActivatedRoute ],
         ( countryService: CountryService,
           emailTemplateService: EmailTemplateService,
           permissionService: PermissionService,
-          router: Router ) => {
-            underTest = new BasePublisherOnboardingEmailComponent( countryService, emailTemplateService, permissionService, router );
+          router: Router, route: ActivatedRoute ) => {
+            underTest = new BasePublisherOnboardingEmailComponent( countryService, emailTemplateService, permissionService, router, route );
         } ) );
 
         it( 'Method ngOnInit SHOULD call hasPermission and setContents and not call redirectToDetailPage method WHEN user has permission', () => {

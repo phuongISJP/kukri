@@ -1,7 +1,7 @@
+import { ActivatedRoute, Router } from "@angular/router";
 import {
     ChildSpecificEditorClassName,
     EditorCoreCSSFileUrl,
-    EmailTemplateDetailPageURL,
     EmailType,
     ParentsSpecificEditorClassNames,
     Permissions,
@@ -12,7 +12,6 @@ import {
     EmailTemplateService,
     PermissionService
 } from "../../shared/services";
-import { Router } from "@angular/router";
 
 export class BasePublisherOnboardingEmailComponent {
 
@@ -30,7 +29,7 @@ export class BasePublisherOnboardingEmailComponent {
     errorMessage: string = '';
     isLoading: boolean;
 
-    constructor( protected countryService: CountryService, protected emailTemplateService: EmailTemplateService, protected permissionService: PermissionService, protected router: Router ) {
+    constructor( protected countryService: CountryService, protected emailTemplateService: EmailTemplateService, protected permissionService: PermissionService, protected router: Router, protected route: ActivatedRoute) {
     }
 
     ngOnInit() {
@@ -54,17 +53,17 @@ export class BasePublisherOnboardingEmailComponent {
         this.successMessage = '';
         this.errorMessage = '';
 
-        if ( this.selectedCountryCode) {
+        if ( this.selectedCountryCode ) {
             this.getEmailTemplateBy();
         } else {
             this.countryService.getStaffCountryCode()
                 .subscribe( staffCountryCode => {
-                    this.selectedCountryCode = staffCountryCode;
-                    this.getEmailTemplateBy();
-                },
-                error => {
-                    this.isLoading = false;
-                });
+                        this.selectedCountryCode = staffCountryCode;
+                        this.getEmailTemplateBy();
+                    },
+                    error => {
+                        this.isLoading = false;
+                    } );
         }
     }
 
@@ -94,15 +93,12 @@ export class BasePublisherOnboardingEmailComponent {
     }
 
     redirectToDetailPage() {
-        this.redirectTo( EmailTemplateDetailPageURL );
+        this.router.navigate( [ '../../detail' ], { relativeTo: this.route } )
     }
 
-    redirectTo( url: string ) {
-        this.router.navigate( [url]);
-    }
 
     convertDOMToString( htmlElement: HTMLElement ): string {
-        let htmlWrapper: HTMLElement = document.createElement( 'div' );
+        const htmlWrapper: HTMLElement = document.createElement( 'div' );
         htmlWrapper.appendChild( htmlElement );
         htmlWrapper.appendChild( this.generateCssTagBy( EditorCoreCSSFileUrl ) );
         htmlWrapper.appendChild( this.generateCssTagBy( EditorSnowThemeCSSFileUrl ) );
@@ -110,30 +106,30 @@ export class BasePublisherOnboardingEmailComponent {
     }
 
     generateCssTagBy( cssUrl: string ): HTMLElement {
-        let styleTag: HTMLElement = document.createElement( 'link' );
+        const styleTag: HTMLElement = document.createElement( 'link' );
         styleTag.setAttribute( 'rel', 'stylesheet' );
         styleTag.setAttribute( 'href', cssUrl );
         return styleTag;
     }
 
     generateDivTagBy( className: string ): HTMLElement {
-        let divTag: HTMLElement = document.createElement( 'div' );
+        const divTag: HTMLElement = document.createElement( 'div' );
         divTag.setAttribute( 'class', className );
         return divTag;
     }
 
     stripEditorElement( html: string ): string {
-        let htmlParser = new DOMParser();
-        let htmlElement = htmlParser.parseFromString( html, 'text/html' );
-        let specificElement: HTMLCollection = htmlElement.getElementsByClassName( ChildSpecificEditorClassName );
+        const htmlParser = new DOMParser();
+        const htmlElement = htmlParser.parseFromString( html, 'text/html' );
+        const specificElement: HTMLCollection = htmlElement.getElementsByClassName( ChildSpecificEditorClassName );
         return specificElement && specificElement.item( 0 ) ? specificElement.item( 0 ).innerHTML : html;
     };
 
     wrapBodyByEditorElement( html: string ): string {
-        let childSpecificTag: HTMLElement = this.generateDivTagBy( ChildSpecificEditorClassName );
+        const childSpecificTag: HTMLElement = this.generateDivTagBy( ChildSpecificEditorClassName );
         childSpecificTag.innerHTML = html;
 
-        let parentSpecificTag: HTMLElement = this.generateDivTagBy( ParentsSpecificEditorClassNames );
+        const parentSpecificTag: HTMLElement = this.generateDivTagBy( ParentsSpecificEditorClassNames );
         parentSpecificTag.setAttribute( 'style', 'border-width: 0' );
         parentSpecificTag.appendChild( childSpecificTag );
         return this.convertDOMToString( parentSpecificTag );
