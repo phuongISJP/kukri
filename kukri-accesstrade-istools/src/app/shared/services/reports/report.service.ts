@@ -179,7 +179,7 @@ export class ReportService {
      * @return publisher onboarding email report
      */
     getPublisherOnboardingEmailReport( conditions: PublisherOnboardingEmailReportConditions ): Observable<PublisherOnboardingEmailReport[]> {
-        let parameters: string[] = [
+        const parameters: string[] = [
             `fromDate=${this.encodeURIComponent( conditions.fromDate )}`,
             `toDate=${this.encodeURIComponent(
                     this.momentService.getMomentDate( conditions.toDate ).add( 1, 'days' ).format( 'YYYY-MM-DD' ) )}`,

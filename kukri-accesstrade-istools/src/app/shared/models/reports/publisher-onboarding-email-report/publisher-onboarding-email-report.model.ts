@@ -1,6 +1,6 @@
 export class PublisherOnboardingEmailReport {
 
-    public emailType: string;
+    public readonly emailType: string;
     public readonly sendCount: number;
     public readonly openCount: number;
     public readonly openRate: number;

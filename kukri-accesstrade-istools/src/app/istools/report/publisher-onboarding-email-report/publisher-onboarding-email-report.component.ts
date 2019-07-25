@@ -4,7 +4,8 @@ import {
     maxOneYearPeriod,
     publisherOnboardingEmailReportTableColumnNames,
     EmailType,
-    EmailTypes
+    EmailTypes,
+    defaultEmailReportPeriod
 } from '../../../shared/constants';
 import {
     Checkbox,
@@ -73,7 +74,7 @@ export class PublisherOnboardingEmailReportComponent extends DateBasedReportComp
   }
 
   initConditions(): void {
-      const fromDate: string = this.momentService.getDateDaysBefore( 30 );
+      const fromDate: string = this.momentService.getDateDaysBefore( defaultEmailReportPeriod );
       const toDate: string = this.momentService.getDateToday();
       this.conditions = new PublisherOnboardingEmailReportConditions( fromDate, toDate );
   }
