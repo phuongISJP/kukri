@@ -41,7 +41,6 @@ describe( 'DetailsComponent test', () => {
     const mockRouter = new MockRouter();
     const mockActivatedRoute = new MockActivatedRoute();
 
-
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
@@ -92,6 +91,6 @@ describe( 'DetailsComponent test', () => {
         // then
         expect( mockEmailTemplateService.submitEmailTemplateBy ).toHaveBeenCalled();
         expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
-        expect( underTest.errorMessage).toBe('Failed to update the email. Please try again.');
+        expect( underTest.errorMessage ).toBe( 'Failed to update the email. Please try again.' );
     } );
-});
+} );

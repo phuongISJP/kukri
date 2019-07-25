@@ -17,11 +17,13 @@ import {
 
 
 class MockCountryService {
-    getStaffCountryCode() { }
+    getStaffCountryCode() {
+    }
 }
 
 class MockEmailTemplateService {
-    getEmailTemplateBy( countryCode: string, onboardingType: EmailType ) { }
+    getEmailTemplateBy( countryCode: string, onboardingType: EmailType ) {
+    }
 }
 
 class MockPermissionService {
@@ -44,7 +46,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
     const countryCodeIndonesia = "ID";
     const staffCountryCodeSingapore = "SG";
     const publisherOnboardingWelcome = EmailType.PUBLISHER_ONBOARDING_WELCOME;
-    const selectedOnboardingType = EmailType[EmailType.PUBLISHER_ONBOARDING_WELCOME.toString()];
+    const selectedOnboardingType = EmailType[ EmailType.PUBLISHER_ONBOARDING_WELCOME.toString() ];
 
     const mockCountryService = new MockCountryService();
     const mockEmailTemplateService = new MockEmailTemplateService();
@@ -52,8 +54,8 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
     const mockRouter = new MockRouter();
     const mockActivatedRoute = new MockActivatedRoute();
 
-    beforeEach(() => {
-        TestBed.configureTestingModule({
+    beforeEach( () => {
+        TestBed.configureTestingModule( {
             providers: [
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: EmailTemplateService, useValue: mockEmailTemplateService },
@@ -62,7 +64,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute }
             ]
         } );
-    });
+    } );
 
     beforeEach( inject( [ CountryService, EmailTemplateService, PermissionService, Router, ActivatedRoute ],
         ( countryService: CountryService,
@@ -72,26 +74,26 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
             underTest = new BasePublisherOnboardingEmailComponent( countryService, emailTemplateService, permissionService, router, route );
         } ) );
 
-        it( 'Method ngOnInit SHOULD call hasPermission and setContents and not call redirectToDetailPage method WHEN user has permission', () => {
-            // given
-            spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( Observable.of( true ) );
-            spyOn(underTest, 'setContents').and.stub();
-            spyOn( underTest, 'redirectToDetailPage').and.stub();
+    it( 'Method ngOnInit SHOULD call hasPermission and setContents and not call redirectToDetailPage method WHEN user has permission', () => {
+        // given
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( Observable.of( true ) );
+        spyOn( underTest, 'setContents' ).and.stub();
+        spyOn( underTest, 'redirectToDetailPage' ).and.stub();
 
-            // when
-            underTest.ngOnInit();
+        // when
+        underTest.ngOnInit();
 
-            // then
-            expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
-            expect( underTest.setContents ).toHaveBeenCalled();
-            expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
-        } );
+        // then
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
+        expect( underTest.setContents ).toHaveBeenCalled();
+        expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
+    } );
 
     it( 'Method ngOnInit SHOULD not call setContents and call redirectToDetailPage WHEN user does not have permission and is not detail page', () => {
         // given
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( Observable.throw( new Error() ) );
         spyOn( underTest, 'setContents' ).and.stub();
-        spyOn( underTest, 'redirectToDetailPage').and.stub();
+        spyOn( underTest, 'redirectToDetailPage' ).and.stub();
         underTest.isDetailsPage = false;
 
         // when
@@ -107,7 +109,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         // given
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( Observable.throw( new Error() ) );
         spyOn( underTest, 'setContents' ).and.stub();
-        spyOn( underTest, 'redirectToDetailPage').and.stub();
+        spyOn( underTest, 'redirectToDetailPage' ).and.stub();
         underTest.isDetailsPage = true;
 
         // when
@@ -132,7 +134,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         // then
         expect( underTest.getEmailTemplateBy ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( true );
-    });
+    } );
 
     it( 'Method setContents SHOULD set correct countryCode and call getEmailTemplateBy WHEN country code is not set', () => {
         // given
@@ -151,7 +153,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
 
         expect( mockCountryService.getStaffCountryCode ).toHaveBeenCalled();
         expect( underTest.getEmailTemplateBy ).toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method setContents SHOULD set true on failed WHEN country code is not set and error occured', () => {
         // given
@@ -169,7 +171,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
 
         expect( mockCountryService.getStaffCountryCode ).toHaveBeenCalled();
         expect( underTest.getEmailTemplateBy ).not.toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method getEmailTemplateBy SHOULD set correct details WHEN publisher onboarding email was found', () => {
         // given
@@ -193,7 +195,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         expect( underTest.isLoading ).toBe( false );
 
         expect( mockEmailTemplateService.getEmailTemplateBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, selectedOnboardingType );
-    });
+    } );
 
     it( 'Method getEmailTemplateBy SHOULD true on failed WHEN error occurred', () => {
         // given
@@ -209,7 +211,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         expect( mockEmailTemplateService.getEmailTemplateBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, selectedOnboardingType );
         expect( underTest.parentErrorMessage ).toBe( 'Failed to show the email. Please try again.' );
         expect( underTest.isLoading ).toBe( false );
-    });
+    } );
 
     it( 'Method convertDOMToString SHOULD return correct string WHEN called', () => {
         // given
