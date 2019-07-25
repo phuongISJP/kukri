@@ -12,7 +12,7 @@ import {
 import {
     ChildSpecificEditorClassName,
     EditorCoreCSSFileUrl,
-    EditorSnowThemeCSSFileUrl, ParentsSpecificEditorClassNames
+    EditorSnowThemeCSSFileUrl, ParentSpecificEditorClassNames
 } from "../../../app/shared/constants/email-template/common";
 
 
@@ -298,6 +298,6 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         // then
         expect( actual ).toBe( expectedHtml );
         expect( underTest.generateDivTagBy ).toHaveBeenCalledWith( ChildSpecificEditorClassName );
-        expect( underTest.generateDivTagBy ).toHaveBeenCalledWith( ParentsSpecificEditorClassNames );
+        expect( underTest.generateDivTagBy ).toHaveBeenCalledWith( ParentSpecificEditorClassNames );
     } );
 } );

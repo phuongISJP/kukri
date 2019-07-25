@@ -30,13 +30,13 @@ export class DetailsComponent extends BasePublisherOnboardingEmailComponent {
         this.errorMessage = '';
         const isDeliveryChecked = event.target.checked;
         this.emailTemplateService.updateEmailTemplateDeliveryBy(
-            this.selectedCountryCode, EmailType[this.selectedOnboardingType.toString()], isDeliveryChecked )
-                .subscribe( () => {
+            this.selectedCountryCode, EmailType[ this.selectedOnboardingType.toString() ], isDeliveryChecked )
+            .subscribe( () => {
                     this.createSuccessMessage( isDeliveryChecked );
                 },
                 error => {
-                    this.setErrorMessage('Failed to update delivery settings. Please try again.');
-                });
+                    this.setErrorMessage( 'Failed to update delivery settings. Please try again.' );
+                } );
     }
 
     createSuccessMessage( isDeliveryChecked ) {

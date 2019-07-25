@@ -78,7 +78,7 @@ describe('EmailTemplateService Test', () => {
 
     it( 'Method submitEmailTemplateBy SHOULD return correct response WHEN called', () => {
         // given
-        const url: string = '/v1/staff/email-template/update';
+        const url: string = '/v1/staff/email-template/template';
         const subject: string = 'subject';
         const body: string = 'body';
         const selectedCountryCode: string = countryCode;

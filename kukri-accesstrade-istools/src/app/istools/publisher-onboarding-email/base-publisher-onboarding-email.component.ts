@@ -3,7 +3,7 @@ import {
     ChildSpecificEditorClassName,
     EditorCoreCSSFileUrl,
     EmailType,
-    ParentsSpecificEditorClassNames,
+    ParentSpecificEditorClassNames,
     Permissions,
     EditorSnowThemeCSSFileUrl
 } from '../../shared/constants';
@@ -141,7 +141,7 @@ export class BasePublisherOnboardingEmailComponent {
         const childSpecificTag: HTMLElement = this.generateDivTagBy( ChildSpecificEditorClassName );
         childSpecificTag.innerHTML = html;
 
-        const parentSpecificTag: HTMLElement = this.generateDivTagBy( ParentsSpecificEditorClassNames );
+        const parentSpecificTag: HTMLElement = this.generateDivTagBy( ParentSpecificEditorClassNames );
         parentSpecificTag.setAttribute( 'style', 'border-width: 0' );
         parentSpecificTag.appendChild( childSpecificTag );
         return this.convertDOMToString( parentSpecificTag );
