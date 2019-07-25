@@ -7,7 +7,7 @@
       </div>
     </div>
     <div class="panel-body">
-      <hr>
+      <hr class="hidden-xs">
       <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show affiliated campaigns." | translate}} {{"Please try again." | translate}}</div>
       <table *ngIf="campaigns?.length > 0" class="table table-hover table-fixed-header">
         <thead class="thead-sm">
