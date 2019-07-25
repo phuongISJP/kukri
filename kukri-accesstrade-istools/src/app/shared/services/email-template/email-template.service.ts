@@ -25,6 +25,6 @@ export class EmailTemplateService {
 
     submitEmailTemplateBy( subject: string, body: string, countryCode: string, type: EmailType): Observable<boolean>{
         const emailTemplateContent:  EmailTemplateContent = new EmailTemplateContent(subject, body, countryCode, type);
-        return this.apiService.putDataAndExtractResult('/v1/staff/email-template/upsert', emailTemplateContent);
+        return this.apiService.putDataAndExtractResult('/v1/staff/email-template/update', emailTemplateContent);
     }
 }

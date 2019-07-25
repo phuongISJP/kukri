@@ -8,7 +8,7 @@ import {
     PublisherOnboardingEmailComponent
 } from '../../../app';
 import { DetailsComponent } from '../../../app/istools/publisher-onboarding-email/details/details.component';
-import { Router } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 
 class MockCountryService {
     getPermittedCountries() { }
@@ -30,6 +30,10 @@ class MockRouter {
 
 }
 
+class MockActivatedRoute {
+
+}
+
 describe( 'PublisherOnboardingEmailComponent test', () => {
     let underTest: PublisherOnboardingEmailComponent;
     let detailsComponentRef: DetailsComponent;
@@ -46,6 +50,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
     const mockPermissionService = new MockPermissionService();
     const mockEmailTemplateService = new MockEmailTemplateService();
     const mockRouter = new MockRouter();
+    const mockActivatedRoute = new MockActivatedRoute();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -53,17 +58,18 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: EmailTemplateService, useValue: mockEmailTemplateService },
                 { provide: PermissionService, useValue: mockPermissionService },
-                { provide: Router, useValue: mockRouter }
+                { provide: Router, useValue: mockRouter },
+                { provide: ActivatedRoute, useValue: mockActivatedRoute }
             ]
         });
     });
 
-    beforeEach( inject( [CountryService, EmailTemplateService, PermissionService],
+    beforeEach( inject( [CountryService, EmailTemplateService, PermissionService, ActivatedRoute],
         ( countryService: CountryService,
                 emailTemplateService: EmailTemplateService,
-                permissionService: PermissionService, router: Router ) => {
+                permissionService: PermissionService, router: Router, route: ActivatedRoute ) => {
             underTest = new PublisherOnboardingEmailComponent( countryService, emailTemplateService, permissionService );
-            detailsComponentRef = new DetailsComponent( countryService, emailTemplateService, permissionService, router );
+            detailsComponentRef = new DetailsComponent( countryService, emailTemplateService, permissionService, router, route );
     }) );
 
     it( 'Method ngOnInit SHOULD call getPermittedCountries and setTypes method WHEN staff has permission', () => {

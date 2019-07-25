@@ -17,6 +17,7 @@ export class BasePublisherOnboardingEmailComponent {
 
     errorAlertSwitch: boolean = false;
     successAlertSwitch: boolean = false;
+    parentErrorAlertSwitch: boolean = false;
     isDetailsPage: boolean = false;
     selectedCountryCode: string;
     selectedOnboardingType: number;
@@ -27,6 +28,7 @@ export class BasePublisherOnboardingEmailComponent {
     body: string;
     successMessage: string = '';
     errorMessage: string = '';
+    parentErrorMessage: string = '';
     isLoading: boolean;
 
     constructor( protected countryService: CountryService, protected emailTemplateService: EmailTemplateService, protected permissionService: PermissionService, protected router: Router, protected route: ActivatedRoute) {
@@ -49,9 +51,8 @@ export class BasePublisherOnboardingEmailComponent {
     }
 
     setContents() {
+        this.resetMessage();
         this.isLoading = true;
-        this.successMessage = '';
-        this.errorMessage = '';
 
         if ( this.selectedCountryCode ) {
             this.getEmailTemplateBy();
@@ -68,21 +69,27 @@ export class BasePublisherOnboardingEmailComponent {
     }
 
     getEmailTemplateBy() {
-        this.emailTemplateService.getEmailTemplateBy( this.selectedCountryCode, EmailType[this.selectedOnboardingType.toString()] )
+        this.emailTemplateService.getEmailTemplateBy( this.selectedCountryCode, EmailType[ this.selectedOnboardingType.toString() ] )
             .subscribe( emailTemplate => {
-                this.isDeliveryEnabled = emailTemplate.deliveryEnabled;
-                this.subject = emailTemplate.subject;
-                this.body = this.stripEditorElement(emailTemplate.body);
-                this.isLoading = false;
-            },
-            error => {
-                this.setErrorMessage('Failed to show the email. Please try again.');
-            });
+                    this.isDeliveryEnabled = emailTemplate.deliveryEnabled;
+                    this.subject = emailTemplate.subject;
+                    this.body = this.stripEditorElement( emailTemplate.body );
+                    this.isLoading = false;
+                },
+                error => {
+                    this.setParentErrorMessage( 'Failed to show the email. Please try again.' );
+                } );
     }
 
     setErrorMessage( message: string ) {
         this.errorMessage = message;
         this.errorAlertSwitch = !this.errorAlertSwitch;
+        this.isLoading = false;
+    }
+
+    setParentErrorMessage( message: string ) {
+        this.parentErrorMessage = message;
+        this.parentErrorAlertSwitch = !this.parentErrorAlertSwitch;
         this.isLoading = false;
     }
 
@@ -96,6 +103,11 @@ export class BasePublisherOnboardingEmailComponent {
         this.router.navigate( [ '../details' ], { relativeTo: this.route } )
     }
 
+    resetMessage() {
+        this.successMessage = '';
+        this.errorMessage = '';
+        this.parentErrorMessage = '';
+    }
 
     convertDOMToString( htmlElement: HTMLElement ): string {
         const htmlWrapper: HTMLElement = document.createElement( 'div' );

@@ -17,5 +17,4 @@ export * from './campaign';
 export * from './publisher-agency';
 export * from './permission';
 export * from './field-mapping';
-export * from './email-template/common';
-export * from './email-template/email-type';
+export * from './email-template/';

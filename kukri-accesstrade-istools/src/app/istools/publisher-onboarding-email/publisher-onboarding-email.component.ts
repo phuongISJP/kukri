@@ -84,7 +84,7 @@ export class PublisherOnboardingEmailComponent {
 
     get errorMessage() {
         return this.isFailed ? 'Failed to show the email. Please try again.' :
-            ( this.componentRef && this.componentRef.errorMessage ? this.componentRef.errorMessage : '' );
+            ( this.componentRef && this.componentRef.parentErrorMessage ? this.componentRef.parentErrorMessage : '' );
     }
 
     get getSelectedCountryCode() {
@@ -108,6 +108,6 @@ export class PublisherOnboardingEmailComponent {
     }
 
     get getErrorAlertSwitch() {
-        return this.componentRef && this.componentRef.errorAlertSwitch;
+        return this.componentRef && this.componentRef.parentErrorAlertSwitch;
     }
 }
