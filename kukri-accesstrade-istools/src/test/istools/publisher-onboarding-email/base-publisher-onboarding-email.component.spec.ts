@@ -195,7 +195,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         expect( mockEmailTemplateService.getEmailTemplateBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, selectedOnboardingType );
     });
 
-    it( 'Method getEmailTemplateBy SHOULD true on failed WHEN error occured', () => {
+    it( 'Method getEmailTemplateBy SHOULD true on failed WHEN error occurred', () => {
         // given
         underTest.selectedCountryCode = staffCountryCodeSingapore;
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
@@ -207,7 +207,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
 
         // then
         expect( mockEmailTemplateService.getEmailTemplateBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, selectedOnboardingType );
-        expect( underTest.errorMessage ).toBe( 'Failed to show the email. Please try again.' );
+        expect( underTest.parentErrorMessage ).toBe( 'Failed to show the email. Please try again.' );
         expect( underTest.isLoading ).toBe( false );
     });
 
