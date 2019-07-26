@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import {
     notSelectedItem,
     maxOneYearPeriod,
@@ -105,5 +105,6 @@ export class PublisherOnboardingEmailReportComponent extends DateBasedReportComp
 
   drawTable(): void {
       this.tableOptions = this.googleChartsService.getTableOptions( this.reportData, publisherOnboardingEmailReportTableColumnNames );
+      this.tableOptions.options.cssClassNames = { 'tableCell': 'text-center' };
   }
 }

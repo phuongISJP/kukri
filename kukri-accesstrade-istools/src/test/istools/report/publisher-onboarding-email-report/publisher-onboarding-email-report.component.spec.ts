@@ -277,6 +277,7 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
     it( "Method drawTable SHOULD set correct table options WHEN called", () => {
         // given
         const tableOptions: GoogleTableOptions = new GoogleTableOptions();
+        tableOptions.options = {};
         const reportData: PublisherOnboardingEmailReport[] = [
             new PublisherOnboardingEmailReport("", 1, 1, 1, 1, 1)
         ];
@@ -289,5 +290,6 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
         // then
         expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( reportData, publisherOnboardingEmailReportTableColumnNames);
         expect( underTest.tableOptions ).toBe( tableOptions );
+        expect( underTest.tableOptions.options.cssClassNames ).toEqual( { 'tableCell': 'text-center' });
     });
 });
