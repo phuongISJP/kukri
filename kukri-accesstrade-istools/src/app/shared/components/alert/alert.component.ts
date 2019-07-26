@@ -11,10 +11,10 @@ import { Component, Input } from "@angular/core";
  * <alert [alertClassName]="'alert-danger'" [autoHide]="false" [isActivated]="true" [messages]="'Message here'"></alert>
  *
  * To set alert message automatically hide:
- * <alert [alertClassName]="'alert-success'" [alertSwitch]="errorAlertSwitch" [messages]="'Message here'"></alert>
+ * <alert [alertClassName]="'alert-success'" [alertSwitch]="alertSwitch" [messages]="'Message here'"></alert>
  *
  * Note: Since the alert message will automatically hide after a short period of time (if autoHide is not set to false),
- * if alertSwitch value is not changed, it will not show the error message again.
+ * if alertSwitch value is not changed, it will not show the message again.
  */
 export class AlertComponent {
     private isActivated: boolean = false;
