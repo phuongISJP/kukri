@@ -213,6 +213,8 @@
   "BANNER_ID": "Creative ID",
   "CLICK_DATE": "Ngày click",
   "GOODS_ID": "Mã sản phẩm",
+  "CATEGORY_ID": "Mã loại",
+  "CATEGORY_NAME": "Tên loại",
   "MERCHANT_CAMPAIGN_NAME": "Tên campaign",
   "MERCHANT_CAMPAIGN_NO": "Mã campaign",
   "PARTNER_SITE_NAME": "Tên Site",

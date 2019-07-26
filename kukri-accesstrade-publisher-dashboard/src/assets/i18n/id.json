@@ -213,6 +213,8 @@
   "BANNER_ID": "Creative ID",
   "CLICK_DATE": "Tanggal Klik",
   "GOODS_ID": "Product ID",
+  "CATEGORY_ID": "Category ID",
+  "CATEGORY_NAME": "Nama Kategori",
   "MERCHANT_CAMPAIGN_NAME": "Nama Campaign",
   "MERCHANT_CAMPAIGN_NO": "Campaign ID",
   "PARTNER_SITE_NAME": "Nama Website",
