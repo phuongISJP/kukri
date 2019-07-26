@@ -9,11 +9,13 @@ import {
     LocalizationService,
     MomentService,
     ReportService,
-    SiteReportConditions
+    SiteReportConditions,
+    PublisherOnboardingEmailReportConditions
 } from '../../../../app';
 import * as momentTz from 'moment-timezone';
 import { Observable } from 'rxjs/Observable';
 import { Assert } from '../../../assert';
+import * as moment from 'moment';
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
@@ -28,6 +30,9 @@ export class MockLocalizationService {
 
 export class MockMomentService {
     addDays( date: string , zoneId: string , duration: number ): string {
+        return null;
+    }
+    getMomentDate( date: string ): any {
         return null;
     }
 }
@@ -1257,19 +1262,50 @@ describe('ReportService Test', () => {
         expect( underTest.createCountryCodeParameter).toHaveBeenCalledWith( conditions.selectedCountryCode, parameters );
     } );
 
-    it('Method roundNumericReportData SHOULD return correct rounded number WHEN called', () => {
-      // given
-      let report: { [index: number]: Object } = { 0: { conversionId: 123456, id: 'someProductId',
-          rate: 15.12345, productConversionId: 123456 } };
-      let fractionalDigitCountInExportedReport: number = 4;
+    it( 'Method roundNumericReportData SHOULD return correct rounded number WHEN called', () => {
+        // given
+        let report: { [index: number]: Object } = {
+            0: {
+                conversionId: 123456, id: 'someProductId',
+                rate: 15.12345, productConversionId: 123456
+            }
+        };
+        let fractionalDigitCountInExportedReport: number = 4;
 
-      // when
-      underTest.roundNumericReportData(report, fractionalDigitCountInExportedReport);
+        // when
+        underTest.roundNumericReportData( report, fractionalDigitCountInExportedReport );
 
-      // then
-      expect( report[0]['id'] ).toBe( 'someProductId' );
-      expect( report[0]['rate'] ).toBe( '15.1235' );
-      expect( report[0]['productConversionId'] ).toBe( 123456 );
-      expect( report[0]['conversionId'] ).toBe( 123456 );
-  });
+        // then
+        expect( report[0]['id'] ).toBe( 'someProductId' );
+        expect( report[0]['rate'] ).toBe( '15.1235' );
+        expect( report[0]['productConversionId'] ).toBe( 123456 );
+        expect( report[0]['conversionId'] ).toBe( 123456 );
+    });
+
+    it( 'Method getPublisherOnboardingEmailReport SHOULD return correct uri number WHEN called', () => {
+        // given
+        const fromDate = '2018-07-01';
+        const toDate = '2018-07-31';
+        const fromDateParameter = '2018%2d07%2d01';
+        const toDateParameter = '2018%2d08%2d01';
+        const toMomentDate = moment( toDate );
+        const conditions: PublisherOnboardingEmailReportConditions =
+            new PublisherOnboardingEmailReportConditions( fromDate, toDate );
+        conditions.publisherAgencyId = 1;
+        conditions.countryCode = 'SG';
+        const expected = '/v1/staff/reports/email?'
+            + 'fromDate=2018%2d07%2d01&toDate=2018%2d08%2d01&emailTypes=PUBLISHER_ONBOARDING_WELCOME,'
+            + 'PUBLISHER_ONBOARDING_DAY1,PUBLISHER_ONBOARDING_DAY2,PUBLISHER_ONBOARDING_DAY3,'
+            + 'PUBLISHER_ONBOARDING_DAY4,PUBLISHER_ONBOARDING_DAY5,PUBLISHER_ONBOARDING_DAY6,'
+            + 'PUBLISHER_ONBOARDING_DAY7&publisherAgencyId=1&countryCode=SG';
+        spyOn(mockMomentService, 'getMomentDate').and.returnValue( toMomentDate );
+
+        // when
+        const actual = underTest.getPublisherOnboardingEmailReport(conditions);
+
+        // then
+        actual.subscribe( value => {
+            Assert.assertSame( expected, value );
+        } );
+    });
 });
