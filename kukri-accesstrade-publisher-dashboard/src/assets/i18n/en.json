@@ -214,6 +214,8 @@
   "BANNER_ID": "Creative ID",
   "CLICK_DATE": "Click Date",
   "GOODS_ID": "Product ID",
+  "CATEGORY_ID": "Category ID",
+  "CATEGORY_NAME": "Category Name",
   "MERCHANT_CAMPAIGN_NAME": "Campaign Name",
   "MERCHANT_CAMPAIGN_NO": "Campaign ID",
   "PARTNER_SITE_NAME": "Site Name",
