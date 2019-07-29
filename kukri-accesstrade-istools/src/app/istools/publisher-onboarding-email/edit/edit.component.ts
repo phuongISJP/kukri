@@ -3,8 +3,8 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { BasePublisherOnboardingEmailComponent } from "../base-publisher-onboarding-email.component";
 import {
     EmailType,
-    MaxBodyLength,
-    MaxSubjectLength,
+    maxBodyLength,
+    maxSubjectLength,
 } from "../../../shared/constants";
 import {
     CountryService,
@@ -12,8 +12,8 @@ import {
     PermissionService
 } from "../../../shared/services/";
 import {
-    EditorCoreCSSFileUrl,
-    EditorSnowThemeCSSFileUrl
+    editorCoreCSSFileUrl,
+    editorSnowThemeCSSFileUrl
 } from "../../../shared/constants/email-template/common";
 
 @Component( {
@@ -22,13 +22,13 @@ import {
 
 export class EditComponent extends BasePublisherOnboardingEmailComponent {
 
-    maxSubjectLength: number = MaxSubjectLength;
-    maxBodyLength: number = MaxBodyLength;
+    maxSubjectLength: number = maxSubjectLength;
+    maxBodyLength: number = maxBodyLength;
     isBodyInnerTextRequired: boolean = false;
     isSubjectLengthInvalid: boolean = false;
     isBodyLengthInvalid: boolean = false;
-    editorCoreCSSFileUrl: string = EditorCoreCSSFileUrl;
-    editorSnowThemeCSSFileUrl: string = EditorSnowThemeCSSFileUrl;
+    editorCoreCSSFileUrl: string = editorCoreCSSFileUrl;
+    editorSnowThemeCSSFileUrl: string = editorSnowThemeCSSFileUrl;
 
 
     constructor( protected countryService: CountryService,

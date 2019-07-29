@@ -1,11 +1,11 @@
 import { ActivatedRoute, Router } from "@angular/router";
 import {
-    ChildSpecificEditorClassName,
-    EditorCoreCSSFileUrl,
+    childSpecificEditorClassName,
+    editorCoreCSSFileUrl,
     EmailType,
-    ParentSpecificEditorClassNames,
+    parentSpecificEditorClassNames,
     Permissions,
-    EditorSnowThemeCSSFileUrl
+    editorSnowThemeCSSFileUrl
 } from '../../shared/constants';
 import {
     CountryService,
@@ -78,7 +78,7 @@ export class BasePublisherOnboardingEmailComponent {
                 },
                 error => {
                     this.setParentErrorMessage( 'Failed to show the email. Please try again.' );
-                } );
+                });
     }
 
     setErrorMessage( message: string ) {
@@ -112,7 +112,7 @@ export class BasePublisherOnboardingEmailComponent {
     stripEditorElement( html: string ): string {
         const htmlParser = new DOMParser();
         const htmlElement = htmlParser.parseFromString( html, 'text/html' );
-        const specificElement: HTMLCollection = htmlElement.getElementsByClassName( ChildSpecificEditorClassName );
+        const specificElement: HTMLCollection = htmlElement.getElementsByClassName( childSpecificEditorClassName );
         return specificElement && specificElement.item( 0 ) ? specificElement.item( 0 ).innerHTML : html;
     };
 

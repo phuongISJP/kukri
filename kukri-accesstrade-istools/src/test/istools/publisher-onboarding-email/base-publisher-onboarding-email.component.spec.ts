@@ -10,9 +10,9 @@ import {
     PermissionService
 } from '../../../app';
 import {
-    ChildSpecificEditorClassName,
-    EditorCoreCSSFileUrl,
-    EditorSnowThemeCSSFileUrl, ParentSpecificEditorClassNames
+    childSpecificEditorClassName,
+    editorCoreCSSFileUrl,
+    editorSnowThemeCSSFileUrl, parentSpecificEditorClassNames
 } from "../../../app/shared/constants/email-template/common";
 
 
@@ -215,7 +215,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
 
     it( 'Method stripEditorElement SHOULD return html string that does not contain editor element WHEN it contains specific editor class name', () => {
         // given
-        const inputHtml: string = `<div class="ql-container ql-snow" ><div class="${ChildSpecificEditorClassName}"><p>content</p></div></div><link rel="stylesheet" href="core"><link rel="stylesheet" href="snow">`;
+        const inputHtml: string = `<div class="ql-container ql-snow" ><div class="${childSpecificEditorClassName}"><p>content</p></div></div><link rel="stylesheet" href="core"><link rel="stylesheet" href="snow">`;
         const expectedOutputHtml: string = '<p>content</p>';
 
         // when
