@@ -88,7 +88,6 @@ export class PublisherOnboardingEmailComponent {
     }
 
     get getSelectedCountryCode() {
-        let selectedCountryCode: string = '';
         if ( this.componentRef && this.componentRef.selectedCountryCode ) {
             this.selectedCountryCode = this.componentRef.selectedCountryCode;
         } else {

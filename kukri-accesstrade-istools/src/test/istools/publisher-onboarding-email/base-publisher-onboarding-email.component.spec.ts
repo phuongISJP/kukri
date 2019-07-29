@@ -121,7 +121,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
     });
 
-    it( 'Method setContents SHOULD set correct countryCode and call getEmailTemplate WHEN country code is set', () => {
+    it( 'Method setContents SHOULD keep countryCode and call getEmailTemplate WHEN country code is set', () => {
         // given
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
 
@@ -182,7 +182,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         const subject = "subject";
         const body = "body";
         const publisherOnboardingEmail: EmailTemplate = new EmailTemplate( deliveryEnabled, subject, body );
-        spyOn( mockEmailTemplateService, 'getEmailTemplate' ).and.returnValue( Observable.of( publisherOnboardingEmail ) );
+        spyOn( mockEmailTemplateService, 'getEmailTemplateBy' ).and.returnValue( Observable.of( publisherOnboardingEmail ) );
 
         // when
         underTest.getEmailTemplate();
@@ -202,7 +202,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         underTest.selectedCountryCode = staffCountryCodeSingapore;
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
 
-        spyOn( mockEmailTemplateService, 'getEmailTemplate' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockEmailTemplateService, 'getEmailTemplateBy' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
 
         // when
         underTest.getEmailTemplate();
@@ -219,7 +219,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         const expectedOutputHtml: string = '<p>content</p>';
 
         // when
-        let actual: string = underTest.stripEditorElement( inputHtml );
+        const actual: string = underTest.stripEditorElement( inputHtml );
 
         // then
         expect( actual ).toBe( expectedOutputHtml );
@@ -231,7 +231,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         const expectedOutputHtml: string = '<p>content1</p><p>content2</p>';
 
         // when
-        let actual: string = underTest.stripEditorElement( inputHtml );
+        const actual: string = underTest.stripEditorElement( inputHtml );
 
         // then
         expect( actual ).toBe( expectedOutputHtml );
