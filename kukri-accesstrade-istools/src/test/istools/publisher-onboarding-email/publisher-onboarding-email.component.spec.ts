@@ -55,7 +55,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
     const mockRouter = new MockRouter();
     const mockActivatedRoute = new MockActivatedRoute();
 
-    beforeEach( () => {
+    beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: CountryService, useValue: mockCountryService },
@@ -64,8 +64,8 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute }
             ]
-        } );
-    } );
+        });
+    });
 
     beforeEach( inject( [ CountryService, EmailTemplateService, PermissionService, ActivatedRoute ],
         ( countryService: CountryService,
@@ -73,7 +73,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
           permissionService: PermissionService, router: Router, route: ActivatedRoute ) => {
             underTest = new PublisherOnboardingEmailComponent( countryService, emailTemplateService, permissionService );
             detailsComponentRef = new DetailsComponent( countryService, emailTemplateService, permissionService, router, route );
-        } ) );
+    }) );
 
     it( 'Method ngOnInit SHOULD call getPermittedCountries and setTypes method WHEN staff has permission', () => {
         // given
@@ -87,7 +87,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         // then
         expect( underTest.getPermittedCountries ).toHaveBeenCalled();
         expect( underTest.setTypes ).toHaveBeenCalled();
-    } );
+    });
 
     it( 'Method ngOnInit SHOULD call getPermittedCountries and setTypes method WHEN staff has no permission', () => {
         // given
@@ -101,7 +101,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         // then
         expect( underTest.getPermittedCountries ).not.toHaveBeenCalled();
         expect( underTest.setTypes ).not.toHaveBeenCalled();
-    } );
+    });
 
     it( 'Method setTypes SHOULD set correct types and lastOnboardingType WHEN called', () => {
         // when
@@ -109,7 +109,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
 
         // then
         expect( underTest.types ).toEqual( types );
-    } );
+    });
 
     it( 'Method selectCountryTab SHOULD set correct countryCode and call setContents WHEN called', () => {
         // given
@@ -122,7 +122,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         // then
         expect( underTest.componentRef.selectedCountryCode ).toEqual( countryCodeIndonesia );
         expect( underTest.componentRef.setContents ).toHaveBeenCalled();
-    } );
+    });
 
     it( 'Method selectType SHOULD set correct selectedOnboardingType and call setContents WHEN called', () => {
         // given
@@ -134,7 +134,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
 
         // then
         expect( underTest.componentRef.setContents ).toHaveBeenCalled();
-    } );
+    });
 
     it( 'Method onActivate SHOULD set correct componentRef and set isDetailsPage to true WHEN called', () => {
         // when
@@ -143,7 +143,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         // then
         expect( underTest.componentRef ).toBe( detailsComponentRef );
         expect( underTest.isDetailsPage ).toBe( true );
-    } );
+    });
 
     it( 'Method getPermittedCountries SHOULD set correct countries WHEN no error occurred', () => {
         // given
@@ -156,7 +156,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         expect( mockCountryService.getPermittedCountries ).toHaveBeenCalled();
         expect( underTest.countries ).toBe( countries );
         expect( underTest.isLoading ).toBe( false );
-    } );
+    });
 
     it( 'Method getPermittedCountries SHOULD true on failed WHEN error occurred', () => {
         // given
@@ -171,5 +171,5 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
 
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isLoading ).toBe( false );
-    } );
-} );
+    });
+});

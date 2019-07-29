@@ -45,7 +45,8 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
             },
             error => {
                 this.setErrorMessage( 'Failed to update the email. Please try again.' )
-            } )
+            }
+        )
     }
 
     wrapBodyByEditorElement( html: string, title: string ): string {

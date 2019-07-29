@@ -59,12 +59,13 @@ export class BasePublisherOnboardingEmailComponent {
         } else {
             this.countryService.getStaffCountryCode()
                 .subscribe( staffCountryCode => {
-                    this.selectedCountryCode = staffCountryCode;
-                    this.getEmailTemplate();
-                },
-                error => {
-                    this.isLoading = false;
-                } );
+                        this.selectedCountryCode = staffCountryCode;
+                        this.getEmailTemplate();
+                    },
+                    error => {
+                        this.isLoading = false;
+                    }
+                );
         }
     }
 
@@ -78,7 +79,8 @@ export class BasePublisherOnboardingEmailComponent {
                 },
                 error => {
                     this.setParentErrorMessage( 'Failed to show the email. Please try again.' );
-                });
+                }
+            );
     }
 
     setErrorMessage( message: string ) {

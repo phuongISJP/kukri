@@ -50,8 +50,8 @@ describe( 'DetailsComponent test', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute }
             ]
-        } );
-    } );
+        });
+    });
 
     beforeEach( inject( [ CountryService, EmailTemplateService, PermissionService, Router ],
         ( countryService: CountryService, emailTemplateService: EmailTemplateService,
@@ -74,7 +74,7 @@ describe( 'DetailsComponent test', () => {
         // then
         expect( mockEmailTemplateService.submitEmailTemplateBy ).toHaveBeenCalled();
         expect( underTest.redirectToDetailPage ).toHaveBeenCalled();
-    } );
+    });
 
     it( 'Method submitEmailTemplate SHOULD set correct error message and not redirect to detail page WHEN submit email template has been failed', () => {
         // given
@@ -92,7 +92,7 @@ describe( 'DetailsComponent test', () => {
         expect( mockEmailTemplateService.submitEmailTemplateBy ).toHaveBeenCalled();
         expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
         expect( underTest.errorMessage ).toBe( 'Failed to update the email. Please try again.' );
-    } );
+    });
 
     it( 'Method wrapBodyByEditorElement SHOULD return correct html WHEN called', () => {
         // given
@@ -124,4 +124,4 @@ describe( 'DetailsComponent test', () => {
         // then
         expect( actual ).toBe( expectedHtml );
     });
-} );
+});

@@ -32,19 +32,19 @@ export class PublisherOnboardingEmailComponent {
     isFailed: boolean = false;
 
     constructor( protected countryService: CountryService,
-         protected emailTemplateService: EmailTemplateService,
-         protected permissionService: PermissionService ) {
+        protected emailTemplateService: EmailTemplateService,
+        protected permissionService: PermissionService ) {
     }
 
     ngOnInit() {
         this.permissionService.hasPermission( Permissions.publisherOnboardingEmailShow ).subscribe(
-            hasPermission => {
-                if ( hasPermission ) {
-                    this.setTypes();
-                    this.getPermittedCountries();
-                }
-            }
-        );
+               hasPermission => {
+                   if ( hasPermission ) {
+                       this.setTypes();
+                       this.getPermittedCountries();
+                   }
+               }
+           );
     }
 
     setTypes() {
