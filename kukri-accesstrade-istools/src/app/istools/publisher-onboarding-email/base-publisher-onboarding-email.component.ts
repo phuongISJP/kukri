@@ -55,20 +55,20 @@ export class BasePublisherOnboardingEmailComponent {
         this.isLoading = true;
 
         if ( this.selectedCountryCode ) {
-            this.getEmailTemplateBy();
+            this.getEmailTemplate();
         } else {
             this.countryService.getStaffCountryCode()
                 .subscribe( staffCountryCode => {
-                        this.selectedCountryCode = staffCountryCode;
-                        this.getEmailTemplateBy();
-                    },
-                    error => {
-                        this.isLoading = false;
-                    } );
+                    this.selectedCountryCode = staffCountryCode;
+                    this.getEmailTemplate();
+                },
+                error => {
+                    this.isLoading = false;
+                } );
         }
     }
 
-    getEmailTemplateBy() {
+    getEmailTemplate() {
         this.emailTemplateService.getEmailTemplateBy( this.selectedCountryCode, EmailType[ this.selectedOnboardingType.toString() ] )
             .subscribe( emailTemplate => {
                     this.isDeliveryEnabled = emailTemplate.deliveryEnabled;
@@ -109,27 +109,6 @@ export class BasePublisherOnboardingEmailComponent {
         this.parentErrorMessage = '';
     }
 
-    convertDOMToString( htmlElement: HTMLElement ): string {
-        const htmlWrapper: HTMLElement = document.createElement( 'div' );
-        htmlWrapper.appendChild( htmlElement );
-        htmlWrapper.appendChild( this.generateCssTagBy( EditorCoreCSSFileUrl ) );
-        htmlWrapper.appendChild( this.generateCssTagBy( EditorSnowThemeCSSFileUrl ) );
-        return htmlWrapper.innerHTML;
-    }
-
-    generateCssTagBy( cssUrl: string ): HTMLElement {
-        const styleTag: HTMLElement = document.createElement( 'link' );
-        styleTag.setAttribute( 'rel', 'stylesheet' );
-        styleTag.setAttribute( 'href', cssUrl );
-        return styleTag;
-    }
-
-    generateDivTagBy( className: string ): HTMLElement {
-        const divTag: HTMLElement = document.createElement( 'div' );
-        divTag.setAttribute( 'class', className );
-        return divTag;
-    }
-
     stripEditorElement( html: string ): string {
         const htmlParser = new DOMParser();
         const htmlElement = htmlParser.parseFromString( html, 'text/html' );
@@ -137,13 +116,4 @@ export class BasePublisherOnboardingEmailComponent {
         return specificElement && specificElement.item( 0 ) ? specificElement.item( 0 ).innerHTML : html;
     };
 
-    wrapBodyByEditorElement( html: string ): string {
-        const childSpecificTag: HTMLElement = this.generateDivTagBy( ChildSpecificEditorClassName );
-        childSpecificTag.innerHTML = html;
-
-        const parentSpecificTag: HTMLElement = this.generateDivTagBy( ParentSpecificEditorClassNames );
-        parentSpecificTag.setAttribute( 'style', 'border-width: 0' );
-        parentSpecificTag.appendChild( childSpecificTag );
-        return this.convertDOMToString( parentSpecificTag );
-    }
 }

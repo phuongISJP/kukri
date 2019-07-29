@@ -93,4 +93,35 @@ describe( 'DetailsComponent test', () => {
         expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
         expect( underTest.errorMessage ).toBe( 'Failed to update the email. Please try again.' );
     } );
+
+    it( 'Method wrapBodyByEditorElement SHOULD return correct html WHEN called', () => {
+        // given
+        underTest.editorCoreCSSFileUrl = "core.css";
+        underTest.editorSnowThemeCSSFileUrl = "snow.css";
+        const title: string = 'title';
+        const inputHtml: string = '<p>content</p>';
+        const expectedHtml: string = `
+        <html>
+        <header>
+            <meta charset="utf-8">
+            <title>title</title>
+        </header>
+            <body>
+                <div class="ql-container ql-snow" style="border-width: 0">
+                  <div class="ql-editor">
+                    <p>content</p>
+                  </div>
+                </div>
+            </body>
+            <link rel="stylesheet" href="core.css">
+            <link rel="stylesheet" href="snow.css">
+        </html>
+        `;
+
+        // when
+        const actual: string = underTest.wrapBodyByEditorElement( inputHtml, title );
+
+        // then
+        expect( actual ).toBe( expectedHtml );
+    });
 } );

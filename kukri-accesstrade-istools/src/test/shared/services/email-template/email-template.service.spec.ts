@@ -38,7 +38,7 @@ describe('EmailTemplateService Test', () => {
         underTest = publisherOnboardingEmailService;
     }));
 
-    it('Method getEmailTemplateBy SHOULD return correct uri WHEN called', () => {
+    it('Method getEmailTemplate SHOULD return correct uri WHEN called', () => {
         // given
         const url: string = '/v1/staff/email-template?countryCode=ID&type=0';
         const deliveryEnabled: boolean = true;

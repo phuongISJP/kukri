@@ -11,6 +11,10 @@ import {
     EmailTemplateService,
     PermissionService
 } from "../../../shared/services/";
+import {
+    EditorCoreCSSFileUrl,
+    EditorSnowThemeCSSFileUrl
+} from "../../../shared/constants/email-template/common";
 
 @Component( {
     templateUrl: 'edit.component.html'
@@ -23,6 +27,9 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
     isBodyInnerTextRequired: boolean = false;
     isSubjectLengthInvalid: boolean = false;
     isBodyLengthInvalid: boolean = false;
+    editorCoreCSSFileUrl: string = EditorCoreCSSFileUrl;
+    editorSnowThemeCSSFileUrl: string = EditorSnowThemeCSSFileUrl;
+
 
     constructor( protected countryService: CountryService,
                  protected emailTemplateService: EmailTemplateService,
@@ -32,13 +39,33 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
     }
 
     submitEmailTemplate() {
-        this.emailTemplateService.submitEmailTemplateBy( this.subject, this.wrapBodyByEditorElement( this.body ), this.selectedCountryCode, EmailType[ this.selectedOnboardingType.toString() ] ).subscribe(
+        this.emailTemplateService.submitEmailTemplateBy( this.subject, this.wrapBodyByEditorElement( this.body, this.subject ), this.selectedCountryCode, EmailType[ this.selectedOnboardingType.toString() ] ).subscribe(
             result => {
                 this.redirectToDetailPage();
             },
             error => {
                 this.setErrorMessage( 'Failed to update the email. Please try again.' )
             } )
+    }
+
+    wrapBodyByEditorElement( html: string, title: string ): string {
+        return `
+        <html>
+        <header>
+            <meta charset="utf-8">
+            <title>${title}</title>
+        </header>
+            <body>
+                <div class="ql-container ql-snow" style="border-width: 0">
+                  <div class="ql-editor">
+                    ${html}
+                  </div>
+                </div>
+            </body>
+            <link rel="stylesheet" href="${this.editorCoreCSSFileUrl}">
+            <link rel="stylesheet" href="${this.editorSnowThemeCSSFileUrl}">
+        </html>
+        `;
     }
 
     ngDoCheck() {

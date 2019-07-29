@@ -63,8 +63,8 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute }
             ]
-        } );
-    } );
+        });
+    });
 
     beforeEach( inject( [ CountryService, EmailTemplateService, PermissionService, Router, ActivatedRoute ],
         ( countryService: CountryService,
@@ -87,7 +87,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
         expect( underTest.setContents ).toHaveBeenCalled();
         expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
-    } );
+    });
 
     it( 'Method ngOnInit SHOULD not call setContents and call redirectToDetailPage WHEN user does not have permission and is not detail page', () => {
         // given
@@ -103,7 +103,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
         expect( underTest.setContents ).not.toHaveBeenCalled();
         expect( underTest.redirectToDetailPage ).toHaveBeenCalled();
-    } );
+    });
 
     it( 'Method ngOnInit SHOULD call setContents and not call redirectToDetailPage WHEN user does not have permission and is detail page', () => {
         // given
@@ -119,29 +119,29 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
         expect( underTest.setContents ).toHaveBeenCalled();
         expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
-    } );
+    });
 
-    it( 'Method setContents SHOULD set correct countryCode and call getEmailTemplateBy WHEN country code is set', () => {
+    it( 'Method setContents SHOULD set correct countryCode and call getEmailTemplate WHEN country code is set', () => {
         // given
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
 
         underTest.selectedCountryCode = countryCodeIndonesia;
-        spyOn( underTest, 'getEmailTemplateBy' ).and.stub();
+        spyOn( underTest, 'getEmailTemplate' ).and.stub();
 
         // when
         underTest.setContents();
 
         // then
-        expect( underTest.getEmailTemplateBy ).toHaveBeenCalled();
+        expect( underTest.getEmailTemplate ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( true );
-    } );
+    });
 
-    it( 'Method setContents SHOULD set correct countryCode and call getEmailTemplateBy WHEN country code is not set', () => {
+    it( 'Method setContents SHOULD set correct countryCode and call getEmailTemplate WHEN country code is not set', () => {
         // given
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
 
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( Observable.of( staffCountryCodeSingapore ) );
-        spyOn( underTest, 'getEmailTemplateBy' ).and.stub();
+        spyOn( underTest, 'getEmailTemplate' ).and.stub();
 
         // when
         underTest.setContents();
@@ -152,15 +152,15 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         expect( underTest.isLoading ).toBe( true );
 
         expect( mockCountryService.getStaffCountryCode ).toHaveBeenCalled();
-        expect( underTest.getEmailTemplateBy ).toHaveBeenCalled();
-    } );
+        expect( underTest.getEmailTemplate ).toHaveBeenCalled();
+    });
 
-    it( 'Method setContents SHOULD set true on failed WHEN country code is not set and error occured', () => {
+    it( 'Method setContents SHOULD set true on failed WHEN country code is not set and error occurred', () => {
         // given
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
 
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
-        spyOn( underTest, 'getEmailTemplateBy' ).and.stub();
+        spyOn( underTest, 'getEmailTemplate' ).and.stub();
 
         // when
         underTest.setContents();
@@ -170,10 +170,10 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         expect( underTest.isLoading ).toBe( false );
 
         expect( mockCountryService.getStaffCountryCode ).toHaveBeenCalled();
-        expect( underTest.getEmailTemplateBy ).not.toHaveBeenCalled();
-    } );
+        expect( underTest.getEmailTemplate ).not.toHaveBeenCalled();
+    });
 
-    it( 'Method getEmailTemplateBy SHOULD set correct details WHEN publisher onboarding email was found', () => {
+    it( 'Method getEmailTemplate SHOULD set correct details WHEN publisher onboarding email was found', () => {
         // given
         underTest.selectedCountryCode = staffCountryCodeSingapore;
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
@@ -182,10 +182,10 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         const subject = "subject";
         const body = "body";
         const publisherOnboardingEmail: EmailTemplate = new EmailTemplate( deliveryEnabled, subject, body );
-        spyOn( mockEmailTemplateService, 'getEmailTemplateBy' ).and.returnValue( Observable.of( publisherOnboardingEmail ) );
+        spyOn( mockEmailTemplateService, 'getEmailTemplate' ).and.returnValue( Observable.of( publisherOnboardingEmail ) );
 
         // when
-        underTest.getEmailTemplateBy();
+        underTest.getEmailTemplate();
 
         // then
         expect( underTest.selectedCountryCode ).toBe( staffCountryCodeSingapore );
@@ -195,71 +195,23 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         expect( underTest.isLoading ).toBe( false );
 
         expect( mockEmailTemplateService.getEmailTemplateBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, selectedOnboardingType );
-    } );
+    });
 
-    it( 'Method getEmailTemplateBy SHOULD true on failed WHEN error occurred', () => {
+    it( 'Method getEmailTemplate SHOULD true on failed WHEN error occurred', () => {
         // given
         underTest.selectedCountryCode = staffCountryCodeSingapore;
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
 
-        spyOn( mockEmailTemplateService, 'getEmailTemplateBy' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockEmailTemplateService, 'getEmailTemplate' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
 
         // when
-        underTest.getEmailTemplateBy();
+        underTest.getEmailTemplate();
 
         // then
         expect( mockEmailTemplateService.getEmailTemplateBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, selectedOnboardingType );
         expect( underTest.parentErrorMessage ).toBe( 'Failed to show the email. Please try again.' );
         expect( underTest.isLoading ).toBe( false );
-    } );
-
-    it( 'Method convertDOMToString SHOULD return correct string WHEN called', () => {
-        // given
-        let divTag: HTMLElement = document.createElement( 'div' );
-        divTag.innerText = 'content';
-        const expected: string = '<div>content</div><link href="core"><link href="snow">';
-        spyOn( underTest, 'generateCssTagBy' ).and.callFake( ( param ) => {
-            if ( param == EditorCoreCSSFileUrl ) {
-                const tag: HTMLElement = document.createElement( 'link' );
-                tag.setAttribute( 'href', 'core' );
-                return tag;
-            } else if ( param == EditorSnowThemeCSSFileUrl ) {
-                const tag: HTMLElement = document.createElement( 'link' );
-                tag.setAttribute( 'href', 'snow' );
-                return tag;
-            }
-        } );
-
-        // when
-        let actual: string = underTest.convertDOMToString( divTag );
-
-        // then
-        expect( actual ).toBe( expected );
-    } );
-
-    it( 'Method generateCssTagBy SHOULD return correct css tag WHEN called', () => {
-        //  given
-        const expectedCssUrl: string = 'http://local.host';
-        const expectedRel: string = 'stylesheet';
-
-        // when
-        let actual: HTMLElement = underTest.generateCssTagBy( expectedCssUrl );
-
-        // then
-        expect( actual.getAttribute( 'href' ) ).toBe( expectedCssUrl );
-        expect( actual.getAttribute( 'rel' ) ).toBe( expectedRel );
-    } );
-
-    it( 'Method generateDivTagBy SHOULD return correct div tag WHEN called', () => {
-        //  given
-        const expectedClassName: string = 'class-name';
-
-        // when
-        let actual: HTMLElement = underTest.generateDivTagBy( expectedClassName );
-
-        // then
-        expect( actual.getAttribute( 'class' ) ).toBe( expectedClassName );
-    } );
+    });
 
     it( 'Method stripEditorElement SHOULD return html string that does not contain editor element WHEN it contains specific editor class name', () => {
         // given
@@ -271,7 +223,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
 
         // then
         expect( actual ).toBe( expectedOutputHtml );
-    } );
+    });
 
     it( 'Method stripEditorElement SHOULD return html string itself WHEN it does not contain specific editor class name', () => {
         // given
@@ -283,23 +235,5 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
 
         // then
         expect( actual ).toBe( expectedOutputHtml );
-    } );
-
-    it( 'Method wrapBodyByEditorElement SHOULD return correct html WHEN called', () => {
-        // given
-        const inputHtml: string = '<p>content</p>';
-        const expectedHtml: string = 'output html';
-        spyOn( underTest, 'generateDivTagBy' ).and.callFake( () => {
-            return document.createElement( 'div' );
-        } );
-        spyOn( underTest, 'convertDOMToString' ).and.returnValue( expectedHtml );
-
-        // when
-        let actual: string = underTest.wrapBodyByEditorElement( inputHtml );
-
-        // then
-        expect( actual ).toBe( expectedHtml );
-        expect( underTest.generateDivTagBy ).toHaveBeenCalledWith( ChildSpecificEditorClassName );
-        expect( underTest.generateDivTagBy ).toHaveBeenCalledWith( ParentSpecificEditorClassNames );
-    } );
-} );
+    });
+});

@@ -32,8 +32,8 @@ export class PublisherOnboardingEmailComponent {
     isFailed: boolean = false;
 
     constructor( protected countryService: CountryService,
-                 protected emailTemplateService: EmailTemplateService,
-                 protected permissionService: PermissionService ) {
+         protected emailTemplateService: EmailTemplateService,
+         protected permissionService: PermissionService ) {
     }
 
     ngOnInit() {
@@ -88,6 +88,7 @@ export class PublisherOnboardingEmailComponent {
     }
 
     get getSelectedCountryCode() {
+        let selectedCountryCode: string = '';
         if ( this.componentRef && this.componentRef.selectedCountryCode ) {
             this.selectedCountryCode = this.componentRef.selectedCountryCode;
         } else {

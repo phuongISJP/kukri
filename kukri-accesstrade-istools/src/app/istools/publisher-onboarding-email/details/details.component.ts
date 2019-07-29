@@ -31,7 +31,7 @@ export class DetailsComponent extends BasePublisherOnboardingEmailComponent {
         const isDeliveryChecked = event.target.checked;
         this.emailTemplateService.updateEmailTemplateDeliveryBy(
             this.selectedCountryCode, EmailType[ this.selectedOnboardingType.toString() ], isDeliveryChecked )
-            .subscribe( () => {
+                .subscribe( () => {
                     this.createSuccessMessage( isDeliveryChecked );
                 },
                 error => {
