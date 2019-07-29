@@ -1,11 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from "@angular/router";
 import { BasePublisherOnboardingEmailComponent } from "../base-publisher-onboarding-email.component";
-import {
-    EmailType,
-    maxBodyLength,
-    maxSubjectLength,
-} from "../../../shared/constants";
+import { EmailType, maxBodyLength, maxSubjectLength, } from "../../../shared/constants";
 import {
     CountryService,
     EmailTemplateService,
@@ -15,6 +11,7 @@ import {
     editorCoreCSSFileUrl,
     editorSnowThemeCSSFileUrl
 } from "../../../shared/constants/email-template/common";
+import { EmailTemplateError } from "../../../shared/models";
 
 @Component( {
     templateUrl: 'edit.component.html'
@@ -24,11 +21,9 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
 
     maxSubjectLength: number = maxSubjectLength;
     maxBodyLength: number = maxBodyLength;
-    isBodyInnerTextRequired: boolean = false;
-    isSubjectLengthInvalid: boolean = false;
-    isBodyLengthInvalid: boolean = false;
     editorCoreCSSFileUrl: string = editorCoreCSSFileUrl;
     editorSnowThemeCSSFileUrl: string = editorSnowThemeCSSFileUrl;
+    emailTemplateError: any = EmailTemplateError;
 
 
     constructor( protected countryService: CountryService,
@@ -81,14 +76,14 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
 
     validateBodyInnerText() {
         const bodyInner: string = this.getBodyInnerText();
-        this.isBodyInnerTextRequired = !bodyInner || bodyInner.trim().length == 0;
+        this.emailTemplateError.bodyInner.required = !bodyInner || bodyInner.trim().length == 0;
     }
 
     validateSubjectLength() {
-        this.isSubjectLengthInvalid = this.subject && this.subject.length > this.maxSubjectLength;
+        this.emailTemplateError.subject.maxLength = this.subject && this.subject.length > this.maxSubjectLength;
     }
 
     validateBodyLength() {
-        this.isBodyLengthInvalid = this.body && this.body.length > this.maxBodyLength;
+        this.emailTemplateError.body.maxLength = this.body && this.body.length > this.maxBodyLength;
     }
 }
