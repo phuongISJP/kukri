@@ -31,7 +31,7 @@ class MockActivatedRoute {
 
 }
 
-describe( 'DetailsComponent test', () => {
+describe( 'EditComponent test', () => {
     let underTest: EditComponent;
     const countryCode = "ID";
     const selectedOnboardingType = EmailType[ EmailType.PUBLISHER_ONBOARDING_WELCOME.toString() ];
@@ -124,4 +124,105 @@ describe( 'DetailsComponent test', () => {
         // then
         expect( actual ).toBe( expectedHtml );
     });
+
+    it( 'Method validateBodyInnerText SHOULD set correct isBodyInnerTextRequired WHEN getBodyInnerText returns empty', () => {
+        // given
+        spyOn( underTest, 'getBodyInnerText' ).and.returnValue( '' );
+
+        // when
+        underTest.validateBodyInnerText();
+
+        // then
+        expect( underTest.isBodyInnerTextRequired ).toBeTruthy();
+    } );
+
+    it( 'Method validateBodyInnerText SHOULD set correct isBodyInnerTextRequired WHEN getBodyInnerText returns space only', () => {
+        // given
+        spyOn( underTest, 'getBodyInnerText' ).and.returnValue( '    ' );
+
+        // when
+        underTest.validateBodyInnerText();
+
+        // then
+        expect( underTest.isBodyInnerTextRequired ).toBeTruthy();
+    } );
+
+    it( 'Method validateBodyInnerText SHOULD set correct isBodyInnerTextRequired WHEN getBodyInnerText returns characters', () => {
+        // given
+        spyOn( underTest, 'getBodyInnerText' ).and.returnValue( ' content' );
+
+        // when
+        underTest.validateBodyInnerText();
+
+        // then
+        expect( underTest.isBodyInnerTextRequired ).toBeFalsy();
+    } );
+
+    it( 'Method validateSubjectLength SHOULD set correct isSubjectLengthInvalid WHEN subject is empty', () => {
+        // given
+        underTest.subject = '';
+
+        // when
+        underTest.validateSubjectLength();
+
+        // then
+        expect( underTest.isSubjectLengthInvalid ).toBeFalsy();
+    } );
+
+    it( 'Method validateSubjectLength SHOULD set correct isSubjectLengthInvalid WHEN subject is not empty and not larger than allowed length', () => {
+        // given
+        underTest.subject = 'not empty';
+
+        // when
+        underTest.validateSubjectLength();
+
+        // then
+        expect( underTest.isSubjectLengthInvalid ).toBeFalsy();
+    } );
+
+    it( 'Method validateSubjectLength SHOULD set correct isSubjectLengthInvalid WHEN subject length is larger than allowed length', () => {
+        // given
+        underTest.maxSubjectLength = 5;
+        underTest.subject = '123456';
+
+        // when
+        underTest.validateSubjectLength();
+
+        // then
+        expect( underTest.isSubjectLengthInvalid ).toBeTruthy();
+    } );
+
+    it( 'Method validateBodyLength SHOULD set correct isBodyLengthInvalid WHEN body is empty', () => {
+        // given
+        underTest.body = '';
+
+        // when
+        underTest.validateBodyLength();
+
+        // then
+        expect( underTest.isBodyLengthInvalid ).toBeFalsy();
+    } );
+
+    it( 'Method validateBodyLength SHOULD set correct isBodyLengthInvalid WHEN body is not empty and not larger than allowed length', () => {
+        // given
+        underTest.body = 'content';
+
+        // when
+        underTest.validateBodyLength();
+
+        // then
+        expect( underTest.isBodyLengthInvalid ).toBeFalsy();
+    } );
+
+    it( 'Method validateBodyLength SHOULD set correct isBodyLengthInvalid WHEN body length is larger than allowed', () => {
+        // given
+        underTest.maxBodyLength = 5;
+        underTest.body = '123456';
+
+        // when
+        underTest.validateBodyLength();
+
+        // then
+        expect( underTest.isBodyLengthInvalid ).toBeTruthy();
+    } );
 });

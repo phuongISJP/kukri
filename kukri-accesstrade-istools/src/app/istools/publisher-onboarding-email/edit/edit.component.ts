@@ -75,8 +75,12 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
         this.validateBodyLength();
     }
 
+    getBodyInnerText(): string {
+        return document.querySelector( '.ql-editor' ) ? document.querySelector( '.ql-editor' ).textContent : '';
+    }
+
     validateBodyInnerText() {
-        const bodyInner: string = document.querySelector( '.ql-editor' ) ? document.querySelector( '.ql-editor' ).textContent : '';
+        const bodyInner: string = this.getBodyInnerText();
         this.isBodyInnerTextRequired = !bodyInner || bodyInner.trim().length == 0;
     }
 

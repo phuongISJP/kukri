@@ -56,7 +56,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
     const mockActivatedRoute = new MockActivatedRoute();
 
     beforeEach(() => {
-        TestBed.configureTestingModule( {
+        TestBed.configureTestingModule({
             providers: [
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: EmailTemplateService, useValue: mockEmailTemplateService },
@@ -67,7 +67,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         });
     });
 
-    beforeEach( inject( [ CountryService, EmailTemplateService, PermissionService, ActivatedRoute ],
+    beforeEach( inject( [CountryService, EmailTemplateService, PermissionService, ActivatedRoute],
         ( countryService: CountryService,
           emailTemplateService: EmailTemplateService,
           permissionService: PermissionService, router: Router, route: ActivatedRoute ) => {

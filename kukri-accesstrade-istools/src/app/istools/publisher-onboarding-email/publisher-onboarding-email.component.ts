@@ -38,13 +38,13 @@ export class PublisherOnboardingEmailComponent {
 
     ngOnInit() {
         this.permissionService.hasPermission( Permissions.publisherOnboardingEmailShow ).subscribe(
-               hasPermission => {
-                   if ( hasPermission ) {
-                       this.setTypes();
-                       this.getPermittedCountries();
-                   }
-               }
-           );
+                hasPermission => {
+                    if ( hasPermission ) {
+                        this.setTypes();
+                        this.getPermittedCountries();
+                    }
+                }
+            );
     }
 
     setTypes() {
