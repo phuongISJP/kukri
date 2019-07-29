@@ -225,4 +225,30 @@ describe( 'EditComponent test', () => {
         // then
         expect( underTest.isBodyLengthInvalid ).toBeTruthy();
     } );
+
+    it( 'Method getBodyInnerText SHOULD return correct content WHEN finding element found', () => {
+        // given
+        const htmlElement: HTMLElement = document.createElement( 'div' );
+        htmlElement.innerHTML = 'content';
+        const expectedHtml: string = 'content';
+
+        spyOn( document, 'querySelector' ).and.returnValue( htmlElement );
+
+        // when
+        const actual: string = underTest.getBodyInnerText();
+
+        // then
+        expect( expectedHtml ).toBe( actual );
+    } );
+
+    it( 'Method getBodyInnerText SHOULD return empty WHEN finding element not found', () => {
+        // given
+        spyOn( document, 'querySelector' ).and.returnValue( null );
+
+        // when
+        const actual: string = underTest.getBodyInnerText();
+
+        // then
+        expect( '' ).toBe( actual );
+    } );
 });
