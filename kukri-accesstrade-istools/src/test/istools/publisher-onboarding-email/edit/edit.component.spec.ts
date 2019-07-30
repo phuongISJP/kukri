@@ -100,8 +100,7 @@ describe( 'EditComponent test', () => {
         underTest.editorSnowThemeCSSFileUrl = "snow.css";
         const title: string = 'title';
         const inputHtml: string = '<p>content</p>';
-        const expectedHtml: string = `
-        <html>
+        const expectedHtml: string = `<html>
         <header>
             <meta charset="utf-8">
             <title>title</title>
@@ -113,8 +112,7 @@ describe( 'EditComponent test', () => {
             </body>
             <link rel="stylesheet" href="core.css">
             <link rel="stylesheet" href="snow.css">
-        </html>
-        `;
+        </html>`;
 
         // when
         const actual: string = underTest.wrapBodyByEditorElement( inputHtml, title );

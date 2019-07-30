@@ -45,8 +45,7 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
     }
 
     wrapBodyByEditorElement( html: string, title: string ): string {
-        return `
-        <html>
+        return `<html>
         <header>
             <meta charset="utf-8">
             <title>${title}</title>
@@ -58,8 +57,7 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
             </body>
             <link rel="stylesheet" href="${this.editorCoreCSSFileUrl}">
             <link rel="stylesheet" href="${this.editorSnowThemeCSSFileUrl}">
-        </html>
-        `;
+        </html>`;
     }
 
     ngDoCheck() {
