@@ -4,8 +4,8 @@
     <div class="form-group">
       <label class="col-md-1 control-label"><b>Subject</b></label>
       <div class="col-md-7">
-        <input type="text" class="form-control" name="subject" #subjectVariable="ngModel" [(ngModel)]="subject" required>
-        <p *ngIf="subjectVariable?.errors?.required " class="text-danger text-right">Required</p>
+        <input type="text" class="form-control" name="subject" #subjectField="ngModel" [(ngModel)]="subject" required>
+        <p *ngIf="subjectField?.errors?.required " class="text-danger text-right">Required</p>
         <p *ngIf="emailTemplateError.subject.maxLength" class="text-danger text-right">Subject length should not be more than {{maxSubjectLength}} characters</p>
       </div>
     </div>
@@ -19,8 +19,8 @@
     <div class="form-group">
       <label class="col-md-1 control-label"><b>Body (html)</b></label>
       <div class="col-md-7">
-        <textarea [(ngModel)]="body" name="body" #bodyVariable="ngModel" class="form-control resize-v overflow-auto ql-editor ql-container ql-snow" required></textarea>
-        <p *ngIf="bodyVariable?.errors?.required " class="text-danger text-right">Required</p>
+        <textarea [(ngModel)]="body" name="body" #bodyField="ngModel" class="form-control resize-v overflow-auto ql-editor ql-container ql-snow" required></textarea>
+        <p *ngIf="bodyField?.errors?.required " class="text-danger text-right">Required</p>
         <p *ngIf="emailTemplateError.body.maxLength" class="text-danger text-right">Body length should not be more than 80k characters</p>
       </div>
     </div>

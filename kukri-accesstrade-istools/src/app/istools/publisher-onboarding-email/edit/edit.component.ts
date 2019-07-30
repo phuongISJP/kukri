@@ -1,16 +1,18 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from "@angular/router";
 import { BasePublisherOnboardingEmailComponent } from "../base-publisher-onboarding-email.component";
-import { EmailType, maxBodyLength, maxSubjectLength, } from "../../../shared/constants";
+import {
+    editorCoreCSSFileUrl as EDITOR_CORE_CSS_FILE_URL,
+    editorSnowThemeCSSFileUrl as EDITOR_SNOW_THEME_CSS_FILE_URL,
+    EmailType,
+    maxBodyLength as MAX_BODY_LENGTH,
+    maxSubjectLength as MAX_SUBJECT_LENGTH,
+} from "../../../shared/constants";
 import {
     CountryService,
     EmailTemplateService,
     PermissionService
 } from "../../../shared/services/";
-import {
-    editorCoreCSSFileUrl,
-    editorSnowThemeCSSFileUrl
-} from "../../../shared/constants/email-template/common";
 import { EmailTemplateError } from "../../../shared/models";
 
 @Component( {
@@ -19,10 +21,10 @@ import { EmailTemplateError } from "../../../shared/models";
 
 export class EditComponent extends BasePublisherOnboardingEmailComponent {
 
-    maxSubjectLength: number = maxSubjectLength;
-    maxBodyLength: number = maxBodyLength;
-    editorCoreCSSFileUrl: string = editorCoreCSSFileUrl;
-    editorSnowThemeCSSFileUrl: string = editorSnowThemeCSSFileUrl;
+    maxSubjectLength: number = MAX_SUBJECT_LENGTH;
+    maxBodyLength: number = MAX_BODY_LENGTH;
+    editorCoreCSSFileUrl: string = EDITOR_CORE_CSS_FILE_URL;
+    editorSnowThemeCSSFileUrl: string = EDITOR_SNOW_THEME_CSS_FILE_URL;
     emailTemplateError: any = EmailTemplateError;
 
 
