@@ -21,7 +21,7 @@
       <div class="col-md-7">
         <textarea [(ngModel)]="body" name="body" #bodyField="ngModel" class="form-control resize-v overflow-auto ql-editor ql-container ql-snow" required></textarea>
         <p *ngIf="bodyField?.errors?.required " class="text-danger text-right">Required</p>
-        <p *ngIf="emailTemplateError.body.maxLength" class="text-danger text-right">Body length should not be more than 80k characters</p>
+        <p *ngIf="emailTemplateError.body.maxLength" class="text-danger text-right">Body (html) length should not be more than 80k characters. Please reduce the email body content.</p>
       </div>
     </div>
     <div class="form-group">
