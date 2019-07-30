@@ -10,9 +10,11 @@ import {
     DailyReport,
     DailyReportConditions,
     SiteReport,
-    SiteReportConditions
+    SiteReportConditions,
+    PublisherOnboardingEmailReport,
+    PublisherOnboardingEmailReportConditions
 } from '../../models';
-import { apiParamSeparator, apiParamValueSeparator } from '../../constants';
+import { apiParamSeparator, apiParamValueSeparator, EmailType } from '../../constants';
 import { MomentService } from "../common/moment.service";
 
 import { CheckboxNamesPipe } from '../../pipes';
@@ -33,7 +35,7 @@ export class ReportService {
      * @return conversion report
      */
     getConversionReport( conditions: ConversionReportConditions, zoneId: string ): Observable<ConversionReport[]> {
-        let parameters: string[] = [
+        const parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
             `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
@@ -169,6 +171,24 @@ export class ReportService {
         this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
 
         return this.apiService.getData( `/v1/staff/reports/site?${parameters.join( apiParamSeparator )}` );
+    }
+
+    /**
+     * Returns publisher onboarding email report.
+     * @param {PublisherOnboardingEmailReportConditions} conditions - the report search condition
+     * @return publisher onboarding email report
+     */
+    getPublisherOnboardingEmailReport( conditions: PublisherOnboardingEmailReportConditions ): Observable<PublisherOnboardingEmailReport[]> {
+        const parameters: string[] = [
+            `fromDate=${this.encodeURIComponent( conditions.fromDate )}`,
+            `toDate=${this.encodeURIComponent(
+                    this.momentService.getMomentDate( conditions.toDate ).add( 1, 'days' ).format( 'YYYY-MM-DD' ) )}`,
+            `emailTypes=${Object.keys( EmailType ).map(key => EmailType[key]).filter(value => typeof value === 'string').toString()}`
+        ];
+        this.createSelectedPublisherAgencyIdParameter(conditions.publisherAgencyId, parameters);
+        this.createCountryCodeParameter(conditions.countryCode, parameters);
+
+        return this.apiService.getData( `/v1/staff/reports/email?${parameters.join( apiParamSeparator )}` );
     }
 
     /**

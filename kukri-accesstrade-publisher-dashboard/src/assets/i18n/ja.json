@@ -225,6 +225,8 @@
   "BANNER_ID": "クリエイティブID",
   "CLICK_DATE": "クリック日",
   "GOODS_ID": "承認ID",
+  "CATEGORY_ID": "カテゴリ ID",
+  "CATEGORY_NAME": "カテゴリ名",
   "MERCHANT_CAMPAIGN_NAME": "キャンペーン名",
   "MERCHANT_CAMPAIGN_NO": "キャンペーンID",
   "PARTNER_SITE_NAME": "サイト名",
