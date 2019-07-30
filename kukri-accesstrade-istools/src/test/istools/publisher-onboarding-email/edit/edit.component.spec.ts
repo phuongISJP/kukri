@@ -108,9 +108,7 @@ describe( 'EditComponent test', () => {
         </header>
             <body>
                 <div class="ql-container ql-snow" style="border-width: 0">
-                  <div class="ql-editor">
-                    <p>content</p>
-                  </div>
+                  <div class="ql-editor"><p>content</p></div>
                 </div>
             </body>
             <link rel="stylesheet" href="core.css">

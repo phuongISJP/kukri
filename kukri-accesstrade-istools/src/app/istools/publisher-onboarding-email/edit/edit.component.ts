@@ -53,9 +53,7 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
         </header>
             <body>
                 <div class="ql-container ql-snow" style="border-width: 0">
-                  <div class="ql-editor">
-                    ${html}
-                  </div>
+                  <div class="ql-editor">${html}</div>
                 </div>
             </body>
             <link rel="stylesheet" href="${this.editorCoreCSSFileUrl}">
