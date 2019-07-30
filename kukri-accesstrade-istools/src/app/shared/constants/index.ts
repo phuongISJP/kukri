@@ -15,6 +15,6 @@ export * from './publisher.site';
 export * from './category-groups';
 export * from './campaign';
 export * from './publisher-agency';
-export * from './email-type';
 export * from './permission';
 export * from './field-mapping';
+export * from './email-template/';

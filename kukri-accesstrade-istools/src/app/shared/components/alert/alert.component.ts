@@ -5,6 +5,17 @@ import { Component, Input } from "@angular/core";
     templateUrl: 'alert.component.html',
 } )
 
+/**
+ * Usage:
+ * To set alert message doesn't hide automatically:
+ * <alert [alertClassName]="'alert-danger'" [autoHide]="false" [isActivated]="true" [messages]="'Message here'"></alert>
+ *
+ * To set alert message automatically hide:
+ * <alert [alertClassName]="'alert-success'" [alertSwitch]="alertSwitch" [messages]="'Message here'"></alert>
+ *
+ * Note: Since the alert message will automatically hide after a short period of time (if autoHide is not set to false),
+ * if alertSwitch value is not changed, it will not show the message again.
+ */
 export class AlertComponent {
     private isActivated: boolean = false;
     private timeOut: number = 5000;
@@ -12,15 +23,15 @@ export class AlertComponent {
     private alertClassName: string;
     private alertSwitch: boolean;
 
+    @Input() messages: string;
+
+    @Input() autoHide: boolean = true;
+
     @Input( "isActivated" )
     set setActivated( isActivated ) {
         this.isActivated = isActivated;
         this.updateAlertStatus();
     }
-
-    @Input() messages: string;
-
-    @Input() autoHide: boolean = true;
 
     @Input( "alertClassName" )
     set setClassName( alertClassName: string ) {
@@ -30,15 +41,13 @@ export class AlertComponent {
 
     @Input( 'alertSwitch' )
     set switchAlert( alertSwitch: boolean ) {
+        this.alertSwitch = alertSwitch;
         this.updateAlertStatus();
     };
 
     updateAlertStatus() {
         clearTimeout( this.timeOutSession );
-        if ( this.isActivated ) {
-            this.alertSwitch = !this.alertSwitch;
-        }
-        if ( typeof this.alertSwitch != 'undefined' && this.autoHide ) {
+        if ( this.autoHide ) {
             this.isActivated = true;
             this.setDelayAlert();
         }

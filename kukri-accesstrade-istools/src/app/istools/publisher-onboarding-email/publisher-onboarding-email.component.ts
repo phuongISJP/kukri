@@ -4,21 +4,25 @@ import {
     EmailTypes,
     Permissions
 } from '../../shared/constants';
-import { DetailsComponent } from './details/details.component';
 
 import { env } from "../../../environments/environment";
 import { CountryService, PermissionService } from "../../shared/services/common";
 import { EmailTemplateService } from "../../shared/services";
 import { Country } from '../../shared/models';
+import { isNumber } from "util";
+import { BasePublisherOnboardingEmailComponent } from "./base-publisher-onboarding-email.component";
+import { DetailsComponent } from "./details/details.component";
 
 @Component( {
     templateUrl: './publisher-onboarding-email.component.html'
-})
+} )
 export class PublisherOnboardingEmailComponent {
     emailType = EmailType;
     emailTypes = EmailTypes;
+    selectedCountryCode: string;
+    selectedOnboardingType: number = EmailType.PUBLISHER_ONBOARDING_WELCOME;
     types;
-    componentRef;
+    componentRef: BasePublisherOnboardingEmailComponent;
 
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
     countries: Country[] = [];
@@ -79,15 +83,31 @@ export class PublisherOnboardingEmailComponent {
     }
 
     get errorMessage() {
-        return this.isFailed ? 'Failed to show the email.' :
-            ( this.componentRef && this.componentRef.failedMessage ? this.componentRef.failedMessage : '' );
+        return this.isFailed ? 'Failed to show the email. Please try again.' :
+            ( this.componentRef && this.componentRef.parentErrorMessage ? this.componentRef.parentErrorMessage : '' );
     }
 
-    get successMessage() {
-        return this.componentRef && this.componentRef.successMessage;
+    get getSelectedCountryCode() {
+        if ( this.componentRef && this.componentRef.selectedCountryCode ) {
+            this.selectedCountryCode = this.componentRef.selectedCountryCode;
+        } else {
+            this.componentRef.selectedCountryCode = this.selectedCountryCode;
+        }
+
+        return this.selectedCountryCode
     }
 
-    get countryCode() {
-        return this.componentRef && this.componentRef.selectedCountryCode;
+    get getSelectedOnboardingType() {
+        if ( this.componentRef && isNumber( this.componentRef.selectedOnboardingType ) ) {
+            this.selectedOnboardingType = this.componentRef.selectedOnboardingType;
+        } else {
+            this.componentRef.selectedOnboardingType = this.selectedOnboardingType;
+        }
+
+        return this.selectedOnboardingType;
+    }
+
+    get getErrorAlertSwitch() {
+        return this.componentRef && this.componentRef.parentErrorAlertSwitch;
     }
 }

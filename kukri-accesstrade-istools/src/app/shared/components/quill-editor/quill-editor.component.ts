@@ -97,7 +97,6 @@ export class QuillEditorComponent implements AfterViewInit, ControlValueAccessor
     });
 
     this.quillEditor.on('text-change', (delta: any, oldDelta: any, source: any) => {
-      if (this.quillEditor.hasFocus()) {
         const text = this.quillEditor.getText();
         let html = this.editorElement.children[0].innerHTML;
         html = html !== '<p><br></p>' ? html : null;
@@ -109,7 +108,6 @@ export class QuillEditorComponent implements AfterViewInit, ControlValueAccessor
           html: html,
           text: text
         });
-      };
     });
   }
 
