@@ -53,10 +53,11 @@
   Logo styles.
 */
 .table > tbody > tr > td .image-logo {
-  width: 120px;
-  height: 76px;
+  width: 100%;
+  max-width: 150px;
   display: block;
   overflow: hidden;
+  padding: 5px;
 }
 .table > tbody > tr > td .image-logo img {
   max-width: 100%;
@@ -528,6 +529,11 @@ div.panel div.panel-default {
   padding-top:  11px;
   display:  inline-block;
 }
+
+.icon-text > i.ion {
+    margin-right: 8px;
+}
+
 .icon-font24 {
   font-size:  24px;
 }
@@ -557,10 +563,11 @@ pre.pre-wrapped {
   white-space: -pre-wrap;      /* Opera 4-6 */
   white-space: -o-pre-wrap;    /* Opera 7 */
   word-wrap: break-word;
+  word-break: normal;
 }
 .height250-scrollable {
   max-height: 250px;
-  overflow-y: scroll;
+  overflow-y: auto;
 }
 
 .d-flex {
@@ -597,4 +604,9 @@ pre.pre-wrapped {
 
 .border-top-0 {
   border-top: 0 !important;
+}
+
+.form-control[name='dateRangePicker'][readonly] {
+    background: none;
+    cursor: pointer;
 }
