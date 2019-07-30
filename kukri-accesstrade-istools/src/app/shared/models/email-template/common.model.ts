@@ -1,6 +1,5 @@
 export module EmailTemplateError {
     export const subject: any = {
-        required: false,
         maxLength: false
     };
     export const bodyInner: any = {

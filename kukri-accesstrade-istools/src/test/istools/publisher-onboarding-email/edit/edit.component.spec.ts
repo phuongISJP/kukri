@@ -133,7 +133,7 @@ describe( 'EditComponent test', () => {
         underTest.validateBodyInnerText();
 
         // then
-        expect( underTest.isBodyInnerTextRequired ).toBeTruthy();
+        expect( underTest.emailTemplateError.bodyInner.required ).toBeTruthy();
     } );
 
     it( 'Method validateBodyInnerText SHOULD set correct isBodyInnerTextRequired WHEN getBodyInnerText returns space only', () => {
@@ -144,7 +144,7 @@ describe( 'EditComponent test', () => {
         underTest.validateBodyInnerText();
 
         // then
-        expect( underTest.isBodyInnerTextRequired ).toBeTruthy();
+        expect( underTest.emailTemplateError.bodyInner.required ).toBeTruthy();
     } );
 
     it( 'Method validateBodyInnerText SHOULD set correct isBodyInnerTextRequired WHEN getBodyInnerText returns characters', () => {
@@ -155,7 +155,7 @@ describe( 'EditComponent test', () => {
         underTest.validateBodyInnerText();
 
         // then
-        expect( underTest.isBodyInnerTextRequired ).toBeFalsy();
+        expect( underTest.emailTemplateError.bodyInner.required ).toBeFalsy();
     } );
 
     it( 'Method validateSubjectLength SHOULD set correct isSubjectLengthInvalid WHEN subject is empty', () => {
@@ -166,7 +166,7 @@ describe( 'EditComponent test', () => {
         underTest.validateSubjectLength();
 
         // then
-        expect( underTest.isSubjectLengthInvalid ).toBeFalsy();
+        expect( underTest.emailTemplateError.subject.maxLength ).toBeFalsy();
     } );
 
     it( 'Method validateSubjectLength SHOULD set correct isSubjectLengthInvalid WHEN subject is not empty and not larger than allowed length', () => {
@@ -177,7 +177,7 @@ describe( 'EditComponent test', () => {
         underTest.validateSubjectLength();
 
         // then
-        expect( underTest.isSubjectLengthInvalid ).toBeFalsy();
+        expect( underTest.emailTemplateError.subject.maxLength ).toBeFalsy();
     } );
 
     it( 'Method validateSubjectLength SHOULD set correct isSubjectLengthInvalid WHEN subject length is larger than allowed length', () => {
@@ -189,7 +189,7 @@ describe( 'EditComponent test', () => {
         underTest.validateSubjectLength();
 
         // then
-        expect( underTest.isSubjectLengthInvalid ).toBeTruthy();
+        expect( underTest.emailTemplateError.subject.maxLength ).toBeTruthy();
     } );
 
     it( 'Method validateBodyLength SHOULD set correct isBodyLengthInvalid WHEN body is empty', () => {
@@ -200,7 +200,7 @@ describe( 'EditComponent test', () => {
         underTest.validateBodyLength();
 
         // then
-        expect( underTest.isBodyLengthInvalid ).toBeFalsy();
+        expect( underTest.emailTemplateError.body.maxLength ).toBeFalsy();
     } );
 
     it( 'Method validateBodyLength SHOULD set correct isBodyLengthInvalid WHEN body is not empty and not larger than allowed length', () => {
@@ -211,7 +211,7 @@ describe( 'EditComponent test', () => {
         underTest.validateBodyLength();
 
         // then
-        expect( underTest.isBodyLengthInvalid ).toBeFalsy();
+        expect( underTest.emailTemplateError.body.maxLength ).toBeFalsy();
     } );
 
     it( 'Method validateBodyLength SHOULD set correct isBodyLengthInvalid WHEN body length is larger than allowed', () => {
@@ -223,7 +223,7 @@ describe( 'EditComponent test', () => {
         underTest.validateBodyLength();
 
         // then
-        expect( underTest.isBodyLengthInvalid ).toBeTruthy();
+        expect( underTest.emailTemplateError.body.maxLength ).toBeTruthy();
     } );
 
     it( 'Method getBodyInnerText SHOULD return correct content WHEN finding element found', () => {
