@@ -121,7 +121,7 @@ describe( 'EditComponent test', () => {
         expect( actual ).toBe( expectedHtml );
     });
 
-    it( 'Method validateBodyInnerText SHOULD set correct isBodyInnerTextRequired WHEN getBodyInnerText returns empty', () => {
+    it( 'Method validateBodyInnerText SHOULD set correct emailTemplateError WHEN getBodyInnerText returns empty', () => {
         // given
         spyOn( underTest, 'getBodyInnerText' ).and.returnValue( '' );
 
@@ -132,7 +132,7 @@ describe( 'EditComponent test', () => {
         expect( underTest.emailTemplateError.bodyInner.required ).toBeTruthy();
     } );
 
-    it( 'Method validateBodyInnerText SHOULD set correct isBodyInnerTextRequired WHEN getBodyInnerText returns space only', () => {
+    it( 'Method validateBodyInnerText SHOULD set correct emailTemplateError WHEN getBodyInnerText returns space only', () => {
         // given
         spyOn( underTest, 'getBodyInnerText' ).and.returnValue( '    ' );
 
@@ -143,7 +143,7 @@ describe( 'EditComponent test', () => {
         expect( underTest.emailTemplateError.bodyInner.required ).toBeTruthy();
     } );
 
-    it( 'Method validateBodyInnerText SHOULD set correct isBodyInnerTextRequired WHEN getBodyInnerText returns characters', () => {
+    it( 'Method validateBodyInnerText SHOULD set correct emailTemplateError WHEN getBodyInnerText returns characters', () => {
         // given
         spyOn( underTest, 'getBodyInnerText' ).and.returnValue( ' content' );
 
@@ -154,7 +154,7 @@ describe( 'EditComponent test', () => {
         expect( underTest.emailTemplateError.bodyInner.required ).toBeFalsy();
     } );
 
-    it( 'Method validateSubjectLength SHOULD set correct isSubjectLengthInvalid WHEN subject is empty', () => {
+    it( 'Method validateSubjectLength SHOULD set correct emailTemplateError WHEN subject is empty', () => {
         // given
         underTest.subject = '';
 
@@ -165,7 +165,7 @@ describe( 'EditComponent test', () => {
         expect( underTest.emailTemplateError.subject.maxLength ).toBeFalsy();
     } );
 
-    it( 'Method validateSubjectLength SHOULD set correct isSubjectLengthInvalid WHEN subject is not empty and not larger than allowed length', () => {
+    it( 'Method validateSubjectLength SHOULD set correct emailTemplateError WHEN subject is not empty and not larger than allowed length', () => {
         // given
         underTest.subject = 'not empty';
 
@@ -176,7 +176,7 @@ describe( 'EditComponent test', () => {
         expect( underTest.emailTemplateError.subject.maxLength ).toBeFalsy();
     } );
 
-    it( 'Method validateSubjectLength SHOULD set correct isSubjectLengthInvalid WHEN subject length is larger than allowed length', () => {
+    it( 'Method validateSubjectLength SHOULD set correct emailTemplateError WHEN subject length is larger than allowed length', () => {
         // given
         underTest.maxSubjectLength = 5;
         underTest.subject = '123456';
@@ -188,7 +188,7 @@ describe( 'EditComponent test', () => {
         expect( underTest.emailTemplateError.subject.maxLength ).toBeTruthy();
     } );
 
-    it( 'Method validateBodyLength SHOULD set correct isBodyLengthInvalid WHEN body is empty', () => {
+    it( 'Method validateBodyLength SHOULD set correct emailTemplateError WHEN body is empty', () => {
         // given
         underTest.body = '';
 
@@ -199,7 +199,7 @@ describe( 'EditComponent test', () => {
         expect( underTest.emailTemplateError.body.maxLength ).toBeFalsy();
     } );
 
-    it( 'Method validateBodyLength SHOULD set correct isBodyLengthInvalid WHEN body is not empty and not larger than allowed length', () => {
+    it( 'Method validateBodyLength SHOULD set correct emailTemplateError WHEN body is not empty and not larger than allowed length', () => {
         // given
         underTest.body = 'content';
 
@@ -210,7 +210,7 @@ describe( 'EditComponent test', () => {
         expect( underTest.emailTemplateError.body.maxLength ).toBeFalsy();
     } );
 
-    it( 'Method validateBodyLength SHOULD set correct isBodyLengthInvalid WHEN body length is larger than allowed', () => {
+    it( 'Method validateBodyLength SHOULD set correct emailTemplateError WHEN body length is larger than allowed', () => {
         // given
         underTest.maxBodyLength = 5;
         underTest.body = '123456';
