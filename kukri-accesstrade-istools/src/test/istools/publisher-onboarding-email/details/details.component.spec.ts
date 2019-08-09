@@ -13,9 +13,6 @@ class MockEmailTemplateService {
 };
 
 class MockPermissionService {
-    hasPermission(): Observable<any> {
-        return null;
-    }
 };
 
 class MockRouter {
