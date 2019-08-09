@@ -14,7 +14,6 @@ import {
     PermissionService
 } from "../../../shared/services/";
 import { EmailTemplateError } from "../../../shared/models";
-
 @Component( {
     templateUrl: 'edit.component.html'
 } )
@@ -26,6 +25,8 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
     editorCoreCSSFileUrl: string = EDITOR_CORE_CSS_FILE_URL;
     editorSnowThemeCSSFileUrl: string = EDITOR_SNOW_THEME_CSS_FILE_URL;
     emailTemplateError: any = EmailTemplateError;
+    coreStyle: string = "";
+    snowThemesStyle: string = "";
 
 
     constructor( protected countryService: CountryService,
@@ -33,6 +34,8 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
                  protected permissionService: PermissionService, protected router: Router,
                  protected route: ActivatedRoute ) {
         super( countryService, emailTemplateService, permissionService, router, route );
+        this.coreStyle = this.loadFile("http://www.insight.local/quill.core.css");
+        this.snowThemesStyle = this.loadFile("http://www.insight.local/quill.snow.css");
     }
 
     submitEmailTemplate() {
@@ -51,14 +54,16 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
         <header>
             <meta charset="utf-8">
             <title>${title}</title>
+                <style>
+                ${this.coreStyle}
+                ${this.snowThemesStyle}
+                </style>
         </header>
             <body>
                 <div class="ql-container ql-snow" style="border-width: 0">
                   <div class="ql-editor">${html}</div>
                 </div>
             </body>
-            <link rel="stylesheet" href="${this.editorCoreCSSFileUrl}">
-            <link rel="stylesheet" href="${this.editorSnowThemeCSSFileUrl}">
         </html>`;
     }
 
@@ -84,4 +89,16 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
     validateBodyLength() {
         this.emailTemplateError.body.maxLength = this.body && this.body.length > this.maxBodyLength;
     }
+
+    loadFile(filePath) {
+        let content = null;
+        const xmlHttp = new XMLHttpRequest();
+        xmlHttp.open("GET", filePath, false);
+        xmlHttp.send();
+        if (xmlHttp.status==200) {
+            content = xmlHttp.responseText;
+        }
+        return content;
+    }
+
 }
