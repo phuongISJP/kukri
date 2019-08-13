@@ -32,7 +32,7 @@ class MockActivatedRoute {
 }
 
 class MockExternalFileReaderSevice {
-    read(path: string) {
+    read( path: string ) {
     }
 }
 

@@ -39,24 +39,24 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
 
     submitEmailTemplate() {
         this.isLoading = true;
-        forkJoin([this.externalFileReaderService.read(editorCoreCSSFileUrl), this.externalFileReaderService.read(editorSnowThemeCSSFileUrl)])
+        forkJoin( [this.externalFileReaderService.read( editorCoreCSSFileUrl ), this.externalFileReaderService.read( editorSnowThemeCSSFileUrl )] )
             .subscribe(
-                (responseData: any[]) => {
-                    const coreStyle = responseData[0];
-                    const snowThemesStyle = responseData[1];
-                    this.emailTemplateService.submitEmailTemplateBy(this.subject, this.wrapBodyByEditorElement(coreStyle, snowThemesStyle, this.body, this.subject), this.selectedCountryCode, EmailType[this.selectedOnboardingType.toString()]).subscribe(
-                        result => {
-                            this.isLoading = false;
-                            this.redirectToDetailPage();
-                        },
-                        error => {
-                            this.setErrorMessage('Failed to update the email. Please try again.')
-                        }
-                    )
-                },
-                error => {
-                    this.setErrorMessage('Failed to read external stylesheets.')
-                }
+            ( responseData: any[] ) => {
+                const coreStyle = responseData[0];
+                const snowThemesStyle = responseData[1];
+                this.emailTemplateService.submitEmailTemplateBy( this.subject, this.wrapBodyByEditorElement( coreStyle, snowThemesStyle, this.body, this.subject ), this.selectedCountryCode, EmailType[this.selectedOnboardingType.toString()] ).subscribe(
+                    result => {
+                        this.isLoading = false;
+                        this.redirectToDetailPage();
+                    },
+                    error => {
+                        this.setErrorMessage( 'Failed to update the email. Please try again.' )
+                    }
+                )
+            },
+            error => {
+                this.setErrorMessage( 'Failed to read external stylesheets.' )
+            }
             )
     }
 
