@@ -11,7 +11,8 @@ import {
 import {
     CountryService,
     EmailTemplateService,
-    PermissionService
+    PermissionService,
+    ExternalStyleSheetService
 } from "../../../shared/services/";
 import { EmailTemplateError } from "../../../shared/models";
 @Component( {
@@ -31,11 +32,16 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
 
     constructor( protected countryService: CountryService,
                  protected emailTemplateService: EmailTemplateService,
+                 protected externalStyleSheetService: ExternalStyleSheetService,
                  protected permissionService: PermissionService, protected router: Router,
                  protected route: ActivatedRoute ) {
         super( countryService, emailTemplateService, permissionService, router, route );
-        this.coreStyle = this.loadFile("http://www.insight.local/quill.core.css");
-        this.snowThemesStyle = this.loadFile("http://www.insight.local/quill.snow.css");
+        this.readStyleSheet('http://localhost:3000/quill.core.css', (content: string) => {
+            this.coreStyle = content;
+        });
+        this.readStyleSheet('http://localhost:3000/quill.snow.css', (content: string) => {
+            this.snowThemesStyle = content;
+        });
     }
 
     submitEmailTemplate() {
@@ -51,14 +57,16 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
 
     wrapBodyByEditorElement( html: string, title: string ): string {
         return `<html>
-        <header>
+        <head>
             <meta charset="utf-8">
             <title>${title}</title>
                 <style>
                 ${this.coreStyle}
+                </style>
+                <style>
                 ${this.snowThemesStyle}
                 </style>
-        </header>
+        </head>
             <body>
                 <div class="ql-container ql-snow" style="border-width: 0">
                   <div class="ql-editor">${html}</div>
@@ -90,15 +98,14 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
         this.emailTemplateError.body.maxLength = this.body && this.body.length > this.maxBodyLength;
     }
 
-    loadFile(filePath) {
-        let content = null;
-        const xmlHttp = new XMLHttpRequest();
-        xmlHttp.open("GET", filePath, false);
-        xmlHttp.send();
-        if (xmlHttp.status==200) {
-            content = xmlHttp.responseText;
-        }
-        return content;
+    private readStyleSheet(path, handleResponse: (content: string) => void) {
+        this.externalStyleSheetService.read(path).subscribe(
+            (result: string) => {
+                handleResponse(result);
+            },
+            error => {
+                this.setErrorMessage('Failed to read external stylesheets.')
+            }
+        )
     }
-
 }
