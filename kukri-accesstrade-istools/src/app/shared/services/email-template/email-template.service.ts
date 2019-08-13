@@ -30,6 +30,6 @@ export class EmailTemplateService {
 
     sendTestingEmail ( countryCode: string, type: EmailType ): Observable<TestingEmail> {
         const testingEmailContent: TestingEmailContent = new TestingEmailContent( countryCode, type );
-        return this.apiService.postDataAndExtractData( '/v1/staff/testing-email/send', testingEmailContent );
+        return this.apiService.postDataAndExtractData( '/v1/staff/email-test/send', testingEmailContent );
     }
 }
