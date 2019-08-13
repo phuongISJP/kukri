@@ -1,5 +1,5 @@
 export class TestingEmail {
-    emailAddress: string;
+    public readonly emailAddress: string;
 
     constructor( emailAddress: string ) {
         this.emailAddress = emailAddress;

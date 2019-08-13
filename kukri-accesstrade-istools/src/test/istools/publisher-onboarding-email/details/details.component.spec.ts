@@ -152,7 +152,7 @@ describe( 'DetailsComponent test', () => {
         expect( underTest.setSuccessMessage ).not.toHaveBeenCalled();
     });
 
-    it( 'Method sendTestingMail SHOULD set sucess message with sent email address WHEN sending email is success.', () => {
+    it( 'Method sendTestingMail SHOULD set successful message with sent email address WHEN sending email successfully.', () => {
         // given
         const successMessage: string = 'A testing email has been sent to support-sg@accesstrade.global successfully.';
         underTest.selectedCountryCode = countryCode;
