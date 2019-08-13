@@ -4,7 +4,8 @@ import {
     CountryService,
     EmailTemplateService,
     EmailType,
-    PermissionService
+    PermissionService,
+    ExternalFileReaderService
 } from '../../../../app';
 import { ActivatedRoute, Router } from "@angular/router";
 import { EditComponent } from "../../../../app/istools/publisher-onboarding-email/edit/edit.component";
@@ -28,7 +29,11 @@ class MockRouter {
 }
 
 class MockActivatedRoute {
+}
 
+class MockExternalFileReaderSevice {
+    read(path: string) {
+    }
 }
 
 describe( 'EditComponent test', () => {
@@ -40,6 +45,7 @@ describe( 'EditComponent test', () => {
     const mockPermissionService = new MockPermissionService();
     const mockRouter = new MockRouter();
     const mockActivatedRoute = new MockActivatedRoute();
+    const mockExternalFileReaderSevice = new MockExternalFileReaderSevice();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -48,15 +54,16 @@ describe( 'EditComponent test', () => {
                 { provide: EmailTemplateService, useValue: mockEmailTemplateService },
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: Router, useValue: mockRouter },
-                { provide: ActivatedRoute, useValue: mockActivatedRoute }
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: ExternalFileReaderService, useValue: mockExternalFileReaderSevice }
             ]
         });
     });
 
-    beforeEach( inject( [ CountryService, EmailTemplateService, PermissionService, Router ],
+    beforeEach( inject( [ CountryService, EmailTemplateService, PermissionService, Router, ActivatedRoute, ExternalFileReaderService ],
         ( countryService: CountryService, emailTemplateService: EmailTemplateService,
-          permissionService: PermissionService, router: Router, route: ActivatedRoute ) => {
-            underTest = new EditComponent( countryService, emailTemplateService, permissionService, router, route );
+          permissionService: PermissionService, router: Router, route: ActivatedRoute, externalFileReaderService: ExternalFileReaderService ) => {
+            underTest = new EditComponent( countryService, emailTemplateService, permissionService, router, route, externalFileReaderService );
         } ) );
 
     it( 'Method submitEmailTemplate SHOULD update email template and redirect to detail page WHEN submit email template successfully', () => {
@@ -65,6 +72,7 @@ describe( 'EditComponent test', () => {
         underTest.body = 'body';
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = selectedOnboardingType;
+        spyOn( mockExternalFileReaderSevice, 'read' ).and.returnValue( Observable.of( 'content' ) );
         spyOn( mockEmailTemplateService, 'submitEmailTemplateBy' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'redirectToDetailPage' ).and.stub();
 
@@ -82,6 +90,7 @@ describe( 'EditComponent test', () => {
         underTest.body = 'body';
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = selectedOnboardingType;
+        spyOn( mockExternalFileReaderSevice, 'read' ).and.returnValue( Observable.of( 'content' ) );
         spyOn( mockEmailTemplateService, 'submitEmailTemplateBy' ).and.returnValue( Observable.throw( new Error() ) );
         spyOn( underTest, 'redirectToDetailPage' ).and.stub();
 
@@ -94,28 +103,47 @@ describe( 'EditComponent test', () => {
         expect( underTest.errorMessage ).toBe( 'Failed to update the email. Please try again.' );
     });
 
+    it( 'Method submitEmailTemplate SHOULD set correct error message and not redirect to detail page WHEN loading css has been failed', () => {
+        // given
+        underTest.subject = 'subject';
+        underTest.body = 'body';
+        underTest.selectedCountryCode = countryCode;
+        underTest.selectedOnboardingType = selectedOnboardingType;
+        spyOn( mockExternalFileReaderSevice, 'read' ).and.returnValue( Observable.throw( new Error() ) );
+        spyOn( mockEmailTemplateService, 'submitEmailTemplateBy' ).and.stub();
+        spyOn( underTest, 'redirectToDetailPage' ).and.stub();
+
+        // when
+        underTest.submitEmailTemplate();
+
+        // then
+        expect( mockEmailTemplateService.submitEmailTemplateBy ).not.toHaveBeenCalled();
+        expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
+        expect( underTest.errorMessage ).toBe( 'Failed to read external stylesheets.' );
+    });
+
     it( 'Method wrapBodyByEditorElement SHOULD return correct html WHEN called', () => {
         // given
-        underTest.editorCoreCSSFileUrl = "core.css";
-        underTest.editorSnowThemeCSSFileUrl = "snow.css";
         const title: string = 'title';
+        const coreStyle = 'core.css';
+        const snowThemesStyle = 'snow.css';
         const inputHtml: string = '<p>content</p>';
         const expectedHtml: string = `<html>
-        <header>
-            <meta charset="utf-8">
-            <title>title</title>
-        </header>
+            <head>
+                <meta charset="utf-8">
+                <title>title</title>
+                <style>core.css</style>
+                <style>snow.css</style>
+            </head>
             <body>
                 <div class="ql-container ql-snow" style="border-width: 0">
                   <div class="ql-editor"><p>content</p></div>
                 </div>
             </body>
-            <link rel="stylesheet" href="core.css">
-            <link rel="stylesheet" href="snow.css">
         </html>`;
 
         // when
-        const actual: string = underTest.wrapBodyByEditorElement( inputHtml, title );
+        const actual: string = underTest.wrapBodyByEditorElement( coreStyle, snowThemesStyle, inputHtml, title );
 
         // then
         expect( actual ).toBe( expectedHtml );

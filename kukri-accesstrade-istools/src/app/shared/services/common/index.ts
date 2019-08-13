@@ -21,4 +21,4 @@ export * from './category.service';
 export * from './publisher-agency.service';
 export * from './permission.service';
 export * from './country.service';
-export * from './external-style-sheet.service'
+export * from './external-file-reader.service'

@@ -7,13 +7,13 @@ import { BaseModule } from "../../shared/modules/";
 
 import {
     EmailTemplateService,
-    ExternalStyleSheetService,
+    ExternalFileReaderService,
 } from '../../shared/services';
 
 import { PublisherOnboardingEmailComponent } from './publisher-onboarding-email.component';
 
 @NgModule( {
-    providers: [EmailTemplateService, ExternalStyleSheetService],
+    providers: [EmailTemplateService, ExternalFileReaderService],
     imports: [
         RouterModule,
         CommonModule,
