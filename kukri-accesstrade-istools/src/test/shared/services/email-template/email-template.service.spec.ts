@@ -2,22 +2,21 @@ import { inject, TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs/Observable';
 import { Assert } from '../../../assert';
 import {
-    EmailTemplate,
-    EmailTemplateDeliveryUpdate
-} from '../../../../app';
-
-import {
     ApiService,
+    EmailTemplate,
+    EmailTemplateDeliveryUpdate,
     EmailTemplateService,
-    EmailType
+    EmailType,
+    TestingEmailContent,
+    TestingEmail
 } from '../../../../app';
 import { EmailTemplateContent } from "../../../../app/shared/models/email-template/email-template-content.model";
 
 class MockApiService {
     getData( path: string ) {
     }
-
     putDataAndExtractResult( path: string, data: any ) { }
+    postDataAndExtractData( path: string, data: any ) { }
 }
 
 describe('EmailTemplateService Test', () => {
@@ -98,4 +97,24 @@ describe('EmailTemplateService Test', () => {
             }
         )
     } );
+    
+    it( 'Method sendTestingEmail SHOULD return correct response WHEN called', () => {
+        // given
+        const url: string = '/v1/staff/email-test/send';
+        const onboardingType: number = 1;
+        const testingEmailContent: TestingEmailContent = new TestingEmailContent( countryCode, onboardingType );
+        const expected: TestingEmail = new TestingEmail('support-my@accesstrade.global');
+        spyOn( mockApiService, 'postDataAndExtractData' ).and.returnValue( Observable.of( expected ) );
+
+        // when
+        let actual = underTest.sendTestingEmail( countryCode, onboardingType );
+
+        // then
+        expect( mockApiService.postDataAndExtractData ).toHaveBeenCalledWith( url, testingEmailContent );
+        actual.subscribe(
+            value => {
+                Assert.assertSame( expected, value );
+            }
+        )
+    });
 });

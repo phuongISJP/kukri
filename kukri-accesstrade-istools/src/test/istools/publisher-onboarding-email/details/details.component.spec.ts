@@ -1,25 +1,25 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import { DetailsComponent } from '../../../../app/istools/publisher-onboarding-email/details/details.component';
-import { CountryService, EmailType, EmailTemplateService, PermissionService } from '../../../../app';
+import { CountryService, EmailType, EmailTemplateService, Permissions, PermissionService, TestingEmail } from '../../../../app';
 import { ActivatedRoute, Router } from "@angular/router";
 
 class MockCountryService {
-
-}
+};
 
 class MockEmailTemplateService {
-    updateEmailTemplateDeliveryBy( countryCode: string, onboardingTypeId: EmailType, isDelivery: boolean ) { }
+    updateEmailTemplateDeliveryBy( countryCode: string, onboardingTypeId: EmailType, isDelivery: boolean ) { };
+    sendTestingEmail( countryCode: string, onboardingTypeId: EmailType ) { };
 };
 
 class MockPermissionService {
-}
+};
 
 class MockRouter {
-}
-class MockActivatedRoute {
+};
 
-}
+class MockActivatedRoute {
+};
 
 describe( 'DetailsComponent test', () => {
     let underTest: DetailsComponent;
@@ -133,5 +133,40 @@ describe( 'DetailsComponent test', () => {
 
         // then
         expect( underTest.successMessage ).toBe( expected );
+    });
+
+    it( 'Method sendTestingMail SHOULD set error message WHEN sending email occur error.', () => {
+        // given
+        const errorMessage: string = 'Failed to send the testing email.';
+        underTest.selectedCountryCode = countryCode;
+        underTest.selectedOnboardingType = publisherOnboardingWelcome;
+        spyOn( mockEmailTemplateService, 'sendTestingEmail' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( underTest, 'setSuccessMessage' ).and.stub();
+        spyOn( underTest, 'setErrorMessage' ).and.stub();
+
+        // when
+        underTest.sendTestingMail();
+
+        // then
+        expect( underTest.setErrorMessage ).toHaveBeenCalledWith( errorMessage );
+        expect( underTest.setSuccessMessage ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method sendTestingMail SHOULD set successful message with sent email address WHEN sending email successfully.', () => {
+        // given
+        const successMessage: string = 'A testing email has been sent to support-sg@accesstrade.global successfully.';
+        underTest.selectedCountryCode = countryCode;
+        underTest.selectedOnboardingType = publisherOnboardingWelcome;
+        const testingEmail: TestingEmail = new TestingEmail('support-sg@accesstrade.global');
+        spyOn( mockEmailTemplateService, 'sendTestingEmail' ).and.returnValue( Observable.of( testingEmail ) );
+        spyOn( underTest, 'setSuccessMessage' ).and.stub();
+        spyOn( underTest, 'setErrorMessage' ).and.stub();
+
+        // when
+        underTest.sendTestingMail();
+
+        // then
+        expect( underTest.setSuccessMessage ).toHaveBeenCalledWith( successMessage );
+        expect( underTest.setErrorMessage ).not.toHaveBeenCalled();
     });
 });

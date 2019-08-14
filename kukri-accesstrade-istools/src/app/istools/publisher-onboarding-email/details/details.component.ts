@@ -1,8 +1,9 @@
 import { Component, ViewEncapsulation } from '@angular/core';
 import { ActivatedRoute, Router } from "@angular/router";
-import { EmailType, EmailTypes } from '../../../shared/constants';
+import { EmailType, EmailTypes, Permissions } from '../../../shared/constants';
 import { CountryService, EmailTemplateService, PermissionService } from "../../../shared/services";
 import { BasePublisherOnboardingEmailComponent } from "../base-publisher-onboarding-email.component";
+import { TestingEmail } from '../../../shared/models';
 
 @Component( {
     templateUrl: 'details.component.html',
@@ -43,5 +44,18 @@ export class DetailsComponent extends BasePublisherOnboardingEmailComponent {
         const typeName = EmailTypes[ this.selectedOnboardingType ];
         const deliveryState = isDeliveryChecked ? 'enabled' : 'disabled';
         this.setSuccessMessage( `${typeName} email delivery is ${deliveryState}.` )
+    }
+
+    sendTestingMail() {
+        this.isLoading = true;
+        this.emailTemplateService.sendTestingEmail(
+            this.selectedCountryCode, EmailType[ this.selectedOnboardingType.toString() ])
+                .subscribe( ( testingEmail: TestingEmail ) => {
+                    const emailAddress = testingEmail.emailAddress;
+                    this.setSuccessMessage( `A testing email has been sent to ${emailAddress} successfully.` );
+                },
+                error => {
+                    this.setErrorMessage( 'Failed to send the testing email.' );
+                });
     }
 }
