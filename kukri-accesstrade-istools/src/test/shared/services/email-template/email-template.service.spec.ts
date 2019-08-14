@@ -100,7 +100,7 @@ describe('EmailTemplateService Test', () => {
     
     it( 'Method sendTestingEmail SHOULD return correct response WHEN called', () => {
         // given
-        const url: string = '/v1/staff/testing-email/send';
+        const url: string = '/v1/staff/email-test/send';
         const onboardingType: number = 1;
         const testingEmailContent: TestingEmailContent = new TestingEmailContent( countryCode, onboardingType );
         const expected: TestingEmail = new TestingEmail('support-my@accesstrade.global');
