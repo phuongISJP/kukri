@@ -47,6 +47,7 @@ export class DetailsComponent extends BasePublisherOnboardingEmailComponent {
     }
 
     sendTestingMail() {
+        this.isLoading = true;
         this.emailTemplateService.sendTestingEmail(
             this.selectedCountryCode, EmailType[ this.selectedOnboardingType.toString() ])
                 .subscribe( ( testingEmail: TestingEmail ) => {
