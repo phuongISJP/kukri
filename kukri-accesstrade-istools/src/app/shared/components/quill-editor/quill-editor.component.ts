@@ -46,6 +46,7 @@ export class QuillEditorComponent implements AfterViewInit, ControlValueAccessor
       [{ 'color': new Array<any>() }, { 'background': new Array<any>() }],          // dropdown with defaults from theme
       [{ 'font': new Array<any>() }],
       [{ 'align': new Array<any>() }],
+      ['clean'],                                         // remove formatting button
       ['link']                         // link
     ]
   };
