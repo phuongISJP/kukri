@@ -6,13 +6,14 @@ import { EditModule } from './edit/edit.module';
 import { BaseModule } from "../../shared/modules/";
 
 import {
-    EmailTemplateService
+    EmailTemplateService,
+    ExternalFileReaderService,
 } from '../../shared/services';
 
 import { PublisherOnboardingEmailComponent } from './publisher-onboarding-email.component';
 
 @NgModule( {
-    providers: [EmailTemplateService],
+    providers: [EmailTemplateService, ExternalFileReaderService],
     imports: [
         RouterModule,
         CommonModule,
