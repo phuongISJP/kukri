@@ -118,4 +118,23 @@
   .scroll-y-auto-xs {
     overflow-y: auto;
   }
+
+  .min-width-auto-xs {
+    min-width: auto;
+  }
+
+  .icon-text {
+    display: block;
+    text-align: center;
+  }
+
+  .icon-text > i.ion {
+    float: none;
+    margin: 0;
+  }
+
+  .icon-text > a, .icon-text > label {
+    display: block;
+    max-width: none;
+  }
 }

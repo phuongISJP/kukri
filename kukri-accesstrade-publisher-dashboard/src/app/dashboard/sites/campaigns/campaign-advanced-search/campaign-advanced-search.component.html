@@ -4,7 +4,7 @@
       <h4 class="mb5 left">{{"Advanced Search" | translate}}</h4>
     </div>
     <div class="panel-body">
-      <hr>
+      <hr class="hidden-xs">
       <form role="form" class="form-horizontal ng-pristine ng-valid">
         <div class="row">
           <div class="form-group">
@@ -51,18 +51,18 @@
       <table *ngIf="campaigns?.length > 0" class="table table-hover table-fixed-header">
         <thead class="hidden-xs">
           <tr>
-            <th class="col-md-2 text-center"><button class="btn btn-success" type="button" (click)="showConfirmationBeforeApplying()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button></th>
-            <th class="col-md-2">{{"Campaign" | translate}}</th>
-            <th class="col-md-2">{{"Name" | translate}}</th>
-            <th class="col-md-1">{{"Status" | translate}}</th>
-            <th class="col-md-1">{{"Creatives" | translate}}</th>
-            <th class="col-md-2">{{"Reward" | translate}}</th>
-            <th class="col-md-2">{{"Categories" | translate}}</th>
+            <th class="col-sm-2 text-center"><button class="btn btn-success" type="button" (click)="showConfirmationBeforeApplying()" [disabled]="!(campaigns | campaignSelected)">{{"Apply" | translate}}</button></th>
+            <th class="col-sm-2">{{"Campaign" | translate}}</th>
+            <th class="col-sm-2">{{"Name" | translate}}</th>
+            <th class="col-sm-1">{{"Status" | translate}}</th>
+            <th class="col-sm-1">{{"Creatives" | translate}}</th>
+            <th class="col-sm-2">{{"Reward" | translate}}</th>
+            <th class="col-sm-2">{{"Categories" | translate}}</th>
           </tr>
         </thead>
         <tbody class="tbody-sm">
           <tr *ngFor="let campaign of campaigns">
-            <td class="col-md-2">
+            <td class="col-sm-2">
               <div *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated" class="ui-checkbox ui-checkbox-success ui-checkbox-center">
                 <label class="center">
                   <input type="checkbox" name="isSelected{{campaign.id}}" [(ngModel)]="campaign.isSelected">
@@ -70,24 +70,24 @@
                 </label>
               </div>
             </td>
-            <td class="col-md-2"><span class="image-logo">
+            <td class="col-sm-2"><span class="image-logo">
                 <a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, campaign.affiliationStatus == affiliationStatus.approved)">
                   <img src="{{campaign.imageUrl || noImagePath}}">
                 </a>
               </span></td>
-            <td class="col-md-2 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, campaign.affiliationStatus == affiliationStatus.approved)">{{campaign.name}}</a></td>
-            <td class="col-md-1 hidden-xs">
+            <td class="col-sm-2 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, campaign.affiliationStatus == affiliationStatus.approved)">{{campaign.name}}</a></td>
+            <td class="col-sm-1 hidden-xs">
               <h3>
                 <button type="button" class="btn ion btn-icon-circle icon {{campaign.affiliationStatus | affiliationStatusIconClass}}" title="{{campaign.affiliationStatus}}"></button>
               </h3>
             </td>
-            <td class="col-md-1 hidden-xs">
+            <td class="col-sm-1 hidden-xs">
               <h3 *ngIf="campaign.affiliationStatus == affiliationStatus.approved">
                 <button type="button" class="btn btn-primary fa fa-link icon" title='{{"Quick Link" | translate}}'  (click)="showCampaign(campaign.id, campaign.name, campaignTab.quickLink, campaign.affiliationStatus == affiliationStatus.approved)"></button>
               </h3>
             </td>
-            <td class="col-md-2 hidden-xs" [innerHtml]="campaign.defaultRewards | rewards: campaign.currency:currencyCode"></td>
-            <td class="col-md-2 hidden-xs">{{campaign.categories | itemNames: ', '}}</td>
+            <td class="col-sm-2 hidden-xs" [innerHtml]="campaign.defaultRewards | rewards: campaign.currency:currencyCode"></td>
+            <td class="col-sm-2 hidden-xs">{{campaign.categories | itemNames: ', '}}</td>
           </tr>
           <tr *ngIf="campaigns.length == 0">
             <td colspan="6">{{"No campaigns found at the moment." | translate}}</td>

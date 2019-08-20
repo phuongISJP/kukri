@@ -5,6 +5,7 @@ import { ConversionReportModule } from './conversion-report/conversion-report.mo
 import { CampaignReportModule } from './campaign-report/campaign-report.module';
 import { SiteReportModule } from "./site-report/site-report.module";
 import { DailyReportModule } from './daily-report/daily-report.module';
+import { PublisherOnboardingEmailReportModule } from './publisher-onboarding-email-report/publisher-onboarding-email-report.module';
 
 import {
     ApiService,
@@ -42,7 +43,8 @@ import {
         ConversionReportModule,
         CampaignReportModule,
         DailyReportModule,
-        SiteReportModule
+        SiteReportModule,
+        PublisherOnboardingEmailReportModule
     ],
     declarations: [ReportComponent],
     exports: [ReportComponent]

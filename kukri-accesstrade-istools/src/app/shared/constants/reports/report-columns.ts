@@ -41,6 +41,15 @@ export enum siteReportColumnName {
     mediaSource,
 }
 
+export enum publisherOnboardingEmailReportColumnName {
+    emailType,
+    sendCount,
+    openCount,
+    openRate,
+    clickCount,
+    clickRate
+}
+
 export const reportTableColumnNamesByConversionDate: string[] = [
     reportColumnName[reportColumnName.impressions],
     reportColumnName[reportColumnName.clicks],
@@ -98,12 +107,17 @@ export module reportColumnType {
         reportColumnName[reportColumnName.campaignFixedFee],
         reportColumnName[reportColumnName.pendingConversions],
         reportColumnName[reportColumnName.rejectedConversions],
-        reportColumnName[reportColumnName.approvedConversions]
+        reportColumnName[reportColumnName.approvedConversions],
+        publisherOnboardingEmailReportColumnName[publisherOnboardingEmailReportColumnName.clickCount],
+        publisherOnboardingEmailReportColumnName[publisherOnboardingEmailReportColumnName.openCount],
+        publisherOnboardingEmailReportColumnName[publisherOnboardingEmailReportColumnName.sendCount]
     ];
     export const percentage: string[] = [
         reportColumnName[reportColumnName.clickThroughRate],
         reportColumnName[reportColumnName.conversionRate],
-        reportColumnName[reportColumnName.approvalRate]
+        reportColumnName[reportColumnName.approvalRate],
+        publisherOnboardingEmailReportColumnName[publisherOnboardingEmailReportColumnName.openRate],
+        publisherOnboardingEmailReportColumnName[publisherOnboardingEmailReportColumnName.clickRate]
     ];
     export const string: string[] = [
         siteReportColumnName[siteReportColumnName.publisherId],

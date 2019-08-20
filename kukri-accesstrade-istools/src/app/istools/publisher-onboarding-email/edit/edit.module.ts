@@ -5,10 +5,12 @@ import { RouterModule } from '@angular/router';
 import { QuillEditorModule } from '../../../shared';
 
 import { EditComponent } from './edit.component';
+import { BaseModule } from "../../../shared/modules";
 
 @NgModule( {
     imports: [
         FormsModule,
+        BaseModule,
         CommonModule,
         QuillEditorModule,
         RouterModule

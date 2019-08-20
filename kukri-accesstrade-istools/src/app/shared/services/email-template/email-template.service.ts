@@ -2,7 +2,8 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from '../common';
 import { apiParamSeparator, EmailType } from '../../constants';
-import { EmailTemplate, EmailTemplateDeliveryUpdate } from '../../models';
+import { EmailTemplate, EmailTemplateDeliveryUpdate, TestingEmailContent, TestingEmail } from '../../models';
+import { EmailTemplateContent } from "../../models/email-template/email-template-content.model";
 
 @Injectable()
 export class EmailTemplateService {
@@ -20,5 +21,15 @@ export class EmailTemplateService {
         const updateDelivery: EmailTemplateDeliveryUpdate =
             new EmailTemplateDeliveryUpdate( countryCode, type, isDeliveryEnabled );
         return this.apiService.putDataAndExtractResult( '/v1/staff/email-template/delivery', updateDelivery );
+    }
+
+    submitEmailTemplateBy( subject: string, body: string, countryCode: string, type: EmailType ): Observable<boolean> {
+        const emailTemplateContent: EmailTemplateContent = new EmailTemplateContent( subject, body, countryCode, type );
+        return this.apiService.putDataAndExtractResult( '/v1/staff/email-template/template', emailTemplateContent );
+    }
+
+    sendTestingEmail ( countryCode: string, type: EmailType ): Observable<TestingEmail> {
+        const testingEmailContent: TestingEmailContent = new TestingEmailContent( countryCode, type );
+        return this.apiService.postDataAndExtractData( '/v1/staff/email-test/send', testingEmailContent );
     }
 }

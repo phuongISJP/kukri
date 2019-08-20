@@ -1,26 +1,39 @@
-<div class="form-horizontal ng-pristine ng-valid">
-  <div class="form-group">
-    <label class="col-md-1 control-label"><b>Subject</b></label>
-    <div class="col-md-7">
-      <input type="text" class="form-control" [(ngModel)]="subject">
+<alert [alertClassName]="'alert-danger'" [alertSwitch]="errorAlertSwitch" [messages]="errorMessage"></alert>
+<form #emailTemplateForm="ngForm" (submit)="submitEmailTemplate()">
+  <div class="form-horizontal ng-pristine ng-valid">
+    <div class="form-group">
+      <label class="col-md-1 control-label"><b>Subject</b></label>
+      <div class="col-md-7">
+        <input type="text" class="form-control" name="subject" #subjectField="ngModel" [(ngModel)]="subject" required>
+        <p *ngIf="subjectField?.errors?.required " class="text-danger text-right">Required</p>
+        <p *ngIf="emailTemplateError.subject.maxLength" class="text-danger text-right">Subject length should not be more than {{maxSubjectLength}} characters</p>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="col-md-1 control-label" ><b>Body (rich text)</b></label>
+      <div class="col-md-7">
+        <quill-editor [(ngModel)]="body" name="quill-body" required></quill-editor>
+        <p *ngIf="emailTemplateError.bodyInner.required" class="text-danger text-right">Required</p>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="col-md-1 control-label"><b>Body (html)</b></label>
+      <div class="col-md-7">
+        <textarea [(ngModel)]="body" name="body" #bodyField="ngModel" class="form-control resize-v overflow-auto ql-editor ql-container ql-snow" required></textarea>
+        <p *ngIf="bodyField?.errors?.required " class="text-danger text-right">Required</p>
+        <p *ngIf="emailTemplateError.body.maxLength" class="text-danger text-right">Body (html) length should not be more than 80k characters. Please reduce the email body content.</p>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="col-md-8 control-label">
+        <button type="button" class="btn btn-danger" routerLink="/istools/publisher-onboarding-email/details">Cancel</button>
+        <button type="submit" class="btn btn-success"
+                [disabled]="!emailTemplateForm.form.valid || emailTemplateError.bodyInner.required || emailTemplateError.body.maxLength || emailTemplateError.subject.maxLength">
+          Update
+        </button>
+      </div>
     </div>
   </div>
-  <div class="form-group">
-    <label class="col-md-1 control-label"><b>Body (rich text)</b></label>
-    <div class="col-md-7">
-      <quill-editor [(ngModel)]="htmlBody"></quill-editor>
-    </div>
-  </div>
-  <div class="form-group">
-    <label class="col-md-1 control-label"><b>Body (html)</b></label>
-    <div class="col-md-7">
-      <textarea [(ngModel)]="htmlBody" class="form-control resize-v overflow-auto ql-editor ql-container ql-snow"></textarea>
-    </div>
-  </div>
-  <div class="form-group">
-    <div class="col-md-8 control-label">
-      <button class="btn btn-success">Update</button>
-      <button class="btn btn-danger" routerLink="/istools/publisher-onboarding-email/details">Cancel</button>
-    </div>
-  </div>
-</div>
+</form>
+
+<loader [isLoaderVisible]="isLoading"></loader>

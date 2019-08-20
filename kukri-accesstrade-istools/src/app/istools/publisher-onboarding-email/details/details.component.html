@@ -1,11 +1,16 @@
+<alert [alertClassName]="'alert-success'" [alertSwitch]="successAlertSwitch" [messages]="successMessage"></alert>
+<alert [alertClassName]="'alert-danger'" [alertSwitch]="errorAlertSwitch" [messages]="errorMessage"></alert>
 <div class="form-horizontal ng-pristine ng-valid">
   <div class="form-group">
     <label class="col-md-1 control-label"><b>Delivery</b></label>
-    <div class="col-md-1 ui-toggle ui-toggle-sm mb10 padding-top-7">
+    <div class="col-md-1 ui-toggle ui-toggle-sm mb10 padding-top-7 left">
       <label class="ui-toggle-inline">
         <input *ngIf="isPermittedToEdit" type="checkbox" [(ngModel)]="isDeliveryEnabled" (change)="updateDelivery($event)">
         <span></span>
       </label>
+    </div>
+    <div class="col-md-6">
+      <button class="btn btn-primary right" (click)="sendTestingMail()">Send Testing Email</button>
     </div>
   </div>
   <div class="form-group">
@@ -16,8 +21,8 @@
   </div>
   <div class="form-group">
     <label class="col-md-1 control-label"><b>Body</b></label>
-    <div class="col-md-7 padding-top-7">
-      <div *ngIf="body" [innerHTML]="body | sanitizeHtml"></div>
+    <div class="col-md-7 padding-top-7 ql-container ql-snow" style="border-width: 0;">
+      <div *ngIf="body" [innerHTML]="body | sanitizeHtml" class="ql-editor no-padding"></div>
     </div>
   </div>
   <div class="form-group">

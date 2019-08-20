@@ -1,17 +1,13 @@
-<div class="col-md-12">
-    <div class="panel mb20 table-responsive">
-        <div class="panel-heading">
-          <h4 class="mb5 left">{{"Profile" | translate}}</h4>
+<div class="col-md-12 page page-dashboard ng-scope">
+    <div class="panel panel-body">
+        <div class="border-bottom white-bg page-heading">
+            <h2>{{"Support" | translate}}</h2>
+            <hr>
+            <div class="clearfix"></div>
         </div>
         <div class="panel-body">
-          <hr>
-          
-          <form (ngSubmit)="onSubmit()" #supportForm="ngForm" class="form-horizontal ng-pristine ng-valid">
-              <div class="form-group">
-                <h4 class="col-md-12">{{"Support" | translate}}</h4>
-              </div>
-              <hr>
- 
+            <form (ngSubmit)="onSubmit()" #supportForm="ngForm" class="form-horizontal ng-pristine ng-valid">
+
               <div class="form-group">
                   <label class="col-md-1 control-label">{{"Inquiry" | translate}}</label>
                   <div class="col-md-6 col-lg-4">
