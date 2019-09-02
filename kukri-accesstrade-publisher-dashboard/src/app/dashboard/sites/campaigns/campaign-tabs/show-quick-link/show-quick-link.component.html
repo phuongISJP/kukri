@@ -10,7 +10,7 @@
   <tbody>
     <tr>
       <td class="border-top-0-xs">
-        <pre *ngIf="quickLinkUrl" class="text-left pre-wrapped mb0">{{quickLinkUrl}}</pre>
+        <pre *ngIf="quickLinkUrl" class="text-left pre-wrapped word-break-all mb0">{{quickLinkUrl}}</pre>
         <div *ngIf="!quickLinkUrl" class="alert alert-warning">
           {{"No quick link is available for this campaign." | translate}}
         </div>

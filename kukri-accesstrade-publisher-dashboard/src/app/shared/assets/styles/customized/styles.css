@@ -565,6 +565,9 @@ pre.pre-wrapped {
   word-wrap: break-word;
   word-break: normal;
 }
+.word-break-all {
+    word-break: break-all !important;
+}
 .height250-scrollable {
   max-height: 250px;
   overflow-y: auto;
