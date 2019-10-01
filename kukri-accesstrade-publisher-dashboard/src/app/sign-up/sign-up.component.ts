@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { agencyIdParam, termsOfServiceUrl, publisherRegistrationCampaign } from '../shared/constants';
+import { agencyIdParam, termsOfServiceUrl, publisherRegistrationCampaign, SCHEME_HTTP, SCHEME_HTTPS } from '../shared/constants';
 import { Country, TrackingDetails, SignUpCorporation, SignUpIndividual } from '../shared/models';
 import { AuthService, StringService } from '../shared/services';
 import { CountryService } from '../shared/services/account-settings';
@@ -158,16 +158,18 @@ export class SignUpComponent {
             e.parentNode.insertBefore( s, e );
         }
     }
-    setProtocolSiteUrl(selectedProtocol: string){
+    
+    setProtocolSiteUrl( selectedProtocol: string ) {
         this.protocolSiteUrl = selectedProtocol;
     }
-    onChangeSiteUrl(){
-        if(this.siteUrl.substr(0, 7)=='http://'){
-            this.siteUrl = this.siteUrl.substring(7, this.siteUrl.length)
-            this.protocolSiteUrl = "http://";
-        } else if (this.siteUrl.substr(0, 8)=='https://'){
-            this.siteUrl = this.siteUrl.substring(8, this.siteUrl.length)
-            this.protocolSiteUrl = "https://";
+    
+    onChangeSiteUrl() {
+        if ( this.siteUrl.toLowerCase().startsWith( SCHEME_HTTP ) ) {
+            this.siteUrl = this.siteUrl.toLowerCase().replace( SCHEME_HTTP, '' );
+            this.protocolSiteUrl = SCHEME_HTTP;
+        } else if ( this.siteUrl.toLowerCase().startsWith( SCHEME_HTTPS ) ) {
+            this.siteUrl = this.siteUrl.toLowerCase()   .replace( SCHEME_HTTPS, '' );
+            this.protocolSiteUrl = SCHEME_HTTPS;
         }
     }
 }
