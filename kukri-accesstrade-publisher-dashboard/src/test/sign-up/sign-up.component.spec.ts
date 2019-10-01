@@ -282,6 +282,85 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.insertScript ).not.toHaveBeenCalled();
     } );
 
+    it ( 'Method setProtocolSiteUrl SHOULD change protocol site url arcordingly WHEN called' , () => {
+        //given
+        const defaultProtocol: string = 'htpps://';
+        underTest.protocolSiteUrl = defaultProtocol;
+        const selectedProtocol = 'http://';
+        
+        //when
+        underTest.setProtocolSiteUrl(selectedProtocol);
+
+        //then
+        expect( underTest.protocolSiteUrl ).toEqual( selectedProtocol );
+    } );
+    
+    it ( 'Method setProtocolSiteUrl SHOULD not change protocolSiteUrl arcordingly WHEN selected protocol equal to protocolSiteUrl' , () => {
+        //given
+        const defaultProtocol: string = 'htpps://';
+        underTest.protocolSiteUrl = defaultProtocol;
+        const selectedProtocol = 'https://';
+        
+        //when
+        underTest.setProtocolSiteUrl(selectedProtocol);
+
+        //then
+        expect( underTest.protocolSiteUrl ).toEqual( selectedProtocol );
+    } );
+    
+    it ( 'Method onChangeSiteUrl SHOULD not change protocolSiteUrl arcordingly WHEN inputed siteUrl contains protocolSiteUrl' , () => {
+        //given
+        const protocolSiteUrl: string = 'https://';
+        const inputedSiteUrl = 'https://example.com';
+        underTest.siteUrl = inputedSiteUrl;
+        const expectedProtocolSiteUrl = protocolSiteUrl;
+        //when
+        underTest.onChangeSiteUrl();
+
+        //then
+        expect( underTest.protocolSiteUrl ).toEqual( expectedProtocolSiteUrl );
+    } );
+    
+    it ( 'Method onChangeSiteUrl SHOULD  change protocolSiteUrl arcordingly WHEN inputed siteUrl doesnt contain protocolSiteUrl' , () => {
+        //given
+        const protocolSiteUrl: string = 'https://';
+        const inputedSiteUrl = 'http://example.com';
+        underTest.siteUrl = inputedSiteUrl;
+        const expectedProtocolSiteUrl = 'http://';
+        
+        //when
+        underTest.onChangeSiteUrl();
+
+        //then
+        expect( underTest.protocolSiteUrl ).toEqual( expectedProtocolSiteUrl );
+    } );
+    
+    it ( 'Method onChangeSiteUrl SHOULD  change siteUrl arcordingly WHEN inputed siteUrl contains protocol' , () => {
+        //given
+        const inputedSiteUrl = 'http://example.com';
+        const expectedSiteUrl = 'example.com';
+        underTest.siteUrl = inputedSiteUrl
+        
+        //when
+        underTest.onChangeSiteUrl();
+
+        //then
+        expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
+    } );
+    
+    it ( 'Method onChangeSiteUrl SHOULD not change siteUrl arcordingly WHEN inputed siteUrl doesnt contain protocol' , () => {
+        //given
+        const inputedSiteUrl = 'example.com';
+        const expectedSiteUrl = inputedSiteUrl;
+        underTest.siteUrl = inputedSiteUrl
+        
+        //when
+        underTest.onChangeSiteUrl();
+
+        //then
+        expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
+    } );
+    
     function setUpSignUpCorporation() {
         underTest.corporateName = 'corporateName';
         underTest.lastName = 'lastName';
@@ -291,6 +370,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.email = 'email';
         underTest.password = 'password';
         underTest.selectedCountryCode = 'ID';
+        underTest.protocolSiteUrl = 'protocolSiteUrl';
         spyOn( mockStringService, 'hashMd5' ).and.returnValue( 'password' );
         spyOn( underTest, 'getAgencyId' ).and.returnValue( 'agencyId' );
     }
@@ -301,6 +381,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.email = 'email';
         underTest.password = 'password';
         underTest.selectedCountryCode = 'ID';
+        underTest.protocolSiteUrl = 'protocolSiteUrl';
         spyOn( mockStringService, 'hashMd5' ).and.returnValue( 'password' );
         spyOn( underTest, 'getAgencyId' ).and.returnValue( 'agencyId' );
     }

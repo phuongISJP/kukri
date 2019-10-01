@@ -26,10 +26,10 @@ export class SignUpComponent {
     countryCodeByLocale: string = env.findCountryCodeByLocale();
     countries: Country[] = [];
     isCountryParameterCorrect: boolean = false;
-
+    protocolSiteUrl: string = "https://"
     isLoading: boolean = false;
     isFailed: boolean = false;
-
+    
     constructor( private router: Router,
                  private route: ActivatedRoute,
                  private stringService: StringService,
@@ -68,7 +68,7 @@ export class SignUpComponent {
         account.lastName = this.lastName;
         account.firstName = this.firstName;
         account.siteName = this.siteName;
-        account.siteUrl = this.siteUrl;
+        account.siteUrl = this.protocolSiteUrl + this.siteUrl;
         account.email = this.email;
         account.password = this.stringService.hashMd5( this.password );
         account.agencyId = this.getAgencyId();
@@ -91,7 +91,7 @@ export class SignUpComponent {
 
         let account: SignUpIndividual = new SignUpIndividual();
         account.siteName = this.siteName;
-        account.siteUrl = this.siteUrl;
+        account.siteUrl = this.protocolSiteUrl + this.siteUrl;
         account.email = this.email;
         account.password = this.stringService.hashMd5( this.password );
         account.agencyId = this.getAgencyId();
@@ -156,6 +156,18 @@ export class SignUpComponent {
         if ( !oldScript ) {
             const e = document.getElementsByTagName( 'script' )[0];
             e.parentNode.insertBefore( s, e );
+        }
+    }
+    setProtocolSiteUrl(selectedProtocol: string){
+        this.protocolSiteUrl = selectedProtocol;
+    }
+    onChangeSiteUrl(){
+        if(this.siteUrl.substr(0, 7)=='http://'){
+            this.siteUrl = this.siteUrl.substring(7, this.siteUrl.length)
+            this.protocolSiteUrl = "http://";
+        } else if (this.siteUrl.substr(0, 8)=='https://'){
+            this.siteUrl = this.siteUrl.substring(8, this.siteUrl.length)
+            this.protocolSiteUrl = "https://";
         }
     }
 }
