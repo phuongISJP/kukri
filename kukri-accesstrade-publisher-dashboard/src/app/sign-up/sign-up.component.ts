@@ -26,7 +26,7 @@ export class SignUpComponent {
     countryCodeByLocale: string = env.findCountryCodeByLocale();
     countries: Country[] = [];
     isCountryParameterCorrect: boolean = false;
-    protocolSiteUrl: string = "https://"
+    protocolSiteUrl: string = SCHEME_HTTP;
     isLoading: boolean = false;
     isFailed: boolean = false;
     
@@ -164,11 +164,12 @@ export class SignUpComponent {
     }
     
     onChangeSiteUrl() {
-        if ( this.siteUrl.toLowerCase().startsWith( SCHEME_HTTP ) ) {
-            this.siteUrl = this.siteUrl.toLowerCase().replace( SCHEME_HTTP, '' );
+        let siteUrl = this.siteUrl.toLowerCase();
+        if ( siteUrl.startsWith( SCHEME_HTTP ) ) {
+            this.siteUrl = siteUrl.replace( SCHEME_HTTP, '' );
             this.protocolSiteUrl = SCHEME_HTTP;
-        } else if ( this.siteUrl.toLowerCase().startsWith( SCHEME_HTTPS ) ) {
-            this.siteUrl = this.siteUrl.toLowerCase()   .replace( SCHEME_HTTPS, '' );
+        } else if ( siteUrl.startsWith( SCHEME_HTTPS ) ) {
+            this.siteUrl = siteUrl.replace( SCHEME_HTTPS, '' );
             this.protocolSiteUrl = SCHEME_HTTPS;
         }
     }
