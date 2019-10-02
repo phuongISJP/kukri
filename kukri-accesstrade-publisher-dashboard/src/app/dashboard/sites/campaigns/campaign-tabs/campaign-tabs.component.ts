@@ -48,7 +48,7 @@ export class CampaignTabsComponent {
                 this.isCustomCreativeAvailable = campaign.customCreativesAvailable;
                 this.isSeoContentAvailable = campaign.seoContentAvailable;
                 this.isProductFeedAvailable = campaign.productFeedAvailable;
-                this.isBannersAvailable = campaign.bannersAvailable;
+                this.isBannersAvailable = campaign.imageCreativeGroupAvailable;
                 this.isTextLinksAvailable = campaign.textLinksAvailable;
 
                 this.switchTab();
