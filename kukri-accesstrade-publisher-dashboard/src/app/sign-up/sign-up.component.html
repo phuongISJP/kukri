@@ -54,15 +54,15 @@
                 <div class = "row">
                   <div class = "col-md-4" style = "padding-bottom: 0px">
                     <button class="btn btn-pink btn-block form-control" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
-                      {{protocolSiteUrl}}
+                      {{siteUrlScheme}}
                       <span class="caret"></span>
                     </button>
                     <ul class="dropdown-menu">
                       <li>
-                        <a (click)="setSiteUrlScheme('http://')">http://</a>
+                        <a (click)="setSiteUrlScheme(httpUrlScheme)">{{httpUrlScheme}}</a>
                       </li>
                       <li>
-                        <a (click)="setSiteUrlScheme('https://')">https://</a>
+                        <a (click)="setSiteUrlScheme(httpsUrlScheme)">{{httpsUrlScheme}}</a>
                       </li>
                     </ul>
                   </div>
@@ -139,15 +139,15 @@
                 <div class = "row">
                   <div class = "col-md-4" style = "padding-bottom: 0px">
                     <button class="btn btn-pink btn-block form-control" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
-                      {{protocolSiteUrl}}
+                      {{siteUrlScheme}}
                       <span class="caret"></span>
                     </button>
                     <ul class="dropdown-menu">
                       <li>
-                        <a (click)="setSiteUrlScheme('http://')">http://</a>
+                        <a (click)="setSiteUrlScheme(httpUrlScheme)">{{httpUrlScheme}}</a>
                       </li>
                       <li>
-                        <a (click)="setSiteUrlScheme('https://')">https://</a>
+                        <a (click)="setSiteUrlScheme(httpsUrlScheme)">{{httpsUrlScheme}}</a>
                       </li>
                     </ul>
                   </div>

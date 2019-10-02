@@ -26,10 +26,12 @@ export class SignUpComponent {
     countryCodeByLocale: string = env.findCountryCodeByLocale();
     countries: Country[] = [];
     isCountryParameterCorrect: boolean = false;
-    siteUrlScheme: string = SCHEME_HTTP;
+    siteUrlScheme: string = SCHEME_HTTPS;
     isLoading: boolean = false;
     isFailed: boolean = false;
     fullSiteUrl: string = '';
+    httpUrlScheme: string = SCHEME_HTTP;
+    httpsUrlScheme: string = SCHEME_HTTPS;
     
     constructor( private router: Router,
                  private route: ActivatedRoute,
