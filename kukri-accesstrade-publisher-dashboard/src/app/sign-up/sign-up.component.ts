@@ -71,7 +71,7 @@ export class SignUpComponent {
         account.lastName = this.lastName;
         account.firstName = this.firstName;
         account.siteName = this.siteName;
-        account.siteUrl = this.siteUrlScheme + this.siteUrl;
+        account.siteUrl = this.fullSiteUrl;
         account.email = this.email;
         account.password = this.stringService.hashMd5( this.password );
         account.agencyId = this.getAgencyId();

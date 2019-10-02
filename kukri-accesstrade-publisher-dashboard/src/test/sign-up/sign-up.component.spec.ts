@@ -282,33 +282,7 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.insertScript ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method setSiteUrlScheme SHOULD change siteUrlScheme arcordingly WHEN called', () => {
-        //given
-        const defaultProtocol: string = 'https://';
-        underTest.siteUrlScheme = defaultProtocol;
-        const selectedSiteUrlScheme = 'http://';
-
-        //when
-        underTest.setSiteUrlScheme( selectedSiteUrlScheme );
-
-        //then
-        expect( underTest.siteUrlScheme ).toEqual( selectedSiteUrlScheme );
-    });
-
-    it( 'Method setSiteUrlScheme SHOULD not change siteUrlScheme arcordingly WHEN selected site url scheme equal to siteUrlScheme', () => {
-        //given
-        const siteUrlScheme: string = 'https://';
-        underTest.siteUrlScheme = siteUrlScheme;
-        const selectedSiteUrlScheme = 'https://';
-
-        //when
-        underTest.setSiteUrlScheme( selectedSiteUrlScheme );
-
-        //then
-        expect( underTest.siteUrlScheme ).toEqual( selectedSiteUrlScheme );
-    });
-    
-    it( 'Method setSiteUrlScheme SHOULD change fullSiteUrl arcordingly WHEN fullSiteUrl doesnt start with selected site url scheme', () => {
+    it( 'Method setSiteUrlScheme SHOULD set correct values to siteUrlScheme and fullSiteUrl WHEN called', () => {
         //given
         const selectedSiteUrlScheme: string = 'http://';
         const siteUrlScheme: string = 'https://';
@@ -318,102 +292,60 @@ describe( 'SignUpComponent Test', () => {
         underTest.siteUrl = siteUrl;
         underTest.fullSiteUrl = fullSiteUrl;
         const expectedFullSiteUrl: string = 'http://example.com';
-        
+        const expectedSiteUrlScheme = selectedSiteUrlScheme;
+
         //when
         underTest.setSiteUrlScheme( selectedSiteUrlScheme );
 
         //then
         expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
-    });
-    
-    it( 'Method setSiteUrlScheme SHOULD not change fullSiteUrl arcordingly WHEN fullSiteUrl start with selected site url scheme', () => {
-        //given
-        const selectedSiteUrlScheme: string = 'http://';
-        const siteUrlScheme: string = 'http://';
-        const siteUrl: string = 'example.com';
-        const fullSiteUrl = siteUrlScheme + siteUrl;
-        underTest.siteUrlScheme = siteUrlScheme;
-        underTest.siteUrl = siteUrl;
-        underTest.fullSiteUrl = fullSiteUrl;
-        const expectedFullSiteUrl: string = 'http://example.com';
-        
-        //when
-        underTest.setSiteUrlScheme( selectedSiteUrlScheme );
-
-        //then
-        expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
-    });
-
-    it( 'Method updateSiteUrl SHOULD not change siteUrlScheme arcordingly WHEN inputed siteUrl contains siteUrlScheme', () => {
-        //given
-        const siteUrlScheme: string = 'https://';
-        const inputedSiteUrl = 'https://example.com';
-        underTest.siteUrl = inputedSiteUrl;
-        const expectedSiteUrlScheme = siteUrlScheme;
-        //when
-        underTest.updateSiteUrl();
-
-        //then
         expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
     });
 
-    it( 'Method updateSiteUrl SHOULD change siteUrlScheme arcordingly WHEN inputed siteUrl doesnt contain siteUrlScheme', () => {
+    it( 'Method updateSiteUrl SHOULD set correct values to siteUrl, siteUrlScheme, and fullSiteUrl WHEN site scheme is http', () => {
         //given
         const siteUrlScheme: string = 'https://';
+        const siteUrl: string = 'example.com.vn';
+        const fullSiteUrl: string = siteUrlScheme + siteUrl;
         const inputedSiteUrl = 'http://example.com';
+        underTest.siteUrlScheme = siteUrlScheme;
         underTest.siteUrl = inputedSiteUrl;
+        underTest.fullSiteUrl = fullSiteUrl;
         const expectedSiteUrlScheme = 'http://';
-
-        //when
-        underTest.updateSiteUrl();
-
-        //then
-        expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
-    });
-
-    it( 'Method updateSiteUrl SHOULD change siteUrl arcordingly WHEN inputed siteUrl contains site url scheme', () => {
-        //given
-        const inputedSiteUrl = 'http://example.com';
         const expectedSiteUrl = 'example.com';
-        underTest.siteUrl = inputedSiteUrl
-
-        //when
-        underTest.updateSiteUrl();
-
-        //then
-        expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
-    });
-
-    it( 'Method updateSiteUrl SHOULD not change siteUrl arcordingly WHEN inputed siteUrl doesnt contain protocol', () => {
-        //given
-        const inputedSiteUrl = 'example.com';
-        const expectedSiteUrl = inputedSiteUrl;
-        underTest.siteUrl = inputedSiteUrl
-
-        //when
-        underTest.updateSiteUrl();
-
-        //then
-        expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
-    });
-
-    it( 'Method updateSiteUrl SHOULD change fullSiteUrl arcordingly WHEN inputed siteUrl change', () => {
-        //given
-        const inputedSiteUrl = 'example.com';
-        const siteUrlScheme = 'http://';
-        const fullSiteUrl = 'http://example.com.vn';
-        const expectedFullSiteUrl = siteUrlScheme + inputedSiteUrl;
-        underTest.siteUrl = inputedSiteUrl;
-        underTest.siteUrlScheme = siteUrlScheme;
-        underTest.fullSiteUrl = fullSiteUrl;
+        const expectedFullSiteUrl = expectedSiteUrlScheme + expectedSiteUrl;
         
         //when
         underTest.updateSiteUrl();
 
         //then
+        expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
+        expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
         expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
     });
-    
+
+    it( 'Method updateSiteUrl SHOULD set correct values to siteUrl, siteUrlScheme, and fullSiteUrl WHEN site scheme is https', () => {
+        //given
+        const siteUrlScheme: string = 'http://';
+        const siteUrl: string = 'example.com.vn';
+        const fullSiteUrl: string = siteUrlScheme + siteUrl;
+        const inputedSiteUrl = 'https://example.com';
+        underTest.siteUrlScheme = siteUrlScheme;
+        underTest.siteUrl = inputedSiteUrl;
+        underTest.fullSiteUrl = fullSiteUrl;
+        const expectedSiteUrlScheme = 'https://';
+        const expectedSiteUrl = 'example.com';
+        const expectedFullSiteUrl = expectedSiteUrlScheme + expectedSiteUrl;
+        
+        //when
+        underTest.updateSiteUrl();
+
+        //then
+        expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
+        expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
+        expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
+    });
+
     function setUpSignUpCorporation() {
         underTest.corporateName = 'corporateName';
         underTest.lastName = 'lastName';
