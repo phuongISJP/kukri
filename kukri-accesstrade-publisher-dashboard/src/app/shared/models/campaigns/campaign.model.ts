@@ -26,6 +26,8 @@ export class Campaign {
     customCreativesAvailable: boolean;
     seoContentAvailable: boolean;
     productFeedAvailable: boolean;
+    imageCreativeGroupAvailable: boolean;
+    textLinksAvailable: boolean;
     isSelected: boolean = false;
     currency: string;
 
