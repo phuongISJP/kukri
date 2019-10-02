@@ -282,96 +282,96 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.insertScript ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method setProtocolSiteUrl SHOULD change protocol site url arcordingly WHEN called', () => {
+    it( 'Method setSiteUrlScheme SHOULD change siteUrlScheme arcordingly WHEN called', () => {
         //given
         const defaultProtocol: string = 'https://';
-        underTest.protocolSiteUrl = defaultProtocol;
-        const selectedProtocol = 'http://';
+        underTest.siteUrlScheme = defaultProtocol;
+        const selectedSiteUrlScheme = 'http://';
 
         //when
-        underTest.setProtocolSiteUrl( selectedProtocol );
+        underTest.setSiteUrlScheme( selectedSiteUrlScheme );
 
         //then
-        expect( underTest.protocolSiteUrl ).toEqual( selectedProtocol );
+        expect( underTest.siteUrlScheme ).toEqual( selectedSiteUrlScheme );
     });
 
-    it( 'Method setProtocolSiteUrl SHOULD not change protocolSiteUrl arcordingly WHEN selected protocol equal to protocolSiteUrl', () => {
+    it( 'Method setSiteUrlScheme SHOULD not change siteUrlScheme arcordingly WHEN selected site url scheme equal to siteUrlScheme', () => {
         //given
-        const defaultProtocol: string = 'https://';
-        underTest.protocolSiteUrl = defaultProtocol;
-        const selectedProtocol = 'https://';
+        const siteUrlScheme: string = 'https://';
+        underTest.siteUrlScheme = siteUrlScheme;
+        const selectedSiteUrlScheme = 'https://';
 
         //when
-        underTest.setProtocolSiteUrl( selectedProtocol );
+        underTest.setSiteUrlScheme( selectedSiteUrlScheme );
 
         //then
-        expect( underTest.protocolSiteUrl ).toEqual( selectedProtocol );
+        expect( underTest.siteUrlScheme ).toEqual( selectedSiteUrlScheme );
     });
     
-    it( 'Method setProtocolSiteUrl SHOULD change fullSiteUrl arcordingly WHEN fullSiteUrl doesnt start with selected protocol', () => {
+    it( 'Method setSiteUrlScheme SHOULD change fullSiteUrl arcordingly WHEN fullSiteUrl doesnt start with selected site url scheme', () => {
         //given
-        const selectedProtocol: string = 'http://';
-        const protocolSiteUrl: string = 'https://';
+        const selectedSiteUrlScheme: string = 'http://';
+        const siteUrlScheme: string = 'https://';
         const siteUrl: string = 'example.com';
-        const fullSiteUrl = protocolSiteUrl + siteUrl;
-        underTest.protocolSiteUrl = protocolSiteUrl;
+        const fullSiteUrl = siteUrlScheme + siteUrl;
+        underTest.siteUrlScheme = siteUrlScheme;
         underTest.siteUrl = siteUrl;
         underTest.fullSiteUrl = fullSiteUrl;
         const expectedFullSiteUrl: string = 'http://example.com';
         
         //when
-        underTest.setProtocolSiteUrl( selectedProtocol );
+        underTest.setSiteUrlScheme( selectedSiteUrlScheme );
 
         //then
         expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
     });
     
-    it( 'Method setProtocolSiteUrl SHOULD not change fullSiteUrl arcordingly WHEN fullSiteUrl start with selected protocol', () => {
+    it( 'Method setSiteUrlScheme SHOULD not change fullSiteUrl arcordingly WHEN fullSiteUrl start with selected site url scheme', () => {
         //given
-        const selectedProtocol: string = 'http://';
-        const protocolSiteUrl: string = 'http://';
+        const selectedSiteUrlScheme: string = 'http://';
+        const siteUrlScheme: string = 'http://';
         const siteUrl: string = 'example.com';
-        const fullSiteUrl = protocolSiteUrl + siteUrl;
-        underTest.protocolSiteUrl = protocolSiteUrl;
+        const fullSiteUrl = siteUrlScheme + siteUrl;
+        underTest.siteUrlScheme = siteUrlScheme;
         underTest.siteUrl = siteUrl;
         underTest.fullSiteUrl = fullSiteUrl;
         const expectedFullSiteUrl: string = 'http://example.com';
         
         //when
-        underTest.setProtocolSiteUrl( selectedProtocol );
+        underTest.setSiteUrlScheme( selectedSiteUrlScheme );
 
         //then
         expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
     });
 
-    it( 'Method updateSiteUrl SHOULD not change protocolSiteUrl arcordingly WHEN inputed siteUrl contains protocolSiteUrl', () => {
+    it( 'Method updateSiteUrl SHOULD not change siteUrlScheme arcordingly WHEN inputed siteUrl contains siteUrlScheme', () => {
         //given
-        const protocolSiteUrl: string = 'https://';
+        const siteUrlScheme: string = 'https://';
         const inputedSiteUrl = 'https://example.com';
         underTest.siteUrl = inputedSiteUrl;
-        const expectedProtocolSiteUrl = protocolSiteUrl;
+        const expectedSiteUrlScheme = siteUrlScheme;
         //when
         underTest.updateSiteUrl();
 
         //then
-        expect( underTest.protocolSiteUrl ).toEqual( expectedProtocolSiteUrl );
+        expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
     });
 
-    it( 'Method updateSiteUrl SHOULD  change protocolSiteUrl arcordingly WHEN inputed siteUrl doesnt contain protocolSiteUrl', () => {
+    it( 'Method updateSiteUrl SHOULD change siteUrlScheme arcordingly WHEN inputed siteUrl doesnt contain siteUrlScheme', () => {
         //given
-        const protocolSiteUrl: string = 'https://';
+        const siteUrlScheme: string = 'https://';
         const inputedSiteUrl = 'http://example.com';
         underTest.siteUrl = inputedSiteUrl;
-        const expectedProtocolSiteUrl = 'http://';
+        const expectedSiteUrlScheme = 'http://';
 
         //when
         underTest.updateSiteUrl();
 
         //then
-        expect( underTest.protocolSiteUrl ).toEqual( expectedProtocolSiteUrl );
+        expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
     });
 
-    it( 'Method updateSiteUrl SHOULD  change siteUrl arcordingly WHEN inputed siteUrl contains protocol', () => {
+    it( 'Method updateSiteUrl SHOULD change siteUrl arcordingly WHEN inputed siteUrl contains site url scheme', () => {
         //given
         const inputedSiteUrl = 'http://example.com';
         const expectedSiteUrl = 'example.com';
@@ -400,11 +400,11 @@ describe( 'SignUpComponent Test', () => {
     it( 'Method updateSiteUrl SHOULD change fullSiteUrl arcordingly WHEN inputed siteUrl change', () => {
         //given
         const inputedSiteUrl = 'example.com';
-        const protocolSiteUrl = 'http://';
+        const siteUrlScheme = 'http://';
         const fullSiteUrl = 'http://example.com.vn';
-        const expectedFullSiteUrl = protocolSiteUrl + inputedSiteUrl;
+        const expectedFullSiteUrl = siteUrlScheme + inputedSiteUrl;
         underTest.siteUrl = inputedSiteUrl;
-        underTest.protocolSiteUrl = protocolSiteUrl;
+        underTest.siteUrlScheme = siteUrlScheme;
         underTest.fullSiteUrl = fullSiteUrl;
         
         //when
@@ -423,7 +423,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.email = 'email';
         underTest.password = 'password';
         underTest.selectedCountryCode = 'ID';
-        underTest.protocolSiteUrl = 'protocolSiteUrl';
+        underTest.siteUrlScheme = 'siteUrlScheme';
         spyOn( mockStringService, 'hashMd5' ).and.returnValue( 'password' );
         spyOn( underTest, 'getAgencyId' ).and.returnValue( 'agencyId' );
     }
@@ -434,7 +434,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.email = 'email';
         underTest.password = 'password';
         underTest.selectedCountryCode = 'ID';
-        underTest.protocolSiteUrl = 'protocolSiteUrl';
+        underTest.siteUrlScheme = 'siteUrlScheme';
         spyOn( mockStringService, 'hashMd5' ).and.returnValue( 'password' );
         spyOn( underTest, 'getAgencyId' ).and.returnValue( 'agencyId' );
     }

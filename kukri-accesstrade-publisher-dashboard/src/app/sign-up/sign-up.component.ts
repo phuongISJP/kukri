@@ -26,7 +26,7 @@ export class SignUpComponent {
     countryCodeByLocale: string = env.findCountryCodeByLocale();
     countries: Country[] = [];
     isCountryParameterCorrect: boolean = false;
-    protocolSiteUrl: string = SCHEME_HTTP;
+    siteUrlScheme: string = SCHEME_HTTP;
     isLoading: boolean = false;
     isFailed: boolean = false;
     fullSiteUrl: string = '';
@@ -69,7 +69,7 @@ export class SignUpComponent {
         account.lastName = this.lastName;
         account.firstName = this.firstName;
         account.siteName = this.siteName;
-        account.siteUrl = this.protocolSiteUrl + this.siteUrl;
+        account.siteUrl = this.siteUrlScheme + this.siteUrl;
         account.email = this.email;
         account.password = this.stringService.hashMd5( this.password );
         account.agencyId = this.getAgencyId();
@@ -92,7 +92,7 @@ export class SignUpComponent {
 
         let account: SignUpIndividual = new SignUpIndividual();
         account.siteName = this.siteName;
-        account.siteUrl = this.protocolSiteUrl + this.siteUrl;
+        account.siteUrl = this.siteUrlScheme + this.siteUrl;
         account.email = this.email;
         account.password = this.stringService.hashMd5( this.password );
         account.agencyId = this.getAgencyId();
@@ -160,20 +160,20 @@ export class SignUpComponent {
         }
     }
     
-    setProtocolSiteUrl( selectedProtocol: string ) {
-        this.protocolSiteUrl = selectedProtocol;
-        this.fullSiteUrl = this.protocolSiteUrl + this.siteUrl
+    setSiteUrlScheme( selectedProtocol: string ) {
+        this.siteUrlScheme = selectedProtocol;
+        this.fullSiteUrl = this.siteUrlScheme + this.siteUrl
     }
     
     updateSiteUrl() {
         let siteUrl = this.siteUrl.toLowerCase();
         if ( siteUrl.startsWith( SCHEME_HTTP ) ) {
             this.siteUrl = siteUrl.replace( SCHEME_HTTP, '' );
-            this.protocolSiteUrl = SCHEME_HTTP;
+            this.siteUrlScheme = SCHEME_HTTP;
         } else if ( siteUrl.startsWith( SCHEME_HTTPS ) ) {
             this.siteUrl = siteUrl.replace( SCHEME_HTTPS, '' );
-            this.protocolSiteUrl = SCHEME_HTTPS;
+            this.siteUrlScheme = SCHEME_HTTPS;
         }
-        this.fullSiteUrl = this.protocolSiteUrl + this.siteUrl;
+        this.fullSiteUrl = this.siteUrlScheme + this.siteUrl;
     }
 }
