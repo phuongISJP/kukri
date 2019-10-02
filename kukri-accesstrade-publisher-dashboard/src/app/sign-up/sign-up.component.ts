@@ -29,6 +29,7 @@ export class SignUpComponent {
     protocolSiteUrl: string = SCHEME_HTTP;
     isLoading: boolean = false;
     isFailed: boolean = false;
+    fullSiteUrl: string = '';
     
     constructor( private router: Router,
                  private route: ActivatedRoute,
@@ -161,9 +162,10 @@ export class SignUpComponent {
     
     setProtocolSiteUrl( selectedProtocol: string ) {
         this.protocolSiteUrl = selectedProtocol;
+        this.fullSiteUrl = this.protocolSiteUrl + this.siteUrl
     }
     
-    onChangeSiteUrl() {
+    updateSiteUrl() {
         let siteUrl = this.siteUrl.toLowerCase();
         if ( siteUrl.startsWith( SCHEME_HTTP ) ) {
             this.siteUrl = siteUrl.replace( SCHEME_HTTP, '' );
@@ -172,5 +174,6 @@ export class SignUpComponent {
             this.siteUrl = siteUrl.replace( SCHEME_HTTPS, '' );
             this.protocolSiteUrl = SCHEME_HTTPS;
         }
+        this.fullSiteUrl = this.protocolSiteUrl + this.siteUrl;
     }
 }

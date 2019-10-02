@@ -18,4 +18,4 @@ export module countryCodes {
     export const vietnam: string = "VN";
 };
 export const SCHEME_HTTP = 'http://';
-export const SCHEME_HTTPS = 'https://'
+export const SCHEME_HTTPS = 'https://';

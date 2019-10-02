@@ -284,7 +284,7 @@ describe( 'SignUpComponent Test', () => {
 
     it( 'Method setProtocolSiteUrl SHOULD change protocol site url arcordingly WHEN called', () => {
         //given
-        const defaultProtocol: string = 'htpps://';
+        const defaultProtocol: string = 'https://';
         underTest.protocolSiteUrl = defaultProtocol;
         const selectedProtocol = 'http://';
 
@@ -297,7 +297,7 @@ describe( 'SignUpComponent Test', () => {
 
     it( 'Method setProtocolSiteUrl SHOULD not change protocolSiteUrl arcordingly WHEN selected protocol equal to protocolSiteUrl', () => {
         //given
-        const defaultProtocol: string = 'htpps://';
+        const defaultProtocol: string = 'https://';
         underTest.protocolSiteUrl = defaultProtocol;
         const selectedProtocol = 'https://';
 
@@ -307,21 +307,57 @@ describe( 'SignUpComponent Test', () => {
         //then
         expect( underTest.protocolSiteUrl ).toEqual( selectedProtocol );
     });
+    
+    it( 'Method setProtocolSiteUrl SHOULD change fullSiteUrl arcordingly WHEN fullSiteUrl doesnt start with selected protocol', () => {
+        //given
+        const selectedProtocol: string = 'http://';
+        const protocolSiteUrl: string = 'https://';
+        const siteUrl: string = 'example.com';
+        const fullSiteUrl = protocolSiteUrl + siteUrl;
+        underTest.protocolSiteUrl = protocolSiteUrl;
+        underTest.siteUrl = siteUrl;
+        underTest.fullSiteUrl = fullSiteUrl;
+        const expectedFullSiteUrl: string = 'http://example.com';
+        
+        //when
+        underTest.setProtocolSiteUrl( selectedProtocol );
 
-    it( 'Method onChangeSiteUrl SHOULD not change protocolSiteUrl arcordingly WHEN inputed siteUrl contains protocolSiteUrl', () => {
+        //then
+        expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
+    });
+    
+    it( 'Method setProtocolSiteUrl SHOULD not change fullSiteUrl arcordingly WHEN fullSiteUrl start with selected protocol', () => {
+        //given
+        const selectedProtocol: string = 'http://';
+        const protocolSiteUrl: string = 'http://';
+        const siteUrl: string = 'example.com';
+        const fullSiteUrl = protocolSiteUrl + siteUrl;
+        underTest.protocolSiteUrl = protocolSiteUrl;
+        underTest.siteUrl = siteUrl;
+        underTest.fullSiteUrl = fullSiteUrl;
+        const expectedFullSiteUrl: string = 'http://example.com';
+        
+        //when
+        underTest.setProtocolSiteUrl( selectedProtocol );
+
+        //then
+        expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
+    });
+
+    it( 'Method updateSiteUrl SHOULD not change protocolSiteUrl arcordingly WHEN inputed siteUrl contains protocolSiteUrl', () => {
         //given
         const protocolSiteUrl: string = 'https://';
         const inputedSiteUrl = 'https://example.com';
         underTest.siteUrl = inputedSiteUrl;
         const expectedProtocolSiteUrl = protocolSiteUrl;
         //when
-        underTest.onChangeSiteUrl();
+        underTest.updateSiteUrl();
 
         //then
         expect( underTest.protocolSiteUrl ).toEqual( expectedProtocolSiteUrl );
     });
 
-    it( 'Method onChangeSiteUrl SHOULD  change protocolSiteUrl arcordingly WHEN inputed siteUrl doesnt contain protocolSiteUrl', () => {
+    it( 'Method updateSiteUrl SHOULD  change protocolSiteUrl arcordingly WHEN inputed siteUrl doesnt contain protocolSiteUrl', () => {
         //given
         const protocolSiteUrl: string = 'https://';
         const inputedSiteUrl = 'http://example.com';
@@ -329,38 +365,55 @@ describe( 'SignUpComponent Test', () => {
         const expectedProtocolSiteUrl = 'http://';
 
         //when
-        underTest.onChangeSiteUrl();
+        underTest.updateSiteUrl();
 
         //then
         expect( underTest.protocolSiteUrl ).toEqual( expectedProtocolSiteUrl );
     });
 
-    it( 'Method onChangeSiteUrl SHOULD  change siteUrl arcordingly WHEN inputed siteUrl contains protocol', () => {
+    it( 'Method updateSiteUrl SHOULD  change siteUrl arcordingly WHEN inputed siteUrl contains protocol', () => {
         //given
         const inputedSiteUrl = 'http://example.com';
         const expectedSiteUrl = 'example.com';
         underTest.siteUrl = inputedSiteUrl
 
         //when
-        underTest.onChangeSiteUrl();
+        underTest.updateSiteUrl();
 
         //then
         expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
     });
 
-    it( 'Method onChangeSiteUrl SHOULD not change siteUrl arcordingly WHEN inputed siteUrl doesnt contain protocol', () => {
+    it( 'Method updateSiteUrl SHOULD not change siteUrl arcordingly WHEN inputed siteUrl doesnt contain protocol', () => {
         //given
         const inputedSiteUrl = 'example.com';
         const expectedSiteUrl = inputedSiteUrl;
         underTest.siteUrl = inputedSiteUrl
 
         //when
-        underTest.onChangeSiteUrl();
+        underTest.updateSiteUrl();
 
         //then
         expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
     });
 
+    it( 'Method updateSiteUrl SHOULD change fullSiteUrl arcordingly WHEN inputed siteUrl change', () => {
+        //given
+        const inputedSiteUrl = 'example.com';
+        const protocolSiteUrl = 'http://';
+        const fullSiteUrl = 'http://example.com.vn';
+        const expectedFullSiteUrl = protocolSiteUrl + inputedSiteUrl;
+        underTest.siteUrl = inputedSiteUrl;
+        underTest.protocolSiteUrl = protocolSiteUrl;
+        underTest.fullSiteUrl = fullSiteUrl;
+        
+        //when
+        underTest.updateSiteUrl();
+
+        //then
+        expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
+    });
+    
     function setUpSignUpCorporation() {
         underTest.corporateName = 'corporateName';
         underTest.lastName = 'lastName';
