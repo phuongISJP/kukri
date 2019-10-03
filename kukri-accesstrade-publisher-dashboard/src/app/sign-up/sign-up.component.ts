@@ -168,12 +168,12 @@ export class SignUpComponent {
     }
     
     updateSiteUrl() {
-        let siteUrl = this.siteUrl.toLowerCase();
-        if ( siteUrl.startsWith( SCHEME_HTTP ) ) {
-            this.siteUrl = siteUrl.replace( SCHEME_HTTP, '' );
+        this.siteUrl = this.siteUrl.toLowerCase();
+        if ( this.siteUrl.startsWith( SCHEME_HTTP ) ) {
+            this.siteUrl = this.siteUrl.replace( SCHEME_HTTP, '' );
             this.siteUrlScheme = SCHEME_HTTP;
-        } else if ( siteUrl.startsWith( SCHEME_HTTPS ) ) {
-            this.siteUrl = siteUrl.replace( SCHEME_HTTPS, '' );
+        } else if ( this.siteUrl.startsWith( SCHEME_HTTPS ) ) {
+            this.siteUrl = this.siteUrl.replace( SCHEME_HTTPS, '' );
             this.siteUrlScheme = SCHEME_HTTPS;
         }
         this.fullSiteUrl = this.siteUrlScheme + this.siteUrl;
