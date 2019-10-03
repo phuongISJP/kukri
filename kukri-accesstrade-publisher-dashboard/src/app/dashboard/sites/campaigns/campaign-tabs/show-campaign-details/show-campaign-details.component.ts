@@ -48,9 +48,9 @@ export class ShowCampaignDetailsComponent {
                 this.removeCategoryRewardWithoutName();
                 this.setCurrency();
                 this.isLoading = false;
-                if (campaign.affiliationStatus == affiliationStatus.approved) {
+                if ( campaign.affiliationStatus == affiliationStatus.approved ) {
                     this.isLoading = true;
-                    this.creativeService.getQuickLink(this.siteService.getCurrentSiteId(), this.campaignId)
+                    this.creativeService.getQuickLink( this.siteService.getCurrentSiteId(), this.campaignId )
                         .subscribe(( quickLink: QuickLink ) => {
                             this.quickLinkUrl = quickLink.affiliateLink;
                             this.isLoading = false;
