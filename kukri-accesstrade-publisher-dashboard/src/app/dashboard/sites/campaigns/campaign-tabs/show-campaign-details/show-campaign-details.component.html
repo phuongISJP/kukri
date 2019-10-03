@@ -11,10 +11,12 @@
     <div class="col-md-3 control-label">
       <p class="text-left">{{campaign.name}}</p>
     </div>
-    <label class="col-md-2 control-label">{{"URL" | translate}}</label>
+    <label *ngIf="campaign.affiliationStatus != affiliationStatus.approved" class="col-md-2 control-label">{{"URL" | translate}}</label>
+    <label *ngIf="campaign.affiliationStatus == affiliationStatus.approved" class="col-md-2 control-label">{{"Quick Link URL" | translate}}</label>
     <div class="col-md-3 control-label word-wrap-break">
       <p class="text-left">
-        <a href="{{campaign.url}}" target="_blank">{{campaign.url}}</a>
+        <a *ngIf="campaign.affiliationStatus != affiliationStatus.approved" href="{{campaign.url}}" target="_blank">{{campaign.url}}</a>
+        <a *ngIf="campaign.affiliationStatus == affiliationStatus.approved" href="{{quickLinkUrl}}" target="_blank">{{quickLinkUrl}}</a>
       </p>
     </div>
   </div>
