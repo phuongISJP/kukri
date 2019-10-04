@@ -283,6 +283,46 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.currencyCode ).toBe( expectedCurrencyCode );
     } );
 
+    it( 'Method onCopy SHOULD call correct method WHEN called', () => {
+        //given
+        const isCopied: boolean = true;
+        spyOn( underTest, 'showCopiedAlert' ).and.stub();
+        spyOn( underTest, 'showFailedAlert' ).and.stub();
+        
+        // when
+        underTest.onCopy(isCopied);
+
+        // then
+        expect( underTest.showCopiedAlert ).toHaveBeenCalled();
+        expect( underTest.showFailedAlert ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method showFailedAlert SHOULD set correct alertFailSwitch WHEN called', () => {
+        //given
+        const alertFailSwitch: boolean = false;
+        underTest.alertFailSwitch = alertFailSwitch;
+        const expectedAlertFailSwitch: boolean = true;
+
+        // when
+        underTest.showFailedAlert();
+
+        // then
+        expect( underTest.alertFailSwitch ).toBe(expectedAlertFailSwitch);
+    } );
+
+    it( 'Method showCopiedAlert SHOULD set correct alertCopiedSwitch WHEN called', () => {
+        //given
+        const alertCopiedSwitch: boolean = false;
+        underTest.alertCopiedSwitch = alertCopiedSwitch;
+        const expectedShowCopiedAlert: boolean = true;
+
+        // when
+        underTest.showCopiedAlert();
+
+        // then
+        expect( underTest.alertCopiedSwitch ).toBe(expectedShowCopiedAlert);
+    } );
+
     function assertEmptyString( actual: string ) {
         expect( actual ).not.toBeNull();
         expect( actual.length ).toBe( 0 );

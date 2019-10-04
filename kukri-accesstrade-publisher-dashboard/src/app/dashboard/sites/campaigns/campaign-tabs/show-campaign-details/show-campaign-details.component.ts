@@ -30,6 +30,8 @@ export class ShowCampaignDetailsComponent {
     applicationConfirmationPopupConfiguration: PopupConfiguration;
     currencyCode: string;
     quickLinkUrl: string;
+    alertFailSwitch: boolean;
+    alertCopiedSwitch: boolean;
 
     constructor( private campaignService: CampaignService, private siteService: SiteService,
             private localStorageService: LocalStorageService, private countryService: CountryService,
@@ -142,5 +144,21 @@ export class ShowCampaignDetailsComponent {
                 this.currencyCode = currency;
             }
         );
+    }
+
+    onCopy( isCopied: boolean ) {
+        if ( isCopied ) {
+            this.showCopiedAlert();
+        } else {
+            this.showFailedAlert();
+        }
+    }
+
+    showFailedAlert(){
+        this.alertFailSwitch = !this.alertFailSwitch;
+    }
+
+    showCopiedAlert(){
+        this.alertCopiedSwitch = !this.alertCopiedSwitch;
     }
 }

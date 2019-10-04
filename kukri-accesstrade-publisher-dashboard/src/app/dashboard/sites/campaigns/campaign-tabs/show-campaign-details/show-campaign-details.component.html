@@ -1,3 +1,5 @@
+<alert [alertClassName]="'alert-danger'" [alertSwitch]="alertFailSwitch" messages="{{'Failed to show/copy the quick link.' | translate}} {{'Please try again.' | translate}}"></alert>
+<alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSwitch" messages="{{'show_quick_link_alert_success' | translate:{show_quick_link_url : quickLinkUrl} }}"></alert>
 <div *ngIf="isFailed" class="alert alert-danger">{{responseMessage | translate}} {{"Please try again." | translate}}</div>
 <div *ngIf="isApplied" class="alert alert-success">{{responseMessage | translate}}</div>
 <form *ngIf="campaign" role="form" class="form-horizontal ng-pristine ng-valid">
@@ -16,6 +18,12 @@
       <p class="text-left">
         <a href="{{quickLinkUrl ? quickLinkUrl : campaign.url}}" target="_blank">{{quickLinkUrl ? quickLinkUrl : campaign.url}}</a>
       </p>
+    </div>
+    <div class="col-md-1 text-left hidden-xs">
+      <button *ngIf="quickLinkUrl" clip="{{quickLinkUrl}}" class="btn btn-info fa fa-copy icon" title='{{"Copy" | translate}}' type="button" (onClip)="onCopy($event)"></button>
+    </div>
+    <div class="col-md-1 text-left visible-xs">
+      <button clip="{{quickLinkUrl}}" class="btn btn-primary" type="button" (click)="onCopy($event)">{{"Copy" | translate}}</button>
     </div>
   </div>
   <div class="form-group display-only">
