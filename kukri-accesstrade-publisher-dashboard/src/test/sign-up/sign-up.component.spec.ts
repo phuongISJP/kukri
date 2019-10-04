@@ -282,6 +282,70 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.insertScript ).not.toHaveBeenCalled();
     } );
 
+    it( 'Method setSiteUrlScheme SHOULD set correct values to siteUrlScheme and fullSiteUrl WHEN called', () => {
+        //given
+        const selectedSiteUrlScheme: string = 'http://';
+        const siteUrlScheme: string = 'https://';
+        const siteUrl: string = 'example.com';
+        const fullSiteUrl = siteUrlScheme + siteUrl;
+        underTest.siteUrlScheme = siteUrlScheme;
+        underTest.siteUrl = siteUrl;
+        underTest.fullSiteUrl = fullSiteUrl;
+        const expectedFullSiteUrl: string = 'http://example.com';
+        const expectedSiteUrlScheme = selectedSiteUrlScheme;
+
+        //when
+        underTest.setSiteUrlScheme( selectedSiteUrlScheme );
+
+        //then
+        expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
+        expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
+    });
+
+    it( 'Method updateSiteUrl SHOULD set correct values to siteUrl, siteUrlScheme, and fullSiteUrl WHEN site scheme is http', () => {
+        //given
+        const siteUrlScheme: string = 'https://';
+        const siteUrl: string = 'example.com.vn';
+        const fullSiteUrl: string = siteUrlScheme + siteUrl;
+        const inputedSiteUrl = 'http://example.com';
+        underTest.siteUrlScheme = siteUrlScheme;
+        underTest.siteUrl = inputedSiteUrl;
+        underTest.fullSiteUrl = fullSiteUrl;
+        const expectedSiteUrlScheme = 'http://';
+        const expectedSiteUrl = 'example.com';
+        const expectedFullSiteUrl = expectedSiteUrlScheme + expectedSiteUrl;
+        
+        //when
+        underTest.updateSiteUrl();
+
+        //then
+        expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
+        expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
+        expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
+    });
+
+    it( 'Method updateSiteUrl SHOULD set correct values to siteUrl, siteUrlScheme, and fullSiteUrl WHEN site scheme is https', () => {
+        //given
+        const siteUrlScheme: string = 'http://';
+        const siteUrl: string = 'example.com.vn';
+        const fullSiteUrl: string = siteUrlScheme + siteUrl;
+        const inputedSiteUrl = 'https://example.com';
+        underTest.siteUrlScheme = siteUrlScheme;
+        underTest.siteUrl = inputedSiteUrl;
+        underTest.fullSiteUrl = fullSiteUrl;
+        const expectedSiteUrlScheme = 'https://';
+        const expectedSiteUrl = 'example.com';
+        const expectedFullSiteUrl = expectedSiteUrlScheme + expectedSiteUrl;
+        
+        //when
+        underTest.updateSiteUrl();
+
+        //then
+        expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
+        expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
+        expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
+    });
+
     function setUpSignUpCorporation() {
         underTest.corporateName = 'corporateName';
         underTest.lastName = 'lastName';
@@ -291,6 +355,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.email = 'email';
         underTest.password = 'password';
         underTest.selectedCountryCode = 'ID';
+        underTest.siteUrlScheme = 'siteUrlScheme';
         spyOn( mockStringService, 'hashMd5' ).and.returnValue( 'password' );
         spyOn( underTest, 'getAgencyId' ).and.returnValue( 'agencyId' );
     }
@@ -301,6 +366,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.email = 'email';
         underTest.password = 'password';
         underTest.selectedCountryCode = 'ID';
+        underTest.siteUrlScheme = 'siteUrlScheme';
         spyOn( mockStringService, 'hashMd5' ).and.returnValue( 'password' );
         spyOn( underTest, 'getAgencyId' ).and.returnValue( 'agencyId' );
     }

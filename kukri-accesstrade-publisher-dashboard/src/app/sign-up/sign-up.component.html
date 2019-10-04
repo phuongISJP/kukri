@@ -51,9 +51,28 @@
                 <input type="text" class="form-control" name="siteName" [(ngModel)]="siteName" #siteNameValidation="ngModel" required>
                 <p *ngIf="siteNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <label class="control-label">{{"Site URL" | translate}}</label>
-                <input type="url" class="form-control" name="siteUrl" [(ngModel)]="siteUrl" #siteUrlValidation="ngModel" url required>
+                <div class = "row">
+                  <div class = "col-xs-4 pdb0 pdr0">
+                    <button class="btn btn-pink btn-block form-control no-padding" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+                      {{siteUrlScheme}}
+                      <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu">
+                      <li>
+                        <a (click)="setSiteUrlScheme(httpUrlScheme)">{{httpUrlScheme}}</a>
+                      </li>
+                      <li>
+                        <a (click)="setSiteUrlScheme(httpsUrlScheme)">{{httpsUrlScheme}}</a>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class = "col-xs-8 pdl0">
+                    <input type="text" [class.ng-invalid]="siteUrlValidation.errors?.required || fullSiteUrlValidation.errors?.url" class="form-control" name="siteUrl" [(ngModel)]="siteUrl" (keyup)="updateSiteUrl()"  #siteUrlValidation="ngModel" required>
+                    <input type="url" class="hidden form-control" name="fullSiteUrl" [(ngModel)]="fullSiteUrl" #fullSiteUrlValidation="ngModel" url>
+                  </div>
+                </div>
                 <p *ngIf="siteUrlValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                <p *ngIf="siteUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
+                <p *ngIf="!siteUrlValidation.errors?.required && fullSiteUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
                 <label class="control-label">{{"Email" | translate}}</label>
                 <input type="email" class="form-control" name="email" [(ngModel)]="email" #emailValidation="ngModel" email required>
                 <p *ngIf="emailValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
@@ -117,9 +136,28 @@
                 <input type="text" class="form-control" name="siteName" [(ngModel)]="siteName" #siteNameValidation="ngModel" required>
                 <p *ngIf="siteNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <label class="control-label">{{"Site URL" | translate}}</label>
-                <input type="url" class="form-control" name="siteUrl" [(ngModel)]="siteUrl" #siteUrlValidation="ngModel" url required>
+                <div class = "row">
+                  <div class = "col-xs-4 pdb0 pdr0">
+                    <button class="btn btn-pink btn-block form-control no-padding" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+                      {{siteUrlScheme}}
+                      <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu">
+                      <li>
+                        <a (click)="setSiteUrlScheme(httpUrlScheme)">{{httpUrlScheme}}</a>
+                      </li>
+                      <li>
+                        <a (click)="setSiteUrlScheme(httpsUrlScheme)">{{httpsUrlScheme}}</a>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class = "col-xs-8 pdl0">
+                    <input type="text" class="form-control" [class.ng-invalid]="siteUrlValidation.errors?.required || fullSiteUrlValidation.errors?.url" name="siteUrl" [(ngModel)]="siteUrl" (keyup)="updateSiteUrl()" #siteUrlValidation="ngModel" required>
+                    <input type="url" class="hidden form-control" name="fullSiteUrl" [(ngModel)]="fullSiteUrl" #fullSiteUrlValidation="ngModel" url>
+                  </div>
+                </div>
                 <p *ngIf="siteUrlValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                <p *ngIf="siteUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
+                <p *ngIf="!siteUrlValidation.errors?.required && fullSiteUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
                 <label class="control-label">{{"Email" | translate}}</label>
                 <input type="email" class="form-control" name="email" [(ngModel)]="email" #emailValidation="ngModel" email required>
                 <p *ngIf="emailValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
