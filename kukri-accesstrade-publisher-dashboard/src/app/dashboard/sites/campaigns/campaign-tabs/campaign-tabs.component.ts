@@ -30,7 +30,7 @@ export class CampaignTabsComponent {
     isSeoContentAvailable: boolean;
     isProductFeedAvailable: boolean;
     isModalOpened: boolean;
-    isBannersAvailable: boolean;
+    isImageCreativeGroupAvailable: boolean;
     isTextLinksAvailable: boolean;
 
     constructor(
@@ -48,7 +48,7 @@ export class CampaignTabsComponent {
                 this.isCustomCreativeAvailable = campaign.customCreativesAvailable;
                 this.isSeoContentAvailable = campaign.seoContentAvailable;
                 this.isProductFeedAvailable = campaign.productFeedAvailable;
-                this.isBannersAvailable = campaign.imageCreativeGroupAvailable;
+                this.isImageCreativeGroupAvailable = campaign.imageCreativeGroupAvailable;
                 this.isTextLinksAvailable = campaign.textLinksAvailable;
 
                 this.switchTab();
