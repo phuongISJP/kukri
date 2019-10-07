@@ -32,7 +32,7 @@ export class ListBannersComponent {
         this.creativeService.listBanners( this.siteService.getCurrentSiteId(), this.campaignId )
             .subscribe(( bannerGroups: BannerGroup[] ) => {
                 this.bannerGroups = bannerGroups;
-                this.selectedBanners = this.bannerGroups.map(bannerGroup => bannerGroup.creatives.find(c => c.imageUrl === bannerGroup.imageUrl));
+                this.selectedBanners = this.bannerGroups.map( bannerGroup => bannerGroup.creatives.find( c => c.imageUrl === bannerGroup.imageUrl ) );
                 this.isLoading = false;
             }, error => {
                 this.showFailedAlert();
