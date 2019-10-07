@@ -96,7 +96,9 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         this.loadCampaignStatuses();
     }
 
-    showReport(): void {
+    readonly isDirectDownload = true;
+
+    showReport( isDirectDownload: boolean = false ): void {
         this.isLoading = true;
         this.isFailed = false;
 
@@ -118,14 +120,14 @@ export class CampaignReportComponent extends DateBasedReportComponent {
             this.campaignReportTableColumnNames = campaignReportTableColumnNamesByConfirmationDate;
         }
 
-        this.reportService.getCampaignReport( this.conditions, this.findZoneId() ).subscribe (
+        this.reportService.getCampaignReport( this.conditions, this.findZoneId() ).subscribe(
             ( campaignReport: CampaignReport ) => {
                 this.reportItems = campaignReport.reportItems;
                 this.summary = campaignReport.summary;
                 this.currencyCode = campaignReport.currency;
                 this.isLoading = false;
 
-                this.drawTable();
+                isDirectDownload ? this.exportCampaignReportToCSV() : this.drawTable();
             },
             error => {
                 this.reportItems = [];
