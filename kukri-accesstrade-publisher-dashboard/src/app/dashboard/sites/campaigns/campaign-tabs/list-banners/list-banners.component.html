@@ -15,11 +15,11 @@
     <tr *ngFor="let bannerGroup of bannerGroups; let i = index" class="mb12-xs">
       <td class="col-sm-2 col-xs-12 border-top-0-md">{{bannerGroup.name}}</td>
       <td class="col-sm-3 col-xs-12 border-top-0-md"><span class="image-banner image-banner-xs">
-          <img src="{{bannerGroup.imageUrl}}">
+          <img #bannerElement src="{{bannerGroup.imageUrl}}">
         </span></td>
       <td class="col-sm-3 border-top-0-md hidden-xs">{{bannerGroup.description}}</td>
       <td class="col-sm-2 col-xs-12 text-center-xs border-top-0-md">
-        <select name="selectedBanners{{i}}" [(ngModel)]="selectedBanners[i]" class="image-select-xs">
+        <select name="selectedBanners{{i}}" [(ngModel)]="selectedBanners[i]" class="image-select-xs" (change)="bannerElement.src=bannerGroup.creatives[$event.target.selectedIndex].imageUrl">
           <option *ngFor="let banner of bannerGroup.creatives" [ngValue]="banner">{{banner.width}} x {{banner.height}}</option>
         </select>
       </td>
