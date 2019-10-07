@@ -15,16 +15,18 @@
     </div>
     <label class="col-md-2 control-label">{{quickLinkUrl ? "Quick Link URL" : "URL" | translate}}</label>
     <div class="col-md-3 control-label word-wrap-break">
-      <p class="text-left">
-        <a href="{{quickLinkUrl ? quickLinkUrl : campaign.url}}" target="_blank">{{quickLinkUrl ? quickLinkUrl : campaign.url}}</a>
-      </p>
+      <div class = "row">
+          <div class = "col-xs-10">
+            <p class="text-left">
+              <a href="{{quickLinkUrl ? quickLinkUrl : campaign.url}}" target="_blank">{{quickLinkUrl ? quickLinkUrl : campaign.url}}</a>
+            </p>
+          </div>
+          <div class = "col-xs-2">
+            <button *ngIf="quickLinkUrl" clip="{{quickLinkUrl}}" class="btn btn-info fa fa-copy icon" title='{{"Copy" | translate}}' type="button" (onClip)="onCopy($event)"></button>
+          </div>
+        </div>
     </div>
-    <div class="col-md-1 text-left hidden-xs">
-      <button *ngIf="quickLinkUrl" clip="{{quickLinkUrl}}" class="btn btn-info fa fa-copy icon" title='{{"Copy" | translate}}' type="button" (onClip)="onCopy($event)"></button>
-    </div>
-    <div class="col-md-1 text-left visible-xs">
-      <button clip="{{quickLinkUrl}}" class="btn btn-primary" type="button" (click)="onCopy($event)">{{"Copy" | translate}}</button>
-    </div>
+  
   </div>
   <div class="form-group display-only">
     <label class="col-md-2 control-label">{{"Categories" | translate}}</label>
