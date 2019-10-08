@@ -6,7 +6,10 @@ import {
     LocalStorageService,
     ShowCampaignDetailsComponent,
     SiteService,
-    CountryService
+    CountryService,
+    CreativeService,
+    QuickLink,
+    affiliationStatus
 } from '../../../../../../app';
 import { Assert } from '../../../../../assert';
 
@@ -32,12 +35,17 @@ class MockCountryService {
     getCurrency(): Observable<String> { return null };
 };
 
+class MockCreativeService {
+    getQuickLink( siteId: number, campaignId: number ): Observable<QuickLink> { return null };
+};
+
 describe( 'ShowCampaignDetailsComponent Test', () => {
     let underTest: ShowCampaignDetailsComponent;
     const mockCampaignService = new MockCampaignService();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockSiteService = new MockSiteService();
     const mockCountryService = new MockCountryService();
+    const mockCreativeService = new MockCreativeService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -45,21 +53,24 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: SiteService, useValue: mockSiteService },
-                { provide: CountryService, useValue: mockCountryService }
+                { provide: CountryService, useValue: mockCountryService },
+                { provide: CreativeService, useValue: mockCreativeService }
             ]
         } );
     } );
 
-    beforeEach( inject( [ CampaignService, SiteService, LocalStorageService, CountryService ],
+    beforeEach( inject( [ CampaignService, SiteService, LocalStorageService, CountryService , CreativeService ],
         ( campaignService: CampaignService,
             siteService: SiteService,
             localStorageService: LocalStorageService,
-            countryService: CountryService) => {
+            countryService: CountryService,
+            creativeService: CreativeService) => {
             underTest = new ShowCampaignDetailsComponent(
                     campaignService,
                     siteService,
                     localStorageService,
-                    countryService);
+                    countryService,
+                    creativeService);
         } ) );
 
     it( 'Method ngOnInit SHOULD set campaign details and display description WHEN not occurred error', () => {
@@ -110,6 +121,51 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isApplicationConfirmationPopupAllowed ).toBe( false );
         expect( underTest.applicationConfirmationPopupConfiguration ).not.toBeNull();
+    } );
+
+    it( 'Method ngOnInit SHOULD set quick link url WHEN campaign status is approved', () => {
+        // given
+        const siteId = 101;
+        const campaignId = '102';
+        const campaign = new Campaign(siteId, campaignId);
+        campaign.affiliationStatus = affiliationStatus.approved;
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of(campaign) );
+        spyOn( underTest, 'getDisplayDescription' ).and.stub();
+        spyOn( underTest, 'removeCategoryRewardWithoutName').and.stub();
+        spyOn( underTest, 'setCurrency' ).and.stub();
+        const expectedQuickLinkUrl = 'http://quicklink.com';
+        const quickLink = new QuickLink();
+        quickLink.affiliateLink = expectedQuickLinkUrl;
+        spyOn( mockCreativeService, 'getQuickLink' ).and.returnValue( Observable.of(quickLink) );
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( mockCreativeService.getQuickLink ).toHaveBeenCalledWith(siteId, underTest.campaignId );
+        expect( underTest.quickLinkUrl ).toBe(expectedQuickLinkUrl);
+    } );
+
+    it( 'Method ngOnInit SHOULD not set quick link url WHEN campaign status is not approved', () => {
+        // given
+        const siteId = 101;
+        const campaignId = '102';
+        const campaign = new Campaign(siteId, campaignId);
+        campaign.affiliationStatus = affiliationStatus.applying;
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of(campaign) );
+        spyOn( underTest, 'getDisplayDescription' ).and.stub();
+        spyOn( underTest, 'removeCategoryRewardWithoutName').and.stub();
+        spyOn( underTest, 'setCurrency' ).and.stub();
+        spyOn( mockCreativeService, 'getQuickLink' ).and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( mockCreativeService.getQuickLink ).not.toHaveBeenCalled();
+        expect( underTest.quickLinkUrl ).toBeUndefined();
     } );
 
     it( 'Method getDisplayDescription SHOULD return description WHEN localLanguageCode is lowercase of localCountyrCode and both descriptions are not empty string', () => {
@@ -225,6 +281,46 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         // then
         expect( mockCountryService.getCurrency ).toHaveBeenCalled();
         expect( underTest.currencyCode ).toBe( expectedCurrencyCode );
+    } );
+
+    it( 'Method onCopy SHOULD call correct method WHEN called', () => {
+        //given
+        const isCopied: boolean = true;
+        spyOn( underTest, 'showCopiedAlert' ).and.stub();
+        spyOn( underTest, 'showFailedAlert' ).and.stub();
+        
+        // when
+        underTest.onCopy(isCopied);
+
+        // then
+        expect( underTest.showCopiedAlert ).toHaveBeenCalled();
+        expect( underTest.showFailedAlert ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method showFailedAlert SHOULD set correct alertFailSwitch WHEN called', () => {
+        //given
+        const alertFailSwitch: boolean = false;
+        underTest.alertFailSwitch = alertFailSwitch;
+        const expectedAlertFailSwitch: boolean = true;
+
+        // when
+        underTest.showFailedAlert();
+
+        // then
+        expect( underTest.alertFailSwitch ).toBe(expectedAlertFailSwitch);
+    } );
+
+    it( 'Method showCopiedAlert SHOULD set correct alertCopiedSwitch WHEN called', () => {
+        //given
+        const alertCopiedSwitch: boolean = false;
+        underTest.alertCopiedSwitch = alertCopiedSwitch;
+        const expectedShowCopiedAlert: boolean = true;
+
+        // when
+        underTest.showCopiedAlert();
+
+        // then
+        expect( underTest.alertCopiedSwitch ).toBe(expectedShowCopiedAlert);
     } );
 
     function assertEmptyString( actual: string ) {
