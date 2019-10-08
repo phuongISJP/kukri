@@ -303,8 +303,9 @@ describe('CampaignReportComponent Test', () => {
       expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( reportItems, campaignReportTableColumnNames );
   });
 
-  it( 'Method showReport SHOULD set correct campaign data WHEN no error occurred and periodBase is conversionDate and isDirectDownload is not set', () => {
+  it( 'Method showReport SHOULD set correct campaign data WHEN no error occurred and periodBase is conversionDate and isDirectDownload is false', () => {
       // given
+      let isDirectDownload: boolean = false;
       underTest.selectedCountryCode = "ID";
       const conditions = createCampaignReportConditions( periodBase.conversionDate );
       setSelectedItems();
@@ -319,12 +320,11 @@ describe('CampaignReportComponent Test', () => {
       campaignReport.summary = summary;
       campaignReport.currency = currencyCode;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.of( campaignReport ) );
-      spyOn( underTest, 'drawTable' ).and.stub();
-      spyOn( underTest, 'exportCampaignReportToCSV' ).and.stub();
+      spyOn( underTest, 'directDowloadDecider' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
 
       // when
-      underTest.showReport();
+      underTest.showReport( isDirectDownload );
 
       // then
       expect( underTest.conditions.selectedCountryCode ).toEqual( underTest.selectedCountryCode );
@@ -332,8 +332,7 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.currencyCode ).toEqual( currencyCode );
-      expect( underTest.drawTable ).toHaveBeenCalled();
-      expect( underTest.exportCampaignReportToCSV ).not.toHaveBeenCalled();
+      expect( underTest.directDowloadDecider ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
       verifyMockCheckboxFilterPipeTransform();
@@ -342,8 +341,9 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.isFailed ).toBe( false );
   });
 
-  it( 'Method showReport SHOULD set correct campaign data WHEN no error occured and periodBase is confirmationDate and isDirectDownload is not set', () => {
+  it( 'Method showReport SHOULD set correct campaign data WHEN no error occured and periodBase is confirmationDate and isDirectDownload is false', () => {
       // given
+      let isDirectDownload: boolean = false;
       underTest.selectedCountryCode = "ID";
       const conditions = createCampaignReportConditions( periodBase.confirmationDate );
       setSelectedItems();
@@ -358,12 +358,11 @@ describe('CampaignReportComponent Test', () => {
       campaignReport.summary = summary;
       campaignReport.currency = currencyCode;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.of( campaignReport ) );
-      spyOn( underTest, 'drawTable' ).and.stub();
-      spyOn( underTest, 'exportCampaignReportToCSV' ).and.stub();
+      spyOn( underTest, 'directDowloadDecider' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
 
       // when
-      underTest.showReport();
+      underTest.showReport( isDirectDownload );
 
       // then
       expect( underTest.conditions.selectedCountryCode ).toEqual( underTest.selectedCountryCode );
@@ -371,8 +370,7 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.currencyCode ).toEqual( currencyCode );
-      expect( underTest.drawTable ).toHaveBeenCalled();
-      expect( underTest.exportCampaignReportToCSV ).not.toHaveBeenCalled();
+      expect( underTest.directDowloadDecider ).toHaveBeenCalled();
       expect( underTest.isLoading ).toBe( false );
       verifyMockItemValuesPipeTransform();
       verifyMockCheckboxFilterPipeTransform();
@@ -381,86 +379,9 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.isFailed ).toBe( false );
   });
   
-  it( 'Method showReport SHOULD download correct campaign data WHEN no error occurred and periodBase is conversionDate and isDirectDownload is true', () => {
-      // given
-      underTest.selectedCountryCode = "ID";
-      const conditions = createCampaignReportConditions( periodBase.conversionDate );
-      setSelectedItems();
-      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
-      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      const campaignReport: CampaignReport = new CampaignReport();
-      const reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
-      const summary: CampaignReportItem = new CampaignReportItem();
-      const currencyCode = 'IDR';
-      const zoneId = 'Asia/Jakarta';
-      campaignReport.reportItems = reportItems;
-      campaignReport.summary = summary;
-      campaignReport.currency = currencyCode;
-      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.of( campaignReport ) );
-      spyOn( underTest, 'drawTable' ).and.stub();
-      spyOn( underTest, 'exportCampaignReportToCSV' ).and.stub();
-      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
-
-      // when
-      underTest.showReport( true );
-
-      // then
-      expect( underTest.conditions.selectedCountryCode ).toEqual( underTest.selectedCountryCode );
-      expect( underTest.campaignReportTableColumnNames ).toEqual( campaignReportTableColumnNamesByConversionDate );
-      expect( underTest.reportItems ).toEqual( reportItems );
-      expect( underTest.summary ).toEqual( summary );
-      expect( underTest.currencyCode ).toEqual( currencyCode );
-      expect( underTest.drawTable ).not.toHaveBeenCalled();
-      expect( underTest.exportCampaignReportToCSV ).toHaveBeenCalled();
-      expect( underTest.isLoading ).toBe( false );
-      verifyMockItemValuesPipeTransform();
-      verifyMockCheckboxFilterPipeTransform();
-      assertSelectedSearchConditions();
-      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );
-      expect( underTest.isFailed ).toBe( false );
-  });
-
-  it( 'Method showReport SHOULD download correct campaign data WHEN no error occured and periodBase is confirmationDate and isDirectDownload is true', () => {
-      // given
-      underTest.selectedCountryCode = "ID";
-      const conditions = createCampaignReportConditions( periodBase.confirmationDate );
-      setSelectedItems();
-      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
-      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      const campaignReport: CampaignReport = new CampaignReport();
-      const reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
-      const summary: CampaignReportItem = new CampaignReportItem();
-      const currencyCode = 'IDR';
-      const zoneId = 'Asia/Jakarta';
-      campaignReport.reportItems = reportItems;
-      campaignReport.summary = summary;
-      campaignReport.currency = currencyCode;
-      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.of( campaignReport ) );
-      spyOn( underTest, 'drawTable' ).and.stub();
-      spyOn( underTest, 'exportCampaignReportToCSV' ).and.stub();
-      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
-
-      // when
-      underTest.showReport( true );
-
-      // then
-      expect( underTest.conditions.selectedCountryCode ).toEqual( underTest.selectedCountryCode );
-      expect( underTest.campaignReportTableColumnNames ).toEqual( campaignReportTableColumnNamesByConfirmationDate );
-      expect( underTest.reportItems ).toEqual( reportItems );
-      expect( underTest.summary ).toEqual( summary );
-      expect( underTest.currencyCode ).toEqual( currencyCode );
-      expect( underTest.drawTable ).not.toHaveBeenCalled();
-      expect( underTest.exportCampaignReportToCSV ).toHaveBeenCalled();
-      expect( underTest.isLoading ).toBe( false );
-      verifyMockItemValuesPipeTransform();
-      verifyMockCheckboxFilterPipeTransform();
-      assertSelectedSearchConditions();
-      expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );
-      expect( underTest.isFailed ).toBe( false );
-  });
-
   it('Method showReport SHOULD set true on failed WHEN error occured and error instance is Error', () => {
       // given
+      let isDirectDownload: boolean = false;
       underTest.selectedCountryCode = "ID";
       let conditions = createCampaignReportConditions( periodBase.conversionDate );
       setSelectedItems();
@@ -469,12 +390,12 @@ describe('CampaignReportComponent Test', () => {
       let error = new Error();
       const zoneId = 'Asia/Jakarta';
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( error ) );
-      spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn( underTest, 'directDowloadDecider' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'processError' ).and.callThrough();
 
       // when
-      underTest.showReport();
+      underTest.showReport( isDirectDownload );
 
       // then
       expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
@@ -484,12 +405,13 @@ describe('CampaignReportComponent Test', () => {
       verifyMockCheckboxFilterPipeTransform();
       assertSelectedSearchConditions();
       expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );
-      expect( underTest.drawTable ).not.toHaveBeenCalled();
+      expect( underTest.directDowloadDecider ).not.toHaveBeenCalled();
       expect( underTest.processError ).toHaveBeenCalledWith( error );
   });
 
   it('Method showReport SHOULD set true on failed WHEN error occured and error instance is Response and error status is 404', () => {
       // given
+      let isDirectDownload: boolean = false;
       underTest.selectedCountryCode = "ID";
       let conditions = createCampaignReportConditions( periodBase.conversionDate );
       setSelectedItems();
@@ -499,12 +421,12 @@ describe('CampaignReportComponent Test', () => {
       const zoneId = 'Asia/Jakarta';
       response.status = 404;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( response ) );
-      spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn( underTest, 'directDowloadDecider' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'processError' ).and.callThrough();
 
       // when
-      underTest.showReport();
+      underTest.showReport( isDirectDownload );
 
       // then
       expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
@@ -514,12 +436,13 @@ describe('CampaignReportComponent Test', () => {
       verifyMockCheckboxFilterPipeTransform();
       assertSelectedSearchConditions();
       expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );
-      expect( underTest.drawTable ).not.toHaveBeenCalled();
+      expect( underTest.directDowloadDecider ).not.toHaveBeenCalled();
       expect( underTest.processError ).toHaveBeenCalledWith( response );
   });
 
   it('Method showReport SHOULD set true on failed WHEN error occured and error instance is Response and error status is 500', () => {
       // given
+      let isDirectDownload: boolean = false;
       underTest.selectedCountryCode = "ID";
       let conditions = createCampaignReportConditions( periodBase.conversionDate );
       setSelectedItems();
@@ -529,12 +452,12 @@ describe('CampaignReportComponent Test', () => {
       const zoneId = 'Asia/Jakarta';
       response.status = 500;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( response ) );
-      spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn( underTest, 'directDowloadDecider' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'processError' ).and.callThrough();
 
       // when
-      underTest.showReport();
+      underTest.showReport( isDirectDownload );
 
       // then
       expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
@@ -544,7 +467,7 @@ describe('CampaignReportComponent Test', () => {
       verifyMockCheckboxFilterPipeTransform();
       assertSelectedSearchConditions();
       expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );
-      expect( underTest.drawTable ).not.toHaveBeenCalled();
+      expect( underTest.directDowloadDecider ).not.toHaveBeenCalled();
       expect( underTest.processError ).toHaveBeenCalledWith( response );
   });
 
@@ -573,6 +496,36 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.summary.campaignId ).toBe( 'TOTAL:' );
   });
 
+  it('Method directDowloadDecider SHOULD call exportCampaignReportToCSV WHEN isDirectDownload is true', () => {
+      // give
+      let isDirectDownload: boolean = true;
+      
+      spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn( underTest, 'exportCampaignReportToCSV' ).and.stub();
+
+      // when
+      underTest.directDowloadDecider(isDirectDownload);
+
+      // then
+      expect( underTest.drawTable ).not.toHaveBeenCalled();
+      expect( underTest.exportCampaignReportToCSV ).toHaveBeenCalled();
+  });
+  
+  it('Method directDowloadDecider SHOULD call drawTable WHEN isDirectDownload is false', () => {
+      // give
+      let isDirectDownload: boolean = false;
+      
+      spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn( underTest, 'exportCampaignReportToCSV' ).and.stub();
+
+      // when
+      underTest.directDowloadDecider(isDirectDownload);
+
+      // then
+      expect( underTest.drawTable ).toHaveBeenCalled();
+      expect( underTest.exportCampaignReportToCSV ).not.toHaveBeenCalled();
+  });
+  
   function createCampaignReportConditions( confirmationDate: string ): CampaignReportConditions {
       let conditions = new CampaignReportConditions( '2018-01-01', '2018-01-01' );
       conditions.selectedPeriodBase = confirmationDate;

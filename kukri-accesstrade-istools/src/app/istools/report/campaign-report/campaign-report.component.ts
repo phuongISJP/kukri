@@ -56,6 +56,9 @@ export class CampaignReportComponent extends DateBasedReportComponent {
 
     conversionStatuses: Checkbox[] = [];
 
+    readonly directDownload: boolean = true;
+    readonly notDirectDownload: boolean = !this.directDownload;
+
     constructor(
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
@@ -96,9 +99,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         this.loadCampaignStatuses();
     }
 
-    readonly isDirectDownload = true;
-
-    showReport( isDirectDownload: boolean = false ): void {
+    showReport( isDirectDownload: boolean ): void {
         this.isLoading = true;
         this.isFailed = false;
 
@@ -127,7 +128,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
                 this.currencyCode = campaignReport.currency;
                 this.isLoading = false;
 
-                isDirectDownload ? this.exportCampaignReportToCSV() : this.drawTable();
+                this.directDowloadDecider( isDirectDownload );
             },
             error => {
                 this.reportItems = [];
@@ -160,5 +161,13 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     setTablePageSize( size: number ): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
+    }
+
+    directDowloadDecider( isDirectDownload: boolean ): void {
+        if ( isDirectDownload ) {
+            this.exportCampaignReportToCSV();
+        } else {
+            this.drawTable();
+        }
     }
 }
