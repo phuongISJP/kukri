@@ -58,6 +58,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
 
     readonly directDownload: boolean = true;
     readonly notDirectDownload: boolean = !this.directDownload;
+    callExportCampaignReportToCSV = () => this.exportCampaignReportToCSV();
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -98,8 +99,16 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         this.loadCampaignTypes();
         this.loadCampaignStatuses();
     }
+    
+    downloadReport(): void {
+        this.loadReport( this.callExportCampaignReportToCSV );
+    }
 
-    showReport( isDirectDownload: boolean ): void {
+    showReport(): void {
+        this.loadReport(() => this.drawTable() );
+    }
+
+    loadReport( doNext ): void {
         this.isLoading = true;
         this.isFailed = false;
 
@@ -128,7 +137,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
                 this.currencyCode = campaignReport.currency;
                 this.isLoading = false;
 
-                this.directDowloadDecider( isDirectDownload );
+                doNext();
             },
             error => {
                 this.reportItems = [];
@@ -161,13 +170,5 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     setTablePageSize( size: number ): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
-    }
-
-    directDowloadDecider( isDirectDownload: boolean ): void {
-        if ( isDirectDownload ) {
-            this.exportCampaignReportToCSV();
-        } else {
-            this.drawTable();
-        }
     }
 }
