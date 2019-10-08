@@ -12,6 +12,7 @@ import {
 } from '../../app';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
+import { Assert } from '../assert';
 
 export class MockRouter {
     navigate(): void { }
@@ -344,6 +345,58 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
         expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
         expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
+    });
+
+    it( 'Method updateSiteName SHOULD not set site name WHEN site name is not empty and full site url is valid', () => {
+        // given
+        const siteName = 'test site name';
+        underTest.siteName = siteName;
+        underTest.fullSiteUrl = 'http://www.test.com/test/01?test'
+
+        // when
+        underTest.updateSiteName();
+
+        // then
+        Assert.assertSame( siteName, underTest.siteName );
+    });
+
+    it( 'Method updateSiteName SHOULD not set site name WHEN site name is empty and full site url is invalid', () => {
+        // given
+        const siteName = '';
+        underTest.siteName = siteName;
+        underTest.fullSiteUrl = 'http://testurl'
+
+        // when
+        underTest.updateSiteName();
+
+        // then
+        Assert.assertSame( siteName, underTest.siteName );
+    });
+
+    it( 'Method updateSiteName SHOULD set correct value to site name and last WHEN site name is empty and full site url is valid and contains www', () => {
+        // given
+        underTest.siteName = '';
+        underTest.fullSiteUrl = 'http://www.test.com/pass1/pass2';
+        const expected = 'Test Pass1 Pass2';
+
+        // when
+        underTest.updateSiteName();
+
+        // then
+        expect( underTest.siteName ).toEqual( expected );
+    });
+
+    it( 'Method updateSiteName SHOULD set correct value to site name WHEN site name is empty and full site url is valid and contains port number', () => {
+        // given
+        underTest.siteName = '';
+        underTest.fullSiteUrl = 'http://test-2.test-3.ne.jp:8080/pass1/pass2?param1=value1&param2=value2';
+        const expected = 'Test-2 Test-3 Ne Pass1 Pass2';
+
+        // when
+        underTest.updateSiteName();
+
+        // then
+        expect( underTest.siteName ).toEqual( expected );
     });
 
     function setUpSignUpCorporation() {

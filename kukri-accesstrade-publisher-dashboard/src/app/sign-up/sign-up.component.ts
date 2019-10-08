@@ -1,6 +1,13 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { agencyIdParam, termsOfServiceUrl, publisherRegistrationCampaign, SCHEME_HTTP, SCHEME_HTTPS } from '../shared/constants';
+import { CustomValidators } from 'ng2-validation';
+import { 
+    agencyIdParam,
+    termsOfServiceUrl,
+    publisherRegistrationCampaign,
+    SCHEME_HTTP,
+    SCHEME_HTTPS,
+    REGEXP_URL } from '../shared/constants';
 import { Country, TrackingDetails, SignUpCorporation, SignUpIndividual } from '../shared/models';
 import { AuthService, StringService } from '../shared/services';
 import { CountryService } from '../shared/services/account-settings';
@@ -177,5 +184,21 @@ export class SignUpComponent {
             this.siteUrlScheme = SCHEME_HTTPS;
         }
         this.fullSiteUrl = this.siteUrlScheme + this.siteUrl;
+    }
+
+    updateSiteName() {
+        if ( !this.siteName && REGEXP_URL.test(this.fullSiteUrl) ) {
+            var url = new URL(this.fullSiteUrl);
+            var hostNames = url.hostname
+                    .replace( /.([^.]*)$/g, '' )
+                    .replace( /w+[.]/g, '' )
+                    .split( '.' );
+            var pathNames = url.pathname.slice( 1 ).split( '/' );
+            var siteNames = hostNames.concat(pathNames);
+            siteNames.forEach(function( value, index ){
+                siteNames[index] = value.charAt( 0 ).toUpperCase() + value.slice( 1 ).toLowerCase();
+            });
+            this.siteName = siteNames.join(" ");
+        }
     }
 }

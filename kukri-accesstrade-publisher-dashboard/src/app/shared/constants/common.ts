@@ -19,3 +19,5 @@ export module countryCodes {
 };
 export const SCHEME_HTTP = 'http://';
 export const SCHEME_HTTPS = 'https://';
+
+export const REGEXP_URL = /https?:\/\/((www)\.){0,1}[a-zA-Z0-9\-\.]{3,}\.[a-zA-Z]{2,}:{0,1}[0-9]*(\/){0,1}([-a-zA-Z0-9@:%_\+.~#?&//=]*)$/;
