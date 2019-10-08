@@ -30,6 +30,8 @@ export class CampaignTabsComponent {
     isSeoContentAvailable: boolean;
     isProductFeedAvailable: boolean;
     isModalOpened: boolean;
+    isImageCreativeGroupAvailable: boolean;
+    isTextLinksAvailable: boolean;
 
     constructor(
         private componentFactoryResolver: ComponentFactoryResolver,
@@ -46,9 +48,11 @@ export class CampaignTabsComponent {
                 this.isCustomCreativeAvailable = campaign.customCreativesAvailable;
                 this.isSeoContentAvailable = campaign.seoContentAvailable;
                 this.isProductFeedAvailable = campaign.productFeedAvailable;
+                this.isImageCreativeGroupAvailable = campaign.imageCreativeGroupAvailable;
+                this.isTextLinksAvailable = campaign.textLinksAvailable;
 
                 this.switchTab();
-            })
+            });
     }
 
     switchTab() {
