@@ -324,8 +324,7 @@ describe('CampaignReportComponent Test', () => {
       let doNext = () => underTest.showReport();
       
       // when
-      underTest.showReport();
-      //underTest.loadReport( doNext );
+      underTest.loadReport( doNext );
 
       // then
       expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
@@ -501,12 +500,24 @@ describe('CampaignReportComponent Test', () => {
       // give
       spyOn( underTest, 'loadReport' ).and.stub();
       spyOn( underTest, 'exportCampaignReportToCSV' ).and.stub();
-      
+
       // when
       underTest.downloadReport();
 
       // then
-      expect( underTest.loadReport ).toHaveBeenCalledWith(underTest.callExportCampaignReportToCSV);
+      expect( underTest.loadReport ).toHaveBeenCalledWith( underTest.callExportCampaignReportToCSV );
+  });
+
+  it( 'Method showReport SHOULD call loadReport WHEN it called', () => {
+      // give
+      spyOn( underTest, 'loadReport' ).and.stub();
+      spyOn( underTest, 'drawTable' ).and.stub();
+
+      // when
+      underTest.showReport();
+
+      // then
+      expect( underTest.loadReport ).toHaveBeenCalledWith( underTest.callDrawTable );
   });
 
   function createCampaignReportConditions( confirmationDate: string ): CampaignReportConditions {

@@ -59,6 +59,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     readonly directDownload: boolean = true;
     readonly notDirectDownload: boolean = !this.directDownload;
     callExportCampaignReportToCSV = () => this.exportCampaignReportToCSV();
+    callDrawTable = () => this.drawTable();
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -105,7 +106,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     }
 
     showReport(): void {
-        this.loadReport(() => this.drawTable() );
+        this.loadReport( this.callDrawTable );
     }
 
     loadReport( doNext ): void {
