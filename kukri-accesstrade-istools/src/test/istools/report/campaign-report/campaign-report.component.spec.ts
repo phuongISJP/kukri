@@ -303,7 +303,7 @@ describe('CampaignReportComponent Test', () => {
       expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( reportItems, campaignReportTableColumnNames );
   });
 
-  it('Method showReport SHOULD set correct campaign data WHEN no error occurred and periodBase is conversionDate', () => {
+  it( 'Method loadReport SHOULD set correct campaign data WHEN no error occurred and periodBase is conversionDate and doNext is drawTable', () => {
       // given
       underTest.selectedCountryCode = "ID";
       const conditions = createCampaignReportConditions( periodBase.conversionDate );
@@ -321,9 +321,10 @@ describe('CampaignReportComponent Test', () => {
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.of( campaignReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
-
+      let doNext = () => underTest.showReport();
+      
       // when
-      underTest.showReport();
+      underTest.loadReport( doNext );
 
       // then
       expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
@@ -340,7 +341,7 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.isFailed ).toBe( false );
   });
 
-  it('Method showReport SHOULD set correct campaign data WHEN no error occured and periodBase is confirmationDate', () => {
+  it( 'Method loadReport SHOULD set correct campaign data WHEN no error occured and periodBase is confirmationDate and doNext is drawTable', () => {
       // given
       underTest.selectedCountryCode = "ID";
       const conditions = createCampaignReportConditions( periodBase.confirmationDate );
@@ -358,9 +359,10 @@ describe('CampaignReportComponent Test', () => {
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.of( campaignReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
-
+      let doNext = () => underTest.showReport();
+      
       // when
-      underTest.showReport();
+      underTest.loadReport( doNext );
 
       // then
       expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
@@ -377,7 +379,7 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.isFailed ).toBe( false );
   });
 
-  it('Method showReport SHOULD set true on failed WHEN error occured and error instance is Error', () => {
+  it( 'Method loadReport SHOULD set true on failed WHEN error occured and error instance is Error', () => {
       // given
       underTest.selectedCountryCode = "ID";
       let conditions = createCampaignReportConditions( periodBase.conversionDate );
@@ -390,9 +392,10 @@ describe('CampaignReportComponent Test', () => {
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'processError' ).and.callThrough();
-
+      let doNext = () => underTest.showReport();
+      
       // when
-      underTest.showReport();
+      underTest.loadReport( doNext );
 
       // then
       expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
@@ -406,7 +409,7 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.processError ).toHaveBeenCalledWith( error );
   });
 
-  it('Method showReport SHOULD set true on failed WHEN error occured and error instance is Response and error status is 404', () => {
+  it( 'Method loadReport SHOULD set true on failed WHEN error occured and error instance is Response and error status is 404', () => {
       // given
       underTest.selectedCountryCode = "ID";
       let conditions = createCampaignReportConditions( periodBase.conversionDate );
@@ -420,9 +423,10 @@ describe('CampaignReportComponent Test', () => {
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'processError' ).and.callThrough();
-
+      let doNext = () => underTest.showReport();
+      
       // when
-      underTest.showReport();
+      underTest.loadReport( doNext );
 
       // then
       expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
@@ -436,7 +440,7 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.processError ).toHaveBeenCalledWith( response );
   });
 
-  it('Method showReport SHOULD set true on failed WHEN error occured and error instance is Response and error status is 500', () => {
+  it( 'Method loadReport SHOULD set true on failed WHEN error occured and error instance is Response and error status is 500', () => {
       // given
       underTest.selectedCountryCode = "ID";
       let conditions = createCampaignReportConditions( periodBase.conversionDate );
@@ -450,9 +454,10 @@ describe('CampaignReportComponent Test', () => {
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'processError' ).and.callThrough();
-
+      let doNext = () => underTest.showReport();
+      
       // when
-      underTest.showReport();
+      underTest.loadReport( doNext );
 
       // then
       expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
@@ -489,6 +494,30 @@ describe('CampaignReportComponent Test', () => {
           campaignReportTableColumnNames, conditions.fromDate, conditions.toDate,
           exportFileLocalizationNames.campaignReport );
       expect( underTest.summary.campaignId ).toBe( 'TOTAL:' );
+  });
+  
+  it( 'Method downloadReport SHOULD call loadReport WHEN it called', () => {
+      // give
+      spyOn( underTest, 'loadReport' ).and.stub();
+      spyOn( underTest, 'exportCampaignReportToCSV' ).and.stub();
+
+      // when
+      underTest.downloadReport();
+
+      // then
+      expect( underTest.loadReport ).toHaveBeenCalledWith( underTest.callExportCampaignReportToCSV );
+  });
+
+  it( 'Method showReport SHOULD call loadReport WHEN it called', () => {
+      // give
+      spyOn( underTest, 'loadReport' ).and.stub();
+      spyOn( underTest, 'drawTable' ).and.stub();
+
+      // when
+      underTest.showReport();
+
+      // then
+      expect( underTest.loadReport ).toHaveBeenCalledWith( underTest.callDrawTable );
   });
 
   function createCampaignReportConditions( confirmationDate: string ): CampaignReportConditions {
