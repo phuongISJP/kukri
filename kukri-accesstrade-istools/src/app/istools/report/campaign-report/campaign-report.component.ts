@@ -56,8 +56,6 @@ export class CampaignReportComponent extends DateBasedReportComponent {
 
     conversionStatuses: Checkbox[] = [];
 
-    readonly directDownload: boolean = true;
-    readonly notDirectDownload: boolean = !this.directDownload;
     callExportCampaignReportToCSV = () => this.exportCampaignReportToCSV();
     callDrawTable = () => this.drawTable();
 
