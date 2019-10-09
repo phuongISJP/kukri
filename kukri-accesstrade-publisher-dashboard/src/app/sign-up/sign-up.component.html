@@ -78,14 +78,10 @@
                 <p *ngIf="emailValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <p *ngIf="emailValidation.errors?.email" class="text-danger text-right xmedium">{{"Email is not correct" | translate}}</p>
                 <label class="control-label">{{"Password" | translate}}</label>
-                <input type="password" class="form-control" name="password" [(ngModel)]="password" #passwordValidation="ngModel" [rangeLength]="[6, 32]" required>
+                <input [type]="showPassword ? 'text' : 'password'" class="form-control" name="password" [(ngModel)]="password" #passwordValidation="ngModel" [rangeLength]="[6, 32]" required>
+                <span class="fa fa-fw fa-eye password-visibility-icon {{showPassword ? 'fa-eye-slash' : 'fa-eye'}}" (click)="togglePassword()"></span>
                 <p *ngIf="passwordValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <p *ngIf="passwordValidation.errors?.rangeLength" class="text-danger text-right xmedium">{{"Password length should be between 6 and 32" | translate}}</p>
-                <label class="control-label">{{"Retype password" | translate}}</label>
-                <input type="password" class="form-control" name="passwordConfirmation" [(ngModel)]="passwordConfirmation" #passwordConfirmationValidation="ngModel" [rangeLength]="[6, 32]" required>
-                <p *ngIf="passwordConfirmationValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                <p *ngIf="passwordConfirmationValidation.errors?.rangeLength" class="text-danger text-right xmedium">{{"Password length should be between 6 and 32" | translate}}</p>
-                <p *ngIf="!passwordConfirmationValidation.errors?.required && !passwordConfirmationValidation.errors?.rangeLength && passwordConfirmation != password" class="text-danger text-right xmedium">{{"Password does not match retyped one." | translate}}</p>
               </div>
               <div class="clearfix mt10">
                 <div class="ui-checkbox ui-checkbox-success">
@@ -97,7 +93,7 @@
               </div>
               <div class="clearfix">
                 <button type="button" class="btn btn-primary w100 mt5" (click)="signUpIndividual()"
-                  [disabled]="siteNameValidation.errors || siteUrlValidation.errors || emailValidation.errors || passwordValidation.errors || passwordConfirmationValidation.errors || !isAgreed">{{"Sign Up" | translate}}</button>
+                  [disabled]="siteNameValidation.errors || siteUrlValidation.errors || emailValidation.errors || passwordValidation.errors || !isAgreed">{{"Sign Up" | translate}}</button>
               </div>
             </form>
           </div>
@@ -126,12 +122,6 @@
                 <label class="control-label">{{"Corporate Name" | translate}}</label>
                 <input type="text" class="form-control" name="corporateName" [(ngModel)]="corporateName" #corporateNameValidation="ngModel" required>
                 <p *ngIf="corporateNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                <label class="control-label">{{"First Name" | translate}}</label>
-                <input type="text" class="form-control" name="firstName" [(ngModel)]="firstName" #firstNameValidation="ngModel" required>
-                <p *ngIf="firstNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                <label class="control-label">{{"Last Name" | translate}}</label>
-                <input type="text" class="form-control" name="lastName" [(ngModel)]="lastName" #lastNameValidation="ngModel" required>
-                <p *ngIf="lastNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <label class="control-label">{{"Site Name" | translate}}</label>
                 <input type="text" class="form-control" name="siteName" [(ngModel)]="siteName" #siteNameValidation="ngModel" required>
                 <p *ngIf="siteNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
@@ -163,14 +153,10 @@
                 <p *ngIf="emailValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <p *ngIf="emailValidation.errors?.email" class="text-danger text-right xmedium">{{"Email is not correct" | translate}}</p>
                 <label class="control-label">{{"Password" | translate}}</label>
-                <input type="password" class="form-control" name="password" [(ngModel)]="password" #passwordValidation="ngModel" [rangeLength]="[6, 32]" required>
+                <input [type]="showPassword ? 'text' : 'password'" class="form-control" name="password" [(ngModel)]="password" #passwordValidation="ngModel" [rangeLength]="[6, 32]" required>
+                <span class="fa fa-fw fa-eye password-visibility-icon {{showPassword ? 'fa-eye-slash' : 'fa-eye'}}" (click)="togglePassword()"></span>
                 <p *ngIf="passwordValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <p *ngIf="passwordValidation.errors?.rangeLength" class="text-danger text-right xmedium">{{"Password length should be between 6 and 32" | translate}}</p>
-                <label class="control-label">{{"Retype password" | translate}}</label>
-                <input type="password" class="form-control" name="passwordConfirmation" [(ngModel)]="passwordConfirmation" #passwordConfirmationValidation="ngModel" [rangeLength]="[6, 32]" required>
-                <p *ngIf="passwordConfirmationValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                <p *ngIf="passwordConfirmationValidation.errors?.rangeLength" class="text-danger text-right xmedium">{{"Password length should be between 6 and 32" | translate}}</p>
-                <p *ngIf="!passwordConfirmationValidation.errors?.required && !passwordConfirmationValidation.errors?.rangeLength && passwordConfirmation != password" class="text-danger text-right xmedium">{{"Password does not match retyped one." | translate}}</p>
               </div>
               <div class="clearfix mt10">
                 <div class="ui-checkbox ui-checkbox-success">
@@ -182,7 +168,7 @@
               </div>
               <div class="clearfix">
                 <button type="button" class="btn btn-primary w100 mt5" (click)="signUpCorporation()"
-                  [disabled]="corporateNameValidation.errors || firstNameValidation.errors || lastNameValidation.errors || siteNameValidation.errors || siteUrlValidation.errors || emailValidation.errors || passwordValidation.errors || passwordConfirmationValidation.errors || !isAgreed">{{"Sign Up" | translate}}</button>
+                  [disabled]="corporateNameValidation.errors || siteNameValidation.errors || siteUrlValidation.errors || emailValidation.errors || passwordValidation.errors || !isAgreed">{{"Sign Up" | translate}}</button>
               </div>
             </form>
           </div>

@@ -32,6 +32,7 @@ export class SignUpComponent {
     fullSiteUrl: string = '';
     httpUrlScheme: string = SCHEME_HTTP;
     httpsUrlScheme: string = SCHEME_HTTPS;
+    showPassword: boolean;
     
     constructor( private router: Router,
                  private route: ActivatedRoute,
@@ -177,5 +178,9 @@ export class SignUpComponent {
             this.siteUrlScheme = SCHEME_HTTPS;
         }
         this.fullSiteUrl = this.siteUrlScheme + this.siteUrl;
+    }
+    
+    togglePassword(){
+        this.showPassword = ! this.showPassword;
     }
 }
