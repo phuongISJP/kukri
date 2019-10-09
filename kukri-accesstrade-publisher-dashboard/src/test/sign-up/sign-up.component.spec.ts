@@ -351,6 +351,7 @@ describe( 'SignUpComponent Test', () => {
         // given
         const siteName = 'test site name';
         underTest.siteName = siteName;
+        underTest.isValidFullSiteUrl = true;
         underTest.fullSiteUrl = 'http://www.test.com/test/01?test'
 
         // when
@@ -364,6 +365,7 @@ describe( 'SignUpComponent Test', () => {
         // given
         const siteName = '';
         underTest.siteName = siteName;
+        underTest.isValidFullSiteUrl = false;
         underTest.fullSiteUrl = 'http://testurl'
 
         // when
@@ -376,6 +378,7 @@ describe( 'SignUpComponent Test', () => {
     it( 'Method updateSiteName SHOULD set correct value to site name and last WHEN site name is empty and full site url is valid and contains www', () => {
         // given
         underTest.siteName = '';
+        underTest.isValidFullSiteUrl = true;
         underTest.fullSiteUrl = 'http://www.test.com/pass1/pass2';
         const expected = 'Test Pass1 Pass2';
 
@@ -389,6 +392,7 @@ describe( 'SignUpComponent Test', () => {
     it( 'Method updateSiteName SHOULD set correct value to site name WHEN site name is empty and full site url is valid and contains port number', () => {
         // given
         underTest.siteName = '';
+        underTest.isValidFullSiteUrl = true;
         underTest.fullSiteUrl = 'http://test-2.test-3.ne.jp:8080/pass1/pass2?param1=value1&param2=value2';
         const expected = 'Test-2 Test-3 Ne Pass1 Pass2';
 

@@ -1,13 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CustomValidators } from 'ng2-validation';
-import { 
-    agencyIdParam,
-    termsOfServiceUrl,
-    publisherRegistrationCampaign,
-    SCHEME_HTTP,
-    SCHEME_HTTPS,
-    REGEXP_URL } from '../shared/constants';
+import { agencyIdParam, termsOfServiceUrl, publisherRegistrationCampaign, SCHEME_HTTP, SCHEME_HTTPS, } from '../shared/constants';
 import { Country, TrackingDetails, SignUpCorporation, SignUpIndividual } from '../shared/models';
 import { AuthService, StringService } from '../shared/services';
 import { CountryService } from '../shared/services/account-settings';
@@ -39,7 +33,8 @@ export class SignUpComponent {
     fullSiteUrl: string = '';
     httpUrlScheme: string = SCHEME_HTTP;
     httpsUrlScheme: string = SCHEME_HTTPS;
-    
+    isValidFullSiteUrl: boolean = false;
+
     constructor( private router: Router,
                  private route: ActivatedRoute,
                  private stringService: StringService,
@@ -187,18 +182,22 @@ export class SignUpComponent {
     }
 
     updateSiteName() {
-        if ( !this.siteName && REGEXP_URL.test(this.fullSiteUrl) ) {
-            var url = new URL(this.fullSiteUrl);
-            var hostNames = url.hostname
+        if ( !this.siteName && this.isValidFullSiteUrl ) {
+            let url = new URL(this.fullSiteUrl);
+            let hostNames = url.hostname
                     .replace( /.([^.]*)$/g, '' )
                     .replace( /w+[.]/g, '' )
                     .split( '.' );
-            var pathNames = url.pathname.slice( 1 ).split( '/' );
-            var siteNames = hostNames.concat(pathNames);
+            let pathNames = url.pathname.slice( 1 ).split( '/' );
+            let siteNames = hostNames.concat(pathNames);
             siteNames.forEach(function( value, index ){
                 siteNames[index] = value.charAt( 0 ).toUpperCase() + value.slice( 1 ).toLowerCase();
             });
             this.siteName = siteNames.join(" ");
         }
+    }
+
+    setValidFullSiteUrl(isValidFullSiteUrl: boolean) {
+        this.isValidFullSiteUrl = isValidFullSiteUrl;
     }
 }

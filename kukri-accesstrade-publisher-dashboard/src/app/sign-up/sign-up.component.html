@@ -64,7 +64,7 @@
                     </ul>
                   </div>
                   <div class = "col-xs-8 pdl0">
-                    <input type="text" [class.ng-invalid]="siteUrlValidation.errors?.required || fullSiteUrlValidation.errors?.url" class="form-control" name="siteUrl" [(ngModel)]="siteUrl" (keyup)="updateSiteUrl()" (blur)="updateSiteName()" #siteUrlValidation="ngModel" required>
+                    <input type="text" [class.ng-invalid]="siteUrlValidation.errors?.required || fullSiteUrlValidation.errors?.url" class="form-control" name="siteUrl" [(ngModel)]="siteUrl" (keyup)="updateSiteUrl()" (blur)="setValidFullSiteUrl(!fullSiteUrlValidation.errors?.url); updateSiteName();" #siteUrlValidation="ngModel" required>
                     <input type="url" class="hidden form-control" name="fullSiteUrl" [(ngModel)]="fullSiteUrl" #fullSiteUrlValidation="ngModel" url>
                   </div>
                 </div>
@@ -149,7 +149,7 @@
                     </ul>
                   </div>
                   <div class = "col-xs-8 pdl0">
-                    <input type="text" class="form-control" [class.ng-invalid]="siteUrlValidation.errors?.required || fullSiteUrlValidation.errors?.url" name="siteUrl" [(ngModel)]="siteUrl" (keyup)="updateSiteUrl()" (blur)="updateSiteName()" #siteUrlValidation="ngModel" required>
+                    <input type="text" class="form-control" [class.ng-invalid]="siteUrlValidation.errors?.required || fullSiteUrlValidation.errors?.url" name="siteUrl" [(ngModel)]="siteUrl" (keyup)="updateSiteUrl()" (blur)="setValidFullSiteUrl(!fullSiteUrlValidation.errors?.url); updateSiteName();" #siteUrlValidation="ngModel" required>
                     <input type="url" class="hidden form-control" name="fullSiteUrl" [(ngModel)]="fullSiteUrl" #fullSiteUrlValidation="ngModel" url>
                   </div>
                 </div>
