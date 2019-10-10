@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { agencyIdParam, termsOfServiceUrl, publisherRegistrationCampaign, SCHEME_HTTP, SCHEME_HTTPS } from '../shared/constants';
+import { CustomValidators } from 'ng2-validation';
+import { agencyIdParam, termsOfServiceUrl, publisherRegistrationCampaign, SCHEME_HTTP, SCHEME_HTTPS, } from '../shared/constants';
 import { Country, TrackingDetails, SignUpCorporation, SignUpIndividual } from '../shared/models';
 import { AuthService, StringService } from '../shared/services';
 import { CountryService } from '../shared/services/account-settings';
@@ -32,7 +33,8 @@ export class SignUpComponent {
     fullSiteUrl: string = '';
     httpUrlScheme: string = SCHEME_HTTP;
     httpsUrlScheme: string = SCHEME_HTTPS;
-    
+    isFullSiteUrlValid: boolean = false;
+
     constructor( private router: Router,
                  private route: ActivatedRoute,
                  private stringService: StringService,
@@ -177,5 +179,24 @@ export class SignUpComponent {
             this.siteUrlScheme = SCHEME_HTTPS;
         }
         this.fullSiteUrl = this.siteUrlScheme + this.siteUrl;
+    }
+
+    updateSiteName() {
+        if ( !this.siteName && this.isFullSiteUrlValid ) {
+            let url = new URL(this.fullSiteUrl);
+            let hostNames = url.hostname
+                    .replace( /.([^.]*)$/g, '' )
+                    .replace( /w+[.]/g, '' )
+                    .split( '.' );
+            let pathNames = url.pathname.slice( 1 ).split( '/' );
+            let siteNames = hostNames.concat(pathNames);
+            this.siteName = siteNames.map(siteName =>
+                    siteName.charAt( 0 ).toUpperCase() + siteName.slice( 1 ).toLowerCase())
+                    .join(" ").trim();
+        }
+    }
+
+    setValidFullSiteUrl(isFullSiteUrlValid: boolean) {
+        this.isFullSiteUrlValid = isFullSiteUrlValid;
     }
 }
