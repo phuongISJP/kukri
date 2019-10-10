@@ -33,7 +33,7 @@ export class SignUpComponent {
     fullSiteUrl: string = '';
     httpUrlScheme: string = SCHEME_HTTP;
     httpsUrlScheme: string = SCHEME_HTTPS;
-    isValidFullSiteUrl: boolean = false;
+    isFullSiteUrlValid: boolean = false;
 
     constructor( private router: Router,
                  private route: ActivatedRoute,
@@ -182,7 +182,7 @@ export class SignUpComponent {
     }
 
     updateSiteName() {
-        if ( !this.siteName && this.isValidFullSiteUrl ) {
+        if ( !this.siteName && this.isFullSiteUrlValid ) {
             let url = new URL(this.fullSiteUrl);
             let hostNames = url.hostname
                     .replace( /.([^.]*)$/g, '' )
@@ -196,7 +196,7 @@ export class SignUpComponent {
         }
     }
 
-    setValidFullSiteUrl(isValidFullSiteUrl: boolean) {
-        this.isValidFullSiteUrl = isValidFullSiteUrl;
+    setValidFullSiteUrl(isFullSiteUrlValid: boolean) {
+        this.isFullSiteUrlValid = isFullSiteUrlValid;
     }
 }
