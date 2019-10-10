@@ -190,10 +190,9 @@ export class SignUpComponent {
                     .split( '.' );
             let pathNames = url.pathname.slice( 1 ).split( '/' );
             let siteNames = hostNames.concat(pathNames);
-            siteNames.forEach(function( value, index ){
-                siteNames[index] = value.charAt( 0 ).toUpperCase() + value.slice( 1 ).toLowerCase();
-            });
-            this.siteName = siteNames.join(" ");
+            this.siteName = siteNames.map(siteName =>
+                    siteName.charAt( 0 ).toUpperCase() + siteName.slice( 1 ).toLowerCase())
+                    .join(" ").trim();
         }
     }
 
