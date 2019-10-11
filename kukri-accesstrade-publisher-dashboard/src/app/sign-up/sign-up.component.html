@@ -78,7 +78,7 @@
                 <p *ngIf="emailValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <p *ngIf="emailValidation.errors?.email" class="text-danger text-right xmedium">{{"Email is not correct" | translate}}</p>
                 <label class="control-label">{{"Password" | translate}}</label>
-                <input [type]="showPassword ? 'text' : 'password'" class="form-control" name="password" [(ngModel)]="password" #passwordValidation="ngModel" [rangeLength]="[6, 32]" required>
+                <input [type]="showPassword ? 'text' : 'password'" class="form-control pr30" name="password" [(ngModel)]="password" #passwordValidation="ngModel" [rangeLength]="[6, 32]" required>
                 <span class="fa fa-fw fa-eye password-visibility-icon {{showPassword ? 'fa-eye-slash' : 'fa-eye'}}" (click)="togglePassword()"></span>
                 <p *ngIf="passwordValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <p *ngIf="passwordValidation.errors?.rangeLength" class="text-danger text-right xmedium">{{"Password length should be between 6 and 32" | translate}}</p>
@@ -153,7 +153,7 @@
                 <p *ngIf="emailValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <p *ngIf="emailValidation.errors?.email" class="text-danger text-right xmedium">{{"Email is not correct" | translate}}</p>
                 <label class="control-label">{{"Password" | translate}}</label>
-                <input [type]="showPassword ? 'text' : 'password'" class="form-control" name="password" [(ngModel)]="password" #passwordValidation="ngModel" [rangeLength]="[6, 32]" required>
+                <input [type]="showPassword ? 'text' : 'password'" class="form-control pr30" name="password" [(ngModel)]="password" #passwordValidation="ngModel" [rangeLength]="[6, 32]" required>
                 <span class="fa fa-fw fa-eye password-visibility-icon {{showPassword ? 'fa-eye-slash' : 'fa-eye'}}" (click)="togglePassword()"></span>
                 <p *ngIf="passwordValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <p *ngIf="passwordValidation.errors?.rangeLength" class="text-danger text-right xmedium">{{"Password length should be between 6 and 32" | translate}}</p>

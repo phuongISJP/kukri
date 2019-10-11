@@ -201,7 +201,7 @@ export class SignUpComponent {
         this.isFullSiteUrlValid = isFullSiteUrlValid;
     }
 
-    togglePassword(){
-        this.showPassword = ! this.showPassword;
+    togglePassword() {
+        this.showPassword = !this.showPassword;
     }
 }

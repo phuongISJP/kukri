@@ -614,11 +614,13 @@ pre.pre-wrapped {
     cursor: pointer;
 }
 
+.pr30 {
+  padding-right: 30px !important;
+}
+
 .password-visibility-icon {
   font-size: 20px;
+  max-width: 30px;
   float: right;
-  margin-left: -50px;
   margin-top: -35px;
-  position: relative;
-  z-index: 2;
 }
