@@ -14,8 +14,6 @@ import { env } from '../../environments/environment';
 
 export class SignUpComponent {
     corporateName: string = '';
-    lastName: string = '';
-    firstName: string = '';
     siteName: string = '';
     siteUrl: string = '';
     email: string = '';
@@ -71,8 +69,6 @@ export class SignUpComponent {
 
         let account: SignUpCorporation = new SignUpCorporation();
         account.corporateName = this.corporateName;
-        account.lastName = this.lastName;
-        account.firstName = this.firstName;
         account.siteName = this.siteName;
         account.siteUrl = this.fullSiteUrl;
         account.email = this.email;
