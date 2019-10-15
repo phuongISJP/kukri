@@ -94,9 +94,15 @@
 .pd5 {
   padding: 5px;
 }
+
 .pdr0 {
   padding-right: 0 !important;
 }
+
+.pdr30 {
+  padding-right: 30px !important;
+}
+
 .pdl0 {
   padding-left: 0 !important;
 }
