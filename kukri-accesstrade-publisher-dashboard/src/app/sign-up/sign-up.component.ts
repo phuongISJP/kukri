@@ -14,8 +14,6 @@ import { env } from '../../environments/environment';
 
 export class SignUpComponent {
     corporateName: string = '';
-    lastName: string = '';
-    firstName: string = '';
     siteName: string = '';
     siteUrl: string = '';
     email: string = '';
@@ -34,6 +32,7 @@ export class SignUpComponent {
     httpUrlScheme: string = SCHEME_HTTP;
     httpsUrlScheme: string = SCHEME_HTTPS;
     isFullSiteUrlValid: boolean = false;
+    showPassword: boolean;
 
     constructor( private router: Router,
                  private route: ActivatedRoute,
@@ -70,8 +69,6 @@ export class SignUpComponent {
 
         let account: SignUpCorporation = new SignUpCorporation();
         account.corporateName = this.corporateName;
-        account.lastName = this.lastName;
-        account.firstName = this.firstName;
         account.siteName = this.siteName;
         account.siteUrl = this.fullSiteUrl;
         account.email = this.email;
@@ -198,5 +195,9 @@ export class SignUpComponent {
 
     setValidFullSiteUrl(isFullSiteUrlValid: boolean) {
         this.isFullSiteUrlValid = isFullSiteUrlValid;
+    }
+
+    togglePassword() {
+        this.showPassword = !this.showPassword;
     }
 }

@@ -405,8 +405,6 @@ describe( 'SignUpComponent Test', () => {
 
     function setUpSignUpCorporation() {
         underTest.corporateName = 'corporateName';
-        underTest.lastName = 'lastName';
-        underTest.firstName = 'firstName';
         underTest.siteName = 'siteName';
         underTest.siteUrl = 'siteUrl';
         underTest.email = 'email';
