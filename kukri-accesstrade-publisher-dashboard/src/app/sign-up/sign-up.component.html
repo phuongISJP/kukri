@@ -47,7 +47,7 @@
                     </div>
                   </div>
                 </div>
-                <label class="control-label">{{"Site URL" | translate}}</label>
+                <label class="control-label">{{"Publisher Site URL" | translate}}</label>
                 <div class = "row">
                   <div class = "col-xs-4 pdb0 pdr0">
                     <button class="btn btn-pink btn-block form-control no-padding" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
@@ -70,14 +70,14 @@
                 </div>
                 <p *ngIf="siteUrlValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <p *ngIf="!siteUrlValidation.errors?.required && fullSiteUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
-                <label class="control-label">{{"Site Name" | translate}}</label>
+                <label class="control-label">{{"Publisher Site Name" | translate}}</label>
                 <input type="text" class="form-control" name="siteName" [(ngModel)]="siteName" #siteNameValidation="ngModel" required>
                 <p *ngIf="siteNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <label class="control-label">{{"Email" | translate}}</label>
                 <input type="email" class="form-control" name="email" [(ngModel)]="email" #emailValidation="ngModel" email required>
                 <p *ngIf="emailValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <p *ngIf="emailValidation.errors?.email" class="text-danger text-right xmedium">{{"Email is not correct" | translate}}</p>
-                <label class="control-label">{{"Password" | translate}}</label>
+                <label class="control-label">{{"Set Password" | translate}}</label>
                 <input type="password" class="form-control" name="password" [(ngModel)]="password" #passwordValidation="ngModel" [rangeLength]="[6, 32]" required>
                 <p *ngIf="passwordValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <p *ngIf="passwordValidation.errors?.rangeLength" class="text-danger text-right xmedium">{{"Password length should be between 6 and 32" | translate}}</p>
@@ -132,7 +132,7 @@
                 <label class="control-label">{{"Last Name" | translate}}</label>
                 <input type="text" class="form-control" name="lastName" [(ngModel)]="lastName" #lastNameValidation="ngModel" required>
                 <p *ngIf="lastNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                <label class="control-label">{{"Site URL" | translate}}</label>
+                <label class="control-label">{{"Publisher Site URL" | translate}}</label>
                 <div class = "row">
                   <div class = "col-xs-4 pdb0 pdr0">
                     <button class="btn btn-pink btn-block form-control no-padding" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
@@ -155,14 +155,14 @@
                 </div>
                 <p *ngIf="siteUrlValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <p *ngIf="!siteUrlValidation.errors?.required && fullSiteUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
-                <label class="control-label">{{"Site Name" | translate}}</label>
+                <label class="control-label">{{"Publisher Site Name" | translate}}</label>
                 <input type="text" class="form-control" name="siteName" [(ngModel)]="siteName" #siteNameValidation="ngModel" required>
                 <p *ngIf="siteNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <label class="control-label">{{"Email" | translate}}</label>
                 <input type="email" class="form-control" name="email" [(ngModel)]="email" #emailValidation="ngModel" email required>
                 <p *ngIf="emailValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <p *ngIf="emailValidation.errors?.email" class="text-danger text-right xmedium">{{"Email is not correct" | translate}}</p>
-                <label class="control-label">{{"Password" | translate}}</label>
+                <label class="control-label">{{"Set Password" | translate}}</label>
                 <input type="password" class="form-control" name="password" [(ngModel)]="password" #passwordValidation="ngModel" [rangeLength]="[6, 32]" required>
                 <p *ngIf="passwordValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <p *ngIf="passwordValidation.errors?.rangeLength" class="text-danger text-right xmedium">{{"Password length should be between 6 and 32" | translate}}</p>

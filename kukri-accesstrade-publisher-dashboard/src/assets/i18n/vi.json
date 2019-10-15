@@ -78,6 +78,9 @@
   "Indonesia": "Indonesia",
   "Malaysia": "Malaysia",
   "Singapore": "Singapore",
+  "Publisher Site Name":"Tên Site",
+  "Publisher Site URL":"Site URL",
+  "Set Password":"Mật khẩu",
 
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "Khôi phục tài khoản",
@@ -238,7 +241,7 @@
   "URL": "URL",
   "Parameters": "Thông số",
   "Optional": "Tùy chọn",
-  "Postback again if conversion status changed": "Postback lại nếu trạng thái Conversion thay đổi",
+  "Send postback again if conversion status or any other conversion data is updated.": "Gửi lại postback nếu như bất kỳ thông tin nào của conversion bị thay đổi hoặc cập nhật.",
   "Enabled": "Kích hoạt",
   "Disabled": "Vô hiệu",
   "Preview": "Xem trước",
@@ -454,7 +457,7 @@
   "Total Price": "Tổng giá",
   "seqNo": "Số SEQ",
   "Session ID": "Mã Session",
-  "Sequence Number": "Mã sequence",
+  "Sequence Number": "Conversion ID",
 
   "__DAILY CREATIVE REPORT__": "daily-creative-report.component.html",
   "Daily": "Thường nhật",

@@ -78,6 +78,9 @@
   "Indonesia": "インドネシア ",
   "Malaysia": "マレーシア",
   "Singapore": "シンガポール",
+  "Publisher Site Name":"サイト名",
+  "Publisher Site URL":"サイトURL",
+  "Set Password":"パスワード",
 
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "アカウント再設定",
@@ -212,7 +215,7 @@
   "URL": "URL",
   "Parameters": "パラメーター",
   "Optional": "オプション",
-  "Postback again if conversion status changed": "成果ステータスが変更された場合に、再度ポストバックする",
+  "Send postback again if conversion status or any other conversion data is updated.": "成果承認状態またはそのた成果データが更新された場合に、再度ポストバックを送る。",
   "Enabled": "有効",
   "Disabled": "無効",
   "Preview": "プレビュー",
@@ -458,7 +461,7 @@
   "Total Price": "合計金額",
   "seqNo": "seq番号",
   "Session ID": "セッションID",
-  "Sequence Number": "シーケンスナンバー",
+  "Sequence Number": "成果ID",
 
   "__CUSTOM REPORT__": "custom-report.component.html",
   "Custom Report": "カスタムレポート",

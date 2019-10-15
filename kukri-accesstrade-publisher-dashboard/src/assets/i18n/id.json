@@ -78,7 +78,10 @@
   "Indonesia": "Indonesia",
   "Malaysia": "Malaysia",
   "Singapore": "Singapura",
-
+  "Publisher Site Name":"Nama Site",
+  "Publisher Site URL":"URL Site",
+  "Set Password":"Password",
+  
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "Recovery Akun",
   "Already have a recovery code?": "Sudah Punya Kode Recovery?",
@@ -238,7 +241,7 @@
   "URL": "URL",
   "Parameters": "Parameter",
   "Optional": "Optional",
-  "Postback again if conversion status changed": "Lakukan Postback kembali apabila status konversi berubah",
+  "Send postback again if conversion status or any other conversion data is updated.": "Kita akan mengirim ulang data postback, apabila ada update perubahan status atau data dari masing-masing konversi.",
   "Enabled": "Aktifkan",
   "Disabled": "Nonaktifkan",
   "Preview": "Preview",
@@ -453,7 +456,7 @@
   "Total Price": "Harga Total",
   "seqNo": "Nomor Urutan",
   "Session ID": "SessionID",
-  "Sequence Number": "Nomor Urutan",
+  "Sequence Number": "Id Konversi",
 
   "__DAILY CREATIVE REPORT__": "daily-creative-report.component.html",
   "Daily": "Harian",
