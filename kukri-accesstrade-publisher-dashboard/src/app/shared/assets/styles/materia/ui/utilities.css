@@ -94,6 +94,24 @@
 .pd5 {
   padding: 5px;
 }
+
+.pdr0 {
+  padding-right: 0 !important;
+}
+
+.pdr30 {
+  padding-right: 30px !important;
+}
+
+.pdl0 {
+  padding-left: 0 !important;
+}
+.pdt0 {
+  padding-top: 0 !important;
+}
+.pdb0 {
+  padding-bottom: 0 !important;
+}
 .resize-none {
   resize: none;
 }

@@ -56,6 +56,9 @@ export class CampaignReportComponent extends DateBasedReportComponent {
 
     conversionStatuses: Checkbox[] = [];
 
+    callExportCampaignReportToCSV = () => this.exportCampaignReportToCSV();
+    callDrawTable = () => this.drawTable();
+
     constructor(
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
@@ -95,8 +98,16 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         this.loadCampaignTypes();
         this.loadCampaignStatuses();
     }
+    
+    downloadReport(): void {
+        this.loadReport( this.callExportCampaignReportToCSV );
+    }
 
     showReport(): void {
+        this.loadReport( this.callDrawTable );
+    }
+
+    loadReport( doNext ): void {
         this.isLoading = true;
         this.isFailed = false;
 
@@ -118,14 +129,14 @@ export class CampaignReportComponent extends DateBasedReportComponent {
             this.campaignReportTableColumnNames = campaignReportTableColumnNamesByConfirmationDate;
         }
 
-        this.reportService.getCampaignReport( this.conditions, this.findZoneId() ).subscribe (
+        this.reportService.getCampaignReport( this.conditions, this.findZoneId() ).subscribe(
             ( campaignReport: CampaignReport ) => {
                 this.reportItems = campaignReport.reportItems;
                 this.summary = campaignReport.summary;
                 this.currencyCode = campaignReport.currency;
                 this.isLoading = false;
 
-                this.drawTable();
+                doNext();
             },
             error => {
                 this.reportItems = [];

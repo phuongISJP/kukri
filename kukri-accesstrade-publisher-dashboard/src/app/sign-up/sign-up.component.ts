@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { agencyIdParam, termsOfServiceUrl, publisherRegistrationCampaign } from '../shared/constants';
+import { CustomValidators } from 'ng2-validation';
+import { agencyIdParam, termsOfServiceUrl, publisherRegistrationCampaign, SCHEME_HTTP, SCHEME_HTTPS, } from '../shared/constants';
 import { Country, TrackingDetails, SignUpCorporation, SignUpIndividual } from '../shared/models';
 import { AuthService, StringService } from '../shared/services';
 import { CountryService } from '../shared/services/account-settings';
@@ -13,8 +14,6 @@ import { env } from '../../environments/environment';
 
 export class SignUpComponent {
     corporateName: string = '';
-    lastName: string = '';
-    firstName: string = '';
     siteName: string = '';
     siteUrl: string = '';
     email: string = '';
@@ -26,9 +25,14 @@ export class SignUpComponent {
     countryCodeByLocale: string = env.findCountryCodeByLocale();
     countries: Country[] = [];
     isCountryParameterCorrect: boolean = false;
-
+    siteUrlScheme: string = SCHEME_HTTPS;
     isLoading: boolean = false;
     isFailed: boolean = false;
+    fullSiteUrl: string = '';
+    httpUrlScheme: string = SCHEME_HTTP;
+    httpsUrlScheme: string = SCHEME_HTTPS;
+    isFullSiteUrlValid: boolean = false;
+    showPassword: boolean;
 
     constructor( private router: Router,
                  private route: ActivatedRoute,
@@ -65,10 +69,8 @@ export class SignUpComponent {
 
         let account: SignUpCorporation = new SignUpCorporation();
         account.corporateName = this.corporateName;
-        account.lastName = this.lastName;
-        account.firstName = this.firstName;
         account.siteName = this.siteName;
-        account.siteUrl = this.siteUrl;
+        account.siteUrl = this.fullSiteUrl;
         account.email = this.email;
         account.password = this.stringService.hashMd5( this.password );
         account.agencyId = this.getAgencyId();
@@ -91,7 +93,7 @@ export class SignUpComponent {
 
         let account: SignUpIndividual = new SignUpIndividual();
         account.siteName = this.siteName;
-        account.siteUrl = this.siteUrl;
+        account.siteUrl = this.siteUrlScheme + this.siteUrl;
         account.email = this.email;
         account.password = this.stringService.hashMd5( this.password );
         account.agencyId = this.getAgencyId();
@@ -157,5 +159,45 @@ export class SignUpComponent {
             const e = document.getElementsByTagName( 'script' )[0];
             e.parentNode.insertBefore( s, e );
         }
+    }
+    
+    setSiteUrlScheme( selectedProtocol: string ) {
+        this.siteUrlScheme = selectedProtocol;
+        this.fullSiteUrl = this.siteUrlScheme + this.siteUrl
+    }
+    
+    updateSiteUrl() {
+        this.siteUrl = this.siteUrl.toLowerCase();
+        if ( this.siteUrl.startsWith( SCHEME_HTTP ) ) {
+            this.siteUrl = this.siteUrl.replace( SCHEME_HTTP, '' );
+            this.siteUrlScheme = SCHEME_HTTP;
+        } else if ( this.siteUrl.startsWith( SCHEME_HTTPS ) ) {
+            this.siteUrl = this.siteUrl.replace( SCHEME_HTTPS, '' );
+            this.siteUrlScheme = SCHEME_HTTPS;
+        }
+        this.fullSiteUrl = this.siteUrlScheme + this.siteUrl;
+    }
+
+    updateSiteName() {
+        if ( !this.siteName && this.isFullSiteUrlValid ) {
+            let url = new URL(this.fullSiteUrl);
+            let hostNames = url.hostname
+                    .replace( /.([^.]*)$/g, '' )
+                    .replace( /w+[.]/g, '' )
+                    .split( '.' );
+            let pathNames = url.pathname.slice( 1 ).split( '/' );
+            let siteNames = hostNames.concat(pathNames);
+            this.siteName = siteNames.map(siteName =>
+                    siteName.charAt( 0 ).toUpperCase() + siteName.slice( 1 ).toLowerCase())
+                    .join(" ").trim();
+        }
+    }
+
+    setValidFullSiteUrl(isFullSiteUrlValid: boolean) {
+        this.isFullSiteUrlValid = isFullSiteUrlValid;
+    }
+
+    togglePassword() {
+        this.showPassword = !this.showPassword;
     }
 }

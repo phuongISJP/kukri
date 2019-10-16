@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 import { Response } from "@angular/http";
 import { env } from '../../../../../../environments/environment';
 import { localStorageName } from "../../../../../shared/constants/";
-import { Campaign, PopupConfiguration } from '../../../../../shared/models';
-import { CampaignService, SiteService, LocalStorageService, CountryService } from '../../../../../shared/services';
+import { Campaign, PopupConfiguration, QuickLink } from '../../../../../shared/models';
+import { CampaignService, SiteService, LocalStorageService, CountryService, CreativeService } from '../../../../../shared/services';
 import {
     affiliationStatus,
     budgetType,
@@ -29,9 +29,13 @@ export class ShowCampaignDetailsComponent {
     isApplicationConfirmationPopupAllowed: boolean;
     applicationConfirmationPopupConfiguration: PopupConfiguration;
     currencyCode: string;
+    quickLinkUrl: string;
+    alertFailSwitch: boolean;
+    alertCopiedSwitch: boolean;
 
     constructor( private campaignService: CampaignService, private siteService: SiteService,
-            private localStorageService: LocalStorageService, private countryService: CountryService) {
+            private localStorageService: LocalStorageService, private countryService: CountryService,
+            private creativeService: CreativeService) {
     }
 
     ngOnInit() {
@@ -46,6 +50,17 @@ export class ShowCampaignDetailsComponent {
                 this.removeCategoryRewardWithoutName();
                 this.setCurrency();
                 this.isLoading = false;
+                if ( campaign.affiliationStatus == affiliationStatus.approved ) {
+                    this.isLoading = true;
+                    this.creativeService.getQuickLink( this.siteService.getCurrentSiteId(), this.campaignId )
+                        .subscribe(( quickLink: QuickLink ) => {
+                            this.quickLinkUrl = quickLink.affiliateLink;
+                            this.isLoading = false;
+                        }, error => {
+                            this.isFailed = true;
+                            this.isLoading = false;
+                        });
+                }
             }, error => {
                 this.isFailed = true;
                 this.isLoading = false;
@@ -129,5 +144,21 @@ export class ShowCampaignDetailsComponent {
                 this.currencyCode = currency;
             }
         );
+    }
+
+    onCopy( isCopied: boolean ) {
+        if ( isCopied ) {
+            this.showCopiedAlert();
+        } else {
+            this.showFailedAlert();
+        }
+    }
+
+    showFailedAlert(){
+        this.alertFailSwitch = !this.alertFailSwitch;
+    }
+
+    showCopiedAlert(){
+        this.alertCopiedSwitch = !this.alertCopiedSwitch;
     }
 }
