@@ -103,11 +103,7 @@
 
   "___ACTIVATE ACCOUNT___": "activate-account.component.html",
   "Activate Publisher Account": "Akun publisher aktif",
-  "Activation code is not correct or expired.": "Kode aktivasi tidak benar atau telah habis masa berlakunya",
-  "An activation code has been sent to your email.": "Kode aktivasi telah dikirim ke email anda",
-  "Please enter it in the field below.": "Masukan dibawah ini",
-  "Activation Code": "Kode Aktivasi",
-  "Activate": "Aktifkan",
+  "Activation link is not correct or expired.": "Tautan aktivasi salah atau habis masa berlaku.",
   "Your account is activated!": "Akun anda telah diaktivasi",
 
   "__TOP__": "top.component.html",

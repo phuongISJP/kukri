@@ -103,11 +103,7 @@
 
   "___ACTIVATE ACCOUNT___": "activate-account.component.html",
   "Activate Publisher Account": "เปิดใช้งานบัญชีพับบลิชเชอร์",
-  "Activation code is not correct or expired.": "รหัสเปิดใช้งานไม่ถูกต้อง หรือหมดอายุ",
-  "An activation code has been sent to your email.": "รหัสเปิดใช้งานได้ถูกส่งไปยังอีเมล์ของท่านแล้ว",
-  "Please enter it in the field below.": "โปรดกรอกลงในช่องด้านล่าง",
-  "Activation Code": "รหัสเปิดใช้งาน",
-  "Activate": "เปิดใช้งาน",
+  "Activation link is not correct or expired.": "ลิงค์สำหรับเปิดใช้งานไม่ถูกต้อง หรือหมดอายุแล้ว.",
   "Your account is activated!": "บัญชีของคุณพร้อมใช้งานแล้ว",
 
   "__TOP__": "top.component.html",

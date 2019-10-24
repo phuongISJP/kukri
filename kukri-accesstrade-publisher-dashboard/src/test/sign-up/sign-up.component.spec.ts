@@ -413,6 +413,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.siteUrlScheme = 'siteUrlScheme';
         spyOn( mockStringService, 'hashMd5' ).and.returnValue( 'password' );
         spyOn( underTest, 'getAgencyId' ).and.returnValue( 'agencyId' );
+        spyOn( underTest, 'getPublisherDashboardUrl' ).and.returnValue( 'http://localhost:4200' );
     }
 
     function setUpSignUpIndividual() {
@@ -424,6 +425,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.siteUrlScheme = 'siteUrlScheme';
         spyOn( mockStringService, 'hashMd5' ).and.returnValue( 'password' );
         spyOn( underTest, 'getAgencyId' ).and.returnValue( 'agencyId' );
+        spyOn( underTest, 'getPublisherDashboardUrl' ).and.returnValue( 'http://localhost:4200' );
     }
 });
 

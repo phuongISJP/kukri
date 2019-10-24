@@ -3,23 +3,26 @@ import { Component } from '@angular/core';
 import { AuthService, CampaignService } from '../../shared/services';
 import { ActivatedAccount, TrackingDetails } from '../../shared/models';
 import { publisherRegistrationCampaign } from '../../shared/constants';
+import { ActivatedRoute, Params } from '@angular/router';
 
 @Component( {
     templateUrl: 'activate-account.component.html'
 })
-
 export class ActivateAccountComponent {
     activationCode: string = '';
-
+    
     isLoading: boolean = false;
-    isFailed: boolean = false;
     isActivated: boolean = false;
 
-    constructor( private authService: AuthService, private campaignService: CampaignService ) {}
+    constructor( private authService: AuthService, private campaignService: CampaignService, private route: ActivatedRoute ) {}
+
+    ngOnInit() {
+        this.activationCode = this.getActivateCode();
+        this.activate();
+    }
 
     activate() {
         this.isLoading = true;
-        this.isFailed = false;
 
         this.authService.activate( this.activationCode ).subscribe(
             ( activatedAccount: ActivatedAccount ) => {
@@ -28,12 +31,11 @@ export class ActivateAccountComponent {
                 this.trackPublisherRegistrationCampaignConversion( activatedAccount );
             },
             error => {
-                this.isFailed = true;
                 this.isLoading = false;
             }
         );
     }
-
+    
     trackPublisherRegistrationCampaignConversion( activatedAccount: ActivatedAccount ) {
         this.campaignService.getEnabledConversionTrackingDetails( activatedAccount.countryCode,
                 publisherRegistrationCampaign ).subscribe(
@@ -61,5 +63,9 @@ export class ActivateAccountComponent {
             const e = document.getElementsByTagName( 'script' )[0];
             e.parentNode.insertBefore( s, e );
         }
+    }
+    
+    getActivateCode(): string{
+        return this.route.snapshot.queryParams["ActivateCode"];
     }
 }

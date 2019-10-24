@@ -75,6 +75,7 @@ export class SignUpComponent {
         account.password = this.stringService.hashMd5( this.password );
         account.agencyId = this.getAgencyId();
         account.countryCode = this.selectedCountryCode;
+        account.publisherDashboardUrl = this.getPublisherDashboardUrl();
 
         this.authService.signUpCorporation( account ).subscribe(
             ( isSignedUp: boolean ) => {
@@ -98,6 +99,7 @@ export class SignUpComponent {
         account.password = this.stringService.hashMd5( this.password );
         account.agencyId = this.getAgencyId();
         account.countryCode = this.selectedCountryCode;
+        account.publisherDashboardUrl = this.getPublisherDashboardUrl();
 
         this.authService.signUpIndividual( account ).subscribe(
             ( isSignedUp: boolean ) => {
@@ -199,5 +201,9 @@ export class SignUpComponent {
 
     togglePassword() {
         this.showPassword = !this.showPassword;
+    }
+    
+    getPublisherDashboardUrl(): string {
+        return location.protocol + "//" + location.host;
     }
 }
