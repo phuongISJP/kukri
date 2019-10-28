@@ -7,6 +7,11 @@ import { AuthService, StringService } from '../shared/services';
 import { CountryService } from '../shared/services/account-settings';
 import { CampaignService } from '../shared/services/campaigns';
 import { env } from '../../environments/environment';
+import { LocalStorageService } from "../shared/services/common/local-storage.service";
+import { LocalizationService } from "../shared/services/common/localization.service";
+import { localStorageName } from "../shared/constants/local-storage";
+import { defaultLanguageByCountryCode } from "../shared/constants/common";
+import { Item } from "../shared/models/common/item.model";
 
 @Component( {
     templateUrl: 'sign-up.component.html'
@@ -39,10 +44,13 @@ export class SignUpComponent {
                  private stringService: StringService,
                  private authService: AuthService,
                  private countryService: CountryService,
-                 private campaignService: CampaignService ) {
+                 private campaignService: CampaignService,
+                 private localStorageService: LocalStorageService,
+                 private localizationService: LocalizationService) {
     }
 
     ngOnInit() {
+        this.setLanguageBaseOnCountryCode();
         if ( this.isCountrySelectionEnabled ) {
             this.isLoading = true;
             this.countryService.getActiveCountries().subscribe(
@@ -199,5 +207,18 @@ export class SignUpComponent {
 
     togglePassword() {
         this.showPassword = !this.showPassword;
+    }
+
+    getParameter( parameterName: string ): string {
+        return this.route.snapshot.queryParams[parameterName];
+    }
+
+    setLanguageBaseOnCountryCode() {
+        let countryCode: string = this.getParameter( 'country' );
+        let defaultLanguageItem: Item = defaultLanguageByCountryCode.find( item => item.name === countryCode );
+        if ( defaultLanguageItem ) {
+            this.localStorageService.setItem( localStorageName.locale, defaultLanguageItem.value );
+            this.localizationService.init();
+        }
     }
 }
