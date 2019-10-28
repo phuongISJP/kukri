@@ -9,22 +9,19 @@ import { ActivatedRoute, Params } from '@angular/router';
     templateUrl: 'activate-account.component.html'
 })
 export class ActivateAccountComponent {
-    activationCode: string = '';
-    
     isLoading: boolean = false;
     isActivated: boolean = false;
 
     constructor( private authService: AuthService, private campaignService: CampaignService, private route: ActivatedRoute ) {}
 
     ngOnInit() {
-        this.activationCode = this.getActivateCode();
         this.activate();
     }
 
     activate() {
         this.isLoading = true;
-
-        this.authService.activate( this.activationCode ).subscribe(
+        let activationCode: string = this.getActivateCode();
+        this.authService.activate( activationCode ).subscribe(
             ( activatedAccount: ActivatedAccount ) => {
                 this.isActivated = true;
                 this.isLoading = false;

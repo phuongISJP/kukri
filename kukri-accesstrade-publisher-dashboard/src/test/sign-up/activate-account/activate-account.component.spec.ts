@@ -52,21 +52,20 @@ describe( 'ActivateAccountComponent Test', () => {
 
     it( 'Method ngOnInit SHOULD call activate and set correct ActivateCode data WHEN it called', () => {
         // given
-        const encryptedActivateCode: string = 'encryptedActivateCode';
-        spyOn( underTest, 'getActivateCode' ).and.returnValue( encryptedActivateCode );
         spyOn( underTest, 'activate' ).and.stub();
 
         //when
         underTest.ngOnInit();
 
         //then
-        expect( underTest.activationCode ).toEqual( encryptedActivateCode );
         expect( underTest.activate ).toHaveBeenCalled();
     });
 
     it( 'Method activate SHOULD execute activate and call trackPublisherRegistrationCampaignConversion WHEN account is activated successfully', () => {
         // given
         const isActivated: boolean = true;
+        const encryptedActivateCode: string = 'encryptedActivateCode';
+        spyOn( underTest, 'getActivateCode' ).and.returnValue( encryptedActivateCode );
         spyOn( mockAuthService, 'activate' ).and.returnValue( Observable.of( isActivated ) );
         spyOn( underTest, 'trackPublisherRegistrationCampaignConversion' ).and.stub();
 
@@ -74,6 +73,7 @@ describe( 'ActivateAccountComponent Test', () => {
         underTest.activate();
 
         // then
+        expect( underTest.getActivateCode ).toHaveBeenCalled();
         expect( underTest.isActivated ).toBe( isActivated );
         expect( underTest.trackPublisherRegistrationCampaignConversion ).toHaveBeenCalled();
     });
@@ -81,6 +81,8 @@ describe( 'ActivateAccountComponent Test', () => {
     it( 'Method activate SHOULD execute activate and not call trackPublisherRegistrationCampaignConversion WHEN account is not activated successfully', () => {
         // given
         const isActivated: boolean = false;
+        const encryptedActivateCode: string = 'encryptedActivateCode';
+        spyOn( underTest, 'getActivateCode' ).and.returnValue( encryptedActivateCode );
         spyOn( mockAuthService, 'activate' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'trackPublisherRegistrationCampaignConversion' ).and.stub();
 
@@ -88,6 +90,7 @@ describe( 'ActivateAccountComponent Test', () => {
         underTest.activate();
 
         // then
+        expect( underTest.getActivateCode ).toHaveBeenCalled();
         expect( underTest.isActivated ).toBe( isActivated );
         expect( underTest.trackPublisherRegistrationCampaignConversion ).not.toHaveBeenCalled();
     });
