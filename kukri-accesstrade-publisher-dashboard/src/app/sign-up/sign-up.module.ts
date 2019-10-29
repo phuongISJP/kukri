@@ -7,6 +7,7 @@ import { ActivateAccountModule } from './activate-account/activate-account.modul
 import { SignUpComponent } from './sign-up.component';
 import { CountryService } from '../shared/services';
 import { LanguageSwitchModule } from "../shared/modules/";
+import { QuickQuestionsModule } from './quick-questions/quick-questions.module';
 
 @NgModule({
     imports: [
@@ -14,7 +15,8 @@ import { LanguageSwitchModule } from "../shared/modules/";
         FormsModule,
         CustomFormsModule,
         ActivateAccountModule,
-        LanguageSwitchModule
+        LanguageSwitchModule,
+        QuickQuestionsModule
     ],
     providers: [CountryService],
     declarations: [SignUpComponent],
