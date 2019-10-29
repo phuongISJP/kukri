@@ -13,6 +13,8 @@ import {
 import { Router, ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
 import { Assert } from '../assert';
+import { LocalizationService } from "../../app/shared/services/common/localization.service";
+import { LocalStorageService } from "../../app/shared/services/common/local-storage.service";
 
 export class MockRouter {
     navigate(): void { }
@@ -51,6 +53,18 @@ class MockCampaignService {
     }
 }
 
+class MockLocalizationService {
+    init(){
+
+    }
+}
+
+class MockLocalStorageService {
+    setItem(name, value){
+
+    }
+}
+
 describe( 'SignUpComponent Test', () => {
     let underTest: SignUpComponent;
     let mockRouter = new MockRouter();
@@ -59,6 +73,8 @@ describe( 'SignUpComponent Test', () => {
     const mockAuthService = new MockAuthService();
     const mockCountryService = new MockCountryService();
     const mockCampaignService = new MockCampaignService();
+    const mockLocalizationService = new MockLocalizationService();
+    const mockLocalStorageService = new MockLocalStorageService();
 
     const country1: Country = new Country( "SG", "Singapore" );
     const country2: Country = new Country( "ID", "Indonesia" );
@@ -80,19 +96,22 @@ describe( 'SignUpComponent Test', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: StringService, useValue: mockStringService },
                 { provide: AuthService, useValue: mockAuthService },
-                { provide: CountryService, useValue: mockCountryService },,
-                { provide: CampaignService, useValue: mockCampaignService }
+                { provide: CountryService, useValue: mockCountryService },
+                { provide: CampaignService, useValue: mockCampaignService },
+                { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
             ]
         });
     });
 
-    beforeEach( inject( [Router, ActivatedRoute, StringService, AuthService, CountryService, CampaignService],
+    beforeEach( inject( [Router, ActivatedRoute, StringService, AuthService, CountryService, CampaignService, LocalStorageService,
+            LocalizationService],
         ( router: Router, activatedRoute: ActivatedRoute, stringService: StringService,
-            authService: AuthService, countryService: CountryService, campaignService: CampaignService
-        ) => {
+          authService: AuthService, countryService: CountryService, campaignService: CampaignService, localStorageService: LocalStorageService,
+          localizationService: LocalizationService ) => {
             underTest = new SignUpComponent( router, activatedRoute, stringService,
-                    authService, countryService, campaignService );
-            }) );
+                authService, countryService, campaignService, localStorageService, localizationService );
+        } ) );
 
     it( 'Method ngOnInit SHOULD execute getActiveCountries and set correct default country data WHEN country selection is enabled and getActiveCountries success ', () => {
         // given
@@ -100,6 +119,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.isCountrySelectionEnabled = true;
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( activeCountriesObservable );
         spyOn( underTest, 'setCountryCodeByParameter' ).and.stub();
+        spyOn( underTest, 'setLanguageBaseOnCountryCode' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -109,6 +129,7 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isFailed ).toBe( false );
         expect( underTest.setCountryCodeByParameter ).toHaveBeenCalled();
+        expect( underTest.setLanguageBaseOnCountryCode ).toHaveBeenCalled();
         expect( mockCountryService.getActiveCountries ).toHaveBeenCalled();
     });
 
@@ -119,6 +140,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.isCountrySelectionEnabled = true;
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'setCountryCodeByParameter' ).and.stub();
+        spyOn( underTest, 'setLanguageBaseOnCountryCode' ).and.stub();
 
         //when
         underTest.ngOnInit();
@@ -129,6 +151,7 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.isLoading ).toBe( false );
         expect( mockCountryService.getActiveCountries ).toHaveBeenCalled();
         expect( underTest.setCountryCodeByParameter ).not.toHaveBeenCalled();
+        expect( underTest.setLanguageBaseOnCountryCode ).toHaveBeenCalled();
     });
 
     it( 'Method ngOnInit SHOULD not execute getActiveCountries and set correct default selected country and track publisher registartion campaign WHEN country selection is not enabled', () => {
@@ -138,6 +161,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.isCountrySelectionEnabled = false;
         spyOn( mockCountryService, 'getActiveCountries' ).and.stub();
         spyOn( underTest, 'trackPublisherRegistrationCampaignLandingPage' ).and.stub();
+        spyOn( underTest, 'setLanguageBaseOnCountryCode' ).and.stub();
 
         //when
         underTest.ngOnInit();
@@ -146,6 +170,7 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
         expect( mockCountryService.getActiveCountries ).not.toHaveBeenCalled();
         expect( underTest.trackPublisherRegistrationCampaignLandingPage ).toHaveBeenCalled();
+        expect( underTest.setLanguageBaseOnCountryCode ).toHaveBeenCalled();
     });
 
     it( 'Method signUpCorporation SHOULD execute signUp corporation and redirect correctly WHEN sign up successfully', () => {
@@ -315,7 +340,7 @@ describe( 'SignUpComponent Test', () => {
         const expectedSiteUrlScheme = 'http://';
         const expectedSiteUrl = 'example.com';
         const expectedFullSiteUrl = expectedSiteUrlScheme + expectedSiteUrl;
-        
+
         //when
         underTest.updateSiteUrl();
 
@@ -337,7 +362,7 @@ describe( 'SignUpComponent Test', () => {
         const expectedSiteUrlScheme = 'https://';
         const expectedSiteUrl = 'example.com';
         const expectedFullSiteUrl = expectedSiteUrlScheme + expectedSiteUrl;
-        
+
         //when
         underTest.updateSiteUrl();
 
@@ -401,6 +426,62 @@ describe( 'SignUpComponent Test', () => {
 
         // then
         expect( underTest.siteName ).toEqual( expected );
+    });
+
+    it('Method setLanguageBaseOnCountryCode SHOULD not call setItem and Init WHEN country parameter does not exist ', ()=>{
+        // given
+        spyOn(underTest, 'getParameter').and.stub();
+        spyOn(mockLocalizationService, 'init').and.stub();
+        spyOn(mockLocalStorageService, 'setItem').and.stub();
+
+        // when
+        underTest.setLanguageBaseOnCountryCode();
+
+        // then
+        expect(mockLocalStorageService.setItem).not.toHaveBeenCalled();
+        expect(mockLocalizationService.init).not.toHaveBeenCalled();
+    });
+
+    it('Method setLanguageBaseOnCountryCode SHOULD not call setItem and Init WHEN country parameter is empty ', ()=>{
+        // given
+        spyOn(underTest, 'getParameter').and.returnValue("");
+        spyOn(mockLocalizationService, 'init').and.stub();
+        spyOn(mockLocalStorageService, 'setItem').and.stub();
+
+        // when
+        underTest.setLanguageBaseOnCountryCode();
+
+        // then
+        expect(mockLocalStorageService.setItem).not.toHaveBeenCalled();
+        expect(mockLocalizationService.init).not.toHaveBeenCalled();
+    });
+
+    it('Method setLanguageBaseOnCountryCode SHOULD not call setItem and Init WHEN country parameter is not in list countries ', ()=>{
+        // given
+        spyOn(underTest, 'getParameter').and.returnValue("usa");
+        spyOn(mockLocalizationService, 'init').and.stub();
+        spyOn(mockLocalStorageService, 'setItem').and.stub();
+
+        // when
+        underTest.setLanguageBaseOnCountryCode();
+
+        // then
+        expect(mockLocalStorageService.setItem).not.toHaveBeenCalled();
+        expect(mockLocalizationService.init).not.toHaveBeenCalled();
+    });
+
+    it('Method setLanguageBaseOnCountryCode SHOULD call setItem and Init WHEN country parameter is a country code in list countries ', ()=>{
+        // given
+        spyOn(underTest, 'getParameter').and.returnValue("vn");
+        spyOn(mockLocalizationService, 'init').and.stub();
+        spyOn(mockLocalStorageService, 'setItem').and.stub();
+
+        // when
+        underTest.setLanguageBaseOnCountryCode();
+
+        // then
+        expect(mockLocalStorageService.setItem).toHaveBeenCalled();
+        expect(mockLocalizationService.init).toHaveBeenCalled();
     });
 
     function setUpSignUpCorporation() {

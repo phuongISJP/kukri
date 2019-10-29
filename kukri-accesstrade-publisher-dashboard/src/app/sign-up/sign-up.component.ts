@@ -23,7 +23,6 @@ export class SignUpComponent {
     siteUrl: string = '';
     email: string = '';
     password: string = '';
-    passwordConfirmation: string = '';
     isAgreed: boolean = true;
     selectedCountryCode: string;
     isCountrySelectionEnabled = env.isCountrySelectionEnabled;
