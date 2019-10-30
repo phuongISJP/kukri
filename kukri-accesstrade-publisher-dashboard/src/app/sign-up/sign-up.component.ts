@@ -1,14 +1,27 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CustomValidators } from 'ng2-validation';
-import { agencyIdParam, termsOfServiceUrl, publisherRegistrationCampaign, SCHEME_HTTP, SCHEME_HTTPS, } from '../shared/constants';
-import { Country, TrackingDetails, SignUpCorporation, SignUpIndividual } from '../shared/models';
-import { AuthService, StringService } from '../shared/services';
-import { CountryService } from '../shared/services/account-settings';
-import { CampaignService } from '../shared/services/campaigns';
+import {
+    agencyIdParam,
+    publisherRegistrationCampaign,
+    SCHEME_HTTP,
+    SCHEME_HTTPS,
+    termsOfServiceUrl,
+} from '../shared/constants';
+import {
+    Country,
+    SignUpCorporation,
+    SignUpIndividual,
+    TrackingDetails
+} from '../shared/models';
+import {
+    AuthService,
+    CampaignService,
+    CountryService,
+    LocalizationService,
+    LocalStorageService,
+    StringService
+} from '../shared/services';
 import { env } from '../../environments/environment';
-import { LocalStorageService } from "../shared/services/common/local-storage.service";
-import { LocalizationService } from "../shared/services/common/localization.service";
 import { localStorageName } from "../shared/constants/local-storage";
 import { defaultLanguageByCountryCode } from "../shared/constants/common";
 import { Item } from "../shared/models/common/item.model";
@@ -49,7 +62,7 @@ export class SignUpComponent {
     }
 
     ngOnInit() {
-        this.setLanguageBaseOnCountryCode();
+        this.setLanguageByCountryCode();
         if ( this.isCountrySelectionEnabled ) {
             this.isLoading = true;
             this.countryService.getActiveCountries().subscribe(
@@ -212,9 +225,9 @@ export class SignUpComponent {
         return this.route.snapshot.queryParams[parameterName];
     }
 
-    setLanguageBaseOnCountryCode() {
-        let countryCode: string = this.getParameter( 'country' );
-        let defaultLanguageItem: Item = defaultLanguageByCountryCode.find( item => item.name === countryCode );
+    setLanguageByCountryCode() {
+        const countryCode: string = this.getParameter( 'country' );
+        const defaultLanguageItem: Item = defaultLanguageByCountryCode.find( item => item.name === countryCode );
         if ( defaultLanguageItem ) {
             this.localStorageService.setItem( localStorageName.locale, defaultLanguageItem.value );
             this.localizationService.init();

@@ -55,13 +55,11 @@ class MockCampaignService {
 
 class MockLocalizationService {
     init(){
-
     }
 }
 
 class MockLocalStorageService {
     setItem(name, value){
-
     }
 }
 
@@ -119,7 +117,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.isCountrySelectionEnabled = true;
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( activeCountriesObservable );
         spyOn( underTest, 'setCountryCodeByParameter' ).and.stub();
-        spyOn( underTest, 'setLanguageBaseOnCountryCode' ).and.stub();
+        spyOn( underTest, 'setLanguageByCountryCode' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -129,7 +127,7 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isFailed ).toBe( false );
         expect( underTest.setCountryCodeByParameter ).toHaveBeenCalled();
-        expect( underTest.setLanguageBaseOnCountryCode ).toHaveBeenCalled();
+        expect( underTest.setLanguageByCountryCode ).toHaveBeenCalled();
         expect( mockCountryService.getActiveCountries ).toHaveBeenCalled();
     });
 
@@ -140,7 +138,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.isCountrySelectionEnabled = true;
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'setCountryCodeByParameter' ).and.stub();
-        spyOn( underTest, 'setLanguageBaseOnCountryCode' ).and.stub();
+        spyOn( underTest, 'setLanguageByCountryCode' ).and.stub();
 
         //when
         underTest.ngOnInit();
@@ -151,7 +149,7 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.isLoading ).toBe( false );
         expect( mockCountryService.getActiveCountries ).toHaveBeenCalled();
         expect( underTest.setCountryCodeByParameter ).not.toHaveBeenCalled();
-        expect( underTest.setLanguageBaseOnCountryCode ).toHaveBeenCalled();
+        expect( underTest.setLanguageByCountryCode ).toHaveBeenCalled();
     });
 
     it( 'Method ngOnInit SHOULD not execute getActiveCountries and set correct default selected country and track publisher registartion campaign WHEN country selection is not enabled', () => {
@@ -161,7 +159,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.isCountrySelectionEnabled = false;
         spyOn( mockCountryService, 'getActiveCountries' ).and.stub();
         spyOn( underTest, 'trackPublisherRegistrationCampaignLandingPage' ).and.stub();
-        spyOn( underTest, 'setLanguageBaseOnCountryCode' ).and.stub();
+        spyOn( underTest, 'setLanguageByCountryCode' ).and.stub();
 
         //when
         underTest.ngOnInit();
@@ -170,7 +168,7 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
         expect( mockCountryService.getActiveCountries ).not.toHaveBeenCalled();
         expect( underTest.trackPublisherRegistrationCampaignLandingPage ).toHaveBeenCalled();
-        expect( underTest.setLanguageBaseOnCountryCode ).toHaveBeenCalled();
+        expect( underTest.setLanguageByCountryCode ).toHaveBeenCalled();
     });
 
     it( 'Method signUpCorporation SHOULD execute signUp corporation and redirect correctly WHEN sign up successfully', () => {
@@ -428,56 +426,56 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.siteName ).toEqual( expected );
     });
 
-    it('Method setLanguageBaseOnCountryCode SHOULD not call setItem and Init WHEN country parameter does not exist ', ()=>{
+    it('Method setLanguageByCountryCode SHOULD not call setItem and Init WHEN country parameter does not exist', ()=>{
         // given
         spyOn(underTest, 'getParameter').and.stub();
         spyOn(mockLocalizationService, 'init').and.stub();
         spyOn(mockLocalStorageService, 'setItem').and.stub();
 
         // when
-        underTest.setLanguageBaseOnCountryCode();
+        underTest.setLanguageByCountryCode();
 
         // then
         expect(mockLocalStorageService.setItem).not.toHaveBeenCalled();
         expect(mockLocalizationService.init).not.toHaveBeenCalled();
     });
 
-    it('Method setLanguageBaseOnCountryCode SHOULD not call setItem and Init WHEN country parameter is empty ', ()=>{
+    it('Method setLanguageByCountryCode SHOULD not call setItem and Init WHEN country parameter is empty', ()=>{
         // given
         spyOn(underTest, 'getParameter').and.returnValue("");
         spyOn(mockLocalizationService, 'init').and.stub();
         spyOn(mockLocalStorageService, 'setItem').and.stub();
 
         // when
-        underTest.setLanguageBaseOnCountryCode();
+        underTest.setLanguageByCountryCode();
 
         // then
         expect(mockLocalStorageService.setItem).not.toHaveBeenCalled();
         expect(mockLocalizationService.init).not.toHaveBeenCalled();
     });
 
-    it('Method setLanguageBaseOnCountryCode SHOULD not call setItem and Init WHEN country parameter is not in list countries ', ()=>{
+    it('Method setLanguageByCountryCode SHOULD not call setItem and Init WHEN country parameter is not in list countries', ()=>{
         // given
         spyOn(underTest, 'getParameter').and.returnValue("usa");
         spyOn(mockLocalizationService, 'init').and.stub();
         spyOn(mockLocalStorageService, 'setItem').and.stub();
 
         // when
-        underTest.setLanguageBaseOnCountryCode();
+        underTest.setLanguageByCountryCode();
 
         // then
         expect(mockLocalStorageService.setItem).not.toHaveBeenCalled();
         expect(mockLocalizationService.init).not.toHaveBeenCalled();
     });
 
-    it('Method setLanguageBaseOnCountryCode SHOULD call setItem and Init WHEN country parameter is a country code in list countries ', ()=>{
+    it('Method setLanguageByCountryCode SHOULD call setItem and Init WHEN country parameter is a country code in list countries', ()=>{
         // given
         spyOn(underTest, 'getParameter').and.returnValue("vn");
         spyOn(mockLocalizationService, 'init').and.stub();
         spyOn(mockLocalStorageService, 'setItem').and.stub();
 
         // when
-        underTest.setLanguageBaseOnCountryCode();
+        underTest.setLanguageByCountryCode();
 
         // then
         expect(mockLocalStorageService.setItem).toHaveBeenCalled();
