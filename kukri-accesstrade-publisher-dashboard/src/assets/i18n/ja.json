@@ -561,5 +561,39 @@
   "faqAnswer8VN_VN": "{{param}}までお気軽にご連絡ください。",
 
   "About Us": "会社情報",
-  "Failed to show information.": "情報を表示できませんでした。"
+  "Failed to show information.": "情報を表示できませんでした。",
+  
+  "Question": "質問",
+  "How can we contact you?": "あなたへの連絡方法は？",
+  "What is your website type?": "どのようなウェブサイトですか？",
+  "How do you get traffic?": "どのようにトラフィックを得ていますか？",
+  "How do you generate leads?": "どのようにサイトへ流入していますか？",
+  "Finish": "終了",
+
+  "Blog": "ブログ",
+  "Coupon": "クーポン",
+  "Cashback": "キャッシュバック",
+  "Reward point": "ポイント還元",
+  "Forum": "フォーラム",
+  "Community": "コミュニティー",
+  "Social network": "ソーシャルネットワーク",
+  "Portal": "ポータル",
+  "Search engine": "検索エンジン",
+
+  "Organic search": "オーガニック検索",
+  "Paid search": "有料検索",
+  "Other organic traffic": "オーガニック検索（その他）",
+  "Other paid traffic": "有料検索（その他）",
+  "Facebook page": "フェイスブックページ",
+  "Facebook Ads": "フェイスブック広告",
+  "YouTube channel": "ユーチューブチャンネル",
+  "Twitter": "ツイッター",
+  "Instagram": "インスタグラム",
+  "Other social network": "ソーシャルネットワーク（その他）",
+  "Email marketing": "メールマーケティング",
+
+  "Product & service review": "商品やサービスのレビュー",
+  "Other discount information": "割引情報（その他）",
+  "Price comparison": "価格比較",
+  "Promotion banner": "プロモーションバナー"
 }
