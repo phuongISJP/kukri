@@ -32,7 +32,7 @@ export class ActivateAccountComponent {
             }
         );
     }
-    
+
     trackPublisherRegistrationCampaignConversion( activatedAccount: ActivatedAccount ) {
         this.campaignService.getEnabledConversionTrackingDetails( activatedAccount.countryCode,
                 publisherRegistrationCampaign ).subscribe(
