@@ -103,11 +103,7 @@
 
   "___ACTIVATE ACCOUNT___": "activate-account.component.html",
   "Activate Publisher Account": "有効なパブリッシャーアカウント",
-  "Activation code is not correct or expired.": "アクティベーションコードが間違えているか有効期限が切れています。",
-  "An activation code has been sent to your email.": "アクティベーションコードをEメールアドレスに送信しました。",
-  "Please enter it in the field below.": "以下のにご入力下さい",
-  "Activation Code": "アクティベーションコード",
-  "Activate": "有効",
+  "Activation link is not correct or expired.": "アクティベーションリンクが間違えているか有効期限が切れています。",
   "Your account is activated!": "アカウントが有効になりました。",
 
   "__TOP__": "top.component.html",

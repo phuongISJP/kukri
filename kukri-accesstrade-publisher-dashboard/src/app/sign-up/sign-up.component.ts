@@ -200,4 +200,5 @@ export class SignUpComponent {
     togglePassword() {
         this.showPassword = !this.showPassword;
     }
+    
 }

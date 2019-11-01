@@ -103,11 +103,7 @@
 
   "___ACTIVATE ACCOUNT___": "activate-account.component.html",
   "Activate Publisher Account": "Activate Publisher Account",
-  "Activation code is not correct or expired.": "Activation code is not correct or expired.",
-  "An activation code has been sent to your email.": "An activation code has been sent to your email.",
-  "Please enter it in the field below.": "Please enter it in the field below.",
-  "Activation Code": "Activation Code",
-  "Activate": "Activate",
+  "Activation link is not correct or expired.": "Activation link is not correct or expired.",
   "Your account is activated!": "Your account is activated!",
 
   "__TOP__": "top.component.html",

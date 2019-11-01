@@ -103,11 +103,7 @@
 
   "___ACTIVATE ACCOUNT___": "activate-account.component.html",
   "Activate Publisher Account": "Kích hoạt tài khoản Publisher",
-  "Activation code is not correct or expired.": "Mã kích hoạt không đúng hoặc đã quá hạn sử dụng.",
-  "An activation code has been sent to your email.": "Mã kích hoạt đã được gửi đến email của bạn",
-  "Please enter it in the field below.": "Vui lòng điền nó vào ô dưới đây",
-  "Activation Code": "Mã kích hoạt",
-  "Activate": "Kích hoạt",
+  "Activation link is not correct or expired.": "Đường link kích hoạt không đúng hoặc đã hết hạn.",
   "Your account is activated!": "Tài khoản của bạn đã được kích hoạt",
 
   "__TOP__": "top.component.html",
