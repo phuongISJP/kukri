@@ -7,6 +7,7 @@ import {
     TrackingDetails
 } from '../../../app';
 import { Observable } from 'rxjs/Observable';
+import { ActivatedRoute, Params } from '@angular/router';
 
 class MockAuthService {
     activate( activationCode: string ): Observable<boolean> {
@@ -20,31 +21,51 @@ class MockCampaignService {
     }
 }
 
+export class MockActivatedRoute {
+    queryParams = {
+    }
+};
+
 describe( 'ActivateAccountComponent Test', () => {
     let underTest: ActivateAccountComponent;
     const mockAuthService = new MockAuthService();
     const mockCampaignService = new MockCampaignService();
     const activatedAccount: ActivatedAccount = new ActivatedAccount( 123456, 'SG' );
     const trackingName: string = 'PUBLISHER_REGISTRATION';
+    const mockActivatedRoute = new MockActivatedRoute();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: AuthService, useValue: mockAuthService },
-                { provide: CampaignService, useValue: mockCampaignService }
-            ]
+                { provide: CampaignService, useValue: mockCampaignService},
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+             ]
         });
     });
 
-    beforeEach( inject( [AuthService, CampaignService],
-        ( authService: AuthService, campaignService: CampaignService
+    beforeEach( inject( [AuthService, CampaignService, ActivatedRoute],
+        ( authService: AuthService, campaignService: CampaignService, route: ActivatedRoute
         ) => {
-            underTest = new ActivateAccountComponent( authService, campaignService )
+            underTest = new ActivateAccountComponent( authService, campaignService , route)
             }) );
+
+    it( 'Method ngOnInit SHOULD call activate and set correct ActivateCode data WHEN it called', () => {
+        // given
+        spyOn( underTest, 'activate' ).and.stub();
+
+        //when
+        underTest.ngOnInit();
+
+        //then
+        expect( underTest.activate ).toHaveBeenCalled();
+    });
 
     it( 'Method activate SHOULD execute activate and call trackPublisherRegistrationCampaignConversion WHEN account is activated successfully', () => {
         // given
         const isActivated: boolean = true;
+        const encryptedActivateCode: string = 'encryptedActivateCode';
+        spyOn( underTest, 'getActivateCode' ).and.returnValue( encryptedActivateCode );
         spyOn( mockAuthService, 'activate' ).and.returnValue( Observable.of( isActivated ) );
         spyOn( underTest, 'trackPublisherRegistrationCampaignConversion' ).and.stub();
 
@@ -52,7 +73,7 @@ describe( 'ActivateAccountComponent Test', () => {
         underTest.activate();
 
         // then
-        expect( underTest.isFailed ).toBe( false );
+        expect( underTest.getActivateCode ).toHaveBeenCalled();
         expect( underTest.isActivated ).toBe( isActivated );
         expect( underTest.trackPublisherRegistrationCampaignConversion ).toHaveBeenCalled();
     });
@@ -60,6 +81,8 @@ describe( 'ActivateAccountComponent Test', () => {
     it( 'Method activate SHOULD execute activate and not call trackPublisherRegistrationCampaignConversion WHEN account is not activated successfully', () => {
         // given
         const isActivated: boolean = false;
+        const encryptedActivateCode: string = 'encryptedActivateCode';
+        spyOn( underTest, 'getActivateCode' ).and.returnValue( encryptedActivateCode );
         spyOn( mockAuthService, 'activate' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'trackPublisherRegistrationCampaignConversion' ).and.stub();
 
@@ -67,7 +90,7 @@ describe( 'ActivateAccountComponent Test', () => {
         underTest.activate();
 
         // then
-        expect( underTest.isFailed ).toBe( true );
+        expect( underTest.getActivateCode ).toHaveBeenCalled();
         expect( underTest.isActivated ).toBe( isActivated );
         expect( underTest.trackPublisherRegistrationCampaignConversion ).not.toHaveBeenCalled();
     });

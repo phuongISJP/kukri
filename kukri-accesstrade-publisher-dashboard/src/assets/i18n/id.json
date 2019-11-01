@@ -103,11 +103,7 @@
 
   "___ACTIVATE ACCOUNT___": "activate-account.component.html",
   "Activate Publisher Account": "Akun publisher aktif",
-  "Activation code is not correct or expired.": "Kode aktivasi tidak benar atau telah habis masa berlakunya",
-  "An activation code has been sent to your email.": "Kode aktivasi telah dikirim ke email anda",
-  "Please enter it in the field below.": "Masukan dibawah ini",
-  "Activation Code": "Kode Aktivasi",
-  "Activate": "Aktifkan",
+  "Activation link is not correct or expired.": "Tautan aktivasi salah atau habis masa berlaku.",
   "Your account is activated!": "Akun anda telah diaktivasi",
 
   "__TOP__": "top.component.html",
@@ -560,5 +556,39 @@
   "faqAnswer8VN_VN": "Anda juga dapat mengirimkan pertanyaan atau masukan kepada kami melalui email ke {{param}}",
 
   "About Us": "Tentang Kami",
-  "Failed to show information.": "Gagal Memuat Konten"
+  "Failed to show information.": "Gagal Memuat Konten",
+
+  "Question": "Pertanyaan",
+  "How can we contact you?": "Bagaimana kami menghubungi anda?",
+  "What is your website type?": "Apa tipe website anda?",
+  "How do you get traffic?": "Bagaimana cara anda mendapatkan trafik?",
+  "How do you generate leads?": "Bagaimana cara anda mendapatkan leads?",
+  "Finish": "Selesai",
+
+  "Blog": "Blog",
+  "Coupon": "Kupon",
+  "Cashback": "Cashback",
+  "Reward point": "Reward point",
+  "Forum": "Forum",
+  "Community": "Komunitas",
+  "Social network": "Social network",
+  "Portal": "Portal",
+  "Search engine": "Search engine",
+
+  "Organic search": "Pencarian organik",
+  "Paid search": "Pencarian berbayar",
+  "Other organic traffic": "Trafik organik lainnya",
+  "Other paid traffic": "Trafik berbayar lainnya",
+  "Facebook page": "Facebook page",
+  "Facebook Ads": "Facebook Ads",
+  "YouTube channel": "YouTube channel",
+  "Twitter": "Twitter",
+  "Instagram": "Instagram",
+  "Other social network": "Social networklainnya",
+  "Email marketing": "Email marketing",
+
+  "Product & service review": "Review produk dan jasa",
+  "Other discount information": "Informasi diskon lainnya",
+  "Price comparison": "Perbandingan Harga",
+  "Promotion banner": "Banner Promosi"
 }
