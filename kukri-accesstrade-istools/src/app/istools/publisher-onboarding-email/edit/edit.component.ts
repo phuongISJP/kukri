@@ -2,22 +2,24 @@ import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from "@angular/router";
 import { BasePublisherOnboardingEmailComponent } from "../base-publisher-onboarding-email.component";
 import {
+    childSpecificEditorClassName,
     editorCoreCSSFileUrl,
     editorSnowThemeCSSFileUrl,
-    childSpecificEditorClassName,
-    parentSpecificEditorClassNames,
     EmailType,
     maxBodyLength as MAX_BODY_LENGTH,
     maxSubjectLength as MAX_SUBJECT_LENGTH,
+    parentSpecificEditorClassNames,
 } from "../../../shared/constants";
 import {
     CountryService,
     EmailTemplateService,
-    PermissionService,
-    ExternalFileReaderService
+    ExternalFileReaderService,
+    PermissionService
 } from "../../../shared/services/";
 import { EmailTemplateError } from "../../../shared/models";
 import { forkJoin } from "rxjs/observable/forkJoin";
+import { SanitizeHtmlPipe } from "../../../shared/pipes";
+
 @Component( {
     templateUrl: 'edit.component.html'
 } )
@@ -33,8 +35,9 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
                  protected permissionService: PermissionService,
                  protected router: Router,
                  protected route: ActivatedRoute,
+                 protected sanitizeHtmlPipe: SanitizeHtmlPipe,
                  private externalFileReaderService: ExternalFileReaderService ) {
-        super( countryService, emailTemplateService, permissionService, router, route );
+        super( countryService, emailTemplateService, permissionService, router, route, sanitizeHtmlPipe );
     }
 
     submitEmailTemplate() {
@@ -44,7 +47,7 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
             ( responseData: any[] ) => {
                 const coreStyle = responseData[0];
                 const snowThemesStyle = responseData[1];
-                this.emailTemplateService.submitEmailTemplateBy( this.subject, this.wrapBodyByEditorElement( coreStyle, snowThemesStyle, this.body, this.subject ), this.selectedCountryCode, EmailType[this.selectedOnboardingType.toString()] ).subscribe(
+                this.emailTemplateService.submitEmailTemplateBy( this.subject, this.wrapBodyByRichTextEditorElement( coreStyle, snowThemesStyle, this.body, this.subject ), this.selectedCountryCode, EmailType[this.selectedOnboardingType.toString()] ).subscribe(
                     result => {
                         this.isLoading = false;
                         this.redirectToDetailPage();
@@ -60,7 +63,7 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
             )
     }
 
-    wrapBodyByEditorElement( coreStyle: string, snowThemesStyle: string, html: string, title: string ): string {
+    wrapBodyByRichTextEditorElement( coreStyle: string, snowThemesStyle: string, html: string, title: string ): string {
         return `<html>
             <head>
                 <meta charset="utf-8">
@@ -77,6 +80,7 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
     }
 
     ngDoCheck() {
+        this.sanitizedHtml = this.sanitizeHtmlPipe.transform(this.body);
         this.validateBodyInnerText();
         this.validateSubjectLength();
         this.validateBodyLength();

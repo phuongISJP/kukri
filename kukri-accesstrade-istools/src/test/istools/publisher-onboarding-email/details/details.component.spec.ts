@@ -3,6 +3,7 @@ import { Observable } from 'rxjs';
 import { DetailsComponent } from '../../../../app/istools/publisher-onboarding-email/details/details.component';
 import { CountryService, EmailType, EmailTemplateService, Permissions, PermissionService, TestingEmail } from '../../../../app';
 import { ActivatedRoute, Router } from "@angular/router";
+import { SanitizeHtmlPipe } from "../../../../app/shared/pipes/common/sanitize-html.pipe";
 
 class MockCountryService {
 };
@@ -21,6 +22,11 @@ class MockRouter {
 class MockActivatedRoute {
 };
 
+class MockSanitizeHtmlPipe {
+    transform() {
+    }
+};
+
 describe( 'DetailsComponent test', () => {
     let underTest: DetailsComponent;
     const countryCode = "ID";
@@ -29,6 +35,7 @@ describe( 'DetailsComponent test', () => {
     const mockCountryService = new MockCountryService();
     const mockEmailTemplateService = new MockEmailTemplateService();
     const mockPermissionService = new MockPermissionService();
+    const mockSanitizeHtmlPipe = new MockSanitizeHtmlPipe();
     const mockRouter = new MockRouter();
     const mockActivatedRoute = new MockActivatedRoute();
 
@@ -40,15 +47,16 @@ describe( 'DetailsComponent test', () => {
                 { provide: EmailTemplateService, useValue: mockEmailTemplateService },
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: Router, useValue: mockRouter },
-                { provide: ActivatedRoute, useValue: mockActivatedRoute }
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: MockSanitizeHtmlPipe, useValue: mockSanitizeHtmlPipe }
             ]
         });
     });
 
-    beforeEach( inject( [CountryService, EmailTemplateService, PermissionService, Router, ActivatedRoute],
+    beforeEach( inject( [CountryService, EmailTemplateService, PermissionService, Router, ActivatedRoute, SanitizeHtmlPipe],
         ( countryService: CountryService, emailTemplateService: EmailTemplateService,
-                permissionService: PermissionService, router: Router, route: ActivatedRoute ) => {
-            underTest = new DetailsComponent( countryService, emailTemplateService, permissionService, router, route );
+                permissionService: PermissionService, router: Router, route: ActivatedRoute, sanitizeHtmlPipe: SanitizeHtmlPipe ) => {
+            underTest = new DetailsComponent( countryService, emailTemplateService, permissionService, router, route, sanitizeHtmlPipe );
     }) );
 
     it( 'Method updateDelivery SHOULD update publisher onboarding email delivery WHEN delivery was enabled successfully', () => {

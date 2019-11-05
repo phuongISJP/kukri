@@ -1,6 +1,7 @@
 import { ActivatedRoute, Router } from "@angular/router";
 import {
     childSpecificEditorClassName,
+    EmailFormat,
     EmailType,
     Permissions
 } from '../../shared/constants';
@@ -9,6 +10,8 @@ import {
     EmailTemplateService,
     PermissionService
 } from "../../shared/services";
+import { EmailTemplate } from "../../shared/models";
+import { SanitizeHtmlPipe } from "../../shared/pipes";
 
 export class BasePublisherOnboardingEmailComponent {
 
@@ -20,7 +23,10 @@ export class BasePublisherOnboardingEmailComponent {
     selectedOnboardingType: number;
     isDeliveryEnabled: boolean;
     isPermittedToEdit: boolean = false;
+    emailFormat: string;
+    emailFormatType = EmailFormat;
     subject: string;
+    sanitizedHtml: any;
 
     body: string;
     successMessage: string = '';
@@ -28,7 +34,13 @@ export class BasePublisherOnboardingEmailComponent {
     parentErrorMessage: string = '';
     isLoading: boolean;
 
-    constructor( protected countryService: CountryService, protected emailTemplateService: EmailTemplateService, protected permissionService: PermissionService, protected router: Router, protected route: ActivatedRoute) {
+    constructor( protected countryService: CountryService,
+                 protected emailTemplateService: EmailTemplateService,
+                 protected permissionService: PermissionService,
+                 protected router: Router,
+                 protected route: ActivatedRoute,
+                 protected sanitizeHtmlPipe: SanitizeHtmlPipe) {
+
     }
 
     ngOnInit() {
@@ -67,11 +79,13 @@ export class BasePublisherOnboardingEmailComponent {
     }
 
     getEmailTemplate() {
-        this.emailTemplateService.getEmailTemplateBy( this.selectedCountryCode, EmailType[ this.selectedOnboardingType.toString() ] )
-            .subscribe( emailTemplate => {
+        this.emailTemplateService.getEmailTemplateBy( this.selectedCountryCode, EmailType[this.selectedOnboardingType.toString()] )
+            .subscribe( ( emailTemplate: EmailTemplate ) => {
                     this.isDeliveryEnabled = emailTemplate.deliveryEnabled;
                     this.subject = emailTemplate.subject;
                     this.body = this.stripEditorElement( emailTemplate.body );
+                    this.sanitizedHtml = this.sanitizeHtmlPipe.transform(this.body);
+                    this.emailFormat = emailTemplate.emailFormat;
                     this.isLoading = false;
                 },
                 error => {

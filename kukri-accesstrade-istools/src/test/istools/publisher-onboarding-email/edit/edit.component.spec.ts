@@ -9,6 +9,7 @@ import {
 } from '../../../../app';
 import { ActivatedRoute, Router } from "@angular/router";
 import { EditComponent } from "../../../../app/istools/publisher-onboarding-email/edit/edit.component";
+import { SanitizeHtmlPipe } from "../../../../app/shared/pipes/common/sanitize-html.pipe";
 
 class MockCountryService {
 
@@ -36,6 +37,11 @@ class MockExternalFileReaderSevice {
     }
 }
 
+class MockSanitizeHtmlPipe {
+    transform() {
+    }
+}
+
 describe( 'EditComponent test', () => {
     let underTest: EditComponent;
     const countryCode = "ID";
@@ -43,9 +49,10 @@ describe( 'EditComponent test', () => {
     const mockCountryService = new MockCountryService();
     const mockEmailTemplateService = new MockEmailTemplateService();
     const mockPermissionService = new MockPermissionService();
+    const mockSanitizeHtmlPipe = new MockSanitizeHtmlPipe();
     const mockRouter = new MockRouter();
     const mockActivatedRoute = new MockActivatedRoute();
-    const mockExternalFileReaderSevice = new MockExternalFileReaderSevice();
+    const mockExternalFileReaderService = new MockExternalFileReaderSevice();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -55,15 +62,16 @@ describe( 'EditComponent test', () => {
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
-                { provide: ExternalFileReaderService, useValue: mockExternalFileReaderSevice }
+                { provide: ExternalFileReaderService, useValue: mockExternalFileReaderService },
+                { provide: MockSanitizeHtmlPipe, useValue: mockSanitizeHtmlPipe }
             ]
         });
     });
 
-    beforeEach( inject( [ CountryService, EmailTemplateService, PermissionService, Router, ActivatedRoute, ExternalFileReaderService ],
+    beforeEach( inject( [ CountryService, EmailTemplateService, PermissionService, Router, ActivatedRoute, ExternalFileReaderService, SanitizeHtmlPipe ],
         ( countryService: CountryService, emailTemplateService: EmailTemplateService,
-          permissionService: PermissionService, router: Router, route: ActivatedRoute, externalFileReaderService: ExternalFileReaderService ) => {
-            underTest = new EditComponent( countryService, emailTemplateService, permissionService, router, route, externalFileReaderService );
+          permissionService: PermissionService, router: Router, route: ActivatedRoute, externalFileReaderService: ExternalFileReaderService, sanitizeHtmlPipe: SanitizeHtmlPipe ) => {
+            underTest = new EditComponent( countryService, emailTemplateService, permissionService, router, route, sanitizeHtmlPipe, externalFileReaderService );
         } ) );
 
     it( 'Method submitEmailTemplate SHOULD update email template and redirect to detail page WHEN submit email template successfully', () => {
@@ -72,7 +80,7 @@ describe( 'EditComponent test', () => {
         underTest.body = 'body';
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = selectedOnboardingType;
-        spyOn( mockExternalFileReaderSevice, 'read' ).and.returnValue( Observable.of( 'content' ) );
+        spyOn( mockExternalFileReaderService, 'read' ).and.returnValue( Observable.of( 'content' ) );
         spyOn( mockEmailTemplateService, 'submitEmailTemplateBy' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'redirectToDetailPage' ).and.stub();
 
@@ -90,7 +98,7 @@ describe( 'EditComponent test', () => {
         underTest.body = 'body';
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = selectedOnboardingType;
-        spyOn( mockExternalFileReaderSevice, 'read' ).and.returnValue( Observable.of( 'content' ) );
+        spyOn( mockExternalFileReaderService, 'read' ).and.returnValue( Observable.of( 'content' ) );
         spyOn( mockEmailTemplateService, 'submitEmailTemplateBy' ).and.returnValue( Observable.throw( new Error() ) );
         spyOn( underTest, 'redirectToDetailPage' ).and.stub();
 
@@ -109,7 +117,7 @@ describe( 'EditComponent test', () => {
         underTest.body = 'body';
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = selectedOnboardingType;
-        spyOn( mockExternalFileReaderSevice, 'read' ).and.returnValue( Observable.throw( new Error() ) );
+        spyOn( mockExternalFileReaderService, 'read' ).and.returnValue( Observable.throw( new Error() ) );
         spyOn( mockEmailTemplateService, 'submitEmailTemplateBy' ).and.stub();
         spyOn( underTest, 'redirectToDetailPage' ).and.stub();
 
@@ -122,7 +130,7 @@ describe( 'EditComponent test', () => {
         expect( underTest.errorMessage ).toBe( 'Failed to read external stylesheets.' );
     });
 
-    it( 'Method wrapBodyByEditorElement SHOULD return correct html WHEN called', () => {
+    it( 'Method wrapBodyByRichTextEditorElement SHOULD return correct html WHEN called', () => {
         // given
         const title: string = 'title';
         const coreStyle = 'core.css';
@@ -143,7 +151,7 @@ describe( 'EditComponent test', () => {
         </html>`;
 
         // when
-        const actual: string = underTest.wrapBodyByEditorElement( coreStyle, snowThemesStyle, inputHtml, title );
+        const actual: string = underTest.wrapBodyByRichTextEditorElement( coreStyle, snowThemesStyle, inputHtml, title );
 
         // then
         expect( actual ).toBe( expectedHtml );
