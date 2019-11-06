@@ -1,5 +1,4 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { ActivatedRoute, Params } from '@angular/router';
 import {
     RecommendedCampaignsComponent,
     CampaignService,
@@ -12,10 +11,6 @@ import {
 import { Observable } from 'rxjs/Observable';
 import { TranslateService } from 'ng2-translate';
 import { Response, ResponseOptions } from "@angular/http";
-
-class MockActivatedRoute {
-    params: Observable<Params> = null;
-};
 
 class MockCampaignService {
     listRecommendedCampaigns(): Observable<any> { return null };
@@ -42,7 +37,6 @@ class MockResponse {
 
 describe( 'RecommendedCampaignsComponent Test', () => {
     let underTest: RecommendedCampaignsComponent;
-    let mockActivatedRoute = new MockActivatedRoute();
     const mockCampaignService = new MockCampaignService();
     const mockSiteService = new MockSiteService();
     const mockCampaignTabService = new MockCampaignTabService();
@@ -50,13 +44,8 @@ describe( 'RecommendedCampaignsComponent Test', () => {
     const mockTranslateService = new MockTranslateService();
 
     beforeEach(() => {
-        mockActivatedRoute = {
-            'params': Observable.from( [{ 'id': 15, 'name': "Test campaign" }] )
-        };
-
         TestBed.configureTestingModule( {
             providers: [
-                { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CampaignTabService, useValue: mockCampaignTabService },
@@ -66,14 +55,13 @@ describe( 'RecommendedCampaignsComponent Test', () => {
         } );
     } );
 
-    beforeEach( inject( [ActivatedRoute, CampaignService, SiteService, CampaignTabService, CountryService, TranslateService],
-        ( activatedRoute: ActivatedRoute,
-            campaignService: CampaignService,
+    beforeEach( inject( [CampaignService, SiteService, CampaignTabService, CountryService, TranslateService],
+        ( campaignService: CampaignService,
             siteService: SiteService,
             campaignTabService: CampaignTabService,
             countryService: CountryService,
             translateService: TranslateService ) => {
-            underTest = new RecommendedCampaignsComponent( activatedRoute, campaignService, siteService, campaignTabService, countryService, translateService );
+            underTest = new RecommendedCampaignsComponent(campaignService, siteService, campaignTabService, countryService, translateService );
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct recommended campaigns WHEN API call is successful', () => {
@@ -86,7 +74,6 @@ describe( 'RecommendedCampaignsComponent Test', () => {
         const expectedResponse = new MockResponse( campaigns );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'listRecommendedCampaigns' ).and.returnValue( Observable.of( expectedResponse ) );
-        spyOn( underTest, 'showCampaign' ).and.stub();
         spyOn( underTest, 'setCurrency' ).and.stub();
 
         // when
@@ -97,7 +84,6 @@ describe( 'RecommendedCampaignsComponent Test', () => {
         expect( mockCampaignService.listRecommendedCampaigns ).toHaveBeenCalledWith( expectedSiteID );
         expect( underTest.campaigns ).not.toBeNull();
         expect( underTest.campaigns ).toBe( campaigns );
-        expect( underTest.showCampaign ).toHaveBeenCalledWith( campaignID, campaignName, details );
         expect( underTest.setCurrency ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
     } );
@@ -108,7 +94,6 @@ describe( 'RecommendedCampaignsComponent Test', () => {
         const error = new Error();
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'listRecommendedCampaigns' ).and.returnValue( Observable.throw( error ) );
-        spyOn( underTest, 'showCampaign' ).and.stub();
         spyOn( underTest, 'setCurrency' ).and.stub();
 
         // when
@@ -117,7 +102,6 @@ describe( 'RecommendedCampaignsComponent Test', () => {
         // then
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( mockCampaignService.listRecommendedCampaigns ).toHaveBeenCalledWith( expectedSiteID );
-        expect( underTest.showCampaign ).not.toHaveBeenCalled();
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isFailed ).toBe( true );
@@ -130,7 +114,6 @@ describe( 'RecommendedCampaignsComponent Test', () => {
         expectedResponse.status = 404;
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'listRecommendedCampaigns' ).and.returnValue( Observable.throw( expectedResponse ) );
-        spyOn( underTest, 'showCampaign' ).and.stub();
         spyOn( underTest, 'setCurrency' ).and.stub();
 
         // when
@@ -139,7 +122,6 @@ describe( 'RecommendedCampaignsComponent Test', () => {
         // then
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( mockCampaignService.listRecommendedCampaigns ).toHaveBeenCalledWith( expectedSiteID );
-        expect( underTest.showCampaign ).not.toHaveBeenCalled();
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isFailed ).toBe( true );
@@ -152,7 +134,6 @@ describe( 'RecommendedCampaignsComponent Test', () => {
         expectedResponse.status = 500;
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'listRecommendedCampaigns' ).and.returnValue( Observable.throw( expectedResponse ) );
-        spyOn( underTest, 'showCampaign' ).and.stub();
         spyOn( underTest, 'setCurrency' ).and.stub();
 
         // when
@@ -161,7 +142,6 @@ describe( 'RecommendedCampaignsComponent Test', () => {
         // then
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( mockCampaignService.listRecommendedCampaigns ).toHaveBeenCalledWith( expectedSiteID );
-        expect( underTest.showCampaign ).not.toHaveBeenCalled();
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isFailed ).toBe( true );

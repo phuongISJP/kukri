@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { Campaign } from '../../../../shared/models';
 import {
     CampaignService,
     CampaignTabService,
@@ -7,9 +7,8 @@ import {
     SiteService
 } from '../../../../shared/services';
 import { TranslateService } from 'ng2-translate';
-
-
 import { campaignTab } from "../../../../shared/constants/campaigns";
+import { CampaignSearchBaseComponent } from "../campaign-base";
 import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campaign-application.component";
 
 @Component( {
@@ -20,7 +19,6 @@ export class RecommendedCampaignsComponent extends MultiCampaignApplicationCompo
     keyword: string;
     campaignTab: any = campaignTab;
     constructor(
-        protected route: ActivatedRoute,
         protected campaignService: CampaignService,
         protected siteService: SiteService,
         protected campaignTabService: CampaignTabService,
@@ -31,18 +29,11 @@ export class RecommendedCampaignsComponent extends MultiCampaignApplicationCompo
 
     ngOnInit() {
         this.isLoading = true;
-        this.route.params.subscribe( params => {
-            let campaignId: number = parseInt( params['id'] );
-            let keyword = params['name'];
 
-            this.campaignService.listRecommendedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
+        this.campaignService.listRecommendedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
                 ( response: any ) => {
                     this.campaigns = response.content;
                     this.setCurrency();
-                    if ( campaignId && keyword ) {
-                        this.showCampaign( campaignId, keyword, this.campaignTab.details );
-                    }
-
                     this.isLoading = false;
                 },
                 error => {
@@ -50,7 +41,5 @@ export class RecommendedCampaignsComponent extends MultiCampaignApplicationCompo
                     this.isLoading = false;
                 }
             );
-        });
     }
-
 }

@@ -57,11 +57,6 @@ export const CampaignsRoutes: Routes = [
                 component: RecommendedCampaignsComponent,
                 pathMatch: 'full'
             },
-            {
-                path: 'recommended/:id/:name',
-                component: RecommendedCampaignsComponent,
-                pathMatch: 'full'
-            },
         ]
     }
 ];
