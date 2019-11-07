@@ -8,7 +8,6 @@ import {
 } from '../../../../shared/services';
 import { TranslateService } from 'ng2-translate';
 import { campaignTab } from "../../../../shared/constants/campaigns";
-import { CampaignSearchBaseComponent } from "../campaign-base";
 import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campaign-application.component";
 
 @Component( {
