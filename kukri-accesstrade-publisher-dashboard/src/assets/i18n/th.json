@@ -419,6 +419,10 @@
   "Some of the selected campaigns were invalid. Please double-check the campaigns you have selected and resend the application request.": "มีแคมเปญที่เลือกไม่ถูกต้อง กรุณาทบทวนแคมเปญที่คุณเลือก และส่งการขอใหม่อีกครั้ง",
   "Failed to apply for an affiliation with the selected campaigns.": "การสมัครแอฟฟิลิเอทกับแคมเปญที่ท่านเลือกล้มเหลว",
 
+  "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
+  "Recommended Campaigns": "ข้อเสนอแนะ",
+  "Recommended": "แคมเปญที่แนะนำ",
+
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "รายงาน conversion",
   "Date Type": "แสดงรายงาน",
