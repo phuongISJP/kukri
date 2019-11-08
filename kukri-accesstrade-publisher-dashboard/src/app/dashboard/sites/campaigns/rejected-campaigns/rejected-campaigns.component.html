@@ -59,4 +59,4 @@
   </div>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>
-<popup [popupConfiguration]="applicationConfirmationPopupConfiguration" (confirmPopup)="handleConfirmationToSwitchToRichText($event)" [isVisible]="isApplicationConfirmationPopupAllowed"></popup>
+<popup [popupConfiguration]="applicationConfirmationPopupConfiguration" (confirmPopup)="handleApplicationConfirmationPopupResult($event)" [isVisible]="isApplicationConfirmationPopupAllowed"></popup>
