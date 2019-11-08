@@ -390,11 +390,11 @@
   "Download": "Download",
 
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
-  "Failed to show/copy the quick link.": "Failed to show/copy the quick link.",
+  "Failed to show/copy the quick link.": "Failed to show/copy the affiliate Link.",
   "show_quick_link_alert_success": "URL of {{show_quick_link_url}} has been copied.",
-  "Quick Link URL": "Quick Link URL",
-  "No quick link is available for this campaign.": "No quick link is available for this campaign.",
-  "Quick Link": "Quick Link",
+  "Quick Link URL": "Affiliate Link URL",
+  "No quick link is available for this campaign.": "No affiliate link is available for this campaign.",
+  "Quick Link": "Affiliate Link",
 
   "__SHOW SEO CONTENT__": "show-seo-content.component.html",
   "Failed to show the SEO contents or request approval.": "Failed to show the SEO contents or request approval.",

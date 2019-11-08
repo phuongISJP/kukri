@@ -13,7 +13,8 @@
     <div class="col-md-3 control-label">
       <p class="text-left">{{campaign.name}}</p>
     </div>
-    <label class="col-md-2 control-label">{{quickLinkUrl ? "Quick Link URL" : "URL" | translate}}</label>
+    <label class="col-md-2 control-label" *ngIf="quickLinkUrl">{{"Quick Link URL" | translate}}</label>
+    <label class="col-md-2 control-label" *ngIf="!quickLinkUrl">{{"URL" | translate}}</label>
     <div class="col-md-3 control-label word-wrap-break">
       <div class = "row">
           <div class = "col-xs-10">
