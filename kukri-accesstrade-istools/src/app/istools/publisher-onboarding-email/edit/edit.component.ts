@@ -31,6 +31,7 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
     emailTemplateError: any = EmailTemplateError;
     isApplicationConfirmationPopupAllowed: boolean;
     applicationConfirmationPopupConfiguration: PopupConfiguration = new PopupConfiguration();
+    valueHolder: string =  'holder';
 
     constructor( protected countryService: CountryService,
                  protected emailTemplateService: EmailTemplateService,
@@ -127,7 +128,11 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
 
     handleConfirmationToSwitchToRichText( isConfirmed: boolean ): void {
         this.isApplicationConfirmationPopupAllowed = false;
-        if ( !isConfirmed ) {
+        if ( isConfirmed ) {
+            this.valueHolder = this.emailFormatTypes.richText;
+            this.format = this.emailFormatTypes.richText;
+        } else {
+            this.valueHolder = 'holder';
             this.format = this.emailFormatTypes.html;
         }
     }

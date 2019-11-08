@@ -346,13 +346,14 @@ describe( 'EditComponent test', () => {
         // give
         underTest.isApplicationConfirmationPopupAllowed = true;
         const isConfirmed: boolean = true;
-        underTest.format = EmailFormatTypes.richText;
+        underTest.format = EmailFormatTypes.html;
 
         // when
         underTest.handleConfirmationToSwitchToRichText( isConfirmed );
 
         // then
         expect( underTest.format ).toBe( EmailFormatTypes.richText );
+        expect( underTest.valueHolder ).toBe( EmailFormatTypes.richText );
         expect( underTest.isApplicationConfirmationPopupAllowed ).toBe( false );
     } );
 
@@ -367,6 +368,7 @@ describe( 'EditComponent test', () => {
 
         // then
         expect( underTest.format ).toBe( EmailFormatTypes.html );
+        expect( underTest.valueHolder ).toBe( 'holder' );
         expect( underTest.isApplicationConfirmationPopupAllowed ).toBe( false );
     } );
 
