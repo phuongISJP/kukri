@@ -5,13 +5,13 @@
       <label class="col-md-1 control-label">Format</label>
       <div class="col-md-3 control-label">
         <div class="ui-radio ui-radio-success text-left">
-          <label class="ui-radio-inline" >
-            <input type="radio" name="selectedPeriodBase" value="{{emailFormatTypes.html}}" [(ngModel)]="format">
-            <span>Html</span>
-          </label>
           <label class="ui-radio-inline" (change)="showConfirmOnChangeEmailFormat()" >
             <input type="radio" name="selectedPeriodBase"  value="{{valueHolder}}" [(ngModel)]="format">
             <span>Rich Text</span>
+          </label>
+          <label class="ui-radio-inline" >
+            <input type="radio" name="selectedPeriodBase" value="{{emailFormatTypes.html}}" [(ngModel)]="format">
+            <span>HTML</span>
           </label>
         </div>
       </div>
