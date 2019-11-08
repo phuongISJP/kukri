@@ -1,4 +1,4 @@
-export const EmailFormat = {
+export const EmailFormatTypes = {
     html: 'HTML',
     richText: 'RICH_TEXT'
 };

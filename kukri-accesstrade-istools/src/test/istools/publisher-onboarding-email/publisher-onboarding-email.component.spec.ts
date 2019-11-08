@@ -1,5 +1,6 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs';
+import { ActivatedRoute, Router } from "@angular/router";
 import {
     CountryService,
     EmailTemplateService,
@@ -7,8 +8,8 @@ import {
     PermissionService,
     PublisherOnboardingEmailComponent
 } from '../../../app';
+import { SanitizeHtmlPipe } from "../../../app/shared/pipes";
 import { DetailsComponent } from '../../../app/istools/publisher-onboarding-email/details/details.component';
-import { ActivatedRoute, Router } from "@angular/router";
 
 class MockCountryService {
     getPermittedCountries() {
@@ -36,6 +37,10 @@ class MockRouter {
 class MockActivatedRoute {
 
 }
+class MockSanitizeHtmlPipe {
+    transform() {
+    }
+}
 
 describe( 'PublisherOnboardingEmailComponent test', () => {
     let underTest: PublisherOnboardingEmailComponent;
@@ -52,6 +57,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
     const mockCountryService = new MockCountryService();
     const mockPermissionService = new MockPermissionService();
     const mockEmailTemplateService = new MockEmailTemplateService();
+    const mockSanitizeHtmlPipe = new MockSanitizeHtmlPipe();
     const mockRouter = new MockRouter();
     const mockActivatedRoute = new MockActivatedRoute();
 
@@ -62,17 +68,18 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
                 { provide: EmailTemplateService, useValue: mockEmailTemplateService },
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: Router, useValue: mockRouter },
-                { provide: ActivatedRoute, useValue: mockActivatedRoute }
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: SanitizeHtmlPipe, useValue: mockSanitizeHtmlPipe }
             ]
         });
     });
 
-    beforeEach( inject( [CountryService, EmailTemplateService, PermissionService, ActivatedRoute],
+    beforeEach( inject( [CountryService, EmailTemplateService, PermissionService, ActivatedRoute, SanitizeHtmlPipe],
         ( countryService: CountryService,
           emailTemplateService: EmailTemplateService,
-          permissionService: PermissionService, router: Router, route: ActivatedRoute ) => {
+          permissionService: PermissionService, router: Router, route: ActivatedRoute, sanitizeHtmlPipe: SanitizeHtmlPipe ) => {
             underTest = new PublisherOnboardingEmailComponent( countryService, emailTemplateService, permissionService );
-            detailsComponentRef = new DetailsComponent( countryService, emailTemplateService, permissionService, router, route );
+            detailsComponentRef = new DetailsComponent( countryService, emailTemplateService, permissionService, router, route, sanitizeHtmlPipe );
     }) );
 
     it( 'Method ngOnInit SHOULD call getPermittedCountries and setTypes method WHEN staff has permission', () => {

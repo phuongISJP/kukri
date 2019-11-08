@@ -22,7 +22,8 @@
         "../node_modules/perfect-scrollbar/src/perfect-scrollbar.css",
         "app/shared/assets/styles/materia/styles.css",
         "app/shared/assets/styles/customized/styles.css",
-        "app/shared/assets/styles/customized/multiselect.css"
+        "app/shared/assets/styles/customized/multiselect.css",
+        "app/shared/assets/styles/customized/smart-phone-styles.css"
       ],
       "scripts": [
         "../node_modules/jquery/dist/jquery.js",

@@ -16,7 +16,7 @@ import {
     ExternalFileReaderService,
     PermissionService
 } from "../../../shared/services/";
-import { EmailTemplateError } from "../../../shared/models";
+import { EmailTemplateError, PopupConfiguration } from "../../../shared/models";
 import { forkJoin } from "rxjs/observable/forkJoin";
 import { SanitizeHtmlPipe } from "../../../shared/pipes";
 
@@ -29,6 +29,8 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
     maxSubjectLength: number = MAX_SUBJECT_LENGTH;
     maxBodyLength: number = MAX_BODY_LENGTH;
     emailTemplateError: any = EmailTemplateError;
+    isApplicationConfirmationPopupAllowed: boolean;
+    applicationConfirmationPopupConfiguration: PopupConfiguration = new PopupConfiguration();
 
     constructor( protected countryService: CountryService,
                  protected emailTemplateService: EmailTemplateService,
@@ -42,12 +44,20 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
 
     submitEmailTemplate() {
         this.isLoading = true;
+        if ( this.format == this.emailFormatTypes.html ) {
+            this.submitEmailTemplateForHtml();
+        } else {
+            this.submitEmailTemplateForRichText();
+        }
+    }
+
+    submitEmailTemplateForRichText() {
         forkJoin( [this.externalFileReaderService.read( editorCoreCSSFileUrl ), this.externalFileReaderService.read( editorSnowThemeCSSFileUrl )] )
             .subscribe(
             ( responseData: any[] ) => {
                 const coreStyle = responseData[0];
                 const snowThemesStyle = responseData[1];
-                this.emailTemplateService.submitEmailTemplateBy( this.subject, this.wrapBodyByRichTextEditorElement( coreStyle, snowThemesStyle, this.body, this.subject ), this.selectedCountryCode, EmailType[this.selectedOnboardingType.toString()] ).subscribe(
+                this.emailTemplateService.submitEmailTemplateBy( this.subject, this.wrapBodyByRichTextEditorElement( coreStyle, snowThemesStyle, this.body, this.subject ), this.selectedCountryCode, EmailType[this.selectedOnboardingType.toString()], this.format ).subscribe(
                     result => {
                         this.isLoading = false;
                         this.redirectToDetailPage();
@@ -61,6 +71,18 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
                 this.setErrorMessage( 'Failed to read external stylesheets.' )
             }
             )
+    }
+
+    submitEmailTemplateForHtml() {
+        this.emailTemplateService.submitEmailTemplateBy( this.subject, this.body, this.selectedCountryCode, EmailType[this.selectedOnboardingType.toString()], this.format ).subscribe(
+            result => {
+                this.isLoading = false;
+                this.redirectToDetailPage();
+            },
+            error => {
+                this.setErrorMessage( 'Failed to update the email. Please try again.' )
+            }
+        )
     }
 
     wrapBodyByRichTextEditorElement( coreStyle: string, snowThemesStyle: string, html: string, title: string ): string {
@@ -101,5 +123,26 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
 
     validateBodyLength() {
         this.emailTemplateError.body.maxLength = this.body && this.body.length > this.maxBodyLength;
+    }
+
+    handleConfirmationToSwitchToRichText( isConfirmed: boolean ): void {
+        this.isApplicationConfirmationPopupAllowed = false;
+        if ( !isConfirmed ) {
+            this.format = this.emailFormatTypes.html;
+        }
+    }
+
+    showConfirmOnChangeEmailFormat(): void {
+        this.setApplicationConfirmationPopupConfiguration();
+        this.isApplicationConfirmationPopupAllowed = true;
+    }
+
+    private setApplicationConfirmationPopupConfiguration(): void {
+        this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
+        this.applicationConfirmationPopupConfiguration.title = "Confirmation";
+        this.applicationConfirmationPopupConfiguration.message = `Part or all of the styles will be lost if the format is changed from "HTML" to "Rich Text". <p>Do you want to continue?</p>`;
+        this.applicationConfirmationPopupConfiguration.actionConfirmationButtonName = "yes";
+        this.applicationConfirmationPopupConfiguration.actionCancellationButtonName = "no";
+        this.applicationConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs w30-xs';
     }
 }

@@ -4,12 +4,13 @@ import {
     CountryService,
     EmailTemplateService,
     EmailType,
-    PermissionService,
-    ExternalFileReaderService
+    ExternalFileReaderService,
+    PermissionService
 } from '../../../../app';
 import { ActivatedRoute, Router } from "@angular/router";
 import { EditComponent } from "../../../../app/istools/publisher-onboarding-email/edit/edit.component";
-import { SanitizeHtmlPipe } from "../../../../app/shared/pipes/common/sanitize-html.pipe";
+import { SanitizeHtmlPipe } from "../../../../app/shared/pipes";
+import { EmailFormatTypes } from "../../../../app/shared/constants";
 
 class MockCountryService {
 
@@ -32,7 +33,7 @@ class MockRouter {
 class MockActivatedRoute {
 }
 
-class MockExternalFileReaderSevice {
+class MockExternalFileReaderService {
     read( path: string ) {
     }
 }
@@ -52,7 +53,7 @@ describe( 'EditComponent test', () => {
     const mockSanitizeHtmlPipe = new MockSanitizeHtmlPipe();
     const mockRouter = new MockRouter();
     const mockActivatedRoute = new MockActivatedRoute();
-    const mockExternalFileReaderService = new MockExternalFileReaderSevice();
+    const mockExternalFileReaderService = new MockExternalFileReaderService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -63,7 +64,7 @@ describe( 'EditComponent test', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: ExternalFileReaderService, useValue: mockExternalFileReaderService },
-                { provide: MockSanitizeHtmlPipe, useValue: mockSanitizeHtmlPipe }
+                { provide: SanitizeHtmlPipe, useValue: mockSanitizeHtmlPipe }
             ]
         });
     });
@@ -74,7 +75,35 @@ describe( 'EditComponent test', () => {
             underTest = new EditComponent( countryService, emailTemplateService, permissionService, router, route, sanitizeHtmlPipe, externalFileReaderService );
         } ) );
 
-    it( 'Method submitEmailTemplate SHOULD update email template and redirect to detail page WHEN submit email template successfully', () => {
+    it( 'Method submitEmailTemplate SHOULD call submitEmailTemplateForHtml method WHEN format is Html', () => {
+        // given
+        underTest.format = EmailFormatTypes.html;
+        spyOn( underTest, 'submitEmailTemplateForHtml' ).and.stub();
+        spyOn( underTest, 'submitEmailTemplateForRichText' ).and.stub();
+
+        // when
+        underTest.submitEmailTemplate();
+
+        // then
+        expect( underTest.submitEmailTemplateForHtml ).toHaveBeenCalled();
+        expect( underTest.submitEmailTemplateForRichText ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method submitEmailTemplate SHOULD call submitEmailTemplateForRichText method WHEN format is Rich text', () => {
+        // given
+        underTest.format = EmailFormatTypes.richText;
+        spyOn( underTest, 'submitEmailTemplateForHtml' ).and.stub();
+        spyOn( underTest, 'submitEmailTemplateForRichText' ).and.stub();
+
+        // when
+        underTest.submitEmailTemplate();
+
+        // then
+        expect( underTest.submitEmailTemplateForHtml ).not.toHaveBeenCalled();
+        expect( underTest.submitEmailTemplateForRichText ).toHaveBeenCalled();
+    } );
+
+    it( 'Method submitEmailTemplateForRichText SHOULD update email template and redirect to detail page WHEN submit email template successfully', () => {
         // given
         underTest.subject = 'subject';
         underTest.body = 'body';
@@ -85,14 +114,14 @@ describe( 'EditComponent test', () => {
         spyOn( underTest, 'redirectToDetailPage' ).and.stub();
 
         // when
-        underTest.submitEmailTemplate();
+        underTest.submitEmailTemplateForRichText();
 
         // then
         expect( mockEmailTemplateService.submitEmailTemplateBy ).toHaveBeenCalled();
         expect( underTest.redirectToDetailPage ).toHaveBeenCalled();
     });
 
-    it( 'Method submitEmailTemplate SHOULD set correct error message and not redirect to detail page WHEN submit email template has been failed', () => {
+    it( 'Method submitEmailTemplateForRichText SHOULD set correct error message and not redirect to detail page WHEN submit email template has been failed', () => {
         // given
         underTest.subject = 'subject';
         underTest.body = 'body';
@@ -103,7 +132,7 @@ describe( 'EditComponent test', () => {
         spyOn( underTest, 'redirectToDetailPage' ).and.stub();
 
         // when
-        underTest.submitEmailTemplate();
+        underTest.submitEmailTemplateForRichText();
 
         // then
         expect( mockEmailTemplateService.submitEmailTemplateBy ).toHaveBeenCalled();
@@ -111,7 +140,7 @@ describe( 'EditComponent test', () => {
         expect( underTest.errorMessage ).toBe( 'Failed to update the email. Please try again.' );
     });
 
-    it( 'Method submitEmailTemplate SHOULD set correct error message and not redirect to detail page WHEN loading css has been failed', () => {
+    it( 'Method submitEmailTemplateForRichText SHOULD set correct error message and not redirect to detail page WHEN loading css has been failed', () => {
         // given
         underTest.subject = 'subject';
         underTest.body = 'body';
@@ -122,13 +151,42 @@ describe( 'EditComponent test', () => {
         spyOn( underTest, 'redirectToDetailPage' ).and.stub();
 
         // when
-        underTest.submitEmailTemplate();
+        underTest.submitEmailTemplateForRichText();
 
         // then
         expect( mockEmailTemplateService.submitEmailTemplateBy ).not.toHaveBeenCalled();
         expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
         expect( underTest.errorMessage ).toBe( 'Failed to read external stylesheets.' );
     });
+
+    it( 'Method submitEmailTemplateForHtml SHOULD update email template and redirect to detail page WHEN submit email template successfully', () => {
+        // given
+        underTest.selectedOnboardingType = selectedOnboardingType;
+        spyOn( mockEmailTemplateService, 'submitEmailTemplateBy' ).and.returnValue( Observable.of( true ) );
+        spyOn(underTest, 'redirectToDetailPage').and.stub();
+
+        // when
+        underTest.submitEmailTemplateForHtml();
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.redirectToDetailPage ).toHaveBeenCalled();
+    } );
+
+    it( 'Method submitEmailTemplateForHtml SHOULD not redirect to detail page and show error message WHEN failed to update email', () => {
+        // given
+        underTest.selectedOnboardingType = selectedOnboardingType;
+        spyOn( mockEmailTemplateService, 'submitEmailTemplateBy' ).and.returnValue( Observable.throw( new Error() ) );
+        spyOn(underTest, 'redirectToDetailPage').and.stub();
+
+        // when
+        underTest.submitEmailTemplateForHtml();
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
+        expect( underTest.errorMessage ).toBe( 'Failed to update the email. Please try again.' );
+    } );
 
     it( 'Method wrapBodyByRichTextEditorElement SHOULD return correct html WHEN called', () => {
         // given
@@ -282,5 +340,47 @@ describe( 'EditComponent test', () => {
 
         // then
         expect( '' ).toBe( actual );
+    } );
+
+    it( 'Method handleConfirmationToSwitchToRichText SHOULD not change format back to html again WHEN isConfirmed is true', () => {
+        // give
+        underTest.isApplicationConfirmationPopupAllowed = true;
+        const isConfirmed: boolean = true;
+        underTest.format = EmailFormatTypes.richText;
+
+        // when
+        underTest.handleConfirmationToSwitchToRichText( isConfirmed );
+
+        // then
+        expect( underTest.format ).toBe( EmailFormatTypes.richText );
+        expect( underTest.isApplicationConfirmationPopupAllowed ).toBe( false );
+    } );
+
+    it( 'Method handleConfirmationToSwitchToRichText SHOULD change format back to html again WHEN isConfirmed is false', () => {
+        // give
+        underTest.isApplicationConfirmationPopupAllowed = true;
+        const isConfirmed: boolean = false;
+        underTest.format = EmailFormatTypes.richText;
+
+        // when
+        underTest.handleConfirmationToSwitchToRichText( isConfirmed );
+
+        // then
+        expect( underTest.format ).toBe( EmailFormatTypes.html );
+        expect( underTest.isApplicationConfirmationPopupAllowed ).toBe( false );
+    } );
+
+    it( 'Method showConfirmOnChangeEmailFormat SHOULD call setApplicationConfirmationPopupConfiguration method and set isApplicationConfirmationPopupAllowed to be true WHEN called', () => {
+        // given
+
+        // when
+        underTest.showConfirmOnChangeEmailFormat();
+
+        // then
+        expect( underTest.applicationConfirmationPopupConfiguration.title ).toBe( "Confirmation" );
+        expect( underTest.applicationConfirmationPopupConfiguration.message ).toBe( `Part or all of the styles will be lost if the format is changed from "HTML" to "Rich Text". <p>Do you want to continue?</p>` );
+        expect( underTest.applicationConfirmationPopupConfiguration.actionConfirmationButtonName ).toBe( "yes" );
+        expect( underTest.applicationConfirmationPopupConfiguration.actionCancellationButtonName ).toBe( "no" );
+        expect( underTest.applicationConfirmationPopupConfiguration.actionConfirmationButtonClass ).toBe( 'text-center-xs buttons-xs w30-xs' );
     } );
 });

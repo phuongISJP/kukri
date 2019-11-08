@@ -1,9 +1,15 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { Observable } from 'rxjs';
-import { DetailsComponent } from '../../../../app/istools/publisher-onboarding-email/details/details.component';
-import { CountryService, EmailType, EmailTemplateService, Permissions, PermissionService, TestingEmail } from '../../../../app';
 import { ActivatedRoute, Router } from "@angular/router";
-import { SanitizeHtmlPipe } from "../../../../app/shared/pipes/common/sanitize-html.pipe";
+import {
+    CountryService,
+    EmailTemplateService,
+    EmailType,
+    PermissionService,
+    TestingEmail
+} from '../../../../app';
+import { SanitizeHtmlPipe } from "../../../../app/shared/pipes";
+import { DetailsComponent } from '../../../../app/istools/publisher-onboarding-email/details/details.component';
 
 class MockCountryService {
 };
@@ -48,7 +54,7 @@ describe( 'DetailsComponent test', () => {
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
-                { provide: MockSanitizeHtmlPipe, useValue: mockSanitizeHtmlPipe }
+                { provide: SanitizeHtmlPipe, useValue: mockSanitizeHtmlPipe }
             ]
         });
     });

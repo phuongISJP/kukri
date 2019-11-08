@@ -1,7 +1,7 @@
 import { ActivatedRoute, Router } from "@angular/router";
 import {
     childSpecificEditorClassName,
-    EmailFormat,
+    EmailFormatTypes,
     EmailType,
     Permissions
 } from '../../shared/constants';
@@ -12,6 +12,7 @@ import {
 } from "../../shared/services";
 import { EmailTemplate } from "../../shared/models";
 import { SanitizeHtmlPipe } from "../../shared/pipes";
+import { parentSpecificEditorClassNames } from "../../shared/constants/email-template/common";
 
 export class BasePublisherOnboardingEmailComponent {
 
@@ -23,8 +24,8 @@ export class BasePublisherOnboardingEmailComponent {
     selectedOnboardingType: number;
     isDeliveryEnabled: boolean;
     isPermittedToEdit: boolean = false;
-    emailFormat: string;
-    emailFormatType = EmailFormat;
+    format: string;
+    emailFormatTypes = EmailFormatTypes;
     subject: string;
     sanitizedHtml: any;
 
@@ -84,8 +85,9 @@ export class BasePublisherOnboardingEmailComponent {
                     this.isDeliveryEnabled = emailTemplate.deliveryEnabled;
                     this.subject = emailTemplate.subject;
                     this.body = this.stripEditorElement( emailTemplate.body );
-                    this.sanitizedHtml = this.sanitizeHtmlPipe.transform(this.body);
-                    this.emailFormat = emailTemplate.emailFormat;
+                    const styleSource: string = this.stripCssBy( emailTemplate.body );
+                    this.sanitizedHtml = this.sanitizeHtmlPipe.transform( this.combineCssAndHtml( styleSource ) );
+                    this.format = emailTemplate.format;
                     this.isLoading = false;
                 },
                 error => {
@@ -128,4 +130,24 @@ export class BasePublisherOnboardingEmailComponent {
         return specificElement.item( 0 ) ? specificElement.item( 0 ).innerHTML : html;
     };
 
+    stripCssBy( html: string ): string {
+        const htmlElement: Document = new DOMParser().parseFromString( html, 'text/html' );
+        const styleElements: NodeListOf<HTMLStyleElement> = htmlElement.getElementsByTagName( 'style' );
+        let style = "";
+        for ( let index: number = 0; index < styleElements.length; index++ ) {
+            style = style.concat( styleElements.item( index ).innerHTML );
+        }
+        return style;
+    }
+
+    combineCssAndHtml( styleSource: string ) {
+        if ( styleSource ) {
+            return `<style>${styleSource}</style>
+            <div class="${parentSpecificEditorClassNames}" style="border-width: 0">
+              <div class="${childSpecificEditorClassName}">${this.body}</div>
+            </div>`;
+        } else {
+            return this.body;
+        }
+    }
 }

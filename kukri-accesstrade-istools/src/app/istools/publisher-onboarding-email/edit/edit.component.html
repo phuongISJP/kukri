@@ -5,12 +5,12 @@
       <label class="col-md-1 control-label">Format</label>
       <div class="col-md-3 control-label">
         <div class="ui-radio ui-radio-success text-left">
-          <label class="ui-radio-inline">
-            <input type="radio" name="selectedPeriodBase" value="{{emailFormatType.html}}" [(ngModel)]="emailFormat">
+          <label class="ui-radio-inline" >
+            <input type="radio" name="selectedPeriodBase" value="{{emailFormatTypes.html}}" [(ngModel)]="format">
             <span>Html</span>
           </label>
-          <label class="ui-radio-inline">
-            <input type="radio" name="selectedPeriodBase" value="{{emailFormatType.richText}}" [(ngModel)]="emailFormat">
+          <label class="ui-radio-inline" (change)="showConfirmOnChangeEmailFormat()" >
+            <input type="radio" name="selectedPeriodBase" value="{{emailFormatTypes.richText}}" [(ngModel)]="format">
             <span>Rich Text</span>
           </label>
         </div>
@@ -24,7 +24,7 @@
         <p *ngIf="emailTemplateError.subject.maxLength" class="text-danger text-right">Subject length should not be more than {{maxSubjectLength}} characters</p>
       </div>
     </div>
-    <div class="form-group" *ngIf="emailFormat == emailFormatType.richText">
+    <div class="form-group" *ngIf="format == emailFormatTypes.richText">
       <label class="col-md-1 control-label" ><b>Body (rich text)</b></label>
       <div class="col-md-7">
         <quill-editor [(ngModel)]="body" name="quill-body" required></quill-editor>
@@ -32,7 +32,7 @@
         <p *ngIf="emailTemplateError.body.maxLength" class="text-danger text-right">Body (html) length should not be more than 80k characters. Please reduce the email body content.</p>
       </div>
     </div>
-    <div class="form-group" *ngIf="emailFormat == emailFormatType.html">
+    <div class="form-group" *ngIf="format == emailFormatTypes.html">
       <label class="col-md-1 control-label"><b>Body (html)</b></label>
       <div class="col-md-7">
         <textarea [(ngModel)]="body" name="body" #bodyField="ngModel" class="form-control resize-v overflow-auto ql-editor ql-container ql-snow" required></textarea>
@@ -40,7 +40,7 @@
         <p *ngIf="emailTemplateError.body.maxLength" class="text-danger text-right">Body (html) length should not be more than 80k characters. Please reduce the email body content.</p>
       </div>
     </div>
-    <div class="form-group" *ngIf="emailFormat == emailFormatType.html">
+    <div class="form-group" *ngIf="format == emailFormatTypes.html">
       <label class="col-md-1 control-label"><b>Preview (html)</b></label>
       <div class="col-md-7">
         <iframe [srcdoc]="sanitizedHtml" frameborder="0" width="100%" height="500"></iframe>
@@ -50,7 +50,7 @@
       <div class="col-md-8 control-label">
         <button type="button" class="btn btn-danger" routerLink="/istools/publisher-onboarding-email/details">Cancel</button>
         <button type="submit" class="btn btn-success"
-                [disabled]="!emailTemplateForm.form.valid || (emailTemplateError.bodyInner.required && emailFormat == emailFormatType.richText) || emailTemplateError.body.maxLength || emailTemplateError.subject.maxLength">
+                [disabled]="!emailTemplateForm.form.valid || (emailTemplateError.bodyInner.required && format == emailFormatTypes.richText) || emailTemplateError.body.maxLength || emailTemplateError.subject.maxLength">
           Update
         </button>
       </div>
@@ -59,3 +59,4 @@
 </form>
 
 <loader [isLoaderVisible]="isLoading"></loader>
+<popup [popupConfiguration]="applicationConfirmationPopupConfiguration" (confirmPopup)="handleConfirmationToSwitchToRichText($event)" [isVisible]="isApplicationConfirmationPopupAllowed"></popup>
