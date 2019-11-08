@@ -17,18 +17,26 @@ import {
     ReportService,
     SiteService,
     MomentService,
-    DateRangePickerService
+    DateRangePickerService,
+    LocalizationService,
+    PublisherAccountService
 } from '../../shared/services';
 import {
     defaultPopupActionsButtonName,
     defaultPopupOptions,
     localStorageName,
     notificationType,
+    resendActivationPage,
     siteStatus,
     summaryReportDecimalFormat,
-    summaryReportPercentageFormat
+    summaryReportPercentageFormat,
+    supportPage
 } from '../../shared/constants';
 import * as moment from "moment";
+
+const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
+const localizationEmailVerificationResendActivationPageParameterName: string = "resendActivationPage";
+const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
 
 @Component({
   templateUrl: 'top.component.html'
@@ -48,6 +56,7 @@ export class TopComponent {
   hasApprovedSite: boolean = false;
   allSitesHaveBeenRejected: boolean = true;
   isShowPopupAllow: boolean = false;
+  isShowEmailVerificationPopup: boolean = false;
   currencyCode: string;
   conditions: SummaryReportConditions = new SummaryReportConditions("", "", "", "");
   dateRangePicker: any;
@@ -64,7 +73,9 @@ export class TopComponent {
     private siteService: SiteService,
     private countryService: CountryService,
     private momentService: MomentService,
-    private dateRangePickerService: DateRangePickerService ) {
+    private dateRangePickerService: DateRangePickerService,
+    private localizationService: LocalizationService,
+    private publisherAccountService: PublisherAccountService) {
   }
 
   ngOnInit() {
@@ -74,6 +85,7 @@ export class TopComponent {
     this.initConditions();
     this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
     this.checkSite();
+    this.checkAccount();
     forkJoin( [this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
                this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId()]
         ).flatMap( data => {
@@ -219,6 +231,34 @@ export class TopComponent {
               break;
           }
       }
+  }
+
+  checkAccount() {
+      this.publisherAccountService.isAccountActivated().subscribe(
+          ( isAccountActivated: boolean ) => {
+              this.isShowEmailVerificationPopup = !isAccountActivated;
+              if ( this.isShowEmailVerificationPopup ) {
+                  this.setEmailVerificationPopupConfiguration();
+              }
+          }
+      );
+  }
+
+  setEmailVerificationPopupConfiguration() {
+      this.popupConfiguration.title = "Please confirm your email";
+      this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
+      let message: { [key: string]: string } = {};
+      message[localizationEmailVerificationResendActivationPageParameterName] = resendActivationPage;
+      message[localizationEmailVerificationSupportPageParameterName] = supportPage;
+      this.localizationService.localizeWithParameters( localizationStringEmailVerificationMessage, message ).subscribe(
+          ( localizedString: string ) => {
+              this.popupConfiguration.messageWithInnerHtml = localizedString;
+          }
+      );
+  }
+
+  closeEmailVerificationPopup() {
+      this.isShowEmailVerificationPopup = false;
   }
 }
 

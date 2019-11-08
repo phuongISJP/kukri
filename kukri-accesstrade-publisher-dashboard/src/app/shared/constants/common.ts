@@ -27,3 +27,5 @@ export module countryCodes {
 };
 export const SCHEME_HTTP = 'http://';
 export const SCHEME_HTTPS = 'https://';
+export const resendActivationPage = '#/dashboard/support';
+export const supportPage = '#/dashboard/support';
