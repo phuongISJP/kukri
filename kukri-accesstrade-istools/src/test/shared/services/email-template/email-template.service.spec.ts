@@ -11,7 +11,7 @@ import {
     TestingEmail
 } from '../../../../app';
 import { EmailTemplateContent } from "../../../../app/shared/models/email-template/email-template-content.model";
-import { EmailFormatTypes } from "../../../../app/shared/constants/email-template/email-format-types";
+import { EmailTemplateFormat } from "../../../../app/shared/constants/email-template/email-template-format";
 
 class MockApiService {
     getData( path: string ) {
@@ -42,7 +42,7 @@ describe('EmailTemplateService Test', () => {
         // given
         const url: string = '/v1/staff/email-template?countryCode=ID&type=0';
         const deliveryEnabled: boolean = true;
-        const expectedFormat = EmailFormatTypes.richText;
+        const expectedFormat = EmailTemplateFormat.richText;
         const subject: string = "subject";
         const body: string = "body";
         const expected: EmailTemplate = new EmailTemplate( deliveryEnabled, expectedFormat, subject, body );
@@ -80,7 +80,7 @@ describe('EmailTemplateService Test', () => {
     it( 'Method submitEmailTemplateBy SHOULD return correct response WHEN called', () => {
         // given
         const url: string = '/v1/staff/email-template/template';
-        const expectedFormat = EmailFormatTypes.richText;
+        const expectedFormat = EmailTemplateFormat.richText;
         const subject: string = 'subject';
         const body: string = 'body';
         const selectedCountryCode: string = countryCode;

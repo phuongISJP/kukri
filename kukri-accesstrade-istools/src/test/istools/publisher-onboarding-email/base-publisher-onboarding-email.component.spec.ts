@@ -11,7 +11,7 @@ import {
 } from '../../../app';
 import {
     childSpecificEditorClassName,
-    EmailFormatTypes,
+    EmailTemplateFormat,
 } from "../../../app/shared/constants";
 import { SanitizeHtmlPipe } from "../../../app/shared/pipes/common/sanitize-html.pipe";
 
@@ -187,7 +187,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
 
         const expectedDeliveryEnabled = true;
         const expectedSubject = "expectedSubject";
-        const expectedFormat = EmailFormatTypes.richText;
+        const expectedFormat = EmailTemplateFormat.richText;
         const expectedBody = "expectedBody";
         const expectedCss = "expectedCss";
         const expectedCombineCssAndHtml = "expectedCssexpectedBody";
@@ -205,7 +205,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         expect( underTest.selectedCountryCode ).toBe( staffCountryCodeSingapore );
         expect( underTest.isDeliveryEnabled ).toBe( expectedDeliveryEnabled );
         expect( underTest.subject ).toBe( expectedSubject );
-        expect( underTest.format ).toBe( EmailFormatTypes.richText );
+        expect( underTest.format ).toBe( EmailTemplateFormat.richText );
         expect( underTest.body ).toBe( expectedBody );
         expect( underTest.isLoading ).toBe( false );
 

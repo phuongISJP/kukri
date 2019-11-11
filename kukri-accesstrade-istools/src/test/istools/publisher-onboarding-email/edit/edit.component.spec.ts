@@ -10,7 +10,7 @@ import {
 import { ActivatedRoute, Router } from "@angular/router";
 import { EditComponent } from "../../../../app/istools/publisher-onboarding-email/edit/edit.component";
 import { SanitizeHtmlPipe } from "../../../../app/shared/pipes";
-import { EmailFormatTypes } from "../../../../app/shared/constants";
+import { EmailTemplateFormat } from "../../../../app/shared/constants";
 
 class MockCountryService {
 
@@ -77,7 +77,7 @@ describe( 'EditComponent test', () => {
 
     it( 'Method submitEmailTemplate SHOULD call submitEmailTemplateForHtml method WHEN format is Html', () => {
         // given
-        underTest.format = EmailFormatTypes.html;
+        underTest.format = EmailTemplateFormat.html;
         spyOn( underTest, 'submitEmailTemplateForHtml' ).and.stub();
         spyOn( underTest, 'submitEmailTemplateForRichText' ).and.stub();
 
@@ -91,7 +91,7 @@ describe( 'EditComponent test', () => {
 
     it( 'Method submitEmailTemplate SHOULD call submitEmailTemplateForRichText method WHEN format is Rich text', () => {
         // given
-        underTest.format = EmailFormatTypes.richText;
+        underTest.format = EmailTemplateFormat.richText;
         spyOn( underTest, 'submitEmailTemplateForHtml' ).and.stub();
         spyOn( underTest, 'submitEmailTemplateForRichText' ).and.stub();
 
@@ -346,14 +346,14 @@ describe( 'EditComponent test', () => {
         // give
         underTest.isApplicationConfirmationPopupAllowed = true;
         const isConfirmed: boolean = true;
-        underTest.format = EmailFormatTypes.html;
+        underTest.format = EmailTemplateFormat.html;
 
         // when
         underTest.handleConfirmationToSwitchToRichText( isConfirmed );
 
         // then
-        expect( underTest.format ).toBe( EmailFormatTypes.richText );
-        expect( underTest.valueHolder ).toBe( EmailFormatTypes.richText );
+        expect( underTest.format ).toBe( EmailTemplateFormat.richText );
+        expect( underTest.valueHolder ).toBe( EmailTemplateFormat.richText );
         expect( underTest.isApplicationConfirmationPopupAllowed ).toBe( false );
     } );
 
@@ -361,13 +361,13 @@ describe( 'EditComponent test', () => {
         // give
         underTest.isApplicationConfirmationPopupAllowed = true;
         const isConfirmed: boolean = false;
-        underTest.format = EmailFormatTypes.richText;
+        underTest.format = EmailTemplateFormat.richText;
 
         // when
         underTest.handleConfirmationToSwitchToRichText( isConfirmed );
 
         // then
-        expect( underTest.format ).toBe( EmailFormatTypes.html );
+        expect( underTest.format ).toBe( EmailTemplateFormat.html );
         expect( underTest.valueHolder ).toBe( 'holder' );
         expect( underTest.isApplicationConfirmationPopupAllowed ).toBe( false );
     } );

@@ -2,7 +2,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { DomSanitizer } from "@angular/platform-browser";
 
 @Pipe( {
-    name: 'sanitizedHtml',
+    name: 'sanitizeHtml',
 })
 export class SanitizeHtmlPipe implements PipeTransform {
 

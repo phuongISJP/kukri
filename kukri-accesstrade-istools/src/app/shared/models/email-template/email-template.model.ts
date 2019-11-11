@@ -1,9 +1,9 @@
-import { EmailFormatTypes } from "../../constants/email-template/email-format-types";
+import { EmailTemplateFormat } from "../../constants/email-template/email-template-format";
 
 export class EmailTemplate {
 
     public readonly deliveryEnabled: boolean;
-    public readonly format: string = EmailFormatTypes.richText;
+    public readonly format: string = EmailTemplateFormat.richText;
     public readonly subject: string;
     public readonly body: string;
 

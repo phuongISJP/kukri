@@ -14,9 +14,6 @@ export class PopupComponent {
     @Input() isVisible: boolean;
     @Output() confirmPopup = new EventEmitter<boolean>();
 
-    constructor( ) {
-    }
-
     confirmDialog( isConfirmed: boolean ) {
         this.confirmPopup.emit( isConfirmed );
     }

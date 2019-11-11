@@ -1,7 +1,7 @@
 import { ActivatedRoute, Router } from "@angular/router";
 import {
     childSpecificEditorClassName,
-    EmailFormatTypes,
+    EmailTemplateFormat,
     EmailType,
     Permissions
 } from '../../shared/constants';
@@ -25,7 +25,7 @@ export class BasePublisherOnboardingEmailComponent {
     isDeliveryEnabled: boolean;
     isPermittedToEdit: boolean = false;
     format: string;
-    emailFormatTypes = EmailFormatTypes;
+    emailFormatTypes = EmailTemplateFormat;
     subject: string;
     sanitizedHtml: any;
 
@@ -133,11 +133,7 @@ export class BasePublisherOnboardingEmailComponent {
     stripCssBy( html: string ): string {
         const htmlElement: Document = new DOMParser().parseFromString( html, 'text/html' );
         const styleElements: NodeListOf<HTMLStyleElement> = htmlElement.getElementsByTagName( 'style' );
-        let style = "";
-        for ( let index: number = 0; index < styleElements.length; index++ ) {
-            style = style.concat( styleElements.item( index ).innerHTML );
-        }
-        return style;
+        return Array.from( styleElements ).map(node => node.innerHTML).join("");
     }
 
     combineCssAndHtml( styleSource: string ) {
