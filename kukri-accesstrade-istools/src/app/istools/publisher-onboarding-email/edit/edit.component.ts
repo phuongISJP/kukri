@@ -45,7 +45,7 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
 
     submitEmailTemplate() {
         this.isLoading = true;
-        if ( this.format == this.emailFormatTypes.html ) {
+        if ( this.format == this.emailTemplateFormat.html ) {
             this.submitEmailTemplateForHtml();
         } else {
             this.submitEmailTemplateForRichText();
@@ -129,11 +129,11 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
     handleConfirmationToSwitchToRichText( isConfirmed: boolean ): void {
         this.isApplicationConfirmationPopupAllowed = false;
         if ( isConfirmed ) {
-            this.valueHolder = this.emailFormatTypes.richText;
-            this.format = this.emailFormatTypes.richText;
+            this.valueHolder = this.emailTemplateFormat.richText;
+            this.format = this.emailTemplateFormat.richText;
         } else {
             this.valueHolder = 'holder';
-            this.format = this.emailFormatTypes.html;
+            this.format = this.emailTemplateFormat.html;
         }
     }
 

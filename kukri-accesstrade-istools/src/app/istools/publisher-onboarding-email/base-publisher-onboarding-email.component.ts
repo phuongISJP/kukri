@@ -25,7 +25,7 @@ export class BasePublisherOnboardingEmailComponent {
     isDeliveryEnabled: boolean;
     isPermittedToEdit: boolean = false;
     format: string;
-    emailFormatTypes = EmailTemplateFormat;
+    emailTemplateFormat = EmailTemplateFormat;
     subject: string;
     sanitizedHtml: any;
 
