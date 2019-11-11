@@ -419,6 +419,10 @@
   "Some of the selected campaigns were invalid. Please double-check the campaigns you have selected and resend the application request.": "選択した一部のキャンペーンが無効です。選択したキャンペーンをご確認頂き、再度、申請をお願いします。",
   "Failed to apply for an affiliation with the selected campaigns.": "選択したキャンペーンの申請に失敗しました。",
 
+  "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
+  "Recommended Campaigns": "おすすめ",
+  "Recommended": "おすすめキャンペーン",
+
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "成果レポート",
   "Date Type": "日付タイプ",

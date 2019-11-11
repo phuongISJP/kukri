@@ -420,6 +420,10 @@
   "Some of the selected campaigns were invalid. Please double-check the campaigns you have selected and resend the application request.": "Some of the selected campaigns were invalid. Please double-check the campaigns you have selected and resend the application request.",
   "Failed to apply for an affiliation with the selected campaigns.": "Failed to apply for an affiliation with the selected campaigns.",
 
+  "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
+  "Recommended Campaigns": "Recommended",
+  "Recommended": "Recommended Campaigns",
+
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "Conversion Report",
   "Date Type": "Date type",

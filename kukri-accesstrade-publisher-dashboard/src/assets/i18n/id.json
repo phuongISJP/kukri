@@ -417,6 +417,10 @@
   "You have successfully applied for an affiliation with the selected campaigns. The creatives of the campaigns that were approved automatically will be available for your use in 10 minutes.": "Apply anda untuk campaign ini berhasil. Kreativitas anda untuk campaign ini akan tersedia dalam 10 menit",
   "Some of the selected campaigns were invalid. Please double-check the campaigns you have selected and resend the application request.": "Beberapa campaign yang dipilih invalid. Silahkan cek kembali dan kirim ulang request anda.",
   "Failed to apply for an affiliation with the selected campaigns.": "Apply untuk campaign yang terpilih tidak berhasil.",
+  
+  "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
+  "Recommended Campaigns": "Direkomendasi",
+  "Recommended": "Campaign yang direkomendasi",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "Laporan Konversi",
