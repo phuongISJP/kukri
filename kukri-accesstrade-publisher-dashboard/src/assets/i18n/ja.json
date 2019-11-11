@@ -597,6 +597,6 @@
   "Price comparison": "価格比較",
   "Promotion banner": "プロモーションバナー",
 
-  "Please confirm your email": "Please confirm your email",
+  "Please confirm your email": "Please confirm your email.",
   "emailVerificationMessage": "<p>To continue with us and get paid for your conversions, you need to verify your account by clicking the activation link in the email we sent to your email address.</p><p>If you have not received the email, please <a href='{{resendActivationPage}}'>click here</a> to resend. We also recommend you to check your spam folder if the email can not be found in your inbox.</p><p>If you have any questions, please <a href='{{supportPage}}'>click here</a> to contact us.</p>"
 }

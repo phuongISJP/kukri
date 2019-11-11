@@ -8,7 +8,8 @@ import {
     Country,
     SignUpIndividual,
     SignUpCorporation,
-    TrackingDetails
+    TrackingDetails,
+    JwtService
 } from '../../app';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
@@ -39,6 +40,10 @@ class MockAuthService {
     signUpIndividual( account: SignUpIndividual ): Observable<boolean> {
         return null;
     }
+
+    signIn( id: string, password: string ): Observable<any> {
+        return null;
+    }
 };
 
 class MockCountryService {
@@ -63,6 +68,11 @@ class MockLocalStorageService {
     }
 }
 
+class MockJwtService {
+    loadAuthInfo() {
+    }
+}
+
 describe( 'SignUpComponent Test', () => {
     let underTest: SignUpComponent;
     let mockRouter = new MockRouter();
@@ -73,6 +83,7 @@ describe( 'SignUpComponent Test', () => {
     const mockCampaignService = new MockCampaignService();
     const mockLocalizationService = new MockLocalizationService();
     const mockLocalStorageService = new MockLocalStorageService();
+    const mockJwtService = new MockJwtService();
 
     const country1: Country = new Country( "SG", "Singapore" );
     const country2: Country = new Country( "ID", "Indonesia" );
@@ -98,17 +109,18 @@ describe( 'SignUpComponent Test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: JwtService, useValue: mockJwtService }
             ]
         });
     });
 
     beforeEach( inject( [Router, ActivatedRoute, StringService, AuthService, CountryService, CampaignService, LocalStorageService,
-            LocalizationService],
+            LocalizationService, JwtService],
         ( router: Router, activatedRoute: ActivatedRoute, stringService: StringService,
           authService: AuthService, countryService: CountryService, campaignService: CampaignService, localStorageService: LocalStorageService,
-          localizationService: LocalizationService ) => {
+          localizationService: LocalizationService, jwtService: JwtService ) => {
             underTest = new SignUpComponent( router, activatedRoute, stringService,
-                authService, countryService, campaignService, localStorageService, localizationService );
+                authService, countryService, campaignService, localStorageService, localizationService, jwtService );
         } ) );
 
     it( 'Method ngOnInit SHOULD execute getActiveCountries and set correct default country data WHEN country selection is enabled and getActiveCountries success ', () => {
@@ -175,12 +187,13 @@ describe( 'SignUpComponent Test', () => {
         //given
         setUpSignUpCorporation();
         spyOn( mockAuthService, 'signUpCorporation' ).and.returnValue( Observable.of( true ) );
+        spyOn( underTest, 'signIn' ).and.stub();
 
         //when
         underTest.signUpCorporation();
 
         //then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/sign-up/activate-account'] );
+        expect( underTest.signIn ).toHaveBeenCalledWith( underTest.email, underTest.password );
         expect( underTest.isFailed ).toBe( false );
     });
 
@@ -188,12 +201,13 @@ describe( 'SignUpComponent Test', () => {
         //given
         setUpSignUpCorporation();
         spyOn( mockAuthService, 'signUpCorporation' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( underTest, 'signIn' ).and.stub();
 
         //when
         underTest.signUpCorporation();
 
         //then
-        expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/sign-up/activate-account'] );
+        expect( underTest.signIn ).not.toHaveBeenCalledWith( underTest.email, underTest.password );
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isLoading ).toBe( false );
     });
@@ -202,12 +216,13 @@ describe( 'SignUpComponent Test', () => {
         //given
         setUpSignUpIndividual();
         spyOn( mockAuthService, 'signUpIndividual' ).and.returnValue( Observable.of( true ) );
+        spyOn( underTest, 'signIn' ).and.stub();
 
         //when
         underTest.signUpIndividual();
 
         //then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/sign-up/activate-account'] );
+        expect( underTest.signIn ).toHaveBeenCalledWith( underTest.email, underTest.password );
         expect( underTest.isFailed ).toBe( false );
     });
 
@@ -215,12 +230,13 @@ describe( 'SignUpComponent Test', () => {
         //given
         setUpSignUpIndividual();
         spyOn( mockAuthService, 'signUpIndividual' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( underTest, 'signIn' ).and.stub();
 
         //when
         underTest.signUpIndividual();
 
         //then
-        expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/sign-up/activate-account'] );
+        expect( underTest.signIn ).not.toHaveBeenCalledWith( underTest.email, underTest.password );
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isLoading ).toBe( false );
     });
@@ -480,6 +496,21 @@ describe( 'SignUpComponent Test', () => {
         // then
         expect(mockLocalStorageService.setItem).toHaveBeenCalled();
         expect(mockLocalizationService.init).toHaveBeenCalled();
+    });
+
+    it( 'Method signIn SHOULD sign-in correctly WHEN called', () => {
+        // given
+        const accountName = 'accountName';
+        const password = 'password';
+        spyOn( mockAuthService, 'signIn' ).and.returnValue( Observable.of( "" ) );
+        spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
+
+        // when
+        underTest.signIn( accountName, password );
+
+        // then
+        expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'] );
     });
 
     function setUpSignUpCorporation() {
