@@ -394,11 +394,11 @@
   "Download": "Download",
 
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
-  "Failed to show/copy the quick link.": "Failed to show/copy the quick link.",
+  "Failed to show/copy the quick link.": "Failed to show/copy the affiliate Link.",
   "show_quick_link_alert_success": "URL of {{show_quick_link_url}} has been copied.",
-  "Quick Link URL": "Quick Link URL",
-  "No quick link is available for this campaign.": "No quick link is available for this campaign.",
-  "Quick Link": "Quick Link",
+  "Quick Link URL": "Affiliate Link URL",
+  "No quick link is available for this campaign.": "No affiliate link is available for this campaign.",
+  "Quick Link": "Affiliate Link",
 
   "__SHOW SEO CONTENT__": "show-seo-content.component.html",
   "Failed to show the SEO contents or request approval.": "Failed to show the SEO contents or request approval.",
@@ -423,6 +423,10 @@
   "You have successfully applied for an affiliation with the selected campaigns. The creatives of the campaigns that were approved automatically will be available for your use in 10 minutes.": "You have successfully applied for an affiliation with the selected campaigns. The creatives of the campaigns that were approved automatically will be available for your use in 10 minutes.",
   "Some of the selected campaigns were invalid. Please double-check the campaigns you have selected and resend the application request.": "Some of the selected campaigns were invalid. Please double-check the campaigns you have selected and resend the application request.",
   "Failed to apply for an affiliation with the selected campaigns.": "Failed to apply for an affiliation with the selected campaigns.",
+
+  "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
+  "Recommended Campaigns": "Recommended",
+  "Recommended": "Recommended Campaigns",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "Conversion Report",

@@ -422,6 +422,10 @@
   "You have successfully applied for an affiliation with the selected campaigns. The creatives of the campaigns that were approved automatically will be available for your use in 10 minutes.": "Đăng ký afilliation thành công với những campaign đã chọn, những Campaign có chế độ tự động chấp nhận đăng ký, sẽ cho phép bạn sử dụng Creative của nó khoảng 10' phút kể từ khi được chấp nhận.",
   "Some of the selected campaigns were invalid. Please double-check the campaigns you have selected and resend the application request.": "Một trong những campaign được chọn không được phép đăng ký, vui lòng kiểm tra và đăng ký lại.",
   "Failed to apply for an affiliation with the selected campaigns.": "Đăng ký affiliation thất bại với những campaign đã chọn.",
+  
+  "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
+  "Recommended Campaigns": "Đề xuất",
+  "Recommended": "Campaign Đề xuất",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "Báo cáo Conversion",
