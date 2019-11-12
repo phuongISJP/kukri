@@ -1,0 +1,33 @@
+<div class="main-container clearfix">
+    <div class="page page-auth">
+      <div class="auth-container">
+        <div class="form-head mb20">
+            <h1 class="site-logo h2 mb5 mt5 text-center text-uppercase text-bold">
+              <a href="/">ACCESSTRADE</a>
+            </h1>
+            <h5 class="text-normal h5 text-center" >{{"Resend Activation Link" | translate}}</h5>
+            <div class="form-container">
+                <form class="form-horizontal" (ngSubmit)="resendActivationLinkEmail()" #emailForm="ngForm">
+                    <div *ngIf="isShowingSuccessMessage" class="alert alert-success">
+                      {{"We have sent the activation link to your email address." | translate}}
+                    </div>
+                    <div *ngIf="isIncorrectEmail" class="alert alert-danger">
+                      {{"No account was found for this email address." | translate}}
+                    </div>
+                    <div class="form-group form-group-lg">
+                        <input type="email" name="email" class="form-control" placeholder="{{'Email' | translate}}" #emailValidation="ngModel" [(ngModel)]="email.email" email required>
+                        <p *ngIf="emailValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                        <p *ngIf="emailValidation.errors?.email" class="text-danger text-right xmedium">{{"Email is not correct" | translate}}</p>
+                    </div>
+                    <div class="btn-group btn-group-justified mb15">
+                        <div class="btn-group">
+                            <button type="submit" class="btn btn-primary" [disabled]="!emailForm.form.valid">{{"Resend Activation Link" | translate}}</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+          </div>
+        </div>
+    </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>
