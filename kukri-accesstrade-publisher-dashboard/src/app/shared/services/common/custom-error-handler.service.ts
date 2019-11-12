@@ -1,8 +1,12 @@
-import { isDevMode, ErrorHandler, Injectable, Injector } from '@angular/core';
+import { ErrorHandler, Injectable, Injector, isDevMode } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { ApiService, LocalStorageService, LocalizationService } from './';
-import { errorMessageField, localStorageName, appReloadingMessage } from '../../constants';
+import { ApiService, LocalizationService, LocalStorageService } from './';
+import {
+    appReloadingMessage,
+    errorMessageField,
+    localStorageName
+} from '../../constants';
 import { CustomError } from '../../models';
 
 @Injectable()
@@ -36,12 +40,20 @@ export class CustomErrorHandler implements ErrorHandler {
                 if ( isAppRunning ) {
                     this.localStorageService.setBooleanItem( localStorageName.isAppRunning, false );
                     alert( this.localizationService.localize( appReloadingMessage ) );
-                    this.reloadApp();
+                    //this.reloadApp();
                 }
             }
         );
 
-        setTimeout(() => logApiResource.subscribe(() => { } ) );
+        setTimeout( () => logApiResource.subscribe(
+            () => {
+                console.log( "saved log" );
+            },
+            error => {
+                console.log( "Log could not be saved" );
+                this.backupErrorLogToStorage(errorMessage);
+            }
+        ) );
     }
 
 
@@ -70,5 +82,17 @@ export class CustomErrorHandler implements ErrorHandler {
 
     private reloadApp(): void {
         window.location.replace( '' );
+    }
+
+    private getBackupErrorLog() {
+        return this.localStorageService.getStringItem( errorMessageField.errorBackUpLog );
+    }
+
+    private backupErrorLogToStorage( message: string ) {
+        this.localStorageService.setItem( errorMessageField.errorBackUpLog, message );
+    }
+
+    private cleanBackupStorageErrorLog() {
+        this.localStorageService.setItem( errorMessageField.errorBackUpLog, '' );
     }
 }

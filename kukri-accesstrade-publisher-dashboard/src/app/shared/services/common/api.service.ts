@@ -267,4 +267,8 @@ export class ApiService {
                 .catch( this.handleError );
         } );
     }
+
+    private doFinally() {
+        console.log( "make finally" );
+    }
 }
