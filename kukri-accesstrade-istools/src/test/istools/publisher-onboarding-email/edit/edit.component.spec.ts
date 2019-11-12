@@ -344,7 +344,7 @@ describe( 'EditComponent test', () => {
 
     it( 'Method handleConfirmationToSwitchToRichText SHOULD not change format back to html again WHEN isConfirmed is true', () => {
         // give
-        underTest.isApplicationConfirmationPopupAllowed = true;
+        underTest.confirmationPopupAllowed = true;
         const isConfirmed: boolean = true;
         underTest.format = EmailTemplateFormat.html;
 
@@ -354,12 +354,12 @@ describe( 'EditComponent test', () => {
         // then
         expect( underTest.format ).toBe( EmailTemplateFormat.richText );
         expect( underTest.valueHolder ).toBe( EmailTemplateFormat.richText );
-        expect( underTest.isApplicationConfirmationPopupAllowed ).toBe( false );
+        expect( underTest.confirmationPopupAllowed ).toBe( false );
     } );
 
     it( 'Method handleConfirmationToSwitchToRichText SHOULD change format back to html again WHEN isConfirmed is false', () => {
         // give
-        underTest.isApplicationConfirmationPopupAllowed = true;
+        underTest.confirmationPopupAllowed = true;
         const isConfirmed: boolean = false;
         underTest.format = EmailTemplateFormat.richText;
 
@@ -368,21 +368,21 @@ describe( 'EditComponent test', () => {
 
         // then
         expect( underTest.format ).toBe( EmailTemplateFormat.html );
-        expect( underTest.valueHolder ).toBe( 'holder' );
-        expect( underTest.isApplicationConfirmationPopupAllowed ).toBe( false );
+        expect( underTest.valueHolder ).toBe( '' );
+        expect( underTest.confirmationPopupAllowed ).toBe( false );
     } );
 
-    it( 'Method showConfirmOnChangeEmailFormat SHOULD call setApplicationConfirmationPopupConfiguration method and set isApplicationConfirmationPopupAllowed to be true WHEN called', () => {
+    it( 'Method showConfirmOnChangeEmailFormat SHOULD call setApplicationConfirmationPopupConfiguration method and set confirmationPopupAllowed to be true WHEN called', () => {
         // given
 
         // when
         underTest.showConfirmOnChangeEmailFormat();
 
         // then
-        expect( underTest.applicationConfirmationPopupConfiguration.title ).toBe( "Confirmation" );
-        expect( underTest.applicationConfirmationPopupConfiguration.message ).toBe( `Part or all of the styles will be lost if the format is changed from "HTML" to "Rich Text". <p>Do you want to continue?</p>` );
-        expect( underTest.applicationConfirmationPopupConfiguration.actionConfirmationButtonName ).toBe( "yes" );
-        expect( underTest.applicationConfirmationPopupConfiguration.actionCancellationButtonName ).toBe( "no" );
-        expect( underTest.applicationConfirmationPopupConfiguration.actionConfirmationButtonClass ).toBe( 'text-center-xs buttons-xs w30-xs' );
+        expect( underTest.formatChangePopupConfiguration.title ).toBe( "Confirmation" );
+        expect( underTest.formatChangePopupConfiguration.message ).toBe( `Part or all of the styles will be lost if the format is changed from "HTML" to "Rich Text". <p>Do you want to continue?</p>` );
+        expect( underTest.formatChangePopupConfiguration.actionConfirmationButtonName ).toBe( "Yes" );
+        expect( underTest.formatChangePopupConfiguration.actionCancellationButtonName ).toBe( "No" );
+        expect( underTest.formatChangePopupConfiguration.actionConfirmationButtonClass ).toBe( 'text-center-xs buttons-xs w30-xs' );
     } );
 });

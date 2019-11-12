@@ -85,7 +85,7 @@ export class BasePublisherOnboardingEmailComponent {
                     this.isDeliveryEnabled = emailTemplate.deliveryEnabled;
                     this.subject = emailTemplate.subject;
                     this.body = this.stripEditorElement( emailTemplate.body );
-                    const styleSource: string = this.stripCssBy( emailTemplate.body );
+                    const styleSource: string = this.stripCssByQuillEditor( emailTemplate.body );
                     this.sanitizedHtml = this.sanitizeHtmlPipe.transform( this.combineCssAndHtml( styleSource ) );
                     this.format = emailTemplate.format;
                     this.isLoading = false;
@@ -130,10 +130,16 @@ export class BasePublisherOnboardingEmailComponent {
         return specificElement.item( 0 ) ? specificElement.item( 0 ).innerHTML : html;
     };
 
-    stripCssBy( html: string ): string {
+    stripCssByQuillEditor( html: string ): string {
         const htmlElement: Document = new DOMParser().parseFromString( html, 'text/html' );
-        const styleElements: NodeListOf<HTMLStyleElement> = htmlElement.getElementsByTagName( 'style' );
-        return Array.from( styleElements ).map(node => node.innerHTML).join("");
+        let quillEditorClass: HTMLCollectionOf<Element> = htmlElement.getElementsByClassName( parentSpecificEditorClassNames );
+        let styleSource: string = '';
+        if ( quillEditorClass.length > 0 ) {
+            const styleElements: NodeListOf<HTMLStyleElement> = htmlElement.getElementsByTagName( 'style' );
+            styleSource = Array.from( styleElements ).map( node => node.innerHTML ).join( "" );
+        }
+
+        return styleSource;
     }
 
     combineCssAndHtml( styleSource: string ) {

@@ -195,7 +195,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         spyOn( mockEmailTemplateService, 'getEmailTemplateBy' ).and.returnValue( Observable.of( publisherOnboardingEmail ) );
         spyOn( mockSanitizeHtmlPipe, 'transform' ).and.stub();
         spyOn( underTest, 'stripEditorElement' ).and.returnValue( expectedBody );
-        spyOn( underTest, 'stripCssBy' ).and.returnValue( expectedCss );
+        spyOn( underTest, 'stripCssByQuillEditor' ).and.returnValue( expectedCss );
         spyOn( underTest, 'combineCssAndHtml' ).and.returnValue( expectedCombineCssAndHtml );
 
         // when
@@ -211,7 +211,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
 
         expect( mockEmailTemplateService.getEmailTemplateBy ).toHaveBeenCalledWith( staffCountryCodeSingapore, selectedOnboardingType );
         expect( underTest.stripEditorElement ).toHaveBeenCalledWith( expectedBody );
-        expect( underTest.stripCssBy ).toHaveBeenCalledWith( expectedBody );
+        expect( underTest.stripCssByQuillEditor ).toHaveBeenCalledWith( expectedBody );
         expect( underTest.combineCssAndHtml ).toHaveBeenCalledWith( expectedCss );
     } );
 
@@ -223,7 +223,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         spyOn( mockEmailTemplateService, 'getEmailTemplateBy' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( mockSanitizeHtmlPipe, 'transform' ).and.stub();
         spyOn( underTest, 'stripEditorElement' ).and.stub();
-        spyOn( underTest, 'stripCssBy' ).and.stub();
+        spyOn( underTest, 'stripCssByQuillEditor' ).and.stub();
         spyOn( underTest, 'combineCssAndHtml' ).and.stub();
 
         // when
@@ -234,7 +234,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         expect( underTest.parentErrorMessage ).toBe( 'Failed to show the email. Please try again.' );
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.stripEditorElement ).not.toHaveBeenCalled();
-        expect( underTest.stripCssBy ).not.toHaveBeenCalled();
+        expect( underTest.stripCssByQuillEditor ).not.toHaveBeenCalled();
         expect( underTest.combineCssAndHtml ).not.toHaveBeenCalled();
     });
 
@@ -262,7 +262,30 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         expect( actual ).toBe( expectedOutputHtml );
     });
 
-    it( 'Method stripCssBy SHOULD return correct css WHEN style tag exists', () => {
+    it( 'Method stripCssByQuillEditor SHOULD return correct css WHEN style tag exists and contains quill editor specific classes', () => {
+        // given
+        const inputHtml: string = `<html>
+            <head>
+                <meta charset="utf-8">
+                <style>h1{font-size: 15px}</style>
+                <style>h2{font-size: 10px}</style>
+            </head>
+            <body>
+                <div class="ql-container ql-snow" style="border-width: 0">
+                  <div >html</div>
+                </div>
+            </body>
+        </html>`;
+        const expectedOutputCss: string = `h1{font-size: 15px}h2{font-size: 10px}`;
+
+        // when
+        const actual: string = underTest.stripCssByQuillEditor( inputHtml );
+
+        // then
+        expect( actual ).toBe( expectedOutputCss );
+    } );
+
+    it( 'Method stripCssByQuillEditor SHOULD return empty WHEN style tag exists but does not contain quill editor specific classes', () => {
         // given
         const inputHtml: string = `<html>
             <head>
@@ -276,16 +299,16 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
                 </div>
             </body>
         </html>`;
-        const expectedOutputCss: string = `h1{font-size: 15px}h2{font-size: 10px}`;
+        const expectedOutputCss: string = "";
 
         // when
-        const actual: string = underTest.stripCssBy( inputHtml );
+        const actual: string = underTest.stripCssByQuillEditor( inputHtml );
 
         // then
         expect( actual ).toBe( expectedOutputCss );
     } );
 
-    it( 'Method stripCssBy SHOULD return empty WHEN style tag does not exists', () => {
+    it( 'Method stripCssByQuillEditor SHOULD return empty WHEN style tag does not exists', () => {
         // given
         const inputHtml: string = `<html>
             <head>
@@ -300,7 +323,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         const expectedOutputCss: string = "";
 
         // when
-        const actual: string = underTest.stripCssBy( inputHtml );
+        const actual: string = underTest.stripCssByQuillEditor( inputHtml );
 
         // then
         expect( actual ).toBe( expectedOutputCss );

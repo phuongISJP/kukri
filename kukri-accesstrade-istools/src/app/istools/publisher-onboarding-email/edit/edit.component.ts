@@ -29,9 +29,9 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
     maxSubjectLength: number = MAX_SUBJECT_LENGTH;
     maxBodyLength: number = MAX_BODY_LENGTH;
     emailTemplateError: any = EmailTemplateError;
-    isApplicationConfirmationPopupAllowed: boolean;
-    applicationConfirmationPopupConfiguration: PopupConfiguration = new PopupConfiguration();
-    valueHolder: string =  'holder';
+    confirmationPopupAllowed: boolean;
+    formatChangePopupConfiguration: PopupConfiguration = new PopupConfiguration();
+    valueHolder: string =  '';
 
     constructor( protected countryService: CountryService,
                  protected emailTemplateService: EmailTemplateService,
@@ -103,7 +103,8 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
     }
 
     ngDoCheck() {
-        this.sanitizedHtml = this.sanitizeHtmlPipe.transform(this.body);
+        this.sanitizedHtml = this.sanitizeHtmlPipe.transform( this.body );
+        this.valueHolder = this.format == this.emailTemplateFormat.richText ? this.format : '';
         this.validateBodyInnerText();
         this.validateSubjectLength();
         this.validateBodyLength();
@@ -127,27 +128,27 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
     }
 
     handleConfirmationToSwitchToRichText( isConfirmed: boolean ): void {
-        this.isApplicationConfirmationPopupAllowed = false;
+        this.confirmationPopupAllowed = false;
         if ( isConfirmed ) {
             this.valueHolder = this.emailTemplateFormat.richText;
             this.format = this.emailTemplateFormat.richText;
         } else {
-            this.valueHolder = 'holder';
+            this.valueHolder = '';
             this.format = this.emailTemplateFormat.html;
         }
     }
 
     showConfirmOnChangeEmailFormat(): void {
         this.setApplicationConfirmationPopupConfiguration();
-        this.isApplicationConfirmationPopupAllowed = true;
+        this.confirmationPopupAllowed = true;
     }
 
     private setApplicationConfirmationPopupConfiguration(): void {
-        this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
-        this.applicationConfirmationPopupConfiguration.title = "Confirmation";
-        this.applicationConfirmationPopupConfiguration.message = `Part or all of the styles will be lost if the format is changed from "HTML" to "Rich Text". <p>Do you want to continue?</p>`;
-        this.applicationConfirmationPopupConfiguration.actionConfirmationButtonName = "Yes";
-        this.applicationConfirmationPopupConfiguration.actionCancellationButtonName = "No";
-        this.applicationConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs w30-xs';
+        this.formatChangePopupConfiguration = new PopupConfiguration();
+        this.formatChangePopupConfiguration.title = "Confirmation";
+        this.formatChangePopupConfiguration.message = `Part or all of the styles will be lost if the format is changed from "HTML" to "Rich Text". <p>Do you want to continue?</p>`;
+        this.formatChangePopupConfiguration.actionConfirmationButtonName = "Yes";
+        this.formatChangePopupConfiguration.actionCancellationButtonName = "No";
+        this.formatChangePopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs w30-xs';
     }
 }
