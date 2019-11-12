@@ -132,9 +132,9 @@ export class BasePublisherOnboardingEmailComponent {
 
     stripCssByQuillEditor( html: string ): string {
         const htmlElement: Document = new DOMParser().parseFromString( html, 'text/html' );
-        let quillEditorClass: HTMLCollectionOf<Element> = htmlElement.getElementsByClassName( parentSpecificEditorClassNames );
+        let quillEditorClassElement: HTMLCollectionOf<Element> = htmlElement.getElementsByClassName( parentSpecificEditorClassNames );
         let styleSource: string = '';
-        if ( quillEditorClass.length > 0 ) {
+        if ( quillEditorClassElement.length > 0 ) {
             const styleElements: NodeListOf<HTMLStyleElement> = htmlElement.getElementsByTagName( 'style' );
             styleSource = Array.from( styleElements ).map( node => node.innerHTML ).join( "" );
         }
