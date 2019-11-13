@@ -178,5 +178,5 @@
   </div>
 </div>
 <popup [popupConfiguration]="popupConfiguration" (confirmPopup)="closePopup($event)" [isVisible]="isShowPopupAllow"></popup>
-<popup [popupConfiguration]="popupConfiguration" (confirmPopup)="closeEmailVerificationPopup($event)" [isVisible]="isShowEmailVerificationPopup"></popup>
+<popup [popupConfiguration]="emailVerificationPopupConfiguration" (confirmPopup)="closeEmailVerificationPopup($event)" [isVisible]="isShowEmailVerificationPopup"></popup>
 <loader [isLoaderVisible]="isLoading"></loader>

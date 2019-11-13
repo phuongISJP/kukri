@@ -596,6 +596,6 @@
   "Price comparison": "Perbandingan Harga",
   "Promotion banner": "Banner Promosi",
 
-  "Please confirm your email": "Please confirm your email.",
-  "emailVerificationMessage": "<p>To continue with us and get paid for your conversions, you need to verify your account by clicking the activation link in the email we sent to your email address.</p><p>If you have not received the email, please <a href='{{resendActivationPage}}'>click here</a> to resend. We also recommend you to check your spam folder if the email can not be found in your inbox.</p><p>If you have any questions, please <a href='{{supportPage}}'>click here</a> to contact us.</p>"
+  "Please confirm your email": "Harap verifikasi email Anda.",
+  "emailVerificationMessage": "<p>Untuk melanjutkan dengan kami dan mendapatkan bayaran untuk konversi Anda, Anda perlu mengaktifkan akun Anda dengan mengklik link aktivasi di email yang kami kirim ke alamat email Anda.</p><p>Jika Anda belum menerima email, silakan klik <a href='{{resendActivationPage}}'>di sini</a> untuk mengirim ulang. Kami juga menyarankan Anda untuk memeriksa folder spam Anda jika email tidak dapat ditemukan di kotak masuk Anda.</p><p>Jika Anda memiliki pertanyaan, silakan klik <a href='{{supportPage}}'>di sini</a> untuk menghubungi kami.</p>"
 }

@@ -598,6 +598,6 @@
   "Price comparison": "So sánh giá",
   "Promotion banner": "Banner quảng cáo",
 
-  "Please confirm your email": "Please confirm your email.",
-  "emailVerificationMessage": "<p>To continue with us and get paid for your conversions, you need to verify your account by clicking the activation link in the email we sent to your email address.</p><p>If you have not received the email, please <a href='{{resendActivationPage}}'>click here</a> to resend. We also recommend you to check your spam folder if the email can not be found in your inbox.</p><p>If you have any questions, please <a href='{{supportPage}}'>click here</a> to contact us.</p>"
+  "Please confirm your email": "Vui lòng xác thực email của bạn.",
+  "emailVerificationMessage": "<p>Để có thể tiếp tục hợp tác với chúng tôi và được thanh toán đầy đủ hoa hồng cho conversion của bạn, bạn cần phải kích hoạt tài khoản của bạn bằng cách nhấp chuột vào link kích hoạt mà chúng tôi đã gửi vào địa chỉ email mà bạn dùng để đăng ký.</p><p>Nếu bạn chưa nhận được email của chúng tôi, thì hãy nhập chuột vào <a href='{{resendActivationPage}}'>đây</a> để chúng tôi gửi lại cho bạn. Bạn cũng nên kiểm tra hộp email spam hoặc hộp email quảng cáo nếu vẫn không nhận được email từ chúng tôi.</p><p>Và nếu có bất kỳ thắc mắc gì thì hãy nhấp chuột vào <a href='{{supportPage}}'>đây</a> để có thể liên hệ với chúng tôi.</p>"
 }

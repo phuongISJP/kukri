@@ -597,6 +597,6 @@
   "Price comparison": "価格比較",
   "Promotion banner": "プロモーションバナー",
 
-  "Please confirm your email": "Please confirm your email.",
-  "emailVerificationMessage": "<p>To continue with us and get paid for your conversions, you need to verify your account by clicking the activation link in the email we sent to your email address.</p><p>If you have not received the email, please <a href='{{resendActivationPage}}'>click here</a> to resend. We also recommend you to check your spam folder if the email can not be found in your inbox.</p><p>If you have any questions, please <a href='{{supportPage}}'>click here</a> to contact us.</p>"
+  "Please confirm your email": "認証メールをご確認ください。",
+  "emailVerificationMessage": "<p>引き続きACCESSTRADEをお使い頂き、成果報酬の支払いをご希望の場合メールアドレスへお送りしたメールのアクティベーションリンクをクリックしてアカウントをアクティベートする必要があります。</p><p>メールを受信されていない場合は、<a href='{{resendActivationPage}}'>こちら</a>をクリックして再送信してください。また、メールが受信トレイに見つからない場合は、スパムフォルダーをご確認ください。</p><p>ご質問がある場合は、<a href='{{supportPage}}'>こちら</a>をクリックしてお問い合わせください。</p>"
 }

@@ -53,6 +53,7 @@ export class TopComponent {
   notifications: Notification[];
   notificationType: any = notificationType;
   popupConfiguration: PopupConfiguration;
+  emailVerificationPopupConfiguration: PopupConfiguration;
   hasApprovedSite: boolean = false;
   allSitesHaveBeenRejected: boolean = true;
   isShowPopupAllow: boolean = false;
@@ -82,6 +83,7 @@ export class TopComponent {
     this.isFailed = false;
     this.isLoading = true;
     this.popupConfiguration = new PopupConfiguration();
+    this.emailVerificationPopupConfiguration = new PopupConfiguration();
     this.initConditions();
     this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
     this.checkSite();
@@ -191,6 +193,7 @@ export class TopComponent {
             }
           }
           this.setPopupConfiguration();
+          this.isShowEmailVerificationPopup = false;
         }
       }
     );
@@ -206,6 +209,7 @@ export class TopComponent {
 
   closePopup() {
     this.isShowPopupAllow = false;
+    this.isShowEmailVerificationPopup = false;
     localStorage[localStorageName.canShowNoActiveSitePopup] = Number(this.isShowPopupAllow);
   }
 
@@ -245,14 +249,14 @@ export class TopComponent {
   }
 
   setEmailVerificationPopupConfiguration() {
-      this.popupConfiguration.title = "Please confirm your email";
-      this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
+      this.emailVerificationPopupConfiguration.title = "Please confirm your email";
+      this.emailVerificationPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
       let message: { [key: string]: string } = {};
       message[localizationEmailVerificationResendActivationPageParameterName] = resendActivationPage;
       message[localizationEmailVerificationSupportPageParameterName] = supportPage;
       this.localizationService.localizeWithParameters( localizationStringEmailVerificationMessage, message ).subscribe(
           ( localizedString: string ) => {
-              this.popupConfiguration.messageWithInnerHtml = localizedString;
+              this.emailVerificationPopupConfiguration.messageWithInnerHtml = localizedString;
           }
       );
   }
