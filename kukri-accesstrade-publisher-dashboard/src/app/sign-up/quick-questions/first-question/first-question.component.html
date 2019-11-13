@@ -12,23 +12,43 @@
           <div class="text-center">
             <label class="question-bold">({{"Question" | translate}} 1/4)</label>
           </div>
-          <label class="control-label">{{"Last Name" | translate}}</label>
-          <input type="text" class="form-control" name="lastName" [(ngModel)]="lastName" #lastNameValidation="ngModel" required>
-          <p *ngIf="lastNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-          <label class="control-label">{{"First Name" | translate}}</label>
-          <input type="text" class="form-control" name="firstName" [(ngModel)]="firstName" #firstNameValidation="ngModel" required>
-          <p *ngIf="firstNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-          <label class="control-label">{{"Phone Number" | translate}}</label>
-          <input type="text" class="form-control" name="phoneNumber" [(ngModel)]="phoneNumber" #phoneNumberValidation="ngModel" required>
-          <p *ngIf="phoneNumberValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-          <br>
-          <div class="clearfix">
-            <button type="button" class="btn btn-success w100 mt5"
-              (click)="nextQuestion()"
-              [disabled]="lastNameValidation.errors || firstNameValidation.errors || phoneNumberValidation.errors">&gt;</button>
+          <div *ngIf="individual">
+            <label class="control-label">{{"Last Name" | translate}}</label>
+            <input type="text" class="form-control" name="lastName" [(ngModel)]="individual.lastName" #lastNameValidation="ngModel" required>
+            <p *ngIf="lastNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+            <label class="control-label">{{"First Name" | translate}}</label>
+            <input type="text" class="form-control" name="firstName" [(ngModel)]="individual.firstName" #firstNameValidation="ngModel" required>
+            <p *ngIf="firstNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+            <label class="control-label">{{"Phone Number" | translate}}</label>
+            <input type="text" class="form-control" name="phoneNumber" [(ngModel)]="individual.phoneNumber" #phoneNumberValidation="ngModel" required>
+            <p *ngIf="phoneNumberValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+            <br>
+            <div class="clearfix">
+              <button type="button" class="btn btn-success w100 mt5"
+                (click)="nextQuestion()"
+                [disabled]="lastNameValidation.errors || firstNameValidation.errors || phoneNumberValidation.errors">&gt;</button>
+            </div>
+          </div>
+          <div *ngIf="corporate">
+            <label class="control-label">{{"Last Name" | translate}}</label>
+            <input type="text" class="form-control" name="lastName" [(ngModel)]="corporate.contactLastName" #lastNameValidation="ngModel" required>
+            <p *ngIf="lastNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+            <label class="control-label">{{"First Name" | translate}}</label>
+            <input type="text" class="form-control" name="firstName" [(ngModel)]="corporate.contactFirstName" #firstNameValidation="ngModel" required>
+            <p *ngIf="firstNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+            <label class="control-label">{{"Phone Number" | translate}}</label>
+            <input type="text" class="form-control" name="phoneNumber" [(ngModel)]="corporate.contactPhoneNumber" #phoneNumberValidation="ngModel" required>
+            <p *ngIf="phoneNumberValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+            <br>
+            <div class="clearfix">
+              <button type="button" class="btn btn-success w100 mt5"
+                (click)="nextQuestion()"
+                [disabled]="lastNameValidation.errors || firstNameValidation.errors || phoneNumberValidation.errors">&gt;</button>
+            </div>
           </div>
         </form>
       </div>
     </div>
   </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

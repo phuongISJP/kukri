@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { CustomValidators } from 'ng2-validation';
 
 import {
@@ -7,22 +7,29 @@ import {
     hasSiteTypeChildren
 } from '../../../shared/constants';
 import { ItemGroup } from '../../../shared/models';
+import { BaseQuickQuestionsComponent } from "../base-quick-questions.component";
+import { PublisherAccountService, SiteService } from "../../../shared/services";
 
 @Component( {
     templateUrl: 'second-question.component.html'
 } )
-
-export class SecondQuestionComponent {
+export class SecondQuestionComponent extends BaseQuickQuestionsComponent {
 
     siteTypeGroups: ItemGroup[] = siteTypes;
     hasSiteTypeChildren: boolean = hasSiteTypeChildren;
-    selectedType: ItemGroup = siteTypes[0];
 
-    constructor( private route: ActivatedRoute,
-            private router: Router) { }
+    constructor( protected publisherAccountService: PublisherAccountService, 
+            protected router: Router, protected siteService: SiteService ) {
+        super( publisherAccountService, router, siteService );
+    }
+
+    ngOnInit() {
+        this.getSiteDetails();
+    }
 
     nextQuestion() {
-        this.router.navigate( [ '/sign-up/quick-questions/third-question' ] );
+        this.site.type = this.selectedType.name;
+        this.updateSite( '/sign-up/quick-questions/third-question' );
     }
 
     onTypeChanged(selectedType: ItemGroup) {

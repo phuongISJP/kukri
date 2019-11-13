@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { CustomValidators } from 'ng2-validation';
 
 import {
@@ -7,19 +7,26 @@ import {
     hasLeadGenerationChildren
 } from '../../../shared/constants';
 import { ItemGroup } from '../../../shared/models';
+import { BaseQuickQuestionsComponent } from "../base-quick-questions.component";
+import { PublisherAccountService, SiteService } from "../../../shared/services";
 
 @Component( {
     templateUrl: 'fourth-question.component.html'
 } )
 
-export class FourthQuestionComponent {
+export class FourthQuestionComponent extends BaseQuickQuestionsComponent {
 
     leadGenerationGroups: ItemGroup[] = leadGenerations;
     hasLeadGenerationChildren: boolean = hasLeadGenerationChildren;
-    selectedLeadGeneration: ItemGroup = leadGenerations[0];
 
-    constructor( private route: ActivatedRoute,
-            private router: Router) { }
+    constructor( protected publisherAccountService: PublisherAccountService,
+            protected router: Router, protected siteService: SiteService ) {
+        super( publisherAccountService, router, siteService );
+    }
+
+    ngOnInit() {
+        this.getSiteDetails();
+    }
 
     finish() {
         this.router.navigate( [ '/dashboard' ] );
