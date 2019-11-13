@@ -41,6 +41,7 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
                  protected sanitizeHtmlPipe: SanitizeHtmlPipe,
                  private externalFileReaderService: ExternalFileReaderService ) {
         super( countryService, emailTemplateService, permissionService, router, route, sanitizeHtmlPipe );
+        this.initializeFormatChangePopupConfiguration();
     }
 
     submitEmailTemplate() {
@@ -108,6 +109,7 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
         this.validateBodyInnerText();
         this.validateSubjectLength();
         this.validateBodyLength();
+        this.setIFrameHeight();
     }
 
     getBodyInnerText(): string {
@@ -138,12 +140,11 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
         }
     }
 
-    showConfirmOnChangeEmailFormat(): void {
-        this.setApplicationConfirmationPopupConfiguration();
+    showFormatChangedConfirmationPopup(): void {
         this.confirmationPopupAllowed = true;
     }
 
-    private setApplicationConfirmationPopupConfiguration(): void {
+    initializeFormatChangePopupConfiguration(): void {
         this.formatChangePopupConfiguration = new PopupConfiguration();
         this.formatChangePopupConfiguration.title = "Confirmation";
         this.formatChangePopupConfiguration.message = `Part or all of the styles will be lost if the format is changed from "HTML" to "Rich Text". <p>Do you want to continue?</p>`;

@@ -5,7 +5,7 @@
       <label class="col-md-1 control-label">Format</label>
       <div class="col-md-3 control-label">
         <div class="ui-radio ui-radio-success text-left">
-          <label class="ui-radio-inline" (change)="showConfirmOnChangeEmailFormat()" >
+          <label class="ui-radio-inline" (change)="showFormatChangedConfirmationPopup()" >
             <input type="radio" name="selectedPeriodBase"  value="{{valueHolder}}" [(ngModel)]="format">
             <span>Rich Text</span>
           </label>
@@ -43,7 +43,7 @@
     <div class="form-group" *ngIf="format == emailTemplateFormat.html">
       <label class="col-md-1 control-label"><b>Preview</b></label>
       <div class="col-md-7">
-        <iframe [srcdoc]="sanitizedHtml" frameborder="0" width="100%" height="500"></iframe>
+        <iframe [srcdoc]="sanitizedHtml" frameborder="0" width="100%" height="{{previewIFrameHeight}}"></iframe>
       </div>
     </div>
     <div class="form-group">

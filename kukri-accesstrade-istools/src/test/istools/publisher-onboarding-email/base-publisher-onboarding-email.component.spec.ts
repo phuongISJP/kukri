@@ -197,6 +197,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         spyOn( underTest, 'stripEditorElement' ).and.returnValue( expectedBody );
         spyOn( underTest, 'stripCssByQuillEditor' ).and.returnValue( expectedCss );
         spyOn( underTest, 'combineCssAndHtml' ).and.returnValue( expectedCombineCssAndHtml );
+        spyOn( underTest, 'setIFrameHeight' ).and.stub();
 
         // when
         underTest.getEmailTemplate();
@@ -213,6 +214,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         expect( underTest.stripEditorElement ).toHaveBeenCalledWith( expectedBody );
         expect( underTest.stripCssByQuillEditor ).toHaveBeenCalledWith( expectedBody );
         expect( underTest.combineCssAndHtml ).toHaveBeenCalledWith( expectedCss );
+        expect( underTest.setIFrameHeight ).toHaveBeenCalled();
     } );
 
     it( 'Method getEmailTemplate SHOULD true on failed WHEN error occurred', () => {

@@ -119,6 +119,7 @@ describe( 'EditComponent test', () => {
         // then
         expect( mockEmailTemplateService.submitEmailTemplateBy ).toHaveBeenCalled();
         expect( underTest.redirectToDetailPage ).toHaveBeenCalled();
+        expect( underTest.isLoading ).toBe( false );
     });
 
     it( 'Method submitEmailTemplateForRichText SHOULD set correct error message and not redirect to detail page WHEN submit email template has been failed', () => {
@@ -137,6 +138,7 @@ describe( 'EditComponent test', () => {
         // then
         expect( mockEmailTemplateService.submitEmailTemplateBy ).toHaveBeenCalled();
         expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
+        expect( underTest.isLoading ).toBe( false );
         expect( underTest.errorMessage ).toBe( 'Failed to update the email. Please try again.' );
     });
 
@@ -156,6 +158,7 @@ describe( 'EditComponent test', () => {
         // then
         expect( mockEmailTemplateService.submitEmailTemplateBy ).not.toHaveBeenCalled();
         expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
+        expect( underTest.isLoading ).toBe( false );
         expect( underTest.errorMessage ).toBe( 'Failed to read external stylesheets.' );
     });
 
@@ -372,11 +375,9 @@ describe( 'EditComponent test', () => {
         expect( underTest.confirmationPopupAllowed ).toBe( false );
     } );
 
-    it( 'Method showConfirmOnChangeEmailFormat SHOULD call setApplicationConfirmationPopupConfiguration method and set confirmationPopupAllowed to be true WHEN called', () => {
-        // given
-
+    it( 'Method initializeFormatChangePopupConfiguration SHOULD call initializeFormatChangePopupConfiguration method WHEN called', () => {
         // when
-        underTest.showConfirmOnChangeEmailFormat();
+        underTest.initializeFormatChangePopupConfiguration();
 
         // then
         expect( underTest.formatChangePopupConfiguration.title ).toBe( "Confirmation" );
