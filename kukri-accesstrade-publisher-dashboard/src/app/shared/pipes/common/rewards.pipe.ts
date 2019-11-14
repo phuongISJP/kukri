@@ -15,23 +15,26 @@ export class RewardsPipe implements PipeTransform {
         if ( !rewards ) {
             return '';
         }
-
-        return rewards.map( function( reward: Reward ) {
-            const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
-            const rewardAmount = thousandsSeparatorPipe.transform( reward.reward );
-            let name = reward.name;
+        var sortedRewards = rewards.map( function( reward: Reward ) {
+            var name = reward.name;
             if ( reward.customerType != null && reward.customerType != "" ) {
                 name = reward.customerType.concat( ' - ', reward.name );
             }
+            return new Reward( reward.id, name, reward.reward, 
+                    reward.rewardByPublisherCountryCurrency, reward.type, reward.customerType );
+        }).sort(( a, b ) => ( a.name.toLocaleLowerCase() > b.name.toLocaleLowerCase() ) ? 1 : -1 );
+        return sortedRewards.map( function( reward: Reward ) {
+            const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
+            const rewardAmount = thousandsSeparatorPipe.transform( reward.reward );
             if ( reward.type == rewardType.cpaSales ) {
-                return `${name}(${rewardAmount}%)`;
+                return `${reward.name}(${rewardAmount}%)`;
             }
             if ( reward.rewardByPublisherCountryCurrency != null ) {
                 const now = moment().format( 'MMM YYYY' );
                 const rewardByPublisherCountryCurrency = thousandsSeparatorPipe.transform( reward.rewardByPublisherCountryCurrency );
-                return `${name}(${rewardAmount} ${merchantCountryCurrencyCode} = ${rewardByPublisherCountryCurrency} ${publisherCountryCurrencyCode}, ${now})`
+                return `${reward.name}(${rewardAmount} ${merchantCountryCurrencyCode} = ${rewardByPublisherCountryCurrency} ${publisherCountryCurrencyCode}, ${now})`
             }
-            return `${name}(${rewardAmount} ${merchantCountryCurrencyCode})`;
+            return `${reward.name}(${rewardAmount} ${merchantCountryCurrencyCode})`;
         }).join( separator );
     }
 
