@@ -30,8 +30,8 @@ export class BasePublisherOnboardingEmailComponent {
     sanitizedHtml: any;
 
     body: string;
-    previewIFrameHeight: number = 0;
-    previewIFrameHeightShouldBe: number = 500;
+    previewIframeHeight: number = 0;
+    previewIframeHeightShouldBe: number = 500;
     successMessage: string = '';
     errorMessage: string = '';
     parentErrorMessage: string = '';
@@ -90,7 +90,7 @@ export class BasePublisherOnboardingEmailComponent {
                     const styleSource: string = this.stripCssByQuillEditor( emailTemplate.body );
                     this.sanitizedHtml = this.sanitizeHtmlPipe.transform( this.combineCssAndHtml( styleSource ) );
                     this.format = emailTemplate.format;
-                    this.setIFrameHeight();
+                    this.setIframeHeight();
                     this.isLoading = false;
                 },
                 error => {
@@ -156,11 +156,11 @@ export class BasePublisherOnboardingEmailComponent {
         }
     }
 
-    setIFrameHeight() {
+    setIframeHeight() {
         if ( this.body && this.body.trim().length > 0 ) {
-            this.previewIFrameHeight = this.previewIFrameHeightShouldBe;
+            this.previewIframeHeight = this.previewIframeHeightShouldBe;
         } else {
-            this.previewIFrameHeight = 0;
+            this.previewIframeHeight = 0;
         }
     }
 }

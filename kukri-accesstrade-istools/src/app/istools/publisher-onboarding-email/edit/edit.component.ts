@@ -109,7 +109,7 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
         this.validateBodyInnerText();
         this.validateSubjectLength();
         this.validateBodyLength();
-        this.setIFrameHeight();
+        this.setIframeHeight();
     }
 
     getBodyInnerText(): string {

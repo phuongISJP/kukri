@@ -197,7 +197,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         spyOn( underTest, 'stripEditorElement' ).and.returnValue( expectedBody );
         spyOn( underTest, 'stripCssByQuillEditor' ).and.returnValue( expectedCss );
         spyOn( underTest, 'combineCssAndHtml' ).and.returnValue( expectedCombineCssAndHtml );
-        spyOn( underTest, 'setIFrameHeight' ).and.stub();
+        spyOn( underTest, 'setIframeHeight' ).and.stub();
 
         // when
         underTest.getEmailTemplate();
@@ -214,7 +214,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         expect( underTest.stripEditorElement ).toHaveBeenCalledWith( expectedBody );
         expect( underTest.stripCssByQuillEditor ).toHaveBeenCalledWith( expectedBody );
         expect( underTest.combineCssAndHtml ).toHaveBeenCalledWith( expectedCss );
-        expect( underTest.setIFrameHeight ).toHaveBeenCalled();
+        expect( underTest.setIframeHeight ).toHaveBeenCalled();
     } );
 
     it( 'Method getEmailTemplate SHOULD true on failed WHEN error occurred', () => {
@@ -358,5 +358,30 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
 
         // then
         expect( actual ).toBe( expected );
-    } )
+    } );
+
+    it( 'Method setIframeHeight should set correct previewIframeHeight WHEN body is not empty', () => {
+        // given
+        underTest.body = 'body';
+        const expectedHeight: number = 500;
+
+        // when
+        underTest.setIframeHeight();
+
+        // then
+        expect( underTest.previewIframeHeight ).toBe( expectedHeight );
+    } );
+
+    it( 'Method setIframeHeight should set zero for previewIframeHeight WHEN body is empty', () => {
+        // given
+        underTest.body = '';
+        const expectedHeight: number = 0;
+
+        // when
+        underTest.setIframeHeight();
+
+        // then
+        expect( underTest.previewIframeHeight ).toBe( expectedHeight );
+    } );
+
 });
