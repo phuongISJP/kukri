@@ -19,15 +19,20 @@ export class RewardsPipe implements PipeTransform {
         return rewards.map( function( reward: Reward ) {
             const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
             const rewardAmount = thousandsSeparatorPipe.transform( reward.reward );
+            let name = reward.name;
+            if ( reward.customerType != null && reward.customerType != "" ) {
+                name = reward.customerType.concat( ' - ', reward.name );
+            }
             if ( reward.type == rewardType.cpaSales ) {
-                return `${reward.name}(${rewardAmount}%)`;
+                return `${name}(${rewardAmount}%)`;
             }
             if ( reward.rewardByPublisherCountryCurrency != null ) {
                 const now = moment().format( 'MMM YYYY' );
                 const rewardByPublisherCountryCurrency = thousandsSeparatorPipe.transform( reward.rewardByPublisherCountryCurrency );
-                return `${reward.name}(${rewardAmount} ${merchantCountryCurrencyCode} = ${rewardByPublisherCountryCurrency} ${publisherCountryCurrencyCode}, ${now})`
+                return `${name}(${rewardAmount} ${merchantCountryCurrencyCode} = ${rewardByPublisherCountryCurrency} ${publisherCountryCurrencyCode}, ${now})`
             }
-            return `${reward.name}(${rewardAmount} ${merchantCountryCurrencyCode})`;
-        } ).join( separator );
+            return `${name}(${rewardAmount} ${merchantCountryCurrencyCode})`;
+        }).join( separator );
     }
+
 }

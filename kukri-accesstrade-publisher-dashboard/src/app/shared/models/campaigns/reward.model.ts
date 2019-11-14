@@ -4,4 +4,5 @@ export class Reward {
     reward: number;
     rewardByPublisherCountryCurrency: number;
     type: string;
+    customerType: string;
 }
