@@ -640,3 +640,25 @@ pre.pre-wrapped {
 .question-selector {
   min-height: 250px;
 }
+
+.welcome-xl-bold {
+  color: #f29417;
+  font-size: x-large;
+  font-weight: bold;
+}
+
+.welcome-xxl-bold {
+  color: #f29417;
+  font-size: xx-large;
+  font-weight: bold;
+}
+
+.welcome-bold {
+  color: #f29417;
+  font-weight: bold;
+}
+
+.accesstrade-w180-h100 {
+  width: 180px;
+  height: 100px;
+}

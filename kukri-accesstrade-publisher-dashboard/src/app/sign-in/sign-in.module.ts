@@ -7,6 +7,7 @@ import { ResetPasswordModule } from './reset-password/reset-password.module';
 import { SuperSignInModule } from './super-sign-in/super-sign-in.module';
 import { SignInComponent } from './sign-in.component';
 import { BaseModule, LanguageSwitchModule } from '../shared/modules';
+import { WelcomeMessagesModule } from './welcome-messages/welcome-messages.module';
 
 @NgModule({
     imports: [
@@ -15,7 +16,8 @@ import { BaseModule, LanguageSwitchModule } from '../shared/modules';
         ForgotPasswordModule,
         ResetPasswordModule,
         SuperSignInModule,
-        LanguageSwitchModule
+        LanguageSwitchModule,
+        WelcomeMessagesModule
     ],
     providers: [StringService, AuthService],
     declarations: [SignInComponent],
