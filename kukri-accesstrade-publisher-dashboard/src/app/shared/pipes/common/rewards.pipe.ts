@@ -15,15 +15,15 @@ export class RewardsPipe implements PipeTransform {
         if ( !rewards ) {
             return '';
         }
-        var sortedRewards = rewards.map( function( reward: Reward ) {
-            var name = reward.name;
-            if ( reward.customerType != null && reward.customerType != "" ) {
+        const sortedRewards = rewards.map(( reward: Reward ) => {
+            let name = reward.name;
+            if ( reward.customerType ) {
                 name = reward.customerType.concat( ' - ', reward.name );
             }
-            return new Reward( reward.id, name, reward.reward, 
-                    reward.rewardByPublisherCountryCurrency, reward.type, reward.customerType );
-        }).sort(( a, b ) => ( a.name.toLocaleLowerCase() > b.name.toLocaleLowerCase() ) ? 1 : -1 );
-        return sortedRewards.map( function( reward: Reward ) {
+            return new Reward( reward.id, name, reward.reward,
+                reward.rewardByPublisherCountryCurrency, reward.type, reward.customerType );
+        }).sort(( a, b ) => a.name.toLowerCase().localeCompare( b.name.toLowerCase() ) );
+        return sortedRewards.map(( reward: Reward ) => {
             const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
             const rewardAmount = thousandsSeparatorPipe.transform( reward.reward );
             if ( reward.type == rewardType.cpaSales ) {
