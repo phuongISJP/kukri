@@ -4,6 +4,7 @@ import { EmailType, EmailTypes, Permissions } from '../../../shared/constants';
 import { CountryService, EmailTemplateService, PermissionService } from "../../../shared/services";
 import { BasePublisherOnboardingEmailComponent } from "../base-publisher-onboarding-email.component";
 import { TestingEmail } from '../../../shared/models';
+import { SanitizeHtmlPipe } from "../../../shared/pipes/common/sanitize-html.pipe";
 
 @Component( {
     templateUrl: 'details.component.html',
@@ -20,9 +21,11 @@ export class DetailsComponent extends BasePublisherOnboardingEmailComponent {
 
     constructor( protected countryService: CountryService,
                  protected emailTemplateService: EmailTemplateService,
-                 protected permissionService: PermissionService, protected router: Router,
-                 protected route: ActivatedRoute ) {
-        super( countryService, emailTemplateService, permissionService, router, route );
+                 protected permissionService: PermissionService,
+                 protected router: Router,
+                 protected route: ActivatedRoute,
+                protected sanitizeHtmlPipe: SanitizeHtmlPipe) {
+        super( countryService, emailTemplateService, permissionService, router, route, sanitizeHtmlPipe );
     }
 
     updateDelivery( event: any ) {

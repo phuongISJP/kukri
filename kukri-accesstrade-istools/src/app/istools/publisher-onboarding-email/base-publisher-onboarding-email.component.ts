@@ -1,6 +1,7 @@
 import { ActivatedRoute, Router } from "@angular/router";
 import {
     childSpecificEditorClassName,
+    EmailTemplateFormat,
     EmailType,
     Permissions
 } from '../../shared/constants';
@@ -9,6 +10,9 @@ import {
     EmailTemplateService,
     PermissionService
 } from "../../shared/services";
+import { EmailTemplate } from "../../shared/models";
+import { SanitizeHtmlPipe } from "../../shared/pipes";
+import { parentSpecificEditorClassNames } from "../../shared/constants/email-template/common";
 
 export class BasePublisherOnboardingEmailComponent {
 
@@ -20,15 +24,26 @@ export class BasePublisherOnboardingEmailComponent {
     selectedOnboardingType: number;
     isDeliveryEnabled: boolean;
     isPermittedToEdit: boolean = false;
+    format: string;
+    emailTemplateFormat = EmailTemplateFormat;
     subject: string;
+    sanitizedHtml: any;
 
     body: string;
+    previewIframeHeight: number = 0;
+    previewIframeHeightShouldBe: number = 500;
     successMessage: string = '';
     errorMessage: string = '';
     parentErrorMessage: string = '';
     isLoading: boolean;
 
-    constructor( protected countryService: CountryService, protected emailTemplateService: EmailTemplateService, protected permissionService: PermissionService, protected router: Router, protected route: ActivatedRoute) {
+    constructor( protected countryService: CountryService,
+                 protected emailTemplateService: EmailTemplateService,
+                 protected permissionService: PermissionService,
+                 protected router: Router,
+                 protected route: ActivatedRoute,
+                 protected sanitizeHtmlPipe: SanitizeHtmlPipe) {
+
     }
 
     ngOnInit() {
@@ -67,11 +82,15 @@ export class BasePublisherOnboardingEmailComponent {
     }
 
     getEmailTemplate() {
-        this.emailTemplateService.getEmailTemplateBy( this.selectedCountryCode, EmailType[ this.selectedOnboardingType.toString() ] )
-            .subscribe( emailTemplate => {
+        this.emailTemplateService.getEmailTemplateBy( this.selectedCountryCode, EmailType[this.selectedOnboardingType.toString()] )
+            .subscribe( ( emailTemplate: EmailTemplate ) => {
                     this.isDeliveryEnabled = emailTemplate.deliveryEnabled;
                     this.subject = emailTemplate.subject;
                     this.body = this.stripEditorElement( emailTemplate.body );
+                    const styleSource: string = this.stripCssByQuillEditor( emailTemplate.body );
+                    this.sanitizedHtml = this.sanitizeHtmlPipe.transform( this.combineCssAndHtml( styleSource ) );
+                    this.format = emailTemplate.format;
+                    this.setIframeHeight();
                     this.isLoading = false;
                 },
                 error => {
@@ -114,4 +133,34 @@ export class BasePublisherOnboardingEmailComponent {
         return specificElement.item( 0 ) ? specificElement.item( 0 ).innerHTML : html;
     };
 
+    stripCssByQuillEditor( html: string ): string {
+        const htmlElement: Document = new DOMParser().parseFromString( html, 'text/html' );
+        let quillEditorClassElement: HTMLCollectionOf<Element> = htmlElement.getElementsByClassName( parentSpecificEditorClassNames );
+        let styleSource: string = '';
+        if ( quillEditorClassElement.length > 0 ) {
+            const styleElements: NodeListOf<HTMLStyleElement> = htmlElement.getElementsByTagName( 'style' );
+            styleSource = Array.from( styleElements ).map( node => node.innerHTML ).join( "" );
+        }
+
+        return styleSource;
+    }
+
+    combineCssAndHtml( styleSource: string ) {
+        if ( styleSource ) {
+            return `<style>${styleSource}</style>
+            <div class="${parentSpecificEditorClassNames}" style="border-width: 0">
+              <div class="${childSpecificEditorClassName}">${this.body}</div>
+            </div>`;
+        } else {
+            return this.body;
+        }
+    }
+
+    setIframeHeight() {
+        if ( this.body && this.body.trim().length > 0 ) {
+            this.previewIframeHeight = this.previewIframeHeightShouldBe;
+        } else {
+            this.previewIframeHeight = 0;
+        }
+    }
 }
