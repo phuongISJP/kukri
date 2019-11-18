@@ -556,7 +556,9 @@ div.panel div.panel-default {
     border-top: 0 !important;
   }
 }
-
+pre {
+  overflow: visible;
+}
 pre.pre-wrapped {
   white-space: pre-wrap;       /* css-3 */
   white-space: -moz-pre-wrap;  /* Mozilla, since 1999 */
