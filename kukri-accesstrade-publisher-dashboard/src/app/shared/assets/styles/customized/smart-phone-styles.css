@@ -137,16 +137,4 @@
     display: block;
     max-width: none;
   }
-
-  .question-l-bold {
-    color: #f29417;
-    font-size: large;
-    font-weight: bold;
-  }
-
-  .welcome-l-bold {
-    color: #f29417;
-    font-size: large;
-    font-weight: bold;
-  }
 }

@@ -562,8 +562,6 @@
   "faqAnswer8VN_VN": "You can send an email to {{param}}",
 
   "About Us": "About Us",
-  "Failed to show information.": "Failed to show information.",
-
   "Question": "Question",
   "How can we contact you?": "How can we contact you?",
   "What is your website type?": "What is your website type?",
@@ -604,5 +602,8 @@
 
   "Explore with us!": "Explore with us!",
   "Let's learn how to start step by step together": "Let's learn how to start step by step together",
-  "Try it out": "Try it out"
+  "Try it out": "Try it out",
+
+  "Failed to show information.": "Failed to show information."
 }
+

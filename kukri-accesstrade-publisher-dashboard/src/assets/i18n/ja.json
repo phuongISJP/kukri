@@ -561,8 +561,6 @@
   "faqAnswer8VN_VN": "{{param}}までお気軽にご連絡ください。",
 
   "About Us": "会社情報",
-  "Failed to show information.": "情報を表示できませんでした。",
-  
   "Question": "質問",
   "How can we contact you?": "あなたへの連絡方法は？",
   "What is your website type?": "どのようなウェブサイトですか？",
@@ -603,5 +601,8 @@
 
   "Explore with us!": "私達と一緒に探検しましょう！",
   "Let's learn how to start step by step together": "始め方を一緒に一つ一つ学んで行きましょう",
-  "Try it out": "やってみましょう"
+  "Try it out": "やってみましょう",
+
+  "Failed to show information.": "情報を表示できませんでした。"
+
 }

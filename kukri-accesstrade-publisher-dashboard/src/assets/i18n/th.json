@@ -561,8 +561,6 @@
   "faqAnswer8VN_VN": "คุณสามารถติดต่อ ACCESSTRADE ได้ด้วยการส่งอีเมลไปที่ {{param}}",
 
   "About Us": "เกี่ยวกับ ACCESSTRADE",
-  "Failed to show information.": "การแสดงข้อมูลล้มเหลว",
-
   "Question": "คำถาม",
   "How can we contact you?": "พวกเราจะติดต่อคุณได้อย่างไร?",
   "What is your website type?": "เว็บไซต์ของคุณเป็นเว็บไซต์ประเภทไหน?",
@@ -603,5 +601,6 @@
 
   "Explore with us!": "มาเรียนรู้ไปกับเรา!",
   "Let's learn how to start step by step together": "มาเรียนรู้วิธีการทำทีละขั้นตอนไปพร้อมๆกันเลย",
-  "Try it out": "ลองทำกันเลย"
+  "Try it out": "ลองทำกันเลย",
+  "Failed to show information.": "การแสดงข้อมูลล้มเหลว"
 }

@@ -562,8 +562,6 @@
   "faqAnswer8VN_VN": "Bạn có thể gửi mail đến địa chỉ: {{param}}",
 
   "About Us": "Thông tin công ty",
-  "Failed to show information.": "Không thể hiển thị thông tin.",
-
   "Question": "Câu hỏi",
   "How can we contact you?": "Làm thế nào để chúng tôi có thể liên lạc được với bạn?",
   "What is your website type?": "Website của bạn thuộc thể loại nào?",
@@ -604,5 +602,7 @@
 
   "Explore with us!": "Khám phá cùng chúng tôi!",
   "Let's learn how to start step by step together": "Nào hãy cùng chúng tôi học cách bắt đầu từng bước một nhé!",
-  "Try it out": "Hãy thử xem"
+  "Try it out": "Hãy thử xem",
+
+  "Failed to show information.": "Không thể hiển thị thông tin."
 }
