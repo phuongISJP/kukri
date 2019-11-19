@@ -160,7 +160,7 @@ export const genderTypes: ItemGroup[] = [
 
 export const traffics: ItemGroup[] = [
     {
-        name: "(empty)",
+        name: "EMPTY",
         value: 0,
         items: []
     },
@@ -224,7 +224,7 @@ export const hasTrafficChildren: boolean = false;
 
 export const leadGenerations: ItemGroup[] = [
     {
-        name: "(empty)",
+        name: "EMPTY",
         value: 0,
         items: []
     },

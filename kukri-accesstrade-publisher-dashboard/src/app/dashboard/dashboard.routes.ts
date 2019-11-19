@@ -9,6 +9,7 @@ import { GuardService } from '../shared/services';
 import { SupportRoutes } from './support/support.routes';
 import { FaqRoutes } from './faq/faq.routes';
 import { AboutUsRoutes } from './about-us/about-us.routes';
+import { QuickQuestionsRoutes } from './quick-questions/quick-questions.routes';
 
 export const DashboardRoutes: Route[] = [
     {
@@ -30,6 +31,7 @@ export const DashboardRoutes: Route[] = [
         component: DashboardComponent,
         children: [
             ...TopRoutes,
+            ...QuickQuestionsRoutes
         ],
         canActivate: [GuardService]
     }

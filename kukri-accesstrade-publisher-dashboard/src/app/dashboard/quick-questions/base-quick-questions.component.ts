@@ -49,8 +49,9 @@ export class BaseQuickQuestionsComponent {
                     ( site: Site ) => {
                         this.site = site;
                         this.site.id = siteId;
-                        console.log(this.site)
                         this.selectedType = siteTypes.find( type => type.name == this.site.type );
+                        this.selectedTraffic = traffics.find( traffic => traffic.name == this.site.traffic );
+                        this.selectedLeadGeneration = leadGenerations.find( leadGeneration => leadGeneration.name == this.site.leadGeneration );
                         this.isFailed = false;
                         this.isLoading = false;
                     }

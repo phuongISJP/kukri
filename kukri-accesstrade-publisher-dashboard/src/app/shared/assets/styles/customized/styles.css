@@ -626,15 +626,21 @@ pre.pre-wrapped {
   height: 200px;
 }
 
-.question-xl-bold {
-  color: #f29417;
-  font-size: x-large;
-  font-weight: bold;
+.orange-bold {
+    color: #f29417;
+    font-weight: bold;
 }
 
-.question-bold {
-  color: #f29417;
-  font-weight: bold;
+.large {
+  font-size: large;
+}
+
+.x-large {
+  font-size: x-large;
+}
+
+.xx-large {
+  font-size: xx-large;
 }
 
 .question-selector {

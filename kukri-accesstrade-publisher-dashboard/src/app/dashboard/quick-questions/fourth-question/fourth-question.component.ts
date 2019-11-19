@@ -3,21 +3,21 @@ import { Router } from '@angular/router';
 import { CustomValidators } from 'ng2-validation';
 
 import {
-    traffics,
-    hasTrafficChildren
+    leadGenerations,
+    hasLeadGenerationChildren
 } from '../../../shared/constants';
 import { ItemGroup } from '../../../shared/models';
 import { BaseQuickQuestionsComponent } from "../base-quick-questions.component";
 import { PublisherAccountService, SiteService } from "../../../shared/services";
 
 @Component( {
-    templateUrl: 'third-question.component.html'
+    templateUrl: 'fourth-question.component.html'
 } )
 
-export class ThirdQuestionComponent extends BaseQuickQuestionsComponent {
+export class FourthQuestionComponent extends BaseQuickQuestionsComponent {
 
-    trafficGroups: ItemGroup[] = traffics;
-    hasTrafficChildren: boolean = hasTrafficChildren;
+    leadGenerationGroups: ItemGroup[] = leadGenerations;
+    hasLeadGenerationChildren: boolean = hasLeadGenerationChildren;
 
     constructor( protected publisherAccountService: PublisherAccountService,
             protected router: Router, protected siteService: SiteService ) {
@@ -28,11 +28,12 @@ export class ThirdQuestionComponent extends BaseQuickQuestionsComponent {
         this.getSiteDetails();
     }
 
-    nextQuestion() {
-        this.router.navigate( [ '/sign-up/quick-questions/fourth-question' ] );
+    finish() {
+        this.site.leadGeneration = this.selectedLeadGeneration.name;
+        this.updateSite( '/dashboard' );
     }
 
-    onTrafficChanged(selectedTraffic: ItemGroup) {
-        this.selectedTraffic = selectedTraffic;
+    onLeadGenerationChanged(selectedLeadGeneration: ItemGroup) {
+        this.selectedLeadGeneration = selectedLeadGeneration;
     }
 }

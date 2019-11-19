@@ -13,6 +13,7 @@ import { PublisherAccountService, SiteService } from "../../../shared/services";
 @Component( {
     templateUrl: 'second-question.component.html'
 } )
+
 export class SecondQuestionComponent extends BaseQuickQuestionsComponent {
 
     siteTypeGroups: ItemGroup[] = siteTypes;
@@ -29,7 +30,7 @@ export class SecondQuestionComponent extends BaseQuickQuestionsComponent {
 
     nextQuestion() {
         this.site.type = this.selectedType.name;
-        this.updateSite( '/sign-up/quick-questions/third-question' );
+        this.updateSite( '/dashboard/quick-questions/third-question' );
     }
 
     onTypeChanged(selectedType: ItemGroup) {

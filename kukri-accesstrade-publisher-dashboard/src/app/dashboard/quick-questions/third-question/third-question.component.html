@@ -1,4 +1,4 @@
-<div class="main-container clearfix">
+<div tabindex="-1" role="dialog" class="modal center-block">
   <div class="page page-auth">
     <div class="auth-container">
       <div class="form-container">
@@ -7,10 +7,10 @@
             <img class="hatori-w180-h200" src="assets/images/quick-questions/q3.png">
           </div>
           <div class="text-center">
-            <label class="question-xl-bold question-l-bold">{{"How do you get traffic?" | translate}}</label>
+            <label class="orange-bold x-large large">{{"How do you get traffic?" | translate}}</label>
           </div>
           <div class="text-center">
-            <label class="question-bold">({{"Question" | translate}} 3/4)</label>
+            <label class="orange-bold">({{"Question" | translate}} 3/4)</label>
           </div>
           <div class="question-selector">
             <single-selector name="traffic" [hasChildren]="hasTrafficChildren" [selectedItem]="selectedTraffic" [itemGroups]="trafficGroups" (onItemChanged)="onTrafficChanged($event)"></single-selector>
@@ -18,11 +18,12 @@
           <div class="clearfix">
             <button type="button" class="btn btn-success w100 mt5"
               (click)="nextQuestion()"
-              [disabled]="selectedTraffic.value < 0">&gt;</button>
+              [disabled]="selectedTraffic.value == 0">&gt;</button>
           </div>
         </form>
       </div>
     </div>
   </div>
 </div>
+<div class="modal-backdrop in"></div>
 <loader [isLoaderVisible]="isLoading"></loader>
