@@ -11,7 +11,7 @@ import { ThousandsSeparatorPipe } from './thousands-separator.pipe';
 @Injectable()
 export class RewardsPipe implements PipeTransform {
 
-    transform( rewards: Reward[], merchantCountryCurrencyCode: string, publisherCountryCurrencyCode: string, separator: string = '<br/>' ): string {
+    transform( rewards: Reward[], merchantCountryCurrencyCode: string, publisherCountryCurrencyCode: string): string {
         if ( !rewards ) {
             return '';
         }
@@ -35,7 +35,7 @@ export class RewardsPipe implements PipeTransform {
                 return `${reward.name}(${rewardAmount} ${merchantCountryCurrencyCode} = ${rewardByPublisherCountryCurrency} ${publisherCountryCurrencyCode}, ${now})`
             }
             return `${reward.name}(${rewardAmount} ${merchantCountryCurrencyCode})`;
-        }).join( separator );
+        }).map(item => `<li>${item}</li>`).join('');
     }
 
 }
