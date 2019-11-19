@@ -11,6 +11,7 @@ import {
     TestingEmail
 } from '../../../../app';
 import { EmailTemplateContent } from "../../../../app/shared/models/email-template/email-template-content.model";
+import { EmailTemplateFormat } from "../../../../app/shared/constants/email-template/email-template-format";
 
 class MockApiService {
     getData( path: string ) {
@@ -41,9 +42,10 @@ describe('EmailTemplateService Test', () => {
         // given
         const url: string = '/v1/staff/email-template?countryCode=ID&type=0';
         const deliveryEnabled: boolean = true;
+        const expectedFormat = EmailTemplateFormat.richText;
         const subject: string = "subject";
         const body: string = "body";
-        const expected: EmailTemplate = new EmailTemplate( deliveryEnabled, subject, body );
+        const expected: EmailTemplate = new EmailTemplate( deliveryEnabled, expectedFormat, subject, body );
         spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of( expected ) );
 
         // when
@@ -78,16 +80,17 @@ describe('EmailTemplateService Test', () => {
     it( 'Method submitEmailTemplateBy SHOULD return correct response WHEN called', () => {
         // given
         const url: string = '/v1/staff/email-template/template';
+        const expectedFormat = EmailTemplateFormat.richText;
         const subject: string = 'subject';
         const body: string = 'body';
         const selectedCountryCode: string = countryCode;
         const selectedOnboardingType: number = 1;
-        const data: EmailTemplateContent = new EmailTemplateContent( subject, body, selectedCountryCode, selectedOnboardingType );
+        const data: EmailTemplateContent = new EmailTemplateContent( subject, body, selectedCountryCode, selectedOnboardingType, expectedFormat );
         const expected: boolean = true;
         spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( Observable.of( expected ) );
 
         // when
-        let actual = underTest.submitEmailTemplateBy( subject, body, selectedCountryCode, selectedOnboardingType );
+        let actual = underTest.submitEmailTemplateBy( subject, body, selectedCountryCode, selectedOnboardingType, expectedFormat );
 
         // then
         expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url, data );

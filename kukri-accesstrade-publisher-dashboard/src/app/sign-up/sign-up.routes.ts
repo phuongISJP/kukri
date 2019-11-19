@@ -1,6 +1,5 @@
 import { Route } from '@angular/router';
 import { SignUpComponent } from './sign-up.component';
-import { QuickQuestionsRoutes } from './quick-questions/quick-questions.routes';
 
 export const SignUpRoutes: Route[] = [
     {
@@ -11,7 +10,6 @@ export const SignUpRoutes: Route[] = [
                         component: SignUpComponent,
                         pathMatch: 'full'
                     },
-                    ...QuickQuestionsRoutes
          ]
     }
 ];
