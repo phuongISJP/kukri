@@ -39,7 +39,7 @@ describe( 'ResendActivationLinkComponent Test', () => {
     it( 'Method resendActivationLinkEmail SHOULD send activation link email WHEN API call is successful', () => {
         // given
         const email = new Email();
-        email.email = "email"
+        email.email = "email";
         underTest.email = email;
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 200;
@@ -60,7 +60,7 @@ describe( 'ResendActivationLinkComponent Test', () => {
     it( 'Method resendActivationLinkEmail SHOULD show error message when api call is not successful with error code 404', () => {
         // given
         const email = new Email();
-        email.email = "email"
+        email.email = "email";
         underTest.email = email;
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 404;
@@ -80,7 +80,7 @@ describe( 'ResendActivationLinkComponent Test', () => {
     it( 'Method resendActivationLinkEmail SHOULD show error message when api call is not successful with error code 500', () => {
         // given
         const email = new Email();
-        email.email = "email"
+        email.email = "email";
         underTest.email = email;
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 500;

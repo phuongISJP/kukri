@@ -7,25 +7,25 @@ import {
     ResponseStatusCodes,
 } from '../../shared/constants';
 
-@Component({
+@Component( {
     templateUrl: 'resend-activation-link.component.html'
-})
+} )
 
 export class ResendActivationLinkComponent {
     email: Email = new Email();
-    isIncorrectEmail:boolean = false;
+    isIncorrectEmail: boolean = false;
     isBadRequest: boolean = false;
-    isShowingSuccessMessage:boolean = false;
+    isShowingSuccessMessage: boolean = false;
     isLoading: boolean = false;
 
-    constructor(private authService:AuthService, private translate: TranslateService) { }
+    constructor( private authService: AuthService, private translate: TranslateService ) { }
 
     resendActivationLinkEmail() {
         this.isIncorrectEmail = false;
         this.isShowingSuccessMessage = false;
         this.isLoading = true;
         this.isBadRequest = false;
-        this.authService.resendActivationLinkByEmail(this.email).subscribe(
+        this.authService.resendActivationLinkByEmail( this.email ).subscribe(
             success => {
                 this.isShowingSuccessMessage = true;
                 this.isLoading = false;
