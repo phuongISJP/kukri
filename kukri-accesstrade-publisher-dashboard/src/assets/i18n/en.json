@@ -390,11 +390,11 @@
   "Download": "Download",
 
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
-  "Failed to show/copy the quick link.": "Failed to show/copy the quick link.",
+  "Failed to show/copy the quick link.": "Failed to show/copy the affiliate Link.",
   "show_quick_link_alert_success": "URL of {{show_quick_link_url}} has been copied.",
-  "Quick Link URL": "Quick Link URL",
-  "No quick link is available for this campaign.": "No quick link is available for this campaign.",
-  "Quick Link": "Quick Link",
+  "Quick Link URL": "Affiliate Link URL",
+  "No quick link is available for this campaign.": "No affiliate link is available for this campaign.",
+  "Quick Link": "Affiliate Link",
 
   "__SHOW SEO CONTENT__": "show-seo-content.component.html",
   "Failed to show the SEO contents or request approval.": "Failed to show the SEO contents or request approval.",
@@ -598,11 +598,11 @@
   "Price comparison": "Price comparison",
   "Promotion banner": "Promotion banner",
   
-  "Welcome to join us!": "Welcome to join us",
-  "The largest affiliate platform in Japan & Southeast asia ": "The largest affiliate platform",
+  "Welcome to join us!": "Welcome to join us!",
+  "The largest affiliate platform in Japan & Southeast asia ": "The largest affiliate platform in Japan & Southeast asia",
   "Get started": "Get started",
 
-  "Explore With us!": "Explore With us!",
+  "Explore with us!": "Explore with us!",
   "Let's learn how to start step by step together": "Let's learn how to start step by step together",
   "Try it out": "Try it out"
 }

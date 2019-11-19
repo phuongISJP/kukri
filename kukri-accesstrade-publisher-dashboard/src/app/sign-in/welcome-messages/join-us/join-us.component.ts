@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CustomValidators } from 'ng2-validation';
 
 @Component( {
     templateUrl: 'join-us.component.html'

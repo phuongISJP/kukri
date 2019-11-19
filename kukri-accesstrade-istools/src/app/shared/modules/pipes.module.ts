@@ -1,16 +1,16 @@
 import { NgModule } from '@angular/core';
 
 import {
+    CheckboxFilterPipe,
+    CheckboxNamesPipe,
     CurrencyPipe,
     ItemNamesPipe,
     ItemValuesPipe,
+    KeyValuePipe,
+    SanitizeHtmlPipe,
     SiteStatusIconClassPipe,
-    CheckboxFilterPipe,
-    CheckboxNamesPipe,
-    ThousandsSeparatorPipe,
-    SanitizeHtmlPipe
+    ThousandsSeparatorPipe
 } from '../pipes';
-import { KeyValuePipe } from "../pipes/common/key-value.pipe";
 
 @NgModule( {
     declarations: [

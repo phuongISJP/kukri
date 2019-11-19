@@ -388,11 +388,11 @@
   "Download": "Download",
 
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
-  "Failed to show/copy the quick link.": "Quick Link tidak berhasil ditampilkan/di copy",
+  "Failed to show/copy the quick link.": "Affiliate Link tidak berhasil ditampilkan/di copy",
   "show_quick_link_alert_success": "URL dari {{show_quick_link_url}} telah di copy",
-  "Quick Link URL": "URL dari Quick Link",
-  "No quick link is available for this campaign.": "Quick Link tidak tersedia untuk campaign ini",
-  "Quick Link": "Quick Link",
+  "Quick Link URL": "URL dari Affiliate Link",
+  "No quick link is available for this campaign.": "Affiliate Link tidak tersedia untuk campaign ini",
+  "Quick Link": "Affiliate Link",
 
   "__SHOW SEO CONTENT__": "show-seo-content.component.html",
   "Failed to show the SEO contents or request approval.": "Menampilkan konten SEO atau persetujuan permohonan tidak berhasil",
@@ -600,7 +600,7 @@
   "The largest affiliate platform in Japan & Southeast asia": "Affialiasi Platform terbesar di Jepang dan Asia Tenggara",
   "Get started": "Mari mulai",
 
-  "Explore With us!": "Menjelajah bersama kami!",
+  "Explore with us!": "Menjelajah bersama kami!",
   "Let's learn how to start step by step together": "Mari belajar bagaimana memulai selangkah",
   "Try it out": "Cobalah"
 }
