@@ -14,6 +14,9 @@
                     <div *ngIf="isIncorrectEmail" class="alert alert-danger">
                       {{"No account was found for this email address." | translate}}
                     </div>
+                    <div *ngIf="isBadRequest" class="alert alert-danger">
+                      {{"Failed to sent the activation link to your email address." | translate}} {{"Please try again." | translate}}
+                    </div>
                     <div class="form-group form-group-lg">
                         <input type="email" name="email" class="form-control" placeholder="{{'Email' | translate}}" #emailValidation="ngModel" [(ngModel)]="email.email" email required>
                         <p *ngIf="emailValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>

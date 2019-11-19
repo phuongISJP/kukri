@@ -105,8 +105,8 @@ export class AuthService {
         return this.apiService.postDataAndExtractResultWithoutJwt('/passwordrecovery', email);
     }
 
-    resendActivationLinkByEmail( email:Email ) : Observable<any> {
-        return this.apiService.postDataAndExtractResultWithoutJwt('/resendActivationLink', email);
+    resendActivationLinkByEmail( email:Email ) : Observable<number> {
+        return this.apiService.postDataAndGetResponseStatusWithoutJwt('/resendActivationLink', email);
     }
 
     resetPassword( recoveryCode:Recovery) : Observable<any> {

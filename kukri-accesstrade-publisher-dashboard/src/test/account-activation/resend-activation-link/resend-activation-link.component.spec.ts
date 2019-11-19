@@ -41,7 +41,7 @@ describe( 'ResendActivationLinkComponent Test', () => {
         const email = new Email();
         email.email = "email"
         underTest.email = email;
-        let responseMock: Response = new Response( new ResponseOptions() );
+        const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 200;
         spyOn( mockAuthService, 'resendActivationLinkByEmail' ).and.returnValue( Observable.of( responseMock ) );
 
@@ -53,14 +53,18 @@ describe( 'ResendActivationLinkComponent Test', () => {
         expect( underTest.isShowingSuccessMessage ).toBe( true );
         expect( underTest.isIncorrectEmail ).toBe( false );
         expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.isBadRequest ).toBe( false );
     } );
 
-    it( 'Method resendActivationLinkEmail SHOULD show error message when api call is not successful1', () => {
+    it( 'Method resendActivationLinkEmail SHOULD show error message when api call is not successful with error code 404', () => {
         // given
         const email = new Email();
         email.email = "email"
         underTest.email = email;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        const responseMock: Response = new Response( new ResponseOptions() );
+        responseMock.status = 404;
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).and.returnValue( Observable.throw( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -70,6 +74,27 @@ describe( 'ResendActivationLinkComponent Test', () => {
         expect( underTest.isShowingSuccessMessage ).toBe( false );
         expect( underTest.isIncorrectEmail ).toBe( true );
         expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
+        expect( underTest.isBadRequest ).toBe( false );
+    } );
+
+    it( 'Method resendActivationLinkEmail SHOULD show error message when api call is not successful with error code 500', () => {
+        // given
+        const email = new Email();
+        email.email = "email"
+        underTest.email = email;
+        const responseMock: Response = new Response( new ResponseOptions() );
+        responseMock.status = 500;
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).and.returnValue( Observable.throw( responseMock ) );
+
+        // when
+        underTest.resendActivationLinkEmail();
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.isShowingSuccessMessage ).toBe( false );
+        expect( underTest.isIncorrectEmail ).toBe( false );
+        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
+        expect( underTest.isBadRequest ).toBe( true );
     } );
 
 } );
