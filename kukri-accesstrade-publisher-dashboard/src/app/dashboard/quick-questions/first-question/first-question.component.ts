@@ -32,7 +32,7 @@ export class FirstQuestionComponent extends BaseQuickQuestionsComponent {
         this.isLoading = true;
         this.publisherAccountService.updateIndividual( this.createAccountFormData( this.individual ) ).subscribe(
             result => {
-                this.router.navigate( ['/sign-up/quick-questions/second-question'] );
+                this.router.navigate( ['/dashboard/quick-questions/second-question'] );
             },
             error => {
                 this.isFailed = true;

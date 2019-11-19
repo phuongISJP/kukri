@@ -29,9 +29,7 @@ export class ThirdQuestionComponent extends BaseQuickQuestionsComponent {
     }
 
     nextQuestion() {
-        console.log(this.selectedTraffic.name);
         this.site.traffic = this.selectedTraffic.name;
-        console.log(this.site.traffic);
         this.updateSite( '/dashboard/quick-questions/fourth-question' );
     }
 

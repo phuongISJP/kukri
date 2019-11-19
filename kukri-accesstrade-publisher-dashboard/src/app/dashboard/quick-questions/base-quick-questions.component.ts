@@ -65,9 +65,10 @@ export class BaseQuickQuestionsComponent {
     }
 
     updateSite( nextPage: string ) {
+        this.isLoading = true;
         this.siteService.createSite( this.site ).subscribe(
-            ( createdSite: Site ) => {
-                if ( createdSite && createdSite.id > 0 ) {
+            ( updateSite: Site ) => {
+                if ( updateSite && updateSite.id > 0 ) {
                     this.router.navigate( [nextPage] );
                 } else {
                     this.isFailed = true;
