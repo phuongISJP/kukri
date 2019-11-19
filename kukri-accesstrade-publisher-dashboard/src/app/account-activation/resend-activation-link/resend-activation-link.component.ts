@@ -20,10 +20,6 @@ export class ResendActivationLinkComponent {
 
     constructor(private authService:AuthService, private translate: TranslateService) { }
 
-    ngOnInit() {
-        this.isLoading = false;
-    }
-
     resendActivationLinkEmail() {
         this.isIncorrectEmail = false;
         this.isShowingSuccessMessage = false;
