@@ -959,7 +959,7 @@ describe( "Test TopComponent: ", () => {
 
     it( "Method setEmailVerificationPopupConfiguration SHOULD set correct popupConfiguration WHEN called", () => {
         // given
-        underTest.popupConfiguration = new PopupConfiguration;
+        underTest.emailVerificationPopupConfiguration = new PopupConfiguration;
         const popupTitle = "Please confirm your email";
         const popupMessage = "message";
         spyOn( mockLocalizationService, "localizeWithParameters" ).and.returnValue( Observable.of( popupMessage ) );
@@ -968,10 +968,10 @@ describe( "Test TopComponent: ", () => {
         underTest.setEmailVerificationPopupConfiguration();
 
         // then
-        expect( underTest.popupConfiguration ).not.toBeNull();
-        expect( underTest.popupConfiguration.title ).toEqual( popupTitle );
-        expect( underTest.popupConfiguration.actionConfirmationButtonName ).toEqual( "OK" );
-        expect( underTest.popupConfiguration.messageWithInnerHtml ).toEqual( popupMessage );
+        expect( underTest.emailVerificationPopupConfiguration ).not.toBeNull();
+        expect( underTest.emailVerificationPopupConfiguration.title ).toEqual( popupTitle );
+        expect( underTest.emailVerificationPopupConfiguration.actionConfirmationButtonName ).toEqual( "OK" );
+        expect( underTest.emailVerificationPopupConfiguration.messageWithInnerHtml ).toEqual( popupMessage );
     });
 
     it( "Method closeEmailVerificationPopup SHOULD set false to isShowEmailVerificationPopup WHEN called", () => {
