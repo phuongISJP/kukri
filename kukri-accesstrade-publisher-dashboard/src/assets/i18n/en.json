@@ -562,39 +562,5 @@
   "faqAnswer8VN_VN": "You can send an email to {{param}}",
 
   "About Us": "About Us",
-  "Failed to show information.": "Failed to show information.",
-
-  "Question": "Question",
-  "How can we contact you?": "How can we contact you?",
-  "What is your website type?": "What is your website type?",
-  "How do you get traffic?": "How do you get traffic?",
-  "How do you generate leads?": "How do you generate leads?",
-  "Finish": "Finish",
-
-  "Blog": "Blog",
-  "Coupon": "Coupon",
-  "Cashback": "Cashback",
-  "Reward point": "Reward point",
-  "Forum": "Forum",
-  "Community": "Community",
-  "Social network": "Social network",
-  "Portal": "Portal",
-  "Search engine": "Search engine",
-
-  "Organic search": "Organic search",
-  "Paid search": "Paid search",
-  "Other organic traffic": "Other organic traffic",
-  "Other paid traffic": "Other paid traffic",
-  "Facebook page": "Facebook page",
-  "Facebook Ads": "Facebook Ads",
-  "YouTube channel": "YouTube channel",
-  "Twitter": "Twitter",
-  "Instagram": "Instagram",
-  "Other social network": "Other social network",
-  "Email marketing": "Email marketing",
-
-  "Product & service review": "Product & service review",
-  "Other discount information": "Other discount information",
-  "Price comparison": "Price comparison",
-  "Promotion banner": "Promotion banner"
+  "Failed to show information.": "Failed to show information."
 }
