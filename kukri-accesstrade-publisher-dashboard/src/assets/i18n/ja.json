@@ -561,39 +561,7 @@
   "faqAnswer8VN_VN": "{{param}}までお気軽にご連絡ください。",
 
   "About Us": "会社情報",
-  "Question": "質問",
-  "How can we contact you?": "あなたへの連絡方法は？",
-  "What is your website type?": "どのようなウェブサイトですか？",
-  "How do you get traffic?": "どのようにトラフィックを得ていますか？",
-  "How do you generate leads?": "どのようにサイトへ流入していますか？",
-  "Finish": "終了",
-
-  "Blog": "ブログ",
-  "Coupon": "クーポン",
-  "Cashback": "キャッシュバック",
-  "Reward point": "ポイント還元",
-  "Forum": "フォーラム",
-  "Community": "コミュニティー",
-  "Social network": "ソーシャルネットワーク",
-  "Portal": "ポータル",
-  "Search engine": "検索エンジン",
-
-  "Organic search": "オーガニック検索",
-  "Paid search": "有料検索",
-  "Other organic traffic": "オーガニック検索（その他）",
-  "Other paid traffic": "有料検索（その他）",
-  "Facebook page": "フェイスブックページ",
-  "Facebook Ads": "フェイスブック広告",
-  "YouTube channel": "ユーチューブチャンネル",
-  "Twitter": "ツイッター",
-  "Instagram": "インスタグラム",
-  "Other social network": "ソーシャルネットワーク（その他）",
-  "Email marketing": "メールマーケティング",
-
-  "Product & service review": "商品やサービスのレビュー",
-  "Other discount information": "割引情報（その他）",
-  "Price comparison": "価格比較",
-  "Promotion banner": "プロモーションバナー",
+  "Failed to show information.": "情報を表示できませんでした。",
 
   "Welcome to join us!": "ようこそ！",
   "The largest affiliate platform in Japan & Southeast asia": "日本と東南アジア最大のアフィリエイトプラットフォーム",
@@ -601,8 +569,5 @@
 
   "Explore with us!": "私達と一緒に探検しましょう！",
   "Let's learn how to start step by step together": "始め方を一緒に一つ一つ学んで行きましょう",
-  "Try it out": "やってみましょう",
-
-  "Failed to show information.": "情報を表示できませんでした。"
-
+  "Try it out": "やってみましょう"
 }

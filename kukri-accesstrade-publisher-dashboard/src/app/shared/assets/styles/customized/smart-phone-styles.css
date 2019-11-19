@@ -137,4 +137,8 @@
     display: block;
     max-width: none;
   }
+
+  .large {
+    font-size: large;
+  }
 }
