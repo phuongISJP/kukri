@@ -23,8 +23,8 @@ export class EmailTemplateService {
         return this.apiService.putDataAndExtractResult( '/v1/staff/email-template/delivery', updateDelivery );
     }
 
-    submitEmailTemplateBy( subject: string, body: string, countryCode: string, type: EmailType ): Observable<boolean> {
-        const emailTemplateContent: EmailTemplateContent = new EmailTemplateContent( subject, body, countryCode, type );
+    submitEmailTemplateBy( subject: string, body: string, countryCode: string, type: EmailType, format: string ): Observable<boolean> {
+        const emailTemplateContent: EmailTemplateContent = new EmailTemplateContent( subject, body, countryCode, type, format );
         return this.apiService.putDataAndExtractResult( '/v1/staff/email-template/template', emailTemplateContent );
     }
 

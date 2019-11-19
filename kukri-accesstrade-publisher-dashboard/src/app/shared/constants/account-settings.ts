@@ -6,53 +6,43 @@ import { Item, ItemGroup} from '../models';
  */
 export const siteTypes: ItemGroup[] = [
     {
-        name: "(empty)",
-        value: -1,
-        items: []
-    },
-    {
-        name: "Blog",
-        value: 1,
-        items: []
-    },
-    {
-        name: "Social network",
-        value: 5,
-        items: []
-    },
-    {
-        name: "Coupon",
-        value: 7,
-        items: []
-    },
-    {
-        name: "Cashback",
-        value: 8,
-        items: []
-    },
-    {
-        name: "Reward point",
-        value: 2,
-        items: []
-    },
-    {
-        name: "Forum",
-        value: 6,
-        items: []
-    },
-    {
-        name: "Community",
-        value: 4,
-        items: []
-    },
-    {
-        name: "Portal",
+        name: "PORTAL",
         value: 0,
         items: []
     },
     {
-        name: "Search engine",
+        name: "BLOG",
+        value: 1,
+        items: []
+    },
+    {
+        name: "POINT",
+        value: 2,
+        items: []
+    },
+    {
+        name: "SEARCH_ENGINE",
         value: 3,
+        items: []
+    },
+    {
+        name: "COMMUNITY",
+        value: 4,
+        items: []
+    },
+    {
+        name: "SOCIAL_NETWORKING",
+        value: 5,
+        items: []
+    },
+    {
+        name: "FORUM_SITE",
+        value: 6,
+        items: []
+    },
+    {
+        name: "VOUCHER_SITE",
+        value: 7,
         items: []
     }
 ];
@@ -157,114 +147,3 @@ export const genderTypes: ItemGroup[] = [
           items: []
   },
 ];
-
-export const traffics: ItemGroup[] = [
-    {
-        name: "(empty)",
-        value: -1,
-        items: []
-    },
-    {
-        name: "Organic search",
-        value: 0,
-        items: []
-    },
-    {
-        name: "Paid search",
-        value: 1,
-        items: []
-    },
-    {
-        name: "Other organic traffic",
-        value: 2,
-        items: []
-    },
-    {
-        name: "Other paid traffic",
-        value: 3,
-        items: []
-    },
-    {
-        name: "Facebook page",
-        value: 4,
-        items: []
-    },
-    {
-        name: "Facebook Ads",
-        value: 5,
-        items: []
-    },
-    {
-        name: "YouTube channel",
-        value: 6,
-        items: []
-    },
-    {
-        name: "Twitter",
-        value: 7,
-        items: []
-    },
-    {
-        name: "Instagram",
-        value: 8,
-        items: []
-    },
-    {
-        name: "Other social network",
-        value: 9,
-        items: []
-    },
-    {
-        name: "Email marketing",
-        value: 10,
-        items: []
-    }
-];
-export const hasTrafficChildren: boolean = false;
-
-export const leadGenerations: ItemGroup[] = [
-    {
-        name: "(empty)",
-        value: -1,
-        items: []
-    },
-    {
-        name: "Product & service review",
-        value: 0,
-        items: []
-    },
-    {
-        name: "Coupon",
-        value: 1,
-        items: []
-    },
-    {
-        name: "Other discount information",
-        value: 2,
-        items: []
-    },
-    {
-        name: "Cashback",
-        value: 3,
-        items: []
-    }
-    ,
-    {
-        name: "Reward point",
-        value: 4,
-        items: []
-    }
-    ,
-    {
-        name: "Price comparison",
-        value: 5,
-        items: []
-    }
-    ,
-    {
-        name: "Promotion banner",
-        value: 6,
-        items: []
-    }
-];
-export const hasLeadGenerationChildren: boolean = false;

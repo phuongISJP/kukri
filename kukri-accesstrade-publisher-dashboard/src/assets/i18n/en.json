@@ -390,11 +390,11 @@
   "Download": "Download",
 
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
-  "Failed to show/copy the quick link.": "Failed to show/copy the quick link.",
+  "Failed to show/copy the quick link.": "Failed to show/copy the affiliate Link.",
   "show_quick_link_alert_success": "URL of {{show_quick_link_url}} has been copied.",
-  "Quick Link URL": "Quick Link URL",
-  "No quick link is available for this campaign.": "No quick link is available for this campaign.",
-  "Quick Link": "Quick Link",
+  "Quick Link URL": "Affiliate Link URL",
+  "No quick link is available for this campaign.": "No affiliate link is available for this campaign.",
+  "Quick Link": "Affiliate Link",
 
   "__SHOW SEO CONTENT__": "show-seo-content.component.html",
   "Failed to show the SEO contents or request approval.": "Failed to show the SEO contents or request approval.",
@@ -563,40 +563,6 @@
 
   "About Us": "About Us",
   "Failed to show information.": "Failed to show information.",
-
-  "Question": "Question",
-  "How can we contact you?": "How can we contact you?",
-  "What is your website type?": "What is your website type?",
-  "How do you get traffic?": "How do you get traffic?",
-  "How do you generate leads?": "How do you generate leads?",
-  "Finish": "Finish",
-
-  "Blog": "Blog",
-  "Coupon": "Coupon",
-  "Cashback": "Cashback",
-  "Reward point": "Reward point",
-  "Forum": "Forum",
-  "Community": "Community",
-  "Social network": "Social network",
-  "Portal": "Portal",
-  "Search engine": "Search engine",
-
-  "Organic search": "Organic search",
-  "Paid search": "Paid search",
-  "Other organic traffic": "Other organic traffic",
-  "Other paid traffic": "Other paid traffic",
-  "Facebook page": "Facebook page",
-  "Facebook Ads": "Facebook Ads",
-  "YouTube channel": "YouTube channel",
-  "Twitter": "Twitter",
-  "Instagram": "Instagram",
-  "Other social network": "Other social network",
-  "Email marketing": "Email marketing",
-
-  "Product & service review": "Product & service review",
-  "Other discount information": "Other discount information",
-  "Price comparison": "Price comparison",
-  "Promotion banner": "Promotion banner",
 
   "Please confirm your email": "Please confirm your email.",
   "emailVerificationMessage": "<p>To continue with us and get paid for your conversions, you need to verify your account by clicking the activation link in the email we sent to your email address.</p><p>If you have not received the email, please <a href='{{resendActivationPage}}'>click here</a> to resend. We also recommend you to check your spam folder if the email can not be found in your inbox.</p><p>If you have any questions, please <a href='{{supportPage}}'>click here</a> to contact us.</p>"
