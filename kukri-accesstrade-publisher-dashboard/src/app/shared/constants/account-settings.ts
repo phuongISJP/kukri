@@ -6,7 +6,7 @@ import { Item, ItemGroup} from '../models';
  */
 export const siteTypes: ItemGroup[] = [
     {
-        name: "(empty)",
+        name: "EMPTY",
         value: 0,
         items: []
     },

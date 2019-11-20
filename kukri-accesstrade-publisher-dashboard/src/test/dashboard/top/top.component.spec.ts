@@ -18,6 +18,8 @@ import {
     SiteService,
     MomentService,
     DateRangePickerService,
+    LocalizationService,
+    PublisherAccountService,
     TopComponent,
     defaultPopupActionsButtonName,
     defaultPopupOptions,
@@ -120,6 +122,18 @@ class MockDateRangePickerService {
     }
 };
 
+class MockPublisherAccountService {
+    isAccountActivated(): Observable<boolean> {
+        return Observable.of( false );
+    }
+}
+
+class MockLocalizationService {
+    localizeWithParameters(localizationString: string, parameters = {} ): Observable<string> {
+        return Observable.of( "" );
+    }
+};
+
 describe( "Test TopComponent: ", () => {
     let underTest: TopComponent;
     const mockReportService = new MockReportService;
@@ -130,6 +144,8 @@ describe( "Test TopComponent: ", () => {
     const mockCountryService = new MockCountryService;
     const mockMomentService = new MockMomentService;
     const mockDateRangePickerService = new MockDateRangePickerService;
+    const mockLocalizationService = new MockLocalizationService;
+    const mockPublisherAccountService = new MockPublisherAccountService;
     const periodDaysForComparation: number = 1;
     const canShowNoActiveSitePopup: string = "canShowNoActiveSitePopup";
 
@@ -143,13 +159,16 @@ describe( "Test TopComponent: ", () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: MomentService, useValue: mockMomentService },
-                { provide: DateRangePickerService, useValue: mockDateRangePickerService }
+                { provide: DateRangePickerService, useValue: mockDateRangePickerService },
+                { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
             ]
         });
     });
 
     beforeEach( inject( [ReportService, NumberService, CampaignService, NotificationService,
-        SiteService, CountryService, MomentService, DateRangePickerService], (
+        SiteService, CountryService, MomentService, DateRangePickerService, LocalizationService,
+        PublisherAccountService], (
             reportService: ReportService,
             numberService: NumberService,
             campaignService: CampaignService,
@@ -157,11 +176,13 @@ describe( "Test TopComponent: ", () => {
             siteService: SiteService,
             countryService: CountryService,
             momentService: MomentService,
-            dateRangePickerService: DateRangePickerService
+            dateRangePickerService: DateRangePickerService,
+            localizationService: LocalizationService,
+            publisherAccountService: PublisherAccountService
         ) => {
             underTest = new TopComponent( reportService, numberService, campaignService,
                 notificationService, siteService, countryService, momentService,
-                dateRangePickerService );
+                dateRangePickerService, localizationService, publisherAccountService );
             localStorage.clear();
         }) );
 
@@ -681,6 +702,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
+        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
         spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
@@ -713,6 +735,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
+        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.throw( notifications ) );
         spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
@@ -745,6 +768,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
+        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
         spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.throw( latestCampaigns ) );
@@ -777,6 +801,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
+        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
         spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
@@ -809,6 +834,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
+        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
         spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
@@ -841,6 +867,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
+        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
         spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
@@ -903,6 +930,57 @@ describe( "Test TopComponent: ", () => {
         // then
         expect( localStorage.getItem( localStorageName.summaryReport ) ).toBeNull();
     }) );
+
+    it( "Method checkAccount SHOULD set isShowEmailVerificationPopup to true and call setEmailVerificationPopupConfiguration WHEN account is not activated", () => {
+        // given
+        spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( Observable.of( false ) );
+        spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
+
+        // when
+        underTest.checkAccount();
+
+        // then
+        expect( underTest.isShowEmailVerificationPopup ).toBeTruthy();
+        expect( underTest.setEmailVerificationPopupConfiguration ).toHaveBeenCalled();
+    });
+
+    it( "Method checkAccount SHOULD set isShowEmailVerificationPopup to false and not call setEmailVerificationPopupConfiguration WHEN account is activated", () => {
+        // given
+        spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( Observable.of( true ) );
+        spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
+
+        // when
+        underTest.checkAccount();
+
+        // then
+        expect( underTest.isShowEmailVerificationPopup ).toBeFalsy();
+        expect( underTest.setEmailVerificationPopupConfiguration ).not.toHaveBeenCalled();
+    });
+
+    it( "Method setEmailVerificationPopupConfiguration SHOULD set correct popupConfiguration WHEN called", () => {
+        // given
+        underTest.emailVerificationPopupConfiguration = new PopupConfiguration;
+        const popupTitle = "Please confirm your email";
+        const popupMessage = "message";
+        spyOn( mockLocalizationService, "localizeWithParameters" ).and.returnValue( Observable.of( popupMessage ) );
+
+        // when
+        underTest.setEmailVerificationPopupConfiguration();
+
+        // then
+        expect( underTest.emailVerificationPopupConfiguration ).not.toBeNull();
+        expect( underTest.emailVerificationPopupConfiguration.title ).toEqual( popupTitle );
+        expect( underTest.emailVerificationPopupConfiguration.actionConfirmationButtonName ).toEqual( "OK" );
+        expect( underTest.emailVerificationPopupConfiguration.messageWithInnerHtml ).toEqual( popupMessage );
+    });
+
+    it( "Method closeEmailVerificationPopup SHOULD set false to isShowEmailVerificationPopup WHEN called", () => {
+        // when
+        underTest.closePopup();
+
+        // then
+        expect( underTest.isShowEmailVerificationPopup ).toBeFalsy();
+    });
 });
 
 function createSite( id: number, status: string ): Site {

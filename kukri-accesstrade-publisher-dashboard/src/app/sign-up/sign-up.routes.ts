@@ -1,6 +1,5 @@
 import { Route } from '@angular/router';
 import { SignUpComponent } from './sign-up.component';
-import { ActivateAccountComponent } from './activate-account/activate-account.component';
 
 export const SignUpRoutes: Route[] = [
     {
@@ -11,11 +10,6 @@ export const SignUpRoutes: Route[] = [
                         component: SignUpComponent,
                         pathMatch: 'full'
                     },
-                    {
-                        path: 'activate-account',
-                        component: ActivateAccountComponent,
-                        pathMatch: 'full'
-                    }
          ]
     }
 ];

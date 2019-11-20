@@ -48,6 +48,10 @@
   "change": "เปลี่ยน",
   "rate of change": "อัตราการเปลี่ยนแปลง",
 
+ "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
+ "Resend Activation Link": "ส่งลิงค์ใหม่อีกครั้ง",
+  "We have sent the activation link to your email address.": "ทางเราได้ส่งลิงค์เพื่อเปิดใช้งานแอคเคาท์ไปทางอีเมลของคุณแล้ว.",
+ 
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "แผงควบคุมของพับบลิชเชอร์",
   "Email or password is not correct.": "อีเมล์หรือรหัสผ่านไม่ถูกต้อง",
@@ -62,8 +66,6 @@
   "___SIGN UP___": "sign-up.component.html",
   "Already have an account?": "มีบัญชีผู้ใช้อยู่แล้ว?",
   "Sign in now": "ลงชื่อเข้าใช้ทันที",
-  "Already have an activation code?": "มีรหัสเปิดใช้งานแล้ว?",
-  "Activate now": "เปิดใช้งานทันที",
   "Individual": "ส่วนบุคคล",
   "Corporation": "ส่วนองค์กร",
   "Site URL or Email is already in use.": "ไซต์ URL หรือ อีเมล์ได้ถูกใช้แล้ว",
@@ -562,6 +564,9 @@
 
   "About Us": "เกี่ยวกับ ACCESSTRADE",
   "Failed to show information.": "การแสดงข้อมูลล้มเหลว",
+
+  "Please confirm your email": "โปรดยืนยันอีเมลของคุณ",
+  "emailVerificationMessage": "<p>คุณต้องเปิดใช้งานบัญชีของคุณโดยคลิกที่ลิงก์การเปิดใช้งานในอีเมลที่เราส่งไปยังที่อยู่อีเมล์ของคุณ เพื่อให้สามารถดำเนินการต่อไปได้ และรับชำระเงินค่าคอมมิชชั่นสำหรับยอดขายของคุณ</p><p>ถ้าไม่ได้รับอีเมล กรุณาคลิก <a href='{{resendActivationPage}}'>ที่นี่</a> เพื่อส่งใหม่อีกครั้ง  ถ้าไม่พบอีเมล์ในกล่องขาเข้า กรุณาตรวจสอบอีเมล์ในกล่องเมล์ขยะ</p><p>ถ้ามีข้อสงสัย กรุณาคลิก <a href='{{supportPage}}'>ที่นี่</a> เพื่อติดต่อเรา</p>",
 
   "Question": "คำถาม",
   "How can we contact you?": "พวกเราจะติดต่อคุณได้อย่างไร?",
