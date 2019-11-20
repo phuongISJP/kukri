@@ -48,6 +48,10 @@
   "change": "増減",
   "rate of change": "増減率",
 
+ "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
+ "Resend Activation Link": "アクティベーションリンクの再発行",
+  "We have sent the activation link to your email address.": "指定のEメールアドレスに、アクティベーションリンクをお送りしました。",
+ 
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "パートナーダッシュボード",
   "Email or password is not correct.": "Eメールアドレスまたはパスワードが正しくありません。",
@@ -62,8 +66,6 @@
   "___SIGN UP___": "sign-up.component.html",
   "Already have an account?": "すでにアカウントをお持ちですか？",
   "Sign in now": "今すぐログインする",
-  "Already have an activation code?": "すでにアクティベーションコードをお持ちですか？",
-  "Activate now": "今すぐ再設定する",
   "Individual": "個人",
   "Corporation": "法人",
   "Site URL or Email is already in use.": "ご入力のサイトURLまたはEメールアドレスはすでに使われています。",
