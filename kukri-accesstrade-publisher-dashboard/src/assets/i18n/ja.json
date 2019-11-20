@@ -48,6 +48,10 @@
   "change": "増減",
   "rate of change": "増減率",
 
+ "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
+ "Resend Activation Link": "アクティベーションリンクの再発行",
+  "We have sent the activation link to your email address.": "指定のEメールアドレスに、アクティベーションリンクをお送りしました。",
+ 
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "パートナーダッシュボード",
   "Email or password is not correct.": "Eメールアドレスまたはパスワードが正しくありません。",
@@ -62,8 +66,6 @@
   "___SIGN UP___": "sign-up.component.html",
   "Already have an account?": "すでにアカウントをお持ちですか？",
   "Sign in now": "今すぐログインする",
-  "Already have an activation code?": "すでにアクティベーションコードをお持ちですか？",
-  "Activate now": "今すぐ再設定する",
   "Individual": "個人",
   "Corporation": "法人",
   "Site URL or Email is already in use.": "ご入力のサイトURLまたはEメールアドレスはすでに使われています。",
@@ -103,11 +105,7 @@
 
   "___ACTIVATE ACCOUNT___": "activate-account.component.html",
   "Activate Publisher Account": "有効なパブリッシャーアカウント",
-  "Activation code is not correct or expired.": "アクティベーションコードが間違えているか有効期限が切れています。",
-  "An activation code has been sent to your email.": "アクティベーションコードをEメールアドレスに送信しました。",
-  "Please enter it in the field below.": "以下のにご入力下さい",
-  "Activation Code": "アクティベーションコード",
-  "Activate": "有効",
+  "Activation link is not correct or expired.": "アクティベーションリンクが間違えているか有効期限が切れています。",
   "Your account is activated!": "アカウントが有効になりました。",
 
   "__TOP__": "top.component.html",
@@ -423,6 +421,10 @@
   "Some of the selected campaigns were invalid. Please double-check the campaigns you have selected and resend the application request.": "選択した一部のキャンペーンが無効です。選択したキャンペーンをご確認頂き、再度、申請をお願いします。",
   "Failed to apply for an affiliation with the selected campaigns.": "選択したキャンペーンの申請に失敗しました。",
 
+  "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
+  "Recommended Campaigns": "おすすめ",
+  "Recommended": "おすすめキャンペーン",
+
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "成果レポート",
   "Date Type": "日付タイプ",
@@ -561,5 +563,8 @@
   "faqAnswer8VN_VN": "{{param}}までお気軽にご連絡ください。",
 
   "About Us": "会社情報",
-  "Failed to show information.": "情報を表示できませんでした。"
+  "Failed to show information.": "情報を表示できませんでした。",
+
+  "Please confirm your email": "認証メールをご確認ください。",
+  "emailVerificationMessage": "<p>引き続きACCESSTRADEをお使い頂き、成果報酬の支払いをご希望の場合メールアドレスへお送りしたメールのアクティベーションリンクをクリックしてアカウントをアクティベートする必要があります。</p><p>メールを受信されていない場合は、<a href='{{resendActivationPage}}'>こちら</a>をクリックして再送信してください。また、メールが受信トレイに見つからない場合は、スパムフォルダーをご確認ください。</p><p>ご質問がある場合は、<a href='{{supportPage}}'>こちら</a>をクリックしてお問い合わせください。</p>"
 }

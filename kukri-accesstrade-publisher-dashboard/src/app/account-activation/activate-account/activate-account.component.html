@@ -1,0 +1,31 @@
+<div class="main-container clearfix">
+    <div class="page page-auth">
+        <div class="auth-container">
+            <div class="form-head mb20">
+                <h1 class="site-logo h2 mb5 mt5 text-center text-uppercase text-bold">
+                    <a routerLink="/">ACCESSTRADE</a>
+                </h1>
+                <h5 class="text-normal h5 text-center">{{"Activate Publisher Account" | translate}}</h5>
+                <div class="form-container">
+                    <form *ngIf="!isActivated" class="form-horizontal text-center">
+                        <div *ngIf="!isLoading" >
+                           <h3>{{"Activation link is not correct or expired." | translate}} </h3>
+                        </div>
+                        <a routerLink="/account-activation/resend-activation-link"><u>{{"Resend Activation Link" | translate}}</u></a>
+                    </form>
+                    <form *ngIf="isActivated" class="form-horizontal text-center">
+                      <div class="clearfix text-center medium">
+                        <h3>{{"Your account is activated!" | translate}}</h3>
+                      </div>
+                      <div class="btn-group btn-group-justified mb15">
+                        <div class="btn-group">
+                          <button type="button" class="btn btn-success" routerLink="/dashboard">{{"Sign in now" | translate}}</button>
+                        </div>
+                      </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

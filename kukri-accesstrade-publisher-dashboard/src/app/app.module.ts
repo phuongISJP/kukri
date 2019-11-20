@@ -10,6 +10,7 @@ import { TranslateService, TranslateModule, TranslateLoader, TranslateStaticLoad
 import { SignInModule } from './sign-in/sign-in.module';
 import { SignUpModule } from './sign-up/sign-up.module';
 import { DashboardModule } from './dashboard/dashboard.module';
+import { AccountActivationModule } from './account-activation/account-activation.module';
 import { ScrollService, CustomErrorHandler, LocalizationService, LocalStorageService } from './shared/services';
 
 @NgModule({
@@ -20,6 +21,7 @@ import { ScrollService, CustomErrorHandler, LocalizationService, LocalStorageSer
         SignInModule,
         SignUpModule,
         DashboardModule,
+        AccountActivationModule,
         TranslateModule.forRoot({
             provide: TranslateLoader,
             useFactory: (http: Http) => new TranslateStaticLoader(http, '/assets/i18n', '.json'),

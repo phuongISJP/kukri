@@ -1,12 +1,31 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CustomValidators } from 'ng2-validation';
-import { agencyIdParam, termsOfServiceUrl, publisherRegistrationCampaign, SCHEME_HTTP, SCHEME_HTTPS, } from '../shared/constants';
-import { Country, TrackingDetails, SignUpCorporation, SignUpIndividual } from '../shared/models';
-import { AuthService, StringService } from '../shared/services';
-import { CountryService } from '../shared/services/account-settings';
-import { CampaignService } from '../shared/services/campaigns';
+import {
+    agencyIdParam,
+    publisherRegistrationCampaign,
+    SCHEME_HTTP,
+    SCHEME_HTTPS,
+    termsOfServiceUrl,
+} from '../shared/constants';
+import {
+    Country,
+    SignUpCorporation,
+    SignUpIndividual,
+    TrackingDetails
+} from '../shared/models';
+import {
+    AuthService,
+    CampaignService,
+    CountryService,
+    LocalizationService,
+    LocalStorageService,
+    StringService,
+    JwtService
+} from '../shared/services';
 import { env } from '../../environments/environment';
+import { localStorageName } from "../shared/constants/local-storage";
+import { defaultLanguageByCountryCode } from "../shared/constants/common";
+import { Item } from "../shared/models/common/item.model";
 
 @Component( {
     templateUrl: 'sign-up.component.html'
@@ -18,7 +37,6 @@ export class SignUpComponent {
     siteUrl: string = '';
     email: string = '';
     password: string = '';
-    passwordConfirmation: string = '';
     isAgreed: boolean = true;
     selectedCountryCode: string;
     isCountrySelectionEnabled = env.isCountrySelectionEnabled;
@@ -39,10 +57,14 @@ export class SignUpComponent {
                  private stringService: StringService,
                  private authService: AuthService,
                  private countryService: CountryService,
-                 private campaignService: CampaignService ) {
+                 private campaignService: CampaignService,
+                 private localStorageService: LocalStorageService,
+                 private localizationService: LocalizationService,
+                 private jwtService: JwtService ) {
     }
 
     ngOnInit() {
+        this.setLanguageByCountryCode();
         if ( this.isCountrySelectionEnabled ) {
             this.isLoading = true;
             this.countryService.getActiveCountries().subscribe(
@@ -78,7 +100,7 @@ export class SignUpComponent {
 
         this.authService.signUpCorporation( account ).subscribe(
             ( isSignedUp: boolean ) => {
-                this.router.navigate( [ '/sign-up/activate-account' ] );
+                this.signIn( account.email, this.password );
             },
             error => {
                 this.isFailed = true;
@@ -101,7 +123,7 @@ export class SignUpComponent {
 
         this.authService.signUpIndividual( account ).subscribe(
             ( isSignedUp: boolean ) => {
-                this.router.navigate( [ '/sign-up/activate-account' ] );
+                this.signIn( account.email, this.password );
             },
             error => {
                 this.isFailed = true;
@@ -199,5 +221,27 @@ export class SignUpComponent {
 
     togglePassword() {
         this.showPassword = !this.showPassword;
+    }
+
+    getParameter( parameterName: string ): string {
+        return this.route.snapshot.queryParams[parameterName];
+    }
+
+    setLanguageByCountryCode() {
+        const countryCode: string = this.getParameter( 'country' );
+        const defaultLanguageItem: Item = defaultLanguageByCountryCode.find( item => item.name === countryCode );
+        if ( defaultLanguageItem ) {
+            this.localStorageService.setItem( localStorageName.locale, defaultLanguageItem.value );
+            this.localizationService.init();
+        }
+    }
+
+    signIn( accountName: string, password: string ) {
+        this.authService.signIn( accountName, password ).subscribe(
+            success => {
+                this.jwtService.loadAuthInfo();
+                this.router.navigate( ['/dashboard'] );
+            }
+        );
     }
 }

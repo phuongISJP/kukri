@@ -48,6 +48,10 @@
   "change": "เปลี่ยน",
   "rate of change": "อัตราการเปลี่ยนแปลง",
 
+ "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
+ "Resend Activation Link": "ส่งลิงค์ใหม่อีกครั้ง",
+  "We have sent the activation link to your email address.": "ทางเราได้ส่งลิงค์เพื่อเปิดใช้งานแอคเคาท์ไปทางอีเมลของคุณแล้ว.",
+ 
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "แผงควบคุมของพับบลิชเชอร์",
   "Email or password is not correct.": "อีเมล์หรือรหัสผ่านไม่ถูกต้อง",
@@ -62,8 +66,6 @@
   "___SIGN UP___": "sign-up.component.html",
   "Already have an account?": "มีบัญชีผู้ใช้อยู่แล้ว?",
   "Sign in now": "ลงชื่อเข้าใช้ทันที",
-  "Already have an activation code?": "มีรหัสเปิดใช้งานแล้ว?",
-  "Activate now": "เปิดใช้งานทันที",
   "Individual": "ส่วนบุคคล",
   "Corporation": "ส่วนองค์กร",
   "Site URL or Email is already in use.": "ไซต์ URL หรือ อีเมล์ได้ถูกใช้แล้ว",
@@ -103,11 +105,7 @@
 
   "___ACTIVATE ACCOUNT___": "activate-account.component.html",
   "Activate Publisher Account": "เปิดใช้งานบัญชีพับบลิชเชอร์",
-  "Activation code is not correct or expired.": "รหัสเปิดใช้งานไม่ถูกต้อง หรือหมดอายุ",
-  "An activation code has been sent to your email.": "รหัสเปิดใช้งานได้ถูกส่งไปยังอีเมล์ของท่านแล้ว",
-  "Please enter it in the field below.": "โปรดกรอกลงในช่องด้านล่าง",
-  "Activation Code": "รหัสเปิดใช้งาน",
-  "Activate": "เปิดใช้งาน",
+  "Activation link is not correct or expired.": "ลิงค์สำหรับเปิดใช้งานไม่ถูกต้อง หรือหมดอายุแล้ว.",
   "Your account is activated!": "บัญชีของคุณพร้อมใช้งานแล้ว",
 
   "__TOP__": "top.component.html",
@@ -423,6 +421,10 @@
   "Some of the selected campaigns were invalid. Please double-check the campaigns you have selected and resend the application request.": "มีแคมเปญที่เลือกไม่ถูกต้อง กรุณาทบทวนแคมเปญที่คุณเลือก และส่งการขอใหม่อีกครั้ง",
   "Failed to apply for an affiliation with the selected campaigns.": "การสมัครแอฟฟิลิเอทกับแคมเปญที่ท่านเลือกล้มเหลว",
 
+  "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
+  "Recommended Campaigns": "ข้อเสนอแนะ",
+  "Recommended": "แคมเปญที่แนะนำ",
+
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "รายงาน conversion",
   "Date Type": "แสดงรายงาน",
@@ -561,5 +563,8 @@
   "faqAnswer8VN_VN": "คุณสามารถติดต่อ ACCESSTRADE ได้ด้วยการส่งอีเมลไปที่ {{param}}",
 
   "About Us": "เกี่ยวกับ ACCESSTRADE",
-  "Failed to show information.": "การแสดงข้อมูลล้มเหลว"
+  "Failed to show information.": "การแสดงข้อมูลล้มเหลว",
+
+  "Please confirm your email": "โปรดยืนยันอีเมลของคุณ",
+  "emailVerificationMessage": "<p>คุณต้องเปิดใช้งานบัญชีของคุณโดยคลิกที่ลิงก์การเปิดใช้งานในอีเมลที่เราส่งไปยังที่อยู่อีเมล์ของคุณ เพื่อให้สามารถดำเนินการต่อไปได้ และรับชำระเงินค่าคอมมิชชั่นสำหรับยอดขายของคุณ</p><p>ถ้าไม่ได้รับอีเมล กรุณาคลิก <a href='{{resendActivationPage}}'>ที่นี่</a> เพื่อส่งใหม่อีกครั้ง  ถ้าไม่พบอีเมล์ในกล่องขาเข้า กรุณาตรวจสอบอีเมล์ในกล่องเมล์ขยะ</p><p>ถ้ามีข้อสงสัย กรุณาคลิก <a href='{{supportPage}}'>ที่นี่</a> เพื่อติดต่อเรา</p>"
 }

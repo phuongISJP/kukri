@@ -127,6 +127,19 @@ export class ApiService {
     }
 
     /**
+     * post data to api and get response status code.
+     * @param {string} path - url path
+     * @param {any} data
+     * @returns {Observable<number>}
+     */
+    postDataAndGetResponseStatusWithoutJwt( path: string, data: any ): Observable<number> {
+        return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ),
+                this.generateRequestOptions( apiRequestHeader.contentType ) )
+                .map( ( response: Response ) => ( response.status ) )
+                .catch( this.handleErrorForResponse );
+    }
+
+    /**
      * Send request by PUT method and parse response to json.
      * @param {string} path - API url path.
      * @param {any} data.
@@ -221,6 +234,13 @@ export class ApiService {
             return Observable.throw( response );
         }
         return Observable.throw( new Error("Error from Server") );
+    }
+
+    /**
+     * Made public for testing.
+     */
+    handleErrorForResponse( response: Response | any ) {
+        return Observable.throw( response );
     }
 
     /**

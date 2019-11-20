@@ -9,6 +9,14 @@ export const availableLanguages: Item[] = [
     { name: "th", value: "ภาษาไทย" },
     { name: "vi", value: "Tiếng Việt" }
 ];
+
+export const defaultLanguageByCountryCode: Item[] = [
+    { name: "vn", value: "vi" },
+    { name: "th", value: "th" },
+    { name: "id", value: "id" },
+    { name: "sg", value: "en" },
+    { name: "my", value: "en" }
+];
 export const languageCodeSeparator: string = '-';
 export const agencyIdParam: string = 'agency_id';
 
@@ -19,3 +27,5 @@ export module countryCodes {
 };
 export const SCHEME_HTTP = 'http://';
 export const SCHEME_HTTPS = 'https://';
+export const resendActivationPage = '#/account-activation/resend-activation-link';
+export const supportPage = '#/dashboard/support';

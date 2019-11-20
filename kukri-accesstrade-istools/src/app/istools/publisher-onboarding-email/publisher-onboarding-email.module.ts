@@ -11,9 +11,10 @@ import {
 } from '../../shared/services';
 
 import { PublisherOnboardingEmailComponent } from './publisher-onboarding-email.component';
+import { SanitizeHtmlPipe } from "../../shared/pipes";
 
 @NgModule( {
-    providers: [EmailTemplateService, ExternalFileReaderService],
+    providers: [EmailTemplateService, ExternalFileReaderService, SanitizeHtmlPipe],
     imports: [
         RouterModule,
         CommonModule,
