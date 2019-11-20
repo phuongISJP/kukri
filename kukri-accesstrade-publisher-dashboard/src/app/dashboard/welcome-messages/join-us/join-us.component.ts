@@ -11,6 +11,6 @@ export class JoinUsComponent {
             private router: Router) { }
 
     getStarted() {
-        this.router.navigate( [ '/sign-in/welcome-messages/explore-with-us' ] );
+        this.router.navigate( [ '/dashboard/welcome-messages/explore-with-us' ] );
     }
 }

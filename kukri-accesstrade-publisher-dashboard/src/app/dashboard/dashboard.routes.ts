@@ -9,6 +9,7 @@ import { GuardService } from '../shared/services';
 import { SupportRoutes } from './support/support.routes';
 import { FaqRoutes } from './faq/faq.routes';
 import { AboutUsRoutes } from './about-us/about-us.routes';
+import { WelcomeMessagesRoutes } from './welcome-messages/welcome-messages.routes';
 
 export const DashboardRoutes: Route[] = [
     {
@@ -21,7 +22,8 @@ export const DashboardRoutes: Route[] = [
             ...PaymentsRoutes,
             ...SupportRoutes,
             ...FaqRoutes,
-            ...AboutUsRoutes
+            ...AboutUsRoutes,
+            ...WelcomeMessagesRoutes
         ],
         canActivate: [GuardService]
     },

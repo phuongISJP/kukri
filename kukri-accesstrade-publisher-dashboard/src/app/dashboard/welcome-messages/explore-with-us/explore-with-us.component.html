@@ -1,27 +1,28 @@
-<div class="main-container clearfix">
+<div tabindex="-1" role="dialog" class="modal center-block">
   <div class="page page-auth">
     <div class="auth-container">
       <div class="form-container">
         <form class="form-horizontal">
           <div class="text-center">
-            <label class="orange-bold xx-large large">{{"Welcome to join us!" | translate}}</label>
+            <label class="orange-bold xx-large large">{{"Explore with us!" | translate}}</label>
           </div>
           <div class="text-center">
             <img class="accesstrade-w180-h100" src="assets/images/welcome-messages/accesstrade-logo.png">
           </div>
           <div class="text-center">
-            <label class="orange-bold x-large large">{{"The largest affiliate platform in Japan & Southeast Asia" | translate}}</label>
+            <label class="orange-bold x-large large">{{"Let's learn how to start step by step together" | translate}}</label>
           </div>
           <div class="text-center">
-            <img class="hatori-w180-h200" src="assets/images/welcome-messages/welcome-message-1.png">
+            <img class="hatori-w180-h200" src="assets/images/welcome-messages/welcome-message-2.png">
           </div>
           <br>
           <div class="clearfix">
             <button type="button" class="btn btn-success w100 mt5"
-              (click)="getStarted()">{{"Get started" | translate}}</button>
+              (click)="tryOut()">{{"Try it out" | translate}}</button>
           </div>
         </form>
       </div>
     </div>
   </div>
 </div>
+<div class="modal-backdrop in"></div>
