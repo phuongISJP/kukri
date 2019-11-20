@@ -48,6 +48,10 @@
   "change": "Thay đổi",
   "rate of change": "Tỉ lệ thay đổi",
 
+ "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
+ "Resend Activation Link": "Gửi lại link kích hoạt",
+  "We have sent the activation link to your email address.": "Chúng tôi đã gửi link kích hoạt đến email mà bạn đã cung cấp.",
+ 
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "Bảng điều khiến của Publisher",
   "Email or password is not correct.": "Email hoặc mật khẩu không chính xác.",
@@ -62,8 +66,6 @@
   "___SIGN UP___": "sign-up.component.html",
   "Already have an account?": "Đã có tài khoản rồi?",
   "Sign in now": "Đăng nhập ngay",
-  "Already have an activation code?": "Đã có mã kích hoạt?",
-  "Activate now": "Kích hoạt ngay",
   "Individual": "Cá nhân",
   "Corporation": "Tập thể",
   "Site URL or Email is already in use.": "Site URL hoặc Email đã được sử dụng",

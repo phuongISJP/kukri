@@ -98,7 +98,7 @@ export class SignUpComponent {
 
         this.authService.signUpCorporation( account ).subscribe(
             ( isSignedUp: boolean ) => {
-                this.router.navigate( [ '/sign-up/activate-account' ] );
+                this.router.navigate( [ '/account-activation/activate-account' ] );
             },
             error => {
                 this.isFailed = true;
@@ -121,7 +121,7 @@ export class SignUpComponent {
 
         this.authService.signUpIndividual( account ).subscribe(
             ( isSignedUp: boolean ) => {
-                this.router.navigate( [ '/sign-up/activate-account' ] );
+                this.router.navigate( [ '/account-activation/activate-account' ] );
             },
             error => {
                 this.isFailed = true;

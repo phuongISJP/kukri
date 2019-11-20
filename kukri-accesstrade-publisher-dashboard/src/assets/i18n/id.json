@@ -48,6 +48,10 @@
   "change": "Perubahan",
   "rate of change": "Nilai perubahan",
 
+ "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
+ "Resend Activation Link": "Mengirim ulang link aktivasi",
+  "We have sent the activation link to your email address.": "Kami telah mengirimkan link aktivasi ke email anda.",
+ 
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "Dashboard Publisher",
   "Email or password is not correct.": "Email atau Password salah",
@@ -62,8 +66,6 @@
   "___SIGN UP___": "sign-up.component.html",
   "Already have an account?": "Sudah Punya Akun?",
   "Sign in now": "Daftar Sekarang",
-  "Already have an activation code?": "Sudah Punya Kode Aktivasi?",
-  "Activate now": "Aktivasi Sekarang",
   "Individual": "Individu",
   "Corporation": "Perusahaan",
   "Site URL or Email is already in use.": "URL atau Email sudah terdaftar",

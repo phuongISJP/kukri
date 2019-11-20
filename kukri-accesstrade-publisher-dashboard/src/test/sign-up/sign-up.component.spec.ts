@@ -180,7 +180,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.signUpCorporation();
 
         //then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/sign-up/activate-account'] );
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/account-activation/activate-account'] );
         expect( underTest.isFailed ).toBe( false );
     });
 
@@ -193,7 +193,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.signUpCorporation();
 
         //then
-        expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/sign-up/activate-account'] );
+        expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/account-activation/activate-account'] );
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isLoading ).toBe( false );
     });
@@ -207,7 +207,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.signUpIndividual();
 
         //then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/sign-up/activate-account'] );
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/account-activation/activate-account'] );
         expect( underTest.isFailed ).toBe( false );
     });
 
@@ -220,7 +220,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.signUpIndividual();
 
         //then
-        expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/sign-up/activate-account'] );
+        expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/account-activation/activate-account'] );
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isLoading ).toBe( false );
     });
