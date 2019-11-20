@@ -562,5 +562,8 @@
   "faqAnswer8VN_VN": "Anda juga dapat mengirimkan pertanyaan atau masukan kepada kami melalui email ke {{param}}",
 
   "About Us": "Tentang Kami",
-  "Failed to show information.": "Gagal Memuat Konten"
+  "Failed to show information.": "Gagal Memuat Konten",
+
+  "Please confirm your email": "Harap verifikasi email Anda.",
+  "emailVerificationMessage": "<p>Untuk melanjutkan dengan kami dan mendapatkan bayaran untuk konversi Anda, Anda perlu mengaktifkan akun Anda dengan mengklik link aktivasi di email yang kami kirim ke alamat email Anda.</p><p>Jika Anda belum menerima email, silakan klik <a href='{{resendActivationPage}}'>di sini</a> untuk mengirim ulang. Kami juga menyarankan Anda untuk memeriksa folder spam Anda jika email tidak dapat ditemukan di kotak masuk Anda.</p><p>Jika Anda memiliki pertanyaan, silakan klik <a href='{{supportPage}}'>di sini</a> untuk menghubungi kami.</p>"
 }
