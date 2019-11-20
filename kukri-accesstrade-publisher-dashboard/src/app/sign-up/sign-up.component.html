@@ -10,8 +10,6 @@
         <p class="medium">
           {{"Already have an account?" | translate}}
           <a routerLink="/sign-in">{{"Sign in now" | translate}}</a>
-          <br /> {{"Already have an activation code?" | translate}}
-          <a routerLink="/sign-up/activate-account">{{"Activate now" | translate}}</a>
         </p>
 
       </div>
@@ -64,7 +62,7 @@
                     </ul>
                   </div>
                   <div class = "col-xs-8 pdl0">
-                    <input type="text" [class.ng-invalid]="siteUrlValidation.errors?.required || fullSiteUrlValidation.errors?.url" class="form-control" name="siteUrl" [(ngModel)]="siteUrl" (keyup)="updateSiteUrl()" (blur)="setValidFullSiteUrl(!fullSiteUrlValidation.errors?.url); updateSiteName();" #siteUrlValidation="ngModel" required>
+                    <input type="text" [class.ng-invalid]="siteUrlValidation.errors?.required || fullSiteUrlValidation.errors?.url" class="form-control" name="siteUrl" [(ngModel)]="siteUrl" (keyup)="updateSiteUrl()" (change)="updateSiteUrl()" (blur)="setValidFullSiteUrl(!fullSiteUrlValidation.errors?.url); updateSiteName();" #siteUrlValidation="ngModel" required>
                     <input type="url" class="hidden form-control" name="fullSiteUrl" [(ngModel)]="fullSiteUrl" #fullSiteUrlValidation="ngModel" url>
                   </div>
                 </div>
