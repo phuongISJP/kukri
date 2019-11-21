@@ -622,3 +622,23 @@ pre.pre-wrapped {
   float: right;
   margin-top: -40px;
 }
+
+.hatori-w180-h200 {
+  width: 180px;
+  height: 200px;
+}
+
+.question-xl-bold {
+  color: #f29417;
+  font-size: x-large;
+  font-weight: bold;
+}
+
+.question-bold {
+  color: #f29417;
+  font-weight: bold;
+}
+
+.question-selector {
+  min-height: 250px;
+}

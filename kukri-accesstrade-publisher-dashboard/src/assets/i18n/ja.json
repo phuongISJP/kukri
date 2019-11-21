@@ -566,5 +566,39 @@
   "Failed to show information.": "情報を表示できませんでした。",
 
   "Please confirm your email": "認証メールをご確認ください。",
-  "emailVerificationMessage": "<p>引き続きACCESSTRADEをお使い頂き、成果報酬の支払いをご希望の場合メールアドレスへお送りしたメールのアクティベーションリンクをクリックしてアカウントをアクティベートする必要があります。</p><p>メールを受信されていない場合は、<a href='{{resendActivationPage}}'>こちら</a>をクリックして再送信してください。また、メールが受信トレイに見つからない場合は、スパムフォルダーをご確認ください。</p><p>ご質問がある場合は、<a href='{{supportPage}}'>こちら</a>をクリックしてお問い合わせください。</p>"
+  "emailVerificationMessage": "<p>引き続きACCESSTRADEをお使い頂き、成果報酬の支払いをご希望の場合メールアドレスへお送りしたメールのアクティベーションリンクをクリックしてアカウントをアクティベートする必要があります。</p><p>メールを受信されていない場合は、<a href='{{resendActivationPage}}'>こちら</a>をクリックして再送信してください。また、メールが受信トレイに見つからない場合は、スパムフォルダーをご確認ください。</p><p>ご質問がある場合は、<a href='{{supportPage}}'>こちら</a>をクリックしてお問い合わせください。</p>",
+  
+  "Question": "質問",
+  "How can we contact you?": "あなたへの連絡方法は？",
+  "What is your website type?": "どのようなウェブサイトですか？",
+  "How do you get traffic?": "どのようにトラフィックを得ていますか？",
+  "How do you generate leads?": "どのようにサイトへ流入していますか？",
+  "Finish": "終了",
+
+  "Blog": "ブログ",
+  "Coupon": "クーポン",
+  "Cashback": "キャッシュバック",
+  "Reward point": "ポイント還元",
+  "Forum": "フォーラム",
+  "Community": "コミュニティー",
+  "Social network": "ソーシャルネットワーク",
+  "Portal": "ポータル",
+  "Search engine": "検索エンジン",
+
+  "Organic search": "オーガニック検索",
+  "Paid search": "有料検索",
+  "Other organic traffic": "オーガニック検索（その他）",
+  "Other paid traffic": "有料検索（その他）",
+  "Facebook page": "フェイスブックページ",
+  "Facebook Ads": "フェイスブック広告",
+  "YouTube channel": "ユーチューブチャンネル",
+  "Twitter": "ツイッター",
+  "Instagram": "インスタグラム",
+  "Other social network": "ソーシャルネットワーク（その他）",
+  "Email marketing": "メールマーケティング",
+
+  "Product & service review": "商品やサービスのレビュー",
+  "Other discount information": "割引情報（その他）",
+  "Price comparison": "価格比較",
+  "Promotion banner": "プロモーションバナー"
 }

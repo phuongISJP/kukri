@@ -567,5 +567,39 @@
   "Failed to show information.": "Không thể hiển thị thông tin.",
 
   "Please confirm your email": "Vui lòng xác thực email của bạn.",
-  "emailVerificationMessage": "<p>Để có thể tiếp tục hợp tác với chúng tôi và được thanh toán đầy đủ hoa hồng cho conversion của bạn, bạn cần phải kích hoạt tài khoản của bạn bằng cách nhấp chuột vào link kích hoạt mà chúng tôi đã gửi vào địa chỉ email mà bạn dùng để đăng ký.</p><p>Nếu bạn chưa nhận được email của chúng tôi, thì hãy nhập chuột vào <a href='{{resendActivationPage}}'>đây</a> để chúng tôi gửi lại cho bạn. Bạn cũng nên kiểm tra hộp email spam hoặc hộp email quảng cáo nếu vẫn không nhận được email từ chúng tôi.</p><p>Và nếu có bất kỳ thắc mắc gì thì hãy nhấp chuột vào <a href='{{supportPage}}'>đây</a> để có thể liên hệ với chúng tôi.</p>"
+  "emailVerificationMessage": "<p>Để có thể tiếp tục hợp tác với chúng tôi và được thanh toán đầy đủ hoa hồng cho conversion của bạn, bạn cần phải kích hoạt tài khoản của bạn bằng cách nhấp chuột vào link kích hoạt mà chúng tôi đã gửi vào địa chỉ email mà bạn dùng để đăng ký.</p><p>Nếu bạn chưa nhận được email của chúng tôi, thì hãy nhập chuột vào <a href='{{resendActivationPage}}'>đây</a> để chúng tôi gửi lại cho bạn. Bạn cũng nên kiểm tra hộp email spam hoặc hộp email quảng cáo nếu vẫn không nhận được email từ chúng tôi.</p><p>Và nếu có bất kỳ thắc mắc gì thì hãy nhấp chuột vào <a href='{{supportPage}}'>đây</a> để có thể liên hệ với chúng tôi.</p>",
+
+  "Question": "Câu hỏi",
+  "How can we contact you?": "Làm thế nào để chúng tôi có thể liên lạc được với bạn?",
+  "What is your website type?": "Website của bạn thuộc thể loại nào?",
+  "How do you get traffic?": "Bạn làm sao để có nhiều traffic?",
+  "How do you generate leads?": "Bạn làm thế nào để tạo ra khách hàng tiềm năng?",
+  "Finish": "Hoàn thành",
+
+  "Blog": "Blog",
+  "Coupon": "Phiếu mua hàng",
+  "Cashback": "Hoàn tiền",
+  "Reward point": "Điểm thưởng",
+  "Forum": "Diễn đàn",
+  "Community": "Cộng đồng",
+  "Social network": "Mạng xã hội",
+  "Portal": "Cổng thông tin",
+  "Search engine": "Công cụ tìm kiếm",
+
+  "Organic search": "Công cụ tìm kiếm tự nhiên",
+  "Paid search": "Công cụ tìm kiếm tính phí",
+  "Other organic traffic": "Lưu lượng truy cập tự nhiên khác",
+  "Other paid traffic": "Công cụ tìm kiếm tính phí khác",
+  "Facebook page": "Trang trên Facebook",
+  "Facebook Ads": "Quảng cáo trên Facebook",
+  "YouTube channel": "Kênh Youtube",
+  "Twitter": "Twitter",
+  "Instagram": "Instagram",
+  "Other social network": "Mạng xã hội khác",
+  "Email marketing": "Email tiếp thị",
+
+  "Product & service review": "Đánh giá sản phẩm và dịch vụ",
+  "Other discount information": "Thông tin giảm giá khác",
+  "Price comparison": "So sánh giá",
+  "Promotion banner": "Banner quảng cáo"
 }
