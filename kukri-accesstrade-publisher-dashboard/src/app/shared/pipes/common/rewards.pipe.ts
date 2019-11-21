@@ -12,9 +12,7 @@ import { LocalizationService } from '../../../shared/services/common/localizatio
 @Injectable()
 export class RewardsPipe implements PipeTransform {
 
-    constructor( private localizationService: LocalizationService ) { }
-
-    transform( rewards: Reward[], merchantCountryCurrencyCode: string, publisherCountryCurrencyCode: string): string {
+    transform( rewards: Reward[], merchantCountryCurrencyCode: string, publisherCountryCurrencyCode: string, customerTypeLabel: string): string {
         if ( !rewards ) {
             return '';
         }
@@ -31,7 +29,7 @@ export class RewardsPipe implements PipeTransform {
             const rewardAmount = thousandsSeparatorPipe.transform( reward.reward );
             let name = reward.name;
             if ( reward.customerType ) {
-                name = `${this.localizationService.localize( 'Customer Type' )}: ${reward.name}`;
+                name = `${customerTypeLabel}: ${reward.name}`;
             }
             if ( reward.type == rewardType.cpaSales ) {
                 return `${name}(${rewardAmount}%)`;
