@@ -11,23 +11,35 @@ import { ThousandsSeparatorPipe } from './thousands-separator.pipe';
 @Injectable()
 export class RewardsPipe implements PipeTransform {
 
-    transform( rewards: Reward[], merchantCountryCurrencyCode: string, publisherCountryCurrencyCode: string, separator: string = '<br/>' ): string {
+    transform( rewards: Reward[], merchantCountryCurrencyCode: string, publisherCountryCurrencyCode: string, customerTypeLabel: string): string {
         if ( !rewards ) {
             return '';
         }
-
-        return rewards.map( function( reward: Reward ) {
+        const sortedRewards = rewards.map(( reward: Reward ) => {
+            let name = reward.name;
+            if ( reward.customerType ) {
+                name = `${reward.customerType} - ${reward.name}`;
+            }
+            return new Reward( reward.id, name, reward.reward,
+                reward.rewardByPublisherCountryCurrency, reward.type, reward.customerType );
+        }).sort(( a, b ) => a.name.toLowerCase().localeCompare( b.name.toLowerCase() ) );
+        return sortedRewards.map(( reward: Reward ) => {
             const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
             const rewardAmount = thousandsSeparatorPipe.transform( reward.reward );
+            let name = reward.name;
+            if ( reward.customerType ) {
+                name = `${customerTypeLabel}: ${reward.name}`;
+            }
             if ( reward.type == rewardType.cpaSales ) {
-                return `${reward.name}(${rewardAmount}%)`;
+                return `${name}(${rewardAmount}%)`;
             }
             if ( reward.rewardByPublisherCountryCurrency != null ) {
                 const now = moment().format( 'MMM YYYY' );
                 const rewardByPublisherCountryCurrency = thousandsSeparatorPipe.transform( reward.rewardByPublisherCountryCurrency );
-                return `${reward.name}(${rewardAmount} ${merchantCountryCurrencyCode} = ${rewardByPublisherCountryCurrency} ${publisherCountryCurrencyCode}, ${now})`
+                return `${name}(${rewardAmount} ${merchantCountryCurrencyCode} = ${rewardByPublisherCountryCurrency} ${publisherCountryCurrencyCode}, ${now})`
             }
-            return `${reward.name}(${rewardAmount} ${merchantCountryCurrencyCode})`;
-        } ).join( separator );
+            return `${name}(${rewardAmount} ${merchantCountryCurrencyCode})`;
+        }).map(item => `<li>${item}</li>`).join('');
     }
+
 }
