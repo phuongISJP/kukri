@@ -645,3 +645,18 @@ pre.pre-wrapped {
 .xx-large {
   font-size: xx-large;
 }
+
+.question-xl-bold {
+  color: #f29417;
+  font-size: x-large;
+  font-weight: bold;
+}
+
+.question-bold {
+  color: #f29417;
+  font-weight: bold;
+}
+
+.question-selector {
+  min-height: 250px;
+}

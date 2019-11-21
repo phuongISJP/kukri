@@ -6,13 +6,15 @@ import { BaseModule } from '../shared/modules';
 import { SignUpComponent } from './sign-up.component';
 import { CountryService } from '../shared/services';
 import { LanguageSwitchModule } from "../shared/modules/";
+import { QuickQuestionsModule } from './quick-questions/quick-questions.module';
 
 @NgModule({
     imports: [
         BaseModule,
         FormsModule,
         CustomFormsModule,
-        LanguageSwitchModule
+        LanguageSwitchModule,
+        QuickQuestionsModule
     ],
     providers: [CountryService],
     declarations: [SignUpComponent],
