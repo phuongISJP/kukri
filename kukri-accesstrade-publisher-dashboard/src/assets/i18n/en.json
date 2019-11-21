@@ -566,6 +566,14 @@
   "About Us": "About Us",
   "Failed to show information.": "Failed to show information.",
 
+  "Welcome to join us!": "Welcome to join us!",
+  "The largest affiliate platform in Japan & Southeast Asia": "The largest affiliate platform in Japan & Southeast Asia",
+  "Get started": "Get started",
+
+  "Explore with us!": "Explore with us!",
+  "Let's learn how to start step by step together": "Let's learn how to start step by step together",
+  "Try it out": "Try it out",
+
   "Please confirm your email": "Please confirm your email.",
   "emailVerificationMessage": "<p>To continue with us and get paid for your conversions, you need to verify your account by clicking the activation link in the email we sent to your email address.</p><p>If you have not received the email, please <a href='{{resendActivationPage}}'>click here</a> to resend. We also recommend you to check your spam folder if the email can not be found in your inbox.</p><p>If you have any questions, please <a href='{{supportPage}}'>click here</a> to contact us.</p>",
 

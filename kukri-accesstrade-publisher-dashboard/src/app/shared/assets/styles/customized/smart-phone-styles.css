@@ -138,6 +138,10 @@
     max-width: none;
   }
 
+  .large {
+    font-size: large;
+  }
+
   .question-l-bold {
     color: #f29417;
     font-size: large;
