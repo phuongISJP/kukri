@@ -564,6 +564,14 @@
   "About Us": "Tentang Kami",
   "Failed to show information.": "Gagal Memuat Konten",
 
+  "Welcome to join us!": "Selamat bergabung dengan kami!",
+  "The largest affiliate platform in Japan & Southeast Asia": "Affialiasi Platform terbesar di Jepang dan Asia Tenggara",
+  "Get started": "Mari mulai",
+
+  "Explore with us!": "Menjelajah bersama kami!",
+  "Let's learn how to start step by step together": "Mari belajar bagaimana memulai selangkah",
+  "Try it out": "Cobalah",
+
   "Please confirm your email": "Harap verifikasi email Anda.",
   "emailVerificationMessage": "<p>Untuk melanjutkan dengan kami dan mendapatkan bayaran untuk konversi Anda, Anda perlu mengaktifkan akun Anda dengan mengklik link aktivasi di email yang kami kirim ke alamat email Anda.</p><p>Jika Anda belum menerima email, silakan klik <a href='{{resendActivationPage}}'>di sini</a> untuk mengirim ulang. Kami juga menyarankan Anda untuk memeriksa folder spam Anda jika email tidak dapat ditemukan di kotak masuk Anda.</p><p>Jika Anda memiliki pertanyaan, silakan klik <a href='{{supportPage}}'>di sini</a> untuk menghubungi kami.</p>",
 

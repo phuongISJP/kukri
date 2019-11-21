@@ -20,6 +20,7 @@ import {
     NumberService
 } from '../shared/services';
 import { BaseModule, LanguageSwitchModule } from '../shared/modules';
+import { WelcomeMessagesModule } from './welcome-messages/welcome-messages.module';
 import { QuickQuestionsModule } from './quick-questions/quick-questions.module';
 
 @NgModule({
@@ -33,6 +34,7 @@ import { QuickQuestionsModule } from './quick-questions/quick-questions.module';
         FaqModule,
         AboutUsModule,
         LanguageSwitchModule,
+        WelcomeMessagesModule,
         QuickQuestionsModule
     ],
     providers: [ GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, DateRangePickerService, FileService, CategoryService ],
