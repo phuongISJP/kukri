@@ -11,6 +11,7 @@
                         <div *ngIf="!isLoading" >
                            <h3>{{"Activation link is not correct or expired." | translate}} </h3>
                         </div>
+                        <a routerLink="/account-activation/resend-activation-link"><u>{{"Resend Activation Link" | translate}}</u></a>
                     </form>
                     <form *ngIf="isActivated" class="form-horizontal text-center">
                       <div class="clearfix text-center medium">

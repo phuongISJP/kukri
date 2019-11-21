@@ -17,8 +17,7 @@ import { AlertModule } from './alert.module';
         LoaderModule,
         PopupModule,
         PaginationModule,
-        AlertModule,
-
+        AlertModule
     ]
 })
 

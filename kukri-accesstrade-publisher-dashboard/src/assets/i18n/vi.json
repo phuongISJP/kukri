@@ -48,6 +48,10 @@
   "change": "Thay đổi",
   "rate of change": "Tỉ lệ thay đổi",
 
+ "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
+ "Resend Activation Link": "Gửi lại link kích hoạt",
+  "We have sent the activation link to your email address.": "Chúng tôi đã gửi link kích hoạt đến email mà bạn đã cung cấp.",
+ 
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "Bảng điều khiến của Publisher",
   "Email or password is not correct.": "Email hoặc mật khẩu không chính xác.",
@@ -62,8 +66,6 @@
   "___SIGN UP___": "sign-up.component.html",
   "Already have an account?": "Đã có tài khoản rồi?",
   "Sign in now": "Đăng nhập ngay",
-  "Already have an activation code?": "Đã có mã kích hoạt?",
-  "Activate now": "Kích hoạt ngay",
   "Individual": "Cá nhân",
   "Corporation": "Tập thể",
   "Site URL or Email is already in use.": "Site URL hoặc Email đã được sử dụng",
@@ -418,6 +420,10 @@
   "You have successfully applied for an affiliation with the selected campaigns. The creatives of the campaigns that were approved automatically will be available for your use in 10 minutes.": "Đăng ký afilliation thành công với những campaign đã chọn, những Campaign có chế độ tự động chấp nhận đăng ký, sẽ cho phép bạn sử dụng Creative của nó khoảng 10' phút kể từ khi được chấp nhận.",
   "Some of the selected campaigns were invalid. Please double-check the campaigns you have selected and resend the application request.": "Một trong những campaign được chọn không được phép đăng ký, vui lòng kiểm tra và đăng ký lại.",
   "Failed to apply for an affiliation with the selected campaigns.": "Đăng ký affiliation thất bại với những campaign đã chọn.",
+  
+  "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
+  "Recommended Campaigns": "Đề xuất",
+  "Recommended": "Campaign Đề xuất",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "Báo cáo Conversion",
@@ -560,6 +566,17 @@
   "About Us": "Thông tin công ty",
   "Failed to show information.": "Không thể hiển thị thông tin.",
 
+  "Welcome to join us!": "Chào mừng bạn tham gia với chúng tôi!",
+  "The largest affiliate platform in Japan & Southeast Asia": "Hệ thống affiliate lớn nhất tại Nhật bản và Đông Nam Á",
+  "Get started": "Bắt đầu nào",
+
+  "Explore with us!": "Khám phá cùng chúng tôi!",
+  "Let's learn how to start step by step together": "Nào hãy cùng chúng tôi học cách bắt đầu từng bước một nhé",
+  "Try it out": "Hãy thử xem",
+
+  "Please confirm your email": "Vui lòng xác thực email của bạn.",
+  "emailVerificationMessage": "<p>Để có thể tiếp tục hợp tác với chúng tôi và được thanh toán đầy đủ hoa hồng cho conversion của bạn, bạn cần phải kích hoạt tài khoản của bạn bằng cách nhấp chuột vào link kích hoạt mà chúng tôi đã gửi vào địa chỉ email mà bạn dùng để đăng ký.</p><p>Nếu bạn chưa nhận được email của chúng tôi, thì hãy nhập chuột vào <a href='{{resendActivationPage}}'>đây</a> để chúng tôi gửi lại cho bạn. Bạn cũng nên kiểm tra hộp email spam hoặc hộp email quảng cáo nếu vẫn không nhận được email từ chúng tôi.</p><p>Và nếu có bất kỳ thắc mắc gì thì hãy nhấp chuột vào <a href='{{supportPage}}'>đây</a> để có thể liên hệ với chúng tôi.</p>",
+
   "Question": "Câu hỏi",
   "How can we contact you?": "Làm thế nào để chúng tôi có thể liên lạc được với bạn?",
   "What is your website type?": "Website của bạn thuộc thể loại nào?",
@@ -592,5 +609,7 @@
   "Product & service review": "Đánh giá sản phẩm và dịch vụ",
   "Other discount information": "Thông tin giảm giá khác",
   "Price comparison": "So sánh giá",
-  "Promotion banner": "Banner quảng cáo"
+  "Promotion banner": "Banner quảng cáo",
+
+  "Customer Type": "Loại khách hàng"
 }

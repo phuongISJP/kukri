@@ -22,6 +22,7 @@ import {
     LocalStorageService,
     ScrollService
 } from './shared/services';
+import { AccountActivationModule } from "./account-activation/account-activation.module";
 
 @NgModule({
     imports: [
@@ -31,6 +32,7 @@ import {
         SignInModule,
         SignUpModule,
         DashboardModule,
+        AccountActivationModule,
         TranslateModule.forRoot({
             provide: TranslateLoader,
             useFactory: (http: Http) => new TranslateStaticLoader(http, '/assets/i18n', '.json'),

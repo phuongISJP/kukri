@@ -48,6 +48,10 @@
   "change": "Perubahan",
   "rate of change": "Nilai perubahan",
 
+ "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
+ "Resend Activation Link": "Mengirim ulang link aktivasi",
+  "We have sent the activation link to your email address.": "Kami telah mengirimkan link aktivasi ke email anda.",
+ 
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "Dashboard Publisher",
   "Email or password is not correct.": "Email atau Password salah",
@@ -62,8 +66,6 @@
   "___SIGN UP___": "sign-up.component.html",
   "Already have an account?": "Sudah Punya Akun?",
   "Sign in now": "Daftar Sekarang",
-  "Already have an activation code?": "Sudah Punya Kode Aktivasi?",
-  "Activate now": "Aktivasi Sekarang",
   "Individual": "Individu",
   "Corporation": "Perusahaan",
   "Site URL or Email is already in use.": "URL atau Email sudah terdaftar",
@@ -388,11 +390,11 @@
   "Download": "Download",
 
   "__SHOW QUICK LINK__": "show-quick-link.component.html",
-  "Failed to show/copy the quick link.": "Quick Link tidak berhasil ditampilkan/di copy",
+  "Failed to show/copy the quick link.": "Affiliate Link tidak berhasil ditampilkan/di copy",
   "show_quick_link_alert_success": "URL dari {{show_quick_link_url}} telah di copy",
-  "Quick Link URL": "URL dari Quick Link",
-  "No quick link is available for this campaign.": "Quick Link tidak tersedia untuk campaign ini",
-  "Quick Link": "Quick Link",
+  "Quick Link URL": "URL dari Affiliate Link",
+  "No quick link is available for this campaign.": "Affiliate Link tidak tersedia untuk campaign ini",
+  "Quick Link": "Affiliate Link",
 
   "__SHOW SEO CONTENT__": "show-seo-content.component.html",
   "Failed to show the SEO contents or request approval.": "Menampilkan konten SEO atau persetujuan permohonan tidak berhasil",
@@ -417,6 +419,10 @@
   "You have successfully applied for an affiliation with the selected campaigns. The creatives of the campaigns that were approved automatically will be available for your use in 10 minutes.": "Apply anda untuk campaign ini berhasil. Kreativitas anda untuk campaign ini akan tersedia dalam 10 menit",
   "Some of the selected campaigns were invalid. Please double-check the campaigns you have selected and resend the application request.": "Beberapa campaign yang dipilih invalid. Silahkan cek kembali dan kirim ulang request anda.",
   "Failed to apply for an affiliation with the selected campaigns.": "Apply untuk campaign yang terpilih tidak berhasil.",
+  
+  "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
+  "Recommended Campaigns": "Direkomendasi",
+  "Recommended": "Campaign yang direkomendasi",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "Laporan Konversi",
@@ -558,6 +564,17 @@
   "About Us": "Tentang Kami",
   "Failed to show information.": "Gagal Memuat Konten",
 
+  "Welcome to join us!": "Selamat bergabung dengan kami!",
+  "The largest affiliate platform in Japan & Southeast Asia": "Affialiasi Platform terbesar di Jepang dan Asia Tenggara",
+  "Get started": "Mari mulai",
+
+  "Explore with us!": "Menjelajah bersama kami!",
+  "Let's learn how to start step by step together": "Mari belajar bagaimana memulai selangkah",
+  "Try it out": "Cobalah",
+
+  "Please confirm your email": "Harap verifikasi email Anda.",
+  "emailVerificationMessage": "<p>Untuk melanjutkan dengan kami dan mendapatkan bayaran untuk konversi Anda, Anda perlu mengaktifkan akun Anda dengan mengklik link aktivasi di email yang kami kirim ke alamat email Anda.</p><p>Jika Anda belum menerima email, silakan klik <a href='{{resendActivationPage}}'>di sini</a> untuk mengirim ulang. Kami juga menyarankan Anda untuk memeriksa folder spam Anda jika email tidak dapat ditemukan di kotak masuk Anda.</p><p>Jika Anda memiliki pertanyaan, silakan klik <a href='{{supportPage}}'>di sini</a> untuk menghubungi kami.</p>",
+
   "Question": "Pertanyaan",
   "How can we contact you?": "Bagaimana kami menghubungi anda?",
   "What is your website type?": "Apa tipe website anda?",
@@ -590,5 +607,7 @@
   "Product & service review": "Review produk dan jasa",
   "Other discount information": "Informasi diskon lainnya",
   "Price comparison": "Perbandingan Harga",
-  "Promotion banner": "Banner Promosi"
+  "Promotion banner": "Banner Promosi",
+
+  "Customer Type": "Tipe Konsumen"
 }

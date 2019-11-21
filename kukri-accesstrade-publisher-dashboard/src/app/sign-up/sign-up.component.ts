@@ -19,7 +19,8 @@ import {
     CountryService,
     LocalizationService,
     LocalStorageService,
-    StringService
+    StringService,
+    JwtService
 } from '../shared/services';
 import { env } from '../../environments/environment';
 import { localStorageName } from "../shared/constants/local-storage";
@@ -58,7 +59,8 @@ export class SignUpComponent {
                  private countryService: CountryService,
                  private campaignService: CampaignService,
                  private localStorageService: LocalStorageService,
-                 private localizationService: LocalizationService) {
+                 private localizationService: LocalizationService,
+                 private jwtService: JwtService ) {
     }
 
     ngOnInit() {
@@ -98,7 +100,7 @@ export class SignUpComponent {
 
         this.authService.signUpCorporation( account ).subscribe(
             ( isSignedUp: boolean ) => {
-                this.router.navigate( [ '/sign-up/activate-account' ] );
+                this.signIn( account.email, this.password );
             },
             error => {
                 this.isFailed = true;
@@ -121,7 +123,7 @@ export class SignUpComponent {
 
         this.authService.signUpIndividual( account ).subscribe(
             ( isSignedUp: boolean ) => {
-                this.router.navigate( [ '/sign-up/activate-account' ] );
+                this.signIn( account.email, this.password );
             },
             error => {
                 this.isFailed = true;
@@ -232,5 +234,14 @@ export class SignUpComponent {
             this.localStorageService.setItem( localStorageName.locale, defaultLanguageItem.value );
             this.localizationService.init();
         }
+    }
+
+    signIn( accountName: string, password: string ) {
+        this.authService.signIn( accountName, password ).subscribe(
+            success => {
+                this.jwtService.loadAuthInfo();
+                this.router.navigate( ['/dashboard'] );
+            }
+        );
     }
 }
