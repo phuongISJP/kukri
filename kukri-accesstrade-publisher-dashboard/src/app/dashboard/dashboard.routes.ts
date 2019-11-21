@@ -22,15 +22,7 @@ export const DashboardRoutes: Route[] = [
             ...PaymentsRoutes,
             ...SupportRoutes,
             ...FaqRoutes,
-            ...AboutUsRoutes
-        ],
-        canActivate: [GuardService]
-    },
-    {
-        path: 'dashboard',
-        component: DashboardComponent,
-        children: [
-            ...TopRoutes,
+            ...AboutUsRoutes,
             ...QuickQuestionsRoutes
         ],
         canActivate: [GuardService]

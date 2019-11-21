@@ -8,6 +8,20 @@
     overflow-y: scroll;
   }
 
+  .modal-fullscreen-xs .page {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0 !important;
+  }
+
+  .modal-fullscreen-xs .page .auth-container {
+    width: 100%;
+    height: 100%;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
   .w47-xs {
     width: 47%;
   }
@@ -138,7 +152,7 @@
     max-width: none;
   }
 
-  .font-size-large {
+  .large {
     font-size: large;
   }
 }
