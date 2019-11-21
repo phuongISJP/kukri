@@ -3,7 +3,6 @@ import { Reward } from '../../models'
 import { rewardType } from '../../constants';
 import * as moment from 'moment';
 import { ThousandsSeparatorPipe } from './thousands-separator.pipe';
-import { LocalizationService } from '../../../shared/services/common/localization.service';
 
 /**
  * Join names of an reward array by a separator.
