@@ -48,6 +48,10 @@
   "change": "Perubahan",
   "rate of change": "Nilai perubahan",
 
+ "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
+ "Resend Activation Link": "Mengirim ulang link aktivasi",
+  "We have sent the activation link to your email address.": "Kami telah mengirimkan link aktivasi ke email anda.",
+ 
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "Dashboard Publisher",
   "Email or password is not correct.": "Email atau Password salah",
@@ -62,8 +66,6 @@
   "___SIGN UP___": "sign-up.component.html",
   "Already have an account?": "Sudah Punya Akun?",
   "Sign in now": "Daftar Sekarang",
-  "Already have an activation code?": "Sudah Punya Kode Aktivasi?",
-  "Activate now": "Aktivasi Sekarang",
   "Individual": "Individu",
   "Corporation": "Perusahaan",
   "Site URL or Email is already in use.": "URL atau Email sudah terdaftar",
@@ -561,6 +563,17 @@
 
   "About Us": "Tentang Kami",
   "Failed to show information.": "Gagal Memuat Konten",
+
+  "Welcome to join us!": "Selamat bergabung dengan kami!",
+  "The largest affiliate platform in Japan & Southeast Asia": "Affialiasi Platform terbesar di Jepang dan Asia Tenggara",
+  "Get started": "Mari mulai",
+
+  "Explore with us!": "Menjelajah bersama kami!",
+  "Let's learn how to start step by step together": "Mari belajar bagaimana memulai selangkah",
+  "Try it out": "Cobalah",
+
+  "Please confirm your email": "Harap verifikasi email Anda.",
+  "emailVerificationMessage": "<p>Untuk melanjutkan dengan kami dan mendapatkan bayaran untuk konversi Anda, Anda perlu mengaktifkan akun Anda dengan mengklik link aktivasi di email yang kami kirim ke alamat email Anda.</p><p>Jika Anda belum menerima email, silakan klik <a href='{{resendActivationPage}}'>di sini</a> untuk mengirim ulang. Kami juga menyarankan Anda untuk memeriksa folder spam Anda jika email tidak dapat ditemukan di kotak masuk Anda.</p><p>Jika Anda memiliki pertanyaan, silakan klik <a href='{{supportPage}}'>di sini</a> untuk menghubungi kami.</p>",
 
   "Question": "Pertanyaan",
   "How can we contact you?": "Bagaimana kami menghubungi anda?",

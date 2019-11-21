@@ -48,6 +48,10 @@
   "change": "増減",
   "rate of change": "増減率",
 
+ "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
+ "Resend Activation Link": "アクティベーションリンクの再発行",
+  "We have sent the activation link to your email address.": "指定のEメールアドレスに、アクティベーションリンクをお送りしました。",
+ 
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "パートナーダッシュボード",
   "Email or password is not correct.": "Eメールアドレスまたはパスワードが正しくありません。",
@@ -62,8 +66,6 @@
   "___SIGN UP___": "sign-up.component.html",
   "Already have an account?": "すでにアカウントをお持ちですか？",
   "Sign in now": "今すぐログインする",
-  "Already have an activation code?": "すでにアクティベーションコードをお持ちですか？",
-  "Activate now": "今すぐ再設定する",
   "Individual": "個人",
   "Corporation": "法人",
   "Site URL or Email is already in use.": "ご入力のサイトURLまたはEメールアドレスはすでに使われています。",
@@ -562,6 +564,17 @@
 
   "About Us": "会社情報",
   "Failed to show information.": "情報を表示できませんでした。",
+
+  "Welcome to join us!": "ようこそ！",
+  "The largest affiliate platform in Japan & Southeast Asia": "日本と東南アジア最大のアフィリエイトプラットフォーム",
+  "Get started": "今すぐ始める",
+
+  "Explore with us!": "私達と一緒に探検しましょう！",
+  "Let's learn how to start step by step together": "始め方を一緒に一つ一つ学んで行きましょう",
+  "Try it out": "やってみましょう",
+
+  "Please confirm your email": "認証メールをご確認ください。",
+  "emailVerificationMessage": "<p>引き続きACCESSTRADEをお使い頂き、成果報酬の支払いをご希望の場合メールアドレスへお送りしたメールのアクティベーションリンクをクリックしてアカウントをアクティベートする必要があります。</p><p>メールを受信されていない場合は、<a href='{{resendActivationPage}}'>こちら</a>をクリックして再送信してください。また、メールが受信トレイに見つからない場合は、スパムフォルダーをご確認ください。</p><p>ご質問がある場合は、<a href='{{supportPage}}'>こちら</a>をクリックしてお問い合わせください。</p>",
   
   "Question": "質問",
   "How can we contact you?": "あなたへの連絡方法は？",

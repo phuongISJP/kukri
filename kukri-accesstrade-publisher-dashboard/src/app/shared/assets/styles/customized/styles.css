@@ -556,7 +556,9 @@ div.panel div.panel-default {
     border-top: 0 !important;
   }
 }
-
+pre {
+  overflow: visible;
+}
 pre.pre-wrapped {
   white-space: pre-wrap;       /* css-3 */
   white-space: -moz-pre-wrap;  /* Mozilla, since 1999 */
@@ -624,6 +626,24 @@ pre.pre-wrapped {
 .hatori-w180-h200 {
   width: 180px;
   height: 200px;
+}
+
+.accesstrade-w180-h100 {
+  width: 180px;
+  height: 100px;
+}
+
+.orange-bold {
+  color: #f29417;
+  font-weight: bold;
+}
+
+.x-large {
+  font-size: x-large;
+}
+
+.xx-large {
+  font-size: xx-large;
 }
 
 .question-xl-bold {
