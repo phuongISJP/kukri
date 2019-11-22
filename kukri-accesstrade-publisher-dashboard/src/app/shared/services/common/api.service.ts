@@ -135,12 +135,12 @@ export class ApiService {
     }
 
     /**
-     * posts log to api and get response status code.
+     * posts data to api and get response status code.
      * @param {string} path - url path
      * @param {any} data
      * @returns {Observable<number>}
      */
-    postErrorLogAndGetResponseStatus( path: string, data: any ): Observable<number> {
+    postDataAndGetResponseStatusWithoutCatchError( path: string, data: any ): Observable<number> {
         return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
 
             return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions )

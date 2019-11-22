@@ -432,6 +432,44 @@ describe( 'Test ApiService: ', () => {
         expect( underTest.handleError ).toHaveBeenCalled();
     } );
 
+    it( 'Method postDataAndGetResponseStatusWithoutCatchError SHOULD return response status code WHEN called', () => {
+        // given
+        let responseMock: Response = new Response( new ResponseOptions() );
+        responseMock[ 'status' ] = 333;
+        let expected = 333;
+        let dataInput: any = 'data';
+        let jsonStringifiedData: any = '"data"';
+
+        spyOn( mockHttp, 'post' ).and.returnValue( Observable.of( responseMock ) );
+
+        // when
+        underTest.postDataAndGetResponseStatusWithoutCatchError( urlPath, dataInput ).subscribe( actual => {
+
+            // then
+            expect( mockHttp.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
+            expect( actual ).toEqual( expected );
+        } );
+    } );
+
+    it( 'Method postDataAndGetResponseStatusWithoutCatchError SHOULD not call handle error WHEN error occurs', () => {
+        // given
+        spyOn( mockHttp, 'post' ).and.returnValue( Observable.throw( new Error ) );
+        spyOn( underTest, 'handleError' ).and.returnValue( {} );
+        let jsonStringifiedData: any = '"data"';
+
+        // when
+        underTest.postDataAndGetResponseStatusWithoutCatchError( urlPath, 'data' ).subscribe(
+            actual => {
+            },
+            ( error: Error ) => {
+            }
+        );
+
+        // then
+        expect( mockHttp.post ).toHaveBeenCalledWith( expectedUrl, jsonStringifiedData, expectedRequestOptions );
+        expect( underTest.handleError ).not.toHaveBeenCalled();
+    } );
+
     it( 'Method putDataAndExtractData: SHOULD parse received response data to json after Putting data WHEN no error occurs', () => {
         // given
         let responseMock: Response = new Response( new ResponseOptions() );
