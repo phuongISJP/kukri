@@ -73,7 +73,6 @@ export class ErrorLogService {
      */
     public checkingAndCommitLogStorageByInterval() {
 
-        console.log(this.isErrorLogCheckRunning);
         if ( !this.isErrorLogCheckRunning ) {
             this.isErrorLogCheckRunning = true;
 

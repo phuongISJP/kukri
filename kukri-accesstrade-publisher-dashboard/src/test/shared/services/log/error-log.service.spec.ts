@@ -91,6 +91,22 @@ Localstorage:
         expect( actual ).toBe( expected );
     } );
 
+    it( 'Method checkingAndCommitLogStorageByInterval SHOULD call checkAndCommitLogToApi twice only WHEN multiple call it in a short period of time', <any>fakeAsync( (): void => {
+        // given
+        spyOn( underTest, 'checkAndCommitLogToApi' ).and.stub();
+
+        // when
+        underTest.checkingAndCommitLogStorageByInterval();
+        underTest.checkingAndCommitLogStorageByInterval();
+        underTest.checkingAndCommitLogStorageByInterval();
+        tick(3001);
+        underTest.checkingAndCommitLogStorageByInterval();
+
+        // then
+        tick(3001);
+        expect(underTest.checkAndCommitLogToApi).toHaveBeenCalledTimes(2);
+    } ) );
+
     it( 'Method checkAndCommitLogToApi SHOULD not send sendErrorLogToApi and not call cleanBackupStorageErrorLog WHEN the back up error log in storage is empty', () => {
         // given
         const storageMessage: string = '';
