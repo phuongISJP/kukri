@@ -610,5 +610,7 @@
   "PRODUCT_AND_SERVICE_REVIEW": "Product & service review",
   "OTHER_DISCOUNT_INFORMATION": "Other discount information",
   "PRICE_COMPARISON": "Price comparison",
-  "PROMOTION_BANNER": "Promotion banner"
+  "PROMOTION_BANNER": "Promotion banner",
+
+  "Customer Type": "Customer Type"
 }

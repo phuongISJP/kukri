@@ -609,5 +609,7 @@
   "PRODUCT_AND_SERVICE_REVIEW": "รีวิวสินค้าและบริการ",
   "OTHER_DISCOUNT_INFORMATION": "ข้อมูลส่วนลดอื่นๆ",
   "PRICE_COMPARISON": "การเปรียบเทียบราคา",
-  "PROMOTION_BANNER": "แบนเนอร์โปรโมชั่น"
+  "PROMOTION_BANNER": "แบนเนอร์โปรโมชั่น",
+
+  "Customer Type": "ประเภทลูกค้า"
 }

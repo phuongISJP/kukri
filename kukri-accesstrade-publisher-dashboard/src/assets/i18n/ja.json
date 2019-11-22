@@ -609,5 +609,7 @@
   "PRODUCT_AND_SERVICE_REVIEW": "商品やサービスのレビュー",
   "OTHER_DISCOUNT_INFORMATION": "割引情報（その他）",
   "PRICE_COMPARISON": "価格比較",
-  "PROMOTION_BANNER": "プロモーションバナー"
+  "PROMOTION_BANNER": "プロモーションバナー",
+
+  "Customer Type": "顧客タイプ"
 }
