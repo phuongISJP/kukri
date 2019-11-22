@@ -6,10 +6,7 @@ import {
     LocalStorageService,
     MomentService
 } from '../../../../app/shared/services';
-import {
-    discardPeriodicTasks, fakeAsync, inject, TestBed,
-    tick
-} from '@angular/core/testing';
+import { fakeAsync, inject, TestBed, tick } from '@angular/core/testing';
 import { Injector } from "@angular/core";
 import { Observable } from "rxjs/Observable";
 
@@ -262,5 +259,4 @@ storage message`;
         // then
         expect( actual ).toBe( expected )
     } );
-
 } );
