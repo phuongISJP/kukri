@@ -15,4 +15,5 @@ export class ConversionReport {
     public sessionId: string;
     public parameters: Item[] = [];
     public products: ConversionProduct[] = [];
+    public customerType: string;
 }
