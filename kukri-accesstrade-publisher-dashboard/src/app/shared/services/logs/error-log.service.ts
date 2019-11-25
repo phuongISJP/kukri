@@ -25,7 +25,7 @@ export class ErrorLogService {
      */
     public handleErrorLog( errorMessage: string ): void {
         let generatedMessage = this.generateErrorMessage( errorMessage );
-        this.handleNewErrorMessageAndLocalStorageMessage( generatedMessage );
+        this.handleErrorMessages( generatedMessage );
     }
 
     /**
@@ -41,7 +41,7 @@ export class ErrorLogService {
 
         messages.push( errorMessageField.title );
         messages.push( errorMessage );
-        messages.push( `Occurred DateTime: ${this.getReadableTimeNow()}` );
+        messages.push( `Occurred DateTime: ${this.momentService.getDateTimeToday()}` );
         messages.push( `${errorMessageField.location}: ${this.getCurrentLocation()}` );
         messages.push( `${errorMessageField.localstorage}:` );
         for ( let i: number = 0; i < this.localStorageService.getLength(); i++ ) {
@@ -62,7 +62,8 @@ export class ErrorLogService {
      * @returns {Observable<number>}
      *          The number of response status wrapped by Observable
      */
-    public sendErrorLogToApi( errorMessage: string ): Observable<number> {
+    public sendErrorLog( errorMessage: string ): Observable<number> {
+        this.setApiService();
         let customError: CustomError = new CustomError( errorMessage );
         return this.apiService.postDataAndGetResponseStatusWithoutCatchError( '/v1/logs/frontend/error', customError );
     }
@@ -71,24 +72,23 @@ export class ErrorLogService {
      * Checking and commit log to api by interval time.
      * in this interval time does not allow to call it again.
      */
-    public checkingAndCommitLogStorageByInterval() {
+    public checkAndCommitLogStorageByInterval() {
 
         if ( !this.isErrorLogCheckRunning ) {
             this.isErrorLogCheckRunning = true;
 
             setTimeout( () => {
-                this.checkAndCommitLogToApi();
+                this.checkAndCommitLog();
                 this.isErrorLogCheckRunning = false;
             }, this.intervalAllowToCheckStorageErrorLog );
         }
     }
 
-    public checkAndCommitLogToApi(): void {
-        this.setApiService();
-        let backupErrorLog: string = this.getBackupStorageErrorLog();
+    public checkAndCommitLog(): void {
+        let backupErrorLog: string = this.localStorageService.getStringItem( errorMessageField.errorBackupLog );
 
         if ( backupErrorLog ) {
-            this.sendErrorLogToApi( backupErrorLog ).subscribe(
+            this.sendErrorLog( backupErrorLog ).subscribe(
                 response => {
                     this.cleanBackupStorageErrorLog();
                 },
@@ -98,26 +98,25 @@ export class ErrorLogService {
         }
     }
 
-    handleNewErrorMessageAndLocalStorageMessage( errorMessage: string ): void {
-        this.setApiService();
+    handleErrorMessages( errorMessage: string ): void {
 
-        let combinedMessaged: string = this.combineNewErrorMessageAndStorageErrorMessage( errorMessage );
-        if ( combinedMessaged ) {
-            this.sendErrorLogToApi( combinedMessaged ).subscribe(
+        let combinedMessage: string = this.combineErrorMessages( errorMessage );
+        if ( combinedMessage ) {
+            this.sendErrorLog( combinedMessage ).subscribe(
                 response => {
                     this.cleanBackupStorageErrorLog();
                 },
                 error => {
-                    this.backupErrorLogToStorage( combinedMessaged );
+                    this.backupErrorLogToStorage( combinedMessage );
                 }
             )
         }
     }
 
-    combineNewErrorMessageAndStorageErrorMessage( errorMessage: string ): string {
+    combineErrorMessages( errorMessage: string ): string {
 
         let combinedMessage: string = errorMessage;
-        let backupErrorLog: string = this.getBackupStorageErrorLog();
+        let backupErrorLog: string = this.localStorageService.getStringItem( errorMessageField.errorBackupLog );
         if ( errorMessage && backupErrorLog ) {
             combinedMessage = errorMessage.concat( this.separateLine ).concat( backupErrorLog );
         } else if ( backupErrorLog ) {
@@ -133,14 +132,6 @@ export class ErrorLogService {
 
     cleanBackupStorageErrorLog(): void {
         this.localStorageService.setItem( errorMessageField.errorBackupLog, '' );
-    }
-
-    getBackupStorageErrorLog(): string {
-        return this.localStorageService.getStringItem( errorMessageField.errorBackupLog );
-    }
-
-    getReadableTimeNow(): string {
-        return this.momentService.getDateTimeToday();
     }
 
     getCurrentLocation(): string {

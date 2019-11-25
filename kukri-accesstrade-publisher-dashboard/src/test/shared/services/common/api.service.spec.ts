@@ -30,10 +30,17 @@ class MockRouter {
 
 class MockHttp {
 
-    get() { }
-    post() { }
-    put() { }
-    delete() { }
+    get() {
+    }
+
+    post() {
+    }
+
+    put() {
+    }
+
+    delete() {
+    }
 }
 describe( 'Test ApiService: ', () => {
     const expectedRequestOptions: RequestOptions = new RequestOptions();
@@ -68,8 +75,7 @@ describe( 'Test ApiService: ', () => {
     } );
 
     beforeEach( inject( [Http, Router, JwtService, StringService, FileService, ErrorLogService],
-        ( http: Http,
-          router: Router ) => {
+        ( http: Http, router: Router ) => {
 
             mockJwtService = JwtService.prototype;
             mockFileService = FileService.prototype;
@@ -89,7 +95,6 @@ describe( 'Test ApiService: ', () => {
         responseMock['json'] = () => expectedJson;
         spyOn( underTest, 'handleError' ).and.stub();
         spyOn( mockHttp, 'get' ).and.returnValue( Observable.of( responseMock ) );
-        spyOn( mockErrorLogService, 'checkingAndCommitLogStorageByInterval' ).and.stub();
 
         // when
         underTest.getData( urlPath ).subscribe( actual => {
@@ -98,14 +103,12 @@ describe( 'Test ApiService: ', () => {
             expect( mockHttp.get ).toHaveBeenCalledWith( expectedUrl, expectedRequestOptions );
             expect( actual ).toEqual( expectedJson );
         } );
-        expect( mockErrorLogService.checkingAndCommitLogStorageByInterval ).toHaveBeenCalled();
     } );
 
     it( 'Method getData: SHOULD handle error WHEN error occurs', () => {
         //given
         spyOn( mockHttp, 'get' ).and.returnValue(Observable.throw(new Error));
         spyOn( underTest, 'handleError' ).and.returnValue( {} );
-        spyOn( mockErrorLogService, 'checkingAndCommitLogStorageByInterval' ).and.stub();
 
         // when
         underTest.getData( urlPath ).subscribe(
@@ -118,7 +121,6 @@ describe( 'Test ApiService: ', () => {
         // then
         expect( mockHttp.get ).toHaveBeenCalledWith( expectedUrl, expectedRequestOptions );
         expect( underTest.handleError ).toHaveBeenCalled();
-        expect( mockErrorLogService.checkingAndCommitLogStorageByInterval ).toHaveBeenCalled();
     } );
 
     it( 'Method getPlainText: SHOULD get the correct response WHEN no error occurs', () => {

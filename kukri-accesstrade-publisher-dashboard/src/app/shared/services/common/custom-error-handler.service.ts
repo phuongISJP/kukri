@@ -35,7 +35,7 @@ export class CustomErrorHandler implements ErrorHandler {
         this.errorLogsService = this.injector.get( ErrorLogService );
 
         let errorMessage: string = this.errorLogsService.generateErrorMessage( error.stack );
-        let logApiResource: Observable<number> = this.errorLogsService.sendErrorLogToApi( errorMessage ).finally(
+        let logApiResource: Observable<number> = this.errorLogsService.sendErrorLog( errorMessage ).finally(
             () => {
                 let isAppRunning: boolean = this.localStorageService.getBooleanItem( localStorageName.isAppRunning );
                 if ( isAppRunning ) {

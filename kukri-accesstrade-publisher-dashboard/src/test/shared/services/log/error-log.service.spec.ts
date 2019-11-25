@@ -46,29 +46,29 @@ describe( 'Test ApiService: ', () => {
                 localStorage.clear();
             } ) );
 
-    it( 'Method handleErrorLog SHOULD call generateErrorMessage and handleNewErrorMessageAndLocalStorageMessage WHEN called', () => {
+    it( 'Method handleErrorLog SHOULD call generateErrorMessage and handleErrorMessages WHEN called', () => {
         // given
         const errorMessage: string = "error message";
         const generatedMessage: string = "generated error message";
         spyOn( underTest, 'generateErrorMessage' ).and.returnValue( generatedMessage );
-        spyOn( underTest, 'handleNewErrorMessageAndLocalStorageMessage' ).and.stub();
+        spyOn( underTest, 'handleErrorMessages' ).and.stub();
 
         // when
         underTest.handleErrorLog( errorMessage );
 
         // then
         expect( underTest.generateErrorMessage ).toHaveBeenCalledWith( errorMessage );
-        expect( underTest.handleNewErrorMessageAndLocalStorageMessage ).toHaveBeenCalledWith( generatedMessage );
+        expect( underTest.handleErrorMessages ).toHaveBeenCalledWith( generatedMessage );
     } );
 
     it( 'Method generateErrorMessage SHOULD return correct error message WHEN called', () => {
         // given
         const errorMessage: string = "error message";
         const currentReadableTime: string = "2019-11-21 12:34:56";
-        spyOn( underTest, 'getReadableTimeNow' ).and.returnValue( currentReadableTime );
+        spyOn( mockMomentService, 'getDateTimeToday' ).and.returnValue( currentReadableTime );
         const currentLocation: string = "http://current.locate";
         spyOn( underTest, 'getCurrentLocation' ).and.returnValue( currentLocation );
-        spyOn( underTest, 'handleNewErrorMessageAndLocalStorageMessage' ).and.stub();
+        spyOn( underTest, 'handleErrorMessages' ).and.stub();
         localStorage.setItem( 'accountId', `123` );
         localStorage.setItem( 'accountName', 'gin123' );
         localStorage.setItem( 'errorBackupLog', 'this storage log' );
@@ -88,117 +88,117 @@ Localstorage:
         expect( actual ).toBe( expected );
     } );
 
-    it( 'Method checkingAndCommitLogStorageByInterval SHOULD call checkAndCommitLogToApi twice only WHEN multiple call it in a short period of time', <any>fakeAsync( (): void => {
+    it( 'Method checkAndCommitLogStorageByInterval SHOULD call checkAndCommitLog twice only WHEN multiple call it in a short period of time', <any>fakeAsync( (): void => {
         // given
-        spyOn( underTest, 'checkAndCommitLogToApi' ).and.stub();
+        spyOn( underTest, 'checkAndCommitLog' ).and.stub();
 
         // when
-        underTest.checkingAndCommitLogStorageByInterval();
-        underTest.checkingAndCommitLogStorageByInterval();
-        underTest.checkingAndCommitLogStorageByInterval();
-        tick(3001);
-        underTest.checkingAndCommitLogStorageByInterval();
+        underTest.checkAndCommitLogStorageByInterval();
+        underTest.checkAndCommitLogStorageByInterval();
+        underTest.checkAndCommitLogStorageByInterval();
+        tick( 3001 );
+        underTest.checkAndCommitLogStorageByInterval();
 
         // then
-        tick(3001);
-        expect(underTest.checkAndCommitLogToApi).toHaveBeenCalledTimes(2);
+        tick( 3001 );
+        expect( underTest.checkAndCommitLog ).toHaveBeenCalledTimes( 2 );
     } ) );
 
-    it( 'Method checkAndCommitLogToApi SHOULD not send sendErrorLogToApi and not call cleanBackupStorageErrorLog WHEN the back up error log in storage is empty', () => {
+    it( 'Method checkAndCommitLog SHOULD not send sendErrorLogToApi and not call cleanBackupStorageErrorLog WHEN the back up error log in storage is empty', () => {
         // given
         const storageMessage: string = '';
-        spyOn( underTest, 'getBackupStorageErrorLog' ).and.returnValue( storageMessage );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( storageMessage );
         spyOn( underTest, 'cleanBackupStorageErrorLog' ).and.stub();
-        spyOn( underTest, 'sendErrorLogToApi' ).and.returnValue( Observable.throw( new Error() ) );
+        spyOn( underTest, 'sendErrorLog' ).and.returnValue( Observable.throw( new Error() ) );
 
         // when
-        underTest.checkAndCommitLogToApi();
+        underTest.checkAndCommitLog();
 
         // then
-        expect( underTest.sendErrorLogToApi ).not.toHaveBeenCalledWith( storageMessage );
+        expect( underTest.sendErrorLog ).not.toHaveBeenCalledWith( storageMessage );
         expect( underTest.cleanBackupStorageErrorLog ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method checkAndCommitLogToApi SHOULD send sendErrorLogToApi and call cleanBackupStorageErrorLog WHEN the back up error log in storage is not empty and send log to api successfully', () => {
+    it( 'Method checkAndCommitLog SHOULD send sendErrorLogToApi and call cleanBackupStorageErrorLog WHEN the back up error log in storage is not empty and send log to api successfully', () => {
         // given
         const storageMessage: string = 'storage message';
-        spyOn( underTest, 'getBackupStorageErrorLog' ).and.returnValue( storageMessage );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( storageMessage );
         spyOn( underTest, 'cleanBackupStorageErrorLog' ).and.stub();
-        spyOn( underTest, 'sendErrorLogToApi' ).and.returnValue( Observable.of( 'ok' ) );
+        spyOn( underTest, 'sendErrorLog' ).and.returnValue( Observable.of( 'ok' ) );
 
         // when
-        underTest.checkAndCommitLogToApi();
+        underTest.checkAndCommitLog();
 
         // then
-        expect( underTest.sendErrorLogToApi ).toHaveBeenCalledWith( storageMessage );
+        expect( underTest.sendErrorLog ).toHaveBeenCalledWith( storageMessage );
         expect( underTest.cleanBackupStorageErrorLog ).toHaveBeenCalled();
     } );
 
-    it( 'Method checkAndCommitLogToApi SHOULD send sendErrorLogToApi and not call cleanBackupStorageErrorLog WHEN the back up error log in storage is not empty but send log to api failed', () => {
+    it( 'Method checkAndCommitLog SHOULD send sendErrorLogToApi and not call cleanBackupStorageErrorLog WHEN the back up error log in storage is not empty but send log to api failed', () => {
         // given
         const storageMessage: string = 'storage message';
-        spyOn( underTest, 'getBackupStorageErrorLog' ).and.returnValue( storageMessage );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( storageMessage );
         spyOn( underTest, 'cleanBackupStorageErrorLog' ).and.stub();
-        spyOn( underTest, 'sendErrorLogToApi' ).and.returnValue( Observable.throw( new Error() ) );
+        spyOn( underTest, 'sendErrorLog' ).and.returnValue( Observable.throw( new Error() ) );
 
         // when
-        underTest.checkAndCommitLogToApi();
+        underTest.checkAndCommitLog();
 
         // then
-        expect( underTest.sendErrorLogToApi ).toHaveBeenCalledWith( storageMessage );
+        expect( underTest.sendErrorLog ).toHaveBeenCalledWith( storageMessage );
         expect( underTest.cleanBackupStorageErrorLog ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method handleNewErrorMessageAndLocalStorageMessage SHOULD not call sendErrorLogToApi WHEN the combinedMessaged is empty', () => {
+    it( 'Method handleErrorMessages SHOULD not call sendErrorLogToApi WHEN the combinedMessaged is empty', () => {
         // given
         const errorMessage: string = "error message";
         const combinedMessaged: string = "";
-        spyOn( underTest, 'combineNewErrorMessageAndStorageErrorMessage' ).and.returnValue( combinedMessaged );
-        spyOn( underTest, 'sendErrorLogToApi' ).and.stub();
+        spyOn( underTest, 'combineErrorMessages' ).and.returnValue( combinedMessaged );
+        spyOn( underTest, 'sendErrorLog' ).and.stub();
         spyOn( underTest, 'cleanBackupStorageErrorLog' ).and.stub();
         spyOn( underTest, 'backupErrorLogToStorage' ).and.stub();
 
         // when
-        underTest.handleNewErrorMessageAndLocalStorageMessage( errorMessage );
+        underTest.handleErrorMessages( errorMessage );
 
         // then
-        expect( underTest.sendErrorLogToApi ).not.toHaveBeenCalled();
+        expect( underTest.sendErrorLog ).not.toHaveBeenCalled();
         expect( underTest.cleanBackupStorageErrorLog ).not.toHaveBeenCalled();
         expect( underTest.backupErrorLogToStorage ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method handleNewErrorMessageAndLocalStorageMessage SHOULD call sendErrorLogToApi and cleanBackupStorageErrorLog WHEN the combinedMessaged is not empty and send log to api successfully', () => {
+    it( 'Method handleErrorMessages SHOULD call sendErrorLogToApi and cleanBackupStorageErrorLog WHEN the combinedMessaged is not empty and send log to api successfully', () => {
         // given
         const errorMessage: string = "error message";
         const combinedMessaged: string = "combined message";
-        spyOn( underTest, 'combineNewErrorMessageAndStorageErrorMessage' ).and.returnValue( combinedMessaged );
-        spyOn( underTest, 'sendErrorLogToApi' ).and.returnValue( Observable.of( 'ok' ) );
+        spyOn( underTest, 'combineErrorMessages' ).and.returnValue( combinedMessaged );
+        spyOn( underTest, 'sendErrorLog' ).and.returnValue( Observable.of( 'ok' ) );
         spyOn( underTest, 'cleanBackupStorageErrorLog' ).and.stub();
         spyOn( underTest, 'backupErrorLogToStorage' ).and.stub();
 
         // when
-        underTest.handleNewErrorMessageAndLocalStorageMessage( errorMessage );
+        underTest.handleErrorMessages( errorMessage );
 
         // then
-        expect( underTest.sendErrorLogToApi ).toHaveBeenCalled();
+        expect( underTest.sendErrorLog ).toHaveBeenCalled();
         expect( underTest.cleanBackupStorageErrorLog ).toHaveBeenCalled();
         expect( underTest.backupErrorLogToStorage ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method handleNewErrorMessageAndLocalStorageMessage SHOULD call sendErrorLogToApi and backupErrorLogToStorage WHEN the combinedMessaged is not empty but send log to api failed', () => {
+    it( 'Method handleErrorMessages SHOULD call sendErrorLogToApi and backupErrorLogToStorage WHEN the combinedMessaged is not empty but send log to api failed', () => {
         // given
         const errorMessage: string = "error message";
         const combinedMessaged: string = "combined message";
-        spyOn( underTest, 'combineNewErrorMessageAndStorageErrorMessage' ).and.returnValue( combinedMessaged );
-        spyOn( underTest, 'sendErrorLogToApi' ).and.returnValue( Observable.throw( new Error() ) );
+        spyOn( underTest, 'combineErrorMessages' ).and.returnValue( combinedMessaged );
+        spyOn( underTest, 'sendErrorLog' ).and.returnValue( Observable.throw( new Error() ) );
         spyOn( underTest, 'cleanBackupStorageErrorLog' ).and.stub();
         spyOn( underTest, 'backupErrorLogToStorage' ).and.stub();
 
         // when
-        underTest.handleNewErrorMessageAndLocalStorageMessage( errorMessage );
+        underTest.handleErrorMessages( errorMessage );
 
         // then
-        expect( underTest.sendErrorLogToApi ).toHaveBeenCalled();
+        expect( underTest.sendErrorLog ).toHaveBeenCalled();
         expect( underTest.cleanBackupStorageErrorLog ).not.toHaveBeenCalled();
         expect( underTest.backupErrorLogToStorage ).toHaveBeenCalled();
     } );
@@ -207,10 +207,10 @@ Localstorage:
         // given
         const errorMessage: string = "";
         const storageMessage: string = "";
-        spyOn( underTest, 'getBackupStorageErrorLog' ).and.returnValue( storageMessage );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( storageMessage );
 
         // when
-        const actual = underTest.combineNewErrorMessageAndStorageErrorMessage( errorMessage );
+        const actual = underTest.combineErrorMessages( errorMessage );
 
         // then
         expect( actual ).toBe( '' )
@@ -221,10 +221,10 @@ Localstorage:
         const errorMessage: string = "error message";
         const expected: string = "error message";
         const storageMessage: string = "";
-        spyOn( underTest, 'getBackupStorageErrorLog' ).and.returnValue( storageMessage );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( storageMessage );
 
         // when
-        const actual = underTest.combineNewErrorMessageAndStorageErrorMessage( errorMessage );
+        const actual = underTest.combineErrorMessages( errorMessage );
 
         // then
         expect( actual ).toBe( expected )
@@ -235,10 +235,10 @@ Localstorage:
         const errorMessage: string = "";
         const storageMessage: string = "storage message";
         const expected: string = "storage message";
-        spyOn( underTest, 'getBackupStorageErrorLog' ).and.returnValue( storageMessage );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( storageMessage );
 
         // when
-        const actual = underTest.combineNewErrorMessageAndStorageErrorMessage( errorMessage );
+        const actual = underTest.combineErrorMessages( errorMessage );
 
         // then
         expect( actual ).toBe( expected )
@@ -251,12 +251,35 @@ Localstorage:
         const expected: string = `error message
 =====================================================
 storage message`;
-        spyOn( underTest, 'getBackupStorageErrorLog' ).and.returnValue( storageMessage );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( storageMessage );
 
         // when
-        const actual = underTest.combineNewErrorMessageAndStorageErrorMessage( errorMessage );
+        const actual = underTest.combineErrorMessages( errorMessage );
 
         // then
         expect( actual ).toBe( expected )
+    } );
+
+    it( 'Method backupErrorLogToStorage SHOULD call setItem with correct parameters WHEN called', () => {
+        // given
+        const message: string = 'message';
+        spyOn( mockLocalStorageService, 'setItem' ).and.stub();
+
+        // when
+        underTest.backupErrorLogToStorage( message );
+
+        // then
+        expect( mockLocalStorageService.setItem ).toHaveBeenCalledWith( 'errorBackupLog', message );
+    } );
+
+    it( 'Method cleanBackupStorageErrorLog SHOULD call setItem with correct parameters WHEN called', () => {
+        // given
+        spyOn( mockLocalStorageService, 'setItem' ).and.stub();
+
+        // when
+        underTest.cleanBackupStorageErrorLog( );
+
+        // then
+        expect( mockLocalStorageService.setItem ).toHaveBeenCalledWith( 'errorBackupLog', '' );
     } );
 } );

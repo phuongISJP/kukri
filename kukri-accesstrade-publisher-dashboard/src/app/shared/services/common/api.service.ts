@@ -34,8 +34,7 @@ export class ApiService {
      */
     getData( path: string ): Observable<any> {
         return this.get( path, this.extractToJson )
-            .catch( ( error ) => this.handleError( error ) )
-            .finally( () => this.errorLogService.checkingAndCommitLogStorageByInterval() );
+            .catch( ( error ) => this.handleError( error ) );
     }
 
     /**
