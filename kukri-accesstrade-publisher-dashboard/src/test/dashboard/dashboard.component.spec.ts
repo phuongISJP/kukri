@@ -1,17 +1,5 @@
 import { inject, TestBed } from "@angular/core/testing";
-import { Http } from "@angular/http";
-import { Router } from "@angular/router";
-import {
-    ApiService,
-    AuthService,
-    ErrorLogService,
-    FileService,
-    JwtService,
-    LocalStorageService,
-    MomentService,
-    SiteService,
-    StringService
-} from "../../app/shared/services";
+import { AuthService, ErrorLogService, SiteService } from "../../app/shared/services";
 import { DashboardComponent } from "../../app/dashboard/dashboard.component";
 import { Site } from "../../app/shared/models/account-settings/site.model";
 import { Observable } from "rxjs/Observable";
