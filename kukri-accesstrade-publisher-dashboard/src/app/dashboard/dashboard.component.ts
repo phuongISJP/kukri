@@ -35,18 +35,6 @@ export class DashboardComponent {
         }
     }
 
-    signOut() {
-        this.authService.signOut();
-        location.reload();
-    }
-
-    toggle( event ) {
-        if ( !event.target.hasAttribute( 'data-toggle' ) &&
-            !event.target.parentNode.hasAttribute( 'data-toggle' ) ) {
-            this.isNavigationExpanded = !this.isNavigationExpanded;
-        }
-    }
-
     setCurrentSite() {
         this.siteService.listSites().subscribe(
             ( sites: Site[] ) => {
@@ -67,6 +55,18 @@ export class DashboardComponent {
                 this.isLoading = false;
             }
         );
+    }
+
+    signOut() {
+        this.authService.signOut();
+        location.reload();
+    }
+
+    toggle( event ) {
+        if ( !event.target.hasAttribute( 'data-toggle' ) &&
+            !event.target.parentNode.hasAttribute( 'data-toggle' ) ) {
+            this.isNavigationExpanded = !this.isNavigationExpanded;
+        }
     }
 
     initiateCustomNavigationExpansion() {
