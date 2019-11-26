@@ -20,7 +20,7 @@ class MockSiteService {
 }
 
 class MockErrorLogService {
-    checkingAndCommitLogStorageByInterval() {
+    checkAndCommitLogStorageByInterval() {
     }
 }
 
@@ -56,7 +56,7 @@ describe( 'Test DashboardComponent: ', () => {
         underTest.ngOnInit();
 
         // then
-        expect( mockErrorLogService.checkingAndCommitLogStorageByInterval ).toHaveBeenCalled();
+        expect( mockErrorLogService.checkAndCommitLogStorageByInterval ).toHaveBeenCalled();
         expect( underTest.initiateCustomNavigationExpansion ).toHaveBeenCalled();
         expect( underTest.setCurrentSite ).not.toHaveBeenCalled();
         expect( underTest.hasApprovedSite ).toBeTruthy();
@@ -74,7 +74,7 @@ describe( 'Test DashboardComponent: ', () => {
         underTest.ngOnInit();
 
         // then
-        expect( mockErrorLogService.checkingAndCommitLogStorageByInterval ).toHaveBeenCalled();
+        expect( mockErrorLogService.checkAndCommitLogStorageByInterval ).toHaveBeenCalled();
         expect( underTest.initiateCustomNavigationExpansion ).toHaveBeenCalled();
         expect( underTest.setCurrentSite ).toHaveBeenCalled();
     } );
