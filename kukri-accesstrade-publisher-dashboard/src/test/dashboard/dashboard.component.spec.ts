@@ -45,7 +45,7 @@ describe( 'Test DashboardComponent: ', () => {
             underTest = new DashboardComponent( siteService, authService, errorLogService );
         } ) );
 
-    it( 'Method ngOnInit SHOULD call correct methods and not call listSites WHEN getCurrentSiteId is not empty', () => {
+    it( 'Method ngOnInit SHOULD call correct methods and not call setCurrentSite WHEN current site id is not empty', () => {
         // given
         spyOn( mockErrorLogService, 'checkAndCommitLogStorageByInterval' ).and.stub();
         spyOn( underTest, 'initiateCustomNavigationExpansion' ).and.stub();
@@ -63,7 +63,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.isLoading ).toBeFalsy();
     } );
 
-    it( 'Method ngOnInit SHOULD call correct methods WHEN getCurrentSiteId is empty', () => {
+    it( 'Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
         // given
         spyOn( mockErrorLogService, 'checkAndCommitLogStorageByInterval' ).and.stub();
         spyOn( underTest, 'initiateCustomNavigationExpansion' ).and.stub();
@@ -79,7 +79,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.setCurrentSite ).toHaveBeenCalled();
     } );
 
-    it( 'Method setCurrentSite SHOULD call setCurrentSiteId and set correct other variables WHEN get listSites successfully and listSites is not empty', () => {
+    it( 'Method setCurrentSite SHOULD call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is not empty', () => {
         // given
         let site1: Site = new Site();
         site1.id = 1;
@@ -93,8 +93,8 @@ describe( 'Test DashboardComponent: ', () => {
         site3.name = 'site 3';
         site3.status = 'APPROVED';
 
-        const listSites: Site[] = [site1, site2, site3];
-        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( listSites ) );
+        const sites: Site[] = [site1, site2, site3];
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
         spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
 
         // when
@@ -107,7 +107,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.isLoading ).toBeFalsy();
     } );
 
-    it( 'Method setCurrentSite SHOULD not call setCurrentSiteId and set correct other variables WHEN get listSites successfully and listSites is empty', () => {
+    it( 'Method setCurrentSite SHOULD not call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is empty', () => {
         // given
         spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( [] ) );
         spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
