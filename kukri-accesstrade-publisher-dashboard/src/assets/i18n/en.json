@@ -611,5 +611,11 @@
   "Price comparison": "Price comparison",
   "Promotion banner": "Promotion banner",
 
-  "Customer Type": "Customer Type"
+  "Customer Type": "Customer Type",
+
+  "Register a publisher account": "Register a publisher account",
+  "Answer 4 quick questions": "Answer 4 quick questions",
+  "Apply a campaign": "Apply a campaign",
+  "Get an affiliate link": "Get an affiliate link",
+  "Do you want to skip onboarding guides?": "Do you want to skip onboarding guides?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>"
 }

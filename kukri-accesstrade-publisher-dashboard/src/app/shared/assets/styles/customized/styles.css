@@ -660,3 +660,12 @@ pre.pre-wrapped {
 .question-selector {
   min-height: 250px;
 }
+
+.padding-left-right-zero {
+  padding-left: 0px;
+  padding-right: 0px;
+}
+
+.padding-top-10 {
+  padding-top: 10px;
+}

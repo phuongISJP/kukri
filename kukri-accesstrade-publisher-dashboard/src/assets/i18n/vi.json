@@ -611,5 +611,11 @@
   "Price comparison": "So sánh giá",
   "Promotion banner": "Banner quảng cáo",
 
-  "Customer Type": "Loại khách hàng"
+  "Customer Type": "Loại khách hàng",
+
+  "Register a publisher account": "Đăng ký tài khoản publisher",
+  "Answer 4 quick questions": "Trả lời 4 câu hỏi nhanh",
+  "Apply a campaign": "Đăng ký 1 campaign",
+  "Get an affiliate link": "Lấy 1 affiate link",
+  "Do you want to skip onboarding guides?": "có phải muốn bỏ qua các bước hướng dẫn không?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>"
 }

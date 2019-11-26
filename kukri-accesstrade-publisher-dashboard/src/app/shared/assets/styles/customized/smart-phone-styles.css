@@ -147,4 +147,12 @@
     font-size: large;
     font-weight: bold;
   }
+  
+  .padding-top-3 {
+    padding-top: 3px;
+  }
+  
+  .btn .btn-primary .btn-xs {
+    padding: 2px 4px;
+  }
 }
