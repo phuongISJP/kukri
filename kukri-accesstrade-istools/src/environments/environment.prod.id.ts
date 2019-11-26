@@ -1,7 +1,7 @@
-export module env {
-    export const isProduction: boolean = true;
-    export const apiUrl: string = 'https://gurkha.accesstrade.co.id';
-    export const countryCode: string = 'ID';
-    export const isCountrySelectionEnabled: boolean = true;
-    export const defaultSelectedCountryCode: string = 'ID';
+export const env = {
+    isProduction: true,
+    apiUrl: 'https://gurkha.accesstrade.co.id',
+    countryCode: 'ID',
+    isCountrySelectionEnabled: true,
+    defaultSelectedCountryCode: 'ID'
 };

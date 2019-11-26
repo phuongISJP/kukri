@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
-import { Headers, Http, RequestOptions, Response } from '@angular/http';
-import { Observable } from 'rxjs';
+import { HttpHeaders, HttpClient, HttpResponse, HttpRequest } from '@angular/common/http';
+import { Observable, from, of } from 'rxjs';
+import { map } from 'rxjs/operators';
 import {
     apiRequestHeader,
     localStorageName,
@@ -22,7 +23,7 @@ export class JwtService {
     readonly apiTimestampKey: string = "timestampApi";
     readonly timestampCacheExpirationInSeconds: number = 3;
 
-    constructor( private momentService: MomentService, private stringService: StringService, private http: Http ) {
+    constructor( private momentService: MomentService, private stringService: StringService, private http: HttpClient ) {
         this.loadAuthInfo();
     }
 
@@ -37,18 +38,19 @@ export class JwtService {
     /**
      * Generate request options with auth info by a secret key.
      * @param {string} A secret key string.
-     * @return {Observable<RequestOptions>} Request options.
+     * @return {Observable<any>} Request options.
      */
-    generateRequestOptions(): Observable<RequestOptions> {
-        return Observable.fromPromise(
+    generateRequestOptions(): Observable<any> {
+        return from(
             this.generateCryptoKey( this.secretKey )
                 .then(( cryptoKey: CryptoKey ) => { return this.generateToken( this.userUid, cryptoKey ) })
                 .then(( token: string ) => {
-                    let headerList: Headers = new Headers();
-                    headerList.append( 'Authorization', 'Bearer ' + token );
-                    headerList.append( 'Content-Type', apiRequestHeader.contentType );
-                    headerList.append( 'X-ACCESSTRADE-USER-TYPE', 'staff' );
-                    return new RequestOptions( { headers: headerList });
+                    let headerList: HttpHeaders = new HttpHeaders({
+                        'Authorization': 'Bearer ' + token,
+                        'Content-Type': apiRequestHeader.contentType,
+                        'X-ACCESSTRADE-USER-TYPE': 'staff'
+                    });
+                    return { headers: headerList, observe: 'response' };
                 })
         );
     }
@@ -56,16 +58,17 @@ export class JwtService {
     /**
      * Generate request options with auth info by a secret key without content type
      * @param {string} A secret key string.
-     * @return {Observable<RequestOptions>} Request options.
+     * @return {Observable<any>} Request options.
      */
-    generateAuthorizationHeader(): Observable<Headers> {
-        return Observable.fromPromise(
+    generateAuthorizationHeader(): Observable<any> {
+        return from(
             this.generateCryptoKey( this.secretKey )
                 .then(( cryptoKey: CryptoKey ) => { return this.generateToken( this.userUid, cryptoKey ) })
                 .then(( token: string ) => {
-                    let headerList: Headers = new Headers();
-                    headerList.append( 'Authorization', 'Bearer ' + token );
-                    headerList.append( 'X-ACCESSTRADE-USER-TYPE', 'staff' );
+                    let headerList: HttpHeaders = new HttpHeaders({
+                        'Authorization': 'Bearer ' + token,
+                        'X-ACCESSTRADE-USER-TYPE': 'staff'
+                    });
                     return headerList;
                 })
         );
@@ -82,8 +85,8 @@ export class JwtService {
             return this.encodeSignatureString( userUid, cryptokey, localStorage.getItem( this.apiTimestampKey ) );
         } else {
             return this.getTimestampFromApi().then(
-                ( response: Response ) => {
-                    let apiTimestamp: string = response.json();
+                ( response: HttpResponse<string> ) => {
+                    let apiTimestamp: string = String( response );
                     this.saveMomentOfGettingApiTimestamp();
                     this.saveApiTimestamp( apiTimestamp );
                     return this.encodeSignatureString( userUid, cryptokey, apiTimestamp );
@@ -148,10 +151,11 @@ export class JwtService {
         localStorage.setItem( this.localTimestampKey, String( this.momentService.getUnixTimeInSeconds() ) );
     }
 
-    private getTimestampFromApi(): Promise<any> {
-        return this.http.get( this.timestampApiPath )
-            .map( ( response: Response ) => {
+    private getTimestampFromApi(): Promise<HttpResponse<any>> {
+        return this.http.get( this.timestampApiPath ).pipe(
+            map( ( response: HttpResponse<any> ) => {
                 return response
-            } ).toPromise();
+            } )
+        ).toPromise();
     }
 }

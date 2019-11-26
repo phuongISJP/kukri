@@ -1,10 +1,10 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { ApiService, FieldMappingService, CampaignConversionFieldMappings } from '../../../../app';
-import { Observable } from 'rxjs/Observable';
+import { Observable, of } from 'rxjs';
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
-        return Observable.of( path );
+        return of( path );
     }
 
     postDataAndExtractResult( path: string, data: any ): Observable<boolean> {
@@ -30,7 +30,7 @@ describe( 'FieldMappingService Test', () => {
     it( 'Method getFieldMappings SHOULD return correct data WHEN called', () => {
         // given
         let expected = "data";
-        spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of( "data" ) );
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( "data" ) );
 
         // when
         let actual = underTest.getFieldMappings( 123 );
@@ -38,7 +38,7 @@ describe( 'FieldMappingService Test', () => {
         // then
         actual.subscribe(
             data => {
-                expect( data ).toBe( expected );
+                expect( data.toString() ).toBe( expected );
             }
         )
     } );
@@ -48,7 +48,7 @@ describe( 'FieldMappingService Test', () => {
         const campaignId: number = 1;
         const setting: CampaignConversionFieldMappings = new CampaignConversionFieldMappings();
         const expected = "expected";
-        spyOn( mockApiService, 'postDataAndExtractResult' ).and.returnValue( Observable.of( expected ) );
+        spyOn( mockApiService, 'postDataAndExtractResult' ).and.returnValue( of( expected ) );
 
         // when
         const actual = underTest.upsert( campaignId, setting );
@@ -56,7 +56,7 @@ describe( 'FieldMappingService Test', () => {
         // then
         actual.subscribe(
             data => {
-                expect( data ).toBe( expected );
+                expect( data.toString() ).toBe( expected );
             }
         )
     });

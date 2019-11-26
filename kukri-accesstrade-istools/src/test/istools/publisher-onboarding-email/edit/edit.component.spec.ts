@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import {
     CountryService,
     EmailTemplateService,
@@ -109,8 +109,8 @@ describe( 'EditComponent test', () => {
         underTest.body = 'body';
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = selectedOnboardingType;
-        spyOn( mockExternalFileReaderService, 'read' ).and.returnValue( Observable.of( 'content' ) );
-        spyOn( mockEmailTemplateService, 'submitEmailTemplateBy' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockExternalFileReaderService, 'read' ).and.returnValue( of( 'content' ) );
+        spyOn( mockEmailTemplateService, 'submitEmailTemplateBy' ).and.returnValue( of( true ) );
         spyOn( underTest, 'redirectToDetailPage' ).and.stub();
 
         // when
@@ -128,8 +128,8 @@ describe( 'EditComponent test', () => {
         underTest.body = 'body';
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = selectedOnboardingType;
-        spyOn( mockExternalFileReaderService, 'read' ).and.returnValue( Observable.of( 'content' ) );
-        spyOn( mockEmailTemplateService, 'submitEmailTemplateBy' ).and.returnValue( Observable.throw( new Error() ) );
+        spyOn( mockExternalFileReaderService, 'read' ).and.returnValue( of( 'content' ) );
+        spyOn( mockEmailTemplateService, 'submitEmailTemplateBy' ).and.returnValue( throwError( new Error() ) );
         spyOn( underTest, 'redirectToDetailPage' ).and.stub();
 
         // when
@@ -148,7 +148,7 @@ describe( 'EditComponent test', () => {
         underTest.body = 'body';
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = selectedOnboardingType;
-        spyOn( mockExternalFileReaderService, 'read' ).and.returnValue( Observable.throw( new Error() ) );
+        spyOn( mockExternalFileReaderService, 'read' ).and.returnValue( throwError( new Error() ) );
         spyOn( mockEmailTemplateService, 'submitEmailTemplateBy' ).and.stub();
         spyOn( underTest, 'redirectToDetailPage' ).and.stub();
 
@@ -165,7 +165,7 @@ describe( 'EditComponent test', () => {
     it( 'Method submitEmailTemplateForHtml SHOULD update email template and redirect to detail page WHEN submit email template successfully', () => {
         // given
         underTest.selectedOnboardingType = selectedOnboardingType;
-        spyOn( mockEmailTemplateService, 'submitEmailTemplateBy' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockEmailTemplateService, 'submitEmailTemplateBy' ).and.returnValue( of( true ) );
         spyOn(underTest, 'redirectToDetailPage').and.stub();
 
         // when
@@ -179,7 +179,7 @@ describe( 'EditComponent test', () => {
     it( 'Method submitEmailTemplateForHtml SHOULD not redirect to detail page and show error message WHEN failed to update email', () => {
         // given
         underTest.selectedOnboardingType = selectedOnboardingType;
-        spyOn( mockEmailTemplateService, 'submitEmailTemplateBy' ).and.returnValue( Observable.throw( new Error() ) );
+        spyOn( mockEmailTemplateService, 'submitEmailTemplateBy' ).and.returnValue( throwError( new Error() ) );
         spyOn(underTest, 'redirectToDetailPage').and.stub();
 
         // when

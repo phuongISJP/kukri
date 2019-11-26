@@ -17,7 +17,7 @@ import {
     PermissionService
 } from "../../../shared/services/";
 import { EmailTemplateError, PopupConfiguration } from "../../../shared/models";
-import { forkJoin } from "rxjs/observable/forkJoin";
+import { forkJoin } from "rxjs";
 import { SanitizeHtmlPipe } from "../../../shared/pipes";
 
 @Component( {

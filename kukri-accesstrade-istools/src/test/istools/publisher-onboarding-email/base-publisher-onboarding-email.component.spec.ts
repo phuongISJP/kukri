@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import { ActivatedRoute, Router } from "@angular/router";
 import {
     BasePublisherOnboardingEmailComponent,
@@ -83,7 +83,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
 
     it( 'Method ngOnInit SHOULD call hasPermission and setContents and not call redirectToDetailPage method WHEN user has permission', () => {
         // given
-        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
         spyOn( underTest, 'setContents' ).and.stub();
         spyOn( underTest, 'redirectToDetailPage' ).and.stub();
 
@@ -98,7 +98,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
 
     it( 'Method ngOnInit SHOULD not call setContents and call redirectToDetailPage WHEN user does not have permission and is not detail page', () => {
         // given
-        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( Observable.throw( new Error() ) );
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( throwError( new Error() ) );
         spyOn( underTest, 'setContents' ).and.stub();
         spyOn( underTest, 'redirectToDetailPage' ).and.stub();
         underTest.isDetailsPage = false;
@@ -114,7 +114,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
 
     it( 'Method ngOnInit SHOULD call setContents and not call redirectToDetailPage WHEN user does not have permission and is detail page', () => {
         // given
-        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( Observable.throw( new Error() ) );
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( throwError( new Error() ) );
         spyOn( underTest, 'setContents' ).and.stub();
         spyOn( underTest, 'redirectToDetailPage' ).and.stub();
         underTest.isDetailsPage = true;
@@ -147,7 +147,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         // given
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
 
-        spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( Observable.of( staffCountryCodeSingapore ) );
+        spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( of( staffCountryCodeSingapore ) );
         spyOn( underTest, 'getEmailTemplate' ).and.stub();
 
         // when
@@ -166,7 +166,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         // given
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
 
-        spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( throwError( new Error( 'error' ) ) );
         spyOn( underTest, 'getEmailTemplate' ).and.stub();
 
         // when
@@ -192,7 +192,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         const expectedCss = "expectedCss";
         const expectedCombineCssAndHtml = "expectedCssexpectedBody";
         const publisherOnboardingEmail: EmailTemplate = new EmailTemplate( expectedDeliveryEnabled, expectedSubject, expectedBody, expectedFormat );
-        spyOn( mockEmailTemplateService, 'getEmailTemplateBy' ).and.returnValue( Observable.of( publisherOnboardingEmail ) );
+        spyOn( mockEmailTemplateService, 'getEmailTemplateBy' ).and.returnValue( of( publisherOnboardingEmail ) );
         spyOn( mockSanitizeHtmlPipe, 'transform' ).and.stub();
         spyOn( underTest, 'stripEditorElement' ).and.returnValue( expectedBody );
         spyOn( underTest, 'stripCssByQuillEditor' ).and.returnValue( expectedCss );
@@ -222,7 +222,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
         underTest.selectedCountryCode = staffCountryCodeSingapore;
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
 
-        spyOn( mockEmailTemplateService, 'getEmailTemplateBy' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockEmailTemplateService, 'getEmailTemplateBy' ).and.returnValue( throwError( new Error( 'error' ) ) );
         spyOn( mockSanitizeHtmlPipe, 'transform' ).and.stub();
         spyOn( underTest, 'stripEditorElement' ).and.stub();
         spyOn( underTest, 'stripCssByQuillEditor' ).and.stub();
