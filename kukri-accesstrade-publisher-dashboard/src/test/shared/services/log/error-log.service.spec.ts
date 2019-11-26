@@ -7,8 +7,8 @@ import {
     MomentService
 } from '../../../../app/shared/services';
 import { fakeAsync, inject, TestBed, tick } from '@angular/core/testing';
-import { Injector } from "@angular/core";
-import { Observable } from "rxjs/Observable";
+import { Injector } from '@angular/core';
+import { Observable } from 'rxjs/Observable';
 
 export class MockApiService {
 }
@@ -48,8 +48,8 @@ describe( 'Test ApiService: ', () => {
 
     it( 'Method handleErrorLog SHOULD call generateErrorMessage and handleErrorMessages WHEN called', () => {
         // given
-        const errorMessage: string = "error message";
-        const generatedMessage: string = "generated error message";
+        const errorMessage: string = 'error message';
+        const generatedMessage: string = 'generated error message';
         spyOn( underTest, 'generateErrorMessage' ).and.returnValue( generatedMessage );
         spyOn( underTest, 'handleErrorMessages' ).and.stub();
 
@@ -63,10 +63,10 @@ describe( 'Test ApiService: ', () => {
 
     it( 'Method generateErrorMessage SHOULD return correct error message WHEN called', () => {
         // given
-        const errorMessage: string = "error message";
-        const currentReadableTime: string = "2019-11-21 12:34:56";
+        const errorMessage: string = 'error message';
+        const currentReadableTime: string = '2019-11-21 12:34:56';
         spyOn( mockMomentService, 'getDateTimeToday' ).and.returnValue( currentReadableTime );
-        const currentLocation: string = "http://current.locate";
+        const currentLocation: string = 'http://current.locate';
         spyOn( underTest, 'getCurrentLocation' ).and.returnValue( currentLocation );
         spyOn( underTest, 'handleErrorMessages' ).and.stub();
         localStorage.setItem( 'accountId', `123` );
@@ -134,7 +134,7 @@ Localstorage:
         expect( underTest.cleanBackupStorageErrorLog ).toHaveBeenCalled();
     } );
 
-    it( 'Method checkAndCommitLog SHOULD send sendErrorLog and not call cleanBackupStorageErrorLog WHEN the back up error log in storage is not empty but send log to api failed', () => {
+    it( 'Method checkAndCommitLog SHOULD call sendErrorLog and not call cleanBackupStorageErrorLog WHEN the back up error log in storage is not empty but send log to api failed', () => {
         // given
         const storageMessage: string = 'storage message';
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( storageMessage );
@@ -151,7 +151,7 @@ Localstorage:
 
     it( 'Method handleErrorMessages SHOULD not call sendErrorLog and cleanBackupStorageErrorLog and backupErrorLogToStorage WHEN the combined message is empty', () => {
         // given
-        const errorMessage: string = "error message";
+        const errorMessage: string = 'error message';
         const combinedMessage: string = '';
         spyOn( underTest, 'combineErrorMessages' ).and.returnValue( combinedMessage );
         spyOn( underTest, 'sendErrorLog' ).and.stub();
@@ -169,8 +169,8 @@ Localstorage:
 
     it( 'Method handleErrorMessages SHOULD call sendErrorLog and cleanBackupStorageErrorLog WHEN the combined message is not empty and send log to api successfully', () => {
         // given
-        const errorMessage: string = "error message";
-        const combinedMessage: string = "combined message";
+        const errorMessage: string = 'error message';
+        const combinedMessage: string = 'combined message';
         spyOn( underTest, 'combineErrorMessages' ).and.returnValue( combinedMessage );
         spyOn( underTest, 'sendErrorLog' ).and.returnValue( Observable.of( 'ok' ) );
         spyOn( underTest, 'cleanBackupStorageErrorLog' ).and.stub();
@@ -187,8 +187,8 @@ Localstorage:
 
     it( 'Method handleErrorMessages SHOULD call sendErrorLog and backupErrorLogToStorage WHEN the combined message is not empty but send log to api failed', () => {
         // given
-        const errorMessage: string = "error message";
-        const combinedMessage: string = "combined message";
+        const errorMessage: string = 'error message';
+        const combinedMessage: string = 'combined message';
         spyOn( underTest, 'combineErrorMessages' ).and.returnValue( combinedMessage );
         spyOn( underTest, 'sendErrorLog' ).and.returnValue( Observable.throw( new Error() ) );
         spyOn( underTest, 'cleanBackupStorageErrorLog' ).and.stub();
@@ -218,8 +218,8 @@ Localstorage:
 
     it( 'Method combineErrorMessages SHOULD return correct message WHEN input error message is not empty and storage error message is empty', () => {
         // given
-        const errorMessage: string = "error message";
-        const expected: string = "error message";
+        const errorMessage: string = 'error message';
+        const expected: string = 'error message';
         const storageMessage: string = '';
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( storageMessage );
 
@@ -233,8 +233,8 @@ Localstorage:
     it( 'Method combineErrorMessages SHOULD return correct message WHEN input error message is empty and storage error message is not empty', () => {
         // given
         const errorMessage: string = '';
-        const storageMessage: string = "storage message";
-        const expected: string = "storage message";
+        const storageMessage: string = 'storage message';
+        const expected: string = 'storage message';
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( storageMessage );
 
         // when
@@ -246,8 +246,8 @@ Localstorage:
 
     it( 'Method combineErrorMessages SHOULD return correct combination of message WHEN both input error message and storage error message are not empty', () => {
         // given
-        const errorMessage: string = "error message";
-        const storageMessage: string = "storage message";
+        const errorMessage: string = 'error message';
+        const storageMessage: string = 'storage message';
         const expected: string = `error message
 =====================================================
 storage message`;
