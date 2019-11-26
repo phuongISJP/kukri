@@ -9,6 +9,8 @@ export class Site {
     public type?: string;
     public categories?: Item[] = [];
     public description?;
+    public traffic?: string;
+    public leadGeneration?: string;
 
     constructor() { }
 }

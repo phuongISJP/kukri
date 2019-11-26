@@ -1,0 +1,78 @@
+import { TestBed, inject } from '@angular/core/testing';
+import { SecondQuestionComponent,
+    CorporateAccount,
+    IndividualAccount,
+    PublisherAccountService,
+    SiteService,
+    Site } from '../../../../app';
+import { Router } from '@angular/router';
+import { Observable } from 'rxjs/Observable';
+
+class MockPublisherAccountService {
+    updateIndividual(formData: FormData): Observable<boolean> {
+        return Observable.of( true );
+    }
+
+    updateCorporate(formData: FormData): Observable<boolean> {
+        return Observable.of( true );
+    }
+}
+
+class MockRouter {
+    navigate(): void { }
+}
+
+class MockSiteService { }
+
+describe( 'SecondQuestionComponent Test', () => {
+    let underTest: SecondQuestionComponent;
+    const mockPublisherAccountService = new MockPublisherAccountService();
+    let mockRouter = new MockRouter();
+    const mockSiteService = new MockSiteService();
+    const nextPage = '/dashboard/quick-questions/second-question';
+
+    beforeEach(() => {
+        mockRouter = {
+            navigate: jasmine.createSpy( 'navigate' ),
+        };
+
+        TestBed.configureTestingModule( {
+            providers: [
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+                { provide: Router, useValue: mockRouter },
+                { provide: SiteService, useValue: mockSiteService }
+            ]
+        } );
+    } );
+
+    beforeEach( inject( [PublisherAccountService, Router, SiteService],
+        ( publisherAccountService: PublisherAccountService, router: Router, siteService: SiteService ) => {
+            underTest = new SecondQuestionComponent( publisherAccountService, router, siteService );
+        } ) );
+
+    it( 'Method ngOnInit SHOULD call getSiteDetails WHEN called', () => {
+        // given
+        spyOn( underTest, 'getSiteDetails' ).and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.getSiteDetails ).toHaveBeenCalled();
+    });
+
+    it( 'Method nextQuestion SHOULD call updateSite WHEN when called', () => {
+        // given
+        const type = "BLOG"
+        underTest.site = new Site();
+        underTest.selectedType.name = type;
+        spyOn( underTest, 'updateSite' ).and.stub();
+
+        // when
+        underTest.nextQuestion();
+
+        // then
+        expect( underTest.updateSite ).toHaveBeenCalled();
+        expect( underTest.site.type ).toBe( type );
+    });
+} );
