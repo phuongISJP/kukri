@@ -646,19 +646,8 @@ pre.pre-wrapped {
   font-size: xx-large;
 }
 
-.question-xl-bold {
-  color: #f29417;
-  font-size: x-large;
-  font-weight: bold;
-}
-
-.question-bold {
-  color: #f29417;
-  font-weight: bold;
-}
-
 .question-selector {
-  min-height: 250px;
+  min-height: 200px;
 }
 
 .padding-left-right-zero {
@@ -666,6 +655,6 @@ pre.pre-wrapped {
   padding-right: 0px;
 }
 
-.padding-top-10 {
+.padding-top-10px {
   padding-top: 10px;
 }

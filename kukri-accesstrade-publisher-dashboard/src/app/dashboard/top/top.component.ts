@@ -277,8 +277,8 @@ export class TopComponent {
   setPublisherOnboardingPopupConfiguration() {
       this.publisherOnboardingPopupConfiguration.title = defaultPopupOptions.confirmationTitle;
       this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
-      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = "yes";
-      this.publisherOnboardingPopupConfiguration.actionCancellationButtonName = "no";
+      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = "yes-dialog";
+      this.publisherOnboardingPopupConfiguration.actionCancellationButtonName = "no-dialog";
       this.publisherOnboardingPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs w30-xs';
       this.publisherOnboardingPopupConfiguration.messageWithInnerHtml = this.localizationService.localize("Do you want to skip onboarding guides?");
   }

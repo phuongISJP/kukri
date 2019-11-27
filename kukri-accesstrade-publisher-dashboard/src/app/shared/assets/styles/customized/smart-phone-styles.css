@@ -8,6 +8,20 @@
     overflow-y: scroll;
   }
 
+  .modal-fullscreen-xs .page {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0 !important;
+  }
+
+  .modal-fullscreen-xs .page .auth-container {
+    width: 100%;
+    height: 100%;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
   .w47-xs {
     width: 47%;
   }
@@ -142,17 +156,7 @@
     font-size: large;
   }
 
-  .question-l-bold {
-    color: #f29417;
-    font-size: large;
-    font-weight: bold;
-  }
-  
-  .padding-top-3 {
+  .padding-top-3px {
     padding-top: 3px;
-  }
-  
-  .btn .btn-primary .btn-xs {
-    padding: 2px 4px;
   }
 }
