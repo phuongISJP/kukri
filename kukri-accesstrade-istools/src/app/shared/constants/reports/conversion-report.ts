@@ -17,6 +17,7 @@ export const fixedExportHeaders: { [key: string]: string } = {
     'Campaign Name': 'campaignName',
     'Campaign Result ID': 'resultId',
     'Campaign Result Name': 'resultName',
+    'Customer Type': 'customerType',
     'Product ID': 'productId',
     'Product Category ID': 'productCategoryId',
     'Publisher Site ID': 'siteId',

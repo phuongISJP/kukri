@@ -39,4 +39,5 @@ export class ConversionReport {
     public clickUrl: string;
     public clickUserAgent: string;
     public parameters: Item[] = [];
+    public customerType: String;
 }
