@@ -6,52 +6,52 @@ import { Item, ItemGroup} from '../models';
  */
 export const siteTypes: ItemGroup[] = [
     {
-        name: "(empty)",
-        value: -1,
-        items: []
-    },
-    {
-        name: "Blog",
-        value: 1,
-        items: []
-    },
-    {
-        name: "Social network",
-        value: 5,
-        items: []
-    },
-    {
-        name: "Coupon",
-        value: 7,
-        items: []
-    },
-    {
-        name: "Cashback",
-        value: 8,
-        items: []
-    },
-    {
-        name: "Reward point",
-        value: 2,
-        items: []
-    },
-    {
-        name: "Forum",
-        value: 6,
-        items: []
-    },
-    {
-        name: "Community",
-        value: 4,
-        items: []
-    },
-    {
-        name: "Portal",
+        name: "EMPTY",
         value: 0,
         items: []
     },
     {
-        name: "Search engine",
+        name: "BLOG",
+        value: 1,
+        items: []
+    },
+    {
+        name: "SOCIAL_NETWORK",
+        value: 5,
+        items: []
+    },
+    {
+        name: "COUPON",
+        value: 7,
+        items: []
+    },
+    {
+        name: "CASHBACK",
+        value: 9,
+        items: []
+    },
+    {
+        name: "REWARD_POINT",
+        value: 2,
+        items: []
+    },
+    {
+        name: "FORUM",
+        value: 6,
+        items: []
+    },
+    {
+        name: "COMMUNITY",
+        value: 4,
+        items: []
+    },
+    {
+        name: "PORTAL",
+        value: 8,
+        items: []
+    },
+    {
+        name: "SEARCH_ENGINE",
         value: 3,
         items: []
     }
@@ -160,63 +160,63 @@ export const genderTypes: ItemGroup[] = [
 
 export const traffics: ItemGroup[] = [
     {
-        name: "(empty)",
-        value: -1,
-        items: []
-    },
-    {
-        name: "Organic search",
+        name: "EMPTY",
         value: 0,
         items: []
     },
     {
-        name: "Paid search",
+        name: "ORGANIC_SEARCH",
         value: 1,
         items: []
     },
     {
-        name: "Other organic traffic",
+        name: "PAID_SEARCH",
         value: 2,
         items: []
     },
     {
-        name: "Other paid traffic",
+        name: "OTHER_ORGANIC_TRAFFIC",
         value: 3,
         items: []
     },
     {
-        name: "Facebook page",
+        name: "OTHER_PAID_TRAFFIC",
         value: 4,
         items: []
     },
     {
-        name: "Facebook Ads",
+        name: "FACEBOOK_PAGE",
         value: 5,
         items: []
     },
     {
-        name: "YouTube channel",
+        name: "FACEBOOK_ADS",
         value: 6,
         items: []
     },
     {
-        name: "Twitter",
+        name: "YOUTUBE_CHANNEL",
         value: 7,
         items: []
     },
     {
-        name: "Instagram",
+        name: "TWITTER",
         value: 8,
         items: []
     },
     {
-        name: "Other social network",
+        name: "INSTAGRAM",
         value: 9,
         items: []
     },
     {
-        name: "Email marketing",
+        name: "OTHER_SOCIAL_NETWORK",
         value: 10,
+        items: []
+    },
+    {
+        name: "EMAIL_MARKETING",
+        value: 11,
         items: []
     }
 ];
@@ -224,46 +224,43 @@ export const hasTrafficChildren: boolean = false;
 
 export const leadGenerations: ItemGroup[] = [
     {
-        name: "(empty)",
-        value: -1,
-        items: []
-    },
-    {
-        name: "Product & service review",
+        name: "EMPTY",
         value: 0,
         items: []
     },
     {
-        name: "Coupon",
+        name: "PRODUCT_AND_SERVICE_REVIEW",
         value: 1,
         items: []
     },
     {
-        name: "Other discount information",
+        name: "COUPON",
         value: 2,
         items: []
     },
     {
-        name: "Cashback",
+        name: "OTHER_DISCOUNT_INFORMATION",
         value: 3,
         items: []
-    }
-    ,
+    },
     {
-        name: "Reward point",
+        name: "CASHBACK",
         value: 4,
         items: []
-    }
-    ,
+    },
     {
-        name: "Price comparison",
+        name: "REWARD_POINT",
         value: 5,
         items: []
-    }
-    ,
+    },
     {
-        name: "Promotion banner",
+        name: "PRICE_COMPARISON",
         value: 6,
+        items: []
+    },
+    {
+        name: "PROMOTION_BANNER",
+        value: 7,
         items: []
     }
 ];
