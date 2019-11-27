@@ -11,7 +11,6 @@ export class ErrorLogService {
     private newLine: string = "\n";
     private separateLine: string = "\n=====================================================\n";
     private apiService: ApiService;
-    isErrorLogCheckRunning: boolean = false;
     intervalAllowToCheckStorageErrorLog: number = 3000;
 
     constructor( private injector: Injector, private localStorageService: LocalStorageService, private momentService: MomentService ) {
@@ -68,23 +67,7 @@ export class ErrorLogService {
         return this.apiService.postDataAndGetResponseStatusWithoutCatchError( '/v1/logs/frontend/error', customError );
     }
 
-    /**
-     * Checking and commit log to api by interval time.
-     * in this interval time does not allow to call it again.
-     */
-    public checkAndCommitLogStorageByInterval() {
-
-        if ( !this.isErrorLogCheckRunning ) {
-            this.isErrorLogCheckRunning = true;
-
-            setTimeout( () => {
-                this.checkAndCommitLog();
-                this.isErrorLogCheckRunning = false;
-            }, this.intervalAllowToCheckStorageErrorLog );
-        }
-    }
-
-    public checkAndCommitLog(): void {
+    public commitAvailableLog(): void {
         let backupErrorLog: string = this.localStorageService.getStringItem( errorMessageField.errorBackupLog );
 
         if ( backupErrorLog ) {
