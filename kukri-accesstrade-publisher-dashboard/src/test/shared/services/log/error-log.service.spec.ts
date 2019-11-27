@@ -88,7 +88,7 @@ Localstorage:
         expect( actual ).toBe( expected );
     } );
 
-    it( 'Method commitAvailableLog SHOULD not call sendErrorLog and not call cleanBackupStorageErrorLog WHEN the back up error log in storage is empty', () => {
+    it( 'Method commitAvailableErrorLog SHOULD not call sendErrorLog and not call cleanBackupStorageErrorLog WHEN the back up error log in storage is empty', () => {
         // given
         const storageMessage: string = '';
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( storageMessage );
@@ -96,14 +96,14 @@ Localstorage:
         spyOn( underTest, 'sendErrorLog' ).and.returnValue( Observable.throw( new Error() ) );
 
         // when
-        underTest.commitAvailableLog();
+        underTest.commitAvailableErrorLog();
 
         // then
         expect( underTest.sendErrorLog ).not.toHaveBeenCalledWith( storageMessage );
         expect( underTest.cleanBackupStorageErrorLog ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method commitAvailableLog SHOULD call sendErrorLog and call cleanBackupStorageErrorLog WHEN the back up error log in storage is not empty and send log to api successfully', () => {
+    it( 'Method commitAvailableErrorLog SHOULD call sendErrorLog and call cleanBackupStorageErrorLog WHEN the back up error log in storage is not empty and send log to api successfully', () => {
         // given
         const storageMessage: string = 'storage message';
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( storageMessage );
@@ -111,14 +111,14 @@ Localstorage:
         spyOn( underTest, 'sendErrorLog' ).and.returnValue( Observable.of( 'ok' ) );
 
         // when
-        underTest.commitAvailableLog();
+        underTest.commitAvailableErrorLog();
 
         // then
         expect( underTest.sendErrorLog ).toHaveBeenCalledWith( storageMessage );
         expect( underTest.cleanBackupStorageErrorLog ).toHaveBeenCalled();
     } );
 
-    it( 'Method commitAvailableLog SHOULD call sendErrorLog and not call cleanBackupStorageErrorLog WHEN the back up error log in storage is not empty but send log to api failed', () => {
+    it( 'Method commitAvailableErrorLog SHOULD call sendErrorLog and not call cleanBackupStorageErrorLog WHEN the back up error log in storage is not empty but send log to api failed', () => {
         // given
         const storageMessage: string = 'storage message';
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( storageMessage );
@@ -126,7 +126,7 @@ Localstorage:
         spyOn( underTest, 'sendErrorLog' ).and.returnValue( Observable.throw( new Error() ) );
 
         // when
-        underTest.commitAvailableLog();
+        underTest.commitAvailableErrorLog();
 
         // then
         expect( underTest.sendErrorLog ).toHaveBeenCalledWith( storageMessage );

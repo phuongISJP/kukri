@@ -67,7 +67,7 @@ export class ErrorLogService {
         return this.apiService.postDataAndGetResponseStatusWithoutCatchError( '/v1/logs/frontend/error', customError );
     }
 
-    public commitAvailableLog(): void {
+    public commitAvailableErrorLog(): void {
         let backupErrorLog: string = this.localStorageService.getStringItem( errorMessageField.errorBackupLog );
 
         if ( backupErrorLog ) {

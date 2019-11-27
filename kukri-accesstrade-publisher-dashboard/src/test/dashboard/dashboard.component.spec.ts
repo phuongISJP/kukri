@@ -20,7 +20,7 @@ class MockSiteService {
 }
 
 class MockErrorLogService {
-    commitAvailableLog() {
+    commitAvailableErrorLog() {
     }
 }
 
@@ -47,7 +47,7 @@ describe( 'Test DashboardComponent: ', () => {
 
     it( 'Method ngOnInit SHOULD call correct methods and not call setCurrentSite WHEN current site id is not empty', () => {
         // given
-        spyOn( mockErrorLogService, 'commitAvailableLog' ).and.stub();
+        spyOn( mockErrorLogService, 'commitAvailableErrorLog' ).and.stub();
         spyOn( underTest, 'initiateCustomNavigationExpansion' ).and.stub();
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( 123 );
         spyOn( underTest, 'setCurrentSite' ).and.stub();
@@ -56,7 +56,7 @@ describe( 'Test DashboardComponent: ', () => {
         underTest.ngOnInit();
 
         // then
-        expect( mockErrorLogService.commitAvailableLog ).toHaveBeenCalled();
+        expect( mockErrorLogService.commitAvailableErrorLog ).toHaveBeenCalled();
         expect( underTest.initiateCustomNavigationExpansion ).toHaveBeenCalled();
         expect( underTest.setCurrentSite ).not.toHaveBeenCalled();
         expect( underTest.hasApprovedSite ).toBeTruthy();
@@ -65,7 +65,7 @@ describe( 'Test DashboardComponent: ', () => {
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
         // given
-        spyOn( mockErrorLogService, 'commitAvailableLog' ).and.stub();
+        spyOn( mockErrorLogService, 'commitAvailableErrorLog' ).and.stub();
         spyOn( underTest, 'initiateCustomNavigationExpansion' ).and.stub();
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( '' );
         spyOn( underTest, 'setCurrentSite' ).and.stub();
@@ -74,7 +74,7 @@ describe( 'Test DashboardComponent: ', () => {
         underTest.ngOnInit();
 
         // then
-        expect( mockErrorLogService.commitAvailableLog ).toHaveBeenCalled();
+        expect( mockErrorLogService.commitAvailableErrorLog ).toHaveBeenCalled();
         expect( underTest.initiateCustomNavigationExpansion ).toHaveBeenCalled();
         expect( underTest.setCurrentSite ).toHaveBeenCalled();
     } );

@@ -26,7 +26,7 @@ export class DashboardComponent {
     ngOnInit() {
         this.initiateCustomNavigationExpansion();
         localStorage[localStorageName.canShowNoActiveSitePopup] = Number( true );
-        this.errorLogService.commitAvailableLog();
+        this.errorLogService.commitAvailableErrorLog();
         if ( this.siteService.getCurrentSiteId() ) {
             this.hasApprovedSite = true;
             this.isLoading = false;
