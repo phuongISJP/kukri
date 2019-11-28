@@ -1,24 +1,30 @@
 import { Injectable } from '@angular/core';
 import {
+    Headers,
     Http,
     RequestOptions,
     Response,
-    Headers,
     ResponseContentType
 } from '@angular/http';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import 'rxjs/add/operator/map';
-import 'rxjs/Rx' ;
+import 'rxjs/Rx';
 import { apiRequestHeader } from '../../constants';
-import { JwtService } from './jwt.service';
-import { FileService } from './file.service';
+
 import { env } from '../../../../environments/environment';
+import { JwtService } from "./jwt.service";
+import { FileService } from "./file.service";
+import { ErrorLogService } from "../logs/error-log.service";
 
 @Injectable()
 export class ApiService {
 
-    constructor( private http: Http, private router: Router, private jwtService: JwtService, private fileService: FileService ) {
+    constructor( private http: Http,
+                 private router: Router,
+                 private jwtService: JwtService,
+                 private fileService: FileService,
+                 private errorLogService: ErrorLogService ) {
     }
 
     /**
@@ -27,7 +33,8 @@ export class ApiService {
      * @return {Observable<any>}
      */
     getData( path: string ): Observable<any> {
-        return this.get(path, this.extractToJson);
+        return this.get( path, this.extractToJson )
+            .catch( ( error ) => this.handleError( error ) );
     }
 
     /**
@@ -36,7 +43,7 @@ export class ApiService {
      * @return {Observable<any>}
      */
     getPlainText( path: string ): Observable<any> {
-        return this.get(path, this.extractToText);
+        return this.get(path, this.extractToText) .catch( ( error ) => this.handleError( error ) );
     }
 
     /**
@@ -46,8 +53,8 @@ export class ApiService {
      */
     getDataAndExtractDataWithoutJwt( path: string ): Observable<any> {
         return this.http.get( this.getBaseApiUrl() + path )
-                .map( ( response: Response ) => this.extractToJson( response ) )
-                .catch( this.handleError );
+            .map( ( response: Response ) => this.extractToJson( response ) )
+            .catch( ( error ) => this.handleError( error ) );
     }
 
     /**
@@ -62,7 +69,7 @@ export class ApiService {
             requestOptions.responseType = ResponseContentType.Blob;
             return this.http.get( this.getBaseApiUrl() + path, requestOptions )
                 .map( ( response: Response ) => this.fileService.downloadBinaryFile( response, fileName, fileType ) )
-                .catch( this.handleError );
+                .catch( ( error ) => this.handleError( error ) );
         } );
     }
 
@@ -77,7 +84,7 @@ export class ApiService {
 
             return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions )
                 .map( ( response: Response ) => this.extractToJson( response ) )
-                .catch( this.handleError );
+                .catch( ( error ) => this.handleError( error ) );
         } );
     }
 
@@ -92,7 +99,7 @@ export class ApiService {
 
             return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions )
                 .map( ( response: Response ) => ( this.extractDataWithStatus( response )) )
-                .catch( this.handleError );
+                .catch( ( error ) => this.handleError( error ) );
         } );
     }
 
@@ -107,7 +114,7 @@ export class ApiService {
 
             return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions )
                 .map( ( response: Response ) => (this.extractResult( response )) )
-                .catch( this.handleError );
+                .catch( ( error ) => this.handleError( error ) );
         } );
     }
 
@@ -122,7 +129,21 @@ export class ApiService {
 
             return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions )
                 .map( ( response: Response ) => ( response.status ) )
-                .catch( this.handleError );
+                .catch( ( error ) => this.handleError( error ) );
+        } );
+    }
+
+    /**
+     * posts data to api and get response status code.
+     * @param {string} path - url path
+     * @param {any} data
+     * @returns {Observable<number>}
+     */
+    postDataAndGetResponseStatusWithoutCatchError( path: string, data: any ): Observable<number> {
+        return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
+
+            return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions )
+                .map( ( response: Response ) => ( response.status ) );
         } );
     }
 
@@ -150,7 +171,7 @@ export class ApiService {
 
             return this.http.put( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions )
                 .map( ( response: Response ) => this.extractToJson( response ) )
-                .catch( this.handleError );
+                .catch( ( error ) => this.handleError( error ) );
         } );
     }
 
@@ -165,7 +186,7 @@ export class ApiService {
 
             return this.http.put( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions )
                 .map( ( response: Response ) => this.extractResult( response ) )
-                .catch( this.handleError );
+                .catch( ( error ) => this.handleError( error ) );
         } );
     }
 
@@ -179,7 +200,7 @@ export class ApiService {
         return this.jwtService.generateAuthorizationHeader().flatMap( ( headerList: Headers ) => {
             return this.http.put( this.getBaseApiUrl() + path, formData, this.generateRequestOptionsByHeaders( headerList ) )
                 .map( this.extractResult )
-                .catch( this.handleError );
+                .catch( ( error ) => this.handleError( error ) );
         } );
     }
 
@@ -193,7 +214,7 @@ export class ApiService {
 
             return this.http.delete( this.getBaseApiUrl() + path, requestOptions )
                 .map( ( response: Response ) => this.extractResult( response ) )
-                .catch( this.handleError );
+                .catch( ( error ) => this.handleError( error ) );
         } );
     }
 
@@ -207,7 +228,7 @@ export class ApiService {
         return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ),
             this.generateRequestOptions( apiRequestHeader.contentType ) )
             .map( ( response: Response ) => this.extractResult( response ) )
-            .catch( this.handleError );
+            .catch( ( error ) => this.handleError( error ) );
     }
 
     /**
@@ -220,20 +241,24 @@ export class ApiService {
         return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ),
             this.generateRequestOptions( apiRequestHeader.contentType ) )
             .map( ( response: Response ) => this.extractToJson( response ) )
-            .catch( this.handleError );
+            .catch( ( error ) => this.handleError( error ) );
     }
 
     /**
      * Made public for testing.
      */
-    handleError( response: Response | any ) {
+    handleError( response: any ) {
         if ( response.status == 400 ) {
-            this.router.navigate( [ '/sign-in' ] );
+            this.router.navigate( ['/sign-in'] );
         }
-        if( response instanceof Error ){
+
+        if ( response instanceof Error ) {
+            this.errorLogService.handleErrorLog( response.stack );
             return Observable.throw( response );
         }
-        return Observable.throw( new Error("Error from Server") );
+        this.errorLogService.handleErrorLog( response.toString() );
+
+        return Observable.throw( new Error( response.toString() ) );
     }
 
     /**
@@ -284,7 +309,7 @@ export class ApiService {
         return this.jwtService.generateRequestOptions().flatMap( ( requestOptions: RequestOptions ) => {
             return this.http.get( this.getBaseApiUrl() + path, requestOptions )
                 .map( ( response: Response ) => parse( response ) )
-                .catch( this.handleError );
+                 .catch( ( error ) => this.handleError( error ) );
         } );
     }
 }
