@@ -59,7 +59,7 @@ export class TopComponent {
   allSitesHaveBeenRejected: boolean = true;
   isShowPopupAllow: boolean = false;
   isShowEmailVerificationPopup: boolean = false;
-  isShowPublisherOnboardingTaskPanel: boolean = true;
+  isShowPublisherOnboardingTaskPanel: boolean = false;
   isShowPublisherOnboardingPopup: boolean = false;
   currencyCode: string;
   conditions: SummaryReportConditions = new SummaryReportConditions("", "", "", "");
@@ -269,7 +269,7 @@ export class TopComponent {
       this.isShowEmailVerificationPopup = false;
   }
 
-  closePublisherOnboardingTaskPanel() {
+  openPublisherOnboardingPopup() {
       this.isShowPublisherOnboardingPopup = true;
       this.setPublisherOnboardingPopupConfiguration();
   }
@@ -283,7 +283,7 @@ export class TopComponent {
       this.publisherOnboardingPopupConfiguration.messageWithInnerHtml = this.localizationService.localize("Do you want to skip onboarding guides?");
   }
 
-  handlePublisherOnboardingPopup( isConfirmed: boolean ) {
+  confirmSkippingOfOnboardingGuide( isConfirmed: boolean ) {
       this.isShowPublisherOnboardingPopup = false;
       if ( isConfirmed ) {
           this.isShowPublisherOnboardingTaskPanel = false;
