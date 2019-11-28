@@ -4,7 +4,11 @@ import {
     hasCategoryChildren,
     siteCategoryLimit,
     siteTypes,
-    hasSiteTypeChildren
+    hasSiteTypeChildren,
+    traffics,
+    hasTrafficChildren,
+    leadGenerations,
+    hasLeadGenerationChildren
 } from '../../../../shared/constants';
 import { ItemGroup, Item, Site } from '../../../../shared/models';
 import { SiteService, CategoryService } from '../../../../shared/services';
@@ -23,6 +27,14 @@ export class UpdateSiteComponent {
     siteTypeGroups: ItemGroup[] = siteTypes;
     hasSiteTypeChildren: boolean = hasSiteTypeChildren;
     selectedType: ItemGroup = siteTypes[0];
+
+    trafficGroups: ItemGroup[] = traffics;
+    hasTrafficChildren: boolean = hasTrafficChildren;
+    selectedTraffic: ItemGroup = traffics[0];
+    
+    leadGenerationGroups: ItemGroup[] = leadGenerations;
+    hasLeadGenerationChildren: boolean = hasLeadGenerationChildren;
+    selectedLeadGeneration: ItemGroup = leadGenerations[0];
 
     site: Site = new Site();
     isLoading: boolean = false;
@@ -82,6 +94,8 @@ export class UpdateSiteComponent {
         this.isFailed = false;
         
         this.site.type = this.selectedType.name;
+        this.site.traffic = this.selectedTraffic.name;
+        this.site.leadGeneration = this.selectedLeadGeneration.name;
         this.site.categories = [];
         for ( let i: number = 0; i < this.selectedCategories.length; i++ ) {
             let item: Item = new Item( this.selectedCategories[i].name, this.selectedCategories[i].value );
@@ -102,5 +116,13 @@ export class UpdateSiteComponent {
                 this.isLoading = false; 
             }
         );
+    }
+
+    onTrafficChanged( selectedTraffic: ItemGroup ) {
+        this.selectedTraffic = selectedTraffic;
+    }
+
+    onLeadGenerationChanged( selectedLeadGeneration: ItemGroup ) {
+        this.selectedLeadGeneration = selectedLeadGeneration;
     }
 }
