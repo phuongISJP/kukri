@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { HttpHeaders, HttpClient, HttpResponse, HttpRequest } from '@angular/common/http';
-import { Observable, from, of } from 'rxjs';
+import { HttpHeaders, HttpClient, HttpResponse } from '@angular/common/http';
+import { Observable, from } from 'rxjs';
 import { map } from 'rxjs/operators';
 import {
     apiRequestHeader,
@@ -65,11 +65,10 @@ export class JwtService {
             this.generateCryptoKey( this.secretKey )
                 .then(( cryptoKey: CryptoKey ) => { return this.generateToken( this.userUid, cryptoKey ) })
                 .then(( token: string ) => {
-                    let headerList: HttpHeaders = new HttpHeaders({
+                    return new HttpHeaders({
                         'Authorization': 'Bearer ' + token,
                         'X-ACCESSTRADE-USER-TYPE': 'staff'
                     });
-                    return headerList;
                 })
         );
     }

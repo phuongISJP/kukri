@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { CampaignService, ApiService } from '../../../../app';
 import { Observable, of } from 'rxjs';
-import { Response, ResponseOptions } from "@angular/http";
+import { ResponseOptions } from "@angular/http";
 
 export class MockApiService {
     getData( path: string ): Observable<any> {

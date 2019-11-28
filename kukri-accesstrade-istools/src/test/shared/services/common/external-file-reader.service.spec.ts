@@ -1,7 +1,7 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { HttpClient, HttpResponse, } from '@angular/common/http';
 import { ExternalFileReaderService } from '../../../../app';
-import { Observable, of, throwError } from 'rxjs';
+import { of, throwError } from 'rxjs';
 
 export class MockHttp {
     get( path: string ) { }

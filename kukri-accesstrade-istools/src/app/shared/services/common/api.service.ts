@@ -195,7 +195,7 @@ export class ApiService {
      * Send a request with multipart/form-data by PUT method and check response status.
      * @param {string} path - API url path
      * @param {FormData} formData
-     * @return {Observable<boolean>}
+     * @return {Observable<any>}
      */
     putFormDataAndExtractResult( path: string, formData: FormData ): Observable<any> {
         return this.jwtService.generateAuthorizationHeader().pipe(

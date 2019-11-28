@@ -1,5 +1,4 @@
 import { TestBed, inject, async, } from '@angular/core/testing';
-import { MockBackend } from '@angular/http/testing';
 import { AuthService, StringService, ApiService } from '../../../../app';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
