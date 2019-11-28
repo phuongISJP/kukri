@@ -650,11 +650,18 @@ pre.pre-wrapped {
   min-height: 200px;
 }
 
-.padding-left-right-zero {
+.padding-left-zero {
   padding-left: 0px;
+}
+
+.padding-right-zero {
   padding-right: 0px;
 }
 
 .padding-top-10px {
   padding-top: 10px;
+}
+
+.align-right {
+  text-align: right;
 }

@@ -4,12 +4,12 @@
       <div class="col-md-12">
         <div class="panel-heading pb0" style="display: contents;">
           <h4 class="right mt0 mb0">
-            <div class="text-center pd5" (click)="openPublisherOnboardingPopup()"><i class=ion-close style=color:gray;></i></div>
+            <div class="text-center pd5" (click)="openPublisherOnboardingPopup()"><i class=ion-close style=color:gray;cursor:pointer;></i></div>
           </h4>
         </div>
         <div class="panel panel-hovered mb20">
           <div class="panel-body">
-            <div class="col-md-3 col-xs-12">
+            <div class="col-lg-3 col-md-6 col-xs-12">
               <div>
                 <label style="font-size: 16px;">{{"Explore with us!" | translate}}</label>
               </div>
@@ -17,17 +17,17 @@
                 <label>{{"Let's learn how to start step by step together" | translate}}</label>
               </div>
               <div>
-                <div class="col-md-1 col-xs-2 padding-left-right-zero">
+                <div class="col-xs-1 padding-left-zero padding-right-zero">
                   <label class="control-label">25%</label>
                 </div>
-                <div class="col-md-11 col-xs-10 padding-left-right-zero padding-top-10px padding-top-3px">
-                  <div class="progress-rounded progress ng-isolate-scope" value="25" type="info">
-                    <div class="progress-bar progress-bar-info" aria-valuemin="0" aria-valuemax="100" style="width: 22%;"></div>
+                <div class="col-xs-11 padding-top-10px padding-top-3px padding-right-zero">
+                  <div class="progress-rounded progress ng-isolate-scope" value="25" type="primary">
+                    <div class="progress-bar progress-bar-primary" aria-valuemin="0" aria-valuemax="100" style="width: 22%;"></div>
                   </div>
                 </div>
               </div>
-              <div class="col-xs-12 padding-left-right-zero">
-                <div class="col-xs-1 padding-left-right-zero">
+              <div class="col-xs-12 padding-left-zero padding-right-zero">
+                <div class="col-xs-1 padding-left-zero padding-right-zero">
                   <div class="ui-checkbox ui-checkbox-success ui-checkbox-circle">
                     <label>
                       <input type="checkbox" checked (click)="$event.preventDefault();">
@@ -38,14 +38,14 @@
                 <div class="col-xs-9">
                   <span style="text-decoration: line-through;">{{"Register a publisher account" | translate}}</span>
                 </div>
-                <div class="col-xs-2 padding-left-right-zero">
+                <div class="col-xs-2 padding-left-zero padding-right-zero">
                    <div class="btn-group" *ngIf="isShowTry">
-                     <button type="submit" class="btn btn-primary btn-xs" (click)="try()">{{"Try"}}</button>
+                     <button type="submit" class="btn btn-primary button-5px-6px" (click)="try()">{{"Try"}}</button>
                    </div>
                 </div>
               </div>
-              <div class="col-xs-12 padding-left-right-zero">
-                <div class="col-xs-1 padding-left-right-zero">
+              <div class="col-xs-12 padding-left-zero padding-right-zero">
+                <div class="col-xs-1 padding-left-zero padding-right-zero">
                   <div class="ui-checkbox ui-checkbox-success ui-checkbox-circle">
                     <label>
                       <input type="checkbox">
@@ -56,14 +56,14 @@
                 <div class="col-xs-9">
                   <span style="text-decoration: underline;"><a href="#">{{"Answer 4 quick questions" | translate}}</a></span>
                 </div>
-                <div class="col-xs-2 padding-left-right-zero">
+                <div class="col-xs-2 padding-left-zero padding-right-zero align-right">
                    <div class="btn-group">
-                     <button type="submit" class="btn btn-primary buttons-xs" (click)="try()">{{"Try"}}</button>
+                     <button type="submit" class="btn btn-primary button-5px-6px" (click)="try()">{{"Try"}}</button>
                    </div>
                 </div>
               </div>
-              <div class="col-xs-12 padding-left-right-zero">
-                <div class="col-xs-1 padding-left-right-zero">
+              <div class="col-xs-12 padding-left-zero padding-right-zero">
+                <div class="col-xs-1 padding-left-zero padding-right-zero">
                   <div class="ui-checkbox ui-checkbox-success ui-checkbox-circle">
                     <label>
                       <input type="checkbox" checked (click)="$event.preventDefault();">
@@ -74,14 +74,14 @@
                 <div class="col-xs-9">
                   <span style="text-decoration: line-through;">{{"Apply a campaign" | translate}}</span>
                 </div>
-                <div class="col-xs-2 padding-left-right-zero">
+                <div class="col-xs-2 padding-left-zero padding-right-zero">
                    <div class="btn-group" *ngIf="isShowTry">
-                     <button type="submit" class="btn btn-primary btn-2px-6px" (click)="try()">{{"Try"}}</button>
+                     <button type="submit" class="btn btn-primary button-5px-6px" (click)="try()">{{"Try"}}</button>
                    </div>
                 </div>
               </div>
-              <div class="col-xs-12 padding-left-right-zero">
-                <div class="col-xs-1 padding-left-right-zero">
+              <div class="col-xs-12 padding-left-zero padding-right-zero">
+                <div class="col-xs-1 padding-left-zero padding-right-zero">
                   <div class="ui-checkbox ui-checkbox-success ui-checkbox-circle">
                     <label>
                       <input type="checkbox">
@@ -92,9 +92,9 @@
                 <div class="col-xs-9">
                   <span style="text-decoration: underline;"><a href="#">{{"Get an affiliate link" | translate}}</a></span>
                 </div>
-                <div class="col-xs-2 padding-left-right-zero">
+                <div class="col-xs-2 padding-left-zero padding-right-zero">
                    <div class="btn-group" *ngIf="isShowTry">
-                     <button type="submit" class="btn btn-primary btn-2px-6px" (click)="try()">{{"Try"}}</button>
+                     <button type="submit" class="btn btn-primary button-5px-6px" (click)="try()">{{"Try"}}</button>
                    </div>
                 </div>
               </div>
