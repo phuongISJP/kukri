@@ -54,10 +54,13 @@ export class TopComponent {
   notificationType: any = notificationType;
   popupConfiguration: PopupConfiguration;
   emailVerificationPopupConfiguration: PopupConfiguration;
+  publisherOnboardingPopupConfiguration: PopupConfiguration;
   hasApprovedSite: boolean = false;
   allSitesHaveBeenRejected: boolean = true;
   isShowPopupAllow: boolean = false;
   isShowEmailVerificationPopup: boolean = false;
+  isShowPublisherOnboardingTaskPanel: boolean = false;
+  isShowPublisherOnboardingPopup: boolean = false;
   currencyCode: string;
   conditions: SummaryReportConditions = new SummaryReportConditions("", "", "", "");
   dateRangePicker: any;
@@ -84,6 +87,7 @@ export class TopComponent {
     this.isLoading = true;
     this.popupConfiguration = new PopupConfiguration();
     this.emailVerificationPopupConfiguration = new PopupConfiguration();
+    this.publisherOnboardingPopupConfiguration = new PopupConfiguration();
     this.initConditions();
     this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
     this.checkSite();
@@ -263,6 +267,27 @@ export class TopComponent {
 
   closeEmailVerificationPopup() {
       this.isShowEmailVerificationPopup = false;
+  }
+
+  openPublisherOnboardingPopup() {
+      this.isShowPublisherOnboardingPopup = true;
+      this.setPublisherOnboardingPopupConfiguration();
+  }
+
+  setPublisherOnboardingPopupConfiguration() {
+      this.publisherOnboardingPopupConfiguration.title = defaultPopupOptions.confirmationTitle;
+      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
+      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = "yes-dialog";
+      this.publisherOnboardingPopupConfiguration.actionCancellationButtonName = "no-dialog";
+      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs w30-xs';
+      this.publisherOnboardingPopupConfiguration.messageWithInnerHtml = this.localizationService.localize("Do you want to skip onboarding guides?");
+  }
+
+  confirmSkippingOfOnboardingGuide( isConfirmed: boolean ) {
+      this.isShowPublisherOnboardingPopup = false;
+      if ( isConfirmed ) {
+          this.isShowPublisherOnboardingTaskPanel = false;
+      }
   }
 }
 

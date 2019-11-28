@@ -611,5 +611,11 @@
   "PRICE_COMPARISON": "การเปรียบเทียบราคา",
   "PROMOTION_BANNER": "แบนเนอร์โปรโมชั่น",
 
-  "Customer Type": "ประเภทลูกค้า"
+  "Customer Type": "ประเภทลูกค้า",
+
+  "Register a publisher account": "ลงทะเบียนบัญชีพับลิชเชอร์",
+  "Answer 4 quick questions": "ตอบคำถาม 4 ข้อ",
+  "Apply a campaign": "สมัครแคมเปญ",
+  "Get an affiliate link": "รับลิ้งค์แอฟฟิลิเอท",
+  "Do you want to skip onboarding guides?": "คุณต้องการข้ามขั้นตอนแนะนำหรือไม่?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>"
 }
