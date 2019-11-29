@@ -31,10 +31,13 @@
               </div>
             </td>
             <td class="col-sm-2"><span class="image-logo">
-                <a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">
+                <a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details);goToStep(tutorialStep[tutorialStep.step4])" [class.layout-upper-relative]="isAvailableTutorial(tutorialStep[tutorialStep.step3])">
                   <img src="{{campaign.imageUrl || noImagePath}}">
                 </a>
-              </span></td>
+              </span>
+              <tutorial-tooltip [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.step3]"  [message]="'Tap Logo'"></tutorial-tooltip>
+              <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.step3]" [switchStatus]="switchTutorial"></tutorial-overlay>
+              </td>
             <td class="col-sm-4 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">{{campaign.name}}</a></td>
             <td class="col-sm-2 hidden-xs" [innerHtml]="campaign.defaultRewards | rewards: campaign.currency:currencyCode:('Customer Type' | translate)"></td>
             <td class="col-sm-2 hidden-xs">{{campaign.categories | itemNames}}</td>

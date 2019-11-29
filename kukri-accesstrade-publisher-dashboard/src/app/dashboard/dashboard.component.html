@@ -2,18 +2,19 @@
   <!-- header -->
   <header class="site-head fixedHeader" id="site-head">
     <ul class="list-unstyled left-elems">
-      <li>
+      <li (click)="goToStep(tutorialStep[tutorialStep.step1])" [class.layout-upper-relative]="isAvailableTutorial(tutorialStep[tutorialStep.step0])">
         <a (click)="isNavigationExpanded = !isNavigationExpanded;" class="nav-trigger ion visible-xs" [class.ion-drag]="!isNavigationExpanded" [class.ion-android-close]="isNavigationExpanded"></a>
       </li>
       <!-- site-logo for mobile nav -->
       <li>
-        <div class="site-logo center visible-xs">
+        <div class="site-logo center visible-xs" [class.layout-upper-relative]="isAvailableTutorial(tutorialStep[tutorialStep.step0])">
           <a href="#/dashboard">
             <span><img src="assets/images/accesstrade_logo_white.png"  height="34" width="74"></span>
           </a>
         </div>
       </li>
       <!-- #end site-logo -->
+      <tutorial-overlay class="visible-xs" [step]="tutorialStep[tutorialStep.step0]" [switchStatus]="switchTutorial"></tutorial-overlay>
     </ul>
     <ul class="list-unstyled right-elems ng-scope ">
       <li class="floating-sidebar">
@@ -46,18 +47,22 @@
             </a>
           </li>
           <li *ngIf="hasApprovedSite" class="dropdown">
-            <a href="javascript:;" data-toggle="dropdown">
+            <a href="javascript:;" data-toggle="dropdown" (click)="goToStep(tutorialStep[tutorialStep.step2], $event)" class="bg-white" [class.layout-upper-relative]="isAvailableTutorial(tutorialStep[tutorialStep.step1])">
               <i class="ion ion-speakerphone"></i>
               <span class="text">{{"Campaigns" | translate}}</span>
               <i class="arrow ion-chevron-left"></i>
             </a>
-            <ul id="1" class="inner-drop list-unstyled">
-              <li>
+            <tutorial-tooltip [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.step1]"  [message]="'Tap CAMPAIGNS'"></tutorial-tooltip>
+            <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.step1]" [switchStatus]="switchTutorial" ></tutorial-overlay>
+            <ul id="1" class="inner-drop list-unstyled" >
+              <li class="bg-white" (click)="goToStep(tutorialStep[tutorialStep.step3])" [class.layout-upper-relative]="isAvailableTutorial(tutorialStep[tutorialStep.step2])">
                 <a routerLink="/dashboard/sites/campaigns/recommended">
                   <i class="ion ion-heart"></i>
                   {{"Recommended Campaigns" | translate}}
                 </a>
               </li>
+              <tutorial-tooltip [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.step2]"  [message]="'Tap Recommended'"></tutorial-tooltip>
+              <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.step2]" [switchStatus]="switchTutorial" ></tutorial-overlay>
               <li>
                 <a routerLink="/dashboard/sites/campaigns/available">
                   <i class="ion ion-star"></i>

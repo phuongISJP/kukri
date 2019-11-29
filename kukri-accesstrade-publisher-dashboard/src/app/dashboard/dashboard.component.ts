@@ -4,6 +4,10 @@ import { localStorageName, siteStatus } from "../shared/constants";
 import { Site } from "../shared/models";
 import { AuthService, ErrorLogService, SiteService } from '../shared/services';
 import { CustomNavigationExpansion } from '../shared/assets/scripts/customized/custom-navigation-expansion';
+import { TutorialUtil, ScreenUtil } from '../shared/utils';
+import { tutorialStep } from "../shared/constants/tutorial";
+
+declare let $: any;
 
 @Component( {
     selector: 'body',
@@ -16,6 +20,8 @@ export class DashboardComponent {
     isFailed: boolean;
     hasApprovedSite: boolean = false;
     isNavigationExpanded: boolean = false;
+    private switchTutorial = true;
+    private tutorialStep = tutorialStep;
 
     constructor(
         private siteService: SiteService,
@@ -24,6 +30,7 @@ export class DashboardComponent {
     }
 
     ngOnInit() {
+        this.initTutorial();
         this.initiateCustomNavigationExpansion();
         localStorage[localStorageName.canShowNoActiveSitePopup] = Number( true );
         this.errorLogService.commitAvailableErrorLog();
@@ -72,4 +79,30 @@ export class DashboardComponent {
     initiateCustomNavigationExpansion() {
         new CustomNavigationExpansion();
     }
+
+    initTutorial() {
+        TutorialUtil.activateTutorial();
+        if ( ScreenUtil.isSmartPhoneWidth() ) {
+            TutorialUtil.setCurrentStep( this.tutorialStep[this.tutorialStep.step0] );
+        } else {
+            TutorialUtil.setCurrentStep( this.tutorialStep[this.tutorialStep.step1] );
+        }
+    }
+
+    goToStep( step: string, event: {} = {} ) {
+        this.switchTutorial = !this.switchTutorial;
+        if ( !this.isSubMenuExtended( event ) ) {
+            TutorialUtil.setCurrentStep( step );
+        }
+        console.log(step)
+    }
+
+    isSubMenuExtended( event ) {
+        return $( event.target ).closest( '.dropdown' ).hasClass( 'open' );
+    }
+
+    isAvailableTutorial( step: string ): boolean {
+        return TutorialUtil.isTutorialAvailable( step );
+    }
+    
 }

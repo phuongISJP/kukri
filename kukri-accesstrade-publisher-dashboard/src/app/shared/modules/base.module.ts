@@ -7,6 +7,8 @@ import { LoaderModule } from './loader.module';
 import { PopupModule } from './popup.module';
 import { PaginationModule } from './pagination.module';
 import { AlertModule } from './alert.module';
+import { TutorialOverlayModule } from "./tutorial-overlay.module";
+import { TutorialTooltipModule } from "./tutorial-tooltip.module";
 
 @NgModule({
     exports: [
@@ -17,7 +19,9 @@ import { AlertModule } from './alert.module';
         LoaderModule,
         PopupModule,
         PaginationModule,
-        AlertModule
+        AlertModule,
+        TutorialOverlayModule,
+        TutorialTooltipModule
     ]
 })
 

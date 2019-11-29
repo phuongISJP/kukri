@@ -2,10 +2,14 @@ import {
     CampaignTabService,
     CountryService
 } from '../../../../shared/services';
+import { TutorialUtil } from '../../../../shared/utils';
+import { tutorialStep } from "../../../../shared/constants/tutorial";
 
 export class CampaignSearchBaseComponent {
     currencyCode: string;
     noImagePath = 'assets/images/no-image.png';
+    private switchTutorial = true;
+    private tutorialStep = tutorialStep;
 
     constructor( protected campaignTabService: CampaignTabService, protected countryService: CountryService ) {
     }
@@ -22,5 +26,24 @@ export class CampaignSearchBaseComponent {
                 this.currencyCode = currency;
             }
         );
+    }
+    
+    ngDoCheck() {
+        if ( TutorialUtil.isTutorialAvailable( this.tutorialStep[this.tutorialStep.step3] ) ) {
+            this.doSwitchTutorial();
+        }
+    }
+
+    isAvailableTutorial( step: string ): boolean {
+        return TutorialUtil.isTutorialAvailable( step );
+    }
+
+    goToStep( step: string ) {
+        this.doSwitchTutorial();
+        TutorialUtil.setCurrentStep( step );
+    }
+
+    doSwitchTutorial() {
+        this.switchTutorial = !this.switchTutorial;
     }
 }

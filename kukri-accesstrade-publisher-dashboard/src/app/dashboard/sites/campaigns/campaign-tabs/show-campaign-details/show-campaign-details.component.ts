@@ -11,6 +11,8 @@ import {
     ResponseStatusCodes,
     selfConversionRestriction
 } from '../../../../../shared/constants';
+import { TutorialUtil, ScreenUtil } from '../../../../../shared/utils';
+import { tutorialStep } from "../../../../../shared/constants/tutorial";
 
 @Component( {
     templateUrl: 'show-campaign-details.component.html'
@@ -32,6 +34,8 @@ export class ShowCampaignDetailsComponent {
     quickLinkUrl: string;
     alertFailSwitch: boolean;
     alertCopiedSwitch: boolean;
+    private switchTutorial = true;
+    private tutorialStep = tutorialStep;
 
     constructor( private campaignService: CampaignService, private siteService: SiteService,
             private localStorageService: LocalStorageService, private countryService: CountryService,
@@ -153,12 +157,26 @@ export class ShowCampaignDetailsComponent {
             this.showFailedAlert();
         }
     }
-
+    
     showFailedAlert(){
         this.alertFailSwitch = !this.alertFailSwitch;
     }
 
     showCopiedAlert(){
         this.alertCopiedSwitch = !this.alertCopiedSwitch;
+    }
+    
+    goToStep( step: string, event: {} = {} ) {
+        this.switchTutorial = !this.switchTutorial;
+        console.log(step)
+    }
+
+    isAvailableTutorial( step: string ): boolean {
+        return TutorialUtil.isTutorialAvailable( step );
+    }
+    
+
+    endTutorial() {
+        TutorialUtil.disableTutorial();
     }
 }

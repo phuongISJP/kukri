@@ -5,8 +5,11 @@
 <form *ngIf="campaign" role="form" class="form-horizontal ng-pristine ng-valid">
   <div class="form-group display-only">
     <div class="col-md-12 text-center buttons-xs">
-      <button class="btn btn-success w90-xs" type="button" (click)="showConfirmationBeforeApplying()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}</button>
-    </div>
+      <button class="btn btn-success w90-xs" type="button" (click)="showConfirmationBeforeApplying();goToStep(tutorialStep[tutorialStep.step5]); endTutorial();" [class.layout-upper-relative]="isAvailableTutorial(tutorialStep[tutorialStep.step4])" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}
+      </button>
+      <tutorial-tooltip [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.step4]"  [message]="'Tap apply'"></tutorial-tooltip>
+      <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.step4]" [switchStatus]="switchTutorial"></tutorial-overlay>
+   </div>
   </div>
   <div class="form-group display-only">
     <label class="col-md-2 control-label">{{"Campaign Name" | translate}}</label>
