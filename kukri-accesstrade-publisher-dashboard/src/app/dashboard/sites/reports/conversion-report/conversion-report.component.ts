@@ -43,10 +43,11 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     currentPageSize: number = 10;
     currentPage: number = 1;
     currentPageData:ConversionReport[];
-    totalItems: number = 0;
+    totalConversions: number = 0;
     firstText: string = 'First';
     lastText: string = 'Last';
     indexPrefix: string = 'indexPrefix';
+    totalReward: number = 0;
 
     constructor(
             creativeService: CreativeService,
@@ -83,9 +84,12 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             (conversionReports: ConversionReport[]) => {
                 localStorage.setItem(localStorageName.conversionReport, JSON.stringify(this.conditions));
                 this.conversionReports = conversionReports;
-                this.totalItems = this.conversionReports.length;
-                this.setPage(1);
+                this.totalConversions = this.conversionReports.length;
+                this.setPage( 1 );
                 this.isLoading = false;
+                this.calculateTotalReward();
+                console.log( "total conversion: ", this.totalConversions );
+                console.log( "total reward: ", this.totalReward );
             },
             error => {
                 this.isFailed = true;
@@ -169,6 +173,10 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         return [exportHeaders, exportHeaderLabels];
     }
 
+    calculateTotalReward() {
+        this.totalReward = this.conversionReports.map( conversion => conversion.reward ).reduce( ( a, b ) => a + b, 0 );
+    }
+
     changePendingStatusToAll() {
         if ( this.conditions.selectedConversionStatus == this.conversionStatus.pending ) {
             this.conditions.selectedConversionStatus = this.conversionStatus.all;
@@ -194,5 +202,4 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     public pageChanged( event: any ): void {
         this.setPage( event.currentPage );
     };
-
 }

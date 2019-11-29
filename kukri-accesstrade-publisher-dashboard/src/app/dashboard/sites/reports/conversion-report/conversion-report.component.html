@@ -64,9 +64,9 @@
         <div class="report-controller-container" *ngIf="currentPageData && currentPageData.length > 0" >
             <div class="page-size-controller">
                 <ul class="list-unstyled right-elems ng-scope label-inline-block ">
-                    <li  class="floating-sidebar dropdown">
+                    <li  class="floating-sidebar dropdown" >
                         <button title="Change language" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="btn dropdown-toggle">
-                            {{"Page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentPageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
+                            {{"Page size" | translate}}: <span class="text" aria-haspopup="true" aria-expanded="true"> {{currentPageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
                         </button>
                         <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"  >
                             <li>
@@ -141,7 +141,7 @@
               </tbody>
               <tr >
                   <td colspan="8">
-                      <ng-pagination [totalItems]="totalItems"
+                      <ng-pagination [totalItems]="totalConversions"
                                      [maxSize]="currentPageSize"
                                      (pageChanged)="pageChanged($event)"
                                      first-text="{{ firstText | translate }}"
