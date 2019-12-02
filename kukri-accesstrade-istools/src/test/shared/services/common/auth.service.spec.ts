@@ -73,8 +73,7 @@ describe( 'AuthService Test', () => {
         let id = 'id';
         let authorization = 'authorization';
         let expectedJson = { accountId: 'ai', userUid: 'uu', secretKey: 'sk' };
-        let responseMock = new HttpResponse( { body: expectedJson });
-        spyOn( http, 'get' ).and.returnValue( of( responseMock ) );
+        spyOn( http, 'get' ).and.returnValue( of( expectedJson ) );
 
         // when
         let actual = underTest.authenticate( id, authorization );

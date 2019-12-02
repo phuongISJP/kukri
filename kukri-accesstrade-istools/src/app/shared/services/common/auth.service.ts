@@ -62,10 +62,10 @@ export class AuthService {
             && localStorage.getItem( localStorageName.secretKey ) != null;
     }
     
-    private saveAuthInfo( response: HttpResponse<any> ): any {
-        localStorage.setItem( localStorageName.accountId, response.body.accountId );
-        localStorage.setItem( localStorageName.userUid, response.body.userUid );
-        localStorage.setItem( localStorageName.secretKey, response.body.secretKey );
+    private saveAuthInfo( response: any ): any {
+        localStorage.setItem( localStorageName.accountId, response.accountId );
+        localStorage.setItem( localStorageName.userUid, response.userUid );
+        localStorage.setItem( localStorageName.secretKey, response.secretKey );
 
         return '';
     }
