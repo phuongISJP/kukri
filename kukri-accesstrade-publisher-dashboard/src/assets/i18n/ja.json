@@ -244,6 +244,7 @@
   "VERIFY": "トランザクションID",
   "CONFIRMED_DATE": "確定日時",
   "ACTION_ID": "アクションID",
+  "CUSTOMER_TYPE": "顧客タイプ",
 
   "__SHOW SITE__": "show-site.component.html",
   "Category": "カテゴリ",

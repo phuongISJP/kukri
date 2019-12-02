@@ -232,6 +232,7 @@
   "VERIFY": "Mã giao dịch",
   "CONFIRMED_DATE": "Thời gian xác nhận",
   "ACTION_ID": "Mã hành động",
+  "CUSTOMER_TYPE": "Loại khách hàng",
 
   "__SHOW POSTBACK__": "show-postback.component.html",
   "Postback Settings": "Cấu hình của Postback",

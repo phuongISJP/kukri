@@ -232,6 +232,7 @@
   "VERIFY": "Id Transaksi",
   "CONFIRMED_DATE": "Waktu Konfirmasi",
   "ACTION_ID": "Action ID",
+  "CUSTOMER_TYPE": "Tipe Konsumen",
 
   "__SHOW POSTBACK__": "show-postback.component.html",
   "Postback Settings": "Seting Postback",

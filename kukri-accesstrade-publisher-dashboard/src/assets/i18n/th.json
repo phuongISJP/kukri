@@ -244,6 +244,7 @@
   "VERIFY": "Transaction ID",
   "CONFIRMED_DATE": "เวลาการอนุมัติ",
   "ACTION_ID": "Action ID",
+  "CUSTOMER_TYPE": "ประเภทลูกค้า",
 
   "__SHOW SITE__": "show-site.component.html",
   "Category": "ประเภท",
