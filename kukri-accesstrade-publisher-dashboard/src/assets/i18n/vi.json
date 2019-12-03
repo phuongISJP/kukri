@@ -291,6 +291,7 @@
   "Total Amount":"Tổng hoa hồng",
   "WHT":"Thuế khấu trừ",
   "VAT":"Thuế VAT",
+  "Invoice No.":"Số hóa đơn",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Affiliated Campaigns",

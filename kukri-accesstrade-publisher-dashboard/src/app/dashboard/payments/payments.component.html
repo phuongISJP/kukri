@@ -35,7 +35,7 @@
                           </th>
                           <th class="text-right">{{"Month" | translate}}</th>
                           <th class="text-right">{{"Reward" | translate}}</th>
-                          <th class="text-right">{{"Unpaid Amount" | translate}}</th>
+                          <th class="text-left">{{"Invoice No." | translate}}</th>
                           <th class="text-right">{{"Total Amount" | translate}}</th>
                           <th class="text-right">{{"VAT" | translate}}</th>
                           <th class="text-right">{{"WHT" | translate}}</th>
@@ -57,7 +57,7 @@
                           </td>
                           <td align="right">{{payment.rewardApprovedMonth | date: datePipeMonthFormat}}</td>
                           <td align="right">{{payment.amount | thousandsSeparator}}</td>
-                          <td align="right">{{payment.unpaidAmount | thousandsSeparator}}</td>
+                          <td align="left">{{payment.invoiceNo}}</td>
                           <td align="right">{{payment.totalAmount | thousandsSeparator}}</td>
                           <td align="right">{{payment.vat | thousandsSeparator}}</td>
                           <td align="right">{{payment.wht | thousandsSeparator}}</td>
