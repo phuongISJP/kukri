@@ -54,8 +54,42 @@
                             </label>
                           </div>
                         </div>
-                        <div class="col-md-1 control-label mt20-xs">
+                        <div class="col-xs-12 mt20 no-padding">
+                            <label class="col-md-1 control-label">Invoice No.</label>
+                            <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                                <input type="text" autocomplete="off" spellcheck="false" class="form-control" name="invoiceNumber" [(ngModel)]="conditions.invoiceKey"/>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-md-10 control-label mt20-xs text-right">
                             <button class="btn btn-success w100-xs" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6" *ngIf="totalConversions">
+                        <div class="panel panel-default mb20 mini-box panel-hovered">
+                            <div class="panel-body">
+                                <div class="clearfix">
+                                    <div class="info left">
+                                        <h4 class="mt0 text-success text-bold">{{totalConversions}}</h4>
+                                        <h5 class="text-light mb0">Conversions</h5>
+                                    </div>
+                                    <div class="right ion ion-android-checkmark-circle icon icon-success"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6" *ngIf="totalReward">
+                        <div class="panel panel-default mb20 mini-box panel-hovered">
+                            <div class="panel-body">
+                                <div class="clearfix">
+                                    <div class="info left">
+                                        <h4 class="mt0 text-primary text-bold">{{totalReward | currency : currencyCode }}</h4>
+                                        <h5 class="text-light mb0">Reward</h5>
+                                    </div>
+                                    <div class="right ion ion-cash icon icon-primary"></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -144,6 +144,10 @@ export class ReportService {
             parameters.push( `campaignId=${conditions.selectedCampaignId}` );
         }
 
+        if ( conditions.invoiceKey ) {
+            parameters.push( `invoiceId=${conditions.invoiceKey}` );
+        }
+
         return this.apiService.getData(`/v1/publishers/me/reports/conversion?${parameters.join( apiParamSeparator )}`);
     }
 

@@ -1,34 +1,29 @@
-import {Component} from '@angular/core';
+import { Component } from '@angular/core';
 import {
-    localStorageName,
-    defaultPeriodForDailyReport,
-    periodBase,
     conversionStatus,
+    defaultPeriodForDailyReport,
+    exportConversionHeaderKeys,
     exportFileLocalizationNames,
-    periodExportLocalizationNames,
     fixedExportHeaderLabels,
     fixedExportHeaders,
-    exportConversionHeaderKeys
+    localStorageName,
+    periodBase,
+    periodExportLocalizationNames
 } from '../../../../shared/constants';
 import {
-    ReportService,
-    CreativeService,
     CampaignService,
-    SiteService,
+    CountryService,
+    CreativeService,
     DateRangePickerService,
-    MomentService,
-    LocalizationService,
     FileService,
-    CountryService
+    GoogleChartsService,
+    LocalizationService,
+    MomentService,
+    ReportService,
+    SiteService
 } from '../../../../shared/services';
-import {
-    ConversionReportConditions,
-    ConversionReport,
-    Item
-} from '../../../../shared/models';
-import {DateBasedReportComponent} from '../date-based-report.component';
-import {TranslateService} from 'ng2-translate';
-import { GoogleChartsService } from "../../../../shared/services/common/google-charts.service";
+import { ConversionReport, ConversionReportConditions } from '../../../../shared/models';
+import { DateBasedReportComponent } from '../date-based-report.component';
 
 @Component({
     templateUrl: 'conversion-report.component.html'
@@ -48,6 +43,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     lastText: string = 'Last';
     indexPrefix: string = 'indexPrefix';
     totalReward: number = 0;
+    currencyCode: string = '';
 
     constructor(
             creativeService: CreativeService,
@@ -69,6 +65,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.loadCampaigns();
         this.loadZoneId();
+        this.setCurrency();
     }
 
     initConditions() {
@@ -80,16 +77,14 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     showReport() {
         this.isLoading = true;
         this.isFailed = false;
-        this.reportService.getConversionReport(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
-            (conversionReports: ConversionReport[]) => {
-                localStorage.setItem(localStorageName.conversionReport, JSON.stringify(this.conditions));
+        this.reportService.getConversionReport( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
+            ( conversionReports: ConversionReport[] ) => {
+                localStorage.setItem( localStorageName.conversionReport, JSON.stringify( this.conditions ) );
                 this.conversionReports = conversionReports;
                 this.totalConversions = this.conversionReports.length;
                 this.setPage( 1 );
                 this.isLoading = false;
                 this.calculateTotalReward();
-                console.log( "total conversion: ", this.totalConversions );
-                console.log( "total reward: ", this.totalReward );
             },
             error => {
                 this.isFailed = true;
@@ -197,6 +192,14 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         let endPoint: number = this.currentPage * this.currentPageSize;
         this.currentPageData = null;
         this.currentPageData = this.conversionReports.slice( endPoint - this.currentPageSize, endPoint );
+    }
+
+    setCurrency() {
+        this.countryService.getCurrency().subscribe(
+            ( currency: string ) => {
+                this.currencyCode = currency;
+            }
+        );
     }
 
     public pageChanged( event: any ): void {
