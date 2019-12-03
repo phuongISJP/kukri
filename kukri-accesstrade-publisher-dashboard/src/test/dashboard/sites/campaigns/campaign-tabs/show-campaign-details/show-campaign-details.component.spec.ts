@@ -12,6 +12,11 @@ import {
     affiliationStatus
 } from '../../../../../../app';
 import { Assert } from '../../../../../assert';
+import { Router } from '@angular/router';
+
+class MockRouter {
+    navigate(): void { }
+}
 
 class MockLocalStorageService {
     getStringItem( key: string ): string | null {
@@ -46,6 +51,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
     const mockSiteService = new MockSiteService();
     const mockCountryService = new MockCountryService();
     const mockCreativeService = new MockCreativeService();
+    const mockRouter = new MockRouter();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -54,23 +60,26 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: CreativeService, useValue: mockCreativeService }
+                { provide: CreativeService, useValue: mockCreativeService },
+                { provide: Router, useValue: mockRouter }
             ]
         } );
     } );
 
-    beforeEach( inject( [ CampaignService, SiteService, LocalStorageService, CountryService , CreativeService ],
+    beforeEach( inject( [ CampaignService, SiteService, LocalStorageService, CountryService , CreativeService , Router],
         ( campaignService: CampaignService,
             siteService: SiteService,
             localStorageService: LocalStorageService,
             countryService: CountryService,
-            creativeService: CreativeService) => {
+            creativeService: CreativeService,
+            router: Router) => {
             underTest = new ShowCampaignDetailsComponent(
                     campaignService,
                     siteService,
                     localStorageService,
                     countryService,
-                    creativeService);
+                    creativeService,
+                    router);
         } ) );
 
     it( 'Method ngOnInit SHOULD set campaign details and display description WHEN not occurred error', () => {

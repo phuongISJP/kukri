@@ -191,7 +191,7 @@ export class ShowCampaignDetailsComponent {
         if ( isApplied && TutorialUtil.isTutorialActivated() ) {
             this.isFirstCampaign = true;
         }
-        TutorialUtil.disableTutorial();
+        TutorialUtil.endTutorial();
     }
 
     showFirstCampaignMessage(): void {
@@ -199,10 +199,9 @@ export class ShowCampaignDetailsComponent {
             this.firstCampaignAffiliationPopupConfiguration = new PopupConfiguration();
             this.firstCampaignAffiliationPopupConfiguration.title = defaultPopupOptions.infoTitle;
             this.firstCampaignAffiliationPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
-            this.firstCampaignAffiliationPopupConfiguration.message = "Congratulations! You have been affiliated with your first campaign.";
-            this.firstCampaignAffiliationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs w30-xs'
+            this.firstCampaignAffiliationPopupConfiguration.message = "Congratulations! You have been affiliated with your first campaign";
+            this.firstCampaignAffiliationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs'
             this.isfirstCampaignAffiliationPopupAllowed = true;
-            this.isLoading = false;
         }
     }
 

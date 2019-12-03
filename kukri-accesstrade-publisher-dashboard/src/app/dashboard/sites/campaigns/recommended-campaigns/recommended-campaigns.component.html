@@ -31,7 +31,7 @@
               </div>
             </td>
             <td class="col-sm-2"><span class="image-logo bg-white">
-                <a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details);goToStep(tutorialStep[tutorialStep.tapApply])" [class.layout-upper-relative]="isAvailableTutorial(tutorialStep[tutorialStep.tapLogo])">
+                <a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details);goToStep(tutorialStep[tutorialStep.tapApply])" [class.layout-upper-relative]="first && isAvailableTutorial(tutorialStep[tutorialStep.tapLogo])">
                   <img src="{{campaign.imageUrl || noImagePath}}">
                 </a>
               </span>
