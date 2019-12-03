@@ -233,6 +233,7 @@
   "VERIFY": "Transaction ID",
   "CONFIRMED_DATE": "Confirmation Time",
   "ACTION_ID": "Action ID",
+  "CUSTOMER_TYPE": "Customer Type",
 
   "__SHOW POSTBACK__": "show-postback.component.html",
   "Postback Settings": "Postback Settings",
