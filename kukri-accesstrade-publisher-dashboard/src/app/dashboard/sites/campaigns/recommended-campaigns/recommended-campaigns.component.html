@@ -21,7 +21,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let campaign of campaigns | campaignFilter :keyword">
+          <tr *ngFor="let campaign of campaigns | campaignFilter :keyword; let first = first">
             <td class="col-sm-2">
               <div class="ui-checkbox ui-checkbox-success ui-checkbox-center">
                 <label class="center">
@@ -35,8 +35,8 @@
                   <img src="{{campaign.imageUrl || noImagePath}}">
                 </a>
               </span>
-              <tutorial-tooltip [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapLogo]"  [message]="'Tap the logo of a campaign' | translate "></tutorial-tooltip>
-              <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapLogo]" [switchStatus]="switchTutorial"></tutorial-overlay>
+              <tutorial-tooltip *ngIf="first" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapLogo]"  [message]="'Tap the logo of a campaign 123' | translate "></tutorial-tooltip>
+              <tutorial-overlay *ngIf="first" class="keep-open" [step]="tutorialStep[tutorialStep.tapLogo]" [switchStatus]="switchTutorial"></tutorial-overlay>
               </td>
             <td class="col-sm-4 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">{{campaign.name}}</a></td>
             <td class="col-sm-2 hidden-xs" [innerHtml]="campaign.defaultRewards | rewards: campaign.currency:currencyCode:('Customer Type' | translate)"></td>
