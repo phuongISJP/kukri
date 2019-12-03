@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
+import { PublisherAccountService } from '../../../shared/services';
+import { onboardingStatus } from "../../../shared/constants";
 
 @Component( {
     templateUrl: 'explore-with-us.component.html'
@@ -7,10 +9,16 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 export class ExploreWithUsComponent {
 
-    constructor( private route: ActivatedRoute,
+    constructor( private publisherAccountService: PublisherAccountService,
             private router: Router) { }
 
     tryOut() {
-        this.router.navigate( [ '/dashboard' ] );
+        this.publisherAccountService.updateOnboardingStatus( onboardingStatus.getAffiliateLink ).subscribe(
+            ( isOnboardingStatusUpdated ) => {
+                if ( isOnboardingStatusUpdated ) {
+                    this.router.navigate( ['/dashboard'] );
+                }
+            }
+        );
     }
 }

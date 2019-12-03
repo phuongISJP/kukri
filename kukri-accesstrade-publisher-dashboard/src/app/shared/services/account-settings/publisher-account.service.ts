@@ -28,4 +28,12 @@ export class PublisherAccountService {
     isAccountActivated(): Observable<boolean> {
         return this.apiService.getData( '/v1/publishers/me/account/is-activated' );
     }
+
+    getOnboardingStatus(): Observable<String> {
+        return this.apiService.getPlainText( '/v1/publishers/me/account/onboarding-status' );
+    }
+
+    updateOnboardingStatus( onboardingStatus: String ): Observable<boolean> {
+        return this.apiService.putDataAndExtractResult( '/v1/publishers/me/account/onboarding-status/update', onboardingStatus );
+    }
 }
