@@ -124,13 +124,14 @@
   "OTHER": "Other",
   "WONT_RUN": "Won't Run",
 
-  "PORTAL": "PORTAL",
-  "BLOG": "BLOG",
-  "POINT": "POINT",
-  "SEARCH_ENGINE": "SEARCH_ENGINE",
-  "COMMUNITY": "COMMUNITY",
-  "SOCIAL_NETWORKING": "SOCIAL_NETWORKING",
-  "FORUM_SITE": "FORUM_SITE",
-  "VOUCHER_SITE": "VOUCHER_SITE",
+  "PORTAL": "Portal",
+  "BLOG": "Blog",
+  "REWARD_POINT": "Reward Point",
+  "SEARCH_ENGINE": "Search Engine",
+  "COMMUNITY": "Community",
+  "SOCIAL_NETWORK": "Social Network",
+  "FORUM": "Forum",
+  "COUPON": "Coupon",
+  "CASHBACK": "Cashback",
   "TOTAL": "TOTAL"
 }

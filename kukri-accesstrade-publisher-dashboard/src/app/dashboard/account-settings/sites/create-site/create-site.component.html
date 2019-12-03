@@ -26,6 +26,7 @@
                     <label class="col-md-2 control-label">{{"Type" | translate}}</label>
                     <div class="col-md-4">
                         <single-selector name="siteType" [hasChildren]="hasSiteTypeChildren" [selectedItem]="selectedType" [itemGroups]="siteTypeGroups" (onItemChanged)="onTypeChanged($event)"></single-selector>
+                        <p *ngIf="selectedType.name === 'EMPTY'" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                     </div>
                 </div>
                 <div class="form-group">
