@@ -620,11 +620,19 @@
   "Get an affiliate link": "Get an affiliate link",
   "Do you want to skip onboarding guides?": "Do you want to skip onboarding guides?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>",
   
-   "Tap menu icon": "Tap menu icon.",
-  "Tap CAMPAIGNS": "Tap \"CAMPAIGNS\".",
-  "Tap Recommended": "Tap \"Recommended\".",
-  "Tap the logo of a campaign": "Tap the logo of a campaign .",
-  "Confirm campaign details and tap the button to apply": "Confirm campaign details and tap the button to apply.",
-  "Tap yes if you have read and accepted all promotion conditions": "Tap \"yes\" if you have read and accepted all promotion conditions."
-          
+  "Tap menu icon": "Tap menu icon",
+  "Tap CAMPAIGNS": "Tap \"CAMPAIGNS\"",
+  "Tap Recommended": "Tap \"Recommended\"",
+  "Tap the logo of a campaign": "Tap the logo of a campaign",
+  "Confirm campaign details and tap the button to apply": "Confirm campaign details and tap the button to apply",
+  "Tap yes if you have read and accepted all promotion conditions": "Tap \"yes\" if you have read and accepted all promotion conditions",
+
+  "Click CAMPAIGNS": "Click \"CAMPAIGNS\"",
+  "Click Recommended": "Click \"Recommended\"",
+  "Click the logo of a campaign": "Click the logo of a campaign",
+  "Confirm campaign details and Click the button to apply": "Confirm campaign details and Click the button to apply",
+  "Click yes if you have read and accepted all promotion conditions": "Click \"yes\" if you have read and accepted all promotion conditions",
+
+  "Congratulations! You have been affiliated with your first campaign.": "Congratulations! You have been affiliated with your first campaign"
+
 }

@@ -618,5 +618,21 @@
   "Answer 4 quick questions": "Trả lời 4 câu hỏi nhanh",
   "Apply a campaign": "Đăng ký 1 campaign",
   "Get an affiliate link": "Lấy 1 affiate link",
-  "Do you want to skip onboarding guides?": "có phải muốn bỏ qua các bước hướng dẫn không?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>"
+  "Do you want to skip onboarding guides?": "có phải muốn bỏ qua các bước hướng dẫn không?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>",
+    
+  "Tap menu icon": "Nhấn vào biếu tượng Menu",
+  "Tap CAMPAIGNS": "Nhấn vào \"Chiến dịch\"",
+  "Tap Recommended": "Nhấn vào \"Đề xuất\"",
+  "Tap the logo of a campaign": "Nhấn vào logo của campaign",
+  "Confirm campaign details and tap the button to apply": "Xác nhận thông tin của campaign và nhấn nút Đăng ký",
+  "Tap yes if you have read and accepted all promotion conditions": "Nhấn \"Có\" nếu bạn đã đọc và chấp nhận tất cả điều kiện của campaign",
+
+  "Click CAMPAIGNS": "Nhấp vào \"Chiến dịch\"",
+  "Click Recommended": "Nhấp vào \"Đề xuất\"",
+  "Click the logo of a campaign": "Nhấp vào logo của campaign",
+  "Confirm campaign details and Click the button to apply": "Xác nhận thông tin của campaign và nhấp nút Đăng ký",
+  "Click yes if you have read and accepted all promotion conditions": "Nhấp \"Có\" nếu bạn đã đọc và chấp nhận tất cả điều kiện của campaign",
+
+  "Congratulations! You have been affiliated with your first campaign.": "Chúc mừng! Bạn đã được liên kết với campaign đầu tiên"
+  
 }

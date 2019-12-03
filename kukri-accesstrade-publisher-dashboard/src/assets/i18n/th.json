@@ -617,5 +617,21 @@
   "Answer 4 quick questions": "ตอบคำถาม 4 ข้อ",
   "Apply a campaign": "สมัครแคมเปญ",
   "Get an affiliate link": "รับลิ้งค์แอฟฟิลิเอท",
-  "Do you want to skip onboarding guides?": "คุณต้องการข้ามขั้นตอนแนะนำหรือไม่?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>"
+  "Do you want to skip onboarding guides?": "คุณต้องการข้ามขั้นตอนแนะนำหรือไม่?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>",
+  
+  "Tap menu icon": "กดไอคอนเมนู",
+  "Tap CAMPAIGNS": "กด  \"แคมเปญ\"",
+  "Tap Recommended": "กด \"แคมเปญแนะนำ\"",
+  "Tap the logo of a campaign": "กดที่โลโก้ของแคมเปญ",
+  "Confirm campaign details and tap the button to apply": "ยืนยันรายละเอียดแคมเปญและกดปุ่มเพื่อสมัคร",
+  "Tap yes if you have read and accepted all promotion conditions": "คลิก \"ใช่\" หากคุณได้อ่านและยอมรับทุกเงื่อนไขของโปรโมชั่นเรียบร้อยแล้ว",
+
+  "Click CAMPAIGNS": "คลิกที่ \"แคมเปญ\"",
+  "Click Recommended": "คลิกที่ \"แคมเปญแนะนำ\"",
+  "Click the logo of a campaign": "คลิกที่โลโก้ของแคมเปญ",
+  "Confirm campaign details and Click the button to apply": "ยืนยันรายละเอียดแคมเปญและคลิกปุ่มเพื่อสมัคร",
+  "Click yes if you have read and accepted all promotion conditions": "กด \"ใช่\" หากคุณได้อ่านและยอมรับทุกเงื่อนไขของโปรโมชั่นเรียบร้อยแล้ว",
+
+  "Congratulations! You have been affiliated with your first campaign.": "ยินดีด้วย! คุณได้ทำแอฟฟิลิเอทกับแคมเปญแรกของคุณเรียบร้อยแล้ว"
+  
 }

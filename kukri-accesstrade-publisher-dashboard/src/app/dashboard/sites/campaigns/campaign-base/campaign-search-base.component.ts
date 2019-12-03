@@ -27,16 +27,17 @@ export class CampaignSearchBaseComponent {
             }
         );
     }
-    
+
     ngDoCheck() {
         if ( TutorialUtil.isTutorialAvailable( this.tutorialStep[this.tutorialStep.tapLogo] ) ) {
             this.doSwitchTutorial();
         }
     }
-    
+
     isAvailableTutorial( step: string ): boolean {
         return TutorialUtil.isTutorialAvailable( step );
     }
+
     goToStep( step: string ) {
         this.doSwitchTutorial();
         TutorialUtil.setCurrentStep( step );

@@ -104,5 +104,5 @@ export class DashboardComponent {
     isAvailableTutorial( step: string ): boolean {
         return TutorialUtil.isTutorialAvailable( step );
     }
-    
+
 }

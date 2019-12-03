@@ -13,6 +13,7 @@ import {
 } from '../../../../../shared/constants';
 import { TutorialUtil, ScreenUtil } from '../../../../../shared/utils';
 import { tutorialStep } from "../../../../../shared/constants/tutorial";
+import { Router } from '@angular/router';
 
 @Component( {
     templateUrl: 'show-campaign-details.component.html'
@@ -21,7 +22,6 @@ import { tutorialStep } from "../../../../../shared/constants/tutorial";
 export class ShowCampaignDetailsComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
-    isFirstCampaign: boolean = false;
     isApplied: boolean;
     campaignId: number;
     campaign: Campaign;
@@ -30,19 +30,20 @@ export class ShowCampaignDetailsComponent {
     budgetType: any = budgetType;
     responseMessage: string;
     isApplicationConfirmationPopupAllowed: boolean;
-    isfirstCampaignAffiliationPopupAllowed: boolean;
     applicationConfirmationPopupConfiguration: PopupConfiguration;
     currencyCode: string;
     quickLinkUrl: string;
     alertFailSwitch: boolean;
     alertCopiedSwitch: boolean;
     firstCampaignAffiliationPopupConfiguration: PopupConfiguration;
-    private switchTutorial = true;
-    private tutorialStep = tutorialStep;
+    isfirstCampaignAffiliationPopupAllowed: boolean;
+    isFirstCampaign: boolean = false;
+    switchTutorial = true;
+    tutorialStep = tutorialStep;
 
     constructor( private campaignService: CampaignService, private siteService: SiteService,
             private localStorageService: LocalStorageService, private countryService: CountryService,
-            private creativeService: CreativeService) {
+            private creativeService: CreativeService, private router: Router) {
     }
 
     ngOnInit() {
@@ -70,6 +71,7 @@ export class ShowCampaignDetailsComponent {
                             this.isLoading = false;
                         });
                 }
+                this.showFirstCampaignMessage();
             }, error => {
                 this.isFailed = true;
                 this.isLoading = false;
@@ -99,7 +101,7 @@ export class ShowCampaignDetailsComponent {
             ( responseStatus: number ) => {
                 if ( responseStatus ) {
                     this.setMessageAfterApplyCampaign(responseStatus);
-                    this.showFirstCampaignMessage();
+                    this.ngOnInit();
                 } else {
                     this.responseMessage = ResponseMessageAfterApplyCampaign.unknown;
                     this.isFailed = true;
@@ -137,11 +139,6 @@ export class ShowCampaignDetailsComponent {
         }
     }
 
-    handlefirstCampaignAffiliationPopupResult( isConfirmed: boolean ): void {
-        this.isfirstCampaignAffiliationPopupAllowed = false;
-        this.ngOnInit();
-    }
-
     getDisplayDescription( description: string, englishDescription: string ): string {
         return ( ( description && this.getLocalCountryCode().toLowerCase() ==
             this.localStorageService.getStringItem(
@@ -176,8 +173,8 @@ export class ShowCampaignDetailsComponent {
     showCopiedAlert(){
         this.alertCopiedSwitch = !this.alertCopiedSwitch;
     }
-    
-    goToStep( step: string, event: {} = {} ) {
+
+    goToStep( step: string) {
         this.doSwitchTutorial();
         TutorialUtil.setCurrentStep( step );
     }
@@ -185,11 +182,11 @@ export class ShowCampaignDetailsComponent {
     isAvailableTutorial( step: string ): boolean {
         return TutorialUtil.isTutorialAvailable( step );
     }
-    
+
     doSwitchTutorial() {
         this.switchTutorial = !this.switchTutorial;
     }
-    
+
     endTutorial(isApplied: boolean) {
         if ( isApplied && TutorialUtil.isTutorialActivated() ) {
             this.isFirstCampaign = true;
@@ -206,8 +203,11 @@ export class ShowCampaignDetailsComponent {
             this.firstCampaignAffiliationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs w30-xs'
             this.isfirstCampaignAffiliationPopupAllowed = true;
             this.isLoading = false;
-        }else{
-            this.ngOnInit();
         }
+    }
+
+    handlefirstCampaignAffiliationPopupResult( isConfirmed: boolean ): void {
+        this.isfirstCampaignAffiliationPopupAllowed = false;
+        this.router.navigate( ['/dashboard'] );
     }
 }
