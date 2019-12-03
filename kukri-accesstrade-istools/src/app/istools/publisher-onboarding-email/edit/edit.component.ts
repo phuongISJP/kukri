@@ -151,5 +151,6 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
         this.formatChangePopupConfiguration.actionConfirmationButtonName = "Yes";
         this.formatChangePopupConfiguration.actionCancellationButtonName = "No";
         this.formatChangePopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs w30-xs';
+        this.formatChangePopupConfiguration.isActionConfirmationButtonLeft = false;
     }
 }
