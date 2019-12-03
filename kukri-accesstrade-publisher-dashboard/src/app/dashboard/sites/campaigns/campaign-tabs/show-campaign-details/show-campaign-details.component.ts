@@ -191,7 +191,7 @@ export class ShowCampaignDetailsComponent {
         if ( isApplied && TutorialUtil.isTutorialActivated() ) {
             this.isFirstCampaign = true;
         }
-        TutorialUtil.endTutorial();
+        TutorialUtil.endApplyCampaignTutorial();
     }
 
     showFirstCampaignMessage(): void {

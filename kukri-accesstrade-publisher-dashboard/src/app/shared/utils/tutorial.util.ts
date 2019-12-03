@@ -1,18 +1,18 @@
 
 export class TutorialUtil {
-    private static isApplyCampaignShow: boolean;
+    private static isApplyCampaignTutorialShow: boolean;
     private static step: string;
 
-    public static startTutorial(): void {
-        this.isApplyCampaignShow = true;
+    public static startApplyCampaignTutorial(): void {
+        this.isApplyCampaignTutorialShow = true;
     }
 
-    public static endTutorial(): void {
-        this.isApplyCampaignShow = false;
+    public static endApplyCampaignTutorial(): void {
+        this.isApplyCampaignTutorialShow = false;
     }
 
     public static isTutorialActivated(): boolean {
-        return this.isApplyCampaignShow;
+        return this.isApplyCampaignTutorialShow;
     }
 
     public static isTutorialAvailable( step: string ): boolean {

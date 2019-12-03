@@ -108,6 +108,6 @@ export class CampaignTabsComponent {
     close() {
         this.scrollService.enable();
         this.campaignTabService.closeTabs();
-        TutorialUtil.endTutorial();
+        TutorialUtil.endApplyCampaignTutorial();
     }
 }

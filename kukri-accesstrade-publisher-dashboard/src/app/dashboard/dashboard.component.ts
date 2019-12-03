@@ -22,7 +22,7 @@ export class DashboardComponent {
     isNavigationExpanded: boolean = false;
     switchTutorial = true;
     tutorialStep = tutorialStep;
-    isShowApplyCampaignTooltip: boolean = true;
+    isShowApplyCampaignTooltip: boolean = false;
 
     constructor(
         private siteService: SiteService,
@@ -83,7 +83,7 @@ export class DashboardComponent {
 
     initTutorial() {
         if ( this.isShowApplyCampaignTooltip ) {
-            TutorialUtil.startTutorial()
+            TutorialUtil.startApplyCampaignTutorial()
             if ( ScreenUtil.isSmartPhoneWidth() ) {
                 TutorialUtil.setCurrentStep( this.tutorialStep[this.tutorialStep.tapMenuIcon] );
             } else {
