@@ -5,10 +5,11 @@
 <form *ngIf="campaign" role="form" class="form-horizontal ng-pristine ng-valid">
   <div class="form-group display-only">
     <div class="col-md-12 text-center buttons-xs">
-      <button class="btn btn-success w90-xs" type="button" (click)="showConfirmationBeforeApplying();goToStep(tutorialStep[tutorialStep.step5]); endTutorial();" [class.layout-upper-relative]="isAvailableTutorial(tutorialStep[tutorialStep.step4])" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}
+    <div class="d-inline-block">
+      <button class="btn btn-success w90-xs" type="button" (click)="showConfirmationBeforeApplying();goToStep(tutorialStep[tutorialStep.tapYes])" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}
       </button>
-      <tutorial-tooltip [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.step4]"  [message]="'Tap apply'"></tutorial-tooltip>
-      <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.step4]" [switchStatus]="switchTutorial"></tutorial-overlay>
+      <tutorial-tooltip [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapApply]"  [message]="'Confirm campaign details and tap the button to apply' | translate "></tutorial-tooltip>
+   </div>
    </div>
   </div>
   <div class="form-group display-only">
@@ -105,9 +106,13 @@
   </div>
   <div class="form-group display-only">
     <div class="col-md-12 text-center buttons-xs">
-      <button class="btn btn-success w90-xs" type="button" (click)="showConfirmationBeforeApplying()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}</button>
+      <div class="d-inline-block">
+        <button class="btn btn-success w90-xs" type="button" (click)="showConfirmationBeforeApplying()" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}</button>
+        <tutorial-tooltip [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapApply]"  [message]="'Confirm campaign details and tap the button to apply' | translate "></tutorial-tooltip>
+      </div>
     </div>
   </div>
 </form>
 <loader [isLoaderVisible]="isLoading"></loader>
+<popup [popupConfiguration]="firstCampaignAffiliationPopupConfiguration" (confirmPopup)="handlefirstCampaignAffiliationPopupResult($event)" [isVisible]="isfirstCampaignAffiliationPopupAllowed"></popup>
 <popup [popupConfiguration]="applicationConfirmationPopupConfiguration" (confirmPopup)="handleApplicationConfirmationPopupResult($event)" [isVisible]="isApplicationConfirmationPopupAllowed"></popup>

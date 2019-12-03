@@ -81,11 +81,12 @@ export class DashboardComponent {
     }
 
     initTutorial() {
-        TutorialUtil.activateTutorial();
-        if ( ScreenUtil.isSmartPhoneWidth() ) {
-            TutorialUtil.setCurrentStep( this.tutorialStep[this.tutorialStep.step0] );
-        } else {
-            TutorialUtil.setCurrentStep( this.tutorialStep[this.tutorialStep.step1] );
+        if ( TutorialUtil.isTutorialActivated() ) {
+            if ( ScreenUtil.isSmartPhoneWidth() ) {
+                TutorialUtil.setCurrentStep( this.tutorialStep[this.tutorialStep.tapMenuIcon] );
+            } else {
+                TutorialUtil.setCurrentStep( this.tutorialStep[this.tutorialStep.tapCampaigns] );
+            }
         }
     }
 
@@ -94,7 +95,6 @@ export class DashboardComponent {
         if ( !this.isSubMenuExtended( event ) ) {
             TutorialUtil.setCurrentStep( step );
         }
-        console.log(step)
     }
 
     isSubMenuExtended( event ) {

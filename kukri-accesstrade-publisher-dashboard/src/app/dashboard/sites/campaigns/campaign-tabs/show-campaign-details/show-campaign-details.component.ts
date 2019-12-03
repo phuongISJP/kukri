@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Response } from "@angular/http";
 import { env } from '../../../../../../environments/environment';
-import { localStorageName } from "../../../../../shared/constants/";
+import { localStorageName, defaultPopupOptions, defaultPopupActionsButtonName } from "../../../../../shared/constants/";
 import { Campaign, PopupConfiguration, QuickLink } from '../../../../../shared/models';
 import { CampaignService, SiteService, LocalStorageService, CountryService, CreativeService } from '../../../../../shared/services';
 import {
@@ -21,6 +21,7 @@ import { tutorialStep } from "../../../../../shared/constants/tutorial";
 export class ShowCampaignDetailsComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
+    isFirstCampaign: boolean = false;
     isApplied: boolean;
     campaignId: number;
     campaign: Campaign;
@@ -29,11 +30,13 @@ export class ShowCampaignDetailsComponent {
     budgetType: any = budgetType;
     responseMessage: string;
     isApplicationConfirmationPopupAllowed: boolean;
+    isfirstCampaignAffiliationPopupAllowed: boolean;
     applicationConfirmationPopupConfiguration: PopupConfiguration;
     currencyCode: string;
     quickLinkUrl: string;
     alertFailSwitch: boolean;
     alertCopiedSwitch: boolean;
+    firstCampaignAffiliationPopupConfiguration: PopupConfiguration;
     private switchTutorial = true;
     private tutorialStep = tutorialStep;
 
@@ -45,7 +48,9 @@ export class ShowCampaignDetailsComponent {
     ngOnInit() {
         this.isLoading = true;
         this.isApplicationConfirmationPopupAllowed = false;
+        this.isfirstCampaignAffiliationPopupAllowed = false;
         this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
+        this.firstCampaignAffiliationPopupConfiguration = new PopupConfiguration();
         this.campaignService.getCampaignDetails(this.siteService.getCurrentSiteId(), this.campaignId)
             .subscribe((campaign: Campaign) => {
                 this.campaign = campaign;
@@ -94,7 +99,7 @@ export class ShowCampaignDetailsComponent {
             ( responseStatus: number ) => {
                 if ( responseStatus ) {
                     this.setMessageAfterApplyCampaign(responseStatus);
-                    this.ngOnInit();
+                    this.showFirstCampaignMessage();
                 } else {
                     this.responseMessage = ResponseMessageAfterApplyCampaign.unknown;
                     this.isFailed = true;
@@ -126,9 +131,15 @@ export class ShowCampaignDetailsComponent {
 
     handleApplicationConfirmationPopupResult( isConfirmed: boolean ): void {
         this.isApplicationConfirmationPopupAllowed = false;
+        this.endTutorial(isConfirmed);
         if ( isConfirmed ) {
             this.apply();
         }
+    }
+
+    handlefirstCampaignAffiliationPopupResult( isConfirmed: boolean ): void {
+        this.isfirstCampaignAffiliationPopupAllowed = false;
+        this.ngOnInit();
     }
 
     getDisplayDescription( description: string, englishDescription: string ): string {
@@ -167,16 +178,36 @@ export class ShowCampaignDetailsComponent {
     }
     
     goToStep( step: string, event: {} = {} ) {
-        this.switchTutorial = !this.switchTutorial;
-        console.log(step)
+        this.doSwitchTutorial();
+        TutorialUtil.setCurrentStep( step );
     }
 
     isAvailableTutorial( step: string ): boolean {
         return TutorialUtil.isTutorialAvailable( step );
     }
     
-
-    endTutorial() {
+    doSwitchTutorial() {
+        this.switchTutorial = !this.switchTutorial;
+    }
+    
+    endTutorial(isApplied: boolean) {
+        if ( isApplied && TutorialUtil.isTutorialActivated() ) {
+            this.isFirstCampaign = true;
+        }
         TutorialUtil.disableTutorial();
+    }
+
+    showFirstCampaignMessage(): void {
+        if ( this.isFirstCampaign ) {
+            this.firstCampaignAffiliationPopupConfiguration = new PopupConfiguration();
+            this.firstCampaignAffiliationPopupConfiguration.title = defaultPopupOptions.infoTitle;
+            this.firstCampaignAffiliationPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
+            this.firstCampaignAffiliationPopupConfiguration.message = "Congratulations! You have been affiliated with your first campaign.";
+            this.firstCampaignAffiliationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs w30-xs'
+            this.isfirstCampaignAffiliationPopupAllowed = true;
+            this.isLoading = false;
+        }else{
+            this.ngOnInit();
+        }
     }
 }

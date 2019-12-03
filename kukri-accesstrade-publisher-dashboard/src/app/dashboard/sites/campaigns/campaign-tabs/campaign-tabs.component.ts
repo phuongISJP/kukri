@@ -12,6 +12,7 @@ import { ShowSeoContentComponent } from './show-seo-content/show-seo-content.com
 import { ShowQuickLinkComponent } from './show-quick-link/show-quick-link.component';
 import { AppComponent } from '../../../../app.component';
 import { TranslateService } from 'ng2-translate';
+import { TutorialUtil } from '../../../../shared/utils';
 
 @Component( {
     templateUrl: 'campaign-tabs.component.html'
@@ -107,5 +108,6 @@ export class CampaignTabsComponent {
     close() {
         this.scrollService.enable();
         this.campaignTabService.closeTabs();
+        TutorialUtil.disableTutorial();
     }
 }

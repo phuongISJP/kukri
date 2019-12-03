@@ -1,31 +1,30 @@
 import { tutorialActivatedName, tutorialStepName } from "../constants/common";
 
 export class TutorialUtil {
+    private static isApplyCampaignShow: boolean = true;
+
     public static isTutorialAvailable( step: string ): boolean {
-        return TutorialUtil.isValidStep( step ) && TutorialUtil.isTutorialActivated();
+        return this.isValidStep( step ) && this.isTutorialActivated();
     }
 
     private static isValidStep( currentStep: string ): boolean {
-        return currentStep == TutorialUtil.getCurrentStep();
+        return currentStep == this.getCurrentStep();
     }
 
-    private static isTutorialActivated(): boolean {
-        return JSON.parse( localStorage.getItem( tutorialActivatedName ) );
+    public static isTutorialActivated(): boolean {
+        return this.isApplyCampaignShow;
+   
+    }
+
+    public static disableTutorial(): void {
+        this.isApplyCampaignShow = false;
     }
 
     public static setCurrentStep( step: string ): void {
         localStorage.setItem( tutorialStepName, step );
-     }
+    }
 
-    private static getCurrentStep(): string {
+    public static getCurrentStep(): string {
         return localStorage.getItem( tutorialStepName );
-    }
-
-    public static activateTutorial(): void {
-        localStorage.setItem( tutorialActivatedName, 'true' );
-    }
-
-    public static disableTutorial(): void {
-        localStorage.setItem( tutorialActivatedName, 'false' );
     }
 } 
