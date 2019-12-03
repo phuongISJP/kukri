@@ -20,8 +20,8 @@ export class DashboardComponent {
     isFailed: boolean;
     hasApprovedSite: boolean = false;
     isNavigationExpanded: boolean = false;
-    private switchTutorial = true;
-    private tutorialStep = tutorialStep;
+    switchTutorial = true;
+    tutorialStep = tutorialStep;
     isShowApplyCampaignTooltip: boolean = true;
 
     constructor(
@@ -82,7 +82,7 @@ export class DashboardComponent {
     }
 
     initTutorial() {
-        if (this.isShowApplyCampaignTooltip){
+        if ( this.isShowApplyCampaignTooltip ) {
             TutorialUtil.startTutorial()
             if ( ScreenUtil.isSmartPhoneWidth() ) {
                 TutorialUtil.setCurrentStep( this.tutorialStep[this.tutorialStep.tapMenuIcon] );
@@ -93,7 +93,7 @@ export class DashboardComponent {
     }
 
     goToStep( step: string, event: {} = {} ) {
-        this.switchTutorial = !this.switchTutorial;
+        this.doSwitchTutorial();
         if ( !this.isSubMenuExtended( event ) ) {
             TutorialUtil.setCurrentStep( step );
         }
@@ -107,4 +107,7 @@ export class DashboardComponent {
         return TutorialUtil.isTutorialAvailable( step );
     }
 
+    doSwitchTutorial() {
+        this.switchTutorial = !this.switchTutorial;
+    }
 }

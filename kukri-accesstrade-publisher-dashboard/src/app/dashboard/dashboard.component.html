@@ -1,22 +1,22 @@
 <div id="app" class="app off-canvas theme-zero background " [class.nav-expand]="isNavigationExpanded">
   <!-- header -->
   <header class="site-head fixedHeader" id="site-head">
-    <ul class="list-unstyled left-elems">
+    <ul class="list-unstyled left-elems visible-xs">
       <li>
-        <a (click)="isNavigationExpanded = !isNavigationExpanded;goToStep(tutorialStep[tutorialStep.tapCampaigns])" [class.layout-upper-relative]="isAvailableTutorial(tutorialStep[tutorialStep.tapMenuIcon])" class="nav-trigger ion visible-xs" [class.ion-drag]="!isNavigationExpanded" [class.ion-android-close]="isNavigationExpanded" ></a>
+        <a (click)="isNavigationExpanded = !isNavigationExpanded; goToStep(tutorialStep[tutorialStep.tapCampaigns])" [class.layout-upper-relative]="isAvailableTutorial(tutorialStep[tutorialStep.tapMenuIcon])" class="nav-trigger ion visible-xs" [class.ion-drag]="!isNavigationExpanded" [class.ion-android-close]="isNavigationExpanded" ></a>
         <tutorial-tooltip [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapMenuIcon]"  [message]="'Tap menu icon' | translate "></tutorial-tooltip>
-        <tutorial-overlay class="visible-xs" [step]="tutorialStep[tutorialStep.tapMenuIcon]" [switchStatus]="switchTutorial" ></tutorial-overlay>
+        <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapMenuIcon]"></tutorial-overlay>
       </li>
       <!-- site-logo for mobile nav -->
       <li>
-        <div class="site-logo center visible-xs" >
+        <div class="site-logo center visible-xs">
           <a href="#/dashboard">
             <span><img src="assets/images/accesstrade_logo_white.png"  height="34" width="74"></span>
           </a>
         </div>
       </li>
       <!-- #end site-logo -->
-     <tutorial-overlay class="visible-xs" [step]="tutorialStep[tutorialStep.tapMenuIcon]" [switchStatus]="switchTutorial"></tutorial-overlay>
+     <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapMenuIcon]"></tutorial-overlay>
     </ul>
     <ul class="list-unstyled right-elems ng-scope ">
       <li class="floating-sidebar">
@@ -26,8 +26,8 @@
       </li>
     </ul>
     <language-switch></language-switch>
-  <tutorial-overlay [step]="tutorialStep[tutorialStep.tapCampaigns]" [isGlobalCover]="false" [switchStatus]="switchTutorial"></tutorial-overlay>
-  <tutorial-overlay [step]="tutorialStep[tutorialStep.tapRecommended]" [isGlobalCover]="false" [switchStatus]="switchTutorial"></tutorial-overlay>
+  <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCampaigns]" [isGlobalCover]="false"></tutorial-overlay>
+  <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapRecommended]" [isGlobalCover]="false" ></tutorial-overlay>
   </header>
   <!-- #end header -->
   <!--     main-container -->
@@ -50,7 +50,7 @@
               <span class="text">{{"Dashboard" | translate}}</span>
             </a>
           </li>
-          <li *ngIf="hasApprovedSite" class="dropdown" [class.layout-upper-relative]=true>
+          <li *ngIf="hasApprovedSite" class="dropdown">
             <a href="javascript:;" data-toggle="dropdown" (click)="goToStep(tutorialStep[tutorialStep.tapRecommended], $event)" class="bg-white" [class.layout-upper-relative]="isAvailableTutorial(tutorialStep[tutorialStep.tapCampaigns])">
               <i class="ion ion-speakerphone"></i>
               <span class="text">{{"Campaigns" | translate}}</span>

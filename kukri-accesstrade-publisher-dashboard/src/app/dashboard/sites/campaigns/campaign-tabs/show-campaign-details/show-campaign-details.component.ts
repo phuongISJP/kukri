@@ -205,7 +205,7 @@ export class ShowCampaignDetailsComponent {
         }
     }
 
-    handlefirstCampaignAffiliationPopupResult( isConfirmed: boolean ): void {
+    handleFirstCampaignAffiliationPopupResult( isConfirmed: boolean ): void {
         this.isfirstCampaignAffiliationPopupAllowed = false;
         this.router.navigate( ['/dashboard'] );
     }
