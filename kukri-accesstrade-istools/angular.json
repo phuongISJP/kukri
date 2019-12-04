@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "kukri-test-angular": {
+    "kukri-project": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -13,7 +13,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "outputPath": "dist/kukri-test-angular",
+            "outputPath": "dist/kukri-project",
             "index": "src/index.html",
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
@@ -239,42 +239,42 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "kukri-test-angular:build"
+            "browserTarget": "kukri-project:build"
           },
           "configurations": {
             "dev.id": {
-              "browserTarget": "kukri-test-angular:build:dev.id"
+              "browserTarget": "kukri-project:build:dev.id"
             },
             "dev.th": {
-              "browserTarget": "kukri-test-angular:build:dev.th"
+              "browserTarget": "kukri-project:build:dev.th"
             },
             "dev.vn": {
-              "browserTarget": "kukri-test-angular:build:dev.vn"
+              "browserTarget": "kukri-project:build:dev.vn"
             },
             "staging.id": {
-              "browserTarget": "kukri-test-angular:build:staging.id"
+              "browserTarget": "kukri-project:build:staging.id"
             },
             "staging.th": {
-              "browserTarget": "kukri-test-angular:build:staging.th"
+              "browserTarget": "kukri-project:build:staging.th"
             },
             "staging.vn": {
-              "browserTarget": "kukri-test-angular:build:staging.vn"
+              "browserTarget": "kukri-project:build:staging.vn"
             },
             "prod.id": {
-              "browserTarget": "kukri-test-angular:build:prod.id"
+              "browserTarget": "kukri-project:build:prod.id"
             },
             "prod.th": {
-              "browserTarget": "kukri-test-angular:build:prod.th"
+              "browserTarget": "kukri-project:build:prod.th"
             },
             "prod.vn": {
-              "browserTarget": "kukri-test-angular:build:prod.vn"
+              "browserTarget": "kukri-project:build:prod.vn"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "kukri-test-angular:build"
+            "browserTarget": "kukri-project:build"
           }
         },
         "test": {
@@ -311,15 +311,15 @@
           "builder": "@angular-devkit/build-angular:protractor",
           "options": {
             "protractorConfig": "e2e/protractor.conf.js",
-            "devServerTarget": "kukri-test-angular:serve"
+            "devServerTarget": "kukri-project:serve"
           },
           "configurations": {
             "production": {
-              "devServerTarget": "kukri-test-angular:serve:production"
+              "devServerTarget": "kukri-project:serve:production"
             }
           }
         }
       }
     }},
-  "defaultProject": "kukri-test-angular"
+  "defaultProject": "kukri-project"
 }
