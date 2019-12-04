@@ -65,7 +65,19 @@ export class UpdateSiteComponent {
                             this.selectedType = siteTypes[i];
                         }
                     }
-                    
+
+                    for ( let i: number = 0; i < traffics.length; i++ ) {
+                        if (this.site.traffic == traffics[i].name) {
+                            this.selectedTraffic = traffics[i];
+                        }
+                    }
+
+                    for ( let i: number = 0; i < leadGenerations.length; i++ ) {
+                        if (this.site.leadGeneration == leadGenerations[i].name) {
+                            this.selectedLeadGeneration = leadGenerations[i];
+                        }
+                    }
+
                     for ( let i: number = 0; i < this.site.categories.length; i++ ) {
                         let itemGroup: ItemGroup = new ItemGroup( this.site.categories[i].name, this.site.categories[i].value );
                         this.selectedCategories.push( itemGroup );
