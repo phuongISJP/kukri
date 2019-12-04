@@ -11,6 +11,7 @@ export class MomentService {
     readonly longDateFormat: string = 'MMM DD, YYYY';
     readonly mediumDateFormat: string = 'MMM DD';
     readonly defaultDateFormat: string = 'YYYY-MM-DD';
+    readonly defaultDateTimeFormat: string = 'YYYY-MM-DD HH:mm:ss';
     readonly slashDateFormat: string = 'YYYY/MM/DD';
     readonly longMonthFormat: string = 'MMM YYYY';
     readonly defaultMonthFormat: string = 'YYYY-MM';
@@ -72,6 +73,14 @@ export class MomentService {
      */
     getDateToday(): string {
         return this.formatDate( this.getMoment() );
+    }
+
+    /**
+     * Get the date time of today in 24h datetime format.
+     * @return {any} Date of today in default format.
+     */
+    getDateTimeToday(): string {
+        return this.formatDate( this.getMoment(), this.defaultDateTimeFormat );
     }
 
     /**

@@ -1,17 +1,28 @@
-import { NgModule, ErrorHandler } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { APP_BASE_HREF } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { HttpModule, Http } from "@angular/http";
+import { Http, HttpModule } from "@angular/http";
 import { AppComponent } from './app.component';
 import { routes } from './app.routes';
-import { TranslateService, TranslateModule, TranslateLoader, TranslateStaticLoader } from 'ng2-translate';
+import {
+    TranslateLoader,
+    TranslateModule,
+    TranslateService,
+    TranslateStaticLoader
+} from 'ng2-translate';
 
 import { SignInModule } from './sign-in/sign-in.module';
 import { SignUpModule } from './sign-up/sign-up.module';
 import { DashboardModule } from './dashboard/dashboard.module';
-import { AccountActivationModule } from './account-activation/account-activation.module';
-import { ScrollService, CustomErrorHandler, LocalizationService, LocalStorageService } from './shared/services';
+import {
+    CustomErrorHandler,
+    ErrorLogService,
+    LocalizationService,
+    LocalStorageService,
+    ScrollService
+} from './shared/services';
+import { AccountActivationModule } from "./account-activation/account-activation.module";
 
 @NgModule({
     imports: [
@@ -32,17 +43,20 @@ import { ScrollService, CustomErrorHandler, LocalizationService, LocalStorageSer
         AppComponent
     ],
     exports: [AppComponent],
-    providers: [{
-        provide: APP_BASE_HREF,
-        useValue: '/'
-    },
-    {   provide: ErrorHandler,
-        useClass: CustomErrorHandler
-    },
-    ScrollService,
-    TranslateService,
-    LocalizationService,
-    LocalStorageService],
+    providers: [
+        {
+            provide: APP_BASE_HREF,
+            useValue: '/'
+        },
+        {
+            provide: CustomErrorHandler,
+            useClass: CustomErrorHandler
+        },
+        ErrorLogService,
+        ScrollService,
+        TranslateService,
+        LocalizationService,
+        LocalStorageService],
     bootstrap: [AppComponent]
 })
 export class AppModule { }

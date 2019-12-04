@@ -13,7 +13,7 @@ describe( "MomentService Test", () => {
         TestBed.configureTestingModule( {
             providers: [MomentService]
         });
-        now = moment( "2018-08-25T11:22:33" );
+        now = moment( "2018-08-25T12:34:56" );
     });
 
     beforeEach( inject( [MomentService], ( momentService: MomentService ) => {
@@ -115,6 +115,17 @@ describe( "MomentService Test", () => {
         Assert.assertSame( expected, actual );
     });
 
+    it( "Method getDateTimeToday SHOULD return correct date WHEN called", () => {
+        // given
+        const expected = "2018-08-25 12:34:56";
+
+        // when
+        const actual = underTest.getDateTimeToday();
+
+        // then
+        Assert.assertSame( expected, actual );
+    });
+
     it( "Method getDateDaysBefore SHOULD return correct date WHEN called", () => {
         // given
         const numberOfDaysBefore = 1;
@@ -130,7 +141,7 @@ describe( "MomentService Test", () => {
     it( "Method getMomentDateDaysBefore SHOULD return correct moment WHEN called", () => {
         // given
         const numberOfDaysBefore = 1;
-        const expected = moment( "2018-08-24 11:22:33" );
+        const expected = moment( "2018-08-24 12:34:56" );
 
         // when
         const actual = underTest.getMomentDateDaysBefore( numberOfDaysBefore );
@@ -417,7 +428,7 @@ describe( "MomentService Test", () => {
     it( "Method getDateTimeWithTimezone SHOULD return correct moment WHEN called()", () => {
         // given
         const zoneId = "Asia/Kuala_Lumpur";
-        const expectedDateTime = momentTz.parseZone( '2018-08-25T10:22:33+08:00' );
+        const expectedDateTime = momentTz.parseZone( '2018-08-25T11:34:56+08:00' );
 
         // when
         const actual = underTest.getDateTimeWithTimezone( zoneId );

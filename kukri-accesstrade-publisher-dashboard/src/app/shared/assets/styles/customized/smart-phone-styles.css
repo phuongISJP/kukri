@@ -155,4 +155,12 @@
   .large {
     font-size: large;
   }
+
+  .padding-top-3px {
+    padding-top: 3px;
+  }
+
+  .button-5px-6px {
+    padding: 5px 6px;
+  }
 }

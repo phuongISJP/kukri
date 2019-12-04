@@ -649,3 +649,19 @@ pre.pre-wrapped {
 .question-selector {
   min-height: 200px;
 }
+
+.padding-left-zero {
+  padding-left: 0px;
+}
+
+.padding-right-zero {
+  padding-right: 0px;
+}
+
+.padding-top-10px {
+  padding-top: 10px;
+}
+
+.align-right {
+  text-align: right;
+}

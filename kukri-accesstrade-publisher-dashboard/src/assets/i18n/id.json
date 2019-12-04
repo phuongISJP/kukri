@@ -232,6 +232,7 @@
   "VERIFY": "Id Transaksi",
   "CONFIRMED_DATE": "Waktu Konfirmasi",
   "ACTION_ID": "Action ID",
+  "CUSTOMER_TYPE": "Tipe Konsumen",
 
   "__SHOW POSTBACK__": "show-postback.component.html",
   "Postback Settings": "Seting Postback",
@@ -610,5 +611,11 @@
   "PRICE_COMPARISON": "Perbandingan Harga",
   "PROMOTION_BANNER": "Banner Promosi",
 
-  "Customer Type": "Tipe Konsumen"
+  "Customer Type": "Tipe Konsumen",
+
+  "Register a publisher account": "Registrasi akun Publisher",
+  "Answer 4 quick questions": "Jawablah 4 pertanyaan singkat",
+  "Apply a campaign": "Mendaftar campaign",
+  "Get an affiliate link": "Dapatkan link afiliasi",
+  "Do you want to skip onboarding guides?": "Apakah anda ingin melewatkan instruksi?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>"
 }

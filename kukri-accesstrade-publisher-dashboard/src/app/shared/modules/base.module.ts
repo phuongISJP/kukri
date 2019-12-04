@@ -18,7 +18,6 @@ import { AlertModule } from './alert.module';
         PopupModule,
         PaginationModule,
         AlertModule
-
     ]
 })
 

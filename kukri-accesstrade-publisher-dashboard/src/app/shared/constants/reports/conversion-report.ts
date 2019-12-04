@@ -30,12 +30,14 @@ export enum exportConversionHeaderKeys {
     products,
     conversionId,
     totalPrice,
+    customerType
 }
 
 export const fixedExportHeaders: { [key: string]: string } = {
     'Site': exportConversionHeaderKeys[exportConversionHeaderKeys.siteName],
     'Campaign Name': exportConversionHeaderKeys[exportConversionHeaderKeys.campaignName],
     'Transaction ID': exportConversionHeaderKeys[exportConversionHeaderKeys.verificationId],
+    'Customer Type': exportConversionHeaderKeys[exportConversionHeaderKeys.customerType],
     'Status': exportConversionHeaderKeys[exportConversionHeaderKeys.status],
     'Click Time': exportConversionHeaderKeys[exportConversionHeaderKeys.clickTime],
     'Conversion Time': exportConversionHeaderKeys[exportConversionHeaderKeys.conversionTime],
