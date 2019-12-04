@@ -230,7 +230,7 @@ export class PaymentsComponent {
                 targetMonths.push(payment.rewardApprovedMonth);
             }
         }
-        this.paymentsService.downloadInvoice(targetMonths.join("|")).subscribe(
+        this.paymentsService.downloadInvoice(targetMonths).subscribe(
             result => { this.errorMessage = ''; this.isLoading = false; },
             error => { this.errorMessage = 'Failed to download invoice'; this.isLoading = false; }
         );

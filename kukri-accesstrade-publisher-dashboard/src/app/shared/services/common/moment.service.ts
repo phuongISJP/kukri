@@ -14,6 +14,8 @@ export class MomentService {
     readonly slashDateFormat: string = 'YYYY/MM/DD';
     readonly longMonthFormat: string = 'MMM YYYY';
     readonly defaultMonthFormat: string = 'YYYY-MM';
+    readonly monthFormat: string = 'YYYYMM';
+    readonly dateTimeFormat: string = 'YYYYMMDDHHmmss';
     readonly dateRangeSeparator: string = ' ~ ';
 
     /**
@@ -315,5 +317,14 @@ export class MomentService {
     getEndDateOfPreviousMonth( date: string, numberOfMonthsBefore: number ): string {
         return this.formatDate( this.getMomentDate( date ).subtract( numberOfMonthsBefore,
                 this.month ).endOf( this.month ) );
+    }
+
+    /**
+     * Get the date of today with type 'moment.Moment' by given the zone ID.
+     * @param {string} zoneId of publisher's country.
+     * @return Date of today with type 'moment.Moment' by given the zone ID
+     */
+    getDateTimeWithTimezone( zoneId: string ): moment.Moment {
+        return this.getMoment().tz( zoneId );
     }
 }

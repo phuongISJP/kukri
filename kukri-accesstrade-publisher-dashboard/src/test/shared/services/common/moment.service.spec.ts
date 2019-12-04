@@ -13,7 +13,7 @@ describe( "MomentService Test", () => {
         TestBed.configureTestingModule( {
             providers: [MomentService]
         });
-        now = moment( "2018-08-25T00:00:00" );
+        now = moment( "2018-08-25T11:22:33" );
     });
 
     beforeEach( inject( [MomentService], ( momentService: MomentService ) => {
@@ -130,7 +130,7 @@ describe( "MomentService Test", () => {
     it( "Method getMomentDateDaysBefore SHOULD return correct moment WHEN called", () => {
         // given
         const numberOfDaysBefore = 1;
-        const expected = moment( "2018-08-24" );
+        const expected = moment( "2018-08-24 11:22:33" );
 
         // when
         const actual = underTest.getMomentDateDaysBefore( numberOfDaysBefore );
@@ -412,5 +412,17 @@ describe( "MomentService Test", () => {
 
         // then
         expect( actual ).not.toBeNull();
+    });
+
+    it( "Method getDateTimeWithTimezone SHOULD return correct moment WHEN called()", () => {
+        // given
+        const zoneId = "Asia/Kuala_Lumpur";
+        const expectedDateTime = momentTz.parseZone( '2018-08-25T10:22:33+08:00' );
+
+        // when
+        const actual = underTest.getDateTimeWithTimezone( zoneId );
+
+        // then
+        Assert.assertSame( expectedDateTime.format(), actual.format() );
     });
 });
