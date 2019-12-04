@@ -31,17 +31,13 @@ class MockPublisherAccountService {
     }
 }
 
-class MockRouter {
-    navigate(): void { }
-}
-
 describe( 'Test DashboardComponent: ', () => {
     let underTest: DashboardComponent;
     let mockAuthService: MockAuthService = new MockAuthService();
     let mockSiteService: MockSiteService = new MockSiteService();
     let mockErrorLogService: MockErrorLogService = new MockErrorLogService();
-    let mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
-    let mockRouter = new MockRouter();
+    let mockRouter;
+    const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     beforeEach( () => {
         mockRouter = {
             navigate: jasmine.createSpy( 'navigate' ),
@@ -170,7 +166,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( mockRouter.navigate ).toHaveBeenCalledWith( [nextPage] );
     } );
 
-    it( 'Method checkOnboardingStatus SHOULD navigate to join us page WHEN onboarding status is explore with us', () => {
+    it( 'Method checkOnboardingStatus SHOULD navigate to explore with us page WHEN onboarding status is explore with us', () => {
         // given
         const exploreWithUs: string = 'EXPLORE_WITH_US';
         const nextPage = '/dashboard/welcome-messages/explore-with-us';

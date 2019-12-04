@@ -8,16 +8,23 @@ import { onboardingStatus } from "../../../shared/constants";
 } )
 
 export class ExploreWithUsComponent {
+    isLoading: boolean;
+    isFailed: boolean;
 
     constructor( private publisherAccountService: PublisherAccountService,
             private router: Router) { }
 
     tryOut() {
+        this.isFailed = false;
+        this.isLoading = true;
         this.publisherAccountService.updateOnboardingStatus( onboardingStatus.getAffiliateLink ).subscribe(
-            ( isOnboardingStatusUpdated ) => {
-                if ( isOnboardingStatusUpdated ) {
-                    this.router.navigate( ['/dashboard'] );
-                }
+            () => {
+                this.isLoading = false;
+                this.router.navigate( ['/dashboard'] );
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
             }
         );
     }

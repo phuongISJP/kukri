@@ -10,14 +10,10 @@ class MockPublisherAccountService {
     }
 }
 
-class MockRouter {
-    navigate(): void { }
-}
-
 describe( 'Test JoinUsComponent: ', () => {
     let underTest: JoinUsComponent;
-    let mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
-    let mockRouter = new MockRouter();
+    const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
+    let mockRouter;
 
     beforeEach( () => {
         mockRouter = {
