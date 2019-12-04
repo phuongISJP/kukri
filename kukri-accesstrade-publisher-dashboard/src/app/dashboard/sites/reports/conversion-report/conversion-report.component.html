@@ -19,6 +19,10 @@
                                   <input type="radio" name="selectedPeriodBase" (click)="changePendingStatusToAll()" value="{{periodBase.confirmationDate}}" [(ngModel)]="conditions.selectedPeriodBase">
                                   <span>{{"Confirmation Date" | translate}}</span>
                                 </label>
+                                <label class="ui-radio-inline">
+                                    <input type="radio" name="selectedPeriodBase" (click)="changeStatusToApproved()" value="{{periodBase.paidMonth}}" [(ngModel)]="conditions.selectedPeriodBase">
+                                    <span>{{"Paid month" | translate}}</span>
+                                </label>
                             </div>
                         </div>
                         <label class="col-md-1 control-label">{{"Period" | translate}}</label>
@@ -36,7 +40,7 @@
                         <label class="col-md-2 control-label">{{"Conversion Status" | translate}}</label>
                         <div class="col-md-4 control-label">
                           <div class="ui-radio ui-radio-success text-left">
-                              <label class="ui-radio-inline">
+                              <label class="ui-radio-inline" *ngIf="periodBase.paidMonth != conditions.selectedPeriodBase" >
                                   <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.all}}" [(ngModel)]="conditions.selectedConversionStatus">
                                   <span>{{"ALL" | translate}}</span>
                               </label>
@@ -48,7 +52,7 @@
                               <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.pending}}" [(ngModel)]="conditions.selectedConversionStatus">
                               <span>{{"PENDING" | translate}}</span>
                             </label>
-                            <label class="ui-radio-inline">
+                            <label class="ui-radio-inline" *ngIf="periodBase.paidMonth != conditions.selectedPeriodBase">
                               <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.rejected}}" [(ngModel)]="conditions.selectedConversionStatus">
                               <span>{{"REJECTED" | translate}}</span>
                             </label>

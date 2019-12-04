@@ -178,6 +178,10 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         }
     }
 
+    changeStatusToApproved() {
+        this.conditions.selectedConversionStatus = this.conversionStatus.approved;
+    }
+
     setTablePageSize( size: number ): void {
         this.currentPageSize = size;
         this.setPage(1);
