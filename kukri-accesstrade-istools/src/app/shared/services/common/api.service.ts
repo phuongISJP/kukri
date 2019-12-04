@@ -230,7 +230,7 @@ export class ApiService {
      * @param {any} data.
      * @return {Observable<any>}
      */
-    postDataAndExtractResultWithoutJwt( path: string, data: any ): Observable<boolean> {
+    postDataAndExtractResultWithoutJwt( path: string, data: any ): Observable<any> {
         return this.http.post<any>( this.getBaseApiUrl() + path, JSON.stringify( data ),
                     this.generateRequestOptions( apiRequestHeader.contentType ) ).pipe(
                 map( this.extractResult ),
