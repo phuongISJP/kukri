@@ -9,7 +9,7 @@ export module env {
     export const isIdCardEnabled: boolean = false;
     export const isCommercialRegistrationNumberEnabled: boolean = false;
     export const isVATNumberEnabled: boolean = false;
-    export const isChatEnabled: boolean = true;
+    export const isChatEnabled: boolean = false;
     export const isCountrySelectionEnabled: boolean = true;
     export const findCountryCodeByLocale = () => {
         const locale = navigator.language.toLowerCase();
