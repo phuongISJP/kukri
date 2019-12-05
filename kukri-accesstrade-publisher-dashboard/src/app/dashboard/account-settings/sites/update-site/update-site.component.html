@@ -29,6 +29,20 @@
                     </div>
                 </div>
                 <div class="form-group">
+                    <label class="col-md-2 control-label">{{"Traffic" | translate}}</label>
+                    <div class="col-md-4">
+                        <single-selector name="traffic" [hasChildren]="hasTrafficChildren" [selectedItem]="selectedTraffic" [itemGroups]="trafficGroups" (onItemChanged)="onTrafficChanged($event)"></single-selector>
+                        <p *ngIf="selectedTraffic.value == 0" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-md-2 control-label">{{"Lead Generation" | translate}}</label>
+                    <div class="col-md-4">
+                        <single-selector name="leadGeneration" [hasChildren]="hasLeadGenerationChildren" [selectedItem]="selectedLeadGeneration" [itemGroups]="leadGenerationGroups" (onItemChanged)="onLeadGenerationChanged($event)"></single-selector>
+                        <p *ngIf="selectedLeadGeneration.value == 0" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                    </div>
+                </div>
+                <div class="form-group">
                     <label class="col-md-2 control-label">{{"Category" | translate}}</label>
                     <div class="col-md-4">
                         <multi-selector name="siteCategory" [hasChildren]="hasCategoryChildren" [selectedItemGroup]="selectedCategories.slice()" [itemGroups]="categoryGroups" [maxItemNumber]="siteCategoryLimit" (onItemChanged)="onCategoryChanged($event)"></multi-selector>
@@ -44,7 +58,7 @@
                 <div class="form-group">
                     <div class="col-md-6 control-label">
                         <button class="btn btn-danger" [routerLink]="['/dashboard/account-settings/sites/show', site.id]" type="button">{{"Cancel" | translate}}</button>
-                        <button class="btn btn-success" [disabled]="name.errors || url.errors || selectedCategories.length == 0" type="button" (click)="update()">{{"Update" | translate}}</button>
+                        <button class="btn btn-success" [disabled]="name.errors || url.errors || selectedCategories.length == 0 || selectedTraffic.value == 0 || selectedLeadGeneration.value == 0" type="button" (click)="update()">{{"Update" | translate}}</button>
                     </div>
                 </div>
             </form>

@@ -232,6 +232,7 @@
   "VERIFY": "Id Transaksi",
   "CONFIRMED_DATE": "Waktu Konfirmasi",
   "ACTION_ID": "Action ID",
+  "CUSTOMER_TYPE": "Tipe Konsumen",
 
   "__SHOW POSTBACK__": "show-postback.component.html",
   "Postback Settings": "Seting Postback",
@@ -582,31 +583,31 @@
   "How do you generate leads?": "Bagaimana cara anda mendapatkan leads?",
   "Finish": "Selesai",
 
-  "EMPTY": "(empty)",
+  "EMPTY": " ",
   "BLOG": "Blog",
   "COUPON": "Kupon",
   "CASHBACK": "Cashback",
-  "REWARD_POINT": "Reward point",
+  "REWARD_POINT": "Reward Point",
   "FORUM": "Forum",
   "COMMUNITY": "Komunitas",
   "SOCIAL_NETWORK": "Social network",
   "PORTAL": "Portal",
   "SEARCH_ENGINE": "Search engine",
 
-  "ORGANIC_SEARCH": "Pencarian organik",
-  "PAID_SEARCH": "Pencarian berbayar",
-  "OTHER_ORGANIC_TRAFFIC": "Trafik organik lainnya",
-  "OTHER_PAID_TRAFFIC": "Trafik berbayar lainnya",
-  "FACEBOOK_PAGE": "Facebook page",
+  "ORGANIC_SEARCH": "Pencarian Organik",
+  "PAID_SEARCH": "Pencarian Berbayar",
+  "OTHER_ORGANIC_TRAFFIC": "Trafik Organik Lainnya",
+  "OTHER_PAID_TRAFFIC": "Trafik Berbayar Lainnya",
+  "FACEBOOK_PAGE": "Facebook Page",
   "FACEBOOK_ADS": "Facebook Ads",
-  "YOUTUBE_CHANNEL": "YouTube channel",
+  "YOUTUBE_CHANNEL": "YouTube Channel",
   "TWITTER": "Twitter",
   "INSTAGRAM": "Instagram",
-  "OTHER_SOCIAL_NETWORK": "Social networklainnya",
-  "EMAIL_MARKETING": "Email marketing",
+  "OTHER_SOCIAL_NETWORK": "Social Network Lainnya",
+  "EMAIL_MARKETING": "Email Marketing",
 
-  "PRODUCT_AND_SERVICE_REVIEW": "Review produk dan jasa",
-  "OTHER_DISCOUNT_INFORMATION": "Informasi diskon lainnya",
+  "PRODUCT_AND_SERVICE_REVIEW": "Review Produk dan Jasa",
+  "OTHER_DISCOUNT_INFORMATION": "Informasi Diskon Lainnya",
   "PRICE_COMPARISON": "Perbandingan Harga",
   "PROMOTION_BANNER": "Banner Promosi",
 
@@ -631,6 +632,8 @@
   "Confirm campaign details and Click the button to apply": "Konfirmasi detail campaign dan klik tombol Daftar",
   "Click yes if you have read and accepted all promotion conditions": "Klik \"Ya\" bila anda sudah membaca dan setuju dengan syarat-syarat campaign",
 
-  "Congratulations! You have been affiliated with your first campaign": "Selamat! Anda telah berafiliasi dengan campaign pertama anda"
+  "Congratulations! You have been affiliated with your first campaign": "Selamat! Anda telah berafiliasi dengan campaign pertama anda",
 
+  "Traffic": "Trafik",
+  "Lead Generation": "Lead Generation"
 }

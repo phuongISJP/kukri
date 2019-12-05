@@ -244,6 +244,7 @@
   "VERIFY": "トランザクションID",
   "CONFIRMED_DATE": "確定日時",
   "ACTION_ID": "アクションID",
+  "CUSTOMER_TYPE": "顧客タイプ",
 
   "__SHOW SITE__": "show-site.component.html",
   "Category": "カテゴリ",
@@ -583,7 +584,7 @@
   "How do you generate leads?": "どのようにサイトへ流入していますか？",
   "Finish": "終了",
 
-  "EMPTY": "(empty)",
+  "EMPTY": " ",
   "BLOG": "ブログ",
   "COUPON": "クーポン",
   "CASHBACK": "キャッシュバック",
@@ -632,5 +633,8 @@
   "Confirm campaign details and Click the button to apply": "キャンペーンの詳細を確認し、申請のボタンをクリックして下さい",
   "Click yes if you have read and accepted all promotion conditions": "プロモーション条件を読み、了承する場合は、\"yes\"をクリックして下さい",
 
-  "Congratulations! You have been affiliated with your first campaign": "おめでとうございます！最初のキャンペーンに参加されました"
+  "Congratulations! You have been affiliated with your first campaign": "おめでとうございます！最初のキャンペーンに参加されました",
+
+  "Traffic": "トラフィック",
+  "Lead Generation": "リードジェネレーション"
 }
