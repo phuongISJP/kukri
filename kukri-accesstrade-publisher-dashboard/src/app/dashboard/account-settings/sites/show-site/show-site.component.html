@@ -22,7 +22,19 @@
                 <div class="form-group display-only">
                     <label class="col-md-2 control-label">{{"Type" | translate}}</label>
                     <div class="col-md-4 control-label">
-                        <p class="text-left">{{site.type | translate}}</p>
+                        <p *ngIf="site.type != 'EMPTY'" class="text-left">{{site.type | translate}}</p>
+                    </div>
+                </div>
+                <div class="form-group display-only">
+                    <label class="col-md-2 control-label">{{"Traffic" | translate}}</label>
+                    <div class="col-md-4 control-label">
+                        <p *ngIf="site.traffic != 'EMPTY'" class="text-left">{{site.traffic | translate}}</p>
+                    </div>
+                </div>
+                <div class="form-group display-only">
+                    <label class="col-md-2 control-label">{{"Lead Generation" | translate}}</label>
+                    <div class="col-md-4 control-label">
+                        <p *ngIf="site.leadGeneration != 'EMPTY'" class="text-left">{{site.leadGeneration | translate}}</p>
                     </div>
                 </div>
                 <div class="form-group display-only">

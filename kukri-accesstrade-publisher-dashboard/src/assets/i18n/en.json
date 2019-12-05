@@ -585,33 +585,33 @@
   "How do you generate leads?": "How do you generate leads?",
   "Finish": "Finish",
 
-  "EMPTY": "(empty)",
+  "EMPTY": " ",
   "BLOG": "Blog",
   "COUPON": "Coupon",
   "CASHBACK": "Cashback",
-  "REWARD_POINT": "Reward point",
+  "REWARD_POINT": "Reward Point",
   "FORUM": "Forum",
   "COMMUNITY": "Community",
   "SOCIAL_NETWORK": "Social network",
   "PORTAL": "Portal",
   "SEARCH_ENGINE": "Search engine",
 
-  "ORGANIC_SEARCH": "Organic search",
-  "PAID_SEARCH": "Paid search",
-  "OTHER_ORGANIC_TRAFFIC": "Other organic traffic",
-  "OTHER_PAID_TRAFFIC": "Other paid traffic",
-  "FACEBOOK_PAGE": "Facebook page",
+  "ORGANIC_SEARCH": "Organic Search",
+  "PAID_SEARCH": "Paid Search",
+  "OTHER_ORGANIC_TRAFFIC": "Other Organic Traffic",
+  "OTHER_PAID_TRAFFIC": "Other Paid Traffic",
+  "FACEBOOK_PAGE": "Facebook Page",
   "FACEBOOK_ADS": "Facebook Ads",
-  "YOUTUBE_CHANNEL": "YouTube channel",
+  "YOUTUBE_CHANNEL": "YouTube Channel",
   "TWITTER": "Twitter",
   "INSTAGRAM": "Instagram",
-  "OTHER_SOCIAL_NETWORK": "Other social network",
-  "EMAIL_MARKETING": "Email marketing",
+  "OTHER_SOCIAL_NETWORK": "Other Social Network",
+  "EMAIL_MARKETING": "Email Marketing",
 
-  "PRODUCT_AND_SERVICE_REVIEW": "Product & service review",
-  "OTHER_DISCOUNT_INFORMATION": "Other discount information",
-  "PRICE_COMPARISON": "Price comparison",
-  "PROMOTION_BANNER": "Promotion banner",
+  "PRODUCT_AND_SERVICE_REVIEW": "Product & Service Review",
+  "OTHER_DISCOUNT_INFORMATION": "Other Discount Information",
+  "PRICE_COMPARISON": "Price Comparison",
+  "PROMOTION_BANNER": "Promotion Banner",
 
   "Customer Type": "Customer Type",
 
@@ -619,5 +619,8 @@
   "Answer 4 quick questions": "Answer 4 quick questions",
   "Apply a campaign": "Apply a campaign",
   "Get an affiliate link": "Get an affiliate link",
-  "Do you want to skip onboarding guides?": "Do you want to skip onboarding guides?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>"
+  "Do you want to skip onboarding guides?": "Do you want to skip onboarding guides?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>",
+
+  "Traffic": "Traffic",
+  "Lead Generation": "Lead Generation"
 }
