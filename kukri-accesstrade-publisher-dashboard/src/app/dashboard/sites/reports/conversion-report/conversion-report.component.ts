@@ -51,11 +51,11 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             campaignService: CampaignService,
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
-            protected googleChartsService: GoogleChartsService,
-            protected reportService: ReportService,
-            protected localizationService: LocalizationService,
-            protected fileService: FileService,
-            protected countryService: CountryService ) {
+            googleChartsService: GoogleChartsService,
+            reportService: ReportService,
+            localizationService: LocalizationService,
+            fileService: FileService,
+            countryService: CountryService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
     }
 
