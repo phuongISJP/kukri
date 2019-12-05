@@ -20,6 +20,10 @@
                       <div class="col-md-3">
                         <input daterangepicker name="monthRangePicker" class="form-control" [options]="monthRangePicker.options" [ngModel]="monthRangePicker.range" (selected)="onMonthRangeSelected($event)" />
                       </div>
+                      <label class="col-md-1 control-label">{{"Invoice No." | translate}}</label>
+                      <div class="col-md-4">
+                          <input type="text" class="form-control" name="invoiceNo" [(ngModel)]="invoiceNo">
+                      </div>
                       <div class="col-md-1">
                         <button class="btn btn-success mt5" type="button" (click)="searchPayments()">{{"Show Report" | translate}}</button>
                       </div>

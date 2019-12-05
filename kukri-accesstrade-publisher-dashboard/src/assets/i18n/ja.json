@@ -292,6 +292,7 @@
   "Total Amount":"合計金額",
   "WHT":"源泉徴収税",
   "VAT":"付加価値税",
+  "Invoice No.": "請求書番号",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "提携済み",
