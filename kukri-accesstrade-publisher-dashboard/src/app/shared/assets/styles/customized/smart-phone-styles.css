@@ -15,6 +15,10 @@
     margin: 0 !important;
   }
 
+  .modal-fullscreen-xs .page-auth .auth-container {
+    max-width: 100%;
+  }
+
   .modal-fullscreen-xs .page .auth-container {
     width: 100%;
     height: 100%;
