@@ -244,6 +244,7 @@
   "VERIFY": "トランザクションID",
   "CONFIRMED_DATE": "確定日時",
   "ACTION_ID": "アクションID",
+  "CUSTOMER_TYPE": "顧客タイプ",
 
   "__SHOW SITE__": "show-site.component.html",
   "Category": "カテゴリ",
@@ -583,7 +584,7 @@
   "How do you generate leads?": "どのようにサイトへ流入していますか？",
   "Finish": "終了",
 
-  "EMPTY": "(empty)",
+  "EMPTY": " ",
   "BLOG": "ブログ",
   "COUPON": "クーポン",
   "CASHBACK": "キャッシュバック",
@@ -617,5 +618,8 @@
   "Answer 4 quick questions": "4つの簡単な質問にお答え下さい",
   "Apply a campaign": "キャンペーンに申請して下さい",
   "Get an affiliate link": "アフィリエイトリンクを取得して下さい",
-  "Do you want to skip onboarding guides?": "オンボーディングガイドをスキップしますか？<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>"
+  "Do you want to skip onboarding guides?": "オンボーディングガイドをスキップしますか？<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>",
+
+  "Traffic": "トラフィック",
+  "Lead Generation": "リードジェネレーション"
 }

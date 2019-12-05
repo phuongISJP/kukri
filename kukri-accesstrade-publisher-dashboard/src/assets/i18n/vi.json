@@ -232,6 +232,7 @@
   "VERIFY": "Mã giao dịch",
   "CONFIRMED_DATE": "Thời gian xác nhận",
   "ACTION_ID": "Mã hành động",
+  "CUSTOMER_TYPE": "Loại khách hàng",
 
   "__SHOW POSTBACK__": "show-postback.component.html",
   "Postback Settings": "Cấu hình của Postback",
@@ -584,7 +585,7 @@
   "How do you generate leads?": "Bạn làm thế nào để tạo ra khách hàng tiềm năng?",
   "Finish": "Hoàn thành",
 
-  "EMPTY": "(empty)",
+  "EMPTY": " ",
   "BLOG": "Blog",
   "COUPON": "Phiếu mua hàng",
   "CASHBACK": "Hoàn tiền",
@@ -601,7 +602,7 @@
   "OTHER_PAID_TRAFFIC": "Công cụ tìm kiếm tính phí khác",
   "FACEBOOK_PAGE": "Trang trên Facebook",
   "FACEBOOK_ADS": "Quảng cáo trên Facebook",
-  "YOUTUBE_CHANNEL": "Kênh Youtube",
+  "YOUTUBE_CHANNEL": "Kênh YouTube",
   "TWITTER": "Twitter",
   "INSTAGRAM": "Instagram",
   "OTHER_SOCIAL_NETWORK": "Mạng xã hội khác",
@@ -618,5 +619,8 @@
   "Answer 4 quick questions": "Trả lời 4 câu hỏi nhanh",
   "Apply a campaign": "Đăng ký 1 campaign",
   "Get an affiliate link": "Lấy 1 affiate link",
-  "Do you want to skip onboarding guides?": "có phải muốn bỏ qua các bước hướng dẫn không?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>"
+  "Do you want to skip onboarding guides?": "có phải muốn bỏ qua các bước hướng dẫn không?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>",
+
+  "Traffic": "Lưu lượng truy cập",
+  "Lead Generation": "Loại hình thu hút"
 }

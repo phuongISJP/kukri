@@ -244,6 +244,7 @@
   "VERIFY": "Transaction ID",
   "CONFIRMED_DATE": "เวลาการอนุมัติ",
   "ACTION_ID": "Action ID",
+  "CUSTOMER_TYPE": "ประเภทลูกค้า",
 
   "__SHOW SITE__": "show-site.component.html",
   "Category": "ประเภท",
@@ -583,7 +584,7 @@
   "How do you generate leads?": "คุณมีวิธีสร้างยอดอย่างไร?",
   "Finish": "เสร็จสิ้น",
 
-  "EMPTY": "(empty)",
+  "EMPTY": " ",
   "BLOG": "บล็อก",
   "COUPON": "คูปอง",
   "CASHBACK": "เงินคืน",
@@ -617,5 +618,8 @@
   "Answer 4 quick questions": "ตอบคำถาม 4 ข้อ",
   "Apply a campaign": "สมัครแคมเปญ",
   "Get an affiliate link": "รับลิ้งค์แอฟฟิลิเอท",
-  "Do you want to skip onboarding guides?": "คุณต้องการข้ามขั้นตอนแนะนำหรือไม่?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>"
+  "Do you want to skip onboarding guides?": "คุณต้องการข้ามขั้นตอนแนะนำหรือไม่?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>",
+
+  "Traffic": "ทราฟฟิค",
+  "Lead Generation": "การสร้างยอด"
 }

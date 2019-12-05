@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { sitePath, siteTypesPath, apiParamSeparator } from "../../constants/";
+import { sitePath, siteTypesPath, nonEmptySiteTypesPath, apiParamSeparator } from "../../constants/";
 import { Observable } from "rxjs/Observable";
 import { ApiService } from "./api.service";
 import { Item } from '../../models';
@@ -27,5 +27,13 @@ export class SiteService {
      */
     getSiteTypes(): Observable<Item[]> {
         return this.apiService.getData( siteTypesPath );
+    }
+
+    /**
+     * Get non empty site types from Gurkha API
+     * @returns {Observable<Item[]>}
+     */
+    getNonEmptySiteTypes(): Observable<Item[]> {
+        return this.apiService.getData( nonEmptySiteTypesPath );
     }
 }
