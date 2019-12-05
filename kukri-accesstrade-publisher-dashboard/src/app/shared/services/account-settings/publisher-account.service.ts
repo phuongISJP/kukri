@@ -34,6 +34,6 @@ export class PublisherAccountService {
     }
 
     updateOnboardingStatus( onboardingStatus: String ): Observable<boolean> {
-        return this.apiService.putDataAndExtractResult( '/v1/publishers/me/account/onboarding-status/update', onboardingStatus );
+        return this.apiService.putDataAndExtractResult( '/v1/publishers/me/account/onboarding-status', onboardingStatus );
     }
 }
