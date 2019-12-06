@@ -25,7 +25,8 @@
                 <div class="form-group">
                     <label class="col-md-2 control-label">{{"Type" | translate}}</label>
                     <div class="col-md-4">
-                        <single-selector name="siteType" [hasChildren]="hasSiteTypeChildren" [selectedItem]="selectedType" [itemGroups]="siteTypeGroups" (onItemChanged)="onTypeChanged($event)"></single-selector>
+                        <single-selector [hasChildren]="hasSiteTypeChildren" [selectedItem]="selectedType" [itemGroups]="siteTypeGroups" (onItemChanged)="onTypeChanged($event)"></single-selector>
+                        <p *ngIf="selectedType.value == 0" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                     </div>
                 </div>
                 <div class="form-group">
@@ -58,7 +59,7 @@
                 <div class="form-group">
                     <div class="col-md-6 control-label">
                         <button class="btn btn-danger" [routerLink]="['/dashboard/account-settings/sites/show', site.id]" type="button">{{"Cancel" | translate}}</button>
-                        <button class="btn btn-success" [disabled]="name.errors || url.errors || selectedCategories.length == 0 || selectedTraffic.value == 0 || selectedLeadGeneration.value == 0" type="button" (click)="update()">{{"Update" | translate}}</button>
+                        <button class="btn btn-success" [disabled]="name.errors || url.errors || selectedType.value == 0 || selectedCategories.length == 0 || selectedTraffic.value == 0 || selectedLeadGeneration.value == 0" type="button" (click)="update()">{{"Update" | translate}}</button>
                     </div>
                 </div>
             </form>

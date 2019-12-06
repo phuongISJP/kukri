@@ -209,7 +209,7 @@ describe('DailyReportComponent Test', () => {
       spyOn( underTest, 'initConditions' ).and.stub();
       spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
       spyOn( underTest, 'initDateRangePicker' ).and.stub();
-      spyOn( underTest, 'loadSiteTypes' ).and.stub();
+      spyOn( underTest, 'loadNonEmptySiteTypes' ).and.stub();
       spyOn( underTest, 'loadCategories' ).and.stub();
       spyOn( underTest, 'loadCampaignTypes' ).and.stub();
       spyOn( underTest, 'loadCampaignStatuses' ).and.stub();
@@ -223,7 +223,7 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, days );
       expect( mockCheckboxService.initCheckboxes ).toHaveBeenCalledWith( underTest.conversionStatus );
       expect( underTest.conversionStatuses ).toEqual( checkboxes );
-      expect( underTest.loadSiteTypes ).toHaveBeenCalled();
+      expect( underTest.loadNonEmptySiteTypes ).toHaveBeenCalled();
       expect( underTest.loadCategories ).toHaveBeenCalled();
       expect( underTest.loadCampaignTypes ).toHaveBeenCalled();
       expect( underTest.loadCampaignStatuses ).toHaveBeenCalled();

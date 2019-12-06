@@ -292,7 +292,7 @@
   "Total Amount":"ยอดรวม",
   "WHT":"ภาษีหัก ณ. ที่จ่าย",
   "VAT":"ภาษีมูลค่าเพิ่ม",
-  "Invoice No.": "เลขที่ใบแจ้งหนี้",
+  "Invoice No.":"เลขที่ใบแจ้งหนี้",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "แคมเปญที่ได้รับการอนุมัติ",

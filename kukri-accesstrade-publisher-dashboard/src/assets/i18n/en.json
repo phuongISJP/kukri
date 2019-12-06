@@ -293,7 +293,7 @@
   "Total Amount":"Total Amount",
   "WHT":"WHT",
   "VAT":"VAT",
-  "Invoice No.": "Invoice No.",
+  "Invoice No.":"Invoice No.",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Affiliated Campaigns",
@@ -593,9 +593,9 @@
   "REWARD_POINT": "Reward Point",
   "FORUM": "Forum",
   "COMMUNITY": "Community",
-  "SOCIAL_NETWORK": "Social network",
+  "SOCIAL_NETWORK": "Social Network",
   "PORTAL": "Portal",
-  "SEARCH_ENGINE": "Search engine",
+  "SEARCH_ENGINE": "Search Engine",
 
   "ORGANIC_SEARCH": "Organic Search",
   "PAID_SEARCH": "Paid Search",

@@ -50,4 +50,17 @@ describe('SiteService Test', () => {
           expect(value).toBe(expected);
       });
   });
+
+  it('Method getNonEmptySiteTypes SHOULD return correct data WHEN called', () => {
+      // given
+      let expected = '/v1/sites/types/non-empty';
+
+      // when
+      let actual = underTest.getNonEmptySiteTypes();
+
+      // then
+      actual.subscribe(value => {
+          expect(value).toBe(expected);
+      });
+  });
 });
