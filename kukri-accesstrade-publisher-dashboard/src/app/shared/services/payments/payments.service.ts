@@ -54,9 +54,9 @@ export class PaymentsService {
      * Made public for testing.
      */
     createZipFileName(): string {
-        var localDateTime = this.momentService.getDateTimeWithTimezone(
+        let localDateTime = this.momentService.getDateTimeWithTimezone(
                 this.localStorageService.getStringItem('zoneId') );
-        var dateTime = this.momentService.formatDate( 
+        let dateTime = this.momentService.formatDate( 
                 localDateTime, this.momentService.dateTimeFormat);
         return `Invoice_Receipt_${dateTime}.zip`;
     }
@@ -65,10 +65,10 @@ export class PaymentsService {
      * Made public for testing.
      */
     createExcelFileName(targetMonth: string): string {
-        var yearMonth = this.momentService.formatMonth(
+        let yearMonth = this.momentService.formatMonth(
                 this.momentService.getMomentDate( this.momentService.getStartDateOfMonth( targetMonth ) ),
                 this.momentService.monthFormat );
-        var accountId = this.localStorageService.getStringItem('accountId');
+        let accountId = this.localStorageService.getStringItem('accountId');
         return `Invoice_Receipt_${yearMonth}_publisher_${accountId}.xls`;
     }
 }
