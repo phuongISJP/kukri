@@ -201,6 +201,15 @@ export class BaseReportComponent {
         );
     }
 
+    loadNonEmptySiteTypes(): void {
+        this.siteService.getNonEmptySiteTypes().subscribe(
+            ( siteTypes: Item[] ) => {
+                this.siteTypes = siteTypes;
+                this.translateSiteTypeNames();
+            }
+        );
+    }
+
     loadCategories(): void {
         this.categoryService.getCategories().subscribe( categories => {
             this.categories = categories;
