@@ -1,11 +1,11 @@
     import { Component, Input } from "@angular/core";
-import { TutorialBaseComponent } from "./tutorial-base.component";
+import { TutorialElementBaseComponent } from "./tutorial-element-base.component";
 
 @Component( {
     selector: 'tutorial-overlay',
     templateUrl: 'tutorial-overlay.component.html'
 } )
-export class TutorialOverlayComponent extends TutorialBaseComponent {
+export class TutorialOverlayComponent extends TutorialElementBaseComponent {
 
     @Input() isGlobalCover: boolean = true;
 

@@ -13,12 +13,13 @@ import { ShowQuickLinkComponent } from './show-quick-link/show-quick-link.compon
 import { AppComponent } from '../../../../app.component';
 import { TranslateService } from 'ng2-translate';
 import { TutorialUtil } from '../../../../shared/utils';
+import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base/tutorial-containing-page-base.component";
 
 @Component( {
     templateUrl: 'campaign-tabs.component.html'
 })
 
-export class CampaignTabsComponent {
+export class CampaignTabsComponent extends TutorialContainingPageBaseComponent {
     @ViewChild( 'campaignTabContent', { read: ViewContainerRef })
     viewContainerRef: ViewContainerRef;
     campaignTab: any = campaignTab;
@@ -40,7 +41,8 @@ export class CampaignTabsComponent {
         private campaignTabService: CampaignTabService,
         private creativeService: CreativeService,
         private siteService: SiteService,
-        private translate: TranslateService ) { }
+        private translate: TranslateService ) {super();
+ }
 
     ngOnInit() {
         this.scrollService.disable();
@@ -108,6 +110,6 @@ export class CampaignTabsComponent {
     close() {
         this.scrollService.enable();
         this.campaignTabService.closeTabs();
-        TutorialUtil.endApplyCampaignTutorial();
+        this.endApplyCampaignTutorial();
     }
 }

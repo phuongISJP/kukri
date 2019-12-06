@@ -4,30 +4,26 @@ import { localStorageName, siteStatus } from "../shared/constants";
 import { Site } from "../shared/models";
 import { AuthService, ErrorLogService, SiteService } from '../shared/services';
 import { CustomNavigationExpansion } from '../shared/assets/scripts/customized/custom-navigation-expansion';
-import { TutorialUtil, ScreenUtil } from '../shared/utils';
-import { tutorialStep } from "../shared/constants/tutorial";
-
-declare let $: any;
+import { TutorialContainingPageBaseComponent } from "./tutorial-containing-page-base/tutorial-containing-page-base.component";
 
 @Component( {
     selector: 'body',
     templateUrl: 'dashboard.component.html'
 })
 
-export class DashboardComponent {
+export class DashboardComponent extends TutorialContainingPageBaseComponent {
 
     isLoading: boolean;
     isFailed: boolean;
     hasApprovedSite: boolean = false;
     isNavigationExpanded: boolean = false;
-    switchTutorial = true;
-    tutorialStep = tutorialStep;
-    isShowApplyCampaignTooltip: boolean = false;
+    isShowApplyCampaignTooltip: boolean = true;
 
     constructor(
         private siteService: SiteService,
         private authService: AuthService,
         private errorLogService: ErrorLogService) {
+        super();
     }
 
     ngOnInit() {
@@ -83,31 +79,7 @@ export class DashboardComponent {
 
     initTutorial() {
         if ( this.isShowApplyCampaignTooltip ) {
-            TutorialUtil.startApplyCampaignTutorial()
-            if ( ScreenUtil.isSmartPhoneWidth() ) {
-                TutorialUtil.setCurrentStep( this.tutorialStep[this.tutorialStep.tapMenuIcon] );
-            } else {
-                TutorialUtil.setCurrentStep( this.tutorialStep[this.tutorialStep.tapCampaigns] );
-            }
+            this.startApplyCampaignTutorial();
         }
-    }
-
-    goToStep( step: string, event: {} = {} ) {
-        this.doSwitchTutorial();
-        if ( !this.isSubMenuExtended( event ) ) {
-            TutorialUtil.setCurrentStep( step );
-        }
-    }
-
-    isSubMenuExtended( event ) {
-        return $( event.target ).closest( '.dropdown' ).hasClass( 'open' );
-    }
-
-    isAvailableTutorial( step: string ): boolean {
-        return TutorialUtil.isTutorialAvailable( step );
-    }
-
-    doSwitchTutorial() {
-        this.switchTutorial = !this.switchTutorial;
     }
 }

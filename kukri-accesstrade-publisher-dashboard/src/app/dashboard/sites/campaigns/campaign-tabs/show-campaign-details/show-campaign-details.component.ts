@@ -11,15 +11,14 @@ import {
     ResponseStatusCodes,
     selfConversionRestriction
 } from '../../../../../shared/constants';
-import { TutorialUtil, ScreenUtil } from '../../../../../shared/utils';
-import { tutorialStep } from "../../../../../shared/constants/tutorial";
 import { Router } from '@angular/router';
+import { TutorialContainingPageBaseComponent } from "../../../../tutorial-containing-page-base/tutorial-containing-page-base.component";
 
 @Component( {
     templateUrl: 'show-campaign-details.component.html'
 })
 
-export class ShowCampaignDetailsComponent {
+export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
     isApplied: boolean;
@@ -38,12 +37,11 @@ export class ShowCampaignDetailsComponent {
     firstCampaignAffiliationPopupConfiguration: PopupConfiguration;
     isfirstCampaignAffiliationPopupAllowed: boolean;
     isFirstCampaign: boolean = false;
-    switchTutorial = true;
-    tutorialStep = tutorialStep;
 
     constructor( private campaignService: CampaignService, private siteService: SiteService,
             private localStorageService: LocalStorageService, private countryService: CountryService,
             private creativeService: CreativeService, private router: Router) {
+        super();
     }
 
     ngOnInit() {
@@ -174,24 +172,11 @@ export class ShowCampaignDetailsComponent {
         this.alertCopiedSwitch = !this.alertCopiedSwitch;
     }
 
-    goToStep( step: string) {
-        this.doSwitchTutorial();
-        TutorialUtil.setCurrentStep( step );
-    }
-
-    isAvailableTutorial( step: string ): boolean {
-        return TutorialUtil.isTutorialAvailable( step );
-    }
-
-    doSwitchTutorial() {
-        this.switchTutorial = !this.switchTutorial;
-    }
-
     endTutorial(isApplied: boolean) {
-        if ( isApplied && TutorialUtil.isTutorialActivated() ) {
+        if ( isApplied && this.isTutorialActivated() ) {
             this.isFirstCampaign = true;
         }
-        TutorialUtil.endApplyCampaignTutorial();
+        this.endApplyCampaignTutorial();
     }
 
     showFirstCampaignMessage(): void {

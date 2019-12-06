@@ -1,10 +1,28 @@
-import { TutorialUtil } from "../../utils/";
+import { isTutorialActivated, tutorialStepName } from "../../constants/common";
 
 export class TutorialBaseComponent {
-    protected isTutorialAvailable: boolean;
-    protected step: string;
 
-    updateStep() {
-        this.isTutorialAvailable = TutorialUtil.isTutorialAvailable( this.step );
+    startCampaignTutorial(): void {
+        localStorage.setItem( isTutorialActivated, 'true' );
+    }
+
+    endCampaignTutorial(): void {
+        localStorage.setItem( isTutorialActivated, 'false' );
+    }
+    
+    setCurrentStep( step: string ): void {
+        localStorage.setItem( tutorialStepName, step );
+    }
+
+    isTutorialAvailable( step: string ): boolean {
+        return step == this.getCurrentStep() && this.isTutorialActivated();
+    }
+
+    getCurrentStep(): string {
+        return localStorage.getItem( tutorialStepName );
+    }
+
+    isTutorialActivated(): boolean {
+        return JSON.parse( localStorage.getItem( isTutorialActivated ) );
     }
 }

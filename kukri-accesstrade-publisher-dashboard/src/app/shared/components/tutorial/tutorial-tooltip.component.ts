@@ -1,14 +1,19 @@
 import { Component, Input } from "@angular/core";
-import { TutorialBaseComponent } from "./tutorial-base.component";
+import { TutorialElementBaseComponent } from "./tutorial-element-base.component";
 
 @Component( {
     selector: 'tutorial-tooltip',
     templateUrl: 'tutorial-tooltip.component.html'
 } )
 
-export class TutorialTooltipComponent extends TutorialBaseComponent {
-    @Input() direction: string = 'bottom';
-    @Input() message: string = "click here";
+export class TutorialTooltipComponent extends TutorialElementBaseComponent {
+    direction: string = 'bottom';
+    @Input( 'direction' )
+    set setDirection( direction: string ) {
+        this.direction = direction;
+    }
+
+    @Input() message: string = 'click here';
 
     @Input( 'step' )
     set setStep( step: string ) {

@@ -157,38 +157,4 @@ describe( 'Test DashboardComponent: ', () => {
         expect( ScreenUtil.isSmartPhoneWidth ).toHaveBeenCalled();
         expect( TutorialUtil.setCurrentStep ).toHaveBeenCalledWith( step );
     } );
-
-    it( 'Method initTutorial SHOULD set tapMenuIcon step WHEN screen is smartphone', () => {
-        // given
-        underTest.isShowApplyCampaignTooltip = true;
-        const step: string = 'tapMenuIcon';
-        spyOn( TutorialUtil, 'startApplyCampaignTutorial' ).and.stub();
-        spyOn( ScreenUtil, 'isSmartPhoneWidth' ).and.returnValue( true );
-        spyOn( TutorialUtil, 'setCurrentStep').and.stub;
-
-        // when
-        underTest.initTutorial();
-
-        // then
-        expect( TutorialUtil.startApplyCampaignTutorial ).toHaveBeenCalled();
-        expect( ScreenUtil.isSmartPhoneWidth ).toHaveBeenCalled();
-        expect( TutorialUtil.setCurrentStep ).toHaveBeenCalledWith( step );
-    } );
-
-    it( 'Method initTutorial SHOULD set tapCampaigns step WHEN screen is not smartphone', () => {
-        // given
-        underTest.isShowApplyCampaignTooltip = true;
-        const step: string = 'tapCampaigns';
-        spyOn( TutorialUtil, 'startTutorial' ).and.stub();
-        spyOn( ScreenUtil, 'isSmartPhoneWidth' ).and.returnValue( false );
-        spyOn( TutorialUtil, 'setCurrentStep').and.stub;
-
-        // when
-        underTest.initTutorial();
-
-        // then
-        expect( TutorialUtil.startApplyCampaignTutorial ).toHaveBeenCalled();
-        expect( ScreenUtil.isSmartPhoneWidth ).toHaveBeenCalled();
-        expect( TutorialUtil.setCurrentStep ).toHaveBeenCalledWith( step );
-    } );
 } );
