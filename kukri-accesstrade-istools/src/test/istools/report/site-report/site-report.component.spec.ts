@@ -202,7 +202,7 @@ describe('SiteReportComponent Test', () => {
       spyOn( underTest, 'initConditions' ).and.stub();
       spyOn( underTest, 'initDateRangePicker' ).and.stub();
       spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
-      spyOn( underTest, 'loadSiteTypes' ).and.stub();
+      spyOn( underTest, 'loadNonEmptySiteTypes' ).and.stub();
       spyOn( underTest, 'loadCategories' ).and.stub();
       spyOn( underTest, 'loadCampaignTypes' ).and.stub();
       spyOn( underTest, 'loadCampaignStatuses' ).and.stub();
@@ -215,7 +215,7 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.getCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
       expect( underTest.initConditions ).toHaveBeenCalled();
       expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, days );
-      expect( underTest.loadSiteTypes ).toHaveBeenCalled();
+      expect( underTest.loadNonEmptySiteTypes).toHaveBeenCalled();
       expect( underTest.loadCategories ).toHaveBeenCalled();
       expect( underTest.loadCampaignTypes ).toHaveBeenCalled();
       expect( underTest.loadCampaignStatuses ).toHaveBeenCalled();
