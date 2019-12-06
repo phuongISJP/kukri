@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import {
     CampaignReport,
     CampaignReportComponent,
@@ -94,7 +94,7 @@ class MockSiteService {
 
 class MockReportService {
     getCampaignReport( conditions: CampaignReportConditions, zoneId: string ):
-        Observable<CampaignReport[]> { return Observable.of( null ) };
+        Observable<CampaignReport[]> { return of( null ) };
 };
 
 class MockGoogleChartsService {
@@ -318,7 +318,7 @@ describe('CampaignReportComponent Test', () => {
       campaignReport.reportItems = reportItems;
       campaignReport.summary = summary;
       campaignReport.currency = currencyCode;
-      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.of( campaignReport ) );
+      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( of( campaignReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       let doNext = () => underTest.showReport();
@@ -356,7 +356,7 @@ describe('CampaignReportComponent Test', () => {
       campaignReport.reportItems = reportItems;
       campaignReport.summary = summary;
       campaignReport.currency = currencyCode;
-      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.of( campaignReport ) );
+      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( of( campaignReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       let doNext = () => underTest.showReport();
@@ -388,7 +388,7 @@ describe('CampaignReportComponent Test', () => {
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       let error = new Error();
       const zoneId = 'Asia/Jakarta';
-      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( error ) );
+      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( throwError( error ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'processError' ).and.callThrough();
@@ -419,7 +419,7 @@ describe('CampaignReportComponent Test', () => {
       let response = new Response( new ResponseOptions() );
       const zoneId = 'Asia/Jakarta';
       response.status = 404;
-      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( response ) );
+      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( throwError( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'processError' ).and.callThrough();
@@ -450,7 +450,7 @@ describe('CampaignReportComponent Test', () => {
       let response = new Response( new ResponseOptions() );
       const zoneId = 'Asia/Jakarta';
       response.status = 500;
-      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( Observable.throw( response ) );
+      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( throwError( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'processError' ).and.callThrough();

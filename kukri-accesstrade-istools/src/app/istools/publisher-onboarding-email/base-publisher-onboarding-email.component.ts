@@ -138,7 +138,7 @@ export class BasePublisherOnboardingEmailComponent {
         let quillEditorClassElement: HTMLCollectionOf<Element> = htmlElement.getElementsByClassName( parentSpecificEditorClassNames );
         let styleSource: string = '';
         if ( quillEditorClassElement.length > 0 ) {
-            const styleElements: NodeListOf<HTMLStyleElement> = htmlElement.getElementsByTagName( 'style' );
+            const styleElements = htmlElement.getElementsByTagName( 'style' );
             styleSource = Array.from( styleElements ).map( node => node.innerHTML ).join( "" );
         }
 

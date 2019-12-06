@@ -1,7 +1,7 @@
-export module env {
-    export const isProduction: boolean = false;
-    export const apiUrl: string = 'https://gurkha-staging.accesstrade.vn';
-    export const countryCode: string = 'VN';
-    export const isCountrySelectionEnabled: boolean = false;
-    export const defaultSelectedCountryCode: string = ''
+export const env = {
+    isProduction: false,
+    apiUrl: 'https://gurkha-staging.accesstrade.vn',
+    countryCode: 'VN',
+    isCountrySelectionEnabled: false,
+    defaultSelectedCountryCode: ''
 };

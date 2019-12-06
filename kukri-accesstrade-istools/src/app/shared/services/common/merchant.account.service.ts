@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { merchantPath, apiParamSeparator } from "../../constants/";
-import { Observable } from "rxjs/Observable";
+import { Observable } from "rxjs";
 import { ApiService } from "./api.service";
 
 /**
