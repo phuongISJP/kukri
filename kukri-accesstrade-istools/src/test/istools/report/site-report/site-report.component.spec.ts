@@ -215,7 +215,7 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.getCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
       expect( underTest.initConditions ).toHaveBeenCalled();
       expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, days );
-      expect( underTest.loadNonEmptySiteTypes).toHaveBeenCalled();
+      expect( underTest.loadNonEmptySiteTypes ).toHaveBeenCalled();
       expect( underTest.loadCategories ).toHaveBeenCalled();
       expect( underTest.loadCampaignTypes ).toHaveBeenCalled();
       expect( underTest.loadCampaignStatuses ).toHaveBeenCalled();
