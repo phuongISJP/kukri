@@ -211,7 +211,6 @@
 }
 .tooltip.top {
     top: -55px;
-    padding-left: 20px;
 }
 
 @-webkit-keyframes spin {
