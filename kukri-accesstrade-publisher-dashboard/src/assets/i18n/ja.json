@@ -292,6 +292,7 @@
   "Total Amount":"合計金額",
   "WHT":"源泉徴収税",
   "VAT":"付加価値税",
+  "Invoice No.":"請求書番号",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "提携済み",
@@ -584,7 +585,7 @@
   "How do you generate leads?": "どのようにサイトへ流入していますか？",
   "Finish": "終了",
 
-  "EMPTY": "(empty)",
+  "EMPTY": " ",
   "BLOG": "ブログ",
   "COUPON": "クーポン",
   "CASHBACK": "キャッシュバック",
@@ -618,5 +619,8 @@
   "Answer 4 quick questions": "4つの簡単な質問にお答え下さい",
   "Apply a campaign": "キャンペーンに申請して下さい",
   "Get an affiliate link": "アフィリエイトリンクを取得して下さい",
-  "Do you want to skip onboarding guides?": "オンボーディングガイドをスキップしますか？<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>"
+  "Do you want to skip onboarding guides?": "オンボーディングガイドをスキップしますか？<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>",
+
+  "Traffic": "トラフィック",
+  "Lead Generation": "リードジェネレーション"
 }

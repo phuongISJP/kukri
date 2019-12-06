@@ -292,6 +292,7 @@
   "Total Amount":"Total Amount",
   "WHT":"Pajak penghasilan",
   "VAT":"VAT",
+  "Invoice No.":"No. Invoice",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Campaign Afiliasi",
@@ -583,31 +584,31 @@
   "How do you generate leads?": "Bagaimana cara anda mendapatkan leads?",
   "Finish": "Selesai",
 
-  "EMPTY": "(empty)",
+  "EMPTY": " ",
   "BLOG": "Blog",
   "COUPON": "Kupon",
   "CASHBACK": "Cashback",
-  "REWARD_POINT": "Reward point",
+  "REWARD_POINT": "Reward Point",
   "FORUM": "Forum",
   "COMMUNITY": "Komunitas",
-  "SOCIAL_NETWORK": "Social network",
+  "SOCIAL_NETWORK": "Social Network",
   "PORTAL": "Portal",
-  "SEARCH_ENGINE": "Search engine",
+  "SEARCH_ENGINE": "Search Engine",
 
-  "ORGANIC_SEARCH": "Pencarian organik",
-  "PAID_SEARCH": "Pencarian berbayar",
-  "OTHER_ORGANIC_TRAFFIC": "Trafik organik lainnya",
-  "OTHER_PAID_TRAFFIC": "Trafik berbayar lainnya",
-  "FACEBOOK_PAGE": "Facebook page",
+  "ORGANIC_SEARCH": "Pencarian Organik",
+  "PAID_SEARCH": "Pencarian Berbayar",
+  "OTHER_ORGANIC_TRAFFIC": "Trafik Organik Lainnya",
+  "OTHER_PAID_TRAFFIC": "Trafik Berbayar Lainnya",
+  "FACEBOOK_PAGE": "Facebook Page",
   "FACEBOOK_ADS": "Facebook Ads",
-  "YOUTUBE_CHANNEL": "YouTube channel",
+  "YOUTUBE_CHANNEL": "YouTube Channel",
   "TWITTER": "Twitter",
   "INSTAGRAM": "Instagram",
-  "OTHER_SOCIAL_NETWORK": "Social networklainnya",
-  "EMAIL_MARKETING": "Email marketing",
+  "OTHER_SOCIAL_NETWORK": "Social Network Lainnya",
+  "EMAIL_MARKETING": "Email Marketing",
 
-  "PRODUCT_AND_SERVICE_REVIEW": "Review produk dan jasa",
-  "OTHER_DISCOUNT_INFORMATION": "Informasi diskon lainnya",
+  "PRODUCT_AND_SERVICE_REVIEW": "Review Produk dan Jasa",
+  "OTHER_DISCOUNT_INFORMATION": "Informasi Diskon Lainnya",
   "PRICE_COMPARISON": "Perbandingan Harga",
   "PROMOTION_BANNER": "Banner Promosi",
 
@@ -617,5 +618,8 @@
   "Answer 4 quick questions": "Jawablah 4 pertanyaan singkat",
   "Apply a campaign": "Mendaftar campaign",
   "Get an affiliate link": "Dapatkan link afiliasi",
-  "Do you want to skip onboarding guides?": "Apakah anda ingin melewatkan instruksi?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>"
+  "Do you want to skip onboarding guides?": "Apakah anda ingin melewatkan instruksi?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>",
+
+  "Traffic": "Trafik",
+  "Lead Generation": "Lead Generation"
 }

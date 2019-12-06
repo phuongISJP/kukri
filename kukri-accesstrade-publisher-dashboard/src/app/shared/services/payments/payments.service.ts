@@ -12,12 +12,13 @@ import { excelFileMIMEType, zipFileMIMEType } from "../../constants/";
 
 @Injectable()
 export class PaymentsService {
+
     constructor( private apiService: ApiService,
             private localStorageService: LocalStorageService,
             private momentService: MomentService) { }
 
-    getPayments(fromMonth: string, toMonth: string): Observable<Payment[]> {
-        return this.apiService.getData(`/v1/publishers/me/payment?fromMonth=${fromMonth}&toMonth=${toMonth}`);
+    getPayments(fromMonth: string, toMonth: string, invoiceNo: string): Observable<Payment[]> {
+        return this.apiService.getData(`/v1/publishers/me/payment?fromMonth=${fromMonth}&toMonth=${toMonth}&invoiceNo=${invoiceNo}`);
     }
     
     requestPayments(rewardMonth: Month): Observable<boolean> {

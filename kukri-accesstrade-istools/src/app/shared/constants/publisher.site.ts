@@ -1,5 +1,6 @@
 export const sitePath: string = "/v1/staff/sites/names-ids";
 export const siteTypesPath: string = "/v1/sites/types";
+export const nonEmptySiteTypesPath: string = "/v1/sites/types/non-empty";
 
 export const hasSiteChildren: boolean = false;
 

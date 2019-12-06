@@ -265,3 +265,9 @@ export const leadGenerations: ItemGroup[] = [
     }
 ];
 export const hasLeadGenerationChildren: boolean = false;
+
+export module onboardingStatus {
+    export const joinUs: string = 'JOIN_US';
+    export const exploreWithUs: string = 'EXPLORE_WITH_US';
+    export const getAffiliateLink: string = 'GET_AFFILIATE_LINK';
+};
