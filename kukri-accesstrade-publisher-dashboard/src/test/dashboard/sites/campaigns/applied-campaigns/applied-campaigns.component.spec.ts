@@ -5,13 +5,17 @@ import {
     SiteService,
     CampaignTabService,
     CountryService,
-    Campaign
+    Campaign,
+    LocalStorageService
 } from '../../../../../app';
 import { TranslateService } from 'ng2-translate';
 import { Observable } from 'rxjs/Observable';
 import { Response, ResponseOptions } from "@angular/http";
 
 class MockCampaignTabService { };
+
+class MockLocalStorageService {
+}
 
 class MockCampaignService {
     listAppliedCampaigns(): Observable<Campaign[]> { return null };
@@ -34,6 +38,7 @@ describe( 'AppliedCampaignsComponent Test', () => {
     const mockSiteService = new MockSiteService();
     const mockTranslateService = new MockTranslateService();
     const mockCountryService = new MockCountryService();
+    const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -42,7 +47,8 @@ describe( 'AppliedCampaignsComponent Test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: TranslateService, useValue: mockTranslateService },
-                { provide: CountryService, useValue: mockCountryService }
+                { provide: CountryService, useValue: mockCountryService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
             ]
         } );
     } );
@@ -52,9 +58,10 @@ describe( 'AppliedCampaignsComponent Test', () => {
             campaignService: CampaignService,
             siteService: SiteService,
             translateService: TranslateService,
-            countryService: CountryService
+            countryService: CountryService,
+            localStorageService: LocalStorageService
         ) => {
-            underTest = new AppliedCampaignsComponent( campaignTabService, campaignService, siteService, translateService, countryService );
+            underTest = new AppliedCampaignsComponent( campaignTabService, campaignService, siteService, translateService, countryService, localStorageService);
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct applied campaigns WHEN API call is successful', () => {

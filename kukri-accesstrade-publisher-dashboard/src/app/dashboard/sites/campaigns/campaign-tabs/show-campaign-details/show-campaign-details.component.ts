@@ -39,9 +39,11 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
     isFirstCampaign: boolean = false;
 
     constructor( private campaignService: CampaignService, private siteService: SiteService,
-            private localStorageService: LocalStorageService, private countryService: CountryService,
-            private creativeService: CreativeService, private router: Router) {
-        super();
+            protected localStorageService: LocalStorageService, 
+            private countryService: CountryService,
+            private creativeService: CreativeService, 
+            private router: Router) {
+        super(localStorageService);
     }
 
     ngOnInit() {

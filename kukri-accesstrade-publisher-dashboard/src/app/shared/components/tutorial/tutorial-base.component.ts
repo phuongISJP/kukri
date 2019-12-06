@@ -1,18 +1,22 @@
 import { isTutorialActivated, tutorialStepName } from "../../constants/common";
+import { LocalStorageService } from '../../../shared/services';
 
 export class TutorialBaseComponent {
 
+    constructor( protected localStorageService: LocalStorageService ) {
+    }
+
     startCampaignTutorial(): void {
-        localStorage.setItem( isTutorialActivated, 'true' );
+        this.localStorageService.setBooleanItem( isTutorialActivated, true );
     }
 
     endCampaignTutorial(): void {
-        localStorage.removeItem(isTutorialActivated);
-        localStorage.removeItem(tutorialStepName);
+        this.localStorageService.removeItem( isTutorialActivated );
+        this.localStorageService.removeItem( tutorialStepName );
     }
-    
+
     setCurrentStep( step: string ): void {
-        localStorage.setItem( tutorialStepName, step );
+        this.localStorageService.setItem( tutorialStepName, step );
     }
 
     isTutorialAvailable( step: string ): boolean {
@@ -20,10 +24,10 @@ export class TutorialBaseComponent {
     }
 
     getCurrentStep(): string {
-        return localStorage.getItem( tutorialStepName );
+        return this.localStorageService.getStringItem( tutorialStepName );
     }
 
     isTutorialActivated(): boolean {
-        return JSON.parse( localStorage.getItem( isTutorialActivated ) );
+        return this.localStorageService.getBooleanItem( isTutorialActivated );
     }
 }

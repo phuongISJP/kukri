@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 
 import { localStorageName, siteStatus, onboardingStatus } from "../shared/constants";
 import { Site } from "../shared/models";
-import { AuthService, ErrorLogService, SiteService, PublisherAccountService } from '../shared/services';
+import { AuthService, ErrorLogService, SiteService, PublisherAccountService , LocalStorageService} from '../shared/services';
 import { CustomNavigationExpansion } from '../shared/assets/scripts/customized/custom-navigation-expansion';
 import { Router } from '@angular/router';
 import { TutorialContainingPageBaseComponent } from "./tutorial-containing-page-base/tutorial-containing-page-base.component";
@@ -25,8 +25,9 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         private authService: AuthService,
         private errorLogService: ErrorLogService,
         private publisherAccountService: PublisherAccountService,
-        private router: Router ) {
-        super();
+        private router: Router,
+        protected localStorageService: LocalStorageService) {
+        super(localStorageService);
     }
 
     ngOnInit() {

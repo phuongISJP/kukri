@@ -5,6 +5,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { TranslateService } from 'ng2-translate';
 import { PopupConfiguration } from "../../models/popup/popup-configuration.model";
 import { TutorialContainingPageBaseComponent } from "../../../dashboard/tutorial-containing-page-base/tutorial-containing-page-base.component";
+import { LocalStorageService } from "../../services/";
 
 @Component( {
     selector: "popup",
@@ -23,8 +24,8 @@ export class PopupComponent extends TutorialContainingPageBaseComponent {
 
     @Output() confirmPopup = new EventEmitter<boolean>();
 
-    constructor( private translate: TranslateService ) {
-        super();
+    constructor( private translate: TranslateService, protected localStorageService: LocalStorageService ) {
+        super(localStorageService);
     }
 
     confirmDialog( isConfirmed: boolean ) {

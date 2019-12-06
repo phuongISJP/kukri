@@ -5,7 +5,8 @@ import {
     CampaignService,
     SiteService,
     CampaignTabService,
-    CountryService
+    CountryService,
+    LocalStorageService
 } from '../../../../shared/services';
 import { campaignTab } from '../../../../shared/constants';
 import { TranslateService } from 'ng2-translate';
@@ -25,8 +26,9 @@ export class RejectedCampaignsComponent extends MultiCampaignApplicationComponen
         protected campaignService: CampaignService,
         protected siteService: SiteService,
         protected translate: TranslateService,
-        protected countryService: CountryService) {
-        super( siteService, campaignService, campaignTabService, countryService );
+        protected countryService: CountryService,
+        protected localStorageService: LocalStorageService) {
+        super( siteService, campaignService, campaignTabService, countryService, localStorageService );
     }
 
     ngOnInit() {

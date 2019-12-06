@@ -1,22 +1,27 @@
 import { TestBed, inject } from '@angular/core/testing';
 import {
     TutorialContainingPageBaseComponent,
+    LocalStorageService
 } from "../../../app";
 
+class MockLocalStorageService {
+}
 
 describe( "Test TutorialContainingPageBaseComponent: ", () => {
     let underTest: TutorialContainingPageBaseComponent;
+    const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
             ]
         } );
     } );
 
     beforeEach( inject( [],
-        () => {
-            underTest = new TutorialContainingPageBaseComponent();
+        ( localStorageService: LocalStorageService) => {
+            underTest = new TutorialContainingPageBaseComponent(localStorageService);
         } ) );
 
     it( 'Method goToStep SHOULD call correct method method WHEN called', () => {

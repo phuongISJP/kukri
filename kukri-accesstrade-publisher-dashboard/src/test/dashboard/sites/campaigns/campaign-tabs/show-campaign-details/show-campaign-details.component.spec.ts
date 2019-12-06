@@ -61,7 +61,8 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: CreativeService, useValue: mockCreativeService },
-                { provide: Router, useValue: mockRouter }
+                { provide: Router, useValue: mockRouter },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
             ]
         } );
     } );

@@ -2,7 +2,7 @@ import { Component, ViewChild, ViewContainerRef, ComponentFactory, ComponentFact
 import { Router, ActivatedRoute } from '@angular/router';
 import { campaignTab } from "../../../../shared/constants";
 import { Campaign, CustomCreative } from "../../../../shared/models";
-import { ScrollService, CampaignTabService, CreativeService, SiteService } from "../../../../shared/services";
+import { ScrollService, CampaignTabService, CreativeService, SiteService, LocalStorageService } from "../../../../shared/services";
 import { ShowCampaignDetailsComponent } from './show-campaign-details/show-campaign-details.component';
 import { ListBannersComponent } from './list-banners/list-banners.component';
 import { ListTextLinksComponent } from './list-text-links/list-text-links.component';
@@ -40,7 +40,9 @@ export class CampaignTabsComponent extends TutorialContainingPageBaseComponent {
         private campaignTabService: CampaignTabService,
         private creativeService: CreativeService,
         private siteService: SiteService,
-        private translate: TranslateService ) {super();
+        private translate: TranslateService,
+        protected localStorageService: LocalStorageService) {
+        super(localStorageService);
  }
 
     ngOnInit() {
