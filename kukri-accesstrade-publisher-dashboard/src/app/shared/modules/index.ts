@@ -10,3 +10,4 @@ export * from './pagination.module';
 export * from './language-switch.module';
 export * from './tutorial-overlay.module';
 export * from './tutorial-tooltip.module';
+export * from './tutorial-base.module';

@@ -7,7 +7,8 @@ export class TutorialBaseComponent {
     }
 
     endCampaignTutorial(): void {
-        localStorage.setItem( isTutorialActivated, 'false' );
+        localStorage.removeItem(isTutorialActivated);
+        localStorage.removeItem(tutorialStepName);
     }
     
     setCurrentStep( step: string ): void {

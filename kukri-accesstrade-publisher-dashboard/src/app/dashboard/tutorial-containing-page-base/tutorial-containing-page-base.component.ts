@@ -2,8 +2,6 @@ import { tutorialStep } from "../../shared/constants/tutorial";
 import { googleChartsChartWidthForSmartPhone } from "../../shared/constants/google-charts/common";
 import { TutorialBaseComponent } from "../../shared/components/tutorial/tutorial-base.component";
 
-declare let $: any;
-
 export class TutorialContainingPageBaseComponent extends TutorialBaseComponent{
     switchTutorial = true;
     tutorialStep = tutorialStep;
@@ -12,13 +10,7 @@ export class TutorialContainingPageBaseComponent extends TutorialBaseComponent{
         super();
     }
 
-    ngDoCheck() {
-        if ( this.isTutorialAvailable( this.tutorialStep[this.tutorialStep.tapLogo] ) ) {
-            this.doSwitchTutorial()
-        }
-    }
-
-    goToStep( step: string, event: {} = {} ): void {
+    goToStep( step: string): void {
         this.doSwitchTutorial();
         this.setCurrentStep( step );
     }
