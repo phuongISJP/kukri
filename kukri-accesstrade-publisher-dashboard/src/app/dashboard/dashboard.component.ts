@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 
-import { localStorageName, siteStatus } from "../shared/constants";
+import { localStorageName, siteStatus, onboardingStatus } from "../shared/constants";
 import { Site } from "../shared/models";
-import { AuthService, ErrorLogService, SiteService } from '../shared/services';
+import { AuthService, ErrorLogService, SiteService, PublisherAccountService } from '../shared/services';
 import { CustomNavigationExpansion } from '../shared/assets/scripts/customized/custom-navigation-expansion';
+import { Router } from '@angular/router';
 import { TutorialContainingPageBaseComponent } from "./tutorial-containing-page-base/tutorial-containing-page-base.component";
 
 @Component( {
@@ -17,16 +18,19 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     isFailed: boolean;
     hasApprovedSite: boolean = false;
     isNavigationExpanded: boolean = false;
-    isShowApplyCampaignTooltip: boolean = true;
+    isShowApplyCampaignTooltip: boolean = false;
 
     constructor(
         private siteService: SiteService,
         private authService: AuthService,
-        private errorLogService: ErrorLogService) {
+        private errorLogService: ErrorLogService,
+        private publisherAccountService: PublisherAccountService,
+        private router: Router ) {
         super();
     }
 
     ngOnInit() {
+        this.checkOnboardingStatus();
         this.initTutorial();
         this.initiateCustomNavigationExpansion();
         localStorage[localStorageName.canShowNoActiveSitePopup] = Number( true );
@@ -77,6 +81,18 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         new CustomNavigationExpansion();
     }
 
+    checkOnboardingStatus() {
+        this.publisherAccountService.getOnboardingStatus().subscribe(
+            ( currentOnboardingStatus ) => {
+                if ( currentOnboardingStatus == onboardingStatus.joinUs ) {
+                    this.router.navigate( ['/dashboard/welcome-messages/join-us'] );
+                } else if ( currentOnboardingStatus == onboardingStatus.exploreWithUs ) {
+                    this.router.navigate( ['/dashboard/welcome-messages/explore-with-us'] );
+                }
+            }
+        );
+    }
+    
     initTutorial() {
         if ( this.isShowApplyCampaignTooltip ) {
             this.startApplyCampaignTutorial();

@@ -1,10 +1,9 @@
 import { inject, TestBed } from "@angular/core/testing";
-import { AuthService, ErrorLogService, SiteService } from "../../app/shared/services";
+import { AuthService, ErrorLogService, SiteService, PublisherAccountService } from "../../app/shared/services";
 import { DashboardComponent } from "../../app/dashboard/dashboard.component";
 import { Site } from "../../app/shared/models/account-settings/site.model";
 import { Observable } from "rxjs/Observable";
-import { TutorialUtil } from "../../app/shared/utils/tutorial.util";
-import { ScreenUtil } from "../../app/shared/utils/screen.util";
+import { Router } from '@angular/router';
 
 class MockAuthService {
 }
@@ -26,63 +25,76 @@ class MockErrorLogService {
     }
 }
 
+class MockPublisherAccountService {
+    getOnboardingStatus(): Observable<String> {
+        return null;
+    }
+}
+
 describe( 'Test DashboardComponent: ', () => {
     let underTest: DashboardComponent;
     let mockAuthService: MockAuthService = new MockAuthService();
     let mockSiteService: MockSiteService = new MockSiteService();
     let mockErrorLogService: MockErrorLogService = new MockErrorLogService();
-
+    let mockRouter;
+    const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     beforeEach( () => {
+        mockRouter = {
+            navigate: jasmine.createSpy( 'navigate' ),
+        };
+
         TestBed.configureTestingModule( {
             providers: [
                 { provide: AuthService, useValue: mockAuthService },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: ErrorLogService, useValue: mockErrorLogService },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService},
+                { provide: Router, useValue: mockRouter }
             ]
         } );
     } );
 
-    beforeEach( inject( [AuthService, SiteService, ErrorLogService],
-        ( authService: AuthService, siteService: SiteService, errorLogService: ErrorLogService ) => {
-            underTest = new DashboardComponent( siteService, authService, errorLogService );
+    beforeEach( inject( [AuthService, SiteService, ErrorLogService, PublisherAccountService, Router],
+        ( authService: AuthService, siteService: SiteService, errorLogService: ErrorLogService, publisherAccountService: PublisherAccountService, router: Router ) => {
+            underTest = new DashboardComponent( siteService, authService, errorLogService, publisherAccountService, router );
         } ) );
 
     it( 'Method ngOnInit SHOULD call correct methods and not call setCurrentSite WHEN current site id is not empty', () => {
         // given
         spyOn( mockErrorLogService, 'commitAvailableErrorLog' ).and.stub();
-        spyOn( underTest, 'initTutorial' ).and.stub();
         spyOn( underTest, 'initiateCustomNavigationExpansion' ).and.stub();
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( 123 );
         spyOn( underTest, 'setCurrentSite' ).and.stub();
+        spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect( mockErrorLogService.commitAvailableErrorLog ).toHaveBeenCalled();
-        expect( underTest.initTutorial ).toHaveBeenCalled();
         expect( underTest.initiateCustomNavigationExpansion ).toHaveBeenCalled();
         expect( underTest.setCurrentSite ).not.toHaveBeenCalled();
         expect( underTest.hasApprovedSite ).toBeTruthy();
         expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
     } );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
         // given
         spyOn( mockErrorLogService, 'commitAvailableErrorLog' ).and.stub();
-        spyOn( underTest, 'initTutorial' ).and.stub();
         spyOn( underTest, 'initiateCustomNavigationExpansion' ).and.stub();
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( '' );
         spyOn( underTest, 'setCurrentSite' ).and.stub();
+        spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect( mockErrorLogService.commitAvailableErrorLog ).toHaveBeenCalled();
-        expect( underTest.initTutorial ).toHaveBeenCalled();
         expect( underTest.initiateCustomNavigationExpansion ).toHaveBeenCalled();
         expect( underTest.setCurrentSite ).toHaveBeenCalled();
+        expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
     } );
 
     it( 'Method setCurrentSite SHOULD call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is not empty', () => {
@@ -141,20 +153,29 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.isLoading ).toBeFalsy();
     } );
 
-    it( 'Method initTutorial SHOULD set tapMenuIcon step WHEN screen is smartphone', () => {
+    it( 'Method checkOnboardingStatus SHOULD navigate to join us page WHEN onboarding status is join us', () => {
         // given
-        underTest.isShowApplyCampaignTooltip = true;
-        const step: string = 'tapMenuIcon';
-        spyOn( TutorialUtil, 'startApplyCampaignTutorial' ).and.stub();
-        spyOn( ScreenUtil, 'isSmartPhoneWidth' ).and.returnValue( true );
-        spyOn( TutorialUtil, 'setCurrentStep').and.stub;
+        const joinUs: string = 'JOIN_US';
+        const nextPage = '/dashboard/welcome-messages/join-us';
+        spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( joinUs ) );
 
         // when
-        underTest.initTutorial();
+        underTest.checkOnboardingStatus();
 
         // then
-        expect( TutorialUtil.startApplyCampaignTutorial ).toHaveBeenCalled();
-        expect( ScreenUtil.isSmartPhoneWidth ).toHaveBeenCalled();
-        expect( TutorialUtil.setCurrentStep ).toHaveBeenCalledWith( step );
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( [nextPage] );
+    } );
+
+    it( 'Method checkOnboardingStatus SHOULD navigate to explore with us page WHEN onboarding status is explore with us', () => {
+        // given
+        const exploreWithUs: string = 'EXPLORE_WITH_US';
+        const nextPage = '/dashboard/welcome-messages/explore-with-us';
+        spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( exploreWithUs ) );
+
+        // when
+        underTest.checkOnboardingStatus();
+
+        // then
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( [nextPage] );
     } );
 } );

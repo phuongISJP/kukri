@@ -3,6 +3,7 @@
     <div class="auth-container">
       <div class="form-container">
         <form class="form-horizontal">
+          <div *ngIf="isFailed" class="alert alert-danger text-center">{{"The action is failed." | translate}} {{"Please try again." | translate}}</div>
           <div class="text-center">
             <label class="orange-bold xx-large large">{{"Explore with us!" | translate}}</label>
           </div>
@@ -26,3 +27,4 @@
   </div>
 </div>
 <div class="modal-backdrop in"></div>
+<loader [isLoaderVisible]="isLoading"></loader>
