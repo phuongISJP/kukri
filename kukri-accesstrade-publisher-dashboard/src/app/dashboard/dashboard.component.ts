@@ -18,7 +18,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     isFailed: boolean;
     hasApprovedSite: boolean = false;
     isNavigationExpanded: boolean = false;
-    isShowApplyCampaignTooltip: boolean = true;
+    isShowApplyCampaignTooltip: boolean = false;
 
     constructor(
         private siteService: SiteService,
