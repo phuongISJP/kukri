@@ -1,6 +1,7 @@
 import { Component, Input } from "@angular/core";
 import { TutorialElementBaseComponent } from "./tutorial-element-base.component";
 import { LocalStorageService } from '../../../shared/services';
+import { TranslateService } from 'ng2-translate';
 
 @Component( {
     selector: 'tutorial-tooltip',
@@ -8,7 +9,7 @@ import { LocalStorageService } from '../../../shared/services';
 } )
 
 export class TutorialTooltipComponent extends TutorialElementBaseComponent {
-    constructor( protected localStorageService: LocalStorageService ) {
+    constructor( protected localStorageService: LocalStorageService, private translate: TranslateService) {
         super( localStorageService );
     }
 

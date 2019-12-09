@@ -8,8 +8,8 @@
     <div class="d-inline-block">
       <button class="btn btn-success w90-xs" type="button" (click)="showConfirmationBeforeApplying();goToStep(tutorialStep[tutorialStep.tapYes])" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}
       </button>
-      <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapApply]" [message]="'Confirm campaign details and Click the button to apply' | translate " [direction] = "'top'"></tutorial-tooltip>
-      <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapApply]" [message]="'Confirm campaign details and tap the button to apply' | translate " [direction] = "'top'"></tutorial-tooltip>
+      <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapApply]" [message]="'Confirm campaign details and Click the button to apply'" [direction] = "'top'"></tutorial-tooltip>
+      <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapApply]" [message]="'Confirm campaign details and tap the button to apply'" [direction] = "'top'"></tutorial-tooltip>
    </div>
    </div>
   </div>
@@ -109,8 +109,8 @@
     <div class="col-md-12 text-center buttons-xs">
       <div class="d-inline-block">
         <button class="btn btn-success w90-xs" type="button" (click)="showConfirmationBeforeApplying();goToStep(tutorialStep[tutorialStep.tapYes])" *ngIf="campaign.affiliationStatus == affiliationStatus.rejected || campaign.affiliationStatus == affiliationStatus.unaffiliated">{{"Apply Now" | translate}}</button>
-        <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapApply]" [message]="'Confirm campaign details and Click the button to apply' | translate "></tutorial-tooltip>
-        <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapApply]" [message]="'Confirm campaign details and tap the button to apply' | translate "></tutorial-tooltip>
+        <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapApply]" [message]="'Confirm campaign details and Click the button to apply'"></tutorial-tooltip>
+        <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapApply]" [message]="'Confirm campaign details and tap the button to apply'"></tutorial-tooltip>
       </div>
     </div>
   </div>

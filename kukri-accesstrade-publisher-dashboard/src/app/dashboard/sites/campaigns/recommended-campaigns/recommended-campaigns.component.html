@@ -35,8 +35,8 @@
                   <img src="{{campaign.imageUrl || noImagePath}}">
                 </a>
               </span>
-              <tutorial-tooltip *ngIf="first" class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapLogo]" [message]="'Click the logo of a campaign' | translate "></tutorial-tooltip>
-              <tutorial-tooltip *ngIf="first" class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapLogo]" [message]="'Tap the logo of a campaign' | translate "></tutorial-tooltip>
+              <tutorial-tooltip *ngIf="first" class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapLogo]" [message]="'Click the logo of a campaign'"></tutorial-tooltip>
+              <tutorial-tooltip *ngIf="first" class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapLogo]" [message]="'Tap the logo of a campaign'"></tutorial-tooltip>
               <tutorial-overlay *ngIf="first" class="keep-open" [step]="tutorialStep[tutorialStep.tapLogo]" [switchStatus]="switchTutorial"></tutorial-overlay>
               </td>
             <td class="col-sm-4 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">{{campaign.name}}</a></td>
