@@ -1,11 +1,16 @@
     import { Component, Input } from "@angular/core";
 import { TutorialElementBaseComponent } from "./tutorial-element-base.component";
+import { LocalStorageService } from '../../../shared/services';
 
 @Component( {
     selector: 'tutorial-overlay',
     templateUrl: 'tutorial-overlay.component.html'
 } )
 export class TutorialOverlayComponent extends TutorialElementBaseComponent {
+
+    constructor( protected localStorageService: LocalStorageService ) {
+        super( localStorageService );
+    }
 
     @Input() isGlobalCover: boolean = true;
 

@@ -15,6 +15,8 @@ class MockLocalStorageService {
     getBooleanItem( key: string ): boolean | null {
         return null;
     };
+    removeItem( key: string ): void {
+    };
 }
 
 describe( "Test TutorialBaseComponent: ", () => {
@@ -45,7 +47,7 @@ describe( "Test TutorialBaseComponent: ", () => {
         expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalledWith( isTutorialActivated, true );
     } );
 
-/*    it( 'Method endCampaignTutorial SHOULD remove local storage values isTutorialActivated and tutorialStepName WHEN called', () => {
+    it( 'Method endCampaignTutorial SHOULD remove local storage values isTutorialActivated and tutorialStepName WHEN called', () => {
         // given
         spyOn( mockLocalStorageService, 'removeItem' ).and.stub();
 
@@ -53,9 +55,9 @@ describe( "Test TutorialBaseComponent: ", () => {
         underTest.endCampaignTutorial();
 
         // then
-        expect( localStorage.removeItem ).toHaveBeenCalled();
-        expect( localStorage.removeItem ).toHaveBeenCalled();
-    } );*/
+        expect( mockLocalStorageService.removeItem ).toHaveBeenCalledWith(isTutorialActivated);
+        expect( mockLocalStorageService.removeItem ).toHaveBeenCalledWith(tutorialStepName);
+    } );
 
     it( 'Method setCurrentStep SHOULD set correct step in local storage WHEN called', () => {
         // given

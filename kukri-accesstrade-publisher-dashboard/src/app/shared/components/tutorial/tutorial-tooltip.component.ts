@@ -1,5 +1,6 @@
 import { Component, Input } from "@angular/core";
 import { TutorialElementBaseComponent } from "./tutorial-element-base.component";
+import { LocalStorageService } from '../../../shared/services';
 
 @Component( {
     selector: 'tutorial-tooltip',
@@ -7,6 +8,10 @@ import { TutorialElementBaseComponent } from "./tutorial-element-base.component"
 } )
 
 export class TutorialTooltipComponent extends TutorialElementBaseComponent {
+    constructor( protected localStorageService: LocalStorageService ) {
+        super( localStorageService );
+    }
+
     direction: string = 'bottom';
     @Input( 'direction' )
     set setDirection( direction: string ) {
