@@ -39,8 +39,8 @@ export class PaymentsService {
      * @returns {Observable<any>}
      */
     downloadInvoice( targetMonths: string[] ): Observable<any> {
-        var fileName: string = '';
-        var fileMIMEType: string = '';
+        let fileName: string = '';
+        let fileMIMEType: string = '';
         if ( targetMonths.length > 1 ) {
             fileName = this.createZipFileName();
             fileMIMEType = zipFileMIMEType;
