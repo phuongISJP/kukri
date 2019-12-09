@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 
-import { localStorageName, siteStatus } from "../shared/constants";
+import { localStorageName, siteStatus, onboardingStatus } from "../shared/constants";
 import { Site } from "../shared/models";
-import { AuthService, ErrorLogService, SiteService } from '../shared/services';
+import { AuthService, ErrorLogService, SiteService, PublisherAccountService } from '../shared/services';
 import { CustomNavigationExpansion } from '../shared/assets/scripts/customized/custom-navigation-expansion';
+import { Router } from '@angular/router';
 
 @Component( {
     selector: 'body',
@@ -20,10 +21,13 @@ export class DashboardComponent {
     constructor(
         private siteService: SiteService,
         private authService: AuthService,
-        private errorLogService: ErrorLogService) {
+        private errorLogService: ErrorLogService,
+        private publisherAccountService: PublisherAccountService,
+        private router: Router ) {
     }
 
     ngOnInit() {
+        this.checkOnboardingStatus();
         this.initiateCustomNavigationExpansion();
         localStorage[localStorageName.canShowNoActiveSitePopup] = Number( true );
         this.errorLogService.commitAvailableErrorLog();
@@ -71,5 +75,17 @@ export class DashboardComponent {
 
     initiateCustomNavigationExpansion() {
         new CustomNavigationExpansion();
+    }
+
+    checkOnboardingStatus() {
+        this.publisherAccountService.getOnboardingStatus().subscribe(
+            ( currentOnboardingStatus ) => {
+                if ( currentOnboardingStatus == onboardingStatus.joinUs ) {
+                    this.router.navigate( ['/dashboard/welcome-messages/join-us'] );
+                } else if ( currentOnboardingStatus == onboardingStatus.exploreWithUs ) {
+                    this.router.navigate( ['/dashboard/welcome-messages/explore-with-us'] );
+                }
+            }
+        );
     }
 }

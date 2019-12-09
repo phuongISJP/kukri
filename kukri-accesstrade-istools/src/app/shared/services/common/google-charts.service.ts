@@ -193,7 +193,7 @@ export class GoogleChartsService {
     jsonArrayToDataTable( jsonArray: any[], columnNames: string[] ): any[][] {
         return jsonArray.map(json => columnNames.map(name => {
             const value = json[name];
-            if (value == null || typeof value === 'undefined') {
+            if (value == null || value === 'EMPTY' || typeof value === 'undefined') {
                 return '';
             }
             return value;

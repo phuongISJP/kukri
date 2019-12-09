@@ -195,7 +195,7 @@ describe('CampaignReportComponent Test', () => {
       spyOn( mockMomentService, 'getMomentStartDateOfThisMonth' ).and.returnValue( startDateOfThisMonth );
       spyOn( mockMomentService, 'formatDate' ).and.returnValue( fromDate );
       spyOn( mockMomentService, 'getDateToday' ).and.returnValue( toDate );
-      spyOn( underTest, 'loadSiteTypes' ).and.stub();
+      spyOn( underTest, 'loadNonEmptySiteTypes' ).and.stub();
       spyOn( underTest, 'loadCategories' ).and.stub();
       spyOn( underTest, 'loadCampaignTypes' ).and.stub();
       spyOn( underTest, 'loadCampaignStatuses' ).and.stub();
@@ -210,7 +210,7 @@ describe('CampaignReportComponent Test', () => {
       expect( mockMomentService.getMomentStartDateOfThisMonth ).toHaveBeenCalled();
       expect( mockMomentService.formatDate ).toHaveBeenCalledWith( startDateOfThisMonth );
       expect( mockMomentService.getDateToday ).toHaveBeenCalled();
-      expect( underTest.loadSiteTypes ).toHaveBeenCalled();
+      expect( underTest.loadNonEmptySiteTypes ).toHaveBeenCalled();
       expect( underTest.loadCategories ).toHaveBeenCalled();
       expect( underTest.loadCampaignTypes ).toHaveBeenCalled();
       expect( underTest.loadCampaignStatuses ).toHaveBeenCalled();

@@ -93,7 +93,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new CampaignReportConditions( fromDate, toDate );
-        this.loadSiteTypes();
+        this.loadNonEmptySiteTypes();
         this.loadCategories();
         this.loadCampaignTypes();
         this.loadCampaignStatuses();

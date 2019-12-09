@@ -4,7 +4,11 @@ import {
     hasCategoryChildren,
     hasSiteTypeChildren,
     siteCategoryLimit,
-    siteTypes
+    siteTypes,
+    traffics,
+    hasTrafficChildren,
+    leadGenerations,
+    hasLeadGenerationChildren
 } from '../../../../shared/constants';
 import { Item, ItemGroup, Site } from '../../../../shared/models';
 import { CategoryService, SiteService } from '../../../../shared/services';
@@ -22,6 +26,14 @@ export class CreateSiteComponent {
     siteTypeGroups: ItemGroup[] = siteTypes;
     hasSiteTypeChildren: boolean = hasSiteTypeChildren;
     selectedType: ItemGroup = siteTypes[0];
+
+    trafficGroups: ItemGroup[] = traffics;
+    hasTrafficChildren: boolean = hasTrafficChildren;
+    selectedTraffic: ItemGroup = traffics[0];
+
+    leadGenerationGroups: ItemGroup[] = leadGenerations;
+    hasLeadGenerationChildren: boolean = hasLeadGenerationChildren;
+    selectedLeadGeneration: ItemGroup = leadGenerations[0];
 
     site: Site = new Site();
     isLoading: boolean = false;
@@ -42,7 +54,7 @@ export class CreateSiteComponent {
     onTypeChanged(selectedType: ItemGroup) {
         this.selectedType = selectedType;
     }
-    
+
     onCategoryChanged(selectedCategories: ItemGroup[]) {
         this.selectedCategories = selectedCategories;
     }
@@ -52,6 +64,8 @@ export class CreateSiteComponent {
         this.isFailed = false;
 
         this.site.type = this.selectedType.name;
+        this.site.traffic = this.selectedTraffic.name;
+        this.site.leadGeneration = this.selectedLeadGeneration.name;
         this.site.categories = [];
         for (let i:number = 0; i < this.selectedCategories.length; i++) {
             let item: Item = new Item(this.selectedCategories[i].name, this.selectedCategories[i].value);
@@ -72,5 +86,13 @@ export class CreateSiteComponent {
                     this.isLoading = false; 
                 }
         );
+    }
+
+    onTrafficChanged( selectedTraffic: ItemGroup ) {
+        this.selectedTraffic = selectedTraffic;
+    }
+
+    onLeadGenerationChanged( selectedLeadGeneration: ItemGroup ) {
+        this.selectedLeadGeneration = selectedLeadGeneration;
     }
 }
