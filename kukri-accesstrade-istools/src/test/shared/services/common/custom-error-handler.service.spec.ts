@@ -1,10 +1,10 @@
 import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
 import { CustomErrorHandlerService, ApiService, LocalStorageService, LocalizationService } from '../../../../app';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 
 export class MockApiService {
     postDataAndGetResponseStatus( path: string, data: any ): Observable<number> {
-        return Observable.of(400);
+        return of(400);
     };
 }
 export class MockLocalizationService {
@@ -60,7 +60,7 @@ describe('CustomErrorHandlerService Test', () => {
       error.stack = 'stack';
       spyOn(underTest, 'isDevMode').and.returnValue(false);
       spyOn(underTest, 'generateErrorMessage').and.returnValue('errorMessage');
-      spyOn(underTest, 'generateLogApiResource').and.returnValue(Observable.of(''));
+      spyOn(underTest, 'generateLogApiResource').and.returnValue(of(''));
 
       // when
       underTest.handleError(error);

@@ -1,10 +1,10 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { MerchantAccountService, ApiService } from '../../../../app';
-import { Observable } from 'rxjs/Observable';
+import { Observable, of } from 'rxjs';
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
-        return Observable.of(path);
+        return of(path);
     }
 }
 

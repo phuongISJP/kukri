@@ -204,8 +204,8 @@ describe('GoogleChartsService Test', () => {
       underTest.formatToPercentageForTable(data, [0, 1]);
 
       // then
-      expect(data[0]).toEqual([{v: 1, f: '100.00%'}, {v: 0, f: '--'}, 0]);
-      expect(data[1]).toEqual([{v: 0.5, f: '50.00%'}, {v: 1, f: '100.00%'}, 4]);
+      expect(data[0].toString()).toEqual([{v: 1, f: '100.00%'}, {v: 0, f: '--'}, 0].toString());
+      expect(data[1].toString()).toEqual([{v: 0.5, f: '50.00%'}, {v: 1, f: '100.00%'}, 4].toString());
   });
 
   it('Method formatToStringForTable SHOULD set correct data WHEN called', () => {
@@ -216,8 +216,8 @@ describe('GoogleChartsService Test', () => {
       underTest.formatToStringForTable(data, [0, 1]);
 
       // then
-      expect(data[0]).toEqual(['1', '3', 0]);
-      expect(data[1]).toEqual(['2', '1', 4]);
+      expect(data[0].toString()).toEqual(['1', '3', 0].toString());
+      expect(data[1].toString()).toEqual(['2', '1', 4].toString());
   });
 
   it('Method formatToPercentageForChart SHOULD set correct data WHEN called', () => {
@@ -261,8 +261,8 @@ describe('GoogleChartsService Test', () => {
       underTest.formatToMonth(data, [0, 1]);
 
       // then
-      expect(data[0]).toEqual([{v: fromDate, f: 'Feb 2018'}, {v: toDate, f: 'Feb 2018'}, 0]);
-      expect(data[1]).toEqual([{v: compareFromDate, f: 'Mar 2018'}, {v: compareToDate, f: 'Mar 2018'}, 4]);
+      expect(data[0].toString()).toEqual([{v: fromDate, f: 'Feb 2018'}, {v: toDate, f: 'Feb 2018'}, 0].toString());
+      expect(data[1].toString()).toEqual([{v: compareFromDate, f: 'Mar 2018'}, {v: compareToDate, f: 'Mar 2018'}, 4].toString());
   });
 
   it('Method sortDataDescending SHOULD return correct data WHEN called', () => {

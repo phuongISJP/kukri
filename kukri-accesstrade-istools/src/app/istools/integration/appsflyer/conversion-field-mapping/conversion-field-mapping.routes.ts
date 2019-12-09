@@ -1,10 +1,10 @@
-import { Route } from "@angular/router";
+import { Routes } from "@angular/router";
 import { ConversionFieldMappingComponent } from "./conversion-field-mapping.component";
 import { DetailComponent } from "./detail/detail.component";
 import { NewComponent } from "./new/new.component";
 import { EditComponent } from "./edit/edit.component";
 
-export const ConversionFieldMappingRoutes: Route[] = [
+export const ConversionFieldMappingRoutes: Routes = [
     {
         path: 'conversion-field-mapping',
         component: ConversionFieldMappingComponent,

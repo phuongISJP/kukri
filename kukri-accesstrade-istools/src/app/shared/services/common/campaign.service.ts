@@ -6,8 +6,8 @@ import {
     campaignStatusesPath,
     campaignTypesPath
 } from "../../constants/";
-import { Response, ResponseOptions } from "@angular/http";
-import { Observable } from "rxjs/Observable";
+import { HttpResponse } from '@angular/common/http';
+import { Observable, throwError } from "rxjs";
 import { ApiService } from "./api.service";
 import { Item } from '../../models';
 
@@ -33,7 +33,7 @@ export class CampaignService {
      */
     getCampaignName( campaignId: number ): Observable<string> {
         if ( !campaignId || isNaN( campaignId ) ) {
-            return Observable.throw( this.createErrorResponse( "Campaign Id is not a number!" ) );
+            return throwError( this.createErrorResponse( "Campaign Id is not a number!" ) );
         }
         return this.apiService.getPlainText( `${campaignNamePath}/${campaignId}` );
     }
@@ -54,7 +54,7 @@ export class CampaignService {
         return this.apiService.getData( campaignStatusesPath );
     }
 
-    private createErrorResponse( errorMessage: string ): Response {
-        return new Response( new ResponseOptions( { body: `{"errorMessage": "${errorMessage}"}` } ) )
+    private createErrorResponse( errorMessage: string ): HttpResponse<any> {
+        return new HttpResponse({ body: `{"errorMessage": "${errorMessage}"}` });
     }
 }

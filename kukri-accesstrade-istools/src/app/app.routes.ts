@@ -1,8 +1,6 @@
 import { Routes } from '@angular/router';
-
-import { IstoolsRoutes } from './istools/istools.routes';
+import { IsToolsRoute } from './istools/istools.routes';
 import { SignInRoutes } from './sign-in/sign-in.routes';
-
 
 export const routes: Routes = [
     {
@@ -10,6 +8,6 @@ export const routes: Routes = [
         redirectTo: 'istools',
         pathMatch: 'full'
     },
-    ...IstoolsRoutes,
+    ...IsToolsRoute,
     ...SignInRoutes
 ];

@@ -19,15 +19,13 @@ describe('FileService Test', () => {
 
   it('Method downloadBinaryFile SHOULD call downloadFile WHEN called', () => {
       // given
-      let data = new Response(new ResponseOptions());
       let blob = new Blob();
-      data['blob'] = () => blob;
       let fileName = 'fileName';
       let fileType = 'fileType';
       spyOn(underTest, 'downloadFile');
 
       // when
-      underTest.downloadBinaryFile(data, fileName, fileType);
+      underTest.downloadBinaryFile(blob, fileName, fileType);
 
       // then
       expect(underTest.downloadFile).toHaveBeenCalledWith(blob, fileName, fileType);

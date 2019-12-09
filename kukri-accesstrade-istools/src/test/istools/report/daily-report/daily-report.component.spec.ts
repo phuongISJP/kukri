@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import {
     CampaignService,
     CategoryService,
@@ -89,7 +89,7 @@ class MockSiteService {
 
 class MockReportService {
     getDailyReport( conditions: DailyReportConditions ):
-        Observable<DailyReport[]> { return Observable.of( null ); };
+        Observable<DailyReport[]> { return of( null ); };
 };
 
 class MockGoogleChartsService {
@@ -309,7 +309,7 @@ describe('DailyReportComponent Test', () => {
       dailyReport.reportItems = reportItems;
       dailyReport.summary = summary;
       dailyReport.currency = currencyCode;
-      spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.of( dailyReport ) );
+      spyOn( mockReportService, 'getDailyReport' ).and.returnValue( of( dailyReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       
@@ -346,7 +346,7 @@ describe('DailyReportComponent Test', () => {
       dailyReport.reportItems = reportItems;
       dailyReport.summary = summary;
       dailyReport.currency = currencyCode;
-      spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.of( dailyReport ) );
+      spyOn( mockReportService, 'getDailyReport' ).and.returnValue( of( dailyReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
 
@@ -376,7 +376,7 @@ describe('DailyReportComponent Test', () => {
 
       let error = new Error();
       const zoneId = 'Asia/Singapore';
-      spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.throw( error ) );
+      spyOn( mockReportService, 'getDailyReport' ).and.returnValue( throwError( error ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'processError' ).and.callThrough();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
@@ -406,7 +406,7 @@ describe('DailyReportComponent Test', () => {
       let response = new Response( new ResponseOptions() );
       const zoneId = 'Asia/Singapore';
       response.status = 404;
-      spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.throw( response ) );
+      spyOn( mockReportService, 'getDailyReport' ).and.returnValue( throwError( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'processError' ).and.callThrough();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
@@ -436,7 +436,7 @@ describe('DailyReportComponent Test', () => {
       let response = new Response( new ResponseOptions() );
       const zoneId = 'Asia/Singapore';
       response.status = 500;
-      spyOn( mockReportService, 'getDailyReport' ).and.returnValue( Observable.throw( response ) );
+      spyOn( mockReportService, 'getDailyReport' ).and.returnValue( throwError( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'processError' ).and.callThrough();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
@@ -501,9 +501,9 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.conditions.selectedSiteCategories ).toBe( '5' );
       expect( underTest.conditions.selectedCampaignIds ).toBe( '6' );
       expect( underTest.conditions.selectedCampaignCategories ).toBe( '7' );
-      expect( underTest.conditions.selectedStatuses ).toBe( 'APPROVED' );
-      expect( underTest.conditions.selectedCampaignTypes ).toBe( 'CPA' );
-      expect( underTest.conditions.selectedCampaignStatuses ).toBe( 'RUNNING' );
+      expect( underTest.conditions.selectedStatuses.toString() ).toBe( 'APPROVED' );
+      expect( underTest.conditions.selectedCampaignTypes.toString() ).toBe( 'CPA' );
+      expect( underTest.conditions.selectedCampaignStatuses.toString() ).toBe( 'RUNNING' );
   }
 
   function verifyMockItemValuesPipeTransform(): void {

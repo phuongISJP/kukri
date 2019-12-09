@@ -1,15 +1,15 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { LocalizationService, LocalStorageService } from '../../../../app';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 import { Assert } from '../../../assert';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 
 export class MockTranslateService {
     get(key: string | Array<string>, interpolateParams?: Object): Observable<string | any> {
-        return Observable.of(key);
+        return of(key);
     }
     use(lang: string): Observable<any> {
-        return Observable.of(lang);
+        return of(lang);
     }
     getDefaultLang(): string {
         return 'jp';
@@ -46,13 +46,13 @@ describe('LocalizationService Test', () => {
       let messages: string[] = ['a', 'b', 'c', 'M'];
       spyOn(mockTranslateService, 'get').and.callFake(function(message) {
           if (message === 'a') {
-              return Observable.of('z');
+              return of('z');
           } else if (message === 'b') {
-              return Observable.of('y');
+              return of('y');
           } else if (message === 'c') {
-              return Observable.of('x');
+              return of('x');
           } else {
-              return Observable.of(message);
+              return of(message);
           }
       });
 
@@ -71,7 +71,7 @@ describe('LocalizationService Test', () => {
       // given
       let message: 'accesstrade';
       let expected = 'interspace';
-      spyOn(mockTranslateService, 'get').and.returnValue(Observable.of(expected));
+      spyOn(mockTranslateService, 'get').and.returnValue(of(expected));
 
       // when
       let actual = underTest.localize(message);
@@ -86,7 +86,7 @@ describe('LocalizationService Test', () => {
       let localizationString = 'accesstrade';
       let localizationParameters: { [key: string]: string } = {};
       let expected = 'interspace';
-      spyOn(mockTranslateService, 'get').and.returnValue(Observable.of(expected));
+      spyOn(mockTranslateService, 'get').and.returnValue(of(expected));
 
       // when
       let actualObservable = underTest.localizeWithParameters(localizationString, localizationParameters);

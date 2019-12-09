@@ -596,3 +596,6 @@ input.disabled-input[disabled] {
         padding: 0;
     }
 }
+.margin-left-5 {
+  margin-left: 5px;
+}

@@ -1,7 +1,7 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { Country, CountryService } from '../../../../app';
 import { ApiService } from "../../../../app/shared/services/common/api.service";
-import { Observable } from "rxjs/Observable";
+import { Observable, of } from "rxjs";
 
 export class MockApiService {
     getDataAndExtractDataWithoutJwt() {
@@ -32,7 +32,7 @@ describe( 'CheckboxService Test', () => {
     it( 'Method getCountries SHOULD return all countries WHEN called', () => {
         // given
         const expected: string = "All Countries";
-        spyOn( mockApiService, 'getDataAndExtractDataWithoutJwt' ).and.returnValue( Observable.of( "All Countries" ) );
+        spyOn( mockApiService, 'getDataAndExtractDataWithoutJwt' ).and.returnValue( of( "All Countries" ) );
 
         // when
         let actual = underTest.getCountries();
@@ -40,7 +40,7 @@ describe( 'CheckboxService Test', () => {
         // then
         actual.subscribe(
             value => {
-                expect( value ).toBe( expected );
+                expect( value.toString() ).toBe( expected );
             }
         )
     } );
@@ -48,7 +48,7 @@ describe( 'CheckboxService Test', () => {
     it( 'Method getStaffCountryCode SHOULD return correct country code WHEN called', () => {
         // given
         const expected: string = "CountryCode";
-        spyOn( mockApiService, 'getPlainText' ).and.returnValue( Observable.of( expected ) );
+        spyOn( mockApiService, 'getPlainText' ).and.returnValue( of( expected ) );
 
         // when
         let actual = underTest.getStaffCountryCode();
@@ -66,7 +66,7 @@ describe( 'CheckboxService Test', () => {
         const expected: Country[]  = [
             { code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" },
             { code: "SG", name: "Singapore", zoneId: "Asia/Singapore" } ];
-        spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of( expected ) );
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
         let actual = underTest.getPermittedCountries();
