@@ -1,5 +1,5 @@
 import { Injectable, Injector } from "@angular/core";
-import { Observable } from "rxjs/Observable";
+import { Observable } from "rxjs";
 import { CustomError } from "../../models/common/custom-error.model";
 import { errorMessageField } from "../../constants/error";
 import { LocalStorageService } from "../common/local-storage.service";

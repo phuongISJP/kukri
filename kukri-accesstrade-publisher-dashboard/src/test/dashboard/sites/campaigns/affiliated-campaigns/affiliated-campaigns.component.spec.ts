@@ -7,7 +7,7 @@ import {
     CountryService,
     Campaign
 } from '../../../../../app';
-import { Observable } from 'rxjs/Observable';
+import { Observable } from 'rxjs';
 import { Response, ResponseOptions } from "@angular/http";
 
 class MockCampaignService {

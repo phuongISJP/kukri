@@ -1,6 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { LocalizationService, LocalStorageService } from '../../../../app';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 
 export class MockTranslateService {
@@ -85,7 +85,7 @@ describe( 'LocalizationService Test', () => {
 
     it( 'Method setSupportedLanguageIfNecessary SHOULD call setItem of localStorageService WHEN locale does not have language code and navigator have supported language code', () => {
         // given
-        const languageCode: string = 'vi';
+        const languageCode: string = 'vn';
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( null );
         spyOn( mockLocalStorageService, 'setItem' );
         spyOn( underTest, 'getBrowserLanguage' ).and.returnValue( languageCode );
@@ -101,7 +101,7 @@ describe( 'LocalizationService Test', () => {
 
     it( 'Method setSupportedLanguageIfNecessary SHOULD call setItem of localStorageService WHEN locale does not have language code and navigator also does not have supported language code', () => {
         // given
-        const languageCode: string = 'vn';
+        const languageCode: string = 'vi';
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( null );
         spyOn( mockLocalStorageService, 'setItem' );
         spyOn( underTest, 'getBrowserLanguage' ).and.returnValue( languageCode );

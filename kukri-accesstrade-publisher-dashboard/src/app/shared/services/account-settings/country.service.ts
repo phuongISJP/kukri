@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
+import { mergeMap, map, catchError } from 'rxjs/operators';
 import { Country } from '../../models';
 import { ApiService } from '../common';
 import { CompanyDetails } from "../../models/about-us/company-details.model";
@@ -38,13 +39,14 @@ export class CountryService {
     getZoneId(): Observable<String> {
         let localStorageZoneId: string = localStorage.getItem( localStorageName.zoneId );
         if ( localStorageZoneId ) {
-            return Observable.of( localStorageZoneId );
+            return of( localStorageZoneId );
         }
-        return this.apiService.getPlainText( '/v1/countries/zone-id' )
-            .map( zoneId => {
-                localStorage.setItem( localStorageName.zoneId, zoneId );
-                return zoneId;
-            } );
+        return this.apiService.getPlainText( '/v1/countries/zone-id' ).pipe(
+                map( (zoneId: string) => {
+                    localStorage.setItem( localStorageName.zoneId, zoneId );
+                    return zoneId;
+                } )
+        );
     }
 
     getPublisherCountryCode(): Observable<string> {

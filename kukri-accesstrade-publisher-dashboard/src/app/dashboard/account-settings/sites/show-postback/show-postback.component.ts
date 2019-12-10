@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Postback } from '../../../../shared/models';
 import { SiteService, LocalizationService } from '../../../../shared/services';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 import { postbackParameterTypeName } from '../../../../shared/constants/account-settings';
 import { PostbackParameter } from '../../../../shared/models/account-settings/postback.model';
 

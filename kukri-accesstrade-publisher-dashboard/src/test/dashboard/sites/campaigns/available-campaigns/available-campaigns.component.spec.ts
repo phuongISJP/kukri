@@ -9,8 +9,8 @@ import {
     Campaign
 } from '../../../../../app';
 
-import { Observable } from 'rxjs/Observable';
-import { TranslateService } from 'ng2-translate';
+import { Observable } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 import { Response, ResponseOptions } from "@angular/http";
 
 class MockActivatedRoute {

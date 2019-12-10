@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { siteStatus, defaultPopupActionsButtonName, localStorageName } from "../../../../shared/constants";
 import { Site, PopupConfiguration } from "../../../../shared/models";
 import { SiteService, LocalizationService } from '../../../../shared/services';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 
 const localizationStringDeleteSite: string = "Delete site {}";
 const localizationDeleteSiteParameterName: string = "siteToDelete";
