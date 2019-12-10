@@ -18,7 +18,6 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     isFailed: boolean;
     hasApprovedSite: boolean = false;
     isNavigationExpanded: boolean = false;
-    isShowApplyCampaignTooltip: boolean = false;
 
     constructor(
         private siteService: SiteService,
@@ -32,7 +31,6 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
 
     ngOnInit() {
         this.checkOnboardingStatus();
-        this.initTutorial();
         this.initiateCustomNavigationExpansion();
         localStorage[localStorageName.canShowNoActiveSitePopup] = Number( true );
         this.errorLogService.commitAvailableErrorLog();
@@ -93,10 +91,15 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
             }
         );
     }
-    
-    initTutorial() {
-        if ( this.isShowApplyCampaignTooltip ) {
-            this.startApplyCampaignTutorial();
+
+    ngDoCheck() {
+        if ( this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapMenuIcon] ) {
+            this.doSwitchTutorial();
         }
+        else if ( !this.isSmartPhone() &&
+            this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapCampaigns] ) {
+            this.doSwitchTutorial();
+       }
     }
+
 }

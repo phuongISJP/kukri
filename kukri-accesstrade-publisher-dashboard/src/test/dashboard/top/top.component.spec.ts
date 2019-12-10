@@ -27,7 +27,8 @@ import {
     notificationType,
     siteStatus,
     summaryReportDecimalFormat,
-    summaryReportPercentageFormat
+    summaryReportPercentageFormat,
+    LocalStorageService
 } from "../../../app";
 import * as moment from "moment";
 
@@ -36,6 +37,9 @@ class MockReportService {
         return Observable.of( null );
     }
 };
+
+class MockLocalStorageService {
+}
 
 class MockNumberService { };
 
@@ -148,6 +152,7 @@ describe( "Test TopComponent: ", () => {
     const mockPublisherAccountService = new MockPublisherAccountService;
     const periodDaysForComparation: number = 1;
     const canShowNoActiveSitePopup: string = "canShowNoActiveSitePopup";
+    const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -161,14 +166,15 @@ describe( "Test TopComponent: ", () => {
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: DateRangePickerService, useValue: mockDateRangePickerService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
             ]
         });
     });
 
     beforeEach( inject( [ReportService, NumberService, CampaignService, NotificationService,
         SiteService, CountryService, MomentService, DateRangePickerService, LocalizationService,
-        PublisherAccountService], (
+        PublisherAccountService, LocalStorageService], (
             reportService: ReportService,
             numberService: NumberService,
             campaignService: CampaignService,
@@ -178,11 +184,12 @@ describe( "Test TopComponent: ", () => {
             momentService: MomentService,
             dateRangePickerService: DateRangePickerService,
             localizationService: LocalizationService,
-            publisherAccountService: PublisherAccountService
+            publisherAccountService: PublisherAccountService,
+            localStorageService: LocalStorageService
         ) => {
             underTest = new TopComponent( reportService, numberService, campaignService,
                 notificationService, siteService, countryService, momentService,
-                dateRangePickerService, localizationService, publisherAccountService );
+                dateRangePickerService, localizationService, publisherAccountService, localStorageService);
             localStorage.clear();
         }) );
 
@@ -709,6 +716,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
+        spyOn( underTest, "endApplyCampaignTutorial" ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -722,6 +730,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeFalsy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get notifications", fakeAsync(() => {
@@ -742,7 +751,8 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-
+        spyOn( underTest, "endApplyCampaignTutorial" ).and.stub();
+        
         // when
         underTest.ngOnInit();
 
@@ -755,6 +765,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get latest campaigns", fakeAsync(() => {
@@ -775,7 +786,8 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-
+        spyOn( underTest, "endApplyCampaignTutorial" ).and.stub();
+        
         // when
         underTest.ngOnInit();
 
@@ -788,6 +800,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get promoted campaigns", fakeAsync(() => {
@@ -808,7 +821,8 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.throw( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-
+        spyOn( underTest, "endApplyCampaignTutorial" ).and.stub();
+        
         // when
         underTest.ngOnInit();
 
@@ -821,6 +835,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get zone ID", fakeAsync(() => {
@@ -841,7 +856,8 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.throw( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-
+        spyOn( underTest, "endApplyCampaignTutorial" ).and.stub();
+        
         // when
         underTest.ngOnInit();
 
@@ -854,6 +870,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD set data without summary reports WHEN occurred problem to get summary report data", fakeAsync(() => {
@@ -874,7 +891,8 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.throw( summaryReports ) );
-
+        spyOn( underTest, "endApplyCampaignTutorial" ).and.stub();
+        
         // when
         underTest.ngOnInit();
 
@@ -887,6 +905,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
     }) );
 
     it( "Method setDateKeyToLocalStorage SHOULD set correct local storage data WHEN given date is same range", fakeAsync(() => {

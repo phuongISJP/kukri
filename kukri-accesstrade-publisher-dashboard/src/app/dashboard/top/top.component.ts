@@ -19,7 +19,8 @@ import {
     MomentService,
     DateRangePickerService,
     LocalizationService,
-    PublisherAccountService
+    PublisherAccountService,
+    LocalStorageService
 } from '../../shared/services';
 import {
     defaultPopupActionsButtonName,
@@ -33,6 +34,7 @@ import {
     supportPage
 } from '../../shared/constants';
 import * as moment from "moment";
+import { TutorialContainingPageBaseComponent } from "../tutorial-containing-page-base/tutorial-containing-page-base.component";
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationResendActivationPageParameterName: string = "resendActivationPage";
@@ -42,7 +44,7 @@ const localizationEmailVerificationSupportPageParameterName: string = "supportPa
   templateUrl: 'top.component.html'
 })
 
-export class TopComponent {
+export class TopComponent extends TutorialContainingPageBaseComponent {
   isLoading: boolean;
   isFailed: boolean;
   summaryReports: SummaryReports;
@@ -68,6 +70,7 @@ export class TopComponent {
   readonly periodForComparation: number = 1;
   readonly day: any = 'day';
   readonly month: any = 'month';
+  isShowApplyCampaignTooltip: boolean = false;
 
   constructor(
     private reportService: ReportService,
@@ -79,12 +82,15 @@ export class TopComponent {
     private momentService: MomentService,
     private dateRangePickerService: DateRangePickerService,
     private localizationService: LocalizationService,
-    private publisherAccountService: PublisherAccountService) {
+    private publisherAccountService: PublisherAccountService,
+    protected localStorageService: LocalStorageService) {
+      super(localStorageService);
   }
 
   ngOnInit() {
     this.isFailed = false;
     this.isLoading = true;
+    this.endApplyCampaignTutorial();
     this.popupConfiguration = new PopupConfiguration();
     this.emailVerificationPopupConfiguration = new PopupConfiguration();
     this.publisherOnboardingPopupConfiguration = new PopupConfiguration();
@@ -289,5 +295,12 @@ export class TopComponent {
           this.isShowPublisherOnboardingTaskPanel = false;
       }
   }
+  
+  showApplyCampaignTutorial(){
+      if ( this.isShowApplyCampaignTooltip ) {
+          this.startApplyCampaignTutorial();
+      }
+  }
+ 
 }
 

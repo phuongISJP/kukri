@@ -71,7 +71,6 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( 123 );
         spyOn( underTest, 'setCurrentSite' ).and.stub();
         spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
-        spyOn( underTest, 'initTutorial' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -83,7 +82,6 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.hasApprovedSite ).toBeTruthy();
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
-        expect( underTest.initTutorial ).toHaveBeenCalled();
     } );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
@@ -93,7 +91,6 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( '' );
         spyOn( underTest, 'setCurrentSite' ).and.stub();
         spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
-        spyOn( underTest, 'initTutorial' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -103,7 +100,6 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.initiateCustomNavigationExpansion ).toHaveBeenCalled();
         expect( underTest.setCurrentSite ).toHaveBeenCalled();
         expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
-        expect( underTest.initTutorial ).toHaveBeenCalled();
     } );
 
     it( 'Method setCurrentSite SHOULD call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is not empty', () => {

@@ -3,6 +3,8 @@ import { googleChartsChartWidthForSmartPhone } from "../../shared/constants/goog
 import { TutorialBaseComponent } from "../../shared/components/tutorial/tutorial-base.component";
 import {LocalStorageService} from '../../shared/services';
 
+declare let $: any;
+
 export class TutorialContainingPageBaseComponent extends TutorialBaseComponent{
     switchTutorial = true;
     tutorialStep = tutorialStep;
@@ -11,9 +13,11 @@ export class TutorialContainingPageBaseComponent extends TutorialBaseComponent{
         super(localStorageService);
     }
 
-    goToStep( step: string): void {
+    goToStep( step: string, event: {} = {} ): void {
         this.doSwitchTutorial();
-        this.setCurrentStep( step );
+        if ( !this.isSubMenuExtended( event ) ) {
+            this.setCurrentStep( step );
+        }
     }
 
     doSwitchTutorial(): void {
@@ -35,5 +39,9 @@ export class TutorialContainingPageBaseComponent extends TutorialBaseComponent{
 
     endApplyCampaignTutorial(): void {
         this.endCampaignTutorial();
+    }
+    
+    isSubMenuExtended( event ) {
+        return $( event.target ).closest( '.dropdown' ).hasClass( 'open' );
     }
 }

@@ -29,6 +29,7 @@ describe( "Test TutorialContainingPageBaseComponent: ", () => {
         const step: string = 'tapYes';
         spyOn( underTest, 'doSwitchTutorial' ).and.stub;
         spyOn( underTest, 'setCurrentStep' ).and.stub;
+        spyOn( underTest, 'isSubMenuExtended' ).and.returnValue(false);
 
         // when
         underTest.goToStep( step );
