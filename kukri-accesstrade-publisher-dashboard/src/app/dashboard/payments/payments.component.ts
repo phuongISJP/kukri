@@ -211,15 +211,15 @@ export class PaymentsComponent {
     toggleCheckItem( targetMonth: string, event: any ): void {
         this.isDownloadAllow = false;
         this.checkOptions[targetMonth] = event.target.checked;
-        if( event.target.checked ) {
+        if ( event.target.checked ) {
             this.isDownloadAllow = true;
             return;
         }
-        for ( let payment of this.payments ){
-           if (this.checkOptions[payment.paymentMonth]){
-               this.isDownloadAllow = true;
-               return;
-           }
+        for ( let payment of this.payments ) {
+            if ( this.checkOptions[payment.paymentMonth] ) {
+                this.isDownloadAllow = true;
+                return;
+            }
         }
     }
 
@@ -227,16 +227,22 @@ export class PaymentsComponent {
         this.isLoading = true;
         let targetMonths: string[] = this.createTargetMonths();
         this.paymentsService.downloadInvoice( targetMonths ).subscribe(
-            result => { this.errorMessage = ''; this.isLoading = false; },
-            error => { this.errorMessage = 'Failed to download invoice'; this.isLoading = false; }
+            result => {
+                this.errorMessage = '';
+                this.isLoading = false;
+            },
+            error => {
+                this.errorMessage = 'Failed to download invoice';
+                this.isLoading = false;
+            }
         );
     }
 
     createTargetMonths(): string[] {
         let targetMonths: string[] = [];
-        for ( let payment of this.payments ){
-            if ( this.checkOptions[ payment.paymentMonth ] 
-                && targetMonths.indexOf(payment.paymentMonth) === -1){
+        for ( let payment of this.payments ) {
+            if ( this.checkOptions[payment.paymentMonth]
+                && targetMonths.indexOf( payment.paymentMonth ) === -1 ) {
                 targetMonths.push( payment.paymentMonth );
             }
         }
