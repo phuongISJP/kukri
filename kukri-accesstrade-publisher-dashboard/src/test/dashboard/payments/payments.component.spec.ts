@@ -1,0 +1,179 @@
+import { TestBed, inject } from '@angular/core/testing';
+import {
+    ApiService,
+    CountryService,
+    DateRangePickerService,
+    LocalizationService,
+    LocalStorageService,
+    MomentService,
+    Payment,
+    PaymentsComponent,
+    PaymentsService,
+    ThousandsSeparatorPipe,
+} from '../../../app';
+import { TranslateService } from 'ng2-translate';
+import { Observable } from 'rxjs/Observable';
+
+class MockPaymentsService {
+    downloadInvoice( targetMonths: string[] ): Observable<any> {
+        return null;
+    }
+};
+
+class MockApiService {
+};
+
+class MockTranslateService {
+};
+
+class MockLocalStorageService {
+}
+
+describe( 'PaymentsComponent Test', () => {
+    let underTest: PaymentsComponent;
+    const mockPaymentsService = new MockPaymentsService();
+    const mockApiService = new MockApiService();
+    const mockTranslateService = new MockTranslateService();
+    const mockLocalStorageService = new MockLocalStorageService();
+
+    beforeEach(() => {
+        TestBed.configureTestingModule( {
+            providers: [ CountryService,
+                DateRangePickerService,
+                LocalizationService,
+                MomentService,
+                ThousandsSeparatorPipe,
+                { provide: PaymentsService, useValue: mockPaymentsService },
+                { provide: ApiService, useValue: mockApiService },
+                { provide: TranslateService, useValue: mockTranslateService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
+            ]
+        } );
+    } );
+
+    beforeEach( inject( [
+        CountryService,
+        DateRangePickerService,
+        LocalizationService,
+        MomentService,
+        PaymentsService,
+        ThousandsSeparatorPipe],
+        ( countryService: CountryService,
+            dateRangePickerService: DateRangePickerService,
+            localizationService: LocalizationService,
+            momentService: MomentService,
+            paymentsService: PaymentsService,
+            thousandsSeparatorPipe: ThousandsSeparatorPipe) => {
+            underTest = new PaymentsComponent(
+                paymentsService,
+                thousandsSeparatorPipe,
+                momentService,
+                localizationService,
+                dateRangePickerService,
+                countryService );
+        } ) );
+
+    it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow and payment month to check options WHEN target check', () => {
+        // given
+        const targetMonth = '2019-11';
+        const event = { target: { checked: true } };
+        const expectedCheckOptions = { '2019-11': true };
+
+        // when
+        underTest.toggleCheckItem(targetMonth, event);
+
+        // then
+        expect( underTest.checkOptions ).toEqual( expectedCheckOptions );
+        expect( underTest.isDownloadAllow ).toEqual( true );
+    });
+
+    it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow WHEN no target check and check options include payment month', () => {
+        // given
+        const targetMonth = '2019-11';
+        const event = { target: { checked: false } };
+        underTest.checkOptions = { '2019-09': true };
+        underTest.payments = [new Payment('2019-08', -10, -10, 100, 100, 0, 80, 'PAID', '2019-09', true, true, 'InvoiceNumber')];
+
+        // when
+        underTest.toggleCheckItem(targetMonth, event);
+
+        // then
+        expect( underTest.isDownloadAllow ).toEqual( true );
+    });
+
+    it( 'Method toggleCheckItem SHOULD set false to isDownloadAllow WHEN no target check and check options dont include payment month', () => {
+        // given
+        const targetMonth = '2019-11';
+        const event = { target: { checked: false } };
+        underTest.checkOptions = { '2019-10': true };
+        underTest.payments = [new Payment('2019-08', -10, -10, 100, 100, 0, 80, 'PAID', '2019-09', true, true, 'InvoiceNumber')];
+
+        // when
+        underTest.toggleCheckItem(targetMonth, event);
+
+        // then
+        expect( underTest.isDownloadAllow ).toEqual( false );
+    });
+
+    it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow WHEN target checked', () => {
+        // given
+        const targetMonth = '2019-11';
+        const event = { target: { checked: true } };
+        const expectedCheckOptions = { '2019-11': true };
+
+        // when
+        underTest.toggleCheckItem(targetMonth, event);
+
+        // then
+        expect( underTest.checkOptions ).toEqual( expectedCheckOptions );
+        expect( underTest.isDownloadAllow ).toEqual( true );
+    });
+
+    it( 'Method createTargetMonths SHOULD return correct payment months WHEN called', () => {
+        // given
+        const paymentMonth1 = '2019-09';
+        const paymentMonth2 = '2019-11';
+        const payment1: Payment = new Payment('2019-08', -10, -10, 100, 100, 0, 80, 'PAID', paymentMonth1, true, true, 'InvoiceNumber1'); 
+        const payment2: Payment = new Payment('2019-09', -10, -10, 100, 100, 0, 80, 'PAID', paymentMonth2, true, true, 'InvoiceNumber2');
+        const payment3: Payment = new Payment('2019-10', -10, -10, 100, 100, 0, 80, 'PAID', paymentMonth2, true, true, 'InvoiceNumber3');
+        const payments: Payment[] = [payment1, payment2, payment3];
+        underTest.payments = payments;
+        underTest.checkOptions = { '2019-09': true, '2019-11': true };
+
+        // when
+        let actual = underTest.createTargetMonths();
+
+        // then
+        expect( actual.length ).toBe( 2 );
+        expect( actual[0] ).toBe( paymentMonth1 );
+        expect( actual[1] ).toBe( paymentMonth2 );
+    });
+
+    it( 'Method download SHOULD not set error message WHEN downloading Invoice is success', () => {
+        // given
+        const targetMonth = [ '2019-8', '2019-10' ];
+        spyOn( underTest, 'createTargetMonths' ).and.returnValue( targetMonth );
+        spyOn( mockPaymentsService, 'downloadInvoice' ).and.returnValue( Observable.of( 'donwloadFile' ) );
+
+        // when
+        underTest.download();
+
+        // then
+        expect( underTest.errorMessage ).toEqual( '' );
+        expect( underTest.isLoading ).toEqual( false );
+    });
+
+    it( 'Method download SHOULD set error message WHEN downloading Invoice is failed', () => {
+        // given
+        const targetMonth = [ '2019-8', '2019-10' ];
+        spyOn( underTest, 'createTargetMonths' ).and.returnValue( targetMonth );
+        spyOn( mockPaymentsService, 'downloadInvoice' ).and.returnValue( Observable.throw( 'error' ) );
+
+        // when
+        underTest.download();
+
+        // then
+        expect( underTest.errorMessage ).toEqual( 'Failed to download invoice' );
+        expect( underTest.isLoading ).toEqual( false );
+    });
+});

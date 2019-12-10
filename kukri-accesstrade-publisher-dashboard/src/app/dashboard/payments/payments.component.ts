@@ -208,15 +208,15 @@ export class PaymentsComponent {
         }
     }
 
-    toggleCheckItem(targetMonth: string, event): void {
+    toggleCheckItem( targetMonth: string, event: any ): void {
         this.isDownloadAllow = false;
         this.checkOptions[targetMonth] = event.target.checked;
-        if(event.target.checked) {
+        if( event.target.checked ) {
             this.isDownloadAllow = true;
             return;
         }
-        for (let payment of this.payments){
-           if (this.checkOptions[payment.rewardApprovedMonth]){
+        for ( let payment of this.payments ){
+           if (this.checkOptions[payment.paymentMonth]){
                this.isDownloadAllow = true;
                return;
            }
@@ -225,16 +225,22 @@ export class PaymentsComponent {
 
     download(): void {
         this.isLoading = true;
-        let targetMonths: string[] = [];
-        for (let payment of this.payments){
-            if (this.checkOptions[payment.rewardApprovedMonth]){
-                targetMonths.push(payment.rewardApprovedMonth);
-            }
-        }
-        this.paymentsService.downloadInvoice(targetMonths).subscribe(
+        let targetMonths: string[] = this.createTargetMonths();
+        this.paymentsService.downloadInvoice( targetMonths ).subscribe(
             result => { this.errorMessage = ''; this.isLoading = false; },
             error => { this.errorMessage = 'Failed to download invoice'; this.isLoading = false; }
         );
+    }
+
+    createTargetMonths(): string[] {
+        let targetMonths: string[] = [];
+        for ( let payment of this.payments ){
+            if ( this.checkOptions[ payment.paymentMonth ] 
+                && targetMonths.indexOf(payment.paymentMonth) === -1){
+                targetMonths.push( payment.paymentMonth );
+            }
+        }
+        return targetMonths;
     }
 
     private resetMessages() {
