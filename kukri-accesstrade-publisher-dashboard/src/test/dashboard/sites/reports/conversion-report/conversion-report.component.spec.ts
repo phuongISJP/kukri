@@ -9,9 +9,9 @@ import {
     GoogleChartsService,
     LocalizationService,
     MomentService,
-    ReportService
+    ReportService,
+    SiteService
 } from "../../../../../app/shared/services";
-import { SiteService } from "../../../../../app/shared/services/account-settings/site.service";
 import { ConversionReport } from "../../../../../app/shared/models/reports/conversion-report/conversion-report.model";
 import { Observable } from "rxjs/Observable";
 
