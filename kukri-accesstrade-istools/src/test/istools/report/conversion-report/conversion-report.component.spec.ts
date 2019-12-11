@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import {
     CampaignService,
     CategoryService,
@@ -530,7 +530,7 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
 
         const conversionReports: ConversionReport[] = [new ConversionReport(), new ConversionReport()];
-        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.of( conversionReports ) );
+        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( of( conversionReports ) );
         spyOn( underTest, 'setPage' ).and.stub();
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
 
@@ -558,7 +558,7 @@ describe( 'ConversionReportComponent Test', () => {
 
         const conversionReports: ConversionReport[] = [new ConversionReport(), new ConversionReport()];
         const zoneId = 'Asia/Jakarta';
-        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.of( conversionReports ) );
+        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( of( conversionReports ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'setPage' ).and.stub();
         spyOn( underTest, 'exportConversionReportDataToCSV' ).and.stub();
@@ -588,7 +588,7 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
         const error = new Error();
         const zoneId = 'Asia/Jakarta';
-        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( error ) );
+        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( throwError( error ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'processError' ).and.callThrough();
 
@@ -614,7 +614,7 @@ describe( 'ConversionReportComponent Test', () => {
         const response = new Response( new ResponseOptions() );
         const zoneId = 'Asia/Jakarta';
         response.status = 404;
-        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( response ) );
+        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( throwError( response ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'processError' ).and.callThrough();
 
@@ -640,7 +640,7 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
         const response = new Response( new ResponseOptions() );
         response.status = 500;
-        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( response ) );
+        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( throwError( response ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'processError' ).and.callThrough();
 

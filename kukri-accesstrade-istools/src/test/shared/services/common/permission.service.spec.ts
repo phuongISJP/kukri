@@ -1,6 +1,6 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { ApiService, PermissionService } from "../../../../app/";
-import { Observable } from "rxjs/Observable";
+import { Observable, of } from "rxjs";
 
 export class MockApiService {
     getData() {
@@ -26,7 +26,7 @@ describe( 'Permission Test', () => {
     it( "Method isAllCountryDataAccessPermitted SHOULD return the correct value WHEN called", () => {
         // given
         let expected = "Result";
-        spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of( "Result" ) );
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( "Result" ) );
 
         // when
         let actual = underTest.isAllCountryDataAccessPermitted();
@@ -34,7 +34,7 @@ describe( 'Permission Test', () => {
         // then
         actual.subscribe(
             value => {
-                expect( value ).toBe( expected )
+                expect( value.toString() ).toBe( expected )
             }
         )
     } );
@@ -43,7 +43,7 @@ describe( 'Permission Test', () => {
         // given
         let expected = true;
         let permissionName = "permission_name";
-        spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( true ) );
 
         // when
         let actual = underTest.hasPermission(permissionName);

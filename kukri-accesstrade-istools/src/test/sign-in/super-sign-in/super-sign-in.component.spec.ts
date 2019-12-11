@@ -1,6 +1,6 @@
 import { TestBed, inject, ComponentFixture } from '@angular/core/testing';
 import { Router, ActivatedRoute } from '@angular/router';
-import { Observable } from "rxjs/Observable";
+import { Observable, of, throwError } from "rxjs";
 import {
     SuperSignInComponent, CryptoService, AuthService, JwtService
 } from '../../../app';
@@ -22,7 +22,7 @@ export class MockCryptoService {
 export class MockAuthService {
     signOut(): void { }
     authenticate( id: string, authorization: string ): Observable<any> {
-        return Observable.of( true );
+        return of( true );
     }
 };
 
@@ -99,7 +99,7 @@ describe( 'Test Super-SignIn Component: ', () => {
     it( 'Method ngOnInit SHOULD call showErrorMessagePopup WHEN authentication is failed', () => {
         // given
         spyOn( mockCryptoService, 'decryptAES256' ).and.callThrough();
-        spyOn( mockAuthService, 'authenticate' ).and.returnValue( Observable.throw( new Error() ) );
+        spyOn( mockAuthService, 'authenticate' ).and.returnValue( throwError( new Error() ) );
         spyOn( underTest, 'showErrorMessagePopup' ).and.stub();
         spyOn( mockAuthService, 'signOut' ).and.stub();
 

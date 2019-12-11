@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { sitePath, siteTypesPath, nonEmptySiteTypesPath, apiParamSeparator } from "../../constants/";
-import { Observable } from "rxjs/Observable";
+import { Observable } from "rxjs";
 import { ApiService } from "./api.service";
 import { Item } from '../../models';
 

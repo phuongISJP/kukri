@@ -1,7 +1,7 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Http, Response, BaseResponseOptions } from '@angular/http';
+import { HttpClient, HttpResponse, } from '@angular/common/http';
 import { ExternalFileReaderService } from '../../../../app';
-import { Observable } from 'rxjs';
+import { of, throwError } from 'rxjs';
 
 export class MockHttp {
     get( path: string ) { }
@@ -9,20 +9,20 @@ export class MockHttp {
 
 describe( 'ExternalFileReaderService Test', () => {
     let underTest: ExternalFileReaderService;
-    let http: Http;
+    let http: HttpClient;
     const mockHttp = new MockHttp();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
                 ExternalFileReaderService,
-                { provide: Http, useValue: mockHttp },
+                { provide: HttpClient, useValue: mockHttp },
             ]
         });
     });
 
-    beforeEach( inject( [ExternalFileReaderService, Http], (
-        externalFileReaderService: ExternalFileReaderService, httpInjection: Http ) => {
+    beforeEach( inject( [ExternalFileReaderService, HttpClient], (
+        externalFileReaderService: ExternalFileReaderService, httpInjection: HttpClient ) => {
         underTest = externalFileReaderService;
         http = httpInjection;
     }) );
@@ -31,8 +31,8 @@ describe( 'ExternalFileReaderService Test', () => {
         // given
         const path = 'path';
         const content = 'content';
-        const response = new Response( new BaseResponseOptions().merge( { body: content }) );
-        spyOn( http, 'get' ).and.returnValue( Observable.of( response ) );
+        const response: HttpResponse<string> = new HttpResponse<string>({body: content});
+        spyOn( http, 'get' ).and.returnValue( of( response ) );
 
         // when
         const actual = underTest.read( path );
@@ -47,7 +47,7 @@ describe( 'ExternalFileReaderService Test', () => {
         const path = 'path';
         const content = 'content';
         const error = new Error();
-        spyOn( http, 'get' ).and.returnValue( Observable.throw( error ) );
+        spyOn( http, 'get' ).and.returnValue( throwError( error ) );
 
         // when
         const actual = underTest.read( path );

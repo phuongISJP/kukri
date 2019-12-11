@@ -13,13 +13,13 @@ import {
     PublisherOnboardingEmailReportConditions
 } from '../../../../app';
 import * as momentTz from 'moment-timezone';
-import { Observable } from 'rxjs/Observable';
+import { Observable, of } from 'rxjs';
 import { Assert } from '../../../assert';
 import * as moment from 'moment';
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
-        return Observable.of(path);
+        return of(path);
     }
 }
 

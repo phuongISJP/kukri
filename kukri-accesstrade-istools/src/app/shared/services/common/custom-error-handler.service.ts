@@ -1,5 +1,6 @@
 import { isDevMode, ErrorHandler, Injectable, Injector } from '@angular/core';
 import { Observable } from 'rxjs';
+import { finalize } from 'rxjs/operators';
 
 import { ApiService, LocalStorageService, LocalizationService } from './';
 import { errorMessageField, localStorageName, appReloadingMessage } from '../../constants';
@@ -45,15 +46,15 @@ export class CustomErrorHandlerService implements ErrorHandler {
     }
 
     generateLogApiResource(errorMessage: string): Observable<number> {
-        return this.logError( errorMessage ).finally(
-            () => {
+        return this.logError( errorMessage ).pipe(
+            finalize(() => {
                 let isAppRunning: boolean = this.localStorageService.getBooleanItem( localStorageName.isAppRunning );
                 if ( isAppRunning ) {
                     this.localStorageService.setBooleanItem( localStorageName.isAppRunning, false );
                     this.alert( this.localizationService.localize( appReloadingMessage ) );
                     this.reloadApp();
                 }
-            }
+            })
         );
     }
     
