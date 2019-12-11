@@ -52,9 +52,9 @@
                       <tbody>
                         <tr *ngFor="let payment of payments"> 
                           <td class="text-center">
-                            <div class="ui-checkbox ui-checkbox-success">
+                            <div class="ui-checkbox ui-checkbox-success" *ngIf="payment.status != paymentStatus.unpaid && payment.paidAmount > 0">
                               <label class="ui-checkbox-inline">
-                                <input type="checkbox" (change)="toggleCheckItem(payment.rewardApprovedMonth, $event)" >
+                                <input type="checkbox" (change)="toggleCheckItem(payment.paymentMonth, $event)" >
                                 <span></span>
                               </label>
                             </div>
