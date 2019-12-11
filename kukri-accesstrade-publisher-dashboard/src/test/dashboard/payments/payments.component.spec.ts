@@ -73,7 +73,7 @@ describe( 'PaymentsComponent Test', () => {
                 countryService );
         } ) );
 
-    it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow and payment month to check options WHEN target check', () => {
+    it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow and payment month to check options WHEN target checked is true', () => {
         // given
         const targetMonth = '2019-11';
         const event = { target: { checked: true } };
@@ -87,7 +87,7 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.isDownloadAllow ).toEqual( true );
     });
 
-    it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow WHEN no target check and check options include payment month', () => {
+    it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow WHEN target checked is false and check options include payment month', () => {
         // given
         const targetMonth = '2019-11';
         const event = { target: { checked: false } };
@@ -101,7 +101,7 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.isDownloadAllow ).toEqual( true );
     });
 
-    it( 'Method toggleCheckItem SHOULD set false to isDownloadAllow WHEN no target check and check options dont include payment month', () => {
+    it( 'Method toggleCheckItem SHOULD set false to isDownloadAllow WHEN target checked is false and check options do not include payment month', () => {
         // given
         const targetMonth = '2019-11';
         const event = { target: { checked: false } };
@@ -115,7 +115,7 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.isDownloadAllow ).toEqual( false );
     });
 
-    it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow WHEN target checked', () => {
+    it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow WHEN target checked is true', () => {
         // given
         const targetMonth = '2019-11';
         const event = { target: { checked: true } };
@@ -136,8 +136,7 @@ describe( 'PaymentsComponent Test', () => {
         const payment1: Payment = new Payment('2019-08', -10, -10, 100, 100, 0, 80, 'PAID', paymentMonth1, true, true, 'InvoiceNumber1'); 
         const payment2: Payment = new Payment('2019-09', -10, -10, 100, 100, 0, 80, 'PAID', paymentMonth2, true, true, 'InvoiceNumber2');
         const payment3: Payment = new Payment('2019-10', -10, -10, 100, 100, 0, 80, 'PAID', paymentMonth2, true, true, 'InvoiceNumber3');
-        const payments: Payment[] = [payment1, payment2, payment3];
-        underTest.payments = payments;
+        underTest.payments  = [payment1, payment2, payment3];
         underTest.checkOptions = { '2019-09': true, '2019-11': true };
 
         // when
@@ -153,7 +152,7 @@ describe( 'PaymentsComponent Test', () => {
         // given
         const targetMonth = [ '2019-8', '2019-10' ];
         spyOn( underTest, 'createTargetMonths' ).and.returnValue( targetMonth );
-        spyOn( mockPaymentsService, 'downloadInvoice' ).and.returnValue( Observable.of( 'donwloadFile' ) );
+        spyOn( mockPaymentsService, 'downloadInvoice' ).and.returnValue( Observable.of( 'downloadFile' ) );
 
         // when
         underTest.download();

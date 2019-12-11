@@ -1,17 +1,17 @@
 export class Payment {
 
-    rewardApprovedMonth: string;
-    wht: number;
-    vat: number;
-    totalAmount: number;
-    amount: number;
-    unpaidAmount: number;
-    paidAmount: number;
-    status: string;
-    paymentMonth: string;
-    isLastUnpaid: boolean;
-    isLastPaid: boolean;
-    invoiceNo: string;
+    public rewardApprovedMonth: string;
+    public wht: number;
+    public vat: number;
+    public totalAmount: number;
+    public amount: number;
+    public unpaidAmount: number;
+    public paidAmount: number;
+    public status: string;
+    public paymentMonth: string;
+    public isLastUnpaid: boolean;
+    public isLastPaid: boolean;
+    public invoiceNo: string;
 
     constructor(rewardApprovedMonth: string,
             wht: number,
