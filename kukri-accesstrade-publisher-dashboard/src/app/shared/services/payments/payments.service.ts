@@ -1,17 +1,23 @@
 import { Injectable } from '@angular/core';
-import { Http, Response } from '@angular/http';
 import { Observable } from 'rxjs';
 import 'rxjs/Rx' ;
-import { ApiService } from '../common';
+import {
+    ApiService,
+    LocalStorageService,
+    MomentService
+} from '../common';
 import { Payment, Month } from '../../models';
-import { invoiceDefaultFileName, excelFileMIMEType } from "../../constants/";
+import { excelFileMIMEType, zipFileMIMEType } from "../../constants/";
 
 @Injectable()
 export class PaymentsService {
-    constructor( private apiService: ApiService) { }
-    
+
+    constructor( private apiService: ApiService,
+            private localStorageService: LocalStorageService,
+            private momentService: MomentService) { }
+
     getPayments(fromMonth: string, toMonth: string, invoiceNumber: string): Observable<Payment[]> {
-        return this.apiService.getData(`/v1/publishers/me/payment?fromMonth=${fromMonth}&toMonth=${toMonth}&invoiceNumber=${invoiceNumber}`);
+        return this.apiService.getData( `/v1/publishers/me/payment?fromMonth=${fromMonth}&toMonth=${toMonth}&invoiceNumber=${invoiceNumber}` );
     }
     
     requestPayments(rewardMonth: Month): Observable<boolean> {
@@ -28,11 +34,41 @@ export class PaymentsService {
 
     /**
      * Download invoice with chosen month periods
-     * @param targetMonths - this variable format should be a string like this ("yyyy-mm|yyyy-mm|yyyy-mm")
+     * @param {string[]} targetMonths - download target months
      * @returns {Observable<any>}
      */
-    downloadInvoice(targetMonths: string): Observable<any> {
-      return this.apiService.getBinaryFileData(`/v1/publishers/me/payment/invoice?targetMonths=${targetMonths}`, invoiceDefaultFileName, excelFileMIMEType);
+    downloadInvoice( targetMonths: string[] ): Observable<any> {
+        let fileName: string = '';
+        let fileMIMEType: string = '';
+        if ( targetMonths.length > 1 ) {
+            fileName = this.createZipFileName();
+            fileMIMEType = zipFileMIMEType;
+        } else {
+            fileName = this.createExcelFileName( targetMonths[0] );
+            fileMIMEType = excelFileMIMEType;
+        }
+        return this.apiService.getBinaryFileData(`/v1/publishers/me/payment/invoice?targetMonths=${targetMonths.join("|")}`, fileName, fileMIMEType);
     }
 
+    /**
+     * Made public for testing.
+     */
+    createZipFileName(): string {
+        let localDateTime = this.momentService.getDateTimeWithTimezone(
+                this.localStorageService.getStringItem('zoneId') );
+        let dateTime = this.momentService.formatDate( 
+                localDateTime, this.momentService.dateTimeFormat);
+        return `Invoice_Receipt_${dateTime}.zip`;
+    }
+
+    /**
+     * Made public for testing.
+     */
+    createExcelFileName(targetMonth: string): string {
+        let yearMonth = this.momentService.formatMonth(
+                this.momentService.getMomentDate( this.momentService.getStartDateOfMonth( targetMonth ) ),
+                this.momentService.monthFormat );
+        let accountId = this.localStorageService.getStringItem('accountId');
+        return `Invoice_Receipt_${yearMonth}_publisher_${accountId}.xls`;
+    }
 }
