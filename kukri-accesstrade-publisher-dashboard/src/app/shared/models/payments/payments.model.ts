@@ -36,6 +36,7 @@ export class Payment {
         this.isLastUnpaid = isLastUnpaid;
         this.isLastPaid = isLastPaid;
         this.invoiceNo = invoiceNo;
+        this.vat = vat;
     }
   
 }
