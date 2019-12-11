@@ -38,7 +38,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     currentPageSize: number = 10;
     currentPage: number = 1;
     currentPageData:ConversionReport[];
-    totalConversions: number = 0;
+    totalConversionsCount: number = 0;
     firstText: string = 'First';
     lastText: string = 'Last';
     indexPrefix: string = 'indexPrefix';
@@ -81,7 +81,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             ( conversionReports: ConversionReport[] ) => {
                 localStorage.setItem( localStorageName.conversionReport, JSON.stringify( this.conditions ) );
                 this.conversionReports = conversionReports;
-                this.totalConversions = this.conversionReports.length;
+                this.totalConversionsCount = this.conversionReports.length;
                 this.setPage( 1 );
                 this.isLoading = false;
                 this.calculateTotalReward();

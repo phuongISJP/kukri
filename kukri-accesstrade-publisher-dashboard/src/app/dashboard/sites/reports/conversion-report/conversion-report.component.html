@@ -59,9 +59,9 @@
                           </div>
                         </div>
                         <div class="col-xs-12 mt20 no-padding" *ngIf="conditions.selectedPeriodBase == periodBase.paidMonth">
-                            <label class="col-md-1 control-label">Invoice No.</label>
+                            <label class="col-md-1 control-label">{{"Invoice Number" | translate}}</label>
                             <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                                <input type="text" autocomplete="off" spellcheck="false" class="form-control" name="invoiceNumber" [(ngModel)]="conditions.invoiceNo"/>
+                                <input type="text" autocomplete="off" spellcheck="false" class="form-control" name="invoiceNumber" [(ngModel)]="conditions.invoiceNumber"/>
                             </div>
                         </div>
                         <div class="col-xs-12 col-md-10 control-label mt20-xs text-right">
@@ -70,12 +70,12 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-sm-6" *ngIf="totalConversions">
+                    <div class="col-sm-6" *ngIf="totalConversionsCount">
                         <div class="panel panel-default mb20 mini-box panel-hovered">
                             <div class="panel-body">
                                 <div class="clearfix">
                                     <div class="info left">
-                                        <h4 class="mt0 text-success text-bold">{{totalConversions}}</h4>
+                                        <h4 class="mt0 text-success text-bold">{{totalConversionsCount}}</h4>
                                         <h5 class="text-light mb0">Conversions</h5>
                                     </div>
                                     <div class="right ion ion-android-checkmark-circle icon icon-success"></div>
@@ -179,7 +179,7 @@
               </tbody>
               <tr >
                   <td colspan="8">
-                      <ng-pagination [totalItems]="totalConversions"
+                      <ng-pagination [totalItems]="totalConversionsCount"
                                      [maxSize]="currentPageSize"
                                      (pageChanged)="pageChanged($event)"
                                      first-text="{{ firstText | translate }}"

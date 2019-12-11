@@ -7,7 +7,7 @@ export class ConversionReportConditions {
     public selectedConversionStatus: string;
     public selectedCampaignId: number;
     public selectedCampaignName: string;
-    public invoiceNo: string;
+    public invoiceNumber: string;
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;

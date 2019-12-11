@@ -293,7 +293,7 @@
   "Total Amount":"Total Amount",
   "WHT":"WHT",
   "VAT":"VAT",
-  "Invoice No.":"Invoice No.",
+  "Invoice Number":"Invoice Number",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Affiliated Campaigns",

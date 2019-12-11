@@ -11,7 +11,7 @@ export class Payment {
     public paymentMonth: string;
     public isLastUnpaid: boolean;
     public isLastPaid: boolean;
-    public invoiceNo: string;
+    public invoiceNumber: string;
     
     constructor() { }
   
