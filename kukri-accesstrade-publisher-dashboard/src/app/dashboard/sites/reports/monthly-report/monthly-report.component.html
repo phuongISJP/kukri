@@ -91,7 +91,7 @@
           </ul>
         </div>
       </label>
-      <label *ngIf="chartOptions && !isInMonthRangeComparison">VS</label>
+      <label *ngIf="chartOptions && !isInMonthRangeComparison" class="margin-left-5 margin-right-5">VS</label>
       <label *ngIf="!isInMonthRangeComparison" class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && chartSeriesNames">
           <button *ngIf="comparisonChartSeriesName" class="btn btn-info btn-legend" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">

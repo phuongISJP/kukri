@@ -200,7 +200,7 @@ export class ApiService {
         return this.jwtService.generateRequestOptions().pipe(
             mergeMap( requestOptions => {
                 return this.http.put( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
-                    map( response => response ),
+                    map( ( response: any ) => this.extractBody(response) ),
                     catchError( this.handleError )
                 );
             } )

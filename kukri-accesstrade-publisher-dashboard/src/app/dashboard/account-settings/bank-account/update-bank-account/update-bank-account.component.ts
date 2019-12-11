@@ -102,10 +102,10 @@ export class UpdateBankAccountComponent {
     uploadImage( event, imageFile: ImageFileModel ) {
         if ( event.target.files && event.target.files[0] ) {
             let reader = new FileReader();
-            imageFile.imageEncodedData = (<FileReader>event.target).result.toString();
+            imageFile.imageEncodedData = (<FileReader>event.target).result as string;
             imageFile.fileDetail = event.target.files[0];
             reader.onload = ( event ) => {
-                imageFile.imageEncodedData = (<FileReader>event.target).result.toString();
+                imageFile.imageEncodedData = (<FileReader>event.target).result as string;
             };
             reader.readAsDataURL( event.target.files[0] );
         }

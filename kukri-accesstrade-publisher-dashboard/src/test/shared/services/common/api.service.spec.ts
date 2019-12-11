@@ -422,7 +422,7 @@ describe( 'ApiService Test', () => {
         // then
         actual.subscribe( value => {
             expect( value ).not.toBeNull();
-            expect( value.body ).toBe( 'json' );
+            expect( value ).toBe( 'json' );
             expect( mockJwtService.generateRequestOptions ).toHaveBeenCalled();
             expect( http.put ).toHaveBeenCalled();
             expect( underTest.handleError ).not.toHaveBeenCalled();
