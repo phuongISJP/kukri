@@ -7,7 +7,7 @@ export const availableLanguages: Item[] = [
     { name: "id", value: "Bahasa Indonesia" },
     { name: "ja", value: "日本語" },
     { name: "th", value: "ภาษาไทย" },
-    { name: "vn", value: "Tiếng Việt" }
+    { name: "vi", value: "Tiếng Việt" }
 ];
 
 export const defaultLanguageByCountryCode: Item[] = [
