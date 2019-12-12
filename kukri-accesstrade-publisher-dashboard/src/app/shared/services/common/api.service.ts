@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import {
     HttpClient,
-    HttpRequest,
     HttpResponse,
     HttpHeaders
 } from '@angular/common/http';
@@ -34,7 +33,7 @@ export class ApiService {
             mergeMap( ( requestOptions: any ) => {
                 return this.http.get<any>( this.getBaseApiUrl() + path, requestOptions ).pipe(
                     map( this.extractBody ),
-                    catchError( this.handleError )
+                    catchError( response => this.handleError( response ) )
                 );
             } )
         )
@@ -52,7 +51,7 @@ export class ApiService {
                 requestOptions.responseType = 'text';
                 return this.http.get<any>( this.getBaseApiUrl() + path, requestOptions ).pipe(
                     map( this.extractBody ),
-                    catchError( this.handleError )
+                    catchError( response => this.handleError( response ) )
                 );
             } )
         );
@@ -66,7 +65,7 @@ export class ApiService {
     getDataAndExtractDataWithoutJwt( path: string ): Observable<any> {
         return this.http.get<any>( this.getBaseApiUrl() + path ).pipe(
             map( response => response ),
-            catchError( this.handleError )
+            catchError( response => this.handleError( response ) )
         );
     }
 
@@ -86,7 +85,7 @@ export class ApiService {
                         this.fileService.downloadBinaryFile( response, fileName, fileType );
                         return null;
                     } ),
-                    catchError( this.handleError )
+                    catchError( response => this.handleError( response ) )
                 );
             } )
         )
@@ -103,7 +102,7 @@ export class ApiService {
             mergeMap( ( requestOptions: any ) => {
                 return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
                     map( response => response ),
-                    catchError( this.handleError )
+                    catchError( response => this.handleError( response ) )
                 );
             } )
         );
@@ -137,7 +136,7 @@ export class ApiService {
             mergeMap( requestOptions => {
                 return this.http.post<any>( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
                     map( this.extractResult ),
-                    catchError( this.handleError )
+                    catchError( response => this.handleError( response ) )
                 );
             } )
         );
@@ -154,7 +153,7 @@ export class ApiService {
             mergeMap( requestOptions => {
                 return this.http.post<any>( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
                     map( ( response: HttpResponse<any> ) => response.status ),
-                    catchError( this.handleError )
+                    catchError( response => this.handleError( response ) )
                 );
             } )
         );
@@ -201,7 +200,7 @@ export class ApiService {
             mergeMap( requestOptions => {
                 return this.http.put( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
                     map( ( response: any ) => this.extractBody(response) ),
-                    catchError( this.handleError )
+                    catchError( response => this.handleError( response ) )
                 );
             } )
         );
@@ -218,7 +217,7 @@ export class ApiService {
             mergeMap( requestOptions => {
                 return this.http.put<any>( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
                     map( this.extractResult ),
-                    catchError( this.handleError )
+                    catchError( response => this.handleError( response ) )
                 );
             } )
         );
@@ -235,7 +234,7 @@ export class ApiService {
             mergeMap( ( headerList: HttpHeaders ) => {
                 return this.http.put<any>( this.getBaseApiUrl() + path, formData, this.generateRequestOptionsByHeaders( headerList ) ).pipe(
                     map( this.extractResult ),
-                    catchError( this.handleError )
+                    catchError( response => this.handleError( response ) )
                 );
             } )
         );
@@ -251,7 +250,7 @@ export class ApiService {
             mergeMap( requestOptions => {
                 return this.http.delete<any>( this.getBaseApiUrl() + path, requestOptions ).pipe(
                     map( this.extractResult ),
-                    catchError( this.handleError )
+                    catchError( response => this.handleError( response ) )
                 );
             } )
         );
@@ -267,7 +266,7 @@ export class ApiService {
         return this.http.post<any>( this.getBaseApiUrl() + path, JSON.stringify( data ),
                     this.generateRequestOptions( apiRequestHeader.contentType ) ).pipe(
                 map( this.extractResult ),
-                catchError( this.handleError )
+                catchError( response => this.handleError( response ) )
         );
     }
 
@@ -283,9 +282,8 @@ export class ApiService {
             this.errorLogService.handleErrorLog( response.stack );
             return throwError( response );
         }
-        this.errorLogService.handleErrorLog( response.toString() );
-
-        return throwError( new Error( response.toString() ) );
+        this.errorLogService.handleErrorLog( response.message );
+        return throwError( new Error( response.message ) );
     }
 
     /**

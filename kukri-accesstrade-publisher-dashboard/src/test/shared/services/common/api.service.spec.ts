@@ -1,30 +1,43 @@
-import { TestBed, inject, async, } from '@angular/core/testing';
-import { ApiService, JwtService, FileService, ErrorLogService } from '../../../../app';
+import { async, inject, TestBed, } from '@angular/core/testing';
+import { ApiService, ErrorLogService, FileService, JwtService } from '../../../../app';
 import { Router } from '@angular/router';
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 
 export class MockJwtService {
-    generateRequestOptions(): Observable<any> { return null; };
-    generateAuthorizationHeader(): Observable<any> { return null; };
+    generateRequestOptions(): Observable<any> {
+        return null;
+    };
+
+    generateAuthorizationHeader(): Observable<any> {
+        return null;
+    };
 }
+
 export class MockErrorLogService {
     handleErrorLog( errorMessage: string ): void {
     }
 }
+
 export class MockRouter {
-    navigate(commands: any[]): Promise<boolean> { return null; }
+    navigate( commands: any[] ): Promise<boolean> {
+        return null;
+    }
 }
+
 export class MockHttp {
     get( path: string ): Observable<any> {
         return of( '' );
     }
+
     post( path: string ): Observable<any> {
         return of( '' );
     }
+
     put( path: string ): Observable<any> {
         return of( '' );
     }
+
     delete( path: string ): Observable<any> {
         return of( '' );
     }
@@ -134,7 +147,6 @@ describe( 'ApiService Test', () => {
         const fileName = 'fileName';
         const fileType = 'fileType';
         const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'test' });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'get' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue( of( 'error' ) );
@@ -179,7 +191,6 @@ describe( 'ApiService Test', () => {
         const path = '/path';
         const data = 'data';
         const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'test' });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'post' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue( of( 'error' ) );
@@ -223,7 +234,6 @@ describe( 'ApiService Test', () => {
         const path = '/path';
         const data = 'data';
         const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'post' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
@@ -266,7 +276,6 @@ describe( 'ApiService Test', () => {
         const path = '/path';
         const data = 'data';
         const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'post' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
@@ -309,7 +318,6 @@ describe( 'ApiService Test', () => {
         const path = '/path';
         const data = 'data';
         const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'post' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
@@ -351,7 +359,6 @@ describe( 'ApiService Test', () => {
         const path = '/path';
         const data = 'data';
         const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'post' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
@@ -390,8 +397,6 @@ describe( 'ApiService Test', () => {
         // given
         const path = '/path';
         const data = 'data';
-        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
-        const expected = 200;
         spyOn( http, 'post' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' );
 
@@ -434,7 +439,6 @@ describe( 'ApiService Test', () => {
         const path = '/path';
         const data = 'data';
         const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'put' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
@@ -477,7 +481,6 @@ describe( 'ApiService Test', () => {
         const path = '/path';
         const data = 'data';
         const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'put' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
@@ -518,9 +521,7 @@ describe( 'ApiService Test', () => {
         // given
         const path = '/path';
         const formData = new FormData();
-        const headers = new HttpHeaders( { 'Authorization': 'Bearer token' });
         spyOn( mockJwtService, 'generateAuthorizationHeader' ).and.returnValue( of( new HttpHeaders( { 'Authorization': 'Bearer token' }) ) );
-        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( http, 'put' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
 
@@ -560,7 +561,6 @@ describe( 'ApiService Test', () => {
         // given
         const path = '/path';
         const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'delete' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
@@ -600,7 +600,6 @@ describe( 'ApiService Test', () => {
         const path = '/path';
         const formData = new FormData();
         const headerList: HttpHeaders = new HttpHeaders( { 'Content-Type': 'application/json' });
-        const requestOptions = { headers: headerList, observe: 'response' };
         spyOn( http, 'post' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
 
