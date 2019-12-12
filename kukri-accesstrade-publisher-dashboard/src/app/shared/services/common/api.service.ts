@@ -80,9 +80,9 @@ export class ApiService {
         return this.jwtService.generateRequestOptions().pipe(
             mergeMap( ( requestOptions: any ) => {
                 requestOptions.responseType = 'blob';
-                return this.http.get( this.getBaseApiUrl() + path, requestOptions ).pipe(
-                    map( response => {
-                        this.fileService.downloadBinaryFile( response, fileName, fileType );
+                return this.http.get<any>( this.getBaseApiUrl() + path, requestOptions ).pipe(
+                    map( ( response: HttpResponse<any> ) => {
+                        this.fileService.downloadBinaryFile( response.body, fileName, fileType );
                         return null;
                     } ),
                     catchError( response => this.handleError( response ) )

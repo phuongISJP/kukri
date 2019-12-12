@@ -138,6 +138,7 @@ describe( 'ApiService Test', () => {
             expect( mockJwtService.generateRequestOptions ).toHaveBeenCalled();
             expect( http.get ).toHaveBeenCalled();
             expect( underTest.handleError ).not.toHaveBeenCalled();
+            expect( fileService.downloadBinaryFile ).toHaveBeenCalledWith( 'test', fileName, fileType );
         });
     });
 
