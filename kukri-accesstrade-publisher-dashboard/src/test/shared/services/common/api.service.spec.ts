@@ -615,7 +615,7 @@ describe( 'ApiService Test', () => {
 
     it( 'Method handleError: SHOULD navigate to sign-in page WHEN received response status is 400 Bad Request', () => {
         // given
-        const response = new HttpResponse( { status: 400 });
+        const response = { status: 400, message: 'response message' };
         spyOn( mockRouter , 'navigate' );
         spyOn( errorLogService, 'handleErrorLog' );
 
@@ -624,12 +624,12 @@ describe( 'ApiService Test', () => {
 
         // then
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/sign-in'] );
-        expect( errorLogService.handleErrorLog ).toHaveBeenCalledWith( response.toString() );
+        expect( errorLogService.handleErrorLog ).toHaveBeenCalledWith( 'response message' );
     });
 
     it( 'Method handleError: SHOULD return error without navigating to the sign-in page WHEN received response status is not 400 Bad Request', () => {
         // given
-        const response = new HttpResponse( { status: 401 });
+        const response = { status: 40, message: 'response message' };
         spyOn( mockRouter , 'navigate' );
         spyOn( errorLogService, 'handleErrorLog' );
 
@@ -638,7 +638,7 @@ describe( 'ApiService Test', () => {
 
         // then
         expect( mockRouter.navigate ).not.toHaveBeenCalled();
-        expect( errorLogService.handleErrorLog ).toHaveBeenCalledWith( response.toString() );
+        expect( errorLogService.handleErrorLog ).toHaveBeenCalledWith( 'response message' );
     });
 
     it( 'Method handleError SHOULD throw response WHEN given error', () => {
