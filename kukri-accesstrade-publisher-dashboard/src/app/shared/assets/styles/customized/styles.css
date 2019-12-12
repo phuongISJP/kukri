@@ -612,6 +612,10 @@ pre.pre-wrapped {
   width: 95%
 }
 
+form.form-horizontal {
+    margin: 0;
+}
+
 .border-top-0 {
   border-top: 0 !important;
 }
