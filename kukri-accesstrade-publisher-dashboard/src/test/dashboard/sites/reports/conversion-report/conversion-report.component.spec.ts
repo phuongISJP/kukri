@@ -113,13 +113,13 @@ describe( 'Test ConversionReportComponent: ', () => {
 
     it( 'Method showReport SHOULD set correct conversion reports WHEN get conversions report successfully', () => {
         // given
-        const conversion1: ConversionReport = createConversion();
-        const conversion2: ConversionReport = createConversion();
+        const conversion1: ConversionReport = createConversion(123);
+        const conversion2: ConversionReport = createConversion(412);
         const expected: ConversionReport[] = [conversion1, conversion2];
         const response: Observable<ConversionReport[]> = Observable.of( expected );
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( response );
         spyOn( underTest, 'setPage' ).and.stub();
-        spyOn( underTest, 'calculateTotalReward' ).and.stub();
+        spyOn( underTest, 'setTotalReward' ).and.stub();
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.stub();
 
         // when
@@ -128,38 +128,38 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.conversionReports ).toBe( expected );
         expect( underTest.setPage ).toHaveBeenCalled();
-        expect( underTest.calculateTotalReward ).toHaveBeenCalled();
+        expect( underTest.setTotalReward ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBeFalsy();
     } );
 
-    it( 'Method calculateTotalReward SHOULD return correct total reward WHEN get conversions report successfully', () => {
+    it( 'Method setTotalReward SHOULD return correct total reward WHEN get conversions report successfully', () => {
         // given
-        const conversion1: ConversionReport = createConversion();
-        const conversion2: ConversionReport = createConversion();
+        const conversion1: ConversionReport = createConversion(123);
+        const conversion2: ConversionReport = createConversion(345);
         underTest.conversionReports = [conversion1, conversion2];
 
         // when
-        underTest.calculateTotalReward();
+        underTest.setTotalReward();
 
         // then
-        expect( 246 ).toBe( underTest.totalReward );
+        expect( 468 ).toBe( underTest.totalReward );
     } );
 
-    function createConversion(): ConversionReport {
-        let conversion: ConversionReport = new ConversionReport();
-        conversion.reward = 123;
-        conversion.campaignName = 'campaignName';
-        conversion.campaignName = 'campaignName';
-        conversion.creativeName = 'creativeName';
-        conversion.verificationId = 'verificationId';
-        conversion.clickTime = new MomentService().getMomentDate( '2019-05-05' );
-        conversion.conversionTime = new MomentService().getMomentDate( '2019-05-05' );
-        conversion.confirmationTime = new MomentService().getMomentDate( '2019-05-05' );
-        conversion.status = 'status';
-        conversion.transactionAmount = 654;
-        conversion.sessionId = 'sessionId';
-        conversion.customerType = 'customerType';
+    it( 'Method setTotalReward SHOULD return zero WHEN conversions report is empty', () => {
+        // given
+        underTest.conversionReports = [];
 
+        // when
+        underTest.setTotalReward();
+
+        // then
+        expect( 0 ).toBe( underTest.totalReward );
+    } );
+
+    function createConversion( reward: number ): ConversionReport {
+        let conversion: ConversionReport = new ConversionReport();
+        conversion.reward = reward;
+        conversion.campaignName = 'campaignName';
         return conversion;
     }
 } );

@@ -84,7 +84,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
                 this.totalConversionsCount = this.conversionReports.length;
                 this.setPage( 1 );
                 this.isLoading = false;
-                this.calculateTotalReward();
+                this.setTotalReward();
             },
             error => {
                 this.isFailed = true;
@@ -168,7 +168,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         return [exportHeaders, exportHeaderLabels];
     }
 
-    calculateTotalReward() {
+    setTotalReward() {
         this.totalReward = this.conversionReports.map( conversion => conversion.reward ).reduce( ( a, b ) => a + b, 0 );
     }
 
