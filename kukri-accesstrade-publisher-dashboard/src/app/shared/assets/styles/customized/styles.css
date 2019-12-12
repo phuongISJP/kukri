@@ -448,6 +448,9 @@ tr.google-visualization-table-tr-odd > td.google-visualization-table-td {
 /**
     Table styles with fixed header
 */
+table {
+    font-size: 12px;
+}
 table.table-fixed-header thead,
 table.table-fixed-header tbody,
 table.table-fixed-header tr,
