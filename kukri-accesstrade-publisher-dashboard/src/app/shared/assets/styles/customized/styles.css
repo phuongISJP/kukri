@@ -534,6 +534,8 @@ div.panel div.panel-default {
 }
 
 .icon-text > i.ion {
+    padding-top: 8px;
+    padding-left: 1px;
     margin-right: 8px;
 }
 
