@@ -14,6 +14,8 @@ import {
 } from "../../../../../app/shared/services";
 import { ConversionReport } from "../../../../../app/shared/models/reports/conversion-report/conversion-report.model";
 import { Observable } from "rxjs/Observable";
+import { periodBase } from "../../../../../app/shared/";
+import { ConversionReportConditions } from "../../../../../app/shared/models/reports/conversion-report/conversion-report-conditions.model";
 
 class MockCreativeService {
 
@@ -25,10 +27,19 @@ class MockCampaignService {
 
 class MockDateRangePickerService {
 
+    generateMonthRangePickerOptions() {
+    }
 }
 
 class MockMomentService {
 
+    formatMonth() {
+
+    }
+
+    formatDate() {
+
+    }
 }
 
 class MockGoogleChartsService {
@@ -113,8 +124,8 @@ describe( 'Test ConversionReportComponent: ', () => {
 
     it( 'Method showReport SHOULD set correct conversion reports WHEN get conversions report successfully', () => {
         // given
-        const conversion1: ConversionReport = createConversion(123);
-        const conversion2: ConversionReport = createConversion(412);
+        const conversion1: ConversionReport = createConversion( 123 );
+        const conversion2: ConversionReport = createConversion( 412 );
         const expected: ConversionReport[] = [conversion1, conversion2];
         const response: Observable<ConversionReport[]> = Observable.of( expected );
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( response );
@@ -134,8 +145,8 @@ describe( 'Test ConversionReportComponent: ', () => {
 
     it( 'Method setTotalReward SHOULD return correct total reward WHEN get conversions report successfully', () => {
         // given
-        const conversion1: ConversionReport = createConversion(123);
-        const conversion2: ConversionReport = createConversion(345);
+        const conversion1: ConversionReport = createConversion( 123 );
+        const conversion2: ConversionReport = createConversion( 345 );
         underTest.conversionReports = [conversion1, conversion2];
 
         // when
@@ -154,6 +165,119 @@ describe( 'Test ConversionReportComponent: ', () => {
 
         // then
         expect( 0 ).toBe( underTest.totalReward );
+    } );
+
+    it( 'Method setRangePicker SHOULD set range picker by calling generateMonthRangePickerOptions method and not call initDateRangePicker method WHEN selected base is paid month', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        let expectedMonthRangePickerResult: any = 'range picked value';
+        spyOn( underTest, 'isPaidMonthSelected' ).and.returnValue( true );
+        spyOn( mockDateRangePickerService, 'generateMonthRangePickerOptions' ).and.returnValue( expectedMonthRangePickerResult );
+        spyOn( underTest, 'initDateRangePicker' ).and.stub();
+
+        // when
+        underTest.setRangePicker();
+
+        // then
+        expect( underTest.dateRangePicker ).toBe( expectedMonthRangePickerResult );
+        expect( underTest.initDateRangePicker ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method setRangePicker SHOULD set range picker by calling initDateRangePicker method and not call generateMonthRangePickerOptions method WHEN selected base is not paid month', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        spyOn( underTest, 'isPaidMonthSelected' ).and.returnValue( false );
+        spyOn( mockDateRangePickerService, 'generateMonthRangePickerOptions' ).and.stub();
+        spyOn( underTest, 'initDateRangePicker' ).and.stub();
+
+        // when
+        underTest.setRangePicker();
+
+        // then
+        expect( underTest.initDateRangePicker ).toHaveBeenCalled();
+        expect( mockDateRangePickerService.generateMonthRangePickerOptions ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method onDateRangeSelected SHOULD set correct fromDate and toDate by calling formatMonth method WHEN selected base is paid month', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        let momentRange: any = {};
+        momentRange.start = '2019-05-01';
+        momentRange.end = '2019-06-01';
+        let expectedFromDate: string = '2019-05';
+        let expectedToDate: string = '2019-06';
+
+        spyOn( mockMomentService, 'formatDate' ).and.stub();
+        spyOn( mockMomentService, 'formatMonth' ).and.callFake( ( time: string ) => {
+            if ( time == momentRange.start ) {
+                return expectedFromDate;
+            } else if ( time == momentRange.end ) {
+                return expectedToDate;
+            }
+        } );
+        spyOn( underTest, 'isPaidMonthSelected' ).and.returnValue( true );
+
+        // when
+        underTest.onDateRangeSelected( momentRange );
+
+        // then
+        expect( underTest.conditions.fromDate ).toBe( expectedFromDate );
+        expect( underTest.conditions.toDate ).toBe( expectedToDate );
+        expect( mockMomentService.formatMonth ).toHaveBeenCalledTimes( 2 );
+        expect( mockMomentService.formatDate ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method onDateRangeSelected SHOULD set correct fromDate and toDate by calling formatDate method WHEN selected base is not paid month', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        let momentRange: any = {};
+        momentRange.start = '2019-05-01';
+        momentRange.end = '2019-06-01';
+        let expectedFromDate: string = '2019-05-01';
+        let expectedToDate: string = '2019-06-01';
+
+        spyOn( mockMomentService, 'formatMonth' ).and.stub();
+        spyOn( mockMomentService, 'formatDate' ).and.callFake( ( time: string ) => {
+            if ( time == momentRange.start ) {
+                return expectedFromDate;
+            } else if ( time == momentRange.end ) {
+                return expectedToDate;
+            }
+        } );
+        spyOn( underTest, 'isPaidMonthSelected' ).and.returnValue( false );
+
+        // when
+        underTest.onDateRangeSelected( momentRange );
+
+        // then
+        expect( underTest.conditions.fromDate ).toBe( expectedFromDate );
+        expect( underTest.conditions.toDate ).toBe( expectedToDate );
+        expect( mockMomentService.formatDate ).toHaveBeenCalledTimes( 2 );
+        expect( mockMomentService.formatMonth ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method isPaidMonthSelected SHOULD return true WHEN selected base is paid month', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.selectedPeriodBase = periodBase.paidMonth;
+
+        // when
+        let actual: boolean = underTest.isPaidMonthSelected();
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method isPaidMonthSelected SHOULD return false WHEN selected base is not paid month', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.selectedPeriodBase = periodBase.confirmationDate;
+
+        // when
+        let actual: boolean = underTest.isPaidMonthSelected();
+
+        // then
+        expect( actual ).toBeFalsy();
     } );
 
     function createConversion( reward: number ): ConversionReport {

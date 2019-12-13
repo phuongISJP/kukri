@@ -62,7 +62,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     ngOnInit() {
         this.initConditions();
         this.loadConditions( localStorageName.conversionReport );
-        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
+        this.setRangePicker();
         this.loadCampaigns();
         this.loadZoneId();
         this.setCurrency();
@@ -180,6 +180,28 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
     changeStatusToApproved() {
         this.conditions.selectedConversionStatus = this.conversionStatus.approved;
+    }
+
+    setRangePicker() {
+        if ( this.isPaidMonthSelected() ) {
+            this.dateRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( this.conditions.fromDate, this.conditions.toDate );
+        } else {
+            this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
+        }
+    }
+
+    onDateRangeSelected( momentRange: any ) {
+        if ( this.isPaidMonthSelected() ) {
+            this.conditions.fromDate = this.momentService.formatMonth( momentRange.start );
+            this.conditions.toDate = this.momentService.formatMonth( momentRange.end );
+        } else {
+            this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
+            this.conditions.toDate = this.momentService.formatDate( momentRange.end );
+        }
+    }
+
+    isPaidMonthSelected(): boolean {
+        return this.conditions.selectedPeriodBase == periodBase.paidMonth
     }
 
     setTablePageSize( size: number ): void {

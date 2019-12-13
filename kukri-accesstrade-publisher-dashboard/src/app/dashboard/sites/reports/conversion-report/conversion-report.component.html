@@ -10,7 +10,7 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Date Type" | translate}}</label>
                         <div class="col-md-4 control-label">
-                            <div class="ui-radio ui-radio-success text-left">
+                            <div class="ui-radio ui-radio-success text-left" (change)="setRangePicker()">
                                 <label class="ui-radio-inline"> 
                                   <input type="radio" name="selectedPeriodBase" value="{{periodBase.conversionDate}}" [(ngModel)]="conditions.selectedPeriodBase">
                                   <span>{{"Conversion Date" | translate}}</span>
