@@ -22,7 +22,11 @@ import {
     ReportService,
     SiteService
 } from '../../../../shared/services';
-import { ConversionReport, ConversionReportConditions } from '../../../../shared/models';
+import {
+    ConversionReport,
+    ConversionReportConditions,
+    ConversionReportDetails
+} from '../../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 
 @Component({
@@ -78,13 +82,13 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.isLoading = true;
         this.isFailed = false;
         this.reportService.getConversionReport( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
-            ( conversionReports: ConversionReport[] ) => {
+            ( conversionReportDetails: ConversionReportDetails ) => {
                 localStorage.setItem( localStorageName.conversionReport, JSON.stringify( this.conditions ) );
-                this.conversionReports = conversionReports;
-                this.totalConversionsCount = this.conversionReports.length;
+                this.conversionReports = conversionReportDetails.conversionReportItems;
+                this.totalReward = conversionReportDetails.totalReward;
+                this.totalConversionsCount = conversionReportDetails.totalConversionsCount;
                 this.setPage( 1 );
                 this.isLoading = false;
-                this.setTotalReward();
             },
             error => {
                 this.isFailed = true;
@@ -166,10 +170,6 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             }
         }) );
         return [exportHeaders, exportHeaderLabels];
-    }
-
-    setTotalReward() {
-        this.totalReward = this.conversionReports.map( conversion => conversion.reward ).reduce( ( a, b ) => a + b, 0 );
     }
 
     changePendingStatusToAll() {

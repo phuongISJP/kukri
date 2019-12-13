@@ -12,10 +12,13 @@ import {
     ReportService,
     SiteService
 } from "../../../../../app/shared/services";
-import { ConversionReport } from "../../../../../app/shared/models/reports/conversion-report/conversion-report.model";
+import {
+    ConversionReport,
+    ConversionReportConditions,
+    ConversionReportDetails
+} from "../../../../../app/shared/models/reports";
 import { Observable } from "rxjs/Observable";
 import { periodBase } from "../../../../../app/shared/";
-import { ConversionReportConditions } from "../../../../../app/shared/models/reports/conversion-report/conversion-report-conditions.model";
 
 class MockCreativeService {
 
@@ -126,45 +129,24 @@ describe( 'Test ConversionReportComponent: ', () => {
         // given
         const conversion1: ConversionReport = createConversion( 123 );
         const conversion2: ConversionReport = createConversion( 412 );
-        const expected: ConversionReport[] = [conversion1, conversion2];
-        const response: Observable<ConversionReport[]> = Observable.of( expected );
+        const conversionReportItems: ConversionReport[] = [conversion1, conversion2];
+        const totalReward: number = 535;
+        const expected: ConversionReportDetails = new ConversionReportDetails( conversionReportItems, 535, 2 );
+
+        const response: Observable<ConversionReportDetails> = Observable.of( expected );
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( response );
         spyOn( underTest, 'setPage' ).and.stub();
-        spyOn( underTest, 'setTotalReward' ).and.stub();
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.stub();
 
         // when
         underTest.showReport();
 
         // then
-        expect( underTest.conversionReports ).toBe( expected );
+        expect( underTest.conversionReports ).toBe( conversionReportItems );
+        expect( underTest.totalReward ).toBe( totalReward );
+        expect( underTest.totalConversionsCount ).toBe( 2 );
         expect( underTest.setPage ).toHaveBeenCalled();
-        expect( underTest.setTotalReward ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBeFalsy();
-    } );
-
-    it( 'Method setTotalReward SHOULD return correct total reward WHEN get conversions report successfully', () => {
-        // given
-        const conversion1: ConversionReport = createConversion( 123 );
-        const conversion2: ConversionReport = createConversion( 345 );
-        underTest.conversionReports = [conversion1, conversion2];
-
-        // when
-        underTest.setTotalReward();
-
-        // then
-        expect( 468 ).toBe( underTest.totalReward );
-    } );
-
-    it( 'Method setTotalReward SHOULD return zero WHEN conversions report is empty', () => {
-        // given
-        underTest.conversionReports = [];
-
-        // when
-        underTest.setTotalReward();
-
-        // then
-        expect( 0 ).toBe( underTest.totalReward );
     } );
 
     it( 'Method setRangePicker SHOULD set range picker by calling generateMonthRangePickerOptions method and not call initDateRangePicker method WHEN selected base is paid month', () => {
