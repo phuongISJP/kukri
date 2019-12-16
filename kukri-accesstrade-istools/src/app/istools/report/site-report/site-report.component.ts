@@ -79,7 +79,7 @@ export class SiteReportComponent extends DateBasedReportComponent {
         this.getCountriesAndSetDefaultSelectedCountryCode();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
-        this.loadSiteTypes();
+        this.loadNonEmptySiteTypes();
         this.loadCategories();
         this.loadCampaignTypes();
         this.loadCampaignStatuses();

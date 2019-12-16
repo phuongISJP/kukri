@@ -13,6 +13,7 @@ describe( "MomentService Test", () => {
         TestBed.configureTestingModule( {
             providers: [MomentService]
         });
+        moment.tz.setDefault('Asia/Tokyo');
         now = moment( "2018-08-25T12:34:56" );
     });
 
@@ -423,5 +424,17 @@ describe( "MomentService Test", () => {
 
         // then
         expect( actual ).not.toBeNull();
+    });
+
+    it( "Method getDateTimeWithTimezone SHOULD return correct moment WHEN called()", () => {
+        // given
+        const zoneId = "Asia/Kuala_Lumpur";
+        const expectedDateTime = momentTz.parseZone( '2018-08-25T11:34:56+08:00' );
+
+        // when
+        const actual = underTest.getDateTimeWithTimezone( zoneId );
+
+        // then
+        Assert.assertSame( expectedDateTime.format(), actual.format() );
     });
 });

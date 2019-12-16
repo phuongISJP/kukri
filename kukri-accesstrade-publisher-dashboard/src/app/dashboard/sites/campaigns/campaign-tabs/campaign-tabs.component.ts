@@ -11,15 +11,15 @@ import { ShowProductFeedComponent } from './show-product-feed/show-product-feed.
 import { ShowSeoContentComponent } from './show-seo-content/show-seo-content.component';
 import { ShowQuickLinkComponent } from './show-quick-link/show-quick-link.component';
 import { AppComponent } from '../../../../app.component';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base/tutorial-containing-page-base.component";
 
 @Component( {
     templateUrl: 'campaign-tabs.component.html'
 })
 
-export class CampaignTabsComponent extends TutorialContainingPageBaseComponent {
-    @ViewChild( 'campaignTabContent', { read: ViewContainerRef })
+export class CampaignTabsComponent  extends TutorialContainingPageBaseComponent {
+    @ViewChild( 'campaignTabContent', { static: true, read: ViewContainerRef })
     viewContainerRef: ViewContainerRef;
     campaignTab: any = campaignTab;
     selectedCampaignTab: string;
@@ -41,9 +41,9 @@ export class CampaignTabsComponent extends TutorialContainingPageBaseComponent {
         private creativeService: CreativeService,
         private siteService: SiteService,
         private translate: TranslateService,
-        protected localStorageService: LocalStorageService) {
+        protected localStorageService: LocalStorageService) { 
         super(localStorageService);
- }
+    }
 
     ngOnInit() {
         this.scrollService.disable();

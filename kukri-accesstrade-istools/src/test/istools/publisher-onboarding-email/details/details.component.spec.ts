@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import { ActivatedRoute, Router } from "@angular/router";
 import {
     CountryService,
@@ -72,7 +72,7 @@ describe( 'DetailsComponent test', () => {
         const isDeliveryUpdated = true;
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
-        spyOn( mockEmailTemplateService, 'updateEmailTemplateDeliveryBy' ).and.returnValue( Observable.of( isDeliveryUpdated ) );
+        spyOn( mockEmailTemplateService, 'updateEmailTemplateDeliveryBy' ).and.returnValue( of( isDeliveryUpdated ) );
         spyOn( underTest, 'createSuccessMessage' ).and.stub();
 
         // when
@@ -91,7 +91,7 @@ describe( 'DetailsComponent test', () => {
         const isDeliveryUpdated = true;
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
-        spyOn( mockEmailTemplateService, 'updateEmailTemplateDeliveryBy' ).and.returnValue( Observable.of( isDeliveryUpdated ) );
+        spyOn( mockEmailTemplateService, 'updateEmailTemplateDeliveryBy' ).and.returnValue( of( isDeliveryUpdated ) );
         spyOn( underTest, 'createSuccessMessage' ).and.stub();
 
         // when
@@ -110,7 +110,7 @@ describe( 'DetailsComponent test', () => {
         const localizationDeliveryUpdatedFailedMessage: string = 'Failed to update delivery settings. Please try again.';
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
-        spyOn( mockEmailTemplateService, 'updateEmailTemplateDeliveryBy' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockEmailTemplateService, 'updateEmailTemplateDeliveryBy' ).and.returnValue( throwError( new Error( 'error' ) ) );
         spyOn( underTest, 'createSuccessMessage' ).and.stub();
 
         // when
@@ -154,7 +154,7 @@ describe( 'DetailsComponent test', () => {
         const errorMessage: string = 'Failed to send the testing email.';
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
-        spyOn( mockEmailTemplateService, 'sendTestingEmail' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockEmailTemplateService, 'sendTestingEmail' ).and.returnValue( throwError( new Error( 'error' ) ) );
         spyOn( underTest, 'setSuccessMessage' ).and.stub();
         spyOn( underTest, 'setErrorMessage' ).and.stub();
 
@@ -172,7 +172,7 @@ describe( 'DetailsComponent test', () => {
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
         const testingEmail: TestingEmail = new TestingEmail('support-sg@accesstrade.global');
-        spyOn( mockEmailTemplateService, 'sendTestingEmail' ).and.returnValue( Observable.of( testingEmail ) );
+        spyOn( mockEmailTemplateService, 'sendTestingEmail' ).and.returnValue( of( testingEmail ) );
         spyOn( underTest, 'setSuccessMessage' ).and.stub();
         spyOn( underTest, 'setErrorMessage' ).and.stub();
 

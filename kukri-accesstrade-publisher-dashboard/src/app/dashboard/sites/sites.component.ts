@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { siteStatus } from "../../shared/constants";
 import { Site } from "../../shared/models";
 import { SiteService } from '../../shared/services';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component( {
     templateUrl: 'sites.component.html'

@@ -15,7 +15,7 @@
       <td class="col-md-8 col-xs-12 border-top-0-md">{{textLink.text}}</td>
       <td class="col-md-2 border-top-0-md hidden-xs">
           <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="textLink.textLink" (onClip)="onCopy( $event, textLink )"></button>
-          <button  *ngIf="isCustomCreativeAvailable" class="btn btn-success fa fa-gears icon" title="customize" type="button" (click)="customize( textLink.landingUrl, textLink.text )"></button>
+          <button  *ngIf="isCustomCreativeAvailable" class="btn btn-success fa fa-gears icon ml5" title="customize" type="button" (click)="customize( textLink.landingUrl, textLink.text )"></button>
       </td>
       <td class="col-xs-12 border-top-0-xs visible-xs">
         <button class="btn btn-primary mr5 left" [class.w47-xs]="isCustomCreativeAvailable" [class.w100-xs]="!isCustomCreativeAvailable" type="button" [clip]="textLink.textLink" (onClip)="onCopy( $event, textLink )">{{"Copy" | translate}}</button>

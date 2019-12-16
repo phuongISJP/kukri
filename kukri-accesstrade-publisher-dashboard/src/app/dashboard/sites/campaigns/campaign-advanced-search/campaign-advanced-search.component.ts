@@ -20,7 +20,7 @@ import {
     LocalStorageService
 } from '../../../../shared/services';
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 import { Response } from "@angular/http";
 import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campaign-application.component";
 

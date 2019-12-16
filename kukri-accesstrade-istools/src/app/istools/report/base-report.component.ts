@@ -43,7 +43,7 @@ import {
 } from '../../shared/services';
 import { Response } from "@angular/http";
 import { env } from "../../../environments/environment";
-import { forkJoin } from "rxjs/observable/forkJoin";
+import { forkJoin } from "rxjs";
 import { CountryService } from "../../shared/services/common/country.service";
 
 export class BaseReportComponent {
@@ -194,6 +194,15 @@ export class BaseReportComponent {
 
     loadSiteTypes(): void {
         this.siteService.getSiteTypes().subscribe(
+            ( siteTypes: Item[] ) => {
+                this.siteTypes = siteTypes;
+                this.translateSiteTypeNames();
+            }
+        );
+    }
+
+    loadNonEmptySiteTypes(): void {
+        this.siteService.getNonEmptySiteTypes().subscribe(
             ( siteTypes: Item[] ) => {
                 this.siteTypes = siteTypes;
                 this.translateSiteTypeNames();

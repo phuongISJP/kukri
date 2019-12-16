@@ -1,7 +1,7 @@
 import { Component, Input } from "@angular/core";
 import { TutorialElementBaseComponent } from "./tutorial-element-base.component";
 import { LocalStorageService } from '../../../shared/services';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component( {
     selector: 'tutorial-tooltip',

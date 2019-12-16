@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { env } from '../../../environments/environment';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 import { FAQ, FaqDetails  } from '../../shared/models';
-import { CountryService } from "../../shared/services/account-settings/country.service";
+import { CountryService } from '../../shared/services/';
 
 @Component( {
     templateUrl: 'faq.component.html'

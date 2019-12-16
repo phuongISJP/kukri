@@ -104,7 +104,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
             this.notifications = data[0];
             this.latestCampaigns = data[1];
             this.promotedCampaigns = data[2];
-            this.zoneId = data[3];
+            this.zoneId = data[3].toString();
             return this.reportService.getSummaryReport( this.conditions, this.zoneId );
         }).subscribe(( summaryReports: SummaryReports ) => {
             this.summaryReports = summaryReports;

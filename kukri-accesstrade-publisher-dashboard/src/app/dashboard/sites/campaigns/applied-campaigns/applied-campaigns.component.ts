@@ -8,7 +8,7 @@ import {
     LocalStorageService
 } from '../../../../shared/services';
 import { selfConversionRestriction, campaignTab } from '../../../../shared/constants';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 import { CampaignSearchBaseComponent } from "../campaign-base";
 
 @Component( {

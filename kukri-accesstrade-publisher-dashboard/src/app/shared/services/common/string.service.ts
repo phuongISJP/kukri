@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, from } from 'rxjs';
 import { Md5 } from "ts-md5/dist/md5";
 import { subtleCrypto } from "../../constants";
 
@@ -31,16 +31,16 @@ export class StringService {
     /**
      * Generate a sha256 hash of a string.
      * @param {string} A string.
-     * @return {Observable<string>} A sha256 hash.
+     * @return {Observable<any>} A sha256 hash.
      */
-    hashSha256( plainText: string ): Observable<string> {
+    hashSha256( plainText: string ): Observable<any> {
         let uint8Array: Uint8Array = this.stringToUint8Array( plainText );
         let promise: Promise<string> = Promise.resolve(
             crypto.subtle.digest( subtleCrypto.digest.algorithm.sha256, uint8Array.buffer )
                 .then(( hash: ArrayBuffer ) => { return this.hex( hash ); })
         );
 
-        return Observable.fromPromise( promise );
+        return from( promise );
     }
 
     /**

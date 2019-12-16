@@ -292,6 +292,7 @@
   "Total Amount":"Total Amount",
   "WHT":"Pajak penghasilan",
   "VAT":"VAT",
+  "Invoice No.":"No. Invoice",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Campaign Afiliasi",
@@ -590,9 +591,9 @@
   "REWARD_POINT": "Reward Point",
   "FORUM": "Forum",
   "COMMUNITY": "Komunitas",
-  "SOCIAL_NETWORK": "Social network",
+  "SOCIAL_NETWORK": "Social Network",
   "PORTAL": "Portal",
-  "SEARCH_ENGINE": "Search engine",
+  "SEARCH_ENGINE": "Search Engine",
 
   "ORGANIC_SEARCH": "Pencarian Organik",
   "PAID_SEARCH": "Pencarian Berbayar",
