@@ -11,7 +11,7 @@ import {
     PaymentsService,
     ThousandsSeparatorPipe,
 } from '../../../app';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs/Observable';
 
 class MockPaymentsService {

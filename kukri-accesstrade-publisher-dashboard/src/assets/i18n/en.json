@@ -288,7 +288,7 @@
   "Report Problem": "Report Problem",
   "No payment data is available for this period.": "No payment data is available for this period.",
   "Are you sure you'd like to request a payout of {} for {}?": "Are you sure you'd like to request a payout of {{unpaidAmount}} for {{rewardApprovedMonth}}?",
-  "Are you sure you'd like to confirm the payment for {}?": "Are you sure you'd like to confirm the payment for {{payment.paymentMonth}}?",
+  "Are you sure you'd like to confirm the payment for {}?": "Are you sure you'd like to confirm the payment for {{paymentMonth}}?",
   "Are you sure you'd like to report a problem for the payment of {}?": "Are you sure you'd like to report a problem for the payment of {{rewardApprovedMonth}}?",
   "Total Amount":"Total Amount",
   "WHT":"WHT",

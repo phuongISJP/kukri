@@ -13,21 +13,27 @@ import { Observable } from 'rxjs/Observable';
 export class MockApiService {
 }
 
-describe( 'Test ApiService: ', () => {
+export class MockInjector {
+    get(clazz: any): any {
+        return null;
+    }
+}
+
+describe( 'Test ErrorLogService: ', () => {
 
     let underTest: ErrorLogService;
-    let mockInjector: Injector;
+    let mockInjector: MockInjector;
     let mockLocalStorageService: LocalStorageService;
     let mockMomentService: MomentService;
-    let mockApiService = new MockApiService();
+    let mockApiService: MockApiService;
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
-                Injector,
+                { provide: Injector, useValue: new MockInjector() },
                 LocalStorageService,
                 MomentService,
-                { provide: ApiService, useValue: mockApiService },
+                { provide: ApiService, useValue: new MockApiService() },
             ]
         } );
     } );
@@ -35,11 +41,14 @@ describe( 'Test ApiService: ', () => {
     beforeEach(
         inject(
             [Injector, LocalStorageService, MomentService, ApiService],
-            () => {
-                mockInjector = Injector.prototype;
-                mockLocalStorageService = LocalStorageService.prototype;
-                mockMomentService = MomentService.prototype;
-                mockApiService = ApiService.prototype;
+            ( injector: Injector,
+                localStorageService: LocalStorageService,
+                momentService: MomentService,
+                apiService: ApiService ) => {
+                mockInjector = injector;
+                mockLocalStorageService = localStorageService;
+                mockMomentService = momentService;
+                mockApiService = apiService;
 
                 underTest = new ErrorLogService( mockInjector, mockLocalStorageService, mockMomentService );
                 spyOn( mockInjector, 'get' ).and.returnValue( mockApiService );

@@ -72,7 +72,7 @@
           </ul>
         </div>
       </label>
-      <label *ngIf="chartOptions && !isInDateRangeComparison">{{"campaigns sorted by" | translate}}</label>
+      <label *ngIf="chartOptions && !isInDateRangeComparison" class="ml5 mr5">{{"campaigns sorted by" | translate}}</label>
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && chartSeriesNames">
           <button *ngIf="chartSeriesName" class="btn btn-legend btn-danger" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">

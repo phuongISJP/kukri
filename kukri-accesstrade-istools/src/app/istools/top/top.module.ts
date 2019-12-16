@@ -3,8 +3,7 @@ import { TopComponent } from './top.component';
 
 
 @NgModule( {
-    imports: [
-    ],
+    imports: [],
     providers: [],
     declarations: [TopComponent],
     exports: [TopComponent]

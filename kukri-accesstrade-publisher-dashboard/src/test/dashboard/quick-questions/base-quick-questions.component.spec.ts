@@ -7,11 +7,11 @@ import { BaseQuickQuestionsComponent,
     Site,
     accountTypes } from '../../../app';
 import { Router } from '@angular/router';
-import { Observable } from 'rxjs/Observable';
+import { Observable, of } from 'rxjs';
 
 class MockPublisherAccountService {
     getAccount(): Observable<any> {
-        return Observable.of( null );
+        return of( null );
     }
 }
 

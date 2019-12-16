@@ -155,23 +155,24 @@
                     </td>
                   </tr>
                   <tr *ngIf="conversionReport.products.length > 0 && selectedConversionIndex == indexPrefix + conversionIndex">
-                    <td colspan="8">
+                    <td colspan="9">
                       <table class="table table-striped table-condensed table-bordered">
-                        <tr class="bg-info">
-                          <th class="text-left">{{"Category ID" | translate}}</th>
-                          <th class="text-left">{{"Product ID" | translate}}</th>
-                          <th class="text-left">{{"Quantity" | translate}}</th>
-                          <th class="text-left">{{"Unit Price" | translate}}</th>
-                          <th class="text-left">{{"Reward" | translate}}</th>
-                        </tr>
-                        <tr *ngFor="let product of conversionReport.products">
-                          <td class="text-left">{{product.categoryId}}</td>
-                          <td class="text-left">{{product.id}}</td>
-                          <td class="text-right">{{product.quantity}}</td>
-                          <td class="text-right">{{product.unitPrice | thousandsSeparator}}</td>
-                          <td class="text-right">{{product.reward | thousandsSeparator}}</td>
-                        </tr>
-
+                        <tbody>
+                          <tr class="bg-info">
+                            <th class="text-left">{{"Category ID" | translate}}</th>
+                            <th class="text-left">{{"Product ID" | translate}}</th>
+                            <th class="text-left">{{"Quantity" | translate}}</th>
+                            <th class="text-left">{{"Unit Price" | translate}}</th>
+                            <th class="text-left">{{"Reward" | translate}}</th>
+                          </tr>
+                          <tr *ngFor="let product of conversionReport.products">
+                            <td class="text-left">{{product.categoryId}}</td>
+                            <td class="text-left">{{product.id}}</td>
+                            <td class="text-right">{{product.quantity}}</td>
+                            <td class="text-right">{{product.unitPrice | thousandsSeparator}}</td>
+                            <td class="text-right">{{product.reward | thousandsSeparator}}</td>
+                          </tr>
+                        </tbody>
                       </table>
                     </td>
                   </tr>

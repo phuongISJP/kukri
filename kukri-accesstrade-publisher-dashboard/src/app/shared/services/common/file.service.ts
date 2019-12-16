@@ -1,4 +1,3 @@
-import {Response} from '@angular/http';
 import {Injectable} from '@angular/core';
 import {Angular2Csv} from '../../assets/scripts/Angular2-csv/Angular2-csv';
 @Injectable()
@@ -6,12 +5,13 @@ export class FileService {
 
     /**
      * Download a file with received blob data type
-     * @param {Response} data
+     * @param {any} data
      * @param {string} fileName
      * @param {string} fileType - actually it's MIME type
      */
-    downloadBinaryFile(data: Response, fileName: string, fileType: string): void {
-        this.downloadFile(data.blob(), fileName, fileType);
+    downloadBinaryFile(data: any, fileName: string, fileType: string): void {
+        console.log(data);
+        this.downloadFile(data, fileName, fileType);
     }
 
     /**

@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable } from 'rxjs/Observable';
+import { Observable, of } from 'rxjs';
 import { Assert } from '../../../assert';
 import {
     ApiService,
@@ -46,7 +46,7 @@ describe('EmailTemplateService Test', () => {
         const subject: string = "subject";
         const body: string = "body";
         const expected: EmailTemplate = new EmailTemplate( deliveryEnabled, expectedFormat, subject, body );
-        spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of( expected ) );
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
         let actual = underTest.getEmailTemplateBy( countryCode, publisherOnboardingWelcome );
@@ -65,7 +65,7 @@ describe('EmailTemplateService Test', () => {
         const expected: boolean = true;
         const updateDelivery: EmailTemplateDeliveryUpdate =
             new EmailTemplateDeliveryUpdate( countryCode, publisherOnboardingWelcome, isDeliveryEnabled );
-        spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( Observable.of( expected ) );
+        spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
 
         // when
         let actual = underTest.updateEmailTemplateDeliveryBy( countryCode, publisherOnboardingWelcome, isDeliveryEnabled );
@@ -87,7 +87,7 @@ describe('EmailTemplateService Test', () => {
         const selectedOnboardingType: number = 1;
         const data: EmailTemplateContent = new EmailTemplateContent( subject, body, selectedCountryCode, selectedOnboardingType, expectedFormat );
         const expected: boolean = true;
-        spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( Observable.of( expected ) );
+        spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
 
         // when
         let actual = underTest.submitEmailTemplateBy( subject, body, selectedCountryCode, selectedOnboardingType, expectedFormat );
@@ -107,7 +107,7 @@ describe('EmailTemplateService Test', () => {
         const onboardingType: number = 1;
         const testingEmailContent: TestingEmailContent = new TestingEmailContent( countryCode, onboardingType );
         const expected: TestingEmail = new TestingEmail('support-my@accesstrade.global');
-        spyOn( mockApiService, 'postDataAndExtractData' ).and.returnValue( Observable.of( expected ) );
+        spyOn( mockApiService, 'postDataAndExtractData' ).and.returnValue( of( expected ) );
 
         // when
         let actual = underTest.sendTestingEmail( countryCode, onboardingType );

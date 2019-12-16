@@ -12,7 +12,6 @@ import {
 } from '../../../../shared/constants';
 import { ItemGroup, Item, Site } from '../../../../shared/models';
 import { SiteService, CategoryService } from '../../../../shared/services';
-import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'update-site.component.html'
@@ -44,7 +43,6 @@ export class UpdateSiteComponent {
         private router: Router,
         private route: ActivatedRoute,
         private siteService: SiteService,
-        private translate: TranslateService,
         private categoryService: CategoryService ) {
     }
 

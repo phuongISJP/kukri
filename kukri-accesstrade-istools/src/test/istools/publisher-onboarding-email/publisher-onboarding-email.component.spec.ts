@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import { ActivatedRoute, Router } from "@angular/router";
 import {
     CountryService,
@@ -21,7 +21,7 @@ class MockPermissionService {
     }
 
     hasPermission(): Observable<any> {
-        return Observable.of( null );
+        return of( null );
     }
 }
 
@@ -84,7 +84,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
 
     it( 'Method ngOnInit SHOULD call getPermittedCountries and setTypes method WHEN staff has permission', () => {
         // given
-        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
         spyOn( underTest, 'getPermittedCountries' ).and.stub();
         spyOn( underTest, 'setTypes' ).and.stub();
 
@@ -98,7 +98,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
 
     it( 'Method ngOnInit SHOULD call getPermittedCountries and setTypes method WHEN staff has no permission', () => {
         // given
-        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( Observable.of( false ) );
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( false ) );
         spyOn( underTest, 'getPermittedCountries' ).and.stub();
         spyOn( underTest, 'setTypes' ).and.stub();
 
@@ -154,7 +154,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
 
     it( 'Method getPermittedCountries SHOULD set correct countries WHEN no error occurred', () => {
         // given
-        spyOn( mockCountryService, 'getPermittedCountries' ).and.returnValue( Observable.of( countries ) );
+        spyOn( mockCountryService, 'getPermittedCountries' ).and.returnValue( of( countries ) );
 
         // when
         underTest.getPermittedCountries();
@@ -167,7 +167,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
 
     it( 'Method getPermittedCountries SHOULD true on failed WHEN error occurred', () => {
         // given
-        spyOn( mockCountryService, 'getPermittedCountries' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockCountryService, 'getPermittedCountries' ).and.returnValue( throwError( new Error( 'error' ) ) );
 
         // when
         underTest.getPermittedCountries();

@@ -1,15 +1,15 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { CampaignService, ApiService } from '../../../../app';
-import { Observable } from 'rxjs/Observable';
-import { Response, ResponseOptions } from "@angular/http";
+import { Observable, of } from 'rxjs';
+import { ResponseOptions } from "@angular/http";
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
-        return Observable.of(path);
+        return of(path);
     }
 
     getPlainText(): Observable<any> {
-        return Observable.of( null );
+        return of( null );
     }
 }
 
@@ -47,7 +47,7 @@ describe('CampaignService Test', () => {
         // given
         let campaignId = 123;
         let expectedCampaignName = "campaignName";
-        spyOn(mockApiService, 'getPlainText').and.returnValue(Observable.of(expectedCampaignName));
+        spyOn(mockApiService, 'getPlainText').and.returnValue(of(expectedCampaignName));
 
         // when
         let actual = underTest.getCampaignName(campaignId);
@@ -64,7 +64,6 @@ describe('CampaignService Test', () => {
         let responseOptions: ResponseOptions = new ResponseOptions();
         let errorMessage: string = "Campaign Id is not a number!";
         responseOptions.body = `{"errorMessage": "${errorMessage}"}`;
-        let expected = new Response( responseOptions );
         spyOn( mockApiService, 'getPlainText' ).and.stub();
 
         // when
@@ -74,7 +73,7 @@ describe('CampaignService Test', () => {
         actual.subscribe( value => {
             },
             error => {
-                expect( error.json().errorMessage ).toBe( expected.json().errorMessage );
+                expect( error.body ).toBe( responseOptions.body );
                 expect( mockApiService.getPlainText ).not.toHaveBeenCalled();
             } );
     } );
@@ -88,7 +87,7 @@ describe('CampaignService Test', () => {
 
       // then
       actual.subscribe(value => {
-          expect(value).toBe(expected);
+          expect(value.toString()).toBe(expected);
       });
   });
 
@@ -101,7 +100,7 @@ describe('CampaignService Test', () => {
 
       // then
       actual.subscribe(value => {
-          expect(value).toBe(expected);
+          expect(value.toString()).toBe(expected);
       });
   });
 });

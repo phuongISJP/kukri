@@ -43,7 +43,7 @@ import {
 } from '../../shared/services';
 import { Response } from "@angular/http";
 import { env } from "../../../environments/environment";
-import { forkJoin } from "rxjs/observable/forkJoin";
+import { forkJoin } from "rxjs";
 import { CountryService } from "../../shared/services/common/country.service";
 
 export class BaseReportComponent {
