@@ -13,6 +13,7 @@ describe( "MomentService Test", () => {
         TestBed.configureTestingModule( {
             providers: [MomentService]
         });
+        moment.tz.setDefault('Asia/Tokyo');
         now = moment( "2018-08-25T12:34:56" );
     });
 

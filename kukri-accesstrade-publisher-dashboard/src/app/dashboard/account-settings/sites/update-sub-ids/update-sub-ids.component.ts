@@ -3,7 +3,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { SubId, SubIdGroup } from '../../../../shared/models';
 import { SiteService } from '../../../../shared/services';
 import { siteSubIdLimit } from '../../../../shared/constants';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component( {
     templateUrl: 'update-sub-ids.component.html'

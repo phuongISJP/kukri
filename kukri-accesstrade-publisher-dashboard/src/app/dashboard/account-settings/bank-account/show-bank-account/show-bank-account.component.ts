@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { BankAccount } from '../../../../shared/models';
 import { BankAccountService } from '../../../../shared/services';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 import { env } from '../../../../../environments/environment';
 
 @Component( {

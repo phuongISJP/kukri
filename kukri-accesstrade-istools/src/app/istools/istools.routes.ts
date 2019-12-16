@@ -1,12 +1,12 @@
-import { Route } from '@angular/router';
+import { Routes } from '@angular/router';
 
+import { IstoolsComponent } from '.';
 import { TopRoutes } from './top/top.routes';
-import { ReportRoutes } from './report/report.routes'
+import { ReportRoutes } from './report/report.routes';
 import { PublisherOnboardingEmailRoutes } from './publisher-onboarding-email/publisher-onboarding-email.routes';
-import { IstoolsComponent } from './istools.component';
 import { IntegrationRoutes } from "./integration/integration.routes";
 
-export const IstoolsRoutes: Route[] = [
+export const IsToolsRoute: Routes = [
     {
         path: 'istools',
         component: IstoolsComponent,
@@ -17,4 +17,4 @@ export const IstoolsRoutes: Route[] = [
             ...IntegrationRoutes
         ]
     }
-];
+]

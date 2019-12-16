@@ -75,7 +75,7 @@
                   <input type="radio" name="postbackEnabled" [value]="true" [checked]="postback.postbackEnabled == true">
                   <span (click)="postback.postbackEnabled = true">{{"Enable" | translate}}</span>
                   <input type="radio" name="postbackEnabled" [value]="false" [checked]="postback.postbackEnabled == false">
-                  <span (click)="postback.postbackEnabled = false">{{"Disable" | translate}}</span>
+                  <span class="ml5" (click)="postback.postbackEnabled = false">{{"Disable" | translate}}</span>
                 </label>
               </div>
             </div>
@@ -93,7 +93,7 @@
           <div class="form-group">
             <div class="col-md-9 control-label">
               <button type="button" class="btn btn-danger" [routerLink]="['/dashboard/account-settings/sites/postback/show', siteId]">{{"Cancel" | translate}}</button>
-              <button type="button" class="btn btn-success" [disabled]="basePostbackUrl.errors" (click)="update()">{{"Update" | translate}}</button>
+              <button type="button" class="btn btn-success ml5" [disabled]="basePostbackUrl.errors" (click)="update()">{{"Update" | translate}}</button>
             </div>
           </div>
         </div>

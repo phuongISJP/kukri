@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
-import { Http, Headers, Response } from '@angular/http';
-import { Observable } from 'rxjs';
-import 'rxjs/add/operator/map';
-import 'rxjs/Rx' ;
+import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
+import { Observable, throwError } from 'rxjs';
+import { mergeMap, map, catchError } from 'rxjs/operators';
 import { localStorageName, apiRequestHeader } from '../../constants';
 import { StringService } from './string.service';
 import { ApiService } from './api.service';
@@ -11,7 +10,7 @@ import { env } from '../../../../environments/environment';
 @Injectable()
 export class AuthService {
 
-    constructor( private http: Http, private apiService: ApiService, private stringService: StringService ) { }
+    constructor( private http: HttpClient, private apiService: ApiService, private stringService: StringService ) { }
 
     /**
      * Save user auth info.
@@ -20,11 +19,9 @@ export class AuthService {
      * @return {Observable<any>}
      */
     signIn( id: string, password: string ): Observable<any> {
-        return this.stringService.hashSha256( id + ':' + this.stringService.hashMd5( password ) )
-            .flatMap(( authorization: string ) => {
-
-                return this.authenticate(id, authorization);
-            });
+        return this.stringService.hashSha256( id + ':' + this.stringService.hashMd5( password ) ).pipe(
+            mergeMap( ( authorization: string ) => this.authenticate(id, authorization) )
+        );
     }
     
     /**
@@ -34,13 +31,15 @@ export class AuthService {
      * @return {Observable<any>}
      */
     authenticate( id: string, authorization: string ): Observable<any> {
-        let headers: Headers = new Headers();
-        headers.append( 'Authorization', authorization );
-        headers.append( 'Content-Type', apiRequestHeader.contentType );
+        let headers: HttpHeaders = new HttpHeaders({
+            'Authorization': authorization,
+            'Content-Type': apiRequestHeader.contentType
+        });
 
-        return this.http.get( env.apiUrl + `/staff/auth/${id}`, { headers: headers })
-            .map( this.saveAuthInfo )
-            .catch( this.handleError );
+        return this.http.get( env.apiUrl + `/staff/auth/${id}`, { headers: headers }).pipe(
+            map( this.saveAuthInfo ),
+            catchError( this.handleError )
+        );
     }
 
     /**
@@ -63,17 +62,15 @@ export class AuthService {
             && localStorage.getItem( localStorageName.secretKey ) != null;
     }
     
-    private saveAuthInfo( response: Response ) {
-        let responseJson = response.json();
+    private saveAuthInfo( response: any ): any {
+        localStorage.setItem( localStorageName.accountId, response.accountId );
+        localStorage.setItem( localStorageName.userUid, response.userUid );
+        localStorage.setItem( localStorageName.secretKey, response.secretKey );
 
-        localStorage.setItem( localStorageName.accountId, responseJson.accountId );
-        localStorage.setItem( localStorageName.userUid, responseJson.userUid );
-        localStorage.setItem( localStorageName.secretKey, responseJson.secretKey );
-
-        return;
+        return '';
     }
 
-    private handleError( response: Response | any ) {
-        return Observable.throw( null );
+    private handleError( response: HttpResponse<any> | any ) {
+        return throwError( null );
     }
 }

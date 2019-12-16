@@ -1,8 +1,6 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { QuickLink } from '../../../../../shared/models';
 import { CreativeService, SiteService } from '../../../../../shared/services';
-import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'show-quick-link.component.html'

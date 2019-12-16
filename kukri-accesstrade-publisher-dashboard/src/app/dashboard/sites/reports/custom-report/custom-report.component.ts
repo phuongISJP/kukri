@@ -33,7 +33,7 @@ import {
     CountryService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 import { BaseReport } from '../../../../shared/models/reports/base-report.model';
 
 @Component( {

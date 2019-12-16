@@ -1,8 +1,8 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { ResendActivationLinkComponent, AuthService, Email } from '../../../app';
 import { Router } from '@angular/router';
-import { TranslateService } from 'ng2-translate';
-import { Observable } from 'rxjs/Observable';
+import { TranslateService } from '@ngx-translate/core';
+import { Observable } from 'rxjs';
 import {
     Response,
     ResponseOptions,

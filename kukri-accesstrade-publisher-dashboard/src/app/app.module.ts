@@ -2,16 +2,15 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { APP_BASE_HREF } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { Http, HttpModule } from "@angular/http";
+import { HttpClientModule, HttpClient } from '@angular/common/http';
 import { AppComponent } from './app.component';
 import { routes } from './app.routes';
 import {
     TranslateLoader,
     TranslateModule,
-    TranslateService,
-    TranslateStaticLoader
-} from 'ng2-translate';
-
+    TranslateService
+} from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { SignInModule } from './sign-in/sign-in.module';
 import { SignUpModule } from './sign-up/sign-up.module';
 import { DashboardModule } from './dashboard/dashboard.module';
@@ -22,11 +21,11 @@ import {
     LocalStorageService,
     ScrollService
 } from './shared/services';
-import { AccountActivationModule } from "./account-activation/account-activation.module";
+import { AccountActivationModule } from './account-activation/account-activation.module';
 
 @NgModule({
     imports: [
-        HttpModule,
+        HttpClientModule,
         BrowserModule,
         RouterModule.forRoot(routes, { useHash: true }),
         SignInModule,
@@ -34,9 +33,11 @@ import { AccountActivationModule } from "./account-activation/account-activation
         DashboardModule,
         AccountActivationModule,
         TranslateModule.forRoot({
-            provide: TranslateLoader,
-            useFactory: (http: Http) => new TranslateStaticLoader(http, '/assets/i18n', '.json'),
-            deps: [Http]
+            loader: {
+                provide: TranslateLoader,
+                useFactory: (http: HttpClient) => new TranslateHttpLoader(http, '/assets/i18n/', '.json'),
+                deps: [HttpClient]
+            }
         })
     ],
     declarations: [

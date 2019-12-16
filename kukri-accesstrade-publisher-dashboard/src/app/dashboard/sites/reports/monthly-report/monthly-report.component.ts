@@ -34,7 +34,7 @@ import {
     CountryService
 } from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component( {
     templateUrl: 'monthly-report.component.html'

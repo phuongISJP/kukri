@@ -6,15 +6,15 @@ import { SecondQuestionComponent,
     SiteService,
     Site } from '../../../../app';
 import { Router } from '@angular/router';
-import { Observable } from 'rxjs/Observable';
+import { Observable, of } from 'rxjs';
 
 class MockPublisherAccountService {
     updateIndividual(formData: FormData): Observable<boolean> {
-        return Observable.of( true );
+        return of( true );
     }
 
     updateCorporate(formData: FormData): Observable<boolean> {
-        return Observable.of( true );
+        return of( true );
     }
 }
 

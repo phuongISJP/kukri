@@ -1,5 +1,5 @@
 import { inject, TestBed } from "@angular/core/testing";
-import { Observable } from "rxjs";
+import { Observable, of, throwError } from "rxjs";
 import {
     CampaignService,
     CategoryService,
@@ -204,7 +204,7 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
         const reportData: PublisherOnboardingEmailReport[] = [
             new PublisherOnboardingEmailReport("", 1, 1, 1, 1, 1)
         ];
-        spyOn( mockReportService, "getPublisherOnboardingEmailReport" ).and.returnValue( Observable.of( reportData ) );
+        spyOn( mockReportService, "getPublisherOnboardingEmailReport" ).and.returnValue( of( reportData ) );
         spyOn( underTest, "findZoneId" ).and.returnValue( zoneId );
         spyOn( underTest, "drawTable" ).and.stub();
         spyOn( underTest, "convertEmailTypeName" ).and.returnValue( reportData );
@@ -228,7 +228,7 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
         const error = new Error();
         underTest.conditions = new PublisherOnboardingEmailReportConditions( fromDate, toDate );
         underTest.selectedCountryCode = countryCode;
-        spyOn( mockReportService, "getPublisherOnboardingEmailReport" ).and.returnValue( Observable.throw( error ) );
+        spyOn( mockReportService, "getPublisherOnboardingEmailReport" ).and.returnValue( throwError( error ) );
         spyOn( underTest, "findZoneId" ).and.returnValue( zoneId );
         spyOn( underTest, "drawTable" ).and.stub();
         spyOn( underTest, "processError" ).and.stub();

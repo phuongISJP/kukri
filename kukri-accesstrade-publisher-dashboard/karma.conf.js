@@ -1,51 +1,39 @@
 // Karma configuration file, see link for more information
-// https://karma-runner.github.io/0.13/config/configuration-file.html
+// https://karma-runner.github.io/1.0/config/configuration-file.html
 
 module.exports = function (config) {
-    config.set({
-        basePath: '',
-        frameworks: ['jasmine', 'angular-cli'],
-        plugins: [
-            require('karma-jasmine'),
-            require('karma-chrome-launcher'),
-            require('karma-remap-istanbul'),
-            require('angular-cli/plugins/karma')
-        ],
-        files: [
-            { pattern: './src/test.ts', watched: false }
-        ],
-        preprocessors: {
-            './src/test.ts': ['angular-cli']
-        },
-        remapIstanbulReporter: {
-            reports: {
-                html: 'coverage',
-                lcovonly: './coverage/coverage.lcov'
-            }
-        },
-        angularCli: {
-            config: './angular-cli.json',
-            environment: 'source'
-        },
-        mime: {
-            'text/x-typescript': ['ts']
-        },
-        reporters: ['progress', 'karma-remap-istanbul'],
-        port: 9876,
-        colors: true,
-        logLevel: config.LOG_INFO,
-        autoWatch: true,
-        browsers: ['ChromeNoSandBox'],
-        customLaunchers: {
-            ChromeNoSandBox: {
-                base: 'ChromeHeadless',
-                flags: [
-                    '--no-sandbox'
-                ]
-            }
-        },
-        singleRun: false,
-        browserNoActivityTimeout: 10000,
-        concurrency : 2
-    });
+  config.set({
+    basePath: '',
+    frameworks: ['jasmine', '@angular-devkit/build-angular'],
+    plugins: [
+      require('karma-jasmine'),
+      require('karma-chrome-launcher'),
+      require('karma-jasmine-html-reporter'),
+      require('karma-coverage-istanbul-reporter'),
+      require('@angular-devkit/build-angular/plugins/karma')
+    ],
+    client: {
+      clearContext: false // leave Jasmine Spec Runner output visible in browser
+    },
+    coverageIstanbulReporter: {
+      dir: require('path').join(__dirname, './coverage/kukri-accesstrade-publisher-dashboard'),
+      reports: ['html', 'lcovonly', 'text-summary'],
+      fixWebpackSourcePaths: true
+    },
+    reporters: ['progress', 'kjhtml'],
+    port: 9876,
+    colors: true,
+    logLevel: config.LOG_INFO,
+    autoWatch: true,
+    browsers: ['ChromeNoSandBox'],
+    customLaunchers: {
+        ChromeNoSandBox: {
+            base: 'ChromeHeadless',
+            flags: [
+                '--no-sandbox'
+            ]
+        }
+    },singleRun: false,
+    restartOnFileChange: true
+  });
 };

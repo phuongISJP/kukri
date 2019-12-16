@@ -7,8 +7,8 @@ import {
     CountryService,
     Campaign
 } from '../../../../../app';
-import { TranslateService } from 'ng2-translate';
-import { Observable } from 'rxjs/Observable';
+import { TranslateService } from '@ngx-translate/core';
+import { Observable } from 'rxjs';
 import { Response, ResponseOptions } from "@angular/http";
 
 class MockCampaignTabService { };
