@@ -22,7 +22,7 @@
                              <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapYes]" [message]="'Click yes if you have read and accepted all promotion conditions'"></tutorial-tooltip>
                              <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapYes]" [message]="'Tap yes if you have read and accepted all promotion conditions'"></tutorial-tooltip>
                           </div>
-                          <button class="btn btn-danger" *ngIf="popupConfiguration.actionCancellationButtonName" (click)="confirmDialog(false);goToStep(tutorialStep[tutorialStep.tapEnd])">{{popupConfiguration.actionCancellationButtonName | translate }}
+                          <button class="btn btn-danger ml5" *ngIf="popupConfiguration.actionCancellationButtonName" (click)="confirmDialog(false);goToStep(tutorialStep[tutorialStep.tapEnd])">{{popupConfiguration.actionCancellationButtonName | translate }}
                           </button>
                         </div>
                         <div *ngIf="!popupConfiguration.isActionConfirmationButtonLeft" class="col-sm-12 text-right {{popupConfiguration.actionConfirmationButtonClass}}">
