@@ -10,7 +10,7 @@ import { CampaignTabsComponent } from './campaign-tabs/campaign-tabs.component';
 })
 
 export class CampaignsComponent {
-    @ViewChild( 'campaignTabs', { read: ViewContainerRef })
+    @ViewChild( 'campaignTabs', { static: true, read: ViewContainerRef })
     viewContainerRef: ViewContainerRef;
     subscriptionSelectedCampaign: Subscription;
     subscriptionClosedTabs: Subscription;

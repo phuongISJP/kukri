@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ItemGroup, Site } from '../../../../shared/models';
 import { SiteService } from '../../../../shared/services';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component( {
     templateUrl: 'show-site.component.html'

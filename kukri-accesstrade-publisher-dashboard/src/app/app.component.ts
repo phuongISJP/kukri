@@ -19,7 +19,7 @@ export class AppComponent {
     constructor(
         private scrollService: ScrollService,
         private renderer: Renderer,
-        private elementRef: ElementRef,
+        private elementRef: ElementRef<HTMLElement>,
         private router: Router,
         private localizationService: LocalizationService,
         private localStorageService: LocalStorageService ) {

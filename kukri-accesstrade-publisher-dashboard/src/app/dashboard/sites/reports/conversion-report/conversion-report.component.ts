@@ -23,11 +23,9 @@ import {
 } from '../../../../shared/services';
 import {
     ConversionReportConditions,
-    ConversionReport,
-    Item
+    ConversionReport
 } from '../../../../shared/models';
 import {DateBasedReportComponent} from '../date-based-report.component';
-import {TranslateService} from 'ng2-translate';
 import { GoogleChartsService } from "../../../../shared/services/common/google-charts.service";
 
 @Component({
