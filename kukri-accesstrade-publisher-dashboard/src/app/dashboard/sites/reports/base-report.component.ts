@@ -1,22 +1,21 @@
 import { Observable } from 'rxjs';
-import { Campaign, Item, ItemGroup } from '../../../shared/models';
+import { Item, ItemGroup } from '../../../shared/models';
 import {
     conversionStatus,
     deviceTypes,
     fractionalDigitCountInExportedReport,
     periodExportLocalizationNames,
-    tablePageSizes,
-    localStorageName
+    tablePageSizes
 } from '../../../shared/constants';
 import {
     CampaignService,
+    CountryService,
     CreativeService,
     FileService,
     GoogleChartsService,
     LocalizationService,
     ReportService,
-    SiteService,
-    CountryService 
+    SiteService
 } from '../../../shared/services';
 
 export class BaseReportComponent {
@@ -39,8 +38,7 @@ export class BaseReportComponent {
     conditions: any;
     isLoading: boolean;
     isFailed: boolean;
-
-    zoneId: string
+    zoneId: string;
 
     constructor(
         protected creativeService: CreativeService,

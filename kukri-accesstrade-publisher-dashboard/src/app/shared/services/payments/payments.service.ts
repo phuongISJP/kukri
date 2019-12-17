@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { Http, Response } from '@angular/http';
 import { Observable } from 'rxjs';
 import 'rxjs/Rx' ;
 import {
@@ -17,8 +16,8 @@ export class PaymentsService {
             private localStorageService: LocalStorageService,
             private momentService: MomentService) { }
 
-    getPayments(fromMonth: string, toMonth: string, invoiceNo: string): Observable<Payment[]> {
-        return this.apiService.getData(`/v1/publishers/me/payment?fromMonth=${fromMonth}&toMonth=${toMonth}&invoiceNo=${invoiceNo}`);
+    getPayments(fromMonth: string, toMonth: string, invoiceNumber: string): Observable<Payment[]> {
+        return this.apiService.getData( `/v1/publishers/me/payment?fromMonth=${fromMonth}&toMonth=${toMonth}&invoiceNumber=${invoiceNumber}` );
     }
     
     requestPayments(rewardMonth: Month): Observable<boolean> {

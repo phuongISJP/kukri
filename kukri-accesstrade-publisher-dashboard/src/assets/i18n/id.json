@@ -292,7 +292,7 @@
   "Total Amount":"Total Amount",
   "WHT":"Pajak penghasilan",
   "VAT":"VAT",
-  "Invoice No.":"No. Invoice",
+  "Invoice Number":"No. Invoice",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Campaign Afiliasi",

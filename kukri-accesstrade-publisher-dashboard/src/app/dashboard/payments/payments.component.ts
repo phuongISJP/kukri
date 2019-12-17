@@ -42,7 +42,7 @@ export class PaymentsComponent {
     isFailed: boolean;
     fromMonth: string = "";
     toMonth: string = "";
-    invoiceNo: string = "";
+    invoiceNumber: string = "";
     constructor(
         private paymentsService: PaymentsService,
         private thousandsSeparatorPipe: ThousandsSeparatorPipe,
@@ -55,7 +55,7 @@ export class PaymentsComponent {
     ngOnInit() {
         this.initMonthRangePicker();
         this.isLoading = true;
-        forkJoin( [this.paymentsService.getPayments( this.fromMonth, this.toMonth, this.invoiceNo ), this.countryService.getMinimumPaymentDetails()] )
+        forkJoin( [this.paymentsService.getPayments( this.fromMonth, this.toMonth, this.invoiceNumber ), this.countryService.getMinimumPaymentDetails()] )
             .subscribe( data => {
                 this.payments = data[0];
                 this.setPaymentFlags(this.payments);
@@ -72,7 +72,7 @@ export class PaymentsComponent {
     searchPayments() {
         this.isLoading = true;
         this.isFailed = false;
-        this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNo).subscribe(
+        this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNumber).subscribe(
             (payments: Payment[]) => {
                 this.payments = payments;
                 this.setPaymentFlags(this.payments);

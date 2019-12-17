@@ -1,39 +1,33 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { 
-    ApiService,
-    LocalizationService,
-    MomentService
-} from '../common';
-import { env } from '../../../../environments/environment';
-import * as momentTz from 'moment-timezone';
+import { ApiService, LocalizationService, MomentService } from '../common';
 import {
-    SummaryReports,
-    SummaryReportConditions,
-    CustomReports,
-    CustomReportConditions,
-    DailyReports,
-    DailyReportConditions,
-    MonthlyReports,
-    MonthlyReportConditions,
-    ConversionReport,
+    CampaignReport,
+    CampaignReportConditions,
     ConversionReportConditions,
+    ConversionReportDetails,
     CreativeReport,
-    MonthlyDeviceReport,
-    DailyDeviceReport,
+    CreativeReportConditions,
+    CustomReportConditions,
+    CustomReports,
     DailyCreativeReportConditions,
     DailyCreativeReports,
-    MonthlyDeviceReportConditions,
+    DailyDeviceReport,
     DailyDeviceReportConditions,
-    CreativeReportConditions,
-    CampaignReport,
-    CampaignReportConditions
+    DailyReportConditions,
+    DailyReports,
+    MonthlyDeviceReport,
+    MonthlyDeviceReportConditions,
+    MonthlyReportConditions,
+    MonthlyReports,
+    SummaryReportConditions,
+    SummaryReports
 } from '../../models';
 import {
     apiParamSeparator,
-    exportConversionHeaderKeys,
     conversionStatus,
-    deviceType
+    deviceType,
+    exportConversionHeaderKeys
 } from '../../constants';
 
 @Injectable()
@@ -130,7 +124,7 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/reports/summary?${parameters.join( apiParamSeparator )}` );
     }
 
-    getConversionReport( siteId: number, conditions: ConversionReportConditions, zoneId: string ): Observable<ConversionReport[]> {
+    getConversionReport( siteId: number, conditions: ConversionReportConditions, zoneId: string ): Observable<ConversionReportDetails> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameterForDays( conditions.fromDate, zoneId ),
@@ -142,6 +136,10 @@ export class ReportService {
 
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
             parameters.push( `campaignId=${conditions.selectedCampaignId}` );
+        }
+
+        if ( conditions.invoiceNumber ) {
+            parameters.push( `invoiceNumber=${conditions.invoiceNumber}` );
         }
 
         return this.apiService.getData(`/v1/publishers/me/reports/conversion?${parameters.join( apiParamSeparator )}`);

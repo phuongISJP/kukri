@@ -11,7 +11,7 @@ export class Payment {
     public paymentMonth: string;
     public isLastUnpaid: boolean;
     public isLastPaid: boolean;
-    public invoiceNo: string;
+    public invoiceNumber: string;
 
     constructor(rewardApprovedMonth: string,
             wht: number,
@@ -24,7 +24,7 @@ export class Payment {
             paymentMonth: string,
             isLastUnpaid: boolean,
             isLastPaid: boolean,
-            invoiceNo: string) {
+            invoiceNumber: string) {
         this.rewardApprovedMonth = rewardApprovedMonth;
         this.wht = wht;
         this.totalAmount = totalAmount;
@@ -35,8 +35,8 @@ export class Payment {
         this.paymentMonth = paymentMonth;
         this.isLastUnpaid = isLastUnpaid;
         this.isLastPaid = isLastPaid;
-        this.invoiceNo = invoiceNo;
+        this.invoiceNumber = invoiceNumber;
         this.vat = vat;
     }
-  
+
 }
