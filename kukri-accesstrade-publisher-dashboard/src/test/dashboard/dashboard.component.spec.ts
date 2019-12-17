@@ -1,11 +1,14 @@
 import { inject, TestBed } from "@angular/core/testing";
-import { AuthService, ErrorLogService, SiteService, PublisherAccountService } from "../../app/shared/services";
+import { AuthService, ErrorLogService, SiteService, PublisherAccountService, LocalStorageService} from "../../app/shared/services";
 import { DashboardComponent } from "../../app/dashboard/dashboard.component";
 import { Site } from "../../app/shared/models/account-settings/site.model";
 import { Observable } from "rxjs/Observable";
 import { Router } from '@angular/router';
 
 class MockAuthService {
+}
+
+class MockLocalStorageService {
 }
 
 class MockSiteService {
@@ -37,6 +40,7 @@ describe( 'Test DashboardComponent: ', () => {
     let mockSiteService: MockSiteService = new MockSiteService();
     let mockErrorLogService: MockErrorLogService = new MockErrorLogService();
     let mockRouter;
+    const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     beforeEach( () => {
         mockRouter = {
@@ -49,14 +53,15 @@ describe( 'Test DashboardComponent: ', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: ErrorLogService, useValue: mockErrorLogService },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService},
-                { provide: Router, useValue: mockRouter }
+                { provide: Router, useValue: mockRouter },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
             ]
         } );
     } );
 
     beforeEach( inject( [AuthService, SiteService, ErrorLogService, PublisherAccountService, Router],
-        ( authService: AuthService, siteService: SiteService, errorLogService: ErrorLogService, publisherAccountService: PublisherAccountService, router: Router ) => {
-            underTest = new DashboardComponent( siteService, authService, errorLogService, publisherAccountService, router );
+        ( authService: AuthService, siteService: SiteService, errorLogService: ErrorLogService, publisherAccountService: PublisherAccountService, router: Router , localStorageService: LocalStorageService) => {
+            underTest = new DashboardComponent( siteService, authService, errorLogService, publisherAccountService, router , localStorageService);
         } ) );
 
     it( 'Method ngOnInit SHOULD call correct methods and not call setCurrentSite WHEN current site id is not empty', () => {

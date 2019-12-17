@@ -6,12 +6,16 @@ import {
     SiteService,
     CampaignTabService,
     CountryService,
-    Campaign
+    Campaign,
+    LocalStorageService
 } from '../../../../../app';
 
 import { Observable } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 import { Response, ResponseOptions } from "@angular/http";
+
+class MockLocalStorageService {
+}
 
 class MockActivatedRoute {
     params: Observable<Params> = null;
@@ -48,6 +52,7 @@ describe( 'AvailableCampaignsComponent Test', () => {
     const mockCampaignTabService = new MockCampaignTabService();
     const mockCountryService = new MockCountryService();
     const mockTranslateService = new MockTranslateService();
+    const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
 
     beforeEach(() => {
         mockActivatedRoute = {
@@ -61,7 +66,8 @@ describe( 'AvailableCampaignsComponent Test', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CampaignTabService, useValue: mockCampaignTabService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: TranslateService, useValue: mockTranslateService }
+                { provide: TranslateService, useValue: mockTranslateService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
             ]
         } );
     } );
@@ -72,8 +78,9 @@ describe( 'AvailableCampaignsComponent Test', () => {
             siteService: SiteService,
             campaignTabService: CampaignTabService,
             countryService: CountryService,
-            translateService: TranslateService ) => {
-            underTest = new AvailableCampaignsComponent( activatedRoute, campaignService, siteService, campaignTabService, countryService, translateService );
+            translateService: TranslateService,
+            localStorageService: LocalStorageService) => {
+            underTest = new AvailableCampaignsComponent( activatedRoute, campaignService, siteService, campaignTabService, countryService, translateService, localStorageService );
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct unaffiliated campaigns WHEN API call is successful', () => {

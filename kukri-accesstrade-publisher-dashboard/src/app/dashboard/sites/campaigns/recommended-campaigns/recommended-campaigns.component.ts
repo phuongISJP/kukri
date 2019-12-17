@@ -4,7 +4,8 @@ import {
     CampaignService,
     CampaignTabService,
     CountryService,
-    SiteService
+    SiteService,
+    LocalStorageService
 } from '../../../../shared/services';
 import { TranslateService } from '@ngx-translate/core';
 import { campaignTab } from "../../../../shared/constants/campaigns";
@@ -22,8 +23,9 @@ export class RecommendedCampaignsComponent extends MultiCampaignApplicationCompo
         protected siteService: SiteService,
         protected campaignTabService: CampaignTabService,
         protected countryService: CountryService,
-        private translate: TranslateService) {
-        super(siteService, campaignService, campaignTabService, countryService);
+        private translate: TranslateService,
+        protected localStorageService: LocalStorageService) {
+        super(siteService, campaignService, campaignTabService, countryService, localStorageService);
     }
 
     ngOnInit() {

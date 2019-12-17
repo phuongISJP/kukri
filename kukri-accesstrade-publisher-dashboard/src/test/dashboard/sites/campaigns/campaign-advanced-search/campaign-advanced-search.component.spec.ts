@@ -10,12 +10,16 @@ import {
     Campaign,
     CheckboxFilterPipe,
     CategoryService,
-    Checkbox
+    Checkbox,
+    LocalStorageService
 } from '../../../../../app';
 
 import { Observable } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 import { Response, ResponseOptions } from "@angular/http";
+
+class MockLocalStorageService {
+}
 
 class MockActivatedRoute {
     params: Observable<Params> = null;
@@ -63,6 +67,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
     const mockTranslateService = new MockTranslateService();
     const mockCountryService = new MockCountryService();
     const mockCategoryService = new MockCategoryService();
+    const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
 
     beforeEach(() => {
 
@@ -80,7 +85,8 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
                 { provide: CheckboxFilterPipe, useValue: mockCheckboxFilterPipe },
                 { provide: TranslateService, useValue: mockTranslateService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: CategoryService, useValue: mockCategoryService }
+                { provide: CategoryService, useValue: mockCategoryService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
             ]
         } );
     } );
@@ -94,8 +100,9 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
             checkboxFilterPipe: CheckboxFilterPipe,
             translateService: TranslateService,
             countryService: CountryService,
-            categoryService: CategoryService ) => {
-            underTest = new CampaignAdvancedSearchComponent( activatedRoute, campaignTabService, campaignService, siteService, checkboxService, checkboxFilterPipe, translateService, countryService, categoryService );
+            categoryService: CategoryService,
+            localStorageService: LocalStorageService) => {
+            underTest = new CampaignAdvancedSearchComponent( activatedRoute, campaignTabService, campaignService, siteService, checkboxService, checkboxFilterPipe, translateService, countryService, categoryService , localStorageService);
         } ) );
 
     it( 'Method search SHOULD search correct campaigns WHEN API call is successful', () => {

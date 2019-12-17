@@ -621,6 +621,21 @@
   "Get an affiliate link": "アフィリエイトリンクを取得して下さい",
   "Do you want to skip onboarding guides?": "オンボーディングガイドをスキップしますか？<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>",
 
+  "Tap menu icon": "メニューアイコンをタップして下さい",
+  "Tap CAMPAIGNS": "\"キャンペーン\"をタップして下さい",
+  "Tap Recommended": "\"おすすめ\"をタップして下さい",
+  "Tap the logo of a campaign": "キャンペーンのロゴをタップして下さい",
+  "Confirm campaign details and tap the button to apply": "キャンペーンの詳細を確認し、申請のボタンをタップして下さい",
+  "Tap yes if you have read and accepted all promotion conditions": "ロモーション条件を読み、了承する場合は、\"yes\"をタップして下さい",
+
+  "Click CAMPAIGNS": "\"キャンペーン\"をクリックして下さい",
+  "Click Recommended": "\"おすすめ\"をクリックして下さい",
+  "Click the logo of a campaign": "キャンペーンのロゴをクリックして下さい",
+  "Confirm campaign details and Click the button to apply": "キャンペーンの詳細を確認し、申請のボタンをクリックして下さい",
+  "Click yes if you have read and accepted all promotion conditions": "プロモーション条件を読み、了承する場合は、\"yes\"をクリックして下さい",
+
+  "Congratulations! You have been affiliated with your first campaign": "おめでとうございます！最初のキャンペーンに参加されました",
+
   "Traffic": "トラフィック",
   "Lead Generation": "リードジェネレーション"
 }

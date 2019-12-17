@@ -2,7 +2,7 @@ import { Component, ViewChild, ViewContainerRef, ComponentFactory, ComponentFact
 import { Router, ActivatedRoute } from '@angular/router';
 import { campaignTab } from "../../../../shared/constants";
 import { Campaign, CustomCreative } from "../../../../shared/models";
-import { ScrollService, CampaignTabService, CreativeService, SiteService } from "../../../../shared/services";
+import { ScrollService, CampaignTabService, CreativeService, SiteService, LocalStorageService } from "../../../../shared/services";
 import { ShowCampaignDetailsComponent } from './show-campaign-details/show-campaign-details.component';
 import { ListBannersComponent } from './list-banners/list-banners.component';
 import { ListTextLinksComponent } from './list-text-links/list-text-links.component';
@@ -12,12 +12,13 @@ import { ShowSeoContentComponent } from './show-seo-content/show-seo-content.com
 import { ShowQuickLinkComponent } from './show-quick-link/show-quick-link.component';
 import { AppComponent } from '../../../../app.component';
 import { TranslateService } from '@ngx-translate/core';
+import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base/tutorial-containing-page-base.component";
 
 @Component( {
     templateUrl: 'campaign-tabs.component.html'
 })
 
-export class CampaignTabsComponent {
+export class CampaignTabsComponent  extends TutorialContainingPageBaseComponent {
     @ViewChild( 'campaignTabContent', { static: true, read: ViewContainerRef })
     viewContainerRef: ViewContainerRef;
     campaignTab: any = campaignTab;
@@ -39,7 +40,10 @@ export class CampaignTabsComponent {
         private campaignTabService: CampaignTabService,
         private creativeService: CreativeService,
         private siteService: SiteService,
-        private translate: TranslateService ) { }
+        private translate: TranslateService,
+        protected localStorageService: LocalStorageService) { 
+        super(localStorageService);
+    }
 
     ngOnInit() {
         this.scrollService.disable();
@@ -107,5 +111,6 @@ export class CampaignTabsComponent {
     close() {
         this.scrollService.enable();
         this.campaignTabService.closeTabs();
+        this.endApplyCampaignTutorial();
     }
 }

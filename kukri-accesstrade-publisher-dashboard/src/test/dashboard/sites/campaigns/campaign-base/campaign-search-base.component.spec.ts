@@ -4,9 +4,13 @@ import {
     CampaignService,
     SiteService,
     CampaignTabService,
-    CountryService
+    CountryService,
+    LocalStorageService
 } from '../../../../../app';
 import { Observable } from 'rxjs/Observable';
+
+class MockLocalStorageService {
+}
 
 class MockCampaignTabService { 
     selectCampaign(): void { };
@@ -20,20 +24,23 @@ describe( 'CampaignSearchBaseComponent Test', () => {
     let underTest: CampaignSearchBaseComponent;
     const mockCampaignTabService = new MockCampaignTabService();
     const mockCountryService = new MockCountryService();
+    const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: CampaignTabService, useValue: mockCampaignTabService },
-                { provide: CountryService, useValue: mockCountryService }
+                { provide: CountryService, useValue: mockCountryService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
             ]
         } );
     } );
 
     beforeEach( inject( [CampaignTabService, CountryService],
         ( campaignTabService: CampaignTabService,
-            countryService: CountryService ) => {
-            underTest = new CampaignSearchBaseComponent( campaignTabService, countryService );
+            countryService: CountryService,
+            localStorageService: LocalStorageService) => {
+            underTest = new CampaignSearchBaseComponent( campaignTabService, countryService , localStorageService);
         } ) );
 
     it( 'Method setCurrency SHOULD set correct CurrencyCode WHEN API call is successful', () => {

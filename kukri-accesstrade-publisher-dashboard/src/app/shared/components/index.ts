@@ -5,3 +5,4 @@ export * from './single-autocomplete/single-autocomplete.component';
 export * from './popup/popup.component';
 export * from './alert/alert.component';
 export * from './language-switch';
+export * from './tutorial';

@@ -620,6 +620,21 @@
   "Get an affiliate link": "Dapatkan link afiliasi",
   "Do you want to skip onboarding guides?": "Apakah anda ingin melewatkan instruksi?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>",
 
+  "Tap menu icon": "Sentuh ikon Menu",
+  "Tap CAMPAIGNS": "Sentuh \"CAMPAIGNS\"",
+  "Tap Recommended": "Sentuh \"Campaign yang direkomendasi\"",
+  "Tap the logo of a campaign": "Sentuh Logo campaign",
+  "Confirm campaign details and tap the button to apply": "Konfirmasi detail campaign dan sentuh tombol Daftar",
+  "Tap yes if you have read and accepted all promotion conditions": "Sentuh \"Ya\" bila anda sudah membaca dan setuju dengan syarat-syarat campaign",
+
+  "Click CAMPAIGNS": "Klik \"CAMPAIGNS\"",
+  "Click Recommended": "Klik \"Campaign yang direkomendasi\"",
+  "Click the logo of a campaign": "Klik logo campaign",
+  "Confirm campaign details and Click the button to apply": "Konfirmasi detail campaign dan klik tombol Daftar",
+  "Click yes if you have read and accepted all promotion conditions": "Klik \"Ya\" bila anda sudah membaca dan setuju dengan syarat-syarat campaign",
+
+  "Congratulations! You have been affiliated with your first campaign": "Selamat! Anda telah berafiliasi dengan campaign pertama anda",
+
   "Traffic": "Trafik",
   "Lead Generation": "Lead Generation"
 }

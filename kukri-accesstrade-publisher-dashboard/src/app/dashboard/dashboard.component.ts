@@ -2,16 +2,17 @@ import { Component } from '@angular/core';
 
 import { localStorageName, siteStatus, onboardingStatus } from "../shared/constants";
 import { Site } from "../shared/models";
-import { AuthService, ErrorLogService, SiteService, PublisherAccountService } from '../shared/services';
+import { AuthService, ErrorLogService, SiteService, PublisherAccountService , LocalStorageService} from '../shared/services';
 import { CustomNavigationExpansion } from '../shared/assets/scripts/customized/custom-navigation-expansion';
 import { Router } from '@angular/router';
+import { TutorialContainingPageBaseComponent } from "./tutorial-containing-page-base/tutorial-containing-page-base.component";
 
 @Component( {
     selector: 'body',
     templateUrl: 'dashboard.component.html'
 })
 
-export class DashboardComponent {
+export class DashboardComponent extends TutorialContainingPageBaseComponent {
 
     isLoading: boolean;
     isFailed: boolean;
@@ -23,7 +24,9 @@ export class DashboardComponent {
         private authService: AuthService,
         private errorLogService: ErrorLogService,
         private publisherAccountService: PublisherAccountService,
-        private router: Router ) {
+        private router: Router,
+        protected localStorageService: LocalStorageService) {
+        super(localStorageService);
     }
 
     ngOnInit() {
@@ -88,4 +91,15 @@ export class DashboardComponent {
             }
         );
     }
+
+    ngDoCheck() {
+        if ( this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapMenuIcon] ) {
+            this.doSwitchTutorial();
+        }
+        else if ( !this.isSmartPhone() &&
+            this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapCampaigns] ) {
+            this.doSwitchTutorial();
+       }
+    }
+
 }
