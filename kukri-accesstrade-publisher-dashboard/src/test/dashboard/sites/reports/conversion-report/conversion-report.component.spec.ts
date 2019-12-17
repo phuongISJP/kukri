@@ -198,6 +198,7 @@ describe( 'Test ConversionReportComponent: ', () => {
             }
         } );
         spyOn( underTest, 'isPaidMonthSelected' ).and.returnValue( true );
+        spyOn( underTest, 'setRangePicker' ).and.stub();
 
         // when
         underTest.onDateRangeSelected( momentRange );
@@ -205,6 +206,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.conditions.fromDate ).toBe( expectedFromDate );
         expect( underTest.conditions.toDate ).toBe( expectedToDate );
+        expect( underTest.setRangePicker ).toHaveBeenCalled();
         expect( mockMomentService.formatMonth ).toHaveBeenCalledTimes( 2 );
         expect( mockMomentService.formatDate ).not.toHaveBeenCalled();
     } );
@@ -227,6 +229,7 @@ describe( 'Test ConversionReportComponent: ', () => {
             }
         } );
         spyOn( underTest, 'isPaidMonthSelected' ).and.returnValue( false );
+        spyOn( underTest, 'setRangePicker' ).and.stub();
 
         // when
         underTest.onDateRangeSelected( momentRange );
@@ -234,6 +237,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.conditions.fromDate ).toBe( expectedFromDate );
         expect( underTest.conditions.toDate ).toBe( expectedToDate );
+        expect( underTest.setRangePicker ).toHaveBeenCalled();
         expect( mockMomentService.formatDate ).toHaveBeenCalledTimes( 2 );
         expect( mockMomentService.formatMonth ).not.toHaveBeenCalled();
     } );

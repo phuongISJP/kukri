@@ -198,6 +198,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
             this.conditions.toDate = this.momentService.formatDate( momentRange.end );
         }
+        this.setRangePicker();
     }
 
     isPaidMonthSelected(): boolean {
