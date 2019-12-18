@@ -156,6 +156,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         spyOn( underTest, 'isPaidMonthSelected' ).and.returnValue( true );
         spyOn( mockDateRangePickerService, 'generateMonthRangePickerOptions' ).and.returnValue( expectedMonthRangePickerResult );
         spyOn( underTest, 'initDateRangePicker' ).and.stub();
+        spyOn( underTest, 'refreshPickerRangeValue' ).and.stub();
 
         // when
         underTest.setRangePicker();
@@ -163,6 +164,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.dateRangePicker ).toBe( expectedMonthRangePickerResult );
         expect( underTest.initDateRangePicker ).not.toHaveBeenCalled();
+        expect( underTest.refreshPickerRangeValue ).toHaveBeenCalled();
     } );
 
     it( 'Method setRangePicker SHOULD set range picker by calling initDateRangePicker method and not call generateMonthRangePickerOptions method WHEN selected base is not paid month', () => {
@@ -171,6 +173,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         spyOn( underTest, 'isPaidMonthSelected' ).and.returnValue( false );
         spyOn( mockDateRangePickerService, 'generateMonthRangePickerOptions' ).and.stub();
         spyOn( underTest, 'initDateRangePicker' ).and.stub();
+        spyOn( underTest, 'refreshPickerRangeValue' ).and.stub();
 
         // when
         underTest.setRangePicker();
@@ -178,6 +181,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.initDateRangePicker ).toHaveBeenCalled();
         expect( mockDateRangePickerService.generateMonthRangePickerOptions ).not.toHaveBeenCalled();
+        expect( underTest.refreshPickerRangeValue ).toHaveBeenCalled();
     } );
 
     it( 'Method onDateRangeSelected SHOULD set correct fromDate and toDate by calling formatMonth method WHEN selected base is paid month', () => {
@@ -240,6 +244,36 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.setRangePicker ).toHaveBeenCalled();
         expect( mockMomentService.formatDate ).toHaveBeenCalledTimes( 2 );
         expect( mockMomentService.formatMonth ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method refreshPickerRangeValue SHOULD set correct range of date range picker WHEN pickerRangeSwitch is true', () => {
+        // given
+        underTest.pickerRangeSwitch = true;
+        underTest.dateRangePicker = [];
+        underTest.dateRangePicker.range = 'Nov 2018 - Dec 2018';
+        const expected: string = 'Nov 2018 ~ Dec 2018 ';
+
+        // when
+        underTest.refreshPickerRangeValue();
+
+        // then
+        expect( underTest.dateRangePicker.range ).toBe( expected );
+        expect( underTest.pickerRangeSwitch ).toBeFalsy();
+    } );
+
+    it( 'Method refreshPickerRangeValue SHOULD set correct range of date range picker WHEN pickerRangeSwitch is false', () => {
+        // given
+        underTest.pickerRangeSwitch = false;
+        underTest.dateRangePicker = [];
+        underTest.dateRangePicker.range = 'Nov 2018 ~ Dec 2018';
+        const expected: string = 'Nov 2018 ~ Dec 2018';
+
+        // when
+        underTest.refreshPickerRangeValue();
+
+        // then
+        expect( underTest.dateRangePicker.range ).toBe( expected );
+        expect( underTest.pickerRangeSwitch ).toBeTruthy();
     } );
 
     it( 'Method isPaidMonthSelected SHOULD return true WHEN selected base is paid month', () => {

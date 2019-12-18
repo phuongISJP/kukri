@@ -48,6 +48,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     indexPrefix: string = 'indexPrefix';
     totalReward: number = 0;
     currencyCode: string = '';
+    pickerRangeSwitch: boolean = false;
+    refreshPickerRangeCharacter: string = ' ';
 
     constructor(
             creativeService: CreativeService,
@@ -188,6 +190,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         } else {
             this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         }
+
+        this.refreshPickerRangeValue();
     }
 
     onDateRangeSelected( momentRange: any ) {
@@ -198,11 +202,20 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
             this.conditions.toDate = this.momentService.formatDate( momentRange.end );
         }
+
         this.setRangePicker();
     }
 
     isPaidMonthSelected(): boolean {
         return this.conditions.selectedPeriodBase == periodBase.paidMonth
+    }
+
+    refreshPickerRangeValue() {
+        this.dateRangePicker.range = this.dateRangePicker.range.replace( '-', '~' );
+        if ( this.pickerRangeSwitch ) {
+            this.dateRangePicker.range += this.refreshPickerRangeCharacter;
+        }
+        this.pickerRangeSwitch = !this.pickerRangeSwitch;
     }
 
     setTablePageSize( size: number ): void {
