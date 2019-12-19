@@ -190,8 +190,6 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         } else {
             this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         }
-
-        this.refreshPickerRangeValue();
     }
 
     onDateRangeSelected( momentRange: any ) {
@@ -213,7 +211,9 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     refreshPickerRangeValue() {
         this.dateRangePicker.range = this.dateRangePicker.range.replace( '-', '~' );
         if ( this.pickerRangeSwitch ) {
-            this.dateRangePicker.range += this.refreshPickerRangeCharacter;
+            this.dateRangePicker.range = this.dateRangePicker.range.trim() + this.refreshPickerRangeCharacter + this.refreshPickerRangeCharacter;
+        } else {
+            this.dateRangePicker.range = this.dateRangePicker.range.trim() + this.refreshPickerRangeCharacter;
         }
         this.pickerRangeSwitch = !this.pickerRangeSwitch;
     }

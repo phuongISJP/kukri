@@ -156,7 +156,6 @@ describe( 'Test ConversionReportComponent: ', () => {
         spyOn( underTest, 'isPaidMonthSelected' ).and.returnValue( true );
         spyOn( mockDateRangePickerService, 'generateMonthRangePickerOptions' ).and.returnValue( expectedMonthRangePickerResult );
         spyOn( underTest, 'initDateRangePicker' ).and.stub();
-        spyOn( underTest, 'refreshPickerRangeValue' ).and.stub();
 
         // when
         underTest.setRangePicker();
@@ -164,7 +163,6 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.dateRangePicker ).toBe( expectedMonthRangePickerResult );
         expect( underTest.initDateRangePicker ).not.toHaveBeenCalled();
-        expect( underTest.refreshPickerRangeValue ).toHaveBeenCalled();
     } );
 
     it( 'Method setRangePicker SHOULD set range picker by calling initDateRangePicker method and not call generateMonthRangePickerOptions method WHEN selected base is not paid month', () => {
@@ -173,7 +171,6 @@ describe( 'Test ConversionReportComponent: ', () => {
         spyOn( underTest, 'isPaidMonthSelected' ).and.returnValue( false );
         spyOn( mockDateRangePickerService, 'generateMonthRangePickerOptions' ).and.stub();
         spyOn( underTest, 'initDateRangePicker' ).and.stub();
-        spyOn( underTest, 'refreshPickerRangeValue' ).and.stub();
 
         // when
         underTest.setRangePicker();
@@ -181,7 +178,6 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.initDateRangePicker ).toHaveBeenCalled();
         expect( mockDateRangePickerService.generateMonthRangePickerOptions ).not.toHaveBeenCalled();
-        expect( underTest.refreshPickerRangeValue ).toHaveBeenCalled();
     } );
 
     it( 'Method onDateRangeSelected SHOULD set correct fromDate and toDate by calling formatMonth method WHEN selected base is paid month', () => {
@@ -251,7 +247,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         underTest.pickerRangeSwitch = true;
         underTest.dateRangePicker = [];
         underTest.dateRangePicker.range = 'Nov 2018 - Dec 2018';
-        const expected: string = 'Nov 2018 ~ Dec 2018 ';
+        const expected: string = 'Nov 2018 ~ Dec 2018  ';
 
         // when
         underTest.refreshPickerRangeValue();
@@ -266,7 +262,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         underTest.pickerRangeSwitch = false;
         underTest.dateRangePicker = [];
         underTest.dateRangePicker.range = 'Nov 2018 ~ Dec 2018';
-        const expected: string = 'Nov 2018 ~ Dec 2018';
+        const expected: string = 'Nov 2018 ~ Dec 2018 ';
 
         // when
         underTest.refreshPickerRangeValue();
