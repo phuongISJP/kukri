@@ -208,6 +208,11 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         return this.conditions.selectedPeriodBase == periodBase.paidMonth
     }
 
+    /**
+     * Background: When mixing date and month picker in the same Directory, sometimes it will not display the range as we expected.
+     * So we need to change the picker range value a little bit every time we touch the date time picker.
+     * that make Directory will display the correct range.
+     */
     refreshPickerRangeValue() {
         this.dateRangePicker.range = this.dateRangePicker.range.replace( '-', '~' ).trim();
         if ( this.pickerRangeSwitch ) {
