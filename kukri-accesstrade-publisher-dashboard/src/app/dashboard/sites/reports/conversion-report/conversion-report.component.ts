@@ -209,11 +209,11 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     }
 
     refreshPickerRangeValue() {
-        this.dateRangePicker.range = this.dateRangePicker.range.replace( '-', '~' );
+        this.dateRangePicker.range = this.dateRangePicker.range.replace( '-', '~' ).trim();
         if ( this.pickerRangeSwitch ) {
-            this.dateRangePicker.range = this.dateRangePicker.range.trim() + this.refreshPickerRangeCharacter + this.refreshPickerRangeCharacter;
+            this.dateRangePicker.range = this.dateRangePicker.range + this.refreshPickerRangeCharacter + this.refreshPickerRangeCharacter;
         } else {
-            this.dateRangePicker.range = this.dateRangePicker.range.trim() + this.refreshPickerRangeCharacter;
+            this.dateRangePicker.range = this.dateRangePicker.range + this.refreshPickerRangeCharacter;
         }
         this.pickerRangeSwitch = !this.pickerRangeSwitch;
     }
