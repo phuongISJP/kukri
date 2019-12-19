@@ -48,6 +48,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     indexPrefix: string = 'indexPrefix';
     totalReward: number = 0;
     currencyCode: string = '';
+    pickerRangeSwitch: boolean = false;
+    refreshPickerRangeCharacter: string = ' ';
 
     constructor(
             creativeService: CreativeService,
@@ -198,10 +200,27 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
             this.conditions.toDate = this.momentService.formatDate( momentRange.end );
         }
+
+        this.setRangePicker();
     }
 
     isPaidMonthSelected(): boolean {
         return this.conditions.selectedPeriodBase == periodBase.paidMonth
+    }
+
+    /**
+     * Background: When mixing date and month picker in the same Directory, sometimes it will not display the range as we expected.
+     * So we need to change the picker range value a little bit every time we touch the date time picker.
+     * that make Directory will display the correct range.
+     */
+    refreshPickerRangeValue() {
+        this.dateRangePicker.range = this.dateRangePicker.range.replace( '-', '~' ).trim();
+        if ( this.pickerRangeSwitch ) {
+            this.dateRangePicker.range = this.dateRangePicker.range + this.refreshPickerRangeCharacter + this.refreshPickerRangeCharacter;
+        } else {
+            this.dateRangePicker.range = this.dateRangePicker.range + this.refreshPickerRangeCharacter;
+        }
+        this.pickerRangeSwitch = !this.pickerRangeSwitch;
     }
 
     setTablePageSize( size: number ): void {

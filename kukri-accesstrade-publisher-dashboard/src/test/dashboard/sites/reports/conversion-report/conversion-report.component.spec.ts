@@ -198,6 +198,7 @@ describe( 'Test ConversionReportComponent: ', () => {
             }
         } );
         spyOn( underTest, 'isPaidMonthSelected' ).and.returnValue( true );
+        spyOn( underTest, 'setRangePicker' ).and.stub();
 
         // when
         underTest.onDateRangeSelected( momentRange );
@@ -205,6 +206,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.conditions.fromDate ).toBe( expectedFromDate );
         expect( underTest.conditions.toDate ).toBe( expectedToDate );
+        expect( underTest.setRangePicker ).toHaveBeenCalled();
         expect( mockMomentService.formatMonth ).toHaveBeenCalledTimes( 2 );
         expect( mockMomentService.formatDate ).not.toHaveBeenCalled();
     } );
@@ -227,6 +229,7 @@ describe( 'Test ConversionReportComponent: ', () => {
             }
         } );
         spyOn( underTest, 'isPaidMonthSelected' ).and.returnValue( false );
+        spyOn( underTest, 'setRangePicker' ).and.stub();
 
         // when
         underTest.onDateRangeSelected( momentRange );
@@ -234,8 +237,39 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.conditions.fromDate ).toBe( expectedFromDate );
         expect( underTest.conditions.toDate ).toBe( expectedToDate );
+        expect( underTest.setRangePicker ).toHaveBeenCalled();
         expect( mockMomentService.formatDate ).toHaveBeenCalledTimes( 2 );
         expect( mockMomentService.formatMonth ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method refreshPickerRangeValue SHOULD set correct range of date range picker WHEN pickerRangeSwitch is true', () => {
+        // given
+        underTest.pickerRangeSwitch = true;
+        underTest.dateRangePicker = [];
+        underTest.dateRangePicker.range = 'Nov 2018 - Dec 2018';
+        const expected: string = 'Nov 2018 ~ Dec 2018  ';
+
+        // when
+        underTest.refreshPickerRangeValue();
+
+        // then
+        expect( underTest.dateRangePicker.range ).toBe( expected );
+        expect( underTest.pickerRangeSwitch ).toBeFalsy();
+    } );
+
+    it( 'Method refreshPickerRangeValue SHOULD set correct range of date range picker WHEN pickerRangeSwitch is false', () => {
+        // given
+        underTest.pickerRangeSwitch = false;
+        underTest.dateRangePicker = [];
+        underTest.dateRangePicker.range = 'Nov 2018 ~ Dec 2018';
+        const expected: string = 'Nov 2018 ~ Dec 2018 ';
+
+        // when
+        underTest.refreshPickerRangeValue();
+
+        // then
+        expect( underTest.dateRangePicker.range ).toBe( expected );
+        expect( underTest.pickerRangeSwitch ).toBeTruthy();
     } );
 
     it( 'Method isPaidMonthSelected SHOULD return true WHEN selected base is paid month', () => {
