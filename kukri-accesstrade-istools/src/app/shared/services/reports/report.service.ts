@@ -34,7 +34,7 @@ export class ReportService {
      * @param {zoneId} zoneId - zoneId of the country
      * @return conversion report
      */
-    getConversionReport( conditions: ConversionReportConditions, zoneId: string ): Observable<ConversionReport[]> {
+    getConversionReport( conditions: ConversionReportConditions, zoneId: string ): Observable<ConversionReport> {
         const parameters: string[] = [
             `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
             `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
