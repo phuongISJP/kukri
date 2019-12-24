@@ -83,6 +83,7 @@
   "Publisher Site Name":"Tên Site",
   "Publisher Site URL":"Site URL",
   "Set Password":"Mật khẩu",
+  "Change now":"Đổi ngay",
 
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "Khôi phục tài khoản",

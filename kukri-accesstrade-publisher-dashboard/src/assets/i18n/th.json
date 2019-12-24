@@ -83,6 +83,7 @@
   "Publisher Site Name":"ชื่อเฟสบุ๊คหรือชื่อเว็บไซต์",
   "Publisher Site URL":"ลิงค์เฟสบุ๊คหรือลิงค์เว็บไซต์",
   "Set Password":"กำหนดรหัสผ่าน",
+  "Change now":"เปลี่ยนประเทศ",
 
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "กู้บัญชี",

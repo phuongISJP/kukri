@@ -241,7 +241,7 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.isLoading ).toBe( false );
     });
 
-    it( 'Method setCountryCodeByParameter SHOULD set parameter country code  in signup page radio button and track publisher registration campaign WHEN country parameter included in url and in active countries', () => {
+    it( 'Method setCountryCodeByParameter SHOULD set parameter country code  in signup page radio button and track publisher registration campaign and set isShowAllCoutries false WHEN country parameter included in url and in active countries', () => {
         //given
         const countryCodeParameter = 'SG';
         underTest.countries = activeCountries;
@@ -255,9 +255,10 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.selectedCountryCode ).toEqual( countryCodeParameter );
         expect( underTest.trackPublisherRegistrationCampaignLandingPage ).toHaveBeenCalled();
         expect( underTest.isCountryParameterCorrect ).toBeTruthy();
+        expect( underTest.isShowAllCountries ).toBeFalsy();
     } );
 
-    it( 'Method setCountryCodeByParameter SHOULD set default selected country and track publisher registration campaign WHEN country parameter is included in url but not in active countries', () => {
+    it( 'Method setCountryCodeByParameter SHOULD set default selected country and track publisher registration campaign and set isShowAllCoutries true WHEN country parameter is included in url but not in active countries', () => {
         //given
         const defaultCountry: string = 'defaultCountry';
         underTest.countryCodeByLocale = defaultCountry;
@@ -273,6 +274,7 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
         expect( underTest.trackPublisherRegistrationCampaignLandingPage ).toHaveBeenCalled();
         expect( underTest.isCountryParameterCorrect ).toBeFalsy();
+        expect( underTest.isShowAllCountries ).toBeTruthy();
     } );
 
    it( 'Method setCountryCodeByParameter SHOULD set default selected country and track publisher registration campaign WHEN country parameter is not included in url', () => {
@@ -512,6 +514,33 @@ describe( 'SignUpComponent Test', () => {
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'] );
     });
+
+    it( 'Method getCountries SHOULD return all active countries WHEN isShowAllCountries is true', () => {
+        //given
+        underTest.isShowAllCountries = true;
+        underTest.countries = activeCountries;
+        
+        //when
+        const expectedCountries: Country[] = underTest.getCountries();
+
+        //then
+        expect( expectedCountries.length ).toEqual( activeCountries.length );
+    } );
+
+    it( 'Method getCountries SHOULD return correct active countries WHEN isShowAllCountries is false', () => {
+        //given
+        underTest.isShowAllCountries = false;
+        underTest.countries = activeCountries;
+        underTest.selectedCountryCode = 'SG';
+
+        //when
+        const expectedCountries: Country[] = underTest.getCountries();
+
+        //then
+        expect( expectedCountries.length ).toEqual( 1 );
+        expect( expectedCountries[0].code ).toEqual( 'SG' );
+        expect( expectedCountries[0].name ).toEqual( 'Singapore' );
+    } );
 
     function setUpSignUpCorporation() {
         underTest.corporateName = 'corporateName';
