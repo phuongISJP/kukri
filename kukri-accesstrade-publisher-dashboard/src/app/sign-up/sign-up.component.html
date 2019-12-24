@@ -34,7 +34,7 @@
                   <div>
                       {{"Our team in the selected country will support you in starting affiliate marketing. Looking for other countries?" | translate}}
                     <a *ngIf="!isCountryParameterCorrect" href="https://accesstrade.global/#country" target="_blank">{{"Check now" | translate}}</a>
-                    <a *ngIf="isCountryParameterCorrect" (click)="isShowAllCountries=true">{{"Change now" | translate}}</a>
+                    <a *ngIf="isCountryParameterCorrect" (click)="showAllContries()">{{"Change now" | translate}}</a>
                   </div>
                   <label class="control-label">{{"Country" | translate}}</label>
                   <div>
@@ -107,7 +107,7 @@
                     <div>
                       {{"Our team in the selected country will support you in starting affiliate marketing. Looking for other countries?" | translate}}
                       <a *ngIf="!isCountryParameterCorrect" href="https://accesstrade.global/#country" target="_blank">{{"Check now" | translate}}</a>
-                      <a *ngIf="isCountryParameterCorrect" (click)="isShowAllCountries=true">{{"Change now" | translate}}</a>
+                      <a *ngIf="isCountryParameterCorrect" (click)="showAllContries()">{{"Change now" | translate}}</a>
                     </div>
                     <label class="control-label">{{"Country" | translate}}</label>
                     <div>

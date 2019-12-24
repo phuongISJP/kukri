@@ -259,4 +259,8 @@ export class SignUpComponent {
             .filter( country => country.code == this.selectedCountryCode );
         }
     }
+
+    showAllContries() {
+        this.isShowAllCountries = true;
+    }
 }
