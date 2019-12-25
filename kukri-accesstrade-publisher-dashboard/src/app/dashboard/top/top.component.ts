@@ -61,7 +61,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   allSitesHaveBeenRejected: boolean = true;
   isShowPopupAllow: boolean = false;
   isShowEmailVerificationPopup: boolean = false;
-  isShowPublisherOnboardingTaskPanel: boolean = false;
+  isShowPublisherOnboardingTaskPanel: boolean = true;
   isShowPublisherOnboardingPopup: boolean = false;
   currencyCode: string;
   conditions: SummaryReportConditions = new SummaryReportConditions("", "", "", "");
@@ -70,7 +70,8 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   readonly periodForComparation: number = 1;
   readonly day: any = 'day';
   readonly month: any = 'month';
-  isShowApplyCampaignTooltip: boolean = false;
+  isShowApplyCampaignTooltip: boolean = true;
+  isShowGetAffiliateLinkTooltip: boolean = true;
 
   constructor(
     private reportService: ReportService,
@@ -295,12 +296,18 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
           this.isShowPublisherOnboardingTaskPanel = false;
       }
   }
-  
+
   showApplyCampaignTutorial(){
       if ( this.isShowApplyCampaignTooltip ) {
           this.startApplyCampaignTutorial();
       }
   }
- 
-}
+  
+  showGetAffiliateLinkTutorial() {
+      if ( this.isShowGetAffiliateLinkTooltip) {
+          this.localStorageService.setBooleanItem('isGetAffiliateLinkTutorial', true);
+          this.startGetAffiliateLinkTutorial();
+      }
+  }
 
+}

@@ -696,3 +696,12 @@ form.form-horizontal {
 .align-right {
   text-align: right;
 }
+.popup-ok {
+  border: 2px solid black;
+  border-radius: 5px;
+  background-color: black;
+  color: white;
+  margin-top: 40%;
+  margin-left: 10%;
+  margin-right: 10%;
+}

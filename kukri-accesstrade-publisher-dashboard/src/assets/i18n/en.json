@@ -622,20 +622,31 @@
   "Get an affiliate link": "Get an affiliate link",
   "Do you want to skip onboarding guides?": "Do you want to skip onboarding guides?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>",
 
-  "Tap menu icon": "Tap menu icon",
-  "Tap CAMPAIGNS": "Tap \"CAMPAIGNS\"",
-  "Tap Recommended": "Tap \"Recommended\"",
-  "Tap the logo of a campaign": "Tap the logo of a campaign",
+  "Tap menu icon": "Tap menu icon.",
+  "Tap CAMPAIGNS": "Tap \"CAMPAIGNS\".",
+  "Tap Recommended": "Tap \"Recommended\".",
+  "Tap the logo of a campaign": "Tap the logo of a campaign.",
+  "Tap Affiliated Campaign.":"Tap \"Affiliated Campaign\".",
+  "Tap the logo of the affiliated campaign.":"Tap the logo of the affiliated campaign.",
+  "Tap Quick Link icon.":"Tap \"Quick Link\" icon.",
+  "Tap Copy button.":"Tap \"Copy\" icon.",
   "Confirm campaign details and tap the button to apply": "Confirm campaign details and tap the button to apply",
   "Tap yes if you have read and accepted all promotion conditions": "Tap \"yes\" if you have read and accepted all promotion conditions",
 
-  "Click CAMPAIGNS": "Click \"CAMPAIGNS\"",
-  "Click Recommended": "Click \"Recommended\"",
-  "Click the logo of a campaign": "Click the logo of a campaign",
+  "Click CAMPAIGNS": "Click \"CAMPAIGNS\".",
+  "Click Recommended": "Click \"Recommended\".",
+  "Click the logo of a campaign": "Click the logo of a campaign.",
+  "Click Affiliated Campaign.":"Click \"Affiliated Campaign\".",
+  "Click the logo of the affiliated campaign.":"Click the logo of the affiliated campaign.",
+  "Click Quick Link icon.":"Click \"Quick Link\" icon.",
+  "Click Copy button.":"Click \"Copy\" icon.",
   "Confirm campaign details and Click the button to apply": "Confirm campaign details and Click the button to apply",
   "Click yes if you have read and accepted all promotion conditions": "Click \"yes\" if you have read and accepted all promotion conditions",
 
   "Congratulations! You have been affiliated with your first campaign": "Congratulations! You have been affiliated with your first campaign",
+
+  "You got the affiliate link to promote the campaign on your website.": "You got the affiliate link to promote the campaign on your website.",
+  "Please add it to your site and lead site visitors to click and purchase on merchant site.":"Please add it to your site and lead site visitors to click and purchase on merchant site.",
 
   "Traffic": "Traffic",
   "Lead Generation": "Lead Generation"

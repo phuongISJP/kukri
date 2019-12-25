@@ -5,5 +5,8 @@ export enum tutorialStep {
     tapLogo,
     tapApply,
     tapYes,
-    tapEnd
+    tapEnd,
+    tapAffiliated,
+    tapQuickLink,
+    tapCopy
 }

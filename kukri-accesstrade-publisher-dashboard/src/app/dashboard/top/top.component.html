@@ -90,11 +90,11 @@
                   </div>
                 </div>
                 <div class="col-xs-9">
-                  <span style="text-decoration: underline;"><a href="#">{{"Get an affiliate link" | translate}}</a></span>
+                  <span style="text-decoration: underline;"><a href="javascript:;" (click)="showGetAffiliateLinkTutorial();">{{"Get an affiliate link" | translate}}</a></span>
                 </div>
                 <div class="col-xs-2 padding-left-zero padding-right-zero">
                    <div class="btn-group" *ngIf="isShowTry">
-                     <button type="submit" class="btn btn-primary button-5px-6px" (click)="try()">{{"Try"}}</button>
+                     <button type="submit" class="btn btn-primary button-5px-6px" (click)="showGetAffiliateLinkTutorial()">{{"Try"}}</button>
                    </div>
                 </div>
               </div>

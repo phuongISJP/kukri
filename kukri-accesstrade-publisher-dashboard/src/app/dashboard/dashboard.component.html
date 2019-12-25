@@ -28,6 +28,7 @@
     <language-switch></language-switch>
   <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCampaigns]" [isGlobalCover]="false"></tutorial-overlay>
   <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapRecommended]" [isGlobalCover]="false" ></tutorial-overlay>
+  <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliated]" [isGlobalCover]="false" ></tutorial-overlay>
   </header>
   <!-- #end header -->
   <!--     main-container -->
@@ -51,7 +52,7 @@
             </a>
           </li>
           <li *ngIf="hasApprovedSite" class="dropdown">
-            <a href="javascript:;" data-toggle="dropdown" (click)="goToStep(tutorialStep[tutorialStep.tapRecommended], $event)" class="bg-white" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCampaigns])">
+            <a href="javascript:;" data-toggle="dropdown" (click)="nextStepTutorial($event)" class="bg-white" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCampaigns])">
               <i class="ion ion-speakerphone"></i>
               <span class="text">{{"Campaigns" | translate}}</span>
               <i class="arrow ion-chevron-left"></i>
@@ -75,12 +76,15 @@
                   {{"Available Campaigns" | translate}}
                 </a>
               </li>
-              <li>
+              <li class="bg-white" (click)="goToStep(tutorialStep[tutorialStep.tapLogo])" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapAffiliated])">
                 <a routerLink="/dashboard/sites/campaigns/affiliated">
                   <i class="ion ion-checkmark-circled"></i>
                   {{"Affiliated Campaigns" | translate}}
                 </a>
               </li>
+              <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliated]" [message]="'Click Affiliated Campaign.'"></tutorial-tooltip>
+              <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliated]" [message]="'Tap Affiliated Campaign.'"></tutorial-tooltip>
+              <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapAffiliated]" [switchStatus]="switchTutorial" ></tutorial-overlay>
               <li>
                 <a routerLink="/dashboard/sites/campaigns/applied">
                   <i class="ion ion-ios-clock-outline"></i>

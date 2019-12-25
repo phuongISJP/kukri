@@ -625,16 +625,27 @@
   "Tap CAMPAIGNS": "กด  \"แคมเปญ\"",
   "Tap Recommended": "กด \"แคมเปญแนะนำ\"",
   "Tap the logo of a campaign": "กดที่โลโก้ของแคมเปญ",
+  "Tap Affiliated Campaign.":"กด \"แคมเปญที่ได้รับการอนุมัติ\".",
+  "Tap the logo of the affiliated campaign.":"กดที่โลโก้ของแคมเปญ",
+  "Tap Quick Link icon.": "กดไอคอน 'ลิ้งค์ด่วน'",
+  "Tap Copy button.": "กดไอคอน 'คัดลอก'",
   "Confirm campaign details and tap the button to apply": "ยืนยันรายละเอียดแคมเปญและกดปุ่มเพื่อสมัคร",
   "Tap yes if you have read and accepted all promotion conditions": "คลิก \"ใช่\" หากคุณได้อ่านและยอมรับทุกเงื่อนไขของโปรโมชั่นเรียบร้อยแล้ว",
 
   "Click CAMPAIGNS": "คลิกที่ \"แคมเปญ\"",
   "Click Recommended": "คลิกที่ \"แคมเปญแนะนำ\"",
   "Click the logo of a campaign": "คลิกที่โลโก้ของแคมเปญ",
+  "Click Affiliated Campaign.":"คลิก 'แคมเปญแนะนำ'.",
+  "Click the logo of the affiliated campaign.":"กดที่โลโก้ของแคมเปญ",
+  "Click Quick Link icon.": "คลิกที่ไอคอน 'ลิ้งค์ด่วน'",
+  "Click Copy button.": "คลิกที่ไอคอน 'คัดลอก'",
   "Confirm campaign details and Click the button to apply": "ยืนยันรายละเอียดแคมเปญและคลิกปุ่มเพื่อสมัคร",
   "Click yes if you have read and accepted all promotion conditions": "กด \"ใช่\" หากคุณได้อ่านและยอมรับทุกเงื่อนไขของโปรโมชั่นเรียบร้อยแล้ว",
 
   "Congratulations! You have been affiliated with your first campaign": "ยินดีด้วย! คุณได้ทำแอฟฟิลิเอทกับแคมเปญแรกของคุณเรียบร้อยแล้ว",
+
+  "You got the affiliate link to promote the campaign on your website.": "คุณได้รับลิ้งค์แอฟฟิลิเอทสำหรับโปรโมทบนเว็บไซต์ของคุณแล้ว",
+  "Please add it to your site and lead site visitors to click and purchase on merchant site.":"กรุณาใส่ลิ้งค์ในเว็บไซต์ของคุณและแนะนำผู้เข้าชมเว็บไซต์ให้คลิกเพื่อซื้อสินค้าบนเว็บไซต์ของร้านค้า",
 
   "Traffic": "ทราฟฟิค",
   "Lead Generation": "การสร้างยอด"
