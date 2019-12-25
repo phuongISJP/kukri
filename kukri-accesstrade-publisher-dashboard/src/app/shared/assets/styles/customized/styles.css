@@ -26,7 +26,16 @@
   border-color: #3f51b5;
   background: #3f51b5;
 }
-
+.theme-zero .main-container .nav-wrap .site-nav .nav-list > li a {
+  padding-top: 12px;
+  padding-bottom: 11px;
+}
+.theme-zero .main-container .nav-wrap .site-nav .nav-list > li > a > .text {
+  margin-top: 4px;
+}
+.theme-zero .main-container .nav-wrap .site-nav .nav-list > li a .arrow, .main-container .nav-wrap .site-nav .nav-list > li a .badge {
+  margin-top: 9px;
+}
 
 /*
   Basic styles.
