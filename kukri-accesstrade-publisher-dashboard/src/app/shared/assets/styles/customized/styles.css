@@ -696,3 +696,7 @@ form.form-horizontal {
 .align-right {
   text-align: right;
 }
+
+p .padding-right-5 {
+  padding-right: 5px;
+}
