@@ -150,11 +150,10 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         if ( this.isFullChartShown ) {
             maxBarNumber = this.report.length;
         }
-        this.report.forEach( function( campaign ) {
-            if ( campaign.campaignName.length > 20 ) {
-                campaign.campaignName = campaign.campaignName.substring( 0, this.maxDisplayedChars ) + '...'
-            }
-        });
+        this.report.forEach( campaign =>
+            campaign.campaignName = campaign.campaignName.length > 20 ?
+                                    campaign.campaignName.substring( 0, this.maxDisplayedChars ) + '...' :
+                                    campaign.campaignName );
         this.chartOptions = this.googleChartsService.getBarChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName, isColumnPercentageType, maxBarNumber );
     }
 
