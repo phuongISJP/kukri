@@ -53,7 +53,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     currentTablePageSize: number;
     exportFileLocalizationNames = exportFileLocalizationNames;
     creativeReportTableColumnNames: string[] = [];
-
+    maxDisplayedChars: number = 17;
     constructor(
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
@@ -150,7 +150,10 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         if ( this.isFullChartShown ) {
             maxBarNumber = this.report.length;
         }
-
+        this.report.forEach( campaign =>
+        campaign.creativeName = campaign.creativeName.length > 20 ?
+                                campaign.creativeName.substring( 0, this.maxDisplayedChars ) + '...' :
+                                campaign.creativeName );
         this.chartOptions = this.googleChartsService.getBarChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName, isColumnPercentageType, maxBarNumber );
     }
 
