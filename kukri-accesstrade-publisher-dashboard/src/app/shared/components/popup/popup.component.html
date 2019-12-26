@@ -1,4 +1,4 @@
-<div *ngIf="isTutorialAvailable(tutorialStep[tutorialStep.tapYes])" tabindex="-1" role="dialog" class="modal"
+<div *ngIf="!isPopupOk" tabindex="-1" role="dialog" class="modal"
      [class.center-block]="isVisible">
     <div class="modal-dialog modal-sm">
         <div class="modal-content" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapYes])">
@@ -39,7 +39,7 @@
     </div>
 </div>
 
-<div tabindex="-1" role="dialog" class="modal"
+<div *ngIf="isPopupOk" tabindex="-1" role="dialog" class="modal"
      [class.center-block]="isVisible">
     <div class="modal-dialog modal-sm">
         <div class="modal-content popup-ok center-block" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapEnd])">

@@ -91,7 +91,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   ngOnInit() {
     this.isFailed = false;
     this.isLoading = true;
-    this.endApplyCampaignTutorial();
     this.popupConfiguration = new PopupConfiguration();
     this.emailVerificationPopupConfiguration = new PopupConfiguration();
     this.publisherOnboardingPopupConfiguration = new PopupConfiguration();

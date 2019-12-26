@@ -40,6 +40,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         } else {
             this.setCurrentSite();
         }
+        this.endApplyCampaignTutorial();
     }
 
     setCurrentSite() {

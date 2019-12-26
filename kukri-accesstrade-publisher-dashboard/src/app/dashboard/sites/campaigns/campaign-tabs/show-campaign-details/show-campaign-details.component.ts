@@ -194,6 +194,7 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
 
     handleFirstCampaignAffiliationPopupResult( isConfirmed: boolean ): void {
         this.isfirstCampaignAffiliationPopupAllowed = false;
+        this.endApplyCampaignTutorial();
         this.router.navigate( ['/dashboard'] );
     }
 }
