@@ -53,7 +53,8 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     currentTablePageSize: number;
     exportFileLocalizationNames = exportFileLocalizationNames;
     campaignReportTableColumnNames: string[] = [];
-    maxDisplayedChars: number = 17;
+    numberOfCharsToBeDisplayed: number = 17;
+    maxCharsCanBeDisplayed: number = 20;
     constructor(
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
@@ -151,8 +152,8 @@ export class CampaignReportComponent extends DateBasedReportComponent {
             maxBarNumber = this.report.length;
         }
         this.report.forEach( campaign =>
-            campaign.campaignName = campaign.campaignName.length > 20 ?
-                                    campaign.campaignName.substring( 0, this.maxDisplayedChars ) + '...' :
+            campaign.campaignName = campaign.campaignName.length > this.maxCharsCanBeDisplayed ?
+                                    campaign.campaignName.substring( 0, this.numberOfCharsToBeDisplayed ) + '...' :
                                     campaign.campaignName );
         this.chartOptions = this.googleChartsService.getBarChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName, isColumnPercentageType, maxBarNumber );
     }
