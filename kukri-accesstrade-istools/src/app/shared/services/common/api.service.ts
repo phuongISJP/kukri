@@ -242,9 +242,6 @@ export class ApiService {
      * Made public for testing.
      */
     handleError( response: HttpResponse<any> | any ): Observable<any> {
-        if ( response.status == 400 ) {
-            this.routerNavigate('/sign-in');
-        }
         return throwError( response );
     }
 
