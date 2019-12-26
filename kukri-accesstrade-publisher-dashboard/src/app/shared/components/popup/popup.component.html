@@ -42,7 +42,7 @@
 <div *ngIf="isPopupOk" tabindex="-1" role="dialog" class="modal"
      [class.center-block]="isVisible">
     <div class="modal-dialog modal-sm">
-        <div class="modal-content popup-ok center-block" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapEnd])">
+        <div class="modal-content popup-ok center-block" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapYes])">
             <div class="modal-style">
                 <div class="modal-header clearfix">
                     <div class="right" *ngIf="!popupConfiguration.actionConfirmationButtonName && !popupConfiguration.actionConfirmationButtonName"><i class="fa fa-close label-clickable" (click)="confirmDialog(true)"></i></div>
@@ -62,11 +62,7 @@
                           <div class="d-inline-block col-sm-12 col-xs-12">
                              <button class="btn btn-success col-sm-offset-2 col-sm-8 col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true);goToStep(tutorialStep[tutorialStep.tapEnd])">{{popupConfiguration.actionConfirmationButtonName | translate }}
                              </button>
-                             <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapYes]" [message]="'Click yes if you have read and accepted all promotion conditions'"></tutorial-tooltip>
-                             <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapYes]" [message]="'Tap yes if you have read and accepted all promotion conditions'"></tutorial-tooltip>
                           </div>
-                          <button class="btn btn-danger ml5" *ngIf="popupConfiguration.actionCancellationButtonName" (click)="confirmDialog(false);goToStep(tutorialStep[tutorialStep.tapEnd])">{{popupConfiguration.actionCancellationButtonName | translate }}
-                          </button>
                         </div>
                     </div>
                 </div>

@@ -56,15 +56,17 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
     }
     
     showFirstAffiliateLinkMessage(): void {
-        this.firstAffiliateLinkPopupConfiguration = new PopupConfiguration();
-        this.firstAffiliateLinkPopupConfiguration.title = "Congratulations!";
-        this.firstAffiliateLinkPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
-        let messages: Array<string> = [];
-        messages.push( "You got the affiliate link to promote the campaign on your website." );
-        messages.push( "Please add it to your site and lead site visitors to click and purchase on merchant site." );
-        this.firstAffiliateLinkPopupConfiguration.messgaes = messages;
-        this.firstAffiliateLinkPopupConfiguration.actionConfirmationButtonClass = '';
-        this.isGetAnAffiliateLinkPopupAllowed = true;
+        if (this.isTutorialActivated()) {
+            this.firstAffiliateLinkPopupConfiguration = new PopupConfiguration();
+            this.firstAffiliateLinkPopupConfiguration.title = "Congratulations!";
+            this.firstAffiliateLinkPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
+            let messages: Array<string> = [];
+            messages.push( "You got the affiliate link to promote the campaign on your website." );
+            messages.push( "Please add it to your site and lead site visitors to click and purchase on merchant site." );
+            this.firstAffiliateLinkPopupConfiguration.messgaes = messages;
+            this.firstAffiliateLinkPopupConfiguration.actionConfirmationButtonClass = '';
+            this.isGetAnAffiliateLinkPopupAllowed = true;
+        }
     }
     
     handleGetAnAffiliateLinkPopupResult( isConfirmed: boolean ): void {
