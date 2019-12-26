@@ -150,7 +150,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         if ( this.isFullChartShown ) {
             maxBarNumber = this.report.length;
         }
-        this.report = this.report.filter(campaign => campaign.campaignName = campaign.campaignName.substring(0, 20)+'...');
+        this.report.forEach(campaign => campaign.campaignName = campaign.campaignName.substring(0, 17)+'...');
         this.chartOptions = this.googleChartsService.getBarChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName, isColumnPercentageType, maxBarNumber );
     }
 
