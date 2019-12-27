@@ -705,3 +705,7 @@ form.form-horizontal {
 .align-right {
   text-align: right;
 }
+
+p .pr5 {
+  padding-right: 5px;
+}
