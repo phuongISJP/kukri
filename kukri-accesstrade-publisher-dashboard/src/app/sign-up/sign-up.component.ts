@@ -46,7 +46,7 @@ export class SignUpComponent {
     siteUrlScheme: string = SCHEME_HTTPS;
     isLoading: boolean = false;
     isFailed: boolean = false;
-    fullSiteUrl: string = SCHEME_HTTPS;
+    fullSiteUrl: string = '';
     httpUrlScheme: string = SCHEME_HTTP;
     httpsUrlScheme: string = SCHEME_HTTPS;
     isFullSiteUrlValid: boolean = false;
