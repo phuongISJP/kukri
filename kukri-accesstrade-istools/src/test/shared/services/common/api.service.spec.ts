@@ -522,23 +522,10 @@ describe( 'ApiService Test', () => {
         expect( underTest.handleError ).toHaveBeenCalled();
     });
 
-    it( 'Method handleError SHOULD call routerNavigate WHEN response status is 400', () => {
-        // given
-        let response = new HttpResponse( { status: 400 });
-        spyOn( underTest, 'routerNavigate' );
-
-        // when
-        underTest.handleError( response );
-
-        // then
-        expect( underTest.routerNavigate ).toHaveBeenCalled();
-    });
-
     it( 'Method handleError SHOULD throw response WHEN given error', () => {
         // given
         let error = new Error();
         error.stack = 'stack';
-        spyOn( underTest, 'routerNavigate' );
 
         // when
         let actual = underTest.handleError( error );
@@ -548,7 +535,6 @@ describe( 'ApiService Test', () => {
             value => { fail(); },
             e => {
                 expect( e ).toEqual( error );
-                expect( underTest.routerNavigate ).not.toHaveBeenCalled();
             });
     });
 });

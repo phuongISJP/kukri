@@ -288,10 +288,6 @@ export class ApiService {
      * Made public for testing.
      */
     handleError( response: any ) {
-        if ( response.status == 400 ) {
-            this.router.navigate( ['/sign-in'] );
-        }
-
         if ( response instanceof Error ) {
             this.errorLogService.handleErrorLog( response.stack );
             return throwError( response );
