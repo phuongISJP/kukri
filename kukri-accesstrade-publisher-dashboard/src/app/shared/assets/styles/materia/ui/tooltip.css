@@ -1,6 +1,7 @@
 .tooltip-inner {
   border-radius: 1px;
   padding: 6px 10px;
+  min-width: 100px;
 }
 .jqstooltip {
   -webkit-box-sizing: content-box;
