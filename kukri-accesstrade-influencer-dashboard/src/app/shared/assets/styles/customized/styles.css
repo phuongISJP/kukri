@@ -1,0 +1,12 @@
+.top-header {
+    background-color: white;
+}
+
+.top-header .header-dropdown li {
+    text-align: center;
+}
+
+.top-header .header-dropdown li {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+}

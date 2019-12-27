@@ -1,0 +1,56 @@
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { APP_BASE_HREF } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { HttpClientModule, HttpClient } from '@angular/common/http';
+import { AppComponent } from './app.component';
+import { routes } from './app.routes';
+import {
+    TranslateLoader,
+    TranslateModule,
+    TranslateService
+} from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { DashboardModule } from './dashboard/dashboard.module';
+import {
+    CustomErrorHandler,
+    ErrorLogService,
+    LocalizationService,
+    LocalStorageService,
+} from './shared/services';
+
+@NgModule( {
+    imports: [
+        HttpClientModule,
+        BrowserModule,
+        RouterModule.forRoot( routes, { useHash: false, anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
+        DashboardModule,
+        TranslateModule.forRoot( {
+            loader: {
+                provide: TranslateLoader,
+                useFactory: ( http: HttpClient ) => new TranslateHttpLoader( http, '/assets/i18n/', '.json' ),
+                deps: [HttpClient]
+            }
+        })
+    ],
+    declarations: [
+        AppComponent
+    ],
+    exports: [AppComponent],
+    providers: [
+        {
+            provide: APP_BASE_HREF,
+            useValue: '/'
+        },
+        {
+            provide: CustomErrorHandler,
+            useClass: CustomErrorHandler
+        },
+        ErrorLogService,
+        TranslateService,
+        LocalizationService,
+        LocalStorageService
+    ],
+    bootstrap: [AppComponent]
+})
+export class AppModule { }

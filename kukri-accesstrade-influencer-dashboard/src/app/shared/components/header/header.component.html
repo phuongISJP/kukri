@@ -1,0 +1,45 @@
+<!-- header start -->
+<header id="sticky" class="sticky">
+	<div class="mobile-fix-option"></div>
+	<div class="top-header">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-2 col-sm-12 text-center text-md-left top-search-sm">
+					<a [routerLink]="['/dashboard']">
+						<img src="assets/images/accesstrade_logo.png" style="height: 34px; width: 74px"
+							class="img-fluid" alt="">
+					</a>
+					<i class="ti-search d-md-none float-right mt-5" aria-hidden="true"></i>
+				</div>
+				<div class="col-md-10 col-sm-12 text-right">
+					<ul class="header-dropdown w-100">
+						<li>
+							<a [routerLink]="['/dashboard']">
+								<i class="ti-home" aria-hidden="true"></i>{{ 'Home' | translate }}
+							</a>
+						</li>
+						<li>
+							<a [routerLink]="['/dashboard']">
+								<i class="ti-announcement" aria-hidden="true"></i>{{ 'Announcement' | translate }}
+							</a>
+						</li>
+						<li>
+							<a [routerLink]="['/dashboard']">
+								<i class="ti-bar-chart" aria-hidden="true"></i>{{ 'Chart' | translate }}
+							</a>
+						</li>
+						<li>
+							<a [routerLink]="['/dashboard']">
+								<i class="ti-user" aria-hidden="true"></i>{{ 'User' | translate }}
+							</a>
+						</li>
+						<li>
+							<i class="ti-search d-none d-md-inline-block" aria-hidden="true"></i>{{ 'Search' | translate }}
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+</header>
+<!-- header end -->
