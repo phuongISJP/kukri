@@ -1,4 +1,4 @@
-<div *ngIf="isTutorialVisible" class="tooltip tutorial-tooltip" ngClass="{{direction}}" role="tooltip" data-toggle="dump">
-    <div class="tooltip-arrow"></div>
-    <div class="tooltip-inner"> {{message | translate }}</div>
+<div *ngIf="isTutorialVisible" class="tooltip tutorial-tooltip" ngClass="{{direction}}" role="tooltip" data-toggle="dump" [ngStyle]="{'left.%': positionOfTooltip}">
+    <div class="tooltip-arrow" [ngStyle]="{'left.%': positionOfArow}"></div>
+    <div class="tooltip-inner" [ngStyle]="{'min-width.px': minWidthInner}"> {{message | translate }}</div>
 </div> 

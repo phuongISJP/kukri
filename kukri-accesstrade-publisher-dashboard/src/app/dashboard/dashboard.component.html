@@ -3,9 +3,14 @@
   <header class="site-head fixedHeader" id="site-head">
     <ul class="list-unstyled left-elems visible-xs">
       <li>
-        <a (click)="isNavigationExpanded = !isNavigationExpanded; goToStep(tutorialStep[tutorialStep.tapCampaigns])" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapMenuIcon])" class="nav-trigger ion visible-xs vertical-center" [class.ion-drag]="!isNavigationExpanded" [class.ion-android-close]="isNavigationExpanded" ></a>
-        <tutorial-tooltip [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapMenuIcon]"  [message]="'Tap menu icon'"></tutorial-tooltip>
-        <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapMenuIcon]"></tutorial-overlay>
+        <a (click)="isNavigationExpanded = !isNavigationExpanded; goToStep(tutorialStep[tutorialStep.tapCampaigns])"
+          [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapMenuIcon])"
+          class="nav-trigger ion visible-xs vertical-center" [class.ion-drag]="!isNavigationExpanded"
+          [class.ion-android-close]="isNavigationExpanded" >
+          <tutorial-tooltip [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapMenuIcon]"
+            [message]="'Tap menu icon'" [minWidthInner]='100' [positionOfArow]='25'>
+          </tutorial-tooltip>
+        </a>
       </li>
       <!-- site-logo for mobile nav -->
       <li>
@@ -57,7 +62,7 @@
               <span class="text">{{"Campaigns" | translate}}</span>
               <i class="arrow ion-chevron-left"></i>
             </a>
-            <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCampaigns]" [message]="'Click CAMPAIGNS'"></tutorial-tooltip>
+            <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCampaigns]" [message]="'Click CAMPAIGNS'" [positionOfTooltip]='30'></tutorial-tooltip>
             <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCampaigns]" [message]="'Tap CAMPAIGNS'"></tutorial-tooltip>
             <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapCampaigns]" [switchStatus]="switchTutorial" ></tutorial-overlay>
             <ul id="1" class="inner-drop list-unstyled" >
@@ -82,7 +87,7 @@
                   {{"Affiliated Campaigns" | translate}}
                 </a>
               </li>
-              <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliated]" [message]="'Click Affiliated Campaign.'"></tutorial-tooltip>
+              <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliated]" [message]="'Click Affiliated Campaign.'" [positionOfTooltip]='30'></tutorial-tooltip>
               <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliated]" [message]="'Tap Affiliated Campaign.'"></tutorial-tooltip>
               <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapAffiliated]" [switchStatus]="switchTutorial" ></tutorial-overlay>
               <li>
