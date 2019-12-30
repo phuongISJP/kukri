@@ -83,6 +83,7 @@
   "Publisher Site Name":"サイト名",
   "Publisher Site URL":"サイトURL",
   "Set Password":"パスワード",
+  "Change now":"今すぐ変更",
 
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "アカウント再設定",

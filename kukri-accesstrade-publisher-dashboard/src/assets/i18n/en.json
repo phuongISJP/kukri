@@ -83,6 +83,7 @@
   "Publisher Site Name":"Site Name",
   "Publisher Site URL":"Site URL",
   "Set Password":"Password",
+  "Change now": "Change now",
 
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "Account Recovery",

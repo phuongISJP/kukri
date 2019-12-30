@@ -83,6 +83,7 @@
   "Publisher Site Name":"Nama Site",
   "Publisher Site URL":"URL Site",
   "Set Password":"Password",
+  "Change now":"Ubah sekarang",
   
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "Recovery Akun",
