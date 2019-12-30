@@ -614,31 +614,53 @@ describe( 'ApiService Test', () => {
         expect( underTest.handleError ).toHaveBeenCalled();
     });
 
-    it( 'Method handleError: SHOULD navigate to sign-in page WHEN received response status is 400 Bad Request', () => {
+    it( 'Method postDataAndExtractDataWithoutJwt SHOULD return correct data WHEN no error occurs', () => {
         // given
-        const response = { status: 400, message: 'response message' };
-        spyOn( mockRouter , 'navigate' );
-        spyOn( errorLogService, 'handleErrorLog' );
+        const path = '/path';
+        const formData = new FormData();
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        spyOn( http, 'post' ).and.returnValue( of( responseMock ) );
+        spyOn( underTest, 'handleError' );
 
         // when
-        underTest.handleError( response );
+        const actual = underTest.postDataAndExtractDataWithoutJwt( path, formData );
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/sign-in'] );
-        expect( errorLogService.handleErrorLog ).toHaveBeenCalledWith( 'response message' );
+        actual.subscribe( value => {
+            expect( value ).not.toBeNull();
+            expect( value ).toBe( 'json' );
+            expect( http.post ).toHaveBeenCalled();
+            expect( underTest.handleError ).not.toHaveBeenCalled();
+        });
     });
 
-    it( 'Method handleError: SHOULD return error without navigating to the sign-in page WHEN received response status is not 400 Bad Request', () => {
+    it( 'Method postDataAndExtractDataWithoutJwt SHOULD handle error WHEN error occurs', () => {
+        // given
+        const path = '/path';
+        const formData = new FormData();
+        const headerList: HttpHeaders = new HttpHeaders( { 'Content-Type': 'application/json' });
+        spyOn( http, 'post' ).and.returnValue( throwError( '' ) );
+        spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
+
+        // when
+        underTest.postDataAndExtractDataWithoutJwt( path, formData ).subscribe(
+            actual => { }, error => { }
+        );
+
+        // then
+        expect( http.post ).toHaveBeenCalled();
+        expect( underTest.handleError ).toHaveBeenCalled();
+    });
+
+    it( 'Method handleError SHOULD return error WHEN received response status is not 200', () => {
         // given
         const response = { status: 40, message: 'response message' };
-        spyOn( mockRouter , 'navigate' );
         spyOn( errorLogService, 'handleErrorLog' );
 
         // when
         underTest.handleError( response );
 
         // then
-        expect( mockRouter.navigate ).not.toHaveBeenCalled();
         expect( errorLogService.handleErrorLog ).toHaveBeenCalledWith( 'response message' );
     });
 
