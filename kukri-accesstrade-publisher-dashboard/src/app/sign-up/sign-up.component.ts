@@ -149,11 +149,7 @@ export class SignUpComponent {
                     .filter( country => country.code == countryCodeParameter )
                     .map( country => country.code )[ 0 ];
                 this.isCountryParameterCorrect = this.selectedCountryCode !== undefined;
-                if ( this.isCountryParameterCorrect ) {
-                    this.isShowAllCountries = false;
-                } else {
-                    this.isShowAllCountries = true;
-                }
+                this.isShowAllCountries = !this.isCountryParameterCorrect;
             }
             this.setDefaultCountryCode();
             this.trackPublisherRegistrationCampaignLandingPage();
@@ -255,8 +251,7 @@ export class SignUpComponent {
         if ( this.isShowAllCountries ) {
             return this.countries;
         } else {
-            return this.countries
-            .filter( country => country.code == this.selectedCountryCode );
+            return this.countries.filter( country => country.code == this.selectedCountryCode );
         }
     }
 
