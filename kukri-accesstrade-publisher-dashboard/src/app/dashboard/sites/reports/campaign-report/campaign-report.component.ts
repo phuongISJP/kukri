@@ -69,7 +69,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         protected countryService: CountryService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
 
-        this.chartMajorAxis = reportColumnName[reportColumnName.campaignNameToDisplay];
+        this.chartMajorAxis = reportColumnName[reportColumnName.campaignDisplayedName];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
     }
 
@@ -152,7 +152,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
             maxBarNumber = this.report.length;
         }
         this.report.forEach( campaign =>
-            campaign.campaignNameToDisplay = campaign.campaignName.length > this.maxCharsCanBeDisplayed ?
+            campaign.campaignDisplayedName = campaign.campaignName.length > this.maxCharsCanBeDisplayed ?
                                     campaign.campaignName.substring( 0, this.numberOfCharsToBeDisplayed ) + '...' :
                                     campaign.campaignName );
         this.chartOptions = this.googleChartsService.getBarChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName, isColumnPercentageType, maxBarNumber );
