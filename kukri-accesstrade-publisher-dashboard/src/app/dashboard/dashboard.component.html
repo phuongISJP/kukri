@@ -3,7 +3,7 @@
   <header class="site-head fixedHeader" id="site-head">
     <ul class="list-unstyled left-elems visible-xs">
       <li>
-        <a (click)="isNavigationExpanded = !isNavigationExpanded; goToStep(tutorialStep[tutorialStep.tapCampaigns])" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapMenuIcon])" class="nav-trigger ion visible-xs" [class.ion-drag]="!isNavigationExpanded" [class.ion-android-close]="isNavigationExpanded" ></a>
+        <a (click)="isNavigationExpanded = !isNavigationExpanded; goToStep(tutorialStep[tutorialStep.tapCampaigns])" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapMenuIcon])" class="nav-trigger ion visible-xs vertical-center" [class.ion-drag]="!isNavigationExpanded" [class.ion-android-close]="isNavigationExpanded" ></a>
         <tutorial-tooltip [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapMenuIcon]"  [message]="'Tap menu icon'"></tutorial-tooltip>
         <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapMenuIcon]"></tutorial-overlay>
       </li>
