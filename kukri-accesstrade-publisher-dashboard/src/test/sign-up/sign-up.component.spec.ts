@@ -524,7 +524,7 @@ describe( 'SignUpComponent Test', () => {
         const expectedCountries: Country[] = underTest.getCountries();
 
         //then
-        expect( expectedCountries.length ).toEqual( activeCountries.length );
+        Assert.assertSame(expectedCountries, activeCountries)
     } );
 
     it( 'Method getCountries SHOULD return correct active countries WHEN isShowAllCountries is false', () => {
