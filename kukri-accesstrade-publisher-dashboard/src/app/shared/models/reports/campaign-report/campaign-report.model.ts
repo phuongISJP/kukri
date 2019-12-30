@@ -4,4 +4,5 @@ export class CampaignReport extends BaseReport {
     
     public campaignId: string;
     public campaignName: string;
+    public campaignNameToDisplay: string;
 }

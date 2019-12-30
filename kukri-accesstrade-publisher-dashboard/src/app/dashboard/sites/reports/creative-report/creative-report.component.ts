@@ -69,7 +69,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         protected countryService: CountryService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
 
-        this.chartMajorAxis = reportColumnName[reportColumnName.creativeName];
+        this.chartMajorAxis = reportColumnName[reportColumnName.creativeNameToDisplay];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
     }
 
@@ -151,10 +151,11 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         if ( this.isFullChartShown ) {
             maxBarNumber = this.report.length;
         }
-        this.report.forEach( campaign =>
-            campaign.creativeName = campaign.creativeName.length > this.maxCharsCanBeDisplayed ?
-                                    campaign.creativeName.substring( 0, this.numberOfCharsToBeDisplayed ) + '...' :
-                                    campaign.creativeName );
+        this.report.forEach( creative => {
+            creative.creativeNameToDisplay = creative.creativeName.length > this.maxCharsCanBeDisplayed ?
+                                             creative.creativeName.substring( 0, this.numberOfCharsToBeDisplayed ) + '...' :
+                                             creative.creativeName;
+        });
         this.chartOptions = this.googleChartsService.getBarChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName, isColumnPercentageType, maxBarNumber );
     }
 
