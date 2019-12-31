@@ -14,3 +14,7 @@
 .campaign-tabs .tooltip-inner {
   min-width: 150px;
 }
+
+.campaign-tabs .tooltip-arrow {
+  left: 15% !important;
+}
