@@ -11,10 +11,10 @@
   height: auto!important;
 }
 
-.campaign-tabs .tooltip-inner {
+.min-width-150 .tooltip-inner {
   min-width: 150px;
 }
 
-.campaign-tabs .tooltip-arrow {
+.min-width-150 .tooltip-arrow {
   left: 15% !important;
 }
