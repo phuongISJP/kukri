@@ -11,10 +11,10 @@
   height: auto!important;
 }
 
-.min-width-150 .tooltip-inner {
+.tooltip-lg .tooltip-inner {
   min-width: 150px;
 }
 
-.min-width-150 .tooltip-arrow {
+.tooltip-lg .tooltip-arrow {
   left: 15% !important;
 }

@@ -9,7 +9,7 @@
     <div class="panel-body">
       <hr class="hidden-xs">
       <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show affiliated campaigns." | translate}} {{"Please try again." | translate}}</div>
-      <table *ngIf="campaigns?.length > 0" class="table table-hover table-fixed-header">
+      <table *ngIf="campaigns?.length > 0" class="table table-hover table-fixed-header table-sm-min-width">
         <thead class="thead-sm">
           <tr>
             <th class="col-sm-2 hidden-xs">{{"Campaign" | translate}}</th>
@@ -22,22 +22,22 @@
         </thead>
         <tbody>
           <tr *ngFor="let campaign of campaigns | campaignFilter :keyword; let first = first">
-            <td class="col-sm-2">
+            <td class="col-sm-2 padding-zero">
               <span class="image-logo bg-white">
                 <a href="javascript:;"
                 (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, isAffiliated); goToStep(tutorialStep[tutorialStep.tapQuickLink])"
                 [class.layout-upper-relative]="first && isTutorialAvailable(tutorialStep[tutorialStep.tapLogo])">
                   <img src="{{campaign.imageUrl || noImagePath}}">
                 </a>
-                <tutorial-tooltip *ngIf="first" class="hidden-xs" [switchStatus]="switchTutorial"
-                  [step]="tutorialStep[tutorialStep.tapLogo]" [message]="'Click the logo of the affiliated campaign.'">
-                </tutorial-tooltip>
-                <tutorial-tooltip *ngIf="first" class="visible-xs" [switchStatus]="switchTutorial"
-                  [step]="tutorialStep[tutorialStep.tapLogo]" [message]="'Tap the logo of the affiliated campaign.'">
-                </tutorial-tooltip>
-                <tutorial-overlay *ngIf="first" class="keep-open" [step]="tutorialStep[tutorialStep.tapLogo]" [switchStatus]="switchTutorial">
-                </tutorial-overlay>
               </span>
+              <tutorial-tooltip *ngIf="first" class="hidden-xs" [switchStatus]="switchTutorial"
+                [step]="tutorialStep[tutorialStep.tapLogo]" [message]="'Click the logo of the affiliated campaign.'" [additionalClass]="'tooltip-lg'">
+              </tutorial-tooltip>
+              <tutorial-tooltip *ngIf="first" class="visible-xs" [switchStatus]="switchTutorial"
+                [step]="tutorialStep[tutorialStep.tapLogo]" [message]="'Tap the logo of the affiliated campaign.'">
+              </tutorial-tooltip>
+              <tutorial-overlay *ngIf="first" class="keep-open" [step]="tutorialStep[tutorialStep.tapLogo]" [switchStatus]="switchTutorial">
+              </tutorial-overlay>
             </td>
             <td class="col-sm-2 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, isAffiliated)">{{campaign.name}}</a></td>
             <td class="col-sm-2 hidden-xs">
