@@ -20,12 +20,8 @@ export class TutorialTooltipComponent extends TutorialElementBaseComponent {
     }
 
     @Input() message: string = 'click here';
-    
-    @Input() positionOfArow: number = 30;
-    
-    @Input() minWidthInner: number = 0;
-    
-    @Input() positionOfTooltip: number = 0;
+
+    @Input() additionalClass: string = '';
 
     @Input( 'step' )
     set setStep( step: string ) {

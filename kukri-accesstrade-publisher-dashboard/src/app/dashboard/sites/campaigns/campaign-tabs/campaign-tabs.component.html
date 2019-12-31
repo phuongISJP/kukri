@@ -24,9 +24,11 @@
               <i class="fa fa-flash">&nbsp;</i>
               <span class="hidden-xs">{{"Quick Link" | translate}}</span>
             </a>
-            <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapQuickLink]" [message]="'Click Quick Link icon.'"></tutorial-tooltip>
+            <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapQuickLink]"
+              [message]="'Click Quick Link icon.'">
+            </tutorial-tooltip>
             <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapQuickLink]"
-              [message]="'Tap Quick Link icon.'" [minWidthInner]='150' [positionOfArow]='20'>
+              [message]="'Tap Quick Link icon.'" [additionalClass]="campaign-tabs">
             </tutorial-tooltip>
             <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapQuickLink]" [switchStatus]="switchTutorial"></tutorial-overlay>
           </li>

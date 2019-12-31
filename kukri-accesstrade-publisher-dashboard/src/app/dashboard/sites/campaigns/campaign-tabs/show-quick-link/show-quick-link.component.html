@@ -21,7 +21,7 @@
               [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])"></button>
         </h3>
         <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCopy]"
-            [message]="'Click Copy button.'" [positionOfArow]='50' [positionOfTooltip]='5'></tutorial-tooltip>
+            [message]="'Click Copy button.'"></tutorial-tooltip>
         <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapCopy]" [switchStatus]="switchTutorial"></tutorial-overlay>
       </td>
     </tr>
@@ -31,7 +31,7 @@
           <button clip="{{quickLinkUrl}}" class="btn btn-primary w100-xs" type="button" (click)="onCopy($event); goToStep(tutorialStep[tutorialStep.tapYes])"
               [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])">{{"Copy" | translate}}</button>
           <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCopy]"
-            [message]="'Tap Copy button.'" [positionOfArow]='50' [positionOfTooltip]='30'>
+            [message]="'Tap Copy button.'">
           </tutorial-tooltip>
           <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapCopy]" [switchStatus]="switchTutorial"></tutorial-overlay>
         </div>

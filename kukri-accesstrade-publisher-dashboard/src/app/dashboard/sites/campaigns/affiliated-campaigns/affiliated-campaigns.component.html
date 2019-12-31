@@ -31,10 +31,10 @@
                 </a>
               </span>
               <tutorial-tooltip *ngIf="first" class="hidden-xs" [switchStatus]="switchTutorial"
-                [step]="tutorialStep[tutorialStep.tapLogo]" [message]="'Click the logo of the affiliated campaign.'" [positionOfTooltip]='5'>
+                [step]="tutorialStep[tutorialStep.tapLogo]" [message]="'Click the logo of the affiliated campaign.'">
               </tutorial-tooltip>
               <tutorial-tooltip *ngIf="first" class="visible-xs" [switchStatus]="switchTutorial"
-                [step]="tutorialStep[tutorialStep.tapLogo]" [message]="'Tap the logo of the affiliated campaign.'" [positionOfTooltip]='5' [positionOfArow]='50'>
+                [step]="tutorialStep[tutorialStep.tapLogo]" [message]="'Tap the logo of the affiliated campaign.'">
               </tutorial-tooltip>
               <tutorial-overlay *ngIf="first" class="keep-open" [step]="tutorialStep[tutorialStep.tapLogo]" [switchStatus]="switchTutorial">
               </tutorial-overlay>
