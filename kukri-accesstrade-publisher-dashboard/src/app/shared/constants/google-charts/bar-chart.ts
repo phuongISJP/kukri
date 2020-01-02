@@ -1,11 +1,11 @@
 export const googleChartsBarChartConfiguration = {
     pc: {
-        chartAreaLeft: 150,
-        chartAreaRight: 100
+        chartAreaLeft: 230,
+        chartAreaRight: 50
     },
     smartPhone: {
-        chartAreaLeft: 150,
-        chartAreaRight: 50
+        chartAreaLeft: 230,
+        chartAreaRight: 0
     }
 };
 

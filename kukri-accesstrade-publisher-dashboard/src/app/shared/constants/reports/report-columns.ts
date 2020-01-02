@@ -14,7 +14,9 @@ export enum reportColumnName {
     creativeName,
     campaignId,
     campaignName,
-    deviceType
+    deviceType,
+    creativeDisplayedName,
+    campaignDisplayedName
 };
 
 export const reportTableColumnNames: string[] = [
