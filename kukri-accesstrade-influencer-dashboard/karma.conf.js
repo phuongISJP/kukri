@@ -16,7 +16,7 @@ module.exports = function (config) {
       clearContext: false // leave Jasmine Spec Runner output visible in browser
     },
     coverageIstanbulReporter: {
-      dir: require('path').join(__dirname, './coverage/sqorr'),
+      dir: require('path').join(__dirname, './coverage/kukri-accesstrade-influence-dashboard'),
       reports: ['html', 'lcovonly', 'text-summary'],
       fixWebpackSourcePaths: true
     },
@@ -25,8 +25,15 @@ module.exports = function (config) {
     colors: true,
     logLevel: config.LOG_INFO,
     autoWatch: true,
-    browsers: ['Chrome'],
-    singleRun: false,
+    browsers: ['ChromeNoSandBox'],
+    customLaunchers: {
+        ChromeNoSandBox: {
+            base: 'ChromeHeadless',
+            flags: [
+                '--no-sandbox'
+            ]
+        }
+    },singleRun: false,
     restartOnFileChange: true
   });
 };

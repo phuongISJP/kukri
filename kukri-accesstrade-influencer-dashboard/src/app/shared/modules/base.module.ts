@@ -5,7 +5,7 @@ import { RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { HeaderModule } from './header.module';
 
-@NgModule({
+@NgModule( {
     exports: [
         CommonModule,
         RouterModule,

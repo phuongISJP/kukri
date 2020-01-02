@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
+import { BaseComponent } from '../shared/components';
 
 @Component( {
-    selector: 'body',
+    selector: 'app-dashboard',
     templateUrl: 'dashboard.component.html'
 })
 
-export class DashboardComponent {
-
+export class DashboardComponent extends BaseComponent {
 }

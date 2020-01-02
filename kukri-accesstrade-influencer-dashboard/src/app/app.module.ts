@@ -4,6 +4,7 @@ import { APP_BASE_HREF } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { HttpClientModule, HttpClient } from '@angular/common/http';
 import { AppComponent } from './app.component';
+import { LoaderComponent } from './shared/components';
 import { routes } from './app.routes';
 import {
     TranslateLoader,
@@ -34,7 +35,7 @@ import {
         })
     ],
     declarations: [
-        AppComponent
+        AppComponent, LoaderComponent
     ],
     exports: [AppComponent],
     providers: [

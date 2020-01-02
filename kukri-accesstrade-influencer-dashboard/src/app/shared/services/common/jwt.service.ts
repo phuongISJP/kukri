@@ -13,15 +13,15 @@ import { env } from '../../../../environments/environment';
 
 @Injectable()
 export class JwtService {
-	readonly headerBase64: string = 'eyJhbGciOiJIUzI1NiJ9';
-	readonly algorithmName: string = 'HMAC';
-	readonly hashName: string = subtleCrypto.digest.algorithm.sha256;
-	userUid: string;
-	secretKey: string;
-	readonly timestampApiPath: string = env.apiUrl + "/timestamp";
-	readonly localTimestampKey: string = "theMomentOfGettingApiTimestamp";
-	readonly apiTimestampKey: string = "timestampApi";
-	readonly timestampCacheExpirationInSeconds: number = 3;
+    readonly headerBase64: string = 'eyJhbGciOiJIUzI1NiJ9';
+    readonly algorithmName: string = 'HMAC';
+    readonly hashName: string = subtleCrypto.digest.algorithm.sha256;
+    userUid: string;
+    secretKey: string;
+    readonly timestampApiPath: string = env.apiUrl + "/timestamp";
+    readonly localTimestampKey: string = "theMomentOfGettingApiTimestamp";
+    readonly apiTimestampKey: string = "timestampApi";
+    readonly timestampCacheExpirationInSeconds: number = 3;
 
     constructor( private momentService: MomentService, private stringService: StringService, private http: HttpClient ) {
         this.loadAuthInfo();
@@ -45,7 +45,7 @@ export class JwtService {
             this.generateCryptoKey( this.secretKey )
                 .then(( cryptoKey: CryptoKey ) => { return this.generateToken( this.userUid, cryptoKey ) })
                 .then(( token: string ) => {
-                    let headerList: HttpHeaders = new HttpHeaders({
+                    let headerList: HttpHeaders = new HttpHeaders( {
                         'Authorization': 'Bearer ' + token,
                         'Content-Type': apiRequestHeader.contentType,
                         'X-ACCESSTRADE-USER-TYPE': 'publisher'
@@ -65,7 +65,7 @@ export class JwtService {
             this.generateCryptoKey( this.secretKey )
                 .then(( cryptoKey: CryptoKey ) => { return this.generateToken( this.userUid, cryptoKey ) })
                 .then(( token: string ) => {
-                    return new HttpHeaders({
+                    return new HttpHeaders( {
                         'Authorization': 'Bearer ' + token,
                         'X-ACCESSTRADE-USER-TYPE': 'publisher'
                     });
@@ -129,20 +129,20 @@ export class JwtService {
                 },
                 cryptokey,
                 this.stringService.stringToUint8Array( jwtHeaderPayloadBase64 )
-            ).then( ( signatureArrayBuffer: ArrayBuffer ) => {
+            ).then(( signatureArrayBuffer: ArrayBuffer ) => {
                 let signatureUnit8Array: Uint8Array = new Uint8Array( signatureArrayBuffer );
                 let signatureString: string = this.stringService.uint8ArrayToString( signatureUnit8Array );
 
                 return jwtHeaderPayloadBase64 + '.' + this.stringService.encodeBase64( signatureString );
-            } )
+            })
         );
     }
 
     private getTimestampFromApi(): Promise<HttpResponse<any>> {
         return this.http.get( this.timestampApiPath ).pipe(
-            map( ( response: HttpResponse<any> ) => {
+            map(( response: HttpResponse<any> ) => {
                 return response
-            } )
+            })
         ).toPromise();
     }
 

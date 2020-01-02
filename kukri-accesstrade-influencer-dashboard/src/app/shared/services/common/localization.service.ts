@@ -17,7 +17,7 @@ export class LocalizationService {
         for ( let index in messages ) {
             this.translateService.get( messages[index] ).subscribe(( localizedMessage: string ) => {
                 messages[index] = localizedMessage;
-            } );
+            });
         }
     }
 
@@ -30,7 +30,7 @@ export class LocalizationService {
         this.translateService.get( message ).subscribe(
             ( localizedMessage: string ) => {
                 message = localizedMessage;
-            } );
+            });
         return message;
     }
 
@@ -40,7 +40,7 @@ export class LocalizationService {
      * @param {object} parameters
      * @returns {Observable<string>}
      */
-    localizeWithParameters( localizationString: string, parameters = {} ): Observable<string> {
+    localizeWithParameters( localizationString: string, parameters = {}): Observable<string> {
         if ( Object.keys( parameters ).length > 0 ) {
             return this.translateService.get( localizationString, parameters );
         } else {

@@ -4,7 +4,7 @@ import {
     ThousandsSeparatorPipe,
 } from '../pipes';
 
-@NgModule({
+@NgModule( {
     declarations: [
         ThousandsSeparatorPipe,
     ],

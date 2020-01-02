@@ -20,7 +20,7 @@ export class AuthService {
      */
     signIn( id: string, password: string ): Observable<any> {
         return this.stringService.hashSha256( id + ':' + this.stringService.hashMd5( password ) ).pipe(
-            mergeMap( ( authorization: string ) => this.authenticate(id, authorization) )
+            mergeMap(( authorization: string ) => this.authenticate( id, authorization ) )
         );
     }
 
@@ -31,7 +31,7 @@ export class AuthService {
      * @return {Observable<any>}
      */
     authenticate( id: string, authorization: string ): Observable<any> {
-        let headers: HttpHeaders = new HttpHeaders({
+        let headers: HttpHeaders = new HttpHeaders( {
             'Authorization': authorization,
             'Content-Type': apiRequestHeader.contentType
         });

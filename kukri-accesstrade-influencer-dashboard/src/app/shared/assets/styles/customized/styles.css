@@ -10,3 +10,11 @@
     padding-left: 10px !important;
     padding-right: 10px !important;
 }
+
+.sticky.fixed .top-header {
+    display: block;
+}
+
+.search-overlay {
+    z-index: 1000;
+}

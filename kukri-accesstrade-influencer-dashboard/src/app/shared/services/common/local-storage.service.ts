@@ -33,7 +33,7 @@ export class LocalStorageService {
     setItem( key: string, value: any ): void {
         localStorage.setItem( key, value.toString() );
     }
-    
+
     /**
      * Remove item
      * 

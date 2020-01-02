@@ -17,10 +17,10 @@ import { ErrorLogService } from "../logs/error-log.service";
 export class ApiService {
 
     constructor( private http: HttpClient,
-                 private router: Router,
-                 private jwtService: JwtService,
-                 private fileService: FileService,
-                 private errorLogService: ErrorLogService ) {
+        private router: Router,
+        private jwtService: JwtService,
+        private fileService: FileService,
+        private errorLogService: ErrorLogService ) {
     }
 
     /**
@@ -30,12 +30,12 @@ export class ApiService {
      */
     getData( path: string ): Observable<any> {
         return this.jwtService.generateRequestOptions().pipe(
-            mergeMap( ( requestOptions: any ) => {
+            mergeMap(( requestOptions: any ) => {
                 return this.http.get<any>( this.getBaseApiUrl() + path, requestOptions ).pipe(
                     map( this.extractBody ),
                     catchError( response => this.handleError( response ) )
                 );
-            } )
+            })
         )
     }
 
@@ -47,13 +47,13 @@ export class ApiService {
      */
     getPlainText( path: string ): Observable<any> {
         return this.jwtService.generateRequestOptions().pipe(
-            mergeMap( ( requestOptions: any ) => {
+            mergeMap(( requestOptions: any ) => {
                 requestOptions.responseType = 'text';
                 return this.http.get<any>( this.getBaseApiUrl() + path, requestOptions ).pipe(
                     map( this.extractBody ),
                     catchError( response => this.handleError( response ) )
                 );
-            } )
+            })
         );
     }
 
@@ -78,16 +78,16 @@ export class ApiService {
     */
     getBinaryFileData( path: string, fileName: string, fileType: string ): Observable<any> {
         return this.jwtService.generateRequestOptions().pipe(
-            mergeMap( ( requestOptions: any ) => {
+            mergeMap(( requestOptions: any ) => {
                 requestOptions.responseType = 'blob';
                 return this.http.get<any>( this.getBaseApiUrl() + path, requestOptions ).pipe(
-                    map( ( response: HttpResponse<any> ) => {
+                    map(( response: HttpResponse<any> ) => {
                         this.fileService.downloadBinaryFile( response.body, fileName, fileType );
                         return null;
-                    } ),
+                    }),
                     catchError( response => this.handleError( response ) )
                 );
-            } )
+            })
         )
     }
 
@@ -99,12 +99,12 @@ export class ApiService {
      */
     postDataAndExtractData( path: string, data: any ): Observable<any> {
         return this.jwtService.generateRequestOptions().pipe(
-            mergeMap( ( requestOptions: any ) => {
+            mergeMap(( requestOptions: any ) => {
                 return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
                     map( response => response ),
                     catchError( response => this.handleError( response ) )
                 );
-            } )
+            })
         );
     }
 
@@ -118,10 +118,10 @@ export class ApiService {
         return this.jwtService.generateRequestOptions().pipe(
             mergeMap( requestOptions => {
                 return this.http.post<any>( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
-                    map( ( response: HttpResponse<any> ) => this.extractDataWithStatus( response ) ),
-                    catchError( error => this.handleError(error) )
+                    map(( response: HttpResponse<any> ) => this.extractDataWithStatus( response ) ),
+                    catchError( error => this.handleError( error ) )
                 );
-            } )
+            })
         );
     }
 
@@ -138,7 +138,7 @@ export class ApiService {
                     map( this.extractResult ),
                     catchError( response => this.handleError( response ) )
                 );
-            } )
+            })
         );
     }
 
@@ -152,10 +152,10 @@ export class ApiService {
         return this.jwtService.generateRequestOptions().pipe(
             mergeMap( requestOptions => {
                 return this.http.post<any>( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
-                    map( ( response: HttpResponse<any> ) => response.status ),
+                    map(( response: HttpResponse<any> ) => response.status ),
                     catchError( response => this.handleError( response ) )
                 );
-            } )
+            })
         );
     }
 
@@ -169,9 +169,9 @@ export class ApiService {
         return this.jwtService.generateRequestOptions().pipe(
             mergeMap( requestOptions => {
                 return this.http.post<any>( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
-                    map( ( response: HttpResponse<any> ) => response.status )
+                    map(( response: HttpResponse<any> ) => response.status )
                 );
-            } )
+            })
         );
     }
 
@@ -183,10 +183,10 @@ export class ApiService {
      */
     postDataAndGetResponseStatusWithoutJwt( path: string, data: any ): Observable<number> {
         return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ),
-                    this.generateRequestOptions( apiRequestHeader.contentType ) ).pipe(
-            map( ( response: any ) => response.status ),
+            this.generateRequestOptions( apiRequestHeader.contentType ) ).pipe(
+            map(( response: any ) => response.status ),
             catchError( this.handleErrorForResponse )
-        );
+            );
     }
 
     /**
@@ -199,10 +199,10 @@ export class ApiService {
         return this.jwtService.generateRequestOptions().pipe(
             mergeMap( requestOptions => {
                 return this.http.put( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
-                    map( ( response: any ) => this.extractBody(response) ),
+                    map(( response: any ) => this.extractBody( response ) ),
                     catchError( response => this.handleError( response ) )
                 );
-            } )
+            })
         );
     }
 
@@ -219,7 +219,7 @@ export class ApiService {
                     map( this.extractResult ),
                     catchError( response => this.handleError( response ) )
                 );
-            } )
+            })
         );
     }
 
@@ -231,12 +231,12 @@ export class ApiService {
      */
     putFormDataAndExtractResult( path: string, formData: FormData ): Observable<any> {
         return this.jwtService.generateAuthorizationHeader().pipe(
-            mergeMap( ( headerList: HttpHeaders ) => {
+            mergeMap(( headerList: HttpHeaders ) => {
                 return this.http.put<any>( this.getBaseApiUrl() + path, formData, this.generateRequestOptionsByHeaders( headerList ) ).pipe(
                     map( this.extractResult ),
                     catchError( response => this.handleError( response ) )
                 );
-            } )
+            })
         );
     }
 
@@ -252,7 +252,7 @@ export class ApiService {
                     map( this.extractResult ),
                     catchError( response => this.handleError( response ) )
                 );
-            } )
+            })
         );
     }
 
@@ -264,10 +264,10 @@ export class ApiService {
      */
     postDataAndExtractResultWithoutJwt( path: string, data: any ): Observable<any> {
         return this.http.post<any>( this.getBaseApiUrl() + path, JSON.stringify( data ),
-                    this.generateRequestOptions( apiRequestHeader.contentType ) ).pipe(
-                map( this.extractResult ),
-                catchError( response => this.handleError( response ) )
-        );
+            this.generateRequestOptions( apiRequestHeader.contentType ) ).pipe(
+            map( this.extractResult ),
+            catchError( response => this.handleError( response ) )
+            );
     }
 
     /**
@@ -278,20 +278,16 @@ export class ApiService {
      */
     postDataAndExtractDataWithoutJwt( path: string, data: any ): Observable<any> {
         return this.http.post<any>( this.getBaseApiUrl() + path, JSON.stringify( data ),
-                    this.generateRequestOptions( apiRequestHeader.contentType ) ).pipe(
-                map( this.extractBody ),
-                catchError( response => this.handleError( response ) )
-        );
+            this.generateRequestOptions( apiRequestHeader.contentType ) ).pipe(
+            map( this.extractBody ),
+            catchError( response => this.handleError( response ) )
+            );
     }
 
     /**
      * Made public for testing.
      */
     handleError( response: any ) {
-        if ( response.status == 400 ) {
-            this.router.navigate( ['/sign-in'] );
-        }
-
         if ( response instanceof Error ) {
             this.errorLogService.handleErrorLog( response.stack );
             return throwError( response );
@@ -317,8 +313,8 @@ export class ApiService {
     /**
      * Made public for testing.
      */
-    routerNavigate(path: string) {
-        this.router.navigate( [ path ] );
+    routerNavigate( path: string ) {
+        this.router.navigate( [path] );
     }
 
     private extractResult( response: HttpResponse<any> ) {
@@ -337,7 +333,7 @@ export class ApiService {
     }
 
     private generateRequestOptions( contentType: string ): any {
-        let headerList: HttpHeaders = new HttpHeaders({
+        let headerList: HttpHeaders = new HttpHeaders( {
             'Content-Type': contentType
         });
         return { headers: headerList, observe: 'response' };
