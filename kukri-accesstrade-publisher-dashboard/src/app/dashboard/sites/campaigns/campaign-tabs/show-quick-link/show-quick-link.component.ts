@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { QuickLink, PopupConfiguration } from '../../../../../shared/models';
-import { CreativeService, SiteService, LocalStorageService } from '../../../../../shared/services';
+import { CreativeService, SiteService, LocalStorageService, PublisherAccountService } from '../../../../../shared/services';
 import { TutorialContainingPageBaseComponent } from "../../../../tutorial-containing-page-base/tutorial-containing-page-base.component";
-import { defaultPopupOptions, defaultPopupActionsButtonName } from "../../../../../shared/constants/";
+import { defaultPopupOptions, defaultPopupActionsButtonName, onboardingStatus, currentOnboardingStatus } from "../../../../../shared/constants/";
 
 @Component( {
     templateUrl: 'show-quick-link.component.html'
@@ -19,7 +19,8 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
     firstAffiliateLinkPopupConfiguration: PopupConfiguration;
 
     constructor( private creativeService: CreativeService, private siteService: SiteService,
-                 protected localStorageService: LocalStorageService, private router: Router) {
+                 protected localStorageService: LocalStorageService,
+                 private publisherAccountService: PublisherAccountService, private router: Router) {
         super(localStorageService);
     }
 
@@ -27,6 +28,14 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
         this.isLoading = true;
         this.isGetAnAffiliateLinkPopupAllowed = false;
         this.firstAffiliateLinkPopupConfiguration = new PopupConfiguration();
+        this.publisherAccountService.getOnboardingStatus().subscribe(
+            ( onboardingStatus ) => {
+                this.localStorageService.setItem( currentOnboardingStatus, onboardingStatus );
+            }, error => {
+                this.showFailedAlert();
+                this.isLoading = false;
+            }
+        );
         this.creativeService.getQuickLink(this.siteService.getCurrentSiteId(), Number( this.campaignId ))
             .subscribe(( quickLink: QuickLink ) => {
                 this.quickLinkUrl = quickLink.affiliateLink;
@@ -41,7 +50,10 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
 
         if ( isCopied ) {
             this.showCopiedAlert();
-            this.showFirstAffiliateLinkMessage();
+            if ( this.localStorageService.getStringItem(currentOnboardingStatus) != onboardingStatus.taskCompleted ) {
+                this.updateOnboardingStatus(onboardingStatus.taskCompleted);
+                this.showFirstAffiliateLinkMessage();
+            }
         } else {
             this.showFailedAlert();
         }
@@ -73,5 +85,19 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
         this.isGetAnAffiliateLinkPopupAllowed = false;
         this.endApplyCampaignTutorial();
         this.router.navigate( ['/dashboard'] );
+    }
+    
+    updateOnboardingStatus( status: string ) {
+        this.isLoading = true;
+        this.publisherAccountService.updateOnboardingStatus( status ).subscribe(
+            () => {
+                this.localStorageService.setItem( currentOnboardingStatus, status );
+                this.isLoading = false;
+            },
+            error => {
+                this.showFailedAlert();
+                this.isLoading = false;
+            }
+        );
     }
 }
