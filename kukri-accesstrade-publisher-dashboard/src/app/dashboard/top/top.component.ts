@@ -285,7 +285,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
       this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
       this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = "yes-dialog";
       this.publisherOnboardingPopupConfiguration.actionCancellationButtonName = "no-dialog";
-      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs w30-xs';
+      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
       this.publisherOnboardingPopupConfiguration.messageWithInnerHtml = this.localizationService.localize("Do you want to skip onboarding guides?");
   }
 
