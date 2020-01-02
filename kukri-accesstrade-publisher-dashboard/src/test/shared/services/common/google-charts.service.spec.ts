@@ -3,8 +3,8 @@ import { GoogleChartsService, MomentService, LocalizationService } from '../../.
 import { PercentPipe } from '@angular/common';
 
 describe('GoogleChartsService Test', () => {
-  const googleChartsBarChartAreaLeft = 200;
-  const googleChartsBarChartAreaLeftForSmartPhone = 200;
+  const googleChartsBarChartAreaLeft = 230;
+  const googleChartsBarChartAreaLeftForSmartPhone = 230;
   const googleChartsBarChartAreaRight = 50;
   const googleChartsBarChartAreaRightForSmartPhone = 0;
   const googleChartsChartAreaMinimumSideSize = 20;
