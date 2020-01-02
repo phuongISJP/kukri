@@ -18,7 +18,7 @@
               <span class="hidden-xs">{{"Details" | translate}}</span>
             </a>
           </li>
-          <li *ngIf="isAffiliatedCampaign" [class.active]="selectedCampaignTab == campaignTab.quickLink">
+          <li *ngIf="isAffiliatedCampaign" [class.active]="selectedCampaignTab == campaignTab.quickLink" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapQuickLink])">
             <a href="javascript:;" (click)="showTab(campaignTab.quickLink); goToStep(tutorialStep[tutorialStep.tapCopy])"
                 [class.bg-white]="isTutorialAvailable(tutorialStep[tutorialStep.tapQuickLink])" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapQuickLink])">
               <i class="fa fa-flash">&nbsp;</i>
