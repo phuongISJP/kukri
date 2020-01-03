@@ -28,14 +28,16 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
         this.isLoading = true;
         this.isGetAnAffiliateLinkPopupAllowed = false;
         this.firstAffiliateLinkPopupConfiguration = new PopupConfiguration();
-        this.publisherAccountService.getOnboardingStatus().subscribe(
-            ( onboardingStatus ) => {
-                this.localStorageService.setItem( currentOnboardingStatus, onboardingStatus );
-            }, error => {
-                this.showFailedAlert();
-                this.isLoading = false;
-            }
-        );
+        if ( this.localStorageService.getStringItem( currentOnboardingStatus ) != onboardingStatus.taskCompleted ) {
+            this.publisherAccountService.getOnboardingStatus().subscribe(
+                ( onboardingStatus ) => {
+                    this.localStorageService.setItem( currentOnboardingStatus, onboardingStatus );
+                }, error => {
+                    this.showFailedAlert();
+                    this.isLoading = false;
+                }
+            );
+        }
         this.creativeService.getQuickLink(this.siteService.getCurrentSiteId(), Number( this.campaignId ))
             .subscribe(( quickLink: QuickLink ) => {
                 this.quickLinkUrl = quickLink.affiliateLink;
