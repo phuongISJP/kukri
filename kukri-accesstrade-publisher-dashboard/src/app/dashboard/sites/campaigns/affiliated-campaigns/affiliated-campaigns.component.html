@@ -22,7 +22,7 @@
         </thead>
         <tbody>
           <tr *ngFor="let campaign of campaigns | campaignFilter :keyword; let first = first">
-            <td class="col-sm-2 padding-zero">
+            <td class="col-sm-2 no-padding">
               <span class="image-logo bg-white" [class.layout-upper-relative]="first && isTutorialAvailable(tutorialStep[tutorialStep.tapLogo])">
                 <a href="javascript:;"
                 (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, isAffiliated); goToStep(tutorialStep[tutorialStep.tapQuickLink])">
