@@ -28,17 +28,20 @@ import {
 import {
     Checkbox,
     ConversionReport,
-    ConversionReportConditions
+    ConversionReportConditions,
+    ConversionReportItem
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
+import { BaseReport } from '../../../shared/models';
 
 @Component( {
     selector: 'app-conversion-report',
     templateUrl: './conversion-report.component.html'
 })
 export class ConversionReportComponent extends DateBasedReportComponent {
-    conversionReports: ConversionReport[];
+    conversionReports: ConversionReportItem[];
+    summary: BaseReport;
     conditions: ConversionReportConditions;
     periodBase = periodBase;
     conversionStatusNames = conversionStatusNames;
@@ -47,7 +50,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     selectedConversionIndex: string = '';
     currentPageSize: number = 10;
     currentPage: number = 1;
-    currentPageData: ConversionReport[];
+    currentPageData: ConversionReportItem[];
     totalItems: number = 0;
     firstText: string = 'First';
     lastText: string = 'Last';
@@ -112,9 +115,11 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
 
         this.reportService.getConversionReport( this.conditions, this.findZoneId()).subscribe (
-            ( conversionReports: ConversionReport[] ) => {
-                this.conversionReports = conversionReports;
+            ( conversionReport: ConversionReport ) => {
+                this.conversionReports = conversionReport.reportItems;
                 this.totalItems = this.conversionReports.length;
+                this.summary = conversionReport.summary;
+                this.currencyCode = conversionReport.currency;
                 this.isLoading = false;
                 isDirectDownload ? this.exportConversionReportDataToCSV() : this.setPage( 1 );
             },
@@ -162,7 +167,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.fileService.downloadCSVFile( dataForExport, fileName );
     }
 
-    addAllParametersNameToHeader( conversionReport: ConversionReport[] ): any[] {
+    addAllParametersNameToHeader( conversionReport: ConversionReportItem[] ): any[] {
         const exportHeaders = Object.assign( {}, fixedExportHeaders );
         const exportHeaderLabels = [].concat( fixedExportHeaderLabels );
         conversionReport.forEach( r => r.parameters.forEach( p => {
@@ -175,7 +180,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         return [exportHeaders, exportHeaderLabels];
     }
 
-    flattenParametersOf( conversionReportWithFlattenedParameters: ConversionReport[] ): Object[] {
+    flattenParametersOf( conversionReportWithFlattenedParameters: ConversionReportItem[] ): Object[] {
         return conversionReportWithFlattenedParameters.map( conversionReportItem => {
             const flattenedConversionReportItem: Object = Object();
             Object.keys( conversionReportItem ).forEach( key => {
