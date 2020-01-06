@@ -715,3 +715,9 @@ p .pr5 {
   transform: translateY(-50%);
   top: 50%;
 }
+
+@media (min-width: 768px) {
+  .table-sm-min-width {
+    min-width: 600px;
+  }
+}

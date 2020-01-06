@@ -32,6 +32,15 @@ export class TutorialContainingPageBaseComponent extends TutorialBaseComponent{
         }
         this.startCampaignTutorial();
     }
+    
+    startGetAffiliateLinkTutorial(): void {
+        if ( this.isSmartPhone() ) {
+            this.setCurrentStep( this.tutorialStep[this.tutorialStep.tapMenuIcon] );
+        } else {
+            this.setCurrentStep( this.tutorialStep[this.tutorialStep.tapCampaigns] );
+        }
+        this.startCampaignTutorial();
+    }
 
     isSmartPhone(): boolean {
         return window.innerWidth <= googleChartsChartWidthForSmartPhone;
@@ -40,7 +49,7 @@ export class TutorialContainingPageBaseComponent extends TutorialBaseComponent{
     endApplyCampaignTutorial(): void {
         this.endCampaignTutorial();
     }
-    
+
     isSubMenuExtended( event ) {
         return $( event.target ).closest( '.dropdown' ).hasClass( 'open' );
     }

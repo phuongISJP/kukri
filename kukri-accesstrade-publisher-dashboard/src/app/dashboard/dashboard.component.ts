@@ -40,6 +40,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         } else {
             this.setCurrentSite();
         }
+        this.endApplyCampaignTutorial();
     }
 
     setCurrentSite() {
@@ -102,4 +103,16 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
        }
     }
 
+    nextStepTutorial(event: {} = {}) {
+        let step: string;
+        if (this.localStorageService.getBooleanItem('isGetAffiliateLinkTutorial')) {
+            step = this.tutorialStep[this.tutorialStep.tapAffiliated];
+        } else {
+            step = this.tutorialStep[this.tutorialStep.tapRecommended];
+        }
+        this.goToStep(step, event);
+        if (this.isTutorialAvailable(step)) {
+            this.localStorageService.removeItem('isGetAffiliateLinkTutorial');
+        }
+    }
 }

@@ -37,6 +37,9 @@ export class AffiliatedCampaignsComponent extends CampaignSearchBaseComponent {
                 this.campaigns = campaigns;
                 this.setCurrency();
                 this.isLoading = false;
+                if (this.campaigns.length == 0) {
+                    this.endApplyCampaignTutorial();
+                }
             },
             error => {
                 this.isFailed = true;

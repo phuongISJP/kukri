@@ -21,6 +21,8 @@ export class TutorialTooltipComponent extends TutorialElementBaseComponent {
 
     @Input() message: string = 'click here';
 
+    @Input() additionalClass: string = '';
+
     @Input( 'step' )
     set setStep( step: string ) {
         this.step = step;

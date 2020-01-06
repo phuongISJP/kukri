@@ -716,7 +716,6 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-        spyOn( underTest, "endApplyCampaignTutorial" ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -730,7 +729,6 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeFalsy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
-        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get notifications", fakeAsync(() => {
@@ -751,7 +749,6 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-        spyOn( underTest, "endApplyCampaignTutorial" ).and.stub();
         
         // when
         underTest.ngOnInit();
@@ -765,7 +762,6 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
-        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get latest campaigns", fakeAsync(() => {
@@ -786,7 +782,6 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-        spyOn( underTest, "endApplyCampaignTutorial" ).and.stub();
         
         // when
         underTest.ngOnInit();
@@ -800,7 +795,6 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
-        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get promoted campaigns", fakeAsync(() => {
@@ -821,7 +815,6 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.throw( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-        spyOn( underTest, "endApplyCampaignTutorial" ).and.stub();
         
         // when
         underTest.ngOnInit();
@@ -835,7 +828,6 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
-        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get zone ID", fakeAsync(() => {
@@ -856,7 +848,6 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.throw( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-        spyOn( underTest, "endApplyCampaignTutorial" ).and.stub();
         
         // when
         underTest.ngOnInit();
@@ -870,7 +861,6 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
-        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD set data without summary reports WHEN occurred problem to get summary report data", fakeAsync(() => {
@@ -891,7 +881,6 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.throw( summaryReports ) );
-        spyOn( underTest, "endApplyCampaignTutorial" ).and.stub();
         
         // when
         underTest.ngOnInit();
@@ -905,7 +894,6 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
-        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
     }) );
 
     it( "Method setDateKeyToLocalStorage SHOULD set correct local storage data WHEN given date is same range", fakeAsync(() => {

@@ -15,6 +15,7 @@ import { LocalStorageService } from "../../services/";
 export class PopupComponent extends TutorialContainingPageBaseComponent {
     isVisible: boolean = false;
     @Input() popupConfiguration: PopupConfiguration;
+    @Input() isPopupOk: boolean = false;
 
     @Input( 'isVisible' )
     set setVisible( isVisible: boolean ) {

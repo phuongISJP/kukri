@@ -9,7 +9,8 @@ export class PopupConfiguration{
     public actionCancellationButtonName: string;
     public isActionConfirmationButtonLeft: boolean;
     public actionConfirmationButtonClass: string;
-
+    public messgaes: string[];
+    
     constructor(){
         this.title = "";
         this.message = "";

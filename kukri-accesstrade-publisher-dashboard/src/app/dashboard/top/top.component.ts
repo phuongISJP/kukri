@@ -70,7 +70,8 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   readonly periodForComparation: number = 1;
   readonly day: any = 'day';
   readonly month: any = 'month';
-  isShowApplyCampaignTooltip: boolean = false;
+  isShowApplyCampaignTooltip: boolean = true;
+  isShowGetAffiliateLinkTooltip: boolean = true;
 
   constructor(
     private reportService: ReportService,
@@ -90,7 +91,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   ngOnInit() {
     this.isFailed = false;
     this.isLoading = true;
-    this.endApplyCampaignTutorial();
     this.popupConfiguration = new PopupConfiguration();
     this.emailVerificationPopupConfiguration = new PopupConfiguration();
     this.publisherOnboardingPopupConfiguration = new PopupConfiguration();
@@ -285,7 +285,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
       this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
       this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = "yes-dialog";
       this.publisherOnboardingPopupConfiguration.actionCancellationButtonName = "no-dialog";
-      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs w30-xs';
+      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
       this.publisherOnboardingPopupConfiguration.messageWithInnerHtml = this.localizationService.localize("Do you want to skip onboarding guides?");
   }
 
@@ -295,12 +295,18 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
           this.isShowPublisherOnboardingTaskPanel = false;
       }
   }
-  
+
   showApplyCampaignTutorial(){
       if ( this.isShowApplyCampaignTooltip ) {
           this.startApplyCampaignTutorial();
       }
   }
- 
-}
+  
+  showGetAffiliateLinkTutorial() {
+      if ( this.isShowGetAffiliateLinkTooltip) {
+          this.localStorageService.setBooleanItem('isGetAffiliateLinkTutorial', true);
+          this.startGetAffiliateLinkTutorial();
+      }
+  }
 
+}
