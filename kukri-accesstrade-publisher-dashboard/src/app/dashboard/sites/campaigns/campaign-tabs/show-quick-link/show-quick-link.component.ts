@@ -54,6 +54,7 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
             this.showCopiedAlert();
             if ( this.localStorageService.getStringItem(currentOnboardingStatus) != onboardingStatus.taskCompleted ) {
                 this.updateOnboardingStatus(onboardingStatus.taskCompleted);
+            } else {
                 this.showFirstAffiliateLinkMessage();
             }
         } else {
@@ -93,6 +94,7 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
             () => {
                 this.localStorageService.setItem( currentOnboardingStatus, status );
                 this.isLoading = false;
+                this.showFirstAffiliateLinkMessage();
             },
             error => {
                 this.showFailedAlert();
