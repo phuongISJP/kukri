@@ -57,8 +57,7 @@
             </a>
           </li>
           <li *ngIf="hasApprovedSite" class="dropdown">
-            <a href="javascript:;" data-toggle="dropdown" (click)="nextStepTutorial($event)" [class.bg-white]="isTutorialAvailable(tutorialStep[tutorialStep.tapCampaigns])"
-                [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCampaigns])">
+            <a href="javascript:;" data-toggle="dropdown" (click)="nextStepTutorial($event)" [ngClass]="{'bg-white layout-upper-relative': isTutorialAvailable(tutorialStep[tutorialStep.tapCampaigns])}">
               <i class="ion ion-speakerphone"></i>
               <span class="text">{{"Campaigns" | translate}}</span>
               <i class="arrow ion-chevron-left"></i>
