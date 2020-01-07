@@ -270,4 +270,5 @@ export module onboardingStatus {
     export const joinUs: string = 'JOIN_US';
     export const exploreWithUs: string = 'EXPLORE_WITH_US';
     export const getAffiliateLink: string = 'GET_AFFILIATE_LINK';
+    export const taskCompleted: string = 'TASK_COMPLETED';
 };
