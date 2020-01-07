@@ -1,5 +1,15 @@
+:root {
+    --color-light-grey: #F6F6F9;
+    --color-light-red: #ff8084;
+    --color-light-green: #13c9ca;
+}
+
 .mt-5 {
     margin-top: 5px !important;
+}
+
+.mb-0 {
+    margin-bottom: 0px !important;
 }
 
 .mb-5 {
@@ -10,9 +20,12 @@
     margin-bottom: 10px !important;
 }
 
-.pl-20 {
+.ml-20 {
+    margin-left: 20px !important;
+}
 
-    padding-left: 20px !important;
+.mr-20 {
+    margin-right: 20px !important;
 }
 
 .pt-10 {
@@ -20,10 +33,51 @@
     padding-top: 10px !important;
 }
 
+.pt-20 {
+
+    padding-top: 20px !important;
+}
+
+.pl-10 {
+
+    padding-left: 10px !important;
+}
+
+.pl-20 {
+
+    padding-left: 20px !important;
+}
+
+.pr-10 {
+    padding-right: 10px !important;
+}
+
 .pr-20 {
     padding-right: 20px !important;
 }
 
-.bg-grey {
-    background-color: #F6F6F9 !important;
+.text-light-red {
+    color: var(--color-light-red) !important;
+}
+
+.bg-light-red {
+    background-color: var(--color-light-red) !important;
+    color: #fff;
+}
+
+.bg-light-green {
+    background-color: var(--color-light-green) !important;
+    color: #fff;
+}
+
+.bg-light-grey {
+    background-color: var(--color-light-grey) !important;
+}
+
+.font-14 {
+    font-size: 14px;
+}
+
+.font-24 {
+    font-size: 24px;
 }

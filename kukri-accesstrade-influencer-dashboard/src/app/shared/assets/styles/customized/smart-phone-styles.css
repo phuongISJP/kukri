@@ -31,4 +31,8 @@
   .content-container {
       margin-bottom: 60px;
   }
+
+  .icon-widget i {
+    font-size: 20px;
+}
 }

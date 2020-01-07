@@ -1,15 +1,11 @@
 .reward-container {
-  border-radius: 25px;
-  padding: 15px 25px;
-}
-
-.reward-container .reward-text {
-  margin-left: 30%;
+  padding: 15px 0px;
+  margin: 0px;
 }
 
 .under-line {
   width: 55px;
-  height: 1px;
+  height: 2px;
   margin: 0 auto;
 }
 
