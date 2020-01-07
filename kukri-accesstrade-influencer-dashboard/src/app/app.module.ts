@@ -24,7 +24,7 @@ import {
     imports: [
         HttpClientModule,
         BrowserModule,
-        RouterModule.forRoot( routes, { useHash: false, anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
+        RouterModule.forRoot(routes, { useHash: true }),
         DashboardModule,
         TranslateModule.forRoot( {
             loader: {
