@@ -42,6 +42,8 @@ const localizationStringEmailVerificationMessage: string = "emailVerificationMes
 const localizationEmailVerificationResendActivationPageParameterName: string = "resendActivationPage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
 
+declare let $: any;
+
 @Component({
   templateUrl: 'top.component.html'
 })
@@ -314,7 +316,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
   setPublisherOnboardingPopupConfiguration() {
       this.publisherOnboardingPopupConfiguration.title = defaultPopupOptions.confirmationTitle;
-      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
       this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = "yes-dialog";
       this.publisherOnboardingPopupConfiguration.actionCancellationButtonName = "no-dialog";
       this.publisherOnboardingPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
@@ -331,12 +332,14 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
   showApplyCampaignTutorial(){
       if ( this.isShowApplyCampaignTooltip ) {
+          $('.keep-open li.dropdown.open').removeClass('open');
           this.startApplyCampaignTutorial();
       }
   }
 
   showGetAffiliateLinkTutorial() {
       if ( this.isShowGetAffiliateLinkTooltip) {
+          $('.keep-open li.dropdown.open').removeClass('open');
           this.localStorageService.setBooleanItem('isGetAffiliateLinkTutorial', true);
           this.startGetAffiliateLinkTutorial();
       }
