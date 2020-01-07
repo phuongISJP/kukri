@@ -18,16 +18,16 @@
               </div>
               <div>
                 <div class="col-xs-1 padding-left-zero padding-right-zero">
-                  <label class="control-label">25%</label>
+                  <label class="control-label">{{onboardingProgress}}%</label>
                 </div>
                 <div class="col-xs-11 padding-top-10px padding-top-3px padding-right-zero">
-                  <div class="progress-rounded progress ng-isolate-scope" value="25" type="primary">
-                    <div class="progress-bar progress-bar-primary" aria-valuemin="0" aria-valuemax="100" style="width: 22%;"></div>
+                  <div class="progress-rounded progress ng-isolate-scope" type="primary">
+                    <div class="progress-bar progress-bar-primary" aria-valuemin="0" aria-valuemax="100" [style.width.%]="onboardingProgress"></div>
                   </div>
                 </div>
               </div>
               <div class="col-xs-12 padding-left-zero padding-right-zero">
-                <div class="col-xs-1 padding-left-zero padding-right-zero">
+                <div class="col-xs-1 padding-left-zero padding-right-zero pt8">
                   <div class="ui-checkbox ui-checkbox-success ui-checkbox-circle">
                     <label>
                       <input type="checkbox" checked (click)="$event.preventDefault();">
@@ -35,66 +35,65 @@
                     </label>
                   </div>
                 </div>
-                <div class="col-xs-9">
+                <div class="col-xs-9 pt10">
                   <span style="text-decoration: line-through;">{{"Register a publisher account" | translate}}</span>
                 </div>
                 <div class="col-xs-2 padding-left-zero padding-right-zero">
-                   <div class="btn-group" *ngIf="isShowTry">
-                     <button type="submit" class="btn btn-primary button-5px-6px" (click)="try()">{{"Try"}}</button>
-                   </div>
                 </div>
               </div>
               <div class="col-xs-12 padding-left-zero padding-right-zero">
-                <div class="col-xs-1 padding-left-zero padding-right-zero">
+                <div class="col-xs-1 padding-left-zero padding-right-zero pt8">
                   <div class="ui-checkbox ui-checkbox-success ui-checkbox-circle">
                     <label>
-                      <input type="checkbox">
+                      <input type="checkbox" [checked]="onboardingTask.isQuickQuestionsAnswered" (click)="$event.preventDefault();">
                       <span>&nbsp;</span>
                     </label>
                   </div>
                 </div>
-                <div class="col-xs-9">
-                  <span style="text-decoration: underline;"><a href="#">{{"Answer 4 quick questions" | translate}}</a></span>
+                <div class="col-xs-9 pt10">
+                  <span *ngIf="!onboardingTask.isQuickQuestionsAnswered" style="text-decoration: underline;"><a href="javascript:;" [routerLink]="['/dashboard/quick-questions/first-question']">{{"Answer 4 quick questions" | translate}}</a></span>
+                  <span *ngIf="onboardingTask.isQuickQuestionsAnswered" style="text-decoration: line-through;">{{"Answer 4 quick questions" | translate}}</span>
                 </div>
                 <div class="col-xs-2 padding-left-zero padding-right-zero align-right">
                    <div class="btn-group">
-                     <button type="submit" class="btn btn-primary button-5px-6px" (click)="try()">{{"Try"}}</button>
+                     <button *ngIf="!onboardingTask.isQuickQuestionsAnswered" type="submit" class="btn btn-primary button-5px-6px" [routerLink]="['/dashboard/quick-questions/first-question']">{{"Try"}}</button>
                    </div>
                 </div>
               </div>
               <div class="col-xs-12 padding-left-zero padding-right-zero">
-                <div class="col-xs-1 padding-left-zero padding-right-zero">
+                <div class="col-xs-1 padding-left-zero padding-right-zero pt8">
                   <div class="ui-checkbox ui-checkbox-success ui-checkbox-circle">
                     <label>
-                      <input type="checkbox" checked (click)="$event.preventDefault();">
+                      <input type="checkbox" [checked]="onboardingTask.isCampaignAffiliated" (click)="$event.preventDefault();">
                       <span>&nbsp;</span>
                     </label>
                   </div>
                 </div>
-                <div class="col-xs-9">
-                  <span style="text-decoration: underline;"><a href="javascript:;" (click)="showApplyCampaignTutorial();">{{"Apply a campaign" | translate}}</a></span>
+                <div class="col-xs-9 pt10">
+                  <span *ngIf="!onboardingTask.isCampaignAffiliated" style="text-decoration: underline;"><a href="javascript:;" (click)="showApplyCampaignTutorial();">{{"Apply a campaign" | translate}}</a></span>
+                  <span *ngIf="onboardingTask.isCampaignAffiliated" style="text-decoration: line-through;">{{"Apply a campaign" | translate}}</span>
                 </div>
-                <div class="col-xs-2 padding-left-zero padding-right-zero">
-                   <div class="btn-group" *ngIf="isShowTry">
-                     <button type="submit" class="btn btn-primary button-5px-6px" (click)="showApplyCampaignTutorial()">{{"Try"}}</button>
+                <div class="col-xs-2 padding-left-zero padding-right-zero align-right">
+                   <div class="btn-group">
+                     <button *ngIf="onboardingTask.isQuickQuestionsAnswered && !onboardingTask.isCampaignAffiliated" type="submit" class="btn btn-primary button-5px-6px" (click)="showApplyCampaignTutorial()">{{"Try"}}</button>
                    </div>
                 </div>
               </div>
               <div class="col-xs-12 padding-left-zero padding-right-zero">
-                <div class="col-xs-1 padding-left-zero padding-right-zero">
+                <div class="col-xs-1 padding-left-zero padding-right-zero pt8">
                   <div class="ui-checkbox ui-checkbox-success ui-checkbox-circle">
                     <label>
-                      <input type="checkbox">
+                      <input type="checkbox" (click)="$event.preventDefault();">
                       <span>&nbsp;</span>
                     </label>
                   </div>
                 </div>
-                <div class="col-xs-9">
+                <div class="col-xs-9 pt10">
                   <span style="text-decoration: underline;"><a href="javascript:;" (click)="showGetAffiliateLinkTutorial();">{{"Get an affiliate link" | translate}}</a></span>
                 </div>
-                <div class="col-xs-2 padding-left-zero padding-right-zero">
-                   <div class="btn-group" *ngIf="isShowTry">
-                     <button type="submit" class="btn btn-primary button-5px-6px" (click)="showGetAffiliateLinkTutorial()">{{"Try"}}</button>
+                <div class="col-xs-2 padding-left-zero padding-right-zero align-right">
+                   <div class="btn-group">
+                     <button *ngIf="onboardingTask.isQuickQuestionsAnswered && onboardingTask.isCampaignAffiliated" type="submit" class="btn btn-primary button-5px-6px" (click)="showGetAffiliateLinkTutorial();">{{"Try"}}</button>
                    </div>
                 </div>
               </div>

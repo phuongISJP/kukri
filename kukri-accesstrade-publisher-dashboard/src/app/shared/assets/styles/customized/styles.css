@@ -710,6 +710,14 @@ p .pr5 {
   padding-right: 5px;
 }
 
+.pt8 {
+  padding-top: 8px;
+}
+
+.pt10 {
+  padding-top: 10px;
+}
+
 .vertical-center {
   position: absolute !important;
   transform: translateY(-50%);

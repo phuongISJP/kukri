@@ -4,6 +4,7 @@ import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     Campaign,
     Notification,
+    OnboardingTask,
     PopupConfiguration,
     Site,
     SummaryReports,
@@ -27,6 +28,7 @@ import {
     defaultPopupOptions,
     localStorageName,
     notificationType,
+    onboardingStatus,
     resendActivationPage,
     siteStatus,
     summaryReportDecimalFormat,
@@ -72,6 +74,8 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   readonly month: any = 'month';
   isShowApplyCampaignTooltip: boolean = true;
   isShowGetAffiliateLinkTooltip: boolean = true;
+  onboardingTask: OnboardingTask = new OnboardingTask();
+  onboardingProgress: number = 0;
 
   constructor(
     private reportService: ReportService,
@@ -91,6 +95,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   ngOnInit() {
     this.isFailed = false;
     this.isLoading = true;
+    this.endApplyCampaignTutorial();
     this.popupConfiguration = new PopupConfiguration();
     this.emailVerificationPopupConfiguration = new PopupConfiguration();
     this.publisherOnboardingPopupConfiguration = new PopupConfiguration();
@@ -248,11 +253,39 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   }
 
   checkAccount() {
+      this.publisherAccountService.getOnboardingStatus().subscribe(
+          ( currentOnboardingStatus ) => {
+              if ( currentOnboardingStatus == onboardingStatus.taskCompleted ) {
+                  this.isAccountActivated();
+              } else {
+                  this.isShowPublisherOnboardingTaskPanel = true;
+                  this.getOnboardingTask();
+              }
+          }
+      );
+  }
+
+  isAccountActivated() {
       this.publisherAccountService.isAccountActivated().subscribe(
           ( isAccountActivated: boolean ) => {
               this.isShowEmailVerificationPopup = !isAccountActivated;
               if ( this.isShowEmailVerificationPopup ) {
                   this.setEmailVerificationPopupConfiguration();
+              }
+          }
+      );
+  }
+  
+  getOnboardingTask() {
+      this.publisherAccountService.getOnboardingTask().subscribe(
+          ( onboardingTask: OnboardingTask ) => {
+              this.onboardingProgress = 25;
+              this.onboardingTask = onboardingTask;
+              if ( this.onboardingTask.isQuickQuestionsAnswered ) {
+                  this.onboardingProgress += 25;
+              }
+              if ( this.onboardingTask.isCampaignAffiliated ) {
+                  this.onboardingProgress += 25;
               }
           }
       );
@@ -285,7 +318,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
       this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
       this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = "yes-dialog";
       this.publisherOnboardingPopupConfiguration.actionCancellationButtonName = "no-dialog";
-      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
+      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs w30-xs';
       this.publisherOnboardingPopupConfiguration.messageWithInnerHtml = this.localizationService.localize("Do you want to skip onboarding guides?");
   }
 
@@ -293,6 +326,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
       this.isShowPublisherOnboardingPopup = false;
       if ( isConfirmed ) {
           this.isShowPublisherOnboardingTaskPanel = false;
+          this.updateOnboardingStatus();
       }
   }
 
@@ -301,7 +335,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
           this.startApplyCampaignTutorial();
       }
   }
-  
+
   showGetAffiliateLinkTutorial() {
       if ( this.isShowGetAffiliateLinkTooltip) {
           this.localStorageService.setBooleanItem('isGetAffiliateLinkTutorial', true);
@@ -309,4 +343,16 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
       }
   }
 
+  updateOnboardingStatus() {
+      this.isLoading = true;
+      this.publisherAccountService.updateOnboardingStatus( onboardingStatus.taskCompleted ).subscribe(
+          () => {
+              this.isLoading = false;
+              this.isAccountActivated();
+          },
+          error => {
+              this.isLoading = false;
+          }
+      );
+  }
 }
