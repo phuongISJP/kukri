@@ -229,6 +229,62 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.resetInvalidValues ).toHaveBeenCalled();
         expect( underTest.handleError ).toHaveBeenCalled();
     });
+
+    it( 'Method validateFieldMappingItems SHOULD set isFieldMappingItemsValid to true WHEN fieldMappingItem is valid', () => {
+        // given
+        const setting: CampaignConversionFieldMappings = new CampaignConversionFieldMappings();
+        setting.transactionId = new CampaignConversionFieldMappingItem('transactionId', true, '#', 1);
+        setting.transactionDiscount = new CampaignConversionFieldMappingItem('transactionDiscount', true, '%', 2);
+        underTest.fieldMappingItems = setting;
+
+        // when
+        underTest.validateFieldMappingItems();
+
+        // then
+        expect( underTest.isFieldMappingItemsValid ).toBe( true );
+    });
+
+    it( 'Method validateFieldMappingItems SHOULD set isFieldMappingItemsValid to true WHEN fieldMappingItem that isSplit is false is included in fieldMappingItems', () => {
+        // given
+        const setting: CampaignConversionFieldMappings = new CampaignConversionFieldMappings();
+        setting.transactionId = new CampaignConversionFieldMappingItem('transactionId', false, '', 0);
+        setting.transactionDiscount = new CampaignConversionFieldMappingItem('transactionDiscount', true, '%', 2);
+        underTest.fieldMappingItems = setting;
+
+        // when
+        underTest.validateFieldMappingItems();
+
+        // then
+        expect( underTest.isFieldMappingItemsValid ).toBe( true );
+    });
+
+    it( 'Method validateFieldMappingItems SHOULD set isFieldMappingItemsValid to false WHEN fieldMappingItem that separator is empty is included in fieldMappingItems', () => {
+        // given
+        const setting: CampaignConversionFieldMappings = new CampaignConversionFieldMappings();
+        setting.transactionId = new CampaignConversionFieldMappingItem('transactionId', true, '', 1);
+        setting.transactionDiscount = new CampaignConversionFieldMappingItem('transactionDiscount', true, '%', 2);
+        underTest.fieldMappingItems = setting;
+
+        // when
+        underTest.validateFieldMappingItems();
+
+        // then
+        expect( underTest.isFieldMappingItemsValid ).toBe( false );
+    });
+
+    it( 'Method validateFieldMappingItems SHOULD set isFieldMappingItemsValid to false WHEN fieldMappingItem that targetIndex is Zero is included in fieldMappingItems', () => {
+        // given
+        const setting: CampaignConversionFieldMappings = new CampaignConversionFieldMappings();
+        setting.transactionId = new CampaignConversionFieldMappingItem('transactionId', true, '#', 0);
+        setting.transactionDiscount = new CampaignConversionFieldMappingItem('transactionDiscount', true, '%', 2);
+        underTest.fieldMappingItems = setting;
+
+        // when
+        underTest.validateFieldMappingItems();
+
+        // then
+        expect( underTest.isFieldMappingItemsValid ).toBe( false );
+    });
 } );
 
 function assertFieldMappingSetting( settingItem: CampaignConversionFieldMappingItem, expectedValue: string, expectedIsSplit: boolean, expectedSeparator: string, expectedTargetIndex: number ): void {
