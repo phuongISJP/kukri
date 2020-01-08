@@ -106,7 +106,7 @@ export class MappingBaseComponent {
         this.isLoading = false;
     }
 
-    get areFieldMappingItemsInValid(): boolean {
+    get areFieldMappingItemsInvalid(): boolean {
         return Object.keys( this.fieldMappingItems ).some(key => {
             const item: CampaignConversionFieldMappingItem = this.fieldMappingItems[key];
             return item.isSplit && ( !item.separator || !item.targetIndex );
