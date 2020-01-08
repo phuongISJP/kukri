@@ -14,7 +14,6 @@ export class MappingBaseComponent {
     isNew: boolean = false;
     isCampaignPermissibleToEdit = false;
     fieldMappingNames = FieldMappingNames;
-    isFieldMappingItemsValid: boolean = false;
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected fieldMappingService: FieldMappingService, protected permissionService: PermissionService, protected router: Router ) {
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
