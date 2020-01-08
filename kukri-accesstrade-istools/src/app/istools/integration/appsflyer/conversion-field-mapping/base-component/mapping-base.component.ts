@@ -107,15 +107,10 @@ export class MappingBaseComponent {
         this.isLoading = false;
     }
 
-    validateFieldMappingItems(): void {
-        for ( let field in this.fieldMappingItems ){
-            const item: CampaignConversionFieldMappingItem = this.fieldMappingItems[field];
-            if ( item.isSplit && ( !item.separator || !item.targetIndex ) ) {
-                this.isFieldMappingItemsValid = false;
-                break;
-            } else {
-                this.isFieldMappingItemsValid = true;
-            }
-        }
+    get areFieldMappingItemsInValid(): boolean {
+        return Object.keys( this.fieldMappingItems ).some(key => {
+            const item: CampaignConversionFieldMappingItem = this.fieldMappingItems[key];
+            return item.isSplit && ( !item.separator || !item.targetIndex );
+        });
     }
 }

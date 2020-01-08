@@ -230,7 +230,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( underTest.handleError ).toHaveBeenCalled();
     });
 
-    it( 'Method validateFieldMappingItems SHOULD set isFieldMappingItemsValid to true WHEN fieldMappingItem is valid', () => {
+    it( 'Method areFieldMappingItemsInValid SHOULD set isFieldMappingItemsValid to false WHEN fieldMappingItem is valid', () => {
         // given
         const setting: CampaignConversionFieldMappings = new CampaignConversionFieldMappings();
         setting.transactionId = new CampaignConversionFieldMappingItem('transactionId', true, '#', 1);
@@ -238,13 +238,13 @@ describe( 'Component: MappingBaseComponent test', () => {
         underTest.fieldMappingItems = setting;
 
         // when
-        underTest.validateFieldMappingItems();
+        const actual = underTest.areFieldMappingItemsInValid;
 
         // then
-        expect( underTest.isFieldMappingItemsValid ).toBe( true );
+        expect( actual ).toBe( false );
     });
 
-    it( 'Method validateFieldMappingItems SHOULD set isFieldMappingItemsValid to true WHEN fieldMappingItem that isSplit is false is included in fieldMappingItems', () => {
+    it( 'Method areFieldMappingItemsInValid SHOULD set isFieldMappingItemsValid to false WHEN fieldMappingItem that isSplit is false is included in fieldMappingItems', () => {
         // given
         const setting: CampaignConversionFieldMappings = new CampaignConversionFieldMappings();
         setting.transactionId = new CampaignConversionFieldMappingItem('transactionId', false, '', 0);
@@ -252,13 +252,13 @@ describe( 'Component: MappingBaseComponent test', () => {
         underTest.fieldMappingItems = setting;
 
         // when
-        underTest.validateFieldMappingItems();
+        const actual = underTest.areFieldMappingItemsInValid;
 
         // then
-        expect( underTest.isFieldMappingItemsValid ).toBe( true );
+        expect( actual ).toBe( false );
     });
 
-    it( 'Method validateFieldMappingItems SHOULD set isFieldMappingItemsValid to false WHEN fieldMappingItem that separator is empty is included in fieldMappingItems', () => {
+    it( 'Method areFieldMappingItemsInValid SHOULD set isFieldMappingItemsValid to true WHEN fieldMappingItem that separator is empty is included in fieldMappingItems', () => {
         // given
         const setting: CampaignConversionFieldMappings = new CampaignConversionFieldMappings();
         setting.transactionId = new CampaignConversionFieldMappingItem('transactionId', true, '', 1);
@@ -266,13 +266,13 @@ describe( 'Component: MappingBaseComponent test', () => {
         underTest.fieldMappingItems = setting;
 
         // when
-        underTest.validateFieldMappingItems();
+        const actual = underTest.areFieldMappingItemsInValid;
 
         // then
-        expect( underTest.isFieldMappingItemsValid ).toBe( false );
+        expect( actual ).toBe( true );
     });
 
-    it( 'Method validateFieldMappingItems SHOULD set isFieldMappingItemsValid to false WHEN fieldMappingItem that targetIndex is Zero is included in fieldMappingItems', () => {
+    it( 'Method areFieldMappingItemsInValid SHOULD set isFieldMappingItemsValid to true WHEN fieldMappingItem that targetIndex is Zero is included in fieldMappingItems', () => {
         // given
         const setting: CampaignConversionFieldMappings = new CampaignConversionFieldMappings();
         setting.transactionId = new CampaignConversionFieldMappingItem('transactionId', true, '#', 0);
@@ -280,10 +280,10 @@ describe( 'Component: MappingBaseComponent test', () => {
         underTest.fieldMappingItems = setting;
 
         // when
-        underTest.validateFieldMappingItems();
+        const actual = underTest.areFieldMappingItemsInValid;
 
         // then
-        expect( underTest.isFieldMappingItemsValid ).toBe( false );
+        expect( actual ).toBe( true );
     });
 } );
 
