@@ -46,6 +46,7 @@
                            value="{{fieldMappingItem.value.isSplit?fieldMappingItem.value.separator:''}}"
                            maxlength="1" #separator="ngModel"
                            [required]="fieldMappingItem.value.isSplit"
+                           [disabled]="!fieldMappingItem.value.isSplit"
                     />
                     <p *ngIf="fieldMappingItem.value.isSplit && separator?.errors?.required " class="text-danger text-center xsmall">Required</p>
                     <p *ngIf="fieldMappingItem.value.isSplit && separator?.errors?.maxlength" class="text-danger text-center xsmall">The maximum length is 1</p>
