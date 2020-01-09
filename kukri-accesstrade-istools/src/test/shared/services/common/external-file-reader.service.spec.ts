@@ -31,8 +31,7 @@ describe( 'ExternalFileReaderService Test', () => {
         // given
         const path = 'path';
         const content = 'content';
-        const response: HttpResponse<string> = new HttpResponse<string>({body: content});
-        spyOn( http, 'get' ).and.returnValue( of( response ) );
+        spyOn( http, 'get' ).and.returnValue( of( content ) );
 
         // when
         const actual = underTest.read( path );
