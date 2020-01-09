@@ -70,7 +70,6 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
                 )
             },
             error => {
-                console.log( error );
                 this.setErrorMessage( 'Failed to read external stylesheets.' )
             }
             )
