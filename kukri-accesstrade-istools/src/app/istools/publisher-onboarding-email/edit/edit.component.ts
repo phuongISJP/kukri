@@ -65,12 +65,12 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
                         this.redirectToDetailPage();
                     },
                     error => {
-                        console.log( error );
                         this.setErrorMessage( 'Failed to update the email. Please try again.' )
                     }
                 )
             },
             error => {
+                console.log( error );
                 this.setErrorMessage( 'Failed to read external stylesheets.' )
             }
             )
