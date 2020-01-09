@@ -78,7 +78,7 @@ describe( 'ResendActivationLinkComponent Test', () => {
         expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
     } );
 
-    it( 'Method ngOnInit SHOULD not set email WHEN userUid and secretKey is not null and API call is not successful with error code 404', () => {
+    it( 'Method ngOnInit SHOULD not set email WHEN userUid and secretKey is not null and error in API call', () => {
         // given
         const userUid = 'userUid';
         const secretKey = 'secretKey';
@@ -152,7 +152,7 @@ describe( 'ResendActivationLinkComponent Test', () => {
         expect( underTest.isBadRequest ).toBe( false );
     } );
 
-    it( 'Method resendActivationLinkEmail SHOULD show error message when error in API call', () => {
+    it( 'Method resendActivationLinkEmail SHOULD show error message WHEN api call is not successful with error code 404', () => {
         // given
         const email = new Email();
         email.email = "email";
