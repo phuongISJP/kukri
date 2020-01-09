@@ -32,8 +32,8 @@ export class FileService {
             reader.onloadend = function() { window.open( reader.result as string ); };
             reader.readAsDataURL( blob );
         } else {
-            let url = window.URL.createObjectURL( blob );
-            let aTag: HTMLElement = document.createElement( "a" );
+            const url = window.URL.createObjectURL( blob );
+            const aTag: HTMLElement = document.createElement( "a" );
             document.body.appendChild( aTag );
             aTag.setAttribute( "href", url );
             aTag.setAttribute( "visibility", "hidden" );
