@@ -3,9 +3,7 @@ import {
     ResendActivationLinkComponent,
     AuthService,
     Email,
-    LocalStorageService,
-    PublisherAccountService,
-    localStorageName
+    PublisherAccountService
 } from '../../../app';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -21,12 +19,9 @@ class MockTranslateService {
 
 class MockAuthService {
     resendActivationLinkByEmail( email: Email ): Observable<any> { return null };
-}
-
-class MockLocalStorageService {
-    getStringItem( key: string ) {
-        return null
-    };
+    isSignedIn(): boolean {
+        return null;
+    }
 }
 
 class MockPublisherAccountService {
@@ -37,7 +32,6 @@ describe( 'ResendActivationLinkComponent Test', () => {
     let underTest: ResendActivationLinkComponent;
     const mockAuthService = new MockAuthService();
     const mockTranslateService = new MockTranslateService();
-    let mockLocalStorageService = new MockLocalStorageService();
     const mockPublisherAccountService = new MockPublisherAccountService();
 
     beforeEach(() => {
@@ -45,26 +39,22 @@ describe( 'ResendActivationLinkComponent Test', () => {
             providers: [
                 { provide: AuthService, useValue: mockAuthService },
                 { provide: TranslateService, useValue: mockTranslateService },
-                { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService }
             ]
         } );
     } );
 
-    beforeEach( inject( [AuthService, TranslateService, LocalStorageService, PublisherAccountService],
+    beforeEach( inject( [AuthService, TranslateService, PublisherAccountService],
         ( authService: AuthService,
             translateService: TranslateService,
-            localStorageService: LocalStorageService,
             publisherAccountService: PublisherAccountService) => {
-            underTest = new ResendActivationLinkComponent( authService, translateService, localStorageService, publisherAccountService );
+            underTest = new ResendActivationLinkComponent( authService, translateService, publisherAccountService );
         } ) );
 
-    it( 'Method ngOnInit SHOULD set correct email WHEN userUid and secretKey is not null and API call is successful', () => {
+    it( 'Method ngOnInit SHOULD set correct email WHEN user is singed-in and API call is successful', () => {
         // given
-        const userUid = 'userUid';
-        const secretKey = 'secretKey';
         const email = 'email';
-        createMockLocalStorageServiceSpy(userUid, secretKey);
+        spyOn( mockAuthService, 'isSignedIn' ).and.returnValue( true );
         spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.of( email ) );
 
         // when
@@ -73,16 +63,13 @@ describe( 'ResendActivationLinkComponent Test', () => {
         // then
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.email.email ).toEqual( email );
-        expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( localStorageName.userUid );
-        expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( localStorageName.secretKey );
+        expect( mockAuthService.isSignedIn ).toHaveBeenCalled( );
         expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
     } );
 
-    it( 'Method ngOnInit SHOULD not set email WHEN userUid and secretKey is not null and error in API call', () => {
+    it( 'Method ngOnInit SHOULD not set email WHEN user is signed-in and error in API call', () => {
         // given
-        const userUid = 'userUid';
-        const secretKey = 'secretKey';
-        createMockLocalStorageServiceSpy(userUid, secretKey);
+        spyOn( mockAuthService, 'isSignedIn' ).and.returnValue( true );
         spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.throwError( '' ) );
 
         // when
@@ -91,16 +78,13 @@ describe( 'ResendActivationLinkComponent Test', () => {
         // then
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.email.email ).toBeUndefined();
-        expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( localStorageName.userUid );
-        expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( localStorageName.secretKey );
+        expect( mockAuthService.isSignedIn ).toHaveBeenCalled( );
         expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
     } );
 
-    it( 'Method ngOnInit SHOULD not call getEmail WHEN userUid is null', () => {
+    it( 'Method ngOnInit SHOULD not call getEmail WHEN user is not signed-in', () => {
         // given
-        const userUid = null;
-        const secretKey = 'secretKey';
-        createMockLocalStorageServiceSpy(userUid, secretKey);
+        spyOn( mockAuthService, 'isSignedIn' ).and.returnValue( false );
         spyOn( mockPublisherAccountService, 'getEmail' ).and.stub();
 
         // when
@@ -109,26 +93,7 @@ describe( 'ResendActivationLinkComponent Test', () => {
         // then
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.email.email ).toBeUndefined();
-        expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( localStorageName.userUid );
-        expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( localStorageName.secretKey );
-        expect( mockPublisherAccountService.getEmail ).not.toHaveBeenCalled();
-    } );
-
-    it( 'Method ngOnInit SHOULD not call getEmail WHEN userUid is not null and secretKey is null', () => {
-        // given
-        const userUid = 'userUid';
-        const secretKey = null;
-        createMockLocalStorageServiceSpy(userUid, secretKey);
-        spyOn( mockPublisherAccountService, 'getEmail' ).and.stub();
-
-        // when
-        underTest.ngOnInit();
-
-        // then
-        expect( underTest.isLoading ).toBe( false );
-        expect( underTest.email.email ).toBeUndefined();
-        expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( localStorageName.userUid );
-        expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( localStorageName.secretKey );
+        expect( mockAuthService.isSignedIn ).toHaveBeenCalled( );
         expect( mockPublisherAccountService.getEmail ).not.toHaveBeenCalled();
     } );
  
@@ -191,15 +156,5 @@ describe( 'ResendActivationLinkComponent Test', () => {
         expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
         expect( underTest.isBadRequest ).toBe( true );
     } );
-
-    function createMockLocalStorageServiceSpy( userUid: String, secretKey: String ): void {
-        spyOn( mockLocalStorageService, 'getStringItem' ).and.callFake(( key: string ) => {
-            if ( key == localStorageName.userUid ) {
-                return userUid;
-            } else if ( localStorageName.secretKey ) {
-                return secretKey;
-            }
-        } );
-    }
 
 } );
