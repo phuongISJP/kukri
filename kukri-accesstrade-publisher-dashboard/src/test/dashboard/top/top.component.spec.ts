@@ -27,7 +27,8 @@ import {
     notificationType,
     siteStatus,
     summaryReportDecimalFormat,
-    summaryReportPercentageFormat
+    summaryReportPercentageFormat,
+    LocalStorageService
 } from "../../../app";
 import * as moment from "moment";
 
@@ -36,6 +37,9 @@ class MockReportService {
         return Observable.of( null );
     }
 };
+
+class MockLocalStorageService {
+}
 
 class MockNumberService { };
 
@@ -148,6 +152,7 @@ describe( "Test TopComponent: ", () => {
     const mockPublisherAccountService = new MockPublisherAccountService;
     const periodDaysForComparation: number = 1;
     const canShowNoActiveSitePopup: string = "canShowNoActiveSitePopup";
+    const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -161,14 +166,15 @@ describe( "Test TopComponent: ", () => {
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: DateRangePickerService, useValue: mockDateRangePickerService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
             ]
         });
     });
 
     beforeEach( inject( [ReportService, NumberService, CampaignService, NotificationService,
         SiteService, CountryService, MomentService, DateRangePickerService, LocalizationService,
-        PublisherAccountService], (
+        PublisherAccountService, LocalStorageService], (
             reportService: ReportService,
             numberService: NumberService,
             campaignService: CampaignService,
@@ -178,11 +184,12 @@ describe( "Test TopComponent: ", () => {
             momentService: MomentService,
             dateRangePickerService: DateRangePickerService,
             localizationService: LocalizationService,
-            publisherAccountService: PublisherAccountService
+            publisherAccountService: PublisherAccountService,
+            localStorageService: LocalStorageService
         ) => {
             underTest = new TopComponent( reportService, numberService, campaignService,
                 notificationService, siteService, countryService, momentService,
-                dateRangePickerService, localizationService, publisherAccountService );
+                dateRangePickerService, localizationService, publisherAccountService, localStorageService);
             localStorage.clear();
         }) );
 
@@ -742,7 +749,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-
+        
         // when
         underTest.ngOnInit();
 
@@ -775,7 +782,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-
+        
         // when
         underTest.ngOnInit();
 
@@ -808,7 +815,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.throw( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-
+        
         // when
         underTest.ngOnInit();
 
@@ -841,7 +848,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.throw( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
-
+        
         // when
         underTest.ngOnInit();
 
@@ -874,7 +881,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.throw( summaryReports ) );
-
+        
         // when
         underTest.ngOnInit();
 

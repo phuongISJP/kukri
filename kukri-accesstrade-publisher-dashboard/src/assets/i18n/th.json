@@ -83,6 +83,7 @@
   "Publisher Site Name":"ชื่อเฟสบุ๊คหรือชื่อเว็บไซต์",
   "Publisher Site URL":"ลิงค์เฟสบุ๊คหรือลิงค์เว็บไซต์",
   "Set Password":"กำหนดรหัสผ่าน",
+  "Change now":"เปลี่ยนประเทศ",
 
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "กู้บัญชี",
@@ -244,6 +245,7 @@
   "VERIFY": "Transaction ID",
   "CONFIRMED_DATE": "เวลาการอนุมัติ",
   "ACTION_ID": "Action ID",
+  "CUSTOMER_TYPE": "ประเภทลูกค้า",
 
   "__SHOW SITE__": "show-site.component.html",
   "Category": "ประเภท",
@@ -291,6 +293,7 @@
   "Total Amount":"ยอดรวม",
   "WHT":"ภาษีหัก ณ. ที่จ่าย",
   "VAT":"ภาษีมูลค่าเพิ่ม",
+  "Invoice Number":"เลขที่ใบแจ้งหนี้",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "แคมเปญที่ได้รับการอนุมัติ",
@@ -565,6 +568,87 @@
   "About Us": "เกี่ยวกับ ACCESSTRADE",
   "Failed to show information.": "การแสดงข้อมูลล้มเหลว",
 
+  "Welcome to join us!": "ยินดีต้อนรับ!",
+  "The largest affiliate platform in Japan & Southeast Asia": "แพลตฟอร์มแอฟฟิลิเอทที่ใหญ่ที่สุดในประเทศญี่ปุ่นและเอเชียตะวันออกเฉียงใต้",
+  "Get started": "เริ่มกันเลย",
+
+  "Explore with us!": "มาเรียนรู้ไปกับเรา!",
+  "Let's learn how to start step by step together": "มาเรียนรู้วิธีการทำทีละขั้นตอนไปพร้อมๆกันเลย",
+  "Try it out": "ลองทำกันเลย",
+
   "Please confirm your email": "โปรดยืนยันอีเมลของคุณ",
-  "emailVerificationMessage": "<p>คุณต้องเปิดใช้งานบัญชีของคุณโดยคลิกที่ลิงก์การเปิดใช้งานในอีเมลที่เราส่งไปยังที่อยู่อีเมล์ของคุณ เพื่อให้สามารถดำเนินการต่อไปได้ และรับชำระเงินค่าคอมมิชชั่นสำหรับยอดขายของคุณ</p><p>ถ้าไม่ได้รับอีเมล กรุณาคลิก <a href='{{resendActivationPage}}'>ที่นี่</a> เพื่อส่งใหม่อีกครั้ง  ถ้าไม่พบอีเมล์ในกล่องขาเข้า กรุณาตรวจสอบอีเมล์ในกล่องเมล์ขยะ</p><p>ถ้ามีข้อสงสัย กรุณาคลิก <a href='{{supportPage}}'>ที่นี่</a> เพื่อติดต่อเรา</p>"
+  "emailVerificationMessage": "<p>คุณต้องเปิดใช้งานบัญชีของคุณโดยคลิกที่ลิงก์การเปิดใช้งานในอีเมลที่เราส่งไปยังที่อยู่อีเมล์ของคุณ เพื่อให้สามารถดำเนินการต่อไปได้ และรับชำระเงินค่าคอมมิชชั่นสำหรับยอดขายของคุณ</p><p>ถ้าไม่ได้รับอีเมล กรุณาคลิก <a href='{{resendActivationPage}}'>ที่นี่</a> เพื่อส่งใหม่อีกครั้ง  ถ้าไม่พบอีเมล์ในกล่องขาเข้า กรุณาตรวจสอบอีเมล์ในกล่องเมล์ขยะ</p><p>ถ้ามีข้อสงสัย กรุณาคลิก <a href='{{supportPage}}'>ที่นี่</a> เพื่อติดต่อเรา</p>",
+
+  "Question": "คำถาม",
+  "How can we contact you?": "พวกเราจะติดต่อคุณได้อย่างไร?",
+  "What is your website type?": "เว็บไซต์ของคุณเป็นเว็บไซต์ประเภทไหน?",
+  "How do you get traffic?": "คุณได้ทราฟฟิคอย่างไร?",
+  "How do you generate leads?": "คุณมีวิธีสร้างยอดอย่างไร?",
+  "Finish": "เสร็จสิ้น",
+
+  "EMPTY": " ",
+  "BLOG": "บล็อก",
+  "COUPON": "คูปอง",
+  "CASHBACK": "เงินคืน",
+  "REWARD_POINT": "คะแนนสะสม",
+  "FORUM": "ฟอรั่ม",
+  "COMMUNITY": "คอมมูนิตี้",
+  "SOCIAL_NETWORK": "สื่อโซเชียล",
+  "PORTAL": "เว็บพอร์ทัล",
+  "SEARCH_ENGINE": "เสิร์ชเอนจิน",
+
+  "ORGANIC_SEARCH": "ออร์แกนิคเสิร์ช (ยอดทราฟฟิคแบบไม่เสียค่าใช้จ่าย)",
+  "PAID_SEARCH": "เพดเสิร์ช (ยอดทราฟฟิคแบบเสียค่าใช้จ่าย)",
+  "OTHER_ORGANIC_TRAFFIC": "ยอดทราฟฟิคแบบไม่เสียค่าใช้จ่ายชนิดอื่น",
+  "OTHER_PAID_TRAFFIC": "ยอดทราฟฟิคแบบเสียค่าใช้จ่ายชนิดอื่น",
+  "FACEBOOK_PAGE": "เพจเฟซบุ๊ก",
+  "FACEBOOK_ADS": "โฆษณาบนเฟซบุ๊ก",
+  "YOUTUBE_CHANNEL": "ช่องยูทูป",
+  "TWITTER": "ทวิตเตอร์",
+  "INSTAGRAM": "อินสตาแกรม",
+  "OTHER_SOCIAL_NETWORK": "สื่อโซเชียลอื่น",
+  "EMAIL_MARKETING": "อีเมล์-มาร์เก็ตติ้ง",
+
+  "PRODUCT_AND_SERVICE_REVIEW": "รีวิวสินค้าและบริการ",
+  "OTHER_DISCOUNT_INFORMATION": "ข้อมูลส่วนลดอื่นๆ",
+  "PRICE_COMPARISON": "การเปรียบเทียบราคา",
+  "PROMOTION_BANNER": "แบนเนอร์โปรโมชั่น",
+
+  "Customer Type": "ประเภทลูกค้า",
+
+  "Register a publisher account": "ลงทะเบียนบัญชีพับลิชเชอร์",
+  "Answer 4 quick questions": "ตอบคำถาม 4 ข้อ",
+  "Apply a campaign": "สมัครแคมเปญ",
+  "Get an affiliate link": "รับลิ้งค์แอฟฟิลิเอท",
+  "Do you want to skip onboarding guides?": "คุณต้องการข้ามขั้นตอนแนะนำหรือไม่?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>",
+  
+  "Tap menu icon": "กดไอคอนเมนู",
+  "Tap CAMPAIGNS": "กด  \"แคมเปญ\"",
+  "Tap Recommended": "กด \"แคมเปญแนะนำ\"",
+  "Tap the logo of a campaign": "กดที่โลโก้ของแคมเปญ",
+  "Tap Affiliated Campaign.":"กด \"แคมเปญที่ได้รับการอนุมัติ\".",
+  "Tap the logo of the affiliated campaign.":"กดที่โลโก้ของแคมเปญ",
+  "Tap Quick Link icon.": "กดไอคอน 'ลิ้งค์ด่วน'",
+  "Tap Copy button.": "กดไอคอน 'คัดลอก'",
+  "Confirm campaign details and tap the button to apply": "ยืนยันรายละเอียดแคมเปญและกดปุ่มเพื่อสมัคร",
+  "Tap yes if you have read and accepted all promotion conditions": "คลิก \"ใช่\" หากคุณได้อ่านและยอมรับทุกเงื่อนไขของโปรโมชั่นเรียบร้อยแล้ว",
+
+  "Click CAMPAIGNS": "คลิกที่ \"แคมเปญ\"",
+  "Click Recommended": "คลิกที่ \"แคมเปญแนะนำ\"",
+  "Click the logo of a campaign": "คลิกที่โลโก้ของแคมเปญ",
+  "Click Affiliated Campaign.":"คลิก 'แคมเปญแนะนำ'.",
+  "Click the logo of the affiliated campaign.":"กดที่โลโก้ของแคมเปญ",
+  "Click Quick Link icon.": "คลิกที่ไอคอน 'ลิ้งค์ด่วน'",
+  "Click Copy button.": "คลิกที่ไอคอน 'คัดลอก'",
+  "Confirm campaign details and Click the button to apply": "ยืนยันรายละเอียดแคมเปญและคลิกปุ่มเพื่อสมัคร",
+  "Click yes if you have read and accepted all promotion conditions": "กด \"ใช่\" หากคุณได้อ่านและยอมรับทุกเงื่อนไขของโปรโมชั่นเรียบร้อยแล้ว",
+
+  "Congratulations! You have been affiliated with your first campaign": "ยินดีด้วย! คุณได้ทำแอฟฟิลิเอทกับแคมเปญแรกของคุณเรียบร้อยแล้ว",
+
+  "You got the affiliate link to promote the campaign on your website.": "คุณได้รับลิ้งค์แอฟฟิลิเอทสำหรับโปรโมทบนเว็บไซต์ของคุณแล้ว",
+  "Please add it to your site and lead site visitors to click and purchase on merchant site.":"กรุณาใส่ลิ้งค์ในเว็บไซต์ของคุณและแนะนำผู้เข้าชมเว็บไซต์ให้คลิกเพื่อซื้อสินค้าบนเว็บไซต์ของร้านค้า",
+  "Congratulations!": "ยินดีด้วย!",
+  
+  "Traffic": "ทราฟฟิค",
+  "Lead Generation": "การสร้างยอด"
 }

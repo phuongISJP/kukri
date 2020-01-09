@@ -21,7 +21,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let campaign of campaigns | campaignFilter :keyword">
+          <tr *ngFor="let campaign of campaigns | campaignFilter :keyword; let first = first">
             <td class="col-sm-2">
               <div class="ui-checkbox ui-checkbox-success ui-checkbox-center">
                 <label class="center">
@@ -30,13 +30,17 @@
                 </label>
               </div>
             </td>
-            <td class="col-sm-2"><span class="image-logo">
-                <a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">
+            <td class="col-sm-2"><span class="image-logo bg-white">
+                <a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details);goToStep(tutorialStep[tutorialStep.tapApply])" [class.layout-upper-relative]="first && isTutorialAvailable(tutorialStep[tutorialStep.tapLogo])">
                   <img src="{{campaign.imageUrl || noImagePath}}">
                 </a>
-              </span></td>
+              </span>
+              <tutorial-tooltip *ngIf="first" class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapLogo]" [message]="'Click the logo of a campaign'"></tutorial-tooltip>
+              <tutorial-tooltip *ngIf="first" class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapLogo]" [message]="'Tap the logo of a campaign'"></tutorial-tooltip>
+              <tutorial-overlay *ngIf="first" class="keep-open" [step]="tutorialStep[tutorialStep.tapLogo]" [switchStatus]="switchTutorial"></tutorial-overlay>
+              </td>
             <td class="col-sm-4 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">{{campaign.name}}</a></td>
-            <td class="col-sm-2 hidden-xs" [innerHtml]="campaign.defaultRewards | rewards: campaign.currency:currencyCode"></td>
+            <td class="col-sm-2 hidden-xs" [innerHtml]="campaign.defaultRewards | rewards: campaign.currency:currencyCode:('Customer Type' | translate)"></td>
             <td class="col-sm-2 hidden-xs">{{campaign.categories | itemNames}}</td>
           </tr>
         </tbody>

@@ -17,7 +17,7 @@ import {
     PermissionService
 } from "../../../shared/services/";
 import { EmailTemplateError, PopupConfiguration } from "../../../shared/models";
-import { forkJoin } from "rxjs/observable/forkJoin";
+import { forkJoin } from "rxjs";
 import { SanitizeHtmlPipe } from "../../../shared/pipes";
 
 @Component( {
@@ -151,5 +151,6 @@ export class EditComponent extends BasePublisherOnboardingEmailComponent {
         this.formatChangePopupConfiguration.actionConfirmationButtonName = "Yes";
         this.formatChangePopupConfiguration.actionCancellationButtonName = "No";
         this.formatChangePopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs w30-xs';
+        this.formatChangePopupConfiguration.isActionConfirmationButtonLeft = false;
     }
 }

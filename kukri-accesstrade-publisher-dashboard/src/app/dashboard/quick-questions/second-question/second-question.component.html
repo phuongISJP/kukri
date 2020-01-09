@@ -1,0 +1,29 @@
+<div tabindex="-1" role="dialog" class="modal modal-fullscreen-xs center-block">
+  <div class="page page-auth">
+    <div class="auth-container">
+      <div class="form-container">
+        <form class="form-horizontal">
+          <div class="text-center">
+            <img class="hatori-w180-h200" src="assets/images/quick-questions/q2.png">
+          </div>
+          <div class="text-center">
+            <label class="orange-bold x-large large">{{"What is your website type?" | translate}}</label>
+          </div>
+          <div class="text-center">
+            <label class="orange-bold">({{"Question" | translate}} 2/4)</label>
+          </div>
+          <div class="question-selector">
+            <single-selector name="siteType" [hasChildren]="hasSiteTypeChildren" [selectedItem]="selectedType" [itemGroups]="siteTypeGroups" (onItemChanged)="onTypeChanged($event)"></single-selector>
+          </div>
+          <div class="clearfix">
+            <button type="button" class="btn btn-success w100 mt5"
+              (click)="nextQuestion()"
+              [disabled]="selectedType.value == 0">&gt;</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop in"></div>
+<loader [isLoaderVisible]="isLoading"></loader>

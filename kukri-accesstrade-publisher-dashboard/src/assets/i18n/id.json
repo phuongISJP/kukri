@@ -83,6 +83,7 @@
   "Publisher Site Name":"Nama Site",
   "Publisher Site URL":"URL Site",
   "Set Password":"Password",
+  "Change now":"Ubah sekarang",
   
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "Recovery Akun",
@@ -232,6 +233,7 @@
   "VERIFY": "Id Transaksi",
   "CONFIRMED_DATE": "Waktu Konfirmasi",
   "ACTION_ID": "Action ID",
+  "CUSTOMER_TYPE": "Tipe Konsumen",
 
   "__SHOW POSTBACK__": "show-postback.component.html",
   "Postback Settings": "Seting Postback",
@@ -291,6 +293,7 @@
   "Total Amount":"Total Amount",
   "WHT":"Pajak penghasilan",
   "VAT":"VAT",
+  "Invoice Number":"No. Invoice",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Campaign Afiliasi",
@@ -564,6 +567,87 @@
   "About Us": "Tentang Kami",
   "Failed to show information.": "Gagal Memuat Konten",
 
+  "Welcome to join us!": "Selamat bergabung dengan kami!",
+  "The largest affiliate platform in Japan & Southeast Asia": "Affialiasi Platform terbesar di Jepang dan Asia Tenggara",
+  "Get started": "Mari mulai",
+
+  "Explore with us!": "Menjelajah bersama kami!",
+  "Let's learn how to start step by step together": "Mari belajar bagaimana memulai selangkah",
+  "Try it out": "Cobalah",
+
   "Please confirm your email": "Harap verifikasi email Anda.",
-  "emailVerificationMessage": "<p>Untuk melanjutkan dengan kami dan mendapatkan bayaran untuk konversi Anda, Anda perlu mengaktifkan akun Anda dengan mengklik link aktivasi di email yang kami kirim ke alamat email Anda.</p><p>Jika Anda belum menerima email, silakan klik <a href='{{resendActivationPage}}'>di sini</a> untuk mengirim ulang. Kami juga menyarankan Anda untuk memeriksa folder spam Anda jika email tidak dapat ditemukan di kotak masuk Anda.</p><p>Jika Anda memiliki pertanyaan, silakan klik <a href='{{supportPage}}'>di sini</a> untuk menghubungi kami.</p>"
+  "emailVerificationMessage": "<p>Untuk melanjutkan dengan kami dan mendapatkan bayaran untuk konversi Anda, Anda perlu mengaktifkan akun Anda dengan mengklik link aktivasi di email yang kami kirim ke alamat email Anda.</p><p>Jika Anda belum menerima email, silakan klik <a href='{{resendActivationPage}}'>di sini</a> untuk mengirim ulang. Kami juga menyarankan Anda untuk memeriksa folder spam Anda jika email tidak dapat ditemukan di kotak masuk Anda.</p><p>Jika Anda memiliki pertanyaan, silakan klik <a href='{{supportPage}}'>di sini</a> untuk menghubungi kami.</p>",
+
+  "Question": "Pertanyaan",
+  "How can we contact you?": "Bagaimana kami menghubungi anda?",
+  "What is your website type?": "Apa tipe website anda?",
+  "How do you get traffic?": "Bagaimana cara anda mendapatkan trafik?",
+  "How do you generate leads?": "Bagaimana cara anda mendapatkan leads?",
+  "Finish": "Selesai",
+
+  "EMPTY": " ",
+  "BLOG": "Blog",
+  "COUPON": "Kupon",
+  "CASHBACK": "Cashback",
+  "REWARD_POINT": "Reward Point",
+  "FORUM": "Forum",
+  "COMMUNITY": "Komunitas",
+  "SOCIAL_NETWORK": "Social Network",
+  "PORTAL": "Portal",
+  "SEARCH_ENGINE": "Search Engine",
+
+  "ORGANIC_SEARCH": "Pencarian Organik",
+  "PAID_SEARCH": "Pencarian Berbayar",
+  "OTHER_ORGANIC_TRAFFIC": "Trafik Organik Lainnya",
+  "OTHER_PAID_TRAFFIC": "Trafik Berbayar Lainnya",
+  "FACEBOOK_PAGE": "Facebook Page",
+  "FACEBOOK_ADS": "Facebook Ads",
+  "YOUTUBE_CHANNEL": "YouTube Channel",
+  "TWITTER": "Twitter",
+  "INSTAGRAM": "Instagram",
+  "OTHER_SOCIAL_NETWORK": "Social Network Lainnya",
+  "EMAIL_MARKETING": "Email Marketing",
+
+  "PRODUCT_AND_SERVICE_REVIEW": "Review Produk dan Jasa",
+  "OTHER_DISCOUNT_INFORMATION": "Informasi Diskon Lainnya",
+  "PRICE_COMPARISON": "Perbandingan Harga",
+  "PROMOTION_BANNER": "Banner Promosi",
+
+  "Customer Type": "Tipe Konsumen",
+
+  "Register a publisher account": "Registrasi akun Publisher",
+  "Answer 4 quick questions": "Jawablah 4 pertanyaan singkat",
+  "Apply a campaign": "Mendaftar campaign",
+  "Get an affiliate link": "Dapatkan link afiliasi",
+  "Do you want to skip onboarding guides?": "Apakah anda ingin melewatkan instruksi?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>",
+
+  "Tap menu icon": "Sentuh ikon Menu",
+  "Tap CAMPAIGNS": "Sentuh \"CAMPAIGNS\"",
+  "Tap Recommended": "Sentuh \"Campaign yang direkomendasi\"",
+  "Tap the logo of a campaign": "Sentuh Logo campaign",
+  "Tap Affiliated Campaign.":"Sentuh \"Affiliated Campaign\".",
+  "Tap the logo of the affiliated campaign.":"Sentuh Logo campaign.",
+  "Tap Quick Link icon.": "Sentuh ikon \"Quick Link\".",
+  "Tap Copy button.": "Sentuh tombol \"Copy\".",
+  "Confirm campaign details and tap the button to apply": "Konfirmasi detail campaign dan sentuh tombol Daftar",
+  "Tap yes if you have read and accepted all promotion conditions": "Sentuh \"Ya\" bila anda sudah membaca dan setuju dengan syarat-syarat campaign",
+
+  "Click CAMPAIGNS": "Klik \"CAMPAIGNS\"",
+  "Click Recommended": "Klik \"Campaign yang direkomendasi\"",
+  "Click the logo of a campaign": "Klik logo campaign",
+  "Click Affiliated Campaign.":"Klik \"Affiliated Campaign\".",
+  "Click the logo of the affiliated campaign.":"Klik logo campaign.",
+  "Click Quick Link icon.": "Klik ikon \"Quick Link\".",
+  "Click Copy button.": "Klik tombol \"Copy\".",
+  "Confirm campaign details and Click the button to apply": "Konfirmasi detail campaign dan klik tombol Daftar",
+  "Click yes if you have read and accepted all promotion conditions": "Klik \"Ya\" bila anda sudah membaca dan setuju dengan syarat-syarat campaign",
+
+  "Congratulations! You have been affiliated with your first campaign": "Selamat! Anda telah berafiliasi dengan campaign pertama anda",
+
+  "You got the affiliate link to promote the campaign on your website.": "Link afiliasi sudah anda dapatkan untuk dipasang di website anda.",
+  "Please add it to your site and lead site visitors to click and purchase on merchant site.":"Silahkan tambahkan di website anda dan arahkan website pengunjung untuk klik dan belanja di website merchant.",
+  "Congratulations!": "Selamat!",
+  
+  "Traffic": "Trafik",
+  "Lead Generation": "Lead Generation"
 }

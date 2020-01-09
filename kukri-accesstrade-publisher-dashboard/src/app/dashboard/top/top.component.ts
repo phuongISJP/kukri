@@ -19,7 +19,8 @@ import {
     MomentService,
     DateRangePickerService,
     LocalizationService,
-    PublisherAccountService
+    PublisherAccountService,
+    LocalStorageService
 } from '../../shared/services';
 import {
     defaultPopupActionsButtonName,
@@ -33,6 +34,7 @@ import {
     supportPage
 } from '../../shared/constants';
 import * as moment from "moment";
+import { TutorialContainingPageBaseComponent } from "../tutorial-containing-page-base/tutorial-containing-page-base.component";
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationResendActivationPageParameterName: string = "resendActivationPage";
@@ -42,7 +44,7 @@ const localizationEmailVerificationSupportPageParameterName: string = "supportPa
   templateUrl: 'top.component.html'
 })
 
-export class TopComponent {
+export class TopComponent extends TutorialContainingPageBaseComponent {
   isLoading: boolean;
   isFailed: boolean;
   summaryReports: SummaryReports;
@@ -54,10 +56,13 @@ export class TopComponent {
   notificationType: any = notificationType;
   popupConfiguration: PopupConfiguration;
   emailVerificationPopupConfiguration: PopupConfiguration;
+  publisherOnboardingPopupConfiguration: PopupConfiguration;
   hasApprovedSite: boolean = false;
   allSitesHaveBeenRejected: boolean = true;
   isShowPopupAllow: boolean = false;
   isShowEmailVerificationPopup: boolean = false;
+  isShowPublisherOnboardingTaskPanel: boolean = false;
+  isShowPublisherOnboardingPopup: boolean = false;
   currencyCode: string;
   conditions: SummaryReportConditions = new SummaryReportConditions("", "", "", "");
   dateRangePicker: any;
@@ -65,6 +70,8 @@ export class TopComponent {
   readonly periodForComparation: number = 1;
   readonly day: any = 'day';
   readonly month: any = 'month';
+  isShowApplyCampaignTooltip: boolean = true;
+  isShowGetAffiliateLinkTooltip: boolean = true;
 
   constructor(
     private reportService: ReportService,
@@ -76,7 +83,9 @@ export class TopComponent {
     private momentService: MomentService,
     private dateRangePickerService: DateRangePickerService,
     private localizationService: LocalizationService,
-    private publisherAccountService: PublisherAccountService) {
+    private publisherAccountService: PublisherAccountService,
+    protected localStorageService: LocalStorageService) {
+      super(localStorageService);
   }
 
   ngOnInit() {
@@ -84,6 +93,7 @@ export class TopComponent {
     this.isLoading = true;
     this.popupConfiguration = new PopupConfiguration();
     this.emailVerificationPopupConfiguration = new PopupConfiguration();
+    this.publisherOnboardingPopupConfiguration = new PopupConfiguration();
     this.initConditions();
     this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
     this.checkSite();
@@ -94,7 +104,7 @@ export class TopComponent {
             this.notifications = data[0];
             this.latestCampaigns = data[1];
             this.promotedCampaigns = data[2];
-            this.zoneId = data[3];
+            this.zoneId = data[3].toString();
             return this.reportService.getSummaryReport( this.conditions, this.zoneId );
         }).subscribe(( summaryReports: SummaryReports ) => {
             this.summaryReports = summaryReports;
@@ -264,5 +274,39 @@ export class TopComponent {
   closeEmailVerificationPopup() {
       this.isShowEmailVerificationPopup = false;
   }
-}
 
+  openPublisherOnboardingPopup() {
+      this.isShowPublisherOnboardingPopup = true;
+      this.setPublisherOnboardingPopupConfiguration();
+  }
+
+  setPublisherOnboardingPopupConfiguration() {
+      this.publisherOnboardingPopupConfiguration.title = defaultPopupOptions.confirmationTitle;
+      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
+      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = "yes-dialog";
+      this.publisherOnboardingPopupConfiguration.actionCancellationButtonName = "no-dialog";
+      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
+      this.publisherOnboardingPopupConfiguration.messageWithInnerHtml = this.localizationService.localize("Do you want to skip onboarding guides?");
+  }
+
+  confirmSkippingOfOnboardingGuide( isConfirmed: boolean ) {
+      this.isShowPublisherOnboardingPopup = false;
+      if ( isConfirmed ) {
+          this.isShowPublisherOnboardingTaskPanel = false;
+      }
+  }
+
+  showApplyCampaignTutorial(){
+      if ( this.isShowApplyCampaignTooltip ) {
+          this.startApplyCampaignTutorial();
+      }
+  }
+  
+  showGetAffiliateLinkTutorial() {
+      if ( this.isShowGetAffiliateLinkTooltip) {
+          this.localStorageService.setBooleanItem('isGetAffiliateLinkTutorial', true);
+          this.startGetAffiliateLinkTutorial();
+      }
+  }
+
+}

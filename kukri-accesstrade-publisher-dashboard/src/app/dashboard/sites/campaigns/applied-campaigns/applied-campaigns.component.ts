@@ -4,10 +4,11 @@ import {
     CampaignService,
     CampaignTabService,
     CountryService,
-    SiteService
+    SiteService,
+    LocalStorageService
 } from '../../../../shared/services';
 import { selfConversionRestriction, campaignTab } from '../../../../shared/constants';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 import { CampaignSearchBaseComponent } from "../campaign-base";
 
 @Component( {
@@ -22,8 +23,11 @@ export class AppliedCampaignsComponent extends CampaignSearchBaseComponent {
     isLoading: boolean;
     isFailed: boolean;
 
-    constructor( protected campaignTabService: CampaignTabService, private campaignService: CampaignService, private siteService: SiteService, private translate: TranslateService, protected countryService: CountryService ) {
-        super( campaignTabService, countryService );
+    constructor( protected campaignTabService: CampaignTabService, 
+        private campaignService: CampaignService, private siteService: SiteService,
+        private translate: TranslateService, protected countryService: CountryService,
+        protected localStorageService: LocalStorageService ) {
+        super( campaignTabService, countryService, localStorageService );
     }
 
     ngOnInit() {

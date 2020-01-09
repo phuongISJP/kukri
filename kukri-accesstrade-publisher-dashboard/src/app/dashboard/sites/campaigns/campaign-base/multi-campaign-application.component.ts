@@ -8,7 +8,8 @@ import {
 	CampaignTabService,
 	SiteService,
 	CampaignService,
-	CountryService
+	CountryService,
+	LocalStorageService
 } from '../../../../shared/services';
 import { CampaignSearchBaseComponent } from "../campaign-base";
 
@@ -21,8 +22,11 @@ export class MultiCampaignApplicationComponent extends CampaignSearchBaseCompone
 	isApplicationConfirmationPopupAllowed: boolean;
 	applicationConfirmationPopupConfiguration: PopupConfiguration;
 
-	constructor( protected siteService: SiteService, protected  campaignService: CampaignService, protected campaignTabService: CampaignTabService, protected countryService: CountryService ) {
-        super( campaignTabService, countryService );
+	constructor( protected siteService: SiteService, protected  campaignService: CampaignService, 
+        protected campaignTabService: CampaignTabService,
+        protected countryService: CountryService, 
+        protected localStorageService: LocalStorageService ) {
+        super( campaignTabService, countryService , localStorageService);
         this.isApplicationConfirmationPopupAllowed = false;
 		this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
 	}

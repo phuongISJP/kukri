@@ -5046,7 +5046,7 @@ button.close {
 }
 .tooltip.top .tooltip-arrow {
   bottom: 0;
-  left: 50%;
+  left: 30%;
   margin-left: -5px;
   border-width: 5px 5px 0;
   border-top-color: #333333;
@@ -5081,7 +5081,7 @@ button.close {
 }
 .tooltip.bottom .tooltip-arrow {
   top: 0;
-  left: 50%;
+  left: 30%;
   margin-left: -5px;
   border-width: 0 5px 5px;
   border-bottom-color: #333333;

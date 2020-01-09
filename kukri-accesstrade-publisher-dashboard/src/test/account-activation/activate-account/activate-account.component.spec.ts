@@ -6,7 +6,7 @@ import {
     CampaignService,
     TrackingDetails
 } from '../../../app';
-import { Observable } from 'rxjs/Observable';
+import { Observable } from 'rxjs';
 import { ActivatedRoute, Params } from '@angular/router';
 
 class MockAuthService {

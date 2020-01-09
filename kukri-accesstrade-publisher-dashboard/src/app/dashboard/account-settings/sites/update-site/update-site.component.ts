@@ -4,11 +4,14 @@ import {
     hasCategoryChildren,
     siteCategoryLimit,
     siteTypes,
-    hasSiteTypeChildren
+    hasSiteTypeChildren,
+    traffics,
+    hasTrafficChildren,
+    leadGenerations,
+    hasLeadGenerationChildren
 } from '../../../../shared/constants';
 import { ItemGroup, Item, Site } from '../../../../shared/models';
 import { SiteService, CategoryService } from '../../../../shared/services';
-import { TranslateService } from 'ng2-translate';
 
 @Component( {
     templateUrl: 'update-site.component.html'
@@ -24,6 +27,14 @@ export class UpdateSiteComponent {
     hasSiteTypeChildren: boolean = hasSiteTypeChildren;
     selectedType: ItemGroup = siteTypes[0];
 
+    trafficGroups: ItemGroup[] = traffics;
+    hasTrafficChildren: boolean = hasTrafficChildren;
+    selectedTraffic: ItemGroup = traffics[0];
+    
+    leadGenerationGroups: ItemGroup[] = leadGenerations;
+    hasLeadGenerationChildren: boolean = hasLeadGenerationChildren;
+    selectedLeadGeneration: ItemGroup = leadGenerations[0];
+
     site: Site = new Site();
     isLoading: boolean = false;
     isFailed: boolean = false;
@@ -32,7 +43,6 @@ export class UpdateSiteComponent {
         private router: Router,
         private route: ActivatedRoute,
         private siteService: SiteService,
-        private translate: TranslateService,
         private categoryService: CategoryService ) {
     }
 
@@ -53,7 +63,19 @@ export class UpdateSiteComponent {
                             this.selectedType = siteTypes[i];
                         }
                     }
-                    
+
+                    for ( let i: number = 0; i < traffics.length; i++ ) {
+                        if (this.site.traffic == traffics[i].name) {
+                            this.selectedTraffic = traffics[i];
+                        }
+                    }
+
+                    for ( let i: number = 0; i < leadGenerations.length; i++ ) {
+                        if (this.site.leadGeneration == leadGenerations[i].name) {
+                            this.selectedLeadGeneration = leadGenerations[i];
+                        }
+                    }
+
                     for ( let i: number = 0; i < this.site.categories.length; i++ ) {
                         let itemGroup: ItemGroup = new ItemGroup( this.site.categories[i].name, this.site.categories[i].value );
                         this.selectedCategories.push( itemGroup );
@@ -82,6 +104,8 @@ export class UpdateSiteComponent {
         this.isFailed = false;
         
         this.site.type = this.selectedType.name;
+        this.site.traffic = this.selectedTraffic.name;
+        this.site.leadGeneration = this.selectedLeadGeneration.name;
         this.site.categories = [];
         for ( let i: number = 0; i < this.selectedCategories.length; i++ ) {
             let item: Item = new Item( this.selectedCategories[i].name, this.selectedCategories[i].value );
@@ -102,5 +126,13 @@ export class UpdateSiteComponent {
                 this.isLoading = false; 
             }
         );
+    }
+
+    onTrafficChanged( selectedTraffic: ItemGroup ) {
+        this.selectedTraffic = selectedTraffic;
+    }
+
+    onLeadGenerationChanged( selectedLeadGeneration: ItemGroup ) {
+        this.selectedLeadGeneration = selectedLeadGeneration;
     }
 }

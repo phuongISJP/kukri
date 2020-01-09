@@ -9,7 +9,7 @@ export const SignUpRoutes: Route[] = [
                         path: '',
                         component: SignUpComponent,
                         pathMatch: 'full'
-                    },
+                    }
          ]
     }
 ];

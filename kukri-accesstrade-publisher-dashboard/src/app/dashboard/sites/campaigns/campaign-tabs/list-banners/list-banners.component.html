@@ -15,7 +15,7 @@
     <tr *ngFor="let bannerGroup of bannerGroups; let i = index" class="mb12-xs">
       <td class="col-sm-2 col-xs-12 border-top-0-md">{{bannerGroup.name}}</td>
       <td class="col-sm-3 col-xs-12 border-top-0-md"><span class="image-banner image-banner-xs">
-          <img #bannerElement src="{{bannerGroup.imageUrl}}">
+          <img #bannerElement src="{{selectedBanners[i].imageUrl}}">
         </span></td>
       <td class="col-sm-3 border-top-0-md hidden-xs">{{bannerGroup.description}}</td>
       <td class="col-sm-2 col-xs-12 text-center-xs border-top-0-md">
@@ -25,7 +25,7 @@
       </td>
       <td class="col-sm-2 border-top-0-md hidden-xs">
         <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="selectedBanners[i].imageLink" (onClip)="onCopy($event, selectedBanners[i], bannerGroup)"></button>
-        <button *ngIf="isCustomCreativeAvailable" class="btn btn-success fa fa-gears icon" title="{{'customize' | translate}}" type="button" (click)="customize( selectedBanners[i].landingUrl, selectedBanners[i].imageUrl )"></button>
+        <button *ngIf="isCustomCreativeAvailable" class="btn btn-success fa fa-gears icon ml5" title="{{'customize' | translate}}" type="button" (click)="customize( selectedBanners[i].landingUrl, selectedBanners[i].imageUrl )"></button>
       </td>
       <td class="col-xs-12 border-top-0-xs visible-xs">
         <button class="btn btn-primary mr5 left" [class.w47-xs]="isCustomCreativeAvailable" [class.w100-xs]="!isCustomCreativeAvailable" type="button" [clip]="selectedBanners[i].imageLink" (onClip)="onCopy($event, selectedBanners[i], bannerGroup)">{{"Copy" | translate}}</button>

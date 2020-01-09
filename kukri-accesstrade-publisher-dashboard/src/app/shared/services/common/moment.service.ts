@@ -11,9 +11,12 @@ export class MomentService {
     readonly longDateFormat: string = 'MMM DD, YYYY';
     readonly mediumDateFormat: string = 'MMM DD';
     readonly defaultDateFormat: string = 'YYYY-MM-DD';
+    readonly defaultDateTimeFormat: string = 'YYYY-MM-DD HH:mm:ss';
     readonly slashDateFormat: string = 'YYYY/MM/DD';
     readonly longMonthFormat: string = 'MMM YYYY';
     readonly defaultMonthFormat: string = 'YYYY-MM';
+    readonly monthFormat: string = 'YYYYMM';
+    readonly dateTimeFormat: string = 'YYYYMMDDHHmmss';
     readonly dateRangeSeparator: string = ' ~ ';
 
     /**
@@ -70,6 +73,14 @@ export class MomentService {
      */
     getDateToday(): string {
         return this.formatDate( this.getMoment() );
+    }
+
+    /**
+     * Get the date time of today in 24h datetime format.
+     * @return {any} Date of today in default format.
+     */
+    getDateTimeToday(): string {
+        return this.formatDate( this.getMoment(), this.defaultDateTimeFormat );
     }
 
     /**
@@ -315,5 +326,14 @@ export class MomentService {
     getEndDateOfPreviousMonth( date: string, numberOfMonthsBefore: number ): string {
         return this.formatDate( this.getMomentDate( date ).subtract( numberOfMonthsBefore,
                 this.month ).endOf( this.month ) );
+    }
+
+    /**
+     * Get the date of today with type 'moment.Moment' by given the zone ID.
+     * @param {string} zoneId of publisher's country.
+     * @return Date of today with type 'moment.Moment' by given the zone ID
+     */
+    getDateTimeWithTimezone( zoneId: string ): moment.Moment {
+        return this.getMoment().tz( zoneId );
     }
 }

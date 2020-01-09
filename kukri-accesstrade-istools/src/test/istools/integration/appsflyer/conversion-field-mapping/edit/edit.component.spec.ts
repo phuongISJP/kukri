@@ -1,6 +1,6 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from "@angular/router";
-import { Observable } from "rxjs/Observable";
+import { Observable, of } from "rxjs";
 import { EditComponent } from "../../../../../../app/istools/integration/";
 import { CampaignService, FieldMappingService, PermissionService } from "../../../../../../app/shared/services/";
 
@@ -15,7 +15,7 @@ class MockFieldMappingService {
 
 class MockPermissionService {
     hasPermission(): Observable<any> {
-        return Observable.of( null );
+        return of( null );
     }
 }
 

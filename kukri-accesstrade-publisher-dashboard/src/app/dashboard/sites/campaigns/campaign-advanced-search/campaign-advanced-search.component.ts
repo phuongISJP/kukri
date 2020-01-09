@@ -16,10 +16,11 @@ import {
     CheckboxService,
     CampaignTabService,
     CategoryService,
-    CountryService
+    CountryService,
+    LocalStorageService
 } from '../../../../shared/services';
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 import { Response } from "@angular/http";
 import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campaign-application.component";
 
@@ -47,8 +48,9 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         protected checkboxFilterPipe: CheckboxFilterPipe,
         protected translate: TranslateService,
         protected countryService: CountryService,
-        private categoryService: CategoryService) {
-        super( siteService, campaignService, campaignTabService, countryService );
+        private categoryService: CategoryService,
+        protected localStorageService: LocalStorageService) {
+        super( siteService, campaignService, campaignTabService, countryService, localStorageService);
     }
 
     ngOnInit() {

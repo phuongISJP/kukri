@@ -115,10 +115,6 @@ describe('StringService Test', () => {
       expect(actual[10]).toBe(101);
   });
 
-  it('Method hex SHOULD return correct text WHEN called', () => {
-      // TODO
-  });
-
   it('Method contains SHOULD return true WHEN text contains the given keyword', () => {
       // given
       let text = 'accesstrade is platform';

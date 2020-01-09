@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import {
     CampaignService,
     CategoryService,
@@ -7,6 +7,8 @@ import {
     CheckboxFilterPipe,
     CheckboxService,
     ConversionReport,
+    ConversionReportItem,
+    BaseReport,
     ConversionReportComponent,
     ConversionReportConditions,
     CountryService,
@@ -87,7 +89,7 @@ class MockSiteService {
 
 class MockReportService {
     getConversionReport( conditions: ConversionReportConditions, zoneId: string ):
-        Observable<ConversionReport[]> { return null };
+        Observable<ConversionReport> { return null };
 };
 
 class MockGoogleChartsService {
@@ -270,15 +272,15 @@ describe( 'ConversionReportComponent Test', () => {
         // given
         underTest.currentPage = 2;
         underTest.currentPageSize = 2;
-        const conversion1 = new ConversionReport();
+        const conversion1 = new ConversionReportItem();
         conversion1.conversionId = 1;
-        const conversion2 = new ConversionReport();
+        const conversion2 = new ConversionReportItem();
         conversion2.conversionId = 2;
-        const conversion3 = new ConversionReport();
+        const conversion3 = new ConversionReportItem();
         conversion3.conversionId = 3;
-        const conversion4 = new ConversionReport();
+        const conversion4 = new ConversionReportItem();
         conversion4.conversionId = 4;
-        const conversion5 = new ConversionReport();
+        const conversion5 = new ConversionReportItem();
         conversion5.conversionId = 5;
         underTest.conversionReports = [conversion1, conversion2, conversion3, conversion4,
             conversion5];
@@ -332,12 +334,12 @@ describe( 'ConversionReportComponent Test', () => {
         // given
         const parameters1: Item[] = [new Item( 'c1', 'v1' ), new Item( '2', 'test' )];
         const parameters3: Item[] = [new Item( 'c3-1', 'v3-1' ), new Item( 'c3-2', 'v3-2' )];
-        const conversion1 = new ConversionReport();
+        const conversion1 = new ConversionReportItem();
         conversion1.conversionId = 1;
         conversion1.parameters = parameters1;
-        const conversion2 = new ConversionReport();
+        const conversion2 = new ConversionReportItem();
         conversion2.conversionId = 2;
-        const conversion3 = new ConversionReport();
+        const conversion3 = new ConversionReportItem();
         conversion3.conversionId = 3;
         conversion3.parameters = parameters3;
 
@@ -363,6 +365,7 @@ describe( 'ConversionReportComponent Test', () => {
         expect( exportHeaders['Campaign Name'] ).toBe( 'campaignName' );
         expect( exportHeaders['Campaign Result ID'] ).toBe( 'resultId' );
         expect( exportHeaders['Campaign Result Name'] ).toBe( 'resultName' );
+        expect( exportHeaders['Customer Type'] ).toBe( 'customerType' );
         expect( exportHeaders['Product ID'] ).toBe( 'productId' );
         expect( exportHeaders['Product Category ID'] ).toBe( 'productCategoryId' );
         expect( exportHeaders['Publisher Site ID'] ).toBe( 'siteId' );
@@ -404,40 +407,41 @@ describe( 'ConversionReportComponent Test', () => {
         expect( exportHeaderLabels[15] ).toBe( 'Campaign Name' );
         expect( exportHeaderLabels[16] ).toBe( 'Campaign Result ID' );
         expect( exportHeaderLabels[17] ).toBe( 'Campaign Result Name' );
-        expect( exportHeaderLabels[18] ).toBe( 'Product ID' );
-        expect( exportHeaderLabels[19] ).toBe( 'Product Category ID' );
-        expect( exportHeaderLabels[20] ).toBe( 'Publisher Site ID' );
-        expect( exportHeaderLabels[21] ).toBe( 'Publisher Site Name' );
-        expect( exportHeaderLabels[22] ).toBe( 'Publisher Site Rank' );
-        expect( exportHeaderLabels[23] ).toBe( 'Creative ID' );
-        expect( exportHeaderLabels[24] ).toBe( 'Creative Type' );
-        expect( exportHeaderLabels[25] ).toBe( 'Banner Group ID' );
-        expect( exportHeaderLabels[26] ).toBe( 'Banner Group Name' );
-        expect( exportHeaderLabels[27] ).toBe( 'Banner Size' );
-        expect( exportHeaderLabels[28] ).toBe( 'Postback Status' );
-        expect( exportHeaderLabels[29] ).toBe( 'Postback Error Count' );
-        expect( exportHeaderLabels[30] ).toBe( 'Postback Time' );
-        expect( exportHeaderLabels[31] ).toBe( 'Device Type' );
-        expect( exportHeaderLabels[32] ).toBe( 'Publisher Site User ID' );
-        expect( exportHeaderLabels[33] ).toBe( 'Click Referer' );
-        expect( exportHeaderLabels[34] ).toBe( 'Click URL' );
-        expect( exportHeaderLabels[35] ).toBe( 'Click User Agent' );
-        expect( exportHeaderLabels[36] ).toBe( 'c1' );
-        expect( exportHeaderLabels[37] ).toBe( '2' );
-        expect( exportHeaderLabels[38] ).toBe( 'c3-1' );
-        expect( exportHeaderLabels[39] ).toBe( 'c3-2' );
+        expect( exportHeaderLabels[18] ).toBe( 'Customer Type' );
+        expect( exportHeaderLabels[19] ).toBe( 'Product ID' );
+        expect( exportHeaderLabels[20] ).toBe( 'Product Category ID' );
+        expect( exportHeaderLabels[21] ).toBe( 'Publisher Site ID' );
+        expect( exportHeaderLabels[22] ).toBe( 'Publisher Site Name' );
+        expect( exportHeaderLabels[23] ).toBe( 'Publisher Site Rank' );
+        expect( exportHeaderLabels[24] ).toBe( 'Creative ID' );
+        expect( exportHeaderLabels[25] ).toBe( 'Creative Type' );
+        expect( exportHeaderLabels[26] ).toBe( 'Banner Group ID' );
+        expect( exportHeaderLabels[27] ).toBe( 'Banner Group Name' );
+        expect( exportHeaderLabels[28] ).toBe( 'Banner Size' );
+        expect( exportHeaderLabels[29] ).toBe( 'Postback Status' );
+        expect( exportHeaderLabels[30] ).toBe( 'Postback Error Count' );
+        expect( exportHeaderLabels[31] ).toBe( 'Postback Time' );
+        expect( exportHeaderLabels[32] ).toBe( 'Device Type' );
+        expect( exportHeaderLabels[33] ).toBe( 'Publisher Site User ID' );
+        expect( exportHeaderLabels[34] ).toBe( 'Click Referer' );
+        expect( exportHeaderLabels[35] ).toBe( 'Click URL' );
+        expect( exportHeaderLabels[36] ).toBe( 'Click User Agent' );
+        expect( exportHeaderLabels[37] ).toBe( 'c1' );
+        expect( exportHeaderLabels[38] ).toBe( '2' );
+        expect( exportHeaderLabels[39] ).toBe( 'c3-1' );
+        expect( exportHeaderLabels[40] ).toBe( 'c3-2' );
     } );
 
     it( 'Method flattenParametersOf SHOULD return correct data WHEN called', () => {
         // given
         const parameters1: Item[] = [new Item( 'c1', 'v1' )];
         const parameters3: Item[] = [new Item( 'c3-1', 'v3-1' ), new Item( 'c3-2', 'v3-2' )];
-        const conversion1 = new ConversionReport();
+        const conversion1 = new ConversionReportItem();
         conversion1.conversionId = 1;
         conversion1.parameters = parameters1;
-        const conversion2 = new ConversionReport();
+        const conversion2 = new ConversionReportItem();
         conversion2.conversionId = 2;
-        const conversion3 = new ConversionReport();
+        const conversion3 = new ConversionReportItem();
         conversion3.conversionId = 3;
         conversion3.parameters = parameters3;
 
@@ -456,7 +460,7 @@ describe( 'ConversionReportComponent Test', () => {
 
     it( 'Method convertReportItem SHOULD return the value converted by conversionStatusName WHEN given column name is status', () => {
         // given
-        const conversion = new ConversionReport();
+        const conversion = new ConversionReportItem();
         conversion.status = 'APPROVED';
 
         // when
@@ -468,7 +472,7 @@ describe( 'ConversionReportComponent Test', () => {
 
     it( 'Method convertReportItem SHOULD return the value converted by deviceTypeNames WHEN given column name is deviceType', () => {
         // given
-        const conversion = new ConversionReport();
+        const conversion = new ConversionReportItem();
         conversion.deviceType = 'UNKNOWN';
 
         // when
@@ -480,7 +484,7 @@ describe( 'ConversionReportComponent Test', () => {
 
     it( 'Method convertReportItem SHOULD return conversion data WHEN given column name is not status and deviceType', () => {
         // given
-        const conversion = new ConversionReport();
+        const conversion = new ConversionReportItem();
         conversion.conversionId = 1;
 
         // when
@@ -526,9 +530,15 @@ describe( 'ConversionReportComponent Test', () => {
         setSelectedItems();
         spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
         spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+        const currencyCode = 'IDR';
 
-        const conversionReports: ConversionReport[] = [new ConversionReport(), new ConversionReport()];
-        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.of( conversionReports ) );
+        const conversionReports: ConversionReportItem[] = [new ConversionReportItem(), new ConversionReportItem()];
+        const conversionReportSummary: BaseReport = new BaseReport();
+        const conversionReport: ConversionReport = new ConversionReport();
+        conversionReport.reportItems = conversionReports;
+        conversionReport.summary = conversionReportSummary;
+        conversionReport.currency = currencyCode;
+        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( of( conversionReport ) );
         spyOn( underTest, 'setPage' ).and.stub();
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
 
@@ -537,6 +547,8 @@ describe( 'ConversionReportComponent Test', () => {
 
         // then
         expect( underTest.conversionReports ).toEqual( conversionReports );
+        expect( underTest.summary ).toEqual( conversionReportSummary );
+        expect( underTest.currencyCode ).toEqual( currencyCode );
         expect( underTest.totalItems ).toBe( 2 );
         expect( underTest.setPage ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
@@ -553,10 +565,16 @@ describe( 'ConversionReportComponent Test', () => {
         setSelectedItems();
         spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
         spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+        const currencyCode = 'IDR';
 
-        const conversionReports: ConversionReport[] = [new ConversionReport(), new ConversionReport()];
+        const conversionReports: ConversionReportItem[] = [new ConversionReportItem(), new ConversionReportItem()];
+        const conversionReportSummary: BaseReport = new BaseReport();
+        const conversionReport: ConversionReport = new ConversionReport();
+        conversionReport.reportItems = conversionReports;
+        conversionReport.summary = conversionReportSummary;
+        conversionReport.currency = currencyCode;
         const zoneId = 'Asia/Jakarta';
-        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.of( conversionReports ) );
+        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( of( conversionReport ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'setPage' ).and.stub();
         spyOn( underTest, 'exportConversionReportDataToCSV' ).and.stub();
@@ -567,6 +585,8 @@ describe( 'ConversionReportComponent Test', () => {
 
         // then
         expect( underTest.conversionReports ).toEqual( conversionReports );
+        expect( underTest.summary ).toEqual( conversionReportSummary );
+        expect( underTest.currencyCode ).toEqual( currencyCode );
         expect( underTest.totalItems ).toBe( 2 );
         expect( underTest.setPage ).not.toHaveBeenCalled();
         expect( underTest.exportConversionReportDataToCSV ).toHaveBeenCalled();
@@ -586,7 +606,7 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
         const error = new Error();
         const zoneId = 'Asia/Jakarta';
-        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( error ) );
+        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( throwError( error ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'processError' ).and.callThrough();
 
@@ -612,7 +632,7 @@ describe( 'ConversionReportComponent Test', () => {
         const response = new Response( new ResponseOptions() );
         const zoneId = 'Asia/Jakarta';
         response.status = 404;
-        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( response ) );
+        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( throwError( response ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'processError' ).and.callThrough();
 
@@ -638,7 +658,7 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
         const response = new Response( new ResponseOptions() );
         response.status = 500;
-        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( Observable.throw( response ) );
+        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( throwError( response ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'processError' ).and.callThrough();
 

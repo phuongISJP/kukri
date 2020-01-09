@@ -12,7 +12,7 @@ import {
     postbackParameterTypes,
     postbackParameterTypeValue
 } from '../../../../shared/constants';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 import { LocalizationService } from '../../../../shared/services/common/localization.service';
 import { postbackParameterTypeName } from '../../../../shared/constants/account-settings';
 

@@ -51,6 +51,7 @@ export class SignUpComponent {
     httpsUrlScheme: string = SCHEME_HTTPS;
     isFullSiteUrlValid: boolean = false;
     showPassword: boolean;
+    isShowAllCountries: boolean = true;
 
     constructor( private router: Router,
                  private route: ActivatedRoute,
@@ -148,6 +149,7 @@ export class SignUpComponent {
                     .filter( country => country.code == countryCodeParameter )
                     .map( country => country.code )[ 0 ];
                 this.isCountryParameterCorrect = this.selectedCountryCode !== undefined;
+                this.isShowAllCountries = !this.isCountryParameterCorrect;
             }
             this.setDefaultCountryCode();
             this.trackPublisherRegistrationCampaignLandingPage();
@@ -243,5 +245,17 @@ export class SignUpComponent {
                 this.router.navigate( ['/dashboard'] );
             }
         );
+    }
+
+    getCountries() {
+        if ( this.isShowAllCountries ) {
+            return this.countries;
+        } else {
+            return this.countries.filter( country => country.code == this.selectedCountryCode );
+        }
+    }
+
+    showAllContries() {
+        this.isShowAllCountries = true;
     }
 }

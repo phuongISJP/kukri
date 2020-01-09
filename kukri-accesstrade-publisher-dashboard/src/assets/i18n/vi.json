@@ -83,6 +83,7 @@
   "Publisher Site Name":"Tên Site",
   "Publisher Site URL":"Site URL",
   "Set Password":"Mật khẩu",
+  "Change now":"Đổi ngay",
 
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "Khôi phục tài khoản",
@@ -232,6 +233,7 @@
   "VERIFY": "Mã giao dịch",
   "CONFIRMED_DATE": "Thời gian xác nhận",
   "ACTION_ID": "Mã hành động",
+  "CUSTOMER_TYPE": "Loại khách hàng",
 
   "__SHOW POSTBACK__": "show-postback.component.html",
   "Postback Settings": "Cấu hình của Postback",
@@ -291,6 +293,7 @@
   "Total Amount":"Tổng hoa hồng",
   "WHT":"Thuế khấu trừ",
   "VAT":"Thuế VAT",
+  "Invoice Number":"Mã hóa đơn",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Affiliated Campaigns",
@@ -566,6 +569,87 @@
   "About Us": "Thông tin công ty",
   "Failed to show information.": "Không thể hiển thị thông tin.",
 
+  "Welcome to join us!": "Chào mừng bạn tham gia với chúng tôi!",
+  "The largest affiliate platform in Japan & Southeast Asia": "Hệ thống affiliate lớn nhất tại Nhật bản và Đông Nam Á",
+  "Get started": "Bắt đầu nào",
+
+  "Explore with us!": "Khám phá cùng chúng tôi!",
+  "Let's learn how to start step by step together": "Nào hãy cùng chúng tôi học cách bắt đầu từng bước một nhé",
+  "Try it out": "Hãy thử xem",
+
   "Please confirm your email": "Vui lòng xác thực email của bạn.",
-  "emailVerificationMessage": "<p>Để có thể tiếp tục hợp tác với chúng tôi và được thanh toán đầy đủ hoa hồng cho conversion của bạn, bạn cần phải kích hoạt tài khoản của bạn bằng cách nhấp chuột vào link kích hoạt mà chúng tôi đã gửi vào địa chỉ email mà bạn dùng để đăng ký.</p><p>Nếu bạn chưa nhận được email của chúng tôi, thì hãy nhập chuột vào <a href='{{resendActivationPage}}'>đây</a> để chúng tôi gửi lại cho bạn. Bạn cũng nên kiểm tra hộp email spam hoặc hộp email quảng cáo nếu vẫn không nhận được email từ chúng tôi.</p><p>Và nếu có bất kỳ thắc mắc gì thì hãy nhấp chuột vào <a href='{{supportPage}}'>đây</a> để có thể liên hệ với chúng tôi.</p>"
+  "emailVerificationMessage": "<p>Để có thể tiếp tục hợp tác với chúng tôi và được thanh toán đầy đủ hoa hồng cho conversion của bạn, bạn cần phải kích hoạt tài khoản của bạn bằng cách nhấp chuột vào link kích hoạt mà chúng tôi đã gửi vào địa chỉ email mà bạn dùng để đăng ký.</p><p>Nếu bạn chưa nhận được email của chúng tôi, thì hãy nhập chuột vào <a href='{{resendActivationPage}}'>đây</a> để chúng tôi gửi lại cho bạn. Bạn cũng nên kiểm tra hộp email spam hoặc hộp email quảng cáo nếu vẫn không nhận được email từ chúng tôi.</p><p>Và nếu có bất kỳ thắc mắc gì thì hãy nhấp chuột vào <a href='{{supportPage}}'>đây</a> để có thể liên hệ với chúng tôi.</p>",
+
+  "Question": "Câu hỏi",
+  "How can we contact you?": "Làm thế nào để chúng tôi có thể liên lạc được với bạn?",
+  "What is your website type?": "Website của bạn thuộc thể loại nào?",
+  "How do you get traffic?": "Bạn làm sao để có nhiều traffic?",
+  "How do you generate leads?": "Bạn làm thế nào để tạo ra khách hàng tiềm năng?",
+  "Finish": "Hoàn thành",
+
+  "EMPTY": " ",
+  "BLOG": "Blog",
+  "COUPON": "Phiếu mua hàng",
+  "CASHBACK": "Hoàn tiền",
+  "REWARD_POINT": "Điểm thưởng",
+  "FORUM": "Diễn đàn",
+  "COMMUNITY": "Cộng đồng",
+  "SOCIAL_NETWORK": "Mạng xã hội",
+  "PORTAL": "Cổng thông tin",
+  "SEARCH_ENGINE": "Công cụ tìm kiếm",
+
+  "ORGANIC_SEARCH": "Công cụ tìm kiếm tự nhiên",
+  "PAID_SEARCH": "Công cụ tìm kiếm tính phí",
+  "OTHER_ORGANIC_TRAFFIC": "Lưu lượng truy cập tự nhiên khác",
+  "OTHER_PAID_TRAFFIC": "Công cụ tìm kiếm tính phí khác",
+  "FACEBOOK_PAGE": "Trang trên Facebook",
+  "FACEBOOK_ADS": "Quảng cáo trên Facebook",
+  "YOUTUBE_CHANNEL": "Kênh YouTube",
+  "TWITTER": "Twitter",
+  "INSTAGRAM": "Instagram",
+  "OTHER_SOCIAL_NETWORK": "Mạng xã hội khác",
+  "EMAIL_MARKETING": "Email tiếp thị",
+
+  "PRODUCT_AND_SERVICE_REVIEW": "Đánh giá sản phẩm và dịch vụ",
+  "OTHER_DISCOUNT_INFORMATION": "Thông tin giảm giá khác",
+  "PRICE_COMPARISON": "So sánh giá",
+  "PROMOTION_BANNER": "Banner quảng cáo",
+
+  "Customer Type": "Loại khách hàng",
+
+  "Register a publisher account": "Đăng ký tài khoản publisher",
+  "Answer 4 quick questions": "Trả lời 4 câu hỏi nhanh",
+  "Apply a campaign": "Đăng ký 1 campaign",
+  "Get an affiliate link": "Lấy 1 affiate link",
+  "Do you want to skip onboarding guides?": "có phải muốn bỏ qua các bước hướng dẫn không?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>",
+
+  "Tap menu icon": "Nhấn vào biếu tượng Menu.",
+  "Tap CAMPAIGNS": "Nhấn vào \"Chiến dịch\".",
+  "Tap Recommended": "Nhấn vào \"Đề xuất\".",
+  "Tap the logo of a campaign": "Nhấn vào logo của campaign.",
+  "Tap Affiliated Campaign.":"Nhấn vào \"Affiliated Campaign\".",
+  "Tap the logo of the affiliated campaign.":"Nhấn vào logo của campaign đã đăng kí.",
+  "Tap Quick Link icon.": "Nhấn biểu tượng \"Link Nhanh\".",
+  "Tap Copy button.": "Nhấn nút \"Sao Chép\".",
+  "Confirm campaign details and tap the button to apply": "Xác nhận thông tin của campaign và nhấn nút Đăng ký",
+  "Tap yes if you have read and accepted all promotion conditions": "Nhấn \"Có\" nếu bạn đã đọc và chấp nhận tất cả điều kiện của campaign",
+
+  "Click CAMPAIGNS": "Nhấp vào \"Chiến dịch\".",
+  "Click Recommended": "Nhấp vào \"Đề xuất\".",
+  "Click the logo of a campaign": "Nhấp vào logo của campaign.",
+  "Click Affiliated Campaign.":"Nhấp vào \"Affiliated Campaign\".",
+  "Click the logo of the affiliated campaign.":"Nhấp vào logo của campaign đã đăng kí.",
+  "Click Quick Link icon.": "Nhấp biểu tượng \"Link Nhanh\".",
+  "Click Copy button.": "Nhấp biểu tượng \"Sao Chép\".",
+  "Confirm campaign details and Click the button to apply": "Xác nhận thông tin của campaign và nhấp nút Đăng ký",
+  "Click yes if you have read and accepted all promotion conditions": "Nhấp \"Có\" nếu bạn đã đọc và chấp nhận tất cả điều kiện của campaign",
+
+  "Congratulations! You have been affiliated with your first campaign": "Chúc mừng! Bạn đã được liên kết với campaign đầu tiên",
+  
+  "You got the affiliate link to promote the campaign on your website.": "Bạn đã nhận được đường dẫn của Affiliate để triển khai trên website của bạn.",
+  "Please add it to your site and lead site visitors to click and purchase on merchant site.":"Hãy gắn nó vào trang của bạn để dẫn khách truy cập đến trang và mua hàng của merchant.",
+  "Congratulations!": "Chúc mừng!",
+  
+  "Traffic": "Lưu lượng truy cập",
+  "Lead Generation": "Loại hình thu hút"
 }

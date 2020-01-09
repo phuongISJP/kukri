@@ -1,16 +1,18 @@
 import { Component } from '@angular/core';
 
-import { siteStatus, localStorageName } from "../shared/constants";
+import { localStorageName, siteStatus, onboardingStatus } from "../shared/constants";
 import { Site } from "../shared/models";
-import { AuthService, SiteService } from '../shared/services';
+import { AuthService, ErrorLogService, SiteService, PublisherAccountService , LocalStorageService} from '../shared/services';
 import { CustomNavigationExpansion } from '../shared/assets/scripts/customized/custom-navigation-expansion';
+import { Router } from '@angular/router';
+import { TutorialContainingPageBaseComponent } from "./tutorial-containing-page-base/tutorial-containing-page-base.component";
 
 @Component( {
     selector: 'body',
     templateUrl: 'dashboard.component.html'
 })
 
-export class DashboardComponent {
+export class DashboardComponent extends TutorialContainingPageBaseComponent {
 
     isLoading: boolean;
     isFailed: boolean;
@@ -19,25 +21,38 @@ export class DashboardComponent {
 
     constructor(
         private siteService: SiteService,
-        private authService: AuthService) {
+        private authService: AuthService,
+        private errorLogService: ErrorLogService,
+        private publisherAccountService: PublisherAccountService,
+        private router: Router,
+        protected localStorageService: LocalStorageService) {
+        super(localStorageService);
     }
 
     ngOnInit() {
-        new CustomNavigationExpansion();
-        localStorage[localStorageName.canShowNoActiveSitePopup] = Number(true);
+        this.checkOnboardingStatus();
+        this.initiateCustomNavigationExpansion();
+        localStorage[localStorageName.canShowNoActiveSitePopup] = Number( true );
+        this.errorLogService.commitAvailableErrorLog();
         if ( this.siteService.getCurrentSiteId() ) {
             this.hasApprovedSite = true;
             this.isLoading = false;
-            return;
+        } else {
+            this.setCurrentSite();
         }
+        this.endApplyCampaignTutorial();
+    }
 
+    setCurrentSite() {
         this.siteService.listSites().subscribe(
             ( sites: Site[] ) => {
-                if (sites != null) {
+                if ( sites != null ) {
                     for ( let i: number = 0; i < sites.length; i++ ) {
                         if ( sites[i].status == siteStatus.approved ) {
                             this.siteService.setCurrentSiteId( sites[i].id );
                             this.hasApprovedSite = true;
+                            this.isLoading = false;
+                            return;
                         }
                     }
                 }
@@ -59,6 +74,45 @@ export class DashboardComponent {
         if ( !event.target.hasAttribute( 'data-toggle' ) &&
             !event.target.parentNode.hasAttribute( 'data-toggle' ) ) {
             this.isNavigationExpanded = !this.isNavigationExpanded;
+        }
+    }
+
+    initiateCustomNavigationExpansion() {
+        new CustomNavigationExpansion();
+    }
+
+    checkOnboardingStatus() {
+        this.publisherAccountService.getOnboardingStatus().subscribe(
+            ( currentOnboardingStatus ) => {
+                if ( currentOnboardingStatus == onboardingStatus.joinUs ) {
+                    this.router.navigate( ['/dashboard/welcome-messages/join-us'] );
+                } else if ( currentOnboardingStatus == onboardingStatus.exploreWithUs ) {
+                    this.router.navigate( ['/dashboard/welcome-messages/explore-with-us'] );
+                }
+            }
+        );
+    }
+
+    ngDoCheck() {
+        if ( this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapMenuIcon] ) {
+            this.doSwitchTutorial();
+        }
+        else if ( !this.isSmartPhone() &&
+            this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapCampaigns] ) {
+            this.doSwitchTutorial();
+       }
+    }
+
+    nextStepTutorial(event: {} = {}) {
+        let step: string;
+        if (this.localStorageService.getBooleanItem('isGetAffiliateLinkTutorial')) {
+            step = this.tutorialStep[this.tutorialStep.tapAffiliated];
+        } else {
+            step = this.tutorialStep[this.tutorialStep.tapRecommended];
+        }
+        this.goToStep(step, event);
+        if (this.isTutorialAvailable(step)) {
+            this.localStorageService.removeItem('isGetAffiliateLinkTutorial');
         }
     }
 }

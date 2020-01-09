@@ -1,0 +1,189 @@
+import { inject, TestBed } from "@angular/core/testing";
+import { AuthService, ErrorLogService, SiteService, PublisherAccountService, LocalStorageService} from "../../app/shared/services";
+import { DashboardComponent } from "../../app/dashboard/dashboard.component";
+import { Site } from "../../app/shared/models/account-settings/site.model";
+import { Observable } from "rxjs/Observable";
+import { Router } from '@angular/router';
+
+class MockAuthService {
+}
+
+class MockLocalStorageService {
+}
+
+class MockSiteService {
+
+    listSites() {
+    }
+
+    getCurrentSiteId() {
+    }
+
+    setCurrentSiteId() {
+    }
+}
+
+class MockErrorLogService {
+    commitAvailableErrorLog() {
+    }
+}
+
+class MockPublisherAccountService {
+    getOnboardingStatus(): Observable<String> {
+        return null;
+    }
+}
+
+describe( 'Test DashboardComponent: ', () => {
+    let underTest: DashboardComponent;
+    let mockAuthService: MockAuthService = new MockAuthService();
+    let mockSiteService: MockSiteService = new MockSiteService();
+    let mockErrorLogService: MockErrorLogService = new MockErrorLogService();
+    let mockRouter;
+    const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
+    const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
+    beforeEach( () => {
+        mockRouter = {
+            navigate: jasmine.createSpy( 'navigate' ),
+        };
+
+        TestBed.configureTestingModule( {
+            providers: [
+                { provide: AuthService, useValue: mockAuthService },
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: ErrorLogService, useValue: mockErrorLogService },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService},
+                { provide: Router, useValue: mockRouter },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
+            ]
+        } );
+    } );
+
+    beforeEach( inject( [AuthService, SiteService, ErrorLogService, PublisherAccountService, Router],
+        ( authService: AuthService, siteService: SiteService, errorLogService: ErrorLogService, publisherAccountService: PublisherAccountService, router: Router , localStorageService: LocalStorageService) => {
+            underTest = new DashboardComponent( siteService, authService, errorLogService, publisherAccountService, router , localStorageService);
+        } ) );
+
+    it( 'Method ngOnInit SHOULD call correct methods and not call setCurrentSite WHEN current site id is not empty', () => {
+        // given
+        spyOn( mockErrorLogService, 'commitAvailableErrorLog' ).and.stub();
+        spyOn( underTest, 'initiateCustomNavigationExpansion' ).and.stub();
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( 123 );
+        spyOn( underTest, 'setCurrentSite' ).and.stub();
+        spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
+        spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( mockErrorLogService.commitAvailableErrorLog ).toHaveBeenCalled();
+        expect( underTest.initiateCustomNavigationExpansion ).toHaveBeenCalled();
+        expect( underTest.setCurrentSite ).not.toHaveBeenCalled();
+        expect( underTest.hasApprovedSite ).toBeTruthy();
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
+        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
+    } );
+
+    it( 'Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
+        // given
+        spyOn( mockErrorLogService, 'commitAvailableErrorLog' ).and.stub();
+        spyOn( underTest, 'initiateCustomNavigationExpansion' ).and.stub();
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( '' );
+        spyOn( underTest, 'setCurrentSite' ).and.stub();
+        spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
+        spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( mockErrorLogService.commitAvailableErrorLog ).toHaveBeenCalled();
+        expect( underTest.initiateCustomNavigationExpansion ).toHaveBeenCalled();
+        expect( underTest.setCurrentSite ).toHaveBeenCalled();
+        expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
+        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
+    } );
+
+    it( 'Method setCurrentSite SHOULD call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is not empty', () => {
+        // given
+        let site1: Site = new Site();
+        site1.id = 1;
+        site1.name = 'REVIEWING';
+        let site2: Site = new Site();
+        site2.id = 2;
+        site2.name = 'site 2';
+        site2.status = 'APPROVED';
+        let site3: Site = new Site();
+        site3.id = 3;
+        site3.name = 'site 3';
+        site3.status = 'APPROVED';
+
+        const sites: Site[] = [site1, site2, site3];
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+
+        // when
+        underTest.setCurrentSite();
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledTimes( 1 );
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( 2 );
+        expect( underTest.hasApprovedSite ).toBeTruthy();
+        expect( underTest.isLoading ).toBeFalsy();
+    } );
+
+    it( 'Method setCurrentSite SHOULD not call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is empty', () => {
+        // given
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( [] ) );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+
+        // when
+        underTest.setCurrentSite();
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).not.toHaveBeenCalled();
+        expect( underTest.hasApprovedSite ).toBeFalsy();
+        expect( underTest.isLoading ).toBeFalsy();
+    } );
+
+    it( 'Method setCurrentSite SHOULD not call setCurrentSiteId and set correct other variables WHEN get listSites failed', () => {
+        // given
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.throw( new Error ) );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+
+        // when
+        underTest.setCurrentSite();
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).not.toHaveBeenCalled();
+        expect( underTest.hasApprovedSite ).toBeFalsy();
+        expect( underTest.isLoading ).toBeFalsy();
+    } );
+
+    it( 'Method checkOnboardingStatus SHOULD navigate to join us page WHEN onboarding status is join us', () => {
+        // given
+        const joinUs: string = 'JOIN_US';
+        const nextPage = '/dashboard/welcome-messages/join-us';
+        spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( joinUs ) );
+
+        // when
+        underTest.checkOnboardingStatus();
+
+        // then
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( [nextPage] );
+    } );
+
+    it( 'Method checkOnboardingStatus SHOULD navigate to explore with us page WHEN onboarding status is explore with us', () => {
+        // given
+        const exploreWithUs: string = 'EXPLORE_WITH_US';
+        const nextPage = '/dashboard/welcome-messages/explore-with-us';
+        spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( exploreWithUs ) );
+
+        // when
+        underTest.checkOnboardingStatus();
+
+        // then
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( [nextPage] );
+    } );
+} );

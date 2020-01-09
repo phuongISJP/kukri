@@ -193,3 +193,15 @@
 .d-inline-block {
   display: inline-block;
 }
+
+.bg-white {
+    background-color: white !important;
+}
+
+.max-index {
+    z-index: 9999;
+}
+
+.position-abs {
+  position: absolute !important;
+}

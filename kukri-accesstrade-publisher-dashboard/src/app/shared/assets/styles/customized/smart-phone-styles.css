@@ -8,6 +8,24 @@
     overflow-y: scroll;
   }
 
+  .modal-fullscreen-xs .page {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0 !important;
+  }
+
+  .modal-fullscreen-xs .page-auth .auth-container {
+    max-width: 100%;
+  }
+
+  .modal-fullscreen-xs .page .auth-container {
+    width: 100%;
+    height: 100%;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
   .w47-xs {
     width: 47%;
   }
@@ -136,5 +154,17 @@
   .icon-text > a, .icon-text > label {
     display: block;
     max-width: none;
+  }
+
+  .large {
+    font-size: large;
+  }
+
+  .padding-top-3px {
+    padding-top: 3px;
+  }
+
+  .button-5px-6px {
+    padding: 5px 6px;
   }
 }

@@ -1,13 +1,18 @@
 import {
     CampaignTabService,
-    CountryService
+    CountryService,
+    LocalStorageService
 } from '../../../../shared/services';
+import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base/tutorial-containing-page-base.component";
 
-export class CampaignSearchBaseComponent {
+export class CampaignSearchBaseComponent extends TutorialContainingPageBaseComponent {
     currencyCode: string;
     noImagePath = 'assets/images/no-image.png';
 
-    constructor( protected campaignTabService: CampaignTabService, protected countryService: CountryService ) {
+    constructor( protected campaignTabService: CampaignTabService, 
+            protected countryService: CountryService , 
+            protected localStorageService: LocalStorageService) {
+        super(localStorageService);
     }
 
     ngOnInit() { };

@@ -22,7 +22,19 @@
                 <div class="form-group display-only">
                     <label class="col-md-2 control-label">{{"Type" | translate}}</label>
                     <div class="col-md-4 control-label">
-                        <p class="text-left">{{site.type}}</p>
+                        <p *ngIf="site.type != 'EMPTY'" class="text-left">{{site.type | translate}}</p>
+                    </div>
+                </div>
+                <div class="form-group display-only">
+                    <label class="col-md-2 control-label">{{"Traffic" | translate}}</label>
+                    <div class="col-md-4 control-label">
+                        <p *ngIf="site.traffic != 'EMPTY'" class="text-left">{{site.traffic | translate}}</p>
+                    </div>
+                </div>
+                <div class="form-group display-only">
+                    <label class="col-md-2 control-label">{{"Lead Generation" | translate}}</label>
+                    <div class="col-md-4 control-label">
+                        <p *ngIf="site.leadGeneration != 'EMPTY'" class="text-left">{{site.leadGeneration | translate}}</p>
                     </div>
                 </div>
                 <div class="form-group display-only">
@@ -40,7 +52,7 @@
                 <div class="form-group display-only">
                     <div class="col-md-6 control-label">
                         <button class="btn btn-primary" type="button" routerLink="/dashboard/account-settings/sites/list">{{"Back" | translate}}</button>
-                        <button class="btn btn-success" type="button" [routerLink]="['/dashboard/account-settings/sites/edit', site.id]">{{"Edit" | translate}}</button>
+                        <button class="btn btn-success ml5" type="button" [routerLink]="['/dashboard/account-settings/sites/edit', site.id]">{{"Edit" | translate}}</button>
                     </div>
                 </div>
             </form>

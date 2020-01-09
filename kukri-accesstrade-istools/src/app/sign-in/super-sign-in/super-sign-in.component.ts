@@ -36,7 +36,6 @@ export class SuperSignInComponent {
                 }
             );
         } catch ( e ) {
-            console.log( e );
             this.showErrorMessagePopup();
         }
     }

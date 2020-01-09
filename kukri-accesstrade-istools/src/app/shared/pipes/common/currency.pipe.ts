@@ -1,5 +1,4 @@
 import { Pipe, PipeTransform, Injectable } from '@angular/core';
-import { env } from '../../../../environments/environment';
 
 /**
  * Append currency code according to env.

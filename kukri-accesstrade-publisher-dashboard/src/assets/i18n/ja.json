@@ -83,6 +83,7 @@
   "Publisher Site Name":"サイト名",
   "Publisher Site URL":"サイトURL",
   "Set Password":"パスワード",
+  "Change now":"今すぐ変更",
 
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "アカウント再設定",
@@ -244,6 +245,7 @@
   "VERIFY": "トランザクションID",
   "CONFIRMED_DATE": "確定日時",
   "ACTION_ID": "アクションID",
+  "CUSTOMER_TYPE": "顧客タイプ",
 
   "__SHOW SITE__": "show-site.component.html",
   "Category": "カテゴリ",
@@ -291,6 +293,7 @@
   "Total Amount":"合計金額",
   "WHT":"源泉徴収税",
   "VAT":"付加価値税",
+  "Invoice Number":"請求書番号",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "提携済み",
@@ -565,6 +568,87 @@
   "About Us": "会社情報",
   "Failed to show information.": "情報を表示できませんでした。",
 
+  "Welcome to join us!": "ようこそ！",
+  "The largest affiliate platform in Japan & Southeast Asia": "日本と東南アジア最大のアフィリエイトプラットフォーム",
+  "Get started": "今すぐ始める",
+
+  "Explore with us!": "私達と一緒に探検しましょう！",
+  "Let's learn how to start step by step together": "始め方を一緒に一つ一つ学んで行きましょう",
+  "Try it out": "やってみましょう",
+
   "Please confirm your email": "認証メールをご確認ください。",
-  "emailVerificationMessage": "<p>引き続きACCESSTRADEをお使い頂き、成果報酬の支払いをご希望の場合メールアドレスへお送りしたメールのアクティベーションリンクをクリックしてアカウントをアクティベートする必要があります。</p><p>メールを受信されていない場合は、<a href='{{resendActivationPage}}'>こちら</a>をクリックして再送信してください。また、メールが受信トレイに見つからない場合は、スパムフォルダーをご確認ください。</p><p>ご質問がある場合は、<a href='{{supportPage}}'>こちら</a>をクリックしてお問い合わせください。</p>"
+  "emailVerificationMessage": "<p>引き続きACCESSTRADEをお使い頂き、成果報酬の支払いをご希望の場合メールアドレスへお送りしたメールのアクティベーションリンクをクリックしてアカウントをアクティベートする必要があります。</p><p>メールを受信されていない場合は、<a href='{{resendActivationPage}}'>こちら</a>をクリックして再送信してください。また、メールが受信トレイに見つからない場合は、スパムフォルダーをご確認ください。</p><p>ご質問がある場合は、<a href='{{supportPage}}'>こちら</a>をクリックしてお問い合わせください。</p>",
+
+  "Question": "質問",
+  "How can we contact you?": "あなたへの連絡方法は？",
+  "What is your website type?": "どのようなウェブサイトですか？",
+  "How do you get traffic?": "どのようにトラフィックを得ていますか？",
+  "How do you generate leads?": "どのようにサイトへ流入していますか？",
+  "Finish": "終了",
+
+  "EMPTY": " ",
+  "BLOG": "ブログ",
+  "COUPON": "クーポン",
+  "CASHBACK": "キャッシュバック",
+  "REWARD_POINT": "ポイント還元",
+  "FORUM": "フォーラム",
+  "COMMUNITY": "コミュニティー",
+  "SOCIAL_NETWORK": "ソーシャルネットワーク",
+  "PORTAL": "ポータル",
+  "SEARCH_ENGINE": "検索エンジン",
+
+  "ORGANIC_SEARCH": "オーガニック検索",
+  "PAID_SEARCH": "有料検索",
+  "OTHER_ORGANIC_TRAFFIC": "オーガニック検索（その他）",
+  "OTHER_PAID_TRAFFIC": "有料検索（その他）",
+  "FACEBOOK_PAGE": "フェイスブックページ",
+  "FACEBOOK_ADS": "フェイスブック広告",
+  "YOUTUBE_CHANNEL": "ユーチューブチャンネル",
+  "TWITTER": "ツイッター",
+  "INSTAGRAM": "インスタグラム",
+  "OTHER_SOCIAL_NETWORK": "ソーシャルネットワーク（その他）",
+  "EMAIL_MARKETING": "メールマーケティング",
+
+  "PRODUCT_AND_SERVICE_REVIEW": "商品やサービスのレビュー",
+  "OTHER_DISCOUNT_INFORMATION": "割引情報（その他）",
+  "PRICE_COMPARISON": "価格比較",
+  "PROMOTION_BANNER": "プロモーションバナー",
+
+  "Customer Type": "顧客タイプ",
+
+  "Register a publisher account": "パートナーアカウントを登録して下さい",
+  "Answer 4 quick questions": "4つの簡単な質問にお答え下さい",
+  "Apply a campaign": "キャンペーンに申請して下さい",
+  "Get an affiliate link": "アフィリエイトリンクを取得して下さい",
+  "Do you want to skip onboarding guides?": "オンボーディングガイドをスキップしますか？<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>",
+
+  "Tap menu icon": "メニューアイコンをタップして下さい",
+  "Tap CAMPAIGNS": "\"キャンペーン\"をタップして下さい",
+  "Tap Recommended": "\"おすすめ\"をタップして下さい",
+  "Tap the logo of a campaign": "キャンペーンのロゴをタップして下さい",
+  "Tap Affiliated Campaign.":"をタップして下さい \"提携済み\"。",
+  "Tap the logo of the affiliated campaign.":"キャンペーンのロゴをタップして下さい",
+  "Tap Quick Link icon.":"\"Quick Link\"をタップして下さい。",
+  "Tap Copy button.":"\"Copy\"ボタンをタップして下さい。",
+  "Confirm campaign details and tap the button to apply": "キャンペーンの詳細を確認し、申請のボタンをタップして下さい",
+  "Tap yes if you have read and accepted all promotion conditions": "ロモーション条件を読み、了承する場合は、\"yes\"をタップして下さい",
+
+  "Click CAMPAIGNS": "\"キャンペーン\"をクリックして下さい",
+  "Click Recommended": "\"おすすめ\"をクリックして下さい",
+  "Click the logo of a campaign": "キャンペーンのロゴをクリックして下さい",
+  "Click Affiliated Campaign.":"をクリックして下さい \"提携済み\"。",
+  "Click the logo of the affiliated campaign.":"キャンペーンのロゴをクリックして下さい",
+  "Click Quick Link icon.":"\"Quick Link\"をクリックして下さい。",
+  "Click Copy button.":"\"Copy\"ボタンをクリックして下さい。",
+  "Confirm campaign details and Click the button to apply": "キャンペーンの詳細を確認し、申請のボタンをクリックして下さい",
+  "Click yes if you have read and accepted all promotion conditions": "プロモーション条件を読み、了承する場合は、\"yes\"をクリックして下さい",
+
+  "Congratulations! You have been affiliated with your first campaign": "おめでとうございます！最初のキャンペーンに参加されました",
+
+  "You got the affiliate link to promote the campaign on your website.": "キャンペーンをプロモートする為のアフィリエイトリンクを取得しました。",
+  "Please add it to your site and lead site visitors to click and purchase on merchant site.":"それをサイトに追加し、サイト訪問者がマーチャントサイトで購入するよう導いて下さい。",
+  "Congratulations!": "おめでとうございます!",
+  
+  "Traffic": "トラフィック",
+  "Lead Generation": "リードジェネレーション"
 }

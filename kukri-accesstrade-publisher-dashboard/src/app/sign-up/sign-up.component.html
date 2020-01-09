@@ -30,15 +30,16 @@
                 <a routerLink="/sign-in/forgot-password">{{"Reset now" | translate}}</a>
               </div>
               <div class="form-group form-group-lg">
-                <div *ngIf="isCountrySelectionEnabled && !isCountryParameterCorrect">
+                <div *ngIf="isCountrySelectionEnabled">
                   <div>
                       {{"Our team in the selected country will support you in starting affiliate marketing. Looking for other countries?" | translate}}
-                    <a href="https://accesstrade.global/#country" target="_blank">{{"Check now" | translate}}</a>
+                    <a *ngIf="!isCountryParameterCorrect" href="https://accesstrade.global/#country" target="_blank">{{"Check now" | translate}}</a>
+                    <a *ngIf="isCountryParameterCorrect" href="javascript:void(0)" (click)="showAllContries()">{{"Change now" | translate}}</a>
                   </div>
                   <label class="control-label">{{"Country" | translate}}</label>
                   <div>
                     <div class="ui-radio ui-radio-success text-left">
-                      <label class="btn-block" *ngFor="let country of countries">
+                      <label class="btn-block" *ngFor="let country of getCountries()">
                         <input type="radio" name="country" value="{{country.code}}" [(ngModel)]="selectedCountryCode">
                         <span>{{country.name | translate}}</span>
                       </label>
@@ -62,8 +63,8 @@
                     </ul>
                   </div>
                   <div class = "col-xs-8 pdl0">
-                    <input type="text" [class.ng-invalid]="siteUrlValidation.errors?.required || fullSiteUrlValidation.errors?.url" class="form-control" name="siteUrl" [(ngModel)]="siteUrl" (keyup)="updateSiteUrl()" (change)="updateSiteUrl()" (blur)="setValidFullSiteUrl(!fullSiteUrlValidation.errors?.url); updateSiteName();" #siteUrlValidation="ngModel" required>
-                    <input type="url" class="hidden form-control" name="fullSiteUrl" [(ngModel)]="fullSiteUrl" #fullSiteUrlValidation="ngModel" url>
+                    <input type="text" [class.ng-invalid]="siteUrlValidation.errors?.required || fullSiteUrlValidation.errors?.url" class="form-control" name="siteUrl" [(ngModel)]="siteUrl" (keyup)="updateSiteUrl()" (change)="updateSiteUrl()" (blur)="setValidFullSiteUrl(!fullSiteUrlValidation.errors); updateSiteName();" #siteUrlValidation="ngModel" required>
+                    <input type="url" class="hidden form-control" name="fullSiteUrl" [(ngModel)]="fullSiteUrl" #fullSiteUrlValidation="ngModel" url required>
                   </div>
                 </div>
                 <p *ngIf="siteUrlValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
@@ -102,15 +103,16 @@
                 <a routerLink="/sign-in/forgot-password">{{"Reset now" | translate}}</a>
               </div>
               <div class="form-group form-group-lg">
-                  <div *ngIf="isCountrySelectionEnabled && !isCountryParameterCorrect">
+                  <div *ngIf="isCountrySelectionEnabled">
                     <div>
                       {{"Our team in the selected country will support you in starting affiliate marketing. Looking for other countries?" | translate}}
-                      <a href="https://accesstrade.global/#country" target="_blank">{{"Check now" | translate}}</a>
+                      <a *ngIf="!isCountryParameterCorrect" href="https://accesstrade.global/#country" target="_blank">{{"Check now" | translate}}</a>
+                      <a *ngIf="isCountryParameterCorrect" href="javascript:void(0)" (click)="showAllContries()">{{"Change now" | translate}}</a>
                     </div>
                     <label class="control-label">{{"Country" | translate}}</label>
                     <div>
                       <div class="ui-radio ui-radio-success text-left">
-                        <label class="btn-block" *ngFor="let country of countries">
+                        <label class="btn-block" *ngFor="let country of getCountries()">
                           <input type="radio" name="country" value="{{country.code}}" [(ngModel)]="selectedCountryCode">
                           <span>{{country.name | translate}}</span>
                         </label>
@@ -137,8 +139,8 @@
                     </ul>
                   </div>
                   <div class = "col-xs-8 pdl0">
-                    <input type="text" class="form-control" [class.ng-invalid]="siteUrlValidation.errors?.required || fullSiteUrlValidation.errors?.url" name="siteUrl" [(ngModel)]="siteUrl" (keyup)="updateSiteUrl()" (blur)="setValidFullSiteUrl(!fullSiteUrlValidation.errors?.url); updateSiteName();" #siteUrlValidation="ngModel" required>
-                    <input type="url" class="hidden form-control" name="fullSiteUrl" [(ngModel)]="fullSiteUrl" #fullSiteUrlValidation="ngModel" url>
+                    <input type="text" class="form-control" [class.ng-invalid]="siteUrlValidation.errors?.required || fullSiteUrlValidation.errors?.url" name="siteUrl" [(ngModel)]="siteUrl" (keyup)="updateSiteUrl()" (blur)="setValidFullSiteUrl(!fullSiteUrlValidation.errors); updateSiteName();" #siteUrlValidation="ngModel" required>
+                    <input type="url" class="hidden form-control" name="fullSiteUrl" [(ngModel)]="fullSiteUrl" #fullSiteUrlValidation="ngModel" url required>
                   </div>
                 </div>
                 <p *ngIf="siteUrlValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>

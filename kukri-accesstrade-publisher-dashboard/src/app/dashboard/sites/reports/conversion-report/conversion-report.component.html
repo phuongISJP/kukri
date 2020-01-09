@@ -10,7 +10,7 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Date Type" | translate}}</label>
                         <div class="col-md-4 control-label">
-                            <div class="ui-radio ui-radio-success text-left">
+                            <div class="ui-radio ui-radio-success text-left" (change)="setRangePicker()">
                                 <label class="ui-radio-inline"> 
                                   <input type="radio" name="selectedPeriodBase" value="{{periodBase.conversionDate}}" [(ngModel)]="conditions.selectedPeriodBase">
                                   <span>{{"Conversion Date" | translate}}</span>
@@ -19,11 +19,15 @@
                                   <input type="radio" name="selectedPeriodBase" (click)="changePendingStatusToAll()" value="{{periodBase.confirmationDate}}" [(ngModel)]="conditions.selectedPeriodBase">
                                   <span>{{"Confirmation Date" | translate}}</span>
                                 </label>
+                                <label class="ui-radio-inline">
+                                    <input type="radio" name="selectedPeriodBase" (click)="changeStatusToApproved()" value="{{periodBase.paidMonth}}" [(ngModel)]="conditions.selectedPeriodBase">
+                                    <span>{{"Paid Month" | translate}}</span>
+                                </label>
                             </div>
                         </div>
                         <label class="col-md-1 control-label">{{"Period" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" readonly="readonly" />
+                            <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" (blur)="refreshPickerRangeValue()" readonly="readonly" />
                         </div>
                     </div>
                 </div>
@@ -36,7 +40,7 @@
                         <label class="col-md-2 control-label">{{"Conversion Status" | translate}}</label>
                         <div class="col-md-4 control-label">
                           <div class="ui-radio ui-radio-success text-left">
-                              <label class="ui-radio-inline">
+                              <label class="ui-radio-inline" *ngIf="periodBase.paidMonth != conditions.selectedPeriodBase" >
                                   <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.all}}" [(ngModel)]="conditions.selectedConversionStatus">
                                   <span>{{"ALL" | translate}}</span>
                               </label>
@@ -48,14 +52,48 @@
                               <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.pending}}" [(ngModel)]="conditions.selectedConversionStatus">
                               <span>{{"PENDING" | translate}}</span>
                             </label>
-                            <label class="ui-radio-inline">
+                            <label class="ui-radio-inline" *ngIf="periodBase.paidMonth != conditions.selectedPeriodBase">
                               <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.rejected}}" [(ngModel)]="conditions.selectedConversionStatus">
                               <span>{{"REJECTED" | translate}}</span>
                             </label>
                           </div>
                         </div>
-                        <div class="col-md-1 control-label mt20-xs">
+                        <div class="col-xs-12 mt20 no-padding" *ngIf="conditions.selectedPeriodBase == periodBase.paidMonth">
+                            <label class="col-md-1 control-label">{{"Invoice Number" | translate}}</label>
+                            <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                                <input type="text" autocomplete="off" spellcheck="false" class="form-control" name="invoiceNumber" [(ngModel)]="conditions.invoiceNumber"/>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-md-10 control-label mt20-xs text-right">
                             <button class="btn btn-success w100-xs" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6" *ngIf="totalConversionsCount">
+                        <div class="panel panel-default mb20 mini-box panel-hovered">
+                            <div class="panel-body">
+                                <div class="clearfix">
+                                    <div class="info left">
+                                        <h4 class="mt0 text-success text-bold">{{totalConversionsCount}}</h4>
+                                        <h5 class="text-light mb0">Conversions</h5>
+                                    </div>
+                                    <div class="right ion ion-android-checkmark-circle icon icon-success"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6" *ngIf="totalConversionsCount">
+                        <div class="panel panel-default mb20 mini-box panel-hovered">
+                            <div class="panel-body">
+                                <div class="clearfix">
+                                    <div class="info left">
+                                        <h4 class="mt0 text-primary text-bold">{{totalReward | currency : currencyCode }}</h4>
+                                        <h5 class="text-light mb0">Reward</h5>
+                                    </div>
+                                    <div class="right ion ion-cash icon icon-primary"></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -66,7 +104,7 @@
                 <ul class="list-unstyled right-elems ng-scope label-inline-block ">
                     <li  class="floating-sidebar dropdown">
                         <button title="Change language" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="btn dropdown-toggle">
-                            {{"Page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentPageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
+                            {{"Page size" | translate}}: <span class="text" aria-haspopup="true" aria-expanded="true"> {{currentPageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
                         </button>
                         <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"  >
                             <li>
@@ -90,6 +128,7 @@
                   <th class="text-left"></th>
                   <th class="text-left">{{"Campaign" | translate}}</th>
                   <th class="text-left">{{"Transaction ID" | translate}}</th>
+                  <th class="text-left">{{"Customer Type" | translate}}</th>
                   <th class="text-left">{{"Click Time" | translate}}</th>
                   <th class="text-left">{{"Conversion Time" | translate}}</th>
                   <th class="text-left">{{"Confirmation Time" | translate}}</th>
@@ -106,6 +145,7 @@
                     </td>
                     <td class="text-left">{{conversionReport.campaignName}}</td>
                     <td class="text-left">{{conversionReport.verificationId}}</td>
+                    <td class="text-left">{{conversionReport.customerType}}</td>
                     <td class="text-left">{{conversionReport.clickTime}}</td>
                     <td class="text-left">{{conversionReport.conversionTime}}</td>
                     <td class="text-left">{{conversionReport.confirmationTime}}</td>
@@ -115,23 +155,24 @@
                     </td>
                   </tr>
                   <tr *ngIf="conversionReport.products.length > 0 && selectedConversionIndex == indexPrefix + conversionIndex">
-                    <td colspan="8">
+                    <td colspan="9">
                       <table class="table table-striped table-condensed table-bordered">
-                        <tr class="bg-info">
-                          <th class="text-left">{{"Category ID" | translate}}</th>
-                          <th class="text-left">{{"Product ID" | translate}}</th>
-                          <th class="text-left">{{"Quantity" | translate}}</th>
-                          <th class="text-left">{{"Unit Price" | translate}}</th>
-                          <th class="text-left">{{"Reward" | translate}}</th>
-                        </tr>
-                        <tr *ngFor="let product of conversionReport.products">
-                          <td class="text-left">{{product.categoryId}}</td>
-                          <td class="text-left">{{product.id}}</td>
-                          <td class="text-right">{{product.quantity}}</td>
-                          <td class="text-right">{{product.unitPrice | thousandsSeparator}}</td>
-                          <td class="text-right">{{product.reward | thousandsSeparator}}</td>
-                        </tr>
-
+                        <tbody>
+                          <tr class="bg-info">
+                            <th class="text-left">{{"Category ID" | translate}}</th>
+                            <th class="text-left">{{"Product ID" | translate}}</th>
+                            <th class="text-left">{{"Quantity" | translate}}</th>
+                            <th class="text-left">{{"Unit Price" | translate}}</th>
+                            <th class="text-left">{{"Reward" | translate}}</th>
+                          </tr>
+                          <tr *ngFor="let product of conversionReport.products">
+                            <td class="text-left">{{product.categoryId}}</td>
+                            <td class="text-left">{{product.id}}</td>
+                            <td class="text-right">{{product.quantity}}</td>
+                            <td class="text-right">{{product.unitPrice | thousandsSeparator}}</td>
+                            <td class="text-right">{{product.reward | thousandsSeparator}}</td>
+                          </tr>
+                        </tbody>
                       </table>
                     </td>
                   </tr>
@@ -139,7 +180,7 @@
               </tbody>
               <tr >
                   <td colspan="8">
-                      <ng-pagination [totalItems]="totalItems"
+                      <ng-pagination [totalItems]="totalConversionsCount"
                                      [maxSize]="currentPageSize"
                                      (pageChanged)="pageChanged($event)"
                                      first-text="{{ firstText | translate }}"

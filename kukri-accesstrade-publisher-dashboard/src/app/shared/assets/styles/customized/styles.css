@@ -26,7 +26,16 @@
   border-color: #3f51b5;
   background: #3f51b5;
 }
-
+.theme-zero .main-container .nav-wrap .site-nav .nav-list > li a {
+  padding-top: 12px;
+  padding-bottom: 11px;
+}
+.theme-zero .main-container .nav-wrap .site-nav .nav-list > li > a > .text {
+  margin-top: 4px;
+}
+.theme-zero .main-container .nav-wrap .site-nav .nav-list > li a .arrow, .main-container .nav-wrap .site-nav .nav-list > li a .badge {
+  margin-top: 9px;
+}
 
 /*
   Basic styles.
@@ -191,6 +200,28 @@
     -o-animation: spin 1.5s linear infinite;
     animation: spin 1.5s linear infinite;
 }
+
+.loader-layout{
+    position: fixed;
+    top: 0;
+    left: 0;
+    height:100%;
+    width: 100%;
+    background-color: rgba(0,0,0,0.4);
+    z-index: 9998;
+}
+.layout-upper-relative {
+    position: relative;
+    z-index: 9999 !important;
+}
+.tutorial-tooltip {
+    opacity: 1;
+    z-index: 9999 !important;
+}
+.tooltip.top {
+    top: -55px;
+}
+
 @-webkit-keyframes spin {
     0% {-webkit-transform: rotate(0deg);}
     100% {-webkit-transform: rotate(360deg);}
@@ -448,6 +479,9 @@ tr.google-visualization-table-tr-odd > td.google-visualization-table-td {
 /**
     Table styles with fixed header
 */
+table {
+    font-size: 12px;
+}
 table.table-fixed-header thead,
 table.table-fixed-header tbody,
 table.table-fixed-header tr,
@@ -531,6 +565,8 @@ div.panel div.panel-default {
 }
 
 .icon-text > i.ion {
+    padding-top: 8px;
+    padding-left: 1px;
     margin-right: 8px;
 }
 
@@ -607,6 +643,10 @@ pre.pre-wrapped {
   width: 95%
 }
 
+form.form-horizontal {
+    margin: 0;
+}
+
 .border-top-0 {
   border-top: 0 !important;
 }
@@ -621,4 +661,63 @@ pre.pre-wrapped {
   max-width: 30px;
   float: right;
   margin-top: -40px;
+}
+
+.hatori-w180-h200 {
+  width: 180px;
+  height: 200px;
+}
+
+.accesstrade-w180-h100 {
+  width: 180px;
+  height: 100px;
+}
+
+.orange-bold {
+  color: #f29417;
+  font-weight: bold;
+}
+
+.x-large {
+  font-size: x-large;
+}
+
+.xx-large {
+  font-size: xx-large;
+}
+
+.question-selector {
+  min-height: 200px;
+}
+
+.padding-left-zero {
+  padding-left: 0px;
+}
+
+.padding-right-zero {
+  padding-right: 0px;
+}
+
+.padding-top-10px {
+  padding-top: 10px;
+}
+
+.align-right {
+  text-align: right;
+}
+
+p .pr5 {
+  padding-right: 5px;
+}
+
+.vertical-center {
+  position: absolute !important;
+  transform: translateY(-50%);
+  top: 50%;
+}
+
+@media (min-width: 768px) {
+  .table-sm-min-width {
+    min-width: 600px;
+  }
 }

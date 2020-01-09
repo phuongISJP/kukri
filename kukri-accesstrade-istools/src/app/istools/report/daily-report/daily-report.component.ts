@@ -83,7 +83,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
-        this.loadSiteTypes();
+        this.loadNonEmptySiteTypes();
         this.loadCategories();
         this.loadCampaignTypes();
         this.loadCampaignStatuses();

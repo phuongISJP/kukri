@@ -9,7 +9,7 @@ export class CurrencyPipe implements PipeTransform {
 
     transform( amountOfMoney: number, currency: string ): string {
         if ( !amountOfMoney ) {
-            return '';
+            return "0 " + currency;
         }
         return amountOfMoney.toString() + ' ' + currency;
     }

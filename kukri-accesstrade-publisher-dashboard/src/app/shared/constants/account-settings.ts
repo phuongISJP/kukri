@@ -6,7 +6,7 @@ import { Item, ItemGroup} from '../models';
  */
 export const siteTypes: ItemGroup[] = [
     {
-        name: "PORTAL",
+        name: "EMPTY",
         value: 0,
         items: []
     },
@@ -16,13 +16,28 @@ export const siteTypes: ItemGroup[] = [
         items: []
     },
     {
-        name: "POINT",
+        name: "SOCIAL_NETWORK",
+        value: 5,
+        items: []
+    },
+    {
+        name: "COUPON",
+        value: 7,
+        items: []
+    },
+    {
+        name: "CASHBACK",
+        value: 9,
+        items: []
+    },
+    {
+        name: "REWARD_POINT",
         value: 2,
         items: []
     },
     {
-        name: "SEARCH_ENGINE",
-        value: 3,
+        name: "FORUM",
+        value: 6,
         items: []
     },
     {
@@ -31,18 +46,13 @@ export const siteTypes: ItemGroup[] = [
         items: []
     },
     {
-        name: "SOCIAL_NETWORKING",
-        value: 5,
+        name: "PORTAL",
+        value: 8,
         items: []
     },
     {
-        name: "FORUM_SITE",
-        value: 6,
-        items: []
-    },
-    {
-        name: "VOUCHER_SITE",
-        value: 7,
+        name: "SEARCH_ENGINE",
+        value: 3,
         items: []
     }
 ];
@@ -147,3 +157,118 @@ export const genderTypes: ItemGroup[] = [
           items: []
   },
 ];
+
+export const traffics: ItemGroup[] = [
+    {
+        name: "EMPTY",
+        value: 0,
+        items: []
+    },
+    {
+        name: "ORGANIC_SEARCH",
+        value: 1,
+        items: []
+    },
+    {
+        name: "PAID_SEARCH",
+        value: 2,
+        items: []
+    },
+    {
+        name: "OTHER_ORGANIC_TRAFFIC",
+        value: 3,
+        items: []
+    },
+    {
+        name: "OTHER_PAID_TRAFFIC",
+        value: 4,
+        items: []
+    },
+    {
+        name: "FACEBOOK_PAGE",
+        value: 5,
+        items: []
+    },
+    {
+        name: "FACEBOOK_ADS",
+        value: 6,
+        items: []
+    },
+    {
+        name: "YOUTUBE_CHANNEL",
+        value: 7,
+        items: []
+    },
+    {
+        name: "TWITTER",
+        value: 8,
+        items: []
+    },
+    {
+        name: "INSTAGRAM",
+        value: 9,
+        items: []
+    },
+    {
+        name: "OTHER_SOCIAL_NETWORK",
+        value: 10,
+        items: []
+    },
+    {
+        name: "EMAIL_MARKETING",
+        value: 11,
+        items: []
+    }
+];
+export const hasTrafficChildren: boolean = false;
+
+export const leadGenerations: ItemGroup[] = [
+    {
+        name: "EMPTY",
+        value: 0,
+        items: []
+    },
+    {
+        name: "PRODUCT_AND_SERVICE_REVIEW",
+        value: 1,
+        items: []
+    },
+    {
+        name: "COUPON",
+        value: 2,
+        items: []
+    },
+    {
+        name: "OTHER_DISCOUNT_INFORMATION",
+        value: 3,
+        items: []
+    },
+    {
+        name: "CASHBACK",
+        value: 4,
+        items: []
+    },
+    {
+        name: "REWARD_POINT",
+        value: 5,
+        items: []
+    },
+    {
+        name: "PRICE_COMPARISON",
+        value: 6,
+        items: []
+    },
+    {
+        name: "PROMOTION_BANNER",
+        value: 7,
+        items: []
+    }
+];
+export const hasLeadGenerationChildren: boolean = false;
+
+export module onboardingStatus {
+    export const joinUs: string = 'JOIN_US';
+    export const exploreWithUs: string = 'EXPLORE_WITH_US';
+    export const getAffiliateLink: string = 'GET_AFFILIATE_LINK';
+    export const taskCompleted: string = 'TASK_COMPLETED';
+};

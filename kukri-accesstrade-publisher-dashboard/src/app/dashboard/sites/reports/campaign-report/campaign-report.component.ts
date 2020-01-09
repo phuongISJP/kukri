@@ -30,7 +30,7 @@ import {
     CountryService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { TranslateService } from 'ng2-translate';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component( {
     templateUrl: 'campaign-report.component.html'
@@ -53,7 +53,8 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     currentTablePageSize: number;
     exportFileLocalizationNames = exportFileLocalizationNames;
     campaignReportTableColumnNames: string[] = [];
-
+    numberOfCharsToBeDisplayed: number = 17;
+    maxCharsCanBeDisplayed: number = 20;
     constructor(
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
@@ -68,7 +69,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         protected countryService: CountryService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
 
-        this.chartMajorAxis = reportColumnName[reportColumnName.campaignName];
+        this.chartMajorAxis = reportColumnName[reportColumnName.campaignDisplayedName];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
     }
 
@@ -150,7 +151,10 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         if ( this.isFullChartShown ) {
             maxBarNumber = this.report.length;
         }
-
+        this.report.forEach( campaign =>
+            campaign.campaignDisplayedName = campaign.campaignName.length > this.maxCharsCanBeDisplayed ?
+                                    campaign.campaignName.substring( 0, this.numberOfCharsToBeDisplayed ) + '...' :
+                                    campaign.campaignName );
         this.chartOptions = this.googleChartsService.getBarChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName, isColumnPercentageType, maxBarNumber );
     }
 

@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import {
     CampaignService,
     CategoryService,
@@ -90,7 +90,7 @@ class MockSiteService {
 
 class MockReportService {
     getSiteReport( conditions: SiteReportConditions, zoneId: string ):
-        Observable<SiteReport[]> { return Observable.of( null ); };
+        Observable<SiteReport[]> { return of( null ); };
 };
 
 class MockGoogleChartsService {
@@ -202,7 +202,7 @@ describe('SiteReportComponent Test', () => {
       spyOn( underTest, 'initConditions' ).and.stub();
       spyOn( underTest, 'initDateRangePicker' ).and.stub();
       spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
-      spyOn( underTest, 'loadSiteTypes' ).and.stub();
+      spyOn( underTest, 'loadNonEmptySiteTypes' ).and.stub();
       spyOn( underTest, 'loadCategories' ).and.stub();
       spyOn( underTest, 'loadCampaignTypes' ).and.stub();
       spyOn( underTest, 'loadCampaignStatuses' ).and.stub();
@@ -215,7 +215,7 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.getCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
       expect( underTest.initConditions ).toHaveBeenCalled();
       expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, days );
-      expect( underTest.loadSiteTypes ).toHaveBeenCalled();
+      expect( underTest.loadNonEmptySiteTypes ).toHaveBeenCalled();
       expect( underTest.loadCategories ).toHaveBeenCalled();
       expect( underTest.loadCampaignTypes ).toHaveBeenCalled();
       expect( underTest.loadCampaignStatuses ).toHaveBeenCalled();
@@ -281,7 +281,7 @@ describe('SiteReportComponent Test', () => {
       siteReport.reportItems = reportItems;
       siteReport.summary = summary;
       siteReport.currency = currencyCode;
-      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.of( siteReport ) );
+      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( of( siteReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
 
@@ -320,7 +320,7 @@ describe('SiteReportComponent Test', () => {
       siteReport.reportItems = reportItems;
       siteReport.summary = summary;
       siteReport.currency = currencyCode;
-      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.of( siteReport ) );
+      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( of( siteReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
 
@@ -350,7 +350,7 @@ describe('SiteReportComponent Test', () => {
       conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       let error = new Error();
-      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.throw( error ) );
+      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( throwError( error ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'processError' ).and.callThrough();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
@@ -379,7 +379,7 @@ describe('SiteReportComponent Test', () => {
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       let response = new Response( new ResponseOptions() );
       response.status = 404;
-      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.throw( response ) );
+      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( throwError( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'processError' ).and.callThrough();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
@@ -408,7 +408,7 @@ describe('SiteReportComponent Test', () => {
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       let response = new Response( new ResponseOptions() );
       response.status = 500;
-      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( Observable.throw( response ) );
+      spyOn( mockReportService, 'getSiteReport' ).and.returnValue( throwError( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'processError' ).and.callThrough();

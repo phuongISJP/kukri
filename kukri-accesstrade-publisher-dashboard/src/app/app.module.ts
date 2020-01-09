@@ -1,21 +1,31 @@
-import { NgModule, ErrorHandler } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { APP_BASE_HREF } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { HttpModule, Http } from "@angular/http";
+import { HttpClientModule, HttpClient } from '@angular/common/http';
 import { AppComponent } from './app.component';
 import { routes } from './app.routes';
-import { TranslateService, TranslateModule, TranslateLoader, TranslateStaticLoader } from 'ng2-translate';
-
+import {
+    TranslateLoader,
+    TranslateModule,
+    TranslateService
+} from '@ngx-translate/core';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { SignInModule } from './sign-in/sign-in.module';
 import { SignUpModule } from './sign-up/sign-up.module';
 import { DashboardModule } from './dashboard/dashboard.module';
+import {
+    CustomErrorHandler,
+    ErrorLogService,
+    LocalizationService,
+    LocalStorageService,
+    ScrollService
+} from './shared/services';
 import { AccountActivationModule } from './account-activation/account-activation.module';
-import { ScrollService, CustomErrorHandler, LocalizationService, LocalStorageService } from './shared/services';
 
 @NgModule({
     imports: [
-        HttpModule,
+        HttpClientModule,
         BrowserModule,
         RouterModule.forRoot(routes, { useHash: true }),
         SignInModule,
@@ -23,26 +33,31 @@ import { ScrollService, CustomErrorHandler, LocalizationService, LocalStorageSer
         DashboardModule,
         AccountActivationModule,
         TranslateModule.forRoot({
-            provide: TranslateLoader,
-            useFactory: (http: Http) => new TranslateStaticLoader(http, '/assets/i18n', '.json'),
-            deps: [Http]
+            loader: {
+                provide: TranslateLoader,
+                useFactory: (http: HttpClient) => new TranslateHttpLoader(http, '/assets/i18n/', '.json'),
+                deps: [HttpClient]
+            }
         })
     ],
     declarations: [
         AppComponent
     ],
     exports: [AppComponent],
-    providers: [{
-        provide: APP_BASE_HREF,
-        useValue: '/'
-    },
-    {   provide: ErrorHandler,
-        useClass: CustomErrorHandler
-    },
-    ScrollService,
-    TranslateService,
-    LocalizationService,
-    LocalStorageService],
+    providers: [
+        {
+            provide: APP_BASE_HREF,
+            useValue: '/'
+        },
+        {
+            provide: CustomErrorHandler,
+            useClass: CustomErrorHandler
+        },
+        ErrorLogService,
+        ScrollService,
+        TranslateService,
+        LocalizationService,
+        LocalStorageService],
     bootstrap: [AppComponent]
 })
 export class AppModule { }

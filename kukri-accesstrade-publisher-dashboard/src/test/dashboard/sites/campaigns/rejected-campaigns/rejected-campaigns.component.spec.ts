@@ -6,14 +6,18 @@ import {
     SiteService,
     CampaignTabService,
     CountryService,
-    Campaign
+    Campaign,
+    LocalStorageService
 } from '../../../../../app';
 
-import { Observable } from 'rxjs/Observable';
-import { TranslateService } from 'ng2-translate';
+import { Observable } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 import { Response, ResponseOptions } from "@angular/http";
 
 class MockCampaignTabService { };
+
+class MockLocalStorageService {
+}
 
 class MockActivatedRoute {
     params: Observable<Params> = null;
@@ -41,6 +45,7 @@ describe( 'RejectedCampaignsComponent Test', () => {
     const mockSiteService = new MockSiteService();
     const mockTranslateService = new MockTranslateService();
     const mockCountryService = new MockCountryService();
+    const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -50,7 +55,8 @@ describe( 'RejectedCampaignsComponent Test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: TranslateService, useValue: mockTranslateService },
-                { provide: CountryService, useValue: mockCountryService }
+                { provide: CountryService, useValue: mockCountryService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
             ]
         } );
     } );
@@ -61,8 +67,9 @@ describe( 'RejectedCampaignsComponent Test', () => {
             campaignService: CampaignService,
             siteService: SiteService,
             translateService: TranslateService,
-            countryService: CountryService ) => {
-            underTest = new RejectedCampaignsComponent( campaignTabService, activatedRoute, campaignService, siteService, translateService, countryService );
+            countryService: CountryService,
+            localStorageService: LocalStorageService) => {
+            underTest = new RejectedCampaignsComponent( campaignTabService, activatedRoute, campaignService, siteService, translateService, countryService, localStorageService);
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct rejected campaigns WHEN API call is successful', () => {

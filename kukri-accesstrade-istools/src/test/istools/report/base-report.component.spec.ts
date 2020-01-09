@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import {
     BaseReportComponent,
     CampaignService,
@@ -126,8 +126,8 @@ describe( 'CampaignReportComponent Test', () => {
         // given
         underTest.isCountrySelectionEnabled = true;
         const countryCode: string = "countryCode";
-        spyOn( mockCountryService, "getCountries" ).and.returnValue( Observable.of( countries ) );
-        spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( Observable.of( countryCode ) );
+        spyOn( mockCountryService, "getCountries" ).and.returnValue( of( countries ) );
+        spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( of( countryCode ) );
 
         // when
         underTest.getCountriesAndSetDefaultSelectedCountryCode();
@@ -141,8 +141,8 @@ describe( 'CampaignReportComponent Test', () => {
         // given
         underTest.isCountrySelectionEnabled = false;
         const countryCode: string = "";
-        spyOn( mockCountryService, "getCountries" ).and.returnValue( Observable.of( countries ) );
-        spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( Observable.of( countryCode ) );
+        spyOn( mockCountryService, "getCountries" ).and.returnValue( of( countries ) );
+        spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( of( countryCode ) );
 
         // when
         underTest.getCountriesAndSetDefaultSelectedCountryCode();
@@ -155,7 +155,7 @@ describe( 'CampaignReportComponent Test', () => {
     it( "Method getCountriesAndSetDefaultSelectedCountryCode SHOULD set correct values for some variables WHEN error occurs", () => {
         // given
         spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
-        spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( Observable.throw( new Error() ) );
+        spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( throwError( new Error() ) );
 
         // when
         underTest.getCountriesAndSetDefaultSelectedCountryCode();

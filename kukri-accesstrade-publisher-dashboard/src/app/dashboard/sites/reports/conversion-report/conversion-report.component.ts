@@ -1,34 +1,33 @@
-import {Component} from '@angular/core';
+import { Component } from '@angular/core';
 import {
-    localStorageName,
-    defaultPeriodForDailyReport,
-    periodBase,
     conversionStatus,
+    defaultPeriodForDailyReport,
+    exportConversionHeaderKeys,
     exportFileLocalizationNames,
-    periodExportLocalizationNames,
     fixedExportHeaderLabels,
     fixedExportHeaders,
-    exportConversionHeaderKeys
+    localStorageName,
+    periodBase,
+    periodExportLocalizationNames
 } from '../../../../shared/constants';
 import {
-    ReportService,
-    CreativeService,
     CampaignService,
-    SiteService,
+    CountryService,
+    CreativeService,
     DateRangePickerService,
-    MomentService,
-    LocalizationService,
     FileService,
-    CountryService
+    GoogleChartsService,
+    LocalizationService,
+    MomentService,
+    ReportService,
+    SiteService
 } from '../../../../shared/services';
 import {
-    ConversionReportConditions,
     ConversionReport,
-    Item
+    ConversionReportConditions,
+    ConversionReportDetails
 } from '../../../../shared/models';
-import {DateBasedReportComponent} from '../date-based-report.component';
-import {TranslateService} from 'ng2-translate';
-import { GoogleChartsService } from "../../../../shared/services/common/google-charts.service";
+import { DateBasedReportComponent } from '../date-based-report.component';
 
 @Component({
     templateUrl: 'conversion-report.component.html'
@@ -43,10 +42,14 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     currentPageSize: number = 10;
     currentPage: number = 1;
     currentPageData:ConversionReport[];
-    totalItems: number = 0;
+    totalConversionsCount: number = 0;
     firstText: string = 'First';
     lastText: string = 'Last';
     indexPrefix: string = 'indexPrefix';
+    totalReward: number = 0;
+    currencyCode: string = '';
+    pickerRangeSwitch: boolean = false;
+    refreshPickerRangeCharacter: string = ' ';
 
     constructor(
             creativeService: CreativeService,
@@ -54,20 +57,21 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             campaignService: CampaignService,
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
-            protected googleChartsService: GoogleChartsService,
-            protected reportService: ReportService,
-            protected localizationService: LocalizationService,
-            protected fileService: FileService,
-            protected countryService: CountryService ) {
+            googleChartsService: GoogleChartsService,
+            reportService: ReportService,
+            localizationService: LocalizationService,
+            fileService: FileService,
+            countryService: CountryService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
     }
 
     ngOnInit() {
         this.initConditions();
         this.loadConditions( localStorageName.conversionReport );
-        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
+        this.setRangePicker();
         this.loadCampaigns();
         this.loadZoneId();
+        this.setCurrency();
     }
 
     initConditions() {
@@ -79,12 +83,13 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     showReport() {
         this.isLoading = true;
         this.isFailed = false;
-        this.reportService.getConversionReport(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
-            (conversionReports: ConversionReport[]) => {
-                localStorage.setItem(localStorageName.conversionReport, JSON.stringify(this.conditions));
-                this.conversionReports = conversionReports;
-                this.totalItems = this.conversionReports.length;
-                this.setPage(1);
+        this.reportService.getConversionReport( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
+            ( conversionReportDetails: ConversionReportDetails ) => {
+                localStorage.setItem( localStorageName.conversionReport, JSON.stringify( this.conditions ) );
+                this.conversionReports = conversionReportDetails.conversionReportItems;
+                this.totalReward = conversionReportDetails.totalReward;
+                this.totalConversionsCount = conversionReportDetails.totalConversionsCount;
+                this.setPage( 1 );
                 this.isLoading = false;
             },
             error => {
@@ -175,6 +180,49 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         }
     }
 
+    changeStatusToApproved() {
+        this.conditions.selectedConversionStatus = this.conversionStatus.approved;
+    }
+
+    setRangePicker() {
+        if ( this.isPaidMonthSelected() ) {
+            this.dateRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( this.conditions.fromDate, this.conditions.toDate );
+        } else {
+            this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
+        }
+    }
+
+    onDateRangeSelected( momentRange: any ) {
+        if ( this.isPaidMonthSelected() ) {
+            this.conditions.fromDate = this.momentService.formatMonth( momentRange.start );
+            this.conditions.toDate = this.momentService.formatMonth( momentRange.end );
+        } else {
+            this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
+            this.conditions.toDate = this.momentService.formatDate( momentRange.end );
+        }
+
+        this.setRangePicker();
+    }
+
+    isPaidMonthSelected(): boolean {
+        return this.conditions.selectedPeriodBase == periodBase.paidMonth
+    }
+
+    /**
+     * Background: When mixing date and month picker in the same Directory, sometimes it will not display the range as we expected.
+     * So we need to change the picker range value a little bit every time we touch the date time picker.
+     * that make Directory will display the correct range.
+     */
+    refreshPickerRangeValue() {
+        this.dateRangePicker.range = this.dateRangePicker.range.replace( '-', '~' ).trim();
+        if ( this.pickerRangeSwitch ) {
+            this.dateRangePicker.range = this.dateRangePicker.range + this.refreshPickerRangeCharacter + this.refreshPickerRangeCharacter;
+        } else {
+            this.dateRangePicker.range = this.dateRangePicker.range + this.refreshPickerRangeCharacter;
+        }
+        this.pickerRangeSwitch = !this.pickerRangeSwitch;
+    }
+
     setTablePageSize( size: number ): void {
         this.currentPageSize = size;
         this.setPage(1);
@@ -191,8 +239,15 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.currentPageData = this.conversionReports.slice( endPoint - this.currentPageSize, endPoint );
     }
 
+    setCurrency() {
+        this.countryService.getCurrency().subscribe(
+            ( currency: string ) => {
+                this.currencyCode = currency;
+            }
+        );
+    }
+
     public pageChanged( event: any ): void {
         this.setPage( event.currentPage );
     };
-
 }

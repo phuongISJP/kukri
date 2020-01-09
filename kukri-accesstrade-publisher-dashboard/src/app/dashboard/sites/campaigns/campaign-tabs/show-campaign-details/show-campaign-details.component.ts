@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Response } from "@angular/http";
 import { env } from '../../../../../../environments/environment';
-import { localStorageName } from "../../../../../shared/constants/";
+import { localStorageName, defaultPopupOptions, defaultPopupActionsButtonName } from "../../../../../shared/constants/";
 import { Campaign, PopupConfiguration, QuickLink } from '../../../../../shared/models';
 import { CampaignService, SiteService, LocalStorageService, CountryService, CreativeService } from '../../../../../shared/services';
 import {
@@ -11,12 +11,14 @@ import {
     ResponseStatusCodes,
     selfConversionRestriction
 } from '../../../../../shared/constants';
+import { Router } from '@angular/router';
+import { TutorialContainingPageBaseComponent } from "../../../../tutorial-containing-page-base/tutorial-containing-page-base.component";
 
 @Component( {
     templateUrl: 'show-campaign-details.component.html'
 })
 
-export class ShowCampaignDetailsComponent {
+export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
     isApplied: boolean;
@@ -32,16 +34,24 @@ export class ShowCampaignDetailsComponent {
     quickLinkUrl: string;
     alertFailSwitch: boolean;
     alertCopiedSwitch: boolean;
+    firstCampaignAffiliationPopupConfiguration: PopupConfiguration;
+    isfirstCampaignAffiliationPopupAllowed: boolean;
+    isFirstCampaign: boolean = false;
 
     constructor( private campaignService: CampaignService, private siteService: SiteService,
-            private localStorageService: LocalStorageService, private countryService: CountryService,
-            private creativeService: CreativeService) {
+            protected localStorageService: LocalStorageService, 
+            private countryService: CountryService,
+            private creativeService: CreativeService, 
+            private router: Router) {
+        super(localStorageService);
     }
 
     ngOnInit() {
         this.isLoading = true;
         this.isApplicationConfirmationPopupAllowed = false;
+        this.isfirstCampaignAffiliationPopupAllowed = false;
         this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
+        this.firstCampaignAffiliationPopupConfiguration = new PopupConfiguration();
         this.campaignService.getCampaignDetails(this.siteService.getCurrentSiteId(), this.campaignId)
             .subscribe((campaign: Campaign) => {
                 this.campaign = campaign;
@@ -61,6 +71,7 @@ export class ShowCampaignDetailsComponent {
                             this.isLoading = false;
                         });
                 }
+                this.showFirstCampaignMessage();
             }, error => {
                 this.isFailed = true;
                 this.isLoading = false;
@@ -122,6 +133,7 @@ export class ShowCampaignDetailsComponent {
 
     handleApplicationConfirmationPopupResult( isConfirmed: boolean ): void {
         this.isApplicationConfirmationPopupAllowed = false;
+        this.endTutorial(isConfirmed);
         if ( isConfirmed ) {
             this.apply();
         }
@@ -153,12 +165,36 @@ export class ShowCampaignDetailsComponent {
             this.showFailedAlert();
         }
     }
-
+    
     showFailedAlert(){
         this.alertFailSwitch = !this.alertFailSwitch;
     }
 
     showCopiedAlert(){
         this.alertCopiedSwitch = !this.alertCopiedSwitch;
+    }
+
+    endTutorial(isApplied: boolean) {
+        if ( isApplied && this.isTutorialActivated() ) {
+            this.isFirstCampaign = true;
+        }
+        this.endApplyCampaignTutorial();
+    }
+
+    showFirstCampaignMessage(): void {
+        if ( this.isFirstCampaign ) {
+            this.firstCampaignAffiliationPopupConfiguration = new PopupConfiguration();
+            this.firstCampaignAffiliationPopupConfiguration.title = defaultPopupOptions.infoTitle;
+            this.firstCampaignAffiliationPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
+            this.firstCampaignAffiliationPopupConfiguration.message = "Congratulations! You have been affiliated with your first campaign";
+            this.firstCampaignAffiliationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs'
+            this.isfirstCampaignAffiliationPopupAllowed = true;
+        }
+    }
+
+    handleFirstCampaignAffiliationPopupResult( isConfirmed: boolean ): void {
+        this.isfirstCampaignAffiliationPopupAllowed = false;
+        this.endApplyCampaignTutorial();
+        this.router.navigate( ['/dashboard'] );
     }
 }

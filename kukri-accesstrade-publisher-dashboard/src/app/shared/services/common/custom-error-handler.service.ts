@@ -1,15 +1,20 @@
-import { isDevMode, ErrorHandler, Injectable, Injector } from '@angular/core';
+import { ErrorHandler, Injectable, Injector, isDevMode } from '@angular/core';
 import { Observable } from 'rxjs';
+import { finalize } from 'rxjs/operators';
 
-import { ApiService, LocalStorageService, LocalizationService } from './';
-import { errorMessageField, localStorageName, appReloadingMessage } from '../../constants';
-import { CustomError } from '../../models';
+import { ApiService, LocalizationService, LocalStorageService } from './';
+import {
+    appReloadingMessage,
+    localStorageName
+} from '../../constants';
+import { ErrorLogService } from "../";
 
 @Injectable()
 export class CustomErrorHandler implements ErrorHandler {
     private apiService: ApiService;
     private localStorageService: LocalStorageService;
     private localizationService: LocalizationService;
+    private errorLogsService: ErrorLogService;
 
     constructor( private injector: Injector ) { }
 
@@ -24,48 +29,33 @@ export class CustomErrorHandler implements ErrorHandler {
         if ( isDevMode() || !error || !error.stack ) {
             return;
         }
-        
+
         this.localStorageService = this.injector.get( LocalStorageService );
         this.apiService = this.injector.get( ApiService );
         this.localizationService = this.injector.get( LocalizationService );
+        this.errorLogsService = this.injector.get( ErrorLogService );
 
-        let errorMessage: string = this.generateErrorMessage( error );
-        let logApiResource: Observable<number> = this.logError( errorMessage ).finally(
-            () => {
-                let isAppRunning: boolean = this.localStorageService.getBooleanItem( localStorageName.isAppRunning );
-                if ( isAppRunning ) {
-                    this.localStorageService.setBooleanItem( localStorageName.isAppRunning, false );
-                    alert( this.localizationService.localize( appReloadingMessage ) );
-                    this.reloadApp();
+        let errorMessage: string = this.errorLogsService.generateErrorMessage( error.stack );
+        let logApiResource: Observable<number> = this.errorLogsService.sendErrorLog( errorMessage ).pipe(
+            finalize(
+                () => {
+                    let isAppRunning: boolean = this.localStorageService.getBooleanItem( localStorageName.isAppRunning );
+                    if ( isAppRunning ) {
+                        this.localStorageService.setBooleanItem( localStorageName.isAppRunning, false );
+                        alert( this.localizationService.localize( appReloadingMessage ) );
+                        this.reloadApp();
+                    }
                 }
-            }
+            )
         );
 
-        setTimeout(() => logApiResource.subscribe(() => { } ) );
-    }
-
-
-
-    private generateErrorMessage( error: Error ): string {
-        let messages: string[] = [];
-
-        messages.push( errorMessageField.title );
-        messages.push( error.stack );
-        messages.push( `${errorMessageField.location}: ${window.location.href}` );
-        messages.push( `${errorMessageField.localstorage}:` );
-        for ( let i: number = 0; i < this.localStorageService.getLength(); i++ ) {
-            let key: string = this.localStorageService.getKey( i );
-            if ( key ) {
-                messages.push( `\t${key}: ${this.localStorageService.getStringItem( key )}` );
+        setTimeout( () => logApiResource.subscribe(
+            () => {
+            },
+            error => {
+                this.errorLogsService.backupErrorLogToStorage( errorMessage );
             }
-        }
-
-        return messages.join( "\n" );
-    }
-
-    private logError( errorMessage: string ): Observable<number> {
-        let customError: CustomError = new CustomError( errorMessage );
-        return this.apiService.postDataAndGetResponseStatus( '/v1/logs/frontend/error', customError );
+        ) );
     }
 
     private reloadApp(): void {

@@ -5,16 +5,20 @@ import {
     SiteService,
     CampaignTabService,
     CountryService,
-    Campaign
+    Campaign,
+    LocalStorageService
 } from '../../../../../app';
 
-import { Observable } from 'rxjs/Observable';
-import { TranslateService } from 'ng2-translate';
+import { Observable } from 'rxjs';
+import { TranslateService } from '@ngx-translate/core';
 import { Response, ResponseOptions } from "@angular/http";
 
 class MockCampaignService {
     listRecommendedCampaigns(): Observable<any> { return null };
 };
+
+class MockLocalStorageService {
+}
 
 class MockSiteService {
     getCurrentSiteId(): number { return null };
@@ -42,6 +46,7 @@ describe( 'RecommendedCampaignsComponent Test', () => {
     const mockCampaignTabService = new MockCampaignTabService();
     const mockCountryService = new MockCountryService();
     const mockTranslateService = new MockTranslateService();
+    const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -50,7 +55,8 @@ describe( 'RecommendedCampaignsComponent Test', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CampaignTabService, useValue: mockCampaignTabService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: TranslateService, useValue: mockTranslateService }
+                { provide: TranslateService, useValue: mockTranslateService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
             ]
         } );
     } );
@@ -60,8 +66,9 @@ describe( 'RecommendedCampaignsComponent Test', () => {
             siteService: SiteService,
             campaignTabService: CampaignTabService,
             countryService: CountryService,
-            translateService: TranslateService ) => {
-            underTest = new RecommendedCampaignsComponent(campaignService, siteService, campaignTabService, countryService, translateService );
+            translateService: TranslateService,
+            localStorageService: LocalStorageService) => {
+            underTest = new RecommendedCampaignsComponent(campaignService, siteService, campaignTabService, countryService, translateService, localStorageService );
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct recommended campaigns WHEN API call is successful', () => {

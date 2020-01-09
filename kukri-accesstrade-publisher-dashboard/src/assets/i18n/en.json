@@ -83,6 +83,7 @@
   "Publisher Site Name":"Site Name",
   "Publisher Site URL":"Site URL",
   "Set Password":"Password",
+  "Change now": "Change now",
 
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "Account Recovery",
@@ -233,6 +234,7 @@
   "VERIFY": "Transaction ID",
   "CONFIRMED_DATE": "Confirmation Time",
   "ACTION_ID": "Action ID",
+  "CUSTOMER_TYPE": "Customer Type",
 
   "__SHOW POSTBACK__": "show-postback.component.html",
   "Postback Settings": "Postback Settings",
@@ -287,11 +289,12 @@
   "Report Problem": "Report Problem",
   "No payment data is available for this period.": "No payment data is available for this period.",
   "Are you sure you'd like to request a payout of {} for {}?": "Are you sure you'd like to request a payout of {{unpaidAmount}} for {{rewardApprovedMonth}}?",
-  "Are you sure you'd like to confirm the payment for {}?": "Are you sure you'd like to confirm the payment for {{payment.paymentMonth}}?",
+  "Are you sure you'd like to confirm the payment for {}?": "Are you sure you'd like to confirm the payment for {{paymentMonth}}?",
   "Are you sure you'd like to report a problem for the payment of {}?": "Are you sure you'd like to report a problem for the payment of {{rewardApprovedMonth}}?",
   "Total Amount":"Total Amount",
   "WHT":"WHT",
   "VAT":"VAT",
+  "Invoice Number":"Invoice Number",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Affiliated Campaigns",
@@ -566,6 +569,88 @@
   "About Us": "About Us",
   "Failed to show information.": "Failed to show information.",
 
+  "Welcome to join us!": "Welcome to join us!",
+  "The largest affiliate platform in Japan & Southeast Asia": "The largest affiliate platform in Japan & Southeast Asia",
+  "Get started": "Get started",
+
+  "Explore with us!": "Explore with us!",
+  "Let's learn how to start step by step together": "Let's learn how to start step by step together",
+  "Try it out": "Try it out",
+
   "Please confirm your email": "Please confirm your email.",
-  "emailVerificationMessage": "<p>To continue with us and get paid for your conversions, you need to verify your account by clicking the activation link in the email we sent to your email address.</p><p>If you have not received the email, please <a href='{{resendActivationPage}}'>click here</a> to resend. We also recommend you to check your spam folder if the email can not be found in your inbox.</p><p>If you have any questions, please <a href='{{supportPage}}'>click here</a> to contact us.</p>"
+  "emailVerificationMessage": "<p>To continue with us and get paid for your conversions, you need to verify your account by clicking the activation link in the email we sent to your email address.</p><p>If you have not received the email, please <a href='{{resendActivationPage}}'>click here</a> to resend. We also recommend you to check your spam folder if the email can not be found in your inbox.</p><p>If you have any questions, please <a href='{{supportPage}}'>click here</a> to contact us.</p>",
+
+  "Question": "Question",
+  "How can we contact you?": "How can we contact you?",
+  "What is your website type?": "What is your website type?",
+  "How do you get traffic?": "How do you get traffic?",
+  "How do you generate leads?": "How do you generate leads?",
+  "Finish": "Finish",
+
+  "EMPTY": " ",
+  "BLOG": "Blog",
+  "COUPON": "Coupon",
+  "CASHBACK": "Cashback",
+  "REWARD_POINT": "Reward Point",
+  "FORUM": "Forum",
+  "COMMUNITY": "Community",
+  "SOCIAL_NETWORK": "Social Network",
+  "PORTAL": "Portal",
+  "SEARCH_ENGINE": "Search Engine",
+
+  "ORGANIC_SEARCH": "Organic Search",
+  "PAID_SEARCH": "Paid Search",
+  "OTHER_ORGANIC_TRAFFIC": "Other Organic Traffic",
+  "OTHER_PAID_TRAFFIC": "Other Paid Traffic",
+  "FACEBOOK_PAGE": "Facebook Page",
+  "FACEBOOK_ADS": "Facebook Ads",
+  "YOUTUBE_CHANNEL": "YouTube Channel",
+  "TWITTER": "Twitter",
+  "INSTAGRAM": "Instagram",
+  "OTHER_SOCIAL_NETWORK": "Other Social Network",
+  "EMAIL_MARKETING": "Email Marketing",
+
+  "PRODUCT_AND_SERVICE_REVIEW": "Product & Service Review",
+  "OTHER_DISCOUNT_INFORMATION": "Other Discount Information",
+  "PRICE_COMPARISON": "Price Comparison",
+  "PROMOTION_BANNER": "Promotion Banner",
+
+  "Customer Type": "Customer Type",
+
+  "Register a publisher account": "Register a publisher account",
+  "Answer 4 quick questions": "Answer 4 quick questions",
+  "Apply a campaign": "Apply a campaign",
+  "Get an affiliate link": "Get an affiliate link",
+  "Do you want to skip onboarding guides?": "Do you want to skip onboarding guides?<div class='text-center'><img class='hatori-w180-h200' src='assets/images/publisher-onboarding/publisher-onboarding.png'></div>",
+
+  "Tap menu icon": "Tap menu icon.",
+  "Tap CAMPAIGNS": "Tap \"CAMPAIGNS\".",
+  "Tap Recommended": "Tap \"Recommended\".",
+  "Tap the logo of a campaign": "Tap the logo of a campaign.",
+  "Tap Affiliated Campaign.":"Tap \"Affiliated Campaign\".",
+  "Tap the logo of the affiliated campaign.":"Tap the logo of the affiliated campaign.",
+  "Tap Quick Link icon.":"Tap \"Quick Link\" icon.",
+  "Tap Copy button.":"Tap \"Copy\" button.",
+  "Confirm campaign details and tap the button to apply": "Confirm campaign details and tap the button to apply",
+  "Tap yes if you have read and accepted all promotion conditions": "Tap \"yes\" if you have read and accepted all promotion conditions",
+
+  "Click CAMPAIGNS": "Click \"CAMPAIGNS\".",
+  "Click Recommended": "Click \"Recommended\".",
+  "Click the logo of a campaign": "Click the logo of a campaign.",
+  "Click Affiliated Campaign.":"Click \"Affiliated Campaign\".",
+  "Click the logo of the affiliated campaign.":"Click the logo of the affiliated campaign.",
+  "Click Quick Link icon.":"Click \"Quick Link\" icon.",
+  "Click Copy button.":"Click \"Copy\" button.",
+  "Confirm campaign details and Click the button to apply": "Confirm campaign details and Click the button to apply",
+  "Click yes if you have read and accepted all promotion conditions": "Click \"yes\" if you have read and accepted all promotion conditions",
+
+  "Congratulations! You have been affiliated with your first campaign": "Congratulations! You have been affiliated with your first campaign",
+
+  "You got the affiliate link to promote the campaign on your website.": "You got the affiliate link to promote the campaign on your website.",
+  "Please add it to your site and lead site visitors to click and purchase on merchant site.":"Please add it to your site and lead site visitors to click and purchase on merchant site.",
+  "Congratulations!": "Congratulations!",
+  
+  "Traffic": "Traffic",
+  "Lead Generation": "Lead Generation"
+
 }
