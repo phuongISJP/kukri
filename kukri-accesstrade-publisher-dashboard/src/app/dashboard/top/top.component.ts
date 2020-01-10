@@ -41,6 +41,7 @@ import { TutorialContainingPageBaseComponent } from "../tutorial-containing-page
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationResendActivationPageParameterName: string = "resendActivationPage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
+const progressForEachTask: number = 25;
 
 declare let $: any;
 
@@ -280,13 +281,13 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   getOnboardingTask() {
       this.publisherAccountService.getOnboardingTask().subscribe(
           ( onboardingTask: OnboardingTask ) => {
-              this.onboardingProgress = 25;
+              this.onboardingProgress = progressForEachTask;
               this.onboardingTask = onboardingTask;
               if ( this.onboardingTask.isQuickQuestionsAnswered ) {
-                  this.onboardingProgress += 25;
+                  this.onboardingProgress += progressForEachTask;
               }
               if ( this.onboardingTask.isCampaignAffiliated ) {
-                  this.onboardingProgress += 25;
+                  this.onboardingProgress += progressForEachTask;
               }
           }
       );
@@ -351,9 +352,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
           () => {
               this.isLoading = false;
               this.isAccountActivated();
-          },
-          error => {
-              this.isLoading = false;
           }
       );
   }

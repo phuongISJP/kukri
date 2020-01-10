@@ -1002,11 +1002,9 @@ describe( "Test TopComponent: ", () => {
     it( "Method getOnboardingTask SHOULD set correct progress WHEN isQuickQuestionsAnswered and isCampaignAffiliated are false", () => {
         // given
         const expectedProgress = 25;
-        const isQuickQuestionsAnswered: boolean = false;
-        const isCampaignAffiliated: boolean = false;
         const onboardingTask: OnboardingTask = new OnboardingTask();
-        onboardingTask.isQuickQuestionsAnswered = isQuickQuestionsAnswered;
-        onboardingTask.isCampaignAffiliated = isCampaignAffiliated;
+        onboardingTask.isQuickQuestionsAnswered = false;
+        onboardingTask.isCampaignAffiliated = false;
         spyOn( mockPublisherAccountService, "getOnboardingTask" ).and.returnValue( Observable.of( onboardingTask ) );
 
         // when
@@ -1019,11 +1017,9 @@ describe( "Test TopComponent: ", () => {
     it( "Method getOnboardingTask SHOULD set correct progress WHEN isQuickQuestionsAnswered is true and isCampaignAffiliated is false", () => {
         // given
         const expectedProgress = 50;
-        const isQuickQuestionsAnswered: boolean = true;
-        const isCampaignAffiliated: boolean = false;
         const onboardingTask: OnboardingTask = new OnboardingTask();
-        onboardingTask.isQuickQuestionsAnswered = isQuickQuestionsAnswered;
-        onboardingTask.isCampaignAffiliated = isCampaignAffiliated;
+        onboardingTask.isQuickQuestionsAnswered = true;
+        onboardingTask.isCampaignAffiliated = false;
         spyOn( mockPublisherAccountService, "getOnboardingTask" ).and.returnValue( Observable.of( onboardingTask ) );
 
         // when
@@ -1036,11 +1032,9 @@ describe( "Test TopComponent: ", () => {
     it( "Method getOnboardingTask SHOULD set correct progress WHEN isQuickQuestionsAnswered is false and isCampaignAffiliated is true", () => {
         // given
         const expectedProgress = 50;
-        const isQuickQuestionsAnswered: boolean = false;
-        const isCampaignAffiliated: boolean = true;
         const onboardingTask: OnboardingTask = new OnboardingTask();
-        onboardingTask.isQuickQuestionsAnswered = isQuickQuestionsAnswered;
-        onboardingTask.isCampaignAffiliated = isCampaignAffiliated;
+        onboardingTask.isQuickQuestionsAnswered = false;
+        onboardingTask.isCampaignAffiliated = true;
         spyOn( mockPublisherAccountService, "getOnboardingTask" ).and.returnValue( Observable.of( onboardingTask ) );
 
         // when
@@ -1053,11 +1047,9 @@ describe( "Test TopComponent: ", () => {
     it( "Method getOnboardingTask SHOULD set correct progress WHEN isQuickQuestionsAnswered and isCampaignAffiliated are true", () => {
         // given
         const expectedProgress = 75;
-        const isQuickQuestionsAnswered: boolean = true;
-        const isCampaignAffiliated: boolean = true;
         const onboardingTask: OnboardingTask = new OnboardingTask();
-        onboardingTask.isQuickQuestionsAnswered = isQuickQuestionsAnswered;
-        onboardingTask.isCampaignAffiliated = isCampaignAffiliated;
+        onboardingTask.isQuickQuestionsAnswered = true;
+        onboardingTask.isCampaignAffiliated = true;
         spyOn( mockPublisherAccountService, "getOnboardingTask" ).and.returnValue( Observable.of( onboardingTask ) );
 
         // when
