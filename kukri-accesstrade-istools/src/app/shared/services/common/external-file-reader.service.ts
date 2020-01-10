@@ -8,9 +8,8 @@ export class ExternalFileReaderService {
     constructor( private http: HttpClient ) {
     }
 
-    read( path: string ): Observable<any> {
-        return this.http.get( path ).pipe(
-            map( (response: HttpResponse<string> ) => response.body ),
+    read( path: string ): Observable<String> {
+        return this.http.get( path, { responseType: "text" } ).pipe(
             catchError( error => throwError( error ) )
         );
     }
