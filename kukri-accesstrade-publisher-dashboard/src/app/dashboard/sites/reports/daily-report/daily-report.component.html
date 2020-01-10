@@ -25,11 +25,11 @@
         </div>
         <div class="row">
           <div class="form-group">
-            <label class="col-md-1 col-sm-1 control-label">{{"Period" | translate}}</label>
-            <div class="col-md-3 col-sm-4 ng-valid ng-dirty ng-valid-parse">
+            <label class="col-md-1 control-label">{{"Period" | translate}}</label>
+            <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
               <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" readonly="readonly" />
             </div>
-            <label class="col-md-2 col-sm-3 control-label mt5-xs">
+            <label class="col-md-2 control-label mt5-xs pt0-sm mt5-sm">
               <span class="ui-checkbox ui-checkbox-success">
                 <label class="ui-checkbox-inline">
                   <input type="checkbox" name="isDateRangeComparison" [(ngModel)]="conditions.isDateRangeComparison">
@@ -37,7 +37,7 @@
                 </label>
               </span>
             </label>
-            <div [hidden]="!conditions.isDateRangeComparison" class="col-md-3 col-sm-4 ng-valid ng-dirty ng-valid-parse">
+            <div [hidden]="!conditions.isDateRangeComparison" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
               <input daterangepicker name="compareDateRangePicker" class="form-control" [options]="compareDateRangePicker.options" [ngModel]="compareDateRangePicker.range" (selected)="onCompareDateRangeSelected($event)" readonly="readonly" />
             </div>
           </div>
