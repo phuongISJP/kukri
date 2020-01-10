@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { NgModule, ErrorHandler } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { APP_BASE_HREF } from '@angular/common';
 import { RouterModule } from '@angular/router';
@@ -44,7 +44,7 @@ import {
             useValue: '/'
         },
         {
-            provide: CustomErrorHandler,
+            provide: ErrorHandler,
             useClass: CustomErrorHandler
         },
         ErrorLogService,
