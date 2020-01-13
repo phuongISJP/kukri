@@ -25,15 +25,24 @@ export class FileService {
     }
 
     private downloadFile(data: any, fileName: string, fileType: string) {
-        data = new Blob([data], {type: fileType});
-        let url = window.URL.createObjectURL(data);
-        let aTag: HTMLElement = document.createElement("a");
-        document.body.appendChild(aTag);
-        aTag.setAttribute("href", url);
-        aTag.setAttribute("visibility", "hidden");
-        aTag.setAttribute("download", fileName);
-        aTag.click();
-        window.URL.revokeObjectURL(url);
-        aTag.remove();
+        const blob = new Blob( [data], { type: fileType });
+        const isChromeIOS = navigator.userAgent.match( 'CriOS' );
+        if ( isChromeIOS ) {
+            const reader = new FileReader();
+            reader.onloadend = function() { window.open( reader.result as string ); };
+            reader.readAsDataURL( blob );
+        } else {
+            const url = window.URL.createObjectURL( blob );
+            const aTag: HTMLElement = document.createElement( "a" );
+            document.body.appendChild( aTag );
+            aTag.setAttribute( "href", url );
+            aTag.setAttribute( "visibility", "hidden" );
+            aTag.setAttribute( "download", fileName );
+            aTag.click();
+            setTimeout(() => {
+                window.URL.revokeObjectURL( url );
+            }, 1000 );
+            aTag.remove();
+        }
     }
 }
