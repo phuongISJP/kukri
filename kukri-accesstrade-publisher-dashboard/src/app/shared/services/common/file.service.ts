@@ -10,7 +10,6 @@ export class FileService {
      * @param {string} fileType - actually it's MIME type
      */
     downloadBinaryFile(data: any, fileName: string, fileType: string): void {
-        console.log(data);
         this.downloadFile(data, fileName, fileType);
     }
 
