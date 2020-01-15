@@ -76,6 +76,8 @@ export class PaymentsComponent {
             (payments: Payment[]) => {
                 this.payments = payments;
                 this.setPaymentFlags(this.payments);
+                this.checkOptions = {};
+                this.isDownloadAllow = false;
                 this.isLoading = false;
             },
             error => {
