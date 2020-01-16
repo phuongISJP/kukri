@@ -1,16 +1,16 @@
-<alert [alertClassName]="'alert-danger'" [alertSwitch]="alertFailSwitch" messages="{{'Failed to show/copy the product feed.' | translate}} {{'Please try again.' | translate}}"></alert>
-<alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSwitch" messages="{{'show_product_feed_alert_success' | translate:{show_product_feed_url : productFeedUrl} }}"></alert>
+<alert [alertClassName]="'alert-danger pre-wrapped word-break-all'" [alertSwitch]="alertFailSwitch" messages="{{'Failed to show/copy the product feed.' | translate}} {{'Please try again.' | translate}}"></alert>
+<alert [alertClassName]="'alert-success pre-wrapped word-break-all'" [alertSwitch]="alertCopiedSwitch" messages="{{'show_product_feed_alert_success' | translate:{show_product_feed_url : productFeedUrl} }}"></alert>
 <table class="table table-hover">
   <thead>
     <tr>
-      <th class="col-md-1">{{"Product Feed URL" | translate}}</th>
-      <th class="col-md-1 hidden-xs">{{"Actions" | translate}}</th>
+      <th class="col-md-9 col-xs-9">{{"Product Feed URL" | translate}}</th>
+      <th class="col-md-3 hidden-xs">{{"Actions" | translate}}</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td class="border-top-0-xs">
-        <pre *ngIf="productFeedUrl" class="text-left pre-wrapped mb0">{{productFeedUrl}}</pre>
+        <pre *ngIf="productFeedUrl" class="text-left pre-wrapped word-break-all mb0">{{productFeedUrl}}</pre>
         <div *ngIf="!productFeedUrl" class="alert alert-warning">
           {{"No product feed is available for this campaign." | translate}}
         </div>

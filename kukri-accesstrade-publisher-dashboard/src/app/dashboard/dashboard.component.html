@@ -49,7 +49,7 @@
       <!-- Site nav (vertical) -->
       <nav class="site-nav clearfix" role="navigation">
         <!-- navigation -->
-        <ul class="list-unstyled clearfix nav-list mb15 keep-open" (click)="toggle($event)">
+        <ul class="list-unstyled clearfix nav-list mb15 keep-open navigation-menu" (click)="toggle($event)">
           <li>
             <a routerLink="/dashboard">
               <i class="ion ion-arrow-graph-up-right"></i>
@@ -57,7 +57,7 @@
             </a>
           </li>
           <li *ngIf="hasApprovedSite" class="dropdown">
-            <a href="javascript:;" data-toggle="dropdown" (click)="nextStepTutorial($event)" class="bg-white" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCampaigns])">
+            <a href="javascript:;" data-toggle="dropdown" (click)="nextStepTutorial($event)" [ngClass]="{'bg-white layout-upper-relative': isTutorialAvailable(tutorialStep[tutorialStep.tapCampaigns])}">
               <i class="ion ion-speakerphone"></i>
               <span class="text">{{"Campaigns" | translate}}</span>
               <i class="arrow ion-chevron-left"></i>

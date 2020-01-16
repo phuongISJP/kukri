@@ -167,4 +167,8 @@
   .button-5px-6px {
     padding: 5px 6px;
   }
+
+  .mt5-xs {
+    margin-top: 5px;
+  }
 }
