@@ -10,7 +10,6 @@ import { mergeMap, map, catchError } from 'rxjs/operators';
 import { apiRequestHeader } from '../../constants';
 import { env } from '../../../../environments/environment';
 import { JwtService } from "./jwt.service";
-import { FileService } from "./file.service";
 import { ErrorLogService } from "../logs/error-log.service";
 
 @Injectable()
@@ -19,7 +18,6 @@ export class ApiService {
     constructor( private http: HttpClient,
         private router: Router,
         private jwtService: JwtService,
-        private fileService: FileService,
         private errorLogService: ErrorLogService ) {
     }
 
@@ -67,28 +65,6 @@ export class ApiService {
             map( response => response ),
             catchError( response => this.handleError( response ) )
         );
-    }
-
-    /**
-    *
-    * @param {string} path - API url path.
-    * @param {string} fileName - name of file when download
-    * @param {string} fileType - type of file when download
-    * @returns {Observable<any>}
-    */
-    getBinaryFileData( path: string, fileName: string, fileType: string ): Observable<any> {
-        return this.jwtService.generateRequestOptions().pipe(
-            mergeMap(( requestOptions: any ) => {
-                requestOptions.responseType = 'blob';
-                return this.http.get<any>( this.getBaseApiUrl() + path, requestOptions ).pipe(
-                    map(( response: HttpResponse<any> ) => {
-                        this.fileService.downloadBinaryFile( response.body, fileName, fileType );
-                        return null;
-                    }),
-                    catchError( response => this.handleError( response ) )
-                );
-            })
-        )
     }
 
     /**

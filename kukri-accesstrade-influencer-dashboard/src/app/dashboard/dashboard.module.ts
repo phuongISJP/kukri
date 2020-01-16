@@ -6,7 +6,6 @@ import { ToBeDoneComponent } from './to-be-done.component'
 import {
     ApiService,
     AuthService,
-    FileService,
     GuardService,
     JwtService,
     MomentService,
@@ -20,7 +19,7 @@ import { BaseModule } from '../shared/modules';
         BaseModule,
         HomeModule,
     ],
-    providers: [GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, FileService, StringService],
+    providers: [GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, StringService],
     declarations: [DashboardComponent, ToBeDoneComponent],
     exports: [DashboardComponent, ToBeDoneComponent]
 })

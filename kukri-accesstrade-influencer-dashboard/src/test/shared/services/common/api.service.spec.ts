@@ -1,5 +1,5 @@
 import { async, inject, TestBed, } from '@angular/core/testing';
-import { ApiService, ErrorLogService, FileService, JwtService } from '../../../../app';
+import { ApiService, ErrorLogService, JwtService } from '../../../../app';
 import { Router } from '@angular/router';
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
@@ -46,7 +46,6 @@ export class MockHttp {
 describe( 'ApiService Test', () => {
     let underTest: ApiService;
     let mockJwtService: MockJwtService;
-    let fileService: FileService;
     let errorLogService: MockErrorLogService;
     let http: HttpClient;
     let mockRouter = new MockRouter();
@@ -54,7 +53,7 @@ describe( 'ApiService Test', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
-            providers: [ApiService, FileService,
+            providers: [ApiService,
                 { provide: ErrorLogService, useValue: new MockErrorLogService() },
                 { provide: HttpClient, useValue: new MockHttp() },
                 { provide: JwtService, useValue: new MockJwtService() },
@@ -62,16 +61,14 @@ describe( 'ApiService Test', () => {
         });
     });
 
-    beforeEach( inject( [ApiService, FileService, HttpClient, JwtService, ErrorLogService, Router], (
+    beforeEach( inject( [ApiService, HttpClient, JwtService, ErrorLogService, Router], (
         apiService: ApiService,
-        fileServiceInjection: FileService,
         httpInjection: HttpClient,
         jwtServiceInjection: JwtService,
         errorLogServiceInjection: ErrorLogService,
         routerInjection: Router
     ) => {
         http = httpInjection;
-        fileService = fileServiceInjection;
         underTest = apiService;
         errorLogService = errorLogServiceInjection;
         mockJwtService = jwtServiceInjection;
@@ -115,53 +112,6 @@ describe( 'ApiService Test', () => {
         // then
         expect( http.get ).toHaveBeenCalledWith( 'http://localhost:8338/path', requestOptions );
         expect( underTest.handleError ).toHaveBeenCalled();
-    }) );
-
-    it( 'Method getBinaryFileData SHOULD call downloadBinaryFile WHEN no error occurs', () => {
-        // given
-        const path = '/path';
-        const fileName = 'fileName';
-        const fileType = 'fileType';
-        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'test' });
-        spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
-        spyOn( http, 'get' ).and.returnValue( of( responseMock ) );
-        spyOn( fileService, 'downloadBinaryFile' );
-        spyOn( underTest, 'handleError' );
-
-        // when
-        const actual = underTest.getBinaryFileData( path, fileName, fileType );
-
-        // then
-        actual.subscribe( value => {
-            expect( value ).toBeNull();
-            expect( mockJwtService.generateRequestOptions ).toHaveBeenCalled();
-            expect( http.get ).toHaveBeenCalled();
-            expect( underTest.handleError ).not.toHaveBeenCalled();
-            expect( fileService.downloadBinaryFile ).toHaveBeenCalledWith( 'test', fileName, fileType );
-        });
-    });
-
-    it( 'Method getBinaryFileData SHOULD call downloadBinaryFile WHEN error occurs', async(() => {
-        // given
-        const path = '/path';
-        const fileName = 'fileName';
-        const fileType = 'fileType';
-        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
-        spyOn( http, 'get' ).and.returnValue( throwError( '' ) );
-        spyOn( underTest, 'handleError' ).and.returnValue( of( 'error' ) );
-        spyOn( fileService, 'downloadBinaryFile' ).and.returnValue( 'test' );
-
-        // when
-        underTest.getBinaryFileData( path, fileName, fileType ).subscribe(
-            actual => { }, error => { }
-        );
-
-        // then
-        expect( http.get ).toHaveBeenCalledWith( 'http://localhost:8338/path', requestOptions );
-        expect( underTest.handleError ).toHaveBeenCalled();
-        expect( fileService.downloadBinaryFile ).not.toHaveBeenCalled();
     }) );
 
     it( 'Method postDataAndExtractData SHOULD return correct data WHEN no error occurs', () => {
