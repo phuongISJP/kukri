@@ -1,0 +1,42 @@
+.top-header {
+    background-color: white;
+}
+
+.top-header .header-dropdown li {
+    text-align: center;
+}
+
+.top-header .header-dropdown li {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+}
+
+.sticky.fixed .top-header {
+    display: block;
+}
+
+.search-overlay {
+    z-index: 1000;
+}
+
+.content-container {
+    border-top: 5px solid var(--color-light-grey);
+}
+
+.widget-cards {
+    border-radius: 25px!important;
+}
+
+.icon-widget {
+    width: 50px;
+    height: 50px;
+    border-radius: 100%;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-widget i {
+    font-size: 25px;
+}
