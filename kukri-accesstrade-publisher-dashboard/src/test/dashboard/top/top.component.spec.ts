@@ -950,8 +950,8 @@ describe( "Test TopComponent: ", () => {
 
     it( "Method checkAccount SHOULD call isAccountActivated method WHEN onboarding task is complete", () => {
         // given
-        spyOn( mockPublisherAccountService, "getOnboardingStatus" ).and.returnValue( Observable.of( onboardingStatus.taskCompleted ) );
-        spyOn( underTest, "isAccountActivated" ).and.stub();
+        spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( onboardingStatus.taskCompleted ) );
+        spyOn( underTest, 'isAccountActivated' ).and.stub();
 
         // when
         underTest.checkAccount();
@@ -962,8 +962,8 @@ describe( "Test TopComponent: ", () => {
 
     it( "Method checkAccount SHOULD set isShowPublisherOnboardingTaskPanel to true and call getOnboardingTask method WHEN onboarding task is not complete", () => {
         // given
-        spyOn( mockPublisherAccountService, "getOnboardingStatus" ).and.returnValue( Observable.of( onboardingStatus.exploreWithUs ) );
-        spyOn( underTest, "getOnboardingTask" ).and.stub();
+        spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( onboardingStatus.exploreWithUs ) );
+        spyOn( underTest, 'getOnboardingTask' ).and.stub();
 
         // when
         underTest.checkAccount();
@@ -1005,7 +1005,7 @@ describe( "Test TopComponent: ", () => {
         const onboardingTask: OnboardingTask = new OnboardingTask();
         onboardingTask.isQuickQuestionsAnswered = false;
         onboardingTask.isCampaignAffiliated = false;
-        spyOn( mockPublisherAccountService, "getOnboardingTask" ).and.returnValue( Observable.of( onboardingTask ) );
+        spyOn( mockPublisherAccountService, 'getOnboardingTask' ).and.returnValue( Observable.of( onboardingTask ) );
 
         // when
         underTest.getOnboardingTask();
@@ -1020,7 +1020,7 @@ describe( "Test TopComponent: ", () => {
         const onboardingTask: OnboardingTask = new OnboardingTask();
         onboardingTask.isQuickQuestionsAnswered = true;
         onboardingTask.isCampaignAffiliated = false;
-        spyOn( mockPublisherAccountService, "getOnboardingTask" ).and.returnValue( Observable.of( onboardingTask ) );
+        spyOn( mockPublisherAccountService, 'getOnboardingTask' ).and.returnValue( Observable.of( onboardingTask ) );
 
         // when
         underTest.getOnboardingTask();
@@ -1035,7 +1035,7 @@ describe( "Test TopComponent: ", () => {
         const onboardingTask: OnboardingTask = new OnboardingTask();
         onboardingTask.isQuickQuestionsAnswered = false;
         onboardingTask.isCampaignAffiliated = true;
-        spyOn( mockPublisherAccountService, "getOnboardingTask" ).and.returnValue( Observable.of( onboardingTask ) );
+        spyOn( mockPublisherAccountService, 'getOnboardingTask' ).and.returnValue( Observable.of( onboardingTask ) );
 
         // when
         underTest.getOnboardingTask();
@@ -1050,7 +1050,7 @@ describe( "Test TopComponent: ", () => {
         const onboardingTask: OnboardingTask = new OnboardingTask();
         onboardingTask.isQuickQuestionsAnswered = true;
         onboardingTask.isCampaignAffiliated = true;
-        spyOn( mockPublisherAccountService, "getOnboardingTask" ).and.returnValue( Observable.of( onboardingTask ) );
+        spyOn( mockPublisherAccountService, 'getOnboardingTask' ).and.returnValue( Observable.of( onboardingTask ) );
 
         // when
         underTest.getOnboardingTask();

@@ -340,7 +340,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
   showGetAffiliateLinkTutorial() {
       if ( this.isShowGetAffiliateLinkTooltip) {
-          $('.keep-open li.dropdown.open').removeClass('open');
+          $( '.keep-open li.dropdown.open' ).removeClass( 'open' );
           this.localStorageService.setBooleanItem('isGetAffiliateLinkTutorial', true);
           this.startGetAffiliateLinkTutorial();
       }
