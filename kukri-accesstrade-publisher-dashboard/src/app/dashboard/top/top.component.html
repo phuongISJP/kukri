@@ -68,7 +68,8 @@
                   </div>
                 </div>
                 <div class="col-xs-9 pt10">
-                  <span *ngIf="!onboardingTask.isCampaignAffiliated" style="text-decoration: underline;"><a href="javascript:;" (click)="showApplyCampaignTutorial();">{{"Apply a campaign" | translate}}</a></span>
+                  <span *ngIf="!onboardingTask.isQuickQuestionsAnswered && !onboardingTask.isCampaignAffiliated">{{"Apply a campaign" | translate}}</span>
+                  <span *ngIf="onboardingTask.isQuickQuestionsAnswered && !onboardingTask.isCampaignAffiliated" style="text-decoration: underline;"><a href="javascript:;" (click)="showApplyCampaignTutorial();">{{"Apply a campaign" | translate}}</a></span>
                   <span *ngIf="onboardingTask.isCampaignAffiliated" style="text-decoration: line-through;">{{"Apply a campaign" | translate}}</span>
                 </div>
                 <div class="col-xs-2 padding-left-zero padding-right-zero align-right">
@@ -87,7 +88,8 @@
                   </div>
                 </div>
                 <div class="col-xs-9 pt10">
-                  <span style="text-decoration: underline;"><a href="javascript:;" (click)="showGetAffiliateLinkTutorial();">{{"Get an affiliate link" | translate}}</a></span>
+                  <span *ngIf="!onboardingTask.isQuickQuestionsAnswered || !onboardingTask.isCampaignAffiliated">{{"Get an affiliate link" | translate}}</span>
+                  <span *ngIf="onboardingTask.isQuickQuestionsAnswered && onboardingTask.isCampaignAffiliated" style="text-decoration: underline;"><a href="javascript:;" (click)="showGetAffiliateLinkTutorial();">{{"Get an affiliate link" | translate}}</a></span>
                 </div>
                 <div class="col-xs-2 padding-left-zero padding-right-zero align-right">
                    <div class="btn-group">
