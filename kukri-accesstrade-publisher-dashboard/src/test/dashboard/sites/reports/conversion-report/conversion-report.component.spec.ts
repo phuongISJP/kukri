@@ -1,4 +1,7 @@
 import { inject, TestBed } from "@angular/core/testing";
+import { Item, ItemGroup } from '../../../../../app/shared/models/common';
+import { ActivatedRoute } from '@angular/router';
+import { Observable, of } from "rxjs";
 import { ConversionReportComponent } from "../../../../../app/dashboard/sites/reports/conversion-report/conversion-report.component";
 import {
     CampaignService,
@@ -17,7 +20,6 @@ import {
     ConversionReportConditions,
     ConversionReportDetails
 } from "../../../../../app/shared/models/reports";
-import { Observable } from "rxjs/Observable";
 import { periodBase } from "../../../../../app/shared/";
 
 class MockCreativeService {
@@ -26,6 +28,9 @@ class MockCreativeService {
 
 class MockCampaignService {
 
+    listAffiliatedCampaignsName( siteId: number ): Observable<ItemGroup[]> {
+        return null;
+    }
 }
 
 class MockDateRangePickerService {
@@ -41,6 +46,14 @@ class MockMomentService {
     }
 
     formatDate() {
+
+    }
+
+    getStartDateOfMonth() {
+
+    }
+
+    getEndDateOfMonthByGivenDate() {
 
     }
 }
@@ -73,6 +86,10 @@ class MockSiteService {
     }
 }
 
+class MockActivatedRoute {
+
+}
+
 describe( 'Test ConversionReportComponent: ', () => {
     let underTest: ConversionReportComponent;
     let mockCreativeService: MockCreativeService = new MockCreativeService();
@@ -85,6 +102,7 @@ describe( 'Test ConversionReportComponent: ', () => {
     let mockFileService: MockFileService = new MockFileService();
     let mockCountryService: MockCountryService = new MockCountryService();
     let mockSiteService: MockSiteService = new MockSiteService();
+    let mockActivatedRoute = new MockActivatedRoute();
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
@@ -98,6 +116,7 @@ describe( 'Test ConversionReportComponent: ', () => {
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: FileService, useValue: mockFileService },
                 { provide: CountryService, useValue: mockCountryService },
+                { provide: ActivatedRoute, useValue: mockActivatedRoute }
             ]
         } );
     } );
@@ -112,7 +131,8 @@ describe( 'Test ConversionReportComponent: ', () => {
           reportService: ReportService,
           localizationService: LocalizationService,
           fileService: FileService,
-          countryService: CountryService ) => {
+          countryService: CountryService,
+          route: ActivatedRoute) => {
             underTest = new ConversionReportComponent( creativeService,
                 siteService,
                 campaignService,
@@ -122,7 +142,8 @@ describe( 'Test ConversionReportComponent: ', () => {
                 reportService,
                 localizationService,
                 fileService,
-                countryService );
+                countryService,
+                route);
         } ) );
 
     it( 'Method showReport SHOULD set correct conversion reports WHEN get conversions report successfully', () => {
@@ -294,6 +315,119 @@ describe( 'Test ConversionReportComponent: ', () => {
 
         // then
         expect( actual ).toBeFalsy();
+    } );
+
+    it( 'Method setRangePickerByPaymentMonth SHOULD set correct fromDate and toDate by paymentMonth WHEN it called', () => {
+        // given
+        let paymentMonth = '2019-05';
+        underTest.conditions = new ConversionReportConditions( '', '' );
+
+        let expectedFromDate: string = '2019-05-01';
+        let expectedToDate: string = '2019-05-31';
+
+        spyOn( mockMomentService, 'getStartDateOfMonth' ).and.returnValue( '2019-05-01' );
+        spyOn( mockMomentService, 'getEndDateOfMonthByGivenDate' ).and.returnValue( '2019-05-31' );
+
+        // when
+        underTest.setRangePickerByPaymentMonth();
+
+        // then
+        expect( underTest.conditions.fromDate ).toBe( expectedFromDate );
+        expect( underTest.conditions.toDate ).toBe( expectedToDate );
+    } );
+
+    it( 'Method findReportByInvoiceAndPaymentMonth SHOULD not call any methods WHEN invoiceNumber is null', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.invoiceNumber = null;
+        underTest.paymentMonth = '2019-05';
+        spyOn( underTest, 'getInvoiceNumberAndPaymentMonth' ).and.stub();
+        spyOn( underTest, 'setRangePickerByPaymentMonth' ).and.stub();
+        spyOn( underTest, 'setSelectedPeriodBaseToPaidMonth' ).and.stub();
+        spyOn( underTest, 'setRangePicker' ).and.stub();
+        spyOn( underTest, 'showReport' ).and.stub();
+
+        // when
+        underTest.findReportByInvoiceAndPaymentMonth();
+
+        // then
+        expect( underTest.getInvoiceNumberAndPaymentMonth ).toHaveBeenCalled();
+        expect( underTest.setRangePickerByPaymentMonth ).not.toHaveBeenCalled();
+        expect( underTest.setSelectedPeriodBaseToPaidMonth ).not.toHaveBeenCalled();
+        expect( underTest.setRangePicker ).not.toHaveBeenCalled();
+        expect( underTest.showReport ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method findReportByInvoiceAndPaymentMonth SHOULD not call any methods WHEN paymentMonth is null', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.invoiceNumber = 'ATID201604-4';
+        underTest.paymentMonth = null;
+        spyOn( underTest, 'getInvoiceNumberAndPaymentMonth' ).and.stub();
+        spyOn( underTest, 'setRangePickerByPaymentMonth' ).and.stub();
+        spyOn( underTest, 'setSelectedPeriodBaseToPaidMonth' ).and.stub();
+        spyOn( underTest, 'setRangePicker' ).and.stub();
+        spyOn( underTest, 'showReport' ).and.stub();
+
+        // when
+        underTest.findReportByInvoiceAndPaymentMonth();
+
+        // then
+        expect( underTest.getInvoiceNumberAndPaymentMonth ).toHaveBeenCalled();
+        expect( underTest.setRangePickerByPaymentMonth ).not.toHaveBeenCalled();
+        expect( underTest.setSelectedPeriodBaseToPaidMonth ).not.toHaveBeenCalled();
+        expect( underTest.setRangePicker ).not.toHaveBeenCalled();
+        expect( underTest.showReport ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method findReportByInvoiceAndPaymentMonth SHOULD call correct methods WHEN invoiceNumber and paymentMonth are not null', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.invoiceNumber = 'ATID201604-4';
+        underTest.paymentMonth = '2019-05';
+        spyOn( underTest, 'getInvoiceNumberAndPaymentMonth' ).and.stub();
+        spyOn( underTest, 'setRangePickerByPaymentMonth' ).and.stub();
+        spyOn( underTest, 'setSelectedPeriodBaseToPaidMonth' ).and.stub();
+        spyOn( underTest, 'setRangePicker' ).and.stub();
+        spyOn( underTest, 'showReport' ).and.stub();
+
+        // when
+        underTest.findReportByInvoiceAndPaymentMonth();
+
+        // then
+        expect( underTest.getInvoiceNumberAndPaymentMonth ).toHaveBeenCalled();
+        expect( underTest.setRangePickerByPaymentMonth ).toHaveBeenCalled();
+        expect( underTest.setSelectedPeriodBaseToPaidMonth ).toHaveBeenCalled();
+        expect( underTest.setRangePicker ).toHaveBeenCalled();
+        expect( underTest.showReport ).toHaveBeenCalled();
+    } );
+
+    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns WHEN API call is successful', () => {
+        // given
+        const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
+        spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
+
+        // when
+        underTest.loadCampaigns();
+
+        //then
+        expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
+        expect( underTest.campaignsForSelector ).toBe( campaigns );
+        expect( underTest.isFailed ).toBeFalsy();
+    } );
+
+    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns WHEN error occurred and error instance is Error', () => {
+        // given
+        const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
+        const error = new Error();
+        spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( Observable.throw( error ) );
+
+        // when
+        underTest.loadCampaigns();
+
+        //then
+        expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
+        expect( underTest.isFailed ).toBeTruthy();
     } );
 
     function createConversion( reward: number ): ConversionReport {
