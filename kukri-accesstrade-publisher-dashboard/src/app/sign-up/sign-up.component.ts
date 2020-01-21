@@ -52,6 +52,7 @@ export class SignUpComponent {
     isFullSiteUrlValid: boolean = false;
     showPassword: boolean;
     isShowAllCountries: boolean = true;
+    reCaptchaToken: string = '';
 
     constructor( private router: Router,
                  private route: ActivatedRoute,
@@ -113,24 +114,27 @@ export class SignUpComponent {
     signUpIndividual() {
         this.isLoading = true;
         this.isFailed = false;
+        
+        window['grecaptcha'].execute( env.siteKey, {action: 'signup'}).then(token => {
+            let account: SignUpIndividual = new SignUpIndividual();
+            account.siteName = this.siteName;
+            account.siteUrl = this.siteUrlScheme + this.siteUrl;
+            account.email = this.email;
+            account.password = this.stringService.hashMd5( this.password );
+            account.agencyId = this.getAgencyId();
+            account.countryCode = this.selectedCountryCode;
+            account.token = token;
 
-        let account: SignUpIndividual = new SignUpIndividual();
-        account.siteName = this.siteName;
-        account.siteUrl = this.siteUrlScheme + this.siteUrl;
-        account.email = this.email;
-        account.password = this.stringService.hashMd5( this.password );
-        account.agencyId = this.getAgencyId();
-        account.countryCode = this.selectedCountryCode;
-
-        this.authService.signUpIndividual( account ).subscribe(
-            ( isSignedUp: boolean ) => {
-                this.signIn( account.email, this.password );
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            }
-        );
+            this.authService.signUpIndividual( account ).subscribe(
+                ( isSignedUp: boolean ) => {
+                    this.signIn( account.email, this.password );
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
+            );
+        });
     }
 
     getAgencyId(): string {
@@ -257,5 +261,12 @@ export class SignUpComponent {
 
     showAllContries() {
         this.isShowAllCountries = true;
+    }
+    
+    renderReCaptcha() {
+        window['grecaptcha'].execute( env.siteKey, {action: 'signup'}).then(token => {
+            this.reCaptchaToken = token;
+            console.log(token);
+        });
     }
 }

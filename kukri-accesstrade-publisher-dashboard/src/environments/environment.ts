@@ -11,4 +11,5 @@ export module env {
     export const isCountrySelectionEnabled: boolean = false;
     export const findCountryCodeByLocale = () => countryCode;
     export const availableLanguagesByCountry = {};
+    export const siteKey: string = '';
 }
