@@ -218,6 +218,13 @@
               <span class="text">{{"FAQ" | translate}}</span>
             </a>
           </li>
+          <li *ngIf="isShowAcademyMenu">
+            <a href="https://academy.accesstrade.global/" target="_blank">
+              <i class="ion ion-ios-book"></i>
+              <span class="text">ACADEMY</span>
+              <span class="badge badge-xs badge-success">new</span>
+            </a>
+          </li>
           <li>
             <a routerLink="/dashboard/about-us">
               <i class="ion ion-social-rss"></i>
