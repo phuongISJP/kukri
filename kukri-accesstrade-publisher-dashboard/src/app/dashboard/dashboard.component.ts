@@ -18,7 +18,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     isFailed: boolean;
     hasApprovedSite: boolean = false;
     isNavigationExpanded: boolean = false;
-    isShowAcademyMenu : boolean = false;
+    isShowAcademyMenu : boolean = env.isShowAcademyMenu;
 
     constructor(
         private siteService: SiteService,
@@ -41,7 +41,6 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         } else {
             this.setCurrentSite();
         }
-        this.isShowAcademyMenu = env.isShowAcademyMenu;
         this.endApplyCampaignTutorial();
     }
 
