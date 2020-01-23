@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { ItemGroup } from '../../../../shared/models';
+import { ActivatedRoute } from '@angular/router';
 import {
     conversionStatus,
     defaultPeriodForDailyReport,
@@ -50,6 +52,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     currencyCode: string = '';
     pickerRangeSwitch: boolean = false;
     refreshPickerRangeCharacter: string = ' ';
+    paymentMonth: string = '';
 
     constructor(
             creativeService: CreativeService,
@@ -61,7 +64,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             reportService: ReportService,
             localizationService: LocalizationService,
             fileService: FileService,
-            countryService: CountryService ) {
+            countryService: CountryService,
+            private route: ActivatedRoute ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
     }
 
@@ -72,6 +76,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.loadCampaigns();
         this.loadZoneId();
         this.setCurrency();
+        this.findReportByInvoiceAndPaymentMonth();
     }
 
     initConditions() {
@@ -250,4 +255,43 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     public pageChanged( event: any ): void {
         this.setPage( event.currentPage );
     };
+
+    getInvoiceNumberAndPaymentMonth() {
+        this.route.params.subscribe( params => {
+            this.conditions.invoiceNumber = params['invoiceNumber'];
+            this.paymentMonth = params['paymentMonth'];
+        });
+    }
+
+    setSelectedPeriodBaseToPaidMonth(): void {
+        this.conditions.selectedPeriodBase = periodBase.paidMonth;
+    }
+
+    setRangePickerByPaymentMonth() {
+        this.conditions.fromDate = this.momentService.getStartDateOfMonth( this.paymentMonth );
+        this.conditions.toDate = this.momentService.getEndDateOfMonthByGivenDate( this.paymentMonth );
+    }
+
+    findReportByInvoiceAndPaymentMonth() {
+        this.getInvoiceNumberAndPaymentMonth();
+        if ( this.conditions.invoiceNumber && this.paymentMonth ) {
+            this.setRangePickerByPaymentMonth();
+            this.setSelectedPeriodBaseToPaidMonth();
+            this.changeStatusToApproved();
+            this.setRangePicker();
+            this.showReport();
+        }
+    }
+
+    loadCampaigns() {
+        this.campaignService.listAffiliatedCampaignsName( this.siteService.getCurrentSiteId() ).subscribe(
+            ( campaigns: ItemGroup[] ) => {
+                this.campaignsForSelector = campaigns;
+            },
+            error => {
+                this.isFailed = true;
+            }
+        );
+    }
+
 }
