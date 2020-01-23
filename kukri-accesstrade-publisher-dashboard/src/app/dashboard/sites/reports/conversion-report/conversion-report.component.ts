@@ -277,6 +277,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         if ( this.conditions.invoiceNumber && this.paymentMonth ) {
             this.setRangePickerByPaymentMonth();
             this.setSelectedPeriodBaseToPaidMonth();
+            this.changeStatusToApproved();
             this.setRangePicker();
             this.showReport();
         }

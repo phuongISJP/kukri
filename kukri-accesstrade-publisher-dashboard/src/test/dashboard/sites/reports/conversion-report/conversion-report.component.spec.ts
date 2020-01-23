@@ -344,6 +344,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         spyOn( underTest, 'getInvoiceNumberAndPaymentMonth' ).and.stub();
         spyOn( underTest, 'setRangePickerByPaymentMonth' ).and.stub();
         spyOn( underTest, 'setSelectedPeriodBaseToPaidMonth' ).and.stub();
+        spyOn( underTest, 'changeStatusToApproved' ).and.stub();
         spyOn( underTest, 'setRangePicker' ).and.stub();
         spyOn( underTest, 'showReport' ).and.stub();
 
@@ -354,6 +355,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.getInvoiceNumberAndPaymentMonth ).toHaveBeenCalled();
         expect( underTest.setRangePickerByPaymentMonth ).not.toHaveBeenCalled();
         expect( underTest.setSelectedPeriodBaseToPaidMonth ).not.toHaveBeenCalled();
+        expect( underTest.changeStatusToApproved ).not.toHaveBeenCalled();
         expect( underTest.setRangePicker ).not.toHaveBeenCalled();
         expect( underTest.showReport ).not.toHaveBeenCalled();
     } );
@@ -366,6 +368,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         spyOn( underTest, 'getInvoiceNumberAndPaymentMonth' ).and.stub();
         spyOn( underTest, 'setRangePickerByPaymentMonth' ).and.stub();
         spyOn( underTest, 'setSelectedPeriodBaseToPaidMonth' ).and.stub();
+        spyOn( underTest, 'changeStatusToApproved' ).and.stub();
         spyOn( underTest, 'setRangePicker' ).and.stub();
         spyOn( underTest, 'showReport' ).and.stub();
 
@@ -376,6 +379,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.getInvoiceNumberAndPaymentMonth ).toHaveBeenCalled();
         expect( underTest.setRangePickerByPaymentMonth ).not.toHaveBeenCalled();
         expect( underTest.setSelectedPeriodBaseToPaidMonth ).not.toHaveBeenCalled();
+        expect( underTest.changeStatusToApproved ).not.toHaveBeenCalled();
         expect( underTest.setRangePicker ).not.toHaveBeenCalled();
         expect( underTest.showReport ).not.toHaveBeenCalled();
     } );
@@ -388,6 +392,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         spyOn( underTest, 'getInvoiceNumberAndPaymentMonth' ).and.stub();
         spyOn( underTest, 'setRangePickerByPaymentMonth' ).and.stub();
         spyOn( underTest, 'setSelectedPeriodBaseToPaidMonth' ).and.stub();
+        spyOn( underTest, 'changeStatusToApproved' ).and.stub();
         spyOn( underTest, 'setRangePicker' ).and.stub();
         spyOn( underTest, 'showReport' ).and.stub();
 
@@ -398,6 +403,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.getInvoiceNumberAndPaymentMonth ).toHaveBeenCalled();
         expect( underTest.setRangePickerByPaymentMonth ).toHaveBeenCalled();
         expect( underTest.setSelectedPeriodBaseToPaidMonth ).toHaveBeenCalled();
+        expect( underTest.changeStatusToApproved ).toHaveBeenCalled();
         expect( underTest.setRangePicker ).toHaveBeenCalled();
         expect( underTest.showReport ).toHaveBeenCalled();
     } );
