@@ -79,6 +79,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   isShowGetAffiliateLinkTooltip: boolean = true;
   onboardingTask: OnboardingTask = new OnboardingTask();
   onboardingProgress: number = 0;
+  currentOnboardingStatus: string = '';
 
   constructor(
     private reportService: ReportService,
@@ -255,16 +256,34 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   }
 
   checkAccount() {
-      this.publisherAccountService.getOnboardingStatus().subscribe(
-          ( currentOnboardingStatus ) => {
-              if ( currentOnboardingStatus == onboardingStatus.taskCompleted ) {
-                  this.isAccountActivated();
-              } else {
-                  this.isShowPublisherOnboardingTaskPanel = true;
-                  this.getOnboardingTask();
-              }
-          }
-      );
+      forkJoin( [this.publisherAccountService.getOnboardingStatus(),
+                 this.publisherAccountService.getOnboardingTask()]
+          ).subscribe( data => {
+              this.currentOnboardingStatus = data[0];
+              this.onboardingTask = data[1];
+
+              this.setOnboardingProgress();
+              this.checkOnboardingStatus();
+          });
+  }
+
+  setOnboardingProgress() {
+      this.onboardingProgress = progressForEachTask;
+      if ( this.onboardingTask.isQuickQuestionsAnswered ) {
+          this.onboardingProgress += progressForEachTask;
+      }
+      if ( this.onboardingTask.isCampaignAppliedOrAffiliated ) {
+          this.onboardingProgress += progressForEachTask;
+      }
+  }
+
+  checkOnboardingStatus() {
+      if ( onboardingStatus.taskCompleted == this.currentOnboardingStatus
+              && this.onboardingTask.isCreativeAccessed ) {
+          this.isAccountActivated();
+      } else {
+          this.isShowPublisherOnboardingTaskPanel = true;
+      }
   }
 
   isAccountActivated() {
@@ -273,21 +292,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
               this.isShowEmailVerificationPopup = !isAccountActivated;
               if ( this.isShowEmailVerificationPopup ) {
                   this.setEmailVerificationPopupConfiguration();
-              }
-          }
-      );
-  }
-
-  getOnboardingTask() {
-      this.publisherAccountService.getOnboardingTask().subscribe(
-          ( onboardingTask: OnboardingTask ) => {
-              this.onboardingProgress = progressForEachTask;
-              this.onboardingTask = onboardingTask;
-              if ( this.onboardingTask.isQuickQuestionsAnswered ) {
-                  this.onboardingProgress += progressForEachTask;
-              }
-              if ( this.onboardingTask.isCampaignAffiliated ) {
-                  this.onboardingProgress += progressForEachTask;
               }
           }
       );

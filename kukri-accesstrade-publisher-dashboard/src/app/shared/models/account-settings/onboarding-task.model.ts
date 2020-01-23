@@ -1,4 +1,5 @@
 export class OnboardingTask {
     public isQuickQuestionsAnswered: boolean;
-    public isCampaignAffiliated: boolean;
+    public isCampaignAppliedOrAffiliated: boolean;
+    public isCreativeAccessed: boolean;
 }

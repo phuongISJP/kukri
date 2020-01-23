@@ -948,29 +948,132 @@ describe( "Test TopComponent: ", () => {
         expect( localStorage.getItem( localStorageName.summaryReport ) ).toBeNull();
     }) );
 
-    it( "Method checkAccount SHOULD call isAccountActivated method WHEN onboarding task is complete", () => {
+    it( "Method checkAccount SHOULD call correct methods and set correct data WHEN called", () => {
         // given
-        spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( onboardingStatus.taskCompleted ) );
+        const expectedOnboardingStatus = onboardingStatus.taskCompleted;
+        spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( expectedOnboardingStatus ) );
+
+        const expectedOnboardingTask: OnboardingTask = new OnboardingTask();
+        spyOn( mockPublisherAccountService, 'getOnboardingTask' ).and.returnValue( Observable.of( expectedOnboardingTask ) );
+        spyOn( underTest, 'setOnboardingProgress' ).and.stub();
+        spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
+
+        // when
+        underTest.checkAccount();
+
+        // then
+        expect( underTest.setOnboardingProgress ).toHaveBeenCalled();
+        expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
+
+        expect( underTest.currentOnboardingStatus ).toEqual( expectedOnboardingStatus );
+        expect( underTest.onboardingTask ).toEqual( expectedOnboardingTask );
+    });
+
+    it( "Method setOnboardingProgress SHOULD set correct progress WHEN quick questions are answered", () => {
+        // given
+        const onboardingTask: OnboardingTask = new OnboardingTask();
+        onboardingTask.isQuickQuestionsAnswered = true;
+        underTest.onboardingTask = onboardingTask;
+
+        const expectedProgress = 50;
+
+        // when
+        underTest.setOnboardingProgress();
+
+        // then
+        expect( underTest.onboardingProgress ).toEqual( expectedProgress );
+    });
+
+    it( "Method setOnboardingProgress SHOULD set correct progress WHEN campaign is applied or affiliated", () => {
+        // given
+        const onboardingTask: OnboardingTask = new OnboardingTask();
+        onboardingTask.isCampaignAppliedOrAffiliated = true;
+        underTest.onboardingTask = onboardingTask;
+
+        const expectedProgress = 50;
+
+        // when
+        underTest.setOnboardingProgress();
+
+        // then
+        expect( underTest.onboardingProgress ).toEqual( expectedProgress );
+    });
+
+    it( "Method setOnboardingProgress SHOULD set correct progress WHEN quick questions are answered and campaign is applied or affiliated", () => {
+        // given
+        const onboardingTask: OnboardingTask = new OnboardingTask();
+        onboardingTask.isQuickQuestionsAnswered = true;
+        onboardingTask.isCampaignAppliedOrAffiliated = true;
+        underTest.onboardingTask = onboardingTask;
+
+        const expectedProgress = 75;
+
+        // when
+        underTest.setOnboardingProgress();
+
+        // then
+        expect( underTest.onboardingProgress ).toEqual( expectedProgress );
+    });
+
+    it( "Method setOnboardingProgress SHOULD set correct progress WHEN quick questions are not answered and campaign is not applied nor affiliated", () => {
+        // given
+        const onboardingTask: OnboardingTask = new OnboardingTask();
+        onboardingTask.isQuickQuestionsAnswered = false;
+        onboardingTask.isCampaignAppliedOrAffiliated = false;
+        underTest.onboardingTask = onboardingTask;
+
+        const expectedProgress = 25;
+
+        // when
+        underTest.setOnboardingProgress();
+
+        // then
+        expect( underTest.onboardingProgress ).toEqual( expectedProgress );
+    });
+
+    it( "Method checkOnboardingStatus SHOULD call isAccountActivated method WHEN onboarding task is completed and site is active", () => {
+        // given
+        underTest.currentOnboardingStatus = onboardingStatus.taskCompleted;
+        const onboardingTask: OnboardingTask = new OnboardingTask();
+        onboardingTask.isCreativeAccessed = true;
+        underTest.onboardingTask = onboardingTask;
         spyOn( underTest, 'isAccountActivated' ).and.stub();
 
         // when
-        underTest.checkAccount();
+        underTest.checkOnboardingStatus();
 
         // then
         expect( underTest.isAccountActivated ).toHaveBeenCalled();
+        expect( underTest.isShowPublisherOnboardingTaskPanel ).toBeFalsy();
     });
 
-    it( "Method checkAccount SHOULD set isShowPublisherOnboardingTaskPanel to true and call getOnboardingTask method WHEN onboarding task is not complete", () => {
+    it( "Method checkOnboardingStatus SHOULD not call isAccountActivated method and set isShowPublisherOnboardingTaskPanel to true WHEN onboarding task is not completed", () => {
         // given
-        spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( onboardingStatus.exploreWithUs ) );
-        spyOn( underTest, 'getOnboardingTask' ).and.stub();
+        underTest.currentOnboardingStatus = onboardingStatus.exploreWithUs;
+        spyOn( underTest, 'isAccountActivated' ).and.stub();
 
         // when
-        underTest.checkAccount();
+        underTest.checkOnboardingStatus();
 
         // then
+        expect( underTest.isAccountActivated ).not.toHaveBeenCalled();
         expect( underTest.isShowPublisherOnboardingTaskPanel ).toBeTruthy();
-        expect( underTest.getOnboardingTask ).toHaveBeenCalled();
+    });
+
+    it( "Method checkOnboardingStatus SHOULD not call isAccountActivated method and set isShowPublisherOnboardingTaskPanel to true WHEN site is not active", () => {
+        // given
+        underTest.currentOnboardingStatus = onboardingStatus.taskCompleted;
+        const onboardingTask: OnboardingTask = new OnboardingTask();
+        onboardingTask.isCreativeAccessed = false;
+        underTest.onboardingTask = onboardingTask;
+        spyOn( underTest, 'isAccountActivated' ).and.stub();
+
+        // when
+        underTest.checkOnboardingStatus();
+
+        // then
+        expect( underTest.isAccountActivated ).not.toHaveBeenCalled();
+        expect( underTest.isShowPublisherOnboardingTaskPanel ).toBeTruthy();
     });
 
     it( "Method isAccountActivated SHOULD set isShowEmailVerificationPopup to true and call setEmailVerificationPopupConfiguration WHEN account is not activated", () => {
@@ -997,66 +1100,6 @@ describe( "Test TopComponent: ", () => {
         // then
         expect( underTest.isShowEmailVerificationPopup ).toBeFalsy();
         expect( underTest.setEmailVerificationPopupConfiguration ).not.toHaveBeenCalled();
-    });
-
-    it( "Method getOnboardingTask SHOULD set correct progress WHEN isQuickQuestionsAnswered and isCampaignAffiliated are false", () => {
-        // given
-        const expectedProgress = 25;
-        const onboardingTask: OnboardingTask = new OnboardingTask();
-        onboardingTask.isQuickQuestionsAnswered = false;
-        onboardingTask.isCampaignAffiliated = false;
-        spyOn( mockPublisherAccountService, 'getOnboardingTask' ).and.returnValue( Observable.of( onboardingTask ) );
-
-        // when
-        underTest.getOnboardingTask();
-
-        // then
-        expect( underTest.onboardingProgress ).toBe( expectedProgress );
-    });
-
-    it( "Method getOnboardingTask SHOULD set correct progress WHEN isQuickQuestionsAnswered is true and isCampaignAffiliated is false", () => {
-        // given
-        const expectedProgress = 50;
-        const onboardingTask: OnboardingTask = new OnboardingTask();
-        onboardingTask.isQuickQuestionsAnswered = true;
-        onboardingTask.isCampaignAffiliated = false;
-        spyOn( mockPublisherAccountService, 'getOnboardingTask' ).and.returnValue( Observable.of( onboardingTask ) );
-
-        // when
-        underTest.getOnboardingTask();
-
-        // then
-        expect( underTest.onboardingProgress ).toBe( expectedProgress );
-    });
-
-    it( "Method getOnboardingTask SHOULD set correct progress WHEN isQuickQuestionsAnswered is false and isCampaignAffiliated is true", () => {
-        // given
-        const expectedProgress = 50;
-        const onboardingTask: OnboardingTask = new OnboardingTask();
-        onboardingTask.isQuickQuestionsAnswered = false;
-        onboardingTask.isCampaignAffiliated = true;
-        spyOn( mockPublisherAccountService, 'getOnboardingTask' ).and.returnValue( Observable.of( onboardingTask ) );
-
-        // when
-        underTest.getOnboardingTask();
-
-        // then
-        expect( underTest.onboardingProgress ).toBe( expectedProgress );
-    });
-
-    it( "Method getOnboardingTask SHOULD set correct progress WHEN isQuickQuestionsAnswered and isCampaignAffiliated are true", () => {
-        // given
-        const expectedProgress = 75;
-        const onboardingTask: OnboardingTask = new OnboardingTask();
-        onboardingTask.isQuickQuestionsAnswered = true;
-        onboardingTask.isCampaignAffiliated = true;
-        spyOn( mockPublisherAccountService, 'getOnboardingTask' ).and.returnValue( Observable.of( onboardingTask ) );
-
-        // when
-        underTest.getOnboardingTask();
-
-        // then
-        expect( underTest.onboardingProgress ).toBe( expectedProgress );
     });
 
     it( "Method setEmailVerificationPopupConfiguration SHOULD set correct popupConfiguration WHEN called", () => {
