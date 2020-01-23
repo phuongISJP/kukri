@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
-import { Observable } from 'rxjs';
-import { Item, ItemGroup } from '../../../../shared/models';
+import { ItemGroup } from '../../../../shared/models';
 import { ActivatedRoute } from '@angular/router';
 import {
     conversionStatus,
