@@ -1,7 +1,7 @@
 import { inject, TestBed } from "@angular/core/testing";
-import { Item, ItemGroup } from '../../../../../app/shared/models/common';
+import { ItemGroup } from '../../../../../app/shared/models/common';
 import { ActivatedRoute } from '@angular/router';
-import { Observable, of } from "rxjs";
+import { Observable, of, throwError } from "rxjs";
 import { ConversionReportComponent } from "../../../../../app/dashboard/sites/reports/conversion-report/conversion-report.component";
 import {
     CampaignService,
@@ -121,7 +121,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReportService, LocalizationService, FileService, CountryService],
+    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReportService, LocalizationService, FileService, CountryService, ActivatedRoute],
         ( creativeService: CreativeService,
           siteService: SiteService,
           campaignService: CampaignService,
@@ -132,7 +132,7 @@ describe( 'Test ConversionReportComponent: ', () => {
           localizationService: LocalizationService,
           fileService: FileService,
           countryService: CountryService,
-          route: ActivatedRoute) => {
+          activatedRoute: ActivatedRoute ) => {
             underTest = new ConversionReportComponent( creativeService,
                 siteService,
                 campaignService,
@@ -143,7 +143,7 @@ describe( 'Test ConversionReportComponent: ', () => {
                 localizationService,
                 fileService,
                 countryService,
-                route);
+                activatedRoute );
         } ) );
 
     it( 'Method showReport SHOULD set correct conversion reports WHEN get conversions report successfully', () => {
@@ -319,12 +319,9 @@ describe( 'Test ConversionReportComponent: ', () => {
 
     it( 'Method setRangePickerByPaymentMonth SHOULD set correct fromDate and toDate by paymentMonth WHEN it called', () => {
         // given
-        let paymentMonth = '2019-05';
         underTest.conditions = new ConversionReportConditions( '', '' );
-
         let expectedFromDate: string = '2019-05-01';
         let expectedToDate: string = '2019-05-31';
-
         spyOn( mockMomentService, 'getStartDateOfMonth' ).and.returnValue( '2019-05-01' );
         spyOn( mockMomentService, 'getEndDateOfMonthByGivenDate' ).and.returnValue( '2019-05-31' );
 
@@ -424,9 +421,8 @@ describe( 'Test ConversionReportComponent: ', () => {
 
     it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns WHEN error occurred and error instance is Error', () => {
         // given
-        const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
         const error = new Error();
-        spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( Observable.throw( error ) );
+        spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( throwError( error ) );
 
         // when
         underTest.loadCampaigns();
