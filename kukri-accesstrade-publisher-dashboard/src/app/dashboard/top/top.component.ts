@@ -4,7 +4,7 @@ import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     Campaign,
     Notification,
-    OnboardingTask,
+    OnboardingTaskProgress,
     PopupConfiguration,
     Site,
     SummaryReports,
@@ -77,7 +77,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   readonly month: any = 'month';
   isShowApplyCampaignTooltip: boolean = true;
   isShowGetAffiliateLinkTooltip: boolean = true;
-  onboardingTask: OnboardingTask = new OnboardingTask();
+  onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
   onboardingProgress: number = 0;
   currentOnboardingStatus: string = '';
 
@@ -257,10 +257,10 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
   checkAccount() {
       forkJoin( [this.publisherAccountService.getOnboardingStatus(),
-                 this.publisherAccountService.getOnboardingTask()]
+                 this.publisherAccountService.getOnboardingTaskProgress()]
           ).subscribe( data => {
               this.currentOnboardingStatus = data[0];
-              this.onboardingTask = data[1];
+              this.onboardingTaskProgress = data[1];
 
               this.setOnboardingProgress();
               this.checkOnboardingStatus();
@@ -269,17 +269,17 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
   setOnboardingProgress() {
       this.onboardingProgress = progressForEachTask;
-      if ( this.onboardingTask.isQuickQuestionsAnswered ) {
+      if ( this.onboardingTaskProgress.isQuickQuestionsAnswered ) {
           this.onboardingProgress += progressForEachTask;
       }
-      if ( this.onboardingTask.isCampaignAppliedOrAffiliated ) {
+      if ( this.onboardingTaskProgress.isCampaignAppliedOrAffiliated ) {
           this.onboardingProgress += progressForEachTask;
       }
   }
 
   checkOnboardingStatus() {
       if ( onboardingStatus.taskCompleted == this.currentOnboardingStatus
-              && this.onboardingTask.isCreativeAccessed ) {
+              && this.onboardingTaskProgress.isCreativeAccessed ) {
           this.isAccountActivated();
       } else {
           this.isShowPublisherOnboardingTaskPanel = true;

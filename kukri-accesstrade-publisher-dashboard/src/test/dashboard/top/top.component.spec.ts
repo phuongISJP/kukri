@@ -30,7 +30,7 @@ import {
     summaryReportPercentageFormat,
     LocalStorageService,
     onboardingStatus,
-    OnboardingTask
+    OnboardingTaskProgress
 } from "../../../app";
 import * as moment from "moment";
 
@@ -137,7 +137,7 @@ class MockPublisherAccountService {
         return Observable.of( "" );
     }
 
-    getOnboardingTask(): Observable<any> {
+    getOnboardingTaskProgress(): Observable<any> {
         return Observable.of( "" );
     }
 }
@@ -953,8 +953,8 @@ describe( "Test TopComponent: ", () => {
         const expectedOnboardingStatus = onboardingStatus.taskCompleted;
         spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( expectedOnboardingStatus ) );
 
-        const expectedOnboardingTask: OnboardingTask = new OnboardingTask();
-        spyOn( mockPublisherAccountService, 'getOnboardingTask' ).and.returnValue( Observable.of( expectedOnboardingTask ) );
+        const expectedOnboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        spyOn( mockPublisherAccountService, 'getOnboardingTaskProgress' ).and.returnValue( Observable.of( expectedOnboardingTaskProgress ) );
         spyOn( underTest, 'setOnboardingProgress' ).and.stub();
         spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
 
@@ -966,14 +966,14 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
 
         expect( underTest.currentOnboardingStatus ).toEqual( expectedOnboardingStatus );
-        expect( underTest.onboardingTask ).toEqual( expectedOnboardingTask );
+        expect( underTest.onboardingTaskProgress ).toEqual( expectedOnboardingTaskProgress );
     });
 
     it( "Method setOnboardingProgress SHOULD set correct progress WHEN quick questions are answered", () => {
         // given
-        const onboardingTask: OnboardingTask = new OnboardingTask();
-        onboardingTask.isQuickQuestionsAnswered = true;
-        underTest.onboardingTask = onboardingTask;
+        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        onboardingTaskProgress.isQuickQuestionsAnswered = true;
+        underTest.onboardingTaskProgress = onboardingTaskProgress;
 
         const expectedProgress = 50;
 
@@ -986,9 +986,9 @@ describe( "Test TopComponent: ", () => {
 
     it( "Method setOnboardingProgress SHOULD set correct progress WHEN campaign is applied or affiliated", () => {
         // given
-        const onboardingTask: OnboardingTask = new OnboardingTask();
-        onboardingTask.isCampaignAppliedOrAffiliated = true;
-        underTest.onboardingTask = onboardingTask;
+        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        onboardingTaskProgress.isCampaignAppliedOrAffiliated = true;
+        underTest.onboardingTaskProgress = onboardingTaskProgress;
 
         const expectedProgress = 50;
 
@@ -1001,10 +1001,10 @@ describe( "Test TopComponent: ", () => {
 
     it( "Method setOnboardingProgress SHOULD set correct progress WHEN quick questions are answered and campaign is applied or affiliated", () => {
         // given
-        const onboardingTask: OnboardingTask = new OnboardingTask();
-        onboardingTask.isQuickQuestionsAnswered = true;
-        onboardingTask.isCampaignAppliedOrAffiliated = true;
-        underTest.onboardingTask = onboardingTask;
+        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        onboardingTaskProgress.isQuickQuestionsAnswered = true;
+        onboardingTaskProgress.isCampaignAppliedOrAffiliated = true;
+        underTest.onboardingTaskProgress = onboardingTaskProgress;
 
         const expectedProgress = 75;
 
@@ -1017,10 +1017,10 @@ describe( "Test TopComponent: ", () => {
 
     it( "Method setOnboardingProgress SHOULD set correct progress WHEN quick questions are not answered and campaign is not applied nor affiliated", () => {
         // given
-        const onboardingTask: OnboardingTask = new OnboardingTask();
-        onboardingTask.isQuickQuestionsAnswered = false;
-        onboardingTask.isCampaignAppliedOrAffiliated = false;
-        underTest.onboardingTask = onboardingTask;
+        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        onboardingTaskProgress.isQuickQuestionsAnswered = false;
+        onboardingTaskProgress.isCampaignAppliedOrAffiliated = false;
+        underTest.onboardingTaskProgress = onboardingTaskProgress;
 
         const expectedProgress = 25;
 
@@ -1034,9 +1034,9 @@ describe( "Test TopComponent: ", () => {
     it( "Method checkOnboardingStatus SHOULD call isAccountActivated method WHEN onboarding task is completed and site is active", () => {
         // given
         underTest.currentOnboardingStatus = onboardingStatus.taskCompleted;
-        const onboardingTask: OnboardingTask = new OnboardingTask();
-        onboardingTask.isCreativeAccessed = true;
-        underTest.onboardingTask = onboardingTask;
+        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        onboardingTaskProgress.isCreativeAccessed = true;
+        underTest.onboardingTaskProgress = onboardingTaskProgress;
         spyOn( underTest, 'isAccountActivated' ).and.stub();
 
         // when
@@ -1063,9 +1063,9 @@ describe( "Test TopComponent: ", () => {
     it( "Method checkOnboardingStatus SHOULD not call isAccountActivated method and set isShowPublisherOnboardingTaskPanel to true WHEN site is not active", () => {
         // given
         underTest.currentOnboardingStatus = onboardingStatus.taskCompleted;
-        const onboardingTask: OnboardingTask = new OnboardingTask();
-        onboardingTask.isCreativeAccessed = false;
-        underTest.onboardingTask = onboardingTask;
+        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        onboardingTaskProgress.isCreativeAccessed = false;
+        underTest.onboardingTaskProgress = onboardingTaskProgress;
         spyOn( underTest, 'isAccountActivated' ).and.stub();
 
         // when

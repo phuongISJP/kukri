@@ -41,7 +41,7 @@ export class PublisherAccountService {
         return this.apiService.getPlainText( '/v1/publishers/me/account/email' );
     }
 
-    getOnboardingTask(): Observable<any> {
-        return this.apiService.getData('/v1/publishers/me/account/onboarding-task');
+    getOnboardingTaskProgress(): Observable<any> {
+        return this.apiService.getData('/v1/publishers/me/account/onboarding-task-progress');
     }
 }
