@@ -1031,48 +1031,51 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.onboardingProgress ).toEqual( expectedProgress );
     });
 
-    it( "Method checkOnboardingStatus SHOULD call isAccountActivated method WHEN onboarding task is completed and site is active", () => {
+    it( "Method checkOnboardingStatus SHOULD call isAccountActivated method WHEN onboarding task is completed", () => {
         // given
         underTest.currentOnboardingStatus = onboardingStatus.taskCompleted;
-        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
-        onboardingTaskProgress.isCreativeAccessed = true;
-        underTest.onboardingTaskProgress = onboardingTaskProgress;
         spyOn( underTest, 'isAccountActivated' ).and.stub();
+        spyOn( underTest, 'updateOnboardingStatus' ).and.stub();
 
         // when
         underTest.checkOnboardingStatus();
 
         // then
         expect( underTest.isAccountActivated ).toHaveBeenCalled();
+        expect( underTest.updateOnboardingStatus ).not.toHaveBeenCalled();
         expect( underTest.isShowPublisherOnboardingTaskPanel ).toBeFalsy();
     });
 
-    it( "Method checkOnboardingStatus SHOULD not call isAccountActivated method and set isShowPublisherOnboardingTaskPanel to true WHEN onboarding task is not completed", () => {
+    it( "Method checkOnboardingStatus SHOULD call updateOnboardingStatus method WHEN onboarding status is affiliate link retrieved and creative is accessed", () => {
+        // given
+        underTest.currentOnboardingStatus = onboardingStatus.affiliateLinkRetrieved;
+        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        onboardingTaskProgress.isCreativeAccessed = true;
+        underTest.onboardingTaskProgress = onboardingTaskProgress;
+        spyOn( underTest, 'isAccountActivated' ).and.stub();
+        spyOn( underTest, 'updateOnboardingStatus' ).and.stub();
+
+        // when
+        underTest.checkOnboardingStatus();
+
+        // then
+        expect( underTest.updateOnboardingStatus ).toHaveBeenCalled();
+        expect( underTest.isAccountActivated ).not.toHaveBeenCalled();
+        expect( underTest.isShowPublisherOnboardingTaskPanel ).toBeFalsy();
+    });
+
+    it( "Method checkOnboardingStatus SHOULD not call isAccountActivated and updateOnboardingStatus method and set isShowPublisherOnboardingTaskPanel to true WHEN onboarding task is not completed", () => {
         // given
         underTest.currentOnboardingStatus = onboardingStatus.exploreWithUs;
         spyOn( underTest, 'isAccountActivated' ).and.stub();
+        spyOn( underTest, 'updateOnboardingStatus' ).and.stub();
 
         // when
         underTest.checkOnboardingStatus();
 
         // then
         expect( underTest.isAccountActivated ).not.toHaveBeenCalled();
-        expect( underTest.isShowPublisherOnboardingTaskPanel ).toBeTruthy();
-    });
-
-    it( "Method checkOnboardingStatus SHOULD not call isAccountActivated method and set isShowPublisherOnboardingTaskPanel to true WHEN site is not active", () => {
-        // given
-        underTest.currentOnboardingStatus = onboardingStatus.taskCompleted;
-        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
-        onboardingTaskProgress.isCreativeAccessed = false;
-        underTest.onboardingTaskProgress = onboardingTaskProgress;
-        spyOn( underTest, 'isAccountActivated' ).and.stub();
-
-        // when
-        underTest.checkOnboardingStatus();
-
-        // then
-        expect( underTest.isAccountActivated ).not.toHaveBeenCalled();
+        expect( underTest.updateOnboardingStatus ).not.toHaveBeenCalled();
         expect( underTest.isShowPublisherOnboardingTaskPanel ).toBeTruthy();
     });
 

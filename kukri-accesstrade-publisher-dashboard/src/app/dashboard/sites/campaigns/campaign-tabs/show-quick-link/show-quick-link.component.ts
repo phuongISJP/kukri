@@ -28,7 +28,7 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
         this.isLoading = true;
         this.isGetAnAffiliateLinkPopupAllowed = false;
         this.firstAffiliateLinkPopupConfiguration = new PopupConfiguration();
-        if ( this.localStorageService.getStringItem( currentOnboardingStatus ) != onboardingStatus.taskCompleted ) {
+        if ( this.localStorageService.getStringItem( currentOnboardingStatus ) != onboardingStatus.affiliateLinkRetrieved ) {
             this.publisherAccountService.getOnboardingStatus().subscribe(
                 ( onboardingStatus ) => {
                     this.localStorageService.setItem( currentOnboardingStatus, onboardingStatus );
@@ -52,8 +52,8 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
 
         if ( isCopied ) {
             this.showCopiedAlert();
-            if ( this.isTutorialActivated() && this.localStorageService.getStringItem(currentOnboardingStatus) != onboardingStatus.taskCompleted ) {
-                this.updateOnboardingStatus( onboardingStatus.taskCompleted );
+            if ( this.isTutorialActivated() && this.localStorageService.getStringItem(currentOnboardingStatus) != onboardingStatus.affiliateLinkRetrieved ) {
+                this.updateOnboardingStatus( onboardingStatus.affiliateLinkRetrieved );
             } else {
                 this.showFirstAffiliateLinkMessage();
             }
