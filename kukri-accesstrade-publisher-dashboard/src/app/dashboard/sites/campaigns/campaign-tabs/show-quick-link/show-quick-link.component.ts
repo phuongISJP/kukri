@@ -52,8 +52,8 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
 
         if ( isCopied ) {
             this.showCopiedAlert();
-            if ( this.localStorageService.getStringItem(currentOnboardingStatus) != onboardingStatus.taskCompleted ) {
-                this.updateOnboardingStatus(onboardingStatus.taskCompleted);
+            if ( this.isTutorialActivated() && this.localStorageService.getStringItem(currentOnboardingStatus) != onboardingStatus.taskCompleted ) {
+                this.updateOnboardingStatus( onboardingStatus.taskCompleted );
             } else {
                 this.showFirstAffiliateLinkMessage();
             }
