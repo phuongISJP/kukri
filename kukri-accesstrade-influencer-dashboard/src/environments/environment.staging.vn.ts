@@ -1,0 +1,5 @@
+export module env {
+    export const isProduction: boolean = true;
+    export const apiUrl: string = 'https://gurkha-staging.accesstrade.vn';
+    export const countryCode: string = 'VN';
+}

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-
+import { env } from '../../environments/environment';
 import { localStorageName, siteStatus, onboardingStatus } from "../shared/constants";
 import { Site } from "../shared/models";
 import { AuthService, ErrorLogService, SiteService, PublisherAccountService , LocalStorageService} from '../shared/services';
@@ -18,6 +18,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     isFailed: boolean;
     hasApprovedSite: boolean = false;
     isNavigationExpanded: boolean = false;
+    isShowAcademyMenu : boolean = env.isShowAcademyMenu;
 
     constructor(
         private siteService: SiteService,

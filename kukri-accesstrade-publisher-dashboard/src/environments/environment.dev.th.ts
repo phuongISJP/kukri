@@ -11,6 +11,7 @@ export module env {
     export const isVATNumberEnabled: boolean = true;
     export const isChatEnabled: boolean = false;
     export const isCountrySelectionEnabled: boolean = false;
+    export const isShowAcademyMenu : boolean = false;
     export const findCountryCodeByLocale = () => countryCode;
     export const availableLanguagesByCountry = { TH: availableLanguages };
 }

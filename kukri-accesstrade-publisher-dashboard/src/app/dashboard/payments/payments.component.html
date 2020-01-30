@@ -61,7 +61,7 @@
                           </td>
                           <td align="right">{{payment.rewardApprovedMonth | date: datePipeMonthFormat}}</td>
                           <td align="right">{{payment.amount | thousandsSeparator}}</td>
-                          <td align="left">{{payment.invoiceNumber}}</td>
+                          <td align="left"><a routerLink="/dashboard/sites/reports/conversion/{{payment.invoiceNumber}}/{{payment.paymentMonth}}">{{payment.invoiceNumber}}</a></td>
                           <td align="right">{{payment.totalAmount | thousandsSeparator}}</td>
                           <td align="right">{{payment.vat | thousandsSeparator}}</td>
                           <td align="right">{{payment.wht | thousandsSeparator}}</td>

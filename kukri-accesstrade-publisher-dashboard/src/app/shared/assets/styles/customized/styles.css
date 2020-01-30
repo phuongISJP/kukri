@@ -710,14 +710,30 @@ p .pr5 {
   padding-right: 5px;
 }
 
+.pt8 {
+  padding-top: 8px;
+}
+
+.pt10 {
+  padding-top: 10px;
+}
+
 .vertical-center {
   position: absolute !important;
   transform: translateY(-50%);
   top: 50%;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 768px) and (max-width: 992px) {
   .table-sm-min-width {
     min-width: 600px;
+  }
+
+  .pt0-sm {
+    padding-top: 0px !important;
+  }
+  
+  .mt5-sm {
+    margin-top: 5px;
   }
 }

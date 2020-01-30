@@ -29,11 +29,19 @@ export class PublisherAccountService {
         return this.apiService.getData( '/v1/publishers/me/account/is-activated' );
     }
 
-    getOnboardingStatus(): Observable<String> {
+    getOnboardingStatus(): Observable<string> {
         return this.apiService.getPlainText( '/v1/publishers/me/account/onboarding-status' );
     }
 
-    updateOnboardingStatus( onboardingStatus: String ): Observable<boolean> {
+    updateOnboardingStatus( onboardingStatus: string ): Observable<boolean> {
         return this.apiService.putDataAndExtractResult( '/v1/publishers/me/account/onboarding-status', onboardingStatus );
+    }
+
+    getEmail(): Observable<String> {
+        return this.apiService.getPlainText( '/v1/publishers/me/account/email' );
+    }
+
+    getOnboardingTaskProgress(): Observable<any> {
+        return this.apiService.getData('/v1/publishers/me/account/onboarding-task-progress');
     }
 }

@@ -105,4 +105,11 @@ export class MappingBaseComponent {
         this.errorMessage = `${errorMessage} Please try again. <br><br>${error.text()}`;
         this.isLoading = false;
     }
+
+    get areFieldMappingItemsInvalid(): boolean {
+        return Object.keys( this.fieldMappingItems ).some(key => {
+            const item: CampaignConversionFieldMappingItem = this.fieldMappingItems[key];
+            return item.isSplit && ( !item.separator || !item.targetIndex );
+        });
+    }
 }

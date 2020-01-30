@@ -19,6 +19,7 @@
                           <div class="d-inline-block col-xs-6" [ngClass]="{ 'col-xs-offset-3' : !popupConfiguration.actionCancellationButtonName}">
                              <button class="btn btn-success col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true);goToStep(tutorialStep[tutorialStep.tapEnd])">{{popupConfiguration.actionConfirmationButtonName | translate }}
                              </button>
+                             <div class="clearfix"></div>
                              <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapYes]" [message]="'Click yes if you have read and accepted all promotion conditions'"></tutorial-tooltip>
                              <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapYes]" [message]="'Tap yes if you have read and accepted all promotion conditions'"></tutorial-tooltip>
                           </div>
