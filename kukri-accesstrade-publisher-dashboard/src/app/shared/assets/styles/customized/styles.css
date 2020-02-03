@@ -737,3 +737,7 @@ p .pr5 {
     margin-top: 5px;
   }
 }
+
+.scroll-y {
+    overflow-y: scroll;
+  }
