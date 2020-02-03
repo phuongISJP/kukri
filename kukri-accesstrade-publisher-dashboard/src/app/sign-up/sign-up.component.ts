@@ -91,30 +91,33 @@ export class SignUpComponent {
         this.isLoading = true;
         this.isFailed = false;
 
-        let account: SignUpCorporation = new SignUpCorporation();
-        account.corporateName = this.corporateName;
-        account.siteName = this.siteName;
-        account.siteUrl = this.fullSiteUrl;
-        account.email = this.email;
-        account.password = this.stringService.hashMd5( this.password );
-        account.agencyId = this.getAgencyId();
-        account.countryCode = this.selectedCountryCode;
+        window['grecaptcha'].execute( env.siteKey, { action: 'signup' }).then( token => {
+            let account: SignUpCorporation = new SignUpCorporation();
+            account.corporateName = this.corporateName;
+            account.siteName = this.siteName;
+            account.siteUrl = this.fullSiteUrl;
+            account.email = this.email;
+            account.password = this.stringService.hashMd5( this.password );
+            account.agencyId = this.getAgencyId();
+            account.countryCode = this.selectedCountryCode;
+            account.token = token;
 
-        this.authService.signUpCorporation( account ).subscribe(
-            ( isSignedUp: boolean ) => {
-                this.signIn( account.email, this.password );
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            }
-        );
+            this.authService.signUpCorporation( account ).subscribe(
+                ( isSignedUp: boolean ) => {
+                    this.signIn( account.email, this.password );
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
+            );
+        });
     }
 
     signUpIndividual() {
         this.isLoading = true;
         this.isFailed = false;
-        
+
         window['grecaptcha'].execute( env.siteKey, {action: 'signup'}).then(token => {
             let account: SignUpIndividual = new SignUpIndividual();
             account.siteName = this.siteName;
@@ -261,12 +264,5 @@ export class SignUpComponent {
 
     showAllContries() {
         this.isShowAllCountries = true;
-    }
-    
-    renderReCaptcha() {
-        window['grecaptcha'].execute( env.siteKey, {action: 'signup'}).then(token => {
-            this.reCaptchaToken = token;
-            console.log(token);
-        });
     }
 }
