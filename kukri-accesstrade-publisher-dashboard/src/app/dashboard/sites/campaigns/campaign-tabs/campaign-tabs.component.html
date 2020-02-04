@@ -10,7 +10,7 @@
     </div>
     <div class="panel-body pt0">
       <hr class="mt5">
-      <div class="form-container tabs-fill">
+      <div class="form-container tabs-fill" [class.pdb15]="isTutorialActivated">
         <ul class="nav nav-tabs nav-primary">
           <li [class.active]="selectedCampaignTab == campaignTab.details">
             <a href="javascript:;" (click)="showTab(campaignTab.details)">
