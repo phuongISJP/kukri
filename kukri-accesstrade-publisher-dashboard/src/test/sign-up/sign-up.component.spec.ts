@@ -188,6 +188,11 @@ describe( 'SignUpComponent Test', () => {
         setUpSignUpCorporation();
         spyOn( mockAuthService, 'signUpCorporation' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'signIn' ).and.stub();
+        spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
+            return {
+              then: callback => callback('token')  
+            };
+        });
 
         //when
         underTest.signUpCorporation();
@@ -202,6 +207,11 @@ describe( 'SignUpComponent Test', () => {
         setUpSignUpCorporation();
         spyOn( mockAuthService, 'signUpCorporation' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'signIn' ).and.stub();
+        spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
+            return {
+              then: callback => callback('token')  
+            };
+        });
 
         //when
         underTest.signUpCorporation();
@@ -217,6 +227,11 @@ describe( 'SignUpComponent Test', () => {
         setUpSignUpIndividual();
         spyOn( mockAuthService, 'signUpIndividual' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'signIn' ).and.stub();
+        spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
+            return {
+              then: callback => callback('token')  
+            };
+        });
 
         //when
         underTest.signUpIndividual();
@@ -231,6 +246,11 @@ describe( 'SignUpComponent Test', () => {
         setUpSignUpIndividual();
         spyOn( mockAuthService, 'signUpIndividual' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'signIn' ).and.stub();
+        spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
+            return {
+              then: callback => callback('token')  
+            };
+        });
 
         //when
         underTest.signUpIndividual();

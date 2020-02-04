@@ -91,7 +91,7 @@ export class SignUpComponent {
         this.isLoading = true;
         this.isFailed = false;
 
-        window['grecaptcha'].execute( env.siteKey, { action: 'signup' }).then( token => {
+        this.executeGrecaptcha().then( token => {
             let account: SignUpCorporation = new SignUpCorporation();
             account.corporateName = this.corporateName;
             account.siteName = this.siteName;
@@ -118,7 +118,7 @@ export class SignUpComponent {
         this.isLoading = true;
         this.isFailed = false;
 
-        window['grecaptcha'].execute( env.siteKey, {action: 'signup'}).then(token => {
+        this.executeGrecaptcha().then(token => {
             let account: SignUpIndividual = new SignUpIndividual();
             account.siteName = this.siteName;
             account.siteUrl = this.siteUrlScheme + this.siteUrl;
@@ -264,5 +264,9 @@ export class SignUpComponent {
 
     showAllContries() {
         this.isShowAllCountries = true;
+    }
+
+    executeGrecaptcha() {
+        return window['grecaptcha'].execute( env.siteKey, { action: 'signup' });
     }
 }
