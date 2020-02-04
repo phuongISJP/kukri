@@ -39,7 +39,6 @@ export class DailyReportComponent extends DateBasedReportComponent<DailyReportIt
     conditions: DailyReportConditions;
     selectedConversionIndex: string = '';
     conversionStatuses: Checkbox[] = [];
-    callDoNext = () => this.doNext();
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -114,7 +113,7 @@ export class DailyReportComponent extends DateBasedReportComponent<DailyReportIt
         } else {
             this.tableColumnNames = dailyReportTableColumnNamesByConfirmationDate;
         }
-        this.loadReportItems( this.reportService.getDailyReport( this.conditions, this.findZoneId() ), this.callDoNext);
+        this.loadReportItems( this.reportService.getDailyReport( this.conditions, this.findZoneId() ), this.doNext );
     }
 
     exportDailyReportToCSV(): void {
@@ -135,7 +134,7 @@ export class DailyReportComponent extends DateBasedReportComponent<DailyReportIt
         this.tableOption = 1;
     }
 
-    doNext(): void {
+    doNext = () => {
         this.getTableOption();
         this.drawTable();
     }

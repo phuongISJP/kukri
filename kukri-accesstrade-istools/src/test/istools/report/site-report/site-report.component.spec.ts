@@ -468,7 +468,7 @@ describe('SiteReportComponent Test', () => {
         underTest.showReport();
 
         // then
-        expect( underTest.loadReportItems ).toHaveBeenCalledWith( campaignReportObservable, underTest.callDoNext);
+        expect( underTest.loadReportItems ).toHaveBeenCalledWith( campaignReportObservable, underTest.doNext);
     });
 
     function setSelectedItems(): void {

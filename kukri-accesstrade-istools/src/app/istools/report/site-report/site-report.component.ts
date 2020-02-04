@@ -42,9 +42,7 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
     conditions: SiteReportConditions;
     periodBase = PERIOD_BASE;
     conversionStatusNames = CONVERSION_STATUS_NAMES;
-
     conversionStatuses: Checkbox[] = [];
-    callDoNext= () => this.doNext();
 
     constructor( protected dateRangePickerService: DateRangePickerService,
         protected momentService: MomentService,
@@ -102,7 +100,7 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
         } else {
             this.tableColumnNames = reportHeaderByConfirmationDate;
         }
-        this.loadReportItems( this.reportService.getSiteReport( this.conditions, this.findZoneId() ), this.callDoNext);
+        this.loadReportItems( this.reportService.getSiteReport( this.conditions, this.findZoneId() ), this.doNext );
     }
 
     exportReportToCSV(): void {
@@ -129,7 +127,7 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
         });
     }
 
-    doNext(): void{
+    doNext = () => {
         this.concatenatePublisherName();
         this.drawTable();
     }
