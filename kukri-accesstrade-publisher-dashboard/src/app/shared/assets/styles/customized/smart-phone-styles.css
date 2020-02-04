@@ -176,7 +176,7 @@
     z-index: 999;
   }
 
-  .height-120per-xs .loader-layout {
-    height: 120%;
+  .height-150per-xs .loader-layout {
+    height: 150%;
   }
 }
