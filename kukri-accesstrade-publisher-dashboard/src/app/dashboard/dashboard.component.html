@@ -64,7 +64,7 @@
             </a>
             <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCampaigns]" [message]="'Click CAMPAIGNS'"></tutorial-tooltip>
             <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCampaigns]" [message]="'Tap CAMPAIGNS'"></tutorial-tooltip>
-            <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapCampaigns]" [switchStatus]="switchTutorial" ></tutorial-overlay>
+            <tutorial-overlay class="keep-open height-120per-xs" [step]="tutorialStep[tutorialStep.tapCampaigns]" [switchStatus]="switchTutorial" ></tutorial-overlay>
             <ul id="1" class="inner-drop list-unstyled" >
               <li class="bg-white" (click)="goToStep(tutorialStep[tutorialStep.tapLogo])" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapRecommended])">
                 <a routerLink="/dashboard/sites/campaigns/recommended">
@@ -74,7 +74,7 @@
               </li>
               <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapRecommended]" [message]="'Click Recommended'"></tutorial-tooltip>
               <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapRecommended]" [message]="'Tap Recommended'"></tutorial-tooltip>
-              <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapRecommended]" [switchStatus]="switchTutorial" ></tutorial-overlay>
+              <tutorial-overlay class="keep-open height-120per-xs" [step]="tutorialStep[tutorialStep.tapRecommended]" [switchStatus]="switchTutorial" ></tutorial-overlay>
               <li>
                 <a routerLink="/dashboard/sites/campaigns/available">
                   <i class="ion ion-star"></i>
@@ -89,7 +89,7 @@
               </li>
               <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliated]" [message]="'Click Affiliated Campaign.'"></tutorial-tooltip>
               <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliated]" [message]="'Tap Affiliated Campaign.'"></tutorial-tooltip>
-              <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapAffiliated]" [switchStatus]="switchTutorial" ></tutorial-overlay>
+              <tutorial-overlay class="keep-open height-120per-xs" [step]="tutorialStep[tutorialStep.tapAffiliated]" [switchStatus]="switchTutorial" ></tutorial-overlay>
               <li>
                 <a routerLink="/dashboard/sites/campaigns/applied">
                   <i class="ion ion-ios-clock-outline"></i>
