@@ -282,7 +282,7 @@ describe( 'ConversionReportComponent Test', () => {
         conversion4.conversionId = 4;
         const conversion5 = new ConversionReportItem();
         conversion5.conversionId = 5;
-        underTest.conversionReports = [conversion1, conversion2, conversion3, conversion4,
+        underTest.reportItems = [conversion1, conversion2, conversion3, conversion4,
             conversion5];
 
         // when
@@ -532,10 +532,10 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
         const currencyCode = 'IDR';
 
-        const conversionReports: ConversionReportItem[] = [new ConversionReportItem(), new ConversionReportItem()];
-        const conversionReportSummary: BaseReport = new BaseReport();
+        const reportItems: ConversionReportItem[] = [new ConversionReportItem(), new ConversionReportItem()];
+        const conversionReportSummary: ConversionReportItem = new ConversionReportItem();
         const conversionReport: ConversionReport = new ConversionReport();
-        conversionReport.reportItems = conversionReports;
+        conversionReport.reportItems = reportItems;
         conversionReport.summary = conversionReportSummary;
         conversionReport.currency = currencyCode;
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( of( conversionReport ) );
@@ -546,7 +546,7 @@ describe( 'ConversionReportComponent Test', () => {
         underTest.showReport();
 
         // then
-        expect( underTest.conversionReports ).toEqual( conversionReports );
+        expect( underTest.reportItems ).toEqual( reportItems );
         expect( underTest.summary ).toEqual( conversionReportSummary );
         expect( underTest.currencyCode ).toEqual( currencyCode );
         expect( underTest.totalItems ).toBe( 2 );
@@ -567,10 +567,10 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
         const currencyCode = 'IDR';
 
-        const conversionReports: ConversionReportItem[] = [new ConversionReportItem(), new ConversionReportItem()];
-        const conversionReportSummary: BaseReport = new BaseReport();
+        const reportItems: ConversionReportItem[] = [new ConversionReportItem(), new ConversionReportItem()];
+        const conversionReportSummary: ConversionReportItem = new ConversionReportItem();
         const conversionReport: ConversionReport = new ConversionReport();
-        conversionReport.reportItems = conversionReports;
+        conversionReport.reportItems = reportItems;
         conversionReport.summary = conversionReportSummary;
         conversionReport.currency = currencyCode;
         const zoneId = 'Asia/Jakarta';
@@ -584,7 +584,7 @@ describe( 'ConversionReportComponent Test', () => {
         underTest.showReport( isDirectDownload );
 
         // then
-        expect( underTest.conversionReports ).toEqual( conversionReports );
+        expect( underTest.reportItems ).toEqual( reportItems );
         expect( underTest.summary ).toEqual( conversionReportSummary );
         expect( underTest.currencyCode ).toEqual( currencyCode );
         expect( underTest.totalItems ).toBe( 2 );
@@ -673,6 +673,36 @@ describe( 'ConversionReportComponent Test', () => {
         assertSelectedSearchConditions();
         expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions, zoneId );
         expect( underTest.processError ).toHaveBeenCalledWith( response );
+    } );
+
+    it( 'Method showReport SHOULD call loadReportItems WHEN it called', () => {
+        // given
+        const conditions = createConversionReportConditions();
+        setSelectedItems();
+        spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+        spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+        const currencyCode = 'IDR';
+
+        const reportItems: ConversionReportItem[] = [new ConversionReportItem(), new ConversionReportItem()];
+        const conversionReportSummary: ConversionReportItem = new ConversionReportItem();
+        const conversionReport: ConversionReport = new ConversionReport();
+        conversionReport.reportItems = reportItems;
+        conversionReport.summary = conversionReportSummary;
+        conversionReport.currency = currencyCode;
+        const zoneId = 'Asia/Jakarta';
+        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( of( conversionReport ) );
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
+        spyOn( underTest, 'setPage' ).and.stub();
+        spyOn( underTest, 'exportConversionReportDataToCSV' ).and.stub();
+        const isDirectDownload = true;
+        spyOn( underTest, 'loadReportItems' ).and.stub();
+        const campaignReportObservable = mockReportService.getConversionReport( conditions, zoneId );
+
+        // when
+        underTest.showReport( isDirectDownload );
+
+        // then
+        expect( underTest.loadReportItems ).toHaveBeenCalledWith( campaignReportObservable, underTest.callDoNextHasDataReport, underTest.callDoNextEmptyReport );
     } );
 
     function createConversionReportConditions(): ConversionReportConditions {

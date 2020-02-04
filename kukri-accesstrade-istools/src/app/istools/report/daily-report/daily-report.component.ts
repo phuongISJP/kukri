@@ -1,12 +1,10 @@
 import { Component } from '@angular/core';
 import {
     apiParamValueSeparator,
-    conversionStatusNames,
     dailyReportTableColumnNamesByConfirmationDate,
     dailyReportTableColumnNamesByConversionDate,
     exportFileLocalizationNames,
-    maxOneYearPeriod,
-    periodBase
+    maxOneYearPeriod
 } from '../../../shared/constants';
 import {
     CampaignService,
@@ -28,8 +26,7 @@ import {
     Checkbox,
     DailyReport,
     DailyReportConditions,
-    DailyReportItem,
-    GoogleTableOptions
+    DailyReportItem
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
@@ -38,22 +35,12 @@ import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
     selector: 'app-daily-report',
     templateUrl: './daily-report.component.html'
 })
-export class DailyReportComponent extends DateBasedReportComponent {
+export class DailyReportComponent extends DateBasedReportComponent<DailyReportItem> {
     conditions: DailyReportConditions;
-    // Initialize by pre-defined constants.
-    periodBase = periodBase;
-    conversionStatusNames = conversionStatusNames;
-
-    // Google charts table
-    reportItems: DailyReportItem[];
-    summary: DailyReportItem;
-    tableOptions: GoogleTableOptions;
-
     selectedConversionIndex: string = '';
-    currentPageSize: number;
-    dailyReportTableColumnNames: string[] = [];
-
     conversionStatuses: Checkbox[] = [];
+    callDoNextHasDataReport = () => this.doNextHasDataReport();
+    callDoNextEmptyReport = () => this.doNextEmptyReport();
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -124,31 +111,16 @@ export class DailyReportComponent extends DateBasedReportComponent {
         });
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
-            this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConversionDate;
+            this.tableColumnNames = dailyReportTableColumnNamesByConversionDate;
         } else {
-            this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConfirmationDate;
+            this.tableColumnNames = dailyReportTableColumnNamesByConfirmationDate;
         }
-
-        this.reportService.getDailyReport( this.conditions, this.findZoneId() ).subscribe(
-            ( dailyReport: DailyReport ) => {
-                this.reportItems = dailyReport.reportItems;
-                this.summary = dailyReport.summary;
-                this.currencyCode = dailyReport.currency;
-                this.isLoading = false;
-
-                this.drawTable();
-            },
-            error => {
-                this.reportItems = [];
-                this.summary = null;
-                this.processError( error );
-            }
-        );
+        this.loadReportItems( this.reportService.getDailyReport( this.conditions, this.findZoneId() ), this.callDoNextHasDataReport, this.callDoNextEmptyReport );
     }
 
     exportDailyReportToCSV(): void {
         this.summary.date = this.localizationService.localize( 'TOTAL' ) + ':';
-        this.exportTableToCSV( this.reportItems.concat( this.summary ), this.dailyReportTableColumnNames,
+        this.exportTableToCSV( this.reportItems.concat( this.summary ), this.tableColumnNames,
             this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.dailyReport );
     }
 
@@ -160,14 +132,12 @@ export class DailyReportComponent extends DateBasedReportComponent {
         }
     }
 
-    drawTable(): void {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.dailyReportTableColumnNames );
-        this.tableOptions.options['frozenColumns'] = 1;
-        this.currentPageSize = this.tableOptions.options.pageSize;
+    getTableOption(): void {
+        this.tableOption = 1;
     }
 
-    setTablePageSize( size: number ): void {
-        this.tableOptions.options.pageSize = size;
+    doNextHasDataReport(): void{
+        this.getTableOption();
         this.drawTable();
     }
 }

@@ -6,8 +6,7 @@ import {
     deviceTypeNames,
     fixedExportHeaderLabels,
     fixedExportHeaders,
-    notSelectedItem,
-    periodBase
+    notSelectedItem
 } from '../../../shared/constants';
 import {
     CampaignService,
@@ -39,12 +38,8 @@ import { BaseReport } from '../../../shared/models';
     selector: 'app-conversion-report',
     templateUrl: './conversion-report.component.html'
 })
-export class ConversionReportComponent extends DateBasedReportComponent {
-    conversionReports: ConversionReportItem[];
-    summary: BaseReport;
+export class ConversionReportComponent extends DateBasedReportComponent<ConversionReportItem> {
     conditions: ConversionReportConditions;
-    periodBase = periodBase;
-    conversionStatusNames = conversionStatusNames;
     deviceTypeNames = deviceTypeNames;
 
     selectedConversionIndex: string = '';
@@ -60,6 +55,9 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     deviceTypes: Checkbox[] = [];
 
     readonly isDirectDownload: boolean = true;
+    callDoNextHasDataReport = () => this.doNextHasDataReport();
+    callDoNextEmptyReport = () => this.doNextEmptyReport();
+    isDirectDownloadForDoNext: boolean;
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -113,21 +111,9 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
         this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
         this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
-
-        this.reportService.getConversionReport( this.conditions, this.findZoneId()).subscribe (
-            ( conversionReport: ConversionReport ) => {
-                this.conversionReports = conversionReport.reportItems;
-                this.totalItems = this.conversionReports.length;
-                this.summary = conversionReport.summary;
-                this.currencyCode = conversionReport.currency;
-                this.isLoading = false;
-                isDirectDownload ? this.exportConversionReportDataToCSV() : this.setPage( 1 );
-            },
-            error => {
-                this.currentPageData = [];
-                this.processError( error );
-            }
-        );
+        
+        this.isDirectDownloadForDoNext = isDirectDownload;
+        this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), this.callDoNextHasDataReport, this.callDoNextEmptyReport );
     }
 
     toggleConversion( targetConversionIndex: string ): void {
@@ -150,7 +136,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
     setCurrentPageData(): void {
         let endPoint: number = this.currentPage * this.currentPageSize;
-        this.currentPageData = this.conversionReports.slice( endPoint - this.currentPageSize, endPoint );
+        this.currentPageData = this.reportItems.slice( endPoint - this.currentPageSize, endPoint );
     }
 
     pageChanged( event: any ): void {
@@ -158,8 +144,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     }
 
     exportConversionReportDataToCSV(): void {
-        const dataWithFlattenedParameters: Object[] = this.flattenParametersOf( this.conversionReports );
-        const [exportHeaders, exportHeaderLabels] = this.addAllParametersNameToHeader( this.conversionReports );
+        const dataWithFlattenedParameters: Object[] = this.flattenParametersOf( this.reportItems );
+        const [exportHeaders, exportHeaderLabels] = this.addAllParametersNameToHeader( this.reportItems );
         const dataForExport: Object[] = this.addHeadersToExportData( dataWithFlattenedParameters, exportHeaders, exportHeaderLabels );
         const periodFrom = this.getConditions().fromDate;
         const periodTo = this.getConditions().toDate;
@@ -224,5 +210,14 @@ export class ConversionReportComponent extends DateBasedReportComponent {
 
     getConditions(): ConversionReportConditions {
         return this.conditions;
+    }
+
+    doNextHasDataReport(): void{
+        this.totalItems = this.reportItems.length;
+        this.isDirectDownloadForDoNext ? this.exportConversionReportDataToCSV() : this.setPage( 1 );
+    }
+
+    doNextEmptyReport(): void{
+        this.currentPageData = [];
     }
 }

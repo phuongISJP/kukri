@@ -28,7 +28,6 @@ import {
 import { DateBasedReportComponent } from "../date-based-report.component";
 import {
     Checkbox,
-    GoogleTableOptions,
     SiteReport,
     SiteReportConditions,
     SiteReportItem
@@ -39,19 +38,14 @@ import { CheckboxFilterPipe, ItemValuesPipe } from "../../../shared/pipes/";
     templateUrl: 'site-report.component.html'
 })
 
-export class SiteReportComponent extends DateBasedReportComponent {
+export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem> {
     conditions: SiteReportConditions;
     periodBase = PERIOD_BASE;
     conversionStatusNames = CONVERSION_STATUS_NAMES;
 
-    // Google charts table
-    reportItems: SiteReportItem[];
-    summary: SiteReportItem;
-    tableOptions: GoogleTableOptions;
-    siteReportTableColumnNames: string[] = [];
-
     conversionStatuses: Checkbox[] = [];
-    currentPageSize: number;
+    callDoNextHasDataReport = () => this.doNextHasDataReport();
+    callDoNextEmptyReport = () => this.doNextEmptyReport();
 
     constructor( protected dateRangePickerService: DateRangePickerService,
         protected momentService: MomentService,
@@ -105,38 +99,16 @@ export class SiteReportComponent extends DateBasedReportComponent {
             selectedCampaignStatuses: this.checkboxFilterPipe.transform( this.campaignStatuses )
         });
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
-            this.siteReportTableColumnNames = reportHeaderByConversionDate;
+            this.tableColumnNames = reportHeaderByConversionDate;
         } else {
-            this.siteReportTableColumnNames = reportHeaderByConfirmationDate;
+            this.tableColumnNames = reportHeaderByConfirmationDate;
         }
-
-        this.reportService.getSiteReport( this.conditions, this.findZoneId() ).subscribe(
-            ( report: SiteReport ) => {
-                this.isLoading = false;
-                this.reportItems = report.reportItems;
-                this.summary = report.summary;
-                this.currencyCode = report.currency;
-                this.concatenatePublisherName();
-                this.drawTable();
-            },
-            error => {
-                this.reportItems = [];
-                this.summary = null;
-                this.processError( error );
-            }
-        )
-
-    }
-
-    drawTable(): void {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.siteReportTableColumnNames );
-        this.tableOptions.options['frozenColumns'] = 2;
-        this.currentPageSize = this.tableOptions.options.pageSize;
+        this.loadReportItems( this.reportService.getSiteReport( this.conditions, this.findZoneId() ), this.callDoNextHasDataReport, this.callDoNextEmptyReport );
     }
 
     exportReportToCSV(): void {
         this.summary.siteName = this.localizationService.localize( 'TOTAL' ) + ':';
-        this.exportTableToCSV( this.reportItems.concat( this.summary ), this.siteReportTableColumnNames,
+        this.exportTableToCSV( this.reportItems.concat( this.summary ), this.tableColumnNames,
             this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.siteReport );
     }
 
@@ -150,16 +122,16 @@ export class SiteReportComponent extends DateBasedReportComponent {
         this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, maxPeriodDays );
     }
 
-    setTablePageSize( size: number ): void {
-        this.tableOptions.options.pageSize = size;
-        this.drawTable();
-    }
-
     concatenatePublisherName(): void {
         this.reportItems.forEach( item => {
             let firstName: string = item.publisherFirstName ? item.publisherFirstName : "";
             let lastName: string = item.publisherLastName ? item.publisherLastName : "";
             item.publisherName = firstName + ' ' + lastName;
         });
+    }
+
+    doNextHasDataReport(): void{
+        this.concatenatePublisherName();
+        this.drawTable();
     }
 }

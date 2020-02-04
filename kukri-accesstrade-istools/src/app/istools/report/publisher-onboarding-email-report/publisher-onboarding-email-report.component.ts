@@ -9,7 +9,6 @@ import {
 } from '../../../shared/constants';
 import {
     Checkbox,
-    GoogleTableOptions,
     PublisherOnboardingEmailReport
 } from '../../../shared/models';
 import {
@@ -37,10 +36,9 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 @Component({
   templateUrl: './publisher-onboarding-email-report.component.html',
 })
-export class PublisherOnboardingEmailReportComponent extends DateBasedReportComponent {
+export class PublisherOnboardingEmailReportComponent extends DateBasedReportComponent<PublisherOnboardingEmailReport> {
     conditions: PublisherOnboardingEmailReportConditions;
     reportData: PublisherOnboardingEmailReport[];
-    tableOptions: GoogleTableOptions;
 
     constructor(
             dateRangePickerService: DateRangePickerService,

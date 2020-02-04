@@ -1,3 +1,5 @@
+import { GoogleTableOptions, Report } from '../../shared/models';
+import { Observable } from 'rxjs';
 import { BaseReportComponent } from './base-report.component';
 import {
     CampaignService,
@@ -15,12 +17,29 @@ import {
     ReportService,
     SiteService
 } from '../../shared/services';
+import {
+    periodBase,
+    conversionStatusNames,
+    defaultTableOption
+} from '../../shared/constants';
 
-export class DateBasedReportComponent extends BaseReportComponent {
+export class DateBasedReportComponent<M> extends BaseReportComponent{
     dateRangePicker: any;
     compareDateRangePicker: any;
     isInDateRangeComparison: boolean;
+
+    // Google charts table
+    reportItems: M[];
+    summary: M;
+    tableOptions: GoogleTableOptions;
+    tableColumnNames: string[] = [];
+    
+    // Initialize by pre-defined constants.
+    periodBase = periodBase;
+    conversionStatusNames = conversionStatusNames;
+    currentPageSize: number;
     currencyCode: string;
+    tableOption = defaultTableOption;
 
     constructor(
         protected dateRangePickerService: DateRangePickerService,
@@ -56,5 +75,37 @@ export class DateBasedReportComponent extends BaseReportComponent {
     onCompareDateRangeSelected( momentRange: any ): void {
         this.conditions.compareFromDate = this.momentService.formatDate( momentRange.start );
         this.conditions.compareToDate = this.momentService.formatDate( momentRange.end );
+    }
+
+    drawTable( ): void {
+        this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.tableColumnNames );
+        this.tableOptions.options['frozenColumns'] = this.tableOption;
+        this.currentPageSize = this.tableOptions.options.pageSize;
+    } 
+    
+    loadReportItems<R extends Report<M>>( reportDetail: Observable<R>, doNextHasDataReport, doNextEmptyReport ): void {
+        this.isLoading = true;
+        reportDetail.subscribe(
+            report => {
+                this.reportItems = report.reportItems;
+                this.summary = report.summary;
+                this.currencyCode = report.currency;
+                this.isLoading = false;
+                doNextHasDataReport();
+            },
+            error => {
+                doNextEmptyReport();
+                this.processError( error );
+            });
+    }
+
+    setTablePageSize( size: number ): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
+    }
+
+    doNextEmptyReport(): void{
+        this.reportItems = [];
+        this.summary = null;
     }
 }
