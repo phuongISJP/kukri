@@ -523,7 +523,6 @@ describe('CampaignReportComponent Test', () => {
   it( 'Method loadReport SHOULD call loadReportItems WHEN it called', () => {
       // give
       spyOn( underTest, 'drawTable' ).and.stub();
-      spyOn( underTest, 'doNextEmptyReport' ).and.stub();
       underTest.selectedCountryCode = "ID";
       const conditions = createCampaignReportConditions( periodBase.confirmationDate );
       setSelectedItems();
@@ -547,7 +546,7 @@ describe('CampaignReportComponent Test', () => {
       underTest.loadReport( doNext );
 
       // then
-      expect( underTest.loadReportItems ).toHaveBeenCalledWith( campaignReportObservable, doNext, underTest.callDoNextEmptyReport );
+      expect( underTest.loadReportItems ).toHaveBeenCalledWith( campaignReportObservable, doNext);
   });
 
   function createCampaignReportConditions( confirmationDate: string ): CampaignReportConditions {

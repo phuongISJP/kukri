@@ -702,7 +702,7 @@ describe( 'ConversionReportComponent Test', () => {
         underTest.showReport( isDirectDownload );
 
         // then
-        expect( underTest.loadReportItems ).toHaveBeenCalledWith( campaignReportObservable, underTest.callDoNextHasDataReport, underTest.callDoNextEmptyReport );
+        expect( underTest.loadReportItems ).toHaveBeenCalledWith( campaignReportObservable, underTest.callDoNext);
     } );
 
     function createConversionReportConditions(): ConversionReportConditions {

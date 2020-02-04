@@ -83,7 +83,7 @@ export class DateBasedReportComponent<M> extends BaseReportComponent{
         this.currentPageSize = this.tableOptions.options.pageSize;
     } 
     
-    loadReportItems<R extends Report<M>>( reportDetail: Observable<R>, doNextHasDataReport, doNextEmptyReport ): void {
+    loadReportItems<R extends Report<M>>( reportDetail: Observable<R>, doNext ): void {
         this.isLoading = true;
         reportDetail.subscribe(
             report => {
@@ -91,10 +91,10 @@ export class DateBasedReportComponent<M> extends BaseReportComponent{
                 this.summary = report.summary;
                 this.currencyCode = report.currency;
                 this.isLoading = false;
-                doNextHasDataReport();
+                doNext();
             },
             error => {
-                doNextEmptyReport();
+                this.resetReportData();
                 this.processError( error );
             });
     }
@@ -104,7 +104,7 @@ export class DateBasedReportComponent<M> extends BaseReportComponent{
         this.drawTable();
     }
 
-    doNextEmptyReport(): void{
+    resetReportData(): void{
         this.reportItems = [];
         this.summary = null;
     }

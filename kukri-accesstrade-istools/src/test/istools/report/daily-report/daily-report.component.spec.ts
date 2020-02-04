@@ -507,7 +507,7 @@ describe('DailyReportComponent Test', () => {
       underTest.showReport();
 
       // then
-      expect( underTest.loadReportItems ).toHaveBeenCalledWith( campaignReportObservable, underTest.callDoNextHasDataReport, underTest.callDoNextEmptyReport );
+      expect( underTest.loadReportItems ).toHaveBeenCalledWith( campaignReportObservable, underTest.callDoNext);
   });
 
   function setUpSelectedSearchConditions(): void {

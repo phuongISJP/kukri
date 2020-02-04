@@ -459,6 +459,7 @@ describe('SiteReportComponent Test', () => {
         siteReport.currency = currencyCode;
         spyOn( mockReportService, 'getSiteReport' ).and.returnValue( of( siteReport ) );
         spyOn( underTest, 'drawTable' ).and.stub();
+        spyOn( underTest, 'resetReportData' ).and.stub();
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'loadReportItems' ).and.stub();
         const campaignReportObservable = mockReportService.getSiteReport( conditions, zoneId );
@@ -467,7 +468,7 @@ describe('SiteReportComponent Test', () => {
         underTest.showReport();
 
         // then
-        expect( underTest.loadReportItems ).toHaveBeenCalledWith( campaignReportObservable, underTest.callDoNextHasDataReport, underTest.callDoNextEmptyReport );
+        expect( underTest.loadReportItems ).toHaveBeenCalledWith( campaignReportObservable, underTest.callDoNext);
     });
 
     function setSelectedItems(): void {

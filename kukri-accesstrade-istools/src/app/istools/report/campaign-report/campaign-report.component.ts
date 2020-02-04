@@ -42,7 +42,6 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
     conversionStatuses: Checkbox[] = [];
     callExportCampaignReportToCSV = () => this.exportCampaignReportToCSV();
     callDrawTable = () => this.drawTable();
-    callDoNextEmptyReport = () => this.doNextEmptyReport();
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -113,7 +112,7 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
         } else {
             this.tableColumnNames = campaignReportTableColumnNamesByConfirmationDate;
         }
-        this.loadReportItems( this.reportService.getCampaignReport( this.conditions, this.findZoneId() ), doNext, this.callDoNextEmptyReport );
+        this.loadReportItems( this.reportService.getCampaignReport( this.conditions, this.findZoneId() ), doNext);
      }
 
     exportCampaignReportToCSV(): void {

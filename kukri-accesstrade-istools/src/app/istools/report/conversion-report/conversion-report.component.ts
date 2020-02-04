@@ -55,8 +55,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     deviceTypes: Checkbox[] = [];
 
     readonly isDirectDownload: boolean = true;
-    callDoNextHasDataReport = () => this.doNextHasDataReport();
-    callDoNextEmptyReport = () => this.doNextEmptyReport();
+    callDoNext = () => this.doNext();
     isDirectDownloadForDoNext: boolean;
 
     constructor(
@@ -113,7 +112,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
         
         this.isDirectDownloadForDoNext = isDirectDownload;
-        this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), this.callDoNextHasDataReport, this.callDoNextEmptyReport );
+        this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), this.callDoNext);
     }
 
     toggleConversion( targetConversionIndex: string ): void {
@@ -212,12 +211,12 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         return this.conditions;
     }
 
-    doNextHasDataReport(): void{
+    doNext(): void{
         this.totalItems = this.reportItems.length;
         this.isDirectDownloadForDoNext ? this.exportConversionReportDataToCSV() : this.setPage( 1 );
     }
 
-    doNextEmptyReport(): void{
+    resetReportData(): void{
         this.currentPageData = [];
     }
 }
