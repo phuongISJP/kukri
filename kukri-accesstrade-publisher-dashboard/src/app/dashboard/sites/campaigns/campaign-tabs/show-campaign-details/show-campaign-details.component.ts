@@ -184,9 +184,9 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
     showFirstCampaignMessage(): void {
         if ( this.isFirstCampaign ) {
             this.firstCampaignAffiliationPopupConfiguration = new PopupConfiguration();
-            this.firstCampaignAffiliationPopupConfiguration.title = defaultPopupOptions.infoTitle;
+            this.firstCampaignAffiliationPopupConfiguration.title = "Congratulations!";
             this.firstCampaignAffiliationPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
-            this.firstCampaignAffiliationPopupConfiguration.message = "Congratulations! You have been affiliated with your first campaign";
+            this.firstCampaignAffiliationPopupConfiguration.message = "You have been affiliated with your first campaign";
             this.firstCampaignAffiliationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs'
             this.isfirstCampaignAffiliationPopupAllowed = true;
         }
