@@ -106,7 +106,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
     this.checkSite();
     this.checkAccount();
-    this.endApplyCampaignTutorial();
     forkJoin( [this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
                this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId()]
         ).flatMap( data => {

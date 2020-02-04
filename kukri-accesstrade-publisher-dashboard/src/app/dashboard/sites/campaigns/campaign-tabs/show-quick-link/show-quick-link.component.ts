@@ -45,9 +45,7 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
             if ( this.isTutorialActivated() ) {
                 this.publisherAccountService.getOnboardingStatus().subscribe(
                     ( currentOnboardingStatus ) => {
-                        if ( currentOnboardingStatus == onboardingStatus.affiliateLinkRetrieved ) {
-                            this.endApplyCampaignTutorial();
-                        } else {
+                        if ( currentOnboardingStatus != onboardingStatus.affiliateLinkRetrieved ) {
                             this.updateOnboardingStatus( onboardingStatus.affiliateLinkRetrieved );
                         }
                     }, error => {

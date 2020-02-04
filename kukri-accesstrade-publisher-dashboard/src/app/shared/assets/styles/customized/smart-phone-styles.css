@@ -171,12 +171,4 @@
   .mt5-xs {
     margin-top: 5px;
   }
-
-  .content-container .overlay-container .loader-layout {
-    z-index: 999;
-  }
-
-  .height-150per-xs .loader-layout {
-    height: 150%;
-  }
 }

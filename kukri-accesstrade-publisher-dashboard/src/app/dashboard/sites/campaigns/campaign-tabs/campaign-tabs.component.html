@@ -1,5 +1,5 @@
 <div tabindex="-1" role="dialog" class="modal modal-fullscreen modal-fullscreen-xs center-block">
-  <div class="panel table-responsive modal-xs no-overflow">
+  <div class="panel table-responsive modal-xs">
     <div class="panel-heading d-flex pb0">
       <div class="left w100 pt5 word-wrap-break">
         <h4 class="w95 mt0 mb0">{{campaignName}}</h4>
@@ -10,7 +10,7 @@
     </div>
     <div class="panel-body pt0">
       <hr class="mt5">
-      <div class="form-container tabs-fill" [class.pdb15]="isTutorialActivated()">
+      <div class="form-container tabs-fill">
         <ul class="nav nav-tabs nav-primary">
           <li [class.active]="selectedCampaignTab == campaignTab.details">
             <a href="javascript:;" (click)="showTab(campaignTab.details)">
