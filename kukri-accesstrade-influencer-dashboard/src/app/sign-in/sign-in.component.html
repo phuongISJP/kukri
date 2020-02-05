@@ -20,7 +20,7 @@
                     <div class="card bg-primary">
                         <img [src]="photoUrl" />
                         <div class="single-item">
-                            <owl-carousel-o [options]="owlcarouselOptions">
+                            <owl-carousel-o [options]="owlCarouselOptions">
                                 <ng-container>
                                     <ng-template carouselSlide class="item">
                                         <div>
@@ -35,7 +35,7 @@
                 <div class="col-md-5 p-0 card-right">
                     <div class="card tab2-card">
                         <div class="card-body">
-                            <div class="icon-container" align="center" (click)="open(modalCountry)">
+                            <div class="icon-container" (click)="open(modalCountry)">
                                 <span class="ti-location-pin"></span>
                                 <span class="icon-name">{{country.name}}</span>
                             </div>
@@ -58,7 +58,7 @@
                                 </span>
                             </div>
                             <div class="footer">
-                              <span (click)="open(modalLanguage)">{{language.value}}</span>
+                              <span class="language" (click)="open(modalLanguage)">{{language.value}}</span>
                             </div>
                         </div>
                     </div>

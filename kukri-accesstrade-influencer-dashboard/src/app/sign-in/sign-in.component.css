@@ -3,8 +3,18 @@
     height: 45px;
 }
 
+.card-body {
+    text-align: center;
+}
+
 .icon-container {
     margin-top: 10px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.language {
+    cursor: pointer;
 }
 
 .ti-location-pin {

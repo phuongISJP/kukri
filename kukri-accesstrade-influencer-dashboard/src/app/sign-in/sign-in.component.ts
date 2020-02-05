@@ -6,7 +6,6 @@ import { CountryService } from '../shared/services';
 import { localStorageName, documentUrl, defaultLanguageByCountryCode } from '../shared/constants';
 import { NgbModal, NgbModalRef, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import { env } from '../../environments/environment'
-import { forkJoin } from 'rxjs';
 
 @Component( {
     selector: 'app-login',
@@ -29,7 +28,7 @@ export class SignInComponent implements OnInit {
     availableLanguages: Item[] = [];
     availableLanguagesByCountry = env.availableLanguagesByCountry;
     photoUrl = 'assets/images/welcome.png';
-    readonly owlcarouselOptions = {
+    readonly owlCarouselOptions = {
         loop: false,
         items: 1,
         dots: false
