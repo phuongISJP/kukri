@@ -36,8 +36,7 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 @Component({
   templateUrl: './publisher-onboarding-email-report.component.html',
 })
-export class PublisherOnboardingEmailReportComponent extends DateBasedReportComponent<PublisherOnboardingEmailReport> {
-    conditions: PublisherOnboardingEmailReportConditions;
+export class PublisherOnboardingEmailReportComponent extends DateBasedReportComponent<PublisherOnboardingEmailReport, PublisherOnboardingEmailReportConditions> {
     reportData: PublisherOnboardingEmailReport[];
 
     constructor(

@@ -36,8 +36,7 @@ import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
     selector: 'app-campaign-report',
     templateUrl: './campaign-report.component.html'
 })
-export class CampaignReportComponent extends DateBasedReportComponent<CampaignReportItem> {
-    conditions: CampaignReportConditions;
+export class CampaignReportComponent extends DateBasedReportComponent<CampaignReportItem, CampaignReportConditions> {
     selectedConversionIndex: string = '';
     conversionStatuses: Checkbox[] = [];
     callExportCampaignReportToCSV = () => this.exportCampaignReportToCSV();

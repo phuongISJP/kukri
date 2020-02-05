@@ -38,8 +38,7 @@ import { BaseReport } from '../../../shared/models';
     selector: 'app-conversion-report',
     templateUrl: './conversion-report.component.html'
 })
-export class ConversionReportComponent extends DateBasedReportComponent<ConversionReportItem> {
-    conditions: ConversionReportConditions;
+export class ConversionReportComponent extends DateBasedReportComponent<ConversionReportItem, ConversionReportConditions> {
     deviceTypeNames = deviceTypeNames;
 
     selectedConversionIndex: string = '';

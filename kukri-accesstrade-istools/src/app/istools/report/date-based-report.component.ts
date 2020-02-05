@@ -1,4 +1,4 @@
-import { GoogleTableOptions, Report } from '../../shared/models';
+import { GoogleTableOptions, Report, Item, ReportConditions } from '../../shared/models';
 import { Observable } from 'rxjs';
 import { BaseReportComponent } from './base-report.component';
 import {
@@ -20,10 +20,11 @@ import {
 import {
     periodBase,
     conversionStatusNames,
-    defaultTableOption
+    defaultTableOption,
+    notSelectedItem
 } from '../../shared/constants';
 
-export class DateBasedReportComponent<M> extends BaseReportComponent{
+export abstract class DateBasedReportComponent<M, C extends ReportConditions> extends BaseReportComponent{
     dateRangePicker: any;
     compareDateRangePicker: any;
     isInDateRangeComparison: boolean;
@@ -40,6 +41,8 @@ export class DateBasedReportComponent<M> extends BaseReportComponent{
     currentPageSize: number;
     currencyCode: string;
     tableOption = defaultTableOption;
+
+    conditions: C;
 
     constructor(
         protected dateRangePickerService: DateRangePickerService,
@@ -72,11 +75,6 @@ export class DateBasedReportComponent<M> extends BaseReportComponent{
         this.conditions.toDate = this.momentService.formatDate( momentRange.end );
     }
 
-    onCompareDateRangeSelected( momentRange: any ): void {
-        this.conditions.compareFromDate = this.momentService.formatDate( momentRange.start );
-        this.conditions.compareToDate = this.momentService.formatDate( momentRange.end );
-    }
-
     drawTable( ): void {
         this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.tableColumnNames );
         this.tableOptions.options['frozenColumns'] = this.tableOption;
@@ -107,5 +105,18 @@ export class DateBasedReportComponent<M> extends BaseReportComponent{
     resetReportData(): void{
         this.reportItems = [];
         this.summary = null;
+    }
+
+    onPublisherAgencyChanged( selectedPublisherAgency: Item ): void {
+        this.selectedPublisherAgency = selectedPublisherAgency;
+        if ( selectedPublisherAgency != null ) {
+            this.conditions.publisherAgencyId = Number( selectedPublisherAgency.value );
+        } else {
+            this.conditions.publisherAgencyId = Number( notSelectedItem.value );
+        }
+    }
+
+    saveConditions( localStorageName: string ): void {
+        localStorage.setItem( localStorageName, JSON.stringify( this.conditions ) );
     }
 }

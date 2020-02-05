@@ -99,7 +99,6 @@ export class BaseReportComponent {
 
     publisherAgencyForSelector: Item[] = [];
 
-    conditions: any;
     isLoading: boolean;
     isFailed: boolean;
     selectedCountryCode: string = "";
@@ -135,11 +134,6 @@ export class BaseReportComponent {
             }
             )
     }
-
-    saveConditions( localStorageName: string ): void {
-        localStorage.setItem( localStorageName, JSON.stringify( this.conditions ) );
-    }
-
     loadMerchants( inputCondition: string ): void {
         this.isLoading = true;
         this.merchantAccountService.getMerchantAccounts( inputCondition )
@@ -277,15 +271,6 @@ export class BaseReportComponent {
 
     onCampaignCategoryChanged( selectedCampaignCategories: ItemGroup[] ) {
         this.selectedCampaignCategories = selectedCampaignCategories;
-    }
-
-    onPublisherAgencyChanged( selectedPublisherAgency: Item ): void {
-        this.selectedPublisherAgency = selectedPublisherAgency;
-        if ( selectedPublisherAgency != null ) {
-            this.conditions.publisherAgencyId = Number( selectedPublisherAgency.value );
-        } else {
-            this.conditions.publisherAgencyId = Number( notSelectedItem.value );
-        }
     }
 
     exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string ): void {

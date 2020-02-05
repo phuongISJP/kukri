@@ -38,8 +38,7 @@ import { CheckboxFilterPipe, ItemValuesPipe } from "../../../shared/pipes/";
     templateUrl: 'site-report.component.html'
 })
 
-export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem> {
-    conditions: SiteReportConditions;
+export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem, SiteReportConditions> {
     periodBase = PERIOD_BASE;
     conversionStatusNames = CONVERSION_STATUS_NAMES;
     conversionStatuses: Checkbox[] = [];

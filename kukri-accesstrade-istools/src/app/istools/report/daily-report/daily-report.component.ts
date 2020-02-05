@@ -35,8 +35,7 @@ import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
     selector: 'app-daily-report',
     templateUrl: './daily-report.component.html'
 })
-export class DailyReportComponent extends DateBasedReportComponent<DailyReportItem> {
-    conditions: DailyReportConditions;
+export class DailyReportComponent extends DateBasedReportComponent<DailyReportItem, DailyReportConditions> {
     selectedConversionIndex: string = '';
     conversionStatuses: Checkbox[] = [];
 
