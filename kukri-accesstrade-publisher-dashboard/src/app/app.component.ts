@@ -1,4 +1,4 @@
-import { Component, Renderer, ElementRef } from '@angular/core';
+import { Component, Renderer, ElementRef, Renderer2 } from '@angular/core';
 import { Router, NavigationEnd } from "@angular/router";
 import { ScrollService, LocalizationService, LocalStorageService } from "./shared/services";
 import { localStorageName } from "./shared/constants";
@@ -19,6 +19,7 @@ export class AppComponent {
     constructor(
         private scrollService: ScrollService,
         private renderer: Renderer,
+        private renderer2: Renderer2,
         private elementRef: ElementRef<HTMLElement>,
         private router: Router,
         private localizationService: LocalizationService,
@@ -44,6 +45,7 @@ export class AppComponent {
         if ( env.isChatEnabled ) {
             new PureChat();
         }
+        this.insertGoogleReCaptchaScript();
     }
 
     ngAfterContentInit() {
@@ -52,5 +54,12 @@ export class AppComponent {
 
     ngOnDestroy() {
         this.subscription.unsubscribe();
+    }
+
+    insertGoogleReCaptchaScript() {
+        const s = this.renderer2.createElement('script');
+        s.type = 'text/javascript';
+        s.src = 'https://www.google.com/recaptcha/api.js?render=' + env.siteKey;
+        this.renderer2.appendChild(document.body, s);
     }
 }
