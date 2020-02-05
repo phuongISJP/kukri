@@ -39,7 +39,6 @@
             <label class="control-label">{{"Phone Number" | translate}}</label>
             <input type="text" class="form-control" name="phoneNumber" [(ngModel)]="corporate.contactPhoneNumber" #phoneNumberValidation="ngModel" required>
             <p *ngIf="phoneNumberValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-            <br>
             <div class="clearfix">
               <button type="button" class="btn btn-success w100 mt5"
                 (click)="nextQuestion()"
