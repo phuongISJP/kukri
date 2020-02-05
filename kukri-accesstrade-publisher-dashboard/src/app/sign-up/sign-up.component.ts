@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Renderer2 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
     agencyIdParam,
@@ -6,6 +6,7 @@ import {
     SCHEME_HTTP,
     SCHEME_HTTPS,
     termsOfServiceUrl,
+    reCaptchaScriptId
 } from '../shared/constants';
 import {
     Country,
@@ -52,7 +53,6 @@ export class SignUpComponent {
     isFullSiteUrlValid: boolean = false;
     showPassword: boolean;
     isShowAllCountries: boolean = true;
-    reCaptchaToken: string = '';
 
     constructor( private router: Router,
                  private route: ActivatedRoute,
@@ -62,7 +62,8 @@ export class SignUpComponent {
                  private campaignService: CampaignService,
                  private localStorageService: LocalStorageService,
                  private localizationService: LocalizationService,
-                 private jwtService: JwtService ) {
+                 private jwtService: JwtService,
+                 private renderer2: Renderer2) {
     }
 
     ngOnInit() {
@@ -85,6 +86,7 @@ export class SignUpComponent {
         if ( !this.isCountrySelectionEnabled ) {
             this.trackPublisherRegistrationCampaignLandingPage();
         }
+        this.insertGoogleReCaptchaScript();
     }
 
     signUpCorporation() {
@@ -268,5 +270,17 @@ export class SignUpComponent {
 
     executeGrecaptcha() {
         return window['grecaptcha'].execute( env.siteKey, { action: 'signup' });
+    }
+
+    insertGoogleReCaptchaScript() {
+        const s = this.renderer2.createElement('script');
+        const scriptId = reCaptchaScriptId;
+        s.type = 'text/javascript';
+        s.src = 'https://www.google.com/recaptcha/api.js?render=' + env.siteKey;
+        s.id = scriptId;
+        const oldScript = document.getElementById( scriptId );
+        if ( !oldScript ) {
+            this.renderer2.appendChild(document.body, s);
+        }
     }
 }
