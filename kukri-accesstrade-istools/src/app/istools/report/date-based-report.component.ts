@@ -1,4 +1,4 @@
-import { GoogleTableOptions, Report, Item, ReportConditions } from '../../shared/models';
+import { GoogleTableOptions, Report, Item, ReportConditions, Checkbox } from '../../shared/models';
 import { Observable } from 'rxjs';
 import { BaseReportComponent } from './base-report.component';
 import {
@@ -43,6 +43,8 @@ export abstract class DateBasedReportComponent<M, C extends ReportConditions> ex
     tableOption = defaultTableOption;
 
     conditions: C;
+    selectedConversionIndex: string = '';
+    conversionStatuses: Checkbox[] = [];
 
     constructor(
         protected dateRangePickerService: DateRangePickerService,
@@ -118,5 +120,13 @@ export abstract class DateBasedReportComponent<M, C extends ReportConditions> ex
 
     saveConditions( localStorageName: string ): void {
         localStorage.setItem( localStorageName, JSON.stringify( this.conditions ) );
+    }
+
+    toggleConversion( targetConversionIndex: string ): void {
+        if ( this.selectedConversionIndex != targetConversionIndex ) {
+            this.selectedConversionIndex = targetConversionIndex;
+        } else {
+            this.selectedConversionIndex = '';
+        }
     }
 }

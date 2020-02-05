@@ -23,7 +23,6 @@ import {
     SiteService
 } from '../../../shared/services';
 import {
-    Checkbox,
     DailyReport,
     DailyReportConditions,
     DailyReportItem
@@ -36,8 +35,6 @@ import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
     templateUrl: './daily-report.component.html'
 })
 export class DailyReportComponent extends DateBasedReportComponent<DailyReportItem, DailyReportConditions> {
-    selectedConversionIndex: string = '';
-    conversionStatuses: Checkbox[] = [];
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -119,14 +116,6 @@ export class DailyReportComponent extends DateBasedReportComponent<DailyReportIt
         this.summary.date = this.localizationService.localize( 'TOTAL' ) + ':';
         this.exportTableToCSV( this.reportItems.concat( this.summary ), this.tableColumnNames,
             this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.dailyReport );
-    }
-
-    toggleConversion( targetConversionIndex: string ): void {
-        if ( this.selectedConversionIndex != targetConversionIndex ) {
-            this.selectedConversionIndex = targetConversionIndex;
-        } else {
-            this.selectedConversionIndex = '';
-        }
     }
 
     getTableOption(): void {

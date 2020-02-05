@@ -26,7 +26,6 @@ import {
     CampaignReport,
     CampaignReportConditions,
     CampaignReportItem,
-    Checkbox,
     GoogleTableOptions
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
@@ -37,8 +36,6 @@ import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
     templateUrl: './campaign-report.component.html'
 })
 export class CampaignReportComponent extends DateBasedReportComponent<CampaignReportItem, CampaignReportConditions> {
-    selectedConversionIndex: string = '';
-    conversionStatuses: Checkbox[] = [];
     callExportCampaignReportToCSV = () => this.exportCampaignReportToCSV();
     callDrawTable = () => this.drawTable();
 
@@ -118,13 +115,5 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
         this.summary.campaignId = this.localizationService.localize( 'TOTAL' ) + ':';
         this.exportTableToCSV( this.reportItems.concat( this.summary ), this.tableColumnNames,
             this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.campaignReport );
-    }
-
-    toggleConversion( targetConversionIndex: string ): void {
-        if ( this.selectedConversionIndex != targetConversionIndex ) {
-            this.selectedConversionIndex = targetConversionIndex;
-        } else {
-            this.selectedConversionIndex = '';
-        }
     }
 }

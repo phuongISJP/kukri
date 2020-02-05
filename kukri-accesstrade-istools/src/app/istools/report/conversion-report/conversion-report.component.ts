@@ -41,7 +41,6 @@ import { BaseReport } from '../../../shared/models';
 export class ConversionReportComponent extends DateBasedReportComponent<ConversionReportItem, ConversionReportConditions> {
     deviceTypeNames = deviceTypeNames;
 
-    selectedConversionIndex: string = '';
     currentPageSize: number = 10;
     currentPage: number = 1;
     currentPageData: ConversionReportItem[];
@@ -50,7 +49,6 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     lastText: string = 'Last';
     indexPrefix: string = 'indexPrefix';
 
-    conversionStatuses: Checkbox[] = [];
     deviceTypes: Checkbox[] = [];
 
     readonly isDirectDownload: boolean = true;
@@ -111,14 +109,6 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         
         this.isDirectDownloadForDoNext = isDirectDownload;
         this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), this.doNext);
-    }
-
-    toggleConversion( targetConversionIndex: string ): void {
-        if ( this.selectedConversionIndex != targetConversionIndex ) {
-            this.selectedConversionIndex = targetConversionIndex;
-        } else {
-            this.selectedConversionIndex = '';
-        }
     }
 
     setTablePageSize( size: number ): void {

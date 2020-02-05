@@ -27,7 +27,6 @@ import {
 } from "../../../shared/constants";
 import { DateBasedReportComponent } from "../date-based-report.component";
 import {
-    Checkbox,
     SiteReport,
     SiteReportConditions,
     SiteReportItem
@@ -41,7 +40,6 @@ import { CheckboxFilterPipe, ItemValuesPipe } from "../../../shared/pipes/";
 export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem, SiteReportConditions> {
     periodBase = PERIOD_BASE;
     conversionStatusNames = CONVERSION_STATUS_NAMES;
-    conversionStatuses: Checkbox[] = [];
 
     constructor( protected dateRangePickerService: DateRangePickerService,
         protected momentService: MomentService,

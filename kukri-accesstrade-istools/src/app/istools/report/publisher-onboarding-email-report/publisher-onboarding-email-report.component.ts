@@ -8,7 +8,6 @@ import {
     defaultEmailReportPeriod
 } from '../../../shared/constants';
 import {
-    Checkbox,
     PublisherOnboardingEmailReport
 } from '../../../shared/models';
 import {
