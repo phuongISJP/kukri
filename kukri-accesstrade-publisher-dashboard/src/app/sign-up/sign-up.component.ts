@@ -273,13 +273,13 @@ export class SignUpComponent {
     }
 
     insertGoogleReCaptchaScript() {
-        const s = this.renderer2.createElement('script');
-        const scriptId = reCaptchaScriptId;
-        s.type = 'text/javascript';
-        s.src = 'https://www.google.com/recaptcha/api.js?render=' + env.siteKey;
-        s.id = scriptId;
         const oldScript = document.getElementById( scriptId );
         if ( !oldScript ) {
+            const s = this.renderer2.createElement('script');
+            const scriptId = reCaptchaScriptId;
+            s.type = 'text/javascript';
+            s.src = 'https://www.google.com/recaptcha/api.js?render=' + env.siteKey;
+            s.id = scriptId;
             this.renderer2.appendChild(document.body, s);
         }
     }
