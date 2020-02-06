@@ -4,6 +4,7 @@ import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     Campaign,
     Notification,
+    OnboardingTaskProgress,
     PopupConfiguration,
     Site,
     SummaryReports,
@@ -27,6 +28,7 @@ import {
     defaultPopupOptions,
     localStorageName,
     notificationType,
+    onboardingStatus,
     resendActivationPage,
     siteStatus,
     summaryReportDecimalFormat,
@@ -39,6 +41,9 @@ import { TutorialContainingPageBaseComponent } from "../tutorial-containing-page
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationResendActivationPageParameterName: string = "resendActivationPage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
+const progressForEachTask: number = 25;
+
+declare let $: any;
 
 @Component({
   templateUrl: 'top.component.html'
@@ -72,6 +77,9 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   readonly month: any = 'month';
   isShowApplyCampaignTooltip: boolean = true;
   isShowGetAffiliateLinkTooltip: boolean = true;
+  onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+  onboardingProgress: number = 0;
+  currentOnboardingStatus: string = '';
 
   constructor(
     private reportService: ReportService,
@@ -98,6 +106,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
     this.checkSite();
     this.checkAccount();
+    this.endApplyCampaignTutorial();
     forkJoin( [this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
                this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId()]
         ).flatMap( data => {
@@ -248,6 +257,39 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   }
 
   checkAccount() {
+      forkJoin( [this.publisherAccountService.getOnboardingStatus(),
+                 this.publisherAccountService.getOnboardingTaskProgress()]
+          ).subscribe( data => {
+              this.currentOnboardingStatus = data[0];
+              this.onboardingTaskProgress = data[1];
+
+              this.setOnboardingProgress();
+              this.checkOnboardingStatus();
+          });
+  }
+
+  setOnboardingProgress() {
+      this.onboardingProgress = progressForEachTask;
+      if ( this.onboardingTaskProgress.isQuickQuestionsAnswered ) {
+          this.onboardingProgress += progressForEachTask;
+      }
+      if ( this.onboardingTaskProgress.isCampaignAppliedOrAffiliated ) {
+          this.onboardingProgress += progressForEachTask;
+      }
+  }
+
+  checkOnboardingStatus() {
+      if ( onboardingStatus.taskCompleted == this.currentOnboardingStatus ) {
+          this.isAccountActivated();
+      } else if ( onboardingStatus.affiliateLinkRetrieved == this.currentOnboardingStatus
+          && this.onboardingTaskProgress.isCreativeAccessed ) {
+          this.updateOnboardingStatus();
+      } else {
+          this.isShowPublisherOnboardingTaskPanel = true;
+      }
+  }
+
+  isAccountActivated() {
       this.publisherAccountService.isAccountActivated().subscribe(
           ( isAccountActivated: boolean ) => {
               this.isShowEmailVerificationPopup = !isAccountActivated;
@@ -282,7 +324,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
   setPublisherOnboardingPopupConfiguration() {
       this.publisherOnboardingPopupConfiguration.title = defaultPopupOptions.confirmationTitle;
-      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
       this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = "yes-dialog";
       this.publisherOnboardingPopupConfiguration.actionCancellationButtonName = "no-dialog";
       this.publisherOnboardingPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
@@ -293,20 +334,32 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
       this.isShowPublisherOnboardingPopup = false;
       if ( isConfirmed ) {
           this.isShowPublisherOnboardingTaskPanel = false;
+          this.updateOnboardingStatus();
       }
   }
 
   showApplyCampaignTutorial(){
       if ( this.isShowApplyCampaignTooltip ) {
+          $('.keep-open li.dropdown.open').removeClass('open');
           this.startApplyCampaignTutorial();
       }
   }
-  
+
   showGetAffiliateLinkTutorial() {
       if ( this.isShowGetAffiliateLinkTooltip) {
+          $( '.keep-open li.dropdown.open' ).removeClass( 'open' );
           this.localStorageService.setBooleanItem('isGetAffiliateLinkTutorial', true);
           this.startGetAffiliateLinkTutorial();
       }
   }
 
+  updateOnboardingStatus() {
+      this.isLoading = true;
+      this.publisherAccountService.updateOnboardingStatus( onboardingStatus.taskCompleted ).subscribe(
+          () => {
+              this.isLoading = false;
+              this.isAccountActivated();
+          }
+      );
+  }
 }
