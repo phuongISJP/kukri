@@ -21,4 +21,5 @@ export module env {
         SG: availableLanguages,
         MY: availableLanguages.filter( language => language.name != 'id' )
     };
+    export const siteKey: string = '6Lf3aM0UAAAAAH6ttRVu0tFpWXrxazQQPMi9s8ZM';
 }

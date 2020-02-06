@@ -31,3 +31,5 @@ export const resendActivationPage = '#/account-activation/resend-activation-link
 export const supportPage = '#/dashboard/support';
 export const isTutorialActivated = "isTutorialActivated";
 export const tutorialStepName = "tutorialStep";
+export const currentOnboardingStatus = 'currentOnboardingStatus';
+export const reCaptchaScriptId = 'reCaptchaScriptTag';
