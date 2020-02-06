@@ -179,4 +179,9 @@
   .height-150per-xs .loader-layout {
     height: 150%;
   }
+
+  .hatori-xs {
+    width: 90px;
+    height: 100px;
+  }
 }
