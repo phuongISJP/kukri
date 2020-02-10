@@ -13,7 +13,8 @@ import {
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    SiteService
+    SiteService,
+    ReportConditions
 } from '../../../app';
 
 class MockLocalizationService {
@@ -53,6 +54,14 @@ class MockCategoryService {
 class MockPublisherAgencyService {
 };
 
+class M {
+
+};
+
+class C extends ReportConditions {
+
+};
+
 class MockCountryService {
     getCountries() {
     }
@@ -64,7 +73,7 @@ class MockCountryService {
 const countries = [ { code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" }, { code: "MY", name: "Malaysia", zoneId: "Asia/Kuala_Lumpur" } ];
 
 describe( 'CampaignReportComponent Test', () => {
-    let underTest: BaseReportComponent;
+    let underTest : BaseReportComponent<M, C>;
     const mockLocalizationService = new MockLocalizationService();
     const mockFileService = new MockFileService();
     const mockCheckboxService = new MockCheckboxService();

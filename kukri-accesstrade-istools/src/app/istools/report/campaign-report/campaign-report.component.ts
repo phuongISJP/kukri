@@ -3,10 +3,8 @@ import {
     apiParamValueSeparator,
     campaignReportTableColumnNamesByConfirmationDate,
     campaignReportTableColumnNamesByConversionDate,
-    conversionStatusNames,
     exportFileLocalizationNames,
-    maxOneYearPeriod,
-    periodBase
+    maxOneYearPeriod
 } from '../../../shared/constants';
 import {
     CampaignService,
@@ -28,7 +26,6 @@ import {
     CampaignReport,
     CampaignReportConditions,
     CampaignReportItem,
-    Checkbox,
     GoogleTableOptions
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
@@ -38,24 +35,7 @@ import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
     selector: 'app-campaign-report',
     templateUrl: './campaign-report.component.html'
 })
-export class CampaignReportComponent extends DateBasedReportComponent {
-    conditions: CampaignReportConditions;
-
-    // Initialize by pre-defined constants.
-    periodBase = periodBase;
-    conversionStatusNames = conversionStatusNames;
-
-    // Google charts table
-    reportItems: CampaignReportItem[];
-    summary: CampaignReportItem;
-    tableOptions: GoogleTableOptions;
-
-    selectedConversionIndex: string = '';
-    currentPageSize: number;
-    campaignReportTableColumnNames: string[] = [];
-
-    conversionStatuses: Checkbox[] = [];
-
+export class CampaignReportComponent extends DateBasedReportComponent<CampaignReportItem, CampaignReportConditions> {
     callExportCampaignReportToCSV = () => this.exportCampaignReportToCSV();
     callDrawTable = () => this.drawTable();
 
@@ -124,50 +104,16 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
-            this.campaignReportTableColumnNames = campaignReportTableColumnNamesByConversionDate;
+            this.tableColumnNames = campaignReportTableColumnNamesByConversionDate;
         } else {
-            this.campaignReportTableColumnNames = campaignReportTableColumnNamesByConfirmationDate;
+            this.tableColumnNames = campaignReportTableColumnNamesByConfirmationDate;
         }
-
-        this.reportService.getCampaignReport( this.conditions, this.findZoneId() ).subscribe(
-            ( campaignReport: CampaignReport ) => {
-                this.reportItems = campaignReport.reportItems;
-                this.summary = campaignReport.summary;
-                this.currencyCode = campaignReport.currency;
-                this.isLoading = false;
-
-                doNext();
-            },
-            error => {
-                this.reportItems = [];
-                this.summary = null;
-                this.processError( error );
-            }
-        );
-    }
+        this.loadReportItems( this.reportService.getCampaignReport( this.conditions, this.findZoneId() ), doNext);
+     }
 
     exportCampaignReportToCSV(): void {
         this.summary.campaignId = this.localizationService.localize( 'TOTAL' ) + ':';
-        this.exportTableToCSV( this.reportItems.concat( this.summary ), this.campaignReportTableColumnNames,
+        this.exportTableToCSV( this.reportItems.concat( this.summary ), this.tableColumnNames,
             this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.campaignReport );
-    }
-
-    toggleConversion( targetConversionIndex: string ): void {
-        if ( this.selectedConversionIndex != targetConversionIndex ) {
-            this.selectedConversionIndex = targetConversionIndex;
-        } else {
-            this.selectedConversionIndex = '';
-        }
-    }
-
-    drawTable(): void {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.campaignReportTableColumnNames );
-        this.tableOptions.options['frozenColumns'] = 2;
-        this.currentPageSize = this.tableOptions.options.pageSize;
-    }
-
-    setTablePageSize( size: number ): void {
-        this.tableOptions.options.pageSize = size;
-        this.drawTable();
     }
 }
