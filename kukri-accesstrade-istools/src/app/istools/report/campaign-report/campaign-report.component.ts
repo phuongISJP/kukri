@@ -6,7 +6,9 @@ import {
     conversionStatusNames,
     exportFileLocalizationNames,
     maxOneYearPeriod,
-    periodBase
+    periodBase,
+    localStorageName,
+    resendAccountSettingPage
 } from '../../../shared/constants';
 import {
     CampaignService,
@@ -22,14 +24,16 @@ import {
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    SiteService
+    SiteService,
+    EmailService
 } from '../../../shared/services';
 import {
     CampaignReport,
     CampaignReportConditions,
     CampaignReportItem,
     Checkbox,
-    GoogleTableOptions
+    GoogleTableOptions,
+    PopupConfiguration
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
@@ -50,6 +54,11 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     summary: CampaignReportItem;
     tableOptions: GoogleTableOptions;
 
+    downloadConfirmationPopupConfiguration: PopupConfiguration;
+    downloadInformationPopupConfiguration: PopupConfiguration;
+    downloadFailPopupConfiguration: PopupConfiguration;
+    emailUpdatePopupConfiguration: PopupConfiguration;
+
     selectedConversionIndex: string = '';
     currentPageSize: number;
     campaignReportTableColumnNames: string[] = [];
@@ -58,6 +67,13 @@ export class CampaignReportComponent extends DateBasedReportComponent {
 
     callExportCampaignReportToCSV = () => this.exportCampaignReportToCSV();
     callDrawTable = () => this.drawTable();
+    callShowDownloadConfirmationPopup = () => this.showDownloadConfirmationPopup();
+
+    isShowDownloadConfirmationPopup: boolean = false;
+    isShowDownloadInformationPopup: boolean = false;
+    isShowDownloadFailPopup: boolean = false;
+    isShowEmailUpdatePopup: boolean = false;
+    email: string;
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -75,7 +91,8 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         protected categoryService: CategoryService,
         protected publisherAgencyService: PublisherAgencyService,
         private itemValuesPipe: ItemValuesPipe,
-        protected countryService: CountryService ) {
+        protected countryService: CountryService,
+        protected emailService: EmailService) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
             siteService, reportService, googleChartsService, categoryService,
@@ -87,6 +104,10 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
+        this.downloadConfirmationPopupConfiguration = new PopupConfiguration();
+        this.downloadInformationPopupConfiguration = new PopupConfiguration();
+        this.downloadFailPopupConfiguration = new PopupConfiguration();
+        this.emailUpdatePopupConfiguration = new PopupConfiguration();
     }
 
     initConditions(): void {
@@ -100,7 +121,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     }
     
     downloadReport(): void {
-        this.loadReport( this.callExportCampaignReportToCSV );
+        this.loadReport( this.callShowDownloadConfirmationPopup );
     }
 
     showReport(): void {
@@ -108,7 +129,6 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     }
 
     loadReport( doNext ): void {
-        this.isLoading = true;
         this.isFailed = false;
 
         this.conditions.selectedCountryCode = this.selectedCountryCode;
@@ -128,22 +148,20 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         } else {
             this.campaignReportTableColumnNames = campaignReportTableColumnNamesByConfirmationDate;
         }
-
         this.reportService.getCampaignReport( this.conditions, this.findZoneId() ).subscribe(
-            ( campaignReport: CampaignReport ) => {
-                this.reportItems = campaignReport.reportItems;
-                this.summary = campaignReport.summary;
-                this.currencyCode = campaignReport.currency;
-                this.isLoading = false;
-
-                doNext();
-            },
-            error => {
-                this.reportItems = [];
-                this.summary = null;
-                this.processError( error );
-            }
-        );
+                ( campaignReport: CampaignReport ) => {
+                    this.reportItems = campaignReport.reportItems;
+                    this.summary = campaignReport.summary;
+                    this.currencyCode = campaignReport.currency;
+                    this.isLoading = false;
+                    doNext();
+                },
+                error => {
+                    this.reportItems = [];
+                    this.summary = null;
+                    this.processError( error );
+                }
+            );
     }
 
     exportCampaignReportToCSV(): void {
@@ -169,5 +187,90 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     setTablePageSize( size: number ): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
+    }
+
+    showDownloadConfirmationPopup( ) {
+        this.emailService.findLoginStaffEmail().subscribe(
+                ( email: string ) => {
+                    if ( email) {
+                        this.email = email;
+                        this.isShowDownloadConfirmationPopup = true;
+                        this.setDownloadConfirmationPopupConfiguration(email);
+                    }else{
+                        this.setEmailUpdatePopupConfiguration();
+                    }
+                },
+                error => {
+                    this.processError( error );
+                }
+            );
+    }
+
+    setDownloadConfirmationPopupConfiguration(email: String) {
+        this.downloadConfirmationPopupConfiguration.title = "Download";
+        this.downloadConfirmationPopupConfiguration.message = "A download link will be sent to your email address "+ this.email +" when the report is ready ";
+        this.downloadConfirmationPopupConfiguration.actionConfirmationButtonName = "OK";
+        this.downloadConfirmationPopupConfiguration.actionCancellationButtonName = "Cancel";
+        this.downloadConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
+        this.downloadConfirmationPopupConfiguration.isActionConfirmationButtonLeft = false;
+    }
+    
+    confirmDownloadProcess( isConfirmed: boolean ) {
+        if ( isConfirmed ) {
+            this.isShowDownloadConfirmationPopup = false;
+            const staffId = localStorage.getItem( localStorageName.accountId);
+            this.reportService.sendCampaignReportToSQSForDownloading(this.getConditions(), "CAMPAIGN",
+                    staffId, this.findZoneId()).subscribe( 
+                            success => {
+                                this.setDownloadProcessInformationPopConfiguration();
+                            },
+                            ( error: Response ) => {
+                                this.setDownloadFailPopupConfiguration(error);
+                            }
+                            );
+        } else {
+            this.isShowDownloadConfirmationPopup = false;
+        }
+    }
+
+    getConditions(): CampaignReportConditions {
+        return this.conditions;
+    }
+
+    setDownloadProcessInformationPopConfiguration( ) {
+        this.isShowDownloadInformationPopup = true;
+        this.downloadInformationPopupConfiguration.title = "Your request has been accepted!";
+        this.downloadInformationPopupConfiguration.message = "It may take several minutes for the system to prepare the report.Please kindly wait for the email.Thank you";
+        this.downloadInformationPopupConfiguration.actionConfirmationButtonName = "OK";
+        this.downloadInformationPopupConfiguration.actionConfirmationButtonClass = 'btn';
+    }
+
+    setDownloadFailPopupConfiguration( error: any ) {
+        this.isShowDownloadFailPopup = true;
+        this.downloadFailPopupConfiguration.title = "Sorry!Your request failed";
+        this.downloadFailPopupConfiguration.message = "Error code:"+ error.status;
+        this.downloadFailPopupConfiguration.actionConfirmationButtonName = "OK";
+        this.downloadFailPopupConfiguration.actionConfirmationButtonClass = 'btn';
+    }
+
+    setEmailUpdatePopupConfiguration( ) {
+        this.isShowEmailUpdatePopup = true;
+        this.emailUpdatePopupConfiguration.message = "An available email request is required to download the report.Please" + `<a href=` + resendAccountSettingPage + `>update your email address</a>`
+            + "and try again.";
+         this.emailUpdatePopupConfiguration.actionConfirmationButtonName = "OK";
+         this.emailUpdatePopupConfiguration.actionConfirmationButtonClass = 'btn';
+    }
+
+    pressOkButtonOfDownloadInformationPopup() {
+        this.isShowDownloadInformationPopup = false;
+    }
+
+    pressOkButtonOfEmailUpdatePopup() {
+        this.isShowEmailUpdatePopup = false;
+        this.isShowDownloadInformationPopup = false;
+    }
+
+    pressOkButtonOfDownloadFailPopup() {
+        this.isShowDownloadFailPopup = false;
     }
 }

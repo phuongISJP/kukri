@@ -99,7 +99,7 @@ export class ReportService {
 
         this.createCampaignCategoriesParameter( conditions.selectedCampaignCategories, parameters );
 
-        this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters )
+        this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters );
 
         this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
 
@@ -483,5 +483,78 @@ export class ReportService {
         if ( selectedPublisherAgencyId > 0 ) {
             parameters.push( `publisherAgencyId=${selectedPublisherAgencyId}` );
         }
+    }
+    
+    sendConversionReportToSQSForDownloading(conditions: ConversionReportConditions, type: string, staffId: string, zoneId: string): Observable<any> {
+        const parameters: string[] = [
+            `type=` + type ,
+            `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
+            `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
+            `staffId=` + staffId,
+            `periodBase=${conditions.selectedPeriodBase}`];
+
+        this.createConversionIdsParameter( conditions.conversionIds, parameters );
+
+        this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
+
+        this.createMerchantIdsParameter( conditions.merchantIds, conditions.selectedMerchants, parameters );
+
+        this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublishers, parameters );
+
+        this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaigns, parameters );
+
+        this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSites, parameters );
+
+        this.createVerificationIdsParameter( conditions.verificationIds, parameters );
+
+        this.createProductIdsParameter( conditions.productIds, parameters );
+
+        this.createCreativeIdsParameter( conditions.creativeIds, parameters );
+
+        this.createResultIdsParameter( conditions.resultIds, parameters );
+
+        this.createRanksParameter( conditions.ranks, parameters );
+
+        this.createDeviceTypesParameter( conditions.selectedDeviceTypes, parameters );
+
+        this.createSelectedPublisherAgencyIdParameter( conditions.publisherAgencyId, parameters );
+
+        this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
+
+        return this.apiService.getData( `/v1/staff/reports/send-conversion-report-to-sqs?${parameters.join( apiParamSeparator )}` );
+    }
+
+    sendCampaignReportToSQSForDownloading(conditions: CampaignReportConditions, type: string, staffId: string, zoneId: string): Observable<any> {
+
+        const parameters: string[] = [
+              `type=` + type ,
+              `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
+              `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
+               `staffId=` + staffId,
+               `periodBase=${conditions.selectedPeriodBase}`];
+
+       this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublishers, parameters );
+
+       this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSites, parameters );
+
+       this.createSiteTypesParameter( conditions.selectedSiteTypes, parameters );
+
+       this.createSiteCategoriesParameter( conditions.selectedSiteCategories, parameters );
+
+       this.createMerchantIdsParameter( conditions.merchantIds, conditions.selectedMerchants, parameters );
+
+       this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaigns, parameters );
+
+       this.createSelectedCampaignTypesParameter( conditions.selectedCampaignTypes, parameters );
+
+       this.createCampaignCategoriesParameter( conditions.selectedCampaignCategories, parameters );
+
+       this.createSelectedCampaignStatusesParameter( conditions.selectedCampaignStatuses, parameters );
+
+       this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
+
+       this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
+
+       return this.apiService.getData( `/v1/staff/reports/send-campaign-report-to-sqs?${parameters.join( apiParamSeparator )}` );
     }
 }
