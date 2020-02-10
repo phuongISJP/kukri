@@ -1,4 +1,12 @@
-import { Checkbox, Country, Item, ItemGroup } from '../../shared/models';
+import { 
+    Checkbox,
+    Country,
+    Item,
+    ItemGroup,
+    ReportConditions,
+    GoogleTableOptions,
+    Report
+} from '../../shared/models';
 import {
     campaignElementId,
     campaignPlaceHolder,
@@ -25,7 +33,10 @@ import {
     ResponseStatusCodes,
     siteElementId,
     sitePlaceHolder,
-    tablePageSizes
+    tablePageSizes,
+    periodBase,
+    conversionStatusNames,
+    defaultTableOption
 } from '../../shared/constants';
 import {
     CampaignService,
@@ -43,10 +54,10 @@ import {
 } from '../../shared/services';
 import { Response } from "@angular/http";
 import { env } from "../../../environments/environment";
-import { forkJoin } from "rxjs";
+import { forkJoin, Observable } from "rxjs";
 import { CountryService } from "../../shared/services/common/country.service";
 
-export class BaseReportComponent {
+export class BaseReportComponent<M, C extends ReportConditions> {
 
     conversionStatus = conversionStatuses;
     deviceType = deviceTypes;
@@ -99,9 +110,26 @@ export class BaseReportComponent {
 
     publisherAgencyForSelector: Item[] = [];
 
+    conditions: C;
     isLoading: boolean;
     isFailed: boolean;
     selectedCountryCode: string = "";
+
+    // Google charts table
+    reportItems: M[];
+    summary: M;
+    tableOptions: GoogleTableOptions;
+    tableColumnNames: string[] = [];
+    
+    // Initialize by pre-defined constants.
+    periodBase = periodBase;
+    conversionStatusNames = conversionStatusNames;
+    currentPageSize: number;
+    currencyCode: string;
+    tableOption = defaultTableOption;
+
+    selectedConversionIndex: string = '';
+    conversionStatuses: Checkbox[] = [];
 
     constructor( protected localizationService: LocalizationService,
         protected fileService: FileService,
@@ -134,6 +162,11 @@ export class BaseReportComponent {
             }
             )
     }
+
+    saveConditions( localStorageName: string ): void {
+        localStorage.setItem( localStorageName, JSON.stringify( this.conditions ) );
+    }
+
     loadMerchants( inputCondition: string ): void {
         this.isLoading = true;
         this.merchantAccountService.getMerchantAccounts( inputCondition )
@@ -273,6 +306,15 @@ export class BaseReportComponent {
         this.selectedCampaignCategories = selectedCampaignCategories;
     }
 
+    onPublisherAgencyChanged( selectedPublisherAgency: Item ): void {
+        this.selectedPublisherAgency = selectedPublisherAgency;
+        if ( selectedPublisherAgency != null ) {
+            this.conditions.publisherAgencyId = Number( selectedPublisherAgency.value );
+        } else {
+            this.conditions.publisherAgencyId = Number( notSelectedItem.value );
+        }
+    }
+
     exportTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string ): void {
         let reportHeaderClone: string[] = reportHeader.slice();
         let reportToExport: string[][] = this.googleChartsService.jsonArrayToDataTable( report, reportHeaderClone );
@@ -299,5 +341,45 @@ export class BaseReportComponent {
 
     findZoneId(): string {
         return this.countries.filter( country => country.code === this.selectedCountryCode )[0].zoneId;
+    }
+
+    drawTable( ): void {
+        this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.tableColumnNames );
+        this.tableOptions.options['frozenColumns'] = this.tableOption;
+        this.currentPageSize = this.tableOptions.options.pageSize;
+    } 
+    
+    loadReportItems<R extends Report<M>>( reportDetail: Observable<R>, doNext ): void {
+        this.isLoading = true;
+        reportDetail.subscribe(
+            report => {
+                this.reportItems = report.reportItems;
+                this.summary = report.summary;
+                this.currencyCode = report.currency;
+                this.isLoading = false;
+                doNext();
+            },
+            error => {
+                this.resetReportData();
+                this.processError( error );
+            });
+    }
+
+    setTablePageSize( size: number ): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawTable();
+    }
+
+    resetReportData(): void{
+        this.reportItems = [];
+        this.summary = null;
+    }
+
+    toggleConversion( targetConversionIndex: string ): void {
+        if ( this.selectedConversionIndex != targetConversionIndex ) {
+            this.selectedConversionIndex = targetConversionIndex;
+        } else {
+            this.selectedConversionIndex = '';
+        }
     }
 }

@@ -1,5 +1,4 @@
-import { GoogleTableOptions, Report, Item, ReportConditions, Checkbox } from '../../shared/models';
-import { Observable } from 'rxjs';
+import { ReportConditions} from '../../shared/models';
 import { BaseReportComponent } from './base-report.component';
 import {
     CampaignService,
@@ -17,34 +16,12 @@ import {
     ReportService,
     SiteService
 } from '../../shared/services';
-import {
-    periodBase,
-    conversionStatusNames,
-    defaultTableOption,
-    notSelectedItem
-} from '../../shared/constants';
 
-export abstract class DateBasedReportComponent<M, C extends ReportConditions> extends BaseReportComponent{
+export abstract class DateBasedReportComponent<M, C extends ReportConditions> extends BaseReportComponent<M, C> {
     dateRangePicker: any;
     compareDateRangePicker: any;
     isInDateRangeComparison: boolean;
-
-    // Google charts table
-    reportItems: M[];
-    summary: M;
-    tableOptions: GoogleTableOptions;
-    tableColumnNames: string[] = [];
-    
-    // Initialize by pre-defined constants.
-    periodBase = periodBase;
-    conversionStatusNames = conversionStatusNames;
-    currentPageSize: number;
     currencyCode: string;
-    tableOption = defaultTableOption;
-
-    conditions: C;
-    selectedConversionIndex: string = '';
-    conversionStatuses: Checkbox[] = [];
 
     constructor(
         protected dateRangePickerService: DateRangePickerService,
@@ -75,58 +52,5 @@ export abstract class DateBasedReportComponent<M, C extends ReportConditions> ex
     onDateRangeSelected( momentRange: any ): void {
         this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
         this.conditions.toDate = this.momentService.formatDate( momentRange.end );
-    }
-
-    drawTable( ): void {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.reportItems, this.tableColumnNames );
-        this.tableOptions.options['frozenColumns'] = this.tableOption;
-        this.currentPageSize = this.tableOptions.options.pageSize;
-    } 
-    
-    loadReportItems<R extends Report<M>>( reportDetail: Observable<R>, doNext ): void {
-        this.isLoading = true;
-        reportDetail.subscribe(
-            report => {
-                this.reportItems = report.reportItems;
-                this.summary = report.summary;
-                this.currencyCode = report.currency;
-                this.isLoading = false;
-                doNext();
-            },
-            error => {
-                this.resetReportData();
-                this.processError( error );
-            });
-    }
-
-    setTablePageSize( size: number ): void {
-        this.tableOptions.options.pageSize = size;
-        this.drawTable();
-    }
-
-    resetReportData(): void{
-        this.reportItems = [];
-        this.summary = null;
-    }
-
-    onPublisherAgencyChanged( selectedPublisherAgency: Item ): void {
-        this.selectedPublisherAgency = selectedPublisherAgency;
-        if ( selectedPublisherAgency != null ) {
-            this.conditions.publisherAgencyId = Number( selectedPublisherAgency.value );
-        } else {
-            this.conditions.publisherAgencyId = Number( notSelectedItem.value );
-        }
-    }
-
-    saveConditions( localStorageName: string ): void {
-        localStorage.setItem( localStorageName, JSON.stringify( this.conditions ) );
-    }
-
-    toggleConversion( targetConversionIndex: string ): void {
-        if ( this.selectedConversionIndex != targetConversionIndex ) {
-            this.selectedConversionIndex = targetConversionIndex;
-        } else {
-            this.selectedConversionIndex = '';
-        }
     }
 }

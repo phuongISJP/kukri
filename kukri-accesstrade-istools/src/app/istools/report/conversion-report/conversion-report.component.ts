@@ -52,7 +52,6 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     deviceTypes: Checkbox[] = [];
 
     readonly isDirectDownload: boolean = true;
-    isDirectDownloadForDoNext: boolean;
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -107,8 +106,9 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
         this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
         
-        this.isDirectDownloadForDoNext = isDirectDownload;
-        this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), this.doNext);
+        this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), () => {
+            this.doNext( isDirectDownload );
+        });
     }
 
     setTablePageSize( size: number ): void {
@@ -199,9 +199,9 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         return this.conditions;
     }
 
-    doNext = () => {
+    doNext = (isDirectDownload: boolean) => {
         this.totalItems = this.reportItems.length;
-        this.isDirectDownloadForDoNext ? this.exportConversionReportDataToCSV() : this.setPage( 1 );
+        isDirectDownload ? this.exportConversionReportDataToCSV() : this.setPage( 1 );
     }
 
     resetReportData(): void{

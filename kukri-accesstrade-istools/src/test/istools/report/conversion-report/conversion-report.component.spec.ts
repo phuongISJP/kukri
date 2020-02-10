@@ -693,16 +693,19 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( of( conversionReport ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'setPage' ).and.stub();
-        spyOn( underTest, 'exportConversionReportDataToCSV' ).and.stub();
-        const isDirectDownload = true;
-        spyOn( underTest, 'loadReportItems' ).and.stub();
-        const campaignReportObservable = mockReportService.getConversionReport( conditions, zoneId );
+        spyOn( underTest, 'doNext' ).and.stub();
+        const isDirectDownload = true;  
+        underTest.doNext( isDirectDownload );
+        var spy = spyOn(underTest, "loadReportItems").and.stub();
+        var spyExport = spyOn(underTest, "exportConversionReportDataToCSV").and.stub();
 
         // when
         underTest.showReport( isDirectDownload );
 
         // then
-        expect( underTest.loadReportItems ).toHaveBeenCalledWith( campaignReportObservable, underTest.doNext);
+        expect( spy );
+        expect( spyExport );
+        expect( underTest.totalItems ).toEqual(0);
     } );
 
     function createConversionReportConditions(): ConversionReportConditions {
