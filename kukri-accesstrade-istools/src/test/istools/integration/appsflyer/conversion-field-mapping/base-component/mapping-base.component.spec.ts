@@ -98,7 +98,7 @@ describe( 'Component: MappingBaseComponent test', () => {
 
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number and campaign name is found and new flag is true', () => {
         // given
-        let urlParams = { 'campaignId': 123 };
+        const urlParams = { 'campaignId': 123 };
         underTest.isNew = true;
         mockActivatedParameter.params = of( urlParams );
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( of( 'campaignName' ) );
@@ -120,7 +120,7 @@ describe( 'Component: MappingBaseComponent test', () => {
 
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number and campaign name is found and new flag is false', () => {
         // given
-        let urlParams = { 'campaignId': 123 };
+        const urlParams = { 'campaignId': 123 };
         underTest.isNew = false;
         mockActivatedParameter.params = of( urlParams );
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( of( 'campaignName' ) );
@@ -140,9 +140,9 @@ describe( 'Component: MappingBaseComponent test', () => {
 
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number but getting campaign by id get error ', () => {
         // given
-        let expectedErrorMessage = ` Please try again. <br><br>{"errorMessage": "A request has been sent to but has failed"}`
-        let errorResponse = createErrorResponse( "A request has been sent to but has failed" );
-        let urlParams = { 'campaignId': 123 };
+        const expectedErrorMessage = ` Please try again. <br><br>{"errorMessage": "A request has been sent to but has failed"}`
+        const errorResponse = createErrorResponse( "A request has been sent to but has failed" );
+        const urlParams = { 'campaignId': 123 };
         underTest.isNew = true;
         mockActivatedParameter.params = of( urlParams );
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( throwError( errorResponse ) );
@@ -159,7 +159,7 @@ describe( 'Component: MappingBaseComponent test', () => {
     it( 'Method setFieldMappingItems SHOULD set correct field mapping items WHEN field mapping setting items found', () => {
         // given
         underTest.campaignId = 123;
-        let fieldMappingItems: CampaignConversionFieldMappings = new CampaignConversionFieldMappings();
+        const fieldMappingItems: CampaignConversionFieldMappings = new CampaignConversionFieldMappings();
         spyOn( mockFieldMappingService, 'getFieldMappings' ).and.returnValue( of( fieldMappingItems ) );
 
         // when

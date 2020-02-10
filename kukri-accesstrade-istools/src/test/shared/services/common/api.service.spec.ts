@@ -26,11 +26,11 @@ export class MockHttp {
 
 describe( 'ApiService Test', () => {
     let underTest: ApiService;
-    let mockJwtService = new MockJwtService();
+    const mockJwtService = new MockJwtService();
     let stringService: StringService;
     let fileService: FileService;
     let http: HttpClient;
-    let mockRouter = new MockRouter();
+    const mockRouter = new MockRouter();
     let baseUrl = 'http://localhost:8338';
 
     beforeEach(() => {
@@ -59,15 +59,15 @@ describe( 'ApiService Test', () => {
 
     it( 'Method getData SHOULD return correct data WHEN no error occurs', () => {
         // given
-        let path = '/path';
-        let requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const path = '/path';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: 'json' });
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json' });
         spyOn( underTest, 'handleError' );
         spyOn( http, 'get' ).and.returnValue( of( responseMock ) );
 
         // when
-        let actual = underTest.getData( path );
+        const actual = underTest.getData( path );
 
         // then
         actual.subscribe( value => {
@@ -80,8 +80,8 @@ describe( 'ApiService Test', () => {
 
     it( 'Method getData SHOULD call handle error WHEN error occurs', async(() => {
         // given
-        let path = '/path';
-        let requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const path = '/path';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'get' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue( of( 'error' ) );
@@ -96,18 +96,18 @@ describe( 'ApiService Test', () => {
 
     it( 'Method getBinaryFileData SHOULD call downloadBinaryFile WHEN no error occurs', () => {
         // given
-        let path = '/path';
-        let fileName = 'fileName';
-        let fileType = 'fileType';
-        let requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: 'test' });
+        const path = '/path';
+        const fileName = 'fileName';
+        const fileType = 'fileType';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'test' });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'get' ).and.returnValue( of( responseMock ) );
         spyOn( fileService, 'downloadBinaryFile' );
         spyOn( underTest, 'handleError' );
 
         // when
-        let actual = underTest.getBinaryFileData( path, fileName, fileType );
+        const actual = underTest.getBinaryFileData( path, fileName, fileType );
 
         // then
         actual.subscribe( value => {
@@ -120,11 +120,11 @@ describe( 'ApiService Test', () => {
 
     it( 'Method getBinaryFileData SHOULD call downloadBinaryFile WHEN error occurs', async(() => {
         // given
-        let path = '/path';
-        let fileName = 'fileName';
-        let fileType = 'fileType';
-        let requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: 'test' });
+        const path = '/path';
+        const fileName = 'fileName';
+        const fileType = 'fileType';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'test' });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'get' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue( of( 'error' ) );
@@ -143,16 +143,16 @@ describe( 'ApiService Test', () => {
 
     it( 'Method postDataAndExtractData SHOULD return correct data WHEN no error occurs', () => {
         // given
-        let path = '/path';
-        let data = 'data';
-        let requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: { json: 'json' } });
+        const path = '/path';
+        const data = 'data';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: { json: 'json' } });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'post' ).and.returnValue( of( responseMock ) );
         spyOn( underTest, 'handleError' );
 
         // when
-        let actual = underTest.postDataAndExtractData( path, data );
+        const actual = underTest.postDataAndExtractData( path, data );
 
         // then
         actual.subscribe( value => {
@@ -166,10 +166,10 @@ describe( 'ApiService Test', () => {
 
     it( 'Method postDataAndExtractData SHOULD return correct data WHEN error occurs', () => {
         // given
-        let path = '/path';
-        let data = 'data';
-        let requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: 'test' });
+        const path = '/path';
+        const data = 'data';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'test' });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'post' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue( of( 'error' ) );
@@ -186,16 +186,16 @@ describe( 'ApiService Test', () => {
 
     it( 'Method postDataAndExtractDataWithStatus SHOULD return correct data WHEN no error occurs', () => {
         // given
-        let path = '/path';
-        let data = 'data';
-        let requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        const path = '/path';
+        const data = 'data';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'post' ).and.returnValue( of( responseMock ) );
         spyOn( underTest, 'handleError' );
 
         // when
-        let actual = underTest.postDataAndExtractDataWithStatus( path, data );
+        const actual = underTest.postDataAndExtractDataWithStatus( path, data );
 
         // then
         actual.subscribe( value => {
@@ -210,10 +210,10 @@ describe( 'ApiService Test', () => {
 
     it( 'Method postDataAndExtractDataWithStatus SHOULD return correct data WHEN error occurs', () => {
         // given
-        let path = '/path';
-        let data = 'data';
-        let requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        const path = '/path';
+        const data = 'data';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'post' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
@@ -230,16 +230,16 @@ describe( 'ApiService Test', () => {
 
     it( 'Method postDataAndExtractResult SHOULD return correct data WHEN no error occurs', () => {
         // given
-        let path = '/path';
-        let data = 'data';
-        let requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        const path = '/path';
+        const data = 'data';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'post' ).and.returnValue( of( responseMock ) );
         spyOn( underTest, 'handleError' );
 
         // when
-        let actual = underTest.postDataAndExtractResult( path, data );
+        const actual = underTest.postDataAndExtractResult( path, data );
 
         // then
         actual.subscribe( value => {
@@ -253,10 +253,10 @@ describe( 'ApiService Test', () => {
 
     it( 'Method postDataAndExtractResult SHOULD return correct data WHEN error occurs', () => {
         // given
-        let path = '/path';
-        let data = 'data';
-        let requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        const path = '/path';
+        const data = 'data';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'post' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
@@ -273,16 +273,16 @@ describe( 'ApiService Test', () => {
 
     it( 'Method postDataAndGetResponseStatus SHOULD return correct data WHEN no error occurs', () => {
         // given
-        let path = '/path';
-        let data = 'data';
-        let requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        const path = '/path';
+        const data = 'data';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'post' ).and.returnValue( of( responseMock ) );
         spyOn( underTest, 'handleError' );
 
         // when
-        let actual = underTest.postDataAndGetResponseStatus( path, data );
+        const actual = underTest.postDataAndGetResponseStatus( path, data );
 
         // then
         actual.subscribe( value => {
@@ -296,10 +296,10 @@ describe( 'ApiService Test', () => {
 
     it( 'Method postDataAndGetResponseStatus SHOULD return correct data WHEN error occurs', () => {
         // given
-        let path = '/path';
-        let data = 'data';
-        let requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        const path = '/path';
+        const data = 'data';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'post' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
@@ -316,16 +316,16 @@ describe( 'ApiService Test', () => {
 
     it( 'Method putDataAndExtractData SHOULD return correct data WHEN no error occurs', () => {
         // given
-        let path = '/path';
-        let data = 'data';
-        let requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        const path = '/path';
+        const data = 'data';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'put' ).and.returnValue( of( responseMock ) );
         spyOn( underTest, 'handleError' );
 
         // when
-        let actual = underTest.putDataAndExtractData( path, data );
+        const actual = underTest.putDataAndExtractData( path, data );
 
         // then
         actual.subscribe( value => {
@@ -339,10 +339,10 @@ describe( 'ApiService Test', () => {
 
     it( 'Method putDataAndExtractData SHOULD return correct data WHEN error occurs', () => {
         // given
-        let path = '/path';
-        let data = 'data';
-        let requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        const path = '/path';
+        const data = 'data';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'put' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
@@ -359,16 +359,16 @@ describe( 'ApiService Test', () => {
 
     it( 'Method putDataAndExtractResult SHOULD return correct data WHEN no error occurs', () => {
         // given
-        let path = '/path';
-        let data = 'data';
-        let requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        const path = '/path';
+        const data = 'data';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'put' ).and.returnValue( of( responseMock ) );
         spyOn( underTest, 'handleError' );
 
         // when
-        let actual = underTest.putDataAndExtractResult( path, data );
+        const actual = underTest.putDataAndExtractResult( path, data );
 
         // then
         actual.subscribe( value => {
@@ -382,10 +382,10 @@ describe( 'ApiService Test', () => {
 
     it( 'Method putDataAndExtractResult SHOULD return correct data WHEN error occurs', () => {
         // given
-        let path = '/path';
-        let data = 'data';
-        let requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        const path = '/path';
+        const data = 'data';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'put' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
@@ -402,15 +402,15 @@ describe( 'ApiService Test', () => {
 
     it( 'Method putFormDataAndExtractResult SHOULD return correct data WHEN no error occurs', () => {
         // given
-        let path = '/path';
-        let formData = new FormData();
+        const path = '/path';
+        const formData = new FormData();
         spyOn( mockJwtService, 'generateAuthorizationHeader' ).and.returnValue( of( new HttpHeaders( { 'Authorization': 'Bearer token' }) ) );
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( http, 'put' ).and.returnValue( of( responseMock ) );
         spyOn( underTest, 'handleError' );
 
         // when
-        let actual = underTest.putFormDataAndExtractResult( path, formData );
+        const actual = underTest.putFormDataAndExtractResult( path, formData );
 
         // then
         actual.subscribe( value => {
@@ -424,11 +424,11 @@ describe( 'ApiService Test', () => {
 
     it( 'Method putFormDataAndExtractResult SHOULD return correct data WHEN error occurs', () => {
         // given
-        let path = '/path';
-        let formData = new FormData();
-        let headers = new HttpHeaders( { 'Authorization': 'Bearer token' });
+        const path = '/path';
+        const formData = new FormData();
+        const headers = new HttpHeaders( { 'Authorization': 'Bearer token' });
         spyOn( mockJwtService, 'generateAuthorizationHeader' ).and.returnValue( of( new HttpHeaders( { 'Authorization': 'Bearer token' }) ) );
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( http, 'put' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
 
@@ -444,15 +444,15 @@ describe( 'ApiService Test', () => {
 
     it( 'Method deleteData SHOULD return correct data WHEN no error occurs', () => {
         // given
-        let path = '/path';
-        let requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        const path = '/path';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'delete' ).and.returnValue( of( responseMock ) );
         spyOn( underTest, 'handleError' );
 
         // when
-        let actual = underTest.deleteData( path );
+        const actual = underTest.deleteData( path );
 
         // then
         actual.subscribe( value => {
@@ -466,9 +466,9 @@ describe( 'ApiService Test', () => {
 
     it( 'Method deleteData SHOULD return correct data WHEN error occurs', () => {
         // given
-        let path = '/path';
-        let requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        const path = '/path';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
         spyOn( http, 'delete' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
@@ -485,14 +485,14 @@ describe( 'ApiService Test', () => {
 
     it( 'Method postDataAndExtractResultWithoutJwt SHOULD return correct data WHEN no error occurs', () => {
         // given
-        let path = '/path';
-        let formData = new FormData();
-        let responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        const path = '/path';
+        const formData = new FormData();
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( http, 'post' ).and.returnValue( of( responseMock ) );
         spyOn( underTest, 'handleError' );
 
         // when
-        let actual = underTest.postDataAndExtractResultWithoutJwt( path, formData );
+        const actual = underTest.postDataAndExtractResultWithoutJwt( path, formData );
 
         // then
         actual.subscribe( value => {
@@ -505,10 +505,10 @@ describe( 'ApiService Test', () => {
 
     it( 'Method postDataAndExtractResultWithoutJwt SHOULD return correct data WHEN error occurs', () => {
         // given
-        let path = '/path';
-        let formData = new FormData();
-        let headerList: HttpHeaders = new HttpHeaders( { 'Content-Type': 'application/json' });
-        let requestOptions = { headers: headerList, observe: 'response' };
+        const path = '/path';
+        const formData = new FormData();
+        const headerList: HttpHeaders = new HttpHeaders( { 'Content-Type': 'application/json' });
+        const requestOptions = { headers: headerList, observe: 'response' };
         spyOn( http, 'post' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
 
@@ -524,11 +524,11 @@ describe( 'ApiService Test', () => {
 
     it( 'Method handleError SHOULD throw response WHEN given error', () => {
         // given
-        let error = new Error();
+        const error = new Error();
         error.stack = 'stack';
 
         // when
-        let actual = underTest.handleError( error );
+        const actual = underTest.handleError( error );
 
         // then
         actual.subscribe(

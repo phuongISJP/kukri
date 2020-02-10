@@ -15,14 +15,14 @@ describe( 'CheckboxNamesPipe Test', () => {
 
     it( 'Method transform SHOULD return correct data WHEN called', () => {
         // given
-        let object: Object = { "key4": "value1", "key0": "value2", "abc": "value3" };
-        let expected: any[] = [
+        const object: Object = { "key4": "value1", "key0": "value2", "abc": "value3" };
+        const expected: any[] = [
             { key: "key4", value: "value1" },
             { key: "key0", value: "value2" },
             { key: "abc", value: "value3" },
         ];
         // when
-        let actual = underTest.transform( object );
+        const actual = underTest.transform( object );
 
         // then
         Assert.assertSame( actual[0].key, expected[0].key );

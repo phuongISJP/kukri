@@ -17,10 +17,10 @@ describe('CheckboxService Test', () => {
 
   it('Method initCheckboxes SHOULD return correct checkboxes WHEN called', () => {
       // given
-      let array: string[] = ['a', 'b', 'c'];
+      const array: string[] = ['a', 'b', 'c'];
 
       // when
-      let actual = underTest.initCheckboxes(array);
+      const actual = underTest.initCheckboxes(array);
 
       // then
       expect(actual).not.toBeNull();

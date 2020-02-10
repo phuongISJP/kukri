@@ -172,9 +172,9 @@ describe('SiteReportComponent Test', () => {
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
       // given
-      let startDateOfThisMonth = '1538319600000';
-      let fromDate = '2018-10-01';
-      let toDate = '2018-10-17';
+      const startDateOfThisMonth = '1538319600000';
+      const fromDate = '2018-10-01';
+      const toDate = '2018-10-17';
       spyOn( mockMomentService, 'getMomentStartDateOfThisMonth' ).and.returnValue( startDateOfThisMonth );
       spyOn( mockMomentService, 'formatDate' ).and.returnValue( fromDate );
       spyOn( mockMomentService, 'getDateToday' ).and.returnValue( toDate );
@@ -193,10 +193,10 @@ describe('SiteReportComponent Test', () => {
 
   it('Method ngOnInit SHOULD set report items WHEN called', () => {
       // given
-      let checkboxes = [new Checkbox('a', true)];
-      let fromDate = '2018-01-01';
-      let toDate = '2018-01-31';
-      let days = 365;
+      const checkboxes = [new Checkbox('a', true)];
+      const fromDate = '2018-01-01';
+      const toDate = '2018-01-31';
+      const days = 365;
       underTest.conditions = new SiteReportConditions( fromDate, toDate );
       spyOn( underTest, 'getCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
       spyOn( underTest, 'initConditions' ).and.stub();
@@ -227,10 +227,10 @@ describe('SiteReportComponent Test', () => {
 
   it('Method setTablePageSize SHOULD set correct data WHEN called', () => {
       // given
-      let expected = 15;
+      const expected = 15;
       spyOn(underTest, 'drawTable').and.stub();
 
-      let googleTableOptions = new GoogleTableOptions();
+      const googleTableOptions = new GoogleTableOptions();
       googleTableOptions.options = [];
       underTest.tableOptions = googleTableOptions;
 
@@ -244,12 +244,12 @@ describe('SiteReportComponent Test', () => {
 
   it('Method drawTable SHOULD create correct tableOptions and set currentPageSize WHEN called', () => {
       // given
-      let reportItems: SiteReportItem[] = [];
+      const reportItems: SiteReportItem[] = [];
       underTest.reportItems = reportItems;
-      let siteReportTableColumnNames: string[] = [];
+      const siteReportTableColumnNames: string[] = [];
       underTest.siteReportTableColumnNames = siteReportTableColumnNames;
-      let expectedFrozenColumns = 2;
-      let googleTableOptions = new GoogleTableOptions();
+      const expectedFrozenColumns = 2;
+      const googleTableOptions = new GoogleTableOptions();
       googleTableOptions.options = googleChartsTable.options;
 
       spyOn( mockGoogleChartsService, 'getTableOptions' ).and.returnValue( googleTableOptions );
@@ -349,7 +349,7 @@ describe('SiteReportComponent Test', () => {
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let error = new Error();
+      const error = new Error();
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( throwError( error ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'processError' ).and.callThrough();
@@ -377,7 +377,7 @@ describe('SiteReportComponent Test', () => {
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let response = new Response( new ResponseOptions() );
+      const response = new Response( new ResponseOptions() );
       response.status = 404;
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( throwError( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
@@ -406,7 +406,7 @@ describe('SiteReportComponent Test', () => {
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let response = new Response( new ResponseOptions() );
+      const response = new Response( new ResponseOptions() );
       response.status = 500;
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( throwError( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
@@ -431,8 +431,8 @@ describe('SiteReportComponent Test', () => {
       underTest.conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
       underTest.reportItems = [ new SiteReportItem(), new SiteReportItem() ];
       underTest.summary = new SiteReportItem();
-      let siteReportItemsAndSummary: SiteReportItem[] = [ new SiteReportItem(), new SiteReportItem(), underTest.summary ];
-      let siteReportTableColumnNames = [];
+      const siteReportItemsAndSummary: SiteReportItem[] = [ new SiteReportItem(), new SiteReportItem(), underTest.summary ];
+      const siteReportTableColumnNames = [];
       underTest.siteReportTableColumnNames = siteReportTableColumnNames;
       spyOn( underTest, 'exportTableToCSV' ).and.stub();
       spyOn( mockLocalizationService, 'localize' ).and.returnValue( 'TOTAL' );
@@ -449,7 +449,7 @@ describe('SiteReportComponent Test', () => {
 
     it('Method concatenatePublisherName SHOULD set the publisher name correctly WHEN called', () => {
         // give
-        let reportItem: SiteReportItem = new SiteReportItem();
+        const reportItem: SiteReportItem = new SiteReportItem();
         reportItem.publisherLastName = "last";
         reportItem.publisherFirstName = "first";
         underTest.reportItems = [ reportItem ];
