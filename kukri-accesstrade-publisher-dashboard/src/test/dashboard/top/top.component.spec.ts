@@ -1069,21 +1069,6 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.onboardingProgress ).toEqual( expectedProgress );
     });
 
-    /*it( "Method checkOnboardingStatus SHOULD call isAccountActivated method WHEN onboarding task is completed", () => {
-        // given
-        underTest.currentOnboardingStatus = onboardingStatus.taskCompleted;
-        spyOn( underTest, 'isAccountActivated' ).and.stub();
-        spyOn( underTest, 'updateOnboardingStatus' ).and.stub();
-
-        // when
-        underTest.checkOnboardingStatus();
-
-        // then
-        expect( underTest.isAccountActivated ).toHaveBeenCalled();
-        expect( underTest.updateOnboardingStatus ).not.toHaveBeenCalled();
-        expect( underTest.isShowPublisherOnboardingTaskPanel ).toBeFalsy();
-    });*/
-
     it( "Method checkOnboardingStatus SHOULD call updateOnboardingStatus method WHEN onboarding status is affiliate link retrieved and creative is accessed", () => {
         // given
         underTest.currentOnboardingStatus = onboardingStatus.affiliateLinkRetrieved;
