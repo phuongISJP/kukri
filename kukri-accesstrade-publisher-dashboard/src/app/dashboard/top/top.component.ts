@@ -257,14 +257,21 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   }
 
   checkAccount() {
-      forkJoin( [this.publisherAccountService.getOnboardingStatus(),
-                 this.publisherAccountService.getOnboardingTaskProgress()]
-          ).subscribe( data => {
-              this.currentOnboardingStatus = data[0];
-              this.onboardingTaskProgress = data[1];
+      this.publisherAccountService.getOnboardingStatus().subscribe(
+          ( currentOnboardingStatus ) => {
+              this.currentOnboardingStatus = currentOnboardingStatus;
 
-              this.setOnboardingProgress();
-              this.checkOnboardingStatus();
+              if ( onboardingStatus.taskCompleted == this.currentOnboardingStatus ) {
+                  this.isAccountActivated();
+              } else {
+                  this.publisherAccountService.getOnboardingTaskProgress().subscribe(
+                      ( onboardingTaskProgress ) => {
+                          this.onboardingTaskProgress = onboardingTaskProgress;
+
+                          this.setOnboardingProgress();
+                          this.checkOnboardingStatus();
+                      });
+              }
           });
   }
 
@@ -279,9 +286,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   }
 
   checkOnboardingStatus() {
-      if ( onboardingStatus.taskCompleted == this.currentOnboardingStatus ) {
-          this.isAccountActivated();
-      } else if ( onboardingStatus.affiliateLinkRetrieved == this.currentOnboardingStatus
+      if ( onboardingStatus.affiliateLinkRetrieved == this.currentOnboardingStatus
           && this.onboardingTaskProgress.isCreativeAccessed ) {
           this.updateOnboardingStatus();
       } else {
