@@ -286,7 +286,7 @@ export class ReportService {
              let originalReportItem: Object = originalReport[originalReportIndex];
              let originalPropertyToFlatten: Object = originalReportItem[propertyToFlatten];
              reportWithFlattenedProperty[currentIndex] = {};
-             if ( originalPropertyToFlatten ) {
+             if ( originalPropertyToFlatten && Object.keys( originalPropertyToFlatten ).length > 0 ) {
                  for ( let recordIndex in originalPropertyToFlatten ) {
                      reportWithFlattenedProperty[currentIndex++] = this.getFlattenedProperties( originalPropertyToFlatten[recordIndex], originalReportItem, propertyToFlatten );
                  }
@@ -307,15 +307,9 @@ export class ReportService {
        * @return {Object} - return a flattened record
        */
       getFlattenedProperties( originalPropertyToFlatten: Object, originalReportItem: Object, propertyToFlatten: string ) {
-          let reportItemWithFlattenedProperty: Object = {};
-          for ( let originalReportPropertyName in originalReportItem ) {
-              if ( propertyToFlatten != originalReportPropertyName ) {
-                  reportItemWithFlattenedProperty[originalReportPropertyName] = originalReportItem[originalReportPropertyName];
-              }
-          }
-          for ( let innerProperty in originalPropertyToFlatten ) {
-              reportItemWithFlattenedProperty[innerProperty] = originalPropertyToFlatten[innerProperty];
-          }
+          let reportItemWithFlattenedProperty = Object.assign( {}, originalReportItem );
+          delete reportItemWithFlattenedProperty[propertyToFlatten];
+          reportItemWithFlattenedProperty = Object.assign( reportItemWithFlattenedProperty, originalPropertyToFlatten );
           if ( propertyToFlatten == exportConversionHeaderKeys[exportConversionHeaderKeys.products] ) {
               reportItemWithFlattenedProperty[exportConversionHeaderKeys[exportConversionHeaderKeys.totalPrice]]
                   = originalPropertyToFlatten[exportConversionHeaderKeys[exportConversionHeaderKeys.unitPrice]]
@@ -345,18 +339,10 @@ export class ReportService {
      */
     addHeadersToExportData(rawReport: { [index: number]: Object }, exportHeader: string[]): string[][] {
         let exportData: string[][] = [];
-        let exportDataIndex: number = 1;
         let localizedExportHeader: string[] = exportHeader.slice();
-        this.localizationService.localizeMultiple(localizedExportHeader);
-        exportData.push(localizedExportHeader);
-        for(let rawReportIndex in rawReport) {
-            exportData[exportDataIndex] = [];
-            for(let headerKey of exportHeader) {
-                exportData[exportDataIndex][headerKey] = rawReport[rawReportIndex][headerKey] != null ? rawReport[rawReportIndex][headerKey] : "--";
-            }
-            exportDataIndex++;
-        }
-        return exportData;
+        this.localizationService.localizeMultiple( localizedExportHeader );
+        exportData.push( localizedExportHeader );
+        return exportData.concat( Object.keys( rawReport ).map( key => rawReport[key] != null ? rawReport[key] : '--' ) );
     }
 
     /**
