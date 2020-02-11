@@ -10,7 +10,7 @@ export class MockApiService {
 
 describe('MerchantAccountService Test', () => {
   let underTest: MerchantAccountService;
-  let mockApiService = new MockApiService();
+  const mockApiService = new MockApiService();
 
   beforeEach(() => {
       TestBed.configureTestingModule({
@@ -26,11 +26,11 @@ describe('MerchantAccountService Test', () => {
 
   it('Method getMerchantAccounts SHOULD return correct data WHEN called', () => {
       // given
-      let keyword = 'accesstrade';
-      let expected = '/v1/staff/merchants/names-ids?searchKeyword=accesstrade';
+      const keyword = 'accesstrade';
+      const expected = '/v1/staff/merchants/names-ids?searchKeyword=accesstrade';
 
       // when
-      let actual = underTest.getMerchantAccounts(keyword);
+      const actual = underTest.getMerchantAccounts(keyword);
 
       // then
       actual.subscribe(value => {

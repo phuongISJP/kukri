@@ -15,7 +15,7 @@ export class MockApiService {
 
 describe('CampaignService Test', () => {
   let underTest: CampaignService;
-  let mockApiService = new MockApiService();
+  const mockApiService = new MockApiService();
 
   beforeEach(() => {
       TestBed.configureTestingModule({
@@ -31,11 +31,11 @@ describe('CampaignService Test', () => {
 
   it('Method getCampaigns SHOULD return correct data WHEN called', () => {
       // given
-      let keyword = 'accesstrade';
-      let expected = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade';
+      const keyword = 'accesstrade';
+      const expected = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade';
 
       // when
-      let actual = underTest.getCampaigns(keyword);
+      const actual = underTest.getCampaigns(keyword);
 
       // then
       actual.subscribe(value => {
@@ -45,12 +45,12 @@ describe('CampaignService Test', () => {
 
     it('Method getCampaignName SHOULD return correct data WHEN given campaign Id is a number', () => {
         // given
-        let campaignId = 123;
-        let expectedCampaignName = "campaignName";
+        const campaignId = 123;
+        const expectedCampaignName = "campaignName";
         spyOn(mockApiService, 'getPlainText').and.returnValue(of(expectedCampaignName));
 
         // when
-        let actual = underTest.getCampaignName(campaignId);
+        const actual = underTest.getCampaignName(campaignId);
 
         // then
         actual.subscribe(value => {
@@ -60,14 +60,14 @@ describe('CampaignService Test', () => {
 
     it( 'Method getCampaignName SHOULD set correct error message WHEN given campaign Id is not a number', () => {
         // given
-        let campaignId = null;
-        let responseOptions: ResponseOptions = new ResponseOptions();
-        let errorMessage: string = "Campaign Id is not a number!";
+        const campaignId = null;
+        const responseOptions: ResponseOptions = new ResponseOptions();
+        const errorMessage: string = "Campaign Id is not a number!";
         responseOptions.body = `{"errorMessage": "${errorMessage}"}`;
         spyOn( mockApiService, 'getPlainText' ).and.stub();
 
         // when
-        let actual = underTest.getCampaignName( campaignId );
+        const actual = underTest.getCampaignName( campaignId );
 
         // then
         actual.subscribe( value => {
@@ -80,10 +80,10 @@ describe('CampaignService Test', () => {
 
     it('Method getCampaignTypes SHOULD return correct data WHEN called', () => {
       // given
-      let expected = '/v1/campaigns/types';
+      const expected = '/v1/campaigns/types';
 
       // when
-      let actual = underTest.getCampaignTypes();
+      const actual = underTest.getCampaignTypes();
 
       // then
       actual.subscribe(value => {
@@ -93,10 +93,10 @@ describe('CampaignService Test', () => {
 
   it('Method getCampaignStatuses SHOULD return correct data WHEN called', () => {
       // given
-      let expected = '/v1/campaigns/statuses';
+      const expected = '/v1/campaigns/statuses';
 
       // when
-      let actual = underTest.getCampaignStatuses();
+      const actual = underTest.getCampaignStatuses();
 
       // then
       actual.subscribe(value => {

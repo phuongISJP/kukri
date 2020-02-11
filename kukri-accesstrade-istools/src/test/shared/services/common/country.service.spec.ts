@@ -35,7 +35,7 @@ describe( 'CheckboxService Test', () => {
         spyOn( mockApiService, 'getDataAndExtractDataWithoutJwt' ).and.returnValue( of( "All Countries" ) );
 
         // when
-        let actual = underTest.getCountries();
+        const actual = underTest.getCountries();
 
         // then
         actual.subscribe(
@@ -51,7 +51,7 @@ describe( 'CheckboxService Test', () => {
         spyOn( mockApiService, 'getPlainText' ).and.returnValue( of( expected ) );
 
         // when
-        let actual = underTest.getStaffCountryCode();
+        const actual = underTest.getStaffCountryCode();
 
         // then
         actual.subscribe(
@@ -69,7 +69,7 @@ describe( 'CheckboxService Test', () => {
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        let actual = underTest.getPermittedCountries();
+        const actual = underTest.getPermittedCountries();
 
         // then
         expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/countries/permitted' );

@@ -39,9 +39,9 @@ export class MockMomentService {
 
 describe('ReportService Test', () => {
     let underTest: ReportService;
-    let mockApiService = new MockApiService();
-    let mockLocalizationService = new MockLocalizationService();
-    let mockMomentService = new MockMomentService();
+    const mockApiService = new MockApiService();
+    const mockLocalizationService = new MockLocalizationService();
+    const mockMomentService = new MockMomentService();
     let checkboxNamesPipe: CheckboxNamesPipe;
 
     beforeEach(() => {
@@ -62,11 +62,11 @@ describe('ReportService Test', () => {
 
   it('Method encodeURIComponent SHOULD return encoded string WHEN called', () => {
       // given
-      let zonedDateTime = '2018-08-01T00:00:00+07:00';
-      let expected = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+      const zonedDateTime = '2018-08-01T00:00:00+07:00';
+      const expected = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
 
       // when
-      let actual = underTest.encodeURIComponent( zonedDateTime );
+      const actual = underTest.encodeURIComponent( zonedDateTime );
 
       // then
       Assert.assertSame( expected, actual );
@@ -74,17 +74,17 @@ describe('ReportService Test', () => {
 
   it('Method createDateParameter SHOULD return correct data WHEN numberOfDays is set', () => {
       // given
-      let date = '2018-08-01';
-      let numberOfDays = 1;
-      let addedDays = momentTz.parseZone( '2018-08-02T00:00:00+07:00' );
-      let expected = '2018%2d08%2d02T00%3A00%3A00%2B07%3A00';
+      const date = '2018-08-01';
+      const numberOfDays = 1;
+      const addedDays = momentTz.parseZone( '2018-08-02T00:00:00+07:00' );
+      const expected = '2018%2d08%2d02T00%3A00%3A00%2B07%3A00';
       const zoneId = "Asia/Jakarta";
 
       spyOn( mockMomentService, 'addDays' ).and.returnValue( addedDays );
       spyOn( underTest, 'encodeURIComponent' ).and.returnValue( expected );
 
       // when
-      let actual = underTest.createDateParameter( date, zoneId, numberOfDays );
+      const actual = underTest.createDateParameter( date, zoneId, numberOfDays );
 
       // then
       Assert.assertSame( expected, actual );
@@ -94,9 +94,9 @@ describe('ReportService Test', () => {
 
   it('Method createDateParameter SHOULD return correct data WHEN numberOfDays is not set', () => {
       // given
-      let date = '2018-08-01';
-      let addedDays = momentTz.parseZone( '2018-08-01T00:00:00+07:00' );
-      let expected = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+      const date = '2018-08-01';
+      const addedDays = momentTz.parseZone( '2018-08-01T00:00:00+07:00' );
+      const expected = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
       const numberOfDays: number = 0;
       const zoneId = "Asia/Jakarta";
 
@@ -104,7 +104,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'encodeURIComponent' ).and.returnValue( expected );
 
       // when
-      let actual = underTest.createDateParameter( date, zoneId, numberOfDays );
+      const actual = underTest.createDateParameter( date, zoneId, numberOfDays );
 
       // then
       Assert.assertSame( expected, actual );
@@ -112,9 +112,9 @@ describe('ReportService Test', () => {
 
   it('Method createConversionIdsParameter SHOULD create correct parameters WHEN given conversion IDs', () => {
       // given
-      let conversionIds = '1\n2\n3';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'conversionIds=1|2|3' ];
+      const conversionIds = '1\n2\n3';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'conversionIds=1|2|3' ];
 
       // when
       underTest.createConversionIdsParameter( conversionIds, parameters);
@@ -125,9 +125,9 @@ describe('ReportService Test', () => {
 
   it('Method createConversionIdsParameter SHOULD create empty parameters WHEN given empty conversion IDs', () => {
       // given
-      let conversionIds = '';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [];
+      const conversionIds = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
 
       // when
       underTest.createConversionIdsParameter( conversionIds, parameters );
@@ -138,11 +138,11 @@ describe('ReportService Test', () => {
 
   it('Method createSelectedStatusesParameter SHOULD create correct parameters WHEN given selected conversion statuses', () => {
       // given
-      let selectedStatuses: Checkbox[] = [ new Checkbox( 'Pending', true ),
+      const selectedStatuses: Checkbox[] = [ new Checkbox( 'Pending', true ),
                                            new Checkbox( 'Approved', true ),
                                            new Checkbox( 'Rejected', false ) ];
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'conversionStatuses=Pending|Approved|' ];
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'conversionStatuses=Pending|Approved|' ];
 
       // when
       underTest.createSelectedStatusesParameter( selectedStatuses, parameters );
@@ -153,9 +153,9 @@ describe('ReportService Test', () => {
 
   it('Method createSelectedStatusesParameter SHOULD create empty parameters WHEN given empty selected conversion statuses', () => {
       // given
-      let selectedStatuses: Checkbox[] = [];
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [];
+      const selectedStatuses: Checkbox[] = [];
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
 
       // when
       underTest.createSelectedStatusesParameter( selectedStatuses, parameters );
@@ -166,10 +166,10 @@ describe('ReportService Test', () => {
 
   it('Method createMerchantIdsParameter SHOULD create correct parameters WHEN given merchant IDs and selected merchants', () => {
       // given
-      let merchantIds = '1\n2\n3';
-      let selectedMerchants = '10|15';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'merchantIds=1|2|3|10|15' ];
+      const merchantIds = '1\n2\n3';
+      const selectedMerchants = '10|15';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'merchantIds=1|2|3|10|15' ];
 
       // when
       underTest.createMerchantIdsParameter( merchantIds, selectedMerchants, parameters );
@@ -180,10 +180,10 @@ describe('ReportService Test', () => {
 
   it('Method createMerchantIdsParameter SHOULD create correct parameters WHEN given merchant IDs and empty selected merchants', () => {
       // given
-      let merchantIds = '1\n2\n3';
-      let selectedMerchants = '';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'merchantIds=1|2|3' ];
+      const merchantIds = '1\n2\n3';
+      const selectedMerchants = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'merchantIds=1|2|3' ];
 
       // when
       underTest.createMerchantIdsParameter( merchantIds, selectedMerchants, parameters );
@@ -194,10 +194,10 @@ describe('ReportService Test', () => {
 
   it('Method createMerchantIdsParameter SHOULD create correct parameters WHEN given empty merchant IDs and selected merchants', () => {
       // given
-      let merchantIds = '';
-      let selectedMerchants = '10|15';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'merchantIds=10|15' ];
+      const merchantIds = '';
+      const selectedMerchants = '10|15';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'merchantIds=10|15' ];
 
       // when
       underTest.createMerchantIdsParameter( merchantIds, selectedMerchants, parameters );
@@ -208,10 +208,10 @@ describe('ReportService Test', () => {
 
   it('Method createMerchantIdsParameter SHOULD create empty parameters WHEN given empty merchant IDs and empty selected merchants', () => {
       // given
-      let merchantIds = '';
-      let selectedMerchants = '';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [];
+      const merchantIds = '';
+      const selectedMerchants = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
 
       // when
       underTest.createMerchantIdsParameter( merchantIds, selectedMerchants, parameters );
@@ -222,10 +222,10 @@ describe('ReportService Test', () => {
 
   it('Method createPublisherIdsParameter SHOULD create correct parameters WHEN given publisher IDs and selected publishers', () => {
       // given
-      let publisherIds = '1\n2\n3';
-      let selectedPublishers = '10|15';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'publisherIds=1|2|3|10|15' ];
+      const publisherIds = '1\n2\n3';
+      const selectedPublishers = '10|15';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'publisherIds=1|2|3|10|15' ];
 
       // when
       underTest.createPublisherIdsParameter( publisherIds, selectedPublishers, parameters );
@@ -236,10 +236,10 @@ describe('ReportService Test', () => {
 
   it('Method createPublisherIdsParameter SHOULD create correct parameters WHEN given publisher IDs and empty selected publishers', () => {
       // given
-      let publisherIds = '1\n2\n3';
-      let selectedPublishers = '';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'publisherIds=1|2|3' ];
+      const publisherIds = '1\n2\n3';
+      const selectedPublishers = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'publisherIds=1|2|3' ];
 
       // when
       underTest.createPublisherIdsParameter( publisherIds, selectedPublishers, parameters );
@@ -250,10 +250,10 @@ describe('ReportService Test', () => {
 
   it('Method createPublisherIdsParameter SHOULD create correct parameters WHEN given empty publisher IDs and selected publishers', () => {
       // given
-      let publisherIds = '';
-      let selectedPublishers = '10|15';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'publisherIds=10|15' ];
+      const publisherIds = '';
+      const selectedPublishers = '10|15';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'publisherIds=10|15' ];
 
       // when
       underTest.createPublisherIdsParameter( publisherIds, selectedPublishers, parameters );
@@ -265,10 +265,10 @@ describe('ReportService Test', () => {
   it('Method createPublisherIdsParameter SHOULD create empty parameters WHEN given empty publisher IDs and empty selected publishers',
           () => {
       // given
-      let publisherIds = '';
-      let selectedPublishers = '';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [];
+      const publisherIds = '';
+      const selectedPublishers = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
 
       // when
       underTest.createPublisherIdsParameter( publisherIds, selectedPublishers, parameters );
@@ -279,10 +279,10 @@ describe('ReportService Test', () => {
 
   it('Method createCampaignIdsParameter SHOULD create correct parameters WHEN given campaign IDs and selected campaigns', () => {
       // given
-      let campaignIds = '1\n2\n3';
-      let selectedCampaigns = '10|15';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'campaignIds=1|2|3|10|15' ];
+      const campaignIds = '1\n2\n3';
+      const selectedCampaigns = '10|15';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'campaignIds=1|2|3|10|15' ];
 
       // when
       underTest.createCampaignIdsParameter( campaignIds, selectedCampaigns, parameters );
@@ -293,10 +293,10 @@ describe('ReportService Test', () => {
 
   it('Method createCampaignIdsParameter SHOULD create correct parameters WHEN given campaign IDs and empty selected campaigns', () => {
       // given
-      let campaignIds = '1\n2\n3';
-      let selectedCampaigns = '';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'campaignIds=1|2|3' ];
+      const campaignIds = '1\n2\n3';
+      const selectedCampaigns = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'campaignIds=1|2|3' ];
 
       // when
       underTest.createCampaignIdsParameter( campaignIds, selectedCampaigns, parameters );
@@ -307,10 +307,10 @@ describe('ReportService Test', () => {
 
   it('Method createCampaignIdsParameter SHOULD create correct parameters WHEN given empty campaign IDs and selected campaigns', () => {
       // given
-      let campaignIds = '';
-      let selectedCampaigns = '10|15';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'campaignIds=10|15' ];
+      const campaignIds = '';
+      const selectedCampaigns = '10|15';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'campaignIds=10|15' ];
 
       // when
       underTest.createCampaignIdsParameter( campaignIds, selectedCampaigns, parameters );
@@ -321,10 +321,10 @@ describe('ReportService Test', () => {
 
   it('Method createCampaignIdsParameter SHOULD create empty parameters WHEN given empty campaign IDs and empty selected campaigns', () => {
       // given
-      let campaignIds = '';
-      let selectedCampaigns = '';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [];
+      const campaignIds = '';
+      const selectedCampaigns = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
 
       // when
       underTest.createCampaignIdsParameter( campaignIds, selectedCampaigns, parameters );
@@ -335,10 +335,10 @@ describe('ReportService Test', () => {
 
   it('Method createSiteIdsParameter SHOULD create correct parameters WHEN given site IDs and selected sites', () => {
       // given
-      let siteIds = '1\n2\n3';
-      let selectedSites = '10|15';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'siteIds=1|2|3|10|15' ];
+      const siteIds = '1\n2\n3';
+      const selectedSites = '10|15';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'siteIds=1|2|3|10|15' ];
 
       // when
       underTest.createSiteIdsParameter( siteIds, selectedSites, parameters );
@@ -349,10 +349,10 @@ describe('ReportService Test', () => {
 
   it('Method createSiteIdsParameter SHOULD create correct parameters WHEN given site IDs and empty selected sites', () => {
       // given
-      let siteIds = '1\n2\n3';
-      let selectedSites = '';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'siteIds=1|2|3' ];
+      const siteIds = '1\n2\n3';
+      const selectedSites = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'siteIds=1|2|3' ];
 
       // when
       underTest.createSiteIdsParameter( siteIds, selectedSites, parameters );
@@ -363,10 +363,10 @@ describe('ReportService Test', () => {
 
   it('Method createSiteIdsParameter SHOULD create correct parameters WHEN given empty site IDs and selected sites', () => {
       // given
-      let siteIds = '';
-      let selectedSites = '10|15';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'siteIds=10|15' ];
+      const siteIds = '';
+      const selectedSites = '10|15';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'siteIds=10|15' ];
 
       // when
       underTest.createSiteIdsParameter( siteIds, selectedSites, parameters );
@@ -377,10 +377,10 @@ describe('ReportService Test', () => {
 
   it('Method createSiteIdsParameter SHOULD create empty parameters WHEN given empty site IDs and empty selected sites', () => {
       // given
-      let siteIds = '';
-      let selectedSites = '';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [];
+      const siteIds = '';
+      const selectedSites = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
 
       // when
       underTest.createSiteIdsParameter( siteIds, selectedSites, parameters );
@@ -391,9 +391,9 @@ describe('ReportService Test', () => {
 
   it('Method createVerificationIdsParameter SHOULD create correct parameters WHEN given verification IDs', () => {
       // given
-      let verificationIds = '1\n2\n3';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'verificationIds=1|2|3' ];
+      const verificationIds = '1\n2\n3';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'verificationIds=1|2|3' ];
 
       // when
       underTest.createVerificationIdsParameter( verificationIds, parameters );
@@ -404,9 +404,9 @@ describe('ReportService Test', () => {
 
   it('Method createVerificationIdsParameter SHOULD create empty parameters WHEN given empty verification IDs', () => {
       // given
-      let verificationIds = '';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [];
+      const verificationIds = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
 
       // when
       underTest.createVerificationIdsParameter( verificationIds, parameters );
@@ -417,9 +417,9 @@ describe('ReportService Test', () => {
 
   it('Method createProductIdsParameter SHOULD create correct parameters WHEN given product IDs', () => {
       // given
-      let productIds = '1\n2\n3';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'productIds=1|2|3' ];
+      const productIds = '1\n2\n3';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'productIds=1|2|3' ];
 
       // when
       underTest.createProductIdsParameter( productIds, parameters );
@@ -430,9 +430,9 @@ describe('ReportService Test', () => {
 
   it('Method createProductIdsParameter SHOULD create empty parameters WHEN given empty product IDs', () => {
       // given
-      let productIds = '';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [];
+      const productIds = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
 
       // when
       underTest.createProductIdsParameter( productIds, parameters );
@@ -443,9 +443,9 @@ describe('ReportService Test', () => {
 
   it('Method createCreativeIdsParameter SHOULD create correct parameters WHEN given creative IDs', () => {
       // given
-      let creativeIds = '1\n2\n3';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'creativeIds=1|2|3' ];
+      const creativeIds = '1\n2\n3';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'creativeIds=1|2|3' ];
 
       // when
       underTest.createCreativeIdsParameter( creativeIds, parameters );
@@ -456,9 +456,9 @@ describe('ReportService Test', () => {
 
   it('Method createCreativeIdsParameter SHOULD create empty parameters WHEN given empty creative IDs', () => {
       // given
-      let creativeIds = '';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [];
+      const creativeIds = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
 
       // when
       underTest.createCreativeIdsParameter( creativeIds, parameters );
@@ -469,9 +469,9 @@ describe('ReportService Test', () => {
 
   it('Method createResultIdsParameter SHOULD create correct paramters WHEN given result IDs', () => {
       // given
-      let resultIds = '1\n2\n3';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'resultIds=1|2|3' ];
+      const resultIds = '1\n2\n3';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'resultIds=1|2|3' ];
 
       // when
       underTest.createResultIdsParameter( resultIds, parameters );
@@ -482,9 +482,9 @@ describe('ReportService Test', () => {
 
   it('Method createResultIdsParameter SHOULD create empty paramters WHEN given empty result IDs', () => {
       // given
-      let resultIds = '';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [];
+      const resultIds = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
 
       // when
       underTest.createResultIdsParameter( resultIds, parameters );
@@ -495,9 +495,9 @@ describe('ReportService Test', () => {
 
   it('Method createRanksParameter SHOULD create correct parameters WHEN given ranks', () => {
       // given
-      let ranks = '1\n2\n3';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'ranks=1|2|3' ];
+      const ranks = '1\n2\n3';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'ranks=1|2|3' ];
 
       // when
       underTest.createRanksParameter( ranks, parameters );
@@ -508,9 +508,9 @@ describe('ReportService Test', () => {
 
   it('Method createRanksParameter SHOULD create empty parameters WHEN given empty ranks', () => {
       // given
-      let ranks = '';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [];
+      const ranks = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
 
       // when
       underTest.createRanksParameter( ranks, parameters );
@@ -521,11 +521,11 @@ describe('ReportService Test', () => {
 
   it('Method createDeviceTypesParameter SHOULD create correct parameters WHEN given selected device types', () => {
       // given
-      let selectedDeviceTypes: Checkbox[] = [ new Checkbox( 'Android', true ),
+      const selectedDeviceTypes: Checkbox[] = [ new Checkbox( 'Android', true ),
                                               new Checkbox( 'PC', false ),
                                               new Checkbox( 'Ios', true )];
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'deviceTypes=Android||Ios' ];
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'deviceTypes=Android||Ios' ];
 
       // when
       underTest.createDeviceTypesParameter( selectedDeviceTypes, parameters );
@@ -536,9 +536,9 @@ describe('ReportService Test', () => {
 
   it('Method createSiteTypesParameter SHOULD create correct paramters WHEN given selected site types', () => {
       // given
-      let selectedSiteTypes: string = 'PORTAL';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'siteTypes=PORTAL' ];
+      const selectedSiteTypes: string = 'PORTAL';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'siteTypes=PORTAL' ];
 
       // when
       underTest.createSiteTypesParameter( selectedSiteTypes, parameters );
@@ -549,9 +549,9 @@ describe('ReportService Test', () => {
 
   it('Method createSiteTypesParameter SHOULD create correct paramters WHEN given empty site types', () => {
       // given
-      let selectedSiteTypes: string = '';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [];
+      const selectedSiteTypes: string = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
 
       // when
       underTest.createSiteTypesParameter(selectedSiteTypes, parameters);
@@ -562,9 +562,9 @@ describe('ReportService Test', () => {
 
   it('Method createSiteCategoriesParameter SHOULD create correct paramters WHEN given selected site categories', () => {
       // given
-      let selectedSiteCategories: string = '0|1';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'siteCategories=0|1' ];
+      const selectedSiteCategories: string = '0|1';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'siteCategories=0|1' ];
 
       // when
       underTest.createSiteCategoriesParameter(selectedSiteCategories, parameters);
@@ -575,9 +575,9 @@ describe('ReportService Test', () => {
 
   it('Method createSiteCategoriesParameter SHOULD create correct paramters WHEN given empty site categories', () => {
       // given
-      let selectedSiteCategories: string = '';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [];
+      const selectedSiteCategories: string = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
 
       // when
       underTest.createSiteCategoriesParameter(selectedSiteCategories, parameters);
@@ -588,11 +588,11 @@ describe('ReportService Test', () => {
 
   it('Method createSelectedCampaignTypesParameter SHOULD create correct parameters WHEN given selected campaign types', () => {
       // given
-      let selectedCampaignTypes: Checkbox[] = [ new Checkbox( 'CPA', true ),
+      const selectedCampaignTypes: Checkbox[] = [ new Checkbox( 'CPA', true ),
                                                 new Checkbox( 'CPC', true ),
                                                 new Checkbox( 'CPL', false ) ];
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'campaignTypes=CPA|CPC|' ];
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'campaignTypes=CPA|CPC|' ];
 
       // when
       underTest.createSelectedCampaignTypesParameter( selectedCampaignTypes, parameters );
@@ -603,9 +603,9 @@ describe('ReportService Test', () => {
 
   it('Method createSelectedCampaignTypesParameter SHOULD create correct parameters WHEN given empty campaign types', () => {
       // given
-      let selectedCampaignTypes: Checkbox[] = [];
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [];
+      const selectedCampaignTypes: Checkbox[] = [];
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
 
       // when
       underTest.createSelectedCampaignTypesParameter( selectedCampaignTypes, parameters );
@@ -616,9 +616,9 @@ describe('ReportService Test', () => {
 
   it('Method createCampaignCategoriesParameter SHOULD create correct parameters WHEN given selected campaign categories', () => {
       // given
-      let selectedCampaignCategories: string = '6|7|8';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'campaignCategories=6|7|8' ];
+      const selectedCampaignCategories: string = '6|7|8';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'campaignCategories=6|7|8' ];
 
       // when
       underTest.createCampaignCategoriesParameter( selectedCampaignCategories, parameters );
@@ -629,9 +629,9 @@ describe('ReportService Test', () => {
 
   it('Method createCampaignCategoriesParameter SHOULD create correct parameters WHEN given empty campaign categories', () => {
       // given
-      let selectedCampaignCategories: string = '';
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [];
+      const selectedCampaignCategories: string = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
 
       // when
       underTest.createCampaignCategoriesParameter( selectedCampaignCategories, parameters );
@@ -642,11 +642,11 @@ describe('ReportService Test', () => {
 
   it('Method createSelectedCampaignStatusesParameter SHOULD create correct parameters WHEN given selected campaign statuses', () => {
       // given
-      let selectedCampaignStatuses: Checkbox[] = [ new Checkbox( 'RUNNING', true ),
+      const selectedCampaignStatuses: Checkbox[] = [ new Checkbox( 'RUNNING', true ),
                                                 new Checkbox( 'PAUSED', true ),
                                                 new Checkbox( 'TERMINATED', false ) ];
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'campaignStatuses=RUNNING|PAUSED|' ];
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'campaignStatuses=RUNNING|PAUSED|' ];
 
       // when
       underTest.createSelectedCampaignStatusesParameter( selectedCampaignStatuses, parameters );
@@ -657,9 +657,9 @@ describe('ReportService Test', () => {
 
   it('Method createSelectedCampaignStatusesParameter SHOULD create correct parameters WHEN given empty campaign statuses', () => {
       // given
-      let selectedCampaignStatuses: Checkbox[] = [];
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [];
+      const selectedCampaignStatuses: Checkbox[] = [];
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
 
       // when
       underTest.createSelectedCampaignStatusesParameter( selectedCampaignStatuses, parameters );
@@ -670,9 +670,9 @@ describe('ReportService Test', () => {
 
   it( 'Method createCountryCodeParameter SHOULD create correct parameters WHEN given selected country code is valid', () => {
       // given
-      let countryCode: string = "SG";
-      let expected: string[] = ['countryCode=SG'];
-      let parameters: string[] = [];
+      const countryCode: string = "SG";
+      const expected: string[] = ['countryCode=SG'];
+      const parameters: string[] = [];
 
       // when
       underTest.createCountryCodeParameter( countryCode, parameters );
@@ -683,9 +683,9 @@ describe('ReportService Test', () => {
 
     it( 'Method createCountryCodeParameter SHOULD create correct parameters WHEN given selected country code is empty', () => {
         // given
-        let countryCode: string = "";
-        let expected: string[] = [];
-        let parameters: string[] = [];
+        const countryCode: string = "";
+        const expected: string[] = [];
+        const parameters: string[] = [];
 
         // when
         underTest.createCountryCodeParameter( countryCode, parameters );
@@ -696,9 +696,9 @@ describe('ReportService Test', () => {
 
     it('Method createSelectedPublisherAgencyIdParameter SHOULD create correct parameters WHEN publisher agency ID is greater than zero', () => {
       // given
-      let selectedPublisherAgencyID: number = 1;
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [ 'publisherAgencyId=1' ];
+      const selectedPublisherAgencyID: number = 1;
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'publisherAgencyId=1' ];
 
       // when
       underTest.createSelectedPublisherAgencyIdParameter( selectedPublisherAgencyID, parameters );
@@ -709,9 +709,9 @@ describe('ReportService Test', () => {
 
   it('Method createSelectedPublisherAgencyIdParameter SHOULD create correct parameters WHEN publisher agency ID is less than one', () => {
       // given
-      let selectedPublisherAgencyID: number = 0;
-      let parameters: string[] = [];
-      let expectedParameters: string[] = [];
+      const selectedPublisherAgencyID: number = 0;
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
 
       // when
       underTest.createSelectedPublisherAgencyIdParameter( selectedPublisherAgencyID, parameters );
@@ -722,29 +722,29 @@ describe('ReportService Test', () => {
 
   it('Method getConversionReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
       // given
-      let fromDate = '2018-07-01';
-      let toDate = '2018-07-31';
-      let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
-      let toDateParameter = '2018%2d07%2d31T00%3A00%3A00%2B07%3A00';
-      let conditions: ConversionReportConditions =
+      const fromDate = '2018-07-01';
+      const toDate = '2018-07-31';
+      const fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+      const toDateParameter = '2018%2d07%2d31T00%3A00%3A00%2B07%3A00';
+      const conditions: ConversionReportConditions =
           new ConversionReportConditions( fromDate, toDate );
-      let selectedMerchants = '';
+      const selectedMerchants = '';
       conditions.selectedMerchants = selectedMerchants;
-      let selectedPublishers = '';
+      const selectedPublishers = '';
       conditions.selectedPublishers = selectedPublishers;
-      let selectedCampaigns = '';
+      const selectedCampaigns = '';
       conditions.selectedCampaigns = selectedCampaigns;
-      let selectedSites = '';
+      const selectedSites = '';
       conditions.selectedSites = selectedSites;
-      let selectedStatuses = [];
+      const selectedStatuses = [];
       conditions.selectedStatuses = selectedStatuses;
-      let selectedDeviceTypes = [];
+      const selectedDeviceTypes = [];
       conditions.selectedDeviceTypes = selectedDeviceTypes;
       conditions.selectedCountryCode = 'SG';
       const zoneId = "Asia/Singapore";
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+      const expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
-      let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+      const parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
                                   'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
                                   'periodBase=CONVERSION_DATE'];
 
@@ -771,7 +771,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createCountryCodeParameter' ).and.returnValue( parameters );
 
       // when
-      let actual = underTest.getConversionReport( conditions, zoneId );
+      const actual = underTest.getConversionReport( conditions, zoneId );
 
       // then
       actual.subscribe( value => {
@@ -797,30 +797,30 @@ describe('ReportService Test', () => {
 
   it('Method getConversionReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
       // given
-      let fromDate = '2018-07-01';
-      let toDate = '2018-07-31';
-      let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
-      let toDateParameter = '2018%2d07%2d31T00%3A00%3A00%2B07%3A00';
-      let conditions: ConversionReportConditions =
+      const fromDate = '2018-07-01';
+      const toDate = '2018-07-31';
+      const fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+      const toDateParameter = '2018%2d07%2d31T00%3A00%3A00%2B07%3A00';
+      const conditions: ConversionReportConditions =
           new ConversionReportConditions( fromDate, toDate );
       conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
-      let selectedMerchants = '';
+      const selectedMerchants = '';
       conditions.selectedMerchants = selectedMerchants;
-      let selectedPublishers = '';
+      const selectedPublishers = '';
       conditions.selectedPublishers = selectedPublishers;
-      let selectedCampaigns = '';
+      const selectedCampaigns = '';
       conditions.selectedCampaigns = selectedCampaigns;
-      let selectedSites = '';
+      const selectedSites = '';
       conditions.selectedSites = selectedSites;
-      let selectedStatuses = [];
+      const selectedStatuses = [];
       conditions.selectedStatuses = selectedStatuses;
-      let selectedDeviceTypes = [];
+      const selectedDeviceTypes = [];
       conditions.selectedDeviceTypes = selectedDeviceTypes;
       conditions.selectedCountryCode = 'SG';
       const zoneId = 'Asia/Singapore';
-      let expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+      const expected = '/v1/staff/reports/conversion?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
-      let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+      const parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
                                   'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
                                   'periodBase=CONFIRMATION_DATE'];
 
@@ -847,7 +847,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createCountryCodeParameter' ).and.returnValue( parameters );
 
       // when
-      let actual = underTest.getConversionReport( conditions, zoneId );
+      const actual = underTest.getConversionReport( conditions, zoneId );
 
       // then
       actual.subscribe( value => {
@@ -872,36 +872,36 @@ describe('ReportService Test', () => {
 
   it('Method getCampaignReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
       // given
-      let fromDate = '2018-07-01';
-      let toDate = '2018-07-31';
-      let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
-      let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
-      let conditions: CampaignReportConditions =
+      const fromDate = '2018-07-01';
+      const toDate = '2018-07-31';
+      const fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+      const toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+      const conditions: CampaignReportConditions =
           new CampaignReportConditions( fromDate, toDate );
       conditions.selectedPeriodBase = 'CONVERSION_DATE';
-      let selectedPublishers = '';
+      const selectedPublishers = '';
       conditions.selectedPublishers = selectedPublishers;
-      let selectedSites = '';
+      const selectedSites = '';
       conditions.selectedSites = selectedSites;
-      let selectedSiteTypes = '';
+      const selectedSiteTypes = '';
       conditions.selectedSiteTypes = selectedSiteTypes;
-      let selectedSiteCategories = '';
+      const selectedSiteCategories = '';
       conditions.selectedSiteCategories = selectedSiteCategories;
-      let selectedMerchants = '';
+      const selectedMerchants = '';
       conditions.selectedMerchants = selectedMerchants;
-      let selectedCampaigns = '';
+      const selectedCampaigns = '';
       conditions.selectedCampaigns = selectedCampaigns;
-      let selectedCampaignTypes = [];
+      const selectedCampaignTypes = [];
       conditions.selectedCampaignTypes = selectedCampaignTypes;
-      let selectedCampaignCategories = '';
+      const selectedCampaignCategories = '';
       conditions.selectedCampaignCategories = selectedCampaignCategories;
-      let selectedCampaignStatuses = [];
+      const selectedCampaignStatuses = [];
       conditions.selectedCampaignStatuses = selectedCampaignStatuses;
-      let selectedStatuses = [];
+      const selectedStatuses = [];
       conditions.selectedStatuses = selectedStatuses;
-      let expected = '/v1/staff/reports/campaign?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+      const expected = '/v1/staff/reports/campaign?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
-      let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+      const parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
                                   'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
                                   'periodBase=CONVERSION_DATE'];
       const zoneId = 'Asia/Singapore';
@@ -925,7 +925,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
 
       // when
-      let actual = underTest.getCampaignReport( conditions, zoneId );
+      const actual = underTest.getCampaignReport( conditions, zoneId );
 
       // then
       actual.subscribe( value => {
@@ -946,36 +946,36 @@ describe('ReportService Test', () => {
 
   it('Method getCampaignReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
       // given
-      let fromDate = '2018-07-01';
-      let toDate = '2018-07-31';
-      let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
-      let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
-      let conditions: CampaignReportConditions =
+      const fromDate = '2018-07-01';
+      const toDate = '2018-07-31';
+      const fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+      const toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+      const conditions: CampaignReportConditions =
           new CampaignReportConditions( fromDate, toDate );
       conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
-      let selectedPublishers = '';
+      const selectedPublishers = '';
       conditions.selectedPublishers = selectedPublishers;
-      let selectedSites = '';
+      const selectedSites = '';
       conditions.selectedSites = selectedSites;
-      let selectedSiteTypes = '';
+      const selectedSiteTypes = '';
       conditions.selectedSiteTypes = selectedSiteTypes;
-      let selectedSiteCategories = '';
+      const selectedSiteCategories = '';
       conditions.selectedSiteCategories = selectedSiteCategories;
-      let selectedMerchants = '';
+      const selectedMerchants = '';
       conditions.selectedMerchants = selectedMerchants;
-      let selectedCampaigns = '';
+      const selectedCampaigns = '';
       conditions.selectedCampaigns = selectedCampaigns;
-      let selectedCampaignTypes = [];
+      const selectedCampaignTypes = [];
       conditions.selectedCampaignTypes = selectedCampaignTypes;
-      let selectedCampaignCategories = '';
+      const selectedCampaignCategories = '';
       conditions.selectedCampaignCategories = selectedCampaignCategories;
-      let selectedCampaignStatuses = [];
+      const selectedCampaignStatuses = [];
       conditions.selectedCampaignStatuses = selectedCampaignStatuses;
-      let selectedStatuses = [];
+      const selectedStatuses = [];
       conditions.selectedStatuses = selectedStatuses;
-      let expected = '/v1/staff/reports/campaign?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+      const expected = '/v1/staff/reports/campaign?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
-      let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+      const parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
                                   'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
                                   'periodBase=CONFIRMATION_DATE'];
       const zoneId = 'Asia/Singapore';
@@ -999,7 +999,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
 
       // when
-      let actual = underTest.getCampaignReport( conditions, zoneId );
+      const actual = underTest.getCampaignReport( conditions, zoneId );
 
       // then
       actual.subscribe( value => {
@@ -1020,11 +1020,11 @@ describe('ReportService Test', () => {
 
   it('Method getDailyReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
       // given
-      let fromDate = '2018-07-01';
-      let toDate = '2018-07-31';
-      let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
-      let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
-      let conditions: DailyReportConditions =
+      const fromDate = '2018-07-01';
+      const toDate = '2018-07-31';
+      const fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+      const toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+      const conditions: DailyReportConditions =
           new DailyReportConditions( fromDate, toDate );
       conditions.selectedPeriodBase = 'CONVERSION_DATE';
       conditions.selectedStatuses = [];
@@ -1035,12 +1035,12 @@ describe('ReportService Test', () => {
       conditions.selectedCampaignTypes = [];
       conditions.selectedCampaignCategories = '';
       conditions.selectedCampaignStatuses = [];
-      let expected = '/v1/staff/reports/daily?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+      const expected = '/v1/staff/reports/daily?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
-      let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+      const parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
                                   'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
                                   'periodBase=CONVERSION_DATE'];
-      let zoneId = 'Asia/Singapore';
+      const zoneId = 'Asia/Singapore';
 
       spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
           if ( arg === fromDate ) {
@@ -1062,7 +1062,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createCountryCodeParameter' ).and.stub();
 
       // when
-      let actual = underTest.getDailyReport( conditions, zoneId );
+      const actual = underTest.getDailyReport( conditions, zoneId );
 
       // then
       actual.subscribe( value => {
@@ -1084,11 +1084,11 @@ describe('ReportService Test', () => {
 
   it('Method getDailyReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
       // given
-      let fromDate = '2018-07-01';
-      let toDate = '2018-07-31';
-      let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
-      let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
-      let conditions: DailyReportConditions =
+      const fromDate = '2018-07-01';
+      const toDate = '2018-07-31';
+      const fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+      const toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+      const conditions: DailyReportConditions =
           new DailyReportConditions( fromDate, toDate );
       conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
       conditions.selectedStatuses = [];
@@ -1099,9 +1099,9 @@ describe('ReportService Test', () => {
       conditions.selectedCampaignTypes = [];
       conditions.selectedCampaignCategories = '';
       conditions.selectedCampaignStatuses = [];
-      let expected = '/v1/staff/reports/daily?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+      const expected = '/v1/staff/reports/daily?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
           + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
-      let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+      const parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
                                   'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
                                   'periodBase=CONFIRMATION_DATE'];
       const zoneId = 'Asia/Singapore';
@@ -1126,7 +1126,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createCountryCodeParameter' ).and.stub();
 
       // when
-      let actual = underTest.getDailyReport( conditions, zoneId );
+      const actual = underTest.getDailyReport( conditions, zoneId );
 
       // then
       actual.subscribe( value => {
@@ -1148,11 +1148,11 @@ describe('ReportService Test', () => {
 
     it( 'Method getSiteReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
         // given
-        let fromDate = '2018-07-01';
-        let toDate = '2018-07-31';
-        let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
-        let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
-        let conditions: SiteReportConditions =
+        const fromDate = '2018-07-01';
+        const toDate = '2018-07-31';
+        const fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+        const toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+        const conditions: SiteReportConditions =
             new SiteReportConditions( fromDate, toDate );
 
         conditions.selectedPeriodBase = 'CONVERSION_DATE';
@@ -1163,9 +1163,9 @@ describe('ReportService Test', () => {
         conditions.selectedCampaignStatuses = [new Checkbox('CampaignStatus', true)];
         conditions.selectedStatuses = [new Checkbox('ConversionStatus', true)];
         conditions.selectedCountryCode = "SG";
-        let expected = '/v1/staff/reports/site?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+        const expected = '/v1/staff/reports/site?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
             + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
-        let parameters: string[] = [ 'fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+        const parameters: string[] = [ 'fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
             'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
             'periodBase=CONVERSION_DATE' ];
         const zoneId = 'Asia/Singapore';
@@ -1188,7 +1188,7 @@ describe('ReportService Test', () => {
         } );
 
         // when
-        let actual = underTest.getSiteReport( conditions, zoneId );
+        const actual = underTest.getSiteReport( conditions, zoneId );
 
         // then
         actual.subscribe( value => {
@@ -1207,11 +1207,11 @@ describe('ReportService Test', () => {
 
     it( 'Method getSiteReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
         // given
-        let fromDate = '2018-07-01';
-        let toDate = '2018-07-31';
-        let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
-        let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
-        let conditions: SiteReportConditions =
+        const fromDate = '2018-07-01';
+        const toDate = '2018-07-31';
+        const fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
+        const toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+        const conditions: SiteReportConditions =
             new SiteReportConditions( fromDate, toDate );
         conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
         conditions.selectedSiteTypes = 'SiteType';
@@ -1221,9 +1221,9 @@ describe('ReportService Test', () => {
         conditions.selectedCampaignStatuses = [new Checkbox('CampaignStatus', true)];
         conditions.selectedStatuses = [new Checkbox('ConversionStatus', true)];
         conditions.selectedCountryCode = "SG";
-        let expected = '/v1/staff/reports/site?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+        const expected = '/v1/staff/reports/site?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
             + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
-        let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+        const parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
             'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
             'periodBase=CONFIRMATION_DATE'];
         const zoneId = 'Asia/Singapore';
@@ -1246,7 +1246,7 @@ describe('ReportService Test', () => {
         } );
 
         // when
-        let actual = underTest.getSiteReport( conditions, zoneId );
+        const actual = underTest.getSiteReport( conditions, zoneId );
 
         // then
         actual.subscribe( value => {
@@ -1264,13 +1264,13 @@ describe('ReportService Test', () => {
 
     it( 'Method roundNumericReportData SHOULD return correct rounded number WHEN called', () => {
         // given
-        let report: { [index: number]: Object } = {
+        const report: { [index: number]: Object } = {
             0: {
                 conversionId: 123456, id: 'someProductId',
                 rate: 15.12345, productConversionId: 123456
             }
         };
-        let fractionalDigitCountInExportedReport: number = 4;
+        const fractionalDigitCountInExportedReport: number = 4;
 
         // when
         underTest.roundNumericReportData( report, fractionalDigitCountInExportedReport );

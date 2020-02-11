@@ -182,7 +182,7 @@ describe( 'CampaignReportComponent Test', () => {
         underTest.selectedCountryCode = "ID";
 
         // when
-        let expected = underTest.findZoneId();
+        const expected = underTest.findZoneId();
 
         // then
         expect( zoneId ).toEqual( expected );

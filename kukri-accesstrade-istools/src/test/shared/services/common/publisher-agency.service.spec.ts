@@ -10,7 +10,7 @@ class MockApiService {
 
 describe('PublisherAgencyService Test', () => {
   let underTest: PublisherAgencyService;
-  let mockApiService = new MockApiService();
+  const mockApiService = new MockApiService();
 
   beforeEach(() => {
       TestBed.configureTestingModule({
@@ -26,10 +26,10 @@ describe('PublisherAgencyService Test', () => {
 
   it('Method getPublisherAgencies SHOULD return correct data WHEN called', () => {
       // given
-      let expected = '/v1/staff/publisher-agencies';
+      const expected = '/v1/staff/publisher-agencies';
 
       // when
-      let actual = underTest.getPublisherAgencies();
+      const actual = underTest.getPublisherAgencies();
 
       // then
       actual.subscribe(value => {
