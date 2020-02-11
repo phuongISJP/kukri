@@ -719,6 +719,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
+        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
@@ -753,6 +754,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
+        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.throw( notifications ) );
@@ -787,6 +789,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
+        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
@@ -821,6 +824,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
+        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
@@ -855,6 +859,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
+        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
@@ -889,6 +894,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
+        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
