@@ -3,3 +3,7 @@ $theme-deafult: #ff4c3b;
 @import 'theme/style';
 @import 'theme/menu';
 @import 'theme/responsive';
+@import 'theme/admin_style';
+
+@import '~ngx-owl-carousel-o/lib/styles/scss/owl.carousel';
+@import '~ngx-owl-carousel-o/lib/styles/scss/owl.theme.default';

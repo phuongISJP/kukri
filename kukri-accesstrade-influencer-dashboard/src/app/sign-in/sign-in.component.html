@@ -1,0 +1,91 @@
+<header id="sticky" class="sticky">
+  <div class="top-header">
+    <div class="container">
+      <div class="row">
+        <div
+          class="col-md-2 col-sm-12 text-center text-md-left top-search-sm">
+          <a herf="#">
+            <img src="assets/images/accesstrade_logo.png" class="img-fluid logo" alt="">
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="page-wrapper">
+    <div class="authentication-box">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-5 p-0 card-left">
+                    <div class="card bg-primary">
+                        <img [src]="photoUrl" />
+                        <div class="single-item">
+                            <owl-carousel-o [options]="owlCarouselOptions">
+                                <ng-container>
+                                    <ng-template carouselSlide class="item">
+                                        <div>
+                                            <h3>Welcome to<br />ACCESSTRADE<br />Influencers</h3>
+                                        </div>
+                                    </ng-template>
+                                </ng-container>
+                            </owl-carousel-o>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5 p-0 card-right">
+                    <div class="card tab2-card">
+                        <div class="card-body">
+                            <div class="icon-container" (click)="open(modalCountry)">
+                                <span class="ti-location-pin"></span>
+                                <span class="icon-name">{{country.name}}</span>
+                            </div>
+                            <div class="login-button">
+                              <button type="button" (click)="signInWithFacebook()" *ngIf="isLoggedIn===false" class="btn btn-block btn-social btn-lg btn-facebook">
+                                  <i class="fa fa-facebook"></i>
+                                  Sign In With Facebook
+                              </button>
+                              <button type="button" (click)="signOut()" *ngIf="isLoggedIn===true" class="btn btn-block btn-social btn-lg btn-facebook">
+                                  <i class="fa fa-facebook"></i>
+                                  Sign Out From Facebook
+                              </button>
+                            </div>
+                            <div class="doc-container">
+                              <span>
+                                By continuing, you agree to our
+                                <br />
+                                <a class="doc-downloader" [href]="termsOfServiceUrl" target="blank">Terms of Service</a> and
+                                <a class="doc-downloader" [href]="privacyPolicyUrl" target="blank">Privacy Policy</a>
+                                </span>
+                            </div>
+                            <div class="footer">
+                              <span class="language" (click)="open(modalLanguage)">{{language.value}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #modalCountry>
+  <div class="modal-header">
+    <h4 class="modal-title" ngbAutofocus><b>Your Country</b></h4>
+  </div>
+  <div class="modal-body">
+    <div *ngFor="let country of countries">
+      <button type="button" class="btn btn-primary btn-modal" (click)="closeCountry(country)">{{country.name}}</button>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #modalLanguage>
+  <div class="modal-header">
+    <h4 class="modal-title" ngbAutofocus><b>Your Language</b></h4>
+  </div>
+  <div class="modal-body">
+    <div *ngFor="let language of availableLanguages">
+      <button type="button" class="btn btn-primary btn-modal" (click)="closeLanguage(language)">{{language.value}}</button>
+    </div>
+  </div>
+</ng-template>
