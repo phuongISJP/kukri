@@ -299,7 +299,7 @@ describe( 'ConversionReportComponent Test', () => {
         conversion4.conversionId = 4;
         const conversion5 = new ConversionReportItem();
         conversion5.conversionId = 5;
-        underTest.conversionReports = [conversion1, conversion2, conversion3, conversion4,
+        underTest.reportItems = [conversion1, conversion2, conversion3, conversion4,
             conversion5];
 
         // when
@@ -549,10 +549,10 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
         const currencyCode = 'IDR';
 
-        const conversionReports: ConversionReportItem[] = [new ConversionReportItem(), new ConversionReportItem()];
-        const conversionReportSummary: BaseReport = new BaseReport();
+        const reportItems: ConversionReportItem[] = [new ConversionReportItem(), new ConversionReportItem()];
+        const conversionReportSummary: ConversionReportItem = new ConversionReportItem();
         const conversionReport: ConversionReport = new ConversionReport();
-        conversionReport.reportItems = conversionReports;
+        conversionReport.reportItems = reportItems;
         conversionReport.summary = conversionReportSummary;
         conversionReport.currency = currencyCode;
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( of( conversionReport ) );
@@ -563,7 +563,7 @@ describe( 'ConversionReportComponent Test', () => {
         underTest.showReport();
 
         // then
-        expect( underTest.conversionReports ).toEqual( conversionReports );
+        expect( underTest.reportItems ).toEqual( reportItems );
         expect( underTest.summary ).toEqual( conversionReportSummary );
         expect( underTest.currencyCode ).toEqual( currencyCode );
         expect( underTest.totalItems ).toBe( 2 );
@@ -584,10 +584,10 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
         const currencyCode = 'IDR';
 
-        const conversionReports: ConversionReportItem[] = [new ConversionReportItem(), new ConversionReportItem()];
-        const conversionReportSummary: BaseReport = new BaseReport();
+        const reportItems: ConversionReportItem[] = [new ConversionReportItem(), new ConversionReportItem()];
+        const conversionReportSummary: ConversionReportItem = new ConversionReportItem();
         const conversionReport: ConversionReport = new ConversionReport();
-        conversionReport.reportItems = conversionReports;
+        conversionReport.reportItems = reportItems;
         conversionReport.summary = conversionReportSummary;
         conversionReport.currency = currencyCode;
         const zoneId = 'Asia/Jakarta';
@@ -602,7 +602,7 @@ describe( 'ConversionReportComponent Test', () => {
         underTest.showReport( isDirectDownload );
 
         // then
-        expect( underTest.conversionReports ).toEqual( conversionReports );
+        expect( underTest.reportItems ).toEqual( reportItems );
         expect( underTest.summary ).toEqual( conversionReportSummary );
         expect( underTest.currencyCode ).toEqual( currencyCode );
         expect( underTest.totalItems ).toBe( 2 );
@@ -803,32 +803,7 @@ describe( 'ConversionReportComponent Test', () => {
         expect( underTest.processError ).toHaveBeenCalledWith( response );
     } );
 
-    it( "Method showDownloadConfirmationPopup SHOULD set correct download confirmation popup WHEN valid email exists", () => {
-        // given
-        const email = 'email';
-        spyOn( mockEmailService , 'findLoginStaffEmail').and.returnValue( of( email ) );
-        spyOn( underTest, 'setDownloadConfirmationPopupConfiguration' ).and.stub();
 
-        // when
-        underTest.showDownloadConfirmationPopup();
-
-        // then
-        expect( underTest.isShowDownloadConfirmationPopup ).toBe(true);
-        expect( underTest.setDownloadConfirmationPopupConfiguration).toHaveBeenCalledWith(email);
-    });
-
-    it( "Method showDownloadConfirmationPopup SHOULD set call email update confirmation popup WHEN no valid email exists", () => {
-        // given
-        spyOn( mockEmailService , 'findLoginStaffEmail' ).and.returnValue( of( null) );
-        spyOn( underTest, 'setEmailUpdatePopupConfiguration' ).and.stub();
-
-        // when
-        underTest.showDownloadConfirmationPopup();
-
-        // then
-        expect( underTest.email).toBeUndefined();
-        expect( underTest.setEmailUpdatePopupConfiguration).toHaveBeenCalled();
-    });
     
     it( "Method pressOkButtonOfDownloadInformationPopup SHOULD should close download information popup WHEN called ", () => {
 
@@ -865,6 +840,42 @@ describe( 'ConversionReportComponent Test', () => {
     });
 
    function createConversionReportConditions(): ConversionReportConditions {
+
+    it( 'Method showReport SHOULD call loadReportItems WHEN it called', () => {
+        // given
+        const conditions = createConversionReportConditions();
+        setSelectedItems();
+        spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+        spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+        const currencyCode = 'IDR';
+
+        const reportItems: ConversionReportItem[] = [new ConversionReportItem(), new ConversionReportItem()];
+        const conversionReportSummary: ConversionReportItem = new ConversionReportItem();
+        const conversionReport: ConversionReport = new ConversionReport();
+        conversionReport.reportItems = reportItems;
+        conversionReport.summary = conversionReportSummary;
+        conversionReport.currency = currencyCode;
+        const zoneId = 'Asia/Jakarta';
+        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( of( conversionReport ) );
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
+        spyOn( underTest, 'setPage' ).and.stub();
+        spyOn( underTest, 'doNext' ).and.stub();
+        const isDirectDownload = true;  
+        underTest.doNext( isDirectDownload );
+        var spy = spyOn(underTest, "loadReportItems").and.stub();
+        var spyExport = spyOn(underTest, "exportConversionReportDataToCSV").and.stub();
+
+        // when
+        underTest.showReport( isDirectDownload );
+
+        // then
+        expect( spy );
+        expect( spyExport );
+        expect( underTest.totalItems ).toEqual(0);
+    } );
+
+    function createConversionReportConditions(): ConversionReportConditions {
+
         const conditions = new ConversionReportConditions( '2018-01-01', '2018-01-01' );
         underTest.conditions = conditions;
         return conditions;

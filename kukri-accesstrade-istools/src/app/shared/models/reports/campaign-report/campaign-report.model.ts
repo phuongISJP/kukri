@@ -1,8 +1,5 @@
 import { CampaignReportItem } from '../campaign-report';
+import { Report } from '../report.model';
 
-export class CampaignReport {
-
-    public reportItems: CampaignReportItem[];
-    public summary: CampaignReportItem;
-    public currency: string;
+export class CampaignReport extends Report<CampaignReportItem> {
 }

@@ -25,8 +25,8 @@ export class MockLocalStorageService {
 
 describe('LocalizationService Test', () => {
   let underTest: LocalizationService;
-  let mockTranslateService = new MockTranslateService();
-  let mockLocalStorageService = new MockLocalStorageService();
+  const mockTranslateService = new MockTranslateService();
+  const mockLocalStorageService = new MockLocalStorageService();
   const locale = 'locale';
 
   beforeEach(() => {
@@ -43,7 +43,7 @@ describe('LocalizationService Test', () => {
 
   it('Method localizeMultiple SHOULD update given messages WHEN called', () => {
       // given
-      let messages: string[] = ['a', 'b', 'c', 'M'];
+      const messages: string[] = ['a', 'b', 'c', 'M'];
       spyOn(mockTranslateService, 'get').and.callFake(function(message) {
           if (message === 'a') {
               return of('z');
@@ -69,12 +69,12 @@ describe('LocalizationService Test', () => {
 
   it('Method localize SHOULD return correct message WHEN called', () => {
       // given
-      let message: 'accesstrade';
-      let expected = 'interspace';
+      const message = 'accesstrade';
+      const expected = 'interspace';
       spyOn(mockTranslateService, 'get').and.returnValue(of(expected));
 
       // when
-      let actual = underTest.localize(message);
+      const actual = underTest.localize(message);
 
       // then
       expect(actual).toBe(expected);
@@ -83,13 +83,13 @@ describe('LocalizationService Test', () => {
 
   it('Method localizeWithParameters SHOULD return correct data WHEN given parameters', (done: DoneFn) => {
       // given
-      let localizationString = 'accesstrade';
-      let localizationParameters: { [key: string]: string } = {};
-      let expected = 'interspace';
+      const localizationString = 'accesstrade';
+      const localizationParameters: { [key: string]: string } = {};
+      const expected = 'interspace';
       spyOn(mockTranslateService, 'get').and.returnValue(of(expected));
 
       // when
-      let actualObservable = underTest.localizeWithParameters(localizationString, localizationParameters);
+      const actualObservable = underTest.localizeWithParameters(localizationString, localizationParameters);
 
       // then
       expect(actualObservable).not.toBeNull();
@@ -101,7 +101,7 @@ describe('LocalizationService Test', () => {
 
   it('Method setLanguage SHOULD call correct methods WHEN called', () => {
       // given
-      let toLanguage = 'JP';
+      const toLanguage = 'JP';
       spyOn(mockLocalStorageService, 'setItem');
       spyOn(mockTranslateService, 'use');
 
@@ -115,7 +115,7 @@ describe('LocalizationService Test', () => {
 
   it('Method init SHOULD call not setItem of localStoreageService WHEN language code is not null', () => {
       // given
-      let languageCode = 'jp';
+      const languageCode = 'jp';
       spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(languageCode);
       spyOn(mockLocalStorageService, 'setItem');
       spyOn(mockTranslateService, 'use');
@@ -131,7 +131,7 @@ describe('LocalizationService Test', () => {
 
   it('Method init SHOULD call setItem of localStoreageService WHEN language code is null', () => {
       // given
-      let languageCode = 'en';
+      const languageCode = 'en';
       spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(null);
       spyOn(mockLocalStorageService, 'setItem');
       spyOn(mockTranslateService, 'use');
@@ -148,13 +148,13 @@ describe('LocalizationService Test', () => {
 
   it('Method getCurrentLanguageName SHOULD return correct language name WHEN language code from default', () => {
       // given
-      let languageCode = 'ja';
-      let expected = '日本語';
+      const languageCode = 'ja';
+      const expected = '日本語';
       spyOn(mockTranslateService, 'getDefaultLang').and.returnValue(languageCode);
       spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(null);
 
       // when
-      let actual = underTest.getCurrentLanguageName();
+      const actual = underTest.getCurrentLanguageName();
 
       // then
       Assert.assertSame(expected, actual);
@@ -162,13 +162,13 @@ describe('LocalizationService Test', () => {
 
   it('Method getCurrentLanguageName SHOULD return correct language name WHEN language code from localStorage', () => {
       // given
-      let languageCode = 'en';
-      let expected = 'English';
+      const languageCode = 'en';
+      const expected = 'English';
       spyOn(mockTranslateService, 'getDefaultLang');
       spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(languageCode);
 
       // when
-      let actual = underTest.getCurrentLanguageName();
+      const actual = underTest.getCurrentLanguageName();
 
       // then
       Assert.assertSame(expected, actual);

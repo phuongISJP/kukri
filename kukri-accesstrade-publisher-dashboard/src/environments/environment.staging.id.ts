@@ -11,6 +11,7 @@ export module env {
     export const isVATNumberEnabled: boolean = false;
     export const isChatEnabled: boolean = false;
     export const isCountrySelectionEnabled: boolean = true;
+    export const isShowAcademyMenu : boolean = true;
     export const findCountryCodeByLocale = () => {
         const locale = navigator.language.toLowerCase();
         return locale === 'id' ? 'ID' : locale.startsWith( 'en' ) ? 'SG' : 'MY';
@@ -20,4 +21,5 @@ export module env {
         SG: availableLanguages,
         MY: availableLanguages.filter( language => language.name != 'id' )
     };
+    export const siteKey: string = '6Lf3aM0UAAAAAH6ttRVu0tFpWXrxazQQPMi9s8ZM';
 }

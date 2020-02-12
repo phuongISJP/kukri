@@ -16,11 +16,11 @@ describe('NumberService Test', () => {
 
   it('Method getSignumOf SHOULD return plus sign WHEN given two', () => {
       // given
-      let num = 2;
-      let expected = '+';
+      const num = 2;
+      const expected = '+';
 
       // when
-      let actual = underTest.getSignumOf(num);
+      const actual = underTest.getSignumOf(num);
 
       // then
       expect(actual).not.toBeNull();
@@ -29,11 +29,11 @@ describe('NumberService Test', () => {
 
   it('Method getSignumOf SHOULD return plus sign WHEN given zero', () => {
       // given
-      let num = 0;
-      let expected = '+';
+      const num = 0;
+      const expected = '+';
 
       // when
-      let actual = underTest.getSignumOf(num);
+      const actual = underTest.getSignumOf(num);
 
       // then
       expect(actual).not.toBeNull();
@@ -42,11 +42,11 @@ describe('NumberService Test', () => {
 
   it('Method getSignumOf SHOULD return minus sign WHEN given minus two', () => {
       // given
-      let num = -2;
-      let expected = '-';
+      const num = -2;
+      const expected = '-';
 
       // when
-      let actual = underTest.getSignumOf(num);
+      const actual = underTest.getSignumOf(num);
 
       // then
       expect(actual).not.toBeNull();
@@ -55,11 +55,11 @@ describe('NumberService Test', () => {
 
   it('Method getAbsoluteValueOf SHOULD return two WHEN given two', () => {
       // given
-      let num = 2;
-      let expected = 2;
+      const num = 2;
+      const expected = 2;
 
       // when
-      let actual = underTest.getAbsoluteValueOf(num);
+      const actual = underTest.getAbsoluteValueOf(num);
 
       // then
       expect(actual).not.toBeNull();
@@ -68,11 +68,11 @@ describe('NumberService Test', () => {
 
   it('Method getAbsoluteValueOf SHOULD return two WHEN given minus two', () => {
       // given
-      let num = -2;
-      let expected = 2;
+      const num = -2;
+      const expected = 2;
 
       // when
-      let actual = underTest.getAbsoluteValueOf(num);
+      const actual = underTest.getAbsoluteValueOf(num);
 
       // then
       expect(actual).not.toBeNull();

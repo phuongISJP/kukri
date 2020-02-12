@@ -20,6 +20,7 @@ export class CampaignReportConditions {
     public selectedStatuses: Checkbox[];
     public selectedPeriodBase: string;
     public selectedCountryCode: string;
+    public publisherAgencyId: number;
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;

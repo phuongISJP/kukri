@@ -1,6 +1,7 @@
 import { Item } from '../../common';
 
-export class ConversionReportItem {
+import { BaseReport } from '../base-report.model';
+export class ConversionReportItem  extends BaseReport {
 
     public conversionId: number;
     public status: string;

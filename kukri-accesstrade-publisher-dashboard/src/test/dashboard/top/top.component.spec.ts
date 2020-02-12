@@ -721,6 +721,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "checkSite" ).and.stub();
         spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
+        spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
         spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
@@ -739,6 +740,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeFalsy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get notifications", fakeAsync(() => {
@@ -754,6 +756,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "checkSite" ).and.stub();
         spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
+        spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.throw( notifications ) );
         spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
@@ -772,6 +775,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get latest campaigns", fakeAsync(() => {
@@ -787,6 +791,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "checkSite" ).and.stub();
         spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
+        spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
         spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.throw( latestCampaigns ) );
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
@@ -805,6 +810,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get promoted campaigns", fakeAsync(() => {
@@ -820,6 +826,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "checkSite" ).and.stub();
         spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
+        spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
         spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.throw( promotedCampaigns ) );
@@ -838,6 +845,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get zone ID", fakeAsync(() => {
@@ -853,6 +861,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "checkSite" ).and.stub();
         spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
+        spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
         spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
@@ -871,6 +880,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD set data without summary reports WHEN occurred problem to get summary report data", fakeAsync(() => {
@@ -886,6 +896,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "checkSite" ).and.stub();
         spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
+        spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
         spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
@@ -904,6 +915,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
     }) );
 
     it( "Method setDateKeyToLocalStorage SHOULD set correct local storage data WHEN given date is same range", fakeAsync(() => {
@@ -948,9 +960,31 @@ describe( "Test TopComponent: ", () => {
         expect( localStorage.getItem( localStorageName.summaryReport ) ).toBeNull();
     }) );
 
-    it( "Method checkAccount SHOULD call correct methods and set correct data WHEN called", () => {
+    it( "Method checkAccount SHOULD call correct methods and set correct data WHEN onboarding status is completed", () => {
         // given
         const expectedOnboardingStatus = onboardingStatus.taskCompleted;
+        spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( expectedOnboardingStatus ) );
+
+        spyOn( mockPublisherAccountService, 'getOnboardingTaskProgress' ).and.stub();
+        spyOn( underTest, 'setOnboardingProgress' ).and.stub();
+        spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
+
+        spyOn( underTest, 'isAccountActivated' ).and.stub();
+
+        // when
+        underTest.checkAccount();
+
+        // then
+        expect( underTest.isAccountActivated ).toHaveBeenCalled();
+
+        expect( mockPublisherAccountService.getOnboardingTaskProgress ).not.toHaveBeenCalled();
+        expect( underTest.setOnboardingProgress ).not.toHaveBeenCalled();
+        expect( underTest.checkOnboardingStatus ).not.toHaveBeenCalled();
+    });
+
+    it( "Method checkAccount SHOULD call correct methods and set correct data WHEN onboarding status is not completed", () => {
+        // given
+        const expectedOnboardingStatus = onboardingStatus.getAffiliateLink;
         spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( expectedOnboardingStatus ) );
 
         const expectedOnboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
@@ -958,10 +992,14 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, 'setOnboardingProgress' ).and.stub();
         spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
 
+        spyOn( underTest, 'isAccountActivated' ).and.stub();
+
         // when
         underTest.checkAccount();
 
         // then
+        expect( underTest.isAccountActivated ).not.toHaveBeenCalled();
+
         expect( underTest.setOnboardingProgress ).toHaveBeenCalled();
         expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
 
@@ -1031,48 +1069,36 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.onboardingProgress ).toEqual( expectedProgress );
     });
 
-    it( "Method checkOnboardingStatus SHOULD call isAccountActivated method WHEN onboarding task is completed and site is active", () => {
+    it( "Method checkOnboardingStatus SHOULD call updateOnboardingStatus method WHEN onboarding status is affiliate link retrieved and creative is accessed", () => {
         // given
-        underTest.currentOnboardingStatus = onboardingStatus.taskCompleted;
+        underTest.currentOnboardingStatus = onboardingStatus.affiliateLinkRetrieved;
         const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
         onboardingTaskProgress.isCreativeAccessed = true;
         underTest.onboardingTaskProgress = onboardingTaskProgress;
         spyOn( underTest, 'isAccountActivated' ).and.stub();
+        spyOn( underTest, 'updateOnboardingStatus' ).and.stub();
 
         // when
         underTest.checkOnboardingStatus();
 
         // then
-        expect( underTest.isAccountActivated ).toHaveBeenCalled();
+        expect( underTest.updateOnboardingStatus ).toHaveBeenCalled();
+        expect( underTest.isAccountActivated ).not.toHaveBeenCalled();
         expect( underTest.isShowPublisherOnboardingTaskPanel ).toBeFalsy();
     });
 
-    it( "Method checkOnboardingStatus SHOULD not call isAccountActivated method and set isShowPublisherOnboardingTaskPanel to true WHEN onboarding task is not completed", () => {
+    it( "Method checkOnboardingStatus SHOULD not call isAccountActivated and updateOnboardingStatus method and set isShowPublisherOnboardingTaskPanel to true WHEN onboarding task is not completed", () => {
         // given
         underTest.currentOnboardingStatus = onboardingStatus.exploreWithUs;
         spyOn( underTest, 'isAccountActivated' ).and.stub();
+        spyOn( underTest, 'updateOnboardingStatus' ).and.stub();
 
         // when
         underTest.checkOnboardingStatus();
 
         // then
         expect( underTest.isAccountActivated ).not.toHaveBeenCalled();
-        expect( underTest.isShowPublisherOnboardingTaskPanel ).toBeTruthy();
-    });
-
-    it( "Method checkOnboardingStatus SHOULD not call isAccountActivated method and set isShowPublisherOnboardingTaskPanel to true WHEN site is not active", () => {
-        // given
-        underTest.currentOnboardingStatus = onboardingStatus.taskCompleted;
-        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
-        onboardingTaskProgress.isCreativeAccessed = false;
-        underTest.onboardingTaskProgress = onboardingTaskProgress;
-        spyOn( underTest, 'isAccountActivated' ).and.stub();
-
-        // when
-        underTest.checkOnboardingStatus();
-
-        // then
-        expect( underTest.isAccountActivated ).not.toHaveBeenCalled();
+        expect( underTest.updateOnboardingStatus ).not.toHaveBeenCalled();
         expect( underTest.isShowPublisherOnboardingTaskPanel ).toBeTruthy();
     });
 

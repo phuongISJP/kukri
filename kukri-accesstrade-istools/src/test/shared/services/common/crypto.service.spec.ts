@@ -18,13 +18,13 @@ describe('CryptoService Test', () => {
 
   it('Method decryptAES256 SHOULD return correct string WHEN called', () => {
       // given
-      let encryptedMessage = '0P0URT++aBQZM7iSKVT4OQ==';
-      let key = 'P98ODns9K1pMwXrY6iO39x6PGripKvjx';
-      let iv = '1pMwXrPGripKODns';
-      let expected = 'accesstrade';
+      const encryptedMessage = '0P0URT++aBQZM7iSKVT4OQ==';
+      const key = 'P98ODns9K1pMwXrY6iO39x6PGripKvjx';
+      const iv = '1pMwXrPGripKODns';
+      const expected = 'accesstrade';
 
       // when
-      let actual = underTest.decryptAES256(encryptedMessage, key, iv);
+      const actual = underTest.decryptAES256(encryptedMessage, key, iv);
 
       // then
       expect(actual).not.toBeNull();
