@@ -55,6 +55,10 @@
 
   "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}",
 
+  "__CONVERSION MASS APPROVAL__": "mass-approval.component.html",
+  "updateEmailMessage":"<p>An available email address is required to update the conversions.</p><p>Please <a href='{{updateStaffEmailUrl}}'>update your email address</a> and try again.</p>",
+  "updateConfirmMessage":"Status: {{conversionStatus}} \n     Confirmation Date: {{confirmationDate}} \n     Number of IDs: {{conversionIds}} \n A notification will be sent to your email address {{email}} after all conversions were updated.\n Are you sure you'd like to update the conversions?",
+
   "__REPORT TABLE HEADER NAME__": "",
   "date": "Date",
   "campaignId": "Campaign ID",

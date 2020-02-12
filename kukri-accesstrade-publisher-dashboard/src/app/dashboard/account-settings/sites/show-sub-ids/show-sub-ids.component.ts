@@ -19,7 +19,6 @@ export class ShowSubIdsComponent {
 
     ngOnInit() {
         this.isLoading = true;
-
         this.route.params.subscribe( params => {
             this.siteId = parseInt( params['siteId'] );
             this.siteService.listSubIds( this.siteId ).subscribe(
