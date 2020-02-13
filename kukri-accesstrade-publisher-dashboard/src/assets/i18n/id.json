@@ -206,6 +206,7 @@
   "New Site": "Site baru",
   "Confirmation": "Konfirmasi",
   "Delete site": "Hapus Site",
+  "Delete site {}": "Hapus Site: {{siteToDelete}}",
   "Delete": "Hapus",
 
   "__UPDATE POST BACK__": "update-postback.component.html",
