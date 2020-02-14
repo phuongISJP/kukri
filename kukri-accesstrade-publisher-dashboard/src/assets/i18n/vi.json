@@ -206,6 +206,7 @@
   "New Site": "Tạo Site mới",
   "Confirmation": "Xác nhận",
   "Delete site": "Xóa site",
+  "Delete site {}": "Xóa site: {{siteToDelete}}",
   "Delete": "Xóa",
 
   "__UPDATE POST BACK__": "update-postback.component.html",
