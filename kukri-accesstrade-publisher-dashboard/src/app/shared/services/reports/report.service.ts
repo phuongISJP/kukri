@@ -338,14 +338,12 @@ export class ReportService {
      * @returns {string[][]}
      */
     addHeadersToExportData(rawReport: { [index: number]: Object }, exportHeader: string[]): string[][] {
-        let exportData: string[][] = [];
-        let localizedExportHeader: string[] = exportHeader.slice();
+        const localizedExportHeader: string[] = exportHeader.slice();
         this.localizationService.localizeMultiple( localizedExportHeader );
-        exportData.push( localizedExportHeader );
-        return exportData.concat( Object.keys( rawReport ).map( key => {
+        return [].concat( [localizedExportHeader] ).concat( Object.keys( rawReport ).map( key => {
             const datum = rawReport[key];
             exportHeader.forEach( headerKey => {
-                datum[key] = datum[key] != null ? datum[key] : '--';
+                datum[headerKey] = datum[headerKey] != null ? datum[headerKey] : '--';
             });
             return datum;
         }) );
