@@ -1,5 +1,6 @@
 import { NgModule, ErrorHandler } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { APP_BASE_HREF } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { HttpClientModule, HttpClient } from '@angular/common/http';
@@ -24,6 +25,7 @@ import {
     imports: [
         HttpClientModule,
         BrowserModule,
+        BrowserAnimationsModule,
         RouterModule.forRoot(routes, { useHash: true }),
         DashboardModule,
         TranslateModule.forRoot( {

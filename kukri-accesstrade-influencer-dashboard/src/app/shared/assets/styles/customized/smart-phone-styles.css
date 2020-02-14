@@ -1,4 +1,4 @@
-@media screen and (max-width: 577px) {
+@media screen and (max-width: 575px) {
   .top-header {
     height: 75px;
   }
@@ -34,5 +34,22 @@
 
   .icon-widget i {
     font-size: 20px;
-}
+  }
+
+  .product-detail-img {
+    width: 100%;
+  }
+
+  .product-header {
+    height: 3rem;
+  }
+
+  .product-content {
+    margin-top: 3rem; 
+    margin-bottom: 8rem;
+  }
+
+  .product-footer{
+    height: 8rem;
+  }
 }
