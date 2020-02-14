@@ -342,7 +342,13 @@ export class ReportService {
         let localizedExportHeader: string[] = exportHeader.slice();
         this.localizationService.localizeMultiple( localizedExportHeader );
         exportData.push( localizedExportHeader );
-        return exportData.concat( Object.keys( rawReport ).map( key => rawReport[key] != null ? rawReport[key] : '--' ) );
+        return exportData.concat( Object.keys( rawReport ).map( key => {
+            const datum = rawReport[key];
+            exportHeader.forEach( headerKey => {
+                datum[key] = datum[key] != null ? datum[key] : '--';
+            });
+            return datum;
+        }) );
     }
 
     /**
