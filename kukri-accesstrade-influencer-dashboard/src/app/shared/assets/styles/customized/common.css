@@ -70,21 +70,21 @@
 }
 
 .text-light-red {
-	color: var(- -color-light-red) !important;
+	color: var(--color-light-red) !important;
 }
 
 .bg-light-red {
-	background-color: var(- -color-light-red) !important;
+	background-color: var(--color-light-red) !important;
 	color: #fff;
 }
 
 .bg-light-green {
-	background-color: var(- -color-light-green) !important;
+	background-color: var(--color-light-green) !important;
 	color: #fff;
 }
 
 .bg-light-grey {
-	background-color: var(- -color-light-grey) !important;
+	background-color: var(--color-light-grey) !important;
 }
 
 .font-14 {
@@ -98,7 +98,6 @@
 .side-form {
 	position: absolute;
 	top: 0;
-	right: 0;
 	width: 100%;
 	height: 100%;
 	overflow: auto;
