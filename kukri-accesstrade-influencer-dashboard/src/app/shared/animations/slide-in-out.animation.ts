@@ -12,19 +12,10 @@ export const slideInOutAnimation =
             backgroundColor: 'rgba(255, 255, 255, 1)'
         }) ),
         transition( ':enter', [
-            style( {
-                right: '-400%',
-                backgroundColor: 'rgba(255, 255, 255, 1)'
-            }),
-            animate( '400ms ease-in-out', style( {
-                right: 0,
-                backgroundColor: 'rgba(255, 255, 255, 1)'
-            }) )
+            style( { transform: 'translateX(100%)' }),
+            animate( '400ms ease-in', style( { transform: 'translateX(0%)' }) )
         ] ),
         transition( ':leave', [
-            animate( '1000ms ease-in-out', style( {
-                right: '-400%',
-                backgroundColor: 'rgba(255, 255, 255, 0)'
-            }) )
+            animate( '400ms ease-in', style( { transform: 'translateX(100%)' }) )
         ] )
     ] );

@@ -15,7 +15,6 @@ import {
 } from '../shared/services';
 import { BaseModule } from '../shared/modules';
 import { ProductComponent } from './product/product.component';
-import { DetailComponent } from './product/detail/detail.component';
 
 @NgModule( {
     imports: [

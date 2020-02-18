@@ -45,7 +45,9 @@
     margin-top: 3rem; 
     margin-bottom: 8rem;
   }
-
+  .product-detail-img {
+    width: 100%;
+  }
   .product-footer{
     height: 8rem;
     position: absolute;
