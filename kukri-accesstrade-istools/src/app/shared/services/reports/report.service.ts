@@ -67,6 +67,7 @@ export class ReportService {
         this.createSelectedPublisherAgencyIdParameter( conditions.publisherAgencyId, parameters );
 
         this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
+
         return this.apiService.getData( `/v1/staff/reports/conversion?${parameters.join( apiParamSeparator )}` );
     }
 
@@ -168,6 +169,7 @@ export class ReportService {
         this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
         this.createSelectedPublisherAgencyIdParameter( conditions.publisherAgencyId, parameters );
         this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
+
         return this.apiService.getData( `/v1/staff/reports/site?${parameters.join( apiParamSeparator )}` );
     }
 
