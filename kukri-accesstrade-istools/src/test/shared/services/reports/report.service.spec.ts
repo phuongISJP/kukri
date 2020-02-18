@@ -1330,15 +1330,11 @@ describe('ReportService Test', () => {
         let selectedDeviceTypes = [];
         conditions.selectedDeviceTypes = selectedDeviceTypes;
         conditions.selectedCountryCode = 'SG';
-        let staffId = '100';
-        let type = 'CONVERSION';
         const zoneId = "Asia/Singapore";
-        let expected = '/v1/staff/reports/send-conversion-report-to-sqs?type=CONVERSION&fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-            + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&staffId=100&periodBase=CONVERSION_DATE';
-        let parameters: string[] = ['type=CONVERSION',
-                                    'fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+        let expected = '/v1/staff/reports/send-conversion-report-conditions-queue?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+            + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
+        let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
                                     'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
-                                    'staffId=100',
                                     'periodBase=CONVERSION_DATE'];
 
         spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
@@ -1364,7 +1360,7 @@ describe('ReportService Test', () => {
         spyOn( underTest, 'createCountryCodeParameter' ).and.returnValue( parameters );
 
         // when
-        let actual = underTest.sendConversionReportToSQSForDownloading(conditions, type, staffId, zoneId);
+        let actual = underTest.sendConversionReportToSQSForDownloading(conditions, zoneId);
 
         // then
         actual.subscribe( value => {
@@ -1411,14 +1407,10 @@ describe('ReportService Test', () => {
         conditions.selectedDeviceTypes = selectedDeviceTypes;
         conditions.selectedCountryCode = 'SG';
         const zoneId = 'Asia/Singapore';
-        let staffId = '100';
-        let type = 'CONVERSION';
-        let expected = '/v1/staff/reports/send-conversion-report-to-sqs?type=CONVERSION&fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-            + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&staffId=100&periodBase=CONFIRMATION_DATE';
-        let parameters: string[] = ['type=CONVERSION',
-                                    'fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+        let expected = '/v1/staff/reports/send-conversion-report-conditions-queue?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+            + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
+        let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
                                     'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
-                                    'staffId=100',
                                     'periodBase=CONFIRMATION_DATE'];
 
         spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
@@ -1444,7 +1436,7 @@ describe('ReportService Test', () => {
         spyOn( underTest, 'createCountryCodeParameter' ).and.returnValue( parameters );
         
         // when
-        let actual = underTest.sendConversionReportToSQSForDownloading( conditions, type, staffId, zoneId );
+        let actual = underTest.sendConversionReportToSQSForDownloading( conditions, zoneId );
 
         // then
         actual.subscribe( value => {
@@ -1496,16 +1488,12 @@ describe('ReportService Test', () => {
         conditions.selectedCampaignStatuses = selectedCampaignStatuses;
         let selectedStatuses = [];
         conditions.selectedStatuses = selectedStatuses;
-        let expected = '/v1/staff/reports/send-campaign-report-to-sqs?type=CAMPAIGN&fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-            + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&staffId=100&periodBase=CONVERSION_DATE';
-        let parameters: string[] = ['type=CAMPAIGN',
-                                    'fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+        let expected = '/v1/staff/reports/send-campaign-report-conditions-queue?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+            + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
+        let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
                                     'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
-                                    'staffId=100',
                                     'periodBase=CONVERSION_DATE'];
         const zoneId = 'Asia/Singapore';
-        let staffId = '100';
-        let type = 'CAMPAIGN';
 
         spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
             if ( arg === fromDate ) {
@@ -1526,7 +1514,7 @@ describe('ReportService Test', () => {
         spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
 
         // when
-        let actual = underTest.sendCampaignReportToSQSForDownloading( conditions, type, staffId, zoneId );
+        let actual = underTest.sendCampaignReportToSQSForDownloading( conditions, zoneId );
 
         // then
         actual.subscribe( value => {
@@ -1574,16 +1562,12 @@ describe('ReportService Test', () => {
         conditions.selectedCampaignStatuses = selectedCampaignStatuses;
         let selectedStatuses = [];
         conditions.selectedStatuses = selectedStatuses;
-        let expected = '/v1/staff/reports/send-campaign-report-to-sqs?type=CAMPAIGN&fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-            + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&staffId=100&periodBase=CAMPAIGN_DATE';
-        let parameters: string[] = ['type=CAMPAIGN',
-                                    'fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
+        let expected = '/v1/staff/reports/send-campaign-report-conditions-queue?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
+            + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CAMPAIGN_DATE';
+        let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
                                     'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
-                                    'staffId=100',
                                     'periodBase=CAMPAIGN_DATE'];
         const zoneId = 'Asia/Singapore';
-        let staffId = '100';
-        let type = 'CAMPAIGN';
 
         spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
             if ( arg === fromDate ) {
@@ -1604,7 +1588,7 @@ describe('ReportService Test', () => {
         spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
 
         // when
-        let actual = underTest.sendCampaignReportToSQSForDownloading( conditions, type, staffId, zoneId );
+        let actual = underTest.sendCampaignReportToSQSForDownloading( conditions, zoneId );
 
         // then
         actual.subscribe( value => {

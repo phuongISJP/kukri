@@ -14,8 +14,13 @@ import {
     PublisherAgencyService,
     ReportService,
     SiteService,
-    ReportConditions
+    EmailService,
+    ReportConditions,
+    PopupConfiguration,
+    ConversionReportConditions,
+    CampaignReportConditions
 } from '../../../app';
+import { Response, ResponseOptions } from "@angular/http";
 
 class MockLocalizationService {
 };
@@ -43,6 +48,11 @@ class MockSiteService {
 };
 
 class MockReportService {
+    sendConversionReportToSQSForDownloading( conditions: ConversionReportConditions, type: string ,
+            staffId: string , zoneId: string) : Observable<any> { return null };
+
+    sendCampaignReportToSQSForDownloading( conditions: CampaignReportConditions, zoneId: string):
+            Observable<any> { return null };
 };
 
 class MockGoogleChartsService {
@@ -52,6 +62,11 @@ class MockCategoryService {
 };
 
 class MockPublisherAgencyService {
+};
+
+class MockEmailService {
+    findLoginStaffEmail():
+        Observable<String> { return null};
 };
 
 class M {
@@ -86,6 +101,7 @@ describe( 'CampaignReportComponent Test', () => {
     const mockCategoryService = new MockCategoryService();
     const mockPublisherAgencyService = new MockPublisherAgencyService();
     const mockCountryService = new MockCountryService();
+    const mockEmailService = new MockEmailService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -105,6 +121,7 @@ describe( 'CampaignReportComponent Test', () => {
                 { provide: CategoryService, useValue: mockCategoryService },
                 { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
                 { provide: CountryService, useValue: mockCountryService },
+                { provide: EmailService, useValue: mockEmailService },
             ]
         } );
     } );
@@ -125,10 +142,11 @@ describe( 'CampaignReportComponent Test', () => {
           googleChartsService: GoogleChartsService,
           categoryService: CategoryService,
           publisherAgencyService: PublisherAgencyService,
-          countryService: CountryService ) => {
+          countryService: CountryService,
+          emailService: EmailService) => {
             underTest = new BaseReportComponent( localizationService, fileService, merchantAccountService,
                 publisherAccountService, campaignService, siteService, reportService, googleChartsService,
-                categoryService, checkboxService, publisherAgencyService, countryService );
+                categoryService, checkboxService, publisherAgencyService, countryService, emailService );
         } ) );
 
     it( "Method getCountriesAndSetDefaultSelectedCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled", () => {
@@ -187,4 +205,221 @@ describe( 'CampaignReportComponent Test', () => {
         // then
         expect( zoneId ).toEqual( expected );
     });
+    
+    it( "Method confirmDownloadProcess SHOULD set correct conversion data and correct popup configuration WHEN condition is Conversion and no error occured", () => {
+        // given
+        const conditions = createConversionReportConditions();
+        const isConfirmed = true;
+        const zoneId = 'Asia/Jakarta';
+        const result = 'OK';
+        spyOn( mockReportService , 'sendConversionReportToSQSForDownloading' ).and.returnValue( of( result ) );
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
+        spyOn( underTest, 'setDownloadProcessInformationPopConfiguration').and.stub();
+
+        // when
+        underTest.confirmDownloadProcess(isConfirmed);
+
+        // then
+        expect( underTest.isShowDownloadConfirmationPopup ).toBe(false);
+        expect( underTest.setDownloadProcessInformationPopConfiguration ).toHaveBeenCalled();
+        expect( mockReportService.sendConversionReportToSQSForDownloading).toHaveBeenCalledWith(conditions, zoneId );
+    });
+
+    it( "Method confirmDownloadProcess SHOULD should show download fail configuration popup WHEN condition is ConversionReportConditions and error occured", () => {
+        // given
+        const conditions = createConversionReportConditions();
+        const isConfirmed = true;
+        const zoneId = 'Asia/Jakarta';
+        const type = 'CONVERSION';
+        let error = new Error();
+        spyOn( mockReportService , 'sendConversionReportToSQSForDownloading' ).and.returnValue( throwError( error ) );
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
+        spyOn( underTest, 'setDownloadFailPopupConfiguration').and.stub();
+
+        // when
+        underTest.confirmDownloadProcess(isConfirmed);
+
+        // then
+        expect( underTest.setDownloadFailPopupConfiguration ).toHaveBeenCalled();
+        expect( underTest.isShowDownloadConfirmationPopup ).toBe(false);
+        expect( mockReportService.sendConversionReportToSQSForDownloading).toHaveBeenCalledWith(conditions, zoneId );
+    });
+
+    it( "Method confirmDownloadProcess SHOULD should close download confirmation popup WHEN called for cancellation", () => {
+        // given
+        const isConfirmed = false;
+
+        // when
+        underTest.confirmDownloadProcess(isConfirmed);
+
+        // then
+        expect( underTest.isShowDownloadConfirmationPopup ).toBe(false);
+    });
+
+    it( "Method confirmDownloadProcess SHOULD set correct campaign data and correct popup configuration WHEN condition is CampaignReportConditions and no error occured", () => {
+        // given
+        const conditions = createCampaignReportConditions();
+        const isConfirmed = true;
+        const zoneId = 'Asia/Jakarta';
+        const result = 'OK';
+        spyOn( mockReportService , 'sendCampaignReportToSQSForDownloading' ).and.returnValue( of( result ) );
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
+        spyOn( underTest, 'setDownloadProcessInformationPopConfiguration' ).and.stub();
+
+        // when
+        underTest.confirmDownloadProcess(isConfirmed);
+
+        // then
+        expect( underTest.isShowDownloadConfirmationPopup ).toBe(false);
+        expect( underTest.setDownloadProcessInformationPopConfiguration ).toHaveBeenCalled();
+        expect( mockReportService.sendCampaignReportToSQSForDownloading).toHaveBeenCalledWith(conditions, zoneId );
+    });
+    
+    it( "Method confirmDownloadProcess SHOULD should show download fail configuration popup WHEN condition is CampaignReportCondition and error occured", () => {
+        // given
+        const conditions = createCampaignReportConditions( );
+        const isConfirmed = true;
+        const zoneId = 'Asia/Jakarta';
+        let error = new Error();
+        spyOn( mockReportService , 'sendCampaignReportToSQSForDownloading' ).and.returnValue( throwError(error) );
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
+        spyOn( underTest, 'setDownloadFailPopupConfiguration' ).and.stub();
+
+        // when
+        underTest.confirmDownloadProcess(isConfirmed);
+
+        // then
+        expect( underTest.setDownloadFailPopupConfiguration ).toHaveBeenCalled();
+        expect( underTest.isShowDownloadConfirmationPopup ).toBe(false);
+        expect( underTest.findZoneId ).toHaveBeenCalled();
+        expect( mockReportService.sendCampaignReportToSQSForDownloading).toHaveBeenCalledWith(conditions, zoneId );
+    });
+
+    it( "Method showDownloadConfirmationPopup SHOULD set correct download confirmation popup WHEN valid email exists", () => {
+        // given
+        const email = 'email';
+        spyOn( mockEmailService , 'findLoginStaffEmail').and.returnValue( of( email ) );
+        spyOn( underTest, 'setDownloadConfirmationPopupConfiguration' ).and.stub();
+
+        // when
+        underTest.showDownloadConfirmationPopup(underTest.conditions);
+
+        // then
+        expect( underTest.isShowDownloadConfirmationPopup ).toBe(true);
+        expect( underTest.setDownloadConfirmationPopupConfiguration).toHaveBeenCalledWith(email);
+    });
+
+    it( "Method showDownloadConfirmationPopup SHOULD set call email update confirmation popup WHEN no valid email exists", () => {
+        // given
+        spyOn( mockEmailService , 'findLoginStaffEmail' ).and.returnValue( of( null) );
+        spyOn( underTest, 'setEmailUpdatePopupConfiguration' ).and.stub();
+
+        // when
+        underTest.showDownloadConfirmationPopup(underTest.conditions);
+
+        // then
+        expect( underTest.email).toBeUndefined();
+        expect( mockEmailService.findLoginStaffEmail).toHaveBeenCalled();
+        expect( underTest.setEmailUpdatePopupConfiguration).toHaveBeenCalled();
+    });
+
+    it( "Method setDownloadConfirmationPopupConfiguration SHOULD set correct popupConfiguration WHEN called", () => {
+        // given
+        underTest.downloadConfirmationPopupConfiguration = new PopupConfiguration;
+        underTest.email = 'email';
+        const popupTitle = "Download";
+        const popupMessage = "A download link will be sent to your email address " + underTest.email + " when the report is ready ";
+        underTest.isShowDownloadConfirmationPopup = true;
+
+        // when
+        underTest.setDownloadConfirmationPopupConfiguration();
+
+        // then
+        expect( underTest.downloadConfirmationPopupConfiguration ).not.toBeNull();
+        expect( underTest.downloadConfirmationPopupConfiguration.title ).toEqual( popupTitle );
+        expect( underTest.downloadConfirmationPopupConfiguration.actionConfirmationButtonName ).toEqual( "OK" );
+        expect( underTest.downloadConfirmationPopupConfiguration.actionCancellationButtonName ).toEqual( "Cancel" );
+        expect( underTest.downloadConfirmationPopupConfiguration.message ).toEqual( popupMessage );
+    });
+
+    it( "Method setDownloadFailPopConfiguration SHOULD set correct popupConfiguration WHEN called ", () => {
+        // given
+        underTest.downloadFailPopupConfiguration = new PopupConfiguration;
+        let response = new Response( new ResponseOptions() );
+        const popupTitle = "Sorry!Your request failed";
+        const popupMessage = "Error code:"+response.status;
+        underTest.isShowDownloadFailPopup = true;
+
+        // when
+        underTest.setDownloadFailPopupConfiguration(response);
+
+        // then
+        expect( underTest.downloadFailPopupConfiguration ).not.toBeNull();
+        expect( underTest.downloadFailPopupConfiguration.title ).toEqual( popupTitle );
+        expect( underTest.downloadFailPopupConfiguration.actionConfirmationButtonName ).toEqual( "OK" );
+        expect( underTest.downloadFailPopupConfiguration.message ).toEqual( popupMessage );
+    });
+
+    it( "Method setEmailUpdatePopupConfiguration SHOULD set correct popupConfiguration WHEN called ", () => {
+        // given
+        underTest.emailUpdatePopupConfiguration = new PopupConfiguration;
+        const popupTitle = "Download";
+        const popupMessage = "An available email address is required to download the report. Please update your email address"
+        + "and try again.";
+
+        // when
+        underTest.setEmailUpdatePopupConfiguration();
+
+        // then
+        expect( underTest.emailUpdatePopupConfiguration ).not.toBeNull();
+        expect( underTest.emailUpdatePopupConfiguration.title ).toEqual( popupTitle );
+        expect( underTest.emailUpdatePopupConfiguration.actionConfirmationButtonName ).toEqual( "OK" );
+        expect( underTest.emailUpdatePopupConfiguration.message ).toEqual( popupMessage );
+    });
+    
+    it( "Method pressOkButtonOfDownloadInformationPopup SHOULD should close download information popup WHEN called ", () => {
+
+        // given
+
+        // when
+        underTest.pressOkButtonOfDownloadInformationPopup( );
+
+        // then
+        expect( underTest.isShowDownloadInformationPopup ).toBe(false);
+    });
+    
+    it( "Method pressOkButtonOfEmailUpdatePopup SHOULD should close email update popup WHEN called ", () => {
+
+        // given
+
+        // when
+        underTest.pressOkButtonOfEmailUpdatePopup( );
+
+        // then
+        expect( underTest.isShowEmailUpdatePopup ).toBe(false);
+        expect( underTest.isShowDownloadInformationPopup ).toBe(false);
+    });
+
+    it( "Method pressOkButtonOfDownloadFailPopup SHOULD should close download fail popup WHEN called ", () => {
+
+        // given
+
+        // when
+        underTest.pressOkButtonOfDownloadFailPopup( );
+
+        // then
+        expect( underTest.isShowDownloadFailPopup ).toBe(false);
+    });
+
+    function createConversionReportConditions(): ConversionReportConditions {
+        const conditions = new ConversionReportConditions( '2018-01-01', '2018-01-01' );
+        underTest.conditions = conditions;
+        return conditions;
+    }
+
+    function createCampaignReportConditions(): CampaignReportConditions {
+        const conditions = new CampaignReportConditions( '2018-01-01', '2018-01-01' );
+        underTest.conditions = conditions;
+        return conditions;
+    }
 } );

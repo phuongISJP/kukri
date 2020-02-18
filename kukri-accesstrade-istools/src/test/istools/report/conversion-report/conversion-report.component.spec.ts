@@ -92,9 +92,6 @@ class MockSiteService {
 class MockReportService {
     getConversionReport( conditions: ConversionReportConditions, zoneId: string ):
         Observable<ConversionReport> { return null };
-
-    sendConversionReportToSQSForDownloading( conditions: ConversionReportConditions, type: string ,
-            staffId: string , zoneId: string) : Observable<any> { return null };
 };
 
 class MockGoogleChartsService {
@@ -103,7 +100,7 @@ class MockGoogleChartsService {
 
 class MockCategoryService {
 
-}
+};
 
 class MockPublisherAgencyService {
 
@@ -111,11 +108,10 @@ class MockPublisherAgencyService {
 
 class MockCountryService {
 
-}
+};
 
 class MockEmailService {
-    findLoginStaffEmail():
-        Observable<String> { return null};
+
 };
 
 describe( 'ConversionReportComponent Test', () => {
@@ -544,7 +540,7 @@ describe( 'ConversionReportComponent Test', () => {
         // given
         const conditions = createConversionReportConditions();
         const zoneId = 'Asia/Jakarta';
-        setSelectedItems();
+        
         spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
         spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
         const currencyCode = 'IDR';
@@ -607,7 +603,7 @@ describe( 'ConversionReportComponent Test', () => {
         expect( underTest.currencyCode ).toEqual( currencyCode );
         expect( underTest.totalItems ).toBe( 2 );
         expect( underTest.setPage ).not.toHaveBeenCalled();
-        expect( underTest.showDownloadConfirmationPopup ).toHaveBeenCalled();
+        expect( underTest.showDownloadConfirmationPopup ).toHaveBeenCalledWith(underTest.getConditions());
         expect( underTest.isLoading ).toBe( false );
 
         verifyMockItemValuesPipeTransform();
@@ -615,116 +611,6 @@ describe( 'ConversionReportComponent Test', () => {
         assertSelectedSearchConditions();
         expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions, zoneId );
     } );
-    
-    it( "Method setDownloadConfirmationPopupConfiguration SHOULD set correct popupConfiguration WHEN called", () => {
-        // given
-        underTest.downloadConfirmationPopupConfiguration = new PopupConfiguration;
-        underTest.email = 'email';
-        const popupTitle = "Download";
-        const popupMessage = "A download link will be sent to your email address " + underTest.email + " when the report is ready";
-        underTest.isShowDownloadConfirmationPopup = true;
-
-        // when
-        underTest.setDownloadConfirmationPopupConfiguration(underTest.email);
-
-        // then
-        expect( underTest.downloadConfirmationPopupConfiguration ).not.toBeNull();
-        expect( underTest.downloadConfirmationPopupConfiguration.title ).toEqual( popupTitle );
-        expect( underTest.downloadConfirmationPopupConfiguration.actionConfirmationButtonName ).toEqual( "OK" );
-        expect( underTest.downloadConfirmationPopupConfiguration.actionCancellationButtonName ).toEqual( "Cancel" );
-        expect( underTest.downloadConfirmationPopupConfiguration.message ).toEqual( popupMessage );
-    });
-    
-
-
-    it( "Method confirmDownloadProcess SHOULD set correct conversion data and correct popup configuration WHEN called and no error occured", () => {
-        // given
-        const conditions = createConversionReportConditions();
-        const isConfirmed = true;
-        const zoneId = 'Asia/Jakarta';
-        const result = 'OK';
-        const type = 'CONVERSION';
-        localStorage.setItem( accountId , 'accountId');
-        spyOn( mockReportService , 'sendConversionReportToSQSForDownloading' ).and.returnValue( of( result ) );
-        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
-        spyOn( underTest, 'setDownloadProcessInformationPopConfiguration').and.stub();
-
-        // when
-        underTest.confirmDownloadProcess(isConfirmed);
-
-        // then
-        expect( underTest.isShowDownloadConfirmationPopup ).toBe(false);
-        expect( underTest.setDownloadProcessInformationPopConfiguration ).toHaveBeenCalled();
-        expect( mockReportService.sendConversionReportToSQSForDownloading).toHaveBeenCalledWith(conditions, type, localStorage.getItem(accountId), zoneId );
-    });
-
-    it( "Method confirmDownloadProcess SHOULD should show download fail configuration popup WHEN called and error occured", () => {
-        // given
-        const conditions = createConversionReportConditions();
-        const isConfirmed = true;
-        const zoneId = 'Asia/Jakarta';
-        const type = 'CONVERSION';
-        let error = new Error();
-        localStorage.setItem( accountId , 'accountId');
-        spyOn( mockReportService , 'sendConversionReportToSQSForDownloading' ).and.returnValue( throwError( error ) );
-        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
-        spyOn( underTest, 'setDownloadFailPopupConfiguration').and.stub();
-
-        // when
-        underTest.confirmDownloadProcess(isConfirmed);
-
-        // then
-        expect( underTest.setDownloadFailPopupConfiguration ).toHaveBeenCalled();
-        expect( underTest.isShowDownloadConfirmationPopup ).toBe(false);
-        expect( mockReportService.sendConversionReportToSQSForDownloading).toHaveBeenCalledWith(conditions, type, localStorage.getItem(accountId), zoneId );
-    });
-    
-    it( "Method confirmDownloadProcess SHOULD should close download confirmation popup WHEN called for cancellation", () => {
-
-        // given
-        const isConfirmed = false;
-
-        // when
-        underTest.confirmDownloadProcess(isConfirmed);
-
-        // then
-        expect( underTest.isShowDownloadConfirmationPopup ).toBe(false);
-    });
-
-    it( "Method setDownloadInformationPopupConfiguration SHOULD set correct popupConfiguration WHEN called ", () => {
-        // given
-        underTest.downloadInformationPopupConfiguration = new PopupConfiguration;
-        const popupTitle = "Your request has been accepted!";
-        const popupMessage = "It may take several minutes for the system to prepare the report.Please kindly wait for the email.Thank you";
-
-        // when
-        underTest.setDownloadProcessInformationPopConfiguration();
-
-        // then
-        expect( underTest.isShowDownloadInformationPopup ).toBe(true);
-        expect( underTest.downloadInformationPopupConfiguration ).not.toBeNull();
-        expect( underTest.downloadInformationPopupConfiguration.title ).toEqual( popupTitle );
-        expect( underTest.downloadInformationPopupConfiguration.actionConfirmationButtonName ).toEqual( "OK" );
-        expect( underTest.downloadInformationPopupConfiguration.message ).toEqual( popupMessage );
-    });
-
-    it( "Method setDownloadFailPopConfiguration SHOULD set correct popupConfiguration WHEN called ", () => {
-        // given
-        underTest.downloadFailPopupConfiguration = new PopupConfiguration;
-        let response = new Response( new ResponseOptions() );
-        const popupTitle = "Sorry!Your request failed";
-        const popupMessage = "Error code:"+ response.status;
-
-        // when
-        underTest.setDownloadFailPopupConfiguration(response);
-
-        // then
-        expect( underTest.isShowDownloadFailPopup ).toBe(true);
-        expect( underTest.downloadFailPopupConfiguration ).not.toBeNull();
-        expect( underTest.downloadFailPopupConfiguration.title ).toEqual( popupTitle );
-        expect( underTest.downloadFailPopupConfiguration.actionConfirmationButtonName ).toEqual( "OK" );
-        expect( underTest.downloadFailPopupConfiguration.message ).toEqual( popupMessage );
-    });
 
     it( 'Method showReport SHOULD set true on failed WHEN occurred error and error instance is Error', () => {
         // given
@@ -802,44 +688,6 @@ describe( 'ConversionReportComponent Test', () => {
         expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions, zoneId );
         expect( underTest.processError ).toHaveBeenCalledWith( response );
     } );
-
-
-    
-    it( "Method pressOkButtonOfDownloadInformationPopup SHOULD should close download information popup WHEN called ", () => {
-
-        // given
-
-        // when
-        underTest.pressOkButtonOfDownloadInformationPopup( );
-
-        // then
-        expect( underTest.isShowDownloadInformationPopup ).toBe(false);
-    });
-    
-    it( "Method pressOkButtonOfEmailUpdatePopup SHOULD should close email update popup WHEN called ", () => {
-
-        // given
-
-        // when
-        underTest.pressOkButtonOfEmailUpdatePopup( );
-
-        // then
-        expect( underTest.isShowEmailUpdatePopup ).toBe(false);
-        expect( underTest.isShowDownloadInformationPopup ).toBe(false);
-    });
-
-    it( "Method pressOkButtonOfDownloadFailPopup SHOULD should close download fail popup WHEN called ", () => {
-
-        // given
-
-        // when
-        underTest.pressOkButtonOfDownloadFailPopup( );
-
-        // then
-        expect( underTest.isShowDownloadFailPopup ).toBe(false);
-    });
-
-   function createConversionReportConditions(): ConversionReportConditions {
 
     it( 'Method showReport SHOULD call loadReportItems WHEN it called', () => {
         // given

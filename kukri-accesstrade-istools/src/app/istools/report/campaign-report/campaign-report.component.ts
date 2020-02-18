@@ -4,8 +4,6 @@ import {
     campaignReportTableColumnNamesByConfirmationDate,
     campaignReportTableColumnNamesByConversionDate,
     exportFileLocalizationNames,
-    localStorageName,
-    resendAccountSettingPage,
     maxOneYearPeriod
 } from '../../../shared/constants';
 import {
@@ -30,7 +28,6 @@ import {
     CampaignReportConditions,
     CampaignReportItem,
     Checkbox,
-    PopupConfiguration,
     GoogleTableOptions
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
@@ -45,14 +42,8 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
 
     callExportCampaignReportToCSV = () => this.exportCampaignReportToCSV();
     callDrawTable = () => this.drawTable();
-    callShowDownloadConfirmationPopup = () => this.showDownloadConfirmationPopup();
+    callShowDownloadConfirmationPopup = () => this.showDownloadConfirmationPopup( this.conditions);
 
-    downloadConfirmationPopupConfiguration: PopupConfiguration;
-    downloadInformationPopupConfiguration: PopupConfiguration;
-    downloadFailPopupConfiguration: PopupConfiguration;
-    emailUpdatePopupConfiguration: PopupConfiguration;
-
-    email: string;
     constructor(
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
@@ -70,11 +61,12 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
         protected publisherAgencyService: PublisherAgencyService,
         private itemValuesPipe: ItemValuesPipe,
         protected countryService: CountryService,
-        protected emailService: EmailService) {
+        protected emailService: EmailService
+        ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
             siteService, reportService, googleChartsService, categoryService,
-            checkboxService, publisherAgencyService, countryService );
+            checkboxService, publisherAgencyService, countryService, emailService );
     }
 
     ngOnInit(): void {
@@ -82,10 +74,6 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
-        this.downloadConfirmationPopupConfiguration = new PopupConfiguration();
-        this.downloadInformationPopupConfiguration = new PopupConfiguration();
-        this.downloadFailPopupConfiguration = new PopupConfiguration();
-        this.emailUpdatePopupConfiguration = new PopupConfiguration();
     }
 
     initConditions(): void {

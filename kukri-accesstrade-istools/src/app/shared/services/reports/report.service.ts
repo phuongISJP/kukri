@@ -485,12 +485,10 @@ export class ReportService {
         }
     }
     
-    sendConversionReportToSQSForDownloading(conditions: ConversionReportConditions, type: string, staffId: string, zoneId: string): Observable<any> {
+    sendConversionReportToSQSForDownloading(conditions: ConversionReportConditions, zoneId: string): Observable<any> {
         const parameters: string[] = [
-            `type=` + type ,
             `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
             `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
-            `staffId=` + staffId,
             `periodBase=${conditions.selectedPeriodBase}`];
 
         this.createConversionIdsParameter( conditions.conversionIds, parameters );
@@ -515,22 +513,20 @@ export class ReportService {
 
         this.createRanksParameter( conditions.ranks, parameters );
 
-        this.createDeviceTypesParameter( conditions.selectedDeviceTypes, parameters );
-
         this.createSelectedPublisherAgencyIdParameter( conditions.publisherAgencyId, parameters );
+
+        this.createDeviceTypesParameter( conditions.selectedDeviceTypes, parameters );
 
         this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
 
-        return this.apiService.getData( `/v1/staff/reports/send-conversion-report-to-sqs?${parameters.join( apiParamSeparator )}` );
+        return this.apiService.getData( `/v1/staff/reports/send-conversion-report-conditions-queue?${parameters.join( apiParamSeparator )}` );
     }
 
-    sendCampaignReportToSQSForDownloading(conditions: CampaignReportConditions, type: string, staffId: string, zoneId: string): Observable<any> {
+    sendCampaignReportToSQSForDownloading(conditions: CampaignReportConditions, zoneId: string): Observable<any> {
 
         const parameters: string[] = [
-              `type=` + type ,
               `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
               `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
-               `staffId=` + staffId,
                `periodBase=${conditions.selectedPeriodBase}`];
 
        this.createPublisherIdsParameter( conditions.publisherIds, conditions.selectedPublishers, parameters );
@@ -555,6 +551,6 @@ export class ReportService {
 
        this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
 
-       return this.apiService.getData( `/v1/staff/reports/send-campaign-report-to-sqs?${parameters.join( apiParamSeparator )}` );
+       return this.apiService.getData( `/v1/staff/reports/send-campaign-report-conditions-queue?${parameters.join( apiParamSeparator )}` );
     }
 }

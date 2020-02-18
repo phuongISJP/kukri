@@ -5,7 +5,10 @@ import {
     ItemGroup,
     ReportConditions,
     GoogleTableOptions,
-    Report
+    Report,
+    PopupConfiguration,
+    ConversionReportConditions,
+    CampaignReportConditions
 } from '../../shared/models';
 import {
     campaignElementId,
@@ -36,7 +39,9 @@ import {
     tablePageSizes,
     periodBase,
     conversionStatusNames,
-    defaultTableOption
+    defaultTableOption,
+    localStorageName,
+    staffAccountSettingPage
 } from '../../shared/constants';
 import {
     CampaignService,
@@ -50,7 +55,8 @@ import {
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    SiteService
+    SiteService,
+    EmailService
 } from '../../shared/services';
 import { Response } from "@angular/http";
 import { env } from "../../../environments/environment";
@@ -130,6 +136,17 @@ export class BaseReportComponent<M, C extends ReportConditions> {
 
     selectedConversionIndex: string = '';
     conversionStatuses: Checkbox[] = [];
+    email: string;
+
+    isShowDownloadConfirmationPopup: boolean = false;
+    isShowDownloadInformationPopup: boolean = false;
+    isShowDownloadFailPopup: boolean = false;
+    isShowEmailUpdatePopup: boolean = false;
+
+    downloadConfirmationPopupConfiguration = new PopupConfiguration();
+    downloadInformationPopupConfiguration = new PopupConfiguration();
+    downloadFailPopupConfiguration = new PopupConfiguration();
+    emailUpdatePopupConfiguration = new PopupConfiguration();
 
     constructor( protected localizationService: LocalizationService,
         protected fileService: FileService,
@@ -142,7 +159,8 @@ export class BaseReportComponent<M, C extends ReportConditions> {
         protected categoryService: CategoryService,
         protected checkboxService: CheckboxService,
         protected publisherAgencyService: PublisherAgencyService,
-        protected countryService: CountryService ) {
+        protected countryService: CountryService,
+        protected emailService: EmailService) {
     }
 
     getCountriesAndSetDefaultSelectedCountryCode(): void {
@@ -381,5 +399,98 @@ export class BaseReportComponent<M, C extends ReportConditions> {
         } else {
             this.selectedConversionIndex = '';
         }
+    }
+
+    showDownloadConfirmationPopup( conditions: C ) {
+        this.conditions = conditions;
+        this.emailService.findLoginStaffEmail().subscribe(
+                ( email: string ) => {
+                    if ( email) {
+                        this.email = email;
+                        this.isShowDownloadConfirmationPopup = true;
+                        this.setDownloadConfirmationPopupConfiguration();
+                    }else{
+                        this.setEmailUpdatePopupConfiguration();
+                    }
+                },
+                error => {
+                    this.processError( error );
+                }
+            );
+    }
+
+    setDownloadConfirmationPopupConfiguration( ) {
+        this.downloadConfirmationPopupConfiguration.title = "Download";
+        this.downloadConfirmationPopupConfiguration.message = "A download link will be sent to your email address "+ this.email +" when the report is ready.";
+        this.downloadConfirmationPopupConfiguration.actionConfirmationButtonName = "OK";
+        this.downloadConfirmationPopupConfiguration.actionCancellationButtonName = "Cancel";
+        this.downloadConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center padding-left-20px';
+        this.downloadConfirmationPopupConfiguration.isActionConfirmationButtonLeft = false;
+    }
+    
+    confirmDownloadProcess( isConfirmed: boolean) {
+        if ( isConfirmed && this.conditions instanceof CampaignReportConditions) {
+            this.isShowDownloadConfirmationPopup = false;
+            const staffId = localStorage.getItem( localStorageName.accountId);
+            this.reportService.sendCampaignReportToSQSForDownloading(this.conditions, this.findZoneId()).subscribe( 
+                            success => {
+                                this.setDownloadProcessInformationPopConfiguration();
+                            },
+                             error => {
+                                this.setDownloadFailPopupConfiguration(error);
+                            }
+                            );
+        } else if ( isConfirmed && this.conditions instanceof ConversionReportConditions) {
+            this.isShowDownloadConfirmationPopup = false;
+            this.reportService.sendConversionReportToSQSForDownloading(this.conditions,
+                    this.findZoneId()).subscribe( 
+                            success => {
+                                this.setDownloadProcessInformationPopConfiguration();
+                            },
+                            error => {
+                                this.setDownloadFailPopupConfiguration(error);
+                            }
+                            );
+        } else {
+            this.isShowDownloadConfirmationPopup = false;
+        }
+    }
+
+    setDownloadProcessInformationPopConfiguration( ) {
+        this.isShowDownloadInformationPopup = true;
+        this.downloadInformationPopupConfiguration.title = "Your request has been accepted!";
+        this.downloadInformationPopupConfiguration.message = "It may take several minutes for the system to prepare the report. Please kindly wait for the email. Thank you";
+        this.downloadInformationPopupConfiguration.actionConfirmationButtonName = "OK";
+        this.downloadInformationPopupConfiguration.actionConfirmationButtonClass = 'text-center';
+    }
+
+    setDownloadFailPopupConfiguration( error: any ) {
+        this.isShowDownloadFailPopup = true;
+        this.downloadFailPopupConfiguration.title = "Sorry!Your request failed.";
+        this.downloadFailPopupConfiguration.message = "Error code:"+ error.status + "<br>"+"Error message:"+ error.status;
+        this.downloadFailPopupConfiguration.actionConfirmationButtonName = "OK";
+        this.downloadFailPopupConfiguration.actionConfirmationButtonClass = 'text-center';
+    }
+
+    setEmailUpdatePopupConfiguration( ) {
+        this.isShowEmailUpdatePopup = true;
+        this.emailUpdatePopupConfiguration.title = "Download";
+        this.emailUpdatePopupConfiguration.message = "An available email address is required to download the report. Please" + `<a href=` + staffAccountSettingPage + `>update your email address</a>`
+            + "and try again.";
+         this.emailUpdatePopupConfiguration.actionConfirmationButtonName = "OK";
+         this.emailUpdatePopupConfiguration.actionConfirmationButtonClass = 'text-center';
+    }
+
+    pressOkButtonOfDownloadInformationPopup() {
+        this.isShowDownloadInformationPopup = false;
+    }
+
+    pressOkButtonOfEmailUpdatePopup() {
+        this.isShowEmailUpdatePopup = false;
+        this.isShowDownloadInformationPopup = false;
+    }
+
+    pressOkButtonOfDownloadFailPopup() {
+        this.isShowDownloadFailPopup = false;
     }
 }
