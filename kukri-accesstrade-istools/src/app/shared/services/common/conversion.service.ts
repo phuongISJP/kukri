@@ -12,7 +12,7 @@ import { ConversionMassApprovalConditions } from '../../models';
  */
 @Injectable()
 export class ConversionService {
-    constructor(private apiService: ApiService){}
+    constructor(private apiService: ApiService) { }
 
     /**
      * Update conversions status via Gurkha API
@@ -39,8 +39,10 @@ export class ConversionService {
         if (ids && ids.length > 0) {
             if (idType == conversionIdType.conversionId) {
                 parameters.push(`conversionIds=${formattedIds}`);
+                parameters.push('transactionIds=');
             } else {
                 parameters.push(`transactionIds=${formattedIds}`);
+                parameters.push('conversionIds=');
             }
         }
     }

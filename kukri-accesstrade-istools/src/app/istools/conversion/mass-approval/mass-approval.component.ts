@@ -135,7 +135,6 @@ export class MassApprovalComponent extends BaseUpdateComponent {
             (localizedString: string) => {
                 this.isShowUpdateConfirmPopup = true;
                 this.updateConfirmPopupConfiguration.message = localizedString;
-                console.log(localizedString);
             }
         );
     }

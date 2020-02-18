@@ -1,7 +1,12 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { ConversionService, ApiService, ConversionMassApprovalConditions, conversionIdType, LocalizationService } from '../../../../app';
+import {
+	ConversionService,
+	ApiService,
+	ConversionMassApprovalConditions,
+	conversionIdType,
+	LocalizationService
+} from '../../../../app';
 import { Observable, of } from 'rxjs';
-import { Assert } from 'src/test/assert';
 
 export class MockApiService {
 	getData(path: string): Observable<any> {
@@ -60,7 +65,7 @@ describe('ConversionService Test', () => {
 		let ids = '1\n2\n3';
 
 		let parameters: string[] = [];
-		let expectedParameters: string[] = ['conversionIds=1|2|3'];
+		let expectedParameters: string[] = ['conversionIds=1|2|3', 'transactionIds='];
 
 		// when
 		underTest.createIdsParameter(idType, ids, parameters);
@@ -75,7 +80,7 @@ describe('ConversionService Test', () => {
 		let ids = '1\n2\n3';
 
 		let parameters: string[] = [];
-		let expectedParameters: string[] = ['transactionIds=1|2|3'];
+		let expectedParameters: string[] = ['transactionIds=1|2|3', 'conversionIds='];
 
 		// when
 		underTest.createIdsParameter(idType, ids, parameters);
