@@ -1,12 +1,12 @@
 import { Injectable } from "@angular/core";
 import {
     apiParamSeparator,
-    apiParamValueSeparator
+    apiParamValueSeparator,
+    conversionIdType
 } from "../../constants/";
 import { Observable } from "rxjs";
 import { ApiService } from "./api.service";
 import { ConversionMassApprovalConditions } from '../../models';
-
 /**
  * Created by Dahuin Choi.
  */
@@ -16,31 +16,32 @@ export class ConversionService {
 
     /**
      * Update conversions status via Gurkha API
-     * @returns {Observable<boolean>}
+     * @returns {Observable<any>}
      */
-     updateConversionStatus(conditions: ConversionMassApprovalConditions): Observable<boolean> {
-        let parameters: string[] = [
+    updateConversionStatus(conditions: ConversionMassApprovalConditions): Observable<any> {
+        const parameters: string[] = [
             `campaignId=${conditions.selectedCampaignId}`,
             `campaignName=${conditions.selectedCampaignName}`,
             `status=${conditions.selectedConversionStatus}`,
-            `idType=${conditions.selectedConversionIdType}`,
             `confirmationDate=${conditions.selectedConfirmationDate}`];
-        this.createIdsParameter(conditions.ids, parameters);
-         console.log("params: ", parameters);
-         console.log("actual url: ", `/v1/staff/conversion/mass-approval-to-sqs?${parameters.join(apiParamSeparator)}`);
+        this.createIdsParameter(conditions.selectedConversionIdType, conditions.ids, parameters);
         return this.apiService.getData(`/v1/staff/conversion/mass-approval-to-sqs?${parameters.join(apiParamSeparator)}`);
     }
 
-
     /**
-     * Create IDs parameter
-     * @param {string} ids - the conversion IDs or the Transaction IDs
+     * Create IDs parameter.
+     * @param {string} idType - conversion id type or transaction id type
+     * @param {string} ids - the ids 
      * @param {string[]} parameters - the collected parameters
      */
-    createIdsParameter( ids: string, parameters: string[] ): void {
-        if ( ids && ids.length > 0 ) {
-            let formattedIds: string = ids.replace( /\n/gi, apiParamValueSeparator );
-            parameters.push( `ids=${formattedIds}` );
+    createIdsParameter(idType: string, ids: string, parameters: string[]): void {
+        let formattedIds: string = ids.replace(/\n/gi, apiParamValueSeparator);
+        if (ids && ids.length > 0) {
+            if (idType == conversionIdType.conversionId) {
+                parameters.push(`conversionIds=${formattedIds}`);
+            } else {
+                parameters.push(`transactionIds=${formattedIds}`);
+            }
         }
     }
 }

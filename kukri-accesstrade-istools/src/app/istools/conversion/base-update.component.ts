@@ -1,11 +1,9 @@
-import {
-	Country,
-	Item,
-	ClosureTargetMonth
-} from '../../shared/models';
+import { forkJoin } from "rxjs";
+import { env } from "../../../environments/environment";
 import {
 	campaignElementId,
-	hasCampaignChildren
+	hasCampaignChildren,
+	dateMediumFormat
 } from '../../shared/constants';
 import {
 	CountryService,
@@ -14,11 +12,14 @@ import {
 	MomentService,
 	StaffAccountService
 } from '../../shared/services';
-import { env } from "../../../environments/environment";
-import { forkJoin } from "rxjs";
+import {
+	Country,
+	Item,
+	ClosureTargetMonth
+} from '../../shared/models';
 
 export class BaseUpdateComponent {
-
+	dateMediumFormat: String = dateMediumFormat;
 	isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
 	campaignElementId: string = campaignElementId;
 	hasCampaignChildren: boolean = hasCampaignChildren;
@@ -29,13 +30,13 @@ export class BaseUpdateComponent {
 	campaignsForSelector: Item[] = [];
 	closedMonths: ClosureTargetMonth[] = [];
 
-	conditions: any;
+	conditions: any = {};
 	isLoading: boolean;
 	isFailed: boolean;
 	selectedCountryCode: string = "";
 	lastDayOfClosedTargetMonth: string = "";
 	selectedCampaign: Item;
-	email: string = "";
+	today: string = "";
 
 	constructor(
 		protected countryService: CountryService,
@@ -45,7 +46,7 @@ export class BaseUpdateComponent {
 		protected staffAccountService: StaffAccountService) {
 	}
 
-	getCountriesAndSetDefaultSelectedCountryCode(): void {
+	getCountriesAndSetDefaultSelectedCountryCodeAndClosedMonths(): void {
 		this.isLoading = true;
 		const countriesIndex: number = 0;
 		const countryCodeIndex: number = 1;
@@ -56,8 +57,8 @@ export class BaseUpdateComponent {
 					this.countries = responseData[countriesIndex];
 					this.selectedCountryCode = responseData[countryCodeIndex];
 					this.closedMonths = responseData[loadClosingMonthIndex];
-					this.setLastDayOfClosedMonthOfSelectedCountry();
-					this.loadCampaigns();
+					this.setLastDayOfClosedMonthBySelectedCountry();
+					this.loadCampaigns(this.selectedCountryCode);
 					this.isLoading = false;
 				},
 				error => {
@@ -67,8 +68,24 @@ export class BaseUpdateComponent {
 			)
 	}
 
-	loadCampaigns(): void {
-		this.campaignService.getAllCampaignNameAndIds(this.selectedCountryCode)
+	setLastDayOfClosedMonth(): void {
+		this.monthlyClosureService.getClosedMonths().subscribe(
+			(closedMonth: ClosureTargetMonth[]) => {
+				this.lastDayOfClosedTargetMonth = this.momentService.getEndDateOfMonthByGivenDate(closedMonth[0].targetMonth);
+			},
+			error => {
+				this.isFailed = true;
+			});
+	}
+
+	setLastDayOfClosedMonthBySelectedCountry(): void {
+		const closedTargetMonth = this.closedMonths.filter(entry => entry.countryCode
+			=== this.selectedCountryCode);
+		this.lastDayOfClosedTargetMonth = this.momentService.getEndDateOfMonthByGivenDate(closedTargetMonth[0].targetMonth);
+	}
+
+	loadCampaigns(countryCode: string): void {
+		this.campaignService.getAllCampaignNameAndIds(countryCode)
 			.subscribe(campaigns => {
 				this.campaignsForSelector = campaigns;
 			},
@@ -77,20 +94,8 @@ export class BaseUpdateComponent {
 				});
 	}
 
-	setLastDayOfClosedMonthOfSelectedCountry(): void {
-		const closedTargetMonth = this.closedMonths.filter(entry => entry.countryCode
-			=== this.selectedCountryCode);
-
-		const finalDate = this.formatStringToMonth(closedTargetMonth[0].targetMonth);
-		this.lastDayOfClosedTargetMonth = this.momentService.getEndDateOfMonthByGivenDate(finalDate);
-	}
-
-	formatStringToMonth(originDate: string): string {
-		return originDate.replace(/(.{4})/g, "$1-");
-	}
-
-	onCampaignChanged(selectedCampaign: Item) {
-		if (selectedCampaign != null) {
+	onCampaignChanged(selectedCampaign: Item): void {
+		if (selectedCampaign) {
 			this.conditions.selectedCampaignId = Number(selectedCampaign.value);
 			this.conditions.selectedCampaignName = selectedCampaign.name;
 		} else {
@@ -99,13 +104,9 @@ export class BaseUpdateComponent {
 		}
 	}
 
-	getStaffEmail() {
-		this.staffAccountService.getLoginStaffEmail().subscribe(
-			(staffEmail: string) => {
-				this.email = staffEmail;
-			},
-			error => {
-				this.isFailed = true;
-			});
+	onCountryChanged(): void {
+		this.setLastDayOfClosedMonthBySelectedCountry();
+		this.loadCampaigns(this.selectedCountryCode);
 	}
+
 }
