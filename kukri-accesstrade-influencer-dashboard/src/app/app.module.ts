@@ -20,7 +20,8 @@ import {
     LocalizationService,
     LocalStorageService,
 } from './shared/services';
-
+import {WINDOW_PROVIDERS} from './shared/services/common/window.service';
+import {SESSION_STORAGE_PROVIDERS} from './shared/services/common/session-storage.service';
 @NgModule( {
     imports: [
         HttpClientModule,
@@ -52,7 +53,9 @@ import {
         ErrorLogService,
         TranslateService,
         LocalizationService,
-        LocalStorageService
+        LocalStorageService,
+        WINDOW_PROVIDERS,
+        SESSION_STORAGE_PROVIDERS
     ],
     bootstrap: [AppComponent]
 })
