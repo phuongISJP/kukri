@@ -19,6 +19,8 @@ import {
     LocalizationService,
     LocalStorageService,
 } from './shared/services';
+import { SignInModule } from './sign-in/sign-in.module';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 @NgModule( {
     imports: [
@@ -26,13 +28,15 @@ import {
         BrowserModule,
         RouterModule.forRoot(routes, { useHash: true }),
         DashboardModule,
+        SignInModule,
         TranslateModule.forRoot( {
             loader: {
                 provide: TranslateLoader,
                 useFactory: ( http: HttpClient ) => new TranslateHttpLoader( http, '/assets/i18n/', '.json' ),
                 deps: [HttpClient]
             }
-        })
+        }),
+        BrowserAnimationsModule
     ],
     declarations: [
         AppComponent, LoaderComponent

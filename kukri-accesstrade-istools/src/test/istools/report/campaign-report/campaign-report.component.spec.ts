@@ -117,8 +117,8 @@ class MockCountryService {
 
 describe('CampaignReportComponent Test', () => {
   let underTest: CampaignReportComponent;
-  const mockDateRangePickerService = new MockDateRangePickerService();
-  const mockMomentService = new MockMomentService();
+      const mockDateRangePickerService = new MockDateRangePickerService();
+      const mockMomentService = new MockMomentService();
   const mockLocalizationService = new MockLocalizationService();
   const mockFileService = new MockFileService();
   const mockCheckboxService = new MockCheckboxService();
@@ -187,11 +187,9 @@ describe('CampaignReportComponent Test', () => {
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
       // given
-      let startDateOfThisMonth = '1538319600000';
-      let fromDate = '2018-10-01';
-      let toDate = '2018-10-17';
-      let siteTypes: Item[] = [new Item()];
-      let categories: ItemGroup[] = [new ItemGroup()];
+      const startDateOfThisMonth = '1538319600000';
+      const fromDate = '2018-10-01';
+      const toDate = '2018-10-17';
       spyOn( mockMomentService, 'getMomentStartDateOfThisMonth' ).and.returnValue( startDateOfThisMonth );
       spyOn( mockMomentService, 'formatDate' ).and.returnValue( fromDate );
       spyOn( mockMomentService, 'getDateToday' ).and.returnValue( toDate );
@@ -218,10 +216,10 @@ describe('CampaignReportComponent Test', () => {
 
   it('Method ngOnInit SHOULD set report items WHEN called', () => {
       // given
-      let checkboxes = [new Checkbox('a', true)];
-      let fromDate = '2018-01-01';
-      let toDate = '2018-01-31';
-      let days = 365;
+      const checkboxes = [new Checkbox('a', true)];
+      const fromDate = '2018-01-01';
+      const toDate = '2018-01-31';
+      const days = 365;
       underTest.conditions = new CampaignReportConditions( fromDate, toDate );
       spyOn( underTest, 'initConditions' ).and.stub();
       spyOn( underTest, 'initDateRangePicker' ).and.stub();
@@ -242,7 +240,7 @@ describe('CampaignReportComponent Test', () => {
   it('Method toggleConversion SHOULD set correct data WHEN given different value with selectedConversionIndex', () => {
       // given
       underTest.selectedConversionIndex = 'index';
-      let expected = 'index1';
+      const expected = 'index1';
 
       // when
       underTest.toggleConversion( expected );
@@ -254,8 +252,8 @@ describe('CampaignReportComponent Test', () => {
   it('Method toggleConversion SHOULD set empty WHEN given same value with selectedConversionIndex', () => {
       // given
       underTest.selectedConversionIndex = 'index1';
-      let targetConversionIndex = 'index1';
-      let expected = '';
+      const targetConversionIndex = 'index1';
+      const expected = '';
 
       // when
       underTest.toggleConversion( targetConversionIndex );
@@ -266,10 +264,10 @@ describe('CampaignReportComponent Test', () => {
 
   it('Method setTablePageSize SHOULD set correct data WHEN called', () => {
       // given
-      let expected = 15;
+      const expected = 15;
       spyOn(underTest, 'drawTable').and.stub();
 
-      let googleTableOptions = new GoogleTableOptions();
+      const googleTableOptions = new GoogleTableOptions();
       googleTableOptions.options = [];
       underTest.tableOptions = googleTableOptions;
 
@@ -283,12 +281,12 @@ describe('CampaignReportComponent Test', () => {
 
   it('Method drawTable SHOULD create correct tableOptions and set currentPageSize WHEN called', () => {
       // given
-      let reportItems: CampaignReportItem[];
+      const reportItems: CampaignReportItem[] = [];
       underTest.reportItems = reportItems;
-      let campaignReportTableColumnNames: string[] = [];
-      underTest.campaignReportTableColumnNames = campaignReportTableColumnNames;
-      let expectedFrozenColumns = 2;
-      let googleTableOptions = new GoogleTableOptions();
+      const tableColumnNames: string[] = [];
+      underTest.tableColumnNames = tableColumnNames;
+      const expectedFrozenColumns = 2;
+      const googleTableOptions = new GoogleTableOptions();
       googleTableOptions.options = googleChartsTable.options;
 
       spyOn( mockGoogleChartsService, 'getTableOptions' ).and.returnValue( googleTableOptions );
@@ -300,7 +298,7 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.tableOptions ).toBe( googleTableOptions );
       expect( underTest.tableOptions.options['frozenColumns'] ).toBe( expectedFrozenColumns );
       expect( underTest.currentPageSize ).toBe( googleChartsTable.options.pageSize );
-      expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( reportItems, campaignReportTableColumnNames );
+      expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( reportItems, tableColumnNames );
   });
 
   it( 'Method loadReport SHOULD set correct campaign data WHEN no error occurred and periodBase is conversionDate and doNext is drawTable', () => {
@@ -321,14 +319,14 @@ describe('CampaignReportComponent Test', () => {
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( of( campaignReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
-      let doNext = () => underTest.showReport();
+      const doNext = () => underTest.showReport();
       
       // when
       underTest.loadReport( doNext );
 
       // then
       expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
-      expect( underTest.campaignReportTableColumnNames ).toEqual( campaignReportTableColumnNamesByConversionDate );
+      expect( underTest.tableColumnNames ).toEqual( campaignReportTableColumnNamesByConversionDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.currencyCode ).toEqual( currencyCode );
@@ -359,14 +357,14 @@ describe('CampaignReportComponent Test', () => {
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( of( campaignReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
-      let doNext = () => underTest.showReport();
+      const doNext = () => underTest.showReport();
       
       // when
       underTest.loadReport( doNext );
 
       // then
       expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
-      expect( underTest.campaignReportTableColumnNames ).toEqual( campaignReportTableColumnNamesByConfirmationDate );
+      expect( underTest.tableColumnNames ).toEqual( campaignReportTableColumnNamesByConfirmationDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.currencyCode ).toEqual( currencyCode );
@@ -382,17 +380,17 @@ describe('CampaignReportComponent Test', () => {
   it( 'Method loadReport SHOULD set true on failed WHEN error occured and error instance is Error', () => {
       // given
       underTest.selectedCountryCode = "ID";
-      let conditions = createCampaignReportConditions( periodBase.conversionDate );
+      const conditions = createCampaignReportConditions( periodBase.conversionDate );
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let error = new Error();
+      const error = new Error();
       const zoneId = 'Asia/Jakarta';
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( throwError( error ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'processError' ).and.callThrough();
-      let doNext = () => underTest.showReport();
+      const doNext = () => underTest.showReport();
       
       // when
       underTest.loadReport( doNext );
@@ -412,18 +410,18 @@ describe('CampaignReportComponent Test', () => {
   it( 'Method loadReport SHOULD set true on failed WHEN error occured and error instance is Response and error status is 404', () => {
       // given
       underTest.selectedCountryCode = "ID";
-      let conditions = createCampaignReportConditions( periodBase.conversionDate );
+      const conditions = createCampaignReportConditions( periodBase.conversionDate );
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let response = new Response( new ResponseOptions() );
+      const response = new Response( new ResponseOptions() );
       const zoneId = 'Asia/Jakarta';
       response.status = 404;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( throwError( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'processError' ).and.callThrough();
-      let doNext = () => underTest.showReport();
+      const doNext = () => underTest.showReport();
       
       // when
       underTest.loadReport( doNext );
@@ -443,18 +441,18 @@ describe('CampaignReportComponent Test', () => {
   it( 'Method loadReport SHOULD set true on failed WHEN error occured and error instance is Response and error status is 500', () => {
       // given
       underTest.selectedCountryCode = "ID";
-      let conditions = createCampaignReportConditions( periodBase.conversionDate );
+      const conditions = createCampaignReportConditions( periodBase.conversionDate );
       setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let response = new Response( new ResponseOptions() );
+      const response = new Response( new ResponseOptions() );
       const zoneId = 'Asia/Jakarta';
       response.status = 500;
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( throwError( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'processError' ).and.callThrough();
-      let doNext = () => underTest.showReport();
+      const doNext = () => underTest.showReport();
       
       // when
       underTest.loadReport( doNext );
@@ -473,16 +471,16 @@ describe('CampaignReportComponent Test', () => {
 
   it('Method exportCampaignReportToCSV SHOULD call exportTableToCSV WHEN called', () => {
       // give
-      let conditions = new CampaignReportConditions( '2018-01-01', '2018-01-01' );
+      const conditions = new CampaignReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
-      let reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
+      const reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
       underTest.reportItems = reportItems;
-      let summary: CampaignReportItem = new CampaignReportItem();
+      const summary: CampaignReportItem = new CampaignReportItem();
       const zoneId = 'Asia/Jakarta';
       underTest.summary = summary;
-      let campaignReportItemsAndSummary: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem(), summary];
-      let campaignReportTableColumnNames = [];
-      underTest.campaignReportTableColumnNames = campaignReportTableColumnNames;
+      const campaignReportItemsAndSummary: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem(), summary];
+      const tableColumnNames = [];
+      underTest.tableColumnNames = tableColumnNames;
       spyOn( underTest, 'exportTableToCSV' ).and.stub();
       spyOn( mockLocalizationService, 'localize' ).and.returnValue( 'TOTAL' );
 
@@ -491,7 +489,7 @@ describe('CampaignReportComponent Test', () => {
 
       // then
       expect( underTest.exportTableToCSV ).toHaveBeenCalledWith( campaignReportItemsAndSummary,
-          campaignReportTableColumnNames, conditions.fromDate, conditions.toDate,
+              tableColumnNames, conditions.fromDate, conditions.toDate,
           exportFileLocalizationNames.campaignReport );
       expect( underTest.summary.campaignId ).toBe( 'TOTAL:' );
   });
@@ -520,33 +518,62 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.loadReport ).toHaveBeenCalledWith( underTest.callDrawTable );
   });
 
+  it( 'Method loadReport SHOULD call loadReportItems WHEN it called', () => {
+      // give
+      spyOn( underTest, 'drawTable' ).and.stub();
+      underTest.selectedCountryCode = "ID";
+      const conditions = createCampaignReportConditions( periodBase.confirmationDate );
+      setSelectedItems();
+      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+      const campaignReport: CampaignReport = new CampaignReport();
+      const reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
+      const summary: CampaignReportItem = new CampaignReportItem();
+      const currencyCode = 'IDR';
+      const zoneId = 'Asia/Jakarta';
+      campaignReport.reportItems = reportItems;
+      campaignReport.summary = summary;
+      campaignReport.currency = currencyCode;
+      spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( of( campaignReport ) );
+      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
+      let doNext = () => underTest.showReport();
+      spyOn( underTest, 'loadReportItems' ).and.stub();
+      const campaignReportObservable = mockReportService.getCampaignReport( conditions, zoneId );
+      
+      // when
+      underTest.loadReport( doNext );
+
+      // then
+      expect( underTest.loadReportItems ).toHaveBeenCalledWith( campaignReportObservable, doNext);
+  });
+
   function createCampaignReportConditions( confirmationDate: string ): CampaignReportConditions {
-      let conditions = new CampaignReportConditions( '2018-01-01', '2018-01-01' );
+      const conditions = new CampaignReportConditions( '2018-01-01', '2018-01-01' );
       conditions.selectedPeriodBase = confirmationDate;
       underTest.conditions = conditions;
       return conditions;
   }
 
   function setSelectedItems(): void {
-      let selectedPublishers = [new Item( '', '1' )];
+      const selectedPublishers = [new Item( '', '1' )];
       underTest.selectedPublisherNames = selectedPublishers;
-      let selectedSites = [new Item( '', '2' )];
+      const selectedSites = [new Item( '', '2' )];
       underTest.selectedSiteNames = selectedSites;
-      let selectedSiteTypes = [new Item( '', 'PORTAL' )];
+      const selectedSiteTypes = [new Item( '', 'PORTAL' )];
       underTest.selectedSiteTypes = selectedSiteTypes;
-      let selectedSiteCategories = [new Item( '', '3' )];
+      const selectedSiteCategories = [new Item( '', '3' )];
       underTest.selectedSiteCategories = selectedSiteCategories;
-      let selectedMerchants = [new Item( '', '4' )];
+      const selectedMerchants = [new Item( '', '4' )];
       underTest.selectedMerchantNames = selectedMerchants;
-      let selectedCampaigns = [new Item( '', '5' )];
+      const selectedCampaigns = [new Item( '', '5' )];
       underTest.selectedCampaignNames = selectedCampaigns;
-      let selectedCampaignTypes: Checkbox[] = [new Checkbox( 'CPA', true )];
+      const selectedCampaignTypes: Checkbox[] = [new Checkbox( 'CPA', true )];
       underTest.campaignTypes = selectedCampaignTypes;
-      let selectedCampaignCategories = [new Item( '', 7 )];
+      const selectedCampaignCategories = [new Item( '', 7 )];
       underTest.selectedCampaignCategories = selectedCampaignCategories;
-      let selectedCampaignStatuses = [new Checkbox( 'RUNNING', true )];
+      const selectedCampaignStatuses = [new Checkbox( 'RUNNING', true )];
       underTest.campaignStatuses = selectedCampaignStatuses;
-      let selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
+      const selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
       underTest.conversionStatuses = selectedStatuses;
   }
 

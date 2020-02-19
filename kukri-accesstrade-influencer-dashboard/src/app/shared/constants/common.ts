@@ -1,5 +1,6 @@
 import { Item } from "../models/common/item.model";
 
+export const documentUrl: string = 'https://accesstrade.global/';
 export const availableLanguages: Item[] = [
     { name: "en", value: "English" },
     { name: "id", value: "Bahasa Indonesia" },

@@ -46,17 +46,17 @@ describe( 'AuthService Test', () => {
 
     it( 'Method signIn SHOULD return correct credentials WHEN called', async(() => {
         // given
-        let id = 'id';
-        let password = 'password';
-        let hashMd5 = 'hashMd5';
-        let hashSha256 = 'hashSha256';
-        let credentials = 'credentials';
+        const id = 'id';
+        const password = 'password';
+        const hashMd5 = 'hashMd5';
+        const hashSha256 = 'hashSha256';
+        const credentials = 'credentials';
         spyOn( stringService, 'hashSha256' ).and.returnValue( of( hashSha256 ) );
         spyOn( stringService, 'hashMd5' ).and.returnValue( hashMd5 );
         spyOn( underTest, 'authenticate' ).and.returnValue( of( credentials ) );
 
         // when
-        let actual = underTest.signIn( id, password );
+        const actual = underTest.signIn( id, password );
 
         // then
         actual.subscribe( value => {
@@ -70,13 +70,13 @@ describe( 'AuthService Test', () => {
 
     it( 'Method authenticate SHOULD return correct credentials WHEN no error occurs', async(() => {
         // given
-        let id = 'id';
-        let authorization = 'authorization';
-        let expectedJson = { accountId: 'ai', userUid: 'uu', secretKey: 'sk' };
+        const id = 'id';
+        const authorization = 'authorization';
+        const expectedJson = { accountId: 'ai', userUid: 'uu', secretKey: 'sk' };
         spyOn( http, 'get' ).and.returnValue( of( expectedJson ) );
 
         // when
-        let actual = underTest.authenticate( id, authorization );
+        const actual = underTest.authenticate( id, authorization );
 
         // then
         actual.subscribe( value => {
@@ -88,12 +88,12 @@ describe( 'AuthService Test', () => {
 
     it( 'Method authenticate SHOULD handle error WHEN error occurs', () => {
         // given
-        let id = 'id';
-        let authorization = 'authorization';
+        const id = 'id';
+        const authorization = 'authorization';
         spyOn( http, 'get' ).and.returnValue( throwError('') );
 
         // when
-        let actual = underTest.authenticate( id, authorization );
+        const actual = underTest.authenticate( id, authorization );
 
         // then
         actual.subscribe(
@@ -107,13 +107,13 @@ describe( 'AuthService Test', () => {
 
     it( 'Method isSignedIn SHOULD return true WHEN target localStorage is not empty', () => {
         // given
-        let expected = true;
+        const expected = true;
         localStorage.setItem( accountId, 'ai' );
         localStorage.setItem( userUid, 'uu' );
         localStorage.setItem( secretKey, 'sk' );
 
         // when
-        let actual = underTest.isSignedIn();
+        const actual = underTest.isSignedIn();
 
         // then
         expect( actual ).not.toBeNull();
@@ -122,12 +122,12 @@ describe( 'AuthService Test', () => {
 
     it( 'Method isSignedIn SHOULD return false WHEN accountId is empty', () => {
         // given
-        let expected = false;
+        const expected = false;
         localStorage.setItem( userUid, 'uu' );
         localStorage.setItem( secretKey, 'sk' );
 
         // when
-        let actual = underTest.isSignedIn();
+        const actual = underTest.isSignedIn();
 
         // then
         expect( actual ).not.toBeNull();
@@ -136,12 +136,12 @@ describe( 'AuthService Test', () => {
 
     it( 'Method isSignedIn SHOULD return false WHEN accountId is empty', () => {
         // given
-        let expected = false;
+        const expected = false;
         localStorage.setItem( accountId, 'ai' );
         localStorage.setItem( secretKey, 'sk' );
 
         // when
-        let actual = underTest.isSignedIn();
+        const actual = underTest.isSignedIn();
 
         // then
         expect( actual ).not.toBeNull();
@@ -150,12 +150,12 @@ describe( 'AuthService Test', () => {
 
     it( 'Method isSignedIn SHOULD return false WHEN accountId is empty', () => {
         // given
-        let expected = false;
+        const expected = false;
         localStorage.setItem( accountId, 'ai' );
         localStorage.setItem( userUid, 'uu' );
 
         // when
-        let actual = underTest.isSignedIn();
+        const actual = underTest.isSignedIn();
 
         // then
         expect( actual ).not.toBeNull();

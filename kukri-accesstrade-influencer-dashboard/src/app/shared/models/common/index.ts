@@ -1,2 +1,3 @@
 export * from './item.model';
 export * from './custom-error.model';
+export * from './country.model';

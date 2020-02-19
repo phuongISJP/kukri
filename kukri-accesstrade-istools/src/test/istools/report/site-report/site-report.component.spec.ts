@@ -172,9 +172,9 @@ describe('SiteReportComponent Test', () => {
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
       // given
-      let startDateOfThisMonth = '1538319600000';
-      let fromDate = '2018-10-01';
-      let toDate = '2018-10-17';
+      const startDateOfThisMonth = '1538319600000';
+      const fromDate = '2018-10-01';
+      const toDate = '2018-10-17';
       spyOn( mockMomentService, 'getMomentStartDateOfThisMonth' ).and.returnValue( startDateOfThisMonth );
       spyOn( mockMomentService, 'formatDate' ).and.returnValue( fromDate );
       spyOn( mockMomentService, 'getDateToday' ).and.returnValue( toDate );
@@ -193,10 +193,10 @@ describe('SiteReportComponent Test', () => {
 
   it('Method ngOnInit SHOULD set report items WHEN called', () => {
       // given
-      let checkboxes = [new Checkbox('a', true)];
-      let fromDate = '2018-01-01';
-      let toDate = '2018-01-31';
-      let days = 365;
+      const checkboxes = [new Checkbox('a', true)];
+      const fromDate = '2018-01-01';
+      const toDate = '2018-01-31';
+      const days = 365;
       underTest.conditions = new SiteReportConditions( fromDate, toDate );
       spyOn( underTest, 'getCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
       spyOn( underTest, 'initConditions' ).and.stub();
@@ -227,10 +227,10 @@ describe('SiteReportComponent Test', () => {
 
   it('Method setTablePageSize SHOULD set correct data WHEN called', () => {
       // given
-      let expected = 15;
+      const expected = 15;
       spyOn(underTest, 'drawTable').and.stub();
 
-      let googleTableOptions = new GoogleTableOptions();
+      const googleTableOptions = new GoogleTableOptions();
       googleTableOptions.options = [];
       underTest.tableOptions = googleTableOptions;
 
@@ -240,28 +240,6 @@ describe('SiteReportComponent Test', () => {
       // then
       expect( underTest.tableOptions.options.pageSize ).toBe( expected );
       expect( underTest.drawTable ).toHaveBeenCalled();
-  });
-
-  it('Method drawTable SHOULD create correct tableOptions and set currentPageSize WHEN called', () => {
-      // given
-      let reportItems: SiteReportItem[] = [];
-      underTest.reportItems = reportItems;
-      let siteReportTableColumnNames: string[] = [];
-      underTest.siteReportTableColumnNames = siteReportTableColumnNames;
-      let expectedFrozenColumns = 2;
-      let googleTableOptions = new GoogleTableOptions();
-      googleTableOptions.options = googleChartsTable.options;
-
-      spyOn( mockGoogleChartsService, 'getTableOptions' ).and.returnValue( googleTableOptions );
-
-      // when
-      underTest.drawTable();
-
-      // then
-      expect( underTest.tableOptions ).toBe( googleTableOptions );
-      expect( underTest.tableOptions.options['frozenColumns'] ).toBe( expectedFrozenColumns );
-      expect( underTest.currentPageSize ).toBe( googleChartsTable.options.pageSize );
-      expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( reportItems, siteReportTableColumnNames );
   });
 
   it('Method showReport SHOULD set correct publisher site data WHEN no error occurred and periodBase is conversionDate', () => {
@@ -289,7 +267,7 @@ describe('SiteReportComponent Test', () => {
       underTest.showReport();
 
       // then
-      expect( underTest.siteReportTableColumnNames ).toEqual( reportHeaderByConversionDate );
+      expect( underTest.tableColumnNames ).toEqual( reportHeaderByConversionDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.currencyCode ).toEqual( currencyCode );
@@ -328,7 +306,7 @@ describe('SiteReportComponent Test', () => {
       underTest.showReport();
 
       // then
-      expect( underTest.siteReportTableColumnNames ).toEqual( reportHeaderByConfirmationDate );
+      expect( underTest.tableColumnNames ).toEqual( reportHeaderByConfirmationDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.currencyCode ).toEqual( currencyCode );
@@ -349,13 +327,13 @@ describe('SiteReportComponent Test', () => {
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let error = new Error();
+      const error = new Error();
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( throwError( error ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'processError' ).and.callThrough();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       
-      // when
+      // when   
       underTest.showReport();
 
       // then
@@ -377,7 +355,7 @@ describe('SiteReportComponent Test', () => {
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let response = new Response( new ResponseOptions() );
+      const response = new Response( new ResponseOptions() );
       response.status = 404;
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( throwError( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
@@ -406,7 +384,7 @@ describe('SiteReportComponent Test', () => {
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-      let response = new Response( new ResponseOptions() );
+      const response = new Response( new ResponseOptions() );
       response.status = 500;
       spyOn( mockReportService, 'getSiteReport' ).and.returnValue( throwError( response ) );
       spyOn( underTest, 'drawTable' ).and.stub();
@@ -431,9 +409,9 @@ describe('SiteReportComponent Test', () => {
       underTest.conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
       underTest.reportItems = [ new SiteReportItem(), new SiteReportItem() ];
       underTest.summary = new SiteReportItem();
-      let siteReportItemsAndSummary: SiteReportItem[] = [ new SiteReportItem(), new SiteReportItem(), underTest.summary ];
-      let siteReportTableColumnNames = [];
-      underTest.siteReportTableColumnNames = siteReportTableColumnNames;
+      const siteReportItemsAndSummary: SiteReportItem[] = [ new SiteReportItem(), new SiteReportItem(), underTest.summary ];
+      const tableColumnNames = [];
+      underTest.tableColumnNames = tableColumnNames;
       spyOn( underTest, 'exportTableToCSV' ).and.stub();
       spyOn( mockLocalizationService, 'localize' ).and.returnValue( 'TOTAL' );
 
@@ -442,14 +420,14 @@ describe('SiteReportComponent Test', () => {
 
       // then
       expect( underTest.exportTableToCSV ).toHaveBeenCalledWith( siteReportItemsAndSummary,
-          siteReportTableColumnNames, underTest.conditions.fromDate, underTest.conditions.toDate,
+              tableColumnNames, underTest.conditions.fromDate, underTest.conditions.toDate,
           exportFileLocalizationNames.siteReport );
       expect( underTest.summary.siteName ).toBe( 'TOTAL:' );
   });
 
     it('Method concatenatePublisherName SHOULD set the publisher name correctly WHEN called', () => {
         // give
-        let reportItem: SiteReportItem = new SiteReportItem();
+        const reportItem: SiteReportItem = new SiteReportItem();
         reportItem.publisherLastName = "last";
         reportItem.publisherFirstName = "first";
         underTest.reportItems = [ reportItem ];
@@ -459,6 +437,38 @@ describe('SiteReportComponent Test', () => {
 
         // then
         expect(reportItem.publisherName).toBe( 'first last');
+    });
+
+    it('Method showReport SHOULD call loadReportItems WHEN it called', () => {
+     // given
+        const conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
+        conditions.selectedPeriodBase = periodBase.confirmationDate;
+        underTest.conditions = conditions;
+        setSelectedItems();
+        spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+        underTest.conditions.selectedStatuses = [new Checkbox( 'APPROVED', true )];
+        spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+        const siteReport: SiteReport = new SiteReport();
+        const reportItems: SiteReportItem[] = [new SiteReportItem(), new SiteReportItem()];
+        const summary: SiteReportItem = new SiteReportItem();
+        const currencyCode = 'SGD';
+        const zoneId = 'Asia/Singapore';
+        spyOn( underTest, 'concatenatePublisherName').and.stub();
+        siteReport.reportItems = reportItems;
+        siteReport.summary = summary;
+        siteReport.currency = currencyCode;
+        spyOn( mockReportService, 'getSiteReport' ).and.returnValue( of( siteReport ) );
+        spyOn( underTest, 'drawTable' ).and.stub();
+        spyOn( underTest, 'resetReportData' ).and.stub();
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
+        spyOn( underTest, 'loadReportItems' ).and.stub();
+        const campaignReportObservable = mockReportService.getSiteReport( conditions, zoneId );
+
+        // when
+        underTest.showReport();
+
+        // then
+        expect( underTest.loadReportItems ).toHaveBeenCalledWith( campaignReportObservable, underTest.doNext);
     });
 
     function setSelectedItems(): void {
