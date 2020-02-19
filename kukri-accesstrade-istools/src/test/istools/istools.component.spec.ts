@@ -3,7 +3,7 @@ import { IstoolsComponent } from '../../app';
 
 describe('Component: IsTools', () => {
   it('should create an instance', () => {
-    let component = new IstoolsComponent();
+    const component = new IstoolsComponent();
     expect(component).toBeTruthy();
   });
 });

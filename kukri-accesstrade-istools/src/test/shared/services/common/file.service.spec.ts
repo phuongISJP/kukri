@@ -19,9 +19,9 @@ describe('FileService Test', () => {
 
   it('Method downloadBinaryFile SHOULD call downloadFile WHEN called', () => {
       // given
-      let blob = new Blob();
-      let fileName = 'fileName';
-      let fileType = 'fileType';
+      const blob = new Blob();
+      const fileName = 'fileName';
+      const fileType = 'fileType';
       spyOn(underTest, 'downloadFile');
 
       // when
@@ -33,9 +33,9 @@ describe('FileService Test', () => {
 
   it('Method downloadCSVFile SHOULD call downloadFile WHEN called', () => {
       // given
-      let data = {};
-      let fileName = 'fileName';
-      let dataCsv = new Angular2Csv({}, 'fileName');
+      const data = {};
+      const fileName = 'fileName';
+      const dataCsv = new Angular2Csv({}, 'fileName');
       dataCsv['csv'] = 'csv';
       dataCsv['fileName'] = fileName;
       spyOn(underTest, 'generateAngular2Csv').and.returnValue(dataCsv);

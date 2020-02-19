@@ -14,4 +14,5 @@ export module env {
     export const isShowAcademyMenu : boolean = false;
     export const findCountryCodeByLocale = () => countryCode;
     export const availableLanguagesByCountry = { VN: availableLanguages };
+    export const siteKey: string = '6LdNbc0UAAAAABtiaz2wsouZ85HGWjYTswcbS-HX';
 }

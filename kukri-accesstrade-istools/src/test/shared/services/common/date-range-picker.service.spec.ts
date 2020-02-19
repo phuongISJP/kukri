@@ -33,11 +33,11 @@ describe('DateRangePickerService Test', () => {
       });
 
       // when
-      let actual = underTest.generateOptions(startDate, endDate, dailyReportMaxDays);
+      const actual = underTest.generateOptions(startDate, endDate, dailyReportMaxDays);
 
       // then
       expect(actual).not.toBeNull();
-      let actualOptions = actual.options;
+      const actualOptions = actual.options;
       expect(actualOptions).not.toBeNull();
       expect(actualOptions.autoApply).toBe(true);
       expect(actualOptions.startDate.format()).toBe(moment(startDate).format());
@@ -82,11 +82,11 @@ describe('DateRangePickerService Test', () => {
       });
 
       // when
-      let actual = underTest.generateMonthRangePickerOptions(startDate, endDate);
+      const actual = underTest.generateMonthRangePickerOptions(startDate, endDate);
 
       // then
       expect(actual).not.toBeNull();
-      let actualOptions = actual.options;
+      const actualOptions = actual.options;
       expect(actualOptions).not.toBeNull();
       expect(actualOptions.autoApply).toBe(true);
       expect(actualOptions.startDate.format()).toBe(moment(startDate).format());
@@ -111,14 +111,14 @@ describe('DateRangePickerService Test', () => {
 
   it('Method generateDateSinglePickerOptions SHOULD return correct options WHEN called', () => {
       // given
-      let date = '2018-03-01';
+      const date = '2018-03-01';
 
       // when
-      let actual = underTest.generateDateSinglePickerOptions(date);
+      const actual = underTest.generateDateSinglePickerOptions(date);
 
       // then
       expect(actual).not.toBeNull();
-      let actualOptions = actual.options;
+      const actualOptions = actual.options;
       expect(actualOptions.singleDatePicker).toBe(true);
       expect(actualOptions.startDate.format()).toBe(moment('2018-03-01').format());
       expect(actualOptions.endDate.format()).toBe(moment('2018-03-01').format());

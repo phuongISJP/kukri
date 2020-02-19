@@ -10,7 +10,7 @@ export class MockApiService {
 
 describe('CategoryService Test', () => {
   let underTest: CategoryService;
-  let mockApiService = new MockApiService();
+  const mockApiService = new MockApiService();
 
   beforeEach(() => {
       TestBed.configureTestingModule( {
@@ -26,10 +26,10 @@ describe('CategoryService Test', () => {
 
   it('Method getCategories SHOULD return correct data WHEN called', () => {
       // given
-      let expected = '/v1/categories';
+      const expected = '/v1/categories';
 
       // when
-      let actual = underTest.getCategories();
+      const actual = underTest.getCategories();
 
       // then
       actual.subscribe(value => {

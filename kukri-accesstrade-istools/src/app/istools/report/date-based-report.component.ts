@@ -1,3 +1,4 @@
+import { ReportConditions} from '../../shared/models';
 import { BaseReportComponent } from './base-report.component';
 import {
     CampaignService,
@@ -16,7 +17,7 @@ import {
     SiteService
 } from '../../shared/services';
 
-export class DateBasedReportComponent extends BaseReportComponent {
+export abstract class DateBasedReportComponent<M, C extends ReportConditions> extends BaseReportComponent<M, C> {
     dateRangePicker: any;
     compareDateRangePicker: any;
     isInDateRangeComparison: boolean;
@@ -51,10 +52,5 @@ export class DateBasedReportComponent extends BaseReportComponent {
     onDateRangeSelected( momentRange: any ): void {
         this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
         this.conditions.toDate = this.momentService.formatDate( momentRange.end );
-    }
-
-    onCompareDateRangeSelected( momentRange: any ): void {
-        this.conditions.compareFromDate = this.momentService.formatDate( momentRange.start );
-        this.conditions.compareToDate = this.momentService.formatDate( momentRange.end );
     }
 }

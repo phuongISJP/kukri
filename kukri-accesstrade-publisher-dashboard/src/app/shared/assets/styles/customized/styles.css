@@ -724,6 +724,10 @@ p .pr5 {
   top: 50%;
 }
 
+.grecaptcha-badge {
+  visibility: hidden;
+}
+
 .no-overflow {
     overflow: hidden;
 }
@@ -736,13 +740,12 @@ p .pr5 {
   .pt0-sm {
     padding-top: 0px !important;
   }
-  
+
   .mt5-sm {
     margin-top: 5px;
   }
 }
 
-  .scroll-y {
+.scroll-y {
     overflow-y: scroll;
-  }
-  
+}

@@ -19,13 +19,13 @@ describe('CheckboxNamesPipe Test', () => {
 
   it('Method transform SHOULD return correct data WHEN called', () => {
       // given
-      let checkboxes: Checkbox[] = [new Checkbox('a', true),
+      const checkboxes: Checkbox[] = [new Checkbox('a', true),
                                     new Checkbox('b', false),
                                     new Checkbox('c', true)];
-      let expected = 'a||c';
+      const expected = 'a||c';
 
       // when
-      let actual = underTest.transform(checkboxes, '|');
+      const actual = underTest.transform(checkboxes, '|');
 
       // then
       Assert.assertSame(expected, actual);

@@ -14,7 +14,7 @@ export class MockApiService {
 
 describe( 'FieldMappingService Test', () => {
     let underTest: FieldMappingService;
-    let mockApiService = new MockApiService();
+    const mockApiService = new MockApiService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -29,11 +29,11 @@ describe( 'FieldMappingService Test', () => {
 
     it( 'Method getFieldMappings SHOULD return correct data WHEN called', () => {
         // given
-        let expected = "data";
+        const expected = "data";
         spyOn( mockApiService, 'getData' ).and.returnValue( of( "data" ) );
 
         // when
-        let actual = underTest.getFieldMappings( 123 );
+        const actual = underTest.getFieldMappings( 123 );
 
         // then
         actual.subscribe(

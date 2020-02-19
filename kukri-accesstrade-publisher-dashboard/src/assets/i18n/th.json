@@ -206,6 +206,7 @@
   "New Site": "ไซต์ใหม่",
   "Confirmation": "การยืนยัน",
   "Delete site": "ลบไซต์",
+  "Delete site {}": "ลบไซต์: {{siteToDelete}}",
   "Delete": "ลบ",
 
   "__SHOW POSTBACK__": "show-postback.component.html",
@@ -568,7 +569,7 @@
   "About Us": "เกี่ยวกับ ACCESSTRADE",
   "Failed to show information.": "การแสดงข้อมูลล้มเหลว",
 
-  "Welcome to join us!": "ยินดีต้อนรับ!",
+  "Welcome!": "ยินดีต้อนรับ!",
   "The largest affiliate platform in Japan & Southeast Asia": "แพลตฟอร์มแอฟฟิลิเอทที่ใหญ่ที่สุดในประเทศญี่ปุ่นและเอเชียตะวันออกเฉียงใต้",
   "Get started": "เริ่มกันเลย",
 

@@ -10,7 +10,7 @@ export class MockApiService {
 
 describe('PublisherAccountService Test', () => {
   let underTest: PublisherAccountService;
-  let mockApiService = new MockApiService();
+  const mockApiService = new MockApiService();
 
   beforeEach(() => {
       TestBed.configureTestingModule({
@@ -26,11 +26,11 @@ describe('PublisherAccountService Test', () => {
 
   it('Method getPublisherAccounts SHOULD return correct data WHEN called', () => {
       // given
-      let keyword = 'accesstrade';
-      let expected = '/v1/staff/publishers/names-ids?searchKeyword=accesstrade';
+      const keyword = 'accesstrade';
+      const expected = '/v1/staff/publishers/names-ids?searchKeyword=accesstrade';
 
       // when
-      let actual = underTest.getPublisherAccounts(keyword);
+      const actual = underTest.getPublisherAccounts(keyword);
 
       // then
       actual.subscribe(value => {

@@ -35,9 +35,9 @@ describe( 'Test Super-SignIn Component: ', () => {
     let underTest: SuperSignInComponent;
     let mockRouter = new MockRouter();
     let mockActivatedRoute = new MockActivatedRoute();
-    let mockCryptoService = new MockCryptoService();
-    let mockAuthService = new MockAuthService();
-    let mockJwtService = new MockJwtService();
+    const mockCryptoService = new MockCryptoService();
+    const mockAuthService = new MockAuthService();
+    const mockJwtService = new MockJwtService();
     
     const email = 'userEmail';
     const authorization = `authorizationValue1234567891234567891234567891234567891234567891`;
