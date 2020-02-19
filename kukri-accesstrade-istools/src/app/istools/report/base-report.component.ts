@@ -404,81 +404,81 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     showDownloadConfirmationPopup( conditions: C ) {
         this.conditions = conditions;
         this.emailService.findLoginStaffEmail().subscribe(
-                ( email: string ) => {
-                    if ( email) {
-                        this.email = email;
-                        this.isShowDownloadConfirmationPopup = true;
-                        this.setDownloadConfirmationPopupConfiguration();
-                    }else{
-                        this.setEmailUpdatePopupConfiguration();
-                    }
-                },
-                error => {
-                    this.processError( error );
+            ( email: string ) => {
+                if ( email ) {
+                    this.email = email;
+                    this.isShowDownloadConfirmationPopup = true;
+                    this.setDownloadConfirmationPopupConfiguration();
+                } else {
+                    this.setEmailUpdatePopupConfiguration();
                 }
-            );
+            },
+            error => {
+                this.processError( error );
+            }
+        );
     }
 
-    setDownloadConfirmationPopupConfiguration( ) {
+    setDownloadConfirmationPopupConfiguration() {
         this.downloadConfirmationPopupConfiguration.title = "Download";
-        this.downloadConfirmationPopupConfiguration.message = "A download link will be sent to your email address "+ this.email +" when the report is ready.";
+        this.downloadConfirmationPopupConfiguration.message = "A download link will be sent to your email address " + this.email + " when the report is ready.";
         this.downloadConfirmationPopupConfiguration.actionConfirmationButtonName = "OK";
         this.downloadConfirmationPopupConfiguration.actionCancellationButtonName = "Cancel";
         this.downloadConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center padding-left-20px';
         this.downloadConfirmationPopupConfiguration.isActionConfirmationButtonLeft = false;
     }
-    
-    confirmDownloadProcess( isConfirmed: boolean) {
-        if ( isConfirmed && this.conditions instanceof CampaignReportConditions) {
+
+    confirmDownloadProcess( isConfirmed: boolean ) {
+        if ( isConfirmed && this.conditions instanceof CampaignReportConditions ) {
             this.isShowDownloadConfirmationPopup = false;
-            const staffId = localStorage.getItem( localStorageName.accountId);
-            this.reportService.sendCampaignReportToSQSForDownloading(this.conditions, this.findZoneId()).subscribe( 
-                            success => {
-                                this.setDownloadProcessInformationPopConfiguration();
-                            },
-                             error => {
-                                this.setDownloadFailPopupConfiguration(error);
-                            }
-                            );
-        } else if ( isConfirmed && this.conditions instanceof ConversionReportConditions) {
+            const staffId = localStorage.getItem( localStorageName.accountId );
+            this.reportService.sendCampaignReportToSQSForDownloading( this.conditions, this.findZoneId() ).subscribe(
+                success => {
+                    this.setDownloadProcessInformationPopConfiguration();
+                },
+                error => {
+                    this.setDownloadFailPopupConfiguration( error );
+                }
+            );
+        } else if ( isConfirmed && this.conditions instanceof ConversionReportConditions ) {
             this.isShowDownloadConfirmationPopup = false;
-            this.reportService.sendConversionReportToSQSForDownloading(this.conditions,
-                    this.findZoneId()).subscribe( 
-                            success => {
-                                this.setDownloadProcessInformationPopConfiguration();
-                            },
-                            error => {
-                                this.setDownloadFailPopupConfiguration(error);
-                            }
-                            );
+            this.reportService.sendConversionReportToSQSForDownloading( this.conditions,
+                this.findZoneId() ).subscribe(
+                success => {
+                    this.setDownloadProcessInformationPopConfiguration();
+                },
+                error => {
+                    this.setDownloadFailPopupConfiguration( error );
+                }
+                );
         } else {
             this.isShowDownloadConfirmationPopup = false;
         }
     }
 
-    setDownloadProcessInformationPopConfiguration( ) {
+    setDownloadProcessInformationPopConfiguration() {
         this.isShowDownloadInformationPopup = true;
         this.downloadInformationPopupConfiguration.title = "Your request has been accepted!";
-        this.downloadInformationPopupConfiguration.message = "It may take several minutes for the system to prepare the report. Please kindly wait for the email. Thank you";
+        this.downloadInformationPopupConfiguration.message = "It may take several minutes for the system to prepare the report. Please kindly wait for the email. Thank you.";
         this.downloadInformationPopupConfiguration.actionConfirmationButtonName = "OK";
         this.downloadInformationPopupConfiguration.actionConfirmationButtonClass = 'text-center';
     }
 
-    setDownloadFailPopupConfiguration( error: any ) {
+    setDownloadFailPopupConfiguration( error: Error ) {
         this.isShowDownloadFailPopup = true;
-        this.downloadFailPopupConfiguration.title = "Sorry!Your request failed.";
-        this.downloadFailPopupConfiguration.message = "Error code:"+ error.status + "<br>"+"Error message:"+ error.status;
+        this.downloadFailPopupConfiguration.title = "Sorry! Your request failed.";
+        this.downloadFailPopupConfiguration.message = "Error code: " + error.name + "<br><br>" + "Error message: " + error.message;
         this.downloadFailPopupConfiguration.actionConfirmationButtonName = "OK";
         this.downloadFailPopupConfiguration.actionConfirmationButtonClass = 'text-center';
     }
 
-    setEmailUpdatePopupConfiguration( ) {
+    setEmailUpdatePopupConfiguration() {
         this.isShowEmailUpdatePopup = true;
         this.emailUpdatePopupConfiguration.title = "Download";
-        this.emailUpdatePopupConfiguration.message = "An available email address is required to download the report. Please" + `<a href=` + staffAccountSettingPage + `>update your email address</a>`
-            + "and try again.";
-         this.emailUpdatePopupConfiguration.actionConfirmationButtonName = "OK";
-         this.emailUpdatePopupConfiguration.actionConfirmationButtonClass = 'text-center';
+        this.emailUpdatePopupConfiguration.message = "An available email address is required to download the report. Please " + `<a href=` + staffAccountSettingPage + `>update your email address</a>`
+            + " and try again.";
+        this.emailUpdatePopupConfiguration.actionConfirmationButtonName = "OK";
+        this.emailUpdatePopupConfiguration.actionConfirmationButtonClass = 'text-center';
     }
 
     pressOkButtonOfDownloadInformationPopup() {

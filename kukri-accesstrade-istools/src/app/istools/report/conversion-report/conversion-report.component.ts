@@ -54,6 +54,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
 
     readonly isDirectDownload: boolean = true;
     email: string;
+    callShowDownloadConfirmationPopup = () => this.showDownloadConfirmationPopup( this.conditions);
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -98,7 +99,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.conditions = new ConversionReportConditions( fromDate, toDate );
     }
 
-    showReport( isDirectDownload: boolean = false ): void {
+    showReport(): void {
 
         this.isLoading = false;
         this.isFailed = false;
@@ -110,9 +111,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
         this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
         this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
-        this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), () => {
-            this.doNext( isDirectDownload );
-        });
+        this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), this.doNext );
     }
 
     toggleConversion( targetConversionIndex: string ): void {
@@ -211,9 +210,13 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         return this.conditions;
     }
 
-    doNext = (isDirectDownload: boolean) => {
+    doNext = () => {
         this.totalItems = this.reportItems.length;
-        isDirectDownload ? this.showDownloadConfirmationPopup( this.getConditions() ) : this.setPage( 1 );
+        this.setPage( 1 );
+    }
+
+    downloadReport(): void {
+        this.showDownloadConfirmationPopup( this.getConditions() );
     }
 
     resetReportData(): void{

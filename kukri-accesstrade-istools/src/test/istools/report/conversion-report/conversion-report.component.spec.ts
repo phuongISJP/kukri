@@ -540,7 +540,7 @@ describe( 'ConversionReportComponent Test', () => {
         // given
         const conditions = createConversionReportConditions();
         const zoneId = 'Asia/Jakarta';
-        
+        setSelectedItems();
         spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
         spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
         const currencyCode = 'IDR';
@@ -564,46 +564,6 @@ describe( 'ConversionReportComponent Test', () => {
         expect( underTest.currencyCode ).toEqual( currencyCode );
         expect( underTest.totalItems ).toBe( 2 );
         expect( underTest.setPage ).toHaveBeenCalled();
-        expect( underTest.isLoading ).toBe( false );
-
-        verifyMockItemValuesPipeTransform();
-        verifyMockCheckboxFilterPipeTransform();
-        assertSelectedSearchConditions();
-        expect( mockReportService.getConversionReport ).toHaveBeenCalledWith( conditions, zoneId );
-    } );
-
-    it( 'Method showReport SHOULD set correct conversion data WHEN not occurred error and isDirectDownload is set to true', () => {
-        // given
-        const conditions = createConversionReportConditions();
-        setSelectedItems();
-        spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
-        spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
-        const currencyCode = 'IDR';
-
-        const reportItems: ConversionReportItem[] = [new ConversionReportItem(), new ConversionReportItem()];
-        const conversionReportSummary: ConversionReportItem = new ConversionReportItem();
-        const conversionReport: ConversionReport = new ConversionReport();
-        conversionReport.reportItems = reportItems;
-        conversionReport.summary = conversionReportSummary;
-        conversionReport.currency = currencyCode;
-        const zoneId = 'Asia/Jakarta';
-        const email = 'email';
-        spyOn( mockReportService, 'getConversionReport' ).and.returnValue( of( conversionReport ) );
-        spyOn( underTest , 'findZoneId' ).and.returnValue( zoneId );
-        spyOn( underTest , 'setPage' ).and.stub();
-        spyOn( underTest , 'showDownloadConfirmationPopup' ).and.stub();
-        const isDirectDownload = true;
-
-        // when
-        underTest.showReport( isDirectDownload );
-
-        // then
-        expect( underTest.reportItems ).toEqual( reportItems );
-        expect( underTest.summary ).toEqual( conversionReportSummary );
-        expect( underTest.currencyCode ).toEqual( currencyCode );
-        expect( underTest.totalItems ).toBe( 2 );
-        expect( underTest.setPage ).not.toHaveBeenCalled();
-        expect( underTest.showDownloadConfirmationPopup ).toHaveBeenCalledWith(underTest.getConditions());
         expect( underTest.isLoading ).toBe( false );
 
         verifyMockItemValuesPipeTransform();
@@ -648,6 +608,7 @@ describe( 'ConversionReportComponent Test', () => {
         response.status = 404;
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( throwError( response ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
+        spyOn( underTest, 'setPage' ).and.stub();
         spyOn( underTest, 'processError' ).and.callThrough();
 
         // when
@@ -674,13 +635,13 @@ describe( 'ConversionReportComponent Test', () => {
         response.status = 500;
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( throwError( response ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
+        spyOn( underTest, 'setPage' ).and.stub();
         spyOn( underTest, 'processError' ).and.callThrough();
 
         // when
         underTest.showReport();
 
         // then
-        expect( underTest.isFailed ).toBe( true );
         expect( underTest.isLoading ).toBe( false );
         verifyMockItemValuesPipeTransform();
         verifyMockCheckboxFilterPipeTransform();
@@ -706,21 +667,28 @@ describe( 'ConversionReportComponent Test', () => {
         const zoneId = 'Asia/Jakarta';
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( of( conversionReport ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
-        spyOn( underTest, 'setPage' ).and.stub();
         spyOn( underTest, 'doNext' ).and.stub();
-        const isDirectDownload = true;  
-        underTest.doNext( isDirectDownload );
         var spy = spyOn(underTest, "loadReportItems").and.stub();
         var spyExport = spyOn(underTest, "exportConversionReportDataToCSV").and.stub();
 
         // when
-        underTest.showReport( isDirectDownload );
+        underTest.showReport();
 
         // then
         expect( spy );
         expect( spyExport );
-        expect( underTest.totalItems ).toEqual(0);
     } );
+
+    it( 'Method downloadReport SHOULD call loadReport WHEN it called', () => {
+        // give
+        spyOn( underTest, 'showDownloadConfirmationPopup' ).and.stub();
+
+        // when
+        underTest.downloadReport();
+
+        // then
+        expect( underTest.showDownloadConfirmationPopup ).toHaveBeenCalledWith( underTest.getConditions() );
+    });
 
     function createConversionReportConditions(): ConversionReportConditions {
 
