@@ -23,7 +23,6 @@ import {
 import {WINDOW_PROVIDERS} from './shared/services/common/window.service';
 import {SESSION_STORAGE_PROVIDERS} from './shared/services/common/session-storage.service';
 import { SignInModule } from './sign-in/sign-in.module';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 @NgModule( {
     imports: [
