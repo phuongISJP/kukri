@@ -1,6 +1,12 @@
 .backend-template {
 	$btn-padding : 0.5rem 1.5rem;
 
+	background-color: $body-bg-color;
+	font-size: $body-font-size;
+	overflow-x: hidden;
+	font-family: $font-work-sans, $font-serif;
+	color: $theme-body-font-color;
+
 	/**=====================
 		Admin CSS Start
 	==========================**/
