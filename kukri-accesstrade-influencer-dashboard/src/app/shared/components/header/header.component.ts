@@ -1,5 +1,6 @@
 import { DOCUMENT } from "@angular/common";
 import { AfterViewInit, Component, HostListener, Inject } from '@angular/core';
+import { Router } from '@angular/router';
 declare var $: any;
 
 @Component( {
@@ -11,11 +12,11 @@ export class HeaderComponent {
 
     showSearchOverlay = false;
 
-    constructor( @Inject( DOCUMENT ) private document: Document ) {
+    constructor( @Inject( DOCUMENT ) private document: Document, private router: Router  ) {
     }
 
     public openSearch() {
-        this.showSearchOverlay = true;
+        this.router.navigate( ['/dashboard/search'] );
     }
 
     public closeSearch() {
