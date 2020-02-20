@@ -54,6 +54,16 @@ export const siteTypes: ItemGroup[] = [
         name: "SEARCH_ENGINE",
         value: 3,
         items: []
+    },
+    {
+        name: "AFFILIATE_NETWORK",
+        value: 10,
+        items: []
+    },
+    {
+        name: "OTHER_ADVERTISING_NETWORK",
+        value: 11,
+        items: []
     }
 ];
 export const hasSiteTypeChildren: boolean = false;
@@ -218,6 +228,16 @@ export const traffics: ItemGroup[] = [
         name: "EMAIL_MARKETING",
         value: 11,
         items: []
+    },
+    {
+        name: "AFFILIATE_NETWORK",
+        value: 12,
+        items: []
+    },
+    {
+        name: "OTHER_ADVERTISING_NETWORK",
+        value: 13,
+        items: []
     }
 ];
 export const hasTrafficChildren: boolean = false;
@@ -261,6 +281,16 @@ export const leadGenerations: ItemGroup[] = [
     {
         name: "PROMOTION_BANNER",
         value: 7,
+        items: []
+    },
+    {
+        name: "AFFILIATE_NETWORK",
+        value: 8,
+        items: []
+    },
+    {
+        name: "OTHER_ADVERTISING_NETWORK",
+        value: 9,
         items: []
     }
 ];
