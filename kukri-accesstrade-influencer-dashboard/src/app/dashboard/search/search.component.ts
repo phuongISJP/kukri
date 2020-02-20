@@ -11,7 +11,6 @@ import { Location } from '@angular/common';
     animations: [slideInOutAnimation],
     host: { '[@slideInOutAnimation]': '' 
         }
-    }
 })
 export class SearchComponent implements OnInit {
     
