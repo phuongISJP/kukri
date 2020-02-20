@@ -1,0 +1,25 @@
+<div class="search-header">
+  <div class="flex-display col-md-12">
+    <button class="fb-10 col-md-1">
+      <a class="text-dark text-center ti-angle-left font-weight-bold"
+        (click)="back()"> </a>
+    </button>
+    <div class="md-form form-sm form-2 pl-0 pr-20">
+      <div id="search-overlay" class="d-block" id="cover">
+        <div class="overlay-content ">
+          <form>
+            <div class="input-group">
+              <input type="text" class="form-control"
+                placeholder="Search a Product" (keyup)="onChange($event)">
+              <div class="input-group-append">
+                <button type="submit" class="btn" (click)="onSubmit()">
+                  <i class="ti-search"></i>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
