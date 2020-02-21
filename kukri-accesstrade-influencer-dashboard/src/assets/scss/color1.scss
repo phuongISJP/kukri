@@ -1,9 +1,9 @@
-@import 'theme/variables';
+@import 'theme/multikart_frontend/variables';
 $theme-deafult: #ff4c3b;
-@import 'theme/style';
-@import 'theme/menu';
-@import 'theme/responsive';
-@import 'theme/admin_style';
+@import 'theme/multikart_backend/admin_style';
+@import 'theme/multikart_frontend/style';
+@import 'theme/multikart_frontend/menu';
+@import 'theme/multikart_frontend/responsive';
 
 @import '~ngx-owl-carousel-o/lib/styles/scss/owl.carousel';
 @import '~ngx-owl-carousel-o/lib/styles/scss/owl.theme.default';
