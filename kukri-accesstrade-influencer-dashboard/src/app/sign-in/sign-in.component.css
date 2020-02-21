@@ -89,6 +89,6 @@
 
 @media (max-width: 991px) {
   .authentication-box {
-      align-items: normal;
+      align-items: normal !important;
   }
 }

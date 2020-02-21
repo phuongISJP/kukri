@@ -12,7 +12,7 @@
 }
 
 .sticky.fixed .top-header {
-    display: block;
+    display: block !important;
 }
 
 .search-overlay {
