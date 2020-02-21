@@ -82,3 +82,7 @@
 .font-24 {
     font-size: 24px;
 }
+
+.text-danger {
+    color: #ff4c3b !important;
+}
