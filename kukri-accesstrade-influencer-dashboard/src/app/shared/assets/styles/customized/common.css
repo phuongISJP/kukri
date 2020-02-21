@@ -111,3 +111,9 @@
 .text-transform-none {
 	text-transform: none;
 }
+
+.flex-center-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
