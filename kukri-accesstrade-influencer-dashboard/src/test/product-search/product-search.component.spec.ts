@@ -46,7 +46,7 @@ describe('ProductSearchComponent', () => {
         expect( mockLocation.back ).toHaveBeenCalledWith();
         } );
 
-    it( 'Method onSubmit SHOULD navigate to search page WHEN input query is not empty', () => {
+    it( 'Method onSubmit SHOULD navigate to search page WHEN validation is success', () => {
         // given
         underTest.query = 'searchkey';
         
@@ -57,21 +57,10 @@ describe('ProductSearchComponent', () => {
         expect( mockRouter.navigate ).toHaveBeenCalledWith(  [ '/dashboard' ], Object({ queryParams: Object({ query: 'searchkey' }) }) );
     } );
 
-    it( 'Method onSubmit SHOULD do nothing WHEN input query is empty', () => {
+    it( 'Method onSubmit SHOULD do nothing WHEN validation is false', () => {
         // given
-        underTest.query = '';
-        
-        // when
-        underTest.onSubmit();
-
-        // then
-        expect( mockRouter.navigate ).not.toHaveBeenCalled();
-    } );
-
-    it( 'Method onSubmit SHOULD do nothing WHEN input query is null', () => {
-        // given
-        underTest.query = '';
-        
+        underTest.query = '  ';
+ 
         // when
         underTest.onSubmit();
 

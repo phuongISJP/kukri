@@ -10,17 +10,11 @@ declare var $: any;
 })
 export class HeaderComponent {
 
-    showSearchOverlay = false;
-
     constructor( @Inject( DOCUMENT ) private document: Document, private router: Router  ) {
     }
 
     public openSearch() {
         this.router.navigate( ['/dashboard/product-search'] );
-    }
-
-    public closeSearch() {
-        this.showSearchOverlay = false;
     }
 
     @HostListener( "window:scroll", [] )

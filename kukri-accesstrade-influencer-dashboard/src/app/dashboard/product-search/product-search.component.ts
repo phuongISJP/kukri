@@ -23,8 +23,12 @@ export class ProductSearchComponent {
     }
 
     onSubmit() {
-        if ( this.query && this.query.trim() ) {
+        if ( this.validateQuery() ) {
             this.router.navigate( ['/dashboard'], { queryParams: { query: this.query } });
         }
+    }
+
+    private validateQuery(): boolean {
+        return this.query ? this.query.trim().length > 0 : false;
     }
 }
