@@ -1,4 +1,4 @@
-import { slideInOutAnimation } from '../../shared/animations/index';
+import { fadeInOutAnimation } from '../../shared/animations/index';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
@@ -6,8 +6,8 @@ import { Location } from '@angular/common';
     selector: 'app-search',
     templateUrl: './product-search.component.html',
     styleUrls: ['./product-search.component.css'],
-    animations: [slideInOutAnimation],
-    host: { '[@slideInOutAnimation]': '' }
+    animations: [fadeInOutAnimation],
+    host: { '[@fadeInOutAnimation]': '' }
 })
 
 export class ProductSearchComponent {
