@@ -14,7 +14,7 @@ export class MockRouter {
 
 describe('ProductSearchComponent', () => {
     let underTest: ProductSearchComponent;
-    let mockLocation: MockLocation = new MockLocation();
+    const mockLocation: MockLocation = new MockLocation();
     let mockRouter: MockRouter = new MockRouter();
     beforeEach(() => {
 
@@ -32,7 +32,7 @@ describe('ProductSearchComponent', () => {
 
     beforeEach( inject( [Location, Router],
             (location: Location, router: Router) => {
-        underTest = new ProductSearchComponent(location, router, );
+        underTest = new ProductSearchComponent(location, router);
     } ) );
 
     it( 'Method back SHOULD move to the previous page WHEN called', () => {
@@ -46,9 +46,10 @@ describe('ProductSearchComponent', () => {
         expect( mockLocation.back ).toHaveBeenCalledWith();
         } );
 
-    it( 'Method onSubmit SHOULD navigate to search page WHEN validation is success', () => {
+    it( 'Method onSubmit SHOULD navigate to search page WHEN validation is successful', () => {
         // given
         underTest.query = 'searchkey';
+        spyOn( underTest, 'validateQuery' ).and.returnValue( true );
         
         // when
         underTest.onSubmit();
@@ -57,15 +58,49 @@ describe('ProductSearchComponent', () => {
         expect( mockRouter.navigate ).toHaveBeenCalledWith(  [ '/dashboard' ], Object({ queryParams: Object({ query: 'searchkey' }) }) );
     } );
 
-    it( 'Method onSubmit SHOULD do nothing WHEN validation is false', () => {
+    it( 'Method onSubmit SHOULD do nothing WHEN validation is fail', () => {
         // given
-        underTest.query = '  ';
+        underTest.query = '';
+        spyOn( underTest, 'validateQuery' ).and.returnValue( false );
  
         // when
         underTest.onSubmit();
 
         // then
         expect( mockRouter.navigate ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method validateQuery SHOULD return true WHEN input query is not empty', () => {
+        // given
+        underTest.query = 'searchkey';
+ 
+        // when
+        const actual = underTest.validateQuery();
+
+        // then
+        expect( actual ).toEqual( true );
+    } );
+
+    it( 'Method validateQuery SHOULD return false WHEN input query is null', () => {
+        // given
+        underTest.query = null;
+ 
+        // when
+        const actual = underTest.validateQuery();
+
+        // then
+        expect( actual ).toEqual( false );
+    } );
+
+    it( 'Method validateQuery SHOULD return true WHEN input query is contain space only', () => {
+        //given
+        underTest.query = '   ';
+ 
+        // when
+        const actual = underTest.validateQuery();
+
+        // then
+        expect( actual ).toEqual( false );
     } );
 
 });

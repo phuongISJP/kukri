@@ -28,7 +28,7 @@ export class ProductSearchComponent {
         }
     }
 
-    private validateQuery(): boolean {
+    validateQuery(): boolean {
         return this.query ? this.query.trim().length > 0 : false;
     }
 }
