@@ -33,7 +33,6 @@ describe('ProductSearchComponent', () => {
     beforeEach( inject( [Location, Router],
             (location: Location, router: Router) => {
         underTest = new ProductSearchComponent(location, router, );
-        localStorage.clear();
     } ) );
 
     it( 'Method back SHOULD move to the previous page WHEN called', () => {
