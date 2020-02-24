@@ -13,8 +13,7 @@ export class HomeComponent extends BaseComponent {
         super();
         this.router.events.pipe( filter( e => e instanceof Scroll ) ).subscribe(( e: any ) => {
             setTimeout(() => {
-                e.position ? this.viewportScroller.scrollToPosition( e.position )
-                           : this.viewportScroller.scrollToPosition( [0, 0] );
+                this.viewportScroller.scrollToPosition( e.position ? e.position : [0, 0] );
             });
         });
     }
