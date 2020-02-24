@@ -39,6 +39,6 @@ input[type="text"] {
   flex-basis: 10%;
 }
 
-.form-control:focus{
+.form-control:focus {
     box-shadow: none;
 }
