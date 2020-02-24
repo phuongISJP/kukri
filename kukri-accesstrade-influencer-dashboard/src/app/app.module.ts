@@ -20,8 +20,6 @@ import {
     LocalizationService,
     LocalStorageService,
 } from './shared/services';
-import {WINDOW_PROVIDERS} from './shared/services/common/window.service';
-import {SESSION_STORAGE_PROVIDERS} from './shared/services/common/session-storage.service';
 import { SignInModule } from './sign-in/sign-in.module';
 
 @NgModule( {
@@ -29,7 +27,7 @@ import { SignInModule } from './sign-in/sign-in.module';
         HttpClientModule,
         BrowserModule,
         BrowserAnimationsModule,
-        RouterModule.forRoot(routes, { useHash: true }),
+        RouterModule.forRoot(routes,{ useHash:true}),
         DashboardModule,
         SignInModule,
         TranslateModule.forRoot( {
@@ -57,9 +55,7 @@ import { SignInModule } from './sign-in/sign-in.module';
         ErrorLogService,
         TranslateService,
         LocalizationService,
-        LocalStorageService,
-        WINDOW_PROVIDERS,
-        SESSION_STORAGE_PROVIDERS
+        LocalStorageService
     ],
     bootstrap: [AppComponent]
 })
