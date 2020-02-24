@@ -22,7 +22,7 @@ export class ProductSearchComponent {
 
     onSubmit() {
         if ( this.validateQuery() ) {
-            this.router.navigate( ['/dashboard'], { queryParams: { query: this.query } });
+            this.router.navigate( ['/dashboard'], { queryParams: { query: this.query.trim() } });
         }
     }
 
