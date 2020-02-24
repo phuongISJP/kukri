@@ -1,4 +1,4 @@
-import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
+import { TestBed, inject } from '@angular/core/testing';
 
 import { ProductSearchComponent } from '../../app/dashboard/product-search/product-search.component';
 import { Router } from '@angular/router';
@@ -58,7 +58,7 @@ describe('ProductSearchComponent', () => {
         expect( mockRouter.navigate ).toHaveBeenCalledWith(  [ '/dashboard' ], Object({ queryParams: Object({ query: 'searchkey' }) }) );
     } );
 
-    it( 'Method onSubmit SHOULD do nothing WHEN validation is fail', () => {
+    it( 'Method onSubmit SHOULD do nothing WHEN validation is failed', () => {
         // given
         underTest.query = '';
         spyOn( underTest, 'validateQuery' ).and.returnValue( false );
@@ -92,7 +92,7 @@ describe('ProductSearchComponent', () => {
         expect( actual ).toEqual( false );
     } );
 
-    it( 'Method validateQuery SHOULD return true WHEN input query is contain space only', () => {
+    it( 'Method validateQuery SHOULD return true WHEN input query contains space only', () => {
         //given
         underTest.query = '   ';
  
