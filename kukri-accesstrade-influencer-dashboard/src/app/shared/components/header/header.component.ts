@@ -16,7 +16,7 @@ export class HeaderComponent {
     }
 
     public openSearch() {
-        this.router.navigate( ['/dashboard/search'] );
+        this.router.navigate( ['/dashboard/product-search'] );
     }
 
     public closeSearch() {

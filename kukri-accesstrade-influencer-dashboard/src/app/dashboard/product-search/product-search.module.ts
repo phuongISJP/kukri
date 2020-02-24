@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { SearchComponent } from './search.component';
+import { ProductSearchComponent } from './product-search.component';
 import { BaseModule } from '../../shared/modules';
 import { FormsModule } from '@angular/forms';
 
@@ -8,8 +8,8 @@ import { FormsModule } from '@angular/forms';
         BaseModule,
         FormsModule
     ],
-    declarations: [SearchComponent],
-    exports: [SearchComponent]
+    declarations: [ProductSearchComponent],
+    exports: [ProductSearchComponent]
 })
 
-export class SearchModule { }
+export class ProductSearchModule { }
