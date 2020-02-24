@@ -9,18 +9,15 @@ import { filter } from 'rxjs/operators';
 })
 
 export class HomeComponent extends BaseComponent {
-    constructor(private router: Router, private viewportScroller: ViewportScroller) {
+    constructor( private router: Router, private viewportScroller: ViewportScroller ) {
         super();
-        this.router.events.pipe(filter(e => e instanceof Scroll)).subscribe((e: any) => {
-          setTimeout(() => {
-            if (e.position) {
-              this.viewportScroller.scrollToPosition(e.position);
-            } else {
-              this.viewportScroller.scrollToPosition([0, 0]);
-            }
-          });
+        this.router.events.pipe( filter( e => e instanceof Scroll ) ).subscribe(( e: any ) => {
+            setTimeout(() => {
+                e.position ? this.viewportScroller.scrollToPosition( e.position )
+                           : this.viewportScroller.scrollToPosition( [0, 0] );
+            });
         });
-      }
+    }
     ngOnInit() {
         this.showLoader();
         setTimeout(() => this.hideLoader(), 1000 );

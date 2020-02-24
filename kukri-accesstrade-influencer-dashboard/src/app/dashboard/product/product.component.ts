@@ -19,4 +19,8 @@ export class ProductComponent implements OnInit {
 
     ngOnInit() {
     }
+
+    back() {
+        this.location.back();
+    }
 }
