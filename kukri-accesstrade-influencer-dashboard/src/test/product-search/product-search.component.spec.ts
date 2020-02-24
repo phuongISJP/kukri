@@ -44,8 +44,8 @@ describe('ProductSearchComponent', () => {
         underTest.back();
 
         // then
-        expect('/context.html').toBe( location.pathname );
-    } );
+        expect( mockLocation.back ).toHaveBeenCalledWith();
+        } );
 
     it( 'Method onSubmit SHOULD navigate to search page WHEN input query is not empty', () => {
         // given
@@ -55,7 +55,7 @@ describe('ProductSearchComponent', () => {
         underTest.onSubmit();
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith(  [ '/dashboard' ], Object({ queryParams: Object({ name: 'searchkey' }) }) );
+        expect( mockRouter.navigate ).toHaveBeenCalledWith(  [ '/dashboard' ], Object({ queryParams: Object({ query: 'searchkey' }) }) );
     } );
 
     it( 'Method onSubmit SHOULD do nothing WHEN input query is empty', () => {
@@ -69,15 +69,15 @@ describe('ProductSearchComponent', () => {
         expect( mockRouter.navigate ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method onChange SHOULD set query WHEN called', () => {
+    it( 'Method onSubmit SHOULD do nothing WHEN input query is null', () => {
         // given
-        const mockedEvent = { target: { value: "searchKey", } }
-
+        underTest.query = '';
+        
         // when
-        underTest.onChange(mockedEvent);
+        underTest.onSubmit();
 
         // then
-        expect( underTest.query ).toEqual( 'searchKey' );
+        expect( mockRouter.navigate ).not.toHaveBeenCalled();
     } );
 
 });

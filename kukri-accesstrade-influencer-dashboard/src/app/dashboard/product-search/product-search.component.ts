@@ -9,29 +9,22 @@ import { Location } from '@angular/common';
     templateUrl: './product-search.component.html',
     styleUrls: ['./product-search.component.css'],
     animations: [slideInOutAnimation],
-    host: { '[@slideInOutAnimation]': '' 
-        }
+    host: { '[@slideInOutAnimation]': '' }
 })
-export class ProductSearchComponent implements OnInit {
-    
-    query : string;
-    public constructor( private location: Location, private router: Router  ) {
-    }
 
-    ngOnInit() {
-    }
+export class ProductSearchComponent {
+
+    query: string;
+
+    public constructor( private location: Location, private router: Router ) { }
 
     public back() {
         this.location.back();
     }
 
-    onChange( event: any ) {
-        this.query = event.target.value;
-    }
-
     onSubmit() {
-        if ( this.query.trim() ) {
-            this.router.navigate( ['/dashboard'], { queryParams: { name: this.query } });
+        if ( this.query && this.query.trim() ) {
+            this.router.navigate( ['/dashboard'], { queryParams: { query: this.query } });
         }
     }
 }

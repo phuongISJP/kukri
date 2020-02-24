@@ -3,29 +3,27 @@
     margin: 100px auto;
     margin-top: 20px;
 }
-#cover
-{
+
+#cover {
     background-color: #f0f0f0;
     border-radius: 80px;
 }
 
-input, button
-{
+input, button {
     padding: 0;
     margin: 0;
     border: 0;
     background-color: transparent;
 }
-button
-{
+
+button {
     position: relative;
     display: block;
     width: 60px;
     height: 40px;
 }
 
-input[type="text"]
-{
+input[type="text"] {
     margin-left:50px;
     width: 100%;
     height: 40px;
@@ -37,15 +35,10 @@ input[type="text"]
     letter-spacing: 0.05em; 
 }
 
-.fb-10 {
+.fb-10-percent {
   flex-basis: 10%;
-}
-
-.pr-20 {
-  padding-right: 20%;
 }
 
 .form-control:focus{
     box-shadow: none;
 }
-
