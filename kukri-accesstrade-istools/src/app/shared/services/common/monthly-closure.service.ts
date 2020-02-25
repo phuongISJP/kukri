@@ -8,13 +8,13 @@ import { ClosureTargetMonth } from '../../models';
  */
 @Injectable()
 export class MonthlyClosureService {
-    constructor( private apiService: ApiService) { }
+    constructor( private apiService: ApiService ) { }
 
     /**
     * Gets target months from Gurkha API.
     * @returns {Observable<ClosureTargetMonth[]>}
     */
     getClosedMonths(): Observable<ClosureTargetMonth[]> {
-        return this.apiService.getData('/v1/staff/monthly-closure/closed-months');
+        return this.apiService.getData( '/v1/staff/monthly-closure/closed-months' );
     }
 }

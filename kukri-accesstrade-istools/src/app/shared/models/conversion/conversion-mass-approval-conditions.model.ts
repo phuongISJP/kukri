@@ -1,4 +1,4 @@
-import { conversionStatus, conversionIdType } from '../../constants';
+import { conversionStatus, updateIdType } from '../../constants';
 export class ConversionMassApprovalConditions {
     public selectedCampaignId: number;
     public selectedCampaignName: string;
@@ -9,6 +9,6 @@ export class ConversionMassApprovalConditions {
 
     constructor() {
         this.selectedConversionStatus = conversionStatus.approved;
-        this.selectedConversionIdType = conversionIdType.conversionId;
+        this.selectedConversionIdType = updateIdType.conversionId;
     }
 }

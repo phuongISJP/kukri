@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { CampaignService, ApiService, Item } from '../../../../app';
+import { CampaignService, ApiService } from '../../../../app';
 import { Observable, of } from 'rxjs';
 import { ResponseOptions } from "@angular/http";
 
@@ -103,19 +103,4 @@ describe('CampaignService Test', () => {
           expect(value.toString()).toBe(expected);
       });
   });
-
-  it('Method getAllCampaignNameAndIds SHOULD return correct data WHEN called', () => {
-      // given
-      let countryCode = 'ID';
-      const expected: Item[] = [{ value: 1, name: "campaignName 1" }];
-      spyOn(mockApiService, 'getData').and.returnValue(of(expected));
-      // when
-      let actual = underTest.getAllCampaignNameAndIds(countryCode);
-
-      // then
-      expect(mockApiService.getData).toHaveBeenCalledWith('/v1/staff/campaigns/all-names-ids?countryCode=ID')
-      actual.subscribe(value => {
-          expect(value).toBe(expected);
-        });
-    });
 });

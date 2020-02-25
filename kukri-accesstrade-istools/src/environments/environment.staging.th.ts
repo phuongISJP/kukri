@@ -1,7 +1,7 @@
 export const env = {
     isProduction: false,
     apiUrl: 'https://gurkha-staging.accesstrade.in.th',
-    updateStaffEmailUrl: 'http://st-istools-th.asean-accesstrade.net/istools-th/s/account-setting',
+    istoolsUrl: 'http://st-istools-th.asean-accesstrade.net/istools-th',
     countryCode: 'TH',
     isCountrySelectionEnabled: false,
     defaultSelectedCountryCode: ''

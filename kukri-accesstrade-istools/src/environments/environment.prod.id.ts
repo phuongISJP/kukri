@@ -1,7 +1,7 @@
 export const env = {
     isProduction: true,
     apiUrl: 'https://gurkha.accesstrade.co.id',
-    updateStaffEmailUrl: 'https://istools.accesstrade.co.id/s/account-setting',
+    istoolsUrl: 'https://istools.accesstrade.co.id',
     countryCode: 'ID',
     isCountrySelectionEnabled: true,
     defaultSelectedCountryCode: 'ID'

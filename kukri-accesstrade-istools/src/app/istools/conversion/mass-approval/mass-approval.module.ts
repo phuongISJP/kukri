@@ -1,15 +1,15 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { SingleAutocompleteModule, BaseModule, MultilineNumberValidatorModule } from '../../../shared/modules';
+import { BaseModule, MultilineNumberValidatorModule, SingleAutocompleteModule } from '../../../shared/modules';
 import { MassApprovalComponent } from './mass-approval.component';
 @NgModule( {
     imports: [
         BaseModule,
         FormsModule,
-        SingleAutocompleteModule,
-        MultilineNumberValidatorModule],
+        MultilineNumberValidatorModule,
+        SingleAutocompleteModule],
     providers: [],
     declarations: [MassApprovalComponent]
-})
+} )
 
 export class MassApprovalModule { }

@@ -4,8 +4,7 @@ import {
     campaignNamePath,
     campaignPath,
     campaignStatusesPath,
-    campaignTypesPath,
-    campaignsAllNameAndIdsPath
+    campaignTypesPath
 } from "../../constants/";
 import { HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from "rxjs";
@@ -53,16 +52,6 @@ export class CampaignService {
      */
     getCampaignStatuses(): Observable<Item[]> {
         return this.apiService.getData( campaignStatusesPath );
-    }
-
-    /**
-     * Get campaigns from Gurkha API
-     * @returns {Observable<Item[]>}
-     */
-    getAllCampaignNameAndIds(countryCode: string): Observable<Item[]> {
-        let parameters: string[] = [
-            `countryCode=${countryCode}`];
-        return this.apiService.getData(campaignsAllNameAndIdsPath + `?${parameters.join(apiParamSeparator)}`);
     }
 
     private createErrorResponse( errorMessage: string ): HttpResponse<any> {

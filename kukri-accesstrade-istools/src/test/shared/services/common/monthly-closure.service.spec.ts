@@ -1,41 +1,41 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { MonthlyClosureService, ApiService, ClosureTargetMonth } from '../../../../app';
+import { ApiService, ClosureTargetMonth, MonthlyClosureService } from '../../../../app';
 import { Observable, of } from 'rxjs';
 
 export class MockApiService {
-	getData(path: string): Observable<any> {
-		return of(path);
-	}
+    getData( path: string ): Observable<any> {
+        return of( path );
+    }
 }
 
-describe('MonthlyClosureService Test', () => {
-	let underTest: MonthlyClosureService;
-	let mockApiService = new MockApiService();
+describe( 'MonthlyClosureService Test', () => {
+    let underTest: MonthlyClosureService;
+    let mockApiService = new MockApiService();
 
-	beforeEach(() => {
-		TestBed.configureTestingModule({
-			providers: [MonthlyClosureService,
-				{ provide: ApiService, useValue: mockApiService }]
-		});
-	});
+    beforeEach( () => {
+        TestBed.configureTestingModule( {
+            providers: [MonthlyClosureService,
+                { provide: ApiService, useValue: mockApiService }]
+        } );
+    } );
 
-	beforeEach(inject([MonthlyClosureService], (
-		monthlyClosureService: MonthlyClosureService) => {
-		underTest = monthlyClosureService;
-	}));
+    beforeEach( inject( [MonthlyClosureService], (
+        monthlyClosureService: MonthlyClosureService ) => {
+        underTest = monthlyClosureService;
+    } ) );
 
-	it('Method getClosedMonths SHOULD return correct closedMonths WHEN it called', () => {
-		// given
-		const expected: ClosureTargetMonth[] = [{ countryCode: "ID", targetMonth: "2019-01" }, { countryCode: "MY", targetMonth: "2019-06" }];
-		spyOn(mockApiService, 'getData').and.returnValue(of(expected));
+    it( 'Method getClosedMonths SHOULD return correct closedMonths WHEN called', () => {
+        // given
+        const expected: ClosureTargetMonth[] = [{ countryCode: "ID", targetMonth: "2019-01" }, { countryCode: "MY", targetMonth: "2019-06" }];
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
-		// when
-		let actual = underTest.getClosedMonths();
+        // when
+        let actual = underTest.getClosedMonths();
 
-		// then
-		expect(mockApiService.getData).toHaveBeenCalledWith('/v1/staff/monthly-closure/closed-months');
-		actual.subscribe(value => {
-			expect(value).toBe(expected);
-		});
-	});
-});
+        // then
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/staff/monthly-closure/closed-months' );
+        actual.subscribe( value => {
+            expect( value ).toBe( expected );
+        } );
+    } );
+} );
