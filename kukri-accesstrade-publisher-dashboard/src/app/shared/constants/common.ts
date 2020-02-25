@@ -19,6 +19,7 @@ export const defaultLanguageByCountryCode: Item[] = [
 ];
 export const languageCodeSeparator: string = '-';
 export const agencyIdParam: string = 'agency_id';
+export const utmSource = 'utm_source';
 
 export module countryCodes {
     export const thailand: string = "TH";

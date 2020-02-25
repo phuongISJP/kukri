@@ -217,6 +217,7 @@ describe( 'SignUpComponent Test', () => {
         account.agencyId = underTest.getAgencyId();
         account.countryCode = underTest.selectedCountryCode;
         account.token = 'token';
+        account.utmSource = underTest.getUtmSource();
 
         //when
         underTest.signUpCorporation();
@@ -247,6 +248,7 @@ describe( 'SignUpComponent Test', () => {
         account.agencyId = underTest.getAgencyId();
         account.countryCode = underTest.selectedCountryCode;
         account.token = 'token';
+        account.utmSource = underTest.getUtmSource();
 
         //when
         underTest.signUpCorporation();
@@ -278,6 +280,7 @@ describe( 'SignUpComponent Test', () => {
         account.agencyId = underTest.getAgencyId();
         account.countryCode = underTest.selectedCountryCode;
         account.token = 'token';
+        account.utmSource = underTest.getUtmSource();
 
         //when
         underTest.signUpIndividual();
@@ -307,6 +310,7 @@ describe( 'SignUpComponent Test', () => {
         account.agencyId = underTest.getAgencyId();
         account.countryCode = underTest.selectedCountryCode;
         account.token = 'token';
+        account.utmSource = underTest.getUtmSource();
 
         //when
         underTest.signUpIndividual();
@@ -630,6 +634,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.siteUrlScheme = 'siteUrlScheme';
         spyOn( mockStringService, 'hashMd5' ).and.returnValue( 'password' );
         spyOn( underTest, 'getAgencyId' ).and.returnValue( 'agencyId' );
+        spyOn( underTest, 'getUtmSource' ).and.returnValue( 'utmSource' );
     }
 
     function setUpSignUpIndividual() {
@@ -641,6 +646,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.siteUrlScheme = 'siteUrlScheme';
         spyOn( mockStringService, 'hashMd5' ).and.returnValue( 'password' );
         spyOn( underTest, 'getAgencyId' ).and.returnValue( 'agencyId' );
+        spyOn( underTest, 'getUtmSource' ).and.returnValue( 'utmSource' );
     }
 });
 
