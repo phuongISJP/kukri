@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { HomeModule } from './home/home.module'
 import { ProductModule } from './product/product.module'
-
+import { PageNotFoundModule } from './page-not-found/page-not-found.module'
 import { DashboardComponent } from './dashboard.component';
 import { ToBeDoneComponent } from './to-be-done.component'
 import {
@@ -20,7 +20,8 @@ import { ProductComponent } from './product/product.component';
     imports: [
         BaseModule,
         HomeModule,
-        ProductModule
+        ProductModule,
+        PageNotFoundModule
     ],
     providers: [GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, StringService],
     declarations: [DashboardComponent, ToBeDoneComponent],
