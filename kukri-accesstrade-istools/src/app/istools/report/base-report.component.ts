@@ -403,7 +403,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
 
     showDownloadConfirmationPopup( conditions: C ) {
         this.conditions = conditions;
-        this.emailService.findLoginStaffEmail().subscribe(
+        this.emailService.findStaffEmail().subscribe(
             ( email: string ) => {
                 if ( email ) {
                     this.email = email;

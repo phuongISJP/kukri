@@ -65,7 +65,7 @@ class MockPublisherAgencyService {
 };
 
 class MockEmailService {
-    findLoginStaffEmail():
+    findStaffEmail():
         Observable<String> { return null};
 };
 
@@ -298,7 +298,7 @@ describe( 'CampaignReportComponent Test', () => {
     it( "Method showDownloadConfirmationPopup SHOULD set correct download confirmation popup WHEN valid email exists", () => {
         // given
         const email = 'email';
-        spyOn( mockEmailService, 'findLoginStaffEmail' ).and.returnValue( of( email ) );
+        spyOn( mockEmailService, 'findStaffEmail' ).and.returnValue( of( email ) );
         spyOn( underTest, 'setDownloadConfirmationPopupConfiguration' ).and.stub();
 
         // when
@@ -311,7 +311,7 @@ describe( 'CampaignReportComponent Test', () => {
 
     it( "Method showDownloadConfirmationPopup SHOULD set call email update confirmation popup WHEN no valid email exists", () => {
         // given
-        spyOn( mockEmailService, 'findLoginStaffEmail' ).and.returnValue( of( null ) );
+        spyOn( mockEmailService, 'findStaffEmail' ).and.returnValue( of( null ) );
         spyOn( underTest, 'setEmailUpdatePopupConfiguration' ).and.stub();
 
         // when
@@ -319,7 +319,7 @@ describe( 'CampaignReportComponent Test', () => {
 
         // then
         expect( underTest.email ).toBeUndefined();
-        expect( mockEmailService.findLoginStaffEmail ).toHaveBeenCalled();
+        expect( mockEmailService.findStaffEmail ).toHaveBeenCalled();
         expect( underTest.setEmailUpdatePopupConfiguration ).toHaveBeenCalled();
     });
 

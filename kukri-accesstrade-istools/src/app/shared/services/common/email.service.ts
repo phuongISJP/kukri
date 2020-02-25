@@ -10,7 +10,7 @@ export class EmailService {
     constructor( private apiService: ApiService ) {
     }
 
-    findLoginStaffEmail(): Observable<string> {
+    findStaffEmail(): Observable<string> {
         return this.apiService.getPlainText( '/v1/staff/email' );
     } 
 }

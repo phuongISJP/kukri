@@ -25,13 +25,13 @@ describe('EmailService Test', () => {
       underTest = emailService;
   }));
 
-  it('Method findLoginStaffEmail SHOULD return correct data WHEN called', () => {
+  it('Method findStaffEmail SHOULD return correct data WHEN called', () => {
       // given
       const expected:string = 'email';
       spyOn( mockApiService, 'getPlainText' ).and.returnValue( of( expected ) );
 
       // when
-      let actual = underTest.findLoginStaffEmail();
+      let actual = underTest.findStaffEmail();
 
       // then
       actual.subscribe(
