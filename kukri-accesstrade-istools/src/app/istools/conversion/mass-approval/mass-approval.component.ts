@@ -3,8 +3,8 @@ import * as moment from 'moment';
 import {
     CampaignService,
     CountryService,
-    ConversionService,
     LocalizationService,
+    MassApprovalService,
     MomentService,
     MonthlyClosureService,
     StaffAccountService
@@ -53,7 +53,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         protected momentService: MomentService,
         protected monthlyClosureService: MonthlyClosureService,
         protected staffAccountService: StaffAccountService,
-        private conversionService: ConversionService,
+        private massApprovalService: MassApprovalService,
         private localizationService: LocalizationService
     ) { super( campaignService, countryService, momentService, monthlyClosureService, staffAccountService ); }
 
@@ -70,7 +70,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
     confirmUpdateProcess( isConfirmed: boolean ) {
         if ( isConfirmed ) {
             this.isShowUpdateConfirmPopup = false;
-            this.conversionService.updateConversionStatus( this.conditions ).subscribe(
+            this.massApprovalService.updateConversionStatus( this.conditions ).subscribe(
                 success => {
                     this.setUpdateSuccessPopupConfiguration();
                 },

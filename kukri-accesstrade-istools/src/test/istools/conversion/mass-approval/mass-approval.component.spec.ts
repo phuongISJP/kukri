@@ -3,8 +3,8 @@ import { Observable, of, throwError } from 'rxjs'
 import { env } from "../../../../environments/environment";
 import {
     CampaignService,
-    ConversionService,
     CountryService,
+    ConversionMassApprovalConditions,
     conversionPopupActionsButtonClass,
     conversionPopupActionsButtonName,
     conversionPopupTitleOptions,
@@ -12,10 +12,10 @@ import {
     conversionUpdateMessages,
     defaultPopupActionsButtonName,
     LocalizationService,
+    MassApprovalService,
     MonthlyClosureService,
     MomentService,
-    StaffAccountService,
-    ConversionMassApprovalConditions
+    StaffAccountService
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 import { MassApprovalComponent } from 'src/app/istools/conversion/mass-approval/mass-approval.component';
@@ -23,7 +23,7 @@ import { MassApprovalComponent } from 'src/app/istools/conversion/mass-approval/
 class MockCampaignService {
 };
 
-class MockConversionService {
+class MockMassApprovalService {
     updateConversionStatus( conditions: ConversionMassApprovalConditions ): Observable<any> {
         return null;
     }
@@ -40,8 +40,6 @@ class MockLocalizationService {
 class MockMomentService {
     getDateToday() {
     }
-    formatDate() {
-    }
 };
 
 class MockMonthlyClosureService {
@@ -56,38 +54,38 @@ class MockStaffAccountService {
 describe( 'MassApprovalComponent Test', () => {
     let underTest: MassApprovalComponent;
     const mockCampaignService = new MockCampaignService();
-    const mockConversionService = new MockConversionService();
     const mockCountryService = new MockCountryService();
-    const mockLocalizationService = new MockLocalizationService();
     const mockMomentService = new MockMomentService();
     const mockMonthlyClosureService = new MockMonthlyClosureService();
     const mockStaffAccountService = new MockStaffAccountService();
+    const mockMassApprovalService = new MockMassApprovalService();
+    const mockLocalizationService = new MockLocalizationService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: CampaignService, useValue: mockCampaignService },
-                { provide: ConversionService, useValue: mockConversionService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: MonthlyClosureService, useValue: mockMonthlyClosureService },
                 { provide: StaffAccountService, useValue: mockStaffAccountService },
+                { provide: MassApprovalService, useValue: mockMassApprovalService },
+                { provide: LocalizationService, useValue: mockLocalizationService },
             ]
         } );
     } );
 
-    beforeEach( inject( [CampaignService, ConversionService, CountryService, LocalizationService,
-        MomentService, MonthlyClosureService, StaffAccountService],
+    beforeEach( inject( [CampaignService, CountryService, MomentService,
+        MonthlyClosureService, StaffAccountService, MassApprovalService, LocalizationService],
         ( campaignService: CampaignService,
-            conversionService: ConversionService,
             countryService: CountryService,
-            localizationService: LocalizationService,
             momentService: MomentService,
             monthlyClosureService: MonthlyClosureService,
-            staffAccountService: StaffAccountService ) => {
+            staffAccountService: StaffAccountService,
+            massApprovalService: MassApprovalService,
+            localizationService: LocalizationService ) => {
             underTest = new MassApprovalComponent( campaignService, countryService, momentService,
-                monthlyClosureService, staffAccountService, conversionService, localizationService );
+                monthlyClosureService, staffAccountService, massApprovalService, localizationService );
         } ) );
 
     it( 'Method ngOnInit SHOULD call methods correctly WHEN isCountrySelectionEnabled is True', () => {
@@ -129,7 +127,7 @@ describe( 'MassApprovalComponent Test', () => {
 
     it( 'Method confirmUpdateProcess SHOULD call setUpdateSuccessPopupConfiguration method WHEN variation is true and success update', () => {
         // given
-        spyOn( mockConversionService, 'updateConversionStatus' ).and.returnValue( of( 'update result' ) );
+        spyOn( mockMassApprovalService, 'updateConversionStatus' ).and.returnValue( of( 'update result' ) );
         spyOn( underTest, 'setUpdateSuccessPopupConfiguration' ).and.stub();
         spyOn( underTest, 'setUpdateFailPopupConfiguration' ).and.stub();
 
@@ -137,14 +135,14 @@ describe( 'MassApprovalComponent Test', () => {
         underTest.confirmUpdateProcess( true );
 
         // then
-        expect( mockConversionService.updateConversionStatus ).toHaveBeenCalledWith( underTest.conditions );
+        expect( mockMassApprovalService.updateConversionStatus ).toHaveBeenCalledWith( underTest.conditions );
         expect( underTest.setUpdateSuccessPopupConfiguration ).toHaveBeenCalled();
         expect( underTest.setUpdateFailPopupConfiguration ).not.toHaveBeenCalled();
     } );
 
     it( 'Method confirmUpdateProcess SHOULD call setUpdateFailPopupConfiguration method WHEN variation is true and error occurs', () => {
         // given
-        spyOn( mockConversionService, 'updateConversionStatus' ).and.returnValue( throwError( new Error() ) );
+        spyOn( mockMassApprovalService, 'updateConversionStatus' ).and.returnValue( throwError( new Error() ) );
         spyOn( underTest, 'setUpdateSuccessPopupConfiguration' ).and.stub();
         spyOn( underTest, 'setUpdateFailPopupConfiguration' ).and.stub();
 
@@ -152,14 +150,14 @@ describe( 'MassApprovalComponent Test', () => {
         underTest.confirmUpdateProcess( true );
 
         // then
-        expect( mockConversionService.updateConversionStatus ).toHaveBeenCalledWith( underTest.conditions );
+        expect( mockMassApprovalService.updateConversionStatus ).toHaveBeenCalledWith( underTest.conditions );
         expect( underTest.setUpdateSuccessPopupConfiguration ).not.toHaveBeenCalled();
         expect( underTest.setUpdateFailPopupConfiguration ).toHaveBeenCalled();
     } );
 
     it( 'Method confirmUpdateProcess SHOULD not call any methods WHEN variation is false', () => {
         // given
-        spyOn( mockConversionService, 'updateConversionStatus' ).and.returnValue( of( 'update result' ) );
+        spyOn( mockMassApprovalService, 'updateConversionStatus' ).and.returnValue( of( 'update result' ) );
         spyOn( underTest, 'setUpdateSuccessPopupConfiguration' ).and.stub();
         spyOn( underTest, 'setUpdateFailPopupConfiguration' ).and.stub();
 
@@ -167,7 +165,7 @@ describe( 'MassApprovalComponent Test', () => {
         underTest.confirmUpdateProcess( false );
 
         // then
-        expect( mockConversionService.updateConversionStatus ).not.toHaveBeenCalled();
+        expect( mockMassApprovalService.updateConversionStatus ).not.toHaveBeenCalled();
         expect( underTest.setUpdateSuccessPopupConfiguration ).not.toHaveBeenCalled();
         expect( underTest.setUpdateFailPopupConfiguration ).not.toHaveBeenCalled();
     } );
