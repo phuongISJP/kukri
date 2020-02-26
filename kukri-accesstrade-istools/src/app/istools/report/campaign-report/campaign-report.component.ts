@@ -85,13 +85,17 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
         this.loadCampaignTypes();
         this.loadCampaignStatuses();
     }
-    
+
     downloadReport(): void {
-        this.loadReport( this.callShowDownloadConfirmationPopup );
+        this.showDownloadConfirmationPopup( this.getConditions() );
     }
 
     showReport(): void {
         this.loadReport( this.callDrawTable );
+    }
+
+    getConditions(): CampaignReportConditions {
+        return this.conditions;
     }
 
     loadReport( doNext ): void {

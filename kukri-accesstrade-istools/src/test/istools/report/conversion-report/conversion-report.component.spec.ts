@@ -679,7 +679,7 @@ describe( 'ConversionReportComponent Test', () => {
         expect( spyExport );
     } );
 
-    it( 'Method downloadReport SHOULD call loadReport WHEN it called', () => {
+    it( 'Method downloadReport SHOULD call showDownloadConfirmationPopup WHEN it called', () => {
         // give
         spyOn( underTest, 'showDownloadConfirmationPopup' ).and.stub();
 

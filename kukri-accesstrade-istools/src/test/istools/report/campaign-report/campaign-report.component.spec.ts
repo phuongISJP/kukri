@@ -500,17 +500,16 @@ describe('CampaignReportComponent Test', () => {
           exportFileLocalizationNames.campaignReport );
       expect( underTest.summary.campaignId ).toBe( 'TOTAL:' );
   });
-  
-  it( 'Method downloadReport SHOULD call loadReport WHEN it called', () => {
+
+  it( 'Method downloadReport SHOULD call showDownloadConfirmationPopup WHEN it called', () => {
       // give
-      spyOn( underTest, 'loadReport' ).and.stub();
       spyOn( underTest, 'showDownloadConfirmationPopup' ).and.stub();
 
       // when
       underTest.downloadReport();
 
       // then
-      expect( underTest.loadReport ).toHaveBeenCalledWith( underTest.callShowDownloadConfirmationPopup );
+      expect( underTest.showDownloadConfirmationPopup ).toHaveBeenCalledWith( underTest.getConditions() );
   });
 
   it( 'Method showReport SHOULD call loadReport WHEN it called', () => {
