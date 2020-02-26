@@ -3,7 +3,7 @@ export class ConversionMassApprovalUpdate {
     public readonly campaignName: string;
     public readonly status: string;
     public readonly confirmationDate: string;
-    public conversionIds: string[];
+    public conversionIds: number[];
     public transactionIds: string[];
 
     constructor( campaignId: number, campaignName: string, status: string, confirmationDate: string) {

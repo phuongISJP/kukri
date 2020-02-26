@@ -42,9 +42,8 @@ describe( 'MassApprovalService Test', () => {
         conditions.selectedConfirmationDate = '2020-02-17';
         conditions.selectedConversionIdType = updateIdType.conversionId;
         conditions.ids = '1\n2\n3';
-
         const conversionMassApprovalUpdate = new ConversionMassApprovalUpdate( 1, 'campaign name', 'APPROVED', '2020-02-17' );
-    
+
         spyOn( underTest, 'createConversionMassApprovalUpdate' ).and.returnValue( conversionMassApprovalUpdate );
         spyOn( underTest, 'createMultipleIdsParameter' ).and.stub();
         spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
@@ -53,7 +52,7 @@ describe( 'MassApprovalService Test', () => {
         let actual = underTest.updateConversionStatus( conditions );
 
         // then
-        expect( underTest.createConversionMassApprovalUpdate ).toHaveBeenCalledWith(conditions);
+        expect( underTest.createConversionMassApprovalUpdate ).toHaveBeenCalledWith( conditions );
         expect( underTest.createMultipleIdsParameter ).toHaveBeenCalledWith( updateIdType.conversionId, conditions.ids, conversionMassApprovalUpdate );
         expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url, conversionMassApprovalUpdate );
         actual.subscribe( value => {
@@ -66,16 +65,17 @@ describe( 'MassApprovalService Test', () => {
         const idType = updateIdType.conversionId;
         const ids = '1\n2\n3';
         const conversionMassApprovalUpdate = new ConversionMassApprovalUpdate( 1, 'campaign name', 'APPROVED', '2020-02-17' );
-        const expectedParameters: string[] = ['1', '2', '3'];
+        const conversionIds: number[] = [1, 2, 3];
+        const formattedIds: string[] = ['1', '2', '3'];
+        spyOn( underTest, 'convertConversionIdsFormat' ).and.returnValue( conversionIds );
 
         // when
         underTest.createMultipleIdsParameter( idType, ids, conversionMassApprovalUpdate );
 
         // then
+        expect( underTest.convertConversionIdsFormat ).toHaveBeenCalledWith( formattedIds );
         expect( conversionMassApprovalUpdate.conversionIds.length ).toBe( 3 );
-        expect( conversionMassApprovalUpdate.conversionIds[1] ).toEqual( expectedParameters[1] );
-        expect( conversionMassApprovalUpdate.conversionIds[2] ).toEqual( expectedParameters[2] );
-        expect( conversionMassApprovalUpdate.conversionIds[3] ).toEqual( expectedParameters[3] );
+        expect( conversionMassApprovalUpdate.conversionIds ).toEqual( conversionIds );
         expect( conversionMassApprovalUpdate.transactionIds.length ).toBe( 0 );
     } );
 
@@ -85,6 +85,7 @@ describe( 'MassApprovalService Test', () => {
         const ids = '1\n2\n3';
         const conversionMassApprovalUpdate = new ConversionMassApprovalUpdate( 1, 'campaign name', 'APPROVED', '2020-02-17' );
         const expectedParameters: string[] = ['1', '2', '3'];
+        spyOn( underTest, 'convertConversionIdsFormat' ).and.stub();
 
         // when
         underTest.createMultipleIdsParameter( idType, ids, conversionMassApprovalUpdate );
@@ -95,5 +96,6 @@ describe( 'MassApprovalService Test', () => {
         expect( conversionMassApprovalUpdate.transactionIds[2] ).toEqual( expectedParameters[2] );
         expect( conversionMassApprovalUpdate.transactionIds[3] ).toEqual( expectedParameters[3] );
         expect( conversionMassApprovalUpdate.conversionIds.length ).toBe( 0 );
+        expect( underTest.convertConversionIdsFormat ).not.toHaveBeenCalled();
     } );
 } );

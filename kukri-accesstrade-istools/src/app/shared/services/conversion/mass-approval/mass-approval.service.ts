@@ -33,13 +33,20 @@ export class MassApprovalService {
 
         if ( ids && ids.length > 0 ) {
             if ( idType == updateIdType.conversionId ) {
-                conversionMassApprovalUpdate.conversionIds = formattedIds;
+                conversionMassApprovalUpdate.conversionIds = this.convertConversionIdsFormat(formattedIds);
                 conversionMassApprovalUpdate.transactionIds = [];
+                console.log( "conversionIds : ", conversionMassApprovalUpdate.conversionIds );
             } else {
                 conversionMassApprovalUpdate.transactionIds = formattedIds;
                 conversionMassApprovalUpdate.conversionIds = [];
             }
         }
+    }
+
+    convertConversionIdsFormat( conversionIds: string[] ): number[] {
+        return conversionIds.map( function ( i ) {
+            return parseInt( i, 10 );
+        } )
     }
 
     createConversionMassApprovalUpdate( conditions: ConversionMassApprovalConditions ): ConversionMassApprovalUpdate {
