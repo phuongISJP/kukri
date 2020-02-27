@@ -6,7 +6,8 @@ import {
     SCHEME_HTTP,
     SCHEME_HTTPS,
     termsOfServiceUrl,
-    reCaptchaScriptId
+    reCaptchaScriptId,
+    utmSource
 } from '../shared/constants';
 import {
     Country,
@@ -53,6 +54,7 @@ export class SignUpComponent {
     isFullSiteUrlValid: boolean = false;
     showPassword: boolean;
     isShowAllCountries: boolean = true;
+    utmSource: string = '';
 
     constructor( private router: Router,
                  private route: ActivatedRoute,
@@ -103,6 +105,7 @@ export class SignUpComponent {
             account.agencyId = this.getAgencyId();
             account.countryCode = this.selectedCountryCode;
             account.token = token;
+            account.utmSource = this.getUtmSource();
 
             this.authService.signUpCorporation( account ).subscribe(
                 ( isSignedUp: boolean ) => {
@@ -129,6 +132,7 @@ export class SignUpComponent {
             account.agencyId = this.getAgencyId();
             account.countryCode = this.selectedCountryCode;
             account.token = token;
+            account.utmSource = this.getUtmSource();
 
             this.authService.signUpIndividual( account ).subscribe(
                 ( isSignedUp: boolean ) => {
@@ -282,5 +286,9 @@ export class SignUpComponent {
             s.id = scriptId;
             this.renderer2.appendChild(document.body, s);
         }
+    }
+    
+    getUtmSource(): string {
+        return this.route.snapshot.queryParams[ utmSource ];
     }
 }
