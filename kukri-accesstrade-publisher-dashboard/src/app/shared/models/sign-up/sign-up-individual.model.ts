@@ -6,6 +6,8 @@ export class SignUpIndividual {
     public password: string = '';
     public agencyId: string;
     public countryCode: string;
+    public token: string = '';
+    public utmSource: string = '';
 
     constructor(
     ) { }

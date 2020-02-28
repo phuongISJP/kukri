@@ -568,7 +568,7 @@
   "About Us": "会社情報",
   "Failed to show information.": "情報を表示できませんでした。",
 
-  "Welcome to join us!": "ようこそ！",
+  "Welcome!": "ようこそ！",
   "The largest affiliate platform in Japan & Southeast Asia": "日本と東南アジア最大のアフィリエイトプラットフォーム",
   "Get started": "今すぐ始める",
 
@@ -596,6 +596,8 @@
   "SOCIAL_NETWORK": "ソーシャルネットワーク",
   "PORTAL": "ポータル",
   "SEARCH_ENGINE": "検索エンジン",
+  "AFFILIATE_NETWORK": "アフィリエイトネットワーク",
+  "OTHER_ADVERTISING_NETWORK": "そのた広告ネットワーク",
 
   "ORGANIC_SEARCH": "オーガニック検索",
   "PAID_SEARCH": "有料検索",

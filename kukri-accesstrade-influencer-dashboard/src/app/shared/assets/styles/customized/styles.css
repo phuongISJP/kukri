@@ -1,5 +1,5 @@
 .top-header {
-    background-color: white;
+    background-color: white !important;
 }
 
 .top-header .header-dropdown li {
@@ -12,7 +12,7 @@
 }
 
 .sticky.fixed .top-header {
-    display: block;
+    display: block !important;
 }
 
 .search-overlay {
@@ -60,7 +60,6 @@
 
   .product-content {
     margin-top: 3rem; 
-    margin-bottom: 6rem;
   }
 
   .product-footer{

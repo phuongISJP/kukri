@@ -2,4 +2,5 @@ export module env {
     export const isProduction: boolean = false;
     export const apiUrl: string = '';
     export const countryCode: string = '';
+    export const availableLanguagesByCountry = {};
 }

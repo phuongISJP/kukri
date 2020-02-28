@@ -960,9 +960,31 @@ describe( "Test TopComponent: ", () => {
         expect( localStorage.getItem( localStorageName.summaryReport ) ).toBeNull();
     }) );
 
-    it( "Method checkAccount SHOULD call correct methods and set correct data WHEN called", () => {
+    it( "Method checkAccount SHOULD call correct methods and set correct data WHEN onboarding status is completed", () => {
         // given
         const expectedOnboardingStatus = onboardingStatus.taskCompleted;
+        spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( expectedOnboardingStatus ) );
+
+        spyOn( mockPublisherAccountService, 'getOnboardingTaskProgress' ).and.stub();
+        spyOn( underTest, 'setOnboardingProgress' ).and.stub();
+        spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
+
+        spyOn( underTest, 'isAccountActivated' ).and.stub();
+
+        // when
+        underTest.checkAccount();
+
+        // then
+        expect( underTest.isAccountActivated ).toHaveBeenCalled();
+
+        expect( mockPublisherAccountService.getOnboardingTaskProgress ).not.toHaveBeenCalled();
+        expect( underTest.setOnboardingProgress ).not.toHaveBeenCalled();
+        expect( underTest.checkOnboardingStatus ).not.toHaveBeenCalled();
+    });
+
+    it( "Method checkAccount SHOULD call correct methods and set correct data WHEN onboarding status is not completed", () => {
+        // given
+        const expectedOnboardingStatus = onboardingStatus.getAffiliateLink;
         spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( expectedOnboardingStatus ) );
 
         const expectedOnboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
@@ -970,10 +992,14 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, 'setOnboardingProgress' ).and.stub();
         spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
 
+        spyOn( underTest, 'isAccountActivated' ).and.stub();
+
         // when
         underTest.checkAccount();
 
         // then
+        expect( underTest.isAccountActivated ).not.toHaveBeenCalled();
+
         expect( underTest.setOnboardingProgress ).toHaveBeenCalled();
         expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
 
@@ -1041,21 +1067,6 @@ describe( "Test TopComponent: ", () => {
 
         // then
         expect( underTest.onboardingProgress ).toEqual( expectedProgress );
-    });
-
-    it( "Method checkOnboardingStatus SHOULD call isAccountActivated method WHEN onboarding task is completed", () => {
-        // given
-        underTest.currentOnboardingStatus = onboardingStatus.taskCompleted;
-        spyOn( underTest, 'isAccountActivated' ).and.stub();
-        spyOn( underTest, 'updateOnboardingStatus' ).and.stub();
-
-        // when
-        underTest.checkOnboardingStatus();
-
-        // then
-        expect( underTest.isAccountActivated ).toHaveBeenCalled();
-        expect( underTest.updateOnboardingStatus ).not.toHaveBeenCalled();
-        expect( underTest.isShowPublisherOnboardingTaskPanel ).toBeFalsy();
     });
 
     it( "Method checkOnboardingStatus SHOULD call updateOnboardingStatus method WHEN onboarding status is affiliate link retrieved and creative is accessed", () => {

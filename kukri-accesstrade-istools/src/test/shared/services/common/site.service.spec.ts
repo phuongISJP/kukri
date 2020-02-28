@@ -10,7 +10,7 @@ export class MockApiService {
 
 describe('SiteService Test', () => {
   let underTest: SiteService;
-  let mockApiService = new MockApiService();
+  const mockApiService = new MockApiService();
 
   beforeEach(() => {
       TestBed.configureTestingModule({
@@ -26,11 +26,11 @@ describe('SiteService Test', () => {
 
   it('Method getSites SHOULD return correct data WHEN called', () => {
       // given
-      let keyword = 'accesstrade';
-      let expected = '/v1/staff/sites/names-ids?searchKeyword=accesstrade';
+      const keyword = 'accesstrade';
+      const expected = '/v1/staff/sites/names-ids?searchKeyword=accesstrade';
 
       // when
-      let actual = underTest.getSites(keyword);
+      const actual = underTest.getSites(keyword);
 
       // then
       actual.subscribe(value => {
@@ -40,10 +40,10 @@ describe('SiteService Test', () => {
 
   it('Method getSiteTypes SHOULD return correct data WHEN called', () => {
       // given
-      let expected = '/v1/sites/types';
+      const expected = '/v1/sites/types';
 
       // when
-      let actual = underTest.getSiteTypes();
+      const actual = underTest.getSiteTypes();
 
       // then
       actual.subscribe(value => {
@@ -53,10 +53,10 @@ describe('SiteService Test', () => {
 
   it('Method getNonEmptySiteTypes SHOULD return correct data WHEN called', () => {
       // given
-      let expected = '/v1/sites/types/non-empty';
+      const expected = '/v1/sites/types/non-empty';
 
       // when
-      let actual = underTest.getNonEmptySiteTypes();
+      const actual = underTest.getNonEmptySiteTypes();
 
       // then
       actual.subscribe(value => {

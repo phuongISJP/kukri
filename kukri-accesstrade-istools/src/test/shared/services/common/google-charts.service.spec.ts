@@ -34,7 +34,7 @@ describe('GoogleChartsService Test', () => {
   let underTest: GoogleChartsService;
   let percentPipe: PercentPipe;
   let momentService: MomentService;
-  let mockLocalizationService = new MockLocalizationService();
+  const mockLocalizationService = new MockLocalizationService();
 
   beforeEach(() => {
      TestBed.configureTestingModule({
@@ -55,12 +55,12 @@ describe('GoogleChartsService Test', () => {
 
   it('Method getTableOptions SHOULD return corect table options WHEN given period comparison is false', () => {
       // given
-      let fromDate = new Date('2018-01-01 00:00:00');
-      let toDate = new Date('2018-01-02 00:00:00');
-      let report = [ new TestReport(fromDate, 3, 0), new TestReport(toDate, 1, 2) ];
+      const fromDate = new Date('2018-01-01 00:00:00');
+      const toDate = new Date('2018-01-02 00:00:00');
+      const report = [ new TestReport(fromDate, 3, 0), new TestReport(toDate, 1, 2) ];
 
       // when
-      let actual = underTest.getTableOptions(report, columnNames);
+      const actual = underTest.getTableOptions(report, columnNames);
 
       // then
       expect(actual).not.toBeNull();
@@ -78,12 +78,12 @@ describe('GoogleChartsService Test', () => {
 
   it('Method getTableOptions SHOULD return corect table options WHEN given period comparison is true', () => {
       // given
-      let fromDate = new Date('2018-01-01 00:00:00');
-      let toDate = new Date('2018-01-02 00:00:00');
-      let report = [ new TestReport(fromDate, 3, 0), new TestReport(toDate, 1, 2) ];
+      const fromDate = new Date('2018-01-01 00:00:00');
+      const toDate = new Date('2018-01-02 00:00:00');
+      const report = [ new TestReport(fromDate, 3, 0), new TestReport(toDate, 1, 2) ];
 
       // when
-      let actual = underTest.getTableOptions(report, columnNames, true);
+      const actual = underTest.getTableOptions(report, columnNames, true);
 
       // then
       expect(actual).not.toBeNull();
@@ -101,20 +101,20 @@ describe('GoogleChartsService Test', () => {
 
   it('Method getComparisonChartOptions SHOULD return correct comparision chart options WHEN called', () => {
       // given
-      let from = '2018-02-01';
-      let to = '2018-02-02';
-      let fromDate = new Date('2018-02-01 00:00:00');
-      let toDate = new Date('2018-02-02 00:00:00');
-      let report = [ new TestReport(fromDate, 3, 0), new TestReport(toDate, 1, 2) ];
-      let compareFrom = '2018-01-01';
-      let compareTo = '2018-01-02';
-      let compareFromDate = new Date('2018-01-01 00:00:00');
-      let compareToDate = new Date('2018-01-02 00:00:00');
-      let comparisonReport = [ new TestReport(compareFromDate, 2, 4),
+      const from = '2018-02-01';
+      const to = '2018-02-02';
+      const fromDate = new Date('2018-02-01 00:00:00');
+      const toDate = new Date('2018-02-02 00:00:00');
+      const report = [ new TestReport(fromDate, 3, 0), new TestReport(toDate, 1, 2) ];
+      const compareFrom = '2018-01-01';
+      const compareTo = '2018-01-02';
+      const compareFromDate = new Date('2018-01-01 00:00:00');
+      const compareToDate = new Date('2018-01-02 00:00:00');
+      const comparisonReport = [ new TestReport(compareFromDate, 2, 4),
                                new TestReport(compareToDate, 5, 1) ];
 
       // when
-      let actual = underTest.getComparisonChartOptions(report, comparisonReport, from, to, compareFrom,
+      const actual = underTest.getComparisonChartOptions(report, comparisonReport, from, to, compareFrom,
               compareTo, 'YYYY-MM-DD', 'date', 'conversions', 'clicks', false, false, false);
 
       // then
@@ -127,12 +127,12 @@ describe('GoogleChartsService Test', () => {
 
   it('Method getBarChartOptions SHOULD return correct bar chart options WHEN called', () => {
       // given
-      let fromDate = new Date('2018-02-01 00:00:00');
-      let toDate = new Date('2018-02-02 00:00:00');
-      let report = [ new TestReport(fromDate, 3, 0), new TestReport(toDate, 1, 2) ];
+      const fromDate = new Date('2018-02-01 00:00:00');
+      const toDate = new Date('2018-02-02 00:00:00');
+      const report = [ new TestReport(fromDate, 3, 0), new TestReport(toDate, 1, 2) ];
 
       // when
-      let actual = underTest.getBarChartOptions(report, 'date', 'conversions', false, 2);
+      const actual = underTest.getBarChartOptions(report, 'date', 'conversions', false, 2);
 
       // then
       expect(actual).not.toBeNull();
@@ -144,12 +144,12 @@ describe('GoogleChartsService Test', () => {
 
   it('Method jsonArrayToDataTable SHOULD return correct array WHEN called', () => {
       // given
-      let fromDate = new Date('2018-02-01 00:00:00');
-      let toDate = new Date('2018-02-02 00:00:00');
-      let report = [ new TestReport(fromDate, 3, 0), new TestReport(toDate, 1, 2) ];
+      const fromDate = new Date('2018-02-01 00:00:00');
+      const toDate = new Date('2018-02-02 00:00:00');
+      const report = [ new TestReport(fromDate, 3, 0), new TestReport(toDate, 1, 2) ];
 
       // when
-      let actual = underTest.jsonArrayToDataTable(report, columnNames);
+      const actual = underTest.jsonArrayToDataTable(report, columnNames);
 
       // then
       expect(actual).not.toBeNull();
@@ -160,16 +160,16 @@ describe('GoogleChartsService Test', () => {
 
   it('Method jsonArraysToDataTableForComparisonChart SHOULD return correct comparision chart options WHEN called', () => {
       // given
-      let fromDate = new Date('2018-02-01 00:00:00');
-      let toDate = new Date('2018-02-02 00:00:00');
-      let report = [ new TestReport(fromDate, 3, 0), new TestReport(toDate, 1, 2) ];
-      let compareFromDate = new Date('2018-01-01 00:00:00');
-      let compareToDate = new Date('2018-01-02 00:00:00');
-      let comparisonReport = [ new TestReport(compareFromDate, 2, 4),
+      const fromDate = new Date('2018-02-01 00:00:00');
+      const toDate = new Date('2018-02-02 00:00:00');
+      const report = [ new TestReport(fromDate, 3, 0), new TestReport(toDate, 1, 2) ];
+      const compareFromDate = new Date('2018-01-01 00:00:00');
+      const compareToDate = new Date('2018-01-02 00:00:00');
+      const comparisonReport = [ new TestReport(compareFromDate, 2, 4),
                                new TestReport(compareToDate, 5, 1) ];
 
       // when
-      let actual = underTest.jsonArraysToDataTableForComparisonChart(report, comparisonReport,
+      const actual = underTest.jsonArraysToDataTableForComparisonChart(report, comparisonReport,
               'date', 'MMM YYYY', 'conversions', 'clicks', false, false);
 
       // then
@@ -181,12 +181,12 @@ describe('GoogleChartsService Test', () => {
 
   it('Method jsonArraysToDataTableForChart SHOULD return correct data table WHEN called', () => {
       // given
-      let fromDate = new Date('2018-02-01 00:00:00');
-      let toDate = new Date('2018-02-02 00:00:00');
-      let report = [ new TestReport(fromDate, 3, 0), new TestReport(toDate, 1, 2) ];
+      const fromDate = new Date('2018-02-01 00:00:00');
+      const toDate = new Date('2018-02-02 00:00:00');
+      const report = [ new TestReport(fromDate, 3, 0), new TestReport(toDate, 1, 2) ];
 
       // when
-      let actual = underTest.jsonArraysToDataTableForChart(
+      const actual = underTest.jsonArraysToDataTableForChart(
               report, 'date', 'MMM YYYY', 'conversions', false);
 
       // then
@@ -198,7 +198,7 @@ describe('GoogleChartsService Test', () => {
 
   it('Method formatToPercentageForTable SHOULD set correct data WHEN called', () => {
       // given
-      let data = [ [1, 3, 0], [0.5, 1, 4] ];
+      const data = [ [1, 3, 0], [0.5, 1, 4] ];
 
       // when
       underTest.formatToPercentageForTable(data, [0, 1]);
@@ -210,7 +210,7 @@ describe('GoogleChartsService Test', () => {
 
   it('Method formatToStringForTable SHOULD set correct data WHEN called', () => {
       // given
-      let data = [ [1, 3, 0], [2, 1, 4] ];
+      const data = [ [1, 3, 0], [2, 1, 4] ];
 
       // when
       underTest.formatToStringForTable(data, [0, 1]);
@@ -222,7 +222,7 @@ describe('GoogleChartsService Test', () => {
 
   it('Method formatToPercentageForChart SHOULD set correct data WHEN called', () => {
       // given
-      let data = [ [2, 3, 0], [3, 1, 4] ];
+      const data = [ [2, 3, 0], [3, 1, 4] ];
 
       // when
       underTest.formatToPercentageForChart(data, [0, 1]);
@@ -234,11 +234,11 @@ describe('GoogleChartsService Test', () => {
 
   it('Method formatToDate SHOULD set correct data WHEN called', () => {
       // given
-      let fromDate = new Date('2018-02-01 00:00:00');
-      let toDate = new Date('2018-02-02 00:00:00');
-      let compareFromDate = new Date('2018-03-01 00:00:00');
-      let compareToDate = new Date('2018-03-02 00:00:00');
-      let data = [ [fromDate, compareFromDate, 0], [toDate, compareToDate, 4] ];
+      const fromDate = new Date('2018-02-01 00:00:00');
+      const toDate = new Date('2018-02-02 00:00:00');
+      const compareFromDate = new Date('2018-03-01 00:00:00');
+      const compareToDate = new Date('2018-03-02 00:00:00');
+      const data = [ [fromDate, compareFromDate, 0], [toDate, compareToDate, 4] ];
 
       // when
       underTest.formatToDate(data, [0, 1]);
@@ -250,11 +250,11 @@ describe('GoogleChartsService Test', () => {
 
   it('Method formatToMonth SHOULD set correct data WHEN called', () => {
       // given
-      let fromDate = new Date('2018-02-01 00:00:00');
-      let toDate = new Date('2018-02-02 00:00:00');
-      let compareFromDate = new Date('2018-03-01 00:00:00');
-      let compareToDate = new Date('2018-03-02 00:00:00');
-      let data = [ ['2018-02-01 00:00:00', '2018-02-02 00:00:00', 0],
+      const fromDate = new Date('2018-02-01 00:00:00');
+      const toDate = new Date('2018-02-02 00:00:00');
+      const compareFromDate = new Date('2018-03-01 00:00:00');
+      const compareToDate = new Date('2018-03-02 00:00:00');
+      const data = [ ['2018-02-01 00:00:00', '2018-02-02 00:00:00', 0],
                    ['2018-03-01 00:00:00', '2018-03-02 00:00:00', 4] ];
 
       // when
@@ -267,7 +267,7 @@ describe('GoogleChartsService Test', () => {
 
   it('Method sortDataDescending SHOULD return correct data WHEN called', () => {
       // given
-      let data = [[3, 1, 2], [5, 0, 4]];
+      const data = [[3, 1, 2], [5, 0, 4]];
 
       // when
       underTest.sortDataDescending(data, 2);

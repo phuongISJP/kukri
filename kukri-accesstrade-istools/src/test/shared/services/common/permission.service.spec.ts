@@ -25,11 +25,11 @@ describe( 'Permission Test', () => {
 
     it( "Method isAllCountryDataAccessPermitted SHOULD return the correct value WHEN called", () => {
         // given
-        let expected = "Result";
+        const expected = "Result";
         spyOn( mockApiService, 'getData' ).and.returnValue( of( "Result" ) );
 
         // when
-        let actual = underTest.isAllCountryDataAccessPermitted();
+        const actual = underTest.isAllCountryDataAccessPermitted();
 
         // then
         actual.subscribe(
@@ -41,12 +41,12 @@ describe( 'Permission Test', () => {
 
     it( "Method hasPermission SHOULD return the correct value WHEN called", () => {
         // given
-        let expected = true;
-        let permissionName = "permission_name";
+        const expected = true;
+        const permissionName = "permission_name";
         spyOn( mockApiService, 'getData' ).and.returnValue( of( true ) );
 
         // when
-        let actual = underTest.hasPermission(permissionName);
+        const actual = underTest.hasPermission(permissionName);
 
         // then
         actual.subscribe(

@@ -19,6 +19,7 @@ export const defaultLanguageByCountryCode: Item[] = [
 ];
 export const languageCodeSeparator: string = '-';
 export const agencyIdParam: string = 'agency_id';
+export const utmSource = 'utm_source';
 
 export module countryCodes {
     export const thailand: string = "TH";
@@ -31,3 +32,5 @@ export const resendActivationPage = '#/account-activation/resend-activation-link
 export const supportPage = '#/dashboard/support';
 export const isTutorialActivated = "isTutorialActivated";
 export const tutorialStepName = "tutorialStep";
+export const currentOnboardingStatus = 'currentOnboardingStatus';
+export const reCaptchaScriptId = 'reCaptchaScriptTag';

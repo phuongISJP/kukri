@@ -44,8 +44,8 @@ describe( 'JwtService Test', () => {
 
     it( 'Method loadAuthInfo SHOULD get correct items from localStorage WHEN called', () => {
         // given
-        let userUid = 'userUid';
-        let secretKey = 'secretKey';
+        const userUid = 'userUid';
+        const secretKey = 'secretKey';
         localStorage.setItem( userUid, userUid );
         localStorage.setItem( secretKey, secretKey );
 
@@ -59,8 +59,8 @@ describe( 'JwtService Test', () => {
 
     it( 'Method generateCryptoKey SHOULD get correct key WHEN called', async(() => {
         // given
-        let secretKey = 'secretKey';
-        let uint8Array = new Uint8Array( [97, 99, 99, 101, 115, 115, 116, 114, 97, 100, 101] );
+        const secretKey = 'secretKey';
+        const uint8Array = new Uint8Array( [97, 99, 99, 101, 115, 115, 116, 114, 97, 100, 101] );
         spyOn( stringService, 'stringToUint8Array' ).and.returnValue( uint8Array );
         let cryptoKey;
         crypto.subtle.importKey(
@@ -77,7 +77,7 @@ describe( 'JwtService Test', () => {
         ).then(( key: CryptoKey ) => { cryptoKey = key; });
 
         // when
-        let actualPromise = underTest.generateCryptoKey( secretKey );
+        const actualPromise = underTest.generateCryptoKey( secretKey );
 
         // then
         actualPromise.then(( actual: CryptoKey ) => {
@@ -101,12 +101,12 @@ describe( 'JwtService Test', () => {
 
     it( 'Method isCachedTimestampValid SHOULD return true WHEN valid cached timestamp', () => {
         // given
-        let expected = true;
+        const expected = true;
         localStorage.setItem( localTimestampKey, '1535515' );
         spyOn( momentService, 'getUnixTimeInSeconds' ).and.returnValue( 1535515 );
 
         // when
-        let actual = underTest.isCachedTimestampValid();
+        const actual = underTest.isCachedTimestampValid();
 
         // then
         Assert.assertSame( expected, actual );
@@ -114,12 +114,12 @@ describe( 'JwtService Test', () => {
 
     it( 'Method isCachedTimestampValid SHOULD return false WHEN invalid cached timestamp', () => {
         // given
-        let expected = false;
+        const expected = false;
         localStorage.setItem( localTimestampKey, '1535510' );
         spyOn( momentService, 'getUnixTimeInSeconds' ).and.returnValue( 1535515 );
 
         // when
-        let actual = underTest.isCachedTimestampValid();
+        const actual = underTest.isCachedTimestampValid();
 
         // then
         Assert.assertSame( expected, actual );
@@ -127,11 +127,11 @@ describe( 'JwtService Test', () => {
 
     it( 'Method encodeSignatureString SHOULD return correct signature WHEN called', async(() => {
         // given
-        let userUid = 'userUid';
-        let timestamp = '1535515';
-        let jwtHeaderPayloadBase64 = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyVWlkIiwiaWF0IjoxNTM1NTE1fQ';
-        let expected = jwtHeaderPayloadBase64 + '.t+6hXqYRnTc_IoyYG9aMuUDosmVXNXaZAeiTNEJKKOk';
-        let uint8Array = new Uint8Array( [97, 99, 99, 101, 115, 115, 116, 114, 97, 100, 101] );
+        const userUid = 'userUid';
+        const timestamp = '1535515';
+        const jwtHeaderPayloadBase64 = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyVWlkIiwiaWF0IjoxNTM1NTE1fQ';
+        const expected = jwtHeaderPayloadBase64 + '.t+6hXqYRnTc_IoyYG9aMuUDosmVXNXaZAeiTNEJKKOk';
+        const uint8Array = new Uint8Array( [97, 99, 99, 101, 115, 115, 116, 114, 97, 100, 101] );
 
         // when
         crypto.subtle.importKey(
@@ -156,8 +156,8 @@ describe( 'JwtService Test', () => {
 
     it( 'Method generateToken SHOULD return correct token WHEN cached timestamp is valid', async(() => {
         // given
-        let userUid = 'userUid';
-        let expected = ['expected'];
+        const userUid = 'userUid';
+        const expected = ['expected'];
         spyOn( underTest, 'saveMomentOfGettingApiTimestamp' );
         spyOn( underTest, 'saveApiTimestamp' );
         spyOn( underTest, 'isCachedTimestampValid' ).and.returnValue( true );
@@ -177,8 +177,8 @@ describe( 'JwtService Test', () => {
 
     it( 'Method generateToken SHOULD return correct token and set cached timestamp WHEN cached timestamp is invalid', async(() => {
         // given
-        let userUid = 'userUid';
-        let expected = ['expected'];
+        const userUid = 'userUid';
+        const expected = ['expected'];
         spyOn( underTest, 'isCachedTimestampValid' ).and.returnValue( false );
         spyOn( underTest, 'saveMomentOfGettingApiTimestamp' );
         spyOn( underTest, 'saveApiTimestamp' );
@@ -199,18 +199,18 @@ describe( 'JwtService Test', () => {
 
     it( 'Method generateAuthorizationHeader SHOULD return correct header WHEN called', async(() => {
         // given
-        let token = ['token'];
+        const token = ['token'];
         spyOn( underTest, 'generateCryptoKey' ).and.returnValue( getCryptoKey() );
         spyOn( underTest, 'generateToken' ).and.returnValue( token );
 
         // when
-        let actual = underTest.generateAuthorizationHeader();
+        const actual = underTest.generateAuthorizationHeader();
 
         // then
         expect( actual ).not.toBeNull();
         actual.subscribe( value => {
             expect( value ).not.toBeNull();
-            let headerValue = value.get( 'Authorization' );
+            const headerValue = value.get( 'Authorization' );
             expect( headerValue ).toBe( 'Bearer token' );
             expect( underTest.generateCryptoKey ).toHaveBeenCalled();
             expect( underTest.generateToken ).toHaveBeenCalled();
@@ -219,19 +219,19 @@ describe( 'JwtService Test', () => {
 
     it( 'Method generateRequestOptions SHOULD return correct request options WHEN called', async(() => {
         // given
-        let token = ['token'];
+        const token = ['token'];
         spyOn( underTest, 'generateCryptoKey' ).and.returnValue( getCryptoKey() );
         spyOn( underTest, 'generateToken' ).and.returnValue( token );
 
         // when
-        let actual = underTest.generateRequestOptions();
+        const actual = underTest.generateRequestOptions();
 
         // then
         expect( actual ).not.toBeNull();
         actual.subscribe( value => {
             expect( value ).not.toBeNull();
-            let headers = value.headers;
-            let headerValue = headers.get( 'Authorization' );
+            const headers = value.headers;
+            const headerValue = headers.get( 'Authorization' );
             expect( headerValue ).toBe( 'Bearer token' );
             expect( underTest.generateCryptoKey ).toHaveBeenCalled();
             expect( underTest.generateToken ).toHaveBeenCalled();
@@ -240,7 +240,7 @@ describe( 'JwtService Test', () => {
 });
 
 function getCryptoKey(): PromiseLike<CryptoKey> {
-    let uint8Array = new Uint8Array( [97, 99, 99, 101, 115, 115, 116, 114, 97, 100, 101] );
+    const uint8Array = new Uint8Array( [97, 99, 99, 101, 115, 115, 116, 114, 97, 100, 101] );
     return crypto.subtle.importKey(
         subtleCrypto.importKeyForSign.format,
         uint8Array,

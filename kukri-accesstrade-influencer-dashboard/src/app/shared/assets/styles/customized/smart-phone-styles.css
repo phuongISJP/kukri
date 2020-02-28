@@ -1,6 +1,6 @@
 @media screen and (max-width: 575px) {
   .top-header {
-    height: 75px;
+    height: 75px !important;
   }
 
   .top-search-sm {

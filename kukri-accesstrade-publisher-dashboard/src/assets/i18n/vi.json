@@ -206,6 +206,7 @@
   "New Site": "Tạo Site mới",
   "Confirmation": "Xác nhận",
   "Delete site": "Xóa site",
+  "Delete site {}": "Xóa site: {{siteToDelete}}",
   "Delete": "Xóa",
 
   "__UPDATE POST BACK__": "update-postback.component.html",
@@ -569,7 +570,7 @@
   "About Us": "Thông tin công ty",
   "Failed to show information.": "Không thể hiển thị thông tin.",
 
-  "Welcome to join us!": "Chào mừng bạn tham gia với chúng tôi!",
+  "Welcome!": "Chào mừng bạn tham gia với chúng tôi!",
   "The largest affiliate platform in Japan & Southeast Asia": "Hệ thống affiliate lớn nhất tại Nhật bản và Đông Nam Á",
   "Get started": "Bắt đầu nào",
 
@@ -597,6 +598,8 @@
   "SOCIAL_NETWORK": "Mạng xã hội",
   "PORTAL": "Cổng thông tin",
   "SEARCH_ENGINE": "Công cụ tìm kiếm",
+  "AFFILIATE_NETWORK": "Mạng lưới liên kết",
+  "OTHER_ADVERTISING_NETWORK": "Mạng lưới quảng cáo khác",
 
   "ORGANIC_SEARCH": "Công cụ tìm kiếm tự nhiên",
   "PAID_SEARCH": "Công cụ tìm kiếm tính phí",

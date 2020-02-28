@@ -2,7 +2,7 @@ import { SignInComponent } from '../../app';
 
 describe( 'Component: SignInComponent', () => {
     it( 'should create an instance', () => {
-        let component = new SignInComponent();
+        const component = new SignInComponent();
         expect( component ).toBeTruthy();
     } );
 } );
