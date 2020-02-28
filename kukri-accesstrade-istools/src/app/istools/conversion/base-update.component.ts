@@ -3,31 +3,35 @@ import { env } from "../../../environments/environment";
 import {
     campaignElementId,
     dateMediumFormat,
-    hasCampaignChildren
+    hasCampaignChildren,
+    Permissions
 } from '../../shared/constants';
 import {
     CampaignService,
     CountryService,
     MomentService,
     MonthlyClosureService,
-    StaffAccountService
+    PermissionService,
+    StaffAccountService,
 } from '../../shared/services';
 import {
-    Country,
     ClosureTargetMonth,
+    Country,
     Item
 } from '../../shared/models';
 
 export class BaseUpdateComponent {
     campaignElementId: string = campaignElementId;
-    dateMediumFormat: String = dateMediumFormat;
+    dateMediumFormat: string = dateMediumFormat;
     hasCampaignChildren: boolean = hasCampaignChildren;
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
+    hasPermissionOfActionApproveCsv: boolean = false;
 
     campaignsForSelector: Item[] = [];
     closedMonths: ClosureTargetMonth[] = [];
     countries: Country[] = [];
     selectedCountry: Country;
+    selectedCampaign: Item;
     selectedCampaignNames: Item[] = [];
 
     conditions: any = {};
@@ -35,13 +39,13 @@ export class BaseUpdateComponent {
     isFailed: boolean;
     lastDayOfClosedTargetMonth: string = "";
     selectedCountryCode: string = "";
-    selectedCampaign: Item;
     today: string = "";
 
     constructor( protected campaignService: CampaignService,
         protected countryService: CountryService,
         protected momentService: MomentService,
         protected monthlyClosureService: MonthlyClosureService,
+        protected permissionService: PermissionService,
         protected staffAccountService: StaffAccountService ) {
     }
 
@@ -65,6 +69,14 @@ export class BaseUpdateComponent {
                     this.isLoading = false;
                 }
             )
+    }
+
+    hasMassActionApproveCsvShowPermisson() {
+        this.permissionService.hasPermission( Permissions.confirmedDateUpdateCsv ).subscribe(
+            hasPermission => {
+                this.hasPermissionOfActionApproveCsv = hasPermission;
+            }
+        );
     }
 
     setLastDayOfClosedMonth(): void {

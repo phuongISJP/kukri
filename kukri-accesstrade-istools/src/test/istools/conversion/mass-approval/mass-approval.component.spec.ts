@@ -15,6 +15,7 @@ import {
     MassApprovalService,
     MonthlyClosureService,
     MomentService,
+    PermissionService,
     StaffAccountService
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
@@ -33,7 +34,8 @@ class MockCountryService {
 };
 
 class MockLocalizationService {
-    localizeWithParameters() {
+    localizeWithParameters( localizationString: string, parameters = {} ): Observable<string> {
+        return of( "" );
     }
 };
 
@@ -43,6 +45,9 @@ class MockMomentService {
 };
 
 class MockMonthlyClosureService {
+};
+
+class MockPermissionService {
 };
 
 class MockStaffAccountService {
@@ -58,6 +63,7 @@ describe( 'MassApprovalComponent Test', () => {
     const mockMomentService = new MockMomentService();
     const mockMonthlyClosureService = new MockMonthlyClosureService();
     const mockStaffAccountService = new MockStaffAccountService();
+    const mockPermissionService = new MockPermissionService();
     const mockMassApprovalService = new MockMassApprovalService();
     const mockLocalizationService = new MockLocalizationService();
 
@@ -68,6 +74,7 @@ describe( 'MassApprovalComponent Test', () => {
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: MonthlyClosureService, useValue: mockMonthlyClosureService },
+                { provide: PermissionService, useValue: mockPermissionService },
                 { provide: StaffAccountService, useValue: mockStaffAccountService },
                 { provide: MassApprovalService, useValue: mockMassApprovalService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
@@ -75,26 +82,28 @@ describe( 'MassApprovalComponent Test', () => {
         } );
     } );
 
-    beforeEach( inject( [CampaignService, CountryService, MomentService,
-        MonthlyClosureService, StaffAccountService, MassApprovalService, LocalizationService],
+    beforeEach( inject( [CampaignService, CountryService, MomentService, MonthlyClosureService,
+        PermissionService, StaffAccountService, MassApprovalService, LocalizationService],
         ( campaignService: CampaignService,
             countryService: CountryService,
             momentService: MomentService,
             monthlyClosureService: MonthlyClosureService,
+            permissionService: PermissionService,
             staffAccountService: StaffAccountService,
             massApprovalService: MassApprovalService,
             localizationService: LocalizationService ) => {
             underTest = new MassApprovalComponent( campaignService, countryService, momentService,
-                monthlyClosureService, staffAccountService, massApprovalService, localizationService );
+                monthlyClosureService, permissionService, staffAccountService, massApprovalService, localizationService );
         } ) );
 
-    it( 'Method ngOnInit SHOULD call methods correctly WHEN isCountrySelectionEnabled is True', () => {
+    it( 'Method ngOnInit SHOULD call methods correctly WHEN isCountrySelectionEnabled is true', () => {
         // given
         underTest.isCountrySelectionEnabled = true;
         spyOn( underTest, 'init' ).and.stub();
         spyOn( underTest, 'setTodayAsDefault' ).and.stub();
         spyOn( underTest, 'setLastDayOfClosedMonth' ).and.stub();
         spyOn( underTest, 'loadCampaigns' ).and.stub();
+        spyOn( underTest, 'hasMassActionApproveCsvShowPermisson' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -102,18 +111,20 @@ describe( 'MassApprovalComponent Test', () => {
         // then
         expect( underTest.init ).toHaveBeenCalled();
         expect( underTest.setTodayAsDefault ).toHaveBeenCalled();
+        expect( underTest.hasMassActionApproveCsvShowPermisson ).toHaveBeenCalled();
         expect( underTest.setLastDayOfClosedMonth ).not.toHaveBeenCalled();
         expect( underTest.loadCampaigns ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method ngOnInit SHOULD call methods correctly WHEN isCountrySelectionEnabled is False', () => {
+    it( 'Method ngOnInit SHOULD call methods correctly WHEN isCountrySelectionEnabled is false', () => {
         // given
-        env.countryCode = "ID";
+        env.countryCode = 'ID';
         underTest.isCountrySelectionEnabled = false;
         spyOn( underTest, 'init' ).and.stub();
         spyOn( underTest, 'setTodayAsDefault' ).and.stub();
         spyOn( underTest, 'setLastDayOfClosedMonth' ).and.stub();
         spyOn( underTest, 'loadCampaigns' ).and.stub();
+        spyOn( underTest, 'hasMassActionApproveCsvShowPermisson' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -123,6 +134,7 @@ describe( 'MassApprovalComponent Test', () => {
         expect( underTest.setLastDayOfClosedMonth ).toHaveBeenCalled();
         expect( underTest.loadCampaigns ).toHaveBeenCalled();
         expect( underTest.setTodayAsDefault ).toHaveBeenCalled();
+        expect( underTest.hasMassActionApproveCsvShowPermisson ).toHaveBeenCalled();
     } );
 
     it( 'Method confirmUpdateProcess SHOULD call setUpdateSuccessPopupConfiguration method WHEN variation is true and success update', () => {
@@ -168,6 +180,19 @@ describe( 'MassApprovalComponent Test', () => {
         expect( mockMassApprovalService.updateConversionStatus ).not.toHaveBeenCalled();
         expect( underTest.setUpdateSuccessPopupConfiguration ).not.toHaveBeenCalled();
         expect( underTest.setUpdateFailPopupConfiguration ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method idsFormater SHOULD set ids correctly WHEN called', () => {
+        // given
+        underTest.conditions = new ConversionMassApprovalConditions();
+        underTest.conditions.ids = '     a12 3\n\n\n   6 54\n';
+        const expected = 'a123\n654';
+
+        // when
+        underTest.idsFormater();
+
+        // then
+        expect( underTest.conditions.ids ).toBe( expected );
     } );
 
     it( 'Method update SHOULD call setUpdateConfirmPopupConfiguration and email WHEN email exists', () => {
@@ -227,14 +252,19 @@ describe( 'MassApprovalComponent Test', () => {
 
     it( 'Method setUpdateConfirmPopupConfiguration SHOULD set correct updateConfirmPopupConfiguration WHEN called', () => {
         // given
-        const localizedString = "message";
+        const localizedString = 'localizedString';
         underTest.conditions.selectedConversionStatus = conversionStatus.approved;
         underTest.conditions.selectedConfirmationDate = '2019-02-17';
-        underTest.conditions.ids = '12|324|6789';
+        underTest.conditions.ids = '12\n324\n6789';
         underTest.email = 'staff@email.com';
         spyOn( underTest, 'convertToLongDateFormat' ).and.returnValue( 'Feb 17th, 2019' );
-        spyOn( mockLocalizationService, "localizeWithParameters" ).and.returnValue( of( localizedString ) );
-
+        spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( of( localizedString ) );
+        const message: { [key: string]: number | string } = {
+            ['conversionStatus']: 'APPROVED',
+            ['confirmationDate']: 'Feb 17th, 2019',
+            ['conversionIds']: 3,
+            ['email']: 'staff@email.com'
+        };
         // when
         underTest.setUpdateConfirmPopupConfiguration();
 
@@ -245,12 +275,16 @@ describe( 'MassApprovalComponent Test', () => {
         expect( underTest.updateConfirmPopupConfiguration.actionConfirmationButtonClass ).toBe( conversionPopupActionsButtonClass.xsW30 );
         expect( underTest.updateConfirmPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
         expect( underTest.isShowUpdateConfirmPopup ).toBeTruthy();
+        expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'updateConfirmMessage', message );
         expect( underTest.updateConfirmPopupConfiguration.message ).toBe( localizedString );
     } );
 
     it( 'Method setEmailCheckPopupConfiguration SHOULD set correct emailCheckPopupConfiguration WHEN called', () => {
         // given
-        let localizedString = 'message';
+        const localizedString = 'localizedString';
+        const message: { [key: string]: number | string } = {
+            ['updateStaffEmailUrl']: 'http://localhost:8080/istools/s/account-setting'
+        };
         spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( of( localizedString ) );
 
         // when
@@ -262,6 +296,7 @@ describe( 'MassApprovalComponent Test', () => {
         expect( underTest.emailCheckPopupConfiguration.actionConfirmationButtonClass ).toBe( conversionPopupActionsButtonClass.xsW30 );
         expect( underTest.emailCheckPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
         expect( underTest.isShowEmailCheckPopup ).toBeTruthy();
+        expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'updateEmailMessage', message );
         expect( underTest.emailCheckPopupConfiguration.message ).toBe( localizedString );
     } );
 
@@ -280,9 +315,14 @@ describe( 'MassApprovalComponent Test', () => {
 
     it( 'Method setUpdateFailPopupConfiguration SHOULD set correct updateFailPopupConfiguration WHEN called', () => {
         // given
-        let localizedString = 'message';
+        const localizedString = 'localizedString';
         let error = new Response( new ResponseOptions() );
-
+        error.status = 400;
+        error.statusText = 'error message';
+        const message: { [key: string]: number | string } = {
+            ['errorCode']: 400,
+            ['errorMessage']: 'error message'
+        };
         spyOn( underTest, 'convertToLongDateFormat' ).and.returnValue( 'Feb 17th, 2019' );
         spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( of( localizedString ) );
 
@@ -295,6 +335,7 @@ describe( 'MassApprovalComponent Test', () => {
         expect( underTest.updateFailPopupConfiguration.actionConfirmationButtonClass ).toBe( conversionPopupActionsButtonClass.xsW30 );
         expect( underTest.updateFailPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
         expect( underTest.isShowUpdateFailPopup ).toBeTruthy();
+        expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'updateFailMessage', message );
         expect( underTest.updateFailPopupConfiguration.message ).toBe( localizedString );
     } );
 

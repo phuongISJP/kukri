@@ -10,6 +10,7 @@ import {
     ItemGroup,
     MonthlyClosureService,
     MomentService,
+    PermissionService,
     StaffAccountService
 } from '../../../app';
 
@@ -41,6 +42,11 @@ class MockMonthlyClosureService {
     }
 };
 
+class MockPermissionService {
+    hasPermission() {
+    }
+};
+
 class MockStaffAccountService {
 };
 
@@ -53,6 +59,7 @@ describe( 'BaseUpdateComponent Test', () => {
     const mockCountryService = new MockCountryService();
     const mockMomentService = new MockMomentService();
     const mockMonthlyClosureService = new MockMonthlyClosureService();
+    const mockPermissionService = new MockPermissionService();
     const mockStaffAccountService = new MockStaffAccountService();
 
     beforeEach( () => {
@@ -62,20 +69,22 @@ describe( 'BaseUpdateComponent Test', () => {
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: MonthlyClosureService, useValue: mockMonthlyClosureService },
+                { provide: PermissionService, useValue: mockPermissionService },
                 { provide: StaffAccountService, useValue: mockStaffAccountService },
             ]
         } );
     } );
 
     beforeEach( inject( [CampaignService, CountryService, MomentService,
-        MonthlyClosureService, StaffAccountService],
+        MonthlyClosureService, PermissionService, StaffAccountService],
         ( campaignService: CampaignService,
             countryService: CountryService,
             momentService: MomentService,
             monthlyClosureService: MonthlyClosureService,
+            permissionService: PermissionService,
             staffAccountService: StaffAccountService ) => {
-            underTest = new BaseUpdateComponent( campaignService, countryService,
-                momentService, monthlyClosureService, staffAccountService );
+            underTest = new BaseUpdateComponent( campaignService, countryService, momentService,
+                monthlyClosureService, permissionService, staffAccountService );
         } ) );
 
     it( 'Method getCountriesAndSetDefaultSelectedCountryCodeAndClosedMonths SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled', () => {
@@ -117,6 +126,18 @@ describe( 'BaseUpdateComponent Test', () => {
         expect( underTest.closedMonths ).toEqual( [] );
         expect( underTest.loadCampaigns ).not.toHaveBeenCalled();
         expect( underTest.setLastDayOfClosedMonthBySelectedCountry ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method hasMassActionApproveCsvShowPermisson SHOULD set hasPermissionOfActionApproveCsv correctly', () => {
+        // given
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
+
+        // when
+        underTest.hasMassActionApproveCsvShowPermisson()
+
+        // then
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'action_approval:confirmed_date_update_csv' );
+        expect( underTest.hasPermissionOfActionApproveCsv ).toBeTruthy();
     } );
 
     it( 'Method setLastDayOfClosedMonth SHOULD set lastDayOfClosedTargetMonth WHEN API call is successful', () => {
@@ -177,7 +198,7 @@ describe( 'BaseUpdateComponent Test', () => {
         expect( underTest.isFailed ).toBeFalsy();
     } );
 
-    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns WHEN error occurred and error instance is Error', () => {
+    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns WHEN error occurred and error instance is error', () => {
         // given
         const error = new Error();
         spyOn( mockCampaignService, 'getCampaigns' ).and.returnValue( throwError( error ) );

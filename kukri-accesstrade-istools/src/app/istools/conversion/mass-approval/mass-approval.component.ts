@@ -7,10 +7,11 @@ import {
     MassApprovalService,
     MomentService,
     MonthlyClosureService,
-    StaffAccountService
+    PermissionService,
+    StaffAccountService,
 } from '../../../shared/services';
 import {
-    updateIdType,
+    apiParamValueSeparator,
     conversionStatus,
     conversionLocalizationMessages,
     conversionPopupActionsButtonClass,
@@ -20,7 +21,8 @@ import {
     conversionUpdateEmailParamNames,
     conversionUpdateFailParamNames,
     conversionUpdateMessages,
-    defaultPopupActionsButtonName
+    defaultPopupActionsButtonName,
+    updateIdType
 } from '../../../shared/constants';
 import {
     ConversionMassApprovalConditions,
@@ -37,13 +39,14 @@ export class MassApprovalComponent extends BaseUpdateComponent {
     conversionStatus = conversionStatus;
     updateIdType = updateIdType;
     email: string = "";
-
-    conditions = new ConversionMassApprovalConditions();
-    emailCheckPopupConfiguration = new PopupConfiguration();
+    campaignValidation: any;
     isShowEmailCheckPopup: boolean = false;
     isShowUpdateConfirmPopup: boolean = false;
     isShowUpdateFailPopup: boolean = false;
     isShowUpdateSuccessPopup: boolean = false;
+
+    conditions = new ConversionMassApprovalConditions();
+    emailCheckPopupConfiguration = new PopupConfiguration();
     updateConfirmPopupConfiguration = new PopupConfiguration();
     updateFailPopupConfiguration = new PopupConfiguration();
     updateSuccessPopupConfiguration = new PopupConfiguration();
@@ -52,10 +55,11 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         protected countryService: CountryService,
         protected momentService: MomentService,
         protected monthlyClosureService: MonthlyClosureService,
+        protected permissionService: PermissionService,
         protected staffAccountService: StaffAccountService,
         private massApprovalService: MassApprovalService,
-        private localizationService: LocalizationService
-    ) { super( campaignService, countryService, momentService, monthlyClosureService, staffAccountService ); }
+        private localizationService: LocalizationService,
+    ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService, staffAccountService ); }
 
     ngOnInit(): void {
         if ( this.isCountrySelectionEnabled ) {
@@ -65,6 +69,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
             this.loadCampaigns();
         }
         this.setTodayAsDefault();
+        this.hasMassActionApproveCsvShowPermisson();
     }
 
     confirmUpdateProcess( isConfirmed: boolean ) {
@@ -97,6 +102,10 @@ export class MassApprovalComponent extends BaseUpdateComponent {
 
     convertToLongDateFormat( date: string ): string {
         return this.momentService.formatDate( moment( date, moment.defaultFormat ), this.momentService.longDateFormat );
+    }
+
+    idsFormater(): void {
+        this.conditions.ids = this.conditions.ids.replace(/\n$/gm, '' ).replace(/ /g, '');
     }
 
     update() {
@@ -178,4 +187,5 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         this.updateSuccessPopupConfiguration.message = conversionUpdateMessages.updateSuccessMessage;
         this.isShowUpdateSuccessPopup = true;
     }
+
 }
