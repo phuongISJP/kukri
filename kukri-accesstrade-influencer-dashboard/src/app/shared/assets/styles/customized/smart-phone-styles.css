@@ -43,13 +43,13 @@
 
   .product-content {
     margin-top: 3rem; 
-    margin-bottom: 8rem;
+    margin-bottom: 4rem;
   }
   .product-detail-img {
     width: 100%;
   }
   .product-footer{
-    height: 8rem;
+    height: 4rem;
     position: absolute;
     bottom: 0;
     width: 100%;

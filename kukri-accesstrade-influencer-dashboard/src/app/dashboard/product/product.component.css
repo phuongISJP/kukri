@@ -9,3 +9,22 @@
 .footer-product {
   height: 6rem;
 }
+
+.product-button-area {
+  display: flex;
+  justify-content: space-around;
+  height: 3rem;
+}
+
+.product-button-item {
+  flex-grow: 1;
+  flex-basis: 50%;
+  max-width: 200px;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 5px;
+}
+
+h5 {
+  line-height: 1;
+}

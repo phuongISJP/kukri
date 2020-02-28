@@ -21,6 +21,10 @@
 	margin-bottom: 10px !important;
 }
 
+.mb-15 {
+	margin-bottom: 15px !important;
+}
+
 .ml-5 {
 	margin-left: 5px !important;
 }
@@ -69,6 +73,10 @@
 	padding-right: 20px !important;
 }
 
+.pd-15 {
+  padding: 15px;
+}
+
 .text-light-red {
 	color: var(--color-light-red) !important;
 }
@@ -102,4 +110,8 @@
 	height: 100%;
 	overflow: auto;
 	background: transparent;
+}
+
+.text-transform-none {
+  text-transform: none;
 }
