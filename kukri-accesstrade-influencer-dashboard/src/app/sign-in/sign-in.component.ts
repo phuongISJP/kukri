@@ -1,9 +1,23 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { AuthService, FacebookLoginProvider, SocialUser } from 'angularx-social-login';
 import { Router } from '@angular/router';
-import { Country, Item } from '../shared/models';
-import { CountryService } from '../shared/services';
-import { localStorageName, documentUrl, defaultLanguageByCountryCode } from '../shared/constants';
+import {
+    availableCountries,
+    defaultLanguageByCountryCode,
+    documentUrl,
+    localStorageName,
+    socialNetworkType   
+} from '../shared/constants';
+import {
+    Country,
+    Item,
+    SignIn
+} from '../shared/models';
+import {
+    AuthService as AccessTradeAushService, 
+    CountryService,
+    JwtService
+} from '../shared/services';
 import { NgbModal, NgbModalRef, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import { env } from '../../environments/environment'
 
@@ -35,47 +49,86 @@ export class SignInComponent implements OnInit {
     };
 
     constructor( private authService: AuthService,
-        private modalService: NgbModal,
+        private accessTradeAushService: AccessTradeAushService,
         private countryService: CountryService,
+        private jwtService: JwtService,
+        private modalService: NgbModal,
         private router: Router) {
     }
 
     ngOnInit() {
-        this.countryService.getCountries().subscribe(( countries: Country[] ) => {
-            this.countries = countries;
-            this.country = countries[0];
-            this.setLanguages();
-        });
-        this.authService.authState.subscribe(( socialUser ) => {
-            this.socialUser = socialUser;
-            this.isLoggedIn = ( this.socialUser != null );
-            if ( this.isLoggedIn ) {
-                this.storeUser();
-                this.photoUrl = this.socialUser.photoUrl;
-            }
-        });
+        // this.countryService.getCountries().subscribe(( countries: Country[] ) => {
+            // this.countries = countries;
+            // this.country = countries[0];
+            // this.setLanguages();
+        // });
+        this.country = availableCountries[0];
+console.log(this.country);
+        this.setLanguages();
+
+        this.signOut();
+        // this.authService.authState.subscribe(( socialUser ) => {
+// console.log( socialUser );
+            // this.socialUser = socialUser;
+            // this.isLoggedInFB = ( this.socialUser != null );
+            // if ( this.isLoggedInFB ) {
+                // this.storeUser();
+                // this.photoUrl = this.socialUser.photoUrl;
+// console.log( this.isLoggedInFB );
+            // }
+        // });
     }
 
     signInWithFacebook() {
+console.log( 'signInWithFacebook' );
         this.authService.signIn( FacebookLoginProvider.PROVIDER_ID ).then((socialUser: SocialUser) => {
+console.log( socialUser );
             this.socialUser = socialUser;
             this.isLoggedIn = ( this.socialUser != null );
             if ( this.isLoggedIn ) {
-                this.storeUser();
+                // this.storeUser();
+                try {
+                    let signIn: SignIn = new SignIn();
+                    signIn.countryCode = this.country.code;
+                    signIn.socialNetworkType = socialNetworkType.facebook;
+                    signIn.socialNetworkId = socialUser.id;
+                    this.accessTradeAushService.authenticateOauth( signIn ).subscribe(
+                            account => {
+console.log( 'access API and success' );
+console.log( account );
+console.log( account.userUid );
+console.log( account.secretKey );
+console.log( account.accountId );
+                                this.jwtService.loadAuthInfo();
+                                this.router.navigate( ['/dashboard'] );
+                            },
+                            error => {
+                                console.log( error  );
+                                console.log( 'access API and error'  );
+                            }
+                    );
+                } catch (e) {
+                    console.error(e);
+                }
+console.log( 'success' );
             }
             this.router.navigate( ['/dashboard'] );
-        }).catch(error => {});
+        }).catch(
+                error => { console.log( 'logged in Error' );console.log(error); }
+        );
     }
 
     signOut() {
         this.isLoggedIn = false;
         this.socialUser = new SocialUser;
         this.authService.signOut();
-        this.removeUser();
+        this.accessTradeAushService.signOut();
+        // this.removeUser();
+console.log( 'signOut' );
     }
 
     open( modal ) {
-        this.modalRef = this.modalService.open( modal );
+        // this.modalRef = this.modalService.open( modal );
     }
 
     closeCountry( content ) {
