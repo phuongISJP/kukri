@@ -128,7 +128,7 @@ describe( 'BaseUpdateComponent Test', () => {
         expect( underTest.setLastDayOfClosedMonthBySelectedCountry ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method hasMassActionApproveCsvShowPermisson SHOULD set hasPermissionOfActionApproveCsv correctly', () => {
+    it( 'Method hasMassActionApproveCsvShowPermisson SHOULD set hasPermissionOfActionApproveCsv correctly when called', () => {
         // given
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
 

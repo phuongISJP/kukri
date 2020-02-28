@@ -30,6 +30,7 @@ class MockMassApprovalService {
     }
 };
 
+
 class MockCountryService {
 };
 
@@ -55,6 +56,8 @@ class MockStaffAccountService {
         return null;
     }
 };
+
+const localizedString = 'localizedString';
 
 describe( 'MassApprovalComponent Test', () => {
     let underTest: MassApprovalComponent;
@@ -252,7 +255,6 @@ describe( 'MassApprovalComponent Test', () => {
 
     it( 'Method setUpdateConfirmPopupConfiguration SHOULD set correct updateConfirmPopupConfiguration WHEN called', () => {
         // given
-        const localizedString = 'localizedString';
         underTest.conditions.selectedConversionStatus = conversionStatus.approved;
         underTest.conditions.selectedConfirmationDate = '2019-02-17';
         underTest.conditions.ids = '12\n324\n6789';
@@ -265,6 +267,7 @@ describe( 'MassApprovalComponent Test', () => {
             ['conversionIds']: 3,
             ['email']: 'staff@email.com'
         };
+
         // when
         underTest.setUpdateConfirmPopupConfiguration();
 
@@ -281,7 +284,6 @@ describe( 'MassApprovalComponent Test', () => {
 
     it( 'Method setEmailCheckPopupConfiguration SHOULD set correct emailCheckPopupConfiguration WHEN called', () => {
         // given
-        const localizedString = 'localizedString';
         const message: { [key: string]: number | string } = {
             ['updateStaffEmailUrl']: 'http://localhost:8080/istools/s/account-setting'
         };
@@ -315,7 +317,6 @@ describe( 'MassApprovalComponent Test', () => {
 
     it( 'Method setUpdateFailPopupConfiguration SHOULD set correct updateFailPopupConfiguration WHEN called', () => {
         // given
-        const localizedString = 'localizedString';
         let error = new Response( new ResponseOptions() );
         error.status = 400;
         error.statusText = 'error message';
