@@ -22,108 +22,45 @@
   </div>
 </div>
 <div class="sorting-area col-md-12 clearfix">
-  <h6>
-    <a class="{{sortItems['reward']}}" (click)="sort('reward')">{{"REWARD" | translate}}</a>
-  </h6>
-  <h6>
-    <a class="{{sortItems['price']}}" (click)="sort('price')">{{"PRICE" | translate}}</a>
+  <h6 *ngFor="let sortItem of sortItems">
+    <a class="{{selectedSortKey == sortItem.key ? 'text-danger' : 'text-secondary'}} {{sortItem.order ? sortItem.order : ''}}" (click)="sort(sortItem.key)">
+      {{sortItem.label | translate}}
+    </a>
   </h6>
 </div>
 <div class="product-area">
   <div class="col-md-12 clearfix">
-    <div class="row">
-      <div class="product-detail">
-        <div class="text-center">
-          <div class="product-image-container">
-            <img class="product-detail-img"
-              src="https://contents.mediadecathlon.com/p431620/k$d605f51ea0aec445128f0b620372afd4/ao-thun-ngan-tay-leo-nui-da-ngoai-techfresh-50-cho-nam-xam-sam.jpg?&amp;f=800x800"
-              missingImageResolver
-              alt="Card image cap">
+    <div *ngFor="let product of products; let i = index">
+      <div *ngIf="i % 2 == 0" class="row">
+        <div class="product-detail">
+          <div class="text-center">
+            <div class="product-image-container">
+              <img class="product-detail-img"
+                src="{{ product.imageUrl }}"
+                missingImageResolver
+                alt="Card image cap">
+            </div>
+          </div>
+          <div class="text-left">
+            <div class="text-secondary" style="font-size: smaller">{{product.name | limitToPipe : 10}}</div>
+            <div class="font-weight-bold" style="font-size: smaller">{{product.price | currency: product.currencyCode}}</div>
+            <div class="text-danger" style="font-size: smaller">{{product.reward | currency: product.currencyCode}} Reward ({{product.rewardRate}}%)</div>
           </div>
         </div>
-        <div class="text-left">
-          <div class="text-secondary" style="font-size: smaller">{{"FLARE DRESS" | limitToPipe : 10}}</div>
-          <div class="font-weight-bold" style="font-size: smaller">Rp 2,410,000</div>
-          <div class="text-danger" style="font-size: smaller">Rp 241,000 Reward (10%)</div>
-        </div>
-      </div>
-      <div class="product-detail">
-        <div class="text-center">
-          <div class="product-image-container">
-            <img class="product-detail-img"
-              src="https://contents.mediadecathlon.com/p431620/k$d605f51ea0aec445128f0b620372afd4/ao-thun-ngan-tay-leo-nui-da-ngoai-techfresh-50-cho-nam-xam-sam.jpg?&amp;f=800x800"
-              missingImageResolver
-              alt="Card image cap">
+        <div class="product-detail">
+          <div class="text-center">
+            <div class="product-image-container">
+              <img class="product-detail-img"
+                src="{{ products[i+1].imageUrl }}"
+                missingImageResolver
+                alt="Card image cap">
+            </div>
           </div>
-        </div>
-        <div class="text-left">
-          <div class="text-secondary" style="font-size: smaller">FLARE DRESS</div>
-          <div class="font-weight-bold" style="font-size: smaller">Rp 2,410,000</div>
-          <div class="text-danger" style="font-size: smaller">Rp 241,000 Reward (10%)</div>
-        </div>
-      </div>
-    </div>
-    <div class="row">
-      <div class="product-detail">
-        <div class="text-center">
-          <div class="product-image-container">
-            <img class="product-detail-img"
-              src="https://contents.mediadecathlon.com/p431620/k$d605f51ea0aec445128f0b620372afd4/ao-thun-ngan-tay-leo-nui-da-ngoai-techfresh-50-cho-nam-xam-sam.jpg?&amp;f=800x800"
-              missingImageResolver
-              alt="Card image cap">
+          <div class="text-left">
+            <div class="text-secondary" style="font-size: smaller">{{products[i+1].name | limitToPipe : 10}}</div>
+            <div class="font-weight-bold" style="font-size: smaller">{{products[i+1].price | currency: products[i+1].currencyCode}}</div>
+            <div class="text-danger" style="font-size: smaller">{{products[i+1].reward | currency: products[i+1].currencyCode}} Reward ({{products[i+1].rewardRate}}%)</div>
           </div>
-        </div>
-        <div class="text-left">
-          <div class="text-secondary" style="font-size: smaller">FLARE DRESS</div>
-          <div class="font-weight-bold" style="font-size: smaller">Rp 2,410,000</div>
-          <div class="text-danger" style="font-size: smaller">Rp 241,000 Reward (10%)</div>
-        </div>
-      </div>
-      <div class="product-detail">
-        <div class="text-center">
-          <div class="product-image-container">
-            <img class="product-detail-img"
-              src="error"
-              missingImageResolver
-              alt="Card image cap">
-          </div>
-        </div>
-        <div class="text-left">
-          <div class="text-secondary" style="font-size: smaller">FLARE DRESS</div>
-          <div class="font-weight-bold" style="font-size: smaller">Rp 2,410,000</div>
-          <div class="text-danger" style="font-size: smaller">Rp 241,000 Reward (10%)</div>
-        </div>
-      </div>
-    </div>
-    <div class="row">
-      <div class="product-detail">
-        <div class="text-center">
-          <div class="product-image-container">
-            <img class="product-detail-img"
-              src="error"
-              missingImageResolver
-              alt="Card image cap">
-          </div>
-        </div>
-        <div class="text-left">
-          <div class="text-secondary" style="font-size: smaller">FLARE DRESS</div>
-          <div class="font-weight-bold" style="font-size: smaller">Rp 2,410,000</div>
-          <div class="text-danger" style="font-size: smaller">Rp 241,000 Reward (10%)</div>
-        </div>
-      </div>
-      <div class="product-detail">
-        <div class="text-center">
-          <div class="product-image-container">
-            <img class="product-detail-img"
-              src="error"
-              missingImageResolver
-              alt="Card image cap">
-          </div>
-        </div>
-        <div class="text-left">
-          <div class="text-secondary" style="font-size: smaller">FLARE DRESS</div>
-          <div class="font-weight-bold" style="font-size: smaller">Rp 2,410,000</div>
-          <div class="text-danger" style="font-size: smaller">Rp 241,000 Reward (10%)</div>
         </div>
       </div>
     </div>

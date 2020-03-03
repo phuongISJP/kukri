@@ -1,42 +1,64 @@
 import { fadeInOutAnimation } from '../../shared/animations/index';
 import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
+import { Product, SortItem } from '../../shared/models/product-result';
 
-@Component({
-  selector: 'app-product-result',
-  templateUrl: './product-result.component.html',
-  styleUrls: ['./product-result.component.css'],
-  animations: [fadeInOutAnimation],
-  host: { '[@fadeInOutAnimation]': '' }
+const lowToHigh = 'ti-arrow-up-after';
+const highToLow = 'ti-arrow-down-after';
+const defaultImageUrl = 'https://contents.mediadecathlon.com/p431620/k$d605f51ea0aec445128f0b620372afd4/ao-thun-ngan-tay-leo-nui-da-ngoai-techfresh-50-cho-nam-xam-sam.jpg?&amp;f=800x800';
+
+@Component( {
+    selector: 'app-product-result',
+    templateUrl: './product-result.component.html',
+    styleUrls: ['./product-result.component.css'],
+    animations: [fadeInOutAnimation],
+    host: { '[@fadeInOutAnimation]': '' }
 })
 export class ProductResultComponent implements OnInit {
 
-    sortItems: any[] = ['reward', 'price'];
-    lowToHigh = 'text-danger ti-arrow-up-after';
-    highToLow = 'text-danger ti-arrow-down-after';
+    sortItems: SortItem[];
+    products: Product[];
+    selectedSortKey: string;
 
     constructor( private location: Location ) { }
 
     ngOnInit() {
-        this.sortItems.forEach( key => {
-            this.sortItems[key] = 'text-secondary';
-        } );
+        this.initializeSortItems();
+        this.initializeProductDetails();
     }
 
     public back() {
         this.location.back();
     }
 
+    initializeSortItems() {
+        const rewardSort: SortItem = new SortItem( 'reward', '', 'REWARD' );
+        const priceSort: SortItem = new SortItem( 'price', '', 'PRICE' );
+        this.sortItems = [rewardSort, priceSort];
+    }
+
+    initializeProductDetails() {
+        const product1: Product = new Product( defaultImageUrl, 'Flare Dress', 2410000, 241000, 10, 'Rp' );
+        const product2: Product = new Product( defaultImageUrl, 'Flare Dress', 2410000, 241000, 10, 'Rp' );
+        const product3: Product = new Product( defaultImageUrl, 'Flare Dress', 2410000, 241000, 10, 'Rp' );
+        const product4: Product = new Product( '', 'Flare Dress', 2410000, 241000, 10, 'Rp' );
+        const product5: Product = new Product( '', 'Flare Dress', 2410000, 241000, 10, 'Rp' );
+        const product6: Product = new Product( '', 'Flare Dress', 2410000, 241000, 10, 'Rp' );
+        this.products = [product1, product2, product3, product4, product5, product6];
+    }
+
     sort( sortKey: string ) {
-        if (this.sortItems[sortKey] == this.highToLow ) {
-            this.sortItems[sortKey] = this.lowToHigh;
-        } else {
-            this.sortItems[sortKey] = this.highToLow;
-        }
-        this.sortItems.forEach( key => {
-            if ( key != sortKey ) {
-                this.sortItems[key] = 'text-secondary';
+        this.selectedSortKey = sortKey;
+        this.sortItems.forEach(( sortItem: SortItem ) => {
+            if ( sortKey == sortItem.key ) {
+                if ( sortItem.order && highToLow == sortItem.order ) {
+                    sortItem.order = lowToHigh;
+                } else {
+                    sortItem.order = highToLow;
+                }
+            } else {
+                sortItem.order = '';
             }
-        } );
+        });
     }
 }
