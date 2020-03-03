@@ -1,0 +1,35 @@
+import { periodBase, notSelectedItem } from '../../../constants/reports';
+import { Checkbox } from '../../../models';
+
+export class ConversionReportConditionsForDownload {
+    public fromDate: string;
+    public toDate: string;
+    public selectedPeriodBase: string;
+    public conversionIds: string[];
+    public merchantIds: string[];
+    public selectedMerchants: string;
+    public publisherIds: string[];
+    public selectedPublishers: string;
+    public campaignIds: string[];
+    public selectedCampaigns: string;
+    public siteIds: string[];
+    public selectedSites: string;
+    public verificationIds: string[];
+    public productIds: string[];
+    public creativeIds: string[];
+    public resultIds: string[];
+    public ranks: string[];
+    public deviceTypes: string[];
+    public publisherAgencyId: number;
+    public selectedStatuses: Checkbox[];
+    public selectedDeviceTypes: Checkbox[];
+    public conversionStatuses: string[];
+    public countryCode: string;
+
+    constructor( fromDate: string, toDate: string ) {
+        this.fromDate = fromDate;
+        this.toDate = toDate;
+        this.selectedPeriodBase = periodBase.conversionDate;
+        this.publisherAgencyId = Number( notSelectedItem.value );
+    }
+}
