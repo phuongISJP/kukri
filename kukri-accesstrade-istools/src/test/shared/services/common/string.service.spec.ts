@@ -16,11 +16,11 @@ describe('StringService Test', () => {
 
   it('Method encodeBase64 SHOULD return encoded text by base64 WHEN called', () => {
       // given
-      let text = 'accesstrade';
-      let expected = 'YWNjZXNzdHJhZGU';
+      const text = 'accesstrade';
+      const expected = 'YWNjZXNzdHJhZGU';
 
       // when
-      let actual = underTest.encodeBase64(text);
+      const actual = underTest.encodeBase64(text);
 
       // then
       expect(actual).not.toBeNull();
@@ -29,11 +29,11 @@ describe('StringService Test', () => {
 
   it('Method hashMd5 SHOULD return hashed text by md5 WHEN called', () => {
       // given
-      let text = 'accesstrade';
-      let expected = 'c210e60c591f0e43b2ce90f62bceb39c';
+      const text = 'accesstrade';
+      const expected = 'c210e60c591f0e43b2ce90f62bceb39c';
 
       // when
-      let actual = underTest.hashMd5(text);
+      const actual = underTest.hashMd5(text);
 
       // then
       expect(actual).not.toBeNull();
@@ -42,11 +42,11 @@ describe('StringService Test', () => {
 
   it('Method hashSha256 SHOULD return hashed text by sha256 WHEN called', (done: DoneFn) => {
       // given
-      let text = 'accesstrade';
-      let expected = '6574460bbcefbb7e1e519b4abe36c6647c7d9d794be9eae18e6ccb013bfb1ef7';
+      const text = 'accesstrade';
+      const expected = '6574460bbcefbb7e1e519b4abe36c6647c7d9d794be9eae18e6ccb013bfb1ef7';
 
       // when
-      let actualObservable = underTest.hashSha256(text);
+      const actualObservable = underTest.hashSha256(text);
 
       // then
       expect(actualObservable).not.toBeNull();
@@ -58,11 +58,11 @@ describe('StringService Test', () => {
 
   it('Method unit8ArrayToString SHOULD return correct text WHEN called', () => {
       // given
-      let uint8Array = new Uint8Array([97, 99, 99, 101, 115, 115, 116, 114, 97, 100, 101]);
-      let expected = 'accesstrade';
+      const uint8Array = new Uint8Array([97, 99, 99, 101, 115, 115, 116, 114, 97, 100, 101]);
+      const expected = 'accesstrade';
 
       // when
-      let actual = underTest.uint8ArrayToString(uint8Array);
+      const actual = underTest.uint8ArrayToString(uint8Array);
 
       // then
       expect(actual).not.toBeNull();
@@ -71,10 +71,10 @@ describe('StringService Test', () => {
 
   it('Method stringToUint8Array SHOULD return correct uint8Array WHEN called', () => {
       // given
-      let text = 'accesstrade';
+      const text = 'accesstrade';
 
       // when
-      let actual = underTest.stringToUint8Array(text);
+      const actual = underTest.stringToUint8Array(text);
 
       // then
       expect(actual).not.toBeNull();
@@ -94,10 +94,10 @@ describe('StringService Test', () => {
 
   it('Method stringToArrayBuffer SHOULD return correct ArrayBuffer WHEN called', () => {
       // given
-      let text = 'accesstrade';
+      const text = 'accesstrade';
 
       // when
-      let actual = underTest.stringToArrayBuffer(text);
+      const actual = underTest.stringToArrayBuffer(text);
 
       // then
       expect(actual).not.toBeNull();
@@ -117,12 +117,12 @@ describe('StringService Test', () => {
 
   it('Method contains SHOULD return true WHEN text contains the given keyword', () => {
       // given
-      let text = 'accesstrade is platform';
-      let keyword = 'accesstrade';
-      let expected = true;
+      const text = 'accesstrade is platform';
+      const keyword = 'accesstrade';
+      const expected = true;
 
       // when
-      let actual = underTest.contains(text, keyword);
+      const actual = underTest.contains(text, keyword);
 
       // then
       expect(actual).toBe(expected);
@@ -130,12 +130,12 @@ describe('StringService Test', () => {
 
   it('Method contains SHOULD return false WHEN text no contains the given keyword', () => {
       // given
-      let text = 'interspace is company';
-      let keyword = 'accesstrade';
-      let expected = false;
+      const text = 'interspace is company';
+      const keyword = 'accesstrade';
+      const expected = false;
 
       // when
-      let actual = underTest.contains(text, keyword);
+      const actual = underTest.contains(text, keyword);
 
       // then
       expect(actual).toBe(expected);
@@ -143,12 +143,12 @@ describe('StringService Test', () => {
 
   it('Method startWith SHOULD return true WHEN text prefix is given keyword', () => {
       // given
-      let text = 'accesstrade is platform';
-      let keyword = 'accesstrade';
-      let expected = true;
+      const text = 'accesstrade is platform';
+      const keyword = 'accesstrade';
+      const expected = true;
 
       // when
-      let actual = underTest.startsWith(text, keyword);
+      const actual = underTest.startsWith(text, keyword);
 
       // then
       expect(actual).toBe(expected);
@@ -156,12 +156,12 @@ describe('StringService Test', () => {
 
   it('Method startWith SHOULD return false WHEN text prefix is given keyword', () => {
       // given
-      let text = 'accesstrade is platform';
-      let keyword = 'platform';
-      let expected = false;
+      const text = 'accesstrade is platform';
+      const keyword = 'platform';
+      const expected = false;
 
       // when
-      let actual = underTest.startsWith(text, keyword);
+      const actual = underTest.startsWith(text, keyword);
 
       // then
       expect(actual).toBe(expected);
@@ -169,12 +169,12 @@ describe('StringService Test', () => {
 
   it('Method endsWith SHOULD return true WHEN text suffix is given keyword', () => {
       // given
-      let text = 'accesstrade is platform';
-      let keyword = 'platform';
-      let expected = true;
+      const text = 'accesstrade is platform';
+      const keyword = 'platform';
+      const expected = true;
 
       // when
-      let actual = underTest.endsWith(text, keyword);
+      const actual = underTest.endsWith(text, keyword);
 
       // then
       expect(actual).toBe(expected);
@@ -182,12 +182,12 @@ describe('StringService Test', () => {
 
   it('Method endsWith SHOULD return false WHEN text suffix is given keyword', () => {
       // given
-      let text = 'accesstrade is platform';
-      let keyword = 'accesstrade';
-      let expected = false;
+      const text = 'accesstrade is platform';
+      const keyword = 'accesstrade';
+      const expected = false;
 
       // when
-      let actual = underTest.endsWith(text, keyword);
+      const actual = underTest.endsWith(text, keyword);
 
       // then
       expect(actual).toBe(expected);

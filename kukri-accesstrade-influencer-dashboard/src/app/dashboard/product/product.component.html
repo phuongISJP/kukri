@@ -1,7 +1,7 @@
 <div class="navbar bg-white product-header">
 	<h2
 		class="text-dark font-weight-bold position-absolute w-100 text-center"
-		href="#">{{productDetail.name}}</h2>
+		href="#"> {{ productName | limitToPipe : 10 }} </h2>
 	<a
 		class="text-dark position-absolute text-center ti-angle-left font-weight-bold"
 		(click)="back()"> </a>
@@ -9,39 +9,26 @@
 <div class="side-form">
 	<div class="product-content">
 		<div class="w-100 text-center">
-			<img class="product-detail-img"
-				[src]="productDetail.imageUrl"
+			<img class="product-detail-img pd-15" missingImageResolver
+				src=""
 				alt="Card image cap">
 		</div>
 		<div class="container">
-			<h2 class="font-weight-bold">{{productDetail.name}}</h2>
-			<h3 class="">{{productDetail.price | price:productDetail.countryCode}}</h3>
-			<h3 class="text-danger">{{productDetail.rewards[0].price | price:productDetail.countryCode}} Reward ({{productDetail.rewards[0].rate | percent}})</h3>
-			<h4 class="text-secondary text-transform-none" [innerHtml]="productDetail.description"></h4>
+			<h4 class="font-weight-bold mb-0">FLARE DRESS</h4>
+			<h5 class="mb-0">Rp 2,410,000</h5>
+			<h5 class="text-danger mb-15">Rp 2,410,000 Reward (10%)</h5>
+			<h4 class="text-secondary text-transform-none" [innerHtml]="description"></h4>
 		</div>
 	</div>
 </div>
 <div class="bg-white product-footer py-2">
     <div class="product-button-area">
-      <a type="button" [href]="productDetail.clickUrl"
-        class="product-buttons btn btn-solid text-transform-none product-button-item mr-2">Buy
-        to earn</a>
       <button type="button"
-			class="product-buttons text-transform-none product-button-item ml-2 btn-primary">
-		<share-button
-		 [button]="'facebook'"
-		 [showIcon]="false"
-		 [text]="'Share To Earn'"
-		 [showText]="true"
-		 [size]="3"
-		 [url]="'https://twitter.com/'"
-		 [autoSetMeta]="false"
-		></share-button>
-	</button>
+        class="product-buttons btn btn-solid text-transform-none product-button-item ml-3 mr-2">Buy
+        to earn</button>
+      <button type="button" [shareButton]="'facebook'" [url]="'http://accesstrade.vn/'"
+        class="product-buttons btn btn-solid text-transform-none product-button-item mr-3 ml-2 product-button-background px-0">
+        Share to earn
+      </button>
     </div>
-	<div class="w-100 my-2 px-3 text-center">
-		<h4 class="text-danger my-0 text-transform-none">You will earn 12+ THB reward per
-			order from you followers. Total reward will be calculated according
-			to the products sold.</h4>
-	</div>
 </div>

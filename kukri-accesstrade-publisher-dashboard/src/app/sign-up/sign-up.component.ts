@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Renderer2 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
     agencyIdParam,
@@ -6,6 +6,8 @@ import {
     SCHEME_HTTP,
     SCHEME_HTTPS,
     termsOfServiceUrl,
+    reCaptchaScriptId,
+    utmSource
 } from '../shared/constants';
 import {
     Country,
@@ -52,6 +54,7 @@ export class SignUpComponent {
     isFullSiteUrlValid: boolean = false;
     showPassword: boolean;
     isShowAllCountries: boolean = true;
+    utmSource: string = '';
 
     constructor( private router: Router,
                  private route: ActivatedRoute,
@@ -61,7 +64,8 @@ export class SignUpComponent {
                  private campaignService: CampaignService,
                  private localStorageService: LocalStorageService,
                  private localizationService: LocalizationService,
-                 private jwtService: JwtService ) {
+                 private jwtService: JwtService,
+                 private renderer2: Renderer2) {
     }
 
     ngOnInit() {
@@ -84,53 +88,62 @@ export class SignUpComponent {
         if ( !this.isCountrySelectionEnabled ) {
             this.trackPublisherRegistrationCampaignLandingPage();
         }
+        this.insertGoogleReCaptchaScript();
     }
 
     signUpCorporation() {
         this.isLoading = true;
         this.isFailed = false;
 
-        let account: SignUpCorporation = new SignUpCorporation();
-        account.corporateName = this.corporateName;
-        account.siteName = this.siteName;
-        account.siteUrl = this.fullSiteUrl;
-        account.email = this.email;
-        account.password = this.stringService.hashMd5( this.password );
-        account.agencyId = this.getAgencyId();
-        account.countryCode = this.selectedCountryCode;
+        this.executeGrecaptcha().then( token => {
+            let account: SignUpCorporation = new SignUpCorporation();
+            account.corporateName = this.corporateName;
+            account.siteName = this.siteName;
+            account.siteUrl = this.fullSiteUrl;
+            account.email = this.email;
+            account.password = this.stringService.hashMd5( this.password );
+            account.agencyId = this.getAgencyId();
+            account.countryCode = this.selectedCountryCode;
+            account.token = token;
+            account.utmSource = this.getUtmSource();
 
-        this.authService.signUpCorporation( account ).subscribe(
-            ( isSignedUp: boolean ) => {
-                this.signIn( account.email, this.password );
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            }
-        );
+            this.authService.signUpCorporation( account ).subscribe(
+                ( isSignedUp: boolean ) => {
+                    this.signIn( account.email, this.password );
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
+            );
+        });
     }
 
     signUpIndividual() {
         this.isLoading = true;
         this.isFailed = false;
 
-        let account: SignUpIndividual = new SignUpIndividual();
-        account.siteName = this.siteName;
-        account.siteUrl = this.siteUrlScheme + this.siteUrl;
-        account.email = this.email;
-        account.password = this.stringService.hashMd5( this.password );
-        account.agencyId = this.getAgencyId();
-        account.countryCode = this.selectedCountryCode;
+        this.executeGrecaptcha().then(token => {
+            let account: SignUpIndividual = new SignUpIndividual();
+            account.siteName = this.siteName;
+            account.siteUrl = this.siteUrlScheme + this.siteUrl;
+            account.email = this.email;
+            account.password = this.stringService.hashMd5( this.password );
+            account.agencyId = this.getAgencyId();
+            account.countryCode = this.selectedCountryCode;
+            account.token = token;
+            account.utmSource = this.getUtmSource();
 
-        this.authService.signUpIndividual( account ).subscribe(
-            ( isSignedUp: boolean ) => {
-                this.signIn( account.email, this.password );
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            }
-        );
+            this.authService.signUpIndividual( account ).subscribe(
+                ( isSignedUp: boolean ) => {
+                    this.signIn( account.email, this.password );
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
+            );
+        });
     }
 
     getAgencyId(): string {
@@ -257,5 +270,25 @@ export class SignUpComponent {
 
     showAllContries() {
         this.isShowAllCountries = true;
+    }
+
+    executeGrecaptcha() {
+        return window['grecaptcha'].execute( env.siteKey, { action: 'signup' });
+    }
+
+    insertGoogleReCaptchaScript() {
+        const scriptId = reCaptchaScriptId;
+        const oldScript = document.getElementById( scriptId );
+        if ( !oldScript ) {
+            const s = this.renderer2.createElement('script');
+            s.type = 'text/javascript';
+            s.src = 'https://www.google.com/recaptcha/api.js?render=' + env.siteKey;
+            s.id = scriptId;
+            this.renderer2.appendChild(document.body, s);
+        }
+    }
+    
+    getUtmSource(): string {
+        return this.route.snapshot.queryParams[ utmSource ];
     }
 }

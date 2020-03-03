@@ -16,6 +16,7 @@ import { Observable } from 'rxjs/Observable';
 import { Assert } from '../assert';
 import { LocalizationService } from "../../app/shared/services/common/localization.service";
 import { LocalStorageService } from "../../app/shared/services/common/local-storage.service";
+import { Renderer2 } from '@angular/core';
 
 export class MockRouter {
     navigate(): void { }
@@ -73,6 +74,12 @@ class MockJwtService {
     }
 }
 
+class MockRenderer2 {
+    addClass(document: string, cssClass: string): boolean {
+      return true;
+    }
+ }
+
 describe( 'SignUpComponent Test', () => {
     let underTest: SignUpComponent;
     let mockRouter = new MockRouter();
@@ -84,6 +91,7 @@ describe( 'SignUpComponent Test', () => {
     const mockLocalizationService = new MockLocalizationService();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockJwtService = new MockJwtService();
+    const mockRenderer2 = new MockRenderer2();
 
     const country1: Country = new Country( "SG", "Singapore" );
     const country2: Country = new Country( "ID", "Indonesia" );
@@ -109,7 +117,8 @@ describe( 'SignUpComponent Test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
-                { provide: JwtService, useValue: mockJwtService }
+                { provide: JwtService, useValue: mockJwtService },
+                { provide: Renderer2, useValue: mockJwtService }
             ]
         });
     });
@@ -118,9 +127,9 @@ describe( 'SignUpComponent Test', () => {
             LocalizationService, JwtService],
         ( router: Router, activatedRoute: ActivatedRoute, stringService: StringService,
           authService: AuthService, countryService: CountryService, campaignService: CampaignService, localStorageService: LocalStorageService,
-          localizationService: LocalizationService, jwtService: JwtService ) => {
+          localizationService: LocalizationService, jwtService: JwtService, renderer2: Renderer2 ) => {
             underTest = new SignUpComponent( router, activatedRoute, stringService,
-                authService, countryService, campaignService, localStorageService, localizationService, jwtService );
+                authService, countryService, campaignService, localStorageService, localizationService, jwtService, renderer2 );
         } ) );
 
     it( 'Method ngOnInit SHOULD execute getActiveCountries and set correct default country data WHEN country selection is enabled and getActiveCountries success ', () => {
@@ -130,6 +139,7 @@ describe( 'SignUpComponent Test', () => {
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( activeCountriesObservable );
         spyOn( underTest, 'setCountryCodeByParameter' ).and.stub();
         spyOn( underTest, 'setLanguageByCountryCode' ).and.stub();
+        spyOn( underTest, 'insertGoogleReCaptchaScript' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -141,6 +151,7 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.setCountryCodeByParameter ).toHaveBeenCalled();
         expect( underTest.setLanguageByCountryCode ).toHaveBeenCalled();
         expect( mockCountryService.getActiveCountries ).toHaveBeenCalled();
+        expect( underTest.insertGoogleReCaptchaScript ).toHaveBeenCalled();
     });
 
     it( 'Method ngOnInit SHOULD set correct variables WHEN country selection is enabled and getActiveCountries failed ', () => {
@@ -151,6 +162,7 @@ describe( 'SignUpComponent Test', () => {
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'setCountryCodeByParameter' ).and.stub();
         spyOn( underTest, 'setLanguageByCountryCode' ).and.stub();
+        spyOn( underTest, 'insertGoogleReCaptchaScript' ).and.stub();
 
         //when
         underTest.ngOnInit();
@@ -162,6 +174,7 @@ describe( 'SignUpComponent Test', () => {
         expect( mockCountryService.getActiveCountries ).toHaveBeenCalled();
         expect( underTest.setCountryCodeByParameter ).not.toHaveBeenCalled();
         expect( underTest.setLanguageByCountryCode ).toHaveBeenCalled();
+        expect( underTest.insertGoogleReCaptchaScript ).toHaveBeenCalled();
     });
 
     it( 'Method ngOnInit SHOULD not execute getActiveCountries and set correct default selected country and track publisher registartion campaign WHEN country selection is not enabled', () => {
@@ -172,6 +185,7 @@ describe( 'SignUpComponent Test', () => {
         spyOn( mockCountryService, 'getActiveCountries' ).and.stub();
         spyOn( underTest, 'trackPublisherRegistrationCampaignLandingPage' ).and.stub();
         spyOn( underTest, 'setLanguageByCountryCode' ).and.stub();
+        spyOn( underTest, 'insertGoogleReCaptchaScript' ).and.stub();
 
         //when
         underTest.ngOnInit();
@@ -181,6 +195,7 @@ describe( 'SignUpComponent Test', () => {
         expect( mockCountryService.getActiveCountries ).not.toHaveBeenCalled();
         expect( underTest.trackPublisherRegistrationCampaignLandingPage ).toHaveBeenCalled();
         expect( underTest.setLanguageByCountryCode ).toHaveBeenCalled();
+        expect( underTest.insertGoogleReCaptchaScript ).toHaveBeenCalled();
     });
 
     it( 'Method signUpCorporation SHOULD execute signUp corporation and redirect correctly WHEN sign up successfully', () => {
@@ -188,6 +203,21 @@ describe( 'SignUpComponent Test', () => {
         setUpSignUpCorporation();
         spyOn( mockAuthService, 'signUpCorporation' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'signIn' ).and.stub();
+        spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
+            return {
+              then: callback => callback('token')  
+            };
+        });
+        let account: SignUpCorporation = new SignUpCorporation();
+        account.corporateName = underTest.corporateName;
+        account.siteName = underTest.siteName;
+        account.siteUrl = underTest.fullSiteUrl;
+        account.email = underTest.email;
+        account.password = underTest.password;
+        account.agencyId = underTest.getAgencyId();
+        account.countryCode = underTest.selectedCountryCode;
+        account.token = 'token';
+        account.utmSource = underTest.getUtmSource();
 
         //when
         underTest.signUpCorporation();
@@ -195,6 +225,8 @@ describe( 'SignUpComponent Test', () => {
         //then
         expect( underTest.signIn ).toHaveBeenCalledWith( underTest.email, underTest.password );
         expect( underTest.isFailed ).toBe( false );
+        expect( underTest.executeGrecaptcha ).toHaveBeenCalled();
+        expect( mockAuthService.signUpCorporation ).toHaveBeenCalledWith(account);
     });
 
     it( 'Method signUpCorporation SHOULD not execute signUp corporation and should not redirect WHEN sign up fail', () => {
@@ -202,6 +234,21 @@ describe( 'SignUpComponent Test', () => {
         setUpSignUpCorporation();
         spyOn( mockAuthService, 'signUpCorporation' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'signIn' ).and.stub();
+        spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
+            return {
+              then: callback => callback('token')  
+            };
+        });
+        let account: SignUpCorporation = new SignUpCorporation();
+        account.corporateName = underTest.corporateName;
+        account.siteName = underTest.siteName;
+        account.siteUrl = underTest.fullSiteUrl;
+        account.email = underTest.email;
+        account.password = underTest.password;
+        account.agencyId = underTest.getAgencyId();
+        account.countryCode = underTest.selectedCountryCode;
+        account.token = 'token';
+        account.utmSource = underTest.getUtmSource();
 
         //when
         underTest.signUpCorporation();
@@ -210,6 +257,8 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.signIn ).not.toHaveBeenCalledWith( underTest.email, underTest.password );
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isLoading ).toBe( false );
+        expect( underTest.executeGrecaptcha ).toHaveBeenCalled();
+        expect( mockAuthService.signUpCorporation ).toHaveBeenCalledWith(account);
     });
 
     it( 'Method signUpIndividual SHOULD execute signUp Individual and redirect correctly WHEN sign up successfully', () => {
@@ -217,6 +266,21 @@ describe( 'SignUpComponent Test', () => {
         setUpSignUpIndividual();
         spyOn( mockAuthService, 'signUpIndividual' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'signIn' ).and.stub();
+        spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
+            return {
+              then: callback => callback('token')  
+            };
+        });
+        
+        let account: SignUpIndividual = new SignUpIndividual();
+        account.siteName = underTest.siteName;
+        account.siteUrl = underTest.siteUrlScheme + underTest.siteUrl;
+        account.email = underTest.email;
+        account.password = underTest.password;
+        account.agencyId = underTest.getAgencyId();
+        account.countryCode = underTest.selectedCountryCode;
+        account.token = 'token';
+        account.utmSource = underTest.getUtmSource();
 
         //when
         underTest.signUpIndividual();
@@ -224,6 +288,8 @@ describe( 'SignUpComponent Test', () => {
         //then
         expect( underTest.signIn ).toHaveBeenCalledWith( underTest.email, underTest.password );
         expect( underTest.isFailed ).toBe( false );
+        expect( underTest.executeGrecaptcha ).toHaveBeenCalled();
+        expect( mockAuthService.signUpIndividual ).toHaveBeenCalledWith(account);
     });
 
     it( 'Method signUpIndividual SHOULD not execute signUp Individual and should not redirect  WHEN sign up fail', () => {
@@ -231,6 +297,20 @@ describe( 'SignUpComponent Test', () => {
         setUpSignUpIndividual();
         spyOn( mockAuthService, 'signUpIndividual' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'signIn' ).and.stub();
+        spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
+            return {
+              then: callback => callback('token')  
+            };
+        });
+        let account: SignUpIndividual = new SignUpIndividual();
+        account.siteName = underTest.siteName;
+        account.siteUrl = underTest.siteUrlScheme + underTest.siteUrl;
+        account.email = underTest.email;
+        account.password = underTest.password;
+        account.agencyId = underTest.getAgencyId();
+        account.countryCode = underTest.selectedCountryCode;
+        account.token = 'token';
+        account.utmSource = underTest.getUtmSource();
 
         //when
         underTest.signUpIndividual();
@@ -239,6 +319,8 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.signIn ).not.toHaveBeenCalledWith( underTest.email, underTest.password );
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isLoading ).toBe( false );
+        expect( underTest.executeGrecaptcha ).toHaveBeenCalled();
+        expect( mockAuthService.signUpIndividual ).toHaveBeenCalledWith(account);
     });
 
     it( 'Method setCountryCodeByParameter SHOULD set parameter country code  in signup page radio button and track publisher registration campaign and set isShowAllCoutries false WHEN country parameter included in url and in active countries', () => {
@@ -552,6 +634,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.siteUrlScheme = 'siteUrlScheme';
         spyOn( mockStringService, 'hashMd5' ).and.returnValue( 'password' );
         spyOn( underTest, 'getAgencyId' ).and.returnValue( 'agencyId' );
+        spyOn( underTest, 'getUtmSource' ).and.returnValue( 'utmSource' );
     }
 
     function setUpSignUpIndividual() {
@@ -563,6 +646,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.siteUrlScheme = 'siteUrlScheme';
         spyOn( mockStringService, 'hashMd5' ).and.returnValue( 'password' );
         spyOn( underTest, 'getAgencyId' ).and.returnValue( 'agencyId' );
+        spyOn( underTest, 'getUtmSource' ).and.returnValue( 'utmSource' );
     }
 });
 

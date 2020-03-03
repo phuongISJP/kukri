@@ -16,8 +16,8 @@ export class MockLocalizationService {
 describe('CustomErrorHandlerService Test', () => {
   let underTest: CustomErrorHandlerService;
   let localStorageService: LocalStorageService;
-  let mockApiService = new MockApiService();
-  let mockLocalizationService = new MockLocalizationService();
+  const mockApiService = new MockApiService();
+  const mockLocalizationService = new MockLocalizationService();
 
   beforeEach(() => {
      TestBed.configureTestingModule({
@@ -41,13 +41,13 @@ describe('CustomErrorHandlerService Test', () => {
 
   it('Method generateErrorMessage SHOULD return correct error message WHEN called', () => {
       // given
-      let error = new Error();
+      const error = new Error();
       error.stack = 'error stack';
       localStorage.setItem('key', 'data');
-      let expected = '[KUKRI ERROR]\nerror stack\nLocation: http://localhost:9876/context.html\nLocalstorage:\n\tkey: data';
+      const expected = '[KUKRI ERROR]\nerror stack\nLocation: http://localhost:9876/context.html\nLocalstorage:\n\tkey: data';
 
       // when
-      let actual = underTest.generateErrorMessage(error);
+      const actual = underTest.generateErrorMessage(error);
 
       // then
       expect(actual).not.toBeNull();
@@ -56,7 +56,7 @@ describe('CustomErrorHandlerService Test', () => {
 
   it('Method handleError SHOULD call generateErrorMessage WHEN given valid error and is not dev mode', fakeAsync (() => {
       // given
-      let error = new Error();
+      const error = new Error();
       error.stack = 'stack';
       spyOn(underTest, 'isDevMode').and.returnValue(false);
       spyOn(underTest, 'generateErrorMessage').and.returnValue('errorMessage');
@@ -73,7 +73,7 @@ describe('CustomErrorHandlerService Test', () => {
 
   it('Method handleError SHOULD not call generateErrorMessage WHEN given valid error and is dev mode', fakeAsync (() => {
       // given
-      let error = new Error();
+      const error = new Error();
       error.stack = 'stack';
       spyOn(underTest, 'isDevMode').and.returnValue(true);
       spyOn(underTest, 'generateErrorMessage');
@@ -90,7 +90,7 @@ describe('CustomErrorHandlerService Test', () => {
 
   it('Method handleError SHOULD not call generateErrorMessage WHEN given invalid error and is dev mode', fakeAsync (() => {
       // given
-      let error = new Error();
+      const error = new Error();
       spyOn(underTest, 'isDevMode').and.returnValue(true);
       spyOn(underTest, 'generateErrorMessage');
       spyOn(underTest, 'generateLogApiResource');
@@ -121,14 +121,14 @@ describe('CustomErrorHandlerService Test', () => {
 
   it('Method generateLogApiResource SHOULD set isAppRunning and call alert and reloadApp WHEN called', () => {
       // given
-      let errorMessage = 'errorMessage';
+      const errorMessage = 'errorMessage';
       spyOn(localStorageService, 'getBooleanItem').and.returnValue(true);
       spyOn(localStorageService, 'setBooleanItem');
       spyOn(underTest, 'alert');
       spyOn(underTest, 'reloadApp');
 
       // when
-      let actual = underTest.generateLogApiResource(errorMessage);
+      const actual = underTest.generateLogApiResource(errorMessage);
 
       // then
       actual.subscribe((value) => {

@@ -1,8 +1,5 @@
 import { DailyReportItem } from '../daily-report';
+import { Report } from '../report.model';
 
-export class DailyReport {
-
-    public reportItems: DailyReportItem[];
-    public summary: DailyReportItem;
-    public currency: string;
+export class DailyReport extends Report<DailyReportItem>{
 }

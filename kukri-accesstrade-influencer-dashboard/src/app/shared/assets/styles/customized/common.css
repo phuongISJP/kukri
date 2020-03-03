@@ -1,24 +1,29 @@
-:root { 
-	--color-light-grey: #F6F6F9;
-	--color-light-red: #ff8084;
-	--color-light-green: #13c9ca;
-	--color-selected-menu: #ff4c3b;
+:root {
+    --color-light-grey: #F6F6F9;
+    --color-light-red: #ff8084;
+    --color-light-green: #13c9ca;
+    --color-selected-menu: #ff4c3b;
+    --color-fb-logo-2019: #1877f2;
 }
 
 .mt-5 {
-	margin-top: 5px !important;
+    margin-top: 5px !important;
 }
 
 .mb-0 {
-	margin-bottom: 0px !important;
+    margin-bottom: 0px !important;
 }
 
 .mb-5 {
-	margin-bottom: 5px !important;
+    margin-bottom: 5px !important;
 }
 
 .mb-10 {
-	margin-bottom: 10px !important;
+    margin-bottom: 10px !important;
+}
+
+.mb-15 {
+	margin-bottom: 15px !important;
 }
 
 .ml-5 {
@@ -26,80 +31,105 @@
 }
 
 .ml-20 {
-	margin-left: 20px !important;
-}
-
-.mr-5 {
-	margin-right: 5px !important;
+    margin-left: 20px !important;
 }
 
 .mr-20 {
-	margin-right: 20px !important;
+    margin-right: 20px !important;
+}
+
+.pt-5 {
+
+    padding-top: 5px !important;
 }
 
 .pt-10 {
-	padding-top: 10px !important;
+
+    padding-top: 10px !important;
 }
 
 .pt-20 {
-	padding-top: 20px !important;
+
+    padding-top: 20px !important;
 }
 
-.pl-5 {
-	padding-left: 5px !important;
+.pb-20 {
+
+    padding-bottom: 20px !important;
 }
 
 .pl-10 {
-	padding-left: 10px !important;
+
+    padding-left: 10px !important;
 }
 
 .pl-20 {
-	padding-left: 20px !important;
-}
 
-.pr-5 {
-	padding-right: 5px !important;
+    padding-left: 20px !important;
 }
 
 .pr-10 {
-	padding-right: 10px !important;
+    padding-right: 10px !important;
 }
 
 .pr-20 {
-	padding-right: 20px !important;
+    padding-right: 20px !important;
+}
+
+.pd-15 {
+  padding: 15px;
 }
 
 .text-light-red {
-	color: var(--color-light-red) !important;
+    color: var(--color-light-red) !important;
 }
 
 .bg-light-red {
-	background-color: var(--color-light-red) !important;
-	color: #fff;
+    background-color: var(--color-light-red) !important;
+    color: #fff;
 }
 
 .bg-light-green {
-	background-color: var(--color-light-green) !important;
-	color: #fff;
+    background-color: var(--color-light-green) !important;
+    color: #fff;
 }
 
 .bg-light-grey {
-	background-color: var(--color-light-grey) !important;
+    background-color: var(--color-light-grey) !important;
 }
 
 .font-14 {
-	font-size: 14px;
+    font-size: 14px;
 }
 
 .font-24 {
-	font-size: 24px;
+    font-size: 24px;
 }
 
 .side-form {
-	position: absolute;
-	top: 0;
-	width: 100%;
-	height: 100%;
-	overflow: auto;
-	background: transparent;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: transparent;
+}
+
+.text-danger {
+    color: #ff4c3b !important;
+}
+
+.logo {
+    width: 188px;
+    height: 64px;
+}
+
+.flex-center-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.text-transform-none {
+  text-transform: none;
 }

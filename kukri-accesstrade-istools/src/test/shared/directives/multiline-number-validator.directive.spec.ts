@@ -19,13 +19,13 @@ describe('MultilineNumberValidatorDirective Test', () => {
 
   it('Method validate SHOULD return null WHEN given FormControl is valid', () => {
       // given
-      let control = new FormControl();
-      let value = '1\n2\n3';
+      const control = new FormControl();
+      const value = '1\n2\n3';
       control.setValue(value);
       spyOn(underTest, 'isValid').and.returnValue(true);
 
       // when
-      let actual = underTest.validate(control);
+      const actual = underTest.validate(control);
 
       // then
       expect(actual).toBeNull();
@@ -34,13 +34,13 @@ describe('MultilineNumberValidatorDirective Test', () => {
 
   it('Method validate SHOULD return value WHEN given FormControl is invalid', () => {
       // given
-      let control = new FormControl();
-      let value = '1\n2\n3';
+      const control = new FormControl();
+      const value = '1\n2\n3';
       control.setValue(value);
       spyOn(underTest, 'isValid').and.returnValue(false);
 
       // when
-      let actual = underTest.validate(control);
+      const actual = underTest.validate(control);
 
       // then
       expect(actual).not.toBeNull();
@@ -50,11 +50,11 @@ describe('MultilineNumberValidatorDirective Test', () => {
 
   it('Method isValid SHOULD return true WHEN given value is null', () => {
       // given
-      let value = null;
-      let expected = true;
+      const value = null;
+      const expected = true;
 
       // when
-      let actual = underTest.isValid(value);
+      const actual = underTest.isValid(value);
 
       // then
       Assert.assertSame(expected, actual);
@@ -62,11 +62,11 @@ describe('MultilineNumberValidatorDirective Test', () => {
 
   it('Method isValid SHOULD return true WHEN given value is empty', () => {
       // given
-      let value = '';
-      let expected = true;
+      const value = '';
+      const expected = true;
 
       // when
-      let actual = underTest.isValid(value);
+      const actual = underTest.isValid(value);
 
       // then
       Assert.assertSame(expected, actual);
@@ -74,11 +74,11 @@ describe('MultilineNumberValidatorDirective Test', () => {
 
   it('Method isValid SHOULD return true WHEN given value is single number', () => {
       // given
-      let value = '1';
-      let expected = true;
+      const value = '1';
+      const expected = true;
 
       // when
-      let actual = underTest.isValid(value);
+      const actual = underTest.isValid(value);
 
       // then
       Assert.assertSame(expected, actual);
@@ -86,11 +86,11 @@ describe('MultilineNumberValidatorDirective Test', () => {
 
   it('Method isValid SHOULD return false WHEN given value is single string', () => {
       // given
-      let value = 'a';
-      let expected = false;
+      const value = 'a';
+      const expected = false;
 
       // when
-      let actual = underTest.isValid(value);
+      const actual = underTest.isValid(value);
 
       // then
       Assert.assertSame(expected, actual);
@@ -98,11 +98,11 @@ describe('MultilineNumberValidatorDirective Test', () => {
 
   it('Method isValid SHOULD return true WHEN given value is multiline number and empty', () => {
       // given
-      let value = '1\n2\n';
-      let expected = true;
+      const value = '1\n2\n';
+      const expected = true;
 
       // when
-      let actual = underTest.isValid(value);
+      const actual = underTest.isValid(value);
 
       // then
       Assert.assertSame(expected, actual);
@@ -110,11 +110,11 @@ describe('MultilineNumberValidatorDirective Test', () => {
 
   it('Method isValid SHOULD return true WHEN given value is multiline number', () => {
       // given
-      let value = '1\n256';
-      let expected = true;
+      const value = '1\n256';
+      const expected = true;
 
       // when
-      let actual = underTest.isValid(value);
+      const actual = underTest.isValid(value);
 
       // then
       Assert.assertSame(expected, actual);
@@ -122,11 +122,11 @@ describe('MultilineNumberValidatorDirective Test', () => {
 
   it('Method isValid SHOULD return false WHEN given value is multiline number and string', () => {
       // given
-      let value = '1\nb';
-      let expected = false;
+      const value = '1\nb';
+      const expected = false;
 
       // when
-      let actual = underTest.isValid(value);
+      const actual = underTest.isValid(value);
 
       // then
       Assert.assertSame(expected, actual);
@@ -134,11 +134,11 @@ describe('MultilineNumberValidatorDirective Test', () => {
 
   it('Method isValid SHOULD return false WHEN given value is multiline number and string', () => {
       // given
-      let value = 'a\nb';
-      let expected = false;
+      const value = 'a\nb';
+      const expected = false;
 
       // when
-      let actual = underTest.isValid(value);
+      const actual = underTest.isValid(value);
 
       // then
       Assert.assertSame(expected, actual);

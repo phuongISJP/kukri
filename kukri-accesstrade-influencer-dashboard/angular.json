@@ -25,6 +25,7 @@
               "src/assets"
             ],
             "styles": [
+              "./node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
               "src/assets/app.scss",
               "src/app/shared/assets/styles/customized/common.css",
               "src/app/shared/assets/styles/customized/styles.css",
@@ -276,7 +277,9 @@
               "src/favicon.ico",
               "src/assets"
             ],
-            "styles": [],
+            "styles": [
+              "./node_modules/@angular/material/prebuilt-themes/indigo-pink.css"
+            ],
             "scripts": []
           }
         },
@@ -306,6 +309,7 @@
           }
         }
       }
-    }},
+    }
+  },
   "defaultProject": "kukri-accesstrade-influencer-dashboard"
 }

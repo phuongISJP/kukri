@@ -22,7 +22,7 @@ class MockApiService {
 
 describe('EmailTemplateService Test', () => {
     let underTest: EmailTemplateService;
-    let mockApiService: MockApiService = new MockApiService();
+    const mockApiService: MockApiService = new MockApiService();
     const countryCode: string = "ID";
     const publisherOnboardingWelcome: number = EmailType.PUBLISHER_ONBOARDING_WELCOME;
 
@@ -49,7 +49,7 @@ describe('EmailTemplateService Test', () => {
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        let actual = underTest.getEmailTemplateBy( countryCode, publisherOnboardingWelcome );
+        const actual = underTest.getEmailTemplateBy( countryCode, publisherOnboardingWelcome );
 
         // then
         expect( mockApiService.getData ).toHaveBeenCalledWith( url );
@@ -68,7 +68,7 @@ describe('EmailTemplateService Test', () => {
         spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
 
         // when
-        let actual = underTest.updateEmailTemplateDeliveryBy( countryCode, publisherOnboardingWelcome, isDeliveryEnabled );
+        const actual = underTest.updateEmailTemplateDeliveryBy( countryCode, publisherOnboardingWelcome, isDeliveryEnabled );
 
         // then
         expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url, updateDelivery );
@@ -90,7 +90,7 @@ describe('EmailTemplateService Test', () => {
         spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
 
         // when
-        let actual = underTest.submitEmailTemplateBy( subject, body, selectedCountryCode, selectedOnboardingType, expectedFormat );
+        const actual = underTest.submitEmailTemplateBy( subject, body, selectedCountryCode, selectedOnboardingType, expectedFormat );
 
         // then
         expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url, data );
@@ -110,7 +110,7 @@ describe('EmailTemplateService Test', () => {
         spyOn( mockApiService, 'postDataAndExtractData' ).and.returnValue( of( expected ) );
 
         // when
-        let actual = underTest.sendTestingEmail( countryCode, onboardingType );
+        const actual = underTest.sendTestingEmail( countryCode, onboardingType );
 
         // then
         expect( mockApiService.postDataAndExtractData ).toHaveBeenCalledWith( url, testingEmailContent );

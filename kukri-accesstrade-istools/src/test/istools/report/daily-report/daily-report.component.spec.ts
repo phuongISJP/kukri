@@ -180,9 +180,9 @@ describe('DailyReportComponent Test', () => {
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
       // given
-      let startDateOfThisMonth = '1538319600000';
-      let fromDate = '2018-10-01';
-      let toDate = '2018-10-17';
+      const startDateOfThisMonth = '1538319600000';
+      const fromDate = '2018-10-01';
+      const toDate = '2018-10-17';
       spyOn( mockMomentService, 'getMomentStartDateOfThisMonth' ).and.returnValue( startDateOfThisMonth );
       spyOn( mockMomentService, 'formatDate' ).and.returnValue( fromDate );
       spyOn( mockMomentService, 'getDateToday' ).and.returnValue( toDate );
@@ -201,11 +201,11 @@ describe('DailyReportComponent Test', () => {
 
   it('Method ngOnInit SHOULD set report items WHEN called', () => {
       // given
-      let fromDate = '2018-10-01';
-      let toDate = '2018-10-17';
-      let days = 365;
+      const fromDate = '2018-10-01';
+      const toDate = '2018-10-17';
+      const days = 365;
       underTest.conditions = new DailyReportConditions( fromDate, toDate );
-      let checkboxes = [new Checkbox('a', true)];
+      const checkboxes = [new Checkbox('a', true)];
       spyOn( underTest, 'initConditions' ).and.stub();
       spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
       spyOn( underTest, 'initDateRangePicker' ).and.stub();
@@ -233,7 +233,7 @@ describe('DailyReportComponent Test', () => {
   it('Method toggleConversion SHOULD set correct data WHEN given different value with selectedConversionIndex', () => {
       // given
       underTest.selectedConversionIndex = 'index';
-      let expected = 'index1';
+      const expected = 'index1';
 
       // when
       underTest.toggleConversion( expected );
@@ -245,8 +245,8 @@ describe('DailyReportComponent Test', () => {
   it('Method toggleConversion SHOULD set empty WHEN given same value with selectedConversionIndex', () => {
       // given
       underTest.selectedConversionIndex = 'index1';
-      let targetConversionIndex = 'index1';
-      let expected = '';
+      const targetConversionIndex = 'index1';
+      const expected = '';
 
       // when
       underTest.toggleConversion( targetConversionIndex );
@@ -257,10 +257,10 @@ describe('DailyReportComponent Test', () => {
 
   it('Method setTablePageSize SHOULD set correct data WHEN called', () => {
       // given
-      let expected = 15;
+      const expected = 15;
       spyOn(underTest, 'drawTable').and.stub();
 
-      let googleTableOptions = new GoogleTableOptions();
+      const googleTableOptions = new GoogleTableOptions();
       googleTableOptions.options = [];
       underTest.tableOptions = googleTableOptions;
 
@@ -274,13 +274,14 @@ describe('DailyReportComponent Test', () => {
 
   it('Method drawTable SHOULD create correct tableOptions and set currentPageSize WHEN called', () => {
       // given
-      let reportItems: DailyReportItem[];
+      const reportItems: DailyReportItem[] = [];
       underTest.reportItems = reportItems;
-      let dailyReportTableColumnNames: string[] = [];
-      underTest.dailyReportTableColumnNames = dailyReportTableColumnNames;
-      let expectedFrozenColumns = 1;
-      let googleTableOptions = new GoogleTableOptions();
+      const tableColumnNames: string[] = [];
+      underTest.tableColumnNames = tableColumnNames;
+      const expectedFrozenColumns = 1;
+      const googleTableOptions = new GoogleTableOptions();
       googleTableOptions.options = googleChartsTable.options;
+      underTest.tableOption = expectedFrozenColumns;
 
       spyOn( mockGoogleChartsService, 'getTableOptions' ).and.returnValue( googleTableOptions );
 
@@ -291,7 +292,7 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.tableOptions ).toBe( googleTableOptions );
       expect( underTest.tableOptions.options['frozenColumns'] ).toBe( expectedFrozenColumns );
       expect( underTest.currentPageSize ).toBe( googleChartsTable.options.pageSize );
-      expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( reportItems, dailyReportTableColumnNames );
+      expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( reportItems, tableColumnNames );
   });
 
   it( 'Method showReport SHOULD set correct daily data WHEN no error occurred and periodBase is conversionDate', () => {
@@ -318,7 +319,7 @@ describe('DailyReportComponent Test', () => {
 
       // then
       assertSelectedSearchConditions();
-      expect( underTest.dailyReportTableColumnNames ).toEqual( dailyReportTableColumnNamesByConversionDate );
+      expect( underTest.tableColumnNames ).toEqual( dailyReportTableColumnNamesByConversionDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.currencyCode ).toEqual( currencyCode );
@@ -355,7 +356,7 @@ describe('DailyReportComponent Test', () => {
 
       // then
       assertSelectedSearchConditions();
-      expect( underTest.dailyReportTableColumnNames ).toEqual( dailyReportTableColumnNamesByConfirmationDate );
+      expect( underTest.tableColumnNames ).toEqual( dailyReportTableColumnNamesByConfirmationDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.currencyCode ).toEqual( currencyCode );
@@ -374,7 +375,7 @@ describe('DailyReportComponent Test', () => {
       spyItemMockPipe();
       spyCheckBoxMockPipe();
 
-      let error = new Error();
+      const error = new Error();
       const zoneId = 'Asia/Singapore';
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( throwError( error ) );
       spyOn( underTest, 'drawTable' ).and.stub();
@@ -403,7 +404,7 @@ describe('DailyReportComponent Test', () => {
       spyItemMockPipe();
       spyCheckBoxMockPipe();
 
-      let response = new Response( new ResponseOptions() );
+      const response = new Response( new ResponseOptions() );
       const zoneId = 'Asia/Singapore';
       response.status = 404;
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( throwError( response ) );
@@ -433,7 +434,7 @@ describe('DailyReportComponent Test', () => {
       spyItemMockPipe();
       spyCheckBoxMockPipe();
 
-      let response = new Response( new ResponseOptions() );
+      const response = new Response( new ResponseOptions() );
       const zoneId = 'Asia/Singapore';
       response.status = 500;
       spyOn( mockReportService, 'getDailyReport' ).and.returnValue( throwError( response ) );
@@ -458,15 +459,15 @@ describe('DailyReportComponent Test', () => {
 
   it('Method exportDailyReportToCSV SHOULD call exportTableToCSV WHEN called', () => {
       // give
-      let conditions = new DailyReportConditions( '2018-01-01', '2018-01-01' );
+      const conditions = new DailyReportConditions( '2018-01-01', '2018-01-01' );
       underTest.conditions = conditions;
-      let reportItems: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem()];
+      const reportItems: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem()];
       underTest.reportItems = reportItems;
-      let summary: DailyReportItem = new DailyReportItem();
+      const summary: DailyReportItem = new DailyReportItem();
       underTest.summary = summary;
-      let dailyReportItemsAndSummary: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem(), summary];
-      let dailyReportTableColumnNames = [];
-      underTest.dailyReportTableColumnNames = dailyReportTableColumnNames;
+      const dailyReportItemsAndSummary: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem(), summary];
+      const tableColumnNames = [];
+      underTest.tableColumnNames = tableColumnNames;
       spyOn( underTest, 'exportTableToCSV' ).and.stub();
       spyOn( mockLocalizationService, 'localize').and.returnValue('TOTAL');
 
@@ -475,9 +476,38 @@ describe('DailyReportComponent Test', () => {
 
       // then
       expect( underTest.exportTableToCSV ).toHaveBeenCalledWith( dailyReportItemsAndSummary,
-          dailyReportTableColumnNames, conditions.fromDate, conditions.toDate,
+              tableColumnNames, conditions.fromDate, conditions.toDate,
           exportFileLocalizationNames.dailyReport );
       expect( underTest.summary.date ).toBe( 'TOTAL:' );
+  });
+
+  it('Method showReport SHOULD call loadReportItems WHEN it called', () => {
+      // given
+      underTest.conditions = new DailyReportConditions( '2018-01-01', '2018-01-01' );
+      underTest.conditions.selectedPeriodBase = periodBase.confirmationDate;
+      setUpSelectedSearchConditions();
+      spyItemMockPipe();
+      spyCheckBoxMockPipe();
+
+      const dailyReport: DailyReport = new DailyReport();
+      const reportItems: DailyReportItem[] = [new DailyReportItem(), new DailyReportItem()];
+      const summary: DailyReportItem = new DailyReportItem();
+      const currencyCode = 'SGD';
+      const zoneId = 'Asia/Singapore';
+      dailyReport.reportItems = reportItems;
+      dailyReport.summary = summary;
+      dailyReport.currency = currencyCode;
+      spyOn( mockReportService, 'getDailyReport' ).and.returnValue( of( dailyReport ) );
+      spyOn( underTest, 'drawTable' ).and.stub();
+      spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
+      spyOn( underTest, 'loadReportItems' ).and.stub();
+      const campaignReportObservable = mockReportService.getDailyReport( underTest.conditions);
+
+      // when
+      underTest.showReport();
+
+      // then
+      expect( underTest.loadReportItems ).toHaveBeenCalledWith( campaignReportObservable, underTest.doNext);
   });
 
   function setUpSelectedSearchConditions(): void {

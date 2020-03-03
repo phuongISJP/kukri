@@ -4,6 +4,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { HeaderModule } from './header.module';
+import { DirectivesModule } from './directives.module';
 
 @NgModule( {
     exports: [
@@ -12,6 +13,7 @@ import { HeaderModule } from './header.module';
         HttpClientModule,
         TranslateModule,
         HeaderModule,
+        DirectivesModule,
     ]
 })
 

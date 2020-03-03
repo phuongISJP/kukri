@@ -1,3 +1,7 @@
+h5 {
+  line-height: 1;
+}
+
 .nav-product {
   height: 3rem;
 }
@@ -8,4 +12,25 @@
 
 .footer-product {
   height: 6rem;
+}
+
+.product-button-area {
+  display: flex;
+  justify-content: space-around;
+  height: 3rem;
+}
+
+.product-button-item {
+  flex-grow: 1;
+  flex-basis: 50%;
+  max-width: 200px;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 5px;
+}
+
+.product-button-background {
+  background-color: white;
+  border: 2px solid var(--color-fb-logo-2019);
+  background-image: linear-gradient(30deg, var(--color-fb-logo-2019) 50%, transparent 50%);
 }

@@ -569,7 +569,7 @@
   "About Us": "About Us",
   "Failed to show information.": "Failed to show information.",
 
-  "Welcome to join us!": "Welcome to join us!",
+  "Welcome!": "Welcome!",
   "The largest affiliate platform in Japan & Southeast Asia": "The largest affiliate platform in Japan & Southeast Asia",
   "Get started": "Get started",
 
@@ -597,6 +597,8 @@
   "SOCIAL_NETWORK": "Social Network",
   "PORTAL": "Portal",
   "SEARCH_ENGINE": "Search Engine",
+  "AFFILIATE_NETWORK": "Affiliate Network",
+  "OTHER_ADVERTISING_NETWORK": "Other Advertising Network",
 
   "ORGANIC_SEARCH": "Organic Search",
   "PAID_SEARCH": "Paid Search",
