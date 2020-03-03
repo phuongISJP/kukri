@@ -13,5 +13,6 @@ export class MissingImageResolverDirective {
     @HostListener( 'error' )
     updateSource() {
         this.renderer.setAttribute( this.el.nativeElement, 'src', this.alternativeSource );
+        this.renderer.addClass(this.el.nativeElement, 'missing-image');
     }
 }
