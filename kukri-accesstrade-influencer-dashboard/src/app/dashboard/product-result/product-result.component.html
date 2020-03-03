@@ -1,0 +1,115 @@
+<div class="search-header">
+  <div class="flex-center-display col-md-12">
+    <button class="fb-10-percent col-md-1">
+      <a class="text-dark text-center ti-angle-left font-weight-bold" (click)="back()"></a>
+    </button>
+    <div class="pl-0 pr-20">
+      <div class="d-block" id="cover">
+        <div class="overlay-content">
+          <form (ngSubmit)="onSubmit()">
+            <div class="input-group">
+              <input name="query" type="text" class="form-control" placeholder="Nike" [(ngModel)]="query">
+              <div class="input-group-append">
+                <button type="submit" class="btn">
+                  <i class="ti-search"></i>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sorting-area col-md-12 clearfix">
+  <h6>
+    <a class="{{sortItems['reward']}}" (click)="sort('reward')">{{"REWARD" | translate}}</a>
+  </h6>
+  <h6>
+    <a class="{{sortItems['price']}}" (click)="sort('price')">{{"PRICE" | translate}}</a>
+  </h6>
+</div>
+<div class="product-area">
+  <div class="col-md-12 clearfix">
+    <div class="row">
+      <div class="product-detail">
+        <div class="w-100 text-center">
+          <img class="product-detail-img"
+            src="https://contents.mediadecathlon.com/p431620/k$d605f51ea0aec445128f0b620372afd4/ao-thun-ngan-tay-leo-nui-da-ngoai-techfresh-50-cho-nam-xam-sam.jpg?&amp;f=800x800"
+            alt="Card image cap">
+        </div>
+        <div class="text-left">
+          <div class="text-secondary" style="font-size: smaller">{{"FLARE DRESS" | limitToPipe : 10}}</div>
+          <div class="font-weight-bold" style="font-size: smaller">Rp 2,410,000</div>
+          <div class="text-danger" style="font-size: smaller">Rp 241,000 Reward (10%)</div>
+        </div>
+      </div>
+      <div class="product-detail">
+        <div class="w-100 text-center">
+          <img class="product-detail-img"
+            src="error"
+            missingImageResolver
+            alt="Card image cap">
+        </div>
+        <div class="text-left">
+          <div class="text-secondary" style="font-size: smaller">FLARE DRESS</div>
+          <div class="font-weight-bold" style="font-size: smaller">Rp 2,410,000</div>
+          <div class="text-danger" style="font-size: smaller">Rp 241,000 Reward (10%)</div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="product-detail">
+        <div class="w-100 text-center">
+          <img class="product-detail-img"
+            src="https://contents.mediadecathlon.com/p431620/k$d605f51ea0aec445128f0b620372afd4/ao-thun-ngan-tay-leo-nui-da-ngoai-techfresh-50-cho-nam-xam-sam.jpg?&amp;f=800x800"
+            alt="Card image cap">
+        </div>
+        <div class="text-left">
+          <div class="text-secondary" style="font-size: smaller">FLARE DRESS</div>
+          <div class="font-weight-bold" style="font-size: smaller">Rp 2,410,000</div>
+          <div class="text-danger" style="font-size: smaller">Rp 241,000 Reward (10%)</div>
+        </div>
+      </div>
+      <div class="product-detail">
+        <div class="w-100 text-center">
+          <img class="product-detail-img"
+            src="error"
+            missingImageResolver
+            alt="Card image cap">
+        </div>
+        <div class="text-left">
+          <div class="text-secondary" style="font-size: smaller">FLARE DRESS</div>
+          <div class="font-weight-bold" style="font-size: smaller">Rp 2,410,000</div>
+          <div class="text-danger" style="font-size: smaller">Rp 241,000 Reward (10%)</div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="product-detail">
+        <div class="w-100 text-center">
+          <img class="product-detail-img"
+            src="https://contents.mediadecathlon.com/p431620/k$d605f51ea0aec445128f0b620372afd4/ao-thun-ngan-tay-leo-nui-da-ngoai-techfresh-50-cho-nam-xam-sam.jpg?&amp;f=800x800"
+            alt="Card image cap">
+        </div>
+        <div class="text-left">
+          <div class="text-secondary" style="font-size: smaller">FLARE DRESS</div>
+          <div class="font-weight-bold" style="font-size: smaller">Rp 2,410,000</div>
+          <div class="text-danger" style="font-size: smaller">Rp 241,000 Reward (10%)</div>
+        </div>
+      </div>
+      <div class="product-detail">
+        <div class="w-100 text-center">
+          <img class="product-detail-img"
+            src="https://contents.mediadecathlon.com/p431620/k$d605f51ea0aec445128f0b620372afd4/ao-thun-ngan-tay-leo-nui-da-ngoai-techfresh-50-cho-nam-xam-sam.jpg?&amp;f=800x800"
+            alt="Card image cap">
+        </div>
+        <div class="text-left">
+          <div class="text-secondary" style="font-size: smaller">FLARE DRESS</div>
+          <div class="font-weight-bold" style="font-size: smaller">Rp 2,410,000</div>
+          <div class="text-danger" style="font-size: smaller">Rp 241,000 Reward (10%)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
