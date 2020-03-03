@@ -1,7 +1,7 @@
 <div class="navbar bg-white product-header">
 	<h2
 		class="text-dark font-weight-bold position-absolute w-100 text-center"
-		href="#">TRIM DRESS</h2>
+		href="#">{{productDetail.name}}</h2>
 	<a
 		class="text-dark position-absolute text-center ti-angle-left font-weight-bold"
 		(click)="back()"> </a>
@@ -10,22 +10,22 @@
 	<div class="product-content">
 		<div class="w-100 text-center">
 			<img class="product-detail-img"
-				src="https://contents.mediadecathlon.com/p431620/k$d605f51ea0aec445128f0b620372afd4/ao-thun-ngan-tay-leo-nui-da-ngoai-techfresh-50-cho-nam-xam-sam.jpg?&amp;f=800x800"
+				[src]="productDetail.imageUrl"
 				alt="Card image cap">
 		</div>
 		<div class="container">
-			<h2 class="font-weight-bold">FLARE DRESS</h2>
-			<h3 class="">Rp 2,410,000</h3>
-			<h3 class="text-danger">Rp 2,410,000 Reward (10%)</h3>
-			<h4 class="text-secondary text-transform-none" [innerHtml]="description"></h4>
+			<h2 class="font-weight-bold">{{productDetail.name}}</h2>
+			<h3 class="">{{productDetail.price | price:productDetail.countryCode}}</h3>
+			<h3 class="text-danger">{{productDetail.rewards[0].price | price:productDetail.countryCode}} Reward ({{productDetail.rewards[0].rate | percent}})</h3>
+			<h4 class="text-secondary text-transform-none" [innerHtml]="productDetail.description"></h4>
 		</div>
 	</div>
 </div>
 <div class="bg-white product-footer py-2">
     <div class="product-button-area">
-      <button type="button"
+      <a type="button" [href]="productDetail.clickUrl"
         class="product-buttons btn btn-solid text-transform-none product-button-item mr-2">Buy
-        to earn</button>
+        to earn</a>
       <button type="button"
 			class="product-buttons text-transform-none product-button-item ml-2 btn-primary">
 		<share-button

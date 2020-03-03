@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { HttpModule } from '@angular/http';
+import { HttpClientModule } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { HeaderModule } from './header.module';
@@ -9,7 +9,7 @@ import { HeaderModule } from './header.module';
     exports: [
         CommonModule,
         RouterModule,
-        HttpModule,
+        HttpClientModule,
         TranslateModule,
         HeaderModule,
     ]

@@ -24,3 +24,11 @@ export module countryCodes {
 };
 export const SCHEME_HTTP = 'http://';
 export const SCHEME_HTTPS = 'https://';
+
+export const availableCurrencies: Item[] = [
+    { name: "MY", value: "RM" },
+    { name: "ID", value: "Rp" },
+    { name: "SG", value: "$" },
+    { name: "TH", value: "฿" },
+    { name: "VN", value: "₫" }
+];
