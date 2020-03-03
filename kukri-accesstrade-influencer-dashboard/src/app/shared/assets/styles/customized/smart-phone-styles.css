@@ -55,4 +55,17 @@
     width: 100%;
     background-color: #f5f5f5;
   }
+
+  .product-image-container {
+      width: 145px;
+      height: 145px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+
+  .product-image-container .missing-image {
+      width: auto;
+  }
 }
