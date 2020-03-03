@@ -4,7 +4,7 @@ export module updateIdType {
 }
 export const updateIdTypes: string[] = [updateIdType.conversionId, updateIdType.transactionId];
 
-export const dateMediumFormat: string = 'MMM d, y';
+export const dateMediumFormat: string = "MMM d, y";
 
 export module conversionLocalizationMessages {
     export const updateEmailMessage: string = "updateEmailMessage";

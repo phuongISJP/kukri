@@ -1,1 +1,1 @@
-export * from './mass-approval.service'
+export * from './mass-approval.service';

@@ -10,8 +10,7 @@ import {
     ItemGroup,
     MonthlyClosureService,
     MomentService,
-    PermissionService,
-    StaffAccountService
+    PermissionService
 } from '../../../app';
 
 class MockCampaignService {
@@ -47,9 +46,6 @@ class MockPermissionService {
     }
 };
 
-class MockStaffAccountService {
-};
-
 const countries = [{ code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" }, { code: "MY", name: "Malaysia", zoneId: "Asia/Kuala_Lumpur" }];
 const closedMonths: ClosureTargetMonth[] = [{ countryCode: "ID", targetMonth: "2019-01" }, { countryCode: "MY", targetMonth: "2019-06" }];
 
@@ -60,7 +56,6 @@ describe( 'BaseUpdateComponent Test', () => {
     const mockMomentService = new MockMomentService();
     const mockMonthlyClosureService = new MockMonthlyClosureService();
     const mockPermissionService = new MockPermissionService();
-    const mockStaffAccountService = new MockStaffAccountService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -70,21 +65,19 @@ describe( 'BaseUpdateComponent Test', () => {
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: MonthlyClosureService, useValue: mockMonthlyClosureService },
                 { provide: PermissionService, useValue: mockPermissionService },
-                { provide: StaffAccountService, useValue: mockStaffAccountService },
             ]
         } );
     } );
 
     beforeEach( inject( [CampaignService, CountryService, MomentService,
-        MonthlyClosureService, PermissionService, StaffAccountService],
+        MonthlyClosureService, PermissionService],
         ( campaignService: CampaignService,
             countryService: CountryService,
             momentService: MomentService,
             monthlyClosureService: MonthlyClosureService,
-            permissionService: PermissionService,
-            staffAccountService: StaffAccountService ) => {
+            permissionService: PermissionService ) => {
             underTest = new BaseUpdateComponent( campaignService, countryService, momentService,
-                monthlyClosureService, permissionService, staffAccountService );
+                monthlyClosureService, permissionService );
         } ) );
 
     it( 'Method getCountriesAndSetDefaultSelectedCountryCodeAndClosedMonths SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled', () => {
@@ -133,7 +126,7 @@ describe( 'BaseUpdateComponent Test', () => {
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
 
         // when
-        underTest.hasMassActionApproveCsvShowPermisson()
+        underTest.hasMassActionApproveCsvShowPermisson();
 
         // then
         expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'action_approval:confirmed_date_update_csv' );
@@ -147,7 +140,7 @@ describe( 'BaseUpdateComponent Test', () => {
         spyOn( mockMomentService, 'getEndDateOfMonthByGivenDate' ).and.returnValue( lastDayOfClosedTargetMonth );
 
         // when
-        underTest.setLastDayOfClosedMonth()
+        underTest.setLastDayOfClosedMonth();
 
         // then
         expect( mockMonthlyClosureService.getClosedMonths ).toHaveBeenCalled();
@@ -162,7 +155,7 @@ describe( 'BaseUpdateComponent Test', () => {
         spyOn( mockMonthlyClosureService, 'getClosedMonths' ).and.returnValue( throwError( error ) );
 
         // when
-        underTest.setLastDayOfClosedMonth()
+        underTest.setLastDayOfClosedMonth();
 
         // then
         expect( mockMonthlyClosureService.getClosedMonths ).toHaveBeenCalled();
@@ -171,7 +164,7 @@ describe( 'BaseUpdateComponent Test', () => {
 
     it( 'Method setLastDayOfClosedMonthBySelectedCountry SHOULD set correct lastDayOfClosedTargetMonth WHEN called', () => {
         // given
-        const lastDayOfClosedTargetMonth = '2019-01-31'
+        const lastDayOfClosedTargetMonth = '2019-01-31';
         underTest.selectedCountryCode = 'ID';
         underTest.closedMonths = closedMonths;
         spyOn( mockMomentService, 'getEndDateOfMonthByGivenDate' ).and.returnValue( lastDayOfClosedTargetMonth );

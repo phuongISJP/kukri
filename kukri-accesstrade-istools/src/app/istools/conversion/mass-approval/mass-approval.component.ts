@@ -11,7 +11,6 @@ import {
     StaffAccountService,
 } from '../../../shared/services';
 import {
-    apiParamValueSeparator,
     conversionStatus,
     conversionLocalizationMessages,
     conversionPopupActionsButtonClass,
@@ -56,10 +55,10 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         protected momentService: MomentService,
         protected monthlyClosureService: MonthlyClosureService,
         protected permissionService: PermissionService,
-        protected staffAccountService: StaffAccountService,
+        private staffAccountService: StaffAccountService,
         private massApprovalService: MassApprovalService,
         private localizationService: LocalizationService,
-    ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService, staffAccountService ); }
+    ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService ); }
 
     ngOnInit(): void {
         if ( this.isCountrySelectionEnabled ) {
@@ -104,7 +103,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         return this.momentService.formatDate( moment( date, moment.defaultFormat ), this.momentService.longDateFormat );
     }
 
-    idsFormater(): void {
+    idsFormatter(): void {
         this.conditions.ids = this.conditions.ids.replace(/\n$/gm, '' ).replace(/ /g, '');
     }
 
@@ -170,7 +169,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         this.updateFailPopupConfiguration.message = conversionUpdateMessages.updateFailMessage;
         const message: { [key: string]: string } = {};
         message[conversionUpdateFailParamNames.errorCode] = error.status;
-        message[conversionUpdateFailParamNames.errorMessage] = error.statusText;
+        message[conversionUpdateFailParamNames.errorMessage] = error.error.errorMessage;
         this.localizationService.localizeWithParameters( conversionLocalizationMessages.updateFailMessage, message ).subscribe(
             ( localizedString: string ) => {
                 this.isShowUpdateFailPopup = true;
@@ -187,5 +186,4 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         this.updateSuccessPopupConfiguration.message = conversionUpdateMessages.updateSuccessMessage;
         this.isShowUpdateSuccessPopup = true;
     }
-
 }

@@ -30,7 +30,6 @@ class MockMassApprovalService {
     }
 };
 
-
 class MockCountryService {
 };
 
@@ -185,14 +184,14 @@ describe( 'MassApprovalComponent Test', () => {
         expect( underTest.setUpdateFailPopupConfiguration ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method idsFormater SHOULD set ids correctly WHEN called', () => {
+    it( 'Method idsFormatter SHOULD set ids correctly WHEN called', () => {
         // given
         underTest.conditions = new ConversionMassApprovalConditions();
         underTest.conditions.ids = '     a12 3\n\n\n   6 54\n';
         const expected = 'a123\n654';
 
         // when
-        underTest.idsFormater();
+        underTest.idsFormatter();
 
         // then
         expect( underTest.conditions.ids ).toBe( expected );
@@ -317,10 +316,11 @@ describe( 'MassApprovalComponent Test', () => {
 
     it( 'Method setUpdateFailPopupConfiguration SHOULD set correct updateFailPopupConfiguration WHEN called', () => {
         // given
-        let error = new Response( new ResponseOptions() );
+        let error: any = new Response( new ResponseOptions() );
         error.status = 400;
-        error.statusText = 'error message';
-        const message: { [key: string]: number | string } = {
+        error.error = new Error();
+        error.error.errorMessage = 'error message';
+        const message: { [key: string]: number | string} = {
             ['errorCode']: 400,
             ['errorMessage']: 'error message'
         };

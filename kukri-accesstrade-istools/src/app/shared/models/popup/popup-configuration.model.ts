@@ -4,7 +4,6 @@
 export class PopupConfiguration {
     public title: string;
     public message: string;
-    public messageWithInnerHtml: string;
     public actionConfirmationButtonName: string;
     public actionCancellationButtonName: string;
     public isActionConfirmationButtonLeft: boolean;
@@ -13,7 +12,6 @@ export class PopupConfiguration {
     constructor() {
         this.title = "";
         this.message = "";
-        this.messageWithInnerHtml = "";
         this.actionConfirmationButtonName = "";
         this.actionCancellationButtonName = "";
         this.isActionConfirmationButtonLeft = true;

@@ -35,7 +35,6 @@ export class MassApprovalService {
             if ( idType == updateIdType.conversionId ) {
                 conversionMassApprovalUpdate.conversionIds = this.convertConversionIdsFormat(formattedIds);
                 conversionMassApprovalUpdate.transactionIds = [];
-                console.log( "conversionIds : ", conversionMassApprovalUpdate.conversionIds );
             } else {
                 conversionMassApprovalUpdate.transactionIds = formattedIds;
                 conversionMassApprovalUpdate.conversionIds = [];

@@ -11,8 +11,7 @@ import {
     CountryService,
     MomentService,
     MonthlyClosureService,
-    PermissionService,
-    StaffAccountService,
+    PermissionService
 } from '../../shared/services';
 import {
     ClosureTargetMonth,
@@ -45,8 +44,7 @@ export class BaseUpdateComponent {
         protected countryService: CountryService,
         protected momentService: MomentService,
         protected monthlyClosureService: MonthlyClosureService,
-        protected permissionService: PermissionService,
-        protected staffAccountService: StaffAccountService ) {
+        protected permissionService: PermissionService) {
     }
 
     init(): void {
