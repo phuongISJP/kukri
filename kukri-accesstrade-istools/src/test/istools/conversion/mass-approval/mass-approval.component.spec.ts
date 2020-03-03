@@ -56,7 +56,6 @@ class MockStaffAccountService {
     }
 };
 
-const localizedString = 'localizedString';
 
 describe( 'MassApprovalComponent Test', () => {
     let underTest: MassApprovalComponent;
@@ -68,6 +67,7 @@ describe( 'MassApprovalComponent Test', () => {
     const mockPermissionService = new MockPermissionService();
     const mockMassApprovalService = new MockMassApprovalService();
     const mockLocalizationService = new MockLocalizationService();
+    const localizedString = 'localizedString';
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
