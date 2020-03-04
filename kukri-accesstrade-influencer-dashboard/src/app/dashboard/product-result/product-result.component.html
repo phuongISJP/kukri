@@ -30,37 +30,20 @@
 </div>
 <div class="product-area">
   <div class="col-md-12 clearfix">
-    <div *ngFor="let product of products;">
-      <div class="row">
-        <div class="product-detail">
-          <div class="text-center">
-            <div class="product-image-container">
-              <img class="product-detail-img"
-                src="{{ product[0].imageUrl }}"
-                missingImageResolver
-                alt="Card image cap">
-            </div>
-          </div>
-          <div class="text-left">
-            <div class="text-secondary" style="font-size: smaller">{{product[0].name | limitToPipe : 10}}</div>
-            <div class="font-weight-bold" style="font-size: smaller">{{product[0].price | currency: product[0].currencyCode}}</div>
-            <div class="text-danger" style="font-size: smaller">{{product[0].reward | currency: product[0].currencyCode}} Reward ({{product[0].rewardRate}}%)</div>
+    <div *ngFor="let productRow of products;" class="row">
+      <div *ngFor="let product of productRow;" class="product-detail">
+        <div class="text-center">
+          <div class="product-image-container">
+            <img class="product-detail-img"
+              src="{{ product.imageUrl }}"
+              missingImageResolver
+              alt="Card image cap">
           </div>
         </div>
-        <div *ngIf="product[1]" class="product-detail">
-          <div class="text-center">
-            <div class="product-image-container">
-              <img class="product-detail-img"
-                src="{{ product[1].imageUrl }}"
-                missingImageResolver
-                alt="Card image cap">
-            </div>
-          </div>
-          <div class="text-left">
-            <div class="text-secondary" style="font-size: smaller">{{product[1].name | limitToPipe : 10}}</div>
-            <div class="font-weight-bold" style="font-size: smaller">{{product[1].price | currency: product[1].currencyCode}}</div>
-            <div class="text-danger" style="font-size: smaller">{{product[1].reward | currency: product[1].currencyCode}} Reward ({{product[1].rewardRate}}%)</div>
-          </div>
+        <div class="text-left">
+          <div class="text-secondary" style="font-size: smaller">{{product.name | limitToPipe : 10}}</div>
+          <div class="font-weight-bold" style="font-size: smaller">{{product.price | currency: product.currencyCode}}</div>
+          <div class="text-danger" style="font-size: smaller">{{product.reward | currency: product.currencyCode}} Reward ({{product.rewardRate}}%)</div>
         </div>
       </div>
     </div>
