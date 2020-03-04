@@ -47,7 +47,7 @@
             <div class="text-danger" style="font-size: smaller">{{product.reward | currency: product.currencyCode}} Reward ({{product.rewardRate}}%)</div>
           </div>
         </div>
-        <div class="product-detail">
+        <div *ngIf="products[i+1]" class="product-detail">
           <div class="text-center">
             <div class="product-image-container">
               <img class="product-detail-img"

@@ -44,14 +44,14 @@ export class ProductResultComponent implements OnInit {
         const product4: Product = new Product( '', 'Flare Dress', 2410000, 241000, 10, 'Rp' );
         const product5: Product = new Product( '', 'Flare Dress', 2410000, 241000, 10, 'Rp' );
         const product6: Product = new Product( '', 'Flare Dress', 2410000, 241000, 10, 'Rp' );
-        this.products = [product1, product2, product3, product4, product5, product6];
+        this.products = [product1, product2, product3];
     }
 
     sort( sortKey: string ) {
         this.selectedSortKey = sortKey;
         this.sortItems.forEach(( sortItem: SortItem ) => {
             if ( sortKey == sortItem.key ) {
-                if ( sortItem.order && highToLow == sortItem.order ) {
+                if ( highToLow == sortItem.order ) {
                     sortItem.order = lowToHigh;
                 } else {
                     sortItem.order = highToLow;
