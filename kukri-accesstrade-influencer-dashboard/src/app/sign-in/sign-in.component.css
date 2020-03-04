@@ -1,8 +1,3 @@
-.logo {
-    width: 90px;
-    height: 45px;
-}
-
 .card-body {
     text-align: center;
 }
@@ -33,7 +28,7 @@
     margin-top: 30px;
 }
 
-.btn-social {
+.backend-template .btn-social {
     letter-spacing: 0px;
     text-transform: none;
 }
@@ -61,7 +56,7 @@
     margin-top: 35px;
 }
 
-.doc-downloader {
+.backend-template .doc-downloader {
     text-decoration: underline;
     color: #909090;
 }
@@ -88,7 +83,7 @@
 }
 
 @media (max-width: 991px) {
-  .authentication-box {
-      align-items: normal;
+  .backend-template .authentication-box {
+      align-items: normal !important;
   }
 }
