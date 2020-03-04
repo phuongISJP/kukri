@@ -17,7 +17,7 @@ const defaultImageUrl = 'https://contents.mediadecathlon.com/p431620/k$d605f51ea
 export class ProductResultComponent implements OnInit {
 
     sortItems: SortItem[];
-    products: Product[];
+    products = [];
     selectedSortKey: string;
 
     constructor( private location: Location ) { }
@@ -43,8 +43,13 @@ export class ProductResultComponent implements OnInit {
         const product3: Product = new Product( defaultImageUrl, 'Flare Dress', 2410000, 241000, 10, 'Rp' );
         const product4: Product = new Product( '', 'Flare Dress', 2410000, 241000, 10, 'Rp' );
         const product5: Product = new Product( '', 'Flare Dress', 2410000, 241000, 10, 'Rp' );
-        const product6: Product = new Product( '', 'Flare Dress', 2410000, 241000, 10, 'Rp' );
-        this.products = [product1, product2, product3];
+        const result = [product1, product2, product3, product4, product5];
+
+        const resultSize = result.length;
+        const splitSize = 2;
+        for ( let counter = 0; counter < resultSize; counter += splitSize ) {
+            this.products.push( result.slice( counter, counter + splitSize ) );
+        }
     }
 
     sort( sortKey: string ) {
