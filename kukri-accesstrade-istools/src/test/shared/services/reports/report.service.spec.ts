@@ -2,9 +2,11 @@ import { inject, TestBed } from '@angular/core/testing';
 import {
     ApiService,
     CampaignReportConditions,
+    CampaignReportConditionsForDownload,
     Checkbox,
     CheckboxNamesPipe,
     ConversionReportConditions,
+    ConversionReportConditionsForDownload,
     DailyReportConditions,
     LocalizationService,
     MomentService,
@@ -14,6 +16,10 @@ import {
 } from '../../../../app';
 import * as momentTz from 'moment-timezone';
 import { Observable, of } from 'rxjs';
+import {
+    Response,
+    ResponseOptions,
+} from '@angular/http'
 import { Assert } from '../../../assert';
 import * as moment from 'moment';
 
@@ -21,6 +27,7 @@ export class MockApiService {
     getData( path: string ): Observable<any> {
         return of(path);
     }
+    putDataAndExtractResult( path: string, data: any ) { }
 }
 
 export class MockLocalizationService {
@@ -33,6 +40,9 @@ export class MockMomentService {
         return null;
     }
     getMomentDate( date: string ): any {
+        return null;
+    }
+    changeDateFormatFor( date: string ): any {
         return null;
     }
 }
@@ -110,6 +120,27 @@ describe('ReportService Test', () => {
       Assert.assertSame( expected, actual );
   });
 
+  it( 'Method changeDateFormatFor SHOULD return correct data WHEN numberOfDays is set', () => {
+      // given
+      const date = '2018-08-01';
+      const numberOfDays = 1;
+      const addedDays = momentTz.parseZone( '2018-08-02T00:00:00+07:00' );
+      const formattedDate = addedDays.format();
+      const expected = '2018-08-02T00:00:00+0900';
+      const zoneId = "Asia/Jakarta";
+
+      spyOn( mockMomentService, 'addDays' ).and.returnValue( addedDays );
+      spyOn( mockMomentService, 'changeDateFormatFor' ).and.returnValue( expected );
+
+      // when
+      const actual = underTest.changeDateFormatFor( date, zoneId, numberOfDays );
+
+      // then
+      Assert.assertSame( expected, actual );
+      expect( mockMomentService.addDays ).toHaveBeenCalledWith( date, zoneId, numberOfDays );
+      expect( mockMomentService.changeDateFormatFor ).toHaveBeenCalledWith( formattedDate );
+  });
+
   it('Method createConversionIdsParameter SHOULD create correct parameters WHEN given conversion IDs', () => {
       // given
       const conversionIds = '1\n2\n3';
@@ -131,6 +162,31 @@ describe('ReportService Test', () => {
 
       // when
       underTest.createConversionIdsParameter( conversionIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createConversionIds SHOULD create correct parameters WHEN given conversion IDs', () => {
+      // given
+      const conversionIds = '1\n2\n3';
+      const expectedParameters: string[] = ['1', '2', '3'];
+
+      // when
+      let actual = underTest.createConversionIds( conversionIds );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createConversionIds SHOULD create empty parameters WHEN given empty conversion IDs', () => {
+      // given
+      const conversionIds = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
+
+      // when
+      underTest.createConversionIds( conversionIds );
 
       // then
       expect( parameters ).toEqual( expectedParameters );
@@ -164,6 +220,33 @@ describe('ReportService Test', () => {
       expect( parameters ).toEqual( expectedParameters );
   });
 
+  it( 'Method createSelectedStatuses SHOULD create correct parameters WHEN given selected conversion statuses', () => {
+      // given
+      const selectedStatuses: Checkbox[] = [new Checkbox( 'Pending', true ),
+      new Checkbox( 'Approved', true ),
+      new Checkbox( 'Rejected', false )];
+      const expectedParameters: string[] = ['Pending', 'Approved', ''];
+
+      // when
+      let actual = underTest.createSelectedStatuses( selectedStatuses );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createSelectedStatuses SHOULD create empty parameters WHEN given empty selected conversion statuses', () => {
+      // given
+      const selectedStatuses: Checkbox[] = [];
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
+
+      // when
+      underTest.createSelectedStatuses( selectedStatuses );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
   it('Method createMerchantIdsParameter SHOULD create correct parameters WHEN given merchant IDs and selected merchants', () => {
       // given
       const merchantIds = '1\n2\n3';
@@ -192,21 +275,47 @@ describe('ReportService Test', () => {
       expect( parameters ).toEqual( expectedParameters );
   });
 
-  it('Method createMerchantIdsParameter SHOULD create correct parameters WHEN given empty merchant IDs and selected merchants', () => {
+  it( 'Method createMerchantIds SHOULD create correct parameters WHEN given merchant IDs and selected merchants', () => {
+      // given
+      const merchantIds = '1\n2\n3';
+      const selectedMerchants = '10|15';
+      const expectedParameters: string[] = ['1', '2', '310', '15'];
+
+      // when
+      let actual = underTest.createMerchantIds( merchantIds, selectedMerchants );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createMerchantIds SHOULD create correct parameters WHEN given merchant IDs and empty selected merchants', () => {
+      // given
+      const merchantIds = '1\n2\n3';
+      const selectedMerchants = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = ['1', '2', '3'];
+
+      // when
+      let actual = underTest.createMerchantIds( merchantIds, selectedMerchants );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createMerchantIds SHOULD create correct parameters WHEN given empty merchant IDs and selected merchants', () => {
       // given
       const merchantIds = '';
       const selectedMerchants = '10|15';
-      const parameters: string[] = [];
-      const expectedParameters: string[] = [ 'merchantIds=10|15' ];
+      const expectedParameters: string[] = ['10', '15'];
 
       // when
-      underTest.createMerchantIdsParameter( merchantIds, selectedMerchants, parameters );
+      let actual = underTest.createMerchantIds( merchantIds, selectedMerchants );
 
       // then
-      expect( parameters ).toEqual( expectedParameters );
+      expect( actual ).toEqual( expectedParameters );
   });
 
-  it('Method createMerchantIdsParameter SHOULD create empty parameters WHEN given empty merchant IDs and empty selected merchants', () => {
+  it( 'Method createMerchantIds SHOULD create empty parameters WHEN given empty merchant IDs and empty selected merchants', () => {
       // given
       const merchantIds = '';
       const selectedMerchants = '';
@@ -214,7 +323,7 @@ describe('ReportService Test', () => {
       const expectedParameters: string[] = [];
 
       // when
-      underTest.createMerchantIdsParameter( merchantIds, selectedMerchants, parameters );
+      underTest.createMerchantIds( merchantIds, selectedMerchants );
 
       // then
       expect( parameters ).toEqual( expectedParameters );
@@ -276,6 +385,60 @@ describe('ReportService Test', () => {
       // then
       expect( parameters ).toEqual( expectedParameters );
   });
+
+  it('Method createPublisherIds SHOULD create correct parameters WHEN given publisher IDs and selected publishers', () => {
+      // given
+      const publisherIds = '1\n2\n3';
+      const selectedPublishers = '10|15';
+      const expectedParameters: string[] = [ '1','2','3','10','15' ];
+
+      // when
+      let actual = underTest.createPublisherIds( publisherIds, selectedPublishers );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createPublisherIds SHOULD create correct parameters WHEN given publisher IDs and empty selected publishers', () => {
+      // given
+      const publisherIds = '1\n2\n3';
+      const selectedPublishers = '';
+      const expectedParameters: string[] = ['1', '2', '3'];
+
+      // when
+      let actual = underTest.createPublisherIds( publisherIds, selectedPublishers );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createPublisherIds SHOULD create correct parameters WHEN given empty publisher IDs and selected publishers', () => {
+      // given
+      const publisherIds = '';
+      const selectedPublishers = '10|15';
+      const expectedParameters: string[] = ['10', '15'];
+
+      // when
+      let actual = underTest.createPublisherIds( publisherIds, selectedPublishers );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createPublisherIds SHOULD create empty parameters WHEN given empty publisher IDs and empty selected publishers',
+      () => {
+          // given
+          const publisherIds = '';
+          const selectedPublishers = '';
+          const parameters: string[] = [];
+          const expectedParameters: string[] = [];
+
+          // when
+          underTest.createPublisherIds( publisherIds, selectedPublishers );
+
+          // then
+          expect( parameters ).toEqual( expectedParameters );
+      });
 
   it('Method createCampaignIdsParameter SHOULD create correct parameters WHEN given campaign IDs and selected campaigns', () => {
       // given
@@ -346,6 +509,33 @@ describe('ReportService Test', () => {
       // then
       expect( parameters ).toEqual( expectedParameters );
   });
+  
+  it( 'Method createSiteIds SHOULD create correct parameters WHEN given site IDs and selected sites', () => {
+      // given
+      const siteIds = '1\n2\n3';
+      const selectedSites = '10|15';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = ['10', '15'];
+
+      // when
+      let actual = underTest.createSiteIds( siteIds, selectedSites );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createCampaignIds SHOULD create correct parameters WHEN given campaign IDs and selected campaigns', () => {
+      // given
+      const campaignIds = '1\n2\n3';
+      const selectedCampaigns = '10|15';
+      const expectedParameters: string[] = ['1', '2', '3', '10', '15'];
+
+      // when
+      let actual = underTest.createCampaignIds( campaignIds, selectedCampaigns );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
 
   it('Method createSiteIdsParameter SHOULD create correct parameters WHEN given site IDs and empty selected sites', () => {
       // given
@@ -388,6 +578,45 @@ describe('ReportService Test', () => {
       //
       expect( parameters ).toEqual( expectedParameters );
   });
+  
+  it( 'Method createSiteIds SHOULD create correct parameters WHEN given site IDs and empty selected sites', () => {
+      // given
+      const siteIds = '1\n2\n3';
+      const selectedSites = '';
+      let expectedParameters: string[];
+
+      // when
+      let actual = underTest.createSiteIds( siteIds, selectedSites );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createSiteIds SHOULD create correct parameters WHEN given empty site IDs and selected sites', () => {
+      // given
+      const siteIds = '';
+      const selectedSites = '10|15';
+      const expectedParameters: string[] = ['10', '15'];
+
+      // when
+      let actual = underTest.createSiteIds( siteIds, selectedSites );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createSiteIds SHOULD create empty parameters WHEN given empty site IDs and empty selected sites', () => {
+      // given
+      const siteIds = '';
+      const selectedSites = '';
+      let expectedParameters: string[];
+
+      // when
+      let actual = underTest.createSiteIds( siteIds, selectedSites );
+
+      //
+      expect( actual ).toEqual( expectedParameters );
+  });
 
   it('Method createVerificationIdsParameter SHOULD create correct parameters WHEN given verification IDs', () => {
       // given
@@ -410,6 +639,31 @@ describe('ReportService Test', () => {
 
       // when
       underTest.createVerificationIdsParameter( verificationIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+  
+  it( 'Method createVerificationIds SHOULD create correct parameters WHEN given verification IDs', () => {
+      // given
+      const verificationIds = '1\n2\n3';
+      const expectedParameters: string[] = ['1', '2', '3'];
+
+      // when
+      let actual = underTest.createVerificationIds( verificationIds );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createVerificationIds SHOULD create empty parameters WHEN given empty verification IDs', () => {
+      // given
+      const verificationIds = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
+
+      // when
+      underTest.createVerificationIds( verificationIds );
 
       // then
       expect( parameters ).toEqual( expectedParameters );
@@ -440,6 +694,32 @@ describe('ReportService Test', () => {
       // then
       expect( parameters ).toEqual( expectedParameters );
   });
+  
+  it( 'Method createProductIds SHOULD create correct parameters WHEN given product IDs', () => {
+      // given
+      const productIds = '1\n2\n3';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = ['1', '2', '3'];
+
+      // when
+      let actual = underTest.createProductIds( productIds );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createProductIds SHOULD create empty parameters WHEN given empty product IDs', () => {
+      // given
+      const productIds = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
+
+      // when
+      underTest.createProductIds( productIds );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
 
   it('Method createCreativeIdsParameter SHOULD create correct parameters WHEN given creative IDs', () => {
       // given
@@ -462,6 +742,31 @@ describe('ReportService Test', () => {
 
       // when
       underTest.createCreativeIdsParameter( creativeIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+  
+  it( 'Method createCreativeIds SHOULD create correct parameters WHEN given creative IDs', () => {
+      // given
+      const creativeIds = '1\n2\n3';
+      const expectedParameters: string[] = ['1', '2', '3'];
+
+      // when
+      let actual = underTest.createCreativeIds( creativeIds );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createCreativeIds SHOULD create empty parameters WHEN given empty creative IDs', () => {
+      // given
+      const creativeIds = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
+
+      // when
+      underTest.createCreativeIds( creativeIds );
 
       // then
       expect( parameters ).toEqual( expectedParameters );
@@ -492,6 +797,31 @@ describe('ReportService Test', () => {
       // then
       expect( parameters ).toEqual( expectedParameters );
   });
+  
+  it( 'Method createResultIds SHOULD create correct paramters WHEN given result IDs', () => {
+      // given
+      const resultIds = '1\n2\n3';
+      const expectedParameters: string[] = ['1', '2', '3'];
+
+      // when
+      let actual = underTest.createResultIds( resultIds );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createResultIds SHOULD create empty paramters WHEN given empty result IDs', () => {
+      // given
+      const resultIds = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
+
+      // when
+      underTest.createResultIds( resultIds );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
 
   it('Method createRanksParameter SHOULD create correct parameters WHEN given ranks', () => {
       // given
@@ -518,6 +848,31 @@ describe('ReportService Test', () => {
       // then
       expect( parameters ).toEqual( expectedParameters );
   });
+  
+  it( 'Method createRanks SHOULD create correct parameters WHEN given ranks', () => {
+      // given
+      const ranks = '1\n2\n3';
+      const expectedParameters: string[] = ['1', '2', '3'];
+
+      // when
+      let actual = underTest.createRanks( ranks );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createRanks SHOULD create empty parameters WHEN given empty ranks', () => {
+      // given
+      const ranks = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
+
+      // when
+      underTest.createRanks( ranks );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
 
   it('Method createDeviceTypesParameter SHOULD create correct parameters WHEN given selected device types', () => {
       // given
@@ -533,28 +888,41 @@ describe('ReportService Test', () => {
       // then
       expect( parameters ).toEqual( expectedParameters );
   });
-
-  it('Method createSiteTypesParameter SHOULD create correct paramters WHEN given selected site types', () => {
+  
+  it( 'Method createDeviceTypes SHOULD create correct parameters WHEN given selected device types', () => {
       // given
-      const selectedSiteTypes: string = 'PORTAL';
-      const parameters: string[] = [];
-      const expectedParameters: string[] = [ 'siteTypes=PORTAL' ];
+      const selectedDeviceTypes: Checkbox[] = [new Checkbox( 'Android', true ),
+      new Checkbox( 'PC', false ),
+      new Checkbox( 'Ios', true )];
+      const expectedParameters: string[] = ['Android', '', 'Ios'];
 
       // when
-      underTest.createSiteTypesParameter( selectedSiteTypes, parameters );
+      let actual = underTest.createDeviceTypes( selectedDeviceTypes );
 
       // then
-      expect( parameters ).toEqual( expectedParameters );
+      expect( actual ).toEqual( expectedParameters );
   });
 
-  it('Method createSiteTypesParameter SHOULD create correct paramters WHEN given empty site types', () => {
+  it( 'Method createSiteTypes SHOULD create correct paramters WHEN given selected site types', () => {
+      // given
+      const selectedSiteTypes: string = 'PORTAL';
+      const expectedParameters: string[] = ['PORTAL'];
+
+      // when
+      let actual = underTest.createSiteTypes( selectedSiteTypes );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createSiteTypes SHOULD create correct paramters WHEN given empty site types', () => {
       // given
       const selectedSiteTypes: string = '';
       const parameters: string[] = [];
       const expectedParameters: string[] = [];
 
       // when
-      underTest.createSiteTypesParameter(selectedSiteTypes, parameters);
+      underTest.createSiteTypes( selectedSiteTypes );
 
       // then
       expect( parameters ).toEqual( expectedParameters );
@@ -585,14 +953,39 @@ describe('ReportService Test', () => {
       // then
       expect( parameters ).toEqual( expectedParameters );
   });
-
-  it('Method createSelectedCampaignTypesParameter SHOULD create correct parameters WHEN given selected campaign types', () => {
+  
+  it('Method createSiteCategories SHOULD create correct paramters WHEN given selected site categories', () => {
       // given
-      const selectedCampaignTypes: Checkbox[] = [ new Checkbox( 'CPA', true ),
-                                                new Checkbox( 'CPC', true ),
-                                                new Checkbox( 'CPL', false ) ];
+      const selectedSiteCategories: string = '0|1';
+      const expectedParameters: string[] = [ '0','1' ];
+
+      // when
+      let actual = underTest.createSiteCategories( selectedSiteCategories );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createSiteCategories SHOULD create correct paramters WHEN given empty site categories', () => {
+      // given
+      const selectedSiteCategories: string = '';
       const parameters: string[] = [];
-      const expectedParameters: string[] = [ 'campaignTypes=CPA|CPC|' ];
+      const expectedParameters: string[] = [];
+
+      // when
+      underTest.createSiteCategories( selectedSiteCategories );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createSelectedCampaignTypesParameter SHOULD create correct parameters WHEN given selected campaign types', () => {
+      // given
+      const selectedCampaignTypes: Checkbox[] = [new Checkbox( 'CPA', true ),
+      new Checkbox( 'CPC', true ),
+      new Checkbox( 'CPL', false )];
+      const parameters: string[] = [];
+      const expectedParameters: string[] = ['campaignTypes=CPA|CPC|'];
 
       // when
       underTest.createSelectedCampaignTypesParameter( selectedCampaignTypes, parameters );
@@ -609,6 +1002,34 @@ describe('ReportService Test', () => {
 
       // when
       underTest.createSelectedCampaignTypesParameter( selectedCampaignTypes, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+  
+  it('Method createSelectedCampaignTypes SHOULD create correct parameters WHEN given selected campaign types', () => {
+      // given
+      const selectedCampaignTypes: Checkbox[] = [ new Checkbox( 'CPA', true ),
+                                                new Checkbox( 'CPC', true ),
+                                                new Checkbox( 'CPL', false ) ];
+      const expectedParameters: string[] = [ 'CPA','CPC','' ];
+
+      // when
+      let actual = underTest.createSelectedCampaignTypes( selectedCampaignTypes );
+
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createSelectedCampaignTypes SHOULD create correct parameters WHEN given empty campaign types', () => {
+      // given
+      const selectedCampaignTypes: Checkbox[] = [];
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
+
+      // when
+      underTest.createSelectedCampaignTypes( selectedCampaignTypes );
 
       // then
       expect( parameters ).toEqual( expectedParameters );
@@ -640,6 +1061,31 @@ describe('ReportService Test', () => {
       expect( parameters ).toEqual( expectedParameters );
   });
 
+  it( 'Method createCampaignCategories SHOULD create correct parameters WHEN given selected campaign categories', () => {
+      // given
+      const selectedCampaignCategories: string = '6|7|8';
+      const expectedParameters: string[] = ['6', '7', '8'];
+
+      // when
+      let actual = underTest.createCampaignCategories( selectedCampaignCategories );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createCampaignCategories SHOULD create correct parameters WHEN given empty campaign categories', () => {
+      // given
+      const selectedCampaignCategories: string = '';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
+
+      // when
+      underTest.createCampaignCategories( selectedCampaignCategories );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
   it('Method createSelectedCampaignStatusesParameter SHOULD create correct parameters WHEN given selected campaign statuses', () => {
       // given
       const selectedCampaignStatuses: Checkbox[] = [ new Checkbox( 'RUNNING', true ),
@@ -663,6 +1109,33 @@ describe('ReportService Test', () => {
 
       // when
       underTest.createSelectedCampaignStatusesParameter( selectedCampaignStatuses, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createSelectedCampaignStatuses SHOULD create correct parameters WHEN given selected campaign statuses', () => {
+      // given
+      const selectedCampaignStatuses: Checkbox[] = [new Checkbox( 'RUNNING', true ),
+      new Checkbox( 'PAUSED', true ),
+      new Checkbox( 'TERMINATED', false )];
+      const expectedParameters: string[] = ['RUNNING', 'PAUSED', ''];
+
+      // when
+      let actual = underTest.createSelectedCampaignStatuses( selectedCampaignStatuses );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createSelectedCampaignStatuses SHOULD create correct parameters WHEN given empty campaign statuses', () => {
+      // given
+      const selectedCampaignStatuses: Checkbox[] = [];
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
+
+      // when
+      underTest.createSelectedCampaignStatuses( selectedCampaignStatuses );
 
       // then
       expect( parameters ).toEqual( expectedParameters );
@@ -718,6 +1191,30 @@ describe('ReportService Test', () => {
 
       // then
       expect( parameters ).toEqual( expectedParameters );
+  });
+  
+  it( 'Method createSelectedPublisherAgencyId SHOULD create correct parameters WHEN publisher agency ID is greater than zero', () => {
+      // given
+      const selectedPublisherAgencyID: number = 1;
+      const expectedParameters: number = 1;
+
+      // when
+      let actual = underTest.createSelectedPublisherAgencyId( selectedPublisherAgencyID );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createSelectedPublisherAgencyId SHOULD create correct parameters WHEN publisher agency ID is less than one', () => {
+      // given
+      const selectedPublisherAgencyID: number = 0;
+      const expectedParameters: number = 0;
+
+      // when
+      let actual = underTest.createSelectedPublisherAgencyId( selectedPublisherAgencyID );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
   });
 
   it('Method getConversionReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
@@ -1308,88 +1805,13 @@ describe('ReportService Test', () => {
             Assert.assertSame( expected, value );
         } );
     });
-    
-    it('Method sendConversionReportToSQSForDownloading SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
+
+    it( 'Method requestConversionReportForAsyncExport SHOULD return correct response WHEN called and period base is CONFIRMATION_DATE', () => {
         // given
         let fromDate = '2018-07-01';
         let toDate = '2018-07-31';
-        let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
-        let toDateParameter = '2018%2d07%2d31T00%3A00%3A00%2B07%3A00';
-        let conditions: ConversionReportConditions =
-            new ConversionReportConditions( fromDate, toDate );
-        let selectedMerchants = '';
-        conditions.selectedMerchants = selectedMerchants;
-        let selectedPublishers = '';
-        conditions.selectedPublishers = selectedPublishers;
-        let selectedCampaigns = '';
-        conditions.selectedCampaigns = selectedCampaigns;
-        let selectedSites = '';
-        conditions.selectedSites = selectedSites;
-        let selectedStatuses = [];
-        conditions.selectedStatuses = selectedStatuses;
-        let selectedDeviceTypes = [];
-        conditions.selectedDeviceTypes = selectedDeviceTypes;
-        conditions.selectedCountryCode = 'SG';
-        const zoneId = "Asia/Singapore";
-        let expected = '/v1/staff/reports/send-conversion-report-conditions-queue?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-            + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
-        let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
-                                    'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
-                                    'periodBase=CONVERSION_DATE'];
-
-        spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
-            if ( arg === fromDate ) {
-                return fromDateParameter;
-            } else if ( arg === toDate ) {
-                return toDateParameter;
-            }
-        });
-        spyOn( underTest, 'createConversionIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createMerchantIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createPublisherIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSiteIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createVerificationIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createProductIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createCreativeIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createResultIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createRanksParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createDeviceTypesParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSelectedPublisherAgencyIdParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createCountryCodeParameter' ).and.returnValue( parameters );
-
-        // when
-        let actual = underTest.sendConversionReportToSQSForDownloading(conditions, zoneId);
-
-        // then
-        actual.subscribe( value => {
-            Assert.assertSame( expected, value );
-        });
-
-        expect( underTest.createDateParameter ).toHaveBeenCalledTimes( 2 );
-        expect( underTest.createConversionIdsParameter ).toHaveBeenCalledWith( conditions.conversionIds, parameters );
-        expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
-        expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, selectedMerchants, parameters );
-        expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, selectedPublishers, parameters );
-        expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, selectedCampaigns, parameters );
-        expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, selectedSites, parameters );
-        expect( underTest.createVerificationIdsParameter ).toHaveBeenCalledWith( conditions.verificationIds, parameters );
-        expect( underTest.createProductIdsParameter ).toHaveBeenCalledWith( conditions.productIds, parameters );
-        expect( underTest.createCreativeIdsParameter ).toHaveBeenCalledWith( conditions.creativeIds, parameters );
-        expect( underTest.createResultIdsParameter ).toHaveBeenCalledWith( conditions.resultIds, parameters );
-        expect( underTest.createRanksParameter ).toHaveBeenCalledWith( conditions.ranks, parameters );
-        expect( underTest.createDeviceTypesParameter ).toHaveBeenCalledWith( selectedDeviceTypes, parameters );
-        expect( underTest.createSelectedPublisherAgencyIdParameter ).toHaveBeenCalledWith( conditions.publisherAgencyId, parameters );
-        expect( underTest.createCountryCodeParameter ).toHaveBeenCalledWith( conditions.selectedCountryCode, parameters );
-    });
-    
-    it('Method sendConversionReportToSQSForDownloading SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
-        // given
-        let fromDate = '2018-07-01';
-        let toDate = '2018-07-31';
-        let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
-        let toDateParameter = '2018%2d07%2d31T00%3A00%3A00%2B07%3A00';
+        let fromDateParameter = '2018-07-01T22:38:28+0000';
+        let toDateParameter = '2018-07-31T10:20:10+1000';
         let conditions: ConversionReportConditions =
             new ConversionReportConditions( fromDate, toDate );
         conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
@@ -1406,65 +1828,134 @@ describe('ReportService Test', () => {
         let selectedDeviceTypes = [];
         conditions.selectedDeviceTypes = selectedDeviceTypes;
         conditions.selectedCountryCode = 'SG';
-        const zoneId = 'Asia/Singapore';
-        let expected = '/v1/staff/reports/send-conversion-report-conditions-queue?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-            + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONFIRMATION_DATE';
-        let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
-                                    'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
-                                    'periodBase=CONFIRMATION_DATE'];
-
-        spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
+        let url = '/v1/staff/reports/conversion/async-export';
+        const zoneId = "Asia/Singapore";
+        const conversionReportConditionsForDownload: ConversionReportConditionsForDownload =
+            new ConversionReportConditionsForDownload( conditions.fromDate, conditions.toDate );
+        const responseMock: Response = new Response( new ResponseOptions() );
+        responseMock.status = 200;
+        const conversionIds = '';
+        const expectedParameters: string[] = [];
+        spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( responseMock ) );
+        spyOn( underTest, 'changeDateFormatFor' ).and.callFake( function( arg ) {
             if ( arg === fromDate ) {
                 return fromDateParameter;
             } else if ( arg === toDate ) {
                 return toDateParameter;
             }
         });
-        spyOn( underTest, 'createConversionIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createMerchantIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createPublisherIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSiteIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createVerificationIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createProductIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createCreativeIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createResultIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createRanksParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createDeviceTypesParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSelectedPublisherAgencyIdParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createCountryCodeParameter' ).and.returnValue( parameters );
-        
+        spyOn( underTest, 'createSelectedStatuses' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createMerchantIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createPublisherIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createCampaignIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSiteIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createVerificationIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createProductIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createCreativeIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createResultIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createRanks' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createDeviceTypes' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSelectedPublisherAgencyId' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createCountryCode' ).and.returnValue( conditions.selectedCountryCode );
+
         // when
-        let actual = underTest.sendConversionReportToSQSForDownloading( conditions, zoneId );
+        underTest.requestConversionReportForAsyncExport( conditions, zoneId );
 
         // then
-        actual.subscribe( value => {
-            Assert.assertSame( expected, value );
-        });
-
-        expect( underTest.createConversionIdsParameter ).toHaveBeenCalledWith( conditions.conversionIds, parameters );
-        expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
-        expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, selectedMerchants, parameters );
-        expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, selectedPublishers, parameters );
-        expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, selectedCampaigns, parameters );
-        expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, selectedSites, parameters );
-        expect( underTest.createVerificationIdsParameter ).toHaveBeenCalledWith( conditions.verificationIds, parameters );
-        expect( underTest.createProductIdsParameter ).toHaveBeenCalledWith( conditions.productIds, parameters );
-        expect( underTest.createCreativeIdsParameter ).toHaveBeenCalledWith( conditions.creativeIds, parameters );
-        expect( underTest.createResultIdsParameter ).toHaveBeenCalledWith( conditions.resultIds, parameters );
-        expect( underTest.createRanksParameter ).toHaveBeenCalledWith( conditions.ranks, parameters );
-        expect( underTest.createDeviceTypesParameter ).toHaveBeenCalledWith( selectedDeviceTypes, parameters );
-        expect( underTest.createSelectedPublisherAgencyIdParameter ).toHaveBeenCalledWith( conditions.publisherAgencyId, parameters );
-        expect( underTest.createCountryCodeParameter ).toHaveBeenCalledWith( conditions.selectedCountryCode, parameters );
+        expect( underTest.changeDateFormatFor ).toHaveBeenCalledTimes( 2 );
+        expect( underTest.createSelectedStatuses ).toHaveBeenCalledWith( selectedStatuses );
+        expect( underTest.createMerchantIds ).toHaveBeenCalledWith( conditions.merchantIds, selectedMerchants );
+        expect( underTest.createPublisherIds ).toHaveBeenCalledWith( conditions.publisherIds, selectedPublishers );
+        expect( underTest.createCampaignIds ).toHaveBeenCalledWith( conditions.campaignIds, selectedCampaigns );
+        expect( underTest.createSiteIds ).toHaveBeenCalledWith( conditions.siteIds, selectedSites );
+        expect( underTest.createVerificationIds ).toHaveBeenCalledWith( conditions.verificationIds );
+        expect( underTest.createProductIds ).toHaveBeenCalledWith( conditions.productIds );
+        expect( underTest.createCreativeIds ).toHaveBeenCalledWith( conditions.creativeIds );
+        expect( underTest.createResultIds ).toHaveBeenCalledWith( conditions.resultIds );
+        expect( underTest.createRanks ).toHaveBeenCalledWith( conditions.ranks );
+        expect( underTest.createDeviceTypes ).toHaveBeenCalledWith( selectedDeviceTypes );
+        expect( underTest.createSelectedPublisherAgencyId ).toHaveBeenCalledWith( conditions.publisherAgencyId );
+        expect( underTest.createCountryCode ).toHaveBeenCalledWith( conditions.selectedCountryCode );
     });
-    
-    it('Method sendCampaignReportToSQSForDownloading SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
+
+    it( 'Method requestConversionReportForAsyncExport SHOULD return correct response WHEN called and period base is CONVERSION_DATE', () => {
         // given
         let fromDate = '2018-07-01';
         let toDate = '2018-07-31';
-        let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
-        let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+        let fromDateParameter = '2018-07-01T22:38:28+0000';
+        let toDateParameter = '2018-07-31T10:20:10+1000';
+        let conditions: ConversionReportConditions =
+            new ConversionReportConditions( fromDate, toDate );
+        conditions.selectedPeriodBase = 'CONVERSION_DATE';
+        let selectedMerchants = '';
+        conditions.selectedMerchants = selectedMerchants;
+        let selectedPublishers = '';
+        conditions.selectedPublishers = selectedPublishers;
+        let selectedCampaigns = '';
+        conditions.selectedCampaigns = selectedCampaigns;
+        let selectedSites = '';
+        conditions.selectedSites = selectedSites;
+        let selectedStatuses = [];
+        conditions.selectedStatuses = selectedStatuses;
+        let selectedDeviceTypes = [];
+        conditions.selectedDeviceTypes = selectedDeviceTypes;
+        conditions.selectedCountryCode = 'SG';
+        let url = '/v1/staff/reports/conversion/async-export';
+        const zoneId = "Asia/Singapore";
+        const conversionReportConditionsForDownload: ConversionReportConditionsForDownload =
+            new ConversionReportConditionsForDownload( conditions.fromDate, conditions.toDate );
+        const responseMock: Response = new Response( new ResponseOptions() );
+        responseMock.status = 200;
+        const conversionIds = '';
+        const expectedParameters: string[] = [];
+        spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( responseMock ) );
+        spyOn( underTest, 'changeDateFormatFor' ).and.callFake( function( arg ) {
+            if ( arg === fromDate ) {
+                return fromDateParameter;
+            } else if ( arg === toDate ) {
+                return toDateParameter;
+            }
+        });
+        spyOn( underTest, 'createSelectedStatuses' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createMerchantIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createPublisherIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createCampaignIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSiteIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createVerificationIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createProductIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createCreativeIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createResultIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createRanks' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createDeviceTypes' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSelectedPublisherAgencyId' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createCountryCode' ).and.returnValue( conditions.selectedCountryCode );
+
+        // when
+        underTest.requestConversionReportForAsyncExport( conditions, zoneId );
+
+        // then
+        expect( underTest.changeDateFormatFor ).toHaveBeenCalledTimes( 2 );
+        expect( underTest.createSelectedStatuses ).toHaveBeenCalledWith( selectedStatuses );
+        expect( underTest.createMerchantIds ).toHaveBeenCalledWith( conditions.merchantIds, selectedMerchants );
+        expect( underTest.createPublisherIds ).toHaveBeenCalledWith( conditions.publisherIds, selectedPublishers );
+        expect( underTest.createCampaignIds ).toHaveBeenCalledWith( conditions.campaignIds, selectedCampaigns );
+        expect( underTest.createSiteIds ).toHaveBeenCalledWith( conditions.siteIds, selectedSites );
+        expect( underTest.createVerificationIds ).toHaveBeenCalledWith( conditions.verificationIds );
+        expect( underTest.createProductIds ).toHaveBeenCalledWith( conditions.productIds );
+        expect( underTest.createCreativeIds ).toHaveBeenCalledWith( conditions.creativeIds );
+        expect( underTest.createResultIds ).toHaveBeenCalledWith( conditions.resultIds );
+        expect( underTest.createRanks ).toHaveBeenCalledWith( conditions.ranks );
+        expect( underTest.createDeviceTypes ).toHaveBeenCalledWith( selectedDeviceTypes );
+        expect( underTest.createSelectedPublisherAgencyId ).toHaveBeenCalledWith( conditions.publisherAgencyId );
+        expect( underTest.createCountryCode ).toHaveBeenCalledWith( conditions.selectedCountryCode );
+    });
+
+    it( 'Method requestCampaignReportForAsyncExport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
+        // given
+        let fromDate = '2018-07-01';
+        let toDate = '2018-07-31';
+        let fromDateParameter = '2018-07-01T22:38:28+0000';
+        let toDateParameter = '2018-07-31T10:20:10+1000';
         let conditions: CampaignReportConditions =
             new CampaignReportConditions( fromDate, toDate );
         conditions.selectedPeriodBase = 'CONVERSION_DATE';
@@ -1488,60 +1979,58 @@ describe('ReportService Test', () => {
         conditions.selectedCampaignStatuses = selectedCampaignStatuses;
         let selectedStatuses = [];
         conditions.selectedStatuses = selectedStatuses;
-        let expected = '/v1/staff/reports/send-campaign-report-conditions-queue?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-            + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
-        let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
-                                    'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
-                                    'periodBase=CONVERSION_DATE'];
         const zoneId = 'Asia/Singapore';
-
-        spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
+        let url = '/v1/staff/reports/campaign/async-export';
+        const campaignReportConditionsForDownload: CampaignReportConditionsForDownload =
+            new CampaignReportConditionsForDownload( conditions.fromDate, conditions.toDate );
+        const responseMock: Response = new Response( new ResponseOptions() );
+        responseMock.status = 200;
+        const conversionIds = '';
+        const expectedParameters: string[] = [];
+        spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( responseMock ) );
+        spyOn( underTest, 'changeDateFormatFor' ).and.callFake( function( arg ) {
             if ( arg === fromDate ) {
                 return fromDateParameter;
             } else if ( arg === toDate ) {
                 return toDateParameter;
             }
         });
-        spyOn( underTest, 'createPublisherIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSiteIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSiteTypesParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSiteCategoriesParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createMerchantIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSelectedCampaignTypesParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createCampaignCategoriesParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSelectedCampaignStatusesParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createPublisherIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSiteIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSiteTypes' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSiteCategories' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createMerchantIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createCampaignIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSelectedCampaignTypes' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createCampaignCategories' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSelectedCampaignStatuses' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSelectedStatuses' ).and.returnValue( expectedParameters );
 
         // when
-        let actual = underTest.sendCampaignReportToSQSForDownloading( conditions, zoneId );
+        let actual = underTest.requestCampaignReportForAsyncExport( conditions, zoneId );
 
         // then
-        actual.subscribe( value => {
-            Assert.assertSame( expected, value );
-        });
-
-        expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, selectedPublishers, parameters );
-        expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, selectedSites, parameters );
-        expect( underTest.createSiteTypesParameter ).toHaveBeenCalledWith( selectedSiteTypes, parameters );
-        expect( underTest.createSiteCategoriesParameter ).toHaveBeenCalledWith( selectedSiteCategories, parameters );
-        expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, selectedMerchants, parameters );
-        expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, selectedCampaigns, parameters );
-        expect( underTest.createSelectedCampaignTypesParameter ).toHaveBeenCalledWith( selectedCampaignTypes, parameters );
-        expect( underTest.createCampaignCategoriesParameter ).toHaveBeenCalledWith( selectedCampaignCategories, parameters );
-        expect( underTest.createSelectedCampaignStatusesParameter ).toHaveBeenCalledWith( selectedCampaignStatuses, parameters );
-        expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
+        expect( underTest.createPublisherIds ).toHaveBeenCalledWith( conditions.publisherIds, selectedPublishers );
+        expect( underTest.createSiteIds ).toHaveBeenCalledWith( conditions.siteIds, selectedSites );
+        expect( underTest.createSiteTypes ).toHaveBeenCalledWith( selectedSiteTypes );
+        expect( underTest.createSiteCategories ).toHaveBeenCalledWith( selectedSiteCategories );
+        expect( underTest.createMerchantIds ).toHaveBeenCalledWith( conditions.merchantIds, selectedMerchants );
+        expect( underTest.createCampaignIds ).toHaveBeenCalledWith( conditions.campaignIds, selectedCampaigns );
+        expect( underTest.createSelectedCampaignTypes ).toHaveBeenCalledWith( selectedCampaignTypes );
+        expect( underTest.createCampaignCategories ).toHaveBeenCalledWith( selectedCampaignCategories );
+        expect( underTest.createSelectedCampaignStatuses ).toHaveBeenCalledWith( selectedCampaignStatuses );
+        expect( underTest.createSelectedStatuses ).toHaveBeenCalledWith( selectedStatuses );
     });
-    
-    it('Method sendCampaignReportToSQSForDownloading SHOULD return correct uri WHEN given date condition only and period base is CAMPAIGN_DATE', () => {
+
+    it( 'Method requestCampaignReportForAsyncExport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
         // given
         let fromDate = '2018-07-01';
         let toDate = '2018-07-31';
-        let fromDateParameter = '2018%2d07%2d01T00%3A00%3A00%2B07%3A00';
-        let toDateParameter = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+        let fromDateParameter = '2018-07-01T22:38:28+0000';
+        let toDateParameter = '2018-07-31T10:20:10+1000';
         let conditions: CampaignReportConditions =
             new CampaignReportConditions( fromDate, toDate );
-        conditions.selectedPeriodBase = 'CAMPAIGN_DATE';
+        conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
         let selectedPublishers = '';
         conditions.selectedPublishers = selectedPublishers;
         let selectedSites = '';
@@ -1562,48 +2051,46 @@ describe('ReportService Test', () => {
         conditions.selectedCampaignStatuses = selectedCampaignStatuses;
         let selectedStatuses = [];
         conditions.selectedStatuses = selectedStatuses;
-        let expected = '/v1/staff/reports/send-campaign-report-conditions-queue?fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00'
-            + '&toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00&periodBase=CAMPAIGN_DATE';
-        let parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
-                                    'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
-                                    'periodBase=CAMPAIGN_DATE'];
         const zoneId = 'Asia/Singapore';
-
-        spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
+        let url = '/v1/staff/reports/campaign/async-export';
+        const campaignReportConditionsForDownload: CampaignReportConditionsForDownload =
+            new CampaignReportConditionsForDownload( conditions.fromDate, conditions.toDate );
+        const responseMock: Response = new Response( new ResponseOptions() );
+        responseMock.status = 200;
+        const conversionIds = '';
+        const expectedParameters: string[] = [];
+        spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( responseMock ) );
+        spyOn( underTest, 'changeDateFormatFor' ).and.callFake( function( arg ) {
             if ( arg === fromDate ) {
                 return fromDateParameter;
             } else if ( arg === toDate ) {
                 return toDateParameter;
             }
         });
-        spyOn( underTest, 'createPublisherIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSiteIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSiteTypesParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSiteCategoriesParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createMerchantIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createCampaignIdsParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSelectedCampaignTypesParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createCampaignCategoriesParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSelectedCampaignStatusesParameter' ).and.returnValue( parameters );
-        spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+        spyOn( underTest, 'createPublisherIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSiteIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSiteTypes' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSiteCategories' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createMerchantIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createCampaignIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSelectedCampaignTypes' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createCampaignCategories' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSelectedCampaignStatuses' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSelectedStatuses' ).and.returnValue( expectedParameters );
 
         // when
-        let actual = underTest.sendCampaignReportToSQSForDownloading( conditions, zoneId );
+        let actual = underTest.requestCampaignReportForAsyncExport( conditions, zoneId );
 
         // then
-        actual.subscribe( value => {
-            Assert.assertSame( expected, value );
-        });
-
-        expect( underTest.createPublisherIdsParameter ).toHaveBeenCalledWith( conditions.publisherIds, selectedPublishers, parameters );
-        expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, selectedSites, parameters );
-        expect( underTest.createSiteTypesParameter ).toHaveBeenCalledWith( selectedSiteTypes, parameters );
-        expect( underTest.createSiteCategoriesParameter ).toHaveBeenCalledWith( selectedSiteCategories, parameters );
-        expect( underTest.createMerchantIdsParameter ).toHaveBeenCalledWith( conditions.merchantIds, selectedMerchants, parameters );
-        expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, selectedCampaigns, parameters );
-        expect( underTest.createSelectedCampaignTypesParameter ).toHaveBeenCalledWith( selectedCampaignTypes, parameters );
-        expect( underTest.createCampaignCategoriesParameter ).toHaveBeenCalledWith( selectedCampaignCategories, parameters );
-        expect( underTest.createSelectedCampaignStatusesParameter ).toHaveBeenCalledWith( selectedCampaignStatuses, parameters );
-        expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
+        expect( underTest.createPublisherIds ).toHaveBeenCalledWith( conditions.publisherIds, selectedPublishers );
+        expect( underTest.createSiteIds ).toHaveBeenCalledWith( conditions.siteIds, selectedSites );
+        expect( underTest.createSiteTypes ).toHaveBeenCalledWith( selectedSiteTypes );
+        expect( underTest.createSiteCategories ).toHaveBeenCalledWith( selectedSiteCategories );
+        expect( underTest.createMerchantIds ).toHaveBeenCalledWith( conditions.merchantIds, selectedMerchants );
+        expect( underTest.createCampaignIds ).toHaveBeenCalledWith( conditions.campaignIds, selectedCampaigns );
+        expect( underTest.createSelectedCampaignTypes ).toHaveBeenCalledWith( selectedCampaignTypes );
+        expect( underTest.createCampaignCategories ).toHaveBeenCalledWith( selectedCampaignCategories );
+        expect( underTest.createSelectedCampaignStatuses ).toHaveBeenCalledWith( selectedCampaignStatuses );
+        expect( underTest.createSelectedStatuses ).toHaveBeenCalledWith( selectedStatuses );
     });
 });

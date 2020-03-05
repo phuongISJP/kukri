@@ -360,4 +360,18 @@ describe('MomentService Test', () => {
       expect(actual).not.toBeNull();
       expect(actual.format()).toBe(expectedDate.format());
   });
+  
+  // given
+  it( 'Method changeDateFormatFor SHOULD return correct month WHEN called', () => {
+      // given
+      const date = '2018-03-10';
+      const monthFormat = 'YYYY-MM-DDTHH:mm:ssZZ';
+      const expected = '2018-03-10T00:00:00+0900';
+
+      // when
+      const actual = underTest.changeDateFormatFor( date );
+     
+      // then
+      Assert.assertSame( expected, actual );
+  });
 });

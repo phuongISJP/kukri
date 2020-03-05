@@ -432,7 +432,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
         if ( isConfirmed && this.conditions instanceof CampaignReportConditions ) {
             this.isShowDownloadConfirmationPopup = false;
             const staffId = localStorage.getItem( localStorageName.accountId );
-            this.reportService.sendCampaignReportToSQSForDownloading( this.conditions, this.findZoneId() ).subscribe(
+            this.reportService.requestCampaignReportForAsyncExport( this.conditions, this.findZoneId() ).subscribe(
                 success => {
                     this.setDownloadProcessInformationPopConfiguration();
                 },
@@ -442,7 +442,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
             );
         } else if ( isConfirmed && this.conditions instanceof ConversionReportConditions ) {
             this.isShowDownloadConfirmationPopup = false;
-            this.reportService.sendConversionReportToSQSForDownloading( this.conditions,
+            this.reportService.requestConversionReportForAsyncExport( this.conditions,
                 this.findZoneId() ).subscribe(
                 success => {
                     this.setDownloadProcessInformationPopConfiguration();

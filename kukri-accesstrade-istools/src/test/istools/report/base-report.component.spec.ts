@@ -48,11 +48,11 @@ class MockSiteService {
 };
 
 class MockReportService {
-    sendConversionReportToSQSForDownloading( conditions: ConversionReportConditions, type: string ,
-            staffId: string , zoneId: string) : Observable<any> { return null };
+    requestConversionReportForAsyncExport( conditions: ConversionReportConditions, type: string,
+        staffId: string, zoneId: string ): Observable<any> { return null };
 
-    sendCampaignReportToSQSForDownloading( conditions: CampaignReportConditions, zoneId: string):
-            Observable<any> { return null };
+    requestCampaignReportForAsyncExport( conditions: CampaignReportConditions, zoneId: string ):
+        Observable<any> { return null };
 };
 
 class MockGoogleChartsService {
@@ -212,7 +212,7 @@ describe( 'CampaignReportComponent Test', () => {
         const isConfirmed = true;
         const zoneId = 'Asia/Jakarta';
         const result = 'OK';
-        spyOn( mockReportService, 'sendConversionReportToSQSForDownloading' ).and.returnValue( of( result ) );
+        spyOn( mockReportService, 'requestConversionReportForAsyncExport' ).and.returnValue( of( result ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'setDownloadProcessInformationPopConfiguration' ).and.stub();
 
@@ -222,7 +222,7 @@ describe( 'CampaignReportComponent Test', () => {
         // then
         expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
         expect( underTest.setDownloadProcessInformationPopConfiguration ).toHaveBeenCalled();
-        expect( mockReportService.sendConversionReportToSQSForDownloading ).toHaveBeenCalledWith( conditions, zoneId );
+        expect( mockReportService.requestConversionReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
     });
 
     it( "Method confirmDownloadProcess SHOULD should show download fail configuration popup WHEN condition is ConversionReportConditions and error occured", () => {
@@ -232,7 +232,7 @@ describe( 'CampaignReportComponent Test', () => {
         const zoneId = 'Asia/Jakarta';
         const type = 'CONVERSION';
         let error = new Error();
-        spyOn( mockReportService, 'sendConversionReportToSQSForDownloading' ).and.returnValue( throwError( error ) );
+        spyOn( mockReportService, 'requestConversionReportForAsyncExport' ).and.returnValue( throwError( error ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'setDownloadFailPopupConfiguration' ).and.stub();
 
@@ -242,7 +242,7 @@ describe( 'CampaignReportComponent Test', () => {
         // then
         expect( underTest.setDownloadFailPopupConfiguration ).toHaveBeenCalled();
         expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
-        expect( mockReportService.sendConversionReportToSQSForDownloading ).toHaveBeenCalledWith( conditions, zoneId );
+        expect( mockReportService.requestConversionReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
     });
 
     it( "Method confirmDownloadProcess SHOULD should close download confirmation popup WHEN called for cancellation", () => {
@@ -262,7 +262,7 @@ describe( 'CampaignReportComponent Test', () => {
         const isConfirmed = true;
         const zoneId = 'Asia/Jakarta';
         const result = 'OK';
-        spyOn( mockReportService, 'sendCampaignReportToSQSForDownloading' ).and.returnValue( of( result ) );
+        spyOn( mockReportService, 'requestCampaignReportForAsyncExport' ).and.returnValue( of( result ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'setDownloadProcessInformationPopConfiguration' ).and.stub();
 
@@ -272,7 +272,7 @@ describe( 'CampaignReportComponent Test', () => {
         // then
         expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
         expect( underTest.setDownloadProcessInformationPopConfiguration ).toHaveBeenCalled();
-        expect( mockReportService.sendCampaignReportToSQSForDownloading ).toHaveBeenCalledWith( conditions, zoneId );
+        expect( mockReportService.requestCampaignReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
     });
 
     it( "Method confirmDownloadProcess SHOULD should show download fail configuration popup WHEN condition is CampaignReportCondition and error occured", () => {
@@ -281,7 +281,7 @@ describe( 'CampaignReportComponent Test', () => {
         const isConfirmed = true;
         const zoneId = 'Asia/Jakarta';
         let error = new Error();
-        spyOn( mockReportService, 'sendCampaignReportToSQSForDownloading' ).and.returnValue( throwError( error ) );
+        spyOn( mockReportService, 'requestCampaignReportForAsyncExport' ).and.returnValue( throwError( error ) );
         spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
         spyOn( underTest, 'setDownloadFailPopupConfiguration' ).and.stub();
 
@@ -292,7 +292,7 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.setDownloadFailPopupConfiguration ).toHaveBeenCalled();
         expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
         expect( underTest.findZoneId ).toHaveBeenCalled();
-        expect( mockReportService.sendCampaignReportToSQSForDownloading ).toHaveBeenCalledWith( conditions, zoneId );
+        expect( mockReportService.requestCampaignReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
     });
 
     it( "Method showDownloadConfirmationPopup SHOULD set correct download confirmation popup WHEN valid email exists", () => {
