@@ -19,6 +19,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     hasApprovedSite: boolean = false;
     isNavigationExpanded: boolean = false;
     isShowAcademyMenu : boolean = env.isShowAcademyMenu;
+    isToolsMenuEnabled : boolean = env.isToolsMenuEnabled;
 
     constructor(
         private siteService: SiteService,
