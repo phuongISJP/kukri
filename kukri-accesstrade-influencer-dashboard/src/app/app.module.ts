@@ -1,5 +1,6 @@
 import { NgModule, ErrorHandler } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { APP_BASE_HREF } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { HttpClientModule, HttpClient } from '@angular/common/http';
@@ -19,20 +20,24 @@ import {
     LocalizationService,
     LocalStorageService,
 } from './shared/services';
+import { SignInModule } from './sign-in/sign-in.module';
 
 @NgModule( {
     imports: [
         HttpClientModule,
         BrowserModule,
-        RouterModule.forRoot(routes, { useHash: true }),
+        BrowserAnimationsModule,
+        RouterModule.forRoot(routes,{ useHash:true}),
         DashboardModule,
+        SignInModule,
         TranslateModule.forRoot( {
             loader: {
                 provide: TranslateLoader,
                 useFactory: ( http: HttpClient ) => new TranslateHttpLoader( http, '/assets/i18n/', '.json' ),
                 deps: [HttpClient]
             }
-        })
+        }),
+        BrowserAnimationsModule
     ],
     declarations: [
         AppComponent, LoaderComponent
