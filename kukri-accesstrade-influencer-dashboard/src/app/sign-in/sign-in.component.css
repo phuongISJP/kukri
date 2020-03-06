@@ -1,6 +1,6 @@
 .logo {
-    width: 90px;
-    height: 45px;
+    width: 141px;
+    height: 48px;
 }
 
 .card-body {
@@ -30,7 +30,7 @@
 }
 
 .login-button {
-    margin-top: 30px;
+    margin-top: 10px;
 }
 
 .btn-social {
@@ -58,7 +58,7 @@
 .doc-container {
     color: #909090;
     text-align: center;
-    margin-top: 35px;
+    margin-top: 10px;
 }
 
 .doc-downloader {
@@ -72,16 +72,21 @@
     color: #ff8084;
 }
 
+.authentication-box .container .bg-primary{
+  padding: 10px;
+}
+
 .authentication-box .container img {
-    margin: 0 auto 40px;
+    margin: 0 auto 20px;
     border: 2px dashed #fff;
     border-radius: 100%;
     height: 130px;
     width: 130px;
+    padding: 10px;
 }
 
 .btn-facebook {
-    background-color: #536dec !important;
+    background-color: #1877f2 !important;
 }
 .btn-facebook:hover {
     background-color: #4052ff !important;
@@ -90,5 +95,6 @@
 @media (max-width: 991px) {
   .authentication-box {
       align-items: normal;
+      padding: 10px;
   }
 }

@@ -26,7 +26,3 @@ export module countryCodes {
 };
 export const SCHEME_HTTP = 'http://';
 export const SCHEME_HTTPS = 'https://';
-
-export const availableCountries: Country [] = [
-    { code: countryCodes.malaysia, name: 'Malaysia', zoneId:'' }
-];

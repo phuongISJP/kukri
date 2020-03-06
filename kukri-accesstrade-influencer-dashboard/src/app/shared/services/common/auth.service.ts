@@ -44,8 +44,7 @@ export class AuthService {
     }
 
     authenticateOauth( signIn: SignIn ): Observable<any> {
-console.log( signIn );
-        return this.apiService.postDataAndExtractDataWithoutJwt( '/publishers/oAuth', signIn ).pipe(
+        return this.apiService.postDataAndExtractDataWithoutJwt( '/publishers/auth/oAuth', signIn ).pipe(
                 map ( this.saveAuthInfo ),
                 catchError( this.handleError )
         );

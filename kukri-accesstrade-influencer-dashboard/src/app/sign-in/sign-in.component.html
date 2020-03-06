@@ -2,8 +2,7 @@
   <div class="top-header">
     <div class="container">
       <div class="row">
-        <div
-          class="col-md-2 col-sm-12 text-center text-md-left top-search-sm">
+        <div class="col-md-2 col-sm-12 text-center text-md-left top-search-sm">
           <a herf="#">
             <img src="assets/images/accesstrade_logo.png" class="img-fluid logo" alt="">
           </a>
@@ -32,21 +31,17 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-5 p-0 card-right">
-                    <div class="card tab2-card">
-                        <div class="card-body">
-                            <div class="icon-container" (click)="open(modalCountry)">
-                                <span class="ti-location-pin"></span>
-                                <span class="icon-name">{{country.name}}</span>
-                            </div>
+                <div class="col-md-5 p-2">
+                    <div class="tab2-card">
+                        <div>
                             <div class="login-button">
                               <button type="button" (click)="signInWithFacebook()" *ngIf="isLoggedIn===false" class="btn btn-block btn-social btn-lg btn-facebook">
                                   <i class="fa fa-facebook"></i>
-                                  Sign In With Facebook
+                                  Sign in with Facebook
                               </button>
-                              <button type="button" (click)="signOut()" *ngIf="isLoggedIn===false" class="btn btn-block btn-social btn-lg btn-facebook">
+                              <button type="button" (click)="signOut()" *ngIf="isLoggedIn===true" class="btn btn-block btn-social btn-lg btn-facebook">
                                   <i class="fa fa-facebook"></i>
-                                  Sign Out From Facebook
+                                  Sign out from Facebook
                               </button>
                             </div>
                             <div class="doc-container">
@@ -58,7 +53,6 @@
                                 </span>
                             </div>
                             <div class="footer">
-                              <span class="language" (click)="open(modalLanguage)">{{language.value}}</span>
                             </div>
                         </div>
                     </div>
@@ -67,25 +61,3 @@
         </div>
     </div>
 </div>
-
-<ng-template #modalCountry>
-  <div class="modal-header">
-    <h4 class="modal-title" ngbAutofocus><b>Your Country</b></h4>
-  </div>
-  <div class="modal-body">
-    <div *ngFor="let country of countries">
-      <button type="button" class="btn btn-primary btn-modal" (click)="closeCountry(country)">{{country.name}}</button>
-    </div>
-  </div>
-</ng-template>
-
-<ng-template #modalLanguage>
-  <div class="modal-header">
-    <h4 class="modal-title" ngbAutofocus><b>Your Language</b></h4>
-  </div>
-  <div class="modal-body">
-    <div *ngFor="let language of availableLanguages">
-      <button type="button" class="btn btn-primary btn-modal" (click)="closeLanguage(language)">{{language.value}}</button>
-    </div>
-  </div>
-</ng-template>
