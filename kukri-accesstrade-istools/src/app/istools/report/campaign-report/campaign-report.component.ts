@@ -42,7 +42,6 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
 
     callExportCampaignReportToCSV = () => this.exportCampaignReportToCSV();
     callDrawTable = () => this.drawTable();
-    callShowDownloadConfirmationPopup = () => this.showDownloadConfirmationPopup( this.conditions);
 
     constructor(
         dateRangePickerService: DateRangePickerService,

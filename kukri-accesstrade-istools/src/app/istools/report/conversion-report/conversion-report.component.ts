@@ -51,10 +51,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     indexPrefix: string = 'indexPrefix';
     deviceTypeNames = deviceTypeNames;
     deviceTypes: Checkbox[] = [];
-
-    readonly isDirectDownload: boolean = true;
     email: string;
-    callShowDownloadConfirmationPopup = () => this.showDownloadConfirmationPopup( this.conditions);
 
     constructor(
         dateRangePickerService: DateRangePickerService,
