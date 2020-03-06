@@ -20,9 +20,9 @@
         *ngIf="currentReport && currentReport.length > 0">
         <thead>
           <tr>
-            <th>{{"Paid Month" |
+            <th class="text-left">{{"Paid Month" |
               translate}}</th>
-            <th>{{"Paid Amount" | translate}}</th>
+            <th class="text-right">{{"Paid Amount" | translate}}</th>
           </tr>
         </thead>
       </table>
@@ -37,8 +37,8 @@
             *ngIf="currentReport && currentReport.length > 0">
             <tbody>
               <tr *ngFor="let product of currentReport">
-                <td>{{product.confirmationTime}}</td>
-                <td [ngClass]="product.status | rewardColorPipe"
+                <td class="text-left">{{product.confirmationTime}}</td>
+                <td class="text-right" [ngClass]="product.status | rewardColorPipe"
                   [innerHTML]="product | rewarDisplayPipe"></td>
               </tr>
             </tbody>
