@@ -1,0 +1,81 @@
+<app-header></app-header>
+<div class="report-background side-form">
+  <div class="col-md-12 xl-100">
+    <div class="report-header"></div>
+    <div class="card o-hidden widget-cards report-container">
+      <div class="">
+        <h5
+          class="text-dark font-weight-bold position-absolute w-100 report-title-font title-styles">Rewards</h5>
+      </div>
+      <div class="card-body pt-5">
+        <div class="user-status table-responsive latest-order-table">
+          <table class="table table-bordernone mb-0 text-center"
+            *ngIf="currentReport && currentReport.length > 0">
+            <thead>
+              <tr>
+                <th class="with-30-percent">{{"Date" | translate}}</th>
+                <th class="flex-grow-1">{{"Transaction ID" |
+                  translate}}</th>
+                <th class="with-30-percent">{{"Reward" | translate}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let product of currentReport">
+                <td class="with-30-percent">{{product.confirmationTime}}</td>
+                <td class="flex-grow-1">{{product.transactionId}}</td>
+                <td class="with-30-percent"
+                  [ngClass]="product.status | rewardColorPipe"
+                  [innerHTML]="product | rewarDisplayPipe"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="text-center pb-1">
+        <a class="text-secondary see-more-link py-sm-3"
+          [routerLink]="['/dashboard/reports/show-rewards']">See
+          more</a> <a class="ti-angle-right text-secondary see-more-link"
+          [routerLink]="['/dashboard/reports/show-rewards']"></a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 xl-100">
+    <div class="report-header"></div>
+    <div class="card o-hidden widget-cards report-container">
+      <div class="pb-2">
+        <h5
+          class="text-dark font-weight-bold position-absolute w-100 report-title-font title-styles">{{"Payments"
+          | translate}}</h5>
+      </div>
+      <div class="card-body pt-5">
+        <div class="user-status table-responsive latest-order-table">
+          <table class="table mb-0 text-center"
+            *ngIf="currentReport && currentReport.length > 0">
+            <thead>
+              <tr>
+                <th>{{"Paid Month" |
+                  translate}}</th>
+                <th>{{"Paid Amount" | translate}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let product of currentReport">
+                <td>{{product.confirmationTime}}</td>
+                <td [ngClass]="product.status | rewardColorPipe"
+                  [innerHTML]="product | rewarDisplayPipe"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="text-center pb-1">
+        <a class="text-secondary see-more-link"
+          [routerLink]="['/dashboard/reports/show-payments']">See
+          more</a> <a class="ti-angle-right text-secondary see-more-link"
+          [routerLink]="['/dashboard/reports/show-payments']"></a>
+      </div>
+    </div>
+  </div>
+  <div class="report-footer">
+  </div>
+</div>
