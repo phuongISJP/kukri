@@ -1,7 +1,7 @@
 <div class="navbar bg-white product-header">
 	<h2
 		class="text-dark font-weight-bold position-absolute w-100 text-center"
-		href="#"> {{ productName | limitToPipe : 10 }} </h2>
+		href="#"> {{ name | limitToPipe : 10 }} </h2>
 	<a
 		class="text-dark position-absolute text-center ti-angle-left font-weight-bold"
 		(click)="back()"> </a>
@@ -14,10 +14,10 @@
 				alt="Card image cap">
 		</div>
 		<div class="container">
-			<h4 class="font-weight-bold mb-0">FLARE DRESS</h4>
-			<h5 class="mb-0">Rp 2,410,000</h5>
-			<h5 class="text-danger mb-15">Rp 2,410,000 Reward (10%)</h5>
-			<h4 class="text-secondary text-transform-none" [innerHtml]="description"></h4>
+			<h4 class="font-weight-bold">{{productDetails.name}}</h4>
+			<h5 class="">{{productDetails.price | price:productDetails.country_code}}</h5>
+			<h5 class="text-danger">{{productDetails.rewards[0].price | price:productDetails.country_code}} Reward ({{productDetails.rewards[0].rate | percent}})</h5>
+			<h4 class="text-secondary text-transform-none" [innerHtml]="productDetails.description"></h4>
 		</div>
 	</div>
 </div>
@@ -26,7 +26,7 @@
       <button type="button"
         class="product-buttons btn btn-solid text-transform-none product-button-item ml-3 mr-2">Buy
         to earn</button>
-      <button type="button" [shareButton]="'facebook'" [url]="'http://accesstrade.vn/'"
+      <button type="button" [shareButton]="'facebook'" [url]="productDetails.landing_url"
         class="product-buttons btn btn-solid text-transform-none product-button-item mr-3 ml-2 product-button-background px-0">
         Share to earn
       </button>

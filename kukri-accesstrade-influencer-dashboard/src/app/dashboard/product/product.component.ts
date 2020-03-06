@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 import { filter, map, switchMap } from 'rxjs/operators';
 import { Location } from '@angular/common';
 import { ProductService } from '../../shared/services/product/product.service';
-import { ProductDetail } from '../../shared/models/product-detail.model';
+import { ProductDetails } from '../../shared/models/product-details.model';
 @Component( {
     selector: 'app-product',
     templateUrl: './product.component.html',
@@ -20,16 +20,16 @@ export class ProductComponent implements OnInit {
     price: number = 2410000;
     reward: number = 10;
     description: string = 'description';
-    productDetail: ProductDetail;
-    public constructor( private route: ActivatedRoute, private location: Location, private productService: ProductService ) {
+    productDetails: ProductDetails;
+    constructor( private route: ActivatedRoute, private location: Location, private productService: ProductService ) {
     }
 
     ngOnInit() {
-        this.productService.findProductDetail(1).subscribe( (res : ProductDetail) => {
-            this.productDetail = res;
+        this.productService.findProductDetail(1).subscribe( (res : ProductDetails) => {
+            this.productDetails = res;
         });
     }
-    public back() {
+    back() {
         this.location.back();
     }
 }
