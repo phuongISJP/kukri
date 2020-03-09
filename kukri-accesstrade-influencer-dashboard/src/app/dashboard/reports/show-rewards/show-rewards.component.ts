@@ -13,7 +13,7 @@ import {
 @Component( {
     selector: 'app-show-rewards',
     templateUrl: './show-rewards.component.html',
-    styleUrls: ['./show-rewards.component.css'],
+    styleUrls: ['./show-rewards.component.css', '../reports.component.css'],
     animations: [slideInOutAnimation],
     host: { '[@slideInOutAnimation]': '', }
 })

@@ -11,7 +11,7 @@ import { Location } from '@angular/common';
 
 @Component( {
     selector: 'app-show-payments',
-    styleUrls: ['./show-payments.component.css'],
+    styleUrls: ['./show-payments.component.css', '../reports.component.css'],
     templateUrl: './show-payments.component.html',
     animations: [slideInOutAnimation],
     host: { '[@slideInOutAnimation]': '', }
