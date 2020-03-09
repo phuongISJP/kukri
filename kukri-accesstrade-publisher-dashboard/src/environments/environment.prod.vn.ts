@@ -15,4 +15,5 @@ export module env {
     export const findCountryCodeByLocale = () => countryCode;
     export const availableLanguagesByCountry = { VN: availableLanguages };
     export const siteKey: string = '6LdNbc0UAAAAABtiaz2wsouZ85HGWjYTswcbS-HX';
+    export const isToolsMenuEnabled: boolean = false;
 }
