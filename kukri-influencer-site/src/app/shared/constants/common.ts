@@ -1,0 +1,35 @@
+import { Item } from "../models/common/item.model";
+
+export const availableLanguages: Item[] = [
+    { name: "en", value: "English" },
+    { name: "id", value: "Bahasa Indonesia" },
+    { name: "ja", value: "日本語" },
+    { name: "th", value: "ภาษาไทย" },
+    { name: "vi", value: "Tiếng Việt" }
+];
+
+export const defaultLanguageByCountryCode: Item[] = [
+    { name: "vn", value: "vi" },
+    { name: "th", value: "th" },
+    { name: "id", value: "id" },
+    { name: "sg", value: "en" },
+    { name: "my", value: "en" }
+];
+
+export const domainExtensionByCountryCode: Item[] = [
+    { name: "vn", value: ".vn" },
+    { name: "th", value: ".in.th" },
+    { name: "id", value: ".co.id" },
+    { name: "sg", value: ".co.id" },
+    { name: "my", value: ".co.id" }
+];
+
+export const languageCodeSeparator: string = '-';
+
+export module countryCodes {
+    export const thailand: string = "TH";
+    export const indonesia: string = "ID";
+    export const vietnam: string = "VN";
+};
+export const SCHEME_HTTP = 'http://';
+export const SCHEME_HTTPS = 'https://';
