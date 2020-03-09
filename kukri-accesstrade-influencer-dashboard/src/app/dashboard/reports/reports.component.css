@@ -71,22 +71,16 @@ thead, th {
   text-decoration: underline !important;
 }
 
-.report-background {
+.report-side-form {
   position: fixed;
   background-color: #f7f7f9;
   width: 100%;
   height: 100%;
-  padding: 0px;
+  overflow: auto;
+  padding-bottom: 140px !important;
 }
 
 .report-head-line {
   padding-right: 15px;
   padding-left: 15px;
-}
-
-.side-form {
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  padding-bottom: 140px !important;
 }

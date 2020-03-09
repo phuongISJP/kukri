@@ -1,42 +1,45 @@
 <!-- header start -->
 <header id="sticky" class="sticky">
-  <div class="">
-      <div class="report-header"></div>
-      <div class="navbar bg-white report-header">
-        <h5
-          class="text-dark font-weight-bold position-absolute w-100 text-center report-title-font">{{"Payments" | translate}}</h5>
-        <a
-          class="text-dark position-absolute text-center ti-angle-left font-weight-bold"
-          (click)="back()"> </a>
-      </div>
-      <div class="report-container report-line text-center report-head-line">
-        <a class="text-secondary text-left previous-next-time-font with-30-percent" (click)="getChangePreviousTime()">{{previousTime}}</a>
-        <a class="text-secondary text-center curent-time-font flex-grow-1">{{currentTime}}</a>
-        <a class="text-secondary text-right previous-next-time-font with-30-percent" (click)="getChangeNextTime()">{{nextTime}}</a>
-      </div>
-      <table class="table table-bordernone mb-0 text-center"
-        *ngIf="currentReport && currentReport.length > 0">
-        <thead>
-          <tr>
-            <th class="text-left">{{"Paid Month" |
-              translate}}</th>
-            <th class="text-right">{{"Paid Amount" | translate}}</th>
-          </tr>
-        </thead>
-      </table>
+  <div class="report-header"></div>
+  <div class="navbar bg-white report-header">
+    <h5
+      class="text-dark font-weight-bold position-absolute w-100 text-center report-title-font">{{"Payments"
+      | translate}}</h5>
+    <a
+      class="text-dark position-absolute text-center ti-angle-left font-weight-bold"
+      (click)="back()"> </a>
   </div>
+  <div class="report-container report-line text-center report-head-line">
+    <a
+      class="text-secondary text-left previous-next-time-font with-30-percent"
+      (click)="getChangePreviousTime()">{{previousTime}}</a> <a
+      class="text-secondary text-center curent-time-font flex-grow-1">{{currentTime}}</a>
+    <a
+      class="text-secondary text-right previous-next-time-font with-30-percent"
+      (click)="getChangeNextTime()">{{nextTime}}</a>
+  </div>
+  <table class="table table-bordernone mb-0 text-center"
+    *ngIf="currentReport && currentReport.length > 0">
+    <thead>
+      <tr>
+        <th class="text-left">{{"Paid Month" | translate}}</th>
+        <th class="text-right">{{"Paid Amount" | translate}}</th>
+      </tr>
+    </thead>
+  </table>
 </header>
-<div class="report-background side-form">
+<div class="report-side-form">
   <div class="col-md-12 xl-100">
     <div class="card o-hidden widget-cards">
-      <div class="card-body pt-5">
+      <div class="card-body">
         <div class="user-status table-responsive latest-order-table">
           <table class="table mb-0 text-center"
             *ngIf="currentReport && currentReport.length > 0">
             <tbody>
               <tr *ngFor="let product of currentReport">
                 <td class="text-left">{{product.confirmationTime}}</td>
-                <td class="text-right" [ngClass]="product.status | rewardColorPipe"
+                <td class="text-right"
+                  [ngClass]="product.status | rewardColorPipe"
                   [innerHTML]="product | rewarDisplayPipe"></td>
               </tr>
             </tbody>
@@ -45,5 +48,5 @@
       </div>
     </div>
   </div>
-    <div class="pb-4"></div>
+  <div class="pb-4"></div>
 </div>
