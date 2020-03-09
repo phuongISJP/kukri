@@ -40,7 +40,6 @@ import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
 
 export class CampaignReportComponent extends DateBasedReportComponent<CampaignReportItem, CampaignReportConditions> {
 
-    callExportCampaignReportToCSV = () => this.exportCampaignReportToCSV();
     callDrawTable = () => this.drawTable();
 
     constructor(

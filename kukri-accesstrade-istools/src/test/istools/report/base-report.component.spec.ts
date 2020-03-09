@@ -364,7 +364,7 @@ describe( 'CampaignReportComponent Test', () => {
         // given
         underTest.emailUpdatePopupConfiguration = new PopupConfiguration;
         const popupTitle = "Download";
-        const popupMessage = "An available email address is required to download the report. Please <a href=http://localhost:8080/istools/s/account-setting>update your email address</a>"
+        const popupMessage = "An available email address is required to download the report. Please <a href=http://localhost:8080/istools/s/account-setting target='_blank'>update your email address</a>"
             + " and try again.";
 
         // when

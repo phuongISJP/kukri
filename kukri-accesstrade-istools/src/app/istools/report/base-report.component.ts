@@ -475,7 +475,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     setEmailUpdatePopupConfiguration() {
         this.isShowEmailUpdatePopup = true;
         this.emailUpdatePopupConfiguration.title = "Download";
-        this.emailUpdatePopupConfiguration.message = "An available email address is required to download the report. Please " + `<a href=` + staffAccountSettingPage + `>update your email address</a>`
+        this.emailUpdatePopupConfiguration.message = "An available email address is required to download the report. Please " + `<a href=` + staffAccountSettingPage + ` target='_blank'>update your email address</a>`
             + " and try again.";
         this.emailUpdatePopupConfiguration.actionConfirmationButtonName = "OK";
         this.emailUpdatePopupConfiguration.actionConfirmationButtonClass = 'text-center';
