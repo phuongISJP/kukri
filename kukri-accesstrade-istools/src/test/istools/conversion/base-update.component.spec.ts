@@ -80,7 +80,7 @@ describe( 'BaseUpdateComponent Test', () => {
                 monthlyClosureService, permissionService );
         } ) );
 
-    it( 'Method getCountriesAndSetDefaultSelectedCountryCodeAndClosedMonths SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled', () => {
+    it( 'Method init SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled', () => {
         // given
         underTest.isCountrySelectionEnabled = true;
         const countryCode: string = 'countryCode';
@@ -102,10 +102,11 @@ describe( 'BaseUpdateComponent Test', () => {
         expect( underTest.isFailed ).toBeFalsy();
     } );
 
-    it( "Method getCountriesAndSetDefaultSelectedCountryCodeAndClosedMonths SHOULD set correct values for some variables WHEN error occurs", () => {
+    it( "Method init SHOULD set correct values for some variables WHEN error occurs", () => {
         // given
-        spyOn( mockCountryService, 'getCountries' ).and.returnValue( countries );
-        spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( throwError( new Error() ) );
+        spyOn( mockCountryService, 'getCountries' ).and.returnValue( of( countries ) );
+        spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( throwError( "error" ) );
+        spyOn( mockMonthlyClosureService, 'getClosedMonths' ).and.returnValue( of( closedMonths ) );
         spyOn( underTest, 'setLastDayOfClosedMonthBySelectedCountry' ).and.stub();
         spyOn( underTest, 'loadCampaigns' ).and.stub();
 
