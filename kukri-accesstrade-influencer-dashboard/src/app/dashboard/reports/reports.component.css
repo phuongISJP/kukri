@@ -19,10 +19,7 @@ thead, tbody tr {
 th, td {
   height: 60px;
   vertical-align: middle !important;
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-  padding-left: 1rem !important;
-  padding-right: 1rem !important;
+  padding: 0 1rem !important;
 }
 
 thead, th {
