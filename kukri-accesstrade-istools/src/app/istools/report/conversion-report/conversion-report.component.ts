@@ -101,13 +101,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.isLoading = false;
         this.isFailed = false;
 
-        this.conditions.selectedCountryCode = this.selectedCountryCode;
-        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
-        this.conditions.selectedDeviceTypes = this.checkboxFilterPipe.transform( this.deviceTypes );
-        this.conditions.selectedMerchants = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
-        this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
-        this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
-        this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
+        this.prepareReportConditions();
         this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), this.doNext );
     }
 
@@ -213,10 +207,21 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     }
 
     downloadReport(): void {
+        this.prepareReportConditions();
         this.showDownloadConfirmationPopup( this.getConditions() );
     }
 
     resetReportData(): void{
         this.currentPageData = [];
+    }
+
+    prepareReportConditions() {
+        this.conditions.selectedCountryCode = this.selectedCountryCode;
+        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
+        this.conditions.selectedDeviceTypes = this.checkboxFilterPipe.transform( this.deviceTypes );
+        this.conditions.selectedMerchants = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
+        this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
+        this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
+        this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
     }
 }

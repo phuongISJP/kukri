@@ -86,6 +86,7 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
     }
 
     downloadReport(): void {
+        this.prepareReportConditions();
         this.showDownloadConfirmationPopup( this.getConditions() );
     }
 
@@ -101,17 +102,7 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
         this.isLoading = false;
         this.isFailed = false;
 
-        this.conditions.selectedCountryCode = this.selectedCountryCode;
-        this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
-        this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
-        this.conditions.selectedSiteTypes = this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
-        this.conditions.selectedSiteCategories = this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
-        this.conditions.selectedMerchants = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
-        this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
-        this.conditions.selectedCampaignTypes = this.checkboxFilterPipe.transform( this.campaignTypes );
-        this.conditions.selectedCampaignCategories = this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator );
-        this.conditions.selectedCampaignStatuses = this.checkboxFilterPipe.transform( this.campaignStatuses );
-        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
+        this.prepareReportConditions();
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.tableColumnNames = campaignReportTableColumnNamesByConversionDate;
@@ -126,5 +117,19 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
         this.summary.campaignId = this.localizationService.localize( 'TOTAL' ) + ':';
         this.exportTableToCSV( this.reportItems.concat( this.summary ), this.tableColumnNames,
             this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.campaignReport );
+    }
+
+    prepareReportConditions() {
+        this.conditions.selectedCountryCode = this.selectedCountryCode;
+        this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
+        this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
+        this.conditions.selectedSiteTypes = this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
+        this.conditions.selectedSiteCategories = this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
+        this.conditions.selectedMerchants = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
+        this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
+        this.conditions.selectedCampaignTypes = this.checkboxFilterPipe.transform( this.campaignTypes );
+        this.conditions.selectedCampaignCategories = this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator );
+        this.conditions.selectedCampaignStatuses = this.checkboxFilterPipe.transform( this.campaignStatuses );
+        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
     }
 }

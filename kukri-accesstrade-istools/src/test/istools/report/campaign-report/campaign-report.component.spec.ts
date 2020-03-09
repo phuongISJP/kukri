@@ -312,9 +312,7 @@ describe('CampaignReportComponent Test', () => {
 
   it( 'Method loadReport SHOULD set correct campaign data WHEN no error occurred and periodBase is conversionDate and doNext is drawTable', () => {
       // given
-      underTest.selectedCountryCode = "ID";
       const conditions = createCampaignReportConditions( periodBase.conversionDate );
-      setSelectedItems();
       spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
       spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       const campaignReport: CampaignReport = new CampaignReport();
@@ -325,6 +323,7 @@ describe('CampaignReportComponent Test', () => {
       campaignReport.reportItems = reportItems;
       campaignReport.summary = summary;
       campaignReport.currency = currencyCode;
+      spyOn( underTest, 'prepareReportConditions' ).and.stub();
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( of( campaignReport ) );
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
 
@@ -337,20 +336,14 @@ describe('CampaignReportComponent Test', () => {
       underTest.loadReport( doNext );
 
       // then
-      verifyMockItemValuesPipeTransform();
-      verifyMockCheckboxFilterPipeTransform();
-      assertSelectedSearchConditions();
+      expect( underTest.prepareReportConditions ).toHaveBeenCalled();
       expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );
       expect( underTest.isFailed ).toBe( false );
   });
 
   it( 'Method loadReport SHOULD set correct campaign data WHEN no error occured and periodBase is confirmationDate and doNext is drawTable', () => {
       // given
-      underTest.selectedCountryCode = "ID";
       const conditions = createCampaignReportConditions( periodBase.confirmationDate );
-      setSelectedItems();
-      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
-      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       const campaignReport: CampaignReport = new CampaignReport();
       const reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
       const summary: CampaignReportItem = new CampaignReportItem();
@@ -359,6 +352,7 @@ describe('CampaignReportComponent Test', () => {
       campaignReport.reportItems = reportItems;
       campaignReport.summary = summary;
       campaignReport.currency = currencyCode;
+      spyOn( underTest, 'prepareReportConditions' ).and.stub();
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( of( campaignReport ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
@@ -368,16 +362,14 @@ describe('CampaignReportComponent Test', () => {
       underTest.loadReport( doNext );
 
       // then
-      expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
+      
       expect( underTest.tableColumnNames ).toEqual( campaignReportTableColumnNamesByConfirmationDate );
       expect( underTest.reportItems ).toEqual( reportItems );
       expect( underTest.summary ).toEqual( summary );
       expect( underTest.currencyCode ).toEqual( currencyCode );
 
+      expect( underTest.prepareReportConditions ).toHaveBeenCalled();
       expect( underTest.drawTable ).toHaveBeenCalled();
-      verifyMockItemValuesPipeTransform();
-      verifyMockCheckboxFilterPipeTransform();
-      assertSelectedSearchConditions();
       expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );
       expect( underTest.isFailed ).toBe( false );
   });
@@ -386,11 +378,9 @@ describe('CampaignReportComponent Test', () => {
       // given
       underTest.selectedCountryCode = "ID";
       const conditions = createCampaignReportConditions( periodBase.conversionDate );
-      setSelectedItems();
-      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
-      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       const error = new Error();
       const zoneId = 'Asia/Jakarta';
+      spyOn( underTest, 'prepareReportConditions' ).and.stub();
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( throwError( error ) );
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
@@ -401,12 +391,9 @@ describe('CampaignReportComponent Test', () => {
       underTest.loadReport( doNext );
 
       // then
-      expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
       expect( underTest.isFailed ).toBe( true );
       expect( underTest.isLoading ).toBe( false );
-      verifyMockItemValuesPipeTransform();
-      verifyMockCheckboxFilterPipeTransform();
-      assertSelectedSearchConditions();
+      expect( underTest.prepareReportConditions ).toHaveBeenCalled();
       expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
       expect( underTest.processError ).toHaveBeenCalledWith( error );
@@ -414,11 +401,7 @@ describe('CampaignReportComponent Test', () => {
 
   it( 'Method loadReport SHOULD set true on failed WHEN error occured and error instance is Response and error status is 404', () => {
       // given
-      underTest.selectedCountryCode = "ID";
       const conditions = createCampaignReportConditions( periodBase.conversionDate );
-      setSelectedItems();
-      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
-      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       const response = new Response( new ResponseOptions() );
       const zoneId = 'Asia/Jakarta';
       response.status = 404;
@@ -426,18 +409,16 @@ describe('CampaignReportComponent Test', () => {
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'processError' ).and.callThrough();
+      spyOn( underTest, 'prepareReportConditions' ).and.stub();
       const doNext = () => underTest.showReport();
       
       // when
       underTest.loadReport( doNext );
 
       // then
-      expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
       expect( underTest.isFailed ).toBe( false );
       expect( underTest.isLoading ).toBe( false );
-      verifyMockItemValuesPipeTransform();
-      verifyMockCheckboxFilterPipeTransform();
-      assertSelectedSearchConditions();
+      expect( underTest.prepareReportConditions ).toHaveBeenCalled();
       expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
       expect( underTest.processError ).toHaveBeenCalledWith( response );
@@ -447,9 +428,6 @@ describe('CampaignReportComponent Test', () => {
       // given
       underTest.selectedCountryCode = "ID";
       const conditions = createCampaignReportConditions( periodBase.conversionDate );
-      setSelectedItems();
-      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
-      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       const response = new Response( new ResponseOptions() );
       const zoneId = 'Asia/Jakarta';
       response.status = 500;
@@ -457,18 +435,16 @@ describe('CampaignReportComponent Test', () => {
       spyOn( underTest, 'drawTable' ).and.stub();
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       spyOn( underTest, 'processError' ).and.callThrough();
+      spyOn( underTest, 'prepareReportConditions' ).and.stub();
       const doNext = () => underTest.showReport();
       
       // when
       underTest.loadReport( doNext );
 
       // then
-      expect(underTest.conditions.selectedCountryCode).toEqual(underTest.selectedCountryCode);
+      expect( underTest.prepareReportConditions ).toHaveBeenCalled();
       expect( underTest.isFailed ).toBe( true );
       expect( underTest.isLoading ).toBe( false );
-      verifyMockItemValuesPipeTransform();
-      verifyMockCheckboxFilterPipeTransform();
-      assertSelectedSearchConditions();
       expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );
       expect( underTest.drawTable ).not.toHaveBeenCalled();
       expect( underTest.processError ).toHaveBeenCalledWith( response );
@@ -504,11 +480,13 @@ describe('CampaignReportComponent Test', () => {
   it( 'Method downloadReport SHOULD call showDownloadConfirmationPopup WHEN it called', () => {
       // give
       spyOn( underTest, 'showDownloadConfirmationPopup' ).and.stub();
+      spyOn( underTest, 'prepareReportConditions' ).and.stub();
 
       // when
       underTest.downloadReport();
 
       // then
+      expect( underTest.prepareReportConditions ).toHaveBeenCalled();
       expect( underTest.showDownloadConfirmationPopup ).toHaveBeenCalledWith( underTest.getConditions() );
   });
 
@@ -527,11 +505,7 @@ describe('CampaignReportComponent Test', () => {
   it( 'Method loadReport SHOULD call loadReportItems WHEN it called', () => {
       // give
       spyOn( underTest, 'drawTable' ).and.stub();
-      underTest.selectedCountryCode = "ID";
       const conditions = createCampaignReportConditions( periodBase.confirmationDate );
-      setSelectedItems();
-      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
-      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
       const campaignReport: CampaignReport = new CampaignReport();
       const reportItems: CampaignReportItem[] = [new CampaignReportItem(), new CampaignReportItem()];
       const summary: CampaignReportItem = new CampaignReportItem();
@@ -540,6 +514,7 @@ describe('CampaignReportComponent Test', () => {
       campaignReport.reportItems = reportItems;
       campaignReport.summary = summary;
       campaignReport.currency = currencyCode;
+      spyOn( underTest, 'prepareReportConditions' ).and.stub();
       spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( of( campaignReport ) );
       spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
       let doNext = () => underTest.showReport();
@@ -550,7 +525,24 @@ describe('CampaignReportComponent Test', () => {
       underTest.loadReport( doNext );
 
       // then
+      expect( underTest.prepareReportConditions ).toHaveBeenCalled();
       expect( underTest.loadReportItems ).toHaveBeenCalledWith( campaignReportObservable, doNext);
+  });
+  
+  it( 'Method prepareReportConditions SHOULD call setSelectedItem correctly WHEN it called', () => {
+      // give
+      
+      spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+      spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+      setSelectedItems();
+
+      // when
+      underTest.prepareReportConditions();
+
+      // then
+      verifyMockItemValuesPipeTransform();
+      verifyMockCheckboxFilterPipeTransform();
+      assertSelectedSearchConditions;
   });
 
   function createCampaignReportConditions( confirmationDate: string ): CampaignReportConditions {
@@ -561,6 +553,9 @@ describe('CampaignReportComponent Test', () => {
   }
 
   function setSelectedItems(): void {
+      const conditions = createCampaignReportConditions( periodBase.confirmationDate );
+      underTest.conditions = conditions;
+      underTest.conditions.selectedCountryCode = "ID";
       const selectedPublishers = [new Item( '', '1' )];
       underTest.selectedPublisherNames = selectedPublishers;
       const selectedSites = [new Item( '', '2' )];
@@ -600,6 +595,7 @@ describe('CampaignReportComponent Test', () => {
   }
 
   function assertSelectedSearchConditions () : void {
+      expect( underTest.conditions.selectedCountryCode ).toBe( 'ID' );
       expect( underTest.conditions.selectedPublishers ).toBe( '1' );
       expect( underTest.conditions.selectedSites ).toBe( '2' );
       expect( underTest.conditions.selectedSiteTypes ).toBe( 'PORTAL' );
