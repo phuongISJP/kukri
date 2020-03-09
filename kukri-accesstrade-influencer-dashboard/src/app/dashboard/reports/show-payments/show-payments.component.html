@@ -10,11 +10,9 @@
           (click)="back()"> </a>
       </div>
       <div class="report-container report-line text-center report-head-line">
-        <a href="#" class="text-secondary text-left previous-next-time-font with-30-percent">{{lastMonth}}</a>
-        <a href="#"
-          class="text-secondary text-center curent-time-font flex-grow-1">{{currentMonth}}</a>
-        <a href="#"
-          class="text-secondary text-right previous-next-time-font with-30-percent">{{nextMonth}}</a>
+        <a class="text-secondary text-left previous-next-time-font with-30-percent" (click)="getChangePreviousTime()">{{previousTime}}</a>
+        <a class="text-secondary text-center curent-time-font flex-grow-1">{{currentTime}}</a>
+        <a class="text-secondary text-right previous-next-time-font with-30-percent" (click)="getChangeNextTime()">{{nextTime}}</a>
       </div>
       <table class="table table-bordernone mb-0 text-center"
         *ngIf="currentReport && currentReport.length > 0">
@@ -30,7 +28,7 @@
 </header>
 <div class="report-background side-form">
   <div class="col-md-12 xl-100">
-    <div class="card o-hidden report-container widget-cards">
+    <div class="card o-hidden widget-cards">
       <div class="card-body pt-5">
         <div class="user-status table-responsive latest-order-table">
           <table class="table mb-0 text-center"

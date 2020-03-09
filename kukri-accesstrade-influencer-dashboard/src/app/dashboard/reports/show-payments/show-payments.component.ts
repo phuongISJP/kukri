@@ -19,13 +19,10 @@ import { Location } from '@angular/common';
 export class ShowPaymentsComponent {
 
     currentReport: RewardReport[] = [];
-    lastMonth: string;
-    nextMonth: string;
-    currentMonth: string;
-    sum = 100;
-    throttle = 50;
-    scrollDistance = 1;
-    scrollUpDistance = 2;
+    previousTime: string;
+    nextTime: string;
+    currentTime: string;
+    timeChange: number = 0;
     readonly yearMonthFormat: string = 'YYYY';
 
     myArray: RewardReport[] = [
@@ -48,10 +45,7 @@ export class ShowPaymentsComponent {
     }
 
     ngOnInit() {
-        this.currentReport = this.getReportData();
-        this.currentMonth = this.momentService.formatMonth( this.momentService.getMoment(), this.yearMonthFormat );
-        this.lastMonth = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( 1 ), this.yearMonthFormat );
-        this.nextMonth = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( -1 ), this.yearMonthFormat );
+        this.loadReport();
     }
 
     public back() {
@@ -62,11 +56,21 @@ export class ShowPaymentsComponent {
         return this.myArray;
     }
 
-    formatToMonth() {
-        return this.momentService.formatMonth( this.momentService.getMoment(), this.yearMonthFormat );
+    getChangePreviousTime() {
+        this.timeChange +=1;
+        this.loadReport();
     }
-    
-    getMonthMonthsBefore( numberOfMonthsBefore: number ): string {
-        return this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestMonths( numberOfMonthsBefore ), this.momentService.longMonthFormat );
+
+    getChangeNextTime() {
+        this.timeChange -=1;
+        this.loadReport();
     }
+
+    loadReport(): void{
+        this.currentReport = this.getReportData();
+        this.currentTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange), this.yearMonthFormat );
+        this.previousTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange + 1 ), this.yearMonthFormat );
+        this.nextTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange -1 ), this.yearMonthFormat );
+    }
+
 }

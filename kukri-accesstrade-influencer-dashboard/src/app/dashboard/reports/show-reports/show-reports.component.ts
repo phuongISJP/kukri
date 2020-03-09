@@ -17,9 +17,6 @@ import {
 export class ShowReportsComponent {
 
     currentReport: RewardReport[] = [];
-    lastMonth: string;
-    nextMonth: string;
-    currentMonth: string;
 
     myArray: RewardReport[] = [
         new RewardReport( this.formatToMonth(), 'Transaction Id 1', '$1', 'paid' ),
@@ -35,9 +32,6 @@ export class ShowReportsComponent {
 
     ngOnInit() {
         this.currentReport = this.getReportData();
-        this.currentMonth = this.momentService.formatMonth( this.momentService.getMoment(), this.momentService.longMonthFormat );
-        this.lastMonth = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestMonths( 1 ), this.momentService.longMonthFormat );
-        this.nextMonth = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestMonths( -1 ), this.momentService.longMonthFormat );
     }
 
     public back() {

@@ -21,13 +21,14 @@ import {
 export class ShowRewardsComponent {
 
     currentReport: RewardReport[] = [];
-    lastMonth: string;
-    nextMonth: string;
-    currentMonth: string;
     sum = 20;
     throttle = 50;
     scrollDistance = 1;
     scrollUpDistance = 2;
+    previousTime: string;
+    nextTime: string;
+    currentTime: string;
+    timeChange: number = 0;
 
     myArray: RewardReport[] = [
         new RewardReport( this.formatToMonth(), 'Transaction Id 1', '$1', 'paid' ),
@@ -57,10 +58,7 @@ export class ShowRewardsComponent {
     }
 
     ngOnInit() {
-        this.currentReport = this.getReportData();
-        this.currentMonth = this.momentService.formatMonth( this.momentService.getMoment(), this.momentService.longMonthFormat );
-        this.lastMonth = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestMonths( 1 ), this.momentService.longMonthFormat );
-        this.nextMonth = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestMonths( -1 ), this.momentService.longMonthFormat );
+        this.loadReport();
     }
 
     public back() {
@@ -92,5 +90,22 @@ export class ShowRewardsComponent {
             this.sum += 20;
             this.appendItems( start, this.sum );
         }
+    }
+
+    getChangePreviousTime() {
+        this.timeChange +=1;
+        this.loadReport();
+    }
+
+    getChangeNextTime() {
+        this.timeChange -=1;
+        this.loadReport();
+    }
+
+    loadReport(): void{
+        this.currentReport = this.getReportData();
+        this.currentTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange), this.momentService.longMonthFormat );
+        this.previousTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange + 1 ), this.momentService.longMonthFormat );
+        this.nextTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange -1 ), this.momentService.longMonthFormat );
     }
 }

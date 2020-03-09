@@ -10,11 +10,9 @@
           (click)="back()"> </a>
       </div>
       <div class="report-container report-head-line">
-        <a href="#" class="text-secondary text-left previous-next-time-font with-30-percent">{{lastMonth}}</a>
-        <a href="#"
-          class="text-secondary text-center curent-time-font flex-grow-1">{{currentMonth}}</a>
-        <a href="#"
-          class="text-secondary text-right previous-next-time-font with-30-percent">{{nextMonth}}</a>
+        <a class="text-secondary text-left previous-next-time-font with-30-percent" (click)="getChangePreviousTime()">{{previousTime}}</a>
+        <a class="text-secondary text-center curent-time-font flex-grow-1">{{currentTime}}</a>
+        <a class="text-secondary text-right previous-next-time-font with-30-percent" (click)="getChangeNextTime()">{{nextTime}}</a>
       </div>
       <table class="table table-bordernone mb-0 text-center"
         *ngIf="currentReport && currentReport.length > 0">

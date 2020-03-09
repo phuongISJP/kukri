@@ -45,11 +45,10 @@ thead, th {
 }
 
 .side-form {
-  position: absolute;
   width: 100%;
   height: 100%;
   overflow: auto;
-  padding-bottom: 140px;
+  padding-bottom: 140px !important;
 }
 
 .curent-time-font {
@@ -59,4 +58,35 @@ thead, th {
 
 .widget-cards {
     border: none;
+}
+
+
+.report-container {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: white;
+}
+
+.report-title-font {
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.previous-next-time-font {
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: underline !important;
+}
+
+.report-background {
+  position: fixed;
+  background-color: #f7f7f9;
+  width: 100%;
+  height: 100%;
+  padding: 0px;
+}
+
+.report-head-line {
+  padding-right: 15px;
+  padding-left: 15px;
 }
