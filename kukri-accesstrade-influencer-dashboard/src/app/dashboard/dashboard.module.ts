@@ -22,7 +22,8 @@ import { ProductSearchModule } from './product-search/product-search.module'
         BaseModule,
         HomeModule,
         ProductModule,
-        ProductSearchModule
+        ProductSearchModule,
+        PageNotFoundModule
     ],
     providers: [GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, StringService],
     declarations: [DashboardComponent, ToBeDoneComponent],

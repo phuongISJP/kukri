@@ -7,6 +7,7 @@ import { Location } from '@angular/common';
 import { ProductService } from '../../shared/services/product/product.service';
 import { CampaignService } from '../../shared/services/campaign/campaign.service';
 import { ProductDetails } from '../../shared/models/product-details.model';
+import { Router } from '@angular/router';
 @Component( {
     selector: 'app-product',
     templateUrl: './product.component.html',
@@ -24,12 +25,16 @@ export class ProductComponent implements OnInit {
     productDetails: ProductDetails;
     constructor( private route: ActivatedRoute, private location: Location
                 , private productService: ProductService
-                , private campaignService: CampaignService ) {
+                , private campaignService: CampaignService
+                , private router: Router) {
     }
 
     ngOnInit() {
         this.productService.findProductDetail(1).subscribe( (res : ProductDetails) => {
             this.productDetails = res;
+        },
+        error => {
+            this.navigatePageNotFound();
         });
     }
     
@@ -41,5 +46,9 @@ export class ProductComponent implements OnInit {
 
     back() {
         this.location.back();
+    }
+
+    navigatePageNotFound() {
+        this.router.navigate( ['/dashboard/404']);
     }
 }
