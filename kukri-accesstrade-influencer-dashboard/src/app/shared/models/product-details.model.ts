@@ -12,4 +12,5 @@ export class ProductDetails {
     campaign_id: number;
     clickUrl: string;
     rewards: RewardDetails[];
+    siteId: number;
 }

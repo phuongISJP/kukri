@@ -5,6 +5,7 @@ import { Observable } from 'rxjs';
 import { filter, map, switchMap } from 'rxjs/operators';
 import { Location } from '@angular/common';
 import { ProductService } from '../../shared/services/product/product.service';
+import { CampaignService } from '../../shared/services/campaign/campaign.service';
 import { ProductDetails } from '../../shared/models/product-details.model';
 @Component( {
     selector: 'app-product',
@@ -12,7 +13,7 @@ import { ProductDetails } from '../../shared/models/product-details.model';
     styleUrls: ['./product.component.css'],
     animations: [slideInOutAnimation],
     host: { '[@slideInOutAnimation]': '' },
-    providers: [ProductService]
+    providers: [ProductService, CampaignService]
 })
 export class ProductComponent implements OnInit {
 
@@ -21,7 +22,9 @@ export class ProductComponent implements OnInit {
     reward: number = 10;
     description: string = 'description';
     productDetails: ProductDetails;
-    constructor( private route: ActivatedRoute, private location: Location, private productService: ProductService ) {
+    constructor( private route: ActivatedRoute, private location: Location
+                , private productService: ProductService
+                , private campaignService: CampaignService ) {
     }
 
     ngOnInit() {
@@ -29,6 +32,13 @@ export class ProductComponent implements OnInit {
             this.productDetails = res;
         });
     }
+    
+    applyCampaign() {
+        const campaignIds = [this.productDetails.campaign_id];
+        this.campaignService.applyCampaigns(this.productDetails.siteId, campaignIds).subscribe(res => {
+        });
+    }
+
     back() {
         this.location.back();
     }
