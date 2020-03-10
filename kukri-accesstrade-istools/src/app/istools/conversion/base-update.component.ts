@@ -118,5 +118,6 @@ export class BaseUpdateComponent {
 
     onCountryChanged(): void {
         this.setLastDayOfClosedMonthBySelectedCountry();
+        this.loadCampaigns();
     }
 }

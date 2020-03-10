@@ -236,11 +236,13 @@ describe( 'BaseUpdateComponent Test', () => {
     it( 'Method onCountryChanged SHOULD set correct methods WHEN called', () => {
         // given
         spyOn( underTest, 'setLastDayOfClosedMonthBySelectedCountry' ).and.stub();
+        spyOn( underTest, 'loadCampaigns' ).and.stub();
 
         // when
         underTest.onCountryChanged();
 
         // then
         expect( underTest.setLastDayOfClosedMonthBySelectedCountry ).toHaveBeenCalled();
+        expect( underTest.loadCampaigns ).toHaveBeenCalled();
     } );
 } );
