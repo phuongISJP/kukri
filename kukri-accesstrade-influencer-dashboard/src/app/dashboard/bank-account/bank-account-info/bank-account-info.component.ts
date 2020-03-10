@@ -10,7 +10,7 @@ import { env } from '../../../../environments/environment';
 })
 
 export class BankAccountInfoComponent {
-    bankAccount: BankAccount = new BankAccount();
+    bankAccount: BankAccount = new BankAccount( 1, 'Bank of Rock', 'Linkin Park', '2124821463', 'Mike Shinoda', 'Saving', 'assets/images/welcome.png' );
     isLoading: boolean = false;
     isFailed: boolean = false;
     env = env;

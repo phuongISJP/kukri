@@ -1,13 +1,14 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { BaseModule } from '../../../shared/modules';
+import { BaseModule, SingleSelectorModule } from '../../../shared/modules';
 
 import { UpdateBankAccountComponent } from './update-bank-account.component';
 
 @NgModule( {
     imports: [
         BaseModule,
-        FormsModule
+        FormsModule,
+        SingleSelectorModule
     ],
     declarations: [UpdateBankAccountComponent],
     exports: [UpdateBankAccountComponent]
