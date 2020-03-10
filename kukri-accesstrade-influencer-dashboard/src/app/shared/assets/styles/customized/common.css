@@ -112,14 +112,30 @@
   flex-grow: 1;
 }
 
-.with-30-percent {
-  width: 30%;
+.font-size-25 {
+  font-size: 25px;
 }
 
-.with-60px {
-  width: 80px;
+.font-weight-700 {
+  font-weight: 700;
 }
 
-.with-100px {
-  width: 100px;
+.font-size-24 {
+  font-size: 24px;
+}
+
+.font-weight-400 {
+  font-weight: 400;
+}
+
+.font-size-16 {
+  font-size: 16px;
+}
+
+.font-weight-600 {
+  font-weight: 600;
+}
+
+.text-decoration-underline {
+  text-decoration: underline !important;
 }

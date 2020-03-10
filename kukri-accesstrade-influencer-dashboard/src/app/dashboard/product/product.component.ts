@@ -1,12 +1,12 @@
-import { slideInOutAnimation } from '../../shared/animations/index';
+import { slideInOutRightAnimation } from '../../shared/animations/index';
 import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 @Component( {
     selector: 'app-product',
     templateUrl: './product.component.html',
     styleUrls: ['./product.component.css'],
-    animations: [slideInOutAnimation],
-    host: { '[@slideInOutAnimation]': '' }
+    animations: [slideInOutRightAnimation],
+    host: { '[@slideInOutRightAnimation]': '' }
 })
 export class ProductComponent implements OnInit {
 

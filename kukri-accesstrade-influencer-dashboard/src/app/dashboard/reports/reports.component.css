@@ -43,11 +43,6 @@ thead, th {
   padding: 0 !important;
 }
 
-.curent-time-font {
-  font-size: 24px;
-  font-weight: 400;
-}
-
 .report-footer {
   margin-bottom: 5rem;
   background-color: #f7f7f9;
@@ -63,17 +58,6 @@ thead, th {
   background-color: white;
 }
 
-.report-title-font {
-  font-size: 25px;
-  font-weight: 700;
-}
-
-.previous-next-time-font {
-  font-size: 16px;
-  font-weight: 600;
-  text-decoration: underline !important;
-}
-
 .report-side-form {
   position: fixed;
   background-color: #f7f7f9;
@@ -86,4 +70,12 @@ thead, th {
 .report-head-line {
   padding-right: 15px;
   padding-left: 15px;
+}
+
+.date-column {
+  width: 85px;
+}
+
+.reward-column {
+  width: 100px;
 }

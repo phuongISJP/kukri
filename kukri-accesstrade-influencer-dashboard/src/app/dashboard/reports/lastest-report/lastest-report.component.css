@@ -78,11 +78,6 @@ thead, th {
   background-color: white;
 }
 
-.report-title-font {
-  font-size: 25px;
-  font-weight: 700;
-}
-
 .report-background {
   position: fixed;
   background-color: #f7f7f9;
