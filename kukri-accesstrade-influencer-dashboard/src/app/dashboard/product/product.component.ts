@@ -17,25 +17,24 @@ import { ProductDetails } from '../../shared/models/product-details.model';
 })
 export class ProductComponent implements OnInit {
 
-    productName: string = 'FLARE DRESS';
-    price: number = 2410000;
-    reward: number = 10;
-    description: string = 'description';
     productDetails: ProductDetails;
+    siteId: string =  localStorage.getItem('currentSiteId');
+    productId: string = '';
     constructor( private route: ActivatedRoute, private location: Location
                 , private productService: ProductService
                 , private campaignService: CampaignService ) {
     }
 
     ngOnInit() {
-        this.productService.findProductDetail(1).subscribe( (res : ProductDetails) => {
+        this.productId = this.route.snapshot.paramMap.get('productId');
+        this.productService.findProductDetails(this.siteId, this.productId).subscribe( (res : ProductDetails) => {
             this.productDetails = res;
         });
     }
     
     applyCampaign() {
         const campaignIds = [this.productDetails.campaign_id];
-        this.campaignService.applyCampaigns(this.productDetails.siteId, campaignIds).subscribe(res => {
+        this.campaignService.applyCampaigns(this.siteId, campaignIds).subscribe(res => {
         });
     }
 

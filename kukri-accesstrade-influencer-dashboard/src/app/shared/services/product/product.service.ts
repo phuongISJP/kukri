@@ -11,7 +11,7 @@ export class ProductService {
 
     constructor( private apiService: ApiService ) { }
 
-    findProductDetail( productId: number ): Observable<ProductDetails> {
-        return this.apiService.getData(`/v1/publishers/product/detail?productId=${productId}`);
+    findProductDetails( siteId: string, productId: string ): Observable<ProductDetails> {
+        return this.apiService.getData(`/v1/publishers/product-details/${siteId}/${productId}`);
     }
 }

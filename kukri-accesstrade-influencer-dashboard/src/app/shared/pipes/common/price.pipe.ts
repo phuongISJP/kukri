@@ -14,13 +14,7 @@ export class PricePipe implements PipeTransform {
             return '0';
         }
         let currency = availableCurrencies.find( item => item.name === countryCode ).value;
-        return currency + ' '
-                + amount.toString().replace( /\B(?=(\d{3})+(?!\d))/g, ( countryCode == 'ID' || countryCode == 'VN' ) ? '.' : ',' )
-                + (( countryCode == 'MY' || countryCode == 'SG' ) ? '.00' : '');
-    }
-
-    isDoubleAmount( amount: number ) {
-        return Math.round( amount ) != amount;
+        return currency + amount.toString();
     }
 }
 

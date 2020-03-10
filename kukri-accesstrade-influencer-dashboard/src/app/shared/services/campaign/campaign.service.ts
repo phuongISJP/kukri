@@ -11,7 +11,7 @@ export class CampaignService {
 
     constructor( private apiService: ApiService ) { }
 
-    applyCampaigns( siteId: number, campaignIds: number[] ): Observable<boolean> {
+    applyCampaigns( siteId: string, campaignIds: number[] ): Observable<boolean> {
         return this.apiService.postDataAndExtractResult( `/v1/campaigns/affiliate`,
             {
                 "siteId": siteId,
