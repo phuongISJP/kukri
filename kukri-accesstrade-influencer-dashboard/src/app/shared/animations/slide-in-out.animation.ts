@@ -1,7 +1,7 @@
 ﻿﻿import { trigger, state, animate, transition, style } from '@angular/animations';
 
-export const slideInOutRightAnimation =
-    trigger( 'slideInOutRightAnimation', [
+export const slideInOutAnimation =
+    trigger( 'slideInOutAnimation', [
 
         state( '*', style( {
             position: 'fixed',
@@ -12,7 +12,7 @@ export const slideInOutRightAnimation =
             backgroundColor: 'rgba(255, 255, 255, 1)'
         }) ),
         transition( ':enter', [
-            style({ transform: 'translateX(100%)' }),
+            style( { transform: 'translateX(100%)' }),
             animate( '400ms ease-in', style( { transform: 'translateX(0%)' }) )
         ] ),
         transition( ':leave', [

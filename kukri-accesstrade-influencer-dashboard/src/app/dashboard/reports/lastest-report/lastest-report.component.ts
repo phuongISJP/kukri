@@ -1,4 +1,3 @@
-import { slideInOutLeftAnimation } from '../../../shared/animations/index';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
@@ -12,9 +11,7 @@ import {
 @Component( {
     selector: 'app-lastest-report',
     templateUrl: './lastest-report.component.html',
-    styleUrls: ['./lastest-report.component.css'],
-    animations: [slideInOutLeftAnimation],
-    host: { '[@slideInOutLeftAnimation]': '', }
+    styleUrls: ['./lastest-report.component.css']
 })
 
 export class LastestReportComponent {
