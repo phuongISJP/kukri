@@ -15,8 +15,9 @@ import {
 } from '../shared/services';
 import { BaseModule } from '../shared/modules';
 import { ProductComponent } from './product/product.component';
-import { ProductSearchModule } from './product-search/product-search.module'
-import { BankAccountModule } from './bank-account/bank-account.module'
+import { ProductSearchModule } from './product-search/product-search.module';
+import { BankAccountModule } from './bank-account/bank-account.module';
+import { ReportsModule } from './reports/reports.module';
 
 @NgModule( {
     imports: [
@@ -24,7 +25,9 @@ import { BankAccountModule } from './bank-account/bank-account.module'
         HomeModule,
         ProductModule,
         ProductSearchModule,
-        BankAccountModule
+        ProductSearchModule,
+        BankAccountModule,
+        ReportsModule
     ],
     providers: [GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, StringService],
     declarations: [DashboardComponent, ToBeDoneComponent],
