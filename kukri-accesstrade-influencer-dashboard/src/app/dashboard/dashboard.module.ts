@@ -16,13 +16,15 @@ import {
 import { BaseModule } from '../shared/modules';
 import { ProductComponent } from './product/product.component';
 import { ProductSearchModule } from './product-search/product-search.module'
+import { ReportsModule } from './reports/reports.module'
 
 @NgModule( {
     imports: [
         BaseModule,
         HomeModule,
         ProductModule,
-        ProductSearchModule
+        ProductSearchModule,
+        ReportsModule
     ],
     providers: [GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, StringService],
     declarations: [DashboardComponent, ToBeDoneComponent],
