@@ -5,10 +5,10 @@ import { TranslateService } from '@ngx-translate/core';
 import { env } from '../../../../../environments/environment';
 
 @Component( {
-    templateUrl: 'show-bank-account.component.html'
+    templateUrl: 'bank-account-info.component.html'
 })
 
-export class ShowBankAccountComponent {
+export class BankAccountInfoComponent {
     bankAccount: BankAccount = new BankAccount();
     isLoading: boolean = false;
     isFailed: boolean = false;
