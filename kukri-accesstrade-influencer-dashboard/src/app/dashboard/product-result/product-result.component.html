@@ -23,7 +23,7 @@
 </div>
 <div class="sorting-area col-md-12 clearfix">
   <h6 *ngFor="let sortItem of sortItems">
-    <a class="{{selectedSortKey == sortItem.key ? 'text-danger' : 'text-secondary'}} {{sortItem.order ? sortItem.order : ''}}" (click)="sort(sortItem.key)">
+    <a class="{{selectedSortKey == sortItem.key ? 'text-danger' : 'text-secondary'}} {{sortItem.order ? sortItem.order : ''}}" (click)="toggleSort(sortItem.key)">
       {{sortItem.label | translate}}
     </a>
   </h6>

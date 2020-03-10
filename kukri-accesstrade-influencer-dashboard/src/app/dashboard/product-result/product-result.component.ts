@@ -52,7 +52,7 @@ export class ProductResultComponent implements OnInit {
         }
     }
 
-    sort( sortKey: string ) {
+    toggleSort( sortKey: string ) {
         this.selectedSortKey = sortKey;
         this.sortItems.forEach(( sortItem: SortItem ) => {
             if ( sortKey == sortItem.key ) {
