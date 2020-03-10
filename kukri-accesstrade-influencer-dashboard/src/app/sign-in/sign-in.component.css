@@ -33,7 +33,7 @@
     margin-top: 10px;
 }
 
-.btn-social {
+.backend-template .btn-social {
     letter-spacing: 0px;
     text-transform: none;
 }
@@ -61,7 +61,7 @@
     margin-top: 10px;
 }
 
-.doc-downloader {
+.backend-template .doc-downloader {
     text-decoration: underline;
     color: #909090;
 }
@@ -93,8 +93,8 @@
 }
 
 @media (max-width: 991px) {
-  .authentication-box {
-      align-items: normal;
+  .backend-template .authentication-box {
+      align-items: normal !important;
       padding: 10px;
   }
 }

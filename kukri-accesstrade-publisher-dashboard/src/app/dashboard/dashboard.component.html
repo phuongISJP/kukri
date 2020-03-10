@@ -206,6 +206,21 @@
               </li>
             </ul>
           </li>
+          <li class="dropdown" *ngIf="isToolsMenuEnabled">
+            <a href="#" data-toggle="dropdown">
+              <i class="ion ion-wand"></i>
+              <span class="text">{{"TOOLS" | translate}}</span>
+              <i class="arrow ion-chevron-left"></i>
+            </a>
+            <ul class="inner-drop list-unstyled">
+              <li>
+                <a href="https://inpage.es/" target="_blank">
+                  <i class="ion ion-link"></i>
+                  {{"inpage.es" | translate}}
+                </a>
+              </li>
+            </ul>
+          </li>
           <li>
             <a routerLink="/dashboard/support">
               <i class="ion ion-android-mail"></i>

@@ -1,5 +1,6 @@
 import { DOCUMENT } from "@angular/common";
 import { AfterViewInit, Component, HostListener, Inject } from '@angular/core';
+import { Router } from '@angular/router';
 declare var $: any;
 
 @Component( {
@@ -9,17 +10,11 @@ declare var $: any;
 })
 export class HeaderComponent {
 
-    showSearchOverlay = false;
-
-    constructor( @Inject( DOCUMENT ) private document: Document ) {
+    constructor( @Inject( DOCUMENT ) private document: Document, private router: Router  ) {
     }
 
     public openSearch() {
-        this.showSearchOverlay = true;
-    }
-
-    public closeSearch() {
-        this.showSearchOverlay = false;
+        this.router.navigate( ['/dashboard/product-search'] );
     }
 
     @HostListener( "window:scroll", [] )

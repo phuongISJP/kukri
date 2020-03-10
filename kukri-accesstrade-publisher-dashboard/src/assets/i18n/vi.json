@@ -598,6 +598,8 @@
   "SOCIAL_NETWORK": "Mạng xã hội",
   "PORTAL": "Cổng thông tin",
   "SEARCH_ENGINE": "Công cụ tìm kiếm",
+  "AFFILIATE_NETWORK": "Mạng lưới liên kết",
+  "OTHER_ADVERTISING_NETWORK": "Mạng lưới quảng cáo khác",
 
   "ORGANIC_SEARCH": "Công cụ tìm kiếm tự nhiên",
   "PAID_SEARCH": "Công cụ tìm kiếm tính phí",
@@ -652,5 +654,7 @@
   "Congratulations!": "Chúc mừng!",
   
   "Traffic": "Lưu lượng truy cập",
-  "Lead Generation": "Loại hình thu hút"
+  "Lead Generation": "Loại hình thu hút",
+
+  "TOOLS": "CÔNG CỤ"
 }

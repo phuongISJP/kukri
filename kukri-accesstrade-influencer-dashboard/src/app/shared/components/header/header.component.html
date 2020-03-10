@@ -5,11 +5,11 @@
     <div class="container">
       <div class="row">
         <div
-          class="col-md-2 col-sm-12 text-center text-md-left top-search-sm">
+          class="col-md-2 col-sm-12 text-center text-md-left top-search-sm pt-5">
           <a [routerLink]="['/dashboard']">
             <img src="assets/images/accesstrade_logo.png" class="img-fluid logo" alt="">
           </a>
-          <i class="ti-search d-md-none float-right mt-5" aria-hidden="true" (click)="openSearch()"></i>
+          <i class="ti-search d-md-none d-sm-none float-right mt-5" aria-hidden="true" (click)="openSearch()"></i>
         </div>
         <div class="col-md-10 col-sm-12 text-right">
           <ul class="header-dropdown w-100">
@@ -34,7 +34,7 @@
               </a>
             </li>
             <li (click)="openSearch()">
-              <i class="ti-search d-none d-md-inline-block" aria-hidden="true"></i>{{ 'Search' | translate }}
+              <i class="ti-search d-none d-md-inline-block d-sm-inline-block" aria-hidden="true"></i>{{ 'Search' | translate }}
             </li>
           </ul>
         </div>
@@ -42,25 +42,3 @@
     </div>
   </div>
 </header>
-<!-- header end -->
-<div id="search-overlay" class="search-overlay d-block" *ngIf="showSearchOverlay">
-  <div>
-    <span class="closebtn" title="Close Overlay" (click)="closeSearch()">×</span>
-    <div class="overlay-content">
-      <div class="container">
-        <div class="row">
-          <div class="col-xl-12">
-            <form>
-              <div class="form-group">
-                <input type="text" class="form-control" placeholder="Search a Product">
-              </div>
-              <button type="submit" class="btn btn-primary">
-                <i class="fa fa-search"></i>
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
