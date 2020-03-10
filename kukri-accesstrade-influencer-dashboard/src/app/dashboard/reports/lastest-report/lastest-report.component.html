@@ -1,12 +1,10 @@
 <app-header></app-header>
-<div class="report-background side-form">
-  <div class="col-md-12 xl-100">
-    <div class="report-header"></div>
-    <div class="card o-hidden widget-cards">
-      <div class="">
-        <h5
-          class="text-dark font-weight-bold position-absolute w-100 font-size-25 font-weight-700 title-styles">{{"Rewards" | translate}}</h5>
-      </div>
+<div class="report-side-form">
+  <div class="col-md-12">
+    <div class="card o-hidden widget-cards mt-3">
+      <h5 class="text-dark font-weight-bold font-size-25 font-weight-700 title-styles">
+          {{"Rewards" | translate}}
+      </h5>
       <div class="card-body">
         <div class="user-status table-responsive latest-order-table">
           <table class="table table-bordernone mb-0 text-center"
@@ -39,14 +37,11 @@
       </div>
     </div>
   </div>
-  <div class="col-md-12 xl-100">
-    <div class="report-header"></div>
-    <div class="card o-hidden widget-cards">
-      <div class="pb-2">
-        <h5
-          class="text-dark font-weight-bold position-absolute w-100 font-size-25 font-weight-700 title-styles">{{"Payments"
-          | translate}}</h5>
-      </div>
+  <div class="col-md-12">
+    <div class="card o-hidden widget-cards mt-3">
+      <h5 class="text-dark font-weight-bold font-size-25 font-weight-700 title-styles">
+          {{"Payments" | translate}}
+      </h5>
       <div class="card-body pt-5">
         <div class="user-status table-responsive latest-order-table">
           <table class="table mb-0 text-center"
@@ -75,7 +70,5 @@
           [routerLink]="['/dashboard/reports/payment-report']"></a>
       </div>
     </div>
-  </div>
-  <div class="report-footer">
   </div>
 </div>

@@ -11,7 +11,7 @@ import {
 @Component( {
     selector: 'app-lastest-report',
     templateUrl: './lastest-report.component.html',
-    styleUrls: ['./lastest-report.component.css']
+    styleUrls: ['./lastest-report.component.css', '../reports.component.css']
 })
 
 export class LastestReportComponent {
