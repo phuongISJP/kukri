@@ -57,20 +57,20 @@ export class PaymentReportComponent {
     }
 
     getChangePreviousTime() {
-        this.timeChange +=1;
+        this.timeChange += 1;
         this.loadReport();
     }
 
     getChangeNextTime() {
-        this.timeChange -=1;
+        this.timeChange -= 1;
         this.loadReport();
     }
 
-    loadReport(): void{
+    loadReport(): void {
         this.currentReport = this.getReportData();
-        this.currentTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange), this.yearMonthFormat );
+        this.currentTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange ), this.yearMonthFormat );
         this.previousTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange + 1 ), this.yearMonthFormat );
-        this.nextTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange -1 ), this.yearMonthFormat );
+        this.nextTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange - 1 ), this.yearMonthFormat );
     }
 
 }

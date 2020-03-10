@@ -25,7 +25,7 @@
                 <td class="flex-grow-1 text-left">{{product.transactionId}}</td>
                 <td class="with-100px text-right"
                   [ngClass]="product.status | rewardColorPipe"
-                  [innerHTML]="product | rewarDisplayPipe"></td>
+                  [innerHTML]="product | rewardDisplayPipe"></td>
               </tr>
             </tbody>
           </table>
@@ -62,7 +62,7 @@
               <tr *ngFor="let product of currentReport">
                 <td class="text-left">{{product.confirmationTime}}</td>
                 <td class="text-right" [ngClass]="product.status | rewardColorPipe"
-                  [innerHTML]="product | rewarDisplayPipe"></td>
+                  [innerHTML]="product | rewardDisplayPipe"></td>
               </tr>
             </tbody>
           </table>

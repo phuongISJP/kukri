@@ -75,7 +75,7 @@ export class RewardReportComponent {
 
     addItems( startIndex, endIndex, _method ) {
         for ( let i = 0; i < this.sum; ++i ) {
-            this.currentReport[i] =  new RewardReport( this.formatToMonth(), 'Transaction Id' + i, '$' + i, 'paid' );
+            this.currentReport[i] = new RewardReport( this.formatToMonth(), 'Transaction Id' + i, '$' + i, 'paid' );
         }
     }
 
@@ -93,19 +93,19 @@ export class RewardReportComponent {
     }
 
     getChangePreviousTime() {
-        this.timeChange +=1;
+        this.timeChange += 1;
         this.loadReport();
     }
 
     getChangeNextTime() {
-        this.timeChange -=1;
+        this.timeChange -= 1;
         this.loadReport();
     }
 
-    loadReport(): void{
+    loadReport(): void {
         this.currentReport = this.getReportData();
-        this.currentTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange), this.momentService.longMonthFormat );
+        this.currentTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange ), this.momentService.longMonthFormat );
         this.previousTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange + 1 ), this.momentService.longMonthFormat );
-        this.nextTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange -1 ), this.momentService.longMonthFormat );
+        this.nextTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange - 1 ), this.momentService.longMonthFormat );
     }
 }

@@ -3,19 +3,19 @@ import { NgModule } from '@angular/core';
 import {
     ThousandsSeparatorPipe,
     RewardColorPipe,
-    RewarDisplayPipe,
+    RewardDisplayPipe,
 } from '../pipes';
 
 @NgModule( {
     declarations: [
         ThousandsSeparatorPipe,
         RewardColorPipe,
-        RewarDisplayPipe,
+        RewardDisplayPipe,
     ],
     exports: [
         ThousandsSeparatorPipe,
         RewardColorPipe,
-        RewarDisplayPipe,
+        RewardDisplayPipe,
     ]
 })
 
