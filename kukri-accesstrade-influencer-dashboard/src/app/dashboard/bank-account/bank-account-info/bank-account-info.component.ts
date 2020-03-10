@@ -5,7 +5,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { env } from '../../../../environments/environment';
 
 @Component( {
-    templateUrl: 'bank-account-info.component.html'
+    templateUrl: 'bank-account-info.component.html',
+    styleUrls: ['./bank-account-info.component.css']
 })
 
 export class BankAccountInfoComponent {
