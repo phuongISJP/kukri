@@ -115,3 +115,11 @@
 .with-30-percent {
   width: 30%;
 }
+
+.with-60px {
+  width: 80px;
+}
+
+.with-100px {
+  width: 100px;
+}

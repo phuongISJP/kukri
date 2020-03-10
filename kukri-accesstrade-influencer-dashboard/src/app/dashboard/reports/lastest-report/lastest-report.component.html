@@ -2,7 +2,7 @@
 <div class="report-background side-form">
   <div class="col-md-12 xl-100">
     <div class="report-header"></div>
-    <div class="card o-hidden widget-cards report-container">
+    <div class="card o-hidden widget-cards">
       <div class="">
         <h5
           class="text-dark font-weight-bold position-absolute w-100 report-title-font title-styles">{{"Rewards" | translate}}</h5>
@@ -13,17 +13,17 @@
             *ngIf="currentReport && currentReport.length > 0">
             <thead>
               <tr>
-                <th class="with-30-percent text-left">{{"Date" | translate}}</th>
-                <th class="flex-grow-1 text-center">{{"Transaction ID" |
+                <th class="with-60px text-left">{{"Date" | translate}}</th>
+                <th class="text-left">{{"Transaction ID" |
                   translate}}</th>
-                <th class="with-30-percent text-right">{{"Reward" | translate}}</th>
+                <th class="with-100px text-right">{{"Reward" | translate}}</th>
               </tr>
             </thead>
             <tbody>
               <tr *ngFor="let product of currentReport">
-                <td class="with-30-percent text-left">{{product.confirmationTime}}</td>
-                <td class="flex-grow-1 text-center">{{product.transactionId}}</td>
-                <td class="with-30-percent text-right"
+                <td class="with-60px text-left">{{product.confirmationTime}}</td>
+                <td class="flex-grow-1 text-left">{{product.transactionId}}</td>
+                <td class="with-100px text-right"
                   [ngClass]="product.status | rewardColorPipe"
                   [innerHTML]="product | rewarDisplayPipe"></td>
               </tr>

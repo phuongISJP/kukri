@@ -19,8 +19,8 @@ export class LastestReportComponent {
     currentReport: RewardReport[] = [];
 
     myArray: RewardReport[] = [
-        new RewardReport( this.formatToMonth(), 'Transaction Id 1', '$1', 'paid' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 2', '$200.00', 'rejected' ),
+        new RewardReport( this.formatToMonth(), 'Transaction Id 1', '$1', 'processing' ),
+        new RewardReport( this.formatToMonth(), 'Transaction Id 2', '$200.00', 'paid' ),
         new RewardReport( this.formatToMonth(), 'Transaction Id 3', '$300.00', 'pending' ),
         new RewardReport( this.formatToMonth(), 'Transaction Id 4', '$400.00', 'rejected' ),
         new RewardReport( this.formatToMonth(), 'Transaction Id 5', '$500.00', 'processing' )];
