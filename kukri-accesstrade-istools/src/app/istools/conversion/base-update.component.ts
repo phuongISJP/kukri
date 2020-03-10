@@ -35,6 +35,7 @@ export class BaseUpdateComponent {
 
     conditions: any = {};
     isLoading: boolean;
+    isCampaignLoading: boolean;
     isFailed: boolean;
     lastDayOfClosedTargetMonth: string = "";
     selectedCountryCode: string = "";
@@ -94,11 +95,14 @@ export class BaseUpdateComponent {
     }
 
     loadCampaigns(): void {
+        this.isCampaignLoading = true;
         this.campaignService.getCampaigns( '' ).subscribe( campaigns => {
             this.campaignsForSelector = campaigns;
+            this.isCampaignLoading = false;
         },
             error => {
                 this.isFailed = true;
+                this.isCampaignLoading = false;
             });
     }
 
