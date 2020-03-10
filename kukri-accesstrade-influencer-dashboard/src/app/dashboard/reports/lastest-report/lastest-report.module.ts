@@ -1,18 +1,18 @@
 import { NgModule } from '@angular/core';
-import { ShowRewardsComponent } from './show-rewards.component';
 import { BaseModule, PipesModule } from '../../../shared/modules';
 import { FormsModule } from '@angular/forms';
+import { LastestReportComponent } from './lastest-report.component';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll'
 
 @NgModule( {
     imports: [
         BaseModule,
         FormsModule,
-        PipesModule,
-        InfiniteScrollModule
+        InfiniteScrollModule,
+        PipesModule
     ],
-    declarations: [ShowRewardsComponent],
-    exports: [ShowRewardsComponent]
+    declarations: [LastestReportComponent],
+    exports: [LastestReportComponent]
 })
 
-export class ShowRewardsModule { }
+export class LastestReportModule { }

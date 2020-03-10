@@ -9,12 +9,12 @@ import {
 } from '../../../shared/services';
 
 @Component( {
-    selector: 'app-rewards',
-    templateUrl: './show-reports.component.html',
-    styleUrls: ['./show-reports.component.css']
+    selector: 'app-lastest-report',
+    templateUrl: './lastest-report.component.html',
+    styleUrls: ['./lastest-report.component.css']
 })
 
-export class ShowReportsComponent {
+export class LastestReportComponent {
 
     currentReport: RewardReport[] = [];
 

@@ -1,17 +1,17 @@
 import { Routes } from '@angular/router';
 import { ReportsComponent } from './reports.component';
-import { ShowRewardsRoutes } from './show-rewards/show-rewards.routes';
-import { ShowReportsRoutes } from './show-reports/show-reports.routes';
-import { ShowPaymentsRoutes } from './show-payments/show-payments.routes';
+import { LastestReportRoutes } from './lastest-report/lastest-report.routes';
+import { RewardReportRoutes } from './reward-report/reward-report.routes';
+import { PaymentReportRoutes } from './payment-report/payment-report.routes';
 
 export const ReportsRoutes: Routes = [
     {
         path: 'reports',
         component: ReportsComponent,
         children: [
-                   ...ShowRewardsRoutes,
-                   ...ShowReportsRoutes,
-                   ...ShowPaymentsRoutes,
+                   ...LastestReportRoutes,
+                   ...RewardReportRoutes,
+                   ...PaymentReportRoutes,
                ]
     }
 ];

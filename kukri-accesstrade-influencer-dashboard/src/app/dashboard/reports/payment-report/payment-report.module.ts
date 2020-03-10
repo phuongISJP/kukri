@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BaseModule, PipesModule } from '../../../shared/modules';
 import { FormsModule } from '@angular/forms';
-import { ShowPaymentsComponent } from './show-payments.component';
+import { PaymentReportComponent } from './payment-report.component';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll'
 
 @NgModule( {
@@ -11,8 +11,8 @@ import { InfiniteScrollModule } from 'ngx-infinite-scroll'
         InfiniteScrollModule,
         PipesModule
     ],
-    declarations: [ShowPaymentsComponent],
-    exports: [ShowPaymentsComponent]
+    declarations: [PaymentReportComponent],
+    exports: [PaymentReportComponent]
 })
 
-export class ShowPaymentsModule { }
+export class PaymentReportModule { }

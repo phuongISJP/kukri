@@ -10,13 +10,13 @@ import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
 @Component( {
-    selector: 'app-show-payments',
-    styleUrls: ['./show-payments.component.css', '../reports.component.css'],
-    templateUrl: './show-payments.component.html',
+    selector: 'app-payment-report',
+    styleUrls: ['./payment-report.component.css', '../reports.component.css'],
+    templateUrl: './payment-report.component.html',
     animations: [slideInOutAnimation],
     host: { '[@slideInOutAnimation]': '', }
 })
-export class ShowPaymentsComponent {
+export class PaymentReportComponent {
 
     currentReport: RewardReport[] = [];
     previousTime: string;

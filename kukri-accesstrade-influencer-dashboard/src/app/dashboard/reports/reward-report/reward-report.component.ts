@@ -11,14 +11,14 @@ import {
 
 
 @Component( {
-    selector: 'app-show-rewards',
-    templateUrl: './show-rewards.component.html',
-    styleUrls: ['./show-rewards.component.css', '../reports.component.css'],
+    selector: 'app-reward-report',
+    templateUrl: './reward-report.component.html',
+    styleUrls: ['./reward-report.component.css', '../reports.component.css'],
     animations: [slideInOutAnimation],
     host: { '[@slideInOutAnimation]': '', }
 })
 
-export class ShowRewardsComponent {
+export class RewardReportComponent {
 
     currentReport: RewardReport[] = [];
     sum = 20;

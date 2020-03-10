@@ -2,17 +2,17 @@ import { NgModule } from '@angular/core';
 import { ReportsComponent } from './reports.component';
 import { BaseModule } from '../../shared/modules';
 import { FormsModule } from '@angular/forms';
-import { ShowRewardsModule } from './show-rewards/show-rewards.module';
-import { ShowReportsModule } from './show-reports/show-reports.module';
-import { ShowPaymentsModule } from './show-payments/show-payments.module';
+import { LastestReportModule } from './lastest-report/lastest-report.module';
+import { RewardReportModule } from './reward-report/reward-report.module';
+import { PaymentReportModule } from './payment-report/payment-report.module';
 
 @NgModule( {
     imports: [
         BaseModule,
         FormsModule,
-        ShowReportsModule,
-        ShowRewardsModule,
-        ShowPaymentsModule
+        LastestReportModule,
+        RewardReportModule,
+        PaymentReportModule
     ],
     declarations: [ReportsComponent],
     exports: [ReportsComponent]
