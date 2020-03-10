@@ -5,7 +5,7 @@ import { ToBeDoneComponent } from './to-be-done.component'
 import { HomeRoutes } from './home/home.routes';
 import { ProductRoutes } from './product/product.routes';
 import { ProductSearchRoutes } from './product-search/product-search.routes';
-import { PageNotFoundRoutes } from './page-not-found/page-not-found.routes';
+import { ReportsRoutes } from './reports/reports.routes';
 
 export const DashboardRoutes: Route[] = [
     {
@@ -15,7 +15,7 @@ export const DashboardRoutes: Route[] = [
             ...HomeRoutes,
             ...ProductRoutes,
             ...ProductSearchRoutes,
-            ...PageNotFoundRoutes,
+            ...ReportsRoutes,
             {
                 path: 'tbd',
                 component: ToBeDoneComponent

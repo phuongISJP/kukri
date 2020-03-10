@@ -2,20 +2,20 @@ import { NgModule } from '@angular/core';
 
 import {
     ThousandsSeparatorPipe,
-    PricePipe,
-    TruncatePipe,
+    RewardColorPipe,
+    RewardDisplayPipe,
 } from '../pipes';
 
 @NgModule( {
     declarations: [
         ThousandsSeparatorPipe,
-        PricePipe,
-        TruncatePipe,
+        RewardColorPipe,
+        RewardDisplayPipe,
     ],
     exports: [
         ThousandsSeparatorPipe,
-        PricePipe,
-        TruncatePipe,
+        RewardColorPipe,
+        RewardDisplayPipe,
     ]
 })
 
