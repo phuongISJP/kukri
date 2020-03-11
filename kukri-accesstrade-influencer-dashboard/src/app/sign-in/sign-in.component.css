@@ -73,7 +73,7 @@
 }
 
 .authentication-box .container .bg-primary{
-  padding: 10px;
+  padding: 10px !important;
 }
 
 .authentication-box .container img {
