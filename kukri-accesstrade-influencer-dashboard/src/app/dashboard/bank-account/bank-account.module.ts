@@ -3,14 +3,14 @@ import { NgModule } from '@angular/core';
 import { BaseModule } from '../../shared/modules';
 import { BankAccountComponent } from './bank-account.component';
 import { BankAccountInfoModule } from './bank-account-info/bank-account-info.module';
-import { UpdateBankAccountModule } from './update-bank-account/update-bank-account.module';
+import { BankAccountEditorModule } from './bank-account-editor/bank-account-editor.module';
 
 
 @NgModule( {
     imports: [
         BaseModule,
         BankAccountInfoModule,
-        UpdateBankAccountModule
+        BankAccountEditorModule
     ],
     declarations: [BankAccountComponent],
     exports: [BankAccountComponent]

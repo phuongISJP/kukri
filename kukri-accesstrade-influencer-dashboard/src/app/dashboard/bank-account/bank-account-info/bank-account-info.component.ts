@@ -6,7 +6,7 @@ import { env } from '../../../../environments/environment';
 
 @Component( {
     templateUrl: 'bank-account-info.component.html',
-    styleUrls: ['./bank-account-info.component.css']
+    styleUrls: ['./bank-account-info.component.css', '../bank-account.component.css']
 })
 
 export class BankAccountInfoComponent {

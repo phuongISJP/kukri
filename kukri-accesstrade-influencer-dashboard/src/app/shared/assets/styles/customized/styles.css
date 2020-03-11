@@ -72,3 +72,8 @@
 .missing-image {
     opacity: 0.5;
 }
+
+.title-header {
+  height: 4rem;
+  z-index: 999
+}

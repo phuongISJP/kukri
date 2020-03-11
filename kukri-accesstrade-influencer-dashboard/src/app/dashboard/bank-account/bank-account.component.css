@@ -1,0 +1,18 @@
+.bank-account-side-form {
+  background-color: #f7f7f9;
+  width: 100%;
+  padding-top: 15px !important;
+  padding-bottom: 15px !important;
+}
+
+.button-container {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: white;
+  justify-content: space-around;
+}
+
+.border-radius-5 {
+  border-radius: 5px
+}
+

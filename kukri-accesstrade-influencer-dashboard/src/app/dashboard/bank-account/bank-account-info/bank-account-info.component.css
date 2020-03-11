@@ -1,7 +1,3 @@
-.table th, .table td {
-  boder-top: none !important;
-}
-
-.f-w-600 {
-  font-weight: 600;
+td {
+  border-top: none; 
 }

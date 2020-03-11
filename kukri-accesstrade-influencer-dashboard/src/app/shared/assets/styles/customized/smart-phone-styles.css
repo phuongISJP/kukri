@@ -63,4 +63,9 @@
   .hidden-top-header-container .top-search-sm {
     display: none;
   }
+
+  .title-header {
+    height: 4rem;
+    z-index: 999
+  }
 }
