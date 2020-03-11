@@ -31,7 +31,7 @@ import {
     GoogleTableOptions
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
+import { CheckboxFilterPipe, ItemValuesPipe, ItemNamesPipe } from '../../../shared/pipes';
 
 @Component( {
     selector: 'app-campaign-report',
@@ -58,6 +58,7 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
         protected categoryService: CategoryService,
         protected publisherAgencyService: PublisherAgencyService,
         private itemValuesPipe: ItemValuesPipe,
+        private itemNamesPipe: ItemNamesPipe,
         protected countryService: CountryService,
         protected emailService: EmailService
         ) {
@@ -86,6 +87,7 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
 
     downloadReport(): void {
         this.prepareReportConditions();
+        this.conditions.selectedSiteTypes = this.itemNamesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
         this.showDownloadConfirmationPopup( this.getConditions() );
     }
 
@@ -100,7 +102,6 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
     loadReport( doNext ): void {
         this.isLoading = false;
         this.isFailed = false;
-
         this.prepareReportConditions();
 
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {

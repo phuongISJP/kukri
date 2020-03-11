@@ -21,6 +21,7 @@ import {
     Item,
     ItemGroup,
     ItemValuesPipe,
+    ItemNamesPipe,
     LocalizationService,
     MerchantAccountService,
     MomentService,
@@ -77,6 +78,18 @@ class MockItemValuesPipe {
         }).join( separator );
     }
 };
+
+class MockItemNamesPipe {
+    transform( items: Item[], separator: string = ', ' ): string {
+        if ( !items ) {
+            return '';
+        }
+
+        return items.map( function( item: Item ) {
+            return item.name;
+        }).join( separator );
+    }
+}
 
 class MockMerchantAccountService {
 
@@ -137,6 +150,7 @@ describe('CampaignReportComponent Test', () => {
   const mockGoogleChartsService = new MockGoogleChartsService();
   const mockCategoryService = new MockCategoryService();
   const mockItemValuesPipe = new MockItemValuesPipe();
+  const mockItemNamesPipe = new MockItemNamesPipe();
   const mockPublisherAgencyService = new MockPublisherAgencyService();
   const mockCountryService = new MockCountryService();
   const mockEmailService = new MockEmailService();
@@ -159,6 +173,7 @@ describe('CampaignReportComponent Test', () => {
             { provide: GoogleChartsService, useValue: mockGoogleChartsService },
             { provide: CategoryService, useValue: mockCategoryService },
             { provide: ItemValuesPipe, useValue: mockItemValuesPipe },
+            { provide: ItemNamesPipe, useValue: mockItemNamesPipe },
             { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
             { provide: CountryService, useValue: mockCountryService },
             { provide: EmailService, useValue: mockEmailService },
@@ -170,7 +185,7 @@ describe('CampaignReportComponent Test', () => {
       FileService, CheckboxService, CheckboxFilterPipe,
       MerchantAccountService, PublisherAccountService,
       CampaignService, SiteService, ReportService, GoogleChartsService,
-      CategoryService, ItemValuesPipe, PublisherAgencyService, CountryService, EmailService],
+      CategoryService, ItemValuesPipe, ItemNamesPipe, PublisherAgencyService, CountryService, EmailService],
       ( dateRangePickerService: DateRangePickerService,
           momentService: MomentService,
           localizationService: LocalizationService,
@@ -185,13 +200,14 @@ describe('CampaignReportComponent Test', () => {
           googleChartsService: GoogleChartsService,
           categoryService: CategoryService,
           itemValuesPipe: ItemValuesPipe,
+          itemNamesPipe: ItemNamesPipe,
           publisherAgencyService: PublisherAgencyService,
           countryService: CountryService, emailService: EmailService ) => {
               underTest = new CampaignReportComponent( dateRangePickerService, momentService,
                   localizationService, fileService, checkboxService, checkboxFilterPipe,
                   merchantAccountService, publisherAccountService, campaignService,
                   siteService, reportService, googleChartsService, categoryService,
-                  publisherAgencyService, itemValuesPipe, countryService, emailService );
+                  publisherAgencyService, itemValuesPipe, itemNamesPipe, countryService, emailService );
   }));
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -479,13 +495,19 @@ describe('CampaignReportComponent Test', () => {
 
   it( 'Method downloadReport SHOULD call showDownloadConfirmationPopup WHEN it called', () => {
       // give
+      spyOn( mockItemNamesPipe, 'transform' ).and.callThrough();
       spyOn( underTest, 'showDownloadConfirmationPopup' ).and.stub();
       spyOn( underTest, 'prepareReportConditions' ).and.stub();
+      const conditions = new CampaignReportConditions( '2018-01-01', '2018-01-01' );
+      underTest.conditions = conditions;
+      const selectedSites = [new Item( '', '2' )];
+      underTest.selectedSiteNames = selectedSites;
 
       // when
       underTest.downloadReport();
 
       // then
+      expect( mockItemNamesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteTypes, '|' );
       expect( underTest.prepareReportConditions ).toHaveBeenCalled();
       expect( underTest.showDownloadConfirmationPopup ).toHaveBeenCalledWith( underTest.getConditions() );
   });

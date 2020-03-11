@@ -256,7 +256,7 @@
     </div>
 </div>
 <popup [popupConfiguration]="downloadConfirmationPopupConfiguration" (confirmPopup)="confirmDownloadProcess($event)" [isVisible]="isShowDownloadConfirmationPopup"></popup>
-<popup [popupConfiguration]="downloadInformationPopupConfiguration" (confirmPopup)="pressOkButtonOfDownloadInformationPopup()" [isVisible]="isShowDownloadInformationPopup"></popup>
-<popup [popupConfiguration]="downloadFailPopupConfiguration" (confirmPopup)="pressOkButtonOfDownloadFailPopup()" [isVisible]="isShowDownloadFailPopup"></popup>
-<popup [popupConfiguration]="emailUpdatePopupConfiguration" (confirmPopup)="pressOkButtonOfEmailUpdatePopup()" [isVisible]="isShowEmailUpdatePopup"></popup>
+<popup [popupConfiguration]="downloadInformationPopupConfiguration" (confirmPopup)="confirmDownloadInformationPopup()" [isVisible]="isShowDownloadInformationPopup"></popup>
+<popup [popupConfiguration]="downloadFailPopupConfiguration" (confirmPopup)="confirmDownloadFailPopup()" [isVisible]="isShowDownloadFailPopup"></popup>
+<popup [popupConfiguration]="emailUpdatePopupConfiguration" (confirmPopup)="confirmEmailUpdatePopup()" [isVisible]="isShowEmailUpdatePopup"></popup>
 <loader [isLoaderVisible]="isLoading"></loader>

@@ -424,19 +424,21 @@ export class BaseReportComponent<M, C extends ReportConditions> {
         this.downloadConfirmationPopupConfiguration.message = "A download link will be sent to your email address " + this.email + " when the report is ready.";
         this.downloadConfirmationPopupConfiguration.actionConfirmationButtonName = "OK";
         this.downloadConfirmationPopupConfiguration.actionCancellationButtonName = "Cancel";
-        this.downloadConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center padding-left-20px';
+        this.downloadConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
         this.downloadConfirmationPopupConfiguration.isActionConfirmationButtonLeft = false;
     }
 
     confirmDownloadProcess( isConfirmed: boolean ) {
+        this.isLoading = true;
         if ( isConfirmed && this.conditions instanceof CampaignReportConditions ) {
             this.isShowDownloadConfirmationPopup = false;
-            const staffId = localStorage.getItem( localStorageName.accountId );
             this.reportService.requestCampaignReportForAsyncExport( this.conditions, this.findZoneId() ).subscribe(
                 success => {
+                    this.isLoading = false;
                     this.setDownloadProcessInformationPopConfiguration();
                 },
                 error => {
+                    this.isLoading = false;
                     this.setDownloadFailPopupConfiguration( error );
                 }
             );
@@ -445,13 +447,16 @@ export class BaseReportComponent<M, C extends ReportConditions> {
             this.reportService.requestConversionReportForAsyncExport( this.conditions,
                 this.findZoneId() ).subscribe(
                 success => {
+                    this.isLoading = false;
                     this.setDownloadProcessInformationPopConfiguration();
                 },
                 error => {
+                    this.isLoading = false;
                     this.setDownloadFailPopupConfiguration( error );
                 }
                 );
         } else {
+            this.isLoading = false;
             this.isShowDownloadConfirmationPopup = false;
         }
     }
@@ -467,7 +472,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     setDownloadFailPopupConfiguration( error: Error ) {
         this.isShowDownloadFailPopup = true;
         this.downloadFailPopupConfiguration.title = "Sorry! Your request failed.";
-        this.downloadFailPopupConfiguration.message = "Error code: " + error.name + "<br><br>" + "Error message: " + error.message;
+        this.downloadFailPopupConfiguration.message = "<span style=word-break: break-word;>"+"Error code: " + error.name + "<br><br>" + "Error message: " + error.message;"</span>"
         this.downloadFailPopupConfiguration.actionConfirmationButtonName = "OK";
         this.downloadFailPopupConfiguration.actionConfirmationButtonClass = 'text-center';
     }
@@ -481,16 +486,18 @@ export class BaseReportComponent<M, C extends ReportConditions> {
         this.emailUpdatePopupConfiguration.actionConfirmationButtonClass = 'text-center';
     }
 
-    pressOkButtonOfDownloadInformationPopup() {
+    confirmDownloadInformationPopup() {
+        this.isLoading = false;
         this.isShowDownloadInformationPopup = false;
     }
 
-    pressOkButtonOfEmailUpdatePopup() {
+    confirmEmailUpdatePopup() {
+        this.isLoading = false;
         this.isShowEmailUpdatePopup = false;
         this.isShowDownloadInformationPopup = false;
     }
 
-    pressOkButtonOfDownloadFailPopup() {
+    confirmDownloadFailPopup() {
         this.isShowDownloadFailPopup = false;
     }
 }

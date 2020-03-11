@@ -220,6 +220,7 @@ describe( 'CampaignReportComponent Test', () => {
         underTest.confirmDownloadProcess( isConfirmed );
 
         // then
+        expect( underTest.isLoading ).toBe( false );
         expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
         expect( underTest.setDownloadProcessInformationPopConfiguration ).toHaveBeenCalled();
         expect( mockReportService.requestConversionReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
@@ -240,6 +241,7 @@ describe( 'CampaignReportComponent Test', () => {
         underTest.confirmDownloadProcess( isConfirmed );
 
         // then
+        expect( underTest.isLoading ).toBe( false );
         expect( underTest.setDownloadFailPopupConfiguration ).toHaveBeenCalled();
         expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
         expect( mockReportService.requestConversionReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
@@ -253,6 +255,7 @@ describe( 'CampaignReportComponent Test', () => {
         underTest.confirmDownloadProcess( isConfirmed );
 
         // then
+        expect( underTest.isLoading ).toBe( false );
         expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
     });
 
@@ -270,6 +273,7 @@ describe( 'CampaignReportComponent Test', () => {
         underTest.confirmDownloadProcess( isConfirmed );
 
         // then
+        expect( underTest.isLoading ).toBe( false );
         expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
         expect( underTest.setDownloadProcessInformationPopConfiguration ).toHaveBeenCalled();
         expect( mockReportService.requestCampaignReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
@@ -289,6 +293,7 @@ describe( 'CampaignReportComponent Test', () => {
         underTest.confirmDownloadProcess( isConfirmed );
 
         // then
+        expect( underTest.isLoading ).toBe( false );
         expect( underTest.setDownloadFailPopupConfiguration ).toHaveBeenCalled();
         expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
         expect( underTest.findZoneId ).toHaveBeenCalled();
@@ -347,7 +352,7 @@ describe( 'CampaignReportComponent Test', () => {
         underTest.downloadFailPopupConfiguration = new PopupConfiguration;
         let error = new Error();
         const popupTitle = "Sorry! Your request failed.";
-        const popupMessage = "Error code: " + error.name + "<br><br>" + "Error message: " + error.message;
+        const popupMessage = "<span style=word-break: break-word;>Error code: " + error.name + "<br><br>" + "Error message: " + error.message;
         underTest.isShowDownloadFailPopup = true;
 
         // when
@@ -393,35 +398,37 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.downloadInformationPopupConfiguration.message ).toEqual( popupMessage );
     });
 
-    it( "Method pressOkButtonOfDownloadInformationPopup SHOULD should close download information popup WHEN called ", () => {
+    it( "Method confirmDownloadInformationPopup SHOULD should close download information popup WHEN called ", () => {
 
         // given
 
         // when
-        underTest.pressOkButtonOfDownloadInformationPopup();
+        underTest.confirmDownloadInformationPopup();
 
         // then
+        expect( underTest.isLoading ).toBe(false);
         expect( underTest.isShowDownloadInformationPopup ).toBe( false );
     });
 
-    it( "Method pressOkButtonOfEmailUpdatePopup SHOULD should close email update popup WHEN called ", () => {
+    it( "Method confirmEmailUpdatePopup SHOULD should close email update popup WHEN called ", () => {
 
         // given
 
         // when
-        underTest.pressOkButtonOfEmailUpdatePopup();
+        underTest.confirmEmailUpdatePopup();
 
         // then
+        expect( underTest.isLoading ).toBe(false);
         expect( underTest.isShowEmailUpdatePopup ).toBe( false );
         expect( underTest.isShowDownloadInformationPopup ).toBe( false );
     });
 
-    it( "Method pressOkButtonOfDownloadFailPopup SHOULD should close download fail popup WHEN called ", () => {
+    it( "Method confirmDownloadFailPopup SHOULD should close download fail popup WHEN called ", () => {
 
         // given
 
         // when
-        underTest.pressOkButtonOfDownloadFailPopup();
+        underTest.confirmDownloadFailPopup();
 
         // then
         expect( underTest.isShowDownloadFailPopup ).toBe( false );

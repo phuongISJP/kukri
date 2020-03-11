@@ -1856,7 +1856,6 @@ describe('ReportService Test', () => {
         spyOn( underTest, 'createRanks' ).and.returnValue( expectedParameters );
         spyOn( underTest, 'createDeviceTypes' ).and.returnValue( expectedParameters );
         spyOn( underTest, 'createSelectedPublisherAgencyId' ).and.returnValue( expectedParameters );
-        spyOn( underTest, 'createCountryCode' ).and.returnValue( conditions.selectedCountryCode );
 
         // when
         underTest.requestConversionReportForAsyncExport( conditions, zoneId );
@@ -1875,7 +1874,6 @@ describe('ReportService Test', () => {
         expect( underTest.createRanks ).toHaveBeenCalledWith( conditions.ranks );
         expect( underTest.createDeviceTypes ).toHaveBeenCalledWith( selectedDeviceTypes );
         expect( underTest.createSelectedPublisherAgencyId ).toHaveBeenCalledWith( conditions.publisherAgencyId );
-        expect( underTest.createCountryCode ).toHaveBeenCalledWith( conditions.selectedCountryCode );
     });
 
     it( 'Method requestConversionReportForAsyncExport SHOULD return correct response WHEN called and period base is CONVERSION_DATE', () => {
@@ -1928,7 +1926,6 @@ describe('ReportService Test', () => {
         spyOn( underTest, 'createRanks' ).and.returnValue( expectedParameters );
         spyOn( underTest, 'createDeviceTypes' ).and.returnValue( expectedParameters );
         spyOn( underTest, 'createSelectedPublisherAgencyId' ).and.returnValue( expectedParameters );
-        spyOn( underTest, 'createCountryCode' ).and.returnValue( conditions.selectedCountryCode );
 
         // when
         underTest.requestConversionReportForAsyncExport( conditions, zoneId );
@@ -1947,7 +1944,6 @@ describe('ReportService Test', () => {
         expect( underTest.createRanks ).toHaveBeenCalledWith( conditions.ranks );
         expect( underTest.createDeviceTypes ).toHaveBeenCalledWith( selectedDeviceTypes );
         expect( underTest.createSelectedPublisherAgencyId ).toHaveBeenCalledWith( conditions.publisherAgencyId );
-        expect( underTest.createCountryCode ).toHaveBeenCalledWith( conditions.selectedCountryCode );
     });
 
     it( 'Method requestCampaignReportForAsyncExport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {

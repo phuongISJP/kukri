@@ -319,8 +319,6 @@ export class ReportService {
         }
         if ( formattedMerchantIds.length > 0 ) {
             return formattedMerchantIds.split( apiParamValueSeparator );
-        } else {
-            return null;
         }
     }
 
@@ -361,8 +359,6 @@ export class ReportService {
         }
         if ( formattedPublisherIds.length > 0 ) {
             return formattedPublisherIds.split( apiParamValueSeparator );
-        } else {
-            return null;
         }
     }
 
@@ -403,8 +399,6 @@ export class ReportService {
         }
         if ( formattedCampaignIds.length > 0 ) {
             return formattedCampaignIds.split( apiParamValueSeparator );
-        } else {
-            return null;
         }
     }
 
@@ -541,8 +535,6 @@ export class ReportService {
         if ( resultIds && resultIds.length > 0 ) {
             let formattedResultIds = resultIds.replace( /\n/gi, apiParamValueSeparator );
             return formattedResultIds.split( apiParamValueSeparator );
-        } else {
-            return null;
         }
     }
 
@@ -567,8 +559,6 @@ export class ReportService {
         if ( ranks && ranks.length > 0 ) {
             let formattedRanks = ranks.replace( /\n/gi, apiParamValueSeparator );
             return formattedRanks.split( apiParamValueSeparator );
-        } else {
-            return null;
         }
     }
 
@@ -593,8 +583,6 @@ export class ReportService {
         if ( selectedDeviceTypes && selectedDeviceTypes.length > 0 ) {
             let formattedDeviceTypes: string = this.checkboxNamesPipe.transform( selectedDeviceTypes, apiParamValueSeparator );
             return formattedDeviceTypes.split( apiParamValueSeparator );
-        } else {
-            return null;
         }
     }
 
@@ -637,12 +625,10 @@ export class ReportService {
      * @param {string} selectedSiteCategories - the selected site categories
      * @return formatted site categories
      */
-    createSiteCategories( selectedSiteCategories: string ) {
+    createSiteCategories( selectedSiteCategories: string ): string[] {
         if ( selectedSiteCategories ) {
             let formattedSiteCategories = selectedSiteCategories.replace( /\n/gi, apiParamValueSeparator );
             return formattedSiteCategories.split( apiParamValueSeparator );
-        } else {
-            return null;
         }
     }
 
@@ -667,8 +653,6 @@ export class ReportService {
         if ( selectedCampaignTypes && selectedCampaignTypes.length > 0 ) {
             let formattedCampaignTypes = this.checkboxNamesPipe.transform( selectedCampaignTypes, apiParamValueSeparator );
             return formattedCampaignTypes.split( apiParamValueSeparator );
-        } else {
-            return null;
         }
     }
 
@@ -715,8 +699,6 @@ export class ReportService {
         if ( selectedCampaignStatuses && selectedCampaignStatuses.length > 0 ) {
             let formattedCampaignStatuses: string = this.checkboxNamesPipe.transform( selectedCampaignStatuses, apiParamValueSeparator );
             return formattedCampaignStatuses.split( apiParamValueSeparator );
-        } else {
-            return null;
         }
     }
 
@@ -731,22 +713,6 @@ export class ReportService {
     createCountryCodeParameter( countryCode: string, parameters: string[] ) {
         if ( countryCode ) {
             parameters.push( `countryCode=${countryCode}` );
-        }
-    }
-
-    /**
-     * Create country code parameter.
-     *
-     * @param {string} countryCode
-     *          given country code
-     * @param {string[]} parameters
-     *          the collected parameters
-     */
-    createCountryCode( selectedCountryCode: string ): string {
-        if ( selectedCountryCode ) {
-            return selectedCountryCode;
-        } else {
-            return null;
         }
     }
 
@@ -822,7 +788,7 @@ export class ReportService {
 
         this.conversionReportConditionsForDownload.deviceTypes = this.createDeviceTypes( conditions.selectedDeviceTypes );
 
-        this.conversionReportConditionsForDownload.countryCode = this.createCountryCode( conditions.selectedCountryCode );
+        this.conversionReportConditionsForDownload.countryCode = conditions.selectedCountryCode;
 
         return this.apiService.putDataAndExtractResult( '/v1/staff/reports/conversion/async-export', this.conversionReportConditionsForDownload );
     }
@@ -857,7 +823,7 @@ export class ReportService {
 
         this.campaignReportConditionsForDownload.conversionStatuses = this.createSelectedStatuses( conditions.selectedStatuses );
 
-        this.campaignReportConditionsForDownload.countryCode = this.createCountryCode( conditions.selectedCountryCode );
+        this.campaignReportConditionsForDownload.countryCode = conditions.selectedCountryCode;
 
         return this.apiService.putDataAndExtractResult( '/v1/staff/reports/campaign/async-export', this.campaignReportConditionsForDownload );
     }
