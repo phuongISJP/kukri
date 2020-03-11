@@ -3,13 +3,13 @@ export class ProductDetails {
     id: string;
     name: string;
     description: string;
-    country_code: string;
-    image_url: string;
-    landing_url: string;
+    countryCode: string;
+    imageUrl: string;
+    landingUrl: string;
     price: number;
-    discounted_price: number;
-    category_id: string;
-    campaign_id: number;
+    discountedPrice: number;
+    categoryId: string;
+    campaignId: number;
     clickUrl: string;
     rewards: RewardDetails[];
 }

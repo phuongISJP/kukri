@@ -7,6 +7,7 @@ import { Location } from '@angular/common';
 import { ProductService } from '../../shared/services/product/product.service';
 import { CampaignService } from '../../shared/services/campaign/campaign.service';
 import { ProductDetails } from '../../shared/models/product-details.model';
+import { LocalStorageService } from '../../shared/services/common';
 import { Router } from '@angular/router';
 @Component( {
     selector: 'app-product',
@@ -14,31 +15,37 @@ import { Router } from '@angular/router';
     styleUrls: ['./product.component.css'],
     animations: [slideInOutAnimation],
     host: { '[@slideInOutAnimation]': '' },
-    providers: [ProductService, CampaignService]
+    providers: [ProductService, CampaignService, LocalStorageService]
 })
 export class ProductComponent implements OnInit {
 
-    productDetails: ProductDetails;
-    siteId: string =  localStorage.getItem('currentSiteId');
+    productDetails: ProductDetails = new ProductDetails();
+    siteId: string =  '';
     productId: string = '';
     constructor( private route: ActivatedRoute, private location: Location
                 , private productService: ProductService
                 , private campaignService: CampaignService
-                , private router: Router) {
+                , private router: Router, private localStorageService: LocalStorageService) {
     }
 
     ngOnInit() {
-        this.productId = this.route.snapshot.paramMap.get('productId');
-        this.productService.findProductDetails(this.siteId, this.productId).subscribe( (res : ProductDetails) => {
-            this.productDetails = res;
-        },
-        error => {
-            this.navigatePageNotFound();
+        this.siteId = this.localStorageService.getStringItem('currentSiteId');
+        this.route.params.subscribe( params => {
+            this.productId = params['productId'];
+            console.log(this.productId);
+            this.productService.findProductDetails(this.siteId, this.productId).subscribe( (res : ProductDetails) => {
+                console.log('call');
+                this.productDetails = res;
+            },
+            error => {
+                this.navigatePageNotFound();
+            });
         });
+       
     }
     
     applyCampaign() {
-        const campaignIds = [this.productDetails.campaign_id];
+        const campaignIds = [this.productDetails.campaignId];
         this.campaignService.applyCampaigns(this.siteId, campaignIds).subscribe(res => {
         });
     }
