@@ -472,7 +472,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     setDownloadFailPopupConfiguration( error: Error ) {
         this.isShowDownloadFailPopup = true;
         this.downloadFailPopupConfiguration.title = "Sorry! Your request failed.";
-        this.downloadFailPopupConfiguration.message = "<span style=word-break: break-word;>"+"Error code: " + error.name + "<br><br>" + "Error message: " + error.message;"</span>"
+        this.downloadFailPopupConfiguration.message = "<span style=word-break: break-word;>"+ "Error code: " + error.name + "<br><br>" + "Error message: " + error.message;"</span>"
         this.downloadFailPopupConfiguration.actionConfirmationButtonName = "OK";
         this.downloadFailPopupConfiguration.actionConfirmationButtonClass = 'text-center';
     }
