@@ -283,7 +283,7 @@ export class ApiService {
      * Made public for testing.
      */
     getBaseApiUrl(): string {
-        return env.apiUrl;
+        return env.apiUrls['MY'];
     }
 
     /**

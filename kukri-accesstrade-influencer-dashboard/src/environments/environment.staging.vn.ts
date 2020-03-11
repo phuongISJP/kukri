@@ -5,4 +5,7 @@ export module env {
     export const apiUrl: string = 'https://gurkha-staging.accesstrade.vn';
     export const countryCode: string = 'VN';
     export const availableLanguagesByCountry = { VN: availableLanguages };
+    export const apiUrls = {
+            MY : 'https://gurkha-staging.accesstrade.co.id',
+    };
 }

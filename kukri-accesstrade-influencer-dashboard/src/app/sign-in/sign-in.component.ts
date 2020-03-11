@@ -51,18 +51,18 @@ export class SignInComponent implements OnInit {
             if ( this.isLoggedIn ) {
                 this.photoUrl = socialUser.photoUrl;
                 this.accessTradeAushService.authenticateOauth( this.createSignIn() ).subscribe(
-                        () => {
-                            this.jwtService.loadAuthInfo();
-                            this.router.navigate( ['/dashboard'] );
-                        },
-                        error => {
-                            this.isLoggedIn = false;
-                            console.log( error  );
-                        }
+                    success => {
+                        this.jwtService.loadAuthInfo();
+                        this.router.navigate( ['/dashboard'] );
+                    },
+                    error => {
+                        this.isLoggedIn = false;
+                        this.socialUser = null;
+                    }
                 );
             }
         }).catch(
-                error => { console.log( 'logged in Error' );console.log(error); }
+            error => { console.log( 'logged in Error: ' + error ); }
         );
     }
 
@@ -72,7 +72,7 @@ export class SignInComponent implements OnInit {
         this.authService.signOut();
         this.accessTradeAushService.signOut();
     }
-    
+
     createSignIn(): any {
         const signIn: SignIn = new SignIn();
         signIn.countryCode = this.countryCode;

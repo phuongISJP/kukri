@@ -6,7 +6,6 @@ export class SignIn {
   public authToken: string = '';
   public firstName: string = '';
   public lastName: string = '';
-  public middleName: string = '';
   public email: string = '';
 
   constructor(
