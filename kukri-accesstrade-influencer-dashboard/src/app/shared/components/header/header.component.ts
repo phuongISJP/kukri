@@ -1,5 +1,5 @@
 import { DOCUMENT } from "@angular/common";
-import { AfterViewInit, Component, HostListener, Inject } from '@angular/core';
+import { AfterViewInit, Component, HostListener, Inject, Input } from '@angular/core';
 import { Router } from '@angular/router';
 declare var $: any;
 
@@ -10,6 +10,8 @@ declare var $: any;
 })
 export class HeaderComponent {
 
+    @Input() customClass: string = '';
+    
     constructor( @Inject( DOCUMENT ) private document: Document, private router: Router  ) {
     }
 

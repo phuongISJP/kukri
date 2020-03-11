@@ -56,6 +56,14 @@
     background-color: #f5f5f5;
   }
 
+  .hidden-top-header-container .top-header {
+    height: 0px !important;
+  }
+  
+  .hidden-top-header-container .top-search-sm {
+    display: none;
+  }
+
   .product-image-container {
       width: 145px;
       height: 145px;

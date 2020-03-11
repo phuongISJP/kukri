@@ -5,6 +5,7 @@ import { TopRoutes } from './top/top.routes';
 import { ReportRoutes } from './report/report.routes';
 import { PublisherOnboardingEmailRoutes } from './publisher-onboarding-email/publisher-onboarding-email.routes';
 import { IntegrationRoutes } from "./integration/integration.routes";
+import { ConversionRoutes } from './conversion/conversion.routes';
 
 export const IsToolsRoute: Routes = [
     {
@@ -14,7 +15,8 @@ export const IsToolsRoute: Routes = [
             ...TopRoutes,
             ...ReportRoutes,
             ...PublisherOnboardingEmailRoutes,
-            ...IntegrationRoutes
+            ...IntegrationRoutes,
+            ...ConversionRoutes
         ]
     }
 ]
