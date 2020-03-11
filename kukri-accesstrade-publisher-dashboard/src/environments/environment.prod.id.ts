@@ -22,4 +22,5 @@ export module env {
         MY: availableLanguages.filter( language => language.name != 'id' )
     };
     export const siteKey: string = '6Lfga80UAAAAAIZzEwQCD_hP_iMpSnquOtHyzlJA';
+    export const isToolsMenuEnabled: boolean = true;
 }
