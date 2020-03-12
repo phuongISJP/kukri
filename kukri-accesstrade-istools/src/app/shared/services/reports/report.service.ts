@@ -218,9 +218,7 @@ export class ReportService {
      */
     changeDateFormatFor( date: string, zoneId: string, numberOfDays: number = 0 ): string {
         const dateTime = this.momentService.addDays( date, zoneId, numberOfDays );
-        const dateWithStringFormat = dateTime.format();
-        const formattedDate = this.momentService.changeDateFormatFor( dateWithStringFormat );
-        return formattedDate;
+        return this.momentService.changeDateFormatFor( dateTime.format(), zoneId );
     }
 
     /**

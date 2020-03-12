@@ -255,7 +255,7 @@ export class MomentService {
         return momentTz.tz( date, zoneId ).add( duration, 'days' );
     }
 
-    changeDateFormatFor(dateToBeConverted: string): string {
-        return moment(dateToBeConverted).format('YYYY-MM-DDTHH:mm:ssZZ');
-        }
+    changeDateFormatFor( dateToBeConverted: string, zoneId: string ): string {
+        return momentTz.tz( dateToBeConverted, zoneId ).format( 'YYYY-MM-DDTHH:mm:ssZZ' );
+    }
 }

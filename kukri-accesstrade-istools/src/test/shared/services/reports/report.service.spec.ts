@@ -126,7 +126,7 @@ describe('ReportService Test', () => {
       const numberOfDays = 1;
       const addedDays = momentTz.parseZone( '2018-08-02T00:00:00+07:00' );
       const formattedDate = addedDays.format();
-      const expected = '2018-08-02T00:00:00+0900';
+      const expected = '2018-08-02T00:00:00+0700';
       const zoneId = "Asia/Jakarta";
 
       spyOn( mockMomentService, 'addDays' ).and.returnValue( addedDays );
@@ -138,7 +138,7 @@ describe('ReportService Test', () => {
       // then
       Assert.assertSame( expected, actual );
       expect( mockMomentService.addDays ).toHaveBeenCalledWith( date, zoneId, numberOfDays );
-      expect( mockMomentService.changeDateFormatFor ).toHaveBeenCalledWith( formattedDate );
+      expect( mockMomentService.changeDateFormatFor ).toHaveBeenCalledWith( formattedDate, zoneId );
   });
 
   it('Method createConversionIdsParameter SHOULD create correct parameters WHEN given conversion IDs', () => {
