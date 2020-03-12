@@ -190,6 +190,7 @@ describe( 'BaseUpdateComponent Test', () => {
         expect( mockCampaignService.getCampaigns ).toHaveBeenCalled();
         expect( underTest.campaignsForSelector ).toBe( campaigns );
         expect( underTest.isFailed ).toBeFalsy();
+        expect( underTest.isCampaignLoading ).toBeFalsy();
     } );
 
     it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns WHEN error occurred and error instance is error', () => {
@@ -203,6 +204,7 @@ describe( 'BaseUpdateComponent Test', () => {
         // then
         expect( mockCampaignService.getCampaigns ).toHaveBeenCalled();
         expect( underTest.isFailed ).toBeTruthy();
+        expect( underTest.isCampaignLoading ).toBeFalsy();
     } );
 
     it( 'Method onCampaignChanged SHOULD set correct selectedCampaign WHEN selectedCampaign is not null', () => {
@@ -234,11 +236,13 @@ describe( 'BaseUpdateComponent Test', () => {
     it( 'Method onCountryChanged SHOULD set correct methods WHEN called', () => {
         // given
         spyOn( underTest, 'setLastDayOfClosedMonthBySelectedCountry' ).and.stub();
+        spyOn( underTest, 'loadCampaigns' ).and.stub();
 
         // when
         underTest.onCountryChanged();
 
         // then
         expect( underTest.setLastDayOfClosedMonthBySelectedCountry ).toHaveBeenCalled();
+        expect( underTest.loadCampaigns ).toHaveBeenCalled();
     } );
 } );
