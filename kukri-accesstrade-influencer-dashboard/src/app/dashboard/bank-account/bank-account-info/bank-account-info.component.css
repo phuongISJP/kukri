@@ -28,3 +28,8 @@ td {
   font-size: 12px;
   padding-top: 1px;
 }
+
+.btn-solid {
+  background-size: 720px;
+  max-width: 720px;
+}

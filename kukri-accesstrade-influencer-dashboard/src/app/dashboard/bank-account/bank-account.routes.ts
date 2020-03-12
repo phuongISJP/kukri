@@ -3,7 +3,6 @@ import { BankAccountComponent } from './bank-account.component';
 import { BankAccountInfoComponent } from './bank-account-info/bank-account-info.component';
 import { BankAccountEditorComponent } from './bank-account-editor/bank-account-editor.component';
 
-
 export const BankAccountRoutes: Routes = [
     {
         path: 'bank-account',

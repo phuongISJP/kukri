@@ -29,7 +29,6 @@ export class BankAccountEditorComponent {
     selectedBank: ItemGroup = new ItemGroup();
     isLoading: boolean = false;
 
-
     bankAccountTypeSelector: ItemGroup[] = bankAccountTypes;
     selectedBankAccountType: ItemGroup = new ItemGroup();
 
