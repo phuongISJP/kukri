@@ -1,7 +1,7 @@
 <div class="navbar bg-white product-header">
 	<h2
 		class="text-dark font-weight-bold position-absolute w-100 text-center"
-		href="#"> {{ name | truncatePipe : 10 }} </h2>
+		href="#"> {{ productDetails.name | truncatePipe : 10 }} </h2>
 	<a
 		class="text-dark position-absolute text-center ti-angle-left font-weight-bold"
 		(click)="back()"> </a>
@@ -15,9 +15,9 @@
 		</div>
 		<div class="container">
 			<h4 class="font-weight-bold">{{productDetails.name}}</h4>
+			<h5 class="">{{productDetails.price | price:productDetails.countryCode}}</h5>
 			<div *ngFor="let reward of productDetails.rewards">
-				<h5 class="">{{reward.price | price:productDetails.country_code}}</h5>
-			<h5 class="text-danger">{{reward.price | price:productDetails.country_code}} Reward ({{reward.rate | percent}})</h5>
+			<h5 class="text-danger">{{reward.price | price:productDetails.countryCode}} Reward ({{reward.rate | percent}})</h5>
 			</div>
 			<h4 class="text-secondary text-transform-none" [innerHtml]="productDetails.description"></h4>
 		</div>
@@ -26,9 +26,9 @@
 <div class="bg-white product-footer py-2">
     <div class="product-button-area">
       <button type="button"
-        class="product-buttons btn btn-solid text-transform-none product-button-item ml-3 mr-2" (click)="applyCampaign()">Buy
+        class="product-buttons btn btn-solid text-transform-none product-button-item ml-3 mr-2" (click)="applyCampaign">Buy
         to earn</button>
-      <button type="button" [shareButton]="'facebook'" [url]="productDetails.landing_url"
+      <button type="button" [shareButton]="'facebook'" [url]="productDetails.landingUrl"
         class="product-buttons btn btn-solid text-transform-none product-button-item mr-3 ml-2 product-button-background px-0">
         Share to earn
       </button>

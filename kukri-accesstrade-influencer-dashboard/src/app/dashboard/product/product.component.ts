@@ -9,6 +9,7 @@ import { CampaignService } from '../../shared/services/campaign/campaign.service
 import { ProductDetails } from '../../shared/models/product-details.model';
 import { LocalStorageService } from '../../shared/services/common';
 import { Router } from '@angular/router';
+import { BaseComponent } from '../../shared/components/base.component'
 @Component( {
     selector: 'app-product',
     templateUrl: './product.component.html',
@@ -17,24 +18,23 @@ import { Router } from '@angular/router';
     host: { '[@slideInOutAnimation]': '' },
     providers: [ProductService, CampaignService, LocalStorageService]
 })
-export class ProductComponent implements OnInit {
+export class ProductComponent extends BaseComponent implements OnInit {
 
-    productDetails: ProductDetails = new ProductDetails();
+    productDetails: ProductDetails;
     siteId: string =  '';
     productId: string = '';
     constructor( private route: ActivatedRoute, private location: Location
                 , private productService: ProductService
                 , private campaignService: CampaignService
                 , private router: Router, private localStorageService: LocalStorageService) {
+        super();
+        this.siteId = this.localStorageService.getStringItem('currentSiteId');
     }
 
     ngOnInit() {
-        this.siteId = this.localStorageService.getStringItem('currentSiteId');
         this.route.params.subscribe( params => {
             this.productId = params['productId'];
-            console.log(this.productId);
             this.productService.findProductDetails(this.siteId, this.productId).subscribe( (res : ProductDetails) => {
-                console.log('call');
                 this.productDetails = res;
             },
             error => {
@@ -45,8 +45,10 @@ export class ProductComponent implements OnInit {
     }
     
     applyCampaign() {
+        this.showLoader();
         const campaignIds = [this.productDetails.campaignId];
         this.campaignService.applyCampaigns(this.siteId, campaignIds).subscribe(res => {
+            this.hideLoader();
         });
     }
 
