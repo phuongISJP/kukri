@@ -115,6 +115,6 @@ describe( 'ApiService Test', () => {
         const actual = underTest.getDomainExtension( countryCode );
 
         // then
-        expect( actual ).toBe( '.co.id' );
+        expect( actual ).toBe( '.global' );
     });
 });

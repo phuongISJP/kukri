@@ -19,9 +19,9 @@ export const defaultLanguageByCountryCode: Item[] = [
 export const domainExtensionByCountryCode: Item[] = [
     { name: "vn", value: ".vn" },
     { name: "th", value: ".in.th" },
-    { name: "id", value: ".co.id" },
-    { name: "sg", value: ".co.id" },
-    { name: "my", value: ".co.id" }
+    { name: "id", value: ".global" },
+    { name: "sg", value: ".global" },
+    { name: "my", value: ".global" }
 ];
 
 export const languageCodeSeparator: string = '-';
