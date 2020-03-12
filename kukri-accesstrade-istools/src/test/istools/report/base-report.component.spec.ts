@@ -350,9 +350,10 @@ describe( 'CampaignReportComponent Test', () => {
     it( "Method setDownloadFailPopConfiguration SHOULD set correct popupConfiguration WHEN called ", () => {
         // given
         underTest.downloadFailPopupConfiguration = new PopupConfiguration;
-        let error = new Error();
+        let error: any = new Response( new ResponseOptions() );
+        error.error = new Error();
         const popupTitle = "Sorry! Your request failed.";
-        const popupMessage = "<span style=word-break: break-word;>Error code: " + error.name + "<br><br>" + "Error message: " + error.message;
+        const popupMessage = "<span class='wrapped-err-msg'>Error code: " + error.status + "<br><br>" + "Error message: " + error.error.errorMessage +"</span>";
         underTest.isShowDownloadFailPopup = true;
 
         // when

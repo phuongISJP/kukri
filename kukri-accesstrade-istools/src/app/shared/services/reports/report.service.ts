@@ -429,9 +429,8 @@ export class ReportService {
      */
     createSiteIds( siteIds: string, selectedSites: string ): string[] {
         let formattedSiteIds: string = '';
-        let formattedSiteArray: string[];
         if ( siteIds && siteIds.length > 0 ) {
-            let formattedSiteIds = siteIds.replace( /\n/gi, apiParamValueSeparator );
+            formattedSiteIds = siteIds.replace( /\n/gi, apiParamValueSeparator );
         }
         if ( selectedSites && selectedSites.length > 0 ) {
             formattedSiteIds += formattedSiteIds.length > 0 ? apiParamValueSeparator + selectedSites : selectedSites;
@@ -439,7 +438,6 @@ export class ReportService {
         if ( formattedSiteIds.length > 0 ) {
             return formattedSiteIds.split( apiParamValueSeparator );
         }
-        return formattedSiteArray;
     }
 
     /**

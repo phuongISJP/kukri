@@ -514,9 +514,8 @@ describe('ReportService Test', () => {
       // given
       const siteIds = '1\n2\n3';
       const selectedSites = '10|15';
-      const parameters: string[] = [];
-      const expectedParameters: string[] = ['10', '15'];
-
+      const expectedParameters: string[] = ['1', '2', '3', '10', '15'];
+      
       // when
       let actual = underTest.createSiteIds( siteIds, selectedSites );
 
@@ -583,7 +582,7 @@ describe('ReportService Test', () => {
       // given
       const siteIds = '1\n2\n3';
       const selectedSites = '';
-      let expectedParameters: string[];
+      let expectedParameters: string[] = ['1', '2', '3'];
 
       // when
       let actual = underTest.createSiteIds( siteIds, selectedSites );
