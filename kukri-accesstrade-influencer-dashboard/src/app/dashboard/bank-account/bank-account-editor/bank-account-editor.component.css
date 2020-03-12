@@ -5,6 +5,14 @@
 }
 
 .button-container {
-  margin-left: 15px;
-  margin-right: 15px;
+  margin: 15px;
+}
+
+.scroll-page {
+	position: absolute;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	overflow: auto;
+	max-width: 720px;
 }

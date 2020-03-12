@@ -7,9 +7,10 @@ export class BankAccount {
      public accountHolderName: string;
      public accountType: string;
      public bankPassbookImageName : string;
+     public accountEmail : string;
 
      constructor( bankId?: number, bankName?: string, branchName?: string, accountNumber?: string,
-         accountHolderName?: string, accountType?: string, bankPassbookImageName?: string ) {
+         accountHolderName?: string, accountType?: string, bankPassbookImageName?: string, accountEmail?: string ) {
          this.bankId = bankId;
          this.bankName = bankName;
          this.branchName = branchName;
@@ -17,7 +18,6 @@ export class BankAccount {
          this.accountHolderName = accountHolderName;
          this.accountType = accountType;
          this.bankPassbookImageName = bankPassbookImageName;
-         
+         this.accountEmail = accountEmail;
      }
-
 }

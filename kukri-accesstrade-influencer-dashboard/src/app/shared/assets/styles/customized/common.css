@@ -139,3 +139,21 @@
 .text-decoration-underline {
   text-decoration: underline !important;
 }
+
+.btn-default {
+  color: #464646;
+  background-color: #fff;
+  border-color: #e0e0e0;
+}
+
+.border-radius-5 {
+  border-radius: 5px
+}
+
+.height-input-text {
+  height: 35px;
+}
+
+.ml-minus-5 {
+  margin-left: -0.5rem;
+}

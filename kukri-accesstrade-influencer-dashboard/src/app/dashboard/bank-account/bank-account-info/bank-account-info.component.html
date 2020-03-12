@@ -1,62 +1,63 @@
-<app-header [customClass]="'hidden-top-header-container'"></app-header>
-
+<app-header [customClass]="'hidden-top-header-container'" [isUserBadge]="isUserBadge" [selectedPage]="'User'"></app-header>
 <div class="bank-account-side-form container-fluid">
   <div class="card">
     <div class="card-body">
-      <div class="profile-details text-center">
+      <div class="text-center">
         <img alt=""
           class="img-fluid img-90 rounded-circle blur-up lazyloaded"
           src="{{bankAccount.bankPassbookImageName}}">
-        <h5 class="f-w-600 mb-0">John deo</h5>
+        <h5 class="font-weight-600 mb-0">John deo</h5>
         <span>johndeo@gmail.com</span>
       </div>
     </div>
   </div>
-<div class="pt-10">
-  <div class="card tab2-card">
-    <div class="card-body">
-      <div class="tab-content">
-        <div role="tabpanel" class="tab-pane active ng-star-inserted"
-          aria-labelledby="ngb-tab-2" id="ngb-tab-2-panel">
-          <div aria-labelledby="top-profile-tab"
-            class="tab-pane fade show active ng-star-inserted"
-            id="top-profile" role="tabpanel">
-            <div>
-              <h5 class="font-weight-600">{{ 'Bank Account' |
-                translate }}</h5>
-              <h5 class="text-danger">{{ 'Required for payment' |
-                translate }}</h5>
-            </div>
-            <div class="table-responsive profile-table">
-              <table class="table table-responsive">
-                <tbody>
-                  <tr>
-                    <td>{{ 'Bank Name' | translate }}</td>
-                    <td>{{bankAccount.bankName}}</td>
-                  </tr>
-                  <tr>
-                    <td>{{ 'Branch Name' | translate }}</td>
-                    <td>{{bankAccount.branchName}}</td>
-                  </tr>
-                  <tr>
-                    <td>{{ 'Account Type' | translate }}</td>
-                    <td>{{bankAccount.accountType}}</td>
-                  </tr>
-                  <tr>
-                    <td>{{ 'Account Name' | translate }}</td>
-                    <td>{{bankAccount.accountHolderName}}</td>
-                  </tr>
-                  <tr>
-                    <td>{{ 'Account Number' | translate }}</td>
-                    <td>{{bankAccount.accountNumber}}</td>
-                  </tr>
-                </tbody>
-              </table>
-              <div class="button-container">
-                <button type="button"
-                  class="btn btn-solid text-transform-none flex-grow-1 border-radius-5"
-                  [routerLink]="['/dashboard/bank-account/edit']">
-                  {{ 'Edit' | translate }}</button>
+  <div class="pt-10 pb-60">
+    <div class="card tab2-card">
+      <div class="card-body">
+        <div class="tab-content">
+          <div role="tabpanel" class="tab-pane active ng-star-inserted"
+            aria-labelledby="ngb-tab-2" id="ngb-tab-2-panel">
+            <div aria-labelledby="top-profile-tab"
+              class="tab-pane fade show active ng-star-inserted"
+              id="top-profile" role="tabpanel">
+                <div class="bank-account-container">
+                  <h5 class="font-weight-600 flex-grow-1 container-item-max-width">{{ 'Bank Account' | translate }}</h5>
+                  <div class="container-icon">
+                    <span class="badge badge-danger badge-pill">!</span>
+                  </div>
+                  <h5 class="text-danger text-required">{{ 'Required for payment' | translate }}</h5>
+                </div>
+                <div class="table-responsive profile-table">
+                  <table class="table table-responsive">
+                    <tbody>
+                      <tr>
+                        <td>{{ 'Bank Name' | translate }}</td>
+                        <td>{{bankAccount.bankName}}</td>
+                      </tr>
+                      <tr>
+                        <td>{{ 'Branch Name' | translate }}</td>
+                        <td>{{bankAccount.branchName}}</td>
+                      </tr>
+                      <tr>
+                        <td>{{ 'Account Type' | translate }}</td>
+                        <td>{{bankAccount.accountType}}</td>
+                      </tr>
+                      <tr>
+                        <td>{{ 'Account Holder Name' | translate }}</td>
+                        <td>{{bankAccount.accountHolderName}}</td>
+                      </tr>
+                      <tr>
+                        <td>{{ 'Account Number' | translate }}</td>
+                        <td>{{bankAccount.accountNumber}}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <div class="button-container">
+                    <button type="button"
+                      class="btn btn-solid text-transform-none flex-grow-1 border-radius-5"
+                      [routerLink]="['/dashboard/bank-account/edit']">
+                      {{ 'Edit' | translate }}</button>
+                  </div>
               </div>
             </div>
           </div>
@@ -64,5 +65,4 @@
       </div>
     </div>
   </div>
-</div>
 </div>

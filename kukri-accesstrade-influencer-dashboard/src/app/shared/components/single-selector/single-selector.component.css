@@ -1,0 +1,20 @@
+.dropdown-text{
+    display: block;
+    padding: 4px 15px;
+    clear: both;
+    font-weight: 400;
+    line-height: 1.57142857;
+    color: #464646;
+    white-space: nowrap;
+}
+
+.dropdown-select-choices {
+  width: 100%;
+  padding: 4px;
+  height: auto;
+  border-radius: 0 0 2px 2px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  max-height: 250px;
+  border-top: 0;
+  overflow-x: hidden;
+}

@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { BankAccount, ItemGroup } from '../../../shared/models';
-import { env } from '../../../../environments/environment';
 import { bankAccountTypes } from '../../../shared/constants';
 import { slideInOutAnimation } from '../../../shared/animations/index';
 
@@ -13,23 +12,33 @@ import { slideInOutAnimation } from '../../../shared/animations/index';
 })
 
 export class BankAccountEditorComponent {
-    bankAccount: BankAccount = new BankAccount( 1, 'Bank of Rock', 'Linkin Park', '2124821463', 'Mike Shinoda', 'Saving', 'assets/images/welcome.png' );
+    bankAccount: BankAccount = new BankAccount();
     bankSelector: ItemGroup[] = [new ItemGroup( 'Bank 1', 'Linkin 1' ),
                                     new ItemGroup( 'Bank 2', 'Linkin 2' ),
+                                    new ItemGroup( 'Bank 3', 'Linkin 3' ),
+                                    new ItemGroup( 'Bank 3', 'Linkin 3' ),
+                                    new ItemGroup( 'Bank 3', 'Linkin 3' ),
+                                    new ItemGroup( 'Bank 3', 'Linkin 3' ),
+                                    new ItemGroup( 'Bank 3', 'Linkin 3' ),
+                                    new ItemGroup( 'Bank 3', 'Linkin 3' ),
+                                    new ItemGroup( 'Bank 3', 'Linkin 3' ),
+                                    new ItemGroup( 'Bank 3', 'Linkin 3' ),
+                                    new ItemGroup( 'Bank 3', 'Linkin 3' ),
                                     new ItemGroup( 'Bank 3', 'Linkin 3' )];
     hasBankChildren: boolean = true;
-    selectedBank: ItemGroup = new ItemGroup( 'Bank of Rock', 'Linkin Park' );
+    selectedBank: ItemGroup = new ItemGroup();
     isLoading: boolean = false;
 
 
-    bankAccountTypes4Selector: ItemGroup[] = bankAccountTypes;
-    selectedBankAccountType: ItemGroup = new ItemGroup( 'Bank of Rock AccountType', 'Linkin Park AccountType' );
+    bankAccountTypeSelector: ItemGroup[] = bankAccountTypes;
+    selectedBankAccountType: ItemGroup = new ItemGroup();
 
     constructor( private router: Router ) { }
 
     ngOnInit() {
         this.isLoading = true;
     }
+
     onBankChanged( selectedBank: ItemGroup ) {
         this.selectedBank = selectedBank;
     }

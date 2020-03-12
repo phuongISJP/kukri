@@ -1,41 +1,40 @@
-<page-title [title]="'Bank Account'"></page-title>
-<div class="container-fluid bank-account-side-form">
-  <div class="form-row">
-    <div class="col-xl-12">
+<div class=" flex-center-display">
+  <div class="scroll-page">
+    <page-title [title]="'Bank Account'"></page-title>
+    <div class="container-fluid bank-account-side-form">
       <div class="card">
         <div class="card-body">
           <div class="col-12 mb-3">
-              <label class="control-label">{{"Bank Name" | translate}}:</label>
-              <div class="col-md-4">
-                  <single-selector name="bank" [hasChildren]="hasBankChildren" [selectedItem]="selectedBank" [itemGroups]="bankSelector" (onItemChanged)="onBankChanged($event)"></single-selector>
-              </div>
+             <i class="text-danger"> * </i><label class="control-label">{{"Bank Name" | translate}}:</label>
+             <single-selector name="bank" [hasChildren]="hasBankChildren" [selectedItem]="selectedBank" [itemGroups]="bankSelector" (onItemChanged)="onBankChanged($event)"></single-selector>
           </div>
           <div class="col-12 mb-3">
-            <label>{{ 'Branch Name' | translate }}:</label><input
-              class="form-control" id="email" required="" type="text">
+             <i class="text-danger"> * </i><label>{{ 'Branch Name' | translate }}:</label>
+             <input type="text" class="form-control border-radius-5 height-input-text" name="branchName" [(ngModel)]="bankAccount.branchName" #branchName="ngModel" required>
+             <p *ngIf="branchName.errors?.required" class="text-danger text-right font-14 font-weight-400">{{"Required" | translate}}</p>
           </div>
           <div class="col-12 mb-3">
-              <label class="control-label">{{"Account Type" | translate}}:</label>
-              <div class="col-12 mb-3">
-                  <single-selector name="bankType" [hasChildren]="hasBankAccountTypeChildren" [selectedItem]="selectedBankAccountType" [itemGroups]="bankAccountTypes4Selector" (onItemChanged)="onBankAccountTypeChanged($event)"></single-selector>
-              </div>
+             <i class="text-danger"> * </i><label class="control-label">{{"Account Type" | translate}}:</label>
+             <single-selector name="bankType" [hasChildren]="hasBankAccountTypeChildren" [selectedItem]="selectedBankAccountType" [itemGroups]="bankAccountTypeSelector" (onItemChanged)="onBankAccountTypeChanged($event)"></single-selector>
           </div>
           <div class="col-12 mb-3">
-            <label>{{ 'Account Name' | translate }}:</label><input
-              class="form-control" id="name" required="" type="text">
+             <i class="text-danger"> * </i><label>{{ 'Account Holder Name' | translate }}:</label>
+             <input type="text" class="form-control border-radius-5 height-input-text" name="accountHolderName" [(ngModel)]="bankAccount.accountHolderName" #accountHolderName="ngModel" required>
+             <p *ngIf="accountHolderName.errors?.required" class="text-danger text-right font-14 font-weight-400">{{"Required" | translate}}</p>
           </div>
           <div class="col-12 mb-3">
-            <label>{{ 'Account Number' | translate }}:</label><input class="form-control" id="email" required=""
-              type="text">
+            <i class="text-danger"> * </i><label>{{ 'Account Number' | translate }}:</label>
+            <input type="text" class="form-control border-radius-5 height-input-text" name="accountNumber" [(ngModel)]="bankAccount.accountNumber" #accountNumber="ngModel" required>
+            <p *ngIf="accountNumber.errors?.required" class="text-danger text-right font-14 font-weight-400">{{"Required" | translate}}</p>
           </div>
         </div>
       </div>
     </div>
+    <div class="button-container">
+      <button type="button"
+        class="btn btn-outline text-transform-none button-item border-radius-5 mr-2">{{ 'Cancle' | translate }}</button>
+      <button type="button"
+        class="btn btn-solid text-transform-none button-item button-item border-radius-5 ml-2">{{ 'Update' | translate }}</button>
+    </div>
   </div>
-</div>
-<div class="button-container">
-  <button type="button"
-    class="btn btn-outline text-transform-none button-item border-radius-5 mr-2">{{ 'Cancle' | translate }}</button>
-  <button type="button"
-    class="btn btn-solid text-transform-none button-item button-item border-radius-5 ml-2">{{ 'Edit' | translate }}</button>
 </div>

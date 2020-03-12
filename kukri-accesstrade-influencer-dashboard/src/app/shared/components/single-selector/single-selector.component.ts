@@ -3,7 +3,8 @@ import { ItemGroup, Item } from "../../models"
 
 @Component({
     selector: "single-selector",
-    templateUrl: 'single-selector.component.html'
+    templateUrl: 'single-selector.component.html',
+    styleUrls: ['./single-selector.component.css']
 })
 
 export class SingleSelectorComponent {

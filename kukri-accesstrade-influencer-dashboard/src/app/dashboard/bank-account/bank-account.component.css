@@ -12,7 +12,27 @@
   justify-content: space-around;
 }
 
-.border-radius-5 {
-  border-radius: 5px
+.pb-60 {
+  padding-bottom: 60px;
 }
 
+.card {
+    border: none;
+}
+
+.card-body {
+    padding: 1rem;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.max-width-720 {
+  max-width: 720px;
+  margin: auto;
+}
+
+.width-100 {
+  width: 100%;
+}

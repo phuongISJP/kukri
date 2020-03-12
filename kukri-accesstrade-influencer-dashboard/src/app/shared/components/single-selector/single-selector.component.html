@@ -1,7 +1,27 @@
-<div>
-<select (change)="select(itemGroup)"
-  name="level">
-  <option *ngFor="let itemGroup of itemGroups" value={{itemGroup.name}}>
-    {{itemGroup.name}}</option>
-</select>
+<div class="dropdown">
+   <button type="button" class="btn-default btn-block dropdown-toggle border-radius-5 height-input-text" data-toggle="dropdown">
+    <span>
+      <span >{{selectedItem.name | translate }} </span>
+    </span>
+    <i class="caret pull-right" role="button" tabindex="0"></i>
+  </button>
+  <ul *ngIf="hasChildren" class="dropdown-select-choices dropdown-menu" role="menu">
+    <div *ngFor="let itemGroup of itemGroups">
+      <li>
+        <div class="dropdown-header">
+          <a href="javascript:void(0)" class="dropdown-text" (click)="select(itemGroup)"> {{itemGroup.name | translate}} </a>
+        </div>
+      </li>
+      <div role="button" tabindex="0" *ngFor="let item of itemGroup.items">
+        <a href="javascript:void(0)" class="dropdown-text" (click)="select(item)">
+          <div>{{item.name | translate }}</div>
+        </a>
+      </div>
+    </div>
+  </ul>
+  <ul *ngIf="!hasChildren" class="dropdown-select-choices dropdown-menu" role="menu">
+    <div role="button" tabindex="0" *ngFor="let itemGroup of itemGroups">
+      <a href="javascript:void(0)" class="dropdown-text" (click)="select(itemGroup)" > {{itemGroup.name | translate}} </a>
+    </div>
+  </ul>
 </div>
