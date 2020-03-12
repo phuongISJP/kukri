@@ -78,7 +78,7 @@ export class SignInComponent implements OnInit {
         signIn.countryCode = this.countryCode;
         signIn.socialNetworkType = socialNetworkType.facebook;
         signIn.socialNetworkId = this.socialUser.id;
-        signIn.authToken = this.socialUser.authToken;
+        signIn.socialNetworAuthToken = this.socialUser.authToken;
         signIn.firstName = this.socialUser.firstName;
         signIn.lastName = this.socialUser.lastName;
         signIn.email = this.socialUser.email;

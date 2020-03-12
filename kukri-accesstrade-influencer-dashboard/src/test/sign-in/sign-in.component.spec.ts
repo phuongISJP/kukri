@@ -176,7 +176,7 @@ describe('SignInComponent Test', () => {
         expect( actual.countryCode ).toEqual( underTest.countryCode );
         expect( actual.socialNetworkType ).toEqual( socialNetworkType.facebook );
         expect( actual.socialNetworkId ).toEqual( underTest.socialUser.id  );
-        expect( actual.authToken ).toEqual( underTest.socialUser.authToken );
+        expect( actual.socialNetworAuthToken ).toEqual( underTest.socialUser.authToken );
         expect( actual.firstName ).toEqual( underTest.socialUser.firstName );
         expect( actual.lastName ).toEqual( underTest.socialUser.lastName );
         expect( actual.email ).toEqual( underTest.socialUser.email );
