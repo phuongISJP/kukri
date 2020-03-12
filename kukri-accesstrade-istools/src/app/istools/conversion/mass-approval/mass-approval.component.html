@@ -94,4 +94,4 @@
 <popup [popupConfiguration]="emailCheckPopupConfiguration" (confirmPopup)="closeEmailCheckPopup()" [isVisible]="isShowEmailCheckPopup"></popup>
 <popup [popupConfiguration]="updateSuccessPopupConfiguration" (confirmPopup)="closeSuccessPopup()" [isVisible]="isShowUpdateSuccessPopup"></popup>
 <popup [popupConfiguration]="updateFailPopupConfiguration" (confirmPopup)="closeFailPopup()" [isVisible]="isShowUpdateFailPopup"></popup>
-<loader [isLoaderVisible]="isLoading"></loader>
+<loader [isLoaderVisible]="isLoading || isCampaignLoading"></loader>

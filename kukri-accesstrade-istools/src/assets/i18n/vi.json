@@ -56,7 +56,7 @@
   "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}",
 
   "__CONVERSION MASS APPROVAL__": "mass-approval.component.html",
-  "updateEmailMessage":"<p>An available email address is required to update the conversions.</p><p>Please <a href='{{updateStaffEmailUrl}}'>update your email address</a> and try again.</p>",
+  "updateEmailMessage":"<p>An available email address is required to update the conversions.</p><p>Please <a href='{{updateStaffEmailUrl}}' target='_blank'>update your email address</a> and try again.</p>",
   "updateConfirmMessage":"Status: {{conversionStatus}} <br> Confirmation Date: {{confirmationDate}} <br> Number of IDs: {{conversionIds}} <br><br>A notification will be sent to your email address {{email}} after all conversions were updated.<br><br>Are you sure you'd like to update the conversions?",
   "updateFailMessage":"Error Code: {{errorCode}} <br> Error Message: {{errorMessage}} ",
 
