@@ -9,13 +9,13 @@ import { Item } from "../../../shared/models/common/item.model";
 @Injectable()
 export class PricePipe implements PipeTransform {
 
-    transform( amount: number, countryCode: string ): string {
+    transform( amount: number, countryCode: string, customerType: string ): string {
         if ( !amount ) {
             return '0';
         }
         let currency = availableCurrencies.find( item => item.name === countryCode ).value;
-        return currency + amount.toString();
-    }
+        return (customerType?'Customer Type: '+customerType+' - ':'') + currency + amount.toString();
+    } 
 }
 
 
