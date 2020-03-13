@@ -628,12 +628,12 @@ export class ReportService {
      */
     createSiteTypes( selectedSiteTypes: string ): string[] {
         let formattedSiteTypes: string = '';
-        let formattedDeviceTypesArray: string[] = [];
+        let formattedSiteTypesArray: string[] = [];
         if ( selectedSiteTypes ) {
             formattedSiteTypes = selectedSiteTypes.replace( /\n/gi, apiParamValueSeparator );
-            formattedDeviceTypesArray = formattedSiteTypes.split( apiParamValueSeparator );
+            formattedSiteTypesArray = formattedSiteTypes.split( apiParamValueSeparator );
         }
-        return formattedDeviceTypesArray;
+        return formattedSiteTypesArray;
     }
 
     /**
