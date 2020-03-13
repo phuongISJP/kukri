@@ -5,7 +5,7 @@ import { Location } from '@angular/common';
 @Component( {
     selector: 'app-search',
     templateUrl: './product-search.component.html',
-    styleUrls: ['./product-search.component.css'],
+    styleUrls: ['./search-box.css'],
     animations: [fadeInOutAnimation],
     host: { '[@fadeInOutAnimation]': '' }
 })

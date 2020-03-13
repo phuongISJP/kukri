@@ -10,7 +10,7 @@ const defaultImageUrl = 'https://contents.mediadecathlon.com/p431620/k$d605f51ea
 @Component( {
     selector: 'app-product-result',
     templateUrl: './product-result.component.html',
-    styleUrls: ['./product-result.component.css'],
+    styleUrls: ['./product-result.component.css', '../product-search/search-box.css'],
     animations: [fadeInOutAnimation],
     host: { '[@fadeInOutAnimation]': '' }
 })
