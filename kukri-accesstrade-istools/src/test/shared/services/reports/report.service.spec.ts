@@ -608,7 +608,7 @@ describe('ReportService Test', () => {
       // given
       const siteIds = '';
       const selectedSites = '';
-      let expectedParameters: string[];
+      let expectedParameters:string[] = [];
 
       // when
       let actual = underTest.createSiteIds( siteIds, selectedSites );
@@ -1844,6 +1844,7 @@ describe('ReportService Test', () => {
             }
         });
         spyOn( underTest, 'createSelectedStatuses' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createConversionIds' ).and.returnValue( expectedParameters );
         spyOn( underTest, 'createMerchantIds' ).and.returnValue( expectedParameters );
         spyOn( underTest, 'createPublisherIds' ).and.returnValue( expectedParameters );
         spyOn( underTest, 'createCampaignIds' ).and.returnValue( expectedParameters );
@@ -1861,6 +1862,7 @@ describe('ReportService Test', () => {
 
         // then
         expect( underTest.changeDateFormatFor ).toHaveBeenCalledTimes( 2 );
+        expect( underTest.createConversionIds ).toHaveBeenCalledWith( conditions.conversionIds );
         expect( underTest.createSelectedStatuses ).toHaveBeenCalledWith( selectedStatuses );
         expect( underTest.createMerchantIds ).toHaveBeenCalledWith( conditions.merchantIds, selectedMerchants );
         expect( underTest.createPublisherIds ).toHaveBeenCalledWith( conditions.publisherIds, selectedPublishers );

@@ -4,7 +4,7 @@ import { Checkbox } from '../../../models';
 export class ConversionReportConditionsForDownload {
     public fromDate: string;
     public toDate: string;
-    public selectedPeriodBase: string;
+    public periodBase: string;
     public conversionIds: string[];
     public merchantIds: string[];
     public selectedMerchants: string;
@@ -29,7 +29,6 @@ export class ConversionReportConditionsForDownload {
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;
         this.toDate = toDate;
-        this.selectedPeriodBase = periodBase.conversionDate;
         this.publisherAgencyId = Number( notSelectedItem.value );
     }
 }

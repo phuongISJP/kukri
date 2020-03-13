@@ -18,7 +18,7 @@ export class CampaignReportConditionsForDownload {
     public selectedCampaignCategories: string;
     public selectedCampaignStatuses: Checkbox[];
     public selectedStatuses: Checkbox[];
-    public selectedPeriodBase: string;
+    public periodBase: string;
     public publisherAgencyId: number;
     public siteTypes: string[];
     public siteCategories: string[];
@@ -31,6 +31,5 @@ export class CampaignReportConditionsForDownload {
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;
         this.toDate = toDate;
-        this.selectedPeriodBase = periodBase.conversionDate;
     }
 }
