@@ -7,8 +7,7 @@ import { TranslateModule } from "@ngx-translate/core";
 @NgModule( {
     imports: [
         CommonModule,
-        CommonModule,
-        TranslateModule.forRoot()
+        TranslateModule
     ],
     declarations: [ PageTitleComponent ],
     exports: [ PageTitleComponent ]

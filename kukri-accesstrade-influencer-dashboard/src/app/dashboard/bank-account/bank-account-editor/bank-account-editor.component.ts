@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
-import { BankAccount, ItemGroup } from '../../../shared/models';
+import { BankAccount, Item } from '../../../shared/models';
 import { bankAccountTypes } from '../../../shared/constants';
 import { slideInOutAnimation } from '../../../shared/animations/index';
 
@@ -13,36 +12,29 @@ import { slideInOutAnimation } from '../../../shared/animations/index';
 
 export class BankAccountEditorComponent {
     bankAccount: BankAccount = new BankAccount();
-    bankSelector: ItemGroup[] = [new ItemGroup( 'Bank 1', 'Linkin 1' ),
-                                    new ItemGroup( 'Bank 2', 'Linkin 2' ),
-                                    new ItemGroup( 'Bank 3', 'Linkin 3' ),
-                                    new ItemGroup( 'Bank 3', 'Linkin 3' ),
-                                    new ItemGroup( 'Bank 3', 'Linkin 3' ),
-                                    new ItemGroup( 'Bank 3', 'Linkin 3' ),
-                                    new ItemGroup( 'Bank 3', 'Linkin 3' ),
-                                    new ItemGroup( 'Bank 3', 'Linkin 3' ),
-                                    new ItemGroup( 'Bank 3', 'Linkin 3' ),
-                                    new ItemGroup( 'Bank 3', 'Linkin 3' ),
-                                    new ItemGroup( 'Bank 3', 'Linkin 3' ),
-                                    new ItemGroup( 'Bank 3', 'Linkin 3' )];
-    hasBankChildren: boolean = true;
-    selectedBank: ItemGroup = new ItemGroup();
-    isLoading: boolean = false;
+    bankSelector: Item<string>[] = [new Item( 'Bank 1', 'Linkin 1' ),
+                                    new Item( 'Bank 2', 'Linkin 2' ),
+                                    new Item( 'Bank 3', 'Linkin 3' ),
+                                    new Item( 'Bank 3', 'Linkin 3' ),
+                                    new Item( 'Bank 3', 'Linkin 3' ),
+                                    new Item( 'Bank 3', 'Linkin 3' ),
+                                    new Item( 'Bank 3', 'Linkin 3' ),
+                                    new Item( 'Bank 3', 'Linkin 3' ),
+                                    new Item( 'Bank 3', 'Linkin 3' ),
+                                    new Item( 'Bank 3', 'Linkin 3' ),
+                                    new Item( 'Bank 3', 'Linkin 3' ),
+                                    new Item( 'Bank 3', 'Linkin 3' )];
+    selectedBank: Item<string> = new Item<string>();
+    bankAccountTypeSelector: Item<number>[] = bankAccountTypes;
+    selectedBankAccountType: Item<string> = new Item<string>();
 
-    bankAccountTypeSelector: ItemGroup[] = bankAccountTypes;
-    selectedBankAccountType: ItemGroup = new ItemGroup();
+    constructor() { }
 
-    constructor( private router: Router ) { }
-
-    ngOnInit() {
-        this.isLoading = true;
-    }
-
-    onBankChanged( selectedBank: ItemGroup ) {
+    onBankChanged( selectedBank: Item<string> ) {
         this.selectedBank = selectedBank;
     }
 
-    onBankAccountTypeChanged( selectedBankAccountType: ItemGroup ) {
+    onBankAccountTypeChanged( selectedBankAccountType: Item<string> ) {
         this.selectedBankAccountType = selectedBankAccountType;
     }
 

@@ -6,7 +6,7 @@
         <div class="card-body">
           <div class="col-12 mb-3">
              <i class="text-danger"> * </i><label class="control-label">{{"Bank Name" | translate}}:</label>
-             <single-selector name="bank" [hasChildren]="hasBankChildren" [selectedItem]="selectedBank" [itemGroups]="bankSelector" (onItemChanged)="onBankChanged($event)"></single-selector>
+             <single-selector name="bank" [selectedItem]="selectedBank" [items]="bankSelector" (onItemChanged)="onBankChanged($event)"></single-selector>
           </div>
           <div class="col-12 mb-3">
              <i class="text-danger"> * </i><label>{{ 'Branch Name' | translate }}:</label>
@@ -15,7 +15,7 @@
           </div>
           <div class="col-12 mb-3">
              <i class="text-danger"> * </i><label class="control-label">{{"Account Type" | translate}}:</label>
-             <single-selector name="bankType" [hasChildren]="hasBankAccountTypeChildren" [selectedItem]="selectedBankAccountType" [itemGroups]="bankAccountTypeSelector" (onItemChanged)="onBankAccountTypeChanged($event)"></single-selector>
+             <single-selector name="bankType" [selectedItem]="selectedBankAccountType" [items]="bankAccountTypeSelector" (onItemChanged)="onBankAccountTypeChanged($event)"></single-selector>
           </div>
           <div class="col-12 mb-3">
              <i class="text-danger"> * </i><label>{{ 'Account Holder Name' | translate }}:</label>
@@ -32,7 +32,7 @@
     </div>
     <div class="button-container">
       <button type="button"
-        class="btn btn-outline text-transform-none button-item border-radius-5 mr-2">{{ 'Cancle' | translate }}</button>
+        class="btn btn-outline text-transform-none button-item border-radius-5 mr-2">{{ 'Cancel' | translate }}</button>
       <button type="button"
         class="btn btn-solid text-transform-none button-item button-item border-radius-5 ml-2">{{ 'Update' | translate }}</button>
     </div>

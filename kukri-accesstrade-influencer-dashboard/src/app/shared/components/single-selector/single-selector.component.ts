@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter } from "@angular/core";
-import { ItemGroup, Item } from "../../models"
+import { Item } from "../../models"
 
 @Component({
     selector: "single-selector",
@@ -8,15 +8,14 @@ import { ItemGroup, Item } from "../../models"
 })
 
 export class SingleSelectorComponent {
-    @Input() itemGroups: ItemGroup[];
-    @Input() selectedItem: Item;
-    @Input() hasChildren: boolean;
-    @Output() onItemChanged: EventEmitter<Item> = new EventEmitter<Item>();
+    @Input() items: Item<string>[];
+    @Input() selectedItem: Item<string>;
+    @Output() onItemChanged: EventEmitter<Item<string>> = new EventEmitter<Item<string>>();
 
     constructor() {
     }
 
-    select( selectedItem: Item ): void {
+    select( selectedItem: Item<string> ): void {
         this.selectedItem = selectedItem;
         this.onItemChanged.emit( this.selectedItem );
     }
