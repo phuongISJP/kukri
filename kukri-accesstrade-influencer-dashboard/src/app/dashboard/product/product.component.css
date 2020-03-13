@@ -27,6 +27,7 @@ h5 {
   font-size: 18px;
   font-weight: 700;
   border-radius: 5px;
+  border: 0 solid #ff4c3b !important
 }
 
 .product-button-background {
