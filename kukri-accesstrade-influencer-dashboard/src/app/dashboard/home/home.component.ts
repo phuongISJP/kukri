@@ -21,4 +21,48 @@ export class HomeComponent extends BaseComponent {
         this.showLoader();
         setTimeout(() => this.hideLoader(), 1000 );
     }
+
+    public blogSlideConfig: any = {
+        infinite: true,
+        speed: 300,
+        slidesToShow: 2,
+        slidesToScroll: 1,
+        responsive: [{
+            breakpoint: 1200,
+            settings: {
+                slidesToShow: 2,
+                slidesToScroll: 2
+            }
+        },
+        {
+            breakpoint: 480,
+            settings: {
+                slidesToShow: 2,
+                slidesToScroll: 1
+            }
+        }
+        ]
+    };
+
+    public blog = [{
+            image: 'https://contents.mediadecathlon.com/p431620/k$d605f51ea0aec445128f0b620372afd4/ao-thun-ngan-tay-leo-nui-da-ngoai-techfresh-50-cho-nam-xam-sam.jpg?&amp;f=350x150',
+            date: '25 January 2018',
+            title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
+            by: 'John Dio'
+        }, {
+            image: 'https://contents.mediadecathlon.com/p431620/k$d605f51ea0aec445128f0b620372afd4/ao-thun-ngan-tay-leo-nui-da-ngoai-techfresh-50-cho-nam-xam-sam.jpg?&amp;f=350x150',
+            date: '26 January 2018',
+            title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
+            by: 'John Dio'
+        }, {
+            image: 'https://contents.mediadecathlon.com/p431620/k$d605f51ea0aec445128f0b620372afd4/ao-thun-ngan-tay-leo-nui-da-ngoai-techfresh-50-cho-nam-xam-sam.jpg?&amp;f=350x150',
+            date: '27 January 2018',
+            title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
+            by: 'John Dio'
+        }, {
+            image: 'https://contents.mediadecathlon.com/p431620/k$d605f51ea0aec445128f0b620372afd4/ao-thun-ngan-tay-leo-nui-da-ngoai-techfresh-50-cho-nam-xam-sam.jpg?&amp;f=350x150',
+            date: '28 January 2018',
+            title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
+            by: 'John Dio'
+        }]
 }
