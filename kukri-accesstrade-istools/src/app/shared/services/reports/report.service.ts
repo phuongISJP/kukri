@@ -25,9 +25,6 @@ import { CheckboxNamesPipe } from '../../pipes';
 @Injectable()
 export class ReportService {
 
-    public campaignReportConditionsForDownload: CampaignReportConditionsForDownload;
-    public conversionReportConditionsForDownload: ConversionReportConditionsForDownload;
-
     constructor(
         private apiService: ApiService,
         private checkboxNamesPipe: CheckboxNamesPipe,
@@ -250,12 +247,11 @@ export class ReportService {
      * @return formattedConversionIds
      */
     createConversionIds( conversionIds: string ): string[] {
-        let formattedConversionIdsArray: string[] = [];
         if ( conversionIds && conversionIds.length > 0 ) {
             let formattedConversionIds: string = conversionIds.replace( /\n/gi, apiParamValueSeparator );
-            formattedConversionIdsArray = formattedConversionIds.split( apiParamValueSeparator );
+            return formattedConversionIds.split( apiParamValueSeparator );
         }
-        return formattedConversionIdsArray;
+        return [];
     }
 
     /**
@@ -276,12 +272,11 @@ export class ReportService {
      * @return formattedConversionStatues
      */
     createSelectedStatuses( selectedStatuses: Checkbox[] ): string[] {
-        let formattedConversionStatusesArray: string[] = [];
         if ( selectedStatuses && selectedStatuses.length > 0 ) {
             let formattedConversionStatuses: string = this.checkboxNamesPipe.transform( selectedStatuses, apiParamValueSeparator );
-            formattedConversionStatusesArray = formattedConversionStatuses.split( apiParamValueSeparator );
+            return formattedConversionStatuses.split( apiParamValueSeparator );
         }
-        return formattedConversionStatusesArray;
+        return [];
     }
 
     /**
@@ -312,7 +307,6 @@ export class ReportService {
      */
     createMerchantIds( merchantIds: string, selectedMerchants: string ): string[] {
         let formattedMerchantIds: string = '';
-        let formattedMerchantIdsArray : string[] = [];
         if ( merchantIds && merchantIds.length > 0 ) {
             formattedMerchantIds += merchantIds.replace( /\n/gi, apiParamValueSeparator );
         }
@@ -321,9 +315,9 @@ export class ReportService {
                 selectedMerchants : selectedMerchants;
         }
         if ( formattedMerchantIds.length > 0 ) {
-            formattedMerchantIdsArray = formattedMerchantIds.split( apiParamValueSeparator );
+            return formattedMerchantIds.split( apiParamValueSeparator );
         }
-        return formattedMerchantIdsArray;
+        return [];
     }
 
     /**
@@ -354,7 +348,6 @@ export class ReportService {
      */
     createPublisherIds( publisherIds: string, selectedPublishers: string ): string[] {
         let formattedPublisherIds: string = '';
-        let formattedPublisherIdsArray: string[] = [];
         if ( publisherIds && publisherIds.length > 0 ) {
             formattedPublisherIds += publisherIds.replace( /\n/gi, apiParamValueSeparator );
         }
@@ -363,9 +356,9 @@ export class ReportService {
                 apiParamValueSeparator + selectedPublishers : selectedPublishers;
         }
         if ( formattedPublisherIds.length > 0 ) {
-            formattedPublisherIdsArray = formattedPublisherIds.split( apiParamValueSeparator );
+            return formattedPublisherIds.split( apiParamValueSeparator );
         }
-        return formattedPublisherIdsArray;
+        return [];
     }
 
     /**
@@ -396,7 +389,6 @@ export class ReportService {
      */
     createCampaignIds( campaignIds: string, selectedCampaigns: string ): string[] {
         let formattedCampaignIds: string = '';
-        let formattedCampaignIdsArray: string[] = [];
         if ( campaignIds && campaignIds.length > 0 ) {
             formattedCampaignIds += campaignIds.replace( /\n/gi, apiParamValueSeparator );
         }
@@ -405,9 +397,9 @@ export class ReportService {
                 apiParamValueSeparator + selectedCampaigns : selectedCampaigns;
         }
         if ( formattedCampaignIds.length > 0 ) {
-            formattedCampaignIdsArray = formattedCampaignIds.split( apiParamValueSeparator );
+            return formattedCampaignIds.split( apiParamValueSeparator );
         }
-        return formattedCampaignIdsArray;
+        return [];
     }
 
     /**
@@ -437,7 +429,6 @@ export class ReportService {
      */
     createSiteIds( siteIds: string, selectedSites: string ): string[] {
         let formattedSiteIds: string = '';
-        let formattedSiteIdsArray: string[] = [];
         if ( siteIds && siteIds.length > 0 ) {
             formattedSiteIds = siteIds.replace( /\n/gi, apiParamValueSeparator );
         }
@@ -445,9 +436,9 @@ export class ReportService {
             formattedSiteIds += formattedSiteIds.length > 0 ? apiParamValueSeparator + selectedSites : selectedSites;
         }
         if ( formattedSiteIds.length > 0 ) {
-            formattedSiteIdsArray = formattedSiteIds.split( apiParamValueSeparator );
+            return formattedSiteIds.split( apiParamValueSeparator );
         }
-        return formattedSiteIdsArray;
+        return [];
     }
 
     /**
@@ -468,12 +459,11 @@ export class ReportService {
      * @return formattedVerificationIds
      */
     createVerificationIds( verificationIds: string ): string[] {
-        let formattedVerificationIdsArray: string[] = [];
         if ( verificationIds && verificationIds.length > 0 ) {
             let formattedVerificationIds = verificationIds.replace( /\n/gi, apiParamValueSeparator );
-             formattedVerificationIdsArray = formattedVerificationIds.split( apiParamValueSeparator );
+             return formattedVerificationIds.split( apiParamValueSeparator );
         }
-        return formattedVerificationIdsArray;
+        return [];
     }
 
     /**
@@ -494,12 +484,11 @@ export class ReportService {
      * @return formattedProductIds
      */
     createProductIds( productIds: string ): string[] {
-        let formattedVerificationIdsArray: string[] = [];
         if ( productIds && productIds.length > 0 ) {
             let formattedProductIds = productIds.replace( /\n/gi, apiParamValueSeparator );
-            formattedVerificationIdsArray = formattedProductIds.split( apiParamValueSeparator );
+            return formattedProductIds.split( apiParamValueSeparator );
         }
-        return formattedVerificationIdsArray;
+        return [];
     }
 
     /**
@@ -521,12 +510,11 @@ export class ReportService {
      */
     createCreativeIds( creativeIds: string ): string[] {
         let formattedCreativeIds: string = '';
-        let formattedCreativeIdsArray: string[] = [];
         if ( creativeIds && creativeIds.length > 0 ) {
             formattedCreativeIds = creativeIds.replace( /\n/gi, apiParamValueSeparator );
-            formattedCreativeIdsArray = formattedCreativeIds.split( apiParamValueSeparator );
+            return formattedCreativeIds.split( apiParamValueSeparator );
         }
-        return formattedCreativeIdsArray;
+        return [];
     }
 
     /**
@@ -548,12 +536,11 @@ export class ReportService {
      */
     createResultIds( resultIds: string ): string[] {
         let formattedResultIds: string = '';
-        let formattedResultIdsArray: string[] = [];
         if ( resultIds && resultIds.length > 0 ) {
             formattedResultIds = resultIds.replace( /\n/gi, apiParamValueSeparator );
-            formattedResultIdsArray = formattedResultIds.split( apiParamValueSeparator );
+            return formattedResultIds.split( apiParamValueSeparator );
         }
-        return formattedResultIdsArray;
+        return [];
     }
 
     /**
@@ -575,12 +562,11 @@ export class ReportService {
      */
     createRanks( ranks: string ): string[] {
         let formattedRanks: string = '';
-        let formattedRanksArray: string[] = [];
         if ( ranks && ranks.length > 0 ) {
             formattedRanks = ranks.replace( /\n/gi, apiParamValueSeparator );
-            formattedRanksArray = formattedRanks.split( apiParamValueSeparator );
+            return formattedRanks.split( apiParamValueSeparator );
         }
-        return formattedRanksArray;
+        return [];
     }
 
     /**
@@ -602,12 +588,11 @@ export class ReportService {
      */
     createDeviceTypes( selectedDeviceTypes: Checkbox[] ): string[] {
         let formattedDeviceTypes: string = '';
-        let formattedDeviceTypesArray: string[] = [];
         if ( selectedDeviceTypes && selectedDeviceTypes.length > 0 ) {
             formattedDeviceTypes = this.checkboxNamesPipe.transform( selectedDeviceTypes, apiParamValueSeparator );
-            formattedDeviceTypesArray = formattedDeviceTypes.split( apiParamValueSeparator );
+            return formattedDeviceTypes.split( apiParamValueSeparator );
         }
-        return formattedDeviceTypesArray;
+        return [];
     }
 
     /**
@@ -628,12 +613,11 @@ export class ReportService {
      */
     createSiteTypes( selectedSiteTypes: string ): string[] {
         let formattedSiteTypes: string = '';
-        let formattedSiteTypesArray: string[] = [];
         if ( selectedSiteTypes ) {
             formattedSiteTypes = selectedSiteTypes.replace( /\n/gi, apiParamValueSeparator );
-            formattedSiteTypesArray = formattedSiteTypes.split( apiParamValueSeparator );
+            return formattedSiteTypes.split( apiParamValueSeparator );
         }
-        return formattedSiteTypesArray;
+        return [];
     }
 
     /**
@@ -654,12 +638,11 @@ export class ReportService {
      */
     createSiteCategories( selectedSiteCategories: string ): string[] {
         let formattedSiteCategories: string = '';
-        let formattedSiteCategoriesArray: string[] = [];
         if ( selectedSiteCategories ) {
             formattedSiteCategories = selectedSiteCategories.replace( /\n/gi, apiParamValueSeparator );
-            formattedSiteCategoriesArray = formattedSiteCategories.split( apiParamValueSeparator );
+            return formattedSiteCategories.split( apiParamValueSeparator );
         }
-        return formattedSiteCategoriesArray;
+        return [];
     }
 
     /**
@@ -681,12 +664,11 @@ export class ReportService {
      */
     createSelectedCampaignTypes( selectedCampaignTypes: Checkbox[] ): string[] {
         let formattedCampaignTypes: string = '';
-        let formattedCampaignTypesArray: string[] = [];
         if ( selectedCampaignTypes && selectedCampaignTypes.length > 0 ) {
             formattedCampaignTypes = this.checkboxNamesPipe.transform( selectedCampaignTypes, apiParamValueSeparator );
-            formattedCampaignTypesArray = formattedCampaignTypes.split( apiParamValueSeparator );
+            return formattedCampaignTypes.split( apiParamValueSeparator );
         }
-        return formattedCampaignTypesArray;
+        return [];
     }
 
     /**
@@ -706,11 +688,10 @@ export class ReportService {
      * @return formatted campaign categories
      */
     createCampaignCategories( selectedCampaignCategories: string ): string[] {
-        let formattedCampaignCategories: string[] = [];
         if ( selectedCampaignCategories ) {
-            formattedCampaignCategories = selectedCampaignCategories.split( apiParamValueSeparator );
+            return selectedCampaignCategories.split( apiParamValueSeparator );
         }
-        return formattedCampaignCategories;
+        return [];
     }
 
     /**
@@ -732,12 +713,11 @@ export class ReportService {
      */
     createSelectedCampaignStatuses( selectedCampaignStatuses: Checkbox[] ): string[] {
         let formattedCampaignStatuses: string = '';
-        let formattedCampaignStatusesArray: string[] = [];
         if ( selectedCampaignStatuses && selectedCampaignStatuses.length > 0 ) {
             formattedCampaignStatuses = this.checkboxNamesPipe.transform( selectedCampaignStatuses, apiParamValueSeparator );
-            formattedCampaignStatusesArray = formattedCampaignStatuses.split( apiParamValueSeparator );
+            return formattedCampaignStatuses.split( apiParamValueSeparator );
         }
-        return formattedCampaignStatusesArray;
+        return [];
     }
 
     /**
@@ -792,79 +772,85 @@ export class ReportService {
         }
     }
 
+    /**
+     * send conversion report to Gurkha API for downloading process.
+     * @param {ConversionReportConditions} conditions - the report search condition
+     * @param {zoneId} zoneId - zoneId of the country
+     * @return Observable<any>
+     */
     requestConversionReportForAsyncExport( conditions: ConversionReportConditions, zoneId: string ): Observable<any> {
 
-        this.conversionReportConditionsForDownload = new ConversionReportConditionsForDownload( conditions.fromDate, conditions.toDate );
+        const conversionReportConditionsForDownload: ConversionReportConditionsForDownload =
+            new ConversionReportConditionsForDownload( this.changeDateFormatFor( conditions.fromDate, zoneId, 0 ), this.changeDateFormatFor( conditions.toDate, zoneId, 1 ) );
 
-        this.conversionReportConditionsForDownload.fromDate = this.changeDateFormatFor( conditions.fromDate, zoneId, 0 );
+        conversionReportConditionsForDownload.periodBase = conditions.selectedPeriodBase;
 
-        this.conversionReportConditionsForDownload.toDate = this.changeDateFormatFor( conditions.toDate, zoneId, 1 );
+        conversionReportConditionsForDownload.conversionIds = this.createConversionIds( conditions.conversionIds );
 
-        this.conversionReportConditionsForDownload.periodBase = conditions.selectedPeriodBase;
+        conversionReportConditionsForDownload.conversionStatuses = this.createSelectedStatuses( conditions.selectedStatuses );
 
-        this.conversionReportConditionsForDownload.conversionIds = this.createConversionIds( conditions.conversionIds );
+        conversionReportConditionsForDownload.merchantIds = this.createMerchantIds( conditions.merchantIds, conditions.selectedMerchants );
 
-        this.conversionReportConditionsForDownload.conversionStatuses = this.createSelectedStatuses( conditions.selectedStatuses );
+        conversionReportConditionsForDownload.publisherIds = this.createPublisherIds( conditions.publisherIds, conditions.selectedPublishers );
 
-        this.conversionReportConditionsForDownload.merchantIds = this.createMerchantIds( conditions.merchantIds, conditions.selectedMerchants );
+        conversionReportConditionsForDownload.campaignIds = this.createCampaignIds( conditions.campaignIds, conditions.selectedCampaigns );
 
-        this.conversionReportConditionsForDownload.publisherIds = this.createPublisherIds( conditions.publisherIds, conditions.selectedPublishers );
+        conversionReportConditionsForDownload.siteIds = this.createSiteIds( conditions.siteIds, conditions.selectedSites );
 
-        this.conversionReportConditionsForDownload.campaignIds = this.createCampaignIds( conditions.campaignIds, conditions.selectedCampaigns );
+        conversionReportConditionsForDownload.verificationIds = this.createVerificationIds( conditions.verificationIds );
 
-        this.conversionReportConditionsForDownload.siteIds = this.createSiteIds( conditions.siteIds, conditions.selectedSites );
+        conversionReportConditionsForDownload.productIds = this.createProductIds( conditions.productIds );
 
-        this.conversionReportConditionsForDownload.verificationIds = this.createVerificationIds( conditions.verificationIds );
+        conversionReportConditionsForDownload.creativeIds = this.createCreativeIds( conditions.creativeIds );
 
-        this.conversionReportConditionsForDownload.productIds = this.createProductIds( conditions.productIds );
+        conversionReportConditionsForDownload.resultIds = this.createResultIds( conditions.resultIds );
 
-        this.conversionReportConditionsForDownload.creativeIds = this.createCreativeIds( conditions.creativeIds );
+        conversionReportConditionsForDownload.ranks = this.createRanks( conditions.ranks );
 
-        this.conversionReportConditionsForDownload.resultIds = this.createResultIds( conditions.resultIds );
+        conversionReportConditionsForDownload.publisherAgencyId = this.createSelectedPublisherAgencyId( conditions.publisherAgencyId );
 
-        this.conversionReportConditionsForDownload.ranks = this.createRanks( conditions.ranks );
+        conversionReportConditionsForDownload.deviceTypes = this.createDeviceTypes( conditions.selectedDeviceTypes );
 
-        this.conversionReportConditionsForDownload.publisherAgencyId = this.createSelectedPublisherAgencyId( conditions.publisherAgencyId );
+        conversionReportConditionsForDownload.countryCode = conditions.selectedCountryCode;
 
-        this.conversionReportConditionsForDownload.deviceTypes = this.createDeviceTypes( conditions.selectedDeviceTypes );
-
-        this.conversionReportConditionsForDownload.countryCode = conditions.selectedCountryCode;
-
-        return this.apiService.putDataAndExtractResult( '/v1/staff/reports/conversion/async-export', this.conversionReportConditionsForDownload );
+        return this.apiService.putDataAndExtractResult( '/v1/staff/reports/conversion/async-export', conversionReportConditionsForDownload );
     }
 
+    /**
+     * send campaign report to Gurkha API for downloading process.
+     * @param {CampaignReportConditions} conditions - the report search condition
+     * @param {zoneId} zoneId - zoneId of the country
+     * @return Observable<any>
+     */
     requestCampaignReportForAsyncExport( conditions: CampaignReportConditions, zoneId: string ): Observable<any> {
 
-        this.campaignReportConditionsForDownload = new CampaignReportConditionsForDownload( conditions.fromDate, conditions.toDate );
+        const campaignReportConditionsForDownload: CampaignReportConditionsForDownload =
+            new CampaignReportConditionsForDownload( this.changeDateFormatFor( conditions.fromDate, zoneId, 0 ), this.changeDateFormatFor( conditions.toDate, zoneId, 1 ) );
 
-        this.campaignReportConditionsForDownload.fromDate = this.changeDateFormatFor( conditions.fromDate, zoneId, 0 );
+        campaignReportConditionsForDownload.periodBase = conditions.selectedPeriodBase;
 
-        this.campaignReportConditionsForDownload.toDate = this.changeDateFormatFor( conditions.toDate, zoneId, 1 );
+        campaignReportConditionsForDownload.siteIds = this.createSiteIds( conditions.siteIds, conditions.selectedSites );
 
-        this.campaignReportConditionsForDownload.periodBase = conditions.selectedPeriodBase;
+        campaignReportConditionsForDownload.siteTypes = this.createSiteTypes( conditions.selectedSiteTypes );
 
-        this.campaignReportConditionsForDownload.siteIds = this.createSiteIds( conditions.siteIds, conditions.selectedSites );
+        campaignReportConditionsForDownload.publisherIds = this.createPublisherIds( conditions.publisherIds, conditions.selectedPublishers );
 
-        this.campaignReportConditionsForDownload.siteTypes = this.createSiteTypes( conditions.selectedSiteTypes );
+        campaignReportConditionsForDownload.siteCategories = this.createSiteCategories( conditions.selectedSiteCategories );
 
-        this.campaignReportConditionsForDownload.publisherIds = this.createPublisherIds( conditions.publisherIds, conditions.selectedPublishers );
+        campaignReportConditionsForDownload.merchantIds = this.createMerchantIds( conditions.merchantIds, conditions.selectedMerchants );
 
-        this.campaignReportConditionsForDownload.siteCategories = this.createSiteCategories( conditions.selectedSiteCategories );
+        campaignReportConditionsForDownload.campaignIds = this.createCampaignIds( conditions.campaignIds, conditions.selectedCampaigns );
 
-        this.campaignReportConditionsForDownload.merchantIds = this.createMerchantIds( conditions.merchantIds, conditions.selectedMerchants );
+        campaignReportConditionsForDownload.campaignTypes = this.createSelectedCampaignTypes( conditions.selectedCampaignTypes );
 
-        this.campaignReportConditionsForDownload.campaignIds = this.createCampaignIds( conditions.campaignIds, conditions.selectedCampaigns );
+        campaignReportConditionsForDownload.campaignCategories = this.createCampaignCategories( conditions.selectedCampaignCategories );
 
-        this.campaignReportConditionsForDownload.campaignTypes = this.createSelectedCampaignTypes( conditions.selectedCampaignTypes );
+        campaignReportConditionsForDownload.campaignStatuses = this.createSelectedCampaignStatuses( conditions.selectedCampaignStatuses );
 
-        this.campaignReportConditionsForDownload.campaignCategories = this.createCampaignCategories( conditions.selectedCampaignCategories );
+        campaignReportConditionsForDownload.conversionStatuses = this.createSelectedStatuses( conditions.selectedStatuses );
 
-        this.campaignReportConditionsForDownload.campaignStatuses = this.createSelectedCampaignStatuses( conditions.selectedCampaignStatuses );
+        campaignReportConditionsForDownload.countryCode = conditions.selectedCountryCode;
 
-        this.campaignReportConditionsForDownload.conversionStatuses = this.createSelectedStatuses( conditions.selectedStatuses );
-
-        this.campaignReportConditionsForDownload.countryCode = conditions.selectedCountryCode;
-
-        return this.apiService.putDataAndExtractResult( '/v1/staff/reports/campaign/async-export', this.campaignReportConditionsForDownload );
+        return this.apiService.putDataAndExtractResult( '/v1/staff/reports/campaign/async-export', campaignReportConditionsForDownload );
     }
 }

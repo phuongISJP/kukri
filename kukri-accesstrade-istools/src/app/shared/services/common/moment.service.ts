@@ -255,6 +255,12 @@ export class MomentService {
         return momentTz.tz( date, zoneId ).add( duration, 'days' );
     }
 
+    /**
+     * Returns formatted date with type 'moment.Moment'.
+     * @param {string} date - the raw date parameter
+     * @param {zoneId} zoneId - zoneId of the country
+     * @return formatted date with type 'moment.Moment'.
+     */
     changeDateFormatFor( dateToBeConverted: string, zoneId: string ): string {
         return momentTz.tz( dateToBeConverted, zoneId ).format( 'YYYY-MM-DDTHH:mm:ssZZ' );
     }
