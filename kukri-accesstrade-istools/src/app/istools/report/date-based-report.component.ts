@@ -14,7 +14,8 @@ import {
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    SiteService
+    SiteService,
+    EmailService
 } from '../../shared/services';
 
 export abstract class DateBasedReportComponent<M, C extends ReportConditions> extends BaseReportComponent<M, C> {
@@ -37,8 +38,9 @@ export abstract class DateBasedReportComponent<M, C extends ReportConditions> ex
         protected categoryService: CategoryService,
         protected checkboxService: CheckboxService,
         protected publisherAgencyService: PublisherAgencyService,
-        protected countryService: CountryService ) {
-        super( localizationService, fileService, merchantAccountService, publisherAccountService, campaignService, siteService, reportService, googleChartsService, categoryService, checkboxService, publisherAgencyService, countryService );
+        protected countryService: CountryService,
+        protected emailService: EmailService) {
+        super( localizationService, fileService, merchantAccountService, publisherAccountService, campaignService, siteService, reportService, googleChartsService, categoryService, checkboxService, publisherAgencyService, countryService, emailService);
     }
 
     initDateRangePicker( fromDate: string, toDate: string, dailyReportMaxDays: number ): void {
