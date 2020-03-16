@@ -1,7 +1,5 @@
 import { Pipe, PipeTransform, Injectable } from '@angular/core';
-/**
- * Truncate string with limit.
- */
+
 @Pipe( { name: 'truncatePipe' })
 @Injectable()
 export class TruncatePipe implements PipeTransform {
