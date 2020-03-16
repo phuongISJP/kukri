@@ -1,3 +1,7 @@
 .top-header .header-dropdown li a i.selected {
     color: var(--color-selected-menu);
 }
+
+.badge-danger{
+  background-color: #ff4c3b !important;
+}

@@ -7,7 +7,6 @@ import {
     MomentService
 } from '../../../shared/services';
 import { Router } from '@angular/router';
-import { Location } from '@angular/common';
 
 @Component( {
     selector: 'app-payment-report',
@@ -40,16 +39,11 @@ export class PaymentReportComponent {
         new RewardReport( 'Dec 2020', 'Transaction Id 12', '$200.00', 'paid' ),];
 
 
-    public constructor( private location: Location, private router: Router,
-        private momentService: MomentService ) {
+    public constructor(private router: Router, private momentService: MomentService ) {
     }
 
     ngOnInit() {
         this.loadReport();
-    }
-
-    public back() {
-        this.location.back();
     }
 
     getReportData(): RewardReport[] {

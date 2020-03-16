@@ -1,0 +1,42 @@
+.bank-account-side-form {
+  background-color: #f7f7f9;
+  width: 100%;
+}
+
+.button-container {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: white;
+  justify-content: space-around;
+}
+
+.pb-60 {
+  padding-bottom: 60px;
+}
+
+.card {
+  border: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.max-width-720 {
+  max-width: 720px;
+  margin: auto;
+}
+
+.width-100 {
+  width: 100%;
+}
+
+.border-none {
+    border: none;
+}
+
+.edit-button {
+  background-color: #ff4c3b !important;
+  border: none;
+  border-radius: 5px;
+}
