@@ -27,15 +27,19 @@ export class BankAccountEditorComponent {
     selectedBank: Item<string> = new Item<string>();
     bankAccountTypeSelector: Item<number>[] = bankAccountTypes;
     selectedBankAccountType: Item<string> = new Item<string>();
+    isSelectedBankAccount: boolean = true;
+    isSelectedBankAccountType: boolean = true;
 
     constructor() { }
 
     onBankChanged( selectedBank: Item<string> ) {
         this.selectedBank = selectedBank;
+        this.isSelectedBankAccount = false
     }
 
     onBankAccountTypeChanged( selectedBankAccountType: Item<string> ) {
         this.selectedBankAccountType = selectedBankAccountType;
+        this.isSelectedBankAccountType = false;
     }
 
 }

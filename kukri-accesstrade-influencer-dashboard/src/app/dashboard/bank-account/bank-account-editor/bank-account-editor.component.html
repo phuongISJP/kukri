@@ -7,6 +7,7 @@
           <div class="col-12 mb-3">
              <i class="text-danger"> * </i><label class="control-label">{{"Bank Name" | translate}}:</label>
              <single-selector name="bank" [selectedItem]="selectedBank" [items]="bankSelector" (onItemChanged)="onBankChanged($event)"></single-selector>
+             <p *ngIf="isSelectedBankAccount" class="text-danger text-right font-14 font-weight-400">{{"Required" | translate}}</p>
           </div>
           <div class="col-12 mb-3">
              <i class="text-danger"> * </i><label>{{ 'Branch Name' | translate }}:</label>
@@ -16,6 +17,7 @@
           <div class="col-12 mb-3">
              <i class="text-danger"> * </i><label class="control-label">{{"Account Type" | translate}}:</label>
              <single-selector name="bankType" [selectedItem]="selectedBankAccountType" [items]="bankAccountTypeSelector" (onItemChanged)="onBankAccountTypeChanged($event)"></single-selector>
+             <p *ngIf="isSelectedBankAccountType" class="text-danger text-right font-14 font-weight-400">{{"Required" | translate}}</p>
           </div>
           <div class="col-12 mb-3">
              <i class="text-danger"> * </i><label>{{ 'Account Holder Name' | translate }}:</label>
@@ -32,9 +34,9 @@
     </div>
     <div class="button-container">
       <button type="button"
-        class="btn btn-outline text-transform-none button-item border-radius-5 mr-2">{{ 'Cancel' | translate }}</button>
+        class="btn btn-outline text-transform-none button-item border-radius-5 mr-2 text-danger">{{ 'Cancel' | translate }}</button>
       <button type="button"
-        class="btn btn-solid text-transform-none button-item button-item border-radius-5 ml-2">{{ 'Update' | translate }}</button>
+        class="btn btn-solid text-transform-none button-item button-item border-radius-5 ml-2 border-none">{{ 'Update' | translate }}</button>
     </div>
   </div>
 </div>

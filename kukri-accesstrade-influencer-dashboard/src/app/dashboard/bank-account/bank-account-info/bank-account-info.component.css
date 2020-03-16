@@ -33,3 +33,8 @@ td {
   background-size: 720px;
   max-width: 720px;
 }
+
+.bank-account-side-form {
+  padding-top: 15px !important;
+  padding-bottom: 15px !important;
+}
