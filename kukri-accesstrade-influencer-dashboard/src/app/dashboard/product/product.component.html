@@ -17,19 +17,19 @@
 			<h4 class="font-weight-bold mb-0">{{productDetails.name}}</h4>
 			<h5 class="mb-0">{{productDetails.price | price:productDetails.countryCode}}</h5>
 			<div *ngFor="let reward of productDetails.rewards">
-			<h5 class="text-danger mb-15">{{reward.price | price:productDetails.countryCode:reward.customerType}} Reward ({{reward.rate | percent}})</h5>
+			    <h5 class="text-danger mb-15">{{reward.price | price:productDetails.countryCode:reward.customerType}} Reward ({{reward.rate | percent}})</h5>
 			</div>
 			<h6 class="text-secondary text-transform-none" [innerHtml]="productDetails.description"></h6>
 		</div>
 	</div>
 </div>
-<div class="bg-white product-footer py-2">
+<div class="bg-white product-footer pd-15">
     <div class="product-button-area">
       <button type="button"
-        class="product-buttons btn btn-solid text-transform-none product-button-item ml-3 mr-2" (click)="applyCampaign">Buy
+        class="product-buttons btn btn-solid text-transform-none product-button-item mr-2" (click)="applyCampaign">Buy
         to earn</button>
       <button type="button" [shareButton]="'facebook'" [url]="productDetails.landingUrl"
-        class="product-buttons btn btn-solid text-transform-none product-button-item mr-3 ml-2 product-button-background px-0">
+        class="product-buttons btn btn-solid text-transform-none product-button-item ml-2 product-button-background px-0">
         Share to earn
       </button>
     </div>

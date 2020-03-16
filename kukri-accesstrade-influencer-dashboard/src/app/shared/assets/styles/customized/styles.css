@@ -53,23 +53,6 @@
     }
 }
 
-.product-header {
-    height: 3rem;
-    z-index: 999;
-}
-
-.product-content {
-    margin-top: 3rem;
-}
-
-.product-footer {
-    height: 4rem;
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    background-color: #f5f5f5;
-}
-
 .missing-image {
     opacity: 0.5;
 }
