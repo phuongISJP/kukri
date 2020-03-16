@@ -1,7 +1,7 @@
-import { periodBase, notSelectedItem } from '../../../constants/reports';
-import { Checkbox } from '../../../models';
+import { notSelectedItem } from '../../../constants/reports';
 
 export class ConversionReportConditionsForDownload {
+
     public fromDate: string;
     public toDate: string;
     public periodBase: string;

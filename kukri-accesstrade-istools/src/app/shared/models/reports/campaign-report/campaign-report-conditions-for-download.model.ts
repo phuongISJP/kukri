@@ -1,7 +1,5 @@
-import { periodBase } from '../../../constants/reports';
-import { Checkbox } from '../../../../shared';
-
 export class CampaignReportConditionsForDownload {
+
     public fromDate: string;
     public toDate: string;
     public publisherIds: string[];

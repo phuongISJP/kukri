@@ -258,7 +258,7 @@ export class MomentService {
     /**
      * Returns formatted date with type 'moment.Moment'.
      * @param {string} date - the raw date parameter
-     * @param {zoneId} zoneId - zoneId of the country
+     * @param {string} zoneId - zoneId of the country
      * @return formatted date with type 'moment.Moment'.
      */
     changeDateFormatFor( dateToBeConverted: string, zoneId: string ): string {
