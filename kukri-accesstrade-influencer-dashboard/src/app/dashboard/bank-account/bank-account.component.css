@@ -15,11 +15,7 @@
 }
 
 .card {
-    border: none;
-}
-
-.card-body {
-    padding: 1rem;
+  border: none;
 }
 
 ::-webkit-scrollbar {

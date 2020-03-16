@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { BankAccount, Item } from '../../../shared/models';
 import { bankAccountTypes } from '../../../shared/constants';
 import { slideInOutAnimation } from '../../../shared/animations/index';
+import { Location } from '@angular/common';
 
 @Component( {
     templateUrl: 'bank-account-editor.component.html',
@@ -30,7 +31,7 @@ export class BankAccountEditorComponent {
     isSelectedBankAccount: boolean = true;
     isSelectedBankAccountType: boolean = true;
 
-    constructor() { }
+    constructor(private location: Location) { }
 
     onBankChanged( selectedBank: Item<string> ) {
         this.selectedBank = selectedBank;
@@ -42,4 +43,7 @@ export class BankAccountEditorComponent {
         this.isSelectedBankAccountType = false;
     }
 
+    public back() {
+        this.location.back();
+    }
 }

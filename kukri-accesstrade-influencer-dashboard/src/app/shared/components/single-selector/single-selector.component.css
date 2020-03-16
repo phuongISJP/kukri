@@ -18,3 +18,10 @@
   border-top: 0;
   overflow-x: hidden;
 }
+
+.dropdown-select-button  {
+  border: 1px solid transparent;
+  padding: 6px 15px;
+  border-color: #e0e0e0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
+}

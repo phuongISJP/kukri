@@ -1,42 +1,42 @@
-<div class=" flex-center-display">
+<div class="flex-center-display" >
   <div class="scroll-page">
     <page-title [title]="'Bank Account'"></page-title>
     <div class="container-fluid bank-account-side-form">
       <div class="card">
-        <div class="card-body">
+        <div class="card-body text-left">
           <div class="col-12 mb-3">
-             <i class="text-danger"> * </i><label class="control-label">{{"Bank Name" | translate}}:</label>
+             <i class="text-danger"> * </i><label class="control-label">{{"Bank Name" | translate}}</label>
              <single-selector name="bank" [selectedItem]="selectedBank" [items]="bankSelector" (onItemChanged)="onBankChanged($event)"></single-selector>
-             <p *ngIf="isSelectedBankAccount" class="text-danger text-right font-14 font-weight-400">{{"Required" | translate}}</p>
+             <p *ngIf="isSelectedBankAccount" class="required-text">{{"Required" | translate}}</p>
           </div>
           <div class="col-12 mb-3">
-             <i class="text-danger"> * </i><label>{{ 'Branch Name' | translate }}:</label>
+             <i class="text-danger"> * </i><label>{{ 'Branch Name' | translate }}</label>
              <input type="text" class="form-control border-radius-5 height-input-text" name="branchName" [(ngModel)]="bankAccount.branchName" #branchName="ngModel" required>
-             <p *ngIf="branchName.errors?.required" class="text-danger text-right font-14 font-weight-400">{{"Required" | translate}}</p>
+             <p *ngIf="branchName.errors?.required" class="required-text">{{"Required" | translate}}</p>
           </div>
           <div class="col-12 mb-3">
-             <i class="text-danger"> * </i><label class="control-label">{{"Account Type" | translate}}:</label>
+             <i class="text-danger"> * </i><label class="control-label">{{"Account Type" | translate}}</label>
              <single-selector name="bankType" [selectedItem]="selectedBankAccountType" [items]="bankAccountTypeSelector" (onItemChanged)="onBankAccountTypeChanged($event)"></single-selector>
-             <p *ngIf="isSelectedBankAccountType" class="text-danger text-right font-14 font-weight-400">{{"Required" | translate}}</p>
+             <p *ngIf="isSelectedBankAccountType" class="required-text">{{"Required" | translate}}</p>
           </div>
           <div class="col-12 mb-3">
-             <i class="text-danger"> * </i><label>{{ 'Account Holder Name' | translate }}:</label>
+             <i class="text-danger"> * </i><label>{{ 'Account Holder Name' | translate }}</label>
              <input type="text" class="form-control border-radius-5 height-input-text" name="accountHolderName" [(ngModel)]="bankAccount.accountHolderName" #accountHolderName="ngModel" required>
-             <p *ngIf="accountHolderName.errors?.required" class="text-danger text-right font-14 font-weight-400">{{"Required" | translate}}</p>
+             <p *ngIf="accountHolderName.errors?.required" class="required-text">{{"Required" | translate}}</p>
           </div>
           <div class="col-12 mb-3">
-            <i class="text-danger"> * </i><label>{{ 'Account Number' | translate }}:</label>
+            <i class="text-danger"> * </i><label>{{ 'Account Number' | translate }}</label>
             <input type="text" class="form-control border-radius-5 height-input-text" name="accountNumber" [(ngModel)]="bankAccount.accountNumber" #accountNumber="ngModel" required>
-            <p *ngIf="accountNumber.errors?.required" class="text-danger text-right font-14 font-weight-400">{{"Required" | translate}}</p>
+            <p *ngIf="accountNumber.errors?.required" class="required-text">{{"Required" | translate}}</p>
           </div>
         </div>
       </div>
     </div>
     <div class="button-container">
       <button type="button"
-        class="btn btn-outline text-transform-none button-item border-radius-5 mr-2 text-danger">{{ 'Cancel' | translate }}</button>
+        class="btn btn-outline text-transform-none button-item border-radius-5 mr-2 text-danger" (click)="back()">{{ 'Cancel' | translate }}</button>
       <button type="button"
-        class="btn btn-solid text-transform-none button-item button-item border-radius-5 ml-2 border-none">{{ 'Update' | translate }}</button>
+        class="btn btn-solid text-transform-none button-item button-item border-radius-5 ml-2 border-none" (click)="back()">{{ 'Update' | translate }}</button>
     </div>
   </div>
 </div>

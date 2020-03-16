@@ -19,3 +19,7 @@
 .btn-outline{ 
     padding: 7px 15px !important;
 }
+
+.card-body {
+    padding: 0 1rem;
+}
