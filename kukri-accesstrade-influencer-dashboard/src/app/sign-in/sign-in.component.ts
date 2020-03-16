@@ -4,10 +4,11 @@ import { Router } from '@angular/router';
 import {
     countryCodes,
     documentUrl,
+    localStorageName,
     socialNetworkType
 } from '../shared/constants';
-import { SignIn } from '../shared/models';
-import { AuthService as AccessTradeAushService, JwtService } from '../shared/services';
+import { InfluencerUser } from '../shared/models';
+import { AuthService as AccessTradeAuthService, JwtService } from '../shared/services';
 import { NgbModalRef, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import { env } from '../../environments/environment'
 
@@ -35,13 +36,18 @@ export class SignInComponent implements OnInit {
     };
 
     constructor( private authService: AuthService,
-        private accessTradeAushService: AccessTradeAushService,
+        private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
         private router: Router) {
     }
 
     ngOnInit() {
         this.signOut();
+        this.saveCountryCode();
+    }
+
+    saveCountryCode() {
+        localStorage.setItem( localStorageName.countryCode, countryCodes.malaysia );
     }
 
     signInWithFacebook() {
@@ -50,7 +56,7 @@ export class SignInComponent implements OnInit {
             this.isLoggedIn = ( this.socialUser != null );
             if ( this.isLoggedIn ) {
                 this.photoUrl = socialUser.photoUrl;
-                this.accessTradeAushService.authenticateOauth( this.createSignIn() ).subscribe(
+                this.accessTradeAuthService.authenticateOauth( this.createInfluencerUser() ).subscribe(
                     success => {
                         this.jwtService.loadAuthInfo();
                         this.router.navigate( ['/dashboard'] );
@@ -70,19 +76,19 @@ export class SignInComponent implements OnInit {
         this.isLoggedIn = false;
         this.socialUser = new SocialUser;
         this.authService.signOut();
-        this.accessTradeAushService.signOut();
+        this.accessTradeAuthService.signOut();
     }
 
-    createSignIn(): any {
-        const signIn: SignIn = new SignIn();
-        signIn.countryCode = this.countryCode;
-        signIn.socialNetworkType = socialNetworkType.facebook;
-        signIn.socialNetworkId = this.socialUser.id;
-        signIn.socialNetworAuthToken = this.socialUser.authToken;
-        signIn.firstName = this.socialUser.firstName;
-        signIn.lastName = this.socialUser.lastName;
-        signIn.email = this.socialUser.email;
-        return signIn;
+    createInfluencerUser(): any {
+        const influencerUser: InfluencerUser = new InfluencerUser();
+        influencerUser.countryCode = this.countryCode;
+        influencerUser.socialNetworkType = socialNetworkType.facebook;
+        influencerUser.socialNetworkId = this.socialUser.id;
+        influencerUser.socialNetworkAuthToken = this.socialUser.authToken;
+        influencerUser.firstName = this.socialUser.firstName;
+        influencerUser.lastName = this.socialUser.lastName;
+        influencerUser.email = this.socialUser.email;
+        return influencerUser;
     }
 
     get termsOfServiceUrl(): string {

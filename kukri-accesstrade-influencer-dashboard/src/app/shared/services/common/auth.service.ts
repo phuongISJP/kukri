@@ -4,7 +4,7 @@ import { Observable, throwError } from 'rxjs';
 import { catchError, map, mergeMap } from 'rxjs/operators';
 import { env } from '../../../../environments/environment';
 import { apiRequestHeader, localStorageName } from '../../constants';
-import { SignIn } from '../../models';
+import { InfluencerUser } from '../../models';
 import { ApiService } from './api.service';
 import { StringService } from './string.service';
 
@@ -37,14 +37,14 @@ export class AuthService {
             'Content-Type': apiRequestHeader.contentType
         });
 
-        return this.http.get( env.apiUrls['MY'] + `/auth/${id}`, { headers: headers }).pipe(
+        return this.http.get( env.apiUrls[localStorage.getItem( localStorageName.countryCode )] + `/auth/${id}`, { headers: headers }).pipe(
             map( this.saveAuthInfo ),
             catchError( this.handleError )
         );
     }
 
-    authenticateOauth( signIn: SignIn ): Observable<any> {
-        return this.apiService.postDataAndExtractDataWithoutJwt( '/publishers/auth/oAuth', signIn ).pipe(
+    authenticateOauth( influencerUser: InfluencerUser ): Observable<any> {
+        return this.apiService.postDataAndExtractDataWithoutJwt( '/publishers/auth/oauth', influencerUser ).pipe(
                 map ( this.saveAuthInfo ),
                 catchError( this.handleError )
         );

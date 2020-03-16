@@ -1,1 +1,1 @@
-export * from './sign-in.model';
+export * from './influencer-user.model';

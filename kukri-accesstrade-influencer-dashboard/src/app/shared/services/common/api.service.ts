@@ -7,7 +7,7 @@ import {
 import { Router } from '@angular/router';
 import { Observable, throwError } from 'rxjs';
 import { mergeMap, map, catchError } from 'rxjs/operators';
-import { apiRequestHeader } from '../../constants';
+import { apiRequestHeader, localStorageName } from '../../constants';
 import { env } from '../../../../environments/environment';
 import { JwtService } from "./jwt.service";
 import { ErrorLogService } from "../logs/error-log.service";
@@ -283,7 +283,7 @@ export class ApiService {
      * Made public for testing.
      */
     getBaseApiUrl(): string {
-        return env.apiUrls['MY'];
+        return env.apiUrls[localStorage.getItem( localStorageName.countryCode )];
     }
 
     /**

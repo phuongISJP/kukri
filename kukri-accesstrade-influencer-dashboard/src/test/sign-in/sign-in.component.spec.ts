@@ -3,7 +3,7 @@ import { SignInComponent } from '../../app/sign-in/sign-in.component';
 import { Router } from '@angular/router';
 import { AuthService, FacebookLoginProvider, SocialUser } from 'angularx-social-login';
 import { socialNetworkType } from '../../app/shared/constants';
-import { SignIn } from '../../app/shared/models';
+import { InfluencerUser } from '../../app/shared/models';
 import { AuthService as AccessTradeAushService, JwtService } from '../../app/shared/services';
 import { Observable, of } from 'rxjs';
 
@@ -22,7 +22,7 @@ class MockAuthService {
 }
 
 class MockAccessTradeAushService {
-    authenticateOauth( signIn: SignIn ): Observable<any>{
+    authenticateOauth( influencerUser: InfluencerUser ): Observable<any>{
         return null;
     };
     signOut(): void {
@@ -65,12 +65,14 @@ describe('SignInComponent Test', () => {
     it( 'Method ngOnInit SHOULD call signOut method WHEN called', () => {
         // given
         spyOn( underTest, 'signOut' ).and.stub();
+        spyOn( underTest, 'saveCountryCode' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.signOut ).toHaveBeenCalled();
+        expect( underTest.saveCountryCode ).toHaveBeenCalled();
     } );
 
 
@@ -79,9 +81,9 @@ describe('SignInComponent Test', () => {
         const socialUser = new SocialUser();
         const photoUrl = 'photoUrl';
         socialUser.photoUrl = photoUrl;
-        const signIn = new SignIn();
+        const influencerUser = new InfluencerUser();
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve(socialUser) );
-        spyOn( underTest, 'createSignIn' ).and.returnValue( signIn );
+        spyOn( underTest, 'createInfluencerUser' ).and.returnValue( influencerUser );
         spyOn( mockAccessTradeAushService, 'authenticateOauth' ).and.returnValue( Observable.of( '' ) );
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
 
@@ -94,7 +96,7 @@ describe('SignInComponent Test', () => {
         expect( underTest.socialUser ).toEqual( socialUser );
         expect( underTest.isLoggedIn ).toBeTruthy();
         expect( underTest.photoUrl ).toEqual( photoUrl );
-        expect( mockAccessTradeAushService.authenticateOauth ).toHaveBeenCalledWith( signIn );
+        expect( mockAccessTradeAushService.authenticateOauth ).toHaveBeenCalledWith( influencerUser );
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'] );
     } ));
@@ -103,7 +105,7 @@ describe('SignInComponent Test', () => {
         // given
         const socialUser = null;
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve(socialUser) );
-        spyOn( underTest, 'createSignIn' ).and.stub();
+        spyOn( underTest, 'createInfluencerUser' ).and.stub();
         spyOn( mockAccessTradeAushService, 'authenticateOauth' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
 
@@ -125,9 +127,9 @@ describe('SignInComponent Test', () => {
         const socialUser = new SocialUser();
         const photoUrl = 'photoUrl';
         socialUser.photoUrl = photoUrl;
-        const signIn = new SignIn();
+        const influencerUser = new InfluencerUser();
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve(socialUser) );
-        spyOn( underTest, 'createSignIn' ).and.returnValue( signIn );
+        spyOn( underTest, 'createInfluencerUser' ).and.returnValue( influencerUser );
         spyOn( mockAccessTradeAushService, 'authenticateOauth' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
 
@@ -140,7 +142,7 @@ describe('SignInComponent Test', () => {
         expect( underTest.socialUser ).toEqual( null );
         expect( underTest.isLoggedIn ).toBeFalsy();
         expect( underTest.photoUrl ).toEqual( photoUrl );
-        expect( mockAccessTradeAushService.authenticateOauth ).toHaveBeenCalledWith( signIn );
+        expect( mockAccessTradeAushService.authenticateOauth ).toHaveBeenCalledWith( influencerUser );
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
         expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
     } ));
@@ -160,7 +162,7 @@ describe('SignInComponent Test', () => {
         expect( mockAccessTradeAushService.signOut ).toHaveBeenCalled();
     } );
 
-    it( 'Method createSignIn SHOULD return correct signIn WHEN called', () => {
+    it( 'Method createInfluencerUser SHOULD return correct influencer user WHEN called', () => {
         // given
         underTest.socialUser = new SocialUser();
         underTest.socialUser.id  = "socialNetworkId";
@@ -170,13 +172,13 @@ describe('SignInComponent Test', () => {
         underTest.socialUser.email = "test@test.com";
 
         // when
-        const actual = underTest.createSignIn();
+        const actual = underTest.createInfluencerUser();
 
         // then
         expect( actual.countryCode ).toEqual( underTest.countryCode );
         expect( actual.socialNetworkType ).toEqual( socialNetworkType.facebook );
         expect( actual.socialNetworkId ).toEqual( underTest.socialUser.id  );
-        expect( actual.socialNetworAuthToken ).toEqual( underTest.socialUser.authToken );
+        expect( actual.socialNetworkAuthToken ).toEqual( underTest.socialUser.authToken );
         expect( actual.firstName ).toEqual( underTest.socialUser.firstName );
         expect( actual.lastName ).toEqual( underTest.socialUser.lastName );
         expect( actual.email ).toEqual( underTest.socialUser.email );

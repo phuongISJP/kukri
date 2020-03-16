@@ -1,9 +1,9 @@
-export class SignIn {
+export class InfluencerUser {
 
   public countryCode: string = '';
   public socialNetworkType: string = '';
   public socialNetworkId: string = '';
-  public socialNetworAuthToken: string = '';
+  public socialNetworkAuthToken: string = '';
   public firstName: string = '';
   public lastName: string = '';
   public email: string = '';

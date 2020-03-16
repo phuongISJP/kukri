@@ -7,5 +7,5 @@ export module localStorageName {
     export const zoneId: string = 'zoneId';
     export const currentSiteId: string = 'currentSiteId';
     export const isAppRunning: string = 'isAppRunning';
-    export const countryCode: string = '';
+    export const countryCode: string = 'countryCode';
 };

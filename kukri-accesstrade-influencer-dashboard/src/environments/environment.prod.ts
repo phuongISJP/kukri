@@ -2,14 +2,14 @@ import { availableLanguages } from "../app/shared/constants/common";
 
 export module env {
     export const isProduction: boolean = true;
-    export const apiUrl: string = 'https://gurkha.accesstrade.co.id';
-    export const countryCode: string = 'ID';
     export const availableLanguagesByCountry = {
+        VN: availableLanguages,
+        TH: availableLanguages,
         ID: availableLanguages,
         SG: availableLanguages,
         MY: availableLanguages.filter( language => language.name != 'id' )
     };
     export const apiUrls = {
-            MY : 'https://gurkha.accesstrade.co.id',
+            MY : 'https://gurkha.accesstrade.global'
     };
 }
