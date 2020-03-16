@@ -46,7 +46,7 @@ describe('ProductSearchComponent', () => {
         expect( mockLocation.back ).toHaveBeenCalledWith();
         } );
 
-    it( 'Method onSubmit SHOULD navigate to search page WHEN validation is successful', () => {
+    it( 'Method onSubmit SHOULD navigate to search result page WHEN validation is successful', () => {
         // given
         underTest.query = 'searchkey';
         spyOn( underTest, 'validateQuery' ).and.returnValue( true );
@@ -55,7 +55,7 @@ describe('ProductSearchComponent', () => {
         underTest.onSubmit();
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith(  [ '/dashboard' ], Object({ queryParams: Object({ query: 'searchkey' }) }) );
+        expect( mockRouter.navigate ).toHaveBeenCalledWith(  [ '/dashboard/product-result' ], Object({ queryParams: Object({ query: 'searchkey' }) }) );
     } );
 
     it( 'Method onSubmit SHOULD do nothing WHEN validation is failed', () => {
