@@ -8,6 +8,10 @@
   padding-left: 10px;
 }
 
+.sorting-area a.text-danger:hover, a.text-danger:focus {
+    color: #ff4c3b !important;
+}
+
 .sorting-area .text-danger {
   font-weight: bold;
 }
