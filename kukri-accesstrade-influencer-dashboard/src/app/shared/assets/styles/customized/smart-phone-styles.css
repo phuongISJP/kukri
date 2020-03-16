@@ -66,6 +66,19 @@
 
   .title-header {
     height: 4rem;
-    z-index: 999
+    z-index: 999;
+  }
+
+  .product-image-container {
+      width: 145px;
+      height: 145px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+
+  .product-image-container .missing-image {
+      width: auto;
   }
 }

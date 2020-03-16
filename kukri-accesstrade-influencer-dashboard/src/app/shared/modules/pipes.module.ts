@@ -4,6 +4,7 @@ import {
     ThousandsSeparatorPipe,
     RewardColorPipe,
     RewardDisplayPipe,
+    TruncatePipe
 } from '../pipes';
 
 @NgModule( {
@@ -11,11 +12,13 @@ import {
         ThousandsSeparatorPipe,
         RewardColorPipe,
         RewardDisplayPipe,
+        TruncatePipe
     ],
     exports: [
         ThousandsSeparatorPipe,
         RewardColorPipe,
         RewardDisplayPipe,
+        TruncatePipe
     ]
 })
 

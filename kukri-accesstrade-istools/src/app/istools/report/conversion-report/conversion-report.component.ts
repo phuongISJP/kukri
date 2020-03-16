@@ -22,7 +22,8 @@ import {
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    SiteService
+    SiteService,
+    EmailService
 } from '../../../shared/services';
 import {
     Checkbox,
@@ -39,8 +40,8 @@ import { BaseReport } from '../../../shared/models';
     templateUrl: './conversion-report.component.html'
 })
 export class ConversionReportComponent extends DateBasedReportComponent<ConversionReportItem, ConversionReportConditions> {
-    deviceTypeNames = deviceTypeNames;
 
+    selectedConversionIndex: string = '';
     currentPageSize: number = 10;
     currentPage: number = 1;
     currentPageData: ConversionReportItem[];
@@ -48,10 +49,9 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     firstText: string = 'First';
     lastText: string = 'Last';
     indexPrefix: string = 'indexPrefix';
-
+    deviceTypeNames = deviceTypeNames;
     deviceTypes: Checkbox[] = [];
-
-    readonly isDirectDownload: boolean = true;
+    email: string;
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -69,11 +69,13 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         protected googleChartsService: GoogleChartsService,
         protected categoryService: CategoryService,
         protected publisherAgencyService: PublisherAgencyService,
-        protected countryService: CountryService ) {
+        protected countryService: CountryService,
+        protected emailService: EmailService
+        ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
             siteService, reportService, googleChartsService, categoryService,
-            checkboxService, publisherAgencyService, countryService );
+            checkboxService, publisherAgencyService, countryService, emailService);
     }
 
     ngOnInit(): void {
@@ -94,21 +96,21 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.conditions = new ConversionReportConditions( fromDate, toDate );
     }
 
-    showReport( isDirectDownload: boolean = false ): void {
-        this.isLoading = true;
+    showReport(): void {
+
+        this.isLoading = false;
         this.isFailed = false;
 
-        this.conditions.selectedCountryCode = this.selectedCountryCode;
-        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
-        this.conditions.selectedDeviceTypes = this.checkboxFilterPipe.transform( this.deviceTypes );
-        this.conditions.selectedMerchants = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
-        this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
-        this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
-        this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
-        
-        this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), () => {
-            this.doNext( isDirectDownload );
-        });
+        this.prepareReportConditions();
+        this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), this.doNext );
+    }
+
+    toggleConversion( targetConversionIndex: string ): void {
+        if ( this.selectedConversionIndex != targetConversionIndex ) {
+            this.selectedConversionIndex = targetConversionIndex;
+        } else {
+            this.selectedConversionIndex = '';
+        }
     }
 
     setTablePageSize( size: number ): void {
@@ -199,12 +201,27 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         return this.conditions;
     }
 
-    doNext = (isDirectDownload: boolean) => {
+    doNext = () => {
         this.totalItems = this.reportItems.length;
-        isDirectDownload ? this.exportConversionReportDataToCSV() : this.setPage( 1 );
+        this.setPage( 1 );
+    }
+
+    downloadReport(): void {
+        this.prepareReportConditions();
+        this.showDownloadConfirmationPopup( this.getConditions() );
     }
 
     resetReportData(): void{
         this.currentPageData = [];
+    }
+
+    prepareReportConditions() {
+        this.conditions.selectedCountryCode = this.selectedCountryCode;
+        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
+        this.conditions.selectedDeviceTypes = this.checkboxFilterPipe.transform( this.deviceTypes );
+        this.conditions.selectedMerchants = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
+        this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
+        this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
+        this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
     }
 }
