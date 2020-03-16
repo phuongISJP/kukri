@@ -56,7 +56,7 @@ export class SignInComponent implements OnInit {
             this.isLoggedIn = ( this.socialUser != null );
             if ( this.isLoggedIn ) {
                 this.photoUrl = socialUser.photoUrl;
-                this.accessTradeAuthService.authenticateOauth( this.createInfluencerUser() ).subscribe(
+                this.accessTradeAuthService.authenticateOauth( this.createFacebookUser() ).subscribe(
                     success => {
                         this.jwtService.loadAuthInfo();
                         this.router.navigate( ['/dashboard'] );
@@ -79,7 +79,7 @@ export class SignInComponent implements OnInit {
         this.accessTradeAuthService.signOut();
     }
 
-    createInfluencerUser(): any {
+    createFacebookUser(): any {
         const influencerUser: InfluencerUser = new InfluencerUser();
         influencerUser.countryCode = this.countryCode;
         influencerUser.socialNetworkType = socialNetworkType.facebook;
