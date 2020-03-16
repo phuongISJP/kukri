@@ -33,7 +33,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
 
     ngOnInit() {
         this.route.params.subscribe( params => {
-            this.productId = params['productId'];
+            this.productId = params.productId;
             this.productService.findProductDetails(this.siteId, this.productId).subscribe( (res : ProductDetails) => {
                 this.productDetails = res;
             },
