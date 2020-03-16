@@ -55,4 +55,5 @@
 
 .missing-image {
     opacity: 0.5;
+    width: auto !important;
 }
