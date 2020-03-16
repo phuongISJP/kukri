@@ -1,8 +1,8 @@
-export class Item {
-    value: number | string | boolean;
+export class Item<T> {
+    value: T;
     name: string;
 
-    constructor( name?: string, value?: number | string | boolean ) {
+    constructor( name?: string, value?: T ) {
         this.name = name;
         this.value = value;
     }
