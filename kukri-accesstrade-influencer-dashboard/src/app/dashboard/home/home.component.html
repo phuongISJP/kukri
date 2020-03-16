@@ -7,7 +7,7 @@
           <form (ngSubmit)="onSubmit()">
             <div class="input-group">
               <input name="query" type="text" class="form-control"
-                placeholder="Search, share & get paid by the orders" style="font-size: 12px; text-align: center;">
+                placeholder="Search products & share to earn by sales" style="font-size: 12px; text-align: center;" (click)="openSearch()">
               <div class="input-group-append">
                 <button type="submit" class="btn">
                   <i class="ti-search"></i>
@@ -72,6 +72,10 @@
       <span style="font-size: 25px; font-weight: 700;">{{ 'Academy' | translate }}</span>
       <div class="under-line bg-light-red"></div>
     </div>
+  </div>
+  <div class="text-right pb-1" style="font-size: 16px; font-weight: 600;">
+    <a class="text-secondary see-more-link py-sm-3">See more</a>
+    <a class="ti-angle-right text-secondary see-more-link"></a>
   </div>
 
   <!-- <ngx-slick-carousel class="carousel" #slickModal="slick-carousel"

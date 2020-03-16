@@ -1,3 +1,4 @@
+import { fadeInOutAnimation } from '../../shared/animations/index';
 import { Component } from '@angular/core';
 import { BaseComponent } from '../../shared/components/base.component'
 import { Router, Scroll } from '@angular/router';
@@ -5,7 +6,9 @@ import { ViewportScroller } from '@angular/common';
 import { filter } from 'rxjs/operators';
 @Component( {
     templateUrl: 'home.component.html',
-    styleUrls: ['./home.component.css']
+    styleUrls: ['./home.component.css'],
+    animations: [fadeInOutAnimation],
+    host: { '[@fadeInOutAnimation]': '' }
 })
 
 export class HomeComponent extends BaseComponent {
@@ -25,19 +28,21 @@ export class HomeComponent extends BaseComponent {
     public blogSlideConfig: any = {
         infinite: true,
         speed: 300,
-        slidesToShow: 2,
+        slidesToShow: 1,
         slidesToScroll: 1,
+        centerMode: true,
+        centerPadding: '20%',
         responsive: [{
             breakpoint: 1200,
             settings: {
-                slidesToShow: 2,
-                slidesToScroll: 2
+                slidesToShow: 1,
+                slidesToScroll: 1
             }
         },
         {
             breakpoint: 480,
             settings: {
-                slidesToShow: 2,
+                slidesToShow: 1,
                 slidesToScroll: 1
             }
         }
@@ -65,4 +70,8 @@ export class HomeComponent extends BaseComponent {
             title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
             by: 'John Dio'
         }]
+
+    public openSearch() {
+        this.router.navigate( ['/dashboard/product-search'] );
+    }
 }
