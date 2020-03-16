@@ -24,6 +24,31 @@ export const domainExtensionByCountryCode: Item[] = [
     { name: "my", value: ".global" }
 ];
 
+export const currencyCodeByCountryCode: Item[] = [
+    { name: "my", value: "RM" },
+    { name: "id", value: "Rp" },
+    { name: "sg", value: "$" },
+    { name: "th", value: "฿" },
+    { name: "vn", value: "₫" }
+];
+
+export const decimalFormatByCountryCode: Item[] = [
+    { name: "my", value: "1.2-2" },
+    { name: "id", value: "1.0-0" },
+    { name: "sg", value: "1.2-2" },
+    { name: "th-true", value: "1.2-2" },
+    { name: "th-false", value: "1.0-0" },
+    { name: "vn", value: "1.0-0" }
+];
+
+export const isDecimalCheckByCountryCode: Item[] = [
+    { name: "my", value: false },
+    { name: "id", value: false },
+    { name: "sg", value: false },
+    { name: "th", value: true },
+    { name: "vn", value: false }
+];
+
 export const languageCodeSeparator: string = '-';
 
 export module countryCodes {

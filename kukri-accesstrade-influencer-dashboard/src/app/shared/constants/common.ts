@@ -16,6 +16,7 @@ export const defaultLanguageByCountryCode: Item[] = [
     { name: "sg", value: "en" },
     { name: "my", value: "en" }
 ];
+
 export const languageCodeSeparator: string = '-';
 
 export module countryCodes {
