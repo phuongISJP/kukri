@@ -18,10 +18,12 @@
 
 .ti-arrow-down-after:after {
   content: "\e62a";
+  font-size: 11px;
 }
 
 .ti-arrow-up-after:after {
   content: "\e627";
+  font-size: 11px;
 }
 
 .product-area {
@@ -35,6 +37,16 @@
 .product-detail {
   padding-top: 10px;
   width: 50%;
+}
+
+.product-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.product-price-reward {
+  font-size: 14px;
+  font-weight: 400;
 }
 
 div.product-detail:nth-child(odd) {
