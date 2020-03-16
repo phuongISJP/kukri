@@ -34,3 +34,9 @@
 .border-none {
     border: none;
 }
+
+.edit-button {
+  background-color: #ff4c3b !important;
+  border: none;
+  border-radius: 5px;
+}

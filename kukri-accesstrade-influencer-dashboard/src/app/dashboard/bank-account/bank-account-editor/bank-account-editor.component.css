@@ -13,15 +13,15 @@
   width: 100%;
   height: 100%;
   max-width: 720px;
-  position:fixed;
-  overflow-y:scroll;
-  overflow-x:hidden;
-}
-
-.btn-outline{ 
-    padding: 7px 15px !important;
+  position:absolute;
+  overflow:auto;
 }
 
 .card-body {
     padding: 0 1rem;
+}
+
+.cancel-button{
+  border: 2px solid #ff4c3b;
+  border-radius: 5px;
 }
