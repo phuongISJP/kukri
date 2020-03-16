@@ -43,4 +43,17 @@
   .hidden-top-header-container .top-search-sm {
     display: none;
   }
+
+  .product-image-container {
+      width: 145px;
+      height: 145px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+
+  .product-image-container .missing-image {
+      width: auto;
+  }
 }

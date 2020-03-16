@@ -5,7 +5,7 @@ import { Location } from '@angular/common';
 @Component( {
     selector: 'app-search',
     templateUrl: './product-search.component.html',
-    styleUrls: ['./product-search.component.css'],
+    styleUrls: ['./search-box.css'],
     animations: [fadeInOutAnimation],
     host: { '[@fadeInOutAnimation]': '' }
 })
@@ -22,7 +22,7 @@ export class ProductSearchComponent {
 
     onSubmit() {
         if ( this.validateQuery() ) {
-            this.router.navigate( ['/dashboard'], { queryParams: { query: this.query.trim() } });
+            this.router.navigate( ['/dashboard/product-result'], { queryParams: { query: this.query.trim() } });
         }
     }
 

@@ -21,6 +21,13 @@ export class CampaignReportConditions {
     public selectedPeriodBase: string;
     public selectedCountryCode: string;
     public publisherAgencyId: number;
+    public siteTypes: string;
+    public siteCategories: string;
+    public campaignTypes: string;
+    public campaignCategories: string;
+    public campaignStatuses: string;
+    public conversionStatuses: string;
+    public countryCode: string;
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;
