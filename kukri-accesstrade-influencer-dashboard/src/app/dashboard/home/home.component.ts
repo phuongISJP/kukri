@@ -6,7 +6,7 @@ import { ViewportScroller } from '@angular/common';
 import { filter } from 'rxjs/operators';
 @Component( {
     templateUrl: 'home.component.html',
-    styleUrls: ['./home.component.css'],
+    styleUrls: ['./home.component.css', '../product-search/search-box.css'],
     animations: [fadeInOutAnimation],
     host: { '[@fadeInOutAnimation]': '' }
 })

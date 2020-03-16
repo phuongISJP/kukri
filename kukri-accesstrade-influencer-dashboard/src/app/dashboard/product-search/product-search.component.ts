@@ -11,7 +11,7 @@ import { Location } from '@angular/common';
 })
 
 export class ProductSearchComponent {
-    @ViewChild('productSearchQuery') private elementRef: ElementRef;
+    @ViewChild('productSearchQuery', {static: false}) private elementRef: ElementRef;
     query: string;
 
     public ngAfterViewInit(): void {
