@@ -1,0 +1,51 @@
+<div class="search-header">
+  <div class="flex-center-display col-md-12">
+    <button class="fb-10-percent col-md-1">
+      <a class="text-dark text-center ti-angle-left font-weight-bold" (click)="back()"></a>
+    </button>
+    <div class="pl-0 pr-20">
+      <div class="d-block" id="cover">
+        <div class="overlay-content">
+          <form (ngSubmit)="onSubmit()">
+            <div class="input-group">
+              <input name="query" type="text" class="form-control" placeholder="Nike" [(ngModel)]="query">
+              <div class="input-group-append">
+                <button type="submit" class="btn">
+                  <i class="ti-search"></i>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sorting-area col-md-12 clearfix">
+  <h6 *ngFor="let sortItem of sortItems">
+    <a class="{{selectedSortKey == sortItem.key ? 'text-danger' : 'text-secondary'}} {{sortItem.order ? sortItem.order : ''}}" (click)="toggleSort(sortItem.key)">
+      {{sortItem.label | translate}}
+    </a>
+  </h6>
+</div>
+<div class="product-area">
+  <div class="col-md-12 clearfix">
+    <div *ngFor="let productRow of products;" class="row">
+      <div *ngFor="let product of productRow;" class="product-detail">
+        <div class="text-center">
+          <div class="product-image-container">
+            <img class="product-detail-img"
+              src="{{ product.imageUrl }}"
+              missingImageResolver
+              alt="Card image cap">
+          </div>
+        </div>
+        <div class="text-left">
+          <div class="product-name">{{product.name | limitToPipe : 10}}</div>
+          <div class="product-price-reward">{{product.price | currency: product.currencyCode}}</div>
+          <div class="text-danger product-price-reward">{{product.reward | currency: product.currencyCode}} Reward ({{product.rewardRate}}%)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
