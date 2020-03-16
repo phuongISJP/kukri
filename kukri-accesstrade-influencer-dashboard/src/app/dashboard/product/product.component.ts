@@ -47,11 +47,18 @@ export class ProductComponent extends BaseComponent implements OnInit {
     applyCampaign() {
         this.showLoader();
         const campaignIds = [this.productDetails.campaignId];
-        this.campaignService.applyCampaigns(this.siteId, campaignIds).subscribe(res => {
+        this.campaignService.applyCampaigns(this.siteId, campaignIds).subscribe( () => {
+            this.hideLoader();
+        },
+        (complete) => {
             this.hideLoader();
         });
     }
 
+    openProductLandingPage() {
+        window.open(this.productDetails.clickUrl);
+    }
+    
     back() {
         this.location.back();
     }
