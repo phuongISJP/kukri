@@ -64,6 +64,11 @@
     display: none;
   }
 
+  .title-header {
+    height: 4rem;
+    z-index: 999;
+  }
+
   .product-image-container {
       width: 145px;
       height: 145px;

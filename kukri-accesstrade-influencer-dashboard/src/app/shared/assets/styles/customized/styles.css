@@ -72,3 +72,14 @@
 .missing-image {
     opacity: 0.5;
 }
+
+.title-header {
+  height: 4rem;
+  z-index: 999
+}
+
+.single-selector .dropdown-toggle::after {
+  position: absolute;
+  top: 46%;
+  right: 15px;
+}
