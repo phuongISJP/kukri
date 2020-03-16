@@ -45,9 +45,8 @@ export class ProductResultComponent implements OnInit {
         const product5: Product = new Product( '', 'Flare Dress', 2410000, 241000, 10, 'Rp' );
         const result = [product1, product2, product3, product4, product5];
 
-        const resultSize = result.length;
         const splitSize = 2;
-        for ( let counter = 0; counter < resultSize; counter += splitSize ) {
+        for ( let counter = 0; counter < result.length; counter += splitSize ) {
             this.products.push( result.slice( counter, counter + splitSize ) );
         }
     }
