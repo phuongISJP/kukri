@@ -140,6 +140,19 @@ describe( 'ProductComponent', () => {
         expect( underTest.hideLoader ).toHaveBeenCalledWith();
     });
 
+    it( 'Method openProductLandingPage SHOULD navigate to landing page WHEN called', () => {
+        // given
+        const productDetails = initProductDetails();
+        underTest.productDetails = productDetails;
+        spyOn( window, 'open' );
+
+        // when
+        underTest.openProductLandingPage();
+
+        // then
+        expect( window.open ).toHaveBeenCalledWith( productDetails.clickUrl );
+    });
+
     function initProductDetails(): ProductDetails {
         const expectedProductDetails = new ProductDetails();
         expectedProductDetails.id = 'product SKU';

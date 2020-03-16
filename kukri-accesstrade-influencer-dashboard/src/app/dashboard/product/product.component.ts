@@ -10,6 +10,7 @@ import { ProductDetails } from '../../shared/models/product-details.model';
 import { LocalStorageService } from '../../shared/services/common';
 import { Router } from '@angular/router';
 import { BaseComponent } from '../../shared/components/base.component'
+
 @Component( {
     selector: 'app-product',
     templateUrl: './product.component.html',
