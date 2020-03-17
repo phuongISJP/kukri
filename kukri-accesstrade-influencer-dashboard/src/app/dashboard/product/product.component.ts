@@ -7,6 +7,7 @@ import { Location } from '@angular/common';
 import { ProductService } from '../../shared/services/product/product.service';
 import { CampaignService } from '../../shared/services/campaign/campaign.service';
 import { ProductDetails } from '../../shared/models/product-details.model';
+import { RewardDetails } from '../../shared/models/reward-details.model';
 import { LocalStorageService } from '../../shared/services/common';
 import { Router } from '@angular/router';
 import { BaseComponent } from '../../shared/components/base.component'
@@ -46,20 +47,19 @@ export class ProductComponent extends BaseComponent implements OnInit {
     }
     
     applyCampaign(isBuyToEarn: boolean) {
-        this.showLoader();
-        const campaignIds = [this.productDetails.campaignId];
-        this.campaignService.applyCampaigns(this.siteId, campaignIds).subscribe( () => {
-            this.hideLoader();
-            if (isBuyToEarn) {
-                window.open(decodeURIComponent(this.productDetails.clickUrl));
-            }
-        },
-        (err) => {
-            this.hideLoader();
-            if (isBuyToEarn) {
-                window.open(decodeURIComponent(this.productDetails.clickUrl));
-            }
-        });
+        const productLandingUrl = decodeURIComponent(this.productDetails.clickUrl);
+        if (this.productDetails.isAffiliated) {
+            window.open(productLandingUrl);
+        } else {
+            this.showLoader();
+            const campaignIds = [this.productDetails.campaignId];
+            this.campaignService.applyCampaigns(this.siteId, campaignIds).subscribe( () => {
+                this.hideLoader();
+                if (isBuyToEarn) {
+                    window.open(productLandingUrl);
+                }
+            });
+        }
     }
     
     back() {

@@ -122,12 +122,6 @@ describe( 'ProductComponent', () => {
     it( 'Method applyCampaign SHOULD call hideLoader and navigate to landing page WHEN API call is successful and buy to earn is clicked', () => {
         // given
         const productDetails = initProductDetails();
-        const reward = new RewardDetails();
-        reward.rank = 5;
-        reward.price = 250;
-        reward.rate = 0.01;
-        reward.customerType = 'new';
-        productDetails.rewards = [reward];
         underTest.productDetails = productDetails;
         spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'showLoader' ).and.stub();
@@ -146,12 +140,6 @@ describe( 'ProductComponent', () => {
     it( 'Method applyCampaign SHOULD call hideLoader WHEN API call is successful and share to earn is clicked', () => {
         // given
         const productDetails = initProductDetails();
-        const reward = new RewardDetails();
-        reward.rank = 5;
-        reward.price = 250;
-        reward.rate = 0.01;
-        reward.customerType = 'new';
-        productDetails.rewards = [reward];
         underTest.productDetails = productDetails;
         spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'showLoader' ).and.stub();
@@ -165,6 +153,25 @@ describe( 'ProductComponent', () => {
         // then
         expect( underTest.hideLoader ).toHaveBeenCalledWith();
         expect( window.open ).not.toHaveBeenCalledWith( productDetails.clickUrl );
+    });
+
+    it( 'Method applyCampaign SHOULD not call API and navigate to landing page WHEN campaign is already affiliated', () => {
+        // given
+        const productDetails = initProductDetails();
+        productDetails.isAffiliated = true;
+        underTest.productDetails = productDetails;
+        spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( true ) );
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( window, 'open' );
+        const isBuyToEarn = false;
+
+        // when
+        underTest.applyCampaign(isBuyToEarn);
+
+        // then
+        expect( mockCampaignService.applyCampaigns ).not.toHaveBeenCalledWith();
+        expect( window.open ).toHaveBeenCalledWith( productDetails.clickUrl );
     });
 
     function initProductDetails(): ProductDetails {
@@ -186,6 +193,7 @@ describe( 'ProductComponent', () => {
         reward.rate = 0.01;
         reward.customerType = 'new';
         expectedProductDetails.rewards = [reward];
+        expectedProductDetails.isAffiliated = false;
         return expectedProductDetails;
     }
 });

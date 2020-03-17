@@ -12,4 +12,5 @@ export class ProductDetails {
     campaignId: number;
     clickUrl: string;
     rewards: RewardDetails[];
+    isAffiliated: boolean;
 }
