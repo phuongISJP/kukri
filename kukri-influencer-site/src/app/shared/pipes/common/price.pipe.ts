@@ -1,6 +1,5 @@
 import { Pipe, PipeTransform, Injectable } from "@angular/core";
 import { currencyCodeByCountryCode } from "../../../shared/constants/common";
-import { Item } from "../../../shared/models/common/item.model";
 
 /**
  * Pipe for product price by countries.
