@@ -1,12 +1,17 @@
 import { slideInOutAnimation } from '../../../shared/animations/index';
 import { Component } from '@angular/core';
 import {
-    RewardReport
+    RewardReport,
+    Payment
 } from '../../../shared/models';
 import {
     MomentService
 } from '../../../shared/services';
-import { Router } from '@angular/router';
+
+import {
+    PaymentsService
+} from '../../../shared/services/payments';
+import { LocalStorageService } from '../../../shared/services/common';
 
 @Component( {
     selector: 'app-payment-report',
@@ -23,6 +28,13 @@ export class PaymentReportComponent {
     currentTime: string;
     timeChange: number = 0;
     readonly yearMonthFormat: string = 'YYYY';
+    fromMonth: string = "2019-04";
+    toMonth: string = "2020-03";
+    invoiceNumber: string = "";
+    monthlyReportDefaultFromMonthsBefore: number = 11;
+    payments: Payment[];
+    isNoPayment: boolean = true;
+    siteId: string =  '';
 
     myArray: RewardReport[] = [
         new RewardReport( 'Jan 2020', 'Transaction Id 1', '$1', 'paid' ),
@@ -38,12 +50,22 @@ export class PaymentReportComponent {
         new RewardReport( 'Nov 2020', 'Transaction Id 11', '$100.00', 'pending' ),
         new RewardReport( 'Dec 2020', 'Transaction Id 12', '$200.00', 'paid' ),];
 
-
-    public constructor(private router: Router, private momentService: MomentService ) {
+    constructor(
+        private momentService: MomentService,
+        private paymentsService: PaymentsService,
+        private localStorageService: LocalStorageService) {
+        this.siteId = this.localStorageService.getStringItem('currentSiteId');
     }
-
     ngOnInit() {
-        this.loadReport();
+        this.loadReport(); 
+        this.paymentsService.getPayments( this.fromMonth, this.toMonth, this.invoiceNumber ).subscribe(
+            (payments: Payment[]) => {
+                this.payments = payments;
+            },
+            error => {
+                this.isNoPayment = true;
+            }
+        );
     }
 
     getReportData(): RewardReport[] {
@@ -67,4 +89,9 @@ export class PaymentReportComponent {
         this.nextTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange - 1 ), this.yearMonthFormat );
     }
 
+
+    initMonthRangePicker() {
+        this.fromMonth = this.momentService.getMonthMonthsBefore( this.monthlyReportDefaultFromMonthsBefore );
+        this.toMonth = this.momentService.getMonthToday();
+    }
 }
