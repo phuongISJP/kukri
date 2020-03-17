@@ -31,22 +31,7 @@ export class HomeComponent extends BaseComponent {
         slidesToShow: 1,
         slidesToScroll: 1,
         centerMode: true,
-        centerPadding: '20%',
-        responsive: [{
-            breakpoint: 1200,
-            settings: {
-                slidesToShow: 1,
-                slidesToScroll: 1
-            }
-        },
-        {
-            breakpoint: 480,
-            settings: {
-                slidesToShow: 1,
-                slidesToScroll: 1
-            }
-        }
-        ]
+        centerPadding: '20%'
     };
 
     public blog = [{

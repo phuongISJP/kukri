@@ -11,11 +11,11 @@ import { Location } from '@angular/common';
 })
 
 export class ProductSearchComponent {
-    @ViewChild('productSearchQuery', {static: false}) private elementRef: ElementRef;
+    @ViewChild('productSearchQuery', {static: false}) private productSearchQuery: ElementRef;
     query: string;
 
     public ngAfterViewInit(): void {
-        this.elementRef.nativeElement.focus();
+        this.productSearchQuery.nativeElement.focus();
       }
 
     public constructor( private location: Location, private router: Router ) { }
