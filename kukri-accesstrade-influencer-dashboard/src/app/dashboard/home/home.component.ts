@@ -4,6 +4,9 @@ import { BaseComponent } from '../../shared/components/base.component'
 import { Router, Scroll } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
 import { filter } from 'rxjs/operators';
+
+const defaultImageUrl = 'https://contents.mediadecathlon.com/p1800842/k$6765acac865b869ed3a09c0be4f9da42/mh150-men-s-modular-mountain-trekking-pants-grey.jpg?&f=200x200';
+
 @Component( {
     templateUrl: 'home.component.html',
     styleUrls: ['./home.component.css', '../product-search/search-box.css'],
@@ -12,6 +15,7 @@ import { filter } from 'rxjs/operators';
 })
 
 export class HomeComponent extends BaseComponent {
+    public blog;
     constructor( private router: Router, private viewportScroller: ViewportScroller ) {
         super();
         this.router.events.pipe( filter( e => e instanceof Scroll ) ).subscribe(( e: any ) => {
@@ -22,6 +26,7 @@ export class HomeComponent extends BaseComponent {
     }
     ngOnInit() {
         this.showLoader();
+        this.blog = this.blogdata;
         setTimeout(() => this.hideLoader(), 1000 );
     }
 
@@ -34,23 +39,23 @@ export class HomeComponent extends BaseComponent {
         centerPadding: '20%'
     };
 
-    public blog = [{
-            image: 'https://contents.mediadecathlon.com/p431620/k$d605f51ea0aec445128f0b620372afd4/ao-thun-ngan-tay-leo-nui-da-ngoai-techfresh-50-cho-nam-xam-sam.jpg?&amp;f=350x150',
+    private blogdata = [{
+            image: defaultImageUrl,
             date: '25 January 2018',
             title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
             by: 'John Dio'
         }, {
-            image: 'https://contents.mediadecathlon.com/p431620/k$d605f51ea0aec445128f0b620372afd4/ao-thun-ngan-tay-leo-nui-da-ngoai-techfresh-50-cho-nam-xam-sam.jpg?&amp;f=350x150',
+            image: defaultImageUrl,
             date: '26 January 2018',
             title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
             by: 'John Dio'
         }, {
-            image: 'https://contents.mediadecathlon.com/p431620/k$d605f51ea0aec445128f0b620372afd4/ao-thun-ngan-tay-leo-nui-da-ngoai-techfresh-50-cho-nam-xam-sam.jpg?&amp;f=350x150',
+            image: defaultImageUrl,
             date: '27 January 2018',
             title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
             by: 'John Dio'
         }, {
-            image: 'https://contents.mediadecathlon.com/p431620/k$d605f51ea0aec445128f0b620372afd4/ao-thun-ngan-tay-leo-nui-da-ngoai-techfresh-50-cho-nam-xam-sam.jpg?&amp;f=350x150',
+            image: defaultImageUrl,
             date: '28 January 2018',
             title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
             by: 'John Dio'

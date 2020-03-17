@@ -1,69 +1,61 @@
 <app-header [selectedPage]="'Home'"></app-header>
-<div class="pt-5 scroll-page">
-  <div class="search-header">
-    <div class="flex-center-display col-md-12">
-      <div class="pl-0 pr-20">
-        <div class="d-block" id="cover">
-          <div class="overlay-content">
-            <form (ngSubmit)="onSubmit()">
-              <div class="input-group">
-                <input name="query" type="text" class="form-control"
-                  placeholder="Search products & share to earn by sales" (click)="openSearch()">
-                <div class="input-group-append">
-                  <button type="submit" class="btn">
-                    <i class="ti-search"></i>
-                  </button>
-                </div>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="home-side-form pt-5 scroll-page">
   <div class="w-100 bg-white pt-10" style="padding-bottom: 10px;">
+    <div class="search-header flex-center-display col-md-12">
+      <div class="d-block" id="cover">
+        <form (ngSubmit)="onSubmit()">
+          <div class="input-group">
+            <input name="query" type="text" class="form-control"
+              placeholder="Search products & share to earn by sales" (click)="openSearch()">
+            <div class="input-group-append">
+              <button type="submit" class="btn">
+                <i class="ti-search"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>          
+    </div>
     <div class="text-center w-100 font-weight-bold">
       <span style="font-size: 25px; font-weight: 700;">{{ 'Engagements' | translate }}</span>
       <div class="under-line bg-light-red"></div>
     </div>
-  </div>
-  <div>
-    <div class="pt-5 ml-10 mr-10 row">
+    <div class="row" style="padding-top: 10px;">
       <div class="col-md-12 pl-20 pr-20">
-        <div class="reward-container widget-cards bg-white mb-5 row">
-          <div class="col-6 text-center">
-            <span class="text-danger">{{ 'Views' | translate }}</span>
-            <h3 class="mb-0 text-danger">$ 9856</h3>
-            <span class="text-danger">{{ 'This month' | translate }}</span>
-          </div>
-          <div class="col-6 text-center">
-            <span class="text-success">{{ 'Sales' | translate }}</span>
-            <h3 class="mb-0 text-success">$ 893</h3>
-            <span class="text-success">{{ 'This month' | translate }}</span>
+        <div class="reward-container home-background-color">
+          <div class="reward-container widget-cards bg-white row">
+            <div class="col-6 text-center">
+              <span class="text-danger">{{ 'Views' | translate }}</span>
+                <h3 class="mb-0 text-danger">$ 9856</h3>
+              <span class="text-danger">{{ 'This month' | translate }}</span>
+            </div>
+            <div class="col-6 text-center">
+              <span class="text-success">{{ 'Sales' | translate }}</span>
+                <h3 class="mb-0 text-success">$ 893</h3>
+              <span class="text-success">{{ 'This month' | translate }}</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-  <div class="w-100 bg-white pt-10" style="padding-bottom: 10px;">
     <div class="text-center w-100 font-weight-bold">
       <span style="font-size: 25px; font-weight: 700;">{{ 'Rewards' | translate }}</span>
       <div class="under-line bg-light-red"></div>
     </div>
-  </div>
-  <div>
-    <div class="pt-5 ml-10 mr-10 row">
+    <div class="row" style="padding-top: 10px;">
       <div class="col-md-12 pl-20 pr-20">
-        <div class="reward-container widget-cards bg-white mb-5 row">
-          <div class="col-6 text-center">
-            <span class="text-danger">{{ 'Pending' | translate }}</span>
-            <h3 class="mb-0 text-danger">$ 9856</h3>
-            <span class="text-danger">{{ 'Waiting for approval' | translate }}</span>
-          </div>
-          <div class="col-6 text-center">
-            <span class="text-success">{{ 'Approved' | translate }}</span>
-            <h3 class="mb-0 text-success">$ 893</h3>
-            <span class="text-success">{{ 'To be paid' | translate }}</span>
+        <div class="reward-container home-background-color">
+          <div class="reward-container widget-cards bg-white row">
+            <div class="col-6 text-center">
+              <span class="text-danger">{{ 'Pending' | translate }}</span>
+                <h3 class="mb-0 text-danger">$ 9856</h3>
+              <span class="text-danger">{{ 'Waiting for approval' | translate }}</span>
+            </div>
+            <div class="col-6 text-center">
+              <span class="text-success">{{ 'Approved' | translate }}</span>
+                <h3 class="mb-0 text-success">$ 893</h3>
+              <span class="text-success">{{ 'To be paid' | translate }}</span>
+            </div>
           </div>
         </div>
       </div>
@@ -74,34 +66,33 @@
       <span style="font-size: 25px; font-weight: 700;">{{ 'Academy' | translate }}</span>
       <div class="under-line bg-light-red"></div>
     </div>
-  </div>
-  <div class="text-right pb-1" style="font-size: 16px; font-weight: 600;">
-    <a class="text-secondary see-more-link py-sm-3">See more</a>
-    <a class="ti-angle-right text-secondary see-more-link"></a>
-  </div>
-  <div class="row">
-    <div class="col-md-12">
-      <ngx-slick-carousel class="no-arrow" #slickModal="slick-carousel" [config]="blogSlideConfig">
-        <div ngxSlickItem *ngFor="let bg of blog" style="width:240px !important;">
-          <a [routerLink]="'/dashboard'">
-            <div class="classic-effect">
-              <img [src]="bg.image" class="img-fluid" alt="">
-              <span></span>
-            </div>
-          </a>
-          <div class="blog-details">
-            <h4>{{bg.date}}</h4>
-            <a [routerLink]="'/home/one'">
-              <p>{{bg.title}}</p>
+    <div class="text-right pb-1" style="font-size: 16px; font-weight: 600;">
+      <a class="text-secondary py-sm-3">See more</a>
+      <a class="ti-angle-right text-secondary"></a>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <ngx-slick-carousel class="no-arrow" #slickModal="slick-carousel" [config]="blogSlideConfig">
+          <div ngxSlickItem *ngFor="let bg of blog" style="width:240px !important;">
+            <a [routerLink]="'/dashboard'">
+              <div class="classic-effect">
+                <img [src]="bg.image" class="img-fluid" alt="">
+                <span></span>
+              </div>
             </a>
-            <hr class="style1">
-            <h6>by: {{bg.by}} , 2 Comment</h6>
+            <div class="blog-details">
+              <h4>{{bg.date}}</h4>
+                <a [routerLink]="'/home/one'">
+                <p>{{bg.title}}</p>
+              </a>
+              <hr class="style1">
+              <h6>by: {{bg.by}} , 2 Comment</h6>
+            </div>
           </div>
-        </div>
-      </ngx-slick-carousel>
+        </ngx-slick-carousel>
+      </div>
     </div>
   </div>
-
   <div style="height: 100px">
   </div>
 </div>
