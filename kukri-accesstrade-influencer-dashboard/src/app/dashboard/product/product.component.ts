@@ -45,19 +45,21 @@ export class ProductComponent extends BaseComponent implements OnInit {
        
     }
     
-    applyCampaign() {
+    applyCampaign(isBuyToEarn: boolean) {
         this.showLoader();
         const campaignIds = [this.productDetails.campaignId];
         this.campaignService.applyCampaigns(this.siteId, campaignIds).subscribe( () => {
             this.hideLoader();
+            if (isBuyToEarn) {
+                window.open(decodeURIComponent(this.productDetails.clickUrl));
+            }
         },
-        (complete) => {
+        (err) => {
             this.hideLoader();
+            if (isBuyToEarn) {
+                window.open(decodeURIComponent(this.productDetails.clickUrl));
+            }
         });
-    }
-
-    openProductLandingPage() {
-        window.open(this.productDetails.clickUrl);
     }
     
     back() {

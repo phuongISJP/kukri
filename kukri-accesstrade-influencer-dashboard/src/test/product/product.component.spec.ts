@@ -119,7 +119,7 @@ describe( 'ProductComponent', () => {
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/404']);
     });
 
-    it( 'Method applyCampaign SHOULD call hideLoader WHEN API call is successful', () => {
+    it( 'Method applyCampaign SHOULD call hideLoader and navigate to landing page WHEN API call is successful and buy to earn is clicked', () => {
         // given
         const productDetails = initProductDetails();
         const reward = new RewardDetails();
@@ -132,25 +132,39 @@ describe( 'ProductComponent', () => {
         spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( window, 'open' );
+        const isBuyToEarn = true;
 
         // when
-        underTest.applyCampaign();
+        underTest.applyCampaign(isBuyToEarn);
 
         // then
         expect( underTest.hideLoader ).toHaveBeenCalledWith();
+        expect( window.open ).toHaveBeenCalledWith( productDetails.clickUrl );
     });
 
-    it( 'Method openProductLandingPage SHOULD navigate to landing page WHEN called', () => {
+    it( 'Method applyCampaign SHOULD call hideLoader WHEN API call is successful and share to earn is clicked', () => {
         // given
         const productDetails = initProductDetails();
+        const reward = new RewardDetails();
+        reward.rank = 5;
+        reward.price = 250;
+        reward.rate = 0.01;
+        reward.customerType = 'new';
+        productDetails.rewards = [reward];
         underTest.productDetails = productDetails;
+        spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( true ) );
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( window, 'open' );
+        const isBuyToEarn = false;
 
         // when
-        underTest.openProductLandingPage();
+        underTest.applyCampaign(isBuyToEarn);
 
         // then
-        expect( window.open ).toHaveBeenCalledWith( productDetails.clickUrl );
+        expect( underTest.hideLoader ).toHaveBeenCalledWith();
+        expect( window.open ).not.toHaveBeenCalledWith( productDetails.clickUrl );
     });
 
     function initProductDetails(): ProductDetails {
