@@ -83,7 +83,7 @@
     <div class="col-md-12">
       <ngx-slick-carousel class="no-arrow" #slickModal="slick-carousel" [config]="blogSlideConfig">
         <div ngxSlickItem *ngFor="let bg of blog" style="width:240px !important;">
-          <a [routerLink]="'/blog/details'">
+          <a [routerLink]="'/dashboard'">
             <div class="classic-effect">
               <img [src]="bg.image" class="img-fluid" alt="">
               <span></span>
