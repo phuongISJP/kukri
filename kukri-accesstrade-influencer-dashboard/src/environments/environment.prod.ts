@@ -10,6 +10,10 @@ export module env {
         MY: availableLanguages.filter( language => language.name != 'id' )
     };
     export const apiUrls = {
-            MY : 'https://gurkha.accesstrade.global'
+            ID : 'https://gurkha.accesstrade.global',
+            MY : 'https://gurkha.accesstrade.global',
+            SG : 'https://gurkha.accesstrade.global',
+            TH : 'https://gurkha.accesstrade.in.th',
+            VN : 'https://gurkha.accesstrade.vn'
     };
 }

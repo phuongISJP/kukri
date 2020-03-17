@@ -10,6 +10,10 @@ export module env {
         MY: availableLanguages.filter( language => language.name != 'id' )
     };
     export const apiUrls = {
+            ID : 'http://localhost:8338',
             MY : 'http://localhost:8338',
+            SG : 'http://localhost:8338',
+            TH : 'http://localhost:8338',
+            VN : 'http://localhost:8338'
     };
 }
