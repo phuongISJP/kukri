@@ -165,7 +165,7 @@ describe('SignInComponent', () => {
 
     it( 'Method closeLanguage SHOULD call close and set correct language WHEN called', () => {
         // given
-        const content = new Item();
+        const content: Item<string> = new Item<string>();
         const modalRef = {
             close(result?: any): void {}
         };
