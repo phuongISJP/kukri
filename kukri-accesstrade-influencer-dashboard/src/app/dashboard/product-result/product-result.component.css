@@ -1,0 +1,60 @@
+.sorting-area {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.sorting-area a {
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
+.sorting-area a.text-danger:hover, a.text-danger:focus {
+    color: #ff4c3b !important;
+}
+
+.sorting-area .text-danger {
+  font-weight: bold;
+}
+
+.ti-arrow-down-after:after {
+  content: "\e62a";
+  font-size: 11px;
+}
+
+.ti-arrow-up-after:after {
+  content: "\e627";
+  font-size: 11px;
+}
+
+.product-area {
+    position: absolute;
+    width: 100%;
+    height: calc(100% - 120px);
+    overflow: auto;
+    background: transparent;
+}
+
+.product-detail {
+  padding-top: 10px;
+  width: 50%;
+}
+
+.product-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.product-price-reward {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+div.product-detail:nth-child(odd) {
+  padding-left: 15px;
+  padding-right: 7px;
+}
+
+div.product-detail:nth-child(even) {
+  padding-left: 7px;
+  padding-right: 15px;
+}
