@@ -2,10 +2,14 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import {
-    RewardReport
+    RewardReport,
+    ConversionReportConditions
 } from '../../../shared/models';
 import {
-    MomentService
+    MomentService,
+    SiteService,
+    CountryService,
+    ReportService
 } from '../../../shared/services';
 
 @Component( {
@@ -16,7 +20,12 @@ import {
 
 export class LastestReportComponent {
 
-    currentReport: RewardReport[] = [];
+    isLoading: boolean;
+    isFailed: boolean;
+    rewardReports: RewardReport[] = [];
+
+    conditions: ConversionReportConditions;
+    zoneId: string;
 
     myArray: RewardReport[] = [
         new RewardReport( this.formatToMonth(), 'Transaction Id 1', '$1', 'processing' ),
@@ -26,12 +35,19 @@ export class LastestReportComponent {
         new RewardReport( this.formatToMonth(), 'Transaction Id 5', '$500.00', 'processing' )];
 
 
-    public constructor( private location: Location, private router: Router,
-        private momentService: MomentService ) {
+    public constructor(
+            private location: Location,
+            private router: Router,
+            private momentService: MomentService,
+            private siteService: SiteService,
+            private reportService: ReportService,
+            private countryService: CountryService) {
+        
     }
 
     ngOnInit() {
-        this.currentReport = this.getReportData();
+        this.rewardReports = this.getReportData();
+        this.loadZoneId();
     }
 
     public back() {
@@ -39,10 +55,35 @@ export class LastestReportComponent {
     }
 
     getReportData(): RewardReport[] {
+        this.conditions.offset = 5;
+        this.conditions.limit = 10;
+        this.reportService.getConversionGroupedByTransactionReport(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
+            ( rewardReports: RewardReport[] ) => {
+                this.rewardReports = rewardReports;
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
         return this.myArray;
     }
 
     formatToMonth() {
         return this.momentService.formatMonth( this.momentService.getMoment(), this.momentService.longMonthFormat );
+    }
+
+    loadZoneId() {
+        this.isLoading = true;
+        this.countryService.getZoneId().subscribe(
+            ( zoneId: string ) => {
+                this.zoneId = zoneId;
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            } )
     }
 }

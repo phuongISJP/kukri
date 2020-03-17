@@ -23,4 +23,17 @@ export class CountryService {
     getPermittedCountries(): Observable<Country[]> {
         return this.apiService.getData( '/v1/countries/permitted' );
     }
+
+    getZoneId(): Observable<String> {
+        let localStorageZoneId: string = localStorage.getItem( localStorageName.zoneId );
+        if ( localStorageZoneId ) {
+            return of( localStorageZoneId );
+        }
+        return this.apiService.getPlainText( '/v1/countries/zone-id' ).pipe(
+                map( (zoneId: string) => {
+                    localStorage.setItem( localStorageName.zoneId, zoneId );
+                    return zoneId;
+                } )
+        );
+    }
 }
