@@ -75,7 +75,11 @@ export class SignInComponent implements OnInit {
     signOut() {
         this.isLoggedIn = false;
         this.socialUser = new SocialUser;
-        this.authService.signOut();
+        this.authService.authState.subscribe((socialUser: SocialUser) => {
+            if ( socialUser != null ) {
+                this.authService.signOut();
+            }
+        });
         this.accessTradeAuthService.signOut();
     }
 
