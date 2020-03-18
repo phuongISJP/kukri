@@ -3,6 +3,7 @@ import { SignInComponent } from '../../app/sign-in/sign-in.component';
 import { Router } from '@angular/router';
 import { AuthService, FacebookLoginProvider, SocialUser } from 'angularx-social-login';
 import { socialNetworkType } from '../../app/shared/constants';
+import { LoaderComponent } from '../../app/shared/components';
 import { InfluencerUser } from '../../app/shared/models';
 import { AuthService as AccessTradeAushService, JwtService } from '../../app/shared/services';
 import { Observable, of } from 'rxjs';
@@ -82,9 +83,11 @@ describe('SignInComponent Test', () => {
         const photoUrl = 'photoUrl';
         socialUser.photoUrl = photoUrl;
         const facebookUser = new InfluencerUser();
+        spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve(socialUser) );
         spyOn( underTest, 'createFacebookUser' ).and.returnValue( facebookUser );
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.of( '' ) );
+        spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
 
         // when
@@ -92,11 +95,13 @@ describe('SignInComponent Test', () => {
 
         // then
         tick();
+        expect( underTest.showLoader ).toHaveBeenCalled();
         expect( mockAuthService.signIn ).toHaveBeenCalledWith( FacebookLoginProvider.PROVIDER_ID );
         expect( underTest.socialUser ).toEqual( socialUser );
         expect( underTest.isLoggedIn ).toBeTruthy();
         expect( underTest.photoUrl ).toEqual( photoUrl );
         expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( facebookUser );
+        expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'] );
     } ));
@@ -104,9 +109,11 @@ describe('SignInComponent Test', () => {
     it( 'Method signInWithFacebook SHOULD not call sign in WHEN fb singIn failed', fakeAsync(() => {
         // given
         const socialUser = null;
+        spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve(socialUser) );
         spyOn( underTest, 'createFacebookUser' ).and.stub();
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
 
         // when
@@ -114,11 +121,13 @@ describe('SignInComponent Test', () => {
 
         // then
         tick();
+        expect( underTest.showLoader ).toHaveBeenCalled();
         expect( mockAuthService.signIn ).toHaveBeenCalledWith( FacebookLoginProvider.PROVIDER_ID );
         expect( underTest.socialUser ).toEqual( null );
         expect( underTest.isLoggedIn ).toBeFalsy();
         expect( mockAccessTradeAuthService.authenticateOauth ).not.toHaveBeenCalled();
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
     } ));
 
@@ -128,9 +137,11 @@ describe('SignInComponent Test', () => {
         const photoUrl = 'photoUrl';
         socialUser.photoUrl = photoUrl;
         const facebookUser = new InfluencerUser();
+        spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve(socialUser) );
         spyOn( underTest, 'createFacebookUser' ).and.returnValue( facebookUser );
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
 
         // when
@@ -138,12 +149,14 @@ describe('SignInComponent Test', () => {
 
         // then
         tick();
+        expect( underTest.showLoader ).toHaveBeenCalled();
         expect( mockAuthService.signIn ).toHaveBeenCalledWith( FacebookLoginProvider.PROVIDER_ID );
         expect( underTest.socialUser ).toEqual( null );
         expect( underTest.isLoggedIn ).toBeFalsy();
         expect( underTest.photoUrl ).toEqual( photoUrl );
         expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( facebookUser );
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
     } ));
 

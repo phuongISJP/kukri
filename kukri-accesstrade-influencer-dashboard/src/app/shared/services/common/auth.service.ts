@@ -43,10 +43,15 @@ export class AuthService {
         );
     }
 
+    /**
+     * Get influencer publisher auth information.
+     * @param {influencerUser} influencer user obtained from social network
+     * @return {Observable<any>}
+     */
     authenticateOauth( influencerUser: InfluencerUser ): Observable<any> {
         return this.apiService.postDataAndExtractDataWithoutJwt( '/publishers/auth/oauth', influencerUser ).pipe(
-                map ( this.saveAuthInfo ),
-                catchError( this.handleError )
+            map ( this.saveAuthInfo ),
+            catchError( this.handleError )
         );
     }
 

@@ -1,6 +1,7 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { AuthService, FacebookLoginProvider, SocialUser } from 'angularx-social-login';
 import { Router } from '@angular/router';
+import { BaseComponent } from '../shared/components/base.component'
 import {
     countryCodes,
     documentUrl,
@@ -9,8 +10,6 @@ import {
 } from '../shared/constants';
 import { InfluencerUser } from '../shared/models';
 import { AuthService as AccessTradeAuthService, JwtService } from '../shared/services';
-import { NgbModalRef, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
-import { env } from '../../environments/environment'
 
 @Component( {
     selector: 'app-login',
@@ -23,11 +22,10 @@ import { env } from '../../environments/environment'
     encapsulation: ViewEncapsulation.None,
 })
 
-export class SignInComponent implements OnInit {
+export class SignInComponent extends BaseComponent implements OnInit {
     socialUser: SocialUser;
     isLoggedIn: boolean = false;
     countryCode: string = countryCodes.malaysia;
-    modalRef: NgbModalRef | any;
     photoUrl = 'assets/images/welcome.png';
     readonly owlCarouselOptions = {
         loop: false,
@@ -39,6 +37,7 @@ export class SignInComponent implements OnInit {
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
         private router: Router) {
+        super();
     }
 
     ngOnInit() {
@@ -51,6 +50,7 @@ export class SignInComponent implements OnInit {
     }
 
     signInWithFacebook() {
+        this.showLoader();
         this.authService.signIn( FacebookLoginProvider.PROVIDER_ID ).then((socialUser: SocialUser) => {
             this.socialUser = socialUser;
             this.isLoggedIn = ( this.socialUser != null );
@@ -68,8 +68,9 @@ export class SignInComponent implements OnInit {
                 );
             }
         }).catch(
-            error => { console.log( 'logged in Error: ' + error ); }
+            error => { console.log( 'Could not log in by facebook API: ' + error ); }
         );
+        this.hideLoader();
     }
 
     signOut() {
@@ -83,7 +84,7 @@ export class SignInComponent implements OnInit {
         this.accessTradeAuthService.signOut();
     }
 
-    createFacebookUser(): any {
+    createFacebookUser(): InfluencerUser {
         const influencerUser: InfluencerUser = new InfluencerUser();
         influencerUser.countryCode = this.countryCode;
         influencerUser.socialNetworkType = socialNetworkType.facebook;
