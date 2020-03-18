@@ -13,24 +13,11 @@
         </div>
         <div class="col-md-10 col-sm-12 text-right">
           <ul class="header-dropdown w-100">
-            <li>
-              <a [routerLink]="['/dashboard']">
-                <i class="ti-home selected" aria-hidden="true"></i>{{ 'Home' | translate }}
-              </a>
-            </li>
-            <li>
-              <a [routerLink]="['/dashboard/tbd']">
-                <i class="ti-announcement" aria-hidden="true"></i>{{ 'Announcement' | translate }}
-              </a>
-            </li>
-            <li>
-              <a [routerLink]="['/dashboard/reports']">
-                <i class="ti-bar-chart" aria-hidden="true"></i>{{ 'Chart' | translate }}
-              </a>
-            </li>
-            <li>
-              <a [routerLink]="['/dashboard/tbd']">
-                <i class="ti-user" aria-hidden="true"></i>{{ 'User' | translate }}
+            <li *ngFor="let item of menuSelector">
+              <a [routerLink]="item.value">
+                <i class="{{item.icon}} {{item.selected}}" aria-hidden="true">
+                <span *ngIf="isUserBadge && item.badge" class="badge badge-danger badge-pill ml-minus-5">!</span>
+                </i>{{ item.name | translate }}
               </a>
             </li>
             <li (click)="openSearch()">

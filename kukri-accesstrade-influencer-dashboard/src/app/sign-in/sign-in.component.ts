@@ -24,8 +24,8 @@ export class SignInComponent implements OnInit {
     country: Country = new Country();
     countries: Country[] = [];
     modalRef: NgbModalRef | any;
-    language: Item = new Item();
-    availableLanguages: Item[] = [];
+    language: Item<string> = new Item<string>();
+    availableLanguages: Item<string>[] = [];
     availableLanguagesByCountry = env.availableLanguagesByCountry;
     photoUrl = 'assets/images/welcome.png';
     readonly owlCarouselOptions = {

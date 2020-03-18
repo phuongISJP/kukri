@@ -1,7 +1,6 @@
 import { slideInOutAnimation } from '../../../shared/animations/index';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { Location } from '@angular/common';
 import {
     RewardReport
 } from '../../../shared/models';
@@ -53,16 +52,11 @@ export class RewardReportComponent {
         new RewardReport( this.formatToMonth(), 'Transaction Id 20', '$100.00', 'pending' )];
 
 
-    public constructor( private location: Location, private router: Router,
-        private momentService: MomentService ) {
+    public constructor(private router: Router, private momentService: MomentService ) {
     }
 
     ngOnInit() {
         this.loadReport();
-    }
-
-    public back() {
-        this.location.back();
     }
 
     getReportData(): RewardReport[] {
