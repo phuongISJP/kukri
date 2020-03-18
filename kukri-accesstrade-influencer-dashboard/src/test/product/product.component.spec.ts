@@ -119,7 +119,7 @@ describe( 'ProductComponent', () => {
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/404']);
     });
 
-    it( 'Method applyCampaign SHOULD call hideLoader and navigate to landing page WHEN API call is successful and buy to earn is clicked', () => {
+    it( 'Method applyCampaign SHOULD call hideLoader and set isAffiliated to true WHEN API call is successful', () => {
         // given
         const productDetails = initProductDetails();
         underTest.productDetails = productDetails;
@@ -127,35 +127,35 @@ describe( 'ProductComponent', () => {
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( window, 'open' );
-        const isBuyToEarn = true;
 
         // when
-        underTest.applyCampaign(isBuyToEarn);
+        underTest.applyCampaign(url => { });
 
         // then
         expect( underTest.hideLoader ).toHaveBeenCalledWith();
-        expect( window.open ).toHaveBeenCalledWith( productDetails.clickUrl );
+        expect( underTest.productDetails.isAffiliated ).toEqual(true);
     });
 
-    it( 'Method applyCampaign SHOULD call hideLoader WHEN API call is successful and share to earn is clicked', () => {
+    it( 'Method shareToEarn SHOULD call applyCampaign and share landing page WHEN campaign is not affiliated', () => {
         // given
         const productDetails = initProductDetails();
         underTest.productDetails = productDetails;
+        const siteId = '2';
+        underTest.siteId = siteId;
         spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( underTest, 'applyCampaign' ).and.stub();
         spyOn( window, 'open' );
-        const isBuyToEarn = false;
 
         // when
-        underTest.applyCampaign(isBuyToEarn);
+        underTest.shareToEarn();
 
         // then
-        expect( underTest.hideLoader ).toHaveBeenCalledWith();
-        expect( window.open ).not.toHaveBeenCalledWith( productDetails.clickUrl );
+        expect( underTest.applyCampaign ).toHaveBeenCalled();
     });
 
-    it( 'Method applyCampaign SHOULD not call API and navigate to landing page WHEN campaign is already affiliated', () => {
+    it( 'Method buyToEarn SHOULD not call API and navigate to landing page WHEN campaign is already affiliated', () => {
         // given
         const productDetails = initProductDetails();
         productDetails.isAffiliated = true;
@@ -164,14 +164,42 @@ describe( 'ProductComponent', () => {
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( window, 'open' );
-        const isBuyToEarn = false;
 
         // when
-        underTest.applyCampaign(isBuyToEarn);
+        underTest.buyToEarn();
 
         // then
         expect( mockCampaignService.applyCampaigns ).not.toHaveBeenCalledWith();
-        expect( window.open ).toHaveBeenCalledWith( productDetails.clickUrl );
+        expect( window.open ).toHaveBeenCalledWith( productDetails.landingUrl );
+    });
+
+    it( 'Method buyToEarn SHOULD call API WHEN campaign is not affiliated', () => {
+        // given
+        const productDetails = initProductDetails();
+        underTest.productDetails = productDetails;
+        spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( true ) );
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( window, 'open' );
+        spyOn( underTest, 'applyCampaign' ).and.stub();
+
+        // when
+        underTest.buyToEarn();
+
+        // then
+        expect( underTest.applyCampaign ).toHaveBeenCalled();
+    });
+
+    it( 'Method openProductLandingUrl SHOULD navigate to landing page WHEN called', () => {
+        // given
+        const productLandingUrl = 'http://lazada.vn';
+        spyOn( window, 'open' );
+
+        // when
+        underTest.openProductLandingUrl(productLandingUrl);
+
+        // then
+        expect( window.open ).toHaveBeenCalledWith( productLandingUrl );
     });
 
     function initProductDetails(): ProductDetails {

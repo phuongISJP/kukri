@@ -26,10 +26,14 @@
 <div class="bg-white product-footer pd-15">
     <div class="product-button-area">
       <button type="button"
-        class="product-buttons btn btn-solid text-transform-none product-button-item mr-2" (click)="applyCampaign(true);">Buy
+        class="product-buttons btn btn-solid text-transform-none product-button-item mr-2" (click)="buyToEarn()">Buy
         to earn</button>
-      <button type="button" [shareButton]="'facebook'" [url]="productDetails.landingUrl" (click)="applyCampaign(false)"
+      <button type="button" (click)="shareToEarn()"
         class="product-buttons btn btn-solid text-transform-none product-button-item ml-2 product-button-background px-0">
+        Share to earn
+      </button>
+      <button #shareFaceBookButton type="button" [shareButton]="'facebook'" [url]="productDetails.landingUrl"
+        class="product-buttons btn btn-solid text-transform-none product-button-item ml-2 product-button-background px-0 hidden-button">
         Share to earn
       </button>
     </div>

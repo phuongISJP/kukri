@@ -1,5 +1,5 @@
 import { slideInOutAnimation } from '../../shared/animations/index';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef  } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
 import { filter, map, switchMap } from 'rxjs/operators';
@@ -21,7 +21,7 @@ import { BaseComponent } from '../../shared/components/base.component'
     providers: [ProductService, CampaignService, LocalStorageService]
 })
 export class ProductComponent extends BaseComponent implements OnInit {
-
+    @ViewChild("shareFaceBookButton", {static:true}) shareFaceBookButton: ElementRef;
     productDetails: ProductDetails;
     siteId: string =  '';
     productId: string = '';
@@ -38,6 +38,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
             this.productId = params.productId;
             this.productService.findProductDetails(this.siteId, this.productId).subscribe( (res : ProductDetails) => {
                 this.productDetails = res;
+                this.productDetails.landingUrl = decodeURIComponent(this.productDetails.landingUrl);
             },
             error => {
                 this.navigatePageNotFound();
@@ -46,22 +47,40 @@ export class ProductComponent extends BaseComponent implements OnInit {
        
     }
     
-    applyCampaign(isBuyToEarn: boolean) {
-        const productLandingUrl = decodeURIComponent(this.productDetails.clickUrl);
+    buyToEarn() {
         if (this.productDetails.isAffiliated) {
-            window.open(productLandingUrl);
+            this.openProductLandingUrl(this.productDetails.landingUrl);
         } else {
-            this.showLoader();
-            const campaignIds = [this.productDetails.campaignId];
-            this.campaignService.applyCampaigns(this.siteId, campaignIds).subscribe( () => {
-                this.hideLoader();
-                if (isBuyToEarn) {
-                    window.open(productLandingUrl);
-                }
+            this.applyCampaign(url => {
+                this.openProductLandingUrl(url);
             });
         }
     }
-    
+
+    shareToEarn() {
+        if (this.productDetails.isAffiliated) {
+            this.shareFaceBookButton.nativeElement.click();
+        } else {
+            this.applyCampaign(url => {
+                this.shareFaceBookButton.nativeElement.click();
+            });
+        }
+    }
+
+    applyCampaign( next: (url: string) => void ) {
+        this.showLoader();
+        const campaignIds = [this.productDetails.campaignId];
+        this.campaignService.applyCampaigns( this.siteId, campaignIds ).subscribe(() => {
+            this.hideLoader();
+            this.productDetails.isAffiliated = true;
+            next(this.productDetails.landingUrl);
+        });
+    }
+
+    openProductLandingUrl(productLandingUrl: string) {
+        window.open(productLandingUrl);
+    }
+
     back() {
         this.location.back();
     }
