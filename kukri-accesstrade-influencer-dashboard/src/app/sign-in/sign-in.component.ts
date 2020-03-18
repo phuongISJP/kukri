@@ -58,19 +58,24 @@ export class SignInComponent extends BaseComponent implements OnInit {
                 this.photoUrl = socialUser.photoUrl;
                 this.accessTradeAuthService.authenticateOauth( this.createFacebookUser() ).subscribe(
                     success => {
+                        this.hideLoader();
                         this.jwtService.loadAuthInfo();
                         this.router.navigate( ['/dashboard'] );
                     },
                     error => {
+                        this.hideLoader();
                         this.isLoggedIn = false;
                         this.socialUser = null;
                     }
                 );
             }
+            this.hideLoader();
         }).catch(
-            error => { console.log( 'Could not log in by facebook API: ' + error ); }
+            error => {
+                console.log( 'Could not log in by facebook API: ' + error );
+                this.hideLoader();
+            }
         );
-        this.hideLoader();
     }
 
     signOut() {
