@@ -14,11 +14,12 @@ export class ProductSearchComponent {
     @ViewChild('productSearchQuery', {static: false}) private productSearchQuery: ElementRef;
     query: string;
 
+    public constructor( private location: Location, private router: Router ) { }
+
     public ngAfterViewInit(): void {
         this.productSearchQuery.nativeElement.focus();
-      }
+    }
 
-    public constructor( private location: Location, private router: Router ) { }
     public back() {
         this.location.back();
     }

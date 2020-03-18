@@ -40,26 +40,26 @@ export class HomeComponent extends BaseComponent {
     };
 
     private blogdata = [{
-            image: defaultImageUrl,
-            date: '25 January 2018',
-            title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
-            by: 'John Dio'
-        }, {
-            image: defaultImageUrl,
-            date: '26 January 2018',
-            title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
-            by: 'John Dio'
-        }, {
-            image: defaultImageUrl,
-            date: '27 January 2018',
-            title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
-            by: 'John Dio'
-        }, {
-            image: defaultImageUrl,
-            date: '28 January 2018',
-            title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
-            by: 'John Dio'
-        }]
+        image: defaultImageUrl,
+        date: '25 January 2018',
+        title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
+        by: 'John Dio'
+    }, {
+        image: defaultImageUrl,
+        date: '26 January 2018',
+        title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
+        by: 'John Dio'
+    }, {
+        image: defaultImageUrl,
+        date: '27 January 2018',
+        title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
+        by: 'John Dio'
+    }, {
+        image: defaultImageUrl,
+        date: '28 January 2018',
+        title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
+        by: 'John Dio'
+    }]
 
     public openSearch() {
         this.router.navigate( ['/dashboard/product-search'] );
