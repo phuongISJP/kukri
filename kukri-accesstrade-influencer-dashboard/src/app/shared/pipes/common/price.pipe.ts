@@ -1,6 +1,5 @@
-import { Pipe, PipeTransform, Injectable } from '@angular/core';
+import { Injectable, Pipe, PipeTransform } from '@angular/core';
 import { availableCurrencies } from "../../../shared/constants/common";
-import { Item } from "../../../shared/models/common/item.model";
 
 /**
  * price for country.
