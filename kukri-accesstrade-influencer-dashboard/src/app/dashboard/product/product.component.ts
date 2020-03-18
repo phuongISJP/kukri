@@ -52,7 +52,8 @@ export class ProductComponent extends BaseComponent implements OnInit {
             this.openProductLandingUrl(this.productDetails.landingUrl);
         } else {
             this.applyCampaign(url => {
-                this.openProductLandingUrl(url);
+                const newTab = window.open();
+                newTab.location.href = url;
             });
         }
     }
