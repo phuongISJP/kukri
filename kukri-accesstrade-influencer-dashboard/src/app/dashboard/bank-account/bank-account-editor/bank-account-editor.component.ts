@@ -1,39 +1,57 @@
 import { Component } from '@angular/core';
 import { BankAccount, Item } from '../../../shared/models';
 import { bankAccountTypes } from '../../../shared/constants';
+import { BaseComponent } from '../../../shared/components';
 import { slideInOutAnimation } from '../../../shared/animations/index';
 import { Location } from '@angular/common';
+import { BankAccountService } from '../../../shared/services';
 
 @Component( {
     templateUrl: 'bank-account-editor.component.html',
     styleUrls: ['./bank-account-editor.component.css', '../bank-account.component.css'],
     animations: [slideInOutAnimation],
-    host: { '[@slideInOutAnimation]': '', }
+    host: { '[@slideInOutAnimation]': '', },
+    providers: [BankAccountService]
 })
 
-export class BankAccountEditorComponent {
+export class BankAccountEditorComponent extends BaseComponent {
     bankAccount: BankAccount = new BankAccount();
-    bankSelector: Item<string>[] = [new Item( 'Bank 1', 'Linkin 1' ),
-                                    new Item( 'Bank 2', 'Linkin 2' ),
-                                    new Item( 'Bank 3', 'Linkin 3' ),
-                                    new Item( 'Bank 3', 'Linkin 3' ),
-                                    new Item( 'Bank 3', 'Linkin 3' ),
-                                    new Item( 'Bank 3', 'Linkin 3' ),
-                                    new Item( 'Bank 3', 'Linkin 3' ),
-                                    new Item( 'Bank 3', 'Linkin 3' ),
-                                    new Item( 'Bank 3', 'Linkin 3' ),
-                                    new Item( 'Bank 3', 'Linkin 3' ),
-                                    new Item( 'Bank 3', 'Linkin 3' ),
-                                    new Item( 'Bank 3', 'Linkin 3' )];
+    bankSelector: Item<string>[] = [];
     selectedBank: Item<string> = new Item<string>();
     bankAccountTypeSelector: Item<number>[] = bankAccountTypes;
     selectedBankAccountType: Item<string> = new Item<string>();
     isSelectedBankAccount: boolean = true;
     isSelectedBankAccountType: boolean = true;
 
-    constructor(private location: Location) { }
+    constructor(private location: Location,
+                private bankAccountService: BankAccountService) {
+        super();
+    }
 
-    onBankChanged( selectedBank: Item<string> ) {
+    ngOnInit() {
+        this.showLoader();
+        this.bankAccountService.getBankAccount().subscribe((bankAccount: BankAccount) => {
+            this.bankAccount = bankAccount;
+            this.bankAccountTypeSelector.forEach( accountType => {
+               if (accountType.name == this.bankAccount.accountType) {
+                   this.selectedBankAccountType = new Item<string>(accountType.name,accountType.value+'');
+                   this.isSelectedBankAccountType = false;
+               } 
+            });
+            
+            this.bankAccountService.listBank().subscribe(( banks: Item<string>[]) => {
+                this.bankSelector = banks
+                for (let bank of banks) {
+                    if (this.bankAccount.bankId == parseInt(bank.value)) {
+                        this.selectedBank = bank;
+                        this.isSelectedBankAccount = false;
+                    }
+                }
+                this.hideLoader();
+            });
+        });
+    }
+    onBankChanged( selectedBank: Item<string>) {
         this.selectedBank = selectedBank;
         this.isSelectedBankAccount = false
     }
@@ -43,6 +61,31 @@ export class BankAccountEditorComponent {
         this.isSelectedBankAccountType = false;
     }
 
+    update() {
+        this.showLoader();
+        this.bankAccount.bankId = Number(this.selectedBank.value);
+        this.bankAccount.accountType = this.selectedBankAccountType.name;
+
+        this.bankAccountService.updateBankAccount( this.prepareFormData() ).subscribe(
+            ( isBankAccountUpdated: boolean ) => {
+                if (isBankAccountUpdated) {
+                    this.back();
+                } else {
+                    this.hideLoader();
+                }
+            },
+            error => { 
+                this.hideLoader(); 
+            }
+        );
+    }
+
+    private prepareFormData(): FormData {
+        let formData: FormData = new FormData();
+        formData.append( '_content', JSON.stringify( this.bankAccount ) );
+        formData.append( '_content_type', 'application/json' );
+        return formData;
+    }
     public back() {
         this.location.back();
     }
