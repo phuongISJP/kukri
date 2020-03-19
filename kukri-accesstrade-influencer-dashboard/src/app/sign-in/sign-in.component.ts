@@ -55,9 +55,9 @@ export class SignInComponent extends BaseComponent implements OnInit {
             this.socialUser = socialUser;
             this.isLoggedIn = ( this.socialUser != null );
             if ( this.isLoggedIn ) {
-                this.photoUrl = socialUser.photoUrl;
                 this.accessTradeAuthService.authenticateOauth( this.createFacebookUser() ).subscribe(
                     success => {
+                        this.photoUrl = socialUser.photoUrl;
                         this.hideLoader();
                         this.jwtService.loadAuthInfo();
                         this.router.navigate( ['/dashboard'] );

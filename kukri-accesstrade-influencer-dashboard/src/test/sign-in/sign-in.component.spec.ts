@@ -41,6 +41,7 @@ describe('SignInComponent Test', () => {
     const mockAuthService: MockAuthService = new MockAuthService();
     const mockAccessTradeAuthService: MockAccessTradeAuthService = new MockAccessTradeAuthService();
     const mockJwtService: MockJwtService = new MockJwtService();
+    const defaultPhotoUrl = 'assets/images/welcome.png';
 
     beforeEach(() => {
         mockRouter = {
@@ -134,8 +135,6 @@ describe('SignInComponent Test', () => {
     it( 'Method signInWithFacebook SHOULD not move page in WHEN accesstrade singIn failed', fakeAsync(() => {
         // given
         const socialUser = new SocialUser();
-        const photoUrl = 'photoUrl';
-        socialUser.photoUrl = photoUrl;
         const facebookUser = new InfluencerUser();
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve(socialUser) );
@@ -153,7 +152,7 @@ describe('SignInComponent Test', () => {
         expect( mockAuthService.signIn ).toHaveBeenCalledWith( FacebookLoginProvider.PROVIDER_ID );
         expect( underTest.socialUser ).toEqual( null );
         expect( underTest.isLoggedIn ).toBeFalsy();
-        expect( underTest.photoUrl ).toEqual( photoUrl );
+        expect( underTest.photoUrl ).toEqual( defaultPhotoUrl );
         expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( facebookUser );
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
