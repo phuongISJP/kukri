@@ -25,7 +25,7 @@ import { AppComponent } from './app.component';
         BrowserModule,
         BrowserAnimationsModule,
         ProductModule,
-        RouterModule.forRoot( routes, { useHash: true }),
+        RouterModule.forRoot( routes ),
         TranslateModule.forRoot( {
             loader: {
                 provide: TranslateLoader,
