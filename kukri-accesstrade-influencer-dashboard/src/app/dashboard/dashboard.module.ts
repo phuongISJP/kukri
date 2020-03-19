@@ -16,6 +16,7 @@ import {
 import { BaseModule } from '../shared/modules';
 import { ProductComponent } from './product/product.component';
 import { ProductSearchModule } from './product-search/product-search.module';
+import { PageNotFoundModule } from './page-not-found/page-not-found.module';
 import { BankAccountModule } from './bank-account/bank-account.module';
 import { ReportsModule } from './reports/reports.module';
 
@@ -25,6 +26,7 @@ import { ReportsModule } from './reports/reports.module';
         HomeModule,
         ProductModule,
         ProductSearchModule,
+        PageNotFoundModule,
         ProductSearchModule,
         BankAccountModule,
         ReportsModule
