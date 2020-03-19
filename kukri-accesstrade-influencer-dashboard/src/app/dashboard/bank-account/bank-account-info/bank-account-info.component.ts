@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
-import { BankAccount, IndividualAccount } from '../../../shared/models';
-import { BankAccountService, PublisherAccountService } from '../../../shared/services';
+import { BankAccount, IndividualAccount, Site } from '../../../shared/models';
+import { BankAccountService, PublisherAccountService, SiteService } from '../../../shared/services';
 import { BaseComponent } from '../../../shared/components'
 
 @Component( {
     templateUrl: 'bank-account-info.component.html',
     styleUrls: ['./bank-account-info.component.css', '../bank-account.component.css'],
-    providers: [ BankAccountService, PublisherAccountService ]
+    providers: [ BankAccountService, PublisherAccountService,SiteService ]
 })
 
 export class BankAccountInfoComponent extends BaseComponent{
@@ -15,7 +15,10 @@ export class BankAccountInfoComponent extends BaseComponent{
     individual: IndividualAccount;
     accountType: string;
     isIndividual: boolean;
-    constructor( private  bankAccountService: BankAccountService, private publisherAccountService: PublisherAccountService ) { 
+    site: Site;
+    constructor( private  bankAccountService: BankAccountService,
+                 private publisherAccountService: PublisherAccountService,
+                 private siteService: SiteService) { 
         super();
     }
 
@@ -24,9 +27,13 @@ export class BankAccountInfoComponent extends BaseComponent{
         this.publisherAccountService.getAccount().subscribe(
             account => {
                 this.individual = account;
-                this.bankAccountService.getBankAccount().subscribe( (res: BankAccount) => {
-                   this.bankAccount = res; 
-                   this.hideLoader();
+                this.bankAccountService.getBankAccount().subscribe( (bankAccount: BankAccount) => {
+                   this.bankAccount = bankAccount; 
+                   const siteId = parseInt(localStorage.getItem('currentSiteId'));
+                   this.siteService.getSite(siteId).subscribe( (site: Site) => {
+                       this.site = site;
+                       this.hideLoader();
+                   });
                 });
             },
             error => {
