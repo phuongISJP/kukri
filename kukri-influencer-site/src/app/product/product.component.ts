@@ -1,35 +1,89 @@
-import { slideInOutAnimation } from '../shared';
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from "@angular/router";
-import { decimalFormatByCountryCode, isDecimalCheckByCountryCode } from '../shared/constants/common';
+import { ActivatedRoute, Router } from "@angular/router";
+import { decimalFormatByCountryCode, isDecimalCheckByCountryCode, LOGIN_FACEBOOK_APP_ID } from '../shared/constants';
+import { ProductService } from '../shared/services';
+import { Product } from '../shared/models';
+import { Meta, Title } from '@angular/platform-browser';
 
 @Component( {
     selector: 'app-product',
     templateUrl: './product.component.html',
     styleUrls: ['./product.component.css'],
-    animations: [slideInOutAnimation],
-    host: { '[@slideInOutAnimation]': '' }
 })
 export class ProductComponent implements OnInit {
 
-    productName: string = 'MSDian T-Shirt';
-    productPrice: number = 2410000.2;
-    countryCode: string = 'TH';
-    description: string = 'Áo thun nam trơn form rộng ATNam01</br>được may từ chất liệu vải thun mềm và thoáng mát mang lại sự thoải</br>mái cho người mặc. Áo may từ vải thun cao cấp nên rất mềm mại, co</br>giãn và thấm hút mồ hôi tốt mang lại sự thoáng mát khi mặc, phù hợp</br>với những bạn cần phải vận động thường xuyên. Vải dễ giặt sạch bằng</br>tay hoặc máy, rất nhanh khô, giúp bạn tiết kiệm thời gian giặt giũ.</br>Đường may tinh tế, tỉ mỉ và chắc chắn khẳng định chất lượng của sản</br>phẩm. Kiểu áo mang tính ứng dụng cao, có thể kết hợp cùng các cùng</br>quần jeans dài, quần âu khi đi làm, đi chơi, hoặc phối cùng quần</br>short đơn giản khi dạo phố, du lịch. Áo thun nam trơn form rộng</br>ATNam01 được may từ chất liệu vải thun mềm và thoáng mát mang lại sự</br>thoải mái cho người mặc. Áo may từ vải thun cao cấp nên rất mềm mại,</br>co giãn và thấm hút mồ hôi tốt mang lại sự thoáng mát khi mặc, phù</br>hợp với những bạn cần phải vận động thường xuyên. Vải dễ giặt sạch</br>bằng tay hoặc máy, rất nhanh khô, giúp bạn tiết kiệm thời gian giặt</br>giũ. Đường may tinh tế, tỉ mỉ và chắc chắn khẳng định chất lượng của</br>sản phẩm. Kiểu áo mang tính ứng dụng cao, có thể kết hợp cùng các</br>cùng quần jeans dài, quần âu khi đi làm, đi chơi, hoặc phối cùng</br>quần short đơn giản khi dạo phố, du lịch. Áo thun nam trơn form rộng</br>ATNam01 được may từ chất liệu vải thun mềm và thoáng mát mang lại sự</br>thoải mái cho người mặc. Áo may từ vải thun cao cấp nên rất mềm mại,</br>co giãn và thấm hút mồ hôi tốt mang lại sự thoáng mát khi mặc, phù</br>hợp với những bạn cần phải vận động thường xuyên. Vải dễ giặt sạch</br>bằng tay hoặc máy, rất nhanh khô, giúp bạn tiết kiệm thời gian giặt</br>giũ. Đường may tinh tế, tỉ mỉ và chắc chắn khẳng định chất lượng của</br>sản phẩm. Kiểu áo mang tính ứng dụng cao, có thể kết hợp cùng các</br>cùng quần jeans dài, quần âu khi đi làm, đi chơi, hoặc phối cùng</br>quần short đơn giản khi dạo phố, du lịch';
+    isLoading: boolean = false;
+    product: Product = new Product();
+    productPrice: number = 0;
+    countryCode: string = '';
     decimalFormat: string = '1.0-0';
-    imageUrl: string = 'https://www.beyoung.in/media/catalog/product/cache/c687aa7517cf01e65c009f6943c2b1e9/m/s/msdian_army_green_men_mockup_1.jpg';
-    landingUrl: string = 'https://google.com';
-    public constructor(private route: ActivatedRoute) {
+    public constructor( private route: ActivatedRoute,
+        private productService: ProductService,
+        private router: Router,
+        private meta: Meta,
+        private title: Title ) {
     }
 
     ngOnInit() {
-        const productId = this.route.snapshot.queryParamMap.get("product");
-        const isDecimalCheck = isDecimalCheckByCountryCode.find( item => item.name === this.countryCode.toLowerCase() ).value;
-        const decimalFormatItem = isDecimalCheck ? this.countryCode.toLowerCase() + '-' + (this.productPrice % 1 != 0) : this.countryCode.toLowerCase();
-        this.decimalFormat = decimalFormatByCountryCode.find( item => item.name === decimalFormatItem ).value.toString();
+        const productId = this.getProductIdFromParameter();
+        const subdomain = this.getSubdomain();
+        this.countryCode = this.getCountryCodeFrom( subdomain );
+        this.prepareProductData( subdomain, productId );
+    }
+
+    prepareProductData( subdomain: string, productId: string ) {
+        this.isLoading = true;
+        this.productService.getProduct( subdomain, productId, this.countryCode ).subscribe(( product: Product ) => {
+            this.product = product;
+            this.productPrice = this.getPriceFromProduct();
+            const isDecimalCheck = isDecimalCheckByCountryCode.find( item => item.name === this.countryCode.toLowerCase() ).value;
+            const decimalFormatItem = isDecimalCheck ? this.countryCode.toLowerCase() + '-' + ( this.productPrice % 1 != 0 ) : this.countryCode.toLowerCase();
+            this.decimalFormat = decimalFormatByCountryCode.find( item => item.name === decimalFormatItem ).value.toString();
+
+            this.prepareHeadTag();
+            this.isLoading = false;
+        }, error => {
+            this.isLoading = false;
+            this.router.navigate( ['/not-found'] );
+        });
+    }
+
+    prepareHeadTag() {
+        let head = this.getHeadElement();
+        head.setAttribute( 'prefix', 'og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#' );
+        this.title.setTitle( this.product.name );
+        this.meta.addTag( { name: 'robots', content: 'noindex' });
+        this.meta.addTag( { property: 'og:title', content: '[ad] ' + this.product.name });
+        this.meta.addTag( { property: 'og:type', content: 'website' });
+        this.meta.addTag( { property: 'og:url', content: this.product.landingUrl });
+        this.meta.addTag( { property: 'og:image', content: this.product.imageUrl });
+        this.meta.addTag( { property: 'og:site_name', content: 'ACCESSTRADE' });
+        this.meta.addTag( { property: 'og:description', content: this.product.description });
+        this.meta.addTag( { property: 'fb:app_id', content: LOGIN_FACEBOOK_APP_ID });
+    }
+
+    getCountryCodeFrom(subdomain: string): string {
+        return subdomain.substr(5, 2);
+    }
+
+    getProductIdFromParameter(): string {
+        return this.route.snapshot.queryParamMap.get( 'p' );
+    }
+
+    getSubdomain(): string {
+        return window.location.hostname.split( '.' )[0];
+    }
+
+    getPriceFromProduct(): number {
+        return this.product.discountedPrice == null
+            ? this.product.price : this.product.discountedPrice;
+    }
+
+    getHeadElement(): Element {
+        return document.getElementsByTagName( 'head' )[0]
     }
 
     onNavigate() {
-        window.open(this.landingUrl);
+        window.open( this.product.trackingUrl );
     }
 }

@@ -56,5 +56,8 @@ export module countryCodes {
     export const indonesia: string = "ID";
     export const vietnam: string = "VN";
 };
+
+export const defaultCountryCode: string = 'MY';
+
 export const SCHEME_HTTP = 'http://';
 export const SCHEME_HTTPS = 'https://';

@@ -1,12 +1,14 @@
-<div class="side-form">
+<div class="product-form">
   <div class="content">
     <div class="text-center">
-      <img class="product-img" [src]="imageUrl" missingImageResolver>
+      <div *ngIf="isFailed" class="alert alert-danger inline-block">Failed to load product data. Please try again.</div>
+      <img class="product-img" [src]="product.imageUrl" (click)="onNavigate()" missingImageResolver />
+      <img [src]="product.impressionUrl" width="1px" height="1px" />
     </div>
     <div class="container">
-      <h4 class="font-weight-bold">{{productName}}</h4>
+      <h4 class="font-weight-bold" (click)="onNavigate()">{{product.name}}</h4>
       <h5 class="text-danger price">{{productPrice | number: decimalFormat | price: countryCode}}</h5>
-      <h6 class="text-secondary text-transform-none" [innerHtml]="description"></h6>
+      <h6 class="text-secondary text-transform-none" [innerHtml]="product.description"></h6>
     </div>
   </div>
 </div>
@@ -17,3 +19,4 @@
     </button>
   </div>
 </div>
+<app-loader [isLoaderVisible]="isLoading"></app-loader>
