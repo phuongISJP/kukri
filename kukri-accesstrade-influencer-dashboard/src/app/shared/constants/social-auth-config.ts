@@ -4,8 +4,7 @@ import {
     LoginOpt
 } from "angularx-social-login";
 
-const LOGIN_FACEBOOK_APP_ID = '167292227835411'; // Gin api key
-//const LOGIN_FACEBOOK_APP_ID = '985006131899879';
+const LOGIN_FACEBOOK_APP_ID = '985006131899879';
 let SCOPES = [
     'email',
     'public_profile'
