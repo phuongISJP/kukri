@@ -1,12 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
-import {
-    RewardReport
-} from '../../../shared/models';
-import {
-    MomentService
-} from '../../../shared/services';
+import { RewardReport, Payment } from '../../../shared/models';
+import { MomentService } from '../../../shared/services';
+import { BaseReportComponent } from '../base-report.component';
+import { PaymentsService } from '../../../shared/services/payments';
 
 @Component( {
     selector: 'app-lastest-report',
@@ -14,7 +12,7 @@ import {
     styleUrls: ['./lastest-report.component.css', '../reports.component.css']
 })
 
-export class LastestReportComponent {
+export class LastestReportComponent extends BaseReportComponent {
 
     currentReport: RewardReport[] = [];
 
@@ -25,13 +23,21 @@ export class LastestReportComponent {
         new RewardReport( this.formatToMonth(), 'Transaction Id 4', '$400.00', 'rejected' ),
         new RewardReport( this.formatToMonth(), 'Transaction Id 5', '$500.00', 'processing' )];
 
+    timeChange: number = 0;
 
     public constructor( private location: Location, private router: Router,
-        private momentService: MomentService ) {
+            protected momentService: MomentService, private paymentsService: PaymentsService ) {
+        super(momentService);
     }
 
     ngOnInit() {
         this.currentReport = this.getReportData();
+        this.initTimeConditions(this.timeChange);
+        this.loadPaymentReport();
+    }
+    
+    loadPaymentReport(): void {
+        this.loadReportItems( this.paymentsService.getPayments( this.fromMonth, this.toMonth, this.invoiceNumber ), true);
     }
 
     public back() {
