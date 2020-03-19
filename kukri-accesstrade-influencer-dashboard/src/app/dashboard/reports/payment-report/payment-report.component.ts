@@ -1,17 +1,11 @@
 import { slideInOutAnimation } from '../../../shared/animations/index';
 import { Component } from '@angular/core';
-import {
-    RewardReport,
-    Payment
-} from '../../../shared/models';
-import {
-    MomentService
-} from '../../../shared/services';
+import { RewardReport, Payment } from '../../../shared/models';
+import { MomentService } from '../../../shared/services';
 
-import {
-    PaymentsService
-} from '../../../shared/services/payments';
+import { PaymentsService } from '../../../shared/services/payments';
 import { LocalStorageService } from '../../../shared/services/common';
+import { datePipeMonthFormat } from '../../../shared/constants'
 
 @Component( {
     selector: 'app-payment-report',
@@ -28,13 +22,14 @@ export class PaymentReportComponent {
     currentTime: string;
     timeChange: number = 0;
     readonly yearMonthFormat: string = 'YYYY';
-    fromMonth: string = "2019-04";
-    toMonth: string = "2020-03";
+    fromMonth: string = "2015-03";
+    toMonth: string = "2016-04";
     invoiceNumber: string = "";
     monthlyReportDefaultFromMonthsBefore: number = 11;
     payments: Payment[];
     isNoPayment: boolean = true;
     siteId: string =  '';
+    datePipeMonthFormat: string = datePipeMonthFormat;
 
     myArray: RewardReport[] = [
         new RewardReport( 'Jan 2020', 'Transaction Id 1', '$1', 'paid' ),

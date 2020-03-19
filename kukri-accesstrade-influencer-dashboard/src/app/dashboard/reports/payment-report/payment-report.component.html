@@ -21,24 +21,32 @@
   </table>
 </header>
 <div class="report-side-form detail-report-pd">
-  <div class="col-md-12 xl-100">
-    <div class="card o-hidden widget-cards">
-      <div class="card-body">
-        <div class="user-status table-responsive latest-order-table">
-          <table class="table mb-0 text-center"
-            *ngIf="currentReport && currentReport.length > 0">
-            <tbody>
-              <tr *ngFor="let product of currentReport">
-                <td class="text-left">{{product.confirmationTime}}</td>
-                <td class="text-right"
-                  [ngClass]="product.status | rewardColorPipe"
-                  [innerHTML]="product | rewardDisplayPipe"></td>
-              </tr>
-            </tbody>
-          </table>
+  <div  *ngIf="payments && payments.length > 0">
+    <div class="col-md-12 xl-100">
+      <div class="card o-hidden widget-cards">
+        <div class="card-body">
+          <div class="user-status table-responsive latest-order-table">
+            <table class="table mb-0 text-center">
+              <tbody>
+                <tr *ngFor="let payment of payments">
+                  <td class="text-left">{{payment.rewardApprovedMonth  | date: datePipeMonthFormat}}</td>
+                  <td class="text-right"
+                    [ngClass]="payment.status | rewardColorPipe"
+                    [innerHTML]="payment.paidAmount | rewardDisplayPipe : payment.status"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
+    <div class="pb-4"></div>
   </div>
-  <div class="pb-4"></div>
+  <div *ngIf="payments?.length == 0" class="background-white text-center">
+     <tbody>
+      <tr>
+        <td>{{"No payments data available at the moment." | translate}}</td>
+      </tr>
+    </tbody>
+  </div>
 </div>
