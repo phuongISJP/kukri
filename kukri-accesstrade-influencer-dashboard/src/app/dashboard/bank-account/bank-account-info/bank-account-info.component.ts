@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { BankAccount, IndividualAccount, Site } from '../../../shared/models';
 import { BankAccountService, PublisherAccountService, SiteService, LocalStorageService } from '../../../shared/services';
 import { BaseComponent } from '../../../shared/components'
+import { forkJoin } from 'rxjs/observable/forkJoin';
 
 @Component( {
     templateUrl: 'bank-account-info.component.html',
@@ -9,7 +10,7 @@ import { BaseComponent } from '../../../shared/components'
     providers: [ BankAccountService, PublisherAccountService,SiteService, LocalStorageService ]
 })
 
-export class BankAccountInfoComponent extends BaseComponent{
+export class BankAccountInfoComponent extends BaseComponent {
     bankAccount: BankAccount;
     isUserBadge: boolean = true;
     account: IndividualAccount;
@@ -26,28 +27,23 @@ export class BankAccountInfoComponent extends BaseComponent{
 
     ngOnInit() {
         this.showLoader();
-        this.publisherAccountService.getAccount().subscribe(
-            account => {
-                this.account = account;
-                this.bankAccountService.getBankAccount().subscribe( (bankAccount: BankAccount) => {
-                   this.bankAccount = bankAccount; 
-                   if (this.bankAccount.bankName
-                           && this.bankAccount.branchName
-                           && this.bankAccount.accountType
-                           && this.bankAccount.accountHolderName
-                           && this.bankAccount.accountNumber) {
-                       this.isBankAccountFullFilled = true;
-                   }
-                   const siteId = this.localStorageService.getNumberItem('currentSiteId');
-                   this.siteService.getSite(siteId).subscribe( (site: Site) => {
-                       this.site = site;
-                       this.hideLoader();
-                   });
-                });
-            },
-            error => {
-                this.hideLoader();
-            }
-        );
+        const siteId = this.localStorageService.getNumberItem( 'currentSiteId' );
+        forkJoin( [this.publisherAccountService.getAccount(),
+                    this.bankAccountService.getBankAccount(),
+                    this.siteService.getSite(siteId)]
+        ).subscribe( data => {
+            this.account = data[0];
+            this.bankAccount = data[1];
+            this.site = data[2];
+            this.isBankAccountFullFilled = !!( this.bankAccount.bankName
+                                                && this.bankAccount.branchName
+                                                && this.bankAccount.accountType
+                                                && this.bankAccount.accountHolderName
+                                                && this.bankAccount.accountNumber );
+            this.hideLoader();
+        },
+        error => {
+            this.hideLoader();
+        });
     }
 }
