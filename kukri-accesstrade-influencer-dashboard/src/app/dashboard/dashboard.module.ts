@@ -11,7 +11,8 @@ import {
     JwtService,
     MomentService,
     NumberService,
-    StringService
+    StringService,
+    CountryService
 } from '../shared/services';
 import { BaseModule } from '../shared/modules';
 import { ProductComponent } from './product/product.component';

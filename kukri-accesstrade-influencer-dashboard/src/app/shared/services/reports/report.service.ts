@@ -13,14 +13,30 @@ export class ReportService {
             private momentService: MomentService) { }
     
     getConversionGroupedByTransactionReport( siteId: number, conditions: ConversionReportConditions, zoneId: string): Observable<RewardReport[]> {
-        let parameters: string[] = [
+        const parameters: string[] = [
             `siteId=${siteId}`,
-            `fromDate=` + this.createDateParameterForMonths( conditions.fromDate, zoneId ),
-            `toDate=` + this.createDateParameterForMonths( conditions.toDate, zoneId, 1 ),
             `limit=${conditions.limit}`,
             `offset=${conditions.offset}`];
+        if ( conditions.fromDate ) {
+            parameters.push( `fromDate=${this.createDateParameterForDays( conditions.fromDate, zoneId )}` );
+        }
+        if ( conditions.toDate ) {
+            parameters.push( `fromDate=${this.createDateParameterForDays( conditions.toDate, zoneId, 1 )}` );
+        }
 
-        return this.apiService.getData(`/v1/publishers/me/reports/conversion/grouped-by-transaction?${parameters.join( apiParamSeparator )}`)
+        return this.apiService.getData(`/v1/publishers/me/reports/conversion/grouped-by-transaction?${parameters.join( apiParamSeparator )}`);
+    }
+    
+    /**
+     * Returns date parameter for day.
+     * @param {string} date - the raw date.
+     * @param {string} zoneId of publisher's country.
+     * @param {number} numberOfDays - number of days need to be added.
+     * @return encoded date with timezone
+     */
+    createDateParameterForDays( date: string, zoneId: string, numberOfDays: number = 0 ) {
+        const dateTime = this.momentService.addDaysWithTimezone( date, zoneId, numberOfDays );
+        return this.encodeURIComponent( dateTime.format() );
     }
     
     /**

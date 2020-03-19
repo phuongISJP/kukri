@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
 import { ApiService, LocalizationService } from '../common';
@@ -11,7 +10,7 @@ import {
 
 @Injectable()
 export class SiteService {
-    constructor( private http: Http, private apiService: ApiService, private localizationService: LocalizationService ) { }
+    constructor( private apiService: ApiService, private localizationService: LocalizationService ) { }
 
     listSites(): Observable<Site[]> {
         return this.apiService.getData( '/v1/publishers/me/sites' );
@@ -59,7 +58,7 @@ export class SiteService {
         return this.apiService.putDataAndExtractResult( `/v1/publishers/me/sites/${siteId}/postback`, postback );
     }
     
-    listPostbackConversionDataTypes(): Observable<Item[]> {
+    listPostbackConversionDataTypes(): Observable<Item<any>[]> {
         return this.apiService.getData( `/v1/postback/conversiondata/types` );
     }
 

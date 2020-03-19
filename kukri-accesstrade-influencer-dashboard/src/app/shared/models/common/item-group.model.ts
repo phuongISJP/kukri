@@ -1,11 +1,11 @@
 import { Item } from './item.model';
 
-export class ItemGroup {
-    value: number | string;
+export class ItemGroup<T> {
+    value: T;
     name: string;
-    items: Item[];
+    items: Item<any>[];
 
-    constructor( name?: string, value?: number | string ) {
+    constructor( name?: string, value?: T ) {
         this.name = name;
         this.value = value;
     }

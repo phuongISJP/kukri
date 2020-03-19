@@ -4,7 +4,7 @@ import { Item, ItemGroup} from '../models';
 /**
  *  SITE 
  */
-export const siteTypes: ItemGroup[] = [
+export const siteTypes: ItemGroup<number>[] = [
     {
         name: "EMPTY",
         value: 0,
@@ -99,7 +99,7 @@ export const enum postbackParameterTypeValue {
     conversionData = 3
 };
 
-export const postbackParameterTypes: Item[] = [
+export const postbackParameterTypes: Item<any>[] = [
     {
         name: postbackParameterTypeName.fixed,
         value: postbackParameterTypeValue.fixed
@@ -113,7 +113,7 @@ export const postbackParameterTypes: Item[] = [
 /**
  *  BANK ACCOUNT 
  */
-export const bankAccountTypes: ItemGroup[] = [
+export const bankAccountTypes: ItemGroup<number>[] = [
     {
         name: "CURRENT",
         value: 1,
@@ -150,7 +150,7 @@ export module CertificateApprovalStatusIconClass {
     export const rejected: string = 'btn-danger ion-close';
 };
 
-export const genderTypes: ItemGroup[] = [
+export const genderTypes: ItemGroup<number>[] = [
   {
       name: "UNKNOWN",
       value: 0,
@@ -168,7 +168,7 @@ export const genderTypes: ItemGroup[] = [
   },
 ];
 
-export const traffics: ItemGroup[] = [
+export const traffics: ItemGroup<number>[] = [
     {
         name: "EMPTY",
         value: 0,
@@ -242,7 +242,7 @@ export const traffics: ItemGroup[] = [
 ];
 export const hasTrafficChildren: boolean = false;
 
-export const leadGenerations: ItemGroup[] = [
+export const leadGenerations: ItemGroup<number>[] = [
     {
         name: "EMPTY",
         value: 0,

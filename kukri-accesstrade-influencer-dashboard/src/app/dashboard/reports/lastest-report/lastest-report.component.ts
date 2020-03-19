@@ -1,73 +1,71 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
+import { BaseComponent } from '../../../shared/components';
 import {
     RewardReport,
     ConversionReportConditions
 } from '../../../shared/models';
 import {
     MomentService,
-    SiteService,
     CountryService,
+    SiteService,
     ReportService
 } from '../../../shared/services';
 
 @Component( {
     selector: 'app-lastest-report',
     templateUrl: './lastest-report.component.html',
-    styleUrls: ['./lastest-report.component.css', '../reports.component.css']
+    styleUrls: ['./lastest-report.component.css', '../reports.component.css'],
+    providers: [SiteService]
 })
 
-export class LastestReportComponent {
+export class LastestReportComponent extends BaseComponent implements OnInit {
+
+    rewardReports: RewardReport[] = [];
 
     isLoading: boolean;
     isFailed: boolean;
-    rewardReports: RewardReport[] = [];
-
-    conditions: ConversionReportConditions;
     zoneId: string;
 
-    myArray: RewardReport[] = [
-        new RewardReport( this.formatToMonth(), 'Transaction Id 1', '$1', 'processing' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 2', '$200.00', 'paid' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 3', '$300.00', 'pending' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 4', '$400.00', 'rejected' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 5', '$500.00', 'processing' )];
-
+    conditions: ConversionReportConditions = new ConversionReportConditions();
 
     public constructor(
             private location: Location,
             private router: Router,
             private momentService: MomentService,
-            private siteService: SiteService,
+            private countryService: CountryService,
             private reportService: ReportService,
-            private countryService: CountryService) {
-        
+            private siteService: SiteService
+            ) {
+        super();
     }
 
     ngOnInit() {
-        this.rewardReports = this.getReportData();
         this.loadZoneId();
+        this.getReportData();
     }
 
     public back() {
         this.location.back();
     }
 
-    getReportData(): RewardReport[] {
+    getReportData() {
         this.conditions.offset = 5;
         this.conditions.limit = 10;
-        this.reportService.getConversionGroupedByTransactionReport(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
-            ( rewardReports: RewardReport[] ) => {
-                this.rewardReports = rewardReports;
-                this.isLoading = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            }
+        this.conditions.fromDate = null;
+        this.conditions.toDate = null;
+        this.isLoading = true;
+        this.reportService.getConversionGroupedByTransactionReport(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId).subscribe(
+                ( rewardReports: RewardReport[] ) => {
+                    this.rewardReports = rewardReports;
+                    this.isLoading = false;
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
         );
-        return this.myArray;
     }
 
     formatToMonth() {
