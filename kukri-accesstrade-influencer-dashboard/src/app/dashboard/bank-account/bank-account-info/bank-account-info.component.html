@@ -6,8 +6,8 @@
         <img alt=""
           class="img-fluid img-90 rounded-circle blur-up lazyloaded"
           src="{{site.url}}">
-        <h5 class="font-weight-600 mb-0">{{individual.firstName}} {{individual.lastName}}</h5>
-        <span>{{individual.email}}</span>
+        <h5 class="font-weight-700 font-size-18 mb-0">{{account.firstName}} {{account.lastName}}</h5>
+        <span>{{account.email}}</span>
       </div>
     </div>
   </div>
@@ -21,11 +21,13 @@
               class="tab-pane fade show active ng-star-inserted"
               id="top-profile" role="tabpanel">
                 <div class="bank-account-container">
-                  <h5 class="font-weight-600 flex-grow-1 container-item-max-width">{{ 'Bank Account' | translate }}</h5>
-                  <div class="container-icon">
-                    <span class="badge badge-danger badge-pill">!</span>
-                  </div>
-                  <h5 class="text-danger text-required">{{ 'Required for payment' | translate }}</h5>
+                  <h5 class="font-weight-700 font-size-18 flex-grow-1 container-item-max-width">{{ 'Bank Account' | translate }}</h5>
+                  <ng-container *ngIf="!isBankAccountFullFilled">
+                  	<div class="container-icon">
+	                    <span class="badge badge-danger badge-pill">!</span>
+	                </div>
+	                <h5 class="text-danger text-required">{{ 'Required for payment' | translate }}</h5>
+                  </ng-container>
                 </div>
                 <div class="table-responsive profile-table">
                   <table class="table table-responsive">
