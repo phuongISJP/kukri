@@ -5,6 +5,7 @@ import { BaseComponent } from '../../../shared/components';
 import { slideInOutAnimation } from '../../../shared/animations/index';
 import { Location } from '@angular/common';
 import { BankAccountService } from '../../../shared/services';
+import { forkJoin } from 'rxjs/observable/forkJoin';
 
 @Component( {
     templateUrl: 'bank-account-editor.component.html',
@@ -30,27 +31,31 @@ export class BankAccountEditorComponent extends BaseComponent {
 
     ngOnInit() {
         this.showLoader();
-        this.bankAccountService.getBankAccount().subscribe((bankAccount: BankAccount) => {
-            this.bankAccount = bankAccount;
+        forkJoin( [this.bankAccountService.getBankAccount(),
+                   this.bankAccountService.listBank()]
+        ).subscribe( data => {
+            this.bankAccount = data[0];
             this.bankAccountTypeSelector.forEach( accountType => {
-               if (accountType.name == this.bankAccount.accountType) {
-                   this.selectedBankAccountType = new Item<string>(accountType.name,accountType.value+'');
-                   this.isSelectedBankAccountType = false;
-               } 
-            });
-            
-            this.bankAccountService.listBank().subscribe(( banks: Item<string>[]) => {
-                this.bankSelector = banks
-                for (let bank of banks) {
-                    if (this.bankAccount.bankId == parseInt(bank.value)) {
-                        this.selectedBank = bank;
-                        this.isSelectedBankAccount = false;
-                    }
+                if ( accountType.name == this.bankAccount.accountType ) {
+                    this.selectedBankAccountType = new Item<string>( accountType.name, accountType.value + '' );
+                    this.isSelectedBankAccountType = false;
                 }
+            });
+
+            this.bankSelector = data[1];
+            for ( let bank of this.bankSelector ) {
+                if ( this.bankAccount.bankId == parseInt( bank.value ) ) {
+                    this.selectedBank = bank;
+                    this.isSelectedBankAccount = false;
+                }
+            }
+            this.hideLoader();
+        },
+            error => {
                 this.hideLoader();
             });
-        });
     }
+
     onBankChanged( selectedBank: Item<string>) {
         this.selectedBank = selectedBank;
         this.isSelectedBankAccount = false
@@ -68,10 +73,9 @@ export class BankAccountEditorComponent extends BaseComponent {
 
         this.bankAccountService.updateBankAccount( this.prepareFormData() ).subscribe(
             ( isBankAccountUpdated: boolean ) => {
+                this.hideLoader();
                 if (isBankAccountUpdated) {
                     this.back();
-                } else {
-                    this.hideLoader();
                 }
             },
             error => { 
@@ -80,12 +84,13 @@ export class BankAccountEditorComponent extends BaseComponent {
         );
     }
 
-    private prepareFormData(): FormData {
+    prepareFormData(): FormData {
         let formData: FormData = new FormData();
         formData.append( '_content', JSON.stringify( this.bankAccount ) );
         formData.append( '_content_type', 'application/json' );
         return formData;
     }
+
     public back() {
         this.location.back();
     }

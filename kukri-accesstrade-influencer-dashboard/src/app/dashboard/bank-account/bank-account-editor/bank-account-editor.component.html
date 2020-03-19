@@ -36,7 +36,8 @@
       <button type="button"
         class="btn button-item mr-2 cancel-button text-danger" (click)="back()">{{ 'Cancel' | translate }}</button>
       <button type="button"
-        class="btn button-item ml-2 edit-button text-white" (click)="update()">{{ 'Update' | translate }}</button>
+        class="btn button-item ml-2 edit-button text-white" (click)="update()"
+        [disabled]="isSelectedBankAccount || branchName.errors || isSelectedBankAccountType || accountHolderName.errors || accountNumber.errors">{{ 'Update' | translate }}</button>
     </div>
   </div>
 </div>
