@@ -41,7 +41,7 @@
           </div>
         </div>
         <div class="text-left">
-          <div class="product-name">{{product.name | limitToPipe : 10}}</div>
+          <div class="product-name">{{product.name | truncatePipe : 10}}</div>
           <div class="product-price-reward">{{product.price | currency: product.currencyCode}}</div>
           <div class="text-danger product-price-reward">{{product.reward | currency: product.currencyCode}} Reward ({{product.rewardRate}}%)</div>
         </div>
