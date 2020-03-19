@@ -3,9 +3,8 @@ import { SignInComponent } from '../../app/sign-in/sign-in.component';
 import { Router } from '@angular/router';
 import { AuthService, FacebookLoginProvider, SocialUser } from 'angularx-social-login';
 import { socialNetworkType } from '../../app/shared/constants';
-import { LoaderComponent } from '../../app/shared/components';
 import { InfluencerUser } from '../../app/shared/models';
-import { AuthService as AccessTradeAushService, JwtService } from '../../app/shared/services';
+import { AuthService as AccessTradeAuthService, JwtService } from '../../app/shared/services';
 import { Observable, of } from 'rxjs';
 
 export class MockRouter {
@@ -51,17 +50,17 @@ describe('SignInComponent Test', () => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: AuthService, useValue: mockAuthService },
-                { provide: AccessTradeAushService, useValue: mockAccessTradeAuthService },
+                { provide: AccessTradeAuthService, useValue: mockAccessTradeAuthService },
                 { provide: JwtService, useValue: mockJwtService },
                 { provide: Router, useValue: mockRouter }
             ]
         });
     });
 
-    beforeEach( inject( [AuthService, AccessTradeAushService, JwtService, Router],
-            (authService: AuthService,accessTradeAushService: AccessTradeAushService,
+    beforeEach( inject( [AuthService, AccessTradeAuthService, JwtService, Router],
+            (authService: AuthService,accessTradeAuthService: AccessTradeAuthService,
                     jwtService: JwtService, router: Router) => {
-        underTest = new SignInComponent(authService, accessTradeAushService, jwtService, router);
+        underTest = new SignInComponent(authService, accessTradeAuthService, jwtService, router);
     } ) );
 
     it( 'Method ngOnInit SHOULD call signOut method WHEN called', () => {
