@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from "@angular/router";
 import { decimalFormatByCountryCode, isDecimalCheckByCountryCode, LOGIN_FACEBOOK_APP_ID } from '../shared/constants';
+import { BaseComponent } from '../shared/components';
 import { ProductService } from '../shared/services';
 import { Product } from '../shared/models';
 import { Meta, Title } from '@angular/platform-browser';
@@ -10,9 +11,8 @@ import { Meta, Title } from '@angular/platform-browser';
     templateUrl: './product.component.html',
     styleUrls: ['./product.component.css'],
 })
-export class ProductComponent implements OnInit {
+export class ProductComponent extends BaseComponent implements OnInit {
 
-    isLoading: boolean = false;
     product: Product = new Product();
     productPrice: number = 0;
     countryCode: string = '';
@@ -22,6 +22,7 @@ export class ProductComponent implements OnInit {
         private router: Router,
         private meta: Meta,
         private title: Title ) {
+        super();
     }
 
     ngOnInit() {
@@ -32,7 +33,7 @@ export class ProductComponent implements OnInit {
     }
 
     prepareProductData( subdomain: string, productId: string ) {
-        this.isLoading = true;
+        this.showLoader();
         this.productService.getProduct( subdomain, productId, this.countryCode ).subscribe(( product: Product ) => {
             this.product = product;
             this.productPrice = this.getPriceFromProduct();
@@ -41,9 +42,9 @@ export class ProductComponent implements OnInit {
             this.decimalFormat = decimalFormatByCountryCode.find( item => item.name === decimalFormatItem ).value.toString();
 
             this.prepareHeadTag();
-            this.isLoading = false;
+            this.hideLoader();
         }, error => {
-            this.isLoading = false;
+            this.hideLoader();
             this.router.navigate( ['/not-found'] );
         });
     }

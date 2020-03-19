@@ -12,12 +12,13 @@ import {
 } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { ProductModule } from './product/product.module';
+import { LoaderComponent } from './shared/components';
 import { NotFoundComponent } from './shared/components';
 import { AppComponent } from './app.component';
 
 @NgModule( {
     declarations: [
-        AppComponent, NotFoundComponent
+        AppComponent, NotFoundComponent, LoaderComponent
     ],
     imports: [
         HttpClientModule,

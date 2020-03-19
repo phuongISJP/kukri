@@ -93,6 +93,8 @@ describe( 'ProductComponent Test', () => {
         spyOn( underTest, 'getPriceFromProduct' ).and.returnValue( productPrice );
         spyOn( underTest, 'prepareHeadTag' ).and.stub();
         underTest.countryCode = countryCode;
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
         underTest.prepareProductData( subdomain, productId );
@@ -102,7 +104,8 @@ describe( 'ProductComponent Test', () => {
         expect( productPrice ).toBe( underTest.productPrice );
         expect( '1.2-2' ).toBe( underTest.decimalFormat );
         expect( underTest.prepareHeadTag ).toHaveBeenCalled();
-        expect( false ).toBe( underTest.isLoading );
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
     }) );
 
     it( 'Method prepareProductData SHOULD route not found page WHEN occurred error', fakeAsync(() => {
@@ -114,15 +117,18 @@ describe( 'ProductComponent Test', () => {
         spyOn( mockProductService, 'getProduct' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'prepareHeadTag' ).and.stub();
         spyOn( mockRouter, 'navigate' ).and.stub();
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
         underTest.prepareProductData( subdomain, productId );
 
         // then
         expect( '1.0-0' ).toBe( underTest.decimalFormat );
-        expect( false ).toBe( underTest.isLoading );
         expect( underTest.product ).toEqual( new Product() );
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/not-found'] );
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
     }) );
 
     it( 'Method prepareHeadTag SHOULD set correct head tags WHEN called', () => {
