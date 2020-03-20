@@ -2,7 +2,7 @@ import { TestBed, inject } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
 import { BankAccountInfoComponent } from '../../app/dashboard/bank-account/bank-account-info/bank-account-info.component';
 import { BankAccountService, PublisherAccountService, SiteService, LocalStorageService } from '../../app/shared/services';
-import { BankAccount, IndividualAccount, Site } from '../../app/shared/models';
+import { BankAccount, Account, Site } from '../../app/shared/models';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 
@@ -50,7 +50,7 @@ describe('BankAccountInfoComponent', () => {
 
     it( 'Method ngOnInit SHOULD set correct product details WHEN API call is successful', () => {
         // given
-        const expectedAccount = initIndividual();
+        const expectedAccount = initAccount();
         const expectedBankAccount = initBankAccount();
         const expectedSite = initSite();
         const siteId = 2;
@@ -71,8 +71,8 @@ describe('BankAccountInfoComponent', () => {
         expect ( underTest.hideLoader ).toHaveBeenCalled();
     });
     
-    function initIndividual(): any {
-        const individual = new IndividualAccount();
+    function initAccount(): any {
+        const individual = new Account();
         individual.firstName = "first";
         individual.lastName = "last";
         individual.email = "email@gmail.com";
