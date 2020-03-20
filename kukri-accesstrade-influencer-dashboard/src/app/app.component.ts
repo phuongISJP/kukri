@@ -13,9 +13,9 @@ export class AppComponent {
         private localizationService: LocalizationService,
         private localStorageService: LocalStorageService ) {
         //for testing
-//        localStorage.setItem( localStorageName.accountId, 'accountId' );
-//        localStorage.setItem( localStorageName.userUid, 'userUid' );
-//        localStorage.setItem( localStorageName.secretKey, 'secretKey' );
+        localStorage.setItem( localStorageName.accountId, 'accountId' );
+        localStorage.setItem( localStorageName.userUid, 'userUid' );
+        localStorage.setItem( localStorageName.secretKey, 'secretKey' );
     }
 
     ngOnInit() {
