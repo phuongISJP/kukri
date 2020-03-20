@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
 import { BankAccount, Account, Site } from '../../../shared/models';
-import { BankAccountService, PublisherAccountService, SiteService, LocalStorageService } from '../../../shared/services';
+import { BankAccountService, PublisherAccountService } from '../../../shared/services';
 import { BaseComponent } from '../../../shared/components'
 import { forkJoin } from 'rxjs/observable/forkJoin';
 
 @Component( {
     templateUrl: 'bank-account-info.component.html',
     styleUrls: ['./bank-account-info.component.css', '../bank-account.component.css'],
-    providers: [BankAccountService, PublisherAccountService, SiteService, LocalStorageService]
+    providers: [BankAccountService, PublisherAccountService]
 })
 
 export class BankAccountInfoComponent extends BaseComponent {
@@ -16,24 +16,19 @@ export class BankAccountInfoComponent extends BaseComponent {
     site: Site;
     isBankAccountFullFilled: boolean = false;
     constructor( private bankAccountService: BankAccountService,
-                 private publisherAccountService: PublisherAccountService,
-                 private siteService: SiteService,
-                 private localStorageService: LocalStorageService) { 
+                 private publisherAccountService: PublisherAccountService) { 
         super();
     }
 
     ngOnInit() {
         this.showLoader();
-        const siteId = this.localStorageService.getNumberItem( 'currentSiteId' );
         forkJoin( [
             this.publisherAccountService.getAccount(),
-            this.bankAccountService.getBankAccount(),
-            this.siteService.getSite( siteId )
+            this.bankAccountService.getBankAccount()
         ] ).subscribe(
-            ( [account, bankAccount, site] ) => {
+            ( [account, bankAccount] ) => {
                 this.account = account;
                 this.bankAccount = bankAccount;
-                this.site = site;
                 this.isBankAccountFullFilled = this.isFullFilled( this.bankAccount );
                 this.hideLoader();
             },
