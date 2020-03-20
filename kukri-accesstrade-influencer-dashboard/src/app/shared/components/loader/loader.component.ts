@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import {Component, ElementRef, Renderer2, ViewChild} from '@angular/core';
 
 @Component( {
     selector: 'app-loader',
@@ -7,19 +7,28 @@ import { Component } from "@angular/core";
 })
 
 export class LoaderComponent {
-    isLoaderVisible: boolean = false;
 
     static currentInstance: LoaderComponent;
 
-    constructor() {
+    @ViewChild('element', {static: true}) element: ElementRef;
+
+    constructor(private renderer: Renderer2) {
         LoaderComponent.currentInstance = this;
     }
 
     static show() {
-        LoaderComponent.currentInstance.isLoaderVisible = true;
+        LoaderComponent.currentInstance.toggleShow(true);
     }
 
     static hide() {
-        LoaderComponent.currentInstance.isLoaderVisible = false;
+        LoaderComponent.currentInstance.toggleShow(false);
+    }
+
+    private toggleShow(isShow) {
+        if (isShow) {
+            this.renderer.removeClass(this.element.nativeElement, 'd-none');
+        } else {
+            this.renderer.addClass(this.element.nativeElement, 'd-none');
+        }
     }
 }
