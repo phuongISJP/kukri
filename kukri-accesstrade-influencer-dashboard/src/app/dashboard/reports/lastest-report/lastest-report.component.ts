@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { Location } from '@angular/common';
+import { Location, formatDate } from '@angular/common';
 import { BaseComponent } from '../../../shared/components';
 import {
     RewardReport,
@@ -23,8 +23,6 @@ import {
 export class LastestReportComponent extends BaseComponent implements OnInit {
 
     rewardReports: RewardReport[] = [];
-
-    isLoading: boolean;
     isFailed: boolean;
     zoneId: string;
 
@@ -33,7 +31,6 @@ export class LastestReportComponent extends BaseComponent implements OnInit {
     public constructor(
             private location: Location,
             private router: Router,
-            private momentService: MomentService,
             private countryService: CountryService,
             private reportService: ReportService,
             private siteService: SiteService
@@ -51,37 +48,33 @@ export class LastestReportComponent extends BaseComponent implements OnInit {
     }
 
     getReportData() {
-        this.conditions.offset = 5;
-        this.conditions.limit = 10;
+        this.conditions.offset = 0;
+        this.conditions.limit = 5;
         this.conditions.fromDate = null;
         this.conditions.toDate = null;
-        this.isLoading = true;
+        this.showLoader();
         this.reportService.getConversionGroupedByTransactionReport(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId).subscribe(
                 ( rewardReports: RewardReport[] ) => {
                     this.rewardReports = rewardReports;
-                    this.isLoading = false;
+                    this.hideLoader();
                 },
                 error => {
                     this.isFailed = true;
-                    this.isLoading = false;
+                    this.hideLoader();
                 }
         );
     }
 
-    formatToMonth() {
-        return this.momentService.formatMonth( this.momentService.getMoment(), this.momentService.longMonthFormat );
-    }
-
     loadZoneId() {
-        this.isLoading = true;
+        this.showLoader();
         this.countryService.getZoneId().subscribe(
             ( zoneId: string ) => {
                 this.zoneId = zoneId;
-                this.isLoading = false;
+                this.hideLoader();
             },
             error => {
                 this.isFailed = true;
-                this.isLoading = false;
+                this.hideLoader();
             } )
     }
 }

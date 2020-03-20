@@ -21,7 +21,7 @@ export class ReportService {
             parameters.push( `fromDate=${this.createDateParameterForDays( conditions.fromDate, zoneId )}` );
         }
         if ( conditions.toDate ) {
-            parameters.push( `fromDate=${this.createDateParameterForDays( conditions.toDate, zoneId, 1 )}` );
+            parameters.push( `toDate=${this.createDateParameterForDays( conditions.toDate, zoneId, 1 )}` );
         }
 
         return this.apiService.getData(`/v1/publishers/me/reports/conversion/grouped-by-transaction?${parameters.join( apiParamSeparator )}`);
