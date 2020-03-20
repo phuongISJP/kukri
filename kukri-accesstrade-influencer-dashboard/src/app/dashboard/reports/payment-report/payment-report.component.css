@@ -7,6 +7,10 @@
 }
 
 thead, th {
-  padding-left: 1.5rem !important;
-  padding-right: 1.5rem !important;
+  padding-left: 40px !important;
+  padding-right: 40px !important;
+}
+
+.payment-scroll{
+    overflow: auto;
 }
