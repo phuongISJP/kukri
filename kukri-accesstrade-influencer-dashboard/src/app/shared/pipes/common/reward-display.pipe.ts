@@ -11,6 +11,12 @@ export class RewardDisplayPipe implements PipeTransform {
             return '';
         }
         status = status.toLowerCase();
+        if (status == 'underprocessing') {
+            status = 'processing';
+        }
+        if (status == 'claim' || status == 'confirmed') {
+            status = 'paid';
+        }
         return `${reward}<br>${status}`;
     }
 }
