@@ -1,7 +1,7 @@
-import {DOCUMENT} from '@angular/common';
-import {Component, HostListener, Inject, Input} from '@angular/core';
-import {Router} from '@angular/router';
-import {MenuItem} from '../../../shared/models';
+import { DOCUMENT } from '@angular/common';
+import { Component, HostListener, Inject, Input } from '@angular/core';
+import { Router } from '@angular/router';
+import { MenuItem } from '../../../shared/models';
 
 declare var $: any;
 
