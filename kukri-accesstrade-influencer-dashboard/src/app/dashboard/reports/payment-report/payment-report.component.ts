@@ -2,11 +2,10 @@ import { slideInOutAnimation } from '../../../shared/animations/index';
 import { Component } from '@angular/core';
 import { RewardReport, Payment } from '../../../shared/models';
 import { MomentService } from '../../../shared/services';
-
 import { PaymentsService } from '../../../shared/services/payments';
-import { LocalStorageService } from '../../../shared/services/common';
 import { datePipeMonthFormat } from '../../../shared/constants'
 import { BaseReportComponent } from '../base-report.component';
+import * as moment from "moment";
 
 @Component( {
     selector: 'app-payment-report',
@@ -26,27 +25,27 @@ export class PaymentReportComponent extends BaseReportComponent {
     datePipeMonthFormat: string = datePipeMonthFormat;
     countryCode: string = 'ID';
     hasNextTime: boolean;
+    lastestReport: boolean = false;
     constructor(
         protected momentService: MomentService,
-        private paymentsService: PaymentsService,
-        private localStorageService: LocalStorageService) {
-        super(momentService);
+        protected paymentsService: PaymentsService) {
+        super( momentService, paymentsService );
     }
 
     ngOnInit() {
-        this.loadReport(); 
+        this.loadReport();
     }
 
     loadReport(): void {
         this.reportDateTime();
-        this.initTimeConditions(this.timeChange);
-        this.loadReportItems(this.paymentsService.getPayments( this.fromMonth, this.toMonth, this.invoiceNumber ), false);
+        this.initTimeConditions( this.timeChange );
+        this.loadReportItems( this.lastestReport );
     }
-    
+
     reportDateTime() {
         this.currentTime = this.getYearWithConditions( this.timeChange );
         this.previousTime = this.getYearWithConditions( this.timeChange + 1 );
-        let currentYear = this.getYearWithConditions( 0 );
+        const currentYear = this.momentService.formatYear( this.momentService.getMoment() );
         if ( this.momentService.getPeriodOfMonths( this.currentTime, currentYear ) < 1 ) {
             this.nextTime = '';
             this.hasNextTime = false;
@@ -63,13 +62,13 @@ export class PaymentReportComponent extends BaseReportComponent {
     }
 
     getChangeNextTime() {
-        if (this.hasNextTime) {
+        if ( this.hasNextTime ) {
             this.timeChange -= 1;
             this.loadReport();
         }
     }
-    
+
     getYearWithConditions( timeChange: number ): string {
-        return this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( timeChange ), this.yearMonthFormat );
+        return this.momentService.formatYear( this.momentService.getMomentStartDateOfLatestYears( timeChange ) );
     }
 }

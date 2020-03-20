@@ -1,18 +1,22 @@
-import { Observable } from "rxjs";
 import { Payment } from '../../shared/models';
 import { MomentService } from '../../shared/services';
+import { PaymentsService } from '../../shared/services/payments';
+import { localStorageName } from '../../shared/constants';
 export class BaseReportComponent{
 
-    constructor( protected momentService: MomentService) {
+    constructor( protected momentService: MomentService, protected paymentsService: PaymentsService ) {
     }
     isNoReport: boolean = true;
-    fromMonth: string = "2014-03";
-    toMonth: string = "2015-04";
+    fromMonth: string = "";
+    toMonth: string = "";
     invoiceNumber: string = "";
+    reportLastestNumber: number = -4;
     payments: Payment[];
+//    contryCode = localStorage.getItem( localStorageName.countryCode );
+    contryCode = 'ID';
     
-    loadReportItems( reportDetail: Observable<Payment[]>, isLastest: boolean): void {
-        reportDetail.subscribe(
+    loadReportItems( isLastest: boolean): void {
+        this.paymentsService.getPayments( this.fromMonth, this.toMonth, this.invoiceNumber ).subscribe(
             (reports: Payment[] )=> {
                 this.payments = reports.filter( item => {
                     if ( item.status != 'UNPAID' ) {
@@ -20,7 +24,7 @@ export class BaseReportComponent{
                     }
                 });
                 if (isLastest) {
-                    this.payments = this.payments.slice(-4);
+                    this.payments = this.payments.slice(this.reportLastestNumber);
                 }
             },
             error => {

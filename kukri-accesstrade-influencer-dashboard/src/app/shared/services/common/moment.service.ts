@@ -18,6 +18,7 @@ export class MomentService {
     readonly monthFormat: string = 'YYYYMM';
     readonly dateTimeFormat: string = 'YYYYMMDDHHmmss';
     readonly dateRangeSeparator: string = ' ~ ';
+    readonly defaultYearFormat: string = 'YYYY';
 
     /**
      * Generate a number of unix time in seconds.
@@ -335,5 +336,14 @@ export class MomentService {
      */
     getDateTimeWithTimezone( zoneId: string ): moment.Moment {
         return this.getMoment().tz( zoneId );
+    }
+
+    /**
+     * Format the year by default format.
+     * @param {any} Date with type 'moment'.
+     * @return {any} Year of a day in default format.
+     */
+    formatYear( momentDate: any, monthFormat: string = this.defaultYearFormat ): string {
+        return momentDate.format( monthFormat );
     }
 }

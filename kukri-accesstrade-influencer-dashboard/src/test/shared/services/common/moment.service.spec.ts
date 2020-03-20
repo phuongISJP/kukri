@@ -437,4 +437,15 @@ describe( "MomentService Test", () => {
         // then
         Assert.assertSame( expectedDateTime.format(), actual.format() );
     });
+
+    it( "Method formatYear SHOULD return year by default format WHEN called", () => {
+        // given
+        const expected = "2018";
+
+        // when
+        const actual = underTest.formatYear( now );
+
+        // then
+        Assert.assertSame( expected, actual );
+    });
 });
