@@ -3,14 +3,14 @@ import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
  
 import { ApiService } from '../common';
-import {} from '../../models';
+import { Account } from '../../models';
  
 @Injectable()
 export class PublisherAccountService {
     constructor( private apiService: ApiService) { }
     
     
-    getAccount(): Observable<any> {
+    getAccount(): Observable<Account> {
         return this.apiService.getData('/v1/publishers/me/account');
     }
     

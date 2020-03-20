@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { BankAccount, IndividualAccount, Site } from '../../../shared/models';
+import { BankAccount, Account, Site } from '../../../shared/models';
 import { BankAccountService, PublisherAccountService, SiteService, LocalStorageService } from '../../../shared/services';
 import { BaseComponent } from '../../../shared/components'
 import { forkJoin } from 'rxjs/observable/forkJoin';
@@ -13,7 +13,7 @@ import { forkJoin } from 'rxjs/observable/forkJoin';
 export class BankAccountInfoComponent extends BaseComponent {
     bankAccount: BankAccount;
     isUserBadge: boolean = true;
-    account: IndividualAccount;
+    account: Account;
     accountType: string;
     isIndividual: boolean;
     site: Site;
