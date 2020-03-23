@@ -69,8 +69,6 @@ describe('BankAccountEditorComponent', () => {
         // then
         expect( underTest.selectedBank ).toEqual( expectedBank );
         expect( underTest.selectedBankAccountType ).toEqual( expectedBankAccountType );
-        expect( underTest.isSelectedBankAccount ).toEqual( false );
-        expect( underTest.isSelectedBankAccountType ).toEqual( false );
         expect( underTest.hideLoader ).toHaveBeenCalled();
     });
 
