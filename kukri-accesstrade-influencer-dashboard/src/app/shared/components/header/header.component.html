@@ -13,10 +13,10 @@
         </div>
         <div class="col-md-10 col-sm-12 text-right">
           <ul class="header-dropdown w-100">
-            <li *ngFor="let item of menuSelector">
+            <li *ngFor="let item of menus">
               <a [routerLink]="item.value">
-                <i class="{{item.icon}} {{item.selected}}" aria-hidden="true">
-                <span *ngIf="isUserBadge && item.badge" class="badge badge-danger badge-pill ml-minus-5">!</span>
+                <i class="{{item.icon}} {{item.name == selectedPage ? 'selected' : ''}}" aria-hidden="true">
+                <span *ngIf="item.badge" class="badge badge-danger badge-pill ml-minus-5">!</span>
                 </i>{{ item.name | translate }}
               </a>
             </li>
