@@ -78,16 +78,14 @@
     <div class="row" style="padding-top: 5px;">
       <div class="col-md-12">
         <ngx-slick-carousel class="no-arrow" #slickModal="slick-carousel" [config]="blogSlideConfig">
-          <div ngxSlickItem *ngFor="let bg of blog" style="width:240px !important;">
-            <a [routerLink]="'/dashboard'">
-              <div class="classic-effect">
-                <img [src]="bg.image" class="img-fluid" alt="">
-                <span></span>
-              </div>
-            </a>
+          <div ngxSlickItem *ngFor="let bg of blog">
             <div class="blog-details">
+              <a [routerLink]="'/dashboard'">
+                <img [src]="bg.image" class="img-fluid home-img" alt="">
+                <span></span>
+              </a>
               <h4>{{bg.date}}</h4>
-                <a [routerLink]="'/home/one'">
+                <a [routerLink]="'/dashboard'">
                 <p>{{bg.title}}</p>
               </a>
               <hr class="style1">
