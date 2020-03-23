@@ -4,6 +4,7 @@ td {
 
 .img-fluid {
   height: 100px;
+  width: 100px;
 }
 
 .bank-account-container {
@@ -13,7 +14,7 @@ td {
 }
 
 .container-item-max-width {
-  max-width: 120px !important;
+  max-width: 140px !important;
 }
 
 .container-icon {
