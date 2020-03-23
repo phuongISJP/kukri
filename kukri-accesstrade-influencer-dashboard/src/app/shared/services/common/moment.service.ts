@@ -14,7 +14,6 @@ export class MomentService {
     readonly defaultDateTimeFormat: string = 'YYYY-MM-DD HH:mm:ss';
     readonly slashDateFormat: string = 'YYYY/MM/DD';
     readonly longMonthFormat: string = 'MMM YYYY';
-    readonly shortMonthAndYearFormat: string = 'MMM YY';
     readonly defaultMonthFormat: string = 'YYYY-MM';
     readonly monthFormat: string = 'YYYYMM';
     readonly dateTimeFormat: string = 'YYYYMMDDHHmmss';

@@ -2,7 +2,7 @@ import { Pipe, PipeTransform, Injectable } from '@angular/core';
 
 import { MomentService } from '../../services/common';
 
-@Pipe( { name: 'shortMonthYearformat' })
+@Pipe( { name: 'monthYearformat' })
 @Injectable()
 export class DateMonthYearPipe implements PipeTransform {
     
@@ -12,6 +12,6 @@ export class DateMonthYearPipe implements PipeTransform {
         if (!date) {
             return '';
         }
-        return this.momentService.getMonthOfDateWithFormat(date, this.momentService.shortMonthAndYearFormat);;
+        return this.momentService.getMonthOfDateWithFormat(date, this.momentService.longMonthFormat);;
     }
 }

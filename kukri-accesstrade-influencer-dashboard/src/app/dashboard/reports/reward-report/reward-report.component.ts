@@ -25,7 +25,7 @@ import {
 
 export class RewardReportComponent extends BaseComponent implements OnInit {
 
-    currentReport: RewardReport[] = [];
+    rewardReports: RewardReport[] = [];
     totalRewardRecord = 0;
     throttle = 50;
     scrollDistance = 1;
@@ -37,6 +37,7 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
     
     isFailed: boolean;
     zoneId: string;
+    country: string;
     
     offset: number = 0;
     limit: number = 20;
@@ -53,23 +54,29 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
 
     ngOnInit() {
         this.loadPeriodTime();
+        this.country = 'SG';
     }
-    
+
     loadPeriodTime() {
         this.currentTime = this.momentService.getMomentStartDateOfLatestMonths(this.timeChange);
         this.previousTime = this.momentService.getMomentStartDateOfLatestMonths(this.timeChange + 1);
         this.nextTime = this.momentService.getMomentStartDateOfLatestMonths(this.timeChange - 1);
+        this.offset = 0;
+        this.totalRewardRecord = 0;
+        this.rewardReports= [];
         this.loadRewardData();
     }
-    
+
     loadRewardData() {
         this.conditions.fromDate = this.currentTime;
         this.conditions.toDate = this.nextTime;
         this.conditions.offset = this.offset;
         this.conditions.limit = this.limit;
+        this.showLoader();
         this.reportService.getConversionGroupedByTransactionReport(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId).subscribe(
                 ( rewardReports: RewardReport[] ) => {
-                    this.currentReport = rewardReports;
+                    this.rewardReports = this.rewardReports.concat(rewardReports);
+                    this.totalRewardRecord = this.totalRewardRecord + this.limit;
                     this.hideLoader();
                 },
                 error => {
@@ -92,14 +99,11 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
             } )
     }
 
-    formatToMonth() {
-        return this.momentService.formatMonth( this.momentService.getMoment(), this.momentService.longMonthFormat );
-    }
-
     onScrollDown() {
         console.log( 'scrolled down!!' );
-        if ( this.totalRewardRecord < 100 ) {
+        if ( this.totalRewardRecord < 100 && this.totalRewardRecord == this.rewardReports.length) {
             this.offset = this.offset + this.limit;
+            this.loadRewardData();
         }
     }
 

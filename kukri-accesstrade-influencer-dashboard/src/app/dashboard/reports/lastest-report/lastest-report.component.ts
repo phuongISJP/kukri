@@ -25,6 +25,7 @@ export class LastestReportComponent extends BaseComponent implements OnInit {
     rewardReports: RewardReport[] = [];
     isFailed: boolean;
     zoneId: string;
+    country: string;
 
     conditions: ConversionReportConditions = new ConversionReportConditions();
 
@@ -41,6 +42,7 @@ export class LastestReportComponent extends BaseComponent implements OnInit {
     ngOnInit() {
         this.loadZoneId();
         this.getReportData();
+        this.country = 'SG';
     }
 
     public back() {
