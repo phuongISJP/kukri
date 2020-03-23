@@ -21,8 +21,6 @@ export class BankAccountEditorComponent extends BaseComponent {
     selectedBank: Item<string> = new Item<string>();
     bankAccountTypeSelector: Item<number>[] = bankAccountTypes;
     selectedBankAccountType: Item<string> = new Item<string>();
-    isSelectedBankAccount: boolean = true;
-    isSelectedBankAccountType: boolean = true;
 
     constructor(private location: Location,
                 private bankAccountService: BankAccountService) {
@@ -38,7 +36,6 @@ export class BankAccountEditorComponent extends BaseComponent {
             this.bankAccountTypeSelector.forEach( accountType => {
                 if ( accountType.name == this.bankAccount.accountType ) {
                     this.selectedBankAccountType = new Item<string>( accountType.name, accountType.value + '' );
-                    this.isSelectedBankAccountType = false;
                 }
             });
 
@@ -46,7 +43,6 @@ export class BankAccountEditorComponent extends BaseComponent {
             for ( let bank of this.bankSelector ) {
                 if ( this.bankAccount.bankId == parseInt( bank.value ) ) {
                     this.selectedBank = bank;
-                    this.isSelectedBankAccount = false;
                 }
             }
             this.hideLoader();
@@ -58,12 +54,10 @@ export class BankAccountEditorComponent extends BaseComponent {
 
     onBankChanged( selectedBank: Item<string>) {
         this.selectedBank = selectedBank;
-        this.isSelectedBankAccount = false
     }
 
     onBankAccountTypeChanged( selectedBankAccountType: Item<string> ) {
         this.selectedBankAccountType = selectedBankAccountType;
-        this.isSelectedBankAccountType = false;
     }
 
     update() {
