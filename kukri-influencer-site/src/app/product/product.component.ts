@@ -64,7 +64,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
     }
 
     getCountryCodeFrom(subdomain: string): string {
-        return subdomain.substr(5, 2);
+        return subdomain.substr(subdomain.length - 2, 2);
     }
 
     getProductIdFromParameter(): string {

@@ -166,7 +166,7 @@ describe( 'ProductComponent Test', () => {
 
     it( 'Method getCountryCodeFrom SHOULD return correct country code WHEN called', () => {
         // given
-        const subdomain: string = 'shop-my1234';
+        const subdomain: string = 'my-best-selection-9876-123456-my';
 
         // when
         const actual = underTest.getCountryCodeFrom( subdomain );
