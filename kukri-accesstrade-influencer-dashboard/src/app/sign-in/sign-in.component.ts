@@ -99,6 +99,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
         influencerUser.firstName = this.socialUser.firstName;
         influencerUser.lastName = this.socialUser.lastName;
         influencerUser.email = this.socialUser.email;
+        influencerUser.profilePictureUrl = this.socialUser.photoUrl;
         return influencerUser;
     }
 

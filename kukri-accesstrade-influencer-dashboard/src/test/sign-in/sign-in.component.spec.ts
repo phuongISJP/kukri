@@ -198,6 +198,7 @@ describe('SignInComponent Test', () => {
         underTest.socialUser.firstName = "firstName";
         underTest.socialUser.lastName = "LastName";
         underTest.socialUser.email = "test@test.com";
+        underTest.socialUser.photoUrl = "profilePictureUrl";
 
         // when
         const actual = underTest.createFacebookUser();
@@ -210,6 +211,7 @@ describe('SignInComponent Test', () => {
         expect( actual.firstName ).toEqual( underTest.socialUser.firstName );
         expect( actual.lastName ).toEqual( underTest.socialUser.lastName );
         expect( actual.email ).toEqual( underTest.socialUser.email );
+        expect( actual.profilePictureUrl ).toEqual( underTest.socialUser.photoUrl );
     });
 
     it( 'Method termsOfServiceUrl SHOULD return correct URL WHEN called', () => {

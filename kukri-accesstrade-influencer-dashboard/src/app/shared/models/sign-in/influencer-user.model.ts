@@ -7,4 +7,5 @@ export class InfluencerUser {
   public firstName: string = '';
   public lastName: string = '';
   public email: string = '';
+  public profilePictureUrl: string = '';
 }
