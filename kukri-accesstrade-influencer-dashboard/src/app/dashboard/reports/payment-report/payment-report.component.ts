@@ -1,11 +1,12 @@
 import { slideInOutAnimation } from '../../../shared/animations/index';
 import { Component } from '@angular/core';
-import { RewardReport, Payment } from '../../../shared/models';
+
+import { BaseComponent } from '../../../shared/components'
+import { localStorageName } from '../../../shared/constants';
 import { MomentService } from '../../../shared/services';
 import { PaymentsService } from '../../../shared/services/payments';
-import { datePipeMonthFormat } from '../../../shared/constants'
-import { BaseReportComponent } from '../base-report.component';
-import * as moment from "moment";
+import { Payment } from '../../../shared/models';
+import { PAYMENT_DATE_FORMAT, PAYMENT_UNPAID_STATUS, PREVIOUS_YEAR_PERIOD } from '../../../shared/constants'
 
 @Component( {
     selector: 'app-payment-report',
@@ -14,61 +15,61 @@ import * as moment from "moment";
     animations: [slideInOutAnimation],
     host: { '[@slideInOutAnimation]': '', }
 })
-export class PaymentReportComponent extends BaseReportComponent {
+export class PaymentReportComponent extends BaseComponent {
 
-    currentReport: RewardReport[] = [];
-    previousTime: string;
-    nextTime: string;
-    currentTime: string;
-    timeChange: number = 0;
-    readonly yearMonthFormat: string = 'YYYY';
-    datePipeMonthFormat: string = datePipeMonthFormat;
-    countryCode: string = 'ID';
-    hasNextTime: boolean;
-    lastestReport: boolean = false;
+    fromMonth: string = "";
+    toMonth: string = "";
+    datePipeMonthFormat: string = PAYMENT_DATE_FORMAT;
+    countryCode: string = localStorage.getItem( localStorageName.countryCode );
+    payments: Payment[];
+    currentTime: number = this.momentService.yearNumber( this.momentService.getMoment() );
+    periodChange: number = 0;
+    paymentStatusUnpaid = PAYMENT_UNPAID_STATUS;
+    previousYearPeriod = PREVIOUS_YEAR_PERIOD;
     constructor(
-        protected momentService: MomentService,
-        protected paymentsService: PaymentsService) {
-        super( momentService, paymentsService );
+        private momentService: MomentService,
+        private paymentsService: PaymentsService ) {
+        super();
     }
 
     ngOnInit() {
+        this.showLoader();
         this.loadReport();
+        this.hideLoader();
     }
 
     loadReport(): void {
-        this.reportDateTime();
-        this.initTimeConditions( this.timeChange );
-        this.loadReportItems( this.lastestReport );
+        this.initTimeConditions();
+        this.paymentsService.getPayments( this.fromMonth, this.toMonth ).subscribe(
+            ( reports: Payment[] ) => {
+                this.payments = reports.filter( item => item.status != this.paymentStatusUnpaid );
+            });
     }
 
-    reportDateTime() {
-        this.currentTime = this.getYearWithConditions( this.timeChange );
-        this.previousTime = this.getYearWithConditions( this.timeChange + 1 );
-        const currentYear = this.momentService.formatYear( this.momentService.getMoment() );
-        if ( this.momentService.getPeriodOfMonths( this.currentTime, currentYear ) < 1 ) {
-            this.nextTime = '';
-            this.hasNextTime = false;
-        } else {
-            this.hasNextTime = true;
-            this.nextTime = this.getYearWithConditions( this.timeChange - 1 );
-        }
-    }
-
-    getChangePreviousTime() {
-        this.timeChange += 1;
-        this.loadReport();
-        this.hasNextTime = true;
-    }
-
-    getChangeNextTime() {
-        if ( this.hasNextTime ) {
-            this.timeChange -= 1;
+    changeYear( delta: number ) {
+        this.showLoader();
+        this.periodChange -= delta;
+        this.currentTime += delta;
+        if ( delta < 0 && this.hasPreviousTime() || delta > 0 && this.hasNextTime() ) {
             this.loadReport();
         }
+        this.hideLoader();
     }
 
-    getYearWithConditions( timeChange: number ): string {
-        return this.momentService.formatYear( this.momentService.getMomentStartDateOfLatestYears( timeChange ) );
+    hasPreviousTime(): boolean {
+        return this.currentTime > this.previousYearPeriod;
+    }
+
+    hasNextTime(): boolean {
+        return this.currentTime < this.momentService.yearNumber( this.momentService.getMoment() );
+    }
+
+    initTimeConditions(): void {
+        this.fromMonth = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.periodChange ) );
+        if ( this.periodChange == 0 ) {
+            this.toMonth = this.momentService.getMonthToday();
+        } else {
+            this.toMonth = this.momentService.formatMonth( this.momentService.getMomentEndDateOfLatestYears( this.periodChange ) );
+        }
     }
 }

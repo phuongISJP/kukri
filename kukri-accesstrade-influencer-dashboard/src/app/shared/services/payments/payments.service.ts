@@ -11,7 +11,7 @@ export class PaymentsService {
 
     constructor( private apiService: ApiService) { }
 
-    getPayments(fromMonth: string, toMonth: string, invoiceNumber: string): Observable<Payment[]> {
-        return this.apiService.getData( `/v1/publishers/me/payment?fromMonth=${fromMonth}&toMonth=${toMonth}&invoiceNumber=${invoiceNumber}` );
+    getPayments(fromMonth: string, toMonth: string): Observable<Payment[]> {
+        return this.apiService.getData( `/v1/publishers/me/payment?fromMonth=${fromMonth}&toMonth=${toMonth}` );
     }
 }

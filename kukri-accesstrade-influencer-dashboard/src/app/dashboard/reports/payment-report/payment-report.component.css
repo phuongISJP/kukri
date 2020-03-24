@@ -1,9 +1,9 @@
-.background-white{
-    background-color: white;
-    margin-left: 15px;
-    margin-right: 15px;
-    margin-bottom: 0px;
-    height: 100%;
+.background-white {
+  background-color: white;
+  margin-left: 15px;
+  margin-right: 15px;
+  margin-bottom: 0px;
+  height: 100%;
 }
 
 thead, th {
@@ -11,6 +11,6 @@ thead, th {
   padding-right: 40px !important;
 }
 
-.payment-scroll{
-    overflow: auto;
+.payment-scroll {
+  overflow: auto;
 }

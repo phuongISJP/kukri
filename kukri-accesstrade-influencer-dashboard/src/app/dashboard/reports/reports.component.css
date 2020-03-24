@@ -47,12 +47,11 @@ thead, th {
 }
 
 .widget-cards {
-    border: none;
+  border: none;
 }
 
 .report-container {
   display: flex;
-
   background-color: white;
 }
 
@@ -93,4 +92,3 @@ thead, th {
   font-size: 14px;
   font-weight: 400;
 }
-
