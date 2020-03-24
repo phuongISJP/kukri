@@ -34,8 +34,8 @@ describe( 'ProductService Test', () => {
         const productId: string = 'productId';
         const countryCode: string = 'countryCode';
         const product: Product = new Product();
-        const response: Observable<Product> = of(new Product());
-        spyOn(mockApiService, 'getData').and.returnValue(response);
+        const response: Observable<Product> = of( new Product() );
+        spyOn( mockApiService, 'getData' ).and.returnValue( response );
 
         // when
         const actual = underTest.getProduct( subdomain, productId, countryCode );

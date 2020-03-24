@@ -17,6 +17,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
     productPrice: number = 0;
     countryCode: string = '';
     decimalFormat: string = '1.0-0';
+
     public constructor( private route: ActivatedRoute,
         private productService: ProductService,
         private router: Router,
@@ -76,8 +77,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
     }
 
     getPriceFromProduct(): number {
-        return this.product.discountedPrice == null
-            ? this.product.price : this.product.discountedPrice;
+        return this.product.discountedPrice == null ? this.product.price : this.product.discountedPrice;
     }
 
     getHeadElement(): Element {
