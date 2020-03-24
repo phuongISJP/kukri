@@ -10,9 +10,7 @@ export class ProductService {
     constructor( private apiService: ApiService ) { }
 
     getProduct( subdomain: string, productId: string, countryCode: string ): Observable<Product> {
-        let parameters: string[] = [
-            `subdomain=${subdomain}`,
-            `productId=${productId}`];
-        return this.apiService.getData( `/products?${parameters.join( apiParamSeparator )}`, countryCode );
+        let parameters: string[] = [ `subdomain=${subdomain}` ];
+        return this.apiService.getData( `/products/${encodeURIComponent(productId)}?${parameters.join( apiParamSeparator )}`, countryCode );
     }
 }

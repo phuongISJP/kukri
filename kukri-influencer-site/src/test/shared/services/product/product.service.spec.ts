@@ -43,7 +43,7 @@ describe( 'ProductService Test', () => {
         // then
         actual.subscribe( value => {
             expect( value ).toEqual( product );
-            expect( mockApiService.getData ).toHaveBeenCalledWith('/products?subdomain=subdomain&productId=productId', countryCode);
+            expect( mockApiService.getData ).toHaveBeenCalledWith('/products/productId?subdomain=subdomain', countryCode);
         });
     });
 });
