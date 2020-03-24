@@ -44,7 +44,7 @@ export module conversionUpdateFailParamNames {
 }
 
 export module conversionUpdateMessages {
-    export const updateSuccessMessage: string = "It may take several minutes for the system to prepare the report. Please kindly wait for the email. Thank you.";
+    export const updateSuccessMessage: string = "It may take several minutes for the system to update the conversions. Please kindly wait for the email. Thank you.";
     export const updateFailMessage: string = "Sorry!Your request failed";
     export const updateStaffEmailUrl: string = "/s/account-setting";
 }
