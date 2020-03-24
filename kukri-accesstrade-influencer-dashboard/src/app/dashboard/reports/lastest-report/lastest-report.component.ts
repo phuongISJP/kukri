@@ -14,12 +14,12 @@ import { localStorageName, PAYMENT_UNPAID_STATUS } from '../../../shared/constan
 
 export class LastestReportComponent extends BaseComponent {
 
+    countryCode: string = localStorage.getItem( localStorageName.countryCode );
+    paymentStatusUnpaid = PAYMENT_UNPAID_STATUS;
+    fromMonth: string = "";
+    toMonth: string = "";
     payments: Payment[];
     reportLastestNumber: number = -4;
-    paymentStatusUnpaid = PAYMENT_UNPAID_STATUS;
-    fromMonth: string = "2014-03";
-    toMonth: string = "2015-04";
-    countryCode: string = localStorage.getItem( localStorageName.countryCode );
 
     currentReport: RewardReport[] = [
         new RewardReport( '2020-03', 'Transaction Id 1', '$1', 'processing' ),

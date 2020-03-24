@@ -17,15 +17,15 @@ import { PAYMENT_DATE_FORMAT, PAYMENT_UNPAID_STATUS, PREVIOUS_YEAR_PERIOD } from
 })
 export class PaymentReportComponent extends BaseComponent {
 
-    fromMonth: string = "";
-    toMonth: string = "";
-    datePipeMonthFormat: string = PAYMENT_DATE_FORMAT;
     countryCode: string = localStorage.getItem( localStorageName.countryCode );
-    payments: Payment[];
-    currentTime: number = this.momentService.yearNumber( this.momentService.getMoment() );
-    periodChange: number = 0;
     paymentStatusUnpaid = PAYMENT_UNPAID_STATUS;
     previousYearPeriod = PREVIOUS_YEAR_PERIOD;
+    datePipeMonthFormat: string = PAYMENT_DATE_FORMAT;
+    fromMonth: string = "";
+    toMonth: string = "";
+    payments: Payment[];
+    periodChange: number = 0;
+    currentTime: number = this.momentService.yearNumber( this.momentService.getMoment() );
     constructor(
         private momentService: MomentService,
         private paymentsService: PaymentsService ) {
