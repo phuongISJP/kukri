@@ -6,13 +6,10 @@ import { Payment } from '../../app/shared/models';
 import { Observable } from 'rxjs';
 
 class MockMomentService {
-    getMomentStartDateOfLatestYears(): string {
+    getMoment(): string {
         return '';
     }
-    formatMonth(): string {
-        return '';
-    }
-    getMonthToday(): string {
+    yearNumber(): string {
         return '';
     }
 };
@@ -62,31 +59,15 @@ describe( 'LastestReportComponent', () => {
         const payment5 = new Payment( 6000, 'PAID', '2020-02-24' );
         const payment6 = new Payment( 7000, 'UNPAID', '2020-02-25' );
         const reports = [payment1, payment2, payment3, payment4, payment5, payment6];
-        underTest.fromMonth = "2020-01";
-        underTest.toMonth = "2020-03";
-        spyOn( underTest, 'initTimeConditions' ).and.stub();
         spyOn( mockPaymentsService, 'getPayments' ).and.returnValue( Observable.of( reports ) );
         spyOn( underTest, 'hideLoader' ).and.stub();
+        underTest.currentYear = 2020;
 
         // when
         underTest.loadReport();
 
         // then
-        expect( mockPaymentsService.getPayments ).toHaveBeenCalledWith( underTest.fromMonth, underTest.toMonth );
+        expect( mockPaymentsService.getPayments ).toHaveBeenCalledWith( `${underTest.currentYear}-01`, `${underTest.currentYear}-12` );
         expect( underTest.payments.length ).toEqual( 4 );
-    });
-
-    it( 'Method initTimeConditions SHOULD init time data WHEN called', () => {
-        // given
-        spyOn( mockMomentService, 'getMomentStartDateOfLatestYears' ).and.returnValue( '2020-01-01' );
-        spyOn( mockMomentService, 'formatMonth' ).and.returnValue( '2020-01' )
-        spyOn( mockMomentService, 'getMonthToday' ).and.returnValue( '2020-03' )
-
-        // when
-        underTest.initTimeConditions()
-
-        // then
-        expect( underTest.fromMonth ).toEqual( '2020-01' );
-        expect( underTest.toMonth ).toEqual( '2020-03' );
     });
 });

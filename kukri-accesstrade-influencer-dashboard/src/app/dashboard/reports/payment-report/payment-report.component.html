@@ -5,13 +5,13 @@
     <div class="text-left w-25">
       <a [class.d-none]="!hasPreviousTime()"
         class="text-secondary font-size-14 font-weight-400 line-height-36 text-decoration-underline"
-        (click)="changeYear(-1)">{{currentTime - 1}}</a>
+        (click)="changeYear(-1)">{{selectedYear - 1}}</a>
     </div>
-    <a class="text-secondary text-center font-size-24 font-weight-400 flex-grow-1">{{currentTime}}</a>
+    <a class="text-secondary text-center font-size-24 font-weight-400 flex-grow-1">{{selectedYear}}</a>
     <div class="text-right w-25">
       <a [class.d-none]="!hasNextTime()"
         class="text-secondary font-size-14 font-weight-400 line-height-36 text-decoration-underline"
-        (click)="changeYear(1)">{{currentTime + 1}}</a>
+        (click)="changeYear(1)">{{selectedYear + 1}}</a>
     </div>
   </div>
   <table class="table table-bordernone mb-0 text-center">
@@ -32,7 +32,7 @@
             <table class="table mb-0 text-center">
               <tbody>
                 <tr *ngFor="let payment of payments">
-                  <td class="text-left">{{payment.paymentMonth  | date: datePipeMonthFormat}}</td>
+                  <td class="text-left">{{payment.paymentMonth  | date: paymentDateFormat}}</td>
                   <td class="text-right"
                     [ngClass]="payment.status | rewardColorPipe"
                     [innerHTML]="payment.paidAmount | price:countryCode | rewardDisplayPipe : payment.status"></td>

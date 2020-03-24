@@ -60,7 +60,7 @@
                     [innerHTML]="payment.paidAmount | price:countryCode | rewardDisplayPipe : payment.status"></td>
                 </tr>
               </tbody>
-               <tbody *ngIf="!payments || payments?.length == 0" >
+               <tbody *ngIf="!payments || payments.length == 0" >
                 <tr>
                   <td >{{"No payments data available at the moment." | translate}}</td>
                 </tr>

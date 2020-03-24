@@ -16,10 +16,9 @@ export class LastestReportComponent extends BaseComponent {
 
     countryCode: string = localStorage.getItem( localStorageName.countryCode );
     paymentStatusUnpaid = PAYMENT_UNPAID_STATUS;
-    fromMonth: string = "";
-    toMonth: string = "";
     payments: Payment[];
     reportLastestNumber: number = -4;
+    currentYear = this.momentService.yearNumber( this.momentService.getMoment() );
 
     currentReport: RewardReport[] = [
         new RewardReport( '2020-03', 'Transaction Id 1', '$1', 'processing' ),
@@ -40,17 +39,11 @@ export class LastestReportComponent extends BaseComponent {
     }
 
     loadReport(): void {
-        this.initTimeConditions();
-        this.paymentsService.getPayments( this.fromMonth, this.toMonth ).subscribe(
+        this.paymentsService.getPayments( `${this.currentYear}-01`, `${this.currentYear}-12` ).subscribe(
             ( reports: Payment[] ) => {
                 this.payments = reports.filter( item => item.status != this.paymentStatusUnpaid );
                 this.payments = this.payments.slice( this.reportLastestNumber );
                 this.hideLoader();
             });
-    }
-
-    initTimeConditions(): void {
-        this.fromMonth = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( 0 ) );
-        this.toMonth = this.momentService.getMonthToday();
     }
 }
