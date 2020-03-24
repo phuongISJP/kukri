@@ -35,7 +35,6 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
     currentTime: string;
     timeChange: number = 0;
     
-    isFailed: boolean;
     zoneId: string;
     country: string;
     
@@ -53,7 +52,7 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
     }
 
     ngOnInit() {
-        this.loadPeriodTime();
+        this.loadReportData();
         this.country = 'SG';
     }
 
@@ -80,21 +79,20 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
                     this.hideLoader();
                 },
                 error => {
-                    this.isFailed = true;
                     this.hideLoader();
                 }
         );
     }
     
-    loadZoneId() {
+    loadReportData() {
         this.showLoader();
         this.countryService.getZoneId().subscribe(
             ( zoneId: string ) => {
                 this.zoneId = zoneId;
+                this.loadPeriodTime();
                 this.hideLoader();
             },
             error => {
-                this.isFailed = true;
                 this.hideLoader();
             } )
     }

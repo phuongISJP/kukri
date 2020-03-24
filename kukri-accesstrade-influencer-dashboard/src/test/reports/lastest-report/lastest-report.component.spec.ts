@@ -1,0 +1,91 @@
+import { TestBed, inject } from '@angular/core/testing';
+import { Router } from '@angular/router';
+import { Location } from '@angular/common';
+import { Observable, of } from 'rxjs';
+import { LastestReportComponent } from '../../../app/dashboard/reports/lastest-report/lastest-report.component';
+import {
+    RewardReport,
+} from '../../../app/shared/models';
+import { CountryService, ReportService, SiteService } from '../../../app/shared/services';
+
+export class MockLocation {
+    back(): void { }
+};
+
+export class MockRouter {
+}
+
+export class MockCountryService {
+    getZoneId(): Observable<string> { return null; }
+}
+
+export class MockReportService {
+    getConversionGroupedByTransactionReport(): Observable<RewardReport[]> {
+        return null;
+    }
+}
+
+export class MockSiteService {
+    getCurrentSiteId(): number {
+        return null;
+    }
+}
+describe("LastestReportComponent", () => {
+    let underTest: LastestReportComponent;
+    const mockLocation: MockLocation = new MockLocation();
+    const mockRouter: MockRouter = new MockRouter();
+    const mockCountryService: MockCountryService = new MockCountryService();
+    const mockReportService: MockReportService = new MockReportService();
+    const mockSiteService: MockSiteService = new MockSiteService();
+
+    beforeEach( () => {
+        TestBed.configureTestingModule({
+            providers: [
+                        { provide: Location, useValue: mockLocation },
+                        { provide: Router, useValue: mockRouter },
+                        { provide: CountryService, useValue: mockCountryService },
+                        { provide: ReportService, useValue: mockReportService },
+                        { provide: SiteService, useValue: mockSiteService}
+            ]
+        });
+    });
+    
+    beforeEach( inject ([Location, Router, CountryService, ReportService, SiteService],
+            (location: Location,
+             router: Router,
+             countryService: CountryService,
+             reportService: ReportService,
+             siteService: SiteService) => {
+                 underTest = new LastestReportComponent(location, router, countryService,
+                         reportService, siteService);
+             })
+    );
+    
+    it('Method ngOnInit SHOULD set correct report data WHEN API call is successful', ()  => {
+        // given
+        const expectedZonedId: string = "Asia/Kuala_Lumpur";
+        const expectedSiteId: number = 2;
+        const expectedRewards = initRewardReport();
+        spyOn( mockCountryService, 'getZoneId' ).and.returnValue( Observable.of( expectedZonedId ) );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteId );
+        spyOn( mockReportService, 'getConversionGroupedByTransactionReport' ).and.returnValue( Observable.of( expectedRewards ) );
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.zoneId ).toEqual( expectedZonedId );
+        expect( underTest.rewardReports ).toEqual( expectedRewards );
+        expect ( underTest.showLoader ).toHaveBeenCalled();
+        expect ( underTest.hideLoader ).toHaveBeenCalled();
+    });
+
+    function initRewardReport(): RewardReport[] {
+        const rewardRaw1 = new RewardReport("2020-03-04T16:10:00+0000", "25342VAI", "35.00", "PENDING");
+        const rewardRaw2 = new RewardReport("2020-03-04T16:10:00+0000", "25342VAI1", "40.00", "APPROVED");
+        
+        return [rewardRaw1, rewardRaw2];
+    }
+});

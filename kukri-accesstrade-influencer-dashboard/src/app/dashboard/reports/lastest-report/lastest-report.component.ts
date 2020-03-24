@@ -23,7 +23,6 @@ import {
 export class LastestReportComponent extends BaseComponent implements OnInit {
 
     rewardReports: RewardReport[] = [];
-    isFailed: boolean;
     zoneId: string;
     country: string;
 
@@ -40,8 +39,7 @@ export class LastestReportComponent extends BaseComponent implements OnInit {
     }
 
     ngOnInit() {
-        this.loadZoneId();
-        this.getReportData();
+        this.loadReportData();
         this.country = 'SG';
     }
 
@@ -54,28 +52,25 @@ export class LastestReportComponent extends BaseComponent implements OnInit {
         this.conditions.limit = 5;
         this.conditions.fromDate = null;
         this.conditions.toDate = null;
-        this.showLoader();
         this.reportService.getConversionGroupedByTransactionReport(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId).subscribe(
                 ( rewardReports: RewardReport[] ) => {
                     this.rewardReports = rewardReports;
-                    this.hideLoader();
                 },
                 error => {
-                    this.isFailed = true;
                     this.hideLoader();
                 }
         );
     }
 
-    loadZoneId() {
+    loadReportData() {
         this.showLoader();
         this.countryService.getZoneId().subscribe(
             ( zoneId: string ) => {
                 this.zoneId = zoneId;
+                this.getReportData();
                 this.hideLoader();
             },
             error => {
-                this.isFailed = true;
                 this.hideLoader();
             } )
     }
