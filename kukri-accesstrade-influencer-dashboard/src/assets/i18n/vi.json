@@ -1,5 +1,9 @@
 {
   "REWARD": "REWARD",
   "PRICE": "PRICE",
-  "back to home": "back to home"
+  "back to home": "back to home",
+  "No payments data available at the moment": "No payments data available at the moment.",
+  "Paid Amount" : "Paid Amount",
+  "Payments": "Payments",
+  "Payment": "Payment"
 }

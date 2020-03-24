@@ -47,14 +47,13 @@
           <table class="table mb-0 text-center">
             <thead>
               <tr>
-                <th class="text-left">{{"Paid Month" |
-                  translate}}</th>
+                <th class="text-left">{{"Paid Month" | translate}}</th>
                 <th class="text-right" >{{"Paid Amount" | translate}}</th>
               </tr>
             </thead>
              <tbody *ngIf="payments && payments.length > 0">
                 <tr *ngFor="let payment of payments">
-                  <td class="text-left">{{payment.paymentMonth  | date: datePipeMonthFormat}}</td>
+                  <td class="text-left">{{payment.paymentMonth  | date: paymentDateFormat}}</td>
                   <td class="text-right"
                     [ngClass]="payment.status | rewardColorPipe"
                     [innerHTML]="payment.paidAmount | price:countryCode | rewardDisplayPipe : payment.status"></td>
@@ -62,7 +61,7 @@
               </tbody>
                <tbody *ngIf="!payments || payments.length == 0" >
                 <tr>
-                  <td >{{"No payments data available at the moment." | translate}}</td>
+                  <td >{{"No payments data available at the moment" | translate}}</td>
                 </tr>
               </tbody>
           </table>

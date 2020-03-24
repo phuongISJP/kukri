@@ -4,7 +4,7 @@ import { BaseComponent } from '../../../shared/components'
 import { MomentService } from '../../../shared/services';
 import { PaymentsService } from '../../../shared/services/payments';
 import { RewardReport, Payment } from '../../../shared/models';
-import { localStorageName, PAYMENT_UNPAID_STATUS } from '../../../shared/constants';
+import { localStorageName, PAYMENT_DATE_FORMAT, PAYMENT_UNPAID_STATUS } from '../../../shared/constants';
 
 @Component( {
     selector: 'app-lastest-report',
@@ -14,11 +14,12 @@ import { localStorageName, PAYMENT_UNPAID_STATUS } from '../../../shared/constan
 
 export class LastestReportComponent extends BaseComponent {
 
-    countryCode: string = localStorage.getItem( localStorageName.countryCode );
-    paymentStatusUnpaid = PAYMENT_UNPAID_STATUS;
-    payments: Payment[];
-    reportLastestNumber: number = -4;
+    readonly countryCode: string = localStorage.getItem( localStorageName.countryCode );
+    readonly numberOfLatestPayments = 4;
+    readonly paymentStatusUnpaid = PAYMENT_UNPAID_STATUS;
+    readonly paymentDateFormat: string = PAYMENT_DATE_FORMAT;
     currentYear = this.momentService.yearNumber( this.momentService.getMoment() );
+    payments: Payment[];
 
     currentReport: RewardReport[] = [
         new RewardReport( '2020-03', 'Transaction Id 1', '$1', 'processing' ),
@@ -42,8 +43,12 @@ export class LastestReportComponent extends BaseComponent {
         this.paymentsService.getPayments( `${this.currentYear}-01`, `${this.currentYear}-12` ).subscribe(
             ( reports: Payment[] ) => {
                 this.payments = reports.filter( item => item.status != this.paymentStatusUnpaid );
-                this.payments = this.payments.slice( this.reportLastestNumber );
+                this.payments = this.getLatestPayments();
                 this.hideLoader();
             });
+    }
+
+    getLatestPayments() {
+        return this.payments.slice( -this.numberOfLatestPayments );
     }
 }

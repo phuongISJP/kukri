@@ -61,6 +61,7 @@ describe( 'PaymentReportComponent', () => {
         const payment5 = new Payment( 6000, 'PAID', '2020-02-24' );
         const payment6 = new Payment( 7000, 'UNPAID', '2020-02-25' );
         const reports = [payment1, payment2, payment3, payment4, payment5, payment6];
+        const expectedPayments = [payment1, payment2, payment3, payment4, payment5];
         spyOn( mockPaymentsService, 'getPayments' ).and.returnValue( Observable.of( reports ) )
         underTest.selectedYear = 2020
 
@@ -69,7 +70,9 @@ describe( 'PaymentReportComponent', () => {
 
         // then
         expect( mockPaymentsService.getPayments ).toHaveBeenCalledWith( `${underTest.selectedYear}-01`, `${underTest.selectedYear}-12` );
+        expect( underTest.payments ).not.toBeNull();
         expect( underTest.payments.length ).toEqual( 5 );
+        expect( underTest.payments ).toEqual( expectedPayments );
     });
 
     it( 'Method changeYear SHOULD call loadReport WHEN click year has previous year', () => {
@@ -138,8 +141,8 @@ describe( 'PaymentReportComponent', () => {
 
     it( 'Method hasPreviousTime SHOULD return true WHEN click time in range time', () => {
         // given
-        underTest.selectedYear = 2021;
-        underTest.previousYearPeriod = 2020;
+        const delta = 1;
+        underTest.selectedYear = underTest.miniumValidYear + delta ;
 
         // when
         const actual = underTest.hasPreviousTime();
@@ -150,8 +153,8 @@ describe( 'PaymentReportComponent', () => {
 
     it( 'Method hasPreviousTime SHOULD return false WHEN click time out of range time', () => {
         // given
-        underTest.selectedYear = 2019;
-        underTest.previousYearPeriod = 2020;
+        const delta = -1;
+        underTest.selectedYear = underTest.miniumValidYear + delta ;
 
         // when
         const actual = underTest.hasPreviousTime();
@@ -162,9 +165,8 @@ describe( 'PaymentReportComponent', () => {
 
     it( 'Method hasNextTime SHOULD return true WHEN click time in range time', () => {
         // given
-        underTest.selectedYear = 2020;
-        spyOn( mockMomentService, 'getMoment' ).and.returnValue( '2021-03-02' );
-        spyOn( mockMomentService, 'yearNumber' ).and.returnValue( 2021 );
+        const delta = -1;
+        underTest.selectedYear = underTest.currentYear + delta ;
 
         // when
         const actual = underTest.hasNextTime();
@@ -175,9 +177,8 @@ describe( 'PaymentReportComponent', () => {
 
     it( 'Method hasNextTime SHOULD return false WHEN click time out of range time', () => {
         // given
-        underTest.selectedYear = 2021;
-        spyOn( mockMomentService, 'getMoment' ).and.returnValue( '2020-03-02' );
-        spyOn( mockMomentService, 'yearNumber' ).and.returnValue( 2020 );
+        const delta = 1;
+        underTest.selectedYear = underTest.currentYear + delta ;
 
         // when
         const actual = underTest.hasNextTime();
