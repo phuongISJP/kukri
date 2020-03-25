@@ -19,8 +19,10 @@ export const defaultLanguageByCountryCode: Item<string>[] = [
 export const languageCodeSeparator: string = '-';
 
 export module countryCodes {
-    export const thailand: string = "TH";
     export const indonesia: string = "ID";
+    export const singapore: string = "SG";
+    export const malaysia: string = "MY";
+    export const thailand: string = "TH";
     export const vietnam: string = "VN";
 };
 export const SCHEME_HTTP = 'http://';
