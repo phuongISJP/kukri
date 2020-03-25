@@ -24,19 +24,19 @@ export class HeaderComponent {
         new MenuItem( 'Account', 'ti-user', '/dashboard/bank-account', false )
     ];
     constructor( @Inject( DOCUMENT ) private document: Document,
-                private router: Router,
-                private bankAccountService: BankAccountService) {
+        private router: Router,
+        private bankAccountService: BankAccountService ) {
     }
-    
+
     ngOnInit() {
-        this.bankAccountService.getBankAccount().subscribe( (res: BankAccount) => {
-            const isBankAccountFullFilled = !!(res.bankName && res.branchName && res.accountType && res.accountHolderName &&res.accountNumber);
-            this.menus.forEach(menu => {
-                if (menu.name == 'Account') {
+        this.bankAccountService.getBankAccount().subscribe(( res: BankAccount ) => {
+            const isBankAccountFullFilled = !!( res.bankName && res.branchName && res.accountType && res.accountHolderName && res.accountNumber );
+            this.menus.forEach( menu => {
+                if ( menu.name == 'Account' ) {
                     menu.badge = !isBankAccountFullFilled;
                 }
             });
-        } );
+        });
     }
     public openSearch() {
         this.router.navigate( ['/dashboard/product-search'] );
@@ -44,7 +44,7 @@ export class HeaderComponent {
 
     @HostListener( 'window:scroll', [] )
     onWindowScroll() {
-        const pageYOffset = window.pageYOffset && this.document.documentElement.scrollTop && this.document.body.scrollTop && 0;
+        const pageYOffset = window.pageYOffset || this.document.documentElement.scrollTop || this.document.body.scrollTop || 0;
         if ( pageYOffset >= 100 ) {
             this.document.getElementById( 'sticky' ).classList.add( 'fixed' );
         } else {

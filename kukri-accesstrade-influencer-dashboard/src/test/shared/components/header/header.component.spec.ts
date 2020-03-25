@@ -16,63 +16,63 @@ class MockBankAccountService {
     getBankAccount(): Observable<BankAccount> { return null };
 };
 
-describe('HeaderComponent', () => {
+describe( 'HeaderComponent', () => {
     let underTest: HeaderComponent;
     const mockRouter: MockRouter = new MockRouter();
     const mockDocument: MockDocument = new MockDocument();
     const mockBankAccountService = new MockBankAccountService();
     beforeEach(() => {
-        TestBed.configureTestingModule({
+        TestBed.configureTestingModule( {
             providers: [
                 { provide: DOCUMENT, useValue: mockDocument },
                 { provide: Router, useValue: mockRouter },
                 { provide: BankAccountService, useValue: mockBankAccountService },
-           ]
-         });
+            ]
+        });
     });
- 
+
     beforeEach( inject( [DOCUMENT, Router, BankAccountService],
-            (document: Document, router:Router, bankAccountService: BankAccountService) => {
-        underTest = new HeaderComponent(document, router, bankAccountService);
-    } ) );
+        ( document: Document, router: Router, bankAccountService: BankAccountService ) => {
+            underTest = new HeaderComponent( document, router, bankAccountService );
+        }) );
 
     it( 'Method ngOnInit SHOULD set menu badge to true WHEN bank account is not full filled', () => {
         // given
         const expectedBankAccount = initBankAccount();
         expectedBankAccount.branchName = '';
         const expectedMenuItems = [
-                                   new MenuItem( 'Home', 'ti-home', '/dashboard', false ),
-                                   new MenuItem( 'Search', 'ti-search', '/dashboard/product-search', false ),
-                                   new MenuItem( 'Report', 'ti-bar-chart', '/dashboard/reports', false ),
-                                   new MenuItem( 'Account', 'ti-user', '/dashboard/bank-account', true )
-                               ];
+            new MenuItem( 'Home', 'ti-home', '/dashboard', false ),
+            new MenuItem( 'Search', 'ti-search', '/dashboard/product-search', false ),
+            new MenuItem( 'Report', 'ti-bar-chart', '/dashboard/reports', false ),
+            new MenuItem( 'Account', 'ti-user', '/dashboard/bank-account', true )
+        ];
         spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( expectedBankAccount ) );
-        
+
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.menus ).toEqual( expectedMenuItems );
     });
-    
+
     it( 'Method ngOnInit SHOULD set menu badge to false WHEN bank account is full filled', () => {
         // given
         const expectedBankAccount = initBankAccount();
         const expectedMenuItems = [
-                                   new MenuItem( 'Home', 'ti-home', '/dashboard', false ),
-                                   new MenuItem( 'Search', 'ti-search', '/dashboard/product-search', false ),
-                                   new MenuItem( 'Report', 'ti-bar-chart', '/dashboard/reports', false ),
-                                   new MenuItem( 'Account', 'ti-user', '/dashboard/bank-account', false )
-                               ];
+            new MenuItem( 'Home', 'ti-home', '/dashboard', false ),
+            new MenuItem( 'Search', 'ti-search', '/dashboard/product-search', false ),
+            new MenuItem( 'Report', 'ti-bar-chart', '/dashboard/reports', false ),
+            new MenuItem( 'Account', 'ti-user', '/dashboard/bank-account', false )
+        ];
         spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( expectedBankAccount ) );
-        
+
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.menus ).toEqual( expectedMenuItems );
     });
-    
+
     function initBankAccount(): BankAccount {
         const bankAccount = new BankAccount();
         bankAccount.bankId = 1;
