@@ -5,3 +5,7 @@
 .badge-danger{
   background-color: #ff4c3b !important;
 }
+
+.p-10 {
+    padding: 10px;
+}
