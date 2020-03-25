@@ -17,7 +17,8 @@
               <a [routerLink]="item.value">
                 <i class="{{item.icon}} {{item.name == selectedPage ? 'selected' : ''}}" aria-hidden="true">
                 <span *ngIf="item.badge" class="badge badge-danger badge-pill ml-minus-5">!</span>
-                </i>{{ item.name | translate }}
+                </i>
+                 <p class="mb-0 pt-5" [class.selected]="item.name == selectedPage">{{ item.name }}</p>
               </a>
             </li>
             <li (click)="openSearch()">
