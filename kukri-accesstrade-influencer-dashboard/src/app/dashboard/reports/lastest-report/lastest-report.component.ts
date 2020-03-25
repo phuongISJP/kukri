@@ -18,7 +18,7 @@ export class LastestReportComponent extends BaseComponent {
     readonly numberOfLatestPayments = 4;
     readonly paymentStatusUnpaid = PAYMENT_UNPAID_STATUS;
     readonly paymentDateFormat: string = PAYMENT_DATE_FORMAT;
-    currentYear = this.momentService.yearNumber( this.momentService.getMoment() );
+    currentYear = this.momentService.getYear( this.momentService.getMoment() );
     payments: Payment[];
 
     currentReport: RewardReport[] = [

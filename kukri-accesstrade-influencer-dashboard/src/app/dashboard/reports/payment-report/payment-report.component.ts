@@ -20,7 +20,7 @@ export class PaymentReportComponent extends BaseComponent {
     readonly countryCode: string = localStorage.getItem( localStorageName.countryCode );
     readonly paymentStatusUnpaid = PAYMENT_UNPAID_STATUS;
     readonly paymentDateFormat: string = PAYMENT_DATE_FORMAT;
-    readonly currentYear = this.momentService.yearNumber( this.momentService.getMoment() );
+    readonly currentYear = this.momentService.getYear( this.momentService.getMoment() );
     readonly miniumValidYear = MINIUM_VALID_YEAR;
     selectedYear: number;
     payments: Payment[];

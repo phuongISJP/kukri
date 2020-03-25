@@ -438,12 +438,12 @@ describe( "MomentService Test", () => {
         Assert.assertSame( expectedDateTime.format(), actual.format() );
     });
 
-    it( "Method yearNumber SHOULD return year by default format WHEN called", () => {
+    it( "Method getYear SHOULD return year by default format WHEN called", () => {
         // given
         const expected = 2018;
 
         // when
-        const actual = underTest.yearNumber( now );
+        const actual = underTest.getYear( now );
 
         // then
         Assert.assertSame( expected, actual );

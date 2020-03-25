@@ -343,7 +343,7 @@ export class MomentService {
      * @param {any} Date with type 'moment'.
      * @return {any} Year of a day in default format.
      */
-    yearNumber( momentDate: any, monthFormat: string = this.defaultYearFormat ): number {
+    getYear( momentDate: any, monthFormat: string = this.defaultYearFormat ): number {
         return parseInt(momentDate.format( monthFormat ));
     }
 }

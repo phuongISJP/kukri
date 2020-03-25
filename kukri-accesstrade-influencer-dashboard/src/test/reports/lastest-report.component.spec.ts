@@ -9,8 +9,8 @@ class MockMomentService {
     getMoment(): string {
         return '';
     }
-    yearNumber(): string {
-        return '';
+    getYear(): number {
+        return 0;
     }
 };
 

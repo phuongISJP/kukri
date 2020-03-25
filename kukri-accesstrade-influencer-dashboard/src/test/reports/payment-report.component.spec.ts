@@ -6,7 +6,7 @@ import { Payment } from '../../app/shared/models';
 import { Observable } from 'rxjs';
 
 class MockMomentService {
-    yearNumber(): number {
+    getYear(): number {
         return 0;
     }
     getMoment(): string {
