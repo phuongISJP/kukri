@@ -32,7 +32,7 @@ export class HeaderComponent {
         this.bankAccountService.getBankAccount().subscribe( (res: BankAccount) => {
             const isBankAccountFullFilled = !!(res.bankName && res.branchName && res.accountType && res.accountHolderName &&res.accountNumber);
             this.menus.forEach(menu => {
-                if (menu.name == 'User') {
+                if (menu.name == 'Account') {
                     menu.badge = !isBankAccountFullFilled;
                 }
             });
