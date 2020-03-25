@@ -1,5 +1,5 @@
 import { fadeInOutAnimation } from '../../shared/animations/index';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef} from '@angular/core';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 @Component( {
@@ -11,10 +11,14 @@ import { Location } from '@angular/common';
 })
 
 export class ProductSearchComponent {
-
+    @ViewChild('productSearchQuery', {static: false}) private productSearchQuery: ElementRef;
     query: string;
 
     public constructor( private location: Location, private router: Router ) { }
+
+    public ngAfterViewInit(): void {
+        this.productSearchQuery.nativeElement.focus();
+    }
 
     public back() {
         this.location.back();
