@@ -4,6 +4,7 @@ import { Observable, throwError } from 'rxjs';
 import { catchError, map, mergeMap } from 'rxjs/operators';
 import { env } from '../../../../environments/environment';
 import { apiRequestHeader, localStorageName } from '../../constants';
+import { InfluencerUser } from '../../models';
 import { ApiService } from './api.service';
 import { StringService } from './string.service';
 
@@ -36,8 +37,20 @@ export class AuthService {
             'Content-Type': apiRequestHeader.contentType
         });
 
-        return this.http.get( env.apiUrl + `/auth/${id}`, { headers: headers }).pipe(
+        return this.http.get( env.apiUrls[localStorage.getItem( localStorageName.countryCode )] + `/auth/${id}`, { headers: headers }).pipe(
             map( this.saveAuthInfo ),
+            catchError( this.handleError )
+        );
+    }
+
+    /**
+     * Get influencer publisher auth information.
+     * @param {influencerUser} influencer user obtained from social network
+     * @return {Observable<any>}
+     */
+    authenticateOauth( influencerUser: InfluencerUser ): Observable<any> {
+        return this.apiService.postDataAndExtractDataWithoutJwt( '/publishers/auth/oauth', influencerUser ).pipe(
+            map ( this.saveAuthInfo ),
             catchError( this.handleError )
         );
     }
