@@ -12,7 +12,7 @@ import {
     ReportService,
     SiteService
 } from '../../../shared/services';
-import { MINIUM_VALID_YEAR_AND_MONTH } from '../../../shared/constants'
+import { MINIUM_VALID_YEAR_AND_MONTH, localStorageName } from '../../../shared/constants'
 
 
 @Component( {
@@ -20,8 +20,7 @@ import { MINIUM_VALID_YEAR_AND_MONTH } from '../../../shared/constants'
     templateUrl: './reward-report.component.html',
     styleUrls: ['./reward-report.component.css', '../reports.component.css'],
     animations: [slideInOutAnimation],
-    host: { '[@slideInOutAnimation]': '', },
-    providers: [SiteService]
+    host: { '[@slideInOutAnimation]': '', }
 })
 
 export class RewardReportComponent extends BaseComponent implements OnInit {
@@ -51,17 +50,8 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
     }
 
     ngOnInit() {
-        this.loadCountryCode();
+        this.countryCode = localStorage.getItem(localStorageName.countryCode);
         this.loadReportData();
-    }
-    
-    loadCountryCode() {
-        this.showLoader();
-        this.countryService.getPublisherCountryCode().subscribe(
-            countryCode => {
-                this.countryCode = countryCode;
-            }
-        )
     }
 
     loadReportData() {

@@ -38,8 +38,4 @@ export class CountryService {
                 } )
         );
     }
-
-    getPublisherCountryCode(): Observable<string> {
-        return this.apiService.getPlainText( '/v1/publishers/me/country/country-code' );
-    }
 }

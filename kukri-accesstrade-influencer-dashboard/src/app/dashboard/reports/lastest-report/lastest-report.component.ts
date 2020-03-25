@@ -6,6 +6,7 @@ import {
     RewardReport,
     ConversionReportConditions
 } from '../../../shared/models';
+import { localStorageName } from '../../../shared/constants'
 import {
     MomentService,
     CountryService,
@@ -17,7 +18,6 @@ import {
     selector: 'app-lastest-report',
     templateUrl: './lastest-report.component.html',
     styleUrls: ['./lastest-report.component.css', '../reports.component.css'],
-    providers: [SiteService]
 })
 
 export class LastestReportComponent extends BaseComponent implements OnInit {
@@ -37,18 +37,9 @@ export class LastestReportComponent extends BaseComponent implements OnInit {
     }
 
     ngOnInit() {
-        this.loadCountryCode();
+        
+        this.countryCode = localStorage.getItem(localStorageName.countryCode);
         this.loadReportData();
-    }
-
-    loadCountryCode() {
-        this.showLoader();
-        this.countryService.getPublisherCountryCode().subscribe(
-            countryCode => {
-                this.countryCode = countryCode;
-                this.hideLoader();
-            }
-        )
     }
 
     public back() {
