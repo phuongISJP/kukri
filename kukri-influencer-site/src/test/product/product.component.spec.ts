@@ -64,11 +64,12 @@ describe( 'ProductComponent Test', () => {
         mockProductService = productService;
     }) );
 
+    const productId: string = 'productId';
+    const subdomain: string = 'subdomain';
+    const countryCode: string = 'TH';
+
     it( 'Method ngOnInit SHOULD call prepare product data method WHEN called', () => {
         // given
-        const productId: string = 'productId';
-        const subdomain: string = 'subdomain';
-        const countryCode: string = 'countryCode';
         spyOn( underTest, 'getProductIdFromParameter' ).and.returnValue( productId );
         spyOn( underTest, 'getSubdomain' ).and.returnValue( subdomain );
         spyOn( underTest, 'getCountryCodeFrom' ).and.returnValue( countryCode );
@@ -84,9 +85,6 @@ describe( 'ProductComponent Test', () => {
 
     it( 'Method prepareProductData SHOULD prepare product data WHEN not occurred error', fakeAsync(() => {
         // given
-        const productId: string = 'productId';
-        const subdomain: string = 'subdomain';
-        const countryCode: string = 'TH';
         const productPrice: number = 10.1;
         const product: Product = new Product();
         spyOn( mockProductService, 'getProduct' ).and.returnValue( of( product ) );
@@ -110,9 +108,6 @@ describe( 'ProductComponent Test', () => {
 
     it( 'Method prepareProductData SHOULD route not found page WHEN occurred error', fakeAsync(() => {
         // given
-        const productId: string = 'productId';
-        const subdomain: string = 'subdomain';
-        const countryCode: string = 'TH';
         underTest.countryCode = countryCode;
         spyOn( mockProductService, 'getProduct' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'prepareHeadTag' ).and.stub();
