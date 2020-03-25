@@ -14,8 +14,6 @@ export class SiteService {
     }
 
     getCurrentSiteId(): number {
-        let currentSiteId: string = localStorage.getItem( localStorageName.currentSiteId );
-    
-        return Number(currentSiteId);
+        return Number(localStorage.getItem( localStorageName.currentSiteId ));
     }
 }

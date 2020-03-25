@@ -7,7 +7,7 @@ import {
     TruncatePipe,
     PricePipe,
     DateMonthYearPipe,
-    DateMonthDayPipe
+    MonthDayFormatPipe
 } from '../pipes';
 
 @NgModule( {
@@ -18,7 +18,7 @@ import {
         TruncatePipe,
         PricePipe,
         DateMonthYearPipe,
-        DateMonthDayPipe
+        MonthDayFormatPipe
     ],
     exports: [
         ThousandsSeparatorPipe,
@@ -27,7 +27,7 @@ import {
         TruncatePipe,
         PricePipe,
         DateMonthYearPipe,
-        DateMonthDayPipe
+        MonthDayFormatPipe
     ]
 })
 

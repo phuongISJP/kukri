@@ -38,18 +38,6 @@ export class ReportService {
         const dateTime = this.momentService.addDaysWithTimezone( date, zoneId, numberOfDays );
         return this.encodeURIComponent( dateTime.format() );
     }
-    
-    /**
-     * Returns date parameter for month.
-     * @param {string} date - the raw date.
-     * @param {string} zoneId of publisher's country.
-     * @param {number} numberOfMonths - number of months need to be added.
-     * @return encoded date with timezone
-     */
-    createDateParameterForMonths( date: string, zoneId: string, numberOfMonths: number = 0 ) {
-        const dateTime = this.momentService.addMonthsWithTimezone( date, zoneId, numberOfMonths );
-        return this.encodeURIComponent( dateTime.format() );
-    }
 
     /**
      * Returns encoded string.

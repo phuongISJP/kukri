@@ -16,6 +16,7 @@ export class MockRouter {
 }
 
 export class MockCountryService {
+    getPublisherCountryCode(): Observable<string> { return null; }
     getZoneId(): Observable<string> { return null; }
 }
 
@@ -63,9 +64,11 @@ describe("LastestReportComponent", () => {
     
     it('Method ngOnInit SHOULD set correct report data WHEN API call is successful', ()  => {
         // given
+        const expectedCountryCode = 'ID';
         const expectedZonedId: string = "Asia/Kuala_Lumpur";
         const expectedSiteId: number = 2;
         const expectedRewards = initRewardReport();
+        spyOn( mockCountryService, 'getPublisherCountryCode').and.returnValue( Observable.of( expectedCountryCode ) );
         spyOn( mockCountryService, 'getZoneId' ).and.returnValue( Observable.of( expectedZonedId ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteId );
         spyOn( mockReportService, 'getConversionGroupedByTransactionReport' ).and.returnValue( Observable.of( expectedRewards ) );
@@ -76,7 +79,7 @@ describe("LastestReportComponent", () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.zoneId ).toEqual( expectedZonedId );
+        expect( underTest.countryCode ).toEqual(expectedCountryCode);
         expect( underTest.rewardReports ).toEqual( expectedRewards );
         expect ( underTest.showLoader ).toHaveBeenCalled();
         expect ( underTest.hideLoader ).toHaveBeenCalled();

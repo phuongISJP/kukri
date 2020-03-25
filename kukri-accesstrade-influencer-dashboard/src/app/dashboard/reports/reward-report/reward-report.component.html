@@ -2,13 +2,24 @@
 <header>
    <page-title [title]="'Reward'"></page-title>
   <div class="report-container report-head-line">
-    <a
-      class="text-secondary text-left font-size-16 font-weight-600 text-decoration-underline w-25"
-      (click)="getChangePreviousTime()">{{previousTime | monthYearformat}}</a> <a
-      class="text-secondary text-center font-size-24 font-weight-400 flex-grow-1">{{currentTime | monthYearformat}}</a>
-    <a
-      class="text-secondary text-right font-size-16 font-weight-600 text-decoration-underline w-25"
-      (click)="getChangeNextTime()">{{nextTime | monthYearformat}}</a>
+    <div class="text-left w-25">
+        <a [class.d-none]="!hasPreviousTime()"
+            class="text-secondary text-left font-size-16 font-weight-600 text-decoration-underline"
+            (click)="changePeriodTime(-1)">
+            {{previousTime | monthYearformat}}
+        </a>
+    </div>
+    
+    <a class="text-secondary text-center font-size-24 font-weight-400 flex-grow-1">
+        {{currentTime | monthYearformat}}
+    </a>
+    <div class="text-right w-25">
+        <a [class.d-none]="!hasNextTime()"
+            class="text-secondary text-right font-size-16 font-weight-600 text-decoration-underline"
+            (click)="changePeriodTime(1)">
+          {{nextTime | monthYearformat}}
+        </a>
+    </div>
   </div>
   <table class="table table-bordernone mb-0 text-center">
     <thead>
@@ -35,10 +46,10 @@
             *ngIf="rewardReports && rewardReports.length > 0">
             <tbody>
               <tr *ngFor="let rewardReport of rewardReports">
-                <td class="date-column text-left">{{rewardReport.confirmationTime | monthDayformat}}</td>
+                <td class="date-column text-left">{{rewardReport.confirmationTime | monthDayFormat}}</td>
                 <td class="text-left">{{rewardReport.transactionId}}</td>
                 <td class="reward-column text-right" [ngClass]="rewardReport.status | rewardColorPipe" >
-                    {{rewardReport.reward | price:country:''}}<br>{{rewardReport.status | lowercase}}
+                    {{rewardReport.reward | price:countryCode:''}}<br>{{rewardReport.status | lowercase}}
                 </td>
               </tr>
             </tbody>

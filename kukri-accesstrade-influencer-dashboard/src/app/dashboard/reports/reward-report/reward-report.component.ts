@@ -12,6 +12,7 @@ import {
     ReportService,
     SiteService
 } from '../../../shared/services';
+import { MINIUM_VALID_YEAR_AND_MONTH } from '../../../shared/constants'
 
 
 @Component( {
@@ -25,22 +26,20 @@ import {
 
 export class RewardReportComponent extends BaseComponent implements OnInit {
 
-    rewardReports: RewardReport[] = [];
-    totalRewardRecord = 0;
-    throttle = 50;
-    scrollDistance = 1;
-    scrollUpDistance = 2;
+    readonly throttle = 50;
+    readonly scrollDistance = 1;
+    readonly scrollUpDistance = 2;
+    readonly limit: number = 20;
+    readonly miniumValidYearAndMonth = MINIUM_VALID_YEAR_AND_MONTH;
+    
+    zoneId: string;
+    countryCode: string;
     previousTime: string;
     nextTime: string;
     currentTime: string;
     timeChange: number = 0;
-    
-    zoneId: string;
-    country: string;
-    
-    offset: number = 0;
-    limit: number = 20;
-    conditions: ConversionReportConditions = new ConversionReportConditions();
+
+    rewardReports: RewardReport[] = [];
 
     public constructor(
             private router: Router,
@@ -52,66 +51,72 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
     }
 
     ngOnInit() {
+        this.loadCountryCode();
         this.loadReportData();
-        this.country = 'SG';
-    }
-
-    loadPeriodTime() {
-        this.currentTime = this.momentService.getMomentStartDateOfLatestMonths(this.timeChange);
-        this.previousTime = this.momentService.getMomentStartDateOfLatestMonths(this.timeChange + 1);
-        this.nextTime = this.momentService.getMomentStartDateOfLatestMonths(this.timeChange - 1);
-        this.offset = 0;
-        this.totalRewardRecord = 0;
-        this.rewardReports= [];
-        this.loadRewardData();
-    }
-
-    loadRewardData() {
-        this.conditions.fromDate = this.currentTime;
-        this.conditions.toDate = this.nextTime;
-        this.conditions.offset = this.offset;
-        this.conditions.limit = this.limit;
-        this.showLoader();
-        this.reportService.getConversionGroupedByTransactionReport(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId).subscribe(
-                ( rewardReports: RewardReport[] ) => {
-                    this.rewardReports = this.rewardReports.concat(rewardReports);
-                    this.totalRewardRecord = this.totalRewardRecord + this.limit;
-                    this.hideLoader();
-                },
-                error => {
-                    this.hideLoader();
-                }
-        );
     }
     
+    loadCountryCode() {
+        this.showLoader();
+        this.countryService.getPublisherCountryCode().subscribe(
+            countryCode => {
+                this.countryCode = countryCode;
+            }
+        )
+    }
+
     loadReportData() {
         this.showLoader();
         this.countryService.getZoneId().subscribe(
             ( zoneId: string ) => {
                 this.zoneId = zoneId;
                 this.loadPeriodTime();
-                this.hideLoader();
-            },
-            error => {
-                this.hideLoader();
-            } )
+            })
+    }
+
+    loadPeriodTime() {
+        this.currentTime = this.momentService.getMomentStartDateOfLatestMonths(this.timeChange);
+        this.previousTime = this.momentService.getMomentStartDateOfLatestMonths(this.timeChange + 1);
+        this.nextTime = this.momentService.getMomentStartDateOfLatestMonths(this.timeChange - 1);
+        this.rewardReports= [];
+        this.loadRewardData();
+    }
+
+    loadRewardData() {
+        const conditions = new ConversionReportConditions(this.currentTime, this.nextTime, this.limit, this.rewardReports.length);
+        this.reportService.getConversionGroupedByTransactionReport(this.siteService.getCurrentSiteId(), conditions, this.zoneId).subscribe(
+                ( rewardReports: RewardReport[] ) => {
+                    this.rewardReports = this.rewardReports.concat(rewardReports);
+                    this.hideLoader();
+                }
+        );
     }
 
     onScrollDown() {
-        console.log( 'scrolled down!!' );
-        if ( this.totalRewardRecord < 100 && this.totalRewardRecord == this.rewardReports.length) {
-            this.offset = this.offset + this.limit;
+        if ( this.hasMoreRecord() ) {
             this.loadRewardData();
         }
     }
 
-    getChangePreviousTime() {
-        this.timeChange += 1;
+    hasMoreRecord(): boolean {
+        return this.rewardReports.length % this.limit == 0;
+    }
+
+    changePeriodTime(delta: number) {
+        this.showLoader();
+        this.timeChange -= delta;
         this.loadPeriodTime();
     }
 
-    getChangeNextTime() {
-        this.timeChange -= 1;
-        this.loadPeriodTime();
+    hasPreviousTime(): boolean {
+        return this.compareDate(this.momentService.getMonthOfDateWithFormat(this.previousTime, this.momentService.monthFormat), this.miniumValidYearAndMonth);
+    }
+
+    hasNextTime(): boolean {
+        return !this.compareDate(this.momentService.getMonthOfDateWithFormat(this.nextTime, this.momentService.monthFormat), 
+                this.momentService.getMonthOfDateWithFormat(this.momentService.getDateToday(), this.momentService.monthFormat));
+    }
+    
+    compareDate(date1: string, date2: string): boolean {
+        return parseInt(date1) > parseInt(date2);
     }
 }

@@ -22,11 +22,9 @@ import {
 
 export class LastestReportComponent extends BaseComponent implements OnInit {
 
+    readonly numberOfLastestTransactionReward = 5;
     rewardReports: RewardReport[] = [];
-    zoneId: string;
-    country: string;
-
-    conditions: ConversionReportConditions = new ConversionReportConditions();
+    countryCode: string;
 
     public constructor(
             private location: Location,
@@ -39,24 +37,29 @@ export class LastestReportComponent extends BaseComponent implements OnInit {
     }
 
     ngOnInit() {
+        this.loadCountryCode();
         this.loadReportData();
-        this.country = 'SG';
+    }
+
+    loadCountryCode() {
+        this.showLoader();
+        this.countryService.getPublisherCountryCode().subscribe(
+            countryCode => {
+                this.countryCode = countryCode;
+                this.hideLoader();
+            }
+        )
     }
 
     public back() {
         this.location.back();
     }
 
-    getReportData() {
-        this.conditions.offset = 0;
-        this.conditions.limit = 5;
-        this.conditions.fromDate = null;
-        this.conditions.toDate = null;
-        this.reportService.getConversionGroupedByTransactionReport(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId).subscribe(
+    getReportData(zoneId: string) {
+        const conditions = new ConversionReportConditions(null, null, this.numberOfLastestTransactionReward , 0);
+        this.reportService.getConversionGroupedByTransactionReport(this.siteService.getCurrentSiteId(), conditions, zoneId).subscribe(
                 ( rewardReports: RewardReport[] ) => {
                     this.rewardReports = rewardReports;
-                },
-                error => {
                     this.hideLoader();
                 }
         );
@@ -66,12 +69,8 @@ export class LastestReportComponent extends BaseComponent implements OnInit {
         this.showLoader();
         this.countryService.getZoneId().subscribe(
             ( zoneId: string ) => {
-                this.zoneId = zoneId;
-                this.getReportData();
-                this.hideLoader();
-            },
-            error => {
-                this.hideLoader();
-            } )
+                this.getReportData(zoneId);
+            }
+        )
     }
 }
