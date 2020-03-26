@@ -8,7 +8,7 @@ import { PaymentsService } from '../../../shared/services/payments';
 import { Payment } from '../../../shared/models';
 import { PAYMENT_DATE_FORMAT, MINIUM_VALID_YEAR } from '../../../shared/constants'
 
-@Component({
+@Component( {
     selector: 'app-payment-report',
     styleUrls: ['./payment-report.component.css', '../reports.component.css'],
     templateUrl: './payment-report.component.html',
@@ -17,15 +17,15 @@ import { PAYMENT_DATE_FORMAT, MINIUM_VALID_YEAR } from '../../../shared/constant
 })
 export class PaymentReportComponent extends BaseComponent {
 
-    readonly countryCode: string = localStorage.getItem(localStorageName.countryCode);
+    readonly countryCode: string = localStorage.getItem( localStorageName.countryCode );
     readonly paymentDateFormat: string = PAYMENT_DATE_FORMAT;
-    readonly currentYear = this.momentService.getYear(this.momentService.getMoment());
+    readonly currentYear = this.momentService.getYear( this.momentService.getMoment() );
     readonly miniumValidYear = MINIUM_VALID_YEAR;
     selectedYear: number;
     payments: Payment[];
     constructor(
         private momentService: MomentService,
-        private paymentsService: PaymentsService) {
+        private paymentsService: PaymentsService ) {
         super();
     }
 
@@ -36,16 +36,16 @@ export class PaymentReportComponent extends BaseComponent {
 
     loadReport(): void {
         this.showLoader();
-        this.paymentsService.getPayments(`${this.selectedYear}-01`, `${this.selectedYear}-12`).subscribe(
-            (reports: Payment[]) => {
+        this.paymentsService.getPayments( `${this.selectedYear}-01`, `${this.selectedYear}-12` ).subscribe(
+            ( reports: Payment[] ) => {
+                this.payments = reports.filter( item => item.paidAmount > 0 );
                 this.hideLoader();
-                this.payments = reports.filter(item => item.paidAmount > 0);
             });
     }
 
-    changeYear(delta: number) {
+    changeYear( delta: number ) {
         this.selectedYear += delta;
-        if (delta < 0 && this.hasPreviousTime() || delta > 0 && this.hasNextTime()) {
+        if ( delta < 0 && this.hasPreviousTime() || delta > 0 && this.hasNextTime() ) {
             this.loadReport();
         }
     }
