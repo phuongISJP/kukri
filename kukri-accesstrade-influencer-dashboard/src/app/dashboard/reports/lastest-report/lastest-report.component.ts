@@ -35,16 +35,16 @@ export class LastestReportComponent extends BaseComponent {
     }
 
     ngOnInit() {
-        this.showLoader();
         this.loadReport();
     }
 
     loadReport(): void {
+        this.showLoader();
         this.paymentsService.getPayments( `${this.currentYear}-01`, `${this.currentYear}-12` ).subscribe(
             ( reports: Payment[] ) => {
+                this.hideLoader();
                 this.payments = reports.filter( item => item.status != this.paymentStatusUnpaid );
                 this.payments = this.getLatestPayments();
-                this.hideLoader();
             });
     }
 

@@ -39,17 +39,13 @@ describe( 'PaymentReportComponent', () => {
 
     it( 'Method ngOnInit SHOULD call loadReport data WHEN called', () => {
         // given
-        spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'loadReport' ).and.stub();
-        spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
         underTest.ngOnInit()
 
         // then
-        expect( underTest.showLoader ).toHaveBeenCalled();
         expect( underTest.loadReport ).toHaveBeenCalled();
-        expect( underTest.hideLoader ).toHaveBeenCalled();
     });
 
     it( 'Method loadReport SHOULD set all payment item not contain UNPAID status WHEN called', () => {
@@ -62,7 +58,9 @@ describe( 'PaymentReportComponent', () => {
         const payment6 = new Payment( 7000, 'UNPAID', '2020-02-25' );
         const reports = [payment1, payment2, payment3, payment4, payment5, payment6];
         const expectedPayments = [payment1, payment2, payment3, payment4, payment5];
+        spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockPaymentsService, 'getPayments' ).and.returnValue( Observable.of( reports ) )
+        spyOn( underTest, 'hideLoader' ).and.stub();
         underTest.selectedYear = 2020
 
         // when
@@ -79,10 +77,8 @@ describe( 'PaymentReportComponent', () => {
         // given
         const delta = -1;
         underTest.selectedYear = 2020;
-        spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hasPreviousTime' ).and.returnValue( true );
         spyOn( underTest, 'loadReport' ).and.stub();
-        spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
         underTest.changeYear( delta );
@@ -95,10 +91,8 @@ describe( 'PaymentReportComponent', () => {
         // given
         const delta = 1;
         underTest.selectedYear = 2020;
-        spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hasNextTime' ).and.returnValue( true );
         spyOn( underTest, 'loadReport' ).and.stub();
-        spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
         underTest.changeYear( delta );
@@ -111,10 +105,8 @@ describe( 'PaymentReportComponent', () => {
         // given
         const delta = -1;
         underTest.selectedYear = 2020;
-        spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hasPreviousTime' ).and.returnValue( false );
         spyOn( underTest, 'loadReport' ).and.callThrough();
-        spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
         underTest.changeYear( delta );
@@ -127,10 +119,8 @@ describe( 'PaymentReportComponent', () => {
         // given
         const delta = 1;
         underTest.selectedYear = 2020;
-        spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hasNextTime' ).and.returnValue( false );
         spyOn( underTest, 'loadReport' ).and.callThrough();
-        spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
         underTest.changeYear( delta );

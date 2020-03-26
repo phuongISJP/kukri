@@ -39,14 +39,12 @@ describe( 'LastestReportComponent', () => {
 
     it( 'Method ngOnInit SHOULD call loadReport data WHEN called', () => {
         // given
-        spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'loadReport' ).and.stub();
 
         // when
         underTest.ngOnInit()
 
         // then
-        expect( underTest.showLoader ).toHaveBeenCalled();
         expect( underTest.loadReport ).toHaveBeenCalled();
     });
 
@@ -61,6 +59,7 @@ describe( 'LastestReportComponent', () => {
         const reports = [payment1, payment2, payment3, payment4, payment5, payment6];
         const expectedPayments = [payment2, payment3, payment4, payment5];
         spyOn( mockPaymentsService, 'getPayments' ).and.returnValue( Observable.of( reports ) );
+        spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'getLatestPayments' ).and.returnValue(expectedPayments);
         spyOn( underTest, 'hideLoader' ).and.stub();
         underTest.currentYear = 2020;
