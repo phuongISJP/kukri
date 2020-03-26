@@ -38,4 +38,8 @@ export class CountryService {
                 } )
         );
     }
+
+    getCountryCode(): string {
+        return localStorage.getItem(localStorageName.countryCode)
+    }
 }

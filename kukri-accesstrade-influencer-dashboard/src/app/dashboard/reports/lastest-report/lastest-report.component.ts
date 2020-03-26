@@ -30,15 +30,13 @@ export class LastestReportComponent extends BaseComponent implements OnInit {
             private location: Location,
             private router: Router,
             private countryService: CountryService,
-            private reportService: ReportService,
-            private siteService: SiteService
+            private reportService: ReportService
             ) {
         super();
     }
 
     ngOnInit() {
-        
-        this.countryCode = localStorage.getItem(localStorageName.countryCode);
+        this.countryCode = this.countryService.getCountryCode();
         this.loadReportData();
     }
 
@@ -48,7 +46,7 @@ export class LastestReportComponent extends BaseComponent implements OnInit {
 
     getReportData(zoneId: string) {
         const conditions = new ConversionReportConditions(null, null, this.numberOfLastestTransactionReward , 0);
-        this.reportService.getConversionGroupedByTransactionReport(this.siteService.getCurrentSiteId(), conditions, zoneId).subscribe(
+        this.reportService.getConversionGroupedByTransactionReport(conditions, zoneId).subscribe(
                 ( rewardReports: RewardReport[] ) => {
                     this.rewardReports = rewardReports;
                     this.hideLoader();

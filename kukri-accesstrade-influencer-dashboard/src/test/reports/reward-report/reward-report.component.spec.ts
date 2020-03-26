@@ -12,22 +12,18 @@ export class MockRouter {
 }
 
 export class MockCountryService {
-    getPublisherCountryCode(): Observable<string> { return null; }
+    getCountryCode(): string { return null; }
     getZoneId(): Observable<string> { return null; }
 }
 
 export class MockMomentService {
     getMomentStartDateOfLatestMonths(): any { return null; }
+    getStartDateOfThisMonth(): string { return "2020-03-01";}
+    addMonths(): string { return; }
 }
 
 export class MockReportService {
     getConversionGroupedByTransactionReport(): Observable<RewardReport[]> {
-        return null;
-    }
-}
-
-export class MockSiteService {
-    getCurrentSiteId(): number {
         return null;
     }
 }
@@ -37,7 +33,6 @@ describe("RewardReportComponent", () => {
     const mockCountryService: MockCountryService = new MockCountryService();
     const mockMomentService: MockMomentService = new MockMomentService();
     const mockReportService: MockReportService = new MockReportService();
-    const mockSiteService: MockSiteService = new MockSiteService();
 
     beforeEach( () => {
         TestBed.configureTestingModule({
@@ -45,20 +40,18 @@ describe("RewardReportComponent", () => {
                         { provide: Router, useValue: mockRouter },
                         { provide: CountryService, useValue: mockCountryService },
                         { provide: MomentService, useValue: mockMomentService },
-                        { provide: ReportService, useValue: mockReportService },
-                        { provide: SiteService, useValue: mockSiteService}
+                        { provide: ReportService, useValue: mockReportService }
             ]
         });
     });
     
-    beforeEach( inject ([Router, CountryService, MomentService, ReportService, SiteService],
+    beforeEach( inject ([Router, CountryService, MomentService, ReportService],
             (router: Router,
              countryService: CountryService,
              momentService: MomentService,
-             reportService: ReportService,
-             siteService: SiteService) => {
+             reportService: ReportService) => {
                  underTest = new RewardReportComponent(router, countryService, momentService,
-                         reportService, siteService);
+                         reportService);
              })
     );
     
@@ -66,13 +59,14 @@ describe("RewardReportComponent", () => {
         // given
         const expectedCountryCode = 'ID';
         const expectedZonedId: string = "Asia/Kuala_Lumpur";
-        const expectedTime: string = "Mar 2020";
+        const expectedTime: string = "2020-03-01";
         const expectedSiteId: number = 2;
         const expectedRewards = initRewardReport();
-        spyOn( mockCountryService, 'getPublisherCountryCode').and.returnValue( Observable.of( expectedCountryCode ) );
+        spyOn( mockCountryService, 'getCountryCode').and.returnValue( expectedCountryCode );
         spyOn( mockCountryService, 'getZoneId' ).and.returnValue( Observable.of( expectedZonedId ) );
         spyOn( mockMomentService, 'getMomentStartDateOfLatestMonths' ).and.returnValue( expectedTime );
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteId );
+        spyOn( mockMomentService, 'getStartDateOfThisMonth' ).and.returnValue( expectedTime );
+        spyOn( mockMomentService, 'addMonths' ).and.returnValue( expectedTime );
         spyOn( mockReportService, 'getConversionGroupedByTransactionReport' ).and.returnValue( Observable.of( expectedRewards ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
@@ -83,9 +77,8 @@ describe("RewardReportComponent", () => {
         // then
         expect( underTest.countryCode ).toEqual(expectedCountryCode);
         expect( underTest.zoneId ).toEqual( expectedZonedId );
+        expect( underTest.firstDateOfThisMonth ).toEqual(expectedTime);
         expect( underTest.currentTime ).toEqual( expectedTime );
-        expect( underTest.nextTime ).toEqual( expectedTime );
-        expect( underTest.previousTime ).toEqual( expectedTime );
         expect( underTest.rewardReports ).toEqual( expectedRewards );
         expect ( underTest.showLoader ).toHaveBeenCalled();
         expect ( underTest.hideLoader ).toHaveBeenCalled();

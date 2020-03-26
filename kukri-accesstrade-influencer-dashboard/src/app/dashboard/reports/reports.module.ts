@@ -7,8 +7,7 @@ import { RewardReportModule } from './reward-report/reward-report.module';
 import { PaymentReportModule } from './payment-report/payment-report.module';
 import {
     ReportService,
-    CountryService,
-    SiteService
+    CountryService
 } from '../../shared/services';
 
 @NgModule( {
@@ -19,7 +18,7 @@ import {
         RewardReportModule,
         PaymentReportModule
     ],
-    providers: [ReportService, CountryService, SiteService],
+    providers: [ReportService, CountryService],
     declarations: [ReportsComponent],
     exports: [ReportsComponent]
 })

@@ -12,9 +12,8 @@ export class ReportService {
             private localizationService: LocalizationService,
             private momentService: MomentService) { }
     
-    getConversionGroupedByTransactionReport( siteId: number, conditions: ConversionReportConditions, zoneId: string): Observable<RewardReport[]> {
+    getConversionGroupedByTransactionReport( conditions: ConversionReportConditions, zoneId: string): Observable<RewardReport[]> {
         const parameters: string[] = [
-            `siteId=${siteId}`,
             `limit=${conditions.limit}`,
             `offset=${conditions.offset}`];
         if ( conditions.fromDate ) {

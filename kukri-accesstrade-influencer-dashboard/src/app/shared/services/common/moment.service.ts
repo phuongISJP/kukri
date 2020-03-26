@@ -68,6 +68,14 @@ export class MomentService {
     }
 
     /**
+     * Get the date of first day of this month in default format.
+     * @return {string} First day of a month in default date format.
+     */
+    getStartDateOfThisMonth(): string {
+        return this.formatDate(moment().date(1));
+    }
+
+    /**
      * Get the date of today in default format.
      * @return {any} Date of today in default format.
      */
@@ -265,6 +273,17 @@ export class MomentService {
      */
     addDaysWithTimezone( date: string, zoneId: string, duration: number ): moment.Moment {
         return momentTz.tz( date, zoneId ).add( duration, 'days' );
+    }
+
+    /**
+     * Get the incremented date by months with type 'moment.Moment'.
+     * @param {string} Date in default format.
+     * @param {string} zoneId of publisher's country.
+     * @param {number} duration of months to add.
+     * @return the incremented date by months with type 'moment.Moment'.
+     */
+    addMonths( date: string, duration: number): string {
+        return momentTz( date ).add( duration, 'months' ).format( this.defaultDateFormat);
     }
 
     /**

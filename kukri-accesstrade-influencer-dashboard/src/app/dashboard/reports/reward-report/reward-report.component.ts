@@ -25,18 +25,13 @@ import { MINIUM_VALID_YEAR_AND_MONTH, localStorageName } from '../../../shared/c
 
 export class RewardReportComponent extends BaseComponent implements OnInit {
 
-    readonly throttle = 50;
-    readonly scrollDistance = 1;
-    readonly scrollUpDistance = 2;
     readonly limit: number = 20;
     readonly miniumValidYearAndMonth = MINIUM_VALID_YEAR_AND_MONTH;
+    readonly firstDateOfThisMonth: string = this.momentService.getStartDateOfThisMonth();
     
     zoneId: string;
     countryCode: string;
-    previousTime: string;
-    nextTime: string;
     currentTime: string;
-    timeChange: number = 0;
 
     rewardReports: RewardReport[] = [];
 
@@ -44,18 +39,18 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
             private router: Router,
             private countryService: CountryService,
             private momentService: MomentService,
-            private reportService: ReportService,
-            private siteService: SiteService) {
+            private reportService: ReportService) {
         super();
     }
 
     ngOnInit() {
-        this.countryCode = localStorage.getItem(localStorageName.countryCode);
+        this.countryCode = this.countryService.getCountryCode();
         this.loadReportData();
     }
 
     loadReportData() {
         this.showLoader();
+        this.currentTime = this.firstDateOfThisMonth;
         this.countryService.getZoneId().subscribe(
             ( zoneId: string ) => {
                 this.zoneId = zoneId;
@@ -64,16 +59,13 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
     }
 
     loadPeriodTime() {
-        this.currentTime = this.momentService.getMomentStartDateOfLatestMonths(this.timeChange);
-        this.previousTime = this.momentService.getMomentStartDateOfLatestMonths(this.timeChange + 1);
-        this.nextTime = this.momentService.getMomentStartDateOfLatestMonths(this.timeChange - 1);
         this.rewardReports= [];
         this.loadRewardData();
     }
 
     loadRewardData() {
-        const conditions = new ConversionReportConditions(this.currentTime, this.nextTime, this.limit, this.rewardReports.length);
-        this.reportService.getConversionGroupedByTransactionReport(this.siteService.getCurrentSiteId(), conditions, this.zoneId).subscribe(
+        const conditions = new ConversionReportConditions(this.currentTime, this.getNextTime(), this.limit, this.rewardReports.length);
+        this.reportService.getConversionGroupedByTransactionReport(conditions, this.zoneId).subscribe(
                 ( rewardReports: RewardReport[] ) => {
                     this.rewardReports = this.rewardReports.concat(rewardReports);
                     this.hideLoader();
@@ -93,20 +85,23 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
 
     changePeriodTime(delta: number) {
         this.showLoader();
-        this.timeChange -= delta;
+        this.currentTime = this.momentService.addMonths(this.currentTime, delta);
         this.loadPeriodTime();
     }
 
-    hasPreviousTime(): boolean {
-        return this.compareDate(this.momentService.getMonthOfDateWithFormat(this.previousTime, this.momentService.monthFormat), this.miniumValidYearAndMonth);
+    getNextTime(): string {
+        return this.momentService.addMonths(this.currentTime, 1);
     }
 
-    hasNextTime(): boolean {
-        return !this.compareDate(this.momentService.getMonthOfDateWithFormat(this.nextTime, this.momentService.monthFormat), 
-                this.momentService.getMonthOfDateWithFormat(this.momentService.getDateToday(), this.momentService.monthFormat));
+    getPreviousTime(): string {
+        return this.momentService.addMonths(this.currentTime, -1);
     }
-    
-    compareDate(date1: string, date2: string): boolean {
-        return parseInt(date1) > parseInt(date2);
+
+    get hasPreviousTime(): boolean {
+        return this.getPreviousTime() >= this.miniumValidYearAndMonth;
+    }
+
+    get hasNextTime(): boolean {
+        return this.getNextTime() <= this.firstDateOfThisMonth;
     }
 }

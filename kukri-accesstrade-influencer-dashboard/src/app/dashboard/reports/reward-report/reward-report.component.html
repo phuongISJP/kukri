@@ -3,10 +3,10 @@
    <page-title [title]="'Reward'"></page-title>
   <div class="report-container report-head-line">
     <div class="text-left w-25">
-        <a [class.d-none]="!hasPreviousTime()"
+        <a [class.d-none]="!hasPreviousTime"
             class="text-secondary text-left font-size-16 font-weight-600 text-decoration-underline"
             (click)="changePeriodTime(-1)">
-            {{previousTime | monthYearformat}}
+            {{getPreviousTime() | monthYearformat}}
         </a>
     </div>
     
@@ -14,10 +14,10 @@
         {{currentTime | monthYearformat}}
     </a>
     <div class="text-right w-25">
-        <a [class.d-none]="!hasNextTime()"
+        <a [class.d-none]="!hasNextTime"
             class="text-secondary text-right font-size-16 font-weight-600 text-decoration-underline"
             (click)="changePeriodTime(1)">
-          {{nextTime | monthYearformat}}
+            {{getNextTime() | monthYearformat}}
         </a>
     </div>
   </div>
@@ -34,9 +34,7 @@
     </thead>
   </table>
 </header>
-<div class="report-side-form detail-report-pd" infinite-scroll
-  [infiniteScrollDistance]="scrollDistance"
-  [infiniteScrollThrottle]="throttle" (scrolled)="onScrollDown()"
+<div class="report-side-form detail-report-pd" infinite-scroll (scrolled)="onScrollDown()"
   [scrollWindow]="false">
   <div class="col-md-12 xl-100">
     <div class="card o-hidden widget-cards">
