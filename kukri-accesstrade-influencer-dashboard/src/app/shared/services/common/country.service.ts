@@ -27,7 +27,7 @@ export class CountryService {
     }
 
     getZoneId(): Observable<String> {
-        let localStorageZoneId: string = localStorage.getItem( localStorageName.zoneId );
+        const localStorageZoneId: string = localStorage.getItem( localStorageName.zoneId );
         if ( localStorageZoneId ) {
             return of( localStorageZoneId );
         }

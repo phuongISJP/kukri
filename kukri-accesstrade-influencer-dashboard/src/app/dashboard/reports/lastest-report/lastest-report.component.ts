@@ -37,14 +37,14 @@ export class LastestReportComponent extends BaseComponent implements OnInit {
 
     ngOnInit() {
         this.countryCode = this.countryService.getCountryCode();
-        this.loadReportData();
+        this.loadData();
     }
 
     public back() {
         this.location.back();
     }
 
-    getReportData(zoneId: string) {
+    loadReportData(zoneId: string) {
         const conditions = new ConversionReportConditions(null, null, this.numberOfLastestTransactionReward , 0);
         this.reportService.getConversionGroupedByTransactionReport(conditions, zoneId).subscribe(
                 ( rewardReports: RewardReport[] ) => {
@@ -54,11 +54,11 @@ export class LastestReportComponent extends BaseComponent implements OnInit {
         );
     }
 
-    loadReportData() {
+    loadData() {
         this.showLoader();
         this.countryService.getZoneId().subscribe(
             ( zoneId: string ) => {
-                this.getReportData(zoneId);
+                this.loadReportData(zoneId);
             }
         )
     }

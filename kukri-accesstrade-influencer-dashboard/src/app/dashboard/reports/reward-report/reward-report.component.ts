@@ -54,11 +54,11 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
         this.countryService.getZoneId().subscribe(
             ( zoneId: string ) => {
                 this.zoneId = zoneId;
-                this.loadPeriodTime();
+                this.initializeData();
             })
     }
 
-    loadPeriodTime() {
+    initializeData() {
         this.rewardReports= [];
         this.loadRewardData();
     }
@@ -86,7 +86,7 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
     changePeriodTime(delta: number) {
         this.showLoader();
         this.currentTime = this.momentService.addMonths(this.currentTime, delta);
-        this.loadPeriodTime();
+        this.initializeData();
     }
 
     getNextTime(): string {

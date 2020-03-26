@@ -276,14 +276,13 @@ export class MomentService {
     }
 
     /**
-     * Get the incremented date by months with type 'moment.Moment'.
+     * Get the incremented date by months with type string.
      * @param {string} Date in default format.
-     * @param {string} zoneId of publisher's country.
      * @param {number} duration of months to add.
-     * @return the incremented date by months with type 'moment.Moment'.
+     * @return the incremented date by months with type string.
      */
     addMonths( date: string, duration: number): string {
-        return momentTz( date ).add( duration, 'months' ).format( this.defaultDateFormat);
+        return moment( date ).add( duration, 'months' ).format( this.defaultDateFormat);
     }
 
     /**

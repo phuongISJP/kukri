@@ -12,8 +12,4 @@ export class SiteService {
     getSite( siteId: number ): Observable<Site> {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}` );
     }
-
-    getCurrentSiteId(): number {
-        return Number(localStorage.getItem( localStorageName.currentSiteId ));
-    }
 }

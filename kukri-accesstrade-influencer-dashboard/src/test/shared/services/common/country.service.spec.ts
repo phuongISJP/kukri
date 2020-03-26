@@ -79,4 +79,49 @@ describe( 'CheckboxService Test', () => {
             }
         )
     } );
+
+    it( 'Method getZoneId SHOULD return correct zoneId WHEN it is not available in localStorage', () => {
+        // given
+        const expected: string = 'Asia/Kuala_Lumpur';
+        spyOn( localStorage , 'getItem' ).and.returnValue( null );
+        spyOn( mockApiService, 'getPlainText' ).and.returnValue( of( expected ) );
+        
+        // when
+        let actual = underTest.getZoneId();
+
+        // then
+        actual.subscribe(
+                value => {
+                    expect( value ).toBe( expected );
+                }
+            )
+    } );
+
+    it( 'Method getZoneId SHOULD return correct zoneId WHEN it is available in localStorage', () => {
+        // given
+        localStorage.setItem('zoneId', 'Asia/Kuala_Lumpur');
+        const expected: string = 'Asia/Kuala_Lumpur';
+        
+        // when
+        let actual = underTest.getZoneId();
+
+        // then
+        actual.subscribe(
+                value => {
+                    expect( value ).toBe( expected );
+                }
+            )
+    } );
+
+    it( 'Method getCountryCode SHOULD return correct countries WHEN it is available in localStorage', () => {
+        // given
+        localStorage.setItem('countryCode', 'Asia/Kuala_Lumpur');
+        const expected: string = 'Asia/Kuala_Lumpur';
+        
+        // when
+        let actual = underTest.getCountryCode();
+
+        // then
+        expect( actual ).toBe( expected );
+    } );
 } );

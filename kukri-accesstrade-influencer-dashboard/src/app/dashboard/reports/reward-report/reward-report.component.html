@@ -52,6 +52,12 @@
               </tr>
             </tbody>
           </table>
+          <table class="table mb-0 text-center"
+            *ngIf="rewardReports.length == 0">
+            <tbody>
+              <tr><p>No rewards data available at the moment.</p></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
