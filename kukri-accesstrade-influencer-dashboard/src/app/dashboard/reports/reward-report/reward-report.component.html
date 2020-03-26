@@ -4,18 +4,18 @@
   <div class="report-container report-head-line">
     <div class="text-left w-25">
         <a [class.d-none]="!hasPreviousTime"
-            class="text-secondary text-left font-size-16 font-weight-600 text-decoration-underline"
+            class="text-secondary text-left font-size-14 font-weight-400 line-height-36 text-decoration-underline"
             (click)="changePeriodTime(-1)">
             {{getPreviousTime() | monthYearformat}}
         </a>
     </div>
-    
+
     <a class="text-secondary text-center font-size-24 font-weight-400 flex-grow-1">
         {{currentTime | monthYearformat}}
     </a>
     <div class="text-right w-25">
         <a [class.d-none]="!hasNextTime"
-            class="text-secondary text-right font-size-16 font-weight-600 text-decoration-underline"
+            class="text-secondary text-right font-size-14 font-weight-400 line-height-36 text-decoration-underline"
             (click)="changePeriodTime(1)">
             {{getNextTime() | monthYearformat}}
         </a>

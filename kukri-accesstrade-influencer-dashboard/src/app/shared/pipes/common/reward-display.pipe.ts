@@ -6,10 +6,11 @@ import { RewardReport } from '../../../shared/models';
 @Injectable()
 export class RewardDisplayPipe implements PipeTransform {
 
-    transform( rewardReport: RewardReport ): string {
-        if ( !rewardReport.reward && !rewardReport.status ) {
+    transform( reward: number, status: string ): string {
+        if ( !reward && !status ) {
             return '';
         }
-        return `${rewardReport.reward}<br>${rewardReport.status}`;
+        status = status.toLowerCase();
+        return `${reward}<br>${status}`;
     }
 }

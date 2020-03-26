@@ -5,7 +5,8 @@ import { Pipe, PipeTransform, Injectable } from '@angular/core';
 export class RewardColorPipe implements PipeTransform {
 
     transform( status: string ): string {
-        if ( status == 'PENDING' || status == 'processing' ) {
+        status = status.toLowerCase();
+        if ( status == 'pending' || status == 'processing' ) {
             return 'text-danger';
         } else if ( status == 'REJECTED' ) {
             return 'text-secondary';

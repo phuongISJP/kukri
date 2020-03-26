@@ -2,7 +2,7 @@
 <div class="report-side-form lastest-report-pd">
   <div class="col-md-12">
     <div class="card o-hidden widget-cards mt-3">
-      <h5 class="text-dark font-weight-bold font-size-25 font-weight-700 title-styles">
+      <h5 class="text-dark font-weight-bold font-size-18 font-weight-700 title-styles">
           {{"Rewards" | translate}}
       </h5>
       <div class="card-body">
@@ -16,7 +16,7 @@
                 <th class="reward-column text-right">{{"Reward" | translate}}</th>
               </tr>
             </thead>
-            <tbody *ngIf="rewardReports && rewardReports.length > 0">
+            <tbody>
               <tr *ngFor="let rewardReport of rewardReports">
                 <td class="date-column text-left">{{rewardReport.confirmationTime | monthDayFormat}}</td>
                 <td class="flex-grow-1 text-left">{{rewardReport.transactionId}}</td>
@@ -31,17 +31,17 @@
           </table>
         </div>
       </div>
-      <div class="text-center pb-1">
+      <div class="text-center pb-15 pt-15">
         <a class="text-secondary see-more-link py-sm-3"
-          [routerLink]="['/dashboard/reports/reward-report']">See
-          more</a> <a class="ti-angle-right text-secondary see-more-link"
+          [routerLink]="['/dashboard/reports/reward-report']">See more</a> 
+        <a class="ti-angle-right text-secondary font-size-10"
           [routerLink]="['/dashboard/reports/reward-report']"></a>
       </div>
     </div>
   </div>
   <div class="col-md-12">
     <div class="card o-hidden widget-cards mt-3">
-      <h5 class="text-dark font-weight-bold font-size-25 font-weight-700 title-styles">
+      <h5 class="text-dark font-weight-bold font-size-18 font-weight-700 title-styles">
           {{"Payments" | translate}}
       </h5>
       <div class="card-body pt-5">
@@ -59,16 +59,16 @@
               <tr *ngFor="let product of currentReport">
                 <td class="text-left">{{product.confirmationTime | monthDayFormat}}</td>
                 <td class="text-right" [ngClass]="product.status | rewardColorPipe"
-                  [innerHTML]="product | rewardDisplayPipe"></td>
+                  [innerHTML]="product.reward | rewardDisplayPipe :product.status"></td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
-      <div class="text-center pb-1">
+      <div class="text-center pb-15 pt-15">
         <a class="text-secondary see-more-link"
-          [routerLink]="['/dashboard/reports/payment-report']">See
-          more</a> <a class="ti-angle-right text-secondary see-more-link"
+          [routerLink]="['/dashboard/reports/payment-report']">See more</a> 
+        <a class="ti-angle-right text-secondary font-size-10"
           [routerLink]="['/dashboard/reports/payment-report']"></a>
       </div>
     </div>
