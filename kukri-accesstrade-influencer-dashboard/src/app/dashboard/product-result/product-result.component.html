@@ -8,7 +8,7 @@
         <div class="overlay-content">
           <form (ngSubmit)="onSubmit()">
             <div class="input-group">
-              <input name="query" type="text" class="form-control" placeholder="Nike" [(ngModel)]="query">
+              <input name="query" type="text" class="form-control" [(ngModel)]="nameKeyword" (click)="openSearch()">
               <div class="input-group-append">
                 <button type="submit" class="btn">
                   <i class="ti-search"></i>
@@ -28,7 +28,14 @@
     </a>
   </h6>
 </div>
-<div class="product-area">
+<div *ngIf="products.length == 0 && !isSearching" class="col-md-12 text-center text-secondary">
+    <h4>No results for "{{nameKeyword}}" at the moment.</h4>
+</div>
+<div class="product-area" infiniteScroll
+    [infiniteScrollDistance]="1"
+    [infiniteScrollThrottle]="50"
+    (scrolled)="onScrollDown()"
+    [scrollWindow]="false">
   <div class="col-md-12 clearfix">
     <div *ngFor="let productRow of products;" class="row">
       <div *ngFor="let product of productRow;" class="product-detail">
@@ -37,15 +44,29 @@
             <img class="product-detail-img"
               src="{{ product.imageUrl }}"
               missingImageResolver
-              alt="Card image cap">
+              alt="Card image cap"
+              (click)="openProductDetailPage(product.id)">
           </div>
         </div>
         <div class="text-left">
           <div class="product-name">{{product.name | truncatePipe : 10}}</div>
-          <div class="product-price-reward">{{product.price | currency: product.currencyCode}}</div>
-          <div class="text-danger product-price-reward">{{product.reward | currency: product.currencyCode}} Reward ({{product.rewardRate}}%)</div>
+          <div class="product-price-reward">{{product.price | price: product.countryCode}}</div>
+          <div *ngFor="let reward of product.rewards" class="text-danger product-price-reward">{{reward.price | currency: product.currencyCode}} Reward ({{reward.rate | percent}})</div>
         </div>
       </div>
     </div>
   </div>
+  <div *ngIf="isSearching" class="pt-20">
+    <div class="loading">
+      <i _ngcontent-sar-c1="" class="ti-reload"></i>
+    </div>
+  </div>
+  <div *ngIf="isLimitReached && !isSearching" class="col-md-12 text-center text-secondary mt-15">
+      <h4>Can't find what you looking for?</h4>
+      <h4>Try using a different search key.</h4>
+  </div>
+  <div *ngIf="isNoMoreResult && !isSearching" class="col-md-12 text-center text-secondary mt-15">
+      <h4>No more results at the moment.</h4>
+  </div>
+  <div style="height: 300px"></div>
 </div>

@@ -1,14 +1,15 @@
 import { NgModule } from '@angular/core';
-import { BaseModule, PipesModule } from '../../shared/modules';
+import { BaseModule } from '../../shared/modules';
 import { FormsModule } from '@angular/forms';
 import { ProductResultComponent } from './product-result.component'
+import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 
 
 @NgModule( {
     imports: [
         BaseModule,
         FormsModule,
-        PipesModule
+        InfiniteScrollModule
     ],
     declarations: [ProductResultComponent],
     exports: [ProductResultComponent]
