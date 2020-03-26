@@ -17,11 +17,13 @@ export class HeaderComponent {
     @Input() customClass = '';
     @Input() selectedPage = 'Home';
 
+    bankAccountMenu = new MenuItem( 'Account', 'ti-user', '/dashboard/bank-account', false );
+
     menus: MenuItem[] = [
         new MenuItem( 'Home', 'ti-home', '/dashboard', false ),
         new MenuItem( 'Search', 'ti-search', '/dashboard/product-search', false ),
         new MenuItem( 'Report', 'ti-bar-chart', '/dashboard/reports', false ),
-        new MenuItem( 'Account', 'ti-user', '/dashboard/bank-account', false )
+        this.bankAccountMenu
     ];
     constructor( @Inject( DOCUMENT ) private document: Document,
         private router: Router,
@@ -31,11 +33,7 @@ export class HeaderComponent {
     ngOnInit() {
         this.bankAccountService.getBankAccount().subscribe(( res: BankAccount ) => {
             const isBankAccountFullFilled = !!( res.bankName && res.branchName && res.accountType && res.accountHolderName && res.accountNumber );
-            this.menus.forEach( menu => {
-                if ( menu.name == 'Account' ) {
-                    menu.badge = !isBankAccountFullFilled;
-                }
-            });
+            this.bankAccountMenu.badge = !isBankAccountFullFilled;
         });
     }
     public openSearch() {
