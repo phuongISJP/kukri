@@ -7,7 +7,6 @@ import { BaseModule } from '../shared/modules';
 import { AuthServiceConfig, SocialLoginModule, } from 'angularx-social-login';
 import { RouterModule } from '@angular/router';
 import { provideConfig } from '../shared/constants/';
-import { CountryService } from '../shared/services';
 
 @NgModule( {
     imports: [
@@ -22,7 +21,6 @@ import { CountryService } from '../shared/services';
             provide: AuthServiceConfig,
             useFactory: provideConfig
         },
-        CountryService
     ],
     declarations: [SignInComponent],
     exports: [SignInComponent]

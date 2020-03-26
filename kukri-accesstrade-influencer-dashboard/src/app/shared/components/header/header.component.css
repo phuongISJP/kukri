@@ -1,7 +1,10 @@
-.top-header .header-dropdown li a i.selected {
+.top-header .header-dropdown li a .selected {
     color: var(--color-selected-menu);
 }
-
 .badge-danger{
   background-color: #ff4c3b !important;
+}
+
+.p-10 {
+    padding: 10px;
 }

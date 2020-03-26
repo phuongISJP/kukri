@@ -23,3 +23,7 @@ export const SOCIAL_AUTH_CONFIG = new AuthServiceConfig( [
 export function provideConfig() {
     return SOCIAL_AUTH_CONFIG;
 }
+
+export module socialNetworkType {
+    export const facebook: string = "FACEBOOK";
+}

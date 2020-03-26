@@ -18,7 +18,7 @@ export class JwtService {
     readonly hashName: string = subtleCrypto.digest.algorithm.sha256;
     userUid: string;
     secretKey: string;
-    readonly timestampApiPath: string = env.apiUrl + "/timestamp";
+    readonly timestampApiPath: string = env.apiUrls[localStorage.getItem( localStorageName.countryCode )] + "/timestamp";
     readonly localTimestampKey: string = "theMomentOfGettingApiTimestamp";
     readonly apiTimestampKey: string = "timestampApi";
     readonly timestampCacheExpirationInSeconds: number = 3;
