@@ -57,7 +57,7 @@ describe( 'LastestReportComponent', () => {
         const payment3 = new Payment( 4000, 'PAID', '2020-02-21' );
         const payment4 = new Payment( 5000, 'PAID', '2020-02-23' );
         const payment5 = new Payment( 6000, 'PAID', '2020-02-24' );
-        const payment6 = new Payment( 7000, 'UNPAID', '2020-02-25' );
+        const payment6 = new Payment( 0, 'UNPAID', '2020-02-25' );
         const reports = [payment1, payment2, payment3, payment4, payment5, payment6];
         const expectedPayments = [payment2, payment3, payment4, payment5];
         spyOn( mockPaymentsService, 'getPayments' ).and.returnValue( Observable.of( reports ) );
