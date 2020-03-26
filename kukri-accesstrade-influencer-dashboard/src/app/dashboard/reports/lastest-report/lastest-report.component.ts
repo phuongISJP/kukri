@@ -42,7 +42,7 @@ export class LastestReportComponent extends BaseComponent {
     loadReport(): void {
         this.paymentsService.getPayments( `${this.currentYear}-01`, `${this.currentYear}-12` ).subscribe(
             ( reports: Payment[] ) => {
-                this.payments = reports.filter( item => item.status != this.paymentStatusUnpaid );
+                this.payments = reports.filter( item => (item.status != this.paymentStatusUnpaid && item.paidAmount > 0));
                 this.payments = this.getLatestPayments();
                 this.hideLoader();
             });

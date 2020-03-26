@@ -40,7 +40,7 @@ export class PaymentReportComponent extends BaseComponent {
     loadReport(): void {
         this.paymentsService.getPayments( `${this.selectedYear}-01`, `${this.selectedYear}-12` ).subscribe(
             ( reports: Payment[] ) => {
-                this.payments = reports.filter( item => item.status != this.paymentStatusUnpaid );
+                this.payments = reports.filter( item => (item.status != this.paymentStatusUnpaid && item.paidAmount > 0));
             });
     }
 
