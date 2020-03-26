@@ -17,9 +17,6 @@ export class PricePipe implements PipeTransform {
     }
 
     transform( amount: number, countryCode: string, customerType: string ): string {
-        if ( !amount ) {
-            return '0';
-        }
         const currency = availableCurrencies.find( item => item.name === countryCode ).value;
         return `${this.formatCustomerType( customerType )}${currency}${this.formatAmount( amount, countryCode )}`;
     }
