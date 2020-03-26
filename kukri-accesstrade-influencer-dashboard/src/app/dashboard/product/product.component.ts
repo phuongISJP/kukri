@@ -36,11 +36,14 @@ export class ProductComponent extends BaseComponent implements OnInit {
     ngOnInit() {
         this.route.params.subscribe( params => {
             this.productId = params.productId;
+            this.showLoader();
             this.productService.findProductDetails(this.siteId, this.productId).subscribe( (res : ProductDetails) => {
                 this.productDetails = res;
                 this.productDetails.landingUrl = decodeURIComponent(this.productDetails.landingUrl);
+                this.hideLoader();
             },
             error => {
+                this.hideLoader();
                 this.navigatePageNotFound();
             });
         });
