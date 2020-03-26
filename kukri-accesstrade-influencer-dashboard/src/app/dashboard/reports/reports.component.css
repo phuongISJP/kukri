@@ -34,7 +34,7 @@ thead, th {
 .report-header {
   margin-bottom: 20px;
   margin-top: 1rem;
-  background-color: #f7f7f9;
+  background-color: var(--color-light-grey);
 }
 
 .card-body {
@@ -43,7 +43,7 @@ thead, th {
 
 .report-footer {
   margin-bottom: 5rem;
-  background-color: #f7f7f9;
+  background-color: var(--color-light-grey);
 }
 
 .widget-cards {
@@ -57,7 +57,7 @@ thead, th {
 }
 
 .report-side-form {
-  background-color: #f7f7f9;
+  background-color: var(--color-light-grey);
   width: 100%;
   height: 100%;
   overflow: auto;
