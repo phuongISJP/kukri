@@ -48,9 +48,19 @@
     padding-top: 10px !important;
 }
 
+.pt-15 {
+
+    padding-top: 15px !important;
+}
+
 .pt-20 {
 
     padding-top: 20px !important;
+}
+
+.pb-15 {
+
+    padding-bottom: 15px !important;
 }
 
 .pb-20 {
@@ -125,6 +135,14 @@
   flex-grow: 1;
 }
 
+.font-size-10 {
+  font-size: 10px;
+}
+
+.font-size-18 {
+  font-size: 18px;
+}
+
 .font-size-25 {
   font-size: 25px;
 }
@@ -181,6 +199,10 @@
   font-weight: 400;
   text-align: right !important;
   line-height: 1.5;
+}
+
+.line-height-36 {
+  line-height: 36px;
 }
 
 .side-form {

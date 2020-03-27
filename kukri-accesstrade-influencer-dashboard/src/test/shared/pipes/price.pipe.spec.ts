@@ -99,4 +99,18 @@ describe( 'PricePipe', () => {
         // then
         expect( actual ).toEqual( expected );
     });
+    
+    it( 'Method transform SHOULD set return correct data WHEN amount is Zero', () => {
+        // given
+        const amount = 0;
+        const countryCode = 'ID';
+        const customerType = '';
+        const expected = 'Rp0';
+        // when
+        
+        const actual = underTest.transform(amount, countryCode, customerType)
+
+        // then
+        expect( actual ).toEqual( expected );
+    });
 });
