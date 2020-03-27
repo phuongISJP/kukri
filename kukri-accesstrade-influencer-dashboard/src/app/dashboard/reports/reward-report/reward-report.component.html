@@ -43,7 +43,7 @@
           <table class="table mb-0 text-center">
             <tbody>
               <tr *ngFor="let rewardReport of rewardReports">
-                <td class="date-column text-left">{{rewardReport.confirmationTime | monthDayFormat : zoneId}}</td>
+                <td class="date-column text-left">{{rewardReport.conversionTime | monthDayFormat : zoneId}}</td>
                 <td class="text-left">{{rewardReport.transactionId}}</td>
                 <td class="reward-column text-right" [ngClass]="rewardReport.status | rewardColorPipe" >
                     {{rewardReport.reward | price:countryCode:''}}<br>{{rewardReport.status | lowercase}}
