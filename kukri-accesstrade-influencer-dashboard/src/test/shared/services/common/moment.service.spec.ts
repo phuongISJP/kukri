@@ -437,4 +437,18 @@ describe( "MomentService Test", () => {
         // then
         Assert.assertSame( expectedDateTime.format(), actual.format() );
     });
+    
+    it( "Method formatDateWithZoneId SHOULD return correct value WHEN called()", () => {
+        // given
+        const date = '2020-03-24T16:00:00+0000';
+        const zoneId = 'Asia/Kuala_Lumpur';
+        const format = 'MMM DD';
+        const expected = 'Mar 25';
+
+        // when
+        const actual = underTest.formatDateWithZoneId( date, zoneId, format );
+
+        // then
+        expect( actual ).toBe( expected );
+    });
 });

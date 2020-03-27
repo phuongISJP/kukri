@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { ReportsComponent } from './reports.component';
-import { LastestReportComponent } from './lastest-report/lastest-report.component';
+import { LatestReportComponent } from './latest-report/latest-report.component';
 import { RewardReportComponent } from './reward-report/reward-report.component';
 import { PaymentReportComponent } from './payment-report/payment-report.component';
 
@@ -12,7 +12,7 @@ export const ReportsRoutes: Routes = [
         children: [
                        {
                         path: '',
-                        component: LastestReportComponent,
+                        component: LatestReportComponent,
                         pathMatch: 'full'
                        },
                        {

@@ -354,4 +354,15 @@ export class MomentService {
     getDateTimeWithTimezone( zoneId: string ): moment.Moment {
         return this.getMoment().tz( zoneId );
     }
+
+    /**
+     * Format date by given the zoneId.
+     * @param {date} the given date.
+     * @param {zoneId} the given zoneId.
+     * @param {format} the given date format.
+     * @return Date of today with type 'moment.Moment' by given the zone ID
+     */
+    formatDateWithZoneId( date: string, zoneId: string, format: string ): string {
+        return momentTz.tz( date, zoneId ).format( format );
+    }
 }

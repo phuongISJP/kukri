@@ -2,7 +2,7 @@ import { TestBed, inject } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { Observable, of } from 'rxjs';
-import { LastestReportComponent } from '../../../app/dashboard/reports/lastest-report/lastest-report.component';
+import { LatestReportComponent } from '../../../app/dashboard/reports/latest-report/latest-report.component';
 import {
     RewardReport,
 } from '../../../app/shared/models';
@@ -25,41 +25,40 @@ export class MockReportService {
         return null;
     }
 }
-describe("LastestReportComponent", () => {
-    let underTest: LastestReportComponent;
+describe( "LatestReportComponent", () => {
+    let underTest: LatestReportComponent;
     const mockLocation: MockLocation = new MockLocation();
     const mockRouter: MockRouter = new MockRouter();
     const mockCountryService: MockCountryService = new MockCountryService();
     const mockReportService: MockReportService = new MockReportService();
 
-    beforeEach( () => {
-        TestBed.configureTestingModule({
+    beforeEach(() => {
+        TestBed.configureTestingModule( {
             providers: [
-                        { provide: Location, useValue: mockLocation },
-                        { provide: Router, useValue: mockRouter },
-                        { provide: CountryService, useValue: mockCountryService },
-                        { provide: ReportService, useValue: mockReportService }
+                { provide: Location, useValue: mockLocation },
+                { provide: Router, useValue: mockRouter },
+                { provide: CountryService, useValue: mockCountryService },
+                { provide: ReportService, useValue: mockReportService }
             ]
         });
     });
-    
-    beforeEach( inject ([Location, Router, CountryService, ReportService],
-            (location: Location,
-             router: Router,
-             countryService: CountryService,
-             reportService: ReportService) => {
-                 underTest = new LastestReportComponent(location, router, countryService,
-                         reportService);
-             })
+
+    beforeEach( inject( [Location, Router, CountryService, ReportService],
+        ( location: Location,
+            router: Router,
+            countryService: CountryService,
+            reportService: ReportService ) => {
+            underTest = new LatestReportComponent( location, router, countryService,
+                reportService );
+        })
     );
-    
-    it('Method ngOnInit SHOULD set correct report data WHEN API call is successful', ()  => {
+
+    it( 'Method ngOnInit SHOULD set correct report data WHEN API call is successful', () => {
         // given
         const expectedCountryCode = 'ID';
         const expectedZonedId: string = "Asia/Kuala_Lumpur";
-        const expectedSiteId: number = 2;
         const expectedRewards = initRewardReport();
-        spyOn( mockCountryService, 'getCountryCode').and.returnValue( expectedCountryCode );
+        spyOn( mockCountryService, 'getCountryCode' ).and.returnValue( expectedCountryCode );
         spyOn( mockCountryService, 'getZoneId' ).and.returnValue( Observable.of( expectedZonedId ) );
         spyOn( mockReportService, 'getConversionGroupedByTransactionReport' ).and.returnValue( Observable.of( expectedRewards ) );
         spyOn( underTest, 'showLoader' ).and.stub();
@@ -69,16 +68,17 @@ describe("LastestReportComponent", () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.countryCode ).toEqual(expectedCountryCode);
+        expect( underTest.countryCode ).toEqual( expectedCountryCode );
         expect( underTest.rewardReports ).toEqual( expectedRewards );
-        expect ( underTest.showLoader ).toHaveBeenCalled();
-        expect ( underTest.hideLoader ).toHaveBeenCalled();
+        expect( underTest.zoneId ).toEqual( expectedZonedId );
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
     });
 
     function initRewardReport(): RewardReport[] {
-        const rewardRaw1 = new RewardReport("2020-03-04T16:10:00+0000", "25342VAI", "35.00", "PENDING");
-        const rewardRaw2 = new RewardReport("2020-03-04T16:10:00+0000", "25342VAI1", "40.00", "APPROVED");
-        
+        const rewardRaw1 = new RewardReport( "2020-03-04T16:10:00+0000", "25342VAI", "35.00", "PENDING" );
+        const rewardRaw2 = new RewardReport( "2020-03-04T16:10:00+0000", "25342VAI1", "40.00", "APPROVED" );
+
         return [rewardRaw1, rewardRaw2];
     }
 });

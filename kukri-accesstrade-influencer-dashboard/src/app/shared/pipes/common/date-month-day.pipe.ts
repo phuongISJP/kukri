@@ -8,10 +8,10 @@ export class MonthDayFormatPipe implements PipeTransform {
     
     constructor(private momentService: MomentService) {}
 
-    transform( date: string ): string {
-        if (!date) {
+    transform( date: string, zoneId: string ): string {
+        if ( !date ) {
             return '';
         }
-        return this.momentService.getMonthOfDateWithFormat(date, this.momentService.mediumDateFormat);
+        return this.momentService.formatDateWithZoneId( date, zoneId, this.momentService.mediumDateFormat );
     }
 }

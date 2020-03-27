@@ -12,6 +12,6 @@ export class DateMonthYearPipe implements PipeTransform {
         if (!date) {
             return '';
         }
-        return this.momentService.getMonthOfDateWithFormat(date, this.momentService.longMonthFormat);;
+        return this.momentService.getMonthOfDateWithFormat(date, this.momentService.longMonthFormat);
     }
 }

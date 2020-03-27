@@ -1,5 +1,5 @@
 <div class="hidden-top-header-container"><app-header [selectedPage]="'Chart'"></app-header></div>
-<div class="report-side-form lastest-report-pd">
+<div class="report-side-form latest-report-pd">
   <div class="col-md-12">
     <div class="card o-hidden widget-cards mt-3">
       <h5 class="text-dark font-weight-bold font-size-18 font-weight-700 title-styles">
@@ -18,7 +18,7 @@
             </thead>
             <tbody>
               <tr *ngFor="let rewardReport of rewardReports">
-                <td class="date-column text-left">{{rewardReport.confirmationTime | monthDayFormat}}</td>
+                <td class="date-column text-left">{{rewardReport.confirmationTime | monthDayFormat : zoneId}}</td>
                 <td class="flex-grow-1 text-left">{{rewardReport.transactionId}}</td>
                 <td class="reward-column text-right" [ngClass]="rewardReport.status | rewardColorPipe">
                   {{rewardReport.reward | price:countryCode:''}}<br>{{rewardReport.status | lowercase}}
