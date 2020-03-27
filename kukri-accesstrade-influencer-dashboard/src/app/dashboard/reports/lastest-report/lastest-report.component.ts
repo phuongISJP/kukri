@@ -41,9 +41,9 @@ export class LastestReportComponent extends BaseComponent {
         this.showLoader();
         this.paymentsService.getPayments( `${this.currentYear}-01`, `${this.currentYear}-12` ).subscribe(
             ( reports: Payment[] ) => {
-                this.hideLoader();
                 this.payments = reports.filter( item => item.paidAmount > 0 );
                 this.payments = this.getLatestPayments();
+                this.hideLoader();
             });
     }
 

@@ -90,12 +90,16 @@ describe( 'ProductComponent', () => {
         const siteId = 2;
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( siteId );
         spyOn( mockProductService, 'findProductDetails' ).and.returnValue( Observable.of( expectedProductDetails ) );
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.productDetails ).toEqual( expectedProductDetails );
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
     });
 
     it( 'Method back SHOULD move to the previous page WHEN called', () => {
@@ -132,6 +136,7 @@ describe( 'ProductComponent', () => {
         underTest.applyCampaign(url => { });
 
         // then
+        expect( underTest.showLoader ).toHaveBeenCalledWith();
         expect( underTest.hideLoader ).toHaveBeenCalledWith();
         expect( underTest.productDetails.isAffiliated ).toEqual(true);
     });
@@ -143,8 +148,6 @@ describe( 'ProductComponent', () => {
         const siteId = '2';
         underTest.siteId = siteId;
         spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( true ) );
-        spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( underTest, 'applyCampaign' ).and.stub();
         spyOn( window, 'open' );
 
@@ -161,8 +164,6 @@ describe( 'ProductComponent', () => {
         productDetails.isAffiliated = true;
         underTest.productDetails = productDetails;
         spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( true ) );
-        spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( window, 'open' );
 
         // when
@@ -178,8 +179,6 @@ describe( 'ProductComponent', () => {
         const productDetails = initProductDetails();
         underTest.productDetails = productDetails;
         spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( true ) );
-        spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( window, 'open' );
         spyOn( underTest, 'applyCampaign' ).and.stub();
 
