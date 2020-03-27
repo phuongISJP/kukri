@@ -36,7 +36,7 @@ export class PaymentReportComponent extends BaseComponent {
 
     loadReport(): void {
         this.showLoader();
-        this.paymentsService.getPayments(`${this.selectedYear}-01`, `${this.selectedYear}-12`).subscribe(
+        this.paymentsService.getPayments(`${this.miniumValidYear}-01`, `${this.selectedYear}-12`).subscribe(
             (reports: Payment[]) => {
                 this.hideLoader();
                 this.payments = reports.filter(item => item.paidAmount > 0);
