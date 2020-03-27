@@ -44,8 +44,6 @@ export class ReportService {
      * @return encoded string
      */
     encodeURIComponent( str: string ) {
-        return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, function ( c ) {
-            return '%' + c.charCodeAt( 0 ).toString( 16 );
-        } );
+        return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, c => '%' + c.charCodeAt( 0 ).toString( 16 ) );
     }
 }
