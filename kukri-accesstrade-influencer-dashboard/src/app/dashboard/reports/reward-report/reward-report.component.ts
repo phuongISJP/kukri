@@ -18,7 +18,7 @@ import { MINIUM_VALID_YEAR_AND_MONTH, localStorageName } from '../../../shared/c
 @Component( {
     selector: 'app-reward-report',
     templateUrl: './reward-report.component.html',
-    styleUrls: ['./reward-report.component.css', '../reports.component.css'],
+    styleUrls: ['../reports.component.css', './reward-report.component.css'],
     animations: [slideInOutAnimation],
     host: { '[@slideInOutAnimation]': '', }
 })

@@ -40,8 +40,7 @@
     <div class="card o-hidden widget-cards">
       <div class="card-body">
         <div class="user-status table-responsive latest-order-table">
-          <table class="table mb-0 text-center"
-            *ngIf="rewardReports && rewardReports.length > 0">
+          <table class="table mb-0 text-center">
             <tbody>
               <tr *ngFor="let rewardReport of rewardReports">
                 <td class="date-column text-left">{{rewardReport.confirmationTime | monthDayFormat}}</td>
@@ -50,17 +49,13 @@
                     {{rewardReport.reward | price:countryCode:''}}<br>{{rewardReport.status | lowercase}}
                 </td>
               </tr>
-            </tbody>
-          </table>
-          <table class="table mb-0 text-center"
-            *ngIf="rewardReports.length == 0">
-            <tbody>
-              <tr><p>No rewards data available at the moment.</p></tr>
+              <tr *ngIf="rewardReports.length == 0">
+                <p class="py-1">No rewards data available at the moment.</p>
+              </tr>
             </tbody>
           </table>
         </div>
       </div>
     </div>
   </div>
-  <div class="pb-4"></div>
 </div>
