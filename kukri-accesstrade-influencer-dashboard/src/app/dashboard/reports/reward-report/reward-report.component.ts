@@ -28,7 +28,7 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
     readonly limit: number = 20;
     readonly miniumValidYearAndMonth = MINIUM_VALID_YEAR_AND_MONTH;
     readonly firstDateOfThisMonth: string = this.momentService.getStartDateOfThisMonth();
-    
+
     zoneId: string;
     countryCode: string;
     currentTime: string;
@@ -36,10 +36,10 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
     rewardReports: RewardReport[] = [];
 
     public constructor(
-            private router: Router,
-            private countryService: CountryService,
-            private momentService: MomentService,
-            private reportService: ReportService) {
+        private router: Router,
+        private countryService: CountryService,
+        private momentService: MomentService,
+        private reportService: ReportService ) {
         super();
     }
 
@@ -59,17 +59,17 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
     }
 
     initializeData() {
-        this.rewardReports= [];
+        this.rewardReports = [];
         this.loadRewardData();
     }
 
     loadRewardData() {
-        const conditions = new ConversionReportConditions(this.currentTime, this.getNextTime(), this.limit, this.rewardReports.length);
-        this.reportService.getConversionGroupedByTransactionReport(conditions, this.zoneId).subscribe(
-                ( rewardReports: RewardReport[] ) => {
-                    this.rewardReports = this.rewardReports.concat(rewardReports);
-                    this.hideLoader();
-                }
+        const conditions = new ConversionReportConditions( this.currentTime, this.getNextTime(), this.limit, this.rewardReports.length );
+        this.reportService.getConversionGroupedByTransactionReport( conditions, this.zoneId ).subscribe(
+            ( rewardReports: RewardReport[] ) => {
+                this.rewardReports = this.rewardReports.concat( rewardReports );
+                this.hideLoader();
+            }
         );
     }
 
@@ -83,18 +83,18 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
         return this.rewardReports.length % this.limit == 0;
     }
 
-    changePeriodTime(delta: number) {
+    changePeriodTime( delta: number ) {
         this.showLoader();
-        this.currentTime = this.momentService.addMonths(this.currentTime, delta);
+        this.currentTime = this.momentService.addMonths( this.currentTime, delta );
         this.initializeData();
     }
 
     getNextTime(): string {
-        return this.momentService.addMonths(this.currentTime, 1);
+        return this.momentService.addMonths( this.currentTime, 1 );
     }
 
     getPreviousTime(): string {
-        return this.momentService.addMonths(this.currentTime, -1);
+        return this.momentService.addMonths( this.currentTime, -1 );
     }
 
     get hasPreviousTime(): boolean {
