@@ -7,12 +7,12 @@ import { RewardReport, Payment } from '../../../shared/models';
 import { localStorageName, PAYMENT_DATE_FORMAT } from '../../../shared/constants';
 
 @Component( {
-    selector: 'app-lastest-report',
-    templateUrl: './lastest-report.component.html',
-    styleUrls: ['./lastest-report.component.css', '../reports.component.css']
+    selector: 'app-latest-report',
+    templateUrl: './latest-report.component.html',
+    styleUrls: ['./latest-report.component.css', '../reports.component.css']
 })
 
-export class LastestReportComponent extends BaseComponent {
+export class LatestReportComponent extends BaseComponent {
 
     readonly countryCode: string = localStorage.getItem( localStorageName.countryCode );
     readonly numberOfLatestPayments = 4;

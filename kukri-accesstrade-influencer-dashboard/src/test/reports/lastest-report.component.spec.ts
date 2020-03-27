@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { LastestReportComponent } from '../../app/dashboard/reports/lastest-report/lastest-report.component';
+import { LatestReportComponent } from '../../app/dashboard/reports/latest-report/latest-report.component';
 import { PaymentsService } from '../../app/shared/services/payments';
 import { MomentService } from '../../app/shared/services/common';
 import { Payment } from '../../app/shared/models';
@@ -18,8 +18,8 @@ class MockPaymentsService {
     getPayments(): Observable<Payment> { return null };
 };
 
-describe( 'LastestReportComponent', () => {
-    let underTest: LastestReportComponent;
+describe( 'LatestReportComponent', () => {
+    let underTest: LatestReportComponent;
     const mockPaymentsService = new MockPaymentsService();
     const mockMomentService = new MockMomentService();
     beforeEach(() => {
@@ -34,7 +34,7 @@ describe( 'LastestReportComponent', () => {
 
     beforeEach( inject( [MomentService, PaymentsService],
         ( momentService: MomentService, paymentsService: PaymentsService ) => {
-            underTest = new LastestReportComponent( momentService, paymentsService );
+            underTest = new LatestReportComponent( momentService, paymentsService );
         }) );
 
     it( 'Method ngOnInit SHOULD call loadReport data WHEN called', () => {
