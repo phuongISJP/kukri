@@ -39,12 +39,13 @@ export class LatestReportComponent extends BaseComponent implements OnInit {
         this.reportService.getConversionGroupedByTransactionReport( conditions, zoneId ).subscribe(
             ( rewardReports: RewardReport[] ) => {
                 this.rewardReports = rewardReports;
-                this.hideLoader();            }
+                this.hideLoader();
+            }
         );
     }
 
     loadData() {
-        this.showLoader();        
+        this.showLoader();
         this.countryService.getZoneId().subscribe(
             ( zoneId: string ) => {
                 this.zoneId = zoneId;
@@ -52,7 +53,7 @@ export class LatestReportComponent extends BaseComponent implements OnInit {
             }
         )
     }
-    
+
     loadPayments(): void {
         this.showLoader();
         const currentMonth = this.momentService.getMonthToday();
