@@ -2,7 +2,7 @@
   "name": "kukri-accesstrade-influencer-dashboard",
   "version": "0.0.0",
   "scripts": {
-    "start dev": "ng serve -c dev --ssl --open",
+    "start dev": "ng serve -c dev --port 5200 --open",
     "start staging": "ng serve -c staging --port 5201 --open",
     "build.staging": "ng build -c staging",
     "build.production": "ng build -c prod",
