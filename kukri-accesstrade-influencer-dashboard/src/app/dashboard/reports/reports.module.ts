@@ -5,6 +5,10 @@ import { FormsModule } from '@angular/forms';
 import { LatestReportModule } from './latest-report/latest-report.module';
 import { RewardReportModule } from './reward-report/reward-report.module';
 import { PaymentReportModule } from './payment-report/payment-report.module';
+import {
+    ReportService,
+    CountryService
+} from '../../shared/services';
 
 @NgModule( {
     imports: [
@@ -14,6 +18,7 @@ import { PaymentReportModule } from './payment-report/payment-report.module';
         RewardReportModule,
         PaymentReportModule
     ],
+    providers: [ReportService, CountryService],
     declarations: [ReportsComponent],
     exports: [ReportsComponent]
 })

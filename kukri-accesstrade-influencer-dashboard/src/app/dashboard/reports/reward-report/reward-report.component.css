@@ -2,3 +2,15 @@ thead, th {
   padding-left: 1.5rem !important;
   padding-right: 1.5rem !important;
 }
+
+.background-white {
+    height: 100%;
+    background-color: white;
+    border-left: 0.75rem solid var(--color-light-grey);
+    border-right: 0.75rem solid var(--color-light-grey);
+    padding: 0px;
+}
+
+.card-body {
+    padding-bottom: 10rem !important;
+}

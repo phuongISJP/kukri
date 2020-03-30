@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
 import { BaseComponent } from '../../../shared/components'
 import { localStorageName } from '../../../shared/constants';
 import { MomentService } from '../../../shared/services';
-import { PaymentsService } from '../../../shared/services/payments';
+import { ReportService } from '../../../shared/services/reports';
 import { Payment } from '../../../shared/models';
 import { PAYMENT_DATE_FORMAT, MINIUM_VALID_YEAR } from '../../../shared/constants'
 
@@ -25,7 +25,7 @@ export class PaymentReportComponent extends BaseComponent {
     payments: Payment[];
     constructor(
         private momentService: MomentService,
-        private paymentsService: PaymentsService ) {
+        private reportService: ReportService ) {
         super();
     }
 
@@ -36,7 +36,7 @@ export class PaymentReportComponent extends BaseComponent {
 
     loadReport(): void {
         this.showLoader();
-        this.paymentsService.getPayments( `${this.selectedYear}-01`, `${this.selectedYear}-12` ).subscribe(
+        this.reportService.getPayments( `${this.selectedYear}-01`, `${this.selectedYear}-12` ).subscribe(
             ( reports: Payment[] ) => {
                 this.payments = reports.filter( item => item.paidAmount > 0 );
                 this.hideLoader();

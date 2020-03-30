@@ -35,7 +35,7 @@ describe( 'CheckboxService Test', () => {
         spyOn( mockApiService, 'getDataAndExtractDataWithoutJwt' ).and.returnValue( of( "All Countries" ) );
 
         // when
-        let actual = underTest.getCountries();
+        const actual = underTest.getCountries();
 
         // then
         actual.subscribe(
@@ -51,7 +51,7 @@ describe( 'CheckboxService Test', () => {
         spyOn( mockApiService, 'getPlainText' ).and.returnValue( of( expected ) );
 
         // when
-        let actual = underTest.getStaffCountryCode();
+        const actual = underTest.getStaffCountryCode();
 
         // then
         actual.subscribe(
@@ -69,7 +69,7 @@ describe( 'CheckboxService Test', () => {
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        let actual = underTest.getPermittedCountries();
+        const actual = underTest.getPermittedCountries();
 
         // then
         expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/countries/permitted' );
@@ -78,5 +78,50 @@ describe( 'CheckboxService Test', () => {
                 expect( value ).toBe( expected );
             }
         )
+    } );
+
+    it( 'Method getZoneId SHOULD return correct zoneId WHEN it is not available in localStorage', () => {
+        // given
+        const expected: string = 'Asia/Kuala_Lumpur';
+        spyOn( localStorage , 'getItem' ).and.returnValue( null );
+        spyOn( mockApiService, 'getPlainText' ).and.returnValue( of( expected ) );
+        
+        // when
+        const actual = underTest.getZoneId();
+
+        // then
+        actual.subscribe(
+                value => {
+                    expect( value ).toBe( expected );
+                }
+            )
+    } );
+
+    it( 'Method getZoneId SHOULD return correct zoneId WHEN it is available in localStorage', () => {
+        // given
+        localStorage.setItem('zoneId', 'Asia/Kuala_Lumpur');
+        const expected: string = 'Asia/Kuala_Lumpur';
+        
+        // when
+        const actual = underTest.getZoneId();
+
+        // then
+        actual.subscribe(
+                value => {
+                    expect( value ).toBe( expected );
+                }
+            )
+    } );
+
+    it( 'Method getCountryCode SHOULD return correct countries WHEN it is available in localStorage', () => {
+        // given
+        localStorage.setItem('countryCode', 'Asia/Kuala_Lumpur');
+        const expected: string = 'Asia/Kuala_Lumpur';
+        
+        // when
+        const actual = underTest.getCountryCode();
+
+        // then
+        expect( actual ).toBe( expected );
     } );
 } );

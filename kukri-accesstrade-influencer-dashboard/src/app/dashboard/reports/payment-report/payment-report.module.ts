@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { BaseModule } from '../../../shared/modules';
 import { FormsModule } from '@angular/forms';
 import { PaymentReportComponent } from './payment-report.component';
-import { PaymentsService } from '../../../shared/services/payments';
+import { ReportService } from '../../../shared/services/reports';
 
 @NgModule( {
     imports: [
@@ -11,7 +11,7 @@ import { PaymentsService } from '../../../shared/services/payments';
     ],
     declarations: [PaymentReportComponent],
     exports: [PaymentReportComponent],
-    providers: [PaymentsService]
+    providers: [ReportService]
 })
 
 export class PaymentReportModule { }

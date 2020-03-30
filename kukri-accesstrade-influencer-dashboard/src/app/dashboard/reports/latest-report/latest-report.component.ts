@@ -1,45 +1,64 @@
 import { Component, OnInit } from '@angular/core';
-
-import { BaseComponent } from '../../../shared/components'
-import { MomentService } from '../../../shared/services';
-import { PaymentsService } from '../../../shared/services/payments';
-import { RewardReport, Payment } from '../../../shared/models';
+import { BaseComponent } from '../../../shared/components';
+import { ConversionReportConditions, RewardReport, Payment } from '../../../shared/models';
+import { CountryService, ReportService, MomentService } from '../../../shared/services';
 import { localStorageName, PAYMENT_DATE_FORMAT } from '../../../shared/constants';
 
 @Component( {
     selector: 'app-latest-report',
     templateUrl: './latest-report.component.html',
-    styleUrls: ['./latest-report.component.css', '../reports.component.css']
+    styleUrls: ['./latest-report.component.css', '../reports.component.css'],
 })
 
-export class LatestReportComponent extends BaseComponent {
+export class LatestReportComponent extends BaseComponent implements OnInit {
 
-    readonly countryCode: string = localStorage.getItem( localStorageName.countryCode );
+    readonly numberOfLatestTransactionReward = 5;
+    rewardReports: RewardReport[] = [];
+    countryCode: string;
+    zoneId: string;
     readonly numberOfLatestPayments = 4;
     readonly paymentDateFormat: string = PAYMENT_DATE_FORMAT;
-    currentYear = this.momentService.getYear( this.momentService.getMoment() );
     payments: Payment[];
 
-    currentReport: RewardReport[] = [
-        new RewardReport( '2020-03', 'Transaction Id 1', '$1', 'processing' ),
-        new RewardReport( '2020-03', 'Transaction Id 2', '$200.00', 'paid' ),
-        new RewardReport( '2020-03', 'Transaction Id 3', '$300.00', 'pending' ),
-        new RewardReport( '2020-03', 'Transaction Id 4', '$400.00', 'rejected' ),
-        new RewardReport( '2020-03', 'Transaction Id 5', '$500.00', 'processing' )];
-
     public constructor(
-        private momentService: MomentService,
-        private paymentsService: PaymentsService ) {
+        private countryService: CountryService,
+        private reportService: ReportService,
+        private momentService: MomentService
+    ) {
         super();
     }
 
     ngOnInit() {
-        this.loadReport();
+        this.countryCode = this.countryService.getCountryCode();
+        this.loadData();
+        this.loadPayments();
     }
 
-    loadReport(): void {
+    loadReportData( zoneId: string ) {
+        const conditions = new ConversionReportConditions( null, null, this.numberOfLatestTransactionReward, 0 );
+        this.reportService.getConversionGroupedByTransactionReport( conditions, zoneId ).subscribe(
+            ( rewardReports: RewardReport[] ) => {
+                this.rewardReports = rewardReports;
+                this.hideLoader();
+            }
+        );
+    }
+
+    loadData() {
         this.showLoader();
-        this.paymentsService.getPayments( `${this.currentYear}-01`, `${this.currentYear}-12` ).subscribe(
+        this.countryService.getZoneId().subscribe(
+            ( zoneId: string ) => {
+                this.zoneId = zoneId;
+                this.loadReportData( zoneId );
+            }
+        )
+    }
+    
+    loadPayments(): void {
+        this.showLoader();
+        const currentMonth = this.momentService.getMonthToday();
+        const fourMonthsAgo = this.momentService.addMonths( currentMonth, -3 );
+        this.reportService.getPayments( fourMonthsAgo, currentMonth ).subscribe(
             ( reports: Payment[] ) => {
                 this.payments = reports.filter( item => item.paidAmount > 0 );
                 this.payments = this.getLatestPayments();

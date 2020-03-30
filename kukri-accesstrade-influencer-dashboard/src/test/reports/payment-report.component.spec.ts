@@ -1,6 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { PaymentReportComponent } from '../../app/dashboard/reports/payment-report/payment-report.component';
-import { PaymentsService } from '../../app/shared/services/payments';
+import { ReportService } from '../../app/shared/services/reports';
 import { MomentService } from '../../app/shared/services/common';
 import { Payment } from '../../app/shared/models';
 import { Observable } from 'rxjs';
@@ -14,27 +14,27 @@ class MockMomentService {
     }
 };
 
-class MockPaymentsService {
+class MockReportService {
     getPayments(): Observable<Payment> { return null };
 };
 
 describe( 'PaymentReportComponent', () => {
     let underTest: PaymentReportComponent;
-    const mockPaymentsService = new MockPaymentsService();
+    const mockReportService = new MockReportService();
     const mockMomentService = new MockMomentService();
     beforeEach(() => {
 
         TestBed.configureTestingModule( {
             providers: [
                 { provide: MomentService, useValue: mockMomentService },
-                { provide: PaymentsService, useValue: mockPaymentsService }
+                { provide: ReportService, useValue: mockReportService }
             ]
         });
     });
 
-    beforeEach( inject( [MomentService, PaymentsService],
-        ( momentService: MomentService, paymentsService: PaymentsService ) => {
-            underTest = new PaymentReportComponent( momentService, paymentsService );
+    beforeEach( inject( [MomentService, ReportService],
+        ( momentService: MomentService, reportService: ReportService ) => {
+            underTest = new PaymentReportComponent( momentService, reportService );
         }) );
 
     it( 'Method ngOnInit SHOULD call loadReport data WHEN called', () => {
@@ -59,7 +59,7 @@ describe( 'PaymentReportComponent', () => {
         const reports = [payment1, payment2, payment3, payment4, payment5, payment6];
         const expectedPayments = [payment1, payment2, payment3, payment4, payment5];
         spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( mockPaymentsService, 'getPayments' ).and.returnValue( Observable.of( reports ) )
+        spyOn( mockReportService, 'getPayments' ).and.returnValue( Observable.of( reports ) )
         spyOn( underTest, 'hideLoader' ).and.stub();
         underTest.selectedYear = 2020
 
@@ -67,7 +67,7 @@ describe( 'PaymentReportComponent', () => {
         underTest.loadReport();
 
         // then
-        expect( mockPaymentsService.getPayments ).toHaveBeenCalledWith( `${underTest.selectedYear}-01`, `${underTest.selectedYear}-12` );
+        expect( mockReportService.getPayments ).toHaveBeenCalledWith( `${underTest.selectedYear}-01`, `${underTest.selectedYear}-12` );
         expect( underTest.payments ).not.toBeNull();
         expect( underTest.payments.length ).toEqual( 5 );
         expect( underTest.payments ).toEqual( expectedPayments );
