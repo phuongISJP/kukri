@@ -1,8 +1,11 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
-import { BankAccountEditorComponent } from '../../../app/dashboard/bank-account/bank-account-editor/bank-account-editor.component';
-import { BankAccountService } from '../../../app/shared/services';
-import { BankAccount, Item } from '../../../app/shared/models';
+import {
+    BankAccountEditorComponent,
+    BankAccountService,
+    BankAccount,
+    Item
+} from '../../../app';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 

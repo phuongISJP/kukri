@@ -1,8 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
-
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
-import { ProductSearchComponent } from '../../../app/dashboard/product-search/product-search.component';
+import { ProductSearchComponent } from '../../../app';
 
 export class MockLocation {
     back(): void { }
