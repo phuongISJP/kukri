@@ -1,8 +1,8 @@
 import { fadeInOutAnimation } from '../../shared/animations/index';
 import { ActivatedRoute, Router, Scroll } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
-import { Location, ViewportScroller } from '@angular/common';
-import { Product, SortItem } from '../../shared/models/product-result';
+import { Location } from '@angular/common';
+import { Product } from '../../shared/models/product-result';
 import { LocalStorageService } from '../../shared/services/common';
 import { ProductService } from '../../shared/services/product/product.service';
 import { filter } from 'rxjs/operators';
@@ -23,7 +23,6 @@ const maxNumberOfDocuments = 500;
 })
 export class ProductResultComponent implements OnInit {
 
-    sortItems: SortItem[];
     products = [];
     selectedSortKey: string;
 
@@ -39,53 +38,19 @@ export class ProductResultComponent implements OnInit {
 
     constructor( private route: ActivatedRoute, private location: Location,
             private localStorageService: LocalStorageService,
-            private productService: ProductService, private router: Router,
-            private viewportScroller: ViewportScroller) {
+            private productService: ProductService, private router: Router) {
         this.siteId = this.localStorageService.getStringItem( 'currentSiteId' );
-
-        this.router.events.pipe( filter( e => e instanceof Scroll ) ).subscribe(( e: any ) => {
-            setTimeout(() => {
-                this.viewportScroller.scrollToPosition( e.position ? e.position : [0, 0] );
-            });
-        });
     }
 
     ngOnInit() {
-        this.initializeSortItems();
-        this.route.queryParams.subscribe( queryParams => {
-            this.nameKeyword = queryParams.query;
+        this.route.queryParams.subscribe( params => {
+            this.nameKeyword = params.query;
             this.getProducts();
         });
     }
 
     public back() {
         this.location.back();
-    }
-
-    initializeSortItems() {
-        const rewardSort: SortItem = new SortItem( 'rewards.price', '', 'REWARD' );
-        const priceSort: SortItem = new SortItem( 'price', '', 'PRICE' );
-        this.sortItems = [rewardSort, priceSort];
-    }
-
-    toggleSort( sortKey: string ) {
-        this.selectedSortKey = sortKey;
-        this.sortItems.forEach( ( sortItem: SortItem ) => {
-            if ( sortKey == sortItem.key ) {
-                if ( highToLow == sortItem.order ) {
-                    sortItem.order = lowToHigh;
-                    this.sortOrder = 'asc';
-                } else {
-                    sortItem.order = highToLow;
-                    this.sortOrder = 'desc';
-                }
-                this.sortKey = sortKey;
-                this.products.length = 0;
-                this.getProducts();
-            } else {
-                sortItem.order = '';
-            }
-        } );
     }
 
     openSearch() {
@@ -95,7 +60,7 @@ export class ProductResultComponent implements OnInit {
     getProducts() {
         this.isSearching = true;
         this.isNoMoreResult = false;
-        this.productService.findProducts( this.siteId, this.startIndex, this.sortKey, this.sortOrder, this.nameKeyword )
+        this.productService.findProducts( this.siteId, maxRecordPerPage, this.startIndex, this.nameKeyword )
             .subscribe( ( products: Product[] ) => {
                 if ( products.length > 0 ) {
                     const splitSize = 2;
@@ -118,9 +83,5 @@ export class ProductResultComponent implements OnInit {
                 this.getProducts();
             }
         }
-    }
-
-    openProductDetailPage( id ) {
-        this.router.navigate( [`/dashboard/product/${id}`] );
     }
 }

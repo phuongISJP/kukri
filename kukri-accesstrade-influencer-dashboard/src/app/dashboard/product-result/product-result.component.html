@@ -22,9 +22,9 @@
   </div>
 </div>
 <div class="sorting-area col-md-12 clearfix">
-  <h6 *ngFor="let sortItem of sortItems">
-    <a class="{{selectedSortKey == sortItem.key ? 'text-danger' : 'text-secondary'}} {{sortItem.order ? sortItem.order : ''}}" (click)="toggleSort(sortItem.key)">
-      {{sortItem.label | translate}}
+  <h6>
+    <a class="text-secondary">
+      {{"BEST MATCH" | translate}}
     </a>
   </h6>
 </div>
@@ -41,11 +41,12 @@
       <div *ngFor="let product of productRow;" class="product-detail">
         <div class="text-center">
           <div class="product-image-container">
-            <img class="product-detail-img"
-              src="{{ product.imageUrl }}"
-              missingImageResolver
-              alt="Card image cap"
-              (click)="openProductDetailPage(product.id)">
+            <a [routerLink]="['/dashboard/product/', product.id]" target='_blank'>
+              <img class="product-detail-img"
+                src="{{ product.imageUrl }}"
+                missingImageResolver
+                alt="Card image cap">
+              </a>
           </div>
         </div>
         <div class="text-left">
@@ -65,7 +66,7 @@
       <h4>Can't find what you looking for?</h4>
       <h4>Try using a different search key.</h4>
   </div>
-  <div *ngIf="isNoMoreResult && !isSearching" class="col-md-12 text-center text-secondary mt-15">
+  <div *ngIf="products.length > 0 && isNoMoreResult && !isSearching" class="col-md-12 text-center text-secondary mt-15">
       <h4>No more results at the moment.</h4>
   </div>
   <div style="height: 300px"></div>

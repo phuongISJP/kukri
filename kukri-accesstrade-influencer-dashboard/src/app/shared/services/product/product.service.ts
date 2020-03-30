@@ -15,12 +15,11 @@ export class ProductService {
         return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products/${productId}`);
     }
 
-    findProducts( siteId: string, startIndex: number, sortKey: string, sortOrder: string, nameKeyword: string ): Observable<any> {
+    findProducts( siteId: string, pageSize: number, startIndex: number, nameKeyword: string ): Observable<any> {
         const parameters: string[] = [
+                `pageSize=${pageSize}`,
                 `startIndex=${startIndex}`,
-                `sortKey=${sortKey}`,
-                `sortOrder=${sortOrder}`,
                 `nameKeyword=${nameKeyword}`];
-        return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products?${parameters.join( apiParamSeparator )}` );
+        return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products-summary?${parameters.join( apiParamSeparator )}` );
     }
 }
