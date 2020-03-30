@@ -4,7 +4,6 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { APP_BASE_HREF } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { HttpClientModule, HttpClient } from '@angular/common/http';
-import { LoaderComponent } from './shared/components';
 import { routes } from './app.routes';
 import {
     TranslateLoader,
@@ -13,12 +12,13 @@ import {
 } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { ProductModule } from './product/product.module';
-
+import { LoaderComponent } from './shared/components';
+import { NotFoundComponent } from './shared/components';
 import { AppComponent } from './app.component';
 
 @NgModule( {
     declarations: [
-        AppComponent, LoaderComponent
+        AppComponent, NotFoundComponent, LoaderComponent
     ],
     imports: [
         HttpClientModule,
