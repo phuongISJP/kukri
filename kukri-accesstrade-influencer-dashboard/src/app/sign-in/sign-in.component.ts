@@ -20,7 +20,7 @@ import { AuthService as AccessTradeAuthService, JwtService } from '../shared/ser
         '../../../node_modules/bootstrap-social/assets/css/font-awesome.css'
     ],
     encapsulation: ViewEncapsulation.None,
-} )
+})
 
 export class SignInComponent extends BaseComponent implements OnInit {
     socialUser: SocialUser;
@@ -36,7 +36,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
     constructor( private authService: AuthService,
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
-        private router: Router ) {
+        private router: Router) {
         super();
     }
 
@@ -51,7 +51,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     signInWithFacebook() {
         this.showLoader();
-        this.authService.signIn( FacebookLoginProvider.PROVIDER_ID ).then( ( socialUser: SocialUser ) => {
+        this.authService.signIn( FacebookLoginProvider.PROVIDER_ID ).then((socialUser: SocialUser) => {
             console.log( socialUser);
             this.socialUser = socialUser;
             this.isLoggedIn = ( this.socialUser != null );
@@ -72,9 +72,8 @@ export class SignInComponent extends BaseComponent implements OnInit {
             } else {
                 this.hideLoader();
             }
-        } ).catch(
+        }).catch(
             error => {
-                console.log( 'Could not log in by facebook API: ' + error );
                 this.hideLoader();
             }
         );
@@ -83,11 +82,11 @@ export class SignInComponent extends BaseComponent implements OnInit {
     signOut() {
         this.isLoggedIn = false;
         this.socialUser = new SocialUser;
-        this.authService.authState.subscribe( ( socialUser: SocialUser ) => {
+        this.authService.authState.subscribe((socialUser: SocialUser) => {
             if ( socialUser != null ) {
                 this.authService.signOut();
             }
-        } );
+        });
         this.accessTradeAuthService.signOut();
     }
 
