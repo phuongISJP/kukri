@@ -19,6 +19,20 @@ import {
     ErrorLogService,
     LocalizationService,
     LocalStorageService,
+
+    ApiService,
+    AuthService,
+    GuardService,
+    JwtService,
+    MomentService,
+    NumberService,
+    StringService,
+    CountryService,
+    BankAccountService,
+    PublisherAccountService,
+    ProductService,
+    CampaignService,
+    ReportService
 } from './shared/services';
 import { SignInModule } from './sign-in/sign-in.module';
 
@@ -55,7 +69,20 @@ import { SignInModule } from './sign-in/sign-in.module';
         ErrorLogService,
         TranslateService,
         LocalizationService,
-        LocalStorageService
+        LocalStorageService,
+        GuardService,
+        ApiService,
+        MomentService,
+        JwtService,
+        AuthService,
+        NumberService,
+        StringService,
+        CountryService,
+        BankAccountService,
+        PublisherAccountService,
+        ProductService,
+        CampaignService,
+        ReportService
     ],
     bootstrap: [AppComponent]
 })

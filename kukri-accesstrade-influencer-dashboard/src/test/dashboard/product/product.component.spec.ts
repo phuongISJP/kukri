@@ -1,13 +1,10 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
-import { ProductComponent } from '../../app/dashboard/product/product.component';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { Location } from '@angular/common';
-import { ProductService } from '../../app/shared/services/product/product.service';
-import { CampaignService } from '../../app/shared/services/campaign/campaign.service';
-import { LocalStorageService } from '../../app/shared/services/common';
-import { ProductDetails } from '../../app/shared/models/product-details.model';
-import { RewardDetails } from '../../app/shared/models/reward-details.model';
+import { ProductComponent } from '../../../app/dashboard/product/product.component';
+import { ProductService, CampaignService, LocalStorageService } from '../../../app/shared/services';
+import { ProductDetails, RewardDetails } from '../../../app/shared/models/';
 
 class MockLocation {
     back(): void { }

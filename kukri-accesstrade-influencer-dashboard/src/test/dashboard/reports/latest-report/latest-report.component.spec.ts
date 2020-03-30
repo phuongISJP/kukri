@@ -2,11 +2,9 @@ import { TestBed, inject } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { Observable, of } from 'rxjs';
-import { LatestReportComponent } from '../../../app/dashboard/reports/latest-report/latest-report.component';
-import {
-    RewardReport,
-} from '../../../app/shared/models';
-import { CountryService, ReportService, SiteService } from '../../../app/shared/services';
+import { LatestReportComponent } from '../../../../app/dashboard/reports/latest-report/latest-report.component';
+import { RewardReport } from '../../../../app/shared/models';
+import { CountryService, ReportService, SiteService } from '../../../../app/shared/services';
 
 export class MockLocation {
     back(): void { }

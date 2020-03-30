@@ -1,8 +1,8 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
-import { BankAccountInfoComponent } from '../../app/dashboard/bank-account/bank-account-info/bank-account-info.component';
-import { BankAccountService, PublisherAccountService } from '../../app/shared/services';
-import { BankAccount, Account } from '../../app/shared/models';
+import { BankAccountInfoComponent } from '../../../app/dashboard/bank-account/bank-account-info/bank-account-info.component';
+import { BankAccountService, PublisherAccountService } from '../../../app/shared/services';
+import { BankAccount, Account } from '../../../app/shared/models';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 

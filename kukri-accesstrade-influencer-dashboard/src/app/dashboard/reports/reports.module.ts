@@ -18,7 +18,6 @@ import {
         RewardReportModule,
         PaymentReportModule
     ],
-    providers: [ReportService, CountryService],
     declarations: [ReportsComponent],
     exports: [ReportsComponent]
 })

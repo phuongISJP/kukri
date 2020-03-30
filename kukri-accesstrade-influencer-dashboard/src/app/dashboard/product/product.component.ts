@@ -1,13 +1,9 @@
 import { slideInOutAnimation } from '../../shared/animations/index';
 import { Component, OnInit, ViewChild, ElementRef  } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Observable } from 'rxjs';
-import { filter, map, switchMap } from 'rxjs/operators';
 import { Location } from '@angular/common';
-import { ProductService } from '../../shared/services/product/product.service';
-import { CampaignService } from '../../shared/services/campaign/campaign.service';
-import { ProductDetails } from '../../shared/models/product-details.model';
-import { RewardDetails } from '../../shared/models/reward-details.model';
+import { ProductService, CampaignService  } from '../../shared/services';
+import { ProductDetails } from '../../shared/models';
 import { LocalStorageService } from '../../shared/services/common';
 import { Router } from '@angular/router';
 import { BaseComponent } from '../../shared/components/base.component'
@@ -18,7 +14,6 @@ import { BaseComponent } from '../../shared/components/base.component'
     styleUrls: ['./product.component.css'],
     animations: [slideInOutAnimation],
     host: { '[@slideInOutAnimation]': '' },
-    providers: [ProductService, CampaignService, LocalStorageService]
 })
 export class ProductComponent extends BaseComponent implements OnInit {
     @ViewChild("shareFaceBookButton", {static:true}) shareFaceBookButton: ElementRef;

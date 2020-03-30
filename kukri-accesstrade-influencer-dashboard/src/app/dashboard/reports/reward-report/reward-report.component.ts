@@ -9,8 +9,7 @@ import {
 import {
     MomentService,
     CountryService,
-    ReportService,
-    SiteService
+    ReportService
 } from '../../../shared/services';
 import { MINIUM_VALID_YEAR_AND_MONTH, localStorageName } from '../../../shared/constants'
 
