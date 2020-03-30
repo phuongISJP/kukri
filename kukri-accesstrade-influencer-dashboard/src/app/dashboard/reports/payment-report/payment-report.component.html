@@ -32,7 +32,7 @@
             <table class="table mb-0 text-center">
               <tbody>
                 <tr *ngFor="let payment of payments">
-                  <td class="text-left">{{payment.paymentMonth  | date: paymentDateFormat}}</td>
+                  <td class="text-left">{{payment.rewardApprovedMonth  | date: paymentDateFormat}}</td>
                   <td class="text-right"
                     [ngClass]="payment.status | rewardColorPipe"
                     [innerHTML]="payment.paidAmount | price:countryCode | rewardDisplayPipe : payment.status"></td>

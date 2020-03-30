@@ -462,4 +462,18 @@ describe( "MomentService Test", () => {
         // then
         expect( actual ).toBe( expected );
     });
+
+    it( "Method addMonths SHOULD return correct date WHEN called", () => {
+        // given
+        const date: string = "2018-01-01";
+        const duration: number = 3;
+        const expected: string = "2018-04-01";
+
+        // when
+        const actual = underTest.addMonths( date, duration );
+
+        // then
+        expect( actual ).toBe( expected );
+    });
+
 });

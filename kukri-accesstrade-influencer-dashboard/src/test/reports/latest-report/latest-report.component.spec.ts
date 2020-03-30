@@ -18,6 +18,7 @@ export class MockReportService {
     }
     getPayments(): Observable<Payment> { return null };
 }
+
 class MockMomentService {
     addMonths(): string {
         return '';
@@ -31,7 +32,7 @@ describe( "LatestReportComponent", () => {
     let underTest: LatestReportComponent;
     const mockCountryService: MockCountryService = new MockCountryService();
     const mockReportService: MockReportService = new MockReportService();
-    const mockMomentService = new MockMomentService();
+    const mockMomentService: MockMomentService = new MockMomentService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -43,14 +44,10 @@ describe( "LatestReportComponent", () => {
         });
     });
 
-    beforeEach( inject( [CountryService, ReportService],
-        (   countryService: CountryService,
-            reportService: ReportService,
-            momentService: MomentService  ) => {
-            underTest = new LatestReportComponent( countryService,
-                reportService, momentService );
-        })
-    );
+    beforeEach( inject( [CountryService, ReportService, MomentService],
+        ( countryService: CountryService, reportService: ReportService, momentService: MomentService ) => {
+            underTest = new LatestReportComponent( countryService, reportService, momentService );
+        }) );
 
     it( 'Method ngOnInit SHOULD set correct report data WHEN API call is successful', () => {
         // given
@@ -61,7 +58,9 @@ describe( "LatestReportComponent", () => {
         spyOn( mockCountryService, 'getZoneId' ).and.returnValue( Observable.of( expectedZonedId ) );
         spyOn( mockReportService, 'getConversionGroupedByTransactionReport' ).and.returnValue( Observable.of( expectedRewards ) );
         spyOn( underTest, 'loadPayments' ).and.stub();
-        
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
+
         // when
         underTest.ngOnInit();
 
@@ -70,8 +69,10 @@ describe( "LatestReportComponent", () => {
         expect( underTest.rewardReports ).toEqual( expectedRewards );
         expect( underTest.zoneId ).toEqual( expectedZonedId );
         expect( underTest.loadPayments ).toHaveBeenCalled();
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
     });
-    
+
     it( 'Method loadReport SHOULD set 4 lastest payment item not contain UNPAID status WHEN called', () => {
         // given
         const payment1 = new Payment( 2000, 'PAID', '2020-03-20' );
@@ -85,10 +86,10 @@ describe( "LatestReportComponent", () => {
         const expectedMonthToday = '2020-04';
         const expectedFourMonthsAgo = '2020-01';
         spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( mockMomentService, 'getMonthToday' ).and.returnValue(expectedMonthToday);
-        spyOn( mockMomentService, 'addMonths' ).and.returnValue(expectedFourMonthsAgo);
+        spyOn( mockMomentService, 'getMonthToday' ).and.returnValue( expectedMonthToday );
+        spyOn( mockMomentService, 'addMonths' ).and.returnValue( expectedFourMonthsAgo );
         spyOn( mockReportService, 'getPayments' ).and.returnValue( Observable.of( reports ) );
-        spyOn( underTest, 'getLatestPayments' ).and.returnValue(expectedPayments);
+        spyOn( underTest, 'getLatestPayments' ).and.returnValue( expectedPayments );
         spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
@@ -111,7 +112,7 @@ describe( "LatestReportComponent", () => {
         const reports = [payment1, payment2, payment3, payment4, payment5];
         const expectedPayments = [payment2, payment3, payment4, payment5];
         underTest.payments = reports;
-        spyOn( underTest.payments, 'slice' ).and.returnValue(expectedPayments);
+        spyOn( underTest.payments, 'slice' ).and.returnValue( expectedPayments );
 
         // when
         const actual = underTest.getLatestPayments()

@@ -6,7 +6,11 @@ import { localStorageName } from '../../../shared/constants';
 import { MomentService } from '../../../shared/services';
 import { ReportService } from '../../../shared/services/reports';
 import { Payment } from '../../../shared/models';
-import { PAYMENT_DATE_FORMAT, MINIUM_VALID_YEAR } from '../../../shared/constants'
+import {
+    PAYMENT_DATE_FORMAT,
+    MINIUM_VALID_YEAR,
+    PAYMENT_UNPAID_STATUS
+} from '../../../shared/constants'
 
 @Component( {
     selector: 'app-payment-report',
@@ -19,6 +23,7 @@ export class PaymentReportComponent extends BaseComponent {
 
     readonly countryCode: string = localStorage.getItem( localStorageName.countryCode );
     readonly paymentDateFormat: string = PAYMENT_DATE_FORMAT;
+    readonly paymentUnpaidStatus: string = PAYMENT_UNPAID_STATUS;
     readonly currentYear = this.momentService.getYear( this.momentService.getMoment() );
     readonly miniumValidYear = MINIUM_VALID_YEAR;
     selectedYear: number;
@@ -38,7 +43,10 @@ export class PaymentReportComponent extends BaseComponent {
         this.showLoader();
         this.reportService.getPayments( `${this.selectedYear}-01`, `${this.selectedYear}-12` ).subscribe(
             ( reports: Payment[] ) => {
-                this.payments = reports.filter( item => item.paidAmount > 0 );
+                this.payments = reports.filter( item =>
+                    ( item.status != this.paymentUnpaidStatus && item.paidAmount > 0 )
+                    || item.status == this.paymentUnpaidStatus )
+                    .reverse();
                 this.hideLoader();
             });
     }

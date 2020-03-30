@@ -1,8 +1,8 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { PaymentReportComponent } from '../../app/dashboard/reports/payment-report/payment-report.component';
-import { ReportService } from '../../app/shared/services/reports';
-import { MomentService } from '../../app/shared/services/common';
-import { Payment } from '../../app/shared/models';
+import { PaymentReportComponent } from '../../../app/dashboard/reports/payment-report/payment-report.component';
+import { ReportService } from '../../../app/shared/services/reports';
+import { MomentService } from '../../../app/shared/services/common';
+import { Payment } from '../../../app/shared/models';
 import { Observable } from 'rxjs';
 
 class MockMomentService {
@@ -48,16 +48,16 @@ describe( 'PaymentReportComponent', () => {
         expect( underTest.loadReport ).toHaveBeenCalled();
     });
 
-    it( 'Method loadReport SHOULD set all payment item not contain UNPAID status WHEN called', () => {
+    it( 'Method loadReport SHOULD set all payment item of each WHEN called', () => {
         // given
-        const payment1 = new Payment( 2000, 'PAID', '2020-03-20' );
+        const payment1 = new Payment( 2000, 'PAID', '2020-01-20' );
         const payment2 = new Payment( 3000, 'PAID', '2020-02-20' );
-        const payment3 = new Payment( 4000, 'PAID', '2020-02-21' );
-        const payment4 = new Payment( 5000, 'PAID', '2020-02-23' );
-        const payment5 = new Payment( 6000, 'PAID', '2020-02-24' );
-        const payment6 = new Payment( 0, 'UNPAID', '2020-02-25' );
+        const payment3 = new Payment( 4000, 'PAID', '2020-03-21' );
+        const payment4 = new Payment( 5000, 'PAID', '2020-04-23' );
+        const payment5 = new Payment( 0, 'PAID', '2020-04-24' );
+        const payment6 = new Payment( 0, 'UNPAID', '2020-05-25' );
         const reports = [payment1, payment2, payment3, payment4, payment5, payment6];
-        const expectedPayments = [payment1, payment2, payment3, payment4, payment5];
+        const expectedPayments = [payment6, payment4, payment3, payment2, payment1];
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockReportService, 'getPayments' ).and.returnValue( Observable.of( reports ) )
         spyOn( underTest, 'hideLoader' ).and.stub();

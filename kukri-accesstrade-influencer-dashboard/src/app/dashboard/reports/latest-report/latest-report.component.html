@@ -26,7 +26,7 @@
               </tr>
             </tbody>
             <tbody *ngIf="!rewardReports || rewardReports.length == 0">
-              <tr><p>No rewards data available at the moment.</p></tr>
+              <tr><td>No rewards data available at the moment.</td></tr>
             </tbody>
           </table>
         </div>
@@ -55,16 +55,14 @@
             </thead>
              <tbody *ngIf="payments && payments.length > 0">
                 <tr *ngFor="let payment of payments">
-                  <td class="text-left">{{payment.paymentMonth  | date: paymentDateFormat}}</td>
+                  <td class="text-left">{{payment.rewardApprovedMonth | date: paymentDateFormat}}</td>
                   <td class="text-right"
                     [ngClass]="payment.status | rewardColorPipe"
                     [innerHTML]="payment.paidAmount | price:countryCode | rewardDisplayPipe : payment.status"></td>
                 </tr>
               </tbody>
                <tbody *ngIf="!payments || payments.length == 0" >
-                <tr>
-                  <td >{{"No payments data available at the moment" | translate}}</td>
-                </tr>
+                <tr><td >{{"No payments data available at the moment" | translate}}</td></tr>
               </tbody>
           </table>
         </div>

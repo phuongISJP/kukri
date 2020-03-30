@@ -18,7 +18,7 @@ export class LatestReportComponent extends BaseComponent implements OnInit {
     zoneId: string;
     readonly numberOfLatestPayments = 4;
     readonly paymentDateFormat: string = PAYMENT_DATE_FORMAT;
-    payments: Payment[];
+    payments: Payment[] = [];
 
     public constructor(
         private countryService: CountryService,
@@ -39,13 +39,12 @@ export class LatestReportComponent extends BaseComponent implements OnInit {
         this.reportService.getConversionGroupedByTransactionReport( conditions, zoneId ).subscribe(
             ( rewardReports: RewardReport[] ) => {
                 this.rewardReports = rewardReports;
-                this.hideLoader();
-            }
+                this.hideLoader();            }
         );
     }
 
     loadData() {
-        this.showLoader();
+        this.showLoader();        
         this.countryService.getZoneId().subscribe(
             ( zoneId: string ) => {
                 this.zoneId = zoneId;
@@ -57,7 +56,7 @@ export class LatestReportComponent extends BaseComponent implements OnInit {
     loadPayments(): void {
         this.showLoader();
         const currentMonth = this.momentService.getMonthToday();
-        const fourMonthsAgo = this.momentService.addMonths( currentMonth, -3 );
+        const fourMonthsAgo = this.momentService.addMonths( currentMonth, -3, this.momentService.defaultMonthFormat );
         this.reportService.getPayments( fourMonthsAgo, currentMonth ).subscribe(
             ( reports: Payment[] ) => {
                 this.payments = reports.filter( item => item.paidAmount > 0 );
@@ -67,6 +66,6 @@ export class LatestReportComponent extends BaseComponent implements OnInit {
     }
 
     getLatestPayments() {
-        return this.payments.slice( -this.numberOfLatestPayments );
+        return this.payments.slice( -this.numberOfLatestPayments ).reverse();
     }
 }

@@ -280,10 +280,11 @@ export class MomentService {
      * Get the incremented date by months with type string.
      * @param {string} Date in default format.
      * @param {number} duration of months to add.
+     * @param {string} dateFormat of months to add.
      * @return the incremented date by months with type string.
      */
-    addMonths( date: string, duration: number): string {
-        return moment( date ).add( duration, 'months' ).format( this.defaultDateFormat);
+    addMonths( date: string, duration: number, dateFormat: string = this.defaultDateFormat ): string {
+        return moment( date ).add( duration, 'months' ).format( dateFormat );
     }
 
     /**
