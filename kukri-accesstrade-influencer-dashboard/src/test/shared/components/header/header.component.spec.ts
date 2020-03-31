@@ -1,9 +1,12 @@
 import { DOCUMENT } from '@angular/common';
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
-import { HeaderComponent } from '../../../../app/shared/components/header/header.component';
-import { BankAccountService } from '../../../../app/shared/services';
-import { BankAccount, MenuItem } from '../../../../app/shared/models';
+import {
+    HeaderComponent,
+    BankAccountService,
+    BankAccount,
+    MenuItem
+} from '../../../../app';
 import { Router } from '@angular/router';
 
 export class MockDocument {
