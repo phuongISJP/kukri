@@ -1,41 +1,43 @@
-<div class="navbar bg-white product-header">
-	<h2
-		class="text-dark font-weight-bold position-absolute w-100 text-center"
-		href="#"> {{ productDetails.name | truncatePipe : 10 }} </h2>
-	<a
-		class="text-dark position-absolute text-right ti-close w-90 font-weight-bold"
-		(click)="close()"> </a>
-</div>
-<div class="side-form">
-	<div class="product-content">
-		<div class="w-100 text-center">
-			<img class="product-detail-img pd-15" missingImageResolver
-				[src]="productDetails.imageUrl"
-				alt="Card image cap">
-		</div>
-		<div class="container">
-			<h4 class="font-weight-bold mb-0">{{productDetails.name}}</h4>
-			<h5 class="mb-0">{{productDetails.price | price:productDetails.countryCode}}</h5>
-			<div *ngFor="let reward of productDetails.rewards">
-			    <h5 class="text-danger">{{reward.price | price:productDetails.countryCode:reward.customerType}} Reward ({{reward.rate | percent}})</h5>
+<div class="w-100 h-100 position-fixed">
+	<div class="navbar bg-white product-header">
+		<h2
+			class="text-dark font-weight-bold position-absolute w-100 text-center"
+			href="#"> {{ productDetails.name | truncatePipe : 10 }} </h2>
+		<a
+			class="text-dark position-absolute text-right ti-close w-90 font-weight-bold"
+			(click)="close()"> </a>
+	</div>
+	<div class="side-form">
+		<div class="product-content">
+			<div class="w-100 text-center">
+				<img class="product-detail-img pd-15" missingImageResolver
+					[src]="productDetails.imageUrl"
+					alt="Card image cap">
 			</div>
-			<h6 class="text-secondary text-transform-none mt-15" [innerHtml]="productDetails.description"></h6>
+			<div class="container">
+				<h4 class="font-weight-bold mb-0">{{productDetails.name}}</h4>
+				<h5 class="mb-0">{{productDetails.price | price:productDetails.countryCode}}</h5>
+				<div *ngFor="let reward of productDetails.rewards">
+				    <h5 class="text-danger">{{reward.price | price:productDetails.countryCode:reward.customerType}} Reward ({{reward.rate | percent}})</h5>
+				</div>
+				<h6 class="text-secondary text-transform-none mt-15" [innerHtml]="productDetails.description"></h6>
+			</div>
 		</div>
 	</div>
-</div>
-<div class="bg-white product-footer pd-15">
-    <div class="product-button-area">
-      <button type="button"
-        class="product-buttons btn btn-solid text-transform-none product-button-item mr-2" (click)="buyToEarn()">
-        {{ 'Buy to earn' | translate }}
-      </button>
-      <button type="button" (click)="shareToEarn()"
-        class="product-buttons btn btn-solid text-transform-none product-button-item ml-2 product-button-background px-0">
-        {{ 'Share to earn' | translate }}
-      </button>
-      <button #shareFaceBookButton type="button" [shareButton]="'facebook'" [url]="productDetails.landingUrl"
-        class="d-none">
-        {{ 'Share to earn' | translate }}
-      </button>
-    </div>
+	<div class="bg-white product-footer pd-15">
+	    <div class="product-button-area">
+	      <button type="button"
+	        class="product-buttons btn btn-solid text-transform-none product-button-item mr-2" (click)="buyToEarn()">
+	        {{ 'Buy to earn' | translate }}
+	      </button>
+	      <button type="button" (click)="shareToEarn()"
+	        class="product-buttons btn btn-solid text-transform-none product-button-item ml-2 product-button-background px-0">
+	        {{ 'Share to earn' | translate }}
+	      </button>
+	      <button #shareFaceBookButton type="button" [shareButton]="'facebook'" [url]="productDetails.landingUrl"
+	        class="d-none">
+	        {{ 'Share to earn' | translate }}
+	      </button>
+	    </div>
+	</div>
 </div>

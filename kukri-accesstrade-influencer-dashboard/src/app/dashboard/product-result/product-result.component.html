@@ -29,7 +29,7 @@
   </h6>
 </div>
 <div *ngIf="products.length == 0 && !isSearching" class="col-md-12 text-center text-secondary">
-    <h4>No results for "{{nameKeyword}}" at the moment.</h4>
+    <h4>{{"No results for key at the moment." | translate: {"nameKeyword": nameKeyword} }}</h4>
 </div>
 <div class="product-area" infiniteScroll
     [infiniteScrollDistance]="1"
@@ -63,11 +63,11 @@
     </div>
   </div>
   <div *ngIf="isLimitReached && !isSearching" class="col-md-12 text-center text-secondary mt-15">
-      <h4>Can't find what you looking for?</h4>
-      <h4>Try using a different search key.</h4>
+      <h4>{{"Can't find what you looking for?" | translate}}</h4>
+      <h4>{{"Try using a different search key." | translate}}</h4>
   </div>
   <div *ngIf="products.length > 0 && isNoMoreResult && !isSearching" class="col-md-12 text-center text-secondary mt-15">
-      <h4>No more results at the moment.</h4>
+      <h4>{{"No more results at the moment." | translate}}</h4>
   </div>
   <div style="height: 300px"></div>
 </div>
