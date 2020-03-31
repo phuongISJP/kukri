@@ -52,7 +52,7 @@
         <div class="text-left">
           <div class="product-name">{{product.name | truncatePipe : 10}}</div>
           <div class="product-price-reward">{{product.price | price: product.countryCode}}</div>
-          <div *ngFor="let reward of product.rewards" class="text-danger product-price-reward">{{reward.price | currency: product.currencyCode}} Reward ({{reward.rate | percent}})</div>
+          <div *ngFor="let reward of product.rewards" class="text-danger product-price-reward">{{reward.price | currency: product.currencyCode}} Reward <span *ngIf="reward.rate">({{reward.rate | percent}})</span></div>
         </div>
       </div>
     </div>
