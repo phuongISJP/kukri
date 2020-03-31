@@ -20,6 +20,6 @@ export class ProductService {
                 `pageSize=${pageSize}`,
                 `startIndex=${startIndex}`,
                 `nameKeyword=${nameKeyword}`];
-        return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products-summary?${parameters.join( apiParamSeparator )}` );
+        return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products?${parameters.join( apiParamSeparator )}` );
     }
 }
