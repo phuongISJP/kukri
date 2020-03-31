@@ -223,10 +223,13 @@ describe('SignInComponent Test', () => {
     } );
 
     it( 'Method privacyPolicyUrl SHOULD return correct URL WHEN called', () => {
+        //given 
+        underTest.countryCode = 'MY';
+
         // when
         const actual = underTest.privacyPolicyUrl;
 
         // then
-        expect( actual ).toBe( 'https://accesstrade.global/pp/ACCESSTRADE_MY_PRIVACY_POLICY_FOR_PUBLISHER.pdf' );
+        expect( actual ).toBe( 'https://accesstrade.global/pp/ACCESSTRADE_MY_PRIVACY_POLICY.pdf' );
     } );
 });

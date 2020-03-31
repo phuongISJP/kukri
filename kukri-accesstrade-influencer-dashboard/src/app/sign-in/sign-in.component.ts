@@ -108,6 +108,6 @@ export class SignInComponent extends BaseComponent implements OnInit {
     }
 
     get privacyPolicyUrl(): string {
-        return `${documentUrl}pp/ACCESSTRADE_${this.countryCode}_PRIVACY_POLICY_FOR_PUBLISHER.pdf`;
+        return `${documentUrl}pp/ACCESSTRADE_${this.countryCode}_PRIVACY_POLICY.pdf`;
     }
 }
