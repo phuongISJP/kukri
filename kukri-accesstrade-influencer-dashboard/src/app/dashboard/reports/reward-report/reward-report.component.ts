@@ -1,4 +1,4 @@
-import { slideInOutAnimation } from '../../../shared/animations/index';
+import { slideInOutAnimation } from '../../../shared/animations';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { BaseComponent } from '../../../shared/components';
@@ -11,7 +11,7 @@ import {
     CountryService,
     ReportService
 } from '../../../shared/services';
-import { MINIUM_VALID_YEAR_AND_MONTH, localStorageName } from '../../../shared/constants'
+import { MINIUM_VALID_YEAR_AND_MONTH } from '../../../shared/constants';
 
 
 @Component( {
@@ -54,7 +54,7 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
             ( zoneId: string ) => {
                 this.zoneId = zoneId;
                 this.initializeData();
-            })
+            });
     }
 
     initializeData() {

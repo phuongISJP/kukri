@@ -1,6 +1,6 @@
 import { fadeInOutAnimation } from '../../shared/animations/index';
 import { Component } from '@angular/core';
-import { BaseComponent } from '../../shared/components/base.component'
+import { BaseComponent } from '../../shared/components/base.component';
 import { Router } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
 

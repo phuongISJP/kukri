@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { BankAccount, Account, Site } from '../../../shared/models';
 import { BankAccountService, PublisherAccountService } from '../../../shared/services';
-import { BaseComponent } from '../../../shared/components'
+import { BaseComponent } from '../../../shared/components';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 
 @Component( {
@@ -12,7 +12,6 @@ import { forkJoin } from 'rxjs/observable/forkJoin';
 export class BankAccountInfoComponent extends BaseComponent {
     bankAccount: BankAccount;
     account: Account;
-    site: Site;
     isBankAccountFullFilled: boolean = false;
     constructor( private bankAccountService: BankAccountService,
                  private publisherAccountService: PublisherAccountService) { 

@@ -6,7 +6,7 @@ import { ProductService, CampaignService  } from '../../shared/services';
 import { ProductDetails } from '../../shared/models';
 import { LocalStorageService } from '../../shared/services/common';
 import { Router } from '@angular/router';
-import { BaseComponent } from '../../shared/components/base.component'
+import { BaseComponent } from '../../shared/components/base.component';
 
 @Component( {
     selector: 'app-product',

@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { AuthService, FacebookLoginProvider, SocialUser } from 'angularx-social-login';
 import { Router } from '@angular/router';
-import { BaseComponent } from '../shared/components/base.component'
+import { BaseComponent } from '../shared/components/base.component';
 import {
     countryCodes,
     documentUrl,
