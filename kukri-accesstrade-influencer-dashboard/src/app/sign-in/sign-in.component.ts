@@ -6,10 +6,15 @@ import {
     countryCodes,
     documentUrl,
     localStorageName,
-    socialNetworkType
+    socialNetworkType,
+    siteStatus
 } from '../shared/constants';
-import { InfluencerUser } from '../shared/models';
-import { AuthService as AccessTradeAuthService, JwtService } from '../shared/services';
+import { InfluencerUser, Site } from '../shared/models';
+import {
+    AuthService as AccessTradeAuthService,
+    JwtService,
+    SiteService
+} from '../shared/services';
 
 @Component( {
     selector: 'app-login',
@@ -36,7 +41,8 @@ export class SignInComponent extends BaseComponent implements OnInit {
     constructor( private authService: AuthService,
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
-        private router: Router) {
+        private router: Router,
+        private siteService: SiteService) {
         super();
     }
 
@@ -58,6 +64,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
                 this.accessTradeAuthService.authenticateOauth( this.createFacebookUser() ).subscribe(
                     success => {
                         this.photoUrl = socialUser.photoUrl;
+                        this.setCurrentSite();
                         this.hideLoader();
                         this.jwtService.loadAuthInfo();
                         this.router.navigate( ['/dashboard'] );
@@ -109,5 +116,16 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     get privacyPolicyUrl(): string {
         return `${documentUrl}pp/ACCESSTRADE_${this.countryCode}_PRIVACY_POLICY.pdf`;
+    }
+
+    setCurrentSite() {
+        this.siteService.listSites().subscribe(
+            ( sites: Site[] ) => {
+                if ( sites != null && sites.length > 0 ) {
+                    const approvedSite = sites.find( site => site.status == siteStatus.approved );
+                    this.siteService.setCurrentSiteId( approvedSite ? approvedSite.id : null )
+                }
+            }
+        );
     }
 }

@@ -6,7 +6,9 @@ import {
     socialNetworkType,
     InfluencerUser,
     AuthService as AccessTradeAuthService,
-    JwtService
+    JwtService,
+    SiteService,
+    Site
 } from '../../app/shared';
 import { Observable, of } from 'rxjs';
 
@@ -37,12 +39,22 @@ class MockJwtService {
     }
 }
 
+class MockSiteService {
+    listSites(): Observable<Site[]> {
+        return null;
+    }
+    setCurrentSiteId(): void {
+        return;
+    }
+}
+
 describe('SignInComponent Test', () => {
     let underTest: SignInComponent;
     let mockRouter: MockRouter = new MockRouter();
     const mockAuthService: MockAuthService = new MockAuthService();
     const mockAccessTradeAuthService: MockAccessTradeAuthService = new MockAccessTradeAuthService();
     const mockJwtService: MockJwtService = new MockJwtService();
+    const mockSiteService= new MockSiteService();
     const defaultPhotoUrl = 'assets/images/welcome.png';
 
     beforeEach(() => {
@@ -55,16 +67,17 @@ describe('SignInComponent Test', () => {
                 { provide: AuthService, useValue: mockAuthService },
                 { provide: AccessTradeAuthService, useValue: mockAccessTradeAuthService },
                 { provide: JwtService, useValue: mockJwtService },
-                { provide: Router, useValue: mockRouter }
+                { provide: Router, useValue: mockRouter },
+                { provide: SiteService, useValue: mockSiteService }
             ]
         });
     });
 
-    beforeEach( inject( [AuthService, AccessTradeAuthService, JwtService, Router],
-            (authService: AuthService,accessTradeAuthService: AccessTradeAuthService,
-                    jwtService: JwtService, router: Router) => {
-        underTest = new SignInComponent(authService, accessTradeAuthService, jwtService, router);
-    } ) );
+    beforeEach( inject( [AuthService, AccessTradeAuthService, JwtService, Router, SiteService],
+        ( authService: AuthService, accessTradeAuthService: AccessTradeAuthService,
+            jwtService: JwtService, router: Router, siteService: SiteService ) => {
+            underTest = new SignInComponent( authService, accessTradeAuthService, jwtService, router, siteService );
+        }) );
 
     it( 'Method ngOnInit SHOULD call signOut method WHEN called', () => {
         // given
@@ -90,6 +103,7 @@ describe('SignInComponent Test', () => {
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve(socialUser) );
         spyOn( underTest, 'createFacebookUser' ).and.returnValue( facebookUser );
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.of( '' ) );
+        spyOn( underTest, 'setCurrentSite' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
 
@@ -104,6 +118,7 @@ describe('SignInComponent Test', () => {
         expect( underTest.isLoggedIn ).toBeTruthy();
         expect( underTest.photoUrl ).toEqual( photoUrl );
         expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( facebookUser );
+        expect( underTest.setCurrentSite ).toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'] );
@@ -234,5 +249,69 @@ describe('SignInComponent Test', () => {
 
         // then
         expect( actual ).toBe( 'https://accesstrade.global/pp/ACCESSTRADE_MY_PRIVACY_POLICY.pdf' );
+    } );
+
+    it( 'Method setCurrentSite SHOULD set correct site number into localStorage WHEN called', () => {
+        //given 
+        const site1: Site = new Site();
+        site1.id = 1;
+        site1.name = 'site 1';
+        site1.status = 'REVIEWING';
+        const site2: Site = new Site();
+        site2.id = 2;
+        site2.name = 'site 2';
+        site2.status = 'APPROVED';
+        const sites: Site[]= [site1, site2];
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+
+        // when
+        underTest.setCurrentSite();
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledTimes( 1 );
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( 2 );
+    } );
+
+    it( 'Method setCurrentSite SHOULD set WHEN get listSites failed', () => {
+        //given 
+        const site1: Site = new Site();
+        site1.id = 1;
+        site1.name = 'site 1';
+        site1.status = 'REVIEWING';
+        const sites: Site[]= [site1];
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+
+        // when
+        underTest.setCurrentSite();
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledTimes( 1 );
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( null );
+    } );
+
+    it( 'Method setCurrentSite SHOULD not call setCurrentSiteId WHEN get listSites successfully and sites is empty', () => {
+        // given
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( [] ) );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+
+        // when
+        underTest.setCurrentSite();
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method setCurrentSite SHOULD not call setCurrentSiteId WHEN get listSites failed', () => {
+        // given
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.throw( new Error ) );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+
+        // when
+        underTest.setCurrentSite();
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).not.toHaveBeenCalled();
     } );
 });

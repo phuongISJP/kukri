@@ -31,7 +31,8 @@ import {
     PublisherAccountService,
     ProductService,
     CampaignService,
-    ReportService
+    ReportService,
+    SiteService
 } from './shared/services';
 import { SignInModule } from './sign-in/sign-in.module';
 
@@ -81,7 +82,8 @@ import { SignInModule } from './sign-in/sign-in.module';
         PublisherAccountService,
         ProductService,
         CampaignService,
-        ReportService
+        ReportService,
+        SiteService
     ],
     bootstrap: [AppComponent]
 })
