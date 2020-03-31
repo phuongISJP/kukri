@@ -1,9 +1,8 @@
 import { fadeInOutAnimation } from '../../shared/animations/index';
 import { Component } from '@angular/core';
-import { BaseComponent } from '../../shared/components/base.component'
-import { Router, Scroll } from '@angular/router';
+import { BaseComponent } from '../../shared/components/base.component';
+import { Router } from '@angular/router';
 import { ViewportScroller } from '@angular/common';
-import { filter } from 'rxjs/operators';
 
 const defaultImageUrl = 'https://contents.mediadecathlon.com/p1800842/k$6765acac865b869ed3a09c0be4f9da42/mh150-men-s-modular-mountain-trekking-pants-grey.jpg';
 
@@ -18,11 +17,6 @@ export class HomeComponent extends BaseComponent {
     public blog;
     constructor( private router: Router, private viewportScroller: ViewportScroller ) {
         super();
-        this.router.events.pipe( filter( e => e instanceof Scroll ) ).subscribe(( e: any ) => {
-            setTimeout(() => {
-                this.viewportScroller.scrollToPosition( e.position ? e.position : [0, 0] );
-            });
-        });
     }
     ngOnInit() {
         this.showLoader();

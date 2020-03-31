@@ -30,7 +30,7 @@ export class ProductResultComponent implements OnInit {
     startIndex: number = 0;
     sortKey: string = 'rewards.price';
     sortOrder: string = 'desc';
-    nameKeyword: string = '';
+    keyword: string = '';
 
     isSearching: boolean = false;
     isLimitReached: boolean = false;
@@ -44,7 +44,7 @@ export class ProductResultComponent implements OnInit {
 
     ngOnInit() {
         this.route.queryParams.subscribe( params => {
-            this.nameKeyword = params.query;
+            this.keyword = params.query;
             this.getProductSummaries();
         });
     }
@@ -60,7 +60,7 @@ export class ProductResultComponent implements OnInit {
     getProductSummaries() {
         this.isSearching = true;
         this.isNoMoreResult = false;
-        this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.nameKeyword )
+        this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword )
             .subscribe( ( products: ProductSummary[] ) => {
                 if ( products.length > 0 ) {
                     const splitSize = 2;

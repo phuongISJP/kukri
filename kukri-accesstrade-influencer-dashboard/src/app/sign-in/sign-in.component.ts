@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { AuthService, FacebookLoginProvider, SocialUser } from 'angularx-social-login';
 import { Router } from '@angular/router';
-import { BaseComponent } from '../shared/components/base.component'
+import { BaseComponent } from '../shared/components/base.component';
 import {
     countryCodes,
     documentUrl,
@@ -108,6 +108,6 @@ export class SignInComponent extends BaseComponent implements OnInit {
     }
 
     get privacyPolicyUrl(): string {
-        return `${documentUrl}pp/ACCESSTRADE_${this.countryCode}_PRIVACY_POLICY_FOR_PUBLISHER.pdf`;
+        return `${documentUrl}pp/ACCESSTRADE_${this.countryCode}_PRIVACY_POLICY.pdf`;
     }
 }

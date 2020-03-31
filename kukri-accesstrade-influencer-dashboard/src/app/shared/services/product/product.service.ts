@@ -4,7 +4,7 @@ import { catchError, map, mergeMap } from 'rxjs/operators';
 import { env } from '../../../../environments/environment';
 import { apiParamSeparator, apiRequestHeader, localStorageName } from '../../constants';
 import { ApiService } from '../common/api.service';
-import { ProductDetails } from '../../models/product-details.model';
+import { ProductDetails } from '../../models';
 
 @Injectable()
 export class ProductService {
@@ -15,11 +15,11 @@ export class ProductService {
         return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products/${productId}`);
     }
 
-    findProductSummaries( siteId: string, pageSize: number, startIndex: number, nameKeyword: string ): Observable<any> {
+    findProductSummaries( siteId: string, pageSize: number, startIndex: number, keyword: string ): Observable<any> {
         const parameters: string[] = [
                 `pageSize=${pageSize}`,
                 `startIndex=${startIndex}`,
-                `nameKeyword=${nameKeyword}`];
+                `keyword=${keyword}`];
         return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products?${parameters.join( apiParamSeparator )}` );
     }
 }

@@ -1,4 +1,4 @@
-import { slideInOutAnimation } from '../../../shared/animations/index';
+import { slideInOutAnimation } from '../../../shared/animations';
 import { Component } from '@angular/core';
 import {
     RewardReport

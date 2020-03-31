@@ -2,9 +2,12 @@ import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
 import { SignInComponent } from '../../app/sign-in/sign-in.component';
 import { Router } from '@angular/router';
 import { AuthService, FacebookLoginProvider, SocialUser } from 'angularx-social-login';
-import { socialNetworkType } from '../../app/shared/constants';
-import { InfluencerUser } from '../../app/shared/models';
-import { AuthService as AccessTradeAuthService, JwtService } from '../../app/shared/services';
+import {
+    socialNetworkType,
+    InfluencerUser,
+    AuthService as AccessTradeAuthService,
+    JwtService
+} from '../../app/shared';
 import { Observable, of } from 'rxjs';
 
 export class MockRouter {
@@ -223,10 +226,13 @@ describe('SignInComponent Test', () => {
     } );
 
     it( 'Method privacyPolicyUrl SHOULD return correct URL WHEN called', () => {
+        //given 
+        underTest.countryCode = 'MY';
+
         // when
         const actual = underTest.privacyPolicyUrl;
 
         // then
-        expect( actual ).toBe( 'https://accesstrade.global/pp/ACCESSTRADE_MY_PRIVACY_POLICY_FOR_PUBLISHER.pdf' );
+        expect( actual ).toBe( 'https://accesstrade.global/pp/ACCESSTRADE_MY_PRIVACY_POLICY.pdf' );
     } );
 });

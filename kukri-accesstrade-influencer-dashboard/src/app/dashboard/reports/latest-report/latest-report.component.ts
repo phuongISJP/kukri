@@ -53,6 +53,6 @@ export class LatestReportComponent extends BaseComponent implements OnInit {
                 this.zoneId = zoneId;
                 this.loadReportData( zoneId );
             }
-        )
+        );
     }
 }

@@ -1,4 +1,4 @@
-import { RewardDetails } from '../reward-details.model';
+import { RewardDetails } from '../product/reward-details.model';
 
 export class ProductSummary {
     public id: string;

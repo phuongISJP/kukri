@@ -6,7 +6,7 @@ import { ProductResultComponent } from '../../app/dashboard/product-result/produ
 import { ProductService } from '../../app/shared/services/product/product.service';
 import { LocalStorageService } from '../../app/shared/services/common';
 import { ProductSummary } from '../../app/shared/models/product-result';
-import { RewardDetails } from '../../app/shared/models/reward-details.model';
+import { RewardDetails } from '../../app/shared/models/product/reward-details.model';
 
 class MockActivatedRoute {
     queryParams: Observable<Params> = null;
@@ -76,7 +76,7 @@ describe( 'ProductResultComponent', () => {
 
         // then
         expect( underTest.getProductSummaries ).toHaveBeenCalled();
-        expect( underTest.nameKeyword ).toEqual( queryParam );
+        expect( underTest.keyword ).toEqual( queryParam );
     });
 
     it( 'Method back SHOULD go back to previous page WHEN called', () => {
