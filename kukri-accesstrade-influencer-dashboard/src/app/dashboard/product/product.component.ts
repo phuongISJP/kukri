@@ -16,8 +16,8 @@ import { BaseComponent } from '../../shared/components/base.component'
     selector: 'app-product',
     templateUrl: './product.component.html',
     styleUrls: ['./product.component.css'],
-    /*animations: [slideInOutAnimation],
-    host: { '[@slideInOutAnimation]': '' },*/
+    animations: [slideInOutAnimation],
+    host: { '[@slideInOutAnimation]': '' },
     providers: [ProductService, CampaignService, LocalStorageService]
 })
 export class ProductComponent extends BaseComponent implements OnInit {
@@ -82,8 +82,8 @@ export class ProductComponent extends BaseComponent implements OnInit {
         window.open(productLandingUrl);
     }
 
-    back() {
-        this.location.back();
+    close() {
+        window.close();
     }
 
     navigatePageNotFound() {

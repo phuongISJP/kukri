@@ -41,7 +41,7 @@
       <div *ngFor="let product of productRow;" class="product-detail">
         <div class="text-center">
           <div class="product-image-container">
-            <a [routerLink]="['/dashboard/product/', product.id]" target='_blank'>
+            <a [routerLink]="['/dashboard/product/', product.campaignId + '_' + product.id]" target='_blank'>
               <img class="product-detail-img"
                 src="{{ product.imageUrl }}"
                 missingImageResolver

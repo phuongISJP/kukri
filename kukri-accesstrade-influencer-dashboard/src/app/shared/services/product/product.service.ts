@@ -15,7 +15,7 @@ export class ProductService {
         return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products/${productId}`);
     }
 
-    findProducts( siteId: string, pageSize: number, startIndex: number, nameKeyword: string ): Observable<any> {
+    findProductSummaries( siteId: string, pageSize: number, startIndex: number, nameKeyword: string ): Observable<any> {
         const parameters: string[] = [
                 `pageSize=${pageSize}`,
                 `startIndex=${startIndex}`,

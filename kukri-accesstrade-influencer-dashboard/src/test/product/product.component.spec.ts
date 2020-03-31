@@ -98,15 +98,15 @@ describe( 'ProductComponent', () => {
         expect( underTest.productDetails ).toEqual( expectedProductDetails );
     });
 
-    it( 'Method back SHOULD move to the previous page WHEN called', () => {
+    it( 'Method close SHOULD close the window WHEN called', () => {
         // given
-        spyOn( mockLocation, 'back' ).and.stub();
+        spyOn( window, 'close' );
 
         // when
-        underTest.back();
+        underTest.close();
 
         // then
-        expect( mockLocation.back ).toHaveBeenCalledWith();
+        expect( window.close ).toHaveBeenCalled();
     });
 
     it( 'Method navigatePageNotFound SHOULD navigate to page not found WHEN called', () => {

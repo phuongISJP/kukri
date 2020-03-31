@@ -2,7 +2,7 @@ import { fadeInOutAnimation } from '../../shared/animations/index';
 import { ActivatedRoute, Router, Scroll } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
-import { Product } from '../../shared/models/product-result';
+import { ProductSummary } from '../../shared/models/product-result';
 import { LocalStorageService } from '../../shared/services/common';
 import { ProductService } from '../../shared/services/product/product.service';
 import { filter } from 'rxjs/operators';
@@ -45,7 +45,7 @@ export class ProductResultComponent implements OnInit {
     ngOnInit() {
         this.route.queryParams.subscribe( params => {
             this.nameKeyword = params.query;
-            this.getProducts();
+            this.getProductSummaries();
         });
     }
 
@@ -57,11 +57,11 @@ export class ProductResultComponent implements OnInit {
         this.router.navigate( ['/dashboard/product-search'] );
     }
 
-    getProducts() {
+    getProductSummaries() {
         this.isSearching = true;
         this.isNoMoreResult = false;
-        this.productService.findProducts( this.siteId, maxRecordPerPage, this.startIndex, this.nameKeyword )
-            .subscribe( ( products: Product[] ) => {
+        this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.nameKeyword )
+            .subscribe( ( products: ProductSummary[] ) => {
                 if ( products.length > 0 ) {
                     const splitSize = 2;
                     for ( let counter = 0; counter < products.length; counter += splitSize ) {
@@ -80,7 +80,7 @@ export class ProductResultComponent implements OnInit {
         } else {
             if ( !this.isSearching ) {
                 this.startIndex += maxRecordPerPage;
-                this.getProducts();
+                this.getProductSummaries();
             }
         }
     }
