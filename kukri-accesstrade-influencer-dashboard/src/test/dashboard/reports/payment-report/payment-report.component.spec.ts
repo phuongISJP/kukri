@@ -1,8 +1,11 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { PaymentReportComponent } from '../../../app/dashboard/reports/payment-report/payment-report.component';
-import { ReportService } from '../../../app/shared/services/reports';
-import { MomentService } from '../../../app/shared/services/common';
-import { Payment } from '../../../app/shared/models';
+import { 
+    PaymentReportComponent,
+    ReportService,
+    MomentService,
+    CountryService,
+    Payment
+} from '../../../../app';
 import { Observable } from 'rxjs';
 
 class MockMomentService {
@@ -15,26 +18,32 @@ class MockMomentService {
 };
 
 class MockReportService {
-    getPayments(): Observable<Payment> { return null };
+    getPayments(): Observable<Payment> { return null }
+};
+
+class MockCountryService {
+    getCountryCode(): string { return null; }
 };
 
 describe( 'PaymentReportComponent', () => {
     let underTest: PaymentReportComponent;
     const mockReportService = new MockReportService();
     const mockMomentService = new MockMomentService();
+    const mockCountryService = new MockCountryService();
     beforeEach(() => {
 
         TestBed.configureTestingModule( {
             providers: [
                 { provide: MomentService, useValue: mockMomentService },
-                { provide: ReportService, useValue: mockReportService }
+                { provide: ReportService, useValue: mockReportService },
+                { provide: CountryService, useValue: mockCountryService }
             ]
         });
     });
 
-    beforeEach( inject( [MomentService, ReportService],
-        ( momentService: MomentService, reportService: ReportService ) => {
-            underTest = new PaymentReportComponent( momentService, reportService );
+    beforeEach( inject( [MomentService, ReportService, CountryService],
+        ( momentService: MomentService, reportService: ReportService, countryService: CountryService ) => {
+            underTest = new PaymentReportComponent( momentService, reportService, countryService );
         }) );
 
     it( 'Method ngOnInit SHOULD call loadReport data WHEN called', () => {
@@ -141,7 +150,7 @@ describe( 'PaymentReportComponent', () => {
         expect( actual ).toBe( true );
     });
 
-    it( 'Method hasPreviousTime SHOULD return false WHEN click time out of range time', () => {
+    it( 'Method hasPreviousTime SHOULD return flse WHEN click time out of range time', () => {
         // given
         const delta = -1;
         underTest.selectedYear = underTest.miniumValidYear + delta ;
@@ -153,7 +162,7 @@ describe( 'PaymentReportComponent', () => {
         expect( actual ).toBe( false );
     });
 
-    it( 'Method hasNextTime SHOULD return true WHEN click time in range time', () => {
+    it( 'Method hasNextTime SHOULD return trueWHEN click time in range time', () => {
         // given
         const delta = -1;
         underTest.selectedYear = underTest.currentYear + delta ;
@@ -165,7 +174,7 @@ describe( 'PaymentReportComponent', () => {
         expect( actual ).toBe( true );
     });
 
-    it( 'Method hasNextTime SHOULD return false WHEN click time out of range time', () => {
+    it( 'Method hasNextTime SHOULD return false WHE click time out of range time', () => {
         // given
         const delta = 1;
         underTest.selectedYear = underTest.currentYear + delta ;

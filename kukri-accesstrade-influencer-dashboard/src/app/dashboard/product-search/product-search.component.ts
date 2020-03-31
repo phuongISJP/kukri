@@ -1,5 +1,5 @@
 import { fadeInOutAnimation } from '../../shared/animations/index';
-import { Component, OnInit, ViewChild, ElementRef} from '@angular/core';
+import { Component, ViewChild, ElementRef} from '@angular/core';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 @Component( {

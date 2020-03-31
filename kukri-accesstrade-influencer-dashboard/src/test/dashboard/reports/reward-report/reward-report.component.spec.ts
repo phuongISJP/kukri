@@ -2,11 +2,13 @@ import { TestBed, inject } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { Observable, of } from 'rxjs';
-import { RewardReportComponent } from '../../../app/dashboard/reports/reward-report/reward-report.component';
 import {
+    RewardReportComponent,
     RewardReport,
-} from '../../../app/shared/models';
-import { CountryService, MomentService, ReportService, SiteService } from '../../../app/shared/services';
+    CountryService,
+    MomentService,
+    ReportService
+} from '../../../../app';
 
 export class MockRouter {
 }

@@ -13,12 +13,12 @@ import { localStorageName, PAYMENT_DATE_FORMAT } from '../../../shared/constants
 export class LatestReportComponent extends BaseComponent implements OnInit {
 
     readonly numberOfLatestTransactionReward = 5;
-    rewardReports: RewardReport[] = [];
-    countryCode: string;
-    zoneId: string;
     readonly numberOfLatestPayments = 4;
     readonly paymentDateFormat: string = PAYMENT_DATE_FORMAT;
+    rewardReports: RewardReport[] = [];
     payments: Payment[] = [];
+    countryCode: string;
+    zoneId: string;
 
     public constructor(
         private countryService: CountryService,
@@ -51,7 +51,7 @@ export class LatestReportComponent extends BaseComponent implements OnInit {
                 this.zoneId = zoneId;
                 this.loadReportData( zoneId );
             }
-        )
+        );
     }
 
     loadPayments(): void {

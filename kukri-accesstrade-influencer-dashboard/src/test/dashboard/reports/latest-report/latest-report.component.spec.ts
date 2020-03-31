@@ -1,11 +1,13 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
-import { LatestReportComponent } from '../../../app/dashboard/reports/latest-report/latest-report.component';
 import {
+    CountryService,
+    ReportService,
+    MomentService,
+    LatestReportComponent,
     RewardReport,
     Payment
-} from '../../../app/shared/models';
-import { CountryService, ReportService, MomentService } from '../../../app/shared/services';
+} from '../../../../app';
 
 export class MockCountryService {
     getCountryCode(): string { return null; }
@@ -16,7 +18,7 @@ export class MockReportService {
     getConversionGroupedByTransactionReport(): Observable<RewardReport[]> {
         return null;
     }
-    getPayments(): Observable<Payment> { return null };
+    getPayments(): Observable<Payment> { return null }
 }
 
 class MockMomentService {
