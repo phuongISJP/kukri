@@ -2,7 +2,17 @@ import { fadeInOutAnimation } from '../../shared/animations/index';
 import { Component } from '@angular/core';
 import { BaseComponent } from '../../shared/components/base.component';
 import { Router } from '@angular/router';
-import { ViewportScroller } from '@angular/common';
+import {
+    ReportService,
+    CountryService,
+    LocalStorageService
+} from '../../shared/services';
+import {
+    SummaryReport
+} from '../../shared/models';
+import {
+    localStorageName
+} from '../../shared/constants';
 
 const defaultImageUrl = 'https://contents.mediadecathlon.com/p1800842/k$6765acac865b869ed3a09c0be4f9da42/mh150-men-s-modular-mountain-trekking-pants-grey.jpg';
 
@@ -15,13 +25,20 @@ const defaultImageUrl = 'https://contents.mediadecathlon.com/p1800842/k$6765acac
 
 export class HomeComponent extends BaseComponent {
     public blog;
-    constructor( private router: Router, private viewportScroller: ViewportScroller ) {
+    summaryReport: SummaryReport;
+    zoneId: string;
+    countryCode: string;
+    constructor( private router: Router,
+        private reportService: ReportService,
+        private countryService: CountryService,
+        private localStorageService: LocalStorageService ) {
         super();
     }
     ngOnInit() {
         this.showLoader();
         this.blog = this.blogdata;
-        setTimeout(() => this.hideLoader(), 1000 );
+        this.countryCode = this.localStorageService.getStringItem( localStorageName.countryCode );
+        this.getSummaryReport();
     }
 
     public blogSlideConfig: any = {
@@ -57,5 +74,25 @@ export class HomeComponent extends BaseComponent {
 
     public openSearch() {
         this.router.navigate( ['/dashboard/product-search'] );
+    }
+
+    getSummaryReport() {
+        this.countryService.getZoneId().subscribe(
+            ( zoneId: string ) => {
+                this.zoneId = zoneId;
+                this.reportService.getSummaryReport( this.zoneId ).subscribe(
+                    ( summaryReport: SummaryReport ) => {
+                        this.summaryReport = summaryReport;
+                        this.hideLoader();
+                    },
+                    error => {
+                        this.hideLoader();
+                    }
+                );
+            },
+            error => {
+                this.hideLoader();
+            }
+        );
     }
 }

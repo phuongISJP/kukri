@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService, LocalizationService, MomentService } from '../common';
-import { ConversionReportConditions, RewardReport } from '../../models';
+import { ConversionReportConditions, RewardReport , SummaryReport} from '../../models';
 import { apiParamSeparator } from '../../constants';
 
 @Injectable()
@@ -25,7 +25,15 @@ export class ReportService {
 
         return this.apiService.getData(`/v1/publishers/me/reports/conversion/grouped-by-transaction?${parameters.join( apiParamSeparator )}`);
     }
-    
+
+    getSummaryReport( zoneId: string ): Observable<SummaryReport> {
+        let parameters: string[] = [
+            `fromDate=` + this.createDateParameterForDays( this.momentService.getMomentStartDateOfThisMonth(), zoneId ),
+            `toDate=` + this.createDateParameterForDays( this.momentService.getMomentEndDateOfThisMonth(), zoneId, 1 )
+        ];
+        return this.apiService.getData( `/v1/publishers/me/reports/influnencer-summary?${parameters.join( apiParamSeparator )}` );
+    }
+
     /**
      * Returns date parameter for day.
      * @param {string} date - the raw date.
