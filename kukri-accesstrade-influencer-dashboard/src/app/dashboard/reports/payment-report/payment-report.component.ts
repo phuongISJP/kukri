@@ -55,6 +55,7 @@ export class PaymentReportComponent extends BaseComponent {
     }
 
     changeYear( delta: number ) {
+        this.payments = [];
         this.selectedYear += delta;
         if ( delta < 0 && this.hasPreviousTime() || delta > 0 && this.hasNextTime() ) {
             this.loadReport();
