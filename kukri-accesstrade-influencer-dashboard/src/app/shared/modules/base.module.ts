@@ -8,7 +8,6 @@ import { HttpClientModule } from '@angular/common/http';
 import { PipesModule } from './pipes.module';
 import { SingleSelectorModule } from './single-selector.module';
 import { PageTitleModule } from './page-title.module';
-import { AlertModule } from './alert.module';
 
 @NgModule( {
     exports: [
@@ -21,7 +20,6 @@ import { AlertModule } from './alert.module';
         DirectivesModule,
         SingleSelectorModule,
         PageTitleModule,
-        AlertModule
     ]
 })
 

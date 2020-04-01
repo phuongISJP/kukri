@@ -33,7 +33,6 @@ export class HomeComponent extends BaseComponent {
     engagementSummaryReport: EngagementSummaryReport;
     zoneId: string;
     countryCode: string;
-    alertFailSwitch: boolean;
     conditions: SummaryReportConditions;
     constructor( private router: Router,
         private reportService: ReportService,
@@ -102,27 +101,13 @@ export class HomeComponent extends BaseComponent {
                         this.hideLoader();
                     },
                     error => {
-                        this.showFailedAlert();
-                        this.setDefaultRewardDetails();
                         this.hideLoader();
                     }
                     );
             },
             error => {
-                this.showFailedAlert();
-                this.setDefaultRewardDetails();
                 this.hideLoader();
             }
         );
     }
-
-    private showFailedAlert(){
-        this.alertFailSwitch = !this.alertFailSwitch;
-    }
-
-    setDefaultRewardDetails(){
-        this.engagementSummaryReport = new EngagementSummaryReport();
-        this.rewardSummaryReport = new RewardSummaryReport();
-    }
-
 }

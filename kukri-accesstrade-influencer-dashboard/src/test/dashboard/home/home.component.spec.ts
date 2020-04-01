@@ -110,7 +110,6 @@ describe( 'HomeComponent', () => {
         spyOn( mockReportService, "getMonthlyEngagementReport" ).and.returnValue( Observable.throw( engagementSummaryReport ) );
         spyOn( mockReportService, "getRewardsSummaryReport" ).and.returnValue( Observable.of( rewardSummaryReport ) );
         spyOn( underTest, 'hideLoader' ).and.stub();
-        spyOn( underTest, 'setDefaultRewardDetails' ).and.stub();
 
         // when
         underTest.getSummaryReport();
@@ -130,7 +129,6 @@ describe( 'HomeComponent', () => {
         spyOn( mockReportService, "getMonthlyEngagementReport" ).and.returnValue( Observable.of( engagementSummaryReport ) );
         spyOn( mockReportService, "getRewardsSummaryReport" ).and.returnValue( Observable.throw( rewardSummaryReport ) );
         spyOn( underTest, 'hideLoader' ).and.stub();
-        spyOn( underTest, 'setDefaultRewardDetails' ).and.stub();
 
         // when
         underTest.getSummaryReport();
@@ -150,7 +148,6 @@ describe( 'HomeComponent', () => {
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockReportService, "getMonthlyEngagementReport" ).and.returnValue( Observable.of( engagementSummaryReport ) );
         spyOn( mockReportService, "getRewardsSummaryReport" ).and.returnValue( Observable.of( rewardSummaryReport ) );
-        spyOn( underTest, 'setDefaultRewardDetails' ).and.stub();
 
         // when
         underTest.getSummaryReport();
