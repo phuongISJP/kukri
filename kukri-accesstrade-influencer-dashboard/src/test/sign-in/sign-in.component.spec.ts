@@ -104,7 +104,6 @@ describe('SignInComponent Test', () => {
         spyOn( underTest, 'createFacebookUser' ).and.returnValue( facebookUser );
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.of( '' ) );
         spyOn( underTest, 'setCurrentSite' ).and.stub();
-        spyOn( underTest, 'completeSignInAction' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
 
         // when
