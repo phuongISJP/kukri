@@ -70,7 +70,7 @@ describe( 'BankAccountInfoComponent', () => {
         const shareSponsoredAdLinkPost = new AcademyPost( 
                 'assets/images/accesstrade-academy.png',
                 `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=how-to-share-sponsored-ad-link-in-facebook-2519`,
-                'How to share sponsored ad link in Facebook' );
+                'How to share sponsored ad link in Facebook?' );
         return [shareSponsoredAdLinkPost];
     }
 
