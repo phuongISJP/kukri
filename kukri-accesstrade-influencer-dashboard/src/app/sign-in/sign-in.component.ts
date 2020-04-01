@@ -42,10 +42,6 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     ngOnInit() {
         this.signOut();
-        localStorage.setItem('secretKey', 'l0vtmk0000i0os01sm0svi1m0slnoswu');
-        localStorage.setItem('userUid', '37uvt9us16w3us1u6suvswssss2108s9');
-        localStorage.setItem('accountId', '22202');
-        localStorage.setItem('currentSiteId', '19815');
         this.saveCountryCode();
     }
 

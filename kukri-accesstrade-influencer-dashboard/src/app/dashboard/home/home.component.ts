@@ -99,15 +99,10 @@ export class HomeComponent extends BaseComponent {
                         this.engagementSummaryReport = data[0];
                         this.rewardSummaryReport = data[1];
                         this.hideLoader();
-                    },
-                    error => {
-                        this.hideLoader();
                     }
                     );
-            },
-            error => {
-                this.hideLoader();
             }
         );
     }
+
 }
