@@ -1,8 +1,9 @@
 import { fadeInOutAnimation } from '../../shared/animations/index';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { BaseComponent } from '../../shared/components/base.component';
+import { PublisherAccountService } from '../../shared/services';
+import { AcademyPost } from '../../shared/models';
 import { Router } from '@angular/router';
-import { ViewportScroller } from '@angular/common';
 
 const defaultImageUrl = 'https://contents.mediadecathlon.com/p1800842/k$6765acac865b869ed3a09c0be4f9da42/mh150-men-s-modular-mountain-trekking-pants-grey.jpg';
 
@@ -13,18 +14,8 @@ const defaultImageUrl = 'https://contents.mediadecathlon.com/p1800842/k$6765acac
     host: { '[@fadeInOutAnimation]': '' }
 })
 
-export class HomeComponent extends BaseComponent {
-    public blog;
-    constructor( private router: Router, private viewportScroller: ViewportScroller ) {
-        super();
-    }
-    ngOnInit() {
-        this.showLoader();
-        this.blog = this.blogdata;
-        setTimeout(() => this.hideLoader(), 1000 );
-    }
-
-    public blogSlideConfig: any = {
+export class HomeComponent extends BaseComponent implements OnInit {
+    readonly blogSlideConfig: any = {
         infinite: true,
         speed: 300,
         slidesToShow: 1,
@@ -32,28 +23,23 @@ export class HomeComponent extends BaseComponent {
         centerMode: true,
         centerPadding: '20%'
     };
+    academySeeMoreUrl = '';
+    shareSponsoredAdLinkPost = new AcademyPost( 'assets/images/accesstrade-academy.png', '', 'How to share sponsored ad link in Facebook?' );
+    academyData = [this.shareSponsoredAdLinkPost];
 
-    private blogdata = [{
-        image: defaultImageUrl,
-        date: '25 January 2018',
-        title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
-        by: 'John Dio'
-    }, {
-        image: defaultImageUrl,
-        date: '26 January 2018',
-        title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
-        by: 'John Dio'
-    }, {
-        image: defaultImageUrl,
-        date: '27 January 2018',
-        title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
-        by: 'John Dio'
-    }, {
-        image: defaultImageUrl,
-        date: '28 January 2018',
-        title: 'Lorem ipsum dolor sit consectetur adipiscing elit,',
-        by: 'John Dio'
-    }]
+    constructor( private router: Router, private publisherAccountService: PublisherAccountService ) {
+        super();
+    }
+
+    ngOnInit() {
+        this.showLoader();
+        this.publisherAccountService.generateSingleSignOnKey().subscribe(( res: string ) => {
+            const aes256Secret = res;
+            this.academySeeMoreUrl = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=influencer-marketing-19`;
+            this.shareSponsoredAdLinkPost.link = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=how-to-share-sponsored-ad-link-in-facebook-2519`;
+            this.hideLoader();
+        });
+    }
 
     public openSearch() {
         this.router.navigate( ['/dashboard/product-search'] );
