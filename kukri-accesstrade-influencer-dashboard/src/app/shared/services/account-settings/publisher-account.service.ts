@@ -19,6 +19,6 @@ export class PublisherAccountService {
         const accountId = localStorage.getItem( localStorageName.accountId );
         const userUid = localStorage.getItem( localStorageName.userUid );
         const secretKey = localStorage.getItem( localStorageName.secretKey );
-        return this.apiService.getPlainText( `/v1/publishers/me/account/secret-key?accountId=${accountId}&userUid=${userUid}&secretKey=${secretKey}` );
+        return this.apiService.getPlainText( `/v1/publishers/me/account/sso-key?accountId=${accountId}&userUid=${userUid}&secretKey=${secretKey}` );
     }
 }

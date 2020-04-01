@@ -4,6 +4,9 @@ import {
     PublisherAccountService,
 } from '../../../app';
 import { HomeComponent } from '../../../app/dashboard/home/home.component';
+import {
+    AcademyPost
+} from '../../../app/shared/models';
 import { Router } from '@angular/router';
 
 export class MockRouter {
@@ -39,7 +42,7 @@ describe( 'BankAccountInfoComponent', () => {
         const expectedAes256Secret = 'elaPvlF8F5UGvsg+xeJXX3WTrOmJ+IZYwwg0rg8fePN8KgkyBSUnG90/dRHat7IckJnD1Uk+uYppgIW/3ZmrTflUT/+W3OpkiMJ5EorK418=';
         const expectedAcademyData = initAcademyData( expectedAes256Secret );
         const expectedAcademmySeeMoreUrl = `https://academy.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&redirect=influencer-marketing-19`;
-        spyOn( mockPublisherAccountService, 'generateAes256SecretKey' ).and.returnValue( Observable.of( expectedAes256Secret ) );
+        spyOn( mockPublisherAccountService, 'generateSingleSignOnKey' ).and.returnValue( Observable.of( expectedAes256Secret ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
 
@@ -64,11 +67,11 @@ describe( 'BankAccountInfoComponent', () => {
     });
 
     function initAcademyData( aes256Secret: string ): any {
-        return [{
-            image: 'assets/images/accesstrade-academy.png',
-            link: `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=how-to-share-sponsored-ad-link-in-facebook-2519`,
-            title: 'How to share sponsored ad link in Facebook'
-        }];
+        const shareSponsoredAdLinkPost = new AcademyPost( 
+                'assets/images/accesstrade-academy.png',
+                `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=how-to-share-sponsored-ad-link-in-facebook-2519`,
+                'How to share sponsored ad link in Facebook' );
+        return [shareSponsoredAdLinkPost];
     }
 
 });
