@@ -1,14 +1,28 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
 import { ActivatedRoute, Router, Params } from '@angular/router';
-import { CountryService, ReportService, LocalStorageService, SummaryReport, HomeComponent } from '../../../app';
+import {
+    CountryService,
+    ReportService,
+    LocalStorageService,
+    HomeComponent,
+    RewardSummaryReport,
+    EngagementSummaryReport,
+    MomentService
+} from '../../../app';
 
 class MockRouter {
     navigate(): void { }
 };
 
+class MockMomentService {
+};
+
 class MockReportService {
-    getSummaryReport( zoneId: string ): Observable<SummaryReport> {
+    getMonthlyEngagementReport( zoneId: string ): Observable<EngagementSummaryReport> {
+        return Observable.of( null );
+    }
+    getRewardsSummaryReport( zoneId: string ): Observable<RewardSummaryReport> {
         return Observable.of( null );
     }
 };
@@ -29,6 +43,7 @@ describe( 'HomeComponent', () => {
     const mockReportService = new MockReportService();
     const mockCountryService = new MockCountryService();
     const mockLocalStorageService = new MockLocalStorageService();
+    const mockMomentService = new MockMomentService();
     beforeEach(() => {
 
         TestBed.configureTestingModule( {
@@ -36,18 +51,20 @@ describe( 'HomeComponent', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: ReportService, useValue: mockReportService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: LocalStorageService, useValue: mockLocalStorageService }
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: MomentService, useValue: mockMomentService }
             ]
         });
     });
 
-    beforeEach( inject( [Router, ReportService, CountryService, LocalStorageService],
+    beforeEach( inject( [Router, ReportService, CountryService, LocalStorageService, MomentService],
         (
             router: Router,
             reportService: ReportService,
             countryService: CountryService,
-            localStorageService: LocalStorageService ) => {
-            underTest = new HomeComponent( router, reportService, countryService, localStorageService );
+            localStorageService: LocalStorageService,
+            momentService: MomentService) => {
+            underTest = new HomeComponent( router, reportService, countryService, localStorageService, momentService );
         }) );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN called', () => {
@@ -56,6 +73,7 @@ describe( 'HomeComponent', () => {
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( countryCode );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'getSummaryReport' ).and.stub();
+        spyOn( underTest, 'initConditions' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -67,9 +85,11 @@ describe( 'HomeComponent', () => {
     it( 'Method getSummaryReport SHOULD set correct summary report WHEN summary API call is successful', () => {
         // given
         const zoneId = "Asia/Jakarta";
-        const summaryReport = new SummaryReport();
+        const engagementSummaryReport = new EngagementSummaryReport();
+        const rewardSummaryReport = new RewardSummaryReport();
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
-        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReport ) );
+        spyOn( mockReportService, "getMonthlyEngagementReport" ).and.returnValue( Observable.of( engagementSummaryReport ) );
+        spyOn( mockReportService, "getRewardsSummaryReport" ).and.returnValue( Observable.of( rewardSummaryReport ) );
         spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
@@ -77,55 +97,67 @@ describe( 'HomeComponent', () => {
 
         // then
         expect( underTest.zoneId ).toBe( zoneId );
-        expect( underTest.summaryReport ).toBe( summaryReport );
+        expect( underTest.engagementSummaryReport ).toBe( engagementSummaryReport );
+        expect( underTest.rewardSummaryReport ).toBe( rewardSummaryReport );
     });
 
-    it( 'Method getSummaryReport SHOULD set correct summary report WHEN summary API call is failed', () => {
+    it( 'Method getSummaryReport SHOULD not set summary report undefined WHEN getMonthlyEngagementReport API call is failed', () => {
         // given
         const zoneId = "Asia/Jakarta";
-        const summaryReport = new SummaryReport();
+        const engagementSummaryReport = new EngagementSummaryReport();
+        const rewardSummaryReport = new RewardSummaryReport();
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
-        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.throw( summaryReport ) );
+        spyOn( mockReportService, "getMonthlyEngagementReport" ).and.returnValue( Observable.throw( engagementSummaryReport ) );
+        spyOn( mockReportService, "getRewardsSummaryReport" ).and.returnValue( Observable.of( rewardSummaryReport ) );
         spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( underTest, 'setDefaultRewardDetails' ).and.stub();
 
         // when
         underTest.getSummaryReport();
 
         // then
         expect( underTest.zoneId ).toBe( zoneId );
-        expect( underTest.summaryReport ).toBeUndefined();
+        expect( underTest.engagementSummaryReport ).toBeUndefined();
+        expect( underTest.rewardSummaryReport ).toBeUndefined();
     });
 
-    it( 'Method getSummaryReport SHOULD not set summary report WHEN summary API call is failed', () => {
+    it( 'Method getSummaryReport SHOULD not set summary report undefined WHEN getRewardsSummaryReport API call is failed', () => {
         // given
         const zoneId = "Asia/Jakarta";
-        const summaryReport = new SummaryReport();
+        const engagementSummaryReport = new EngagementSummaryReport();
+        const rewardSummaryReport = new RewardSummaryReport();
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
-        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.throw( summaryReport ) );
+        spyOn( mockReportService, "getMonthlyEngagementReport" ).and.returnValue( Observable.of( engagementSummaryReport ) );
+        spyOn( mockReportService, "getRewardsSummaryReport" ).and.returnValue( Observable.throw( rewardSummaryReport ) );
         spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( underTest, 'setDefaultRewardDetails' ).and.stub();
 
         // when
         underTest.getSummaryReport();
 
         // then
         expect( underTest.zoneId ).toBe( zoneId );
-        expect( underTest.summaryReport ).toBeUndefined();
+        expect( underTest.engagementSummaryReport ).toBeUndefined();
+        expect( underTest.rewardSummaryReport ).toBeUndefined();
     });
 
     it( 'Method getSummaryReport SHOULD not set summary report WHEN getZoneId API call is failed', () => {
         // given
         const zoneId = "Asia/Jakarta";
-        const summaryReport = new SummaryReport();
+        const engagementSummaryReport = new EngagementSummaryReport();
+        const rewardSummaryReport = new RewardSummaryReport();
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.throw( zoneId ) );
         spyOn( underTest, 'hideLoader' ).and.stub();
-        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReport ) );
+        spyOn( mockReportService, "getMonthlyEngagementReport" ).and.returnValue( Observable.of( engagementSummaryReport ) );
+        spyOn( mockReportService, "getRewardsSummaryReport" ).and.returnValue( Observable.of( rewardSummaryReport ) );
+        spyOn( underTest, 'setDefaultRewardDetails' ).and.stub();
 
         // when
         underTest.getSummaryReport();
 
         // then
-        expect( underTest.zoneId ).toBeUndefined();
-        expect( underTest.summaryReport ).toBeUndefined();
+        expect( underTest.engagementSummaryReport ).toBeUndefined();
+        expect( underTest.rewardSummaryReport ).toBeUndefined();
     });
 
 });

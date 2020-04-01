@@ -5,14 +5,18 @@ import { Router } from '@angular/router';
 import {
     ReportService,
     CountryService,
-    LocalStorageService
+    LocalStorageService,
+    MomentService
 } from '../../shared/services';
 import {
-    SummaryReport
+    RewardSummaryReport,
+    EngagementSummaryReport,
+    SummaryReportConditions
 } from '../../shared/models';
 import {
     localStorageName
 } from '../../shared/constants';
+import { forkJoin } from 'rxjs/observable/forkJoin';
 
 const defaultImageUrl = 'https://contents.mediadecathlon.com/p1800842/k$6765acac865b869ed3a09c0be4f9da42/mh150-men-s-modular-mountain-trekking-pants-grey.jpg';
 
@@ -25,20 +29,31 @@ const defaultImageUrl = 'https://contents.mediadecathlon.com/p1800842/k$6765acac
 
 export class HomeComponent extends BaseComponent {
     public blog;
-    summaryReport: SummaryReport;
+    rewardSummaryReport: RewardSummaryReport;
+    engagementSummaryReport: EngagementSummaryReport;
     zoneId: string;
     countryCode: string;
+    alertFailSwitch: boolean;
+    conditions: SummaryReportConditions;
     constructor( private router: Router,
         private reportService: ReportService,
         private countryService: CountryService,
-        private localStorageService: LocalStorageService ) {
+        private localStorageService: LocalStorageService,
+        private momentService: MomentService) {
         super();
     }
     ngOnInit() {
         this.showLoader();
+        this.initConditions();
         this.blog = this.blogdata;
         this.countryCode = this.localStorageService.getStringItem( localStorageName.countryCode );
         this.getSummaryReport();
+    }
+
+    initConditions() {
+        let fromDate: string = this.momentService.getMonthToday();
+        let toDate: string = this.momentService.getMonthToday();
+        this.conditions = new SummaryReportConditions( fromDate, toDate );
     }
 
     public blogSlideConfig: any = {
@@ -80,19 +95,34 @@ export class HomeComponent extends BaseComponent {
         this.countryService.getZoneId().subscribe(
             ( zoneId: string ) => {
                 this.zoneId = zoneId;
-                this.reportService.getSummaryReport( this.zoneId ).subscribe(
-                    ( summaryReport: SummaryReport ) => {
-                        this.summaryReport = summaryReport;
+                forkJoin( [this.reportService.getMonthlyEngagementReport( this.conditions, this.zoneId ), this.reportService.getRewardsSummaryReport()] )
+                    .subscribe( data => {
+                        this.engagementSummaryReport = data[0];
+                        this.rewardSummaryReport = data[1];
                         this.hideLoader();
                     },
                     error => {
+                        this.showFailedAlert();
+                        this.setDefaultRewardDetails();
                         this.hideLoader();
                     }
-                );
+                    );
             },
             error => {
+                this.showFailedAlert();
+                this.setDefaultRewardDetails();
                 this.hideLoader();
             }
         );
     }
+
+    private showFailedAlert(){
+        this.alertFailSwitch = !this.alertFailSwitch;
+    }
+
+    setDefaultRewardDetails(){
+        this.engagementSummaryReport = new EngagementSummaryReport();
+        this.rewardSummaryReport = new RewardSummaryReport();
+    }
+
 }

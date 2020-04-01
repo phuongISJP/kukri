@@ -1,7 +1,13 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService, LocalizationService, MomentService } from '../common';
-import { ConversionReportConditions, RewardReport , SummaryReport} from '../../models';
+import {
+    ConversionReportConditions,
+    RewardReport,
+    SummaryReportConditions,
+    RewardSummaryReport,
+    EngagementSummaryReport
+} from '../../models';
 import { apiParamSeparator } from '../../constants';
 
 @Injectable()
@@ -26,12 +32,16 @@ export class ReportService {
         return this.apiService.getData(`/v1/publishers/me/reports/conversion/grouped-by-transaction?${parameters.join( apiParamSeparator )}`);
     }
 
-    getSummaryReport( zoneId: string ): Observable<SummaryReport> {
+    getMonthlyEngagementReport( conditions: SummaryReportConditions, zoneId: string ): Observable<EngagementSummaryReport> {
         let parameters: string[] = [
-            `fromDate=` + this.createDateParameterForDays( this.momentService.getMomentStartDateOfThisMonth(), zoneId ),
-            `toDate=` + this.createDateParameterForDays( this.momentService.getMomentEndDateOfThisMonth(), zoneId, 1 )
+            `fromDate=` + this.createDateParameterForMonths( conditions.fromDate, zoneId ),
+            `toDate=` + this.createDateParameterForMonths( conditions.toDate, zoneId, 1 )
         ];
-        return this.apiService.getData( `/v1/publishers/me/reports/influnencer-summary?${parameters.join( apiParamSeparator )}` );
+        return this.apiService.getData( `/v1/publishers/me/reports/summary/engagement?${parameters.join( apiParamSeparator )}` );
+    }
+    
+    getRewardsSummaryReport(): Observable<RewardSummaryReport> {
+        return this.apiService.getData( `/v1/publishers/me/reports/summary/reward` );
     }
 
     /**
@@ -46,6 +56,18 @@ export class ReportService {
         return this.encodeURIComponent( dateTime.format() );
     }
 
+    /**
+     * Returns date parameter for month.
+     * @param {string} date - the raw date.
+     * @param {string} zoneId of publisher's country.
+     * @param {number} numberOfMonths - number of months need to be added.
+     * @return encoded date with timezone
+     */
+    createDateParameterForMonths( date: string, zoneId: string, numberOfMonths: number = 0 ) {
+        const dateTime = this.momentService.addMonthsWithTimezone( date, zoneId, numberOfMonths );
+        return this.encodeURIComponent( dateTime.format() );
+    }
+ 
     /**
      * Returns encoded string.
      * @param {string} str - the string to encode
