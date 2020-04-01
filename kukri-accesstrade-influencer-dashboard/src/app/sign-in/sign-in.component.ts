@@ -116,12 +116,12 @@ export class SignInComponent extends BaseComponent implements OnInit {
         return `${documentUrl}pp/ACCESSTRADE_${this.countryCode}_PRIVACY_POLICY.pdf`;
     }
 
-    setCurrentSite( completeSignInAction ) {
+    setCurrentSite( doNext ) {
         this.siteService.listSites().subscribe(
             ( sites: Site[] ) => {
                 const approvedSite = sites.find( site => site.status == siteStatus.approved );
                 this.siteService.setCurrentSiteId( approvedSite ? approvedSite.id : null )
-                completeSignInAction();
+                doNext();
             }
         );
     }

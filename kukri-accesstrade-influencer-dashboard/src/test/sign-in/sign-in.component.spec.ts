@@ -332,5 +332,5 @@ describe('SignInComponent Test', () => {
         // then
         expect( mockSiteService.setCurrentSiteId ).not.toHaveBeenCalled();
         expect( underTest.completeSignInAction ).not.toHaveBeenCalled();
-    } );
+    });
 });
