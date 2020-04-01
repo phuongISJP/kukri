@@ -17,7 +17,7 @@ const defaultImageUrl = 'https://contents.mediadecathlon.com/p1800842/k$6765acac
 export class HomeComponent extends BaseComponent {
     public blog;
     academySeeMoreUrl = '';
-    shareSponsoredAdLinkPost = new AcademyPost( 'assets/images/accesstrade-academy.png', '', 'How to share sponsored ad link in Facebook' );
+    shareSponsoredAdLinkPost = new AcademyPost( 'assets/images/accesstrade-academy.png', '', 'How to share sponsored ad link in Facebook ?' );
     academyData = [this.shareSponsoredAdLinkPost];
     constructor( private router: Router, private publisherAccountService: PublisherAccountService ) {
         super();
