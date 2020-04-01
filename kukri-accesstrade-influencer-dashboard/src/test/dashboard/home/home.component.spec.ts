@@ -52,6 +52,7 @@ describe( 'BankAccountInfoComponent', () => {
         // then
         expect( underTest.academyData ).toEqual( expectedAcademyData );
         expect( underTest.academySeeMoreUrl ).toEqual( expectedAcademmySeeMoreUrl );
+        expect( underTest.showLoader ).toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
     });
 
