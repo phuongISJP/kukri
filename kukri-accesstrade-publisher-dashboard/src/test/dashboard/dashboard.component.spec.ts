@@ -32,6 +32,9 @@ class MockPublisherAccountService {
     getOnboardingStatus(): Observable<String> {
         return null;
     }
+    generateSingleSignOnKey(): Observable<String> {
+        return null;
+    }
 }
 
 describe( 'Test DashboardComponent: ', () => {
@@ -72,6 +75,8 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( underTest, 'setCurrentSite' ).and.stub();
         spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
+        spyOn( underTest, 'generateAcademyAndInpageLink' ).and.stub();
+
         // when
         underTest.ngOnInit();
 
@@ -83,6 +88,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
         expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
+        expect( underTest.generateAcademyAndInpageLink ).toHaveBeenCalled();
     } );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
@@ -93,6 +99,7 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( underTest, 'setCurrentSite' ).and.stub();
         spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
+        spyOn( underTest, 'generateAcademyAndInpageLink' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -103,6 +110,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.setCurrentSite ).toHaveBeenCalled();
         expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
         expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
+        expect( underTest.generateAcademyAndInpageLink ).toHaveBeenCalled();
     } );
 
     it( 'Method setCurrentSite SHOULD call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is not empty', () => {
@@ -186,4 +194,19 @@ describe( 'Test DashboardComponent: ', () => {
         // then
         expect( mockRouter.navigate ).toHaveBeenCalledWith( [nextPage] );
     } );
+
+    it( 'Method generateAcademyAndInpageLink SHOULD set correct data WHEN API call is successful', () => {
+        // given
+        const expectedAes256Secret = 'elaPvlF8F5UGvsg+xeJXX3WTrOmJ+IZYwwg0rg8fePN8KgkyBSUnG90/dRHat7IckJnD1Uk+uYppgIW/3ZmrTflUT/+W3OpkiMJ5EorK418=';
+        const expectedShareSponsoredAdLink = `https://academy.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&redirect=how-to-share-sponsored-ad-link-in-facebook-2519`;
+        const expectedinpageLink = `https://inpage.es/autologin.php?secret=${expectedAes256Secret}`;
+        spyOn( mockPublisherAccountService, 'generateSingleSignOnKey' ).and.returnValue( Observable.of( expectedAes256Secret ) );
+
+        // when
+        underTest.generateAcademyAndInpageLink();
+
+        // then
+        expect( underTest.shareSponsoredAdLink ).toEqual( expectedShareSponsoredAdLink );
+        expect( underTest.inpageLink ).toEqual( expectedinpageLink );
+    });
 } );

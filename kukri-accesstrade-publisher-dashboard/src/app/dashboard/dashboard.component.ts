@@ -20,7 +20,8 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     isNavigationExpanded: boolean = false;
     isShowAcademyMenu : boolean = env.isShowAcademyMenu;
     isToolsMenuEnabled : boolean = env.isToolsMenuEnabled;
-
+    shareSponsoredAdLink: string = '';
+    inpageLink: string = '';
     constructor(
         private siteService: SiteService,
         private authService: AuthService,
@@ -43,6 +44,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
             this.setCurrentSite();
         }
         this.endApplyCampaignTutorial();
+        this.generateAcademyAndInpageLink();
     }
 
     setCurrentSite() {
@@ -116,5 +118,13 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         if (this.isTutorialAvailable(step)) {
             this.localStorageService.removeItem('isGetAffiliateLinkTutorial');
         }
+    }
+
+    generateAcademyAndInpageLink() {
+        this.publisherAccountService.generateSingleSignOnKey().subscribe( (res: string) => {
+            const aes256Secret = res;
+            this.shareSponsoredAdLink = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=how-to-share-sponsored-ad-link-in-facebook-2519`;
+            this.inpageLink = `https://inpage.es/autologin.php?secret=${aes256Secret}`;
+        });
     }
 }
