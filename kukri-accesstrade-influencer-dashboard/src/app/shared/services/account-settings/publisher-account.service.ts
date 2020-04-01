@@ -1,7 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
- 
+import {
+    localStorageName,
+} from '../../constants';
 import { ApiService } from '../common';
 import { Account } from '../../models';
  
@@ -11,5 +13,12 @@ export class PublisherAccountService {
     
     getAccount(): Observable<Account> {
         return this.apiService.getData('/v1/publishers/me/account');
+    }
+    
+    generateSingleSignOnKey(): Observable<string> {
+        const accountId = localStorage.getItem( localStorageName.accountId );
+        const userUid = localStorage.getItem( localStorageName.userUid );
+        const secretKey = localStorage.getItem( localStorageName.secretKey );
+        return this.apiService.getPlainText( `/v1/publishers/me/account/secret-key?accountId=${accountId}&userUid=${userUid}&secretKey=${secretKey}` );
     }
 }

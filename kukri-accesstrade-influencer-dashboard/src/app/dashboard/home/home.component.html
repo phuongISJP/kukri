@@ -71,25 +71,22 @@
       <span style="font-size: 18px; font-weight: 700;">{{ 'Academy' | translate }}</span>
       <div class="under-line bg-light-red"></div>
     </div>
-    <div class="text-right pb-1" style="font-size: 14px; font-weight: 400;">
-      <a class="text-secondary py-sm-3">See more</a>
+    <div class="text-right pb-1" style="font-	size: 14px; font-weight: 400;">
+      <a class="text-secondary py-sm-3" [href]="academySeeMoreUrl" target="_blank">See more</a>
       <a class="ti-angle-right text-secondary"></a>
     </div>
     <div class="row" style="padding-top: 5px;">
       <div class="col-md-12">
         <ngx-slick-carousel class="no-arrow" #slickModal="slick-carousel" [config]="blogSlideConfig">
-          <div ngxSlickItem *ngFor="let bg of blog">
-            <div class="blog-details">
-              <a [routerLink]="'/dashboard'">
-                <img [src]="bg.image" class="img-fluid home-img" alt="">
+          <div ngxSlickItem *ngFor="let academy of academyData">
+            <div class="blog-details pb-50">
+              <a [href]="academy.link" target="_blank">
+                <img [src]="academy.image" class="img-fluid home-img" alt="">
                 <span></span>
               </a>
-              <h4>{{bg.date}}</h4>
-                <a [routerLink]="'/dashboard'">
-                <p>{{bg.title}}</p>
+              <a [href]="academy.link" target="_blank">
+                <p>{{academy.title}}</p>
               </a>
-              <hr class="style1">
-              <h6>by: {{bg.by}} , 2 Comment</h6>
             </div>
           </div>
         </ngx-slick-carousel>
