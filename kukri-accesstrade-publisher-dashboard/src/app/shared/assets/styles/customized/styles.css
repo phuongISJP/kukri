@@ -752,15 +752,11 @@ p .pr5 {
 
 .dropdown-select-button  {
   position: unset;
-  border: 1px solid transparent;
-  padding: 6px 15px;
-  border-color: #e0e0e0;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
   overflow: hidden;
   border-right-width: 35px;
 }
 
-.dropdown-toggle::after {
+.caret-toggle::after {
     position: absolute;
     top: 46%;
     right: 17px;
