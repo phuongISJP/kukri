@@ -19,12 +19,12 @@ export class ProductComponent extends BaseComponent implements OnInit {
     productDetails: ProductDetails;
     siteId: string =  '';
     productId: string = '';
-    constructor( private route: ActivatedRoute
-        , private location: Location
-        , private productService: ProductService
-        , private campaignService: CampaignService
-        , private router: Router
-        , private siteService: SiteService ) {
+    constructor( private route: ActivatedRoute,
+        private location: Location,
+        private productService: ProductService,
+        private campaignService: CampaignService,
+        private router: Router,
+        private siteService: SiteService ) {
         super();
         this.siteId = this.siteService.getCurrentSiteId();
     }

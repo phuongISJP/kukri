@@ -104,7 +104,7 @@ describe('SignInComponent Test', () => {
         spyOn( underTest, 'createFacebookUser' ).and.returnValue( facebookUser );
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.of( '' ) );
         spyOn( underTest, 'setCurrentSite' ).and.stub();
-        spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( underTest, 'completeSignInAction' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
 
         // when
@@ -119,9 +119,7 @@ describe('SignInComponent Test', () => {
         expect( underTest.photoUrl ).toEqual( photoUrl );
         expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( facebookUser );
         expect( underTest.setCurrentSite ).toHaveBeenCalled();
-        expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'] );
     } ));
 
     it( 'Method signInWithFacebook SHOULD not call sign in WHEN fb singIn failed', fakeAsync(() => {
@@ -251,6 +249,18 @@ describe('SignInComponent Test', () => {
         expect( actual ).toBe( 'https://accesstrade.global/pp/ACCESSTRADE_MY_PRIVACY_POLICY.pdf' );
     } );
 
+    it( 'Method completeSignInAction SHOULD call complete sign-in methods WHEN called', () => {
+        // given
+        spyOn( underTest, 'hideLoader' ).and.stub();
+
+        // when
+        underTest.completeSignInAction();
+
+        // then
+        expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'] );
+    });
+
     it( 'Method setCurrentSite SHOULD set correct site number into localStorage WHEN called', () => {
         //given 
         const site1: Site = new Site();
@@ -261,57 +271,66 @@ describe('SignInComponent Test', () => {
         site2.id = 2;
         site2.name = 'site 2';
         site2.status = 'APPROVED';
-        const sites: Site[]= [site1, site2];
+        const sites: Site[] = [site1, site2];
         spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
         spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+        spyOn( underTest, 'completeSignInAction' ).and.stub();
 
         // when
-        underTest.setCurrentSite();
+        underTest.setCurrentSite( underTest.completeSignInAction );
 
         // then
         expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledTimes( 1 );
         expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( 2 );
-    } );
+        expect( underTest.completeSignInAction ).toHaveBeenCalled();
+    });
 
-    it( 'Method setCurrentSite SHOULD set WHEN get listSites failed', () => {
+    it( 'Method setCurrentSite SHOULD set CurrentSiteId is null in localStorage WHEN listSite do not have approved site', () => {
         //given 
         const site1: Site = new Site();
         site1.id = 1;
         site1.name = 'site 1';
         site1.status = 'REVIEWING';
-        const sites: Site[]= [site1];
+        const sites: Site[] = [site1];
         spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
         spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+        spyOn( underTest, 'completeSignInAction' ).and.stub();
 
         // when
-        underTest.setCurrentSite();
+        underTest.setCurrentSite( underTest.completeSignInAction );
 
         // then
         expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledTimes( 1 );
         expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( null );
-    } );
+        expect( underTest.completeSignInAction ).toHaveBeenCalled();
+    });
 
-    it( 'Method setCurrentSite SHOULD not call setCurrentSiteId WHEN get listSites successfully and sites is empty', () => {
+    it( 'Method setCurrentSite SHOULD set CurrentSiteId is null in localStorage WHEN get listSites successfully and sites is empty', () => {
         // given
         spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( [] ) );
         spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+        spyOn( underTest, 'completeSignInAction' ).and.stub();
 
         // when
-        underTest.setCurrentSite();
+        underTest.setCurrentSite( underTest.completeSignInAction );
 
         // then
-        expect( mockSiteService.setCurrentSiteId ).not.toHaveBeenCalled();
-    } );
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledTimes( 1 );
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( null );
+        expect( underTest.completeSignInAction ).toHaveBeenCalled();
+    });
 
     it( 'Method setCurrentSite SHOULD not call setCurrentSiteId WHEN get listSites failed', () => {
         // given
         spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.throw( new Error ) );
         spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+        spyOn( underTest, 'completeSignInAction' ).and.stub();
 
         // when
-        underTest.setCurrentSite();
+        underTest.setCurrentSite( underTest.completeSignInAction );
 
         // then
         expect( mockSiteService.setCurrentSiteId ).not.toHaveBeenCalled();
+        expect( underTest.completeSignInAction ).not.toHaveBeenCalled();
     } );
 });

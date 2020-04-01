@@ -64,10 +64,8 @@ export class SignInComponent extends BaseComponent implements OnInit {
                 this.accessTradeAuthService.authenticateOauth( this.createFacebookUser() ).subscribe(
                     success => {
                         this.photoUrl = socialUser.photoUrl;
-                        this.setCurrentSite();
-                        this.hideLoader();
                         this.jwtService.loadAuthInfo();
-                        this.router.navigate( ['/dashboard'] );
+                        this.setCurrentSite( this.completeSignInAction );
                     },
                     error => {
                         this.hideLoader();
@@ -118,14 +116,18 @@ export class SignInComponent extends BaseComponent implements OnInit {
         return `${documentUrl}pp/ACCESSTRADE_${this.countryCode}_PRIVACY_POLICY.pdf`;
     }
 
-    setCurrentSite() {
+    setCurrentSite( completeSignInAction ) {
         this.siteService.listSites().subscribe(
             ( sites: Site[] ) => {
-                if ( sites != null && sites.length > 0 ) {
-                    const approvedSite = sites.find( site => site.status == siteStatus.approved );
-                    this.siteService.setCurrentSiteId( approvedSite ? approvedSite.id : null )
-                }
+                const approvedSite = sites.find( site => site.status == siteStatus.approved );
+                this.siteService.setCurrentSiteId( approvedSite ? approvedSite.id : null )
+                completeSignInAction();
             }
         );
+    }
+
+    completeSignInAction = () => {
+        this.hideLoader();
+        this.router.navigate( ['/dashboard'] );
     }
 }
