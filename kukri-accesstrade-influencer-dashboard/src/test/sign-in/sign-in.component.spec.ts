@@ -234,13 +234,28 @@ describe('SignInComponent Test', () => {
         expect( actual ).toBe( 'https://accesstrade.global/pp/ACCESSTRADE_MY_PRIVACY_POLICY_FOR_PUBLISHER.pdf' );
     } );
 
-    it( 'Method getMiddleNameFromName SHOULD return middle name WHEN called', () => {
+    it( 'Method getMiddleNameFromName SHOULD return middle name WHEN middle name exist', () => {
         // given
         underTest.socialUser = new SocialUser();
         underTest.socialUser.firstName = "firstName";
         underTest.socialUser.lastName = "lastName";
         underTest.socialUser.name = "firstName middle name lastName";
         const middleName = "middle name";
+
+        // when
+        const actual = underTest.getMiddleNameFromName();
+
+        // then
+        expect( actual ).toBe( middleName );
+    } );
+
+    it( 'Method getMiddleNameFromName SHOULD return empty string WHEN middle name does not exist', () => {
+        // given
+        underTest.socialUser = new SocialUser();
+        underTest.socialUser.firstName = "firstName";
+        underTest.socialUser.lastName = "lastName";
+        underTest.socialUser.name = "firstName lastName";
+        const middleName = "";
 
         // when
         const actual = underTest.getMiddleNameFromName();
