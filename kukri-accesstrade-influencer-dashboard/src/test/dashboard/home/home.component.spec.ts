@@ -1,18 +1,24 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
-import { ActivatedRoute, Router, Params } from '@angular/router';
 import {
+    PublisherAccountService,
     CountryService,
     ReportService,
     LocalStorageService,
     HomeComponent,
     RewardSummaryReport,
     EngagementSummaryReport,
-    MomentService
+    MomentService,
+    AcademyPost
 } from '../../../app';
+import { ActivatedRoute, Router, Params } from '@angular/router';
 
-class MockRouter {
+export class MockRouter {
     navigate(): void { }
+};
+
+class MockPublisherAccountService {
+    generateSingleSignOnKey(): Observable<string> { return null };
 };
 
 class MockMomentService {
@@ -39,16 +45,17 @@ class MockLocalStorageService {
 
 describe( 'HomeComponent', () => {
     let underTest: HomeComponent;
+    const mockPublisherAccountService = new MockPublisherAccountService();
     const mockRouter = new MockRouter();
     const mockReportService = new MockReportService();
     const mockCountryService = new MockCountryService();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockMomentService = new MockMomentService();
     beforeEach(() => {
-
         TestBed.configureTestingModule( {
             providers: [
                 { provide: Router, useValue: mockRouter },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: ReportService, useValue: mockReportService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
@@ -57,30 +64,58 @@ describe( 'HomeComponent', () => {
         });
     });
 
-    beforeEach( inject( [Router, ReportService, CountryService, LocalStorageService, MomentService],
-        (
-            router: Router,
+    beforeEach( inject( [Router, PublisherAccountService, ReportService, CountryService, LocalStorageService, MomentService],
+        ( router: Router,
+            publisherAccountService: PublisherAccountService,
             reportService: ReportService,
             countryService: CountryService,
             localStorageService: LocalStorageService,
-            momentService: MomentService) => {
-            underTest = new HomeComponent( router, reportService, countryService, localStorageService, momentService );
+            momentService: MomentService ) => {
+            underTest = new HomeComponent( router, publisherAccountService, reportService, countryService, localStorageService, momentService );
         }) );
 
-    it( 'Method ngOnInit SHOULD call correct methods WHEN called', () => {
+    it( 'Method ngOnInit SHOULD set correct data WHEN API call is successful', () => {
         // given
         const countryCode = 'ID';
-        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( countryCode );
+        const expectedAes256Secret = 'elaPvlF8F5UGvsg+xeJXX3WTrOmJ+IZYwwg0rg8fePN8KgkyBSUnG90/dRHat7IckJnD1Uk+uYppgIW/3ZmrTflUT/+W3OpkiMJ5EorK418=';
+        const expectedAcademyData = initAcademyData( expectedAes256Secret );
+        const expectedAcademmySeeMoreUrl = `https://academy.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&redirect=influencer-marketing-19`;
+        spyOn( mockPublisherAccountService, 'generateSingleSignOnKey' ).and.returnValue( Observable.of( expectedAes256Secret ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'getSummaryReport' ).and.stub();
         spyOn( underTest, 'initConditions' ).and.stub();
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( countryCode );
 
         // when
         underTest.ngOnInit();
 
         // then
+        expect( underTest.academyData ).toEqual( expectedAcademyData );
+        expect( underTest.academySeeMoreUrl ).toEqual( expectedAcademmySeeMoreUrl );
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( underTest.getSummaryReport ).toHaveBeenCalled();
+        expect( underTest.initConditions ).toHaveBeenCalled();
         expect( underTest.countryCode ).toEqual( countryCode );
     });
+
+    it( 'Method openSearch SHOULD navigate to search page WHEN called', () => {
+        // given
+        spyOn( mockRouter, 'navigate' ).and.stub();
+
+        // when
+        underTest.openSearch();
+
+        // then
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/product-search'] );
+    });
+
+    function initAcademyData( aes256Secret: string ): any {
+        const shareSponsoredAdLinkPost = new AcademyPost( 
+                'assets/images/accesstrade-academy.png',
+                `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=how-to-share-sponsored-ad-link-in-facebook-2519`,
+                'How to share sponsored ad link in Facebook?' );
+        return [shareSponsoredAdLinkPost];
+    }
 
     it( 'Method getSummaryReport SHOULD set correct summary report WHEN summary API call is successful', () => {
         // given
