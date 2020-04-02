@@ -26,17 +26,17 @@
           <div class="reward-container widget-cards bg-white row font-size-12">
             <div class="col-4 text-center">
               <span class="text-danger">{{ 'Views' | translate }}</span>
-                <h3 class="mb-0 text-danger">1000</h3>
+                <h3 class="mb-0 text-danger">{{engagementSummaryReport.views}}</h3>
               <span class="text-danger">{{ 'This month' | translate }}</span>
             </div>
             <div class="col-4 text-center">
               <span class="text-danger">{{ 'Clicks' | translate }}</span>
-                <h3 class="mb-0 text-danger">900</h3>
+                <h3 class="mb-0 text-danger">{{engagementSummaryReport.clicks}}</h3>
               <span class="text-danger">{{ 'This month' | translate }}</span>
             </div>
             <div class="col-4 text-center">
               <span class="text-success">{{ 'Sales' | translate }}</span>
-                <h3 class="mb-0 text-success">893</h3>
+                <h3 class="mb-0 text-success">{{engagementSummaryReport.sales}}</h3>
               <span class="text-success">{{ 'This month' | translate }}</span>
             </div>
           </div>
@@ -53,12 +53,12 @@
           <div class="reward-container widget-cards bg-white row font-size-12">
             <div class="col-6 text-center">
               <span class="text-danger">{{ 'Pending' | translate }}</span>
-                <h3 class="mb-0 text-danger">$ 9856</h3>
+                <h3 class="mb-0 text-danger">{{rewardSummaryReport.pending| price:countryCode}}</h3>
               <span class="text-danger">{{ 'Waiting for approval' | translate }}</span>
             </div>
             <div class="col-6 text-center">
               <span class="text-success">{{ 'Approved' | translate }}</span>
-                <h3 class="mb-0 text-success">$ 893</h3>
+                <h3 class="mb-0 text-success">{{rewardSummaryReport.approved | price:countryCode}}</h3>
               <span class="text-success">{{ 'To be paid' | translate }}</span>
             </div>
           </div>

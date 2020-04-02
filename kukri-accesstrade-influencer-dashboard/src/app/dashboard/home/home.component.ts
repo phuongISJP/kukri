@@ -1,11 +1,24 @@
 import { fadeInOutAnimation } from '../../shared/animations/index';
 import { Component, OnInit } from '@angular/core';
 import { BaseComponent } from '../../shared/components/base.component';
-import { PublisherAccountService } from '../../shared/services';
-import { AcademyPost } from '../../shared/models';
+import {
+    PublisherAccountService,
+    ReportService,
+    CountryService,
+    LocalStorageService,
+    MomentService
+} from '../../shared/services';
+import {
+    AcademyPost,
+    RewardSummaryReport,
+    EngagementSummaryReport,
+    SummaryReportConditions
+} from '../../shared/models';
 import { Router } from '@angular/router';
-
-const defaultImageUrl = 'https://contents.mediadecathlon.com/p1800842/k$6765acac865b869ed3a09c0be4f9da42/mh150-men-s-modular-mountain-trekking-pants-grey.jpg';
+import {
+    localStorageName
+} from '../../shared/constants'
+import { forkJoin } from 'rxjs/observable/forkJoin';
 
 @Component( {
     templateUrl: 'home.component.html',
@@ -26,8 +39,17 @@ export class HomeComponent extends BaseComponent implements OnInit {
     academySeeMoreUrl = '';
     shareSponsoredAdLinkPost = new AcademyPost( 'assets/images/accesstrade-academy.png', '', 'How to share sponsored ad link in Facebook?' );
     academyData = [this.shareSponsoredAdLinkPost];
+    rewardSummaryReport: RewardSummaryReport;
+    engagementSummaryReport: EngagementSummaryReport;
+    zoneId: string;
+    countryCode: string;
+    conditions: SummaryReportConditions;
 
-    constructor( private router: Router, private publisherAccountService: PublisherAccountService ) {
+    constructor( private router: Router, private publisherAccountService: PublisherAccountService,
+        private reportService: ReportService,
+        private countryService: CountryService,
+        private localStorageService: LocalStorageService,
+        private momentService: MomentService ) {
         super();
     }
 
@@ -39,9 +61,33 @@ export class HomeComponent extends BaseComponent implements OnInit {
             this.shareSponsoredAdLinkPost.link = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=how-to-share-sponsored-ad-link-in-facebook-2519`;
             this.hideLoader();
         });
+        this.initConditions();
+        this.countryCode = this.localStorageService.getStringItem( localStorageName.countryCode );
+        this.getSummaryReport();
     }
 
     public openSearch() {
         this.router.navigate( ['/dashboard/product-search'] );
+    }
+
+    initConditions() {
+        let fromDate: string = this.momentService.getMonthToday();
+        let toDate: string = this.momentService.getMonthToday();
+        this.conditions = new SummaryReportConditions( fromDate, toDate );
+    }
+
+    getSummaryReport() {
+        this.countryService.getZoneId().subscribe(
+            ( zoneId: string ) => {
+                this.zoneId = zoneId;
+                forkJoin( [this.reportService.getMonthlyEngagementReport( this.conditions, this.zoneId ), this.reportService.getRewardsSummaryReport()] )
+                    .subscribe( data => {
+                        this.engagementSummaryReport = data[0];
+                        this.rewardSummaryReport = data[1];
+                        this.hideLoader();
+                    }
+                    );
+            }
+        );
     }
 }
