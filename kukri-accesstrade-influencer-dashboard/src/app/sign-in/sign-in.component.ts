@@ -10,6 +10,7 @@ import {
 } from '../shared/constants';
 import { InfluencerUser } from '../shared/models';
 import { AuthService as AccessTradeAuthService, JwtService } from '../shared/services';
+import { take } from 'rxjs/operators';
 
 @Component( {
     selector: 'app-login',
@@ -82,7 +83,11 @@ export class SignInComponent extends BaseComponent implements OnInit {
     signOut() {
         this.isLoggedIn = false;
         this.socialUser = new SocialUser;
-        this.authService.signOut();
+        this.authService.authState.pipe(take(1)).subscribe((socialUser: SocialUser) => {
+            if ( socialUser != null ) {
+                this.authService.signOut();
+            }
+        });
         this.accessTradeAuthService.signOut();
     }
 

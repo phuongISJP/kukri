@@ -158,8 +158,25 @@ describe('SignInComponent Test', () => {
         expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
     } ));
 
-    it( 'Method signOut SHOULD remove user and call social network sign-out method WHEN called', () => {
+    it( 'Method signOut SHOULD remove user and not call social network sign-out method WHEN social network user is not sign-in', () => {
         // given
+        mockAuthService.authState = Observable.of( null );
+        spyOn( mockAuthService, 'signOut' ).and.stub();
+        spyOn( mockAccessTradeAuthService, 'signOut' ).and.stub();
+
+        // when
+        underTest.signOut();
+
+        // then
+        expect( underTest.isLoggedIn ).toBeFalsy();
+        expect( underTest.socialUser ).toEqual( new SocialUser );
+        expect( mockAuthService.signOut ).not.toHaveBeenCalled();
+        expect( mockAccessTradeAuthService.signOut ).toHaveBeenCalled();
+    } );
+
+    it( 'Method signOut SHOULD remove user and call social network sign-out method WHEN social network user is sign-in', () => {
+        // given
+        mockAuthService.authState = Observable.of( new SocialUser );
         spyOn( mockAuthService, 'signOut' ).and.stub();
         spyOn( mockAccessTradeAuthService, 'signOut' ).and.stub();
 
