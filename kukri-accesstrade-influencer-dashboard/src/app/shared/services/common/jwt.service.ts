@@ -16,15 +16,19 @@ export class JwtService {
     readonly headerBase64: string = 'eyJhbGciOiJIUzI1NiJ9';
     readonly algorithmName: string = 'HMAC';
     readonly hashName: string = subtleCrypto.digest.algorithm.sha256;
-    userUid: string;
-    secretKey: string;
-    readonly timestampApiPath: string = env.apiUrls[localStorage.getItem( localStorageName.countryCode )] + "/timestamp";
     readonly localTimestampKey: string = "theMomentOfGettingApiTimestamp";
     readonly apiTimestampKey: string = "timestampApi";
     readonly timestampCacheExpirationInSeconds: number = 3;
+    userUid: string;
+    secretKey: string;
+    timestampApiPath: string;
 
     constructor( private momentService: MomentService, private stringService: StringService, private http: HttpClient ) {
         this.loadAuthInfo();
+        const countryCode = localStorage.getItem( localStorageName.countryCode );
+        if ( countryCode ) {
+            this.setTimestampApiPath( countryCode );
+        }
     }
 
     /**
@@ -157,5 +161,9 @@ export class JwtService {
     private isCachedTimestampValid() {
         let delta: number = this.momentService.getUnixTimeInSeconds() - Number( localStorage.getItem( this.localTimestampKey ) );
         return this.timestampCacheExpirationInSeconds >= Math.abs( delta );
+    }
+    
+    setTimestampApiPath( countryCode: string) {
+        this.timestampApiPath = env.apiUrls[countryCode] + "/timestamp";
     }
 }
