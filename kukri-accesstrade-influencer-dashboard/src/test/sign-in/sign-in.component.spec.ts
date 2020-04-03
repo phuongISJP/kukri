@@ -16,31 +16,31 @@ import { Observable, of } from 'rxjs';
 
 export class MockRouter {
     navigate(): void { }
-};
+}
 
 class MockAuthService {
     authState: Observable<SocialUser> = null;
     signIn( providerId: string ): Promise<SocialUser> {
         return new Promise(() => {});
-    };
+    }
     signOut(): Promise<any> {
         return null;
-    };
+    }
 }
 
 class MockAccessTradeAuthService {
     authenticateOauth( influencerUser: InfluencerUser ): Observable<any>{
         return null;
-    };
+    }
     signOut(): void {
     }
 }
 
 class MockJwtService {
     loadAuthInfo() {
-    };
+    }
     setTimestampApiPath() {
-    };
+    }
 }
 
 class MockSiteService {
