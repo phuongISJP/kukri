@@ -8,7 +8,9 @@ import {
     AuthService as AccessTradeAuthService,
     JwtService,
     SiteService,
-    Site
+    Site,
+    countryCodes,
+    localStorageName
 } from '../../app/shared';
 import { Observable, of } from 'rxjs';
 
@@ -335,7 +337,7 @@ describe('SignInComponent Test', () => {
         expect( underTest.completeSignInAction ).not.toHaveBeenCalled();
     });
 
-    it( 'Method saveCountryCode SHOULD set timestamp API path WHEN called', () => {
+    it( 'Method saveCountryCode SHOULD work correctly  WHEN called', () => {
         // given
         spyOn( mockJwtService, 'setTimestampApiPath' ).and.stub();
 
@@ -344,5 +346,6 @@ describe('SignInComponent Test', () => {
 
         // then
         expect( mockJwtService.setTimestampApiPath ).toHaveBeenCalled();
+        expect( localStorage.getItem( localStorageName.countryCode ) ).toBe( countryCodes.malaysia );
     });
 });

@@ -16,12 +16,12 @@ export class JwtService {
     readonly headerBase64: string = 'eyJhbGciOiJIUzI1NiJ9';
     readonly algorithmName: string = 'HMAC';
     readonly hashName: string = subtleCrypto.digest.algorithm.sha256;
-    userUid: string;
-    secretKey: string;
-    timestampApiPath: string = env.apiUrls[localStorage.getItem( localStorageName.countryCode )] + "/timestamp";
     readonly localTimestampKey: string = "theMomentOfGettingApiTimestamp";
     readonly apiTimestampKey: string = "timestampApi";
     readonly timestampCacheExpirationInSeconds: number = 3;
+    userUid: string;
+    secretKey: string;
+    timestampApiPath: string;
 
     constructor( private momentService: MomentService, private stringService: StringService, private http: HttpClient ) {
         this.loadAuthInfo();
