@@ -7,7 +7,6 @@ import {
 const LOGIN_FACEBOOK_APP_ID = '985006131899879';
 let SCOPES = [
     'email',
-    'user_link',
     'public_profile'
 ];
 const LOGIN_FB_OPTIONS: LoginOpt = {
