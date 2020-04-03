@@ -59,7 +59,6 @@ export class HomeComponent extends BaseComponent implements OnInit {
             const aes256Secret = res;
             this.academySeeMoreUrl = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=influencer-marketing-19`;
             this.shareSponsoredAdLinkPost.link = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=how-to-share-sponsored-ad-link-in-facebook-2519`;
-            this.hideLoader();
         });
         this.initConditions();
         this.countryCode = this.localStorageService.getStringItem( localStorageName.countryCode );
