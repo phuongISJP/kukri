@@ -1,12 +1,10 @@
 export class Payment {
 
     public paidAmount: number;
-    public status: string;
-    public rewardApprovedMonth: string;
+    public paidMonth: string;
 
-    constructor( paidAmount: number, status: string, rewardApprovedMonth: string ) {
+    constructor( paidAmount: number, paidMonth: string ) {
         this.paidAmount = paidAmount;
-        this.status = status;
-        this.rewardApprovedMonth = rewardApprovedMonth;
+        this.paidMonth = paidMonth;
     }
 }

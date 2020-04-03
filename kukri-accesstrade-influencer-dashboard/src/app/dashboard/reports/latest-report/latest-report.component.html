@@ -55,10 +55,9 @@
             </thead>
              <tbody *ngIf="payments && payments.length > 0">
                 <tr *ngFor="let payment of payments">
-                  <td class="text-left">{{payment.rewardApprovedMonth | date: paymentDateFormat}}</td>
-                  <td class="text-right"
-                    [ngClass]="payment.status | rewardColorPipe"
-                    [innerHTML]="payment.paidAmount | price:countryCode | rewardDisplayPipe : payment.status"></td>
+                  <td class="text-left">{{payment.paidMonth | date: paymentDateFormat}}</td>
+                  <td class="text-right text-success"
+                    [innerHTML]="payment.paidAmount | price:countryCode"></td>
                 </tr>
               </tbody>
                <tbody *ngIf="!payments || payments.length == 0" >

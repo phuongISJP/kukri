@@ -57,10 +57,9 @@ export class LatestReportComponent extends BaseComponent implements OnInit {
     loadPayments(): void {
         this.showLoader();
         const toMonth = this.momentService.getMonthToday();
-        const fromMonth = this.momentService.addMonths( toMonth, 1 - this.numberOfLatestPayments, this.momentService.defaultMonthFormat );
-        this.reportService.getPayments( fromMonth, toMonth ).subscribe(
+        this.reportService.getPayments( null, toMonth, this.numberOfLatestPayments ).subscribe(
             ( reports: Payment[] ) => {
-                this.payments = reports.filter( item => item.paidAmount > 0 ).reverse();
+                this.payments = reports;
                 this.hideLoader();
             });
     }

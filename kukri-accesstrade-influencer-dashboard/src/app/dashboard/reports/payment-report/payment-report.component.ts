@@ -28,6 +28,7 @@ export class PaymentReportComponent extends BaseComponent {
     readonly paymentUnpaidStatus: string = PAYMENT_UNPAID_STATUS;
     readonly currentYear = this.momentService.getYear( this.momentService.getMoment() );
     readonly miniumValidYear = MINIUM_VALID_YEAR;
+    readonly limit: number = 12;
     selectedYear: number;
     payments: Payment[];
     constructor(
@@ -44,14 +45,11 @@ export class PaymentReportComponent extends BaseComponent {
 
     loadReport(): void {
         this.showLoader();
-        this.reportService.getPayments( `${this.selectedYear}-01`, `${this.selectedYear}-12` ).subscribe(
+        this.reportService.getPayments( `${this.selectedYear}-01`, `${this.selectedYear}-12`, this.limit ).subscribe(
             ( reports: Payment[] ) => {
-                this.payments = reports.filter( item =>
-                    item.status == this.paymentUnpaidStatus
-                    || ( item.status != this.paymentUnpaidStatus && item.paidAmount > 0 ) )
-                    .reverse();
+                this.payments = reports;
                 this.hideLoader();
-            });
+                    });
     }
 
     changeYear( delta: number ) {
