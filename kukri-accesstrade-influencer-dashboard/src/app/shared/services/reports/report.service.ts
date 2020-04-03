@@ -47,7 +47,7 @@ export class ReportService {
         return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, c => '%' + c.charCodeAt( 0 ).toString( 16 ) );
     }
     
-    getPayments(fromMonth: string, toMonth: string, limit: number): Observable<Payment[]> {
+    getPayments( fromMonth: string, toMonth: string, limit: number ): Observable<Payment[]> {
         let parameters: string[] = [`toMonth=${toMonth}`, `limit=${limit}`];
         if ( fromMonth != null ) {
             parameters.push( `fromMonth=${fromMonth}` );

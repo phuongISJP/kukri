@@ -75,36 +75,33 @@ describe( "LatestReportComponent", () => {
         expect( underTest.hideLoader ).toHaveBeenCalled();
     });
 
-    it( 'Method loadReport SHOULD set lastest payments item not contain UNPAID status WHEN called', () => {
-        // given
-        const payment1 = new Payment( 4000, 'PAID', '2020-01-21' );
-        const payment2 = new Payment( 5000, 'PAID', '2020-02-23' );
-        const payment3 = new Payment( 6000, 'PAID', '2020-03-24' );
-        const payment4 = new Payment( 0, 'UNPAID', '2020-04-25' );
-        const reports = [payment1, payment2, payment3, payment4];
-        const expectedPayments = [payment3, payment2, payment1];
-        const expectedToMonth = '2020-04';
-        const expectedFromMonth = '2020-01';
-        spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( mockMomentService, 'getMonthToday' ).and.returnValue( expectedToMonth );
-        spyOn( mockMomentService, 'addMonths' ).and.returnValue( expectedFromMonth );
-        spyOn( mockReportService, 'getPayments' ).and.returnValue( Observable.of( reports ) );
-        spyOn( underTest, 'hideLoader' ).and.stub();
-
-        // when
-        underTest.loadPayments();
-
-        // then
-        expect( mockReportService.getPayments ).toHaveBeenCalledWith( expectedFromMonth, expectedToMonth );
-        expect( underTest.payments ).not.toBeNull();
-        expect( underTest.payments.length ).toEqual( 3 );
-        expect( underTest.payments ).toEqual( expectedPayments );
-    });
-
     function initRewardReport(): RewardReport[] {
         const rewardRaw1 = new RewardReport( "2020-03-04T16:10:00+0000", "25342VAI", "35.00", "PENDING" );
         const rewardRaw2 = new RewardReport( "2020-03-04T16:10:00+0000", "25342VAI1", "40.00", "APPROVED" );
 
         return [rewardRaw1, rewardRaw2];
     }
+
+    it( 'Method loadReport SHOULD set lastest payments item WHEN called', () => {
+        // given
+        const payment1 = new Payment( 4000, '2020-01-21' );
+        const payment2 = new Payment( 5000, '2020-02-23' );
+        const payment3 = new Payment( 6000,'2020-03-24' );
+        const payment4 = new Payment( 7000, '2020-04-25' );
+        const reports = [payment1, payment2, payment3, payment4];
+        const expectedToMonth = '2020-04';
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( mockMomentService, 'getMonthToday' ).and.returnValue( expectedToMonth );
+        spyOn( mockReportService, 'getPayments' ).and.returnValue( Observable.of( reports ) )
+        spyOn( underTest, 'hideLoader' ).and.stub();
+
+        // when
+        underTest.loadPayments();
+
+        // then
+        expect( mockReportService.getPayments ).toHaveBeenCalledWith( null, expectedToMonth, 4 );
+        expect( underTest.payments ).not.toBeNull();
+        expect( underTest.payments.length ).toEqual( 4 );
+        expect( underTest.payments ).toEqual( reports );
+    });
 });

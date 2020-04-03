@@ -10,8 +10,7 @@ import {
 import { Payment } from '../../../shared/models';
 import {
     PAYMENT_DATE_FORMAT,
-    MINIUM_VALID_YEAR,
-    PAYMENT_UNPAID_STATUS
+    MINIUM_VALID_YEAR
 } from '../../../shared/constants'
 
 @Component( {
@@ -25,7 +24,6 @@ export class PaymentReportComponent extends BaseComponent {
 
     readonly countryCode: string = this.countryService.getCountryCode();
     readonly paymentDateFormat: string = PAYMENT_DATE_FORMAT;
-    readonly paymentUnpaidStatus: string = PAYMENT_UNPAID_STATUS;
     readonly currentYear = this.momentService.getYear( this.momentService.getMoment() );
     readonly miniumValidYear = MINIUM_VALID_YEAR;
     readonly limit: number = 12;
@@ -49,7 +47,7 @@ export class PaymentReportComponent extends BaseComponent {
             ( reports: Payment[] ) => {
                 this.payments = reports;
                 this.hideLoader();
-                    });
+            });
     }
 
     changeYear( delta: number ) {

@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { BaseComponent } from '../../../shared/components';
 import { ConversionReportConditions, RewardReport, Payment } from '../../../shared/models';
 import { CountryService, ReportService, MomentService } from '../../../shared/services';
-import { localStorageName, PAYMENT_DATE_FORMAT } from '../../../shared/constants';
+import { PAYMENT_DATE_FORMAT } from '../../../shared/constants';
 
 @Component( {
     selector: 'app-latest-report',
