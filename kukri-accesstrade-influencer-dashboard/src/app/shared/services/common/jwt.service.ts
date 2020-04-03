@@ -25,6 +25,10 @@ export class JwtService {
 
     constructor( private momentService: MomentService, private stringService: StringService, private http: HttpClient ) {
         this.loadAuthInfo();
+        const countryCode = localStorage.getItem( localStorageName.countryCode );
+        if ( countryCode ) {
+            this.setTimestampApiPath( countryCode );
+        }
     }
 
     /**
