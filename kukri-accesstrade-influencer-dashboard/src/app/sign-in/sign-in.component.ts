@@ -10,12 +10,7 @@ import {
     siteStatus
 } from '../shared/constants';
 import { InfluencerUser, Site } from '../shared/models';
-import {
-    AuthService as AccessTradeAuthService,
-    JwtService,
-    SiteService
-} from '../shared/services';
-import { InfluencerUser } from '../shared/models';
+import { AuthService as AccessTradeAuthService, JwtService, SiteService } from '../shared/services';
 import { take } from 'rxjs/operators';
 
 @Component( {
