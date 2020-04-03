@@ -15,6 +15,8 @@ import {
     JwtService,
     SiteService
 } from '../shared/services';
+import { InfluencerUser } from '../shared/models';
+import { take } from 'rxjs/operators';
 
 @Component( {
     selector: 'app-login',
@@ -87,7 +89,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
     signOut() {
         this.isLoggedIn = false;
         this.socialUser = new SocialUser;
-        this.authService.authState.subscribe((socialUser: SocialUser) => {
+        this.authService.authState.pipe(take(1)).subscribe((socialUser: SocialUser) => {
             if ( socialUser != null ) {
                 this.authService.signOut();
             }
