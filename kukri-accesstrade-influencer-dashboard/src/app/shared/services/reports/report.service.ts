@@ -1,7 +1,14 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService, LocalizationService, MomentService } from '../common';
-import { ConversionReportConditions, RewardReport, Payment } from '../../models';
+import {
+    RewardReport,
+    SummaryReportConditions,
+    RewardSummaryReport,
+    EngagementSummaryReport,
+    ConversionReportConditions,
+    Payment
+} from '../../models';
 import { apiParamSeparator } from '../../constants';
 
 @Injectable()
@@ -25,7 +32,19 @@ export class ReportService {
 
         return this.apiService.getData(`/v1/publishers/me/reports/conversion/grouped-by-transaction?${parameters.join( apiParamSeparator )}`);
     }
+
+    getMonthlyEngagementReport( conditions: SummaryReportConditions, zoneId: string ): Observable<EngagementSummaryReport> {
+        let parameters: string[] = [
+            `fromDate=` + this.createDateParameterForMonths( conditions.fromDate, zoneId ),
+            `toDate=` + this.createDateParameterForMonths( conditions.toDate, zoneId, 1 )
+        ];
+        return this.apiService.getData( `/v1/publishers/me/reports/summary/engagement?${parameters.join( apiParamSeparator )}` );
+    }
     
+    getRewardsSummaryReport(): Observable<RewardSummaryReport> {
+        return this.apiService.getData( `/v1/publishers/me/reports/summary/reward` );
+    }
+
     /**
      * Returns date parameter for day.
      * @param {string} date - the raw date.
@@ -38,6 +57,18 @@ export class ReportService {
         return this.encodeURIComponent( dateTime.format() );
     }
 
+    /**
+     * Returns date parameter for month.
+     * @param {string} date - the raw date.
+     * @param {string} zoneId of publisher's country.
+     * @param {number} numberOfMonths - number of months need to be added.
+     * @return encoded date with timezone
+     */
+    createDateParameterForMonths( date: string, zoneId: string, numberOfMonths: number = 0 ) {
+        const dateTime = this.momentService.addMonthsWithTimezone( date, zoneId, numberOfMonths );
+        return this.encodeURIComponent( dateTime.format() );
+    }
+ 
     /**
      * Returns encoded string.
      * @param {string} str - the string to encode
