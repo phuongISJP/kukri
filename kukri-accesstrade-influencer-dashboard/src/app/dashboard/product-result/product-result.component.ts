@@ -3,13 +3,10 @@ import { ActivatedRoute, Router, Scroll } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import { ProductSummary } from '../../shared/models/product-result';
-import { LocalStorageService } from '../../shared/services/common';
-import { ProductService } from '../../shared/services/product/product.service';
+import { LocalStorageService, ProductService } from '../../shared/services';
 import { filter } from 'rxjs/operators';
+import { localStorageName } from '../../shared/constants';
 
-const lowToHigh = 'ti-arrow-up-after';
-const highToLow = 'ti-arrow-down-after';
-const defaultImageUrl = 'https://contents.mediadecathlon.com/p431620/k$d605f51ea0aec445128f0b620372afd4/ao-thun-ngan-tay-leo-nui-da-ngoai-techfresh-50-cho-nam-xam-sam.jpg?&amp;f=800x800';
 const maxRecordPerPage = 20;
 const maxNumberOfDocuments = 500;
 
@@ -18,18 +15,14 @@ const maxNumberOfDocuments = 500;
     templateUrl: './product-result.component.html',
     styleUrls: ['./product-result.component.css', '../product-search/search-box.css', '../product/product.component.css'],
     animations: [fadeInOutAnimation],
-    host: { '[@fadeInOutAnimation]': '' },
-    providers: [LocalStorageService, ProductService]
+    host: { '[@fadeInOutAnimation]': '' }
 })
 export class ProductResultComponent implements OnInit {
 
     products = [];
-    selectedSortKey: string;
 
     siteId: string =  '';
     startIndex: number = 0;
-    sortKey: string = 'rewards.price';
-    sortOrder: string = 'desc';
     keyword: string = '';
 
     isSearching: boolean = false;
@@ -39,7 +32,7 @@ export class ProductResultComponent implements OnInit {
     constructor( private route: ActivatedRoute, private location: Location,
             private localStorageService: LocalStorageService,
             private productService: ProductService, private router: Router) {
-        this.siteId = this.localStorageService.getStringItem( 'currentSiteId' );
+        this.siteId = this.localStorageService.getStringItem( localStorageName.currentSiteId );
     }
 
     ngOnInit() {

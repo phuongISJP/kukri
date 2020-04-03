@@ -46,13 +46,19 @@
                 src="{{ product.imageUrl }}"
                 missingImageResolver
                 alt="Card image cap">
-              </a>
+            </a>
           </div>
         </div>
         <div class="text-left">
-          <div class="product-name">{{product.name | truncatePipe : 10}}</div>
-          <div class="product-price-reward">{{product.price | price: product.countryCode}}</div>
-          <div *ngFor="let reward of product.rewards" class="text-danger product-price-reward">{{reward.price | currency: product.currencyCode}} Reward <span *ngIf="reward.rate">({{reward.rate | percent}})</span></div>
+          <div class="product-name">
+            <a [routerLink]="['/dashboard/product/', product.campaignId + '_' + product.id]" target='_blank'>{{product.name | truncatePipe : 10}}</a>
+          </div>
+          <div class="product-price-reward">
+            <a [routerLink]="['/dashboard/product/', product.campaignId + '_' + product.id]" target='_blank'>{{product.price | price: product.countryCode}}</a>
+          </div>
+          <div *ngFor="let reward of product.rewards" class="text-danger product-price-reward">
+            <a [routerLink]="['/dashboard/product/', product.campaignId + '_' + product.id]" target='_blank'>{{reward.price | currency: product.currencyCode}} Reward <span *ngIf="reward.rate">({{reward.rate | percent}})</span></a>
+          </div>
         </div>
       </div>
     </div>

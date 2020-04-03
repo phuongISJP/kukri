@@ -2,11 +2,9 @@ import { TestBed, inject } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { Location } from '@angular/common';
-import { ProductResultComponent } from '../../app/dashboard/product-result/product-result.component';
-import { ProductService } from '../../app/shared/services/product/product.service';
-import { LocalStorageService } from '../../app/shared/services/common';
-import { ProductSummary } from '../../app/shared/models/product-result';
-import { RewardDetails } from '../../app/shared/models/product/reward-details.model';
+import { ProductResultComponent } from '../../../app/dashboard/product-result/product-result.component';
+import { LocalStorageService, ProductService } from '../../../app/shared/services';
+import { ProductSummary, RewardDetails } from '../../../app/shared/models';
 
 class MockActivatedRoute {
     queryParams: Observable<Params> = null;
@@ -100,9 +98,9 @@ describe( 'ProductResultComponent', () => {
 
     it( 'Method getProductSummaries SHOULD set correct product summary WHEN API call is successful', () => {
         // given
-        let productSummary1: ProductSummary;
-        let productSummary2: ProductSummary;
-        let productSummary3: ProductSummary;
+        const productSummary1: ProductSummary = new ProductSummary();
+        const productSummary2: ProductSummary = new ProductSummary();
+        const productSummary3: ProductSummary = new ProductSummary();
         const productSummary = [productSummary1, productSummary2, productSummary3];
         spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( productSummary ) );
 
