@@ -164,8 +164,10 @@ describe('SignInComponent Test', () => {
     it( 'Method signOut SHOULD remove user and not call social network sign-out method WHEN social network user is not sign-in', () => {
         // given
         mockAuthService.authState = Observable.of( null );
+        spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockAuthService, 'signOut' ).and.stub();
         spyOn( mockAccessTradeAuthService, 'signOut' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
         underTest.signOut();
@@ -175,13 +177,17 @@ describe('SignInComponent Test', () => {
         expect( underTest.socialUser ).toEqual( new SocialUser );
         expect( mockAuthService.signOut ).not.toHaveBeenCalled();
         expect( mockAccessTradeAuthService.signOut ).toHaveBeenCalled();
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
     } );
 
     it( 'Method signOut SHOULD remove user and call social network sign-out method WHEN social network user is sign-in', () => {
         // given
         mockAuthService.authState = Observable.of( new SocialUser );
+        spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockAuthService, 'signOut' ).and.stub();
         spyOn( mockAccessTradeAuthService, 'signOut' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
         underTest.signOut();
@@ -191,6 +197,8 @@ describe('SignInComponent Test', () => {
         expect( underTest.socialUser ).toEqual( new SocialUser );
         expect( mockAuthService.signOut ).toHaveBeenCalled();
         expect( mockAccessTradeAuthService.signOut ).toHaveBeenCalled();
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
     } );
 
     it( 'Method createFacebookUser SHOULD return correct influencer user WHEN called', () => {
