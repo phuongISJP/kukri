@@ -198,7 +198,7 @@ describe( 'Test DashboardComponent: ', () => {
     it( 'Method generateAcademyAndInpageLink SHOULD set correct data WHEN API call is successful', () => {
         // given
         const expectedAes256Secret = 'elaPvlF8F5UGvsg+xeJXX3WTrOmJ+IZYwwg0rg8fePN8KgkyBSUnG90/dRHat7IckJnD1Uk+uYppgIW/3ZmrTflUT/+W3OpkiMJ5EorK418=';
-        const expectedShareSponsoredAdLink = `https://academy.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&redirect=how-to-share-sponsored-ad-link-in-facebook-2519`;
+        const expectedCoursesLink = `https://academy.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&redirect=courses`;
         const expectedinpageLink = `https://inpage.es/autologin.php?secret=${expectedAes256Secret}`;
         spyOn( mockPublisherAccountService, 'generateSingleSignOnKey' ).and.returnValue( Observable.of( expectedAes256Secret ) );
 
@@ -206,7 +206,7 @@ describe( 'Test DashboardComponent: ', () => {
         underTest.generateAcademyAndInpageLink();
 
         // then
-        expect( underTest.shareSponsoredAdLink ).toEqual( expectedShareSponsoredAdLink );
+        expect( underTest.coursesLink ).toEqual( expectedCoursesLink );
         expect( underTest.inpageLink ).toEqual( expectedinpageLink );
     });
 } );
