@@ -80,7 +80,7 @@ describe( 'PaymentReportComponent', () => {
         expect( underTest.payments ).toEqual( reports );
     });
 
-    it( 'Method changeYear SHOULD call loadReport WHEN click year has previous year', () => {
+    it( 'Method changeYear SHOULD call loadReport WHEN called', () => {
         // given
         const delta = -1;
         underTest.selectedYear = 2020;
@@ -92,48 +92,6 @@ describe( 'PaymentReportComponent', () => {
 
         // then
         expect( underTest.loadReport ).toHaveBeenCalled();
-    });
-
-    it( 'Method changeYear SHOULD call loadReport WHEN click year has next year ', () => {
-        // given
-        const delta = 1;
-        underTest.selectedYear = 2020;
-        spyOn( underTest, 'hasNextTime' ).and.returnValue( true );
-        spyOn( underTest, 'loadReport' ).and.stub();
-
-        // when
-        underTest.changeYear( delta );
-
-        // then
-        expect( underTest.loadReport ).toHaveBeenCalled();
-    });
-
-    it( 'Method changeYear SHOULD not call loadReport WHEN click year has not previous year ', () => {
-        // given
-        const delta = -1;
-        underTest.selectedYear = 2020;
-        spyOn( underTest, 'hasPreviousTime' ).and.returnValue( false );
-        spyOn( underTest, 'loadReport' ).and.callThrough();
-
-        // when
-        underTest.changeYear( delta );
-
-        // then
-        expect( underTest.loadReport ).not.toHaveBeenCalled();
-    });
-
-    it( 'Method changeYear SHOULD not call loadReport WHEN click year has not next year ', () => {
-        // given
-        const delta = 1;
-        underTest.selectedYear = 2020;
-        spyOn( underTest, 'hasNextTime' ).and.returnValue( false );
-        spyOn( underTest, 'loadReport' ).and.callThrough();
-
-        // when
-        underTest.changeYear( delta );
-
-        // then
-        expect( underTest.loadReport ).not.toHaveBeenCalled();
     });
 
     it( 'Method hasPreviousTime SHOULD return true WHEN click time in range time', () => {
@@ -160,7 +118,7 @@ describe( 'PaymentReportComponent', () => {
         expect( actual ).toBe( false );
     });
 
-    it( 'Method hasNextTime SHOULD return trueWHEN click time in range time', () => {
+    it( 'Method hasNextTime SHOULD return true WHEN click time in range time', () => {
         // given
         const delta = -1;
         underTest.selectedYear = underTest.currentYear + delta ;
@@ -172,7 +130,7 @@ describe( 'PaymentReportComponent', () => {
         expect( actual ).toBe( true );
     });
 
-    it( 'Method hasNextTime SHOULD return false WHE click time out of range time', () => {
+    it( 'Method hasNextTime SHOULD return false WHEN click time out of range time', () => {
         // given
         const delta = 1;
         underTest.selectedYear = underTest.currentYear + delta ;
