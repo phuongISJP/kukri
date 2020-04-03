@@ -18,7 +18,7 @@ export class JwtService {
     readonly hashName: string = subtleCrypto.digest.algorithm.sha256;
     userUid: string;
     secretKey: string;
-    readonly timestampApiPath: string = env.apiUrls[localStorage.getItem( localStorageName.countryCode )] + "/timestamp";
+    timestampApiPath: string = env.apiUrls[localStorage.getItem( localStorageName.countryCode )] + "/timestamp";
     readonly localTimestampKey: string = "theMomentOfGettingApiTimestamp";
     readonly apiTimestampKey: string = "timestampApi";
     readonly timestampCacheExpirationInSeconds: number = 3;
@@ -157,5 +157,9 @@ export class JwtService {
     private isCachedTimestampValid() {
         let delta: number = this.momentService.getUnixTimeInSeconds() - Number( localStorage.getItem( this.localTimestampKey ) );
         return this.timestampCacheExpirationInSeconds >= Math.abs( delta );
+    }
+    
+    setTimestampApiPath( countryCode: string) {
+        this.timestampApiPath = env.apiUrls[countryCode] + "/timestamp";
     }
 }

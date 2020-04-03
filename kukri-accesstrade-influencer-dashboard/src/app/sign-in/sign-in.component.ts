@@ -37,7 +37,6 @@ export class SignInComponent extends BaseComponent implements OnInit {
         items: 1,
         dots: false
     };
-
     constructor( private authService: AuthService,
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
@@ -53,6 +52,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     saveCountryCode() {
         localStorage.setItem( localStorageName.countryCode, countryCodes.malaysia );
+        this.jwtService.setTimestampApiPath( countryCodes.malaysia );
     }
 
     signInWithFacebook() {

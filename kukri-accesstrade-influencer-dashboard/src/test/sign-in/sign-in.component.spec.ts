@@ -36,7 +36,9 @@ class MockAccessTradeAuthService {
 
 class MockJwtService {
     loadAuthInfo() {
-    }
+    };
+    setTimestampApiPath() {
+    };
 }
 
 class MockSiteService {
@@ -331,5 +333,16 @@ describe('SignInComponent Test', () => {
         // then
         expect( mockSiteService.setCurrentSiteId ).not.toHaveBeenCalled();
         expect( underTest.completeSignInAction ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method saveCountryCode SHOULD set timestamp API path WHEN called', () => {
+        // given
+        spyOn( mockJwtService, 'setTimestampApiPath' ).and.stub();
+
+        // when
+        underTest.saveCountryCode();
+
+        // then
+        expect( mockJwtService.setTimestampApiPath ).toHaveBeenCalled();
     });
 });
