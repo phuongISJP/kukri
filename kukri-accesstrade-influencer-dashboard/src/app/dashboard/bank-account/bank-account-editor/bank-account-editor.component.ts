@@ -11,8 +11,7 @@ import { forkJoin } from 'rxjs/observable/forkJoin';
     templateUrl: 'bank-account-editor.component.html',
     styleUrls: ['./bank-account-editor.component.css', '../bank-account.component.css'],
     animations: [slideInOutAnimation],
-    host: { '[@slideInOutAnimation]': '', },
-    providers: [BankAccountService]
+    host: { '[@slideInOutAnimation]': '', }
 })
 
 export class BankAccountEditorComponent extends BaseComponent {

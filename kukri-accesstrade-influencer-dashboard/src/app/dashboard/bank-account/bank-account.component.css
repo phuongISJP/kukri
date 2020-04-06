@@ -1,5 +1,5 @@
 .bank-account-side-form {
-  background-color: #f7f7f9;
+  background-color: var(--color-light-grey);
   width: 100%;
 }
 

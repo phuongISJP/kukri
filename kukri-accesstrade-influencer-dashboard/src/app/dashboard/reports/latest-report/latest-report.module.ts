@@ -1,15 +1,15 @@
 import { NgModule } from '@angular/core';
 import { BaseModule } from '../../../shared/modules';
 import { FormsModule } from '@angular/forms';
-import { LastestReportComponent } from './lastest-report.component';
+import { LatestReportComponent } from './latest-report.component';
 
 @NgModule( {
     imports: [
         BaseModule,
         FormsModule,
     ],
-    declarations: [LastestReportComponent],
-    exports: [LastestReportComponent]
+    declarations: [LatestReportComponent],
+    exports: [LatestReportComponent]
 })
 
-export class LastestReportModule { }
+export class LatestReportModule { }

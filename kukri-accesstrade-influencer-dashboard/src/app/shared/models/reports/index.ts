@@ -1,1 +1,2 @@
-export * from './reward-report.model';
+export * from './conversion-report';
+export * from './summary-report';

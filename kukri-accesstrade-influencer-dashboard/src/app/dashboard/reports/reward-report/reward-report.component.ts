@@ -1,105 +1,106 @@
-import { slideInOutAnimation } from '../../../shared/animations/index';
+import { slideInOutAnimation } from '../../../shared/animations';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { BaseComponent } from '../../../shared/components';
 import {
-    RewardReport
+    RewardReport,
+    ConversionReportConditions
 } from '../../../shared/models';
 import {
-    MomentService
+    MomentService,
+    CountryService,
+    ReportService
 } from '../../../shared/services';
+import { MINIUM_VALID_YEAR_AND_MONTH } from '../../../shared/constants';
 
 
 @Component( {
     selector: 'app-reward-report',
     templateUrl: './reward-report.component.html',
-    styleUrls: ['./reward-report.component.css', '../reports.component.css'],
+    styleUrls: ['../reports.component.css', './reward-report.component.css'],
     animations: [slideInOutAnimation],
     host: { '[@slideInOutAnimation]': '', }
 })
 
-export class RewardReportComponent {
+export class RewardReportComponent extends BaseComponent implements OnInit {
 
-    currentReport: RewardReport[] = [];
-    sum = 20;
-    throttle = 50;
-    scrollDistance = 1;
-    scrollUpDistance = 2;
-    previousTime: string;
-    nextTime: string;
+    readonly limit: number = 20;
+    readonly miniumValidYearAndMonth = MINIUM_VALID_YEAR_AND_MONTH;
+    readonly firstDateOfThisMonth: string = this.momentService.getStartDateOfThisMonth();
+
+    zoneId: string;
+    countryCode: string;
     currentTime: string;
-    timeChange: number = 0;
 
-    myArray: RewardReport[] = [
-        new RewardReport( this.formatToMonth(), 'Transaction Id 1', '$1', 'paid' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 2', '$200.00', 'rejected' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 3', '$300.00', 'pending' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 4', '$400.00', 'rejected' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 5', '$500.00', '' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 6', '$600.00', '' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 7', '$700.00', 'approved' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 8', '$800.00', 'pending' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 9', '$900.00', 'pending' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 10', '$1000.00', 'processing' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 11', '$100.00', 'pending' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 12', '$200.00', 'paid' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 13', '$300.00', 'pending' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 14', '$400.00', 'paid' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 15', '$500.00', 'paid' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 16', '$600.00', 'pending' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 17', '$700.00', 'processing' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 18', '$800.00', 'approved' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 19', '$900.00', 'pending' ),
-        new RewardReport( this.formatToMonth(), 'Transaction Id 20', '$100.00', 'pending' )];
+    rewardReports: RewardReport[] = [];
 
-
-    public constructor(private router: Router, private momentService: MomentService ) {
+    public constructor(
+        private router: Router,
+        private countryService: CountryService,
+        private momentService: MomentService,
+        private reportService: ReportService ) {
+        super();
     }
 
     ngOnInit() {
-        this.loadReport();
+        this.countryCode = this.countryService.getCountryCode();
+        this.loadReportData();
     }
 
-    getReportData(): RewardReport[] {
-        return this.myArray;
+    loadReportData() {
+        this.showLoader();
+        this.currentTime = this.firstDateOfThisMonth;
+        this.countryService.getZoneId().subscribe(
+            ( zoneId: string ) => {
+                this.zoneId = zoneId;
+                this.initializeData();
+            });
     }
 
-    formatToMonth() {
-        return this.momentService.formatMonth( this.momentService.getMoment(), this.momentService.longMonthFormat );
+    initializeData() {
+        this.rewardReports = [];
+        this.loadRewardData();
     }
 
-    addItems( startIndex, endIndex, _method ) {
-        for ( let i = 0; i < this.sum; ++i ) {
-            this.currentReport[i] = new RewardReport( this.formatToMonth(), 'Transaction Id' + i, '$' + i, 'paid' );
-        }
-    }
-
-    appendItems( startIndex, endIndex ) {
-        this.addItems( startIndex, endIndex, 'push' );
+    loadRewardData() {
+        const conditions = new ConversionReportConditions( this.currentTime, this.getNextTime(), this.limit, this.rewardReports.length );
+        this.reportService.getConversionGroupedByTransactionReport( conditions, this.zoneId ).subscribe(
+            ( rewardReports: RewardReport[] ) => {
+                this.rewardReports = this.rewardReports.concat( rewardReports );
+                this.hideLoader();
+            }
+        );
     }
 
     onScrollDown() {
-        console.log( 'scrolled down!!' );
-        if ( this.sum < 100 ) {
-            const start = this.sum;
-            this.sum += 20;
-            this.appendItems( start, this.sum );
+        if ( this.hasMoreRecord() ) {
+            this.loadRewardData();
         }
     }
 
-    getChangePreviousTime() {
-        this.timeChange += 1;
-        this.loadReport();
+    hasMoreRecord(): boolean {
+        return this.rewardReports.length % this.limit == 0;
     }
 
-    getChangeNextTime() {
-        this.timeChange -= 1;
-        this.loadReport();
+    changePeriodTime( delta: number ) {
+        this.showLoader();
+        this.currentTime = this.momentService.addMonths( this.currentTime, delta );
+        this.initializeData();
     }
 
-    loadReport(): void {
-        this.currentReport = this.getReportData();
-        this.currentTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange ), this.momentService.longMonthFormat );
-        this.previousTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange + 1 ), this.momentService.longMonthFormat );
-        this.nextTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange - 1 ), this.momentService.longMonthFormat );
+    getNextTime(): string {
+        return this.momentService.addMonths( this.currentTime, 1 );
+    }
+
+    getPreviousTime(): string {
+        return this.momentService.addMonths( this.currentTime, -1 );
+    }
+
+    get hasPreviousTime(): boolean {
+        return this.getPreviousTime() >= this.miniumValidYearAndMonth;
+    }
+
+    get hasNextTime(): boolean {
+        return this.getNextTime() <= this.firstDateOfThisMonth;
     }
 }

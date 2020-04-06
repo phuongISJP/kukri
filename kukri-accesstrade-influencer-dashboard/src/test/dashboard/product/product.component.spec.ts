@@ -1,13 +1,15 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
-import { ProductComponent } from '../../app/dashboard/product/product.component';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { Location } from '@angular/common';
-import { ProductService } from '../../app/shared/services/product/product.service';
-import { CampaignService } from '../../app/shared/services/campaign/campaign.service';
-import { LocalStorageService } from '../../app/shared/services/common';
-import { ProductDetails } from '../../app/shared/models/product-details.model';
-import { RewardDetails } from '../../app/shared/models/reward-details.model';
+import { 
+    ProductComponent,
+    ProductService,
+    CampaignService,
+    ProductDetails,
+    RewardDetails,
+    SiteService
+} from '../../../app';
 
 class MockLocation {
     back(): void { }
@@ -25,10 +27,6 @@ class MockCampaignService {
     applyCampaigns(): Observable<boolean> { return null };
 };
 
-class MockLocalStorageService {
-    getStringItem(): string { return null };
-};
-
 class MockActivatedRoute {
     params: Observable<Params> = null;
 };
@@ -38,6 +36,11 @@ class MockResponse {
         this.productDetails = productDetails;
     }
 };
+
+class MockSiteService {
+    getCurrentSiteId(): string { return null };
+};
+
 describe( 'ProductComponent', () => {
     let underTest: ProductComponent;
     const mockLocation = new MockLocation();
@@ -45,7 +48,7 @@ describe( 'ProductComponent', () => {
     let mockActivatedRoute = new MockActivatedRoute();
     const mockProductService = new MockProductService();
     const mockCampaignService = new MockCampaignService();
-    const mockLocalStorageService = new MockLocalStorageService();
+    const mockSiteService = new MockSiteService();
     beforeEach(() => {
         mockActivatedRoute = {
             'params': Observable.from( [{ 'productId': '1' }] )
@@ -61,19 +64,19 @@ describe( 'ProductComponent', () => {
                 { provide: ProductService, useValue: mockProductService },
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: Router, useValue: mockRouter },
-                { provide: LocalStorageService, useValue: mockLocalStorageService }
+                { provide: SiteService, useValue: mockSiteService }
             ]
         });
     });
 
-    beforeEach( inject( [ActivatedRoute, Location, ProductService, CampaignService, Router, LocalStorageService],
+    beforeEach( inject( [ActivatedRoute, Location, ProductService, CampaignService, Router, SiteService],
         ( route: ActivatedRoute,
             location: Location,
             productService: ProductService,
             campaignService: CampaignService,
             router: Router,
-            localStorageService: LocalStorageService ) => {
-            underTest = new ProductComponent( route, location, productService, campaignService, router, localStorageService );
+            siteService: SiteService ) => {
+            underTest = new ProductComponent( route, location, productService, campaignService, router, siteService );
         }) );
 
     it( 'Method ngOnInit SHOULD set correct product details WHEN API call is successful', () => {
@@ -88,7 +91,7 @@ describe( 'ProductComponent', () => {
 
         const expectedResponse = new MockResponse( expectedProductDetails );
         const siteId = 2;
-        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( siteId );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         spyOn( mockProductService, 'findProductDetails' ).and.returnValue( Observable.of( expectedProductDetails ) );
 
         // when

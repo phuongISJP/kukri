@@ -1,16 +1,11 @@
 import { slideInOutAnimation } from '../../shared/animations/index';
 import { Component, OnInit, ViewChild, ElementRef  } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Observable } from 'rxjs';
-import { filter, map, switchMap } from 'rxjs/operators';
 import { Location } from '@angular/common';
-import { ProductService } from '../../shared/services/product/product.service';
-import { CampaignService } from '../../shared/services/campaign/campaign.service';
-import { ProductDetails } from '../../shared/models/product-details.model';
-import { RewardDetails } from '../../shared/models/reward-details.model';
-import { LocalStorageService } from '../../shared/services/common';
+import { ProductService, CampaignService, SiteService } from '../../shared/services';
+import { ProductDetails } from '../../shared/models';
 import { Router } from '@angular/router';
-import { BaseComponent } from '../../shared/components/base.component'
+import { BaseComponent } from '../../shared/components/base.component';
 
 @Component( {
     selector: 'app-product',
@@ -18,19 +13,20 @@ import { BaseComponent } from '../../shared/components/base.component'
     styleUrls: ['./product.component.css'],
     animations: [slideInOutAnimation],
     host: { '[@slideInOutAnimation]': '' },
-    providers: [ProductService, CampaignService, LocalStorageService]
 })
 export class ProductComponent extends BaseComponent implements OnInit {
     @ViewChild("shareFaceBookButton", {static:true}) shareFaceBookButton: ElementRef;
     productDetails: ProductDetails;
     siteId: string =  '';
     productId: string = '';
-    constructor( private route: ActivatedRoute, private location: Location
-                , private productService: ProductService
-                , private campaignService: CampaignService
-                , private router: Router, private localStorageService: LocalStorageService) {
+    constructor( private route: ActivatedRoute,
+        private location: Location,
+        private productService: ProductService,
+        private campaignService: CampaignService,
+        private router: Router,
+        private siteService: SiteService ) {
         super();
-        this.siteId = this.localStorageService.getStringItem('currentSiteId');
+        this.siteId = this.siteService.getCurrentSiteId();
     }
 
     ngOnInit() {
