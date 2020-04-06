@@ -10,7 +10,7 @@ import {
 import { Payment } from '../../../shared/models';
 import {
     PAYMENT_DATE_FORMAT,
-    MINIUM_VALID_YEAR
+    MINIMUM_VALID_YEAR
 } from '../../../shared/constants'
 
 @Component( {
@@ -25,7 +25,7 @@ export class PaymentReportComponent extends BaseComponent {
     readonly countryCode: string = this.countryService.getCountryCode();
     readonly paymentDateFormat: string = PAYMENT_DATE_FORMAT;
     readonly currentYear = this.momentService.getYear( this.momentService.getMoment() );
-    readonly miniumValidYear = MINIUM_VALID_YEAR;
+    readonly minimumValidYear = MINIMUM_VALID_YEAR;
     readonly limit: number = 12;
     selectedYear: number;
     payments: Payment[];
@@ -57,7 +57,7 @@ export class PaymentReportComponent extends BaseComponent {
     }
 
     hasPreviousTime(): boolean {
-        return this.selectedYear > this.miniumValidYear;
+        return this.selectedYear > this.minimumValidYear;
     }
 
     hasNextTime(): boolean {

@@ -97,7 +97,7 @@ describe( 'PaymentReportComponent', () => {
     it( 'Method hasPreviousTime SHOULD return true WHEN click time in range time', () => {
         // given
         const delta = 1;
-        underTest.selectedYear = underTest.miniumValidYear + delta ;
+        underTest.selectedYear = underTest.minimumValidYear + delta ;
 
         // when
         const actual = underTest.hasPreviousTime();
@@ -109,7 +109,7 @@ describe( 'PaymentReportComponent', () => {
     it( 'Method hasPreviousTime SHOULD return flse WHEN click time out of range time', () => {
         // given
         const delta = -1;
-        underTest.selectedYear = underTest.miniumValidYear + delta ;
+        underTest.selectedYear = underTest.minimumValidYear + delta ;
 
         // when
         const actual = underTest.hasPreviousTime();
