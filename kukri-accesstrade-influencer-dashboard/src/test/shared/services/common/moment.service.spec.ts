@@ -476,4 +476,28 @@ describe( "MomentService Test", () => {
         expect( actual ).toBe( expected );
     });
 
+    it( "Method getMonthsOfSelectedYear SHOULD return all months of year WHEN selected year is current year", () => {
+        // given
+        const selectedYear = 2017;
+        const expected = ['2017-12', '2017-11', '2017-10', '2017-09', '2017-08', '2017-07',
+            '2017-06', '2017-05', '2017-04', '2017-03', '2017-02', '2017-01'];
+
+        // when
+        const actual = underTest.getMonthsOfSelectedYear( selectedYear );
+
+        // then
+        expect( actual ).toEqual( expected );
+    });
+
+    it( "Method getMonthsOfSelectedYear SHOULD return period of current month in year WHEN selected year is not current year", () => {
+        // given
+        const selectedYear = 2018;
+        const expected = ['2018-08', '2018-07', '2018-06', '2018-05', '2018-04', '2018-03', '2018-02', '2018-01'];
+
+        // when
+        const actual = underTest.getMonthsOfSelectedYear( selectedYear );
+
+        // then
+        expect( actual ).toEqual( expected );
+    });
 });

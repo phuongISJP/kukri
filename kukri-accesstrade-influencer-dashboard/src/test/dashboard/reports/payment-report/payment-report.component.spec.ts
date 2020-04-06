@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { 
+import {
     PaymentReportComponent,
     ReportService,
     MomentService,
@@ -103,7 +103,7 @@ describe( 'PaymentReportComponent', () => {
     it( 'Method hasPreviousTime SHOULD return true WHEN click time in range time', () => {
         // given
         const delta = 1;
-        underTest.selectedYear = underTest.minimumValidYear + delta ;
+        underTest.selectedYear = underTest.minimumValidYear + delta;
 
         // when
         const actual = underTest.hasPreviousTime();
@@ -115,7 +115,7 @@ describe( 'PaymentReportComponent', () => {
     it( 'Method hasPreviousTime SHOULD return flse WHEN click time out of range time', () => {
         // given
         const delta = -1;
-        underTest.selectedYear = underTest.minimumValidYear + delta ;
+        underTest.selectedYear = underTest.minimumValidYear + delta;
 
         // when
         const actual = underTest.hasPreviousTime();
@@ -127,7 +127,7 @@ describe( 'PaymentReportComponent', () => {
     it( 'Method hasNextTime SHOULD return true WHEN click time in range time', () => {
         // given
         const delta = -1;
-        underTest.selectedYear = underTest.currentYear + delta ;
+        underTest.selectedYear = underTest.currentYear + delta;
 
         // when
         const actual = underTest.hasNextTime();
@@ -139,12 +139,40 @@ describe( 'PaymentReportComponent', () => {
     it( 'Method hasNextTime SHOULD return false WHEN click time out of range time', () => {
         // given
         const delta = 1;
-        underTest.selectedYear = underTest.currentYear + delta ;
+        underTest.selectedYear = underTest.currentYear + delta;
 
         // when
         const actual = underTest.hasNextTime();
 
         // then
         expect( actual ).toBe( false );
+    });
+
+    it( 'Method findPaidAmountBy SHOULD return paidAmount WHEN payment month is paid', () => {
+        // given
+        const payment1 = new Payment( '2020-02', 2000 );
+        const payment2 = new Payment( '2020-03', 3000 );
+        const month = '2020-03'
+        const reports = [payment1, payment2];
+
+        // when
+        const actual = underTest.findPaidAmountBy( reports, month )
+
+        // then
+        expect( actual ).toEqual( 3000 );
+    });
+
+    it( 'Method findPaidAmountBy SHOULD return 0 WHEN payment month is not paid', () => {
+        // given
+        const payment1 = new Payment( '2020-02', 2000 );
+        const payment2 = new Payment( '2020-03', 3000 );
+        const month = '2020-04'
+        const reports = [payment1, payment2];
+
+        // when
+        const actual = underTest.findPaidAmountBy( reports, month )
+
+        // then
+        expect( actual ).toEqual( 0 );
     });
 });

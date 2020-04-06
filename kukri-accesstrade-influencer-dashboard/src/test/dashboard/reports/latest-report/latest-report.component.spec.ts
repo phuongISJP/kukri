@@ -84,8 +84,8 @@ describe( "LatestReportComponent", () => {
 
     it( 'Method loadReport SHOULD set lastest payments item WHEN called', () => {
         // given
-        const payment1 = new Payment(  '2020-01', 4000 );
-        const payment2 = new Payment(  '2020-02', 5000 );
+        const payment1 = new Payment( '2020-01', 4000 );
+        const payment2 = new Payment( '2020-02', 5000 );
         const payment3 = new Payment( '2020-03', 6000 );
         const payment4 = new Payment( '2020-04', 7000 );
         const reports = [payment1, payment2, payment3, payment4];
