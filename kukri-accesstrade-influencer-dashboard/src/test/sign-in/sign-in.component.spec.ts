@@ -96,7 +96,6 @@ describe('SignInComponent Test', () => {
         expect( underTest.saveCountryCode ).toHaveBeenCalled();
     } );
 
-
     it( 'Method signInWithFacebook SHOULD call with fb base information and move page WHEN fb and accesstrade singIn success', fakeAsync(() => {
         // given
         const socialUser = new SocialUser();
@@ -218,6 +217,9 @@ describe('SignInComponent Test', () => {
         underTest.socialUser.lastName = "LastName";
         underTest.socialUser.email = "test@test.com";
         underTest.socialUser.photoUrl = "profilePictureUrl";
+        underTest.socialUser.name = "firstName MiddleName LastName";
+        const middleName = "MiddleName";
+        spyOn( underTest, 'getMiddleNameFromName' ).and.returnValue( middleName );
 
         // when
         const actual = underTest.createFacebookUser();
@@ -231,6 +233,7 @@ describe('SignInComponent Test', () => {
         expect( actual.lastName ).toEqual( underTest.socialUser.lastName );
         expect( actual.email ).toEqual( underTest.socialUser.email );
         expect( actual.profilePictureUrl ).toEqual( underTest.socialUser.photoUrl );
+        expect( actual.middleName ).toEqual( middleName );
     });
 
     it( 'Method termsOfServiceUrl SHOULD return correct URL WHEN called', () => {
@@ -348,4 +351,34 @@ describe('SignInComponent Test', () => {
         expect( mockJwtService.setTimestampApiPath ).toHaveBeenCalled();
         expect( localStorage.getItem( localStorageName.countryCode ) ).toBe( countryCodes.malaysia );
     });
+
+    it( 'Method getMiddleNameFromName SHOULD return middle name WHEN middle name exist', () => {
+        // given
+        underTest.socialUser = new SocialUser();
+        underTest.socialUser.firstName = "firstName";
+        underTest.socialUser.lastName = "lastName";
+        underTest.socialUser.name = "firstName middle name lastName";
+        const middleName = "middle name";
+
+        // when
+        const actual = underTest.getMiddleNameFromName();
+
+        // then
+        expect( actual ).toBe( middleName );
+    } );
+
+    it( 'Method getMiddleNameFromName SHOULD return empty string WHEN middle name does not exist', () => {
+        // given
+        underTest.socialUser = new SocialUser();
+        underTest.socialUser.firstName = "firstName";
+        underTest.socialUser.lastName = "lastName";
+        underTest.socialUser.name = "firstName lastName";
+        const middleName = "";
+
+        // when
+        const actual = underTest.getMiddleNameFromName();
+
+        // then
+        expect( actual ).toBe( middleName );
+    } );
 });

@@ -100,6 +100,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
         influencerUser.socialNetworkAuthToken = this.socialUser.authToken;
         influencerUser.firstName = this.socialUser.firstName;
         influencerUser.lastName = this.socialUser.lastName;
+        influencerUser.middleName = this.getMiddleNameFromName();
         influencerUser.email = this.socialUser.email;
         influencerUser.profilePictureUrl = this.socialUser.photoUrl;
         return influencerUser;
@@ -126,5 +127,9 @@ export class SignInComponent extends BaseComponent implements OnInit {
     completeSignInAction = () => {
         this.hideLoader();
         this.router.navigate( ['/dashboard'] );
+    }
+ 
+    getMiddleNameFromName(): string {
+        return this.socialUser.name.substring( this.socialUser.firstName.length, this.socialUser.name.length - this.socialUser.lastName.length ).trim();
     }
 }
