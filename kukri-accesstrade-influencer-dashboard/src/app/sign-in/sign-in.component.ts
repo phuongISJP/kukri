@@ -6,10 +6,12 @@ import {
     countryCodes,
     documentUrl,
     localStorageName,
-    socialNetworkType
+    socialNetworkType,
+    siteStatus
 } from '../shared/constants';
-import { InfluencerUser } from '../shared/models';
-import { AuthService as AccessTradeAuthService, JwtService } from '../shared/services';
+import { InfluencerUser, Site } from '../shared/models';
+import { AuthService as AccessTradeAuthService, JwtService, SiteService } from '../shared/services';
+import { take } from 'rxjs/operators';
 
 @Component( {
     selector: 'app-login',
@@ -32,11 +34,11 @@ export class SignInComponent extends BaseComponent implements OnInit {
         items: 1,
         dots: false
     };
-
     constructor( private authService: AuthService,
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
-        private router: Router) {
+        private router: Router,
+        private siteService: SiteService) {
         super();
     }
 
@@ -47,6 +49,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     saveCountryCode() {
         localStorage.setItem( localStorageName.countryCode, countryCodes.malaysia );
+        this.jwtService.setTimestampApiPath( countryCodes.malaysia );
     }
 
     signInWithFacebook() {
@@ -58,9 +61,8 @@ export class SignInComponent extends BaseComponent implements OnInit {
                 this.accessTradeAuthService.authenticateOauth( this.createFacebookUser() ).subscribe(
                     success => {
                         this.photoUrl = socialUser.photoUrl;
-                        this.hideLoader();
                         this.jwtService.loadAuthInfo();
-                        this.router.navigate( ['/dashboard'] );
+                        this.setCurrentSite( this.completeSignInAction );
                     },
                     error => {
                         this.hideLoader();
@@ -82,7 +84,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
     signOut() {
         this.isLoggedIn = false;
         this.socialUser = new SocialUser;
-        this.authService.authState.subscribe((socialUser: SocialUser) => {
+        this.authService.authState.pipe(take(1)).subscribe((socialUser: SocialUser) => {
             if ( socialUser != null ) {
                 this.authService.signOut();
             }
@@ -109,5 +111,20 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     get privacyPolicyUrl(): string {
         return `${documentUrl}pp/ACCESSTRADE_${this.countryCode}_PRIVACY_POLICY.pdf`;
+    }
+
+    setCurrentSite( doNext ) {
+        this.siteService.listSites().subscribe(
+            ( sites: Site[] ) => {
+                const approvedSite = sites.find( site => site.status == siteStatus.approved );
+                this.siteService.setCurrentSiteId( approvedSite ? approvedSite.id : null )
+                doNext();
+            }
+        );
+    }
+
+    completeSignInAction = () => {
+        this.hideLoader();
+        this.router.navigate( ['/dashboard'] );
     }
 }

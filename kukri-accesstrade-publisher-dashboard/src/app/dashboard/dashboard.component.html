@@ -214,7 +214,7 @@
             </a>
             <ul class="inner-drop list-unstyled">
               <li>
-                <a href="https://inpage.es/" target="_blank">
+                <a [href]="inpageLink" target="_blank">
                   <i class="ion ion-link"></i>
                   {{"inpage.es" | translate}}
                 </a>
@@ -234,7 +234,7 @@
             </a>
           </li>
           <li *ngIf="isShowAcademyMenu">
-            <a href="https://academy.accesstrade.global/" target="_blank">
+            <a [href]="coursesLink" target="_blank">
               <i class="ion ion-ios-book"></i>
               <span class="text">ACADEMY</span>
               <span class="badge badge-xs badge-success">new</span>
