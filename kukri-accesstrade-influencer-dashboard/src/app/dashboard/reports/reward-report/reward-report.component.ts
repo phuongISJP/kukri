@@ -11,7 +11,7 @@ import {
     CountryService,
     ReportService
 } from '../../../shared/services';
-import { MINIUM_VALID_YEAR_AND_MONTH } from '../../../shared/constants';
+import { MINIMUM_VALID_YEAR_AND_MONTH } from '../../../shared/constants';
 
 
 @Component( {
@@ -25,7 +25,7 @@ import { MINIUM_VALID_YEAR_AND_MONTH } from '../../../shared/constants';
 export class RewardReportComponent extends BaseComponent implements OnInit {
 
     readonly limit: number = 20;
-    readonly miniumValidYearAndMonth = MINIUM_VALID_YEAR_AND_MONTH;
+    readonly minimumValidYearAndMonth = MINIMUM_VALID_YEAR_AND_MONTH;
     readonly firstDateOfThisMonth: string = this.momentService.getStartDateOfThisMonth();
 
     zoneId: string;
@@ -97,7 +97,7 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
     }
 
     get hasPreviousTime(): boolean {
-        return this.getPreviousTime() >= this.miniumValidYearAndMonth;
+        return this.getPreviousTime() >= this.minimumValidYearAndMonth;
     }
 
     get hasNextTime(): boolean {

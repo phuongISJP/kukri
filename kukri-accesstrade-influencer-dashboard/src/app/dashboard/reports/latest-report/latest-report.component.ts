@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { Location } from '@angular/common';
 import { BaseComponent } from '../../../shared/components';
-import { ConversionReportConditions, RewardReport } from '../../../shared/models';
-import { CountryService, ReportService } from '../../../shared/services';
+import { ConversionReportConditions, RewardReport, Payment } from '../../../shared/models';
+import { CountryService, ReportService, MomentService } from '../../../shared/services';
+import { PAYMENT_DATE_FORMAT } from '../../../shared/constants';
 
 @Component( {
     selector: 'app-latest-report',
@@ -14,15 +13,17 @@ import { CountryService, ReportService } from '../../../shared/services';
 export class LatestReportComponent extends BaseComponent implements OnInit {
 
     readonly numberOfLatestTransactionReward = 5;
+    readonly numberOfLatestPayments = 4;
+    readonly paymentDateFormat: string = PAYMENT_DATE_FORMAT;
     rewardReports: RewardReport[] = [];
+    payments: Payment[] = [];
     countryCode: string;
     zoneId: string;
 
     public constructor(
-        private location: Location,
-        private router: Router,
         private countryService: CountryService,
-        private reportService: ReportService
+        private reportService: ReportService,
+        private momentService: MomentService
     ) {
         super();
     }
@@ -30,10 +31,7 @@ export class LatestReportComponent extends BaseComponent implements OnInit {
     ngOnInit() {
         this.countryCode = this.countryService.getCountryCode();
         this.loadData();
-    }
-
-    public back() {
-        this.location.back();
+        this.loadPayments();
     }
 
     loadReportData( zoneId: string ) {
@@ -54,5 +52,15 @@ export class LatestReportComponent extends BaseComponent implements OnInit {
                 this.loadReportData( zoneId );
             }
         );
+    }
+
+    loadPayments(): void {
+        this.showLoader();
+        const toMonth = this.momentService.getMonthToday();
+        this.reportService.getPayments( null, toMonth, this.numberOfLatestPayments ).subscribe(
+            ( reports: Payment[] ) => {
+                this.payments = reports;
+                this.hideLoader();
+            });
     }
 }

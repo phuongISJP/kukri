@@ -3,7 +3,6 @@ import { NgModule } from '@angular/core';
 import {
     ThousandsSeparatorPipe,
     RewardColorPipe,
-    RewardDisplayPipe,
     TruncatePipe,
     PricePipe,
     DateMonthYearPipe,
@@ -14,7 +13,6 @@ import {
     declarations: [
         ThousandsSeparatorPipe,
         RewardColorPipe,
-        RewardDisplayPipe,
         TruncatePipe,
         PricePipe,
         DateMonthYearPipe,
@@ -23,7 +21,6 @@ import {
     exports: [
         ThousandsSeparatorPipe,
         RewardColorPipe,
-        RewardDisplayPipe,
         TruncatePipe,
         PricePipe,
         DateMonthYearPipe,

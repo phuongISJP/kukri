@@ -2,11 +2,12 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService, LocalizationService, MomentService } from '../common';
 import {
-    ConversionReportConditions,
     RewardReport,
     SummaryReportConditions,
     RewardSummaryReport,
-    EngagementSummaryReport
+    EngagementSummaryReport,
+    ConversionReportConditions,
+    Payment
 } from '../../models';
 import { apiParamSeparator } from '../../constants';
 
@@ -75,5 +76,13 @@ export class ReportService {
      */
     encodeURIComponent( str: string ) {
         return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, c => '%' + c.charCodeAt( 0 ).toString( 16 ) );
+    }
+    
+    getPayments( fromMonth: string, toMonth: string, limit: number ): Observable<Payment[]> {
+        let parameters: string[] = [`toMonth=${toMonth}`, `limit=${limit}`];
+        if ( fromMonth ) {
+            parameters.push( `fromMonth=${fromMonth}` );
+        }
+        return this.apiService.getData( `/v1/publishers/me/payment/paid?${parameters.join( apiParamSeparator )}` );
     }
 }
