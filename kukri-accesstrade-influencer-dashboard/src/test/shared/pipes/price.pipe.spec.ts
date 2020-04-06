@@ -4,10 +4,10 @@ describe( 'PricePipe', () => {
     const underTest: PricePipe = new PricePipe();
     it( 'Method transform SHOULD set return correct data for ID country WHEN called', () => {
         // given
-        const amount = 1024;
+        const amount = 1024.01;
         const countryCode = 'ID';
         const customerType = '';
-        const expected = 'Rp1.024';
+        const expected = 'Rp1.025';
         // when
         
         const actual = underTest.transform(amount, countryCode, customerType)
