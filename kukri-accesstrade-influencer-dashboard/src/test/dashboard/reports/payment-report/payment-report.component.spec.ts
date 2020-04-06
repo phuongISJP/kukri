@@ -15,6 +15,9 @@ class MockMomentService {
     getMoment(): string {
         return '';
     }
+    getMonthsOfSelectedYear(): string[] {
+        return [];
+    }
 };
 
 class MockReportService {
@@ -63,11 +66,13 @@ describe( 'PaymentReportComponent', () => {
         const payment2 = new Payment( '2020-03', 3000 );
         const payment3 = new Payment( '2020-04', 4000 );
         const payment4 = new Payment( '2020-05', 5000 );
-        const payment5 = new Payment( '2020-01', 6000 )
+        const payment5 = new Payment( '2020-01', 0 )
         const reports = [payment1, payment2, payment3, payment4];
         const expectedReports = [payment5, payment1, payment2, payment3, payment4];
+        const expectedLatestMonths = ['2020-01', '2020-02', '2020-03', '2020-04', '2020-05'];
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockReportService, 'getPayments' ).and.returnValue( Observable.of( reports ) )
+        spyOn( mockMomentService, 'getMonthsOfSelectedYear' ).and.returnValue( expectedLatestMonths )
         spyOn( underTest, 'hideLoader' ).and.stub();
         underTest.selectedYear = 2020
 

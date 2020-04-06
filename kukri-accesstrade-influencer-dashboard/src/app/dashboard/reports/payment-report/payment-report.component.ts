@@ -46,16 +46,14 @@ export class PaymentReportComponent extends BaseComponent {
         this.showLoader();
         this.reportService.getPayments( `${this.selectedYear}-01`, `${this.selectedYear}-12`, this.limit ).subscribe(
             ( reports: Payment[] ) => {
-                const latestMonths = this.momentService.getMonthsOfSelectedYear( this.selectedYear, this.hasNextTime() );
-                this.payments = latestMonths.map( month => {
-                    return new Payment( month, this.findPaidAmountBy( month, reports ) );
-                })
+                const latestMonths = this.momentService.getMonthsOfSelectedYear( this.selectedYear );
+                this.payments = latestMonths.map( month => new Payment( month, this.findPaidAmountBy( reports, month ) ) )
                 this.hideLoader();
             });
     }
 
-    findPaidAmountBy( month: string, reports: Payment[] ): number {
-        const payment = reports.find( report => month === report.paidMonth );
+    findPaidAmountBy( reports: Payment[], month: string ): number {
+        const payment = reports.find( report => report.paidMonth === month );
         return payment ? payment.paidAmount : 0;
     }
 

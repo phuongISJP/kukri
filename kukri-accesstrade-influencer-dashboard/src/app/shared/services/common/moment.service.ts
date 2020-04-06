@@ -360,10 +360,10 @@ export class MomentService {
     /**
      * Format the year by default format.
      * @param {any} Date with type 'moment'.
-     * @return {any} Year of a day in default format.
+     * @return {number} Year of a day in default format.
      */
     getYear( momentDate: any, yearFormat: string = this.defaultYearFormat ): number {
-        return parseInt(momentDate.format( yearFormat ));
+        return +momentDate.format( yearFormat );
     }
 
     /**
@@ -380,15 +380,16 @@ export class MomentService {
     /**
      * Returns the period months of selected year.
      * @param {selectedYear} the selected year
-     * @param {monthFormat} the given month format.
      * @return the period months of selected year'
      */
-    getMonthsOfSelectedYear( selectedYear: number, isNotCurrentYear: boolean ): string[] {
-        let latestMonths: string[] = [];
-        const month = isNotCurrentYear ? 12 : parseInt( this.getMonthToday().split( '-' )[1] );
+    getMonthsOfSelectedYear( selectedYear: number ): string[] {
+        const currentYear = this.getYear( this.getMoment() );
+        const currentMonth = +this.getMoment().format( 'M' );
+        const month = selectedYear === currentYear ? currentMonth : 12;
+        const months = [];
         for ( let index = month; index > 0; index-- ) {
-            latestMonths.push( `${selectedYear}-${( '0' + index ).slice( -2 )}` );
+            months.push( `${selectedYear}-${( '0' + index ).slice( -2 )}` );
         }
-        return latestMonths;
+        return months;
     }
 }
