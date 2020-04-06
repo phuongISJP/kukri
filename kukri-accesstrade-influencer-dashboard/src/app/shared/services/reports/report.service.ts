@@ -80,7 +80,7 @@ export class ReportService {
     
     getPayments( fromMonth: string, toMonth: string, limit: number ): Observable<Payment[]> {
         let parameters: string[] = [`toMonth=${toMonth}`, `limit=${limit}`];
-        if ( fromMonth != null ) {
+        if ( fromMonth ) {
             parameters.push( `fromMonth=${fromMonth}` );
         }
         return this.apiService.getData( `/v1/publishers/me/payment/paid?${parameters.join( apiParamSeparator )}` );
