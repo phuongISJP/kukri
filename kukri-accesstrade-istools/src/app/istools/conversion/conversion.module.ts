@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { MassApprovalModule } from './mass-approval/mass-approval.module';
+import { RegisterWithClickIdModule } from './register-with-click-id/register-with-click-id.module';
 import { ConversionComponent } from './conversion.component';
 import {
     ApiService,
@@ -11,6 +12,7 @@ import {
     MomentService,
     MonthlyClosureService,
     StaffAccountService,
+    ConversionService
 } from '../../shared/services';
 
 @NgModule({
@@ -21,8 +23,9 @@ import {
         LocalizationService,
         MomentService,
         MonthlyClosureService,
-        StaffAccountService],
-    imports: [RouterModule, MassApprovalModule],
+        StaffAccountService,
+        ConversionService],
+    imports: [RouterModule, MassApprovalModule, RegisterWithClickIdModule],
     declarations: [ConversionComponent],
     exports: [ConversionComponent]
 })

@@ -158,6 +158,23 @@ export class ApiService {
     }
 
     /**
+     * Send a request with multipart/form-data by POST method and check response status.
+     * @param {string} path - API url path
+     * @param {FormData} formData
+     * @return {Observable<any>}
+     */
+    postFormDataAndExtractResult( path: string, formData: FormData ): Observable<any> {
+        return this.jwtService.generateAuthorizationHeader().pipe(
+            mergeMap( ( headerList: HttpHeaders ) => {
+                return this.http.post<any>( this.getBaseApiUrl() + path, formData, this.generateRequestOptionsByHeaders( headerList ) ).pipe(
+                    map( this.extractResult ),
+                    catchError( this.handleError )
+                );
+            } )
+        );
+    }
+
+    /**
      * Send request by PUT method and parse response to json.
      * @param {string} path - API url path.
      * @param {any} data.
