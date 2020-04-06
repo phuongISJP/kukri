@@ -59,12 +59,13 @@ describe( 'PaymentReportComponent', () => {
 
     it( 'Method loadReport SHOULD set all payment item WHEN called', () => {
         // given
-        const payment1 = new Payment( 2000, '2020-01-20' );
-        const payment2 = new Payment( 3000, '2020-02-20' );
-        const payment3 = new Payment( 4000, '2020-03-21' );
-        const payment4 = new Payment( 5000, '2020-04-23' );
-        const payment5 = new Payment( 0, '2020-04-24' );
-        const reports = [payment1, payment2, payment3, payment4, payment5];
+        const payment1 = new Payment( '2020-02', 2000 );
+        const payment2 = new Payment( '2020-03', 3000 );
+        const payment3 = new Payment( '2020-04', 4000 );
+        const payment4 = new Payment( '2020-05', 5000 );
+        const payment5 = new Payment( '2020-01', 6000 )
+        const reports = [payment1, payment2, payment3, payment4];
+        const expectedReports = [payment5, payment1, payment2, payment3, payment4];
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockReportService, 'getPayments' ).and.returnValue( Observable.of( reports ) )
         spyOn( underTest, 'hideLoader' ).and.stub();
@@ -77,7 +78,7 @@ describe( 'PaymentReportComponent', () => {
         expect( mockReportService.getPayments ).toHaveBeenCalledWith( `${underTest.selectedYear}-01`, `${underTest.selectedYear}-12`, 12 );
         expect( underTest.payments ).not.toBeNull();
         expect( underTest.payments.length ).toEqual( 5 );
-        expect( underTest.payments ).toEqual( reports );
+        expect( underTest.payments ).toEqual( expectedReports );
     });
 
     it( 'Method changeYear SHOULD call loadReport WHEN called', () => {

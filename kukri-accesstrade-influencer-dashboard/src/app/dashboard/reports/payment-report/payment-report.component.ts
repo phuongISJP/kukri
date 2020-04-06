@@ -29,6 +29,7 @@ export class PaymentReportComponent extends BaseComponent {
     readonly limit: number = 12;
     selectedYear: number;
     payments: Payment[];
+
     constructor(
         private momentService: MomentService,
         private reportService: ReportService,
@@ -45,9 +46,17 @@ export class PaymentReportComponent extends BaseComponent {
         this.showLoader();
         this.reportService.getPayments( `${this.selectedYear}-01`, `${this.selectedYear}-12`, this.limit ).subscribe(
             ( reports: Payment[] ) => {
-                this.payments = reports;
+                const latestMonths = this.momentService.getMonthsOfSelectedYear( this.selectedYear, this.hasNextTime() );
+                this.payments = latestMonths.map( month => {
+                    return new Payment( month, this.findPaidAmountBy( month, reports ) );
+                })
                 this.hideLoader();
             });
+    }
+
+    findPaidAmountBy( month: string, reports: Payment[] ): number {
+        const payment = reports.find( report => month === report.paidMonth );
+        return payment ? payment.paidAmount : 0;
     }
 
     changeYear( delta: number ) {

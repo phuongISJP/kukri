@@ -1,10 +1,9 @@
 export class Payment {
-
-    public paidAmount: number;
     public paidMonth: string;
+    public paidAmount: number;
 
-    constructor( paidAmount: number, paidMonth: string ) {
-        this.paidAmount = paidAmount;
+    constructor( paidMonth: string, paidAmount: number ) {
         this.paidMonth = paidMonth;
+        this.paidAmount = paidAmount;
     }
 }
