@@ -9,7 +9,7 @@ import { PaymentReportComponent } from './payment-report.component';
         FormsModule,
     ],
     declarations: [PaymentReportComponent],
-    exports: [PaymentReportComponent]
+    exports: [PaymentReportComponent],
 })
 
 export class PaymentReportModule { }

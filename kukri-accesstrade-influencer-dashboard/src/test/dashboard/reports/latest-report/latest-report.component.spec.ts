@@ -1,20 +1,13 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Router } from '@angular/router';
-import { Location } from '@angular/common';
 import { Observable, of } from 'rxjs';
 import {
+    CountryService,
+    ReportService,
+    MomentService,
     LatestReportComponent,
     RewardReport,
-    CountryService,
-    ReportService
+    Payment
 } from '../../../../app';
-
-export class MockLocation {
-    back(): void { }
-};
-
-export class MockRouter {
-}
 
 export class MockCountryService {
     getCountryCode(): string { return null; }
@@ -25,34 +18,38 @@ export class MockReportService {
     getConversionGroupedByTransactionReport(): Observable<RewardReport[]> {
         return null;
     }
+    getPayments(): Observable<Payment> { return null }
 }
+
+class MockMomentService {
+    addMonths(): string {
+        return '';
+    }
+    getMonthToday(): string {
+        return '';
+    }
+};
+
 describe( "LatestReportComponent", () => {
     let underTest: LatestReportComponent;
-    const mockLocation: MockLocation = new MockLocation();
-    const mockRouter: MockRouter = new MockRouter();
     const mockCountryService: MockCountryService = new MockCountryService();
     const mockReportService: MockReportService = new MockReportService();
+    const mockMomentService: MockMomentService = new MockMomentService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
-                { provide: Location, useValue: mockLocation },
-                { provide: Router, useValue: mockRouter },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: ReportService, useValue: mockReportService }
+                { provide: ReportService, useValue: mockReportService },
+                { provide: MomentService, useValue: mockMomentService }
             ]
         });
     });
 
-    beforeEach( inject( [Location, Router, CountryService, ReportService],
-        ( location: Location,
-            router: Router,
-            countryService: CountryService,
-            reportService: ReportService ) => {
-            underTest = new LatestReportComponent( location, router, countryService,
-                reportService );
-        })
-    );
+    beforeEach( inject( [CountryService, ReportService, MomentService],
+        ( countryService: CountryService, reportService: ReportService, momentService: MomentService ) => {
+            underTest = new LatestReportComponent( countryService, reportService, momentService );
+        }) );
 
     it( 'Method ngOnInit SHOULD set correct report data WHEN API call is successful', () => {
         // given
@@ -62,6 +59,7 @@ describe( "LatestReportComponent", () => {
         spyOn( mockCountryService, 'getCountryCode' ).and.returnValue( expectedCountryCode );
         spyOn( mockCountryService, 'getZoneId' ).and.returnValue( Observable.of( expectedZonedId ) );
         spyOn( mockReportService, 'getConversionGroupedByTransactionReport' ).and.returnValue( Observable.of( expectedRewards ) );
+        spyOn( underTest, 'loadPayments' ).and.stub();
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
 
@@ -72,6 +70,7 @@ describe( "LatestReportComponent", () => {
         expect( underTest.countryCode ).toEqual( expectedCountryCode );
         expect( underTest.rewardReports ).toEqual( expectedRewards );
         expect( underTest.zoneId ).toEqual( expectedZonedId );
+        expect( underTest.loadPayments ).toHaveBeenCalled();
         expect( underTest.showLoader ).toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
     });
@@ -82,4 +81,27 @@ describe( "LatestReportComponent", () => {
 
         return [rewardRaw1, rewardRaw2];
     }
+
+    it( 'Method loadReport SHOULD set lastest payments item WHEN called', () => {
+        // given
+        const payment1 = new Payment( '2020-01', 4000 );
+        const payment2 = new Payment( '2020-02', 5000 );
+        const payment3 = new Payment( '2020-03', 6000 );
+        const payment4 = new Payment( '2020-04', 7000 );
+        const reports = [payment1, payment2, payment3, payment4];
+        const expectedToMonth = '2020-04';
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( mockMomentService, 'getMonthToday' ).and.returnValue( expectedToMonth );
+        spyOn( mockReportService, 'getPayments' ).and.returnValue( Observable.of( reports ) )
+        spyOn( underTest, 'hideLoader' ).and.stub();
+
+        // when
+        underTest.loadPayments();
+
+        // then
+        expect( mockReportService.getPayments ).toHaveBeenCalledWith( null, expectedToMonth, 4 );
+        expect( underTest.payments ).not.toBeNull();
+        expect( underTest.payments.length ).toEqual( 4 );
+        expect( underTest.payments ).toEqual( reports );
+    });
 });

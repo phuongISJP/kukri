@@ -6,6 +6,7 @@ export class InfluencerUser {
   public socialNetworkAuthToken: string = '';
   public firstName: string = '';
   public lastName: string = '';
+  public middleName: string = '';
   public email: string = '';
   public profilePictureUrl: string = '';
 }

@@ -437,7 +437,18 @@ describe( "MomentService Test", () => {
         // then
         Assert.assertSame( expectedDateTime.format(), actual.format() );
     });
-    
+
+    it( "Method getYear SHOULD return year by default format WHEN called", () => {
+        // given
+        const expected = 2018;
+
+        // when
+        const actual = underTest.getYear( now );
+
+        // then
+        Assert.assertSame( expected, actual );
+    });
+
     it( "Method formatDateWithZoneId SHOULD return correct value WHEN called()", () => {
         // given
         const date = '2020-03-24T16:00:00+0000';
@@ -450,5 +461,43 @@ describe( "MomentService Test", () => {
 
         // then
         expect( actual ).toBe( expected );
+    });
+
+    it( "Method addMonths SHOULD return correct date WHEN called", () => {
+        // given
+        const date: string = "2018-01-01";
+        const duration: number = 3;
+        const expected: string = "2018-04-01";
+
+        // when
+        const actual = underTest.addMonths( date, duration );
+
+        // then
+        expect( actual ).toBe( expected );
+    });
+
+    it( "Method getMonthsOfSelectedYear SHOULD return all months of year WHEN selected year is current year", () => {
+        // given
+        const selectedYear = 2017;
+        const expected = ['2017-12', '2017-11', '2017-10', '2017-09', '2017-08', '2017-07',
+            '2017-06', '2017-05', '2017-04', '2017-03', '2017-02', '2017-01'];
+
+        // when
+        const actual = underTest.getMonthsOfSelectedYear( selectedYear );
+
+        // then
+        expect( actual ).toEqual( expected );
+    });
+
+    it( "Method getMonthsOfSelectedYear SHOULD return period of current month in year WHEN selected year is not current year", () => {
+        // given
+        const selectedYear = 2018;
+        const expected = ['2018-08', '2018-07', '2018-06', '2018-05', '2018-04', '2018-03', '2018-02', '2018-01'];
+
+        // when
+        const actual = underTest.getMonthsOfSelectedYear( selectedYear );
+
+        // then
+        expect( actual ).toEqual( expected );
     });
 });

@@ -1,12 +1,17 @@
 import { slideInOutAnimation } from '../../../shared/animations';
 import { Component } from '@angular/core';
+
+import { BaseComponent } from '../../../shared/components'
 import {
-    RewardReport
-} from '../../../shared/models';
-import {
-    MomentService
+    MomentService,
+    ReportService,
+    CountryService
 } from '../../../shared/services';
-import { Router } from '@angular/router';
+import { Payment } from '../../../shared/models';
+import {
+    PAYMENT_DATE_FORMAT,
+    MINIMUM_VALID_YEAR
+} from '../../../shared/constants'
 
 @Component( {
     selector: 'app-payment-report',
@@ -15,36 +20,54 @@ import { Router } from '@angular/router';
     animations: [slideInOutAnimation],
     host: { '[@slideInOutAnimation]': '', }
 })
-export class PaymentReportComponent {
+export class PaymentReportComponent extends BaseComponent {
 
-    currentReport: RewardReport[] = [];
-    previousTime: string;
-    nextTime: string;
-    currentTime: string;
-    timeChange: number = 0;
-    readonly yearMonthFormat: string = 'YYYY';
+    readonly countryCode: string = this.countryService.getCountryCode();
+    readonly paymentDateFormat: string = PAYMENT_DATE_FORMAT;
+    readonly currentYear = this.momentService.getYear( this.momentService.getMoment() );
+    readonly minimumValidYear = MINIMUM_VALID_YEAR;
+    readonly limit: number = 12;
+    selectedYear: number;
+    payments: Payment[];
 
-    public constructor(private router: Router, private momentService: MomentService ) {
+    constructor(
+        private momentService: MomentService,
+        private reportService: ReportService,
+        private countryService: CountryService ) {
+        super();
     }
 
     ngOnInit() {
-        this.loadReport();
-    }
-
-    getChangePreviousTime() {
-        this.timeChange += 1;
-        this.loadReport();
-    }
-
-    getChangeNextTime() {
-        this.timeChange -= 1;
+        this.selectedYear = this.currentYear;
         this.loadReport();
     }
 
     loadReport(): void {
-        this.currentTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange ), this.yearMonthFormat );
-        this.previousTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange + 1 ), this.yearMonthFormat );
-        this.nextTime = this.momentService.formatMonth( this.momentService.getMomentStartDateOfLatestYears( this.timeChange - 1 ), this.yearMonthFormat );
+        this.showLoader();
+        this.reportService.getPayments( `${this.selectedYear}-01`, `${this.selectedYear}-12`, this.limit ).subscribe(
+            ( reports: Payment[] ) => {
+                const latestMonths = this.momentService.getMonthsOfSelectedYear( this.selectedYear );
+                this.payments = latestMonths.map( month => new Payment( month, this.findPaidAmountBy( reports, month ) ) )
+                this.hideLoader();
+            });
     }
 
+    findPaidAmountBy( reports: Payment[], month: string ): number {
+        const payment = reports.find( report => report.paidMonth === month );
+        return payment ? payment.paidAmount : 0;
+    }
+
+    changeYear( delta: number ) {
+        this.payments = [];
+        this.selectedYear += delta;
+        this.loadReport();
+    }
+
+    hasPreviousTime(): boolean {
+        return this.selectedYear > this.minimumValidYear;
+    }
+
+    hasNextTime(): boolean {
+        return this.selectedYear < this.currentYear;
+    }
 }

@@ -2,9 +2,8 @@ import { slideInOutAnimation } from '../../shared/animations/index';
 import { Component, OnInit, ViewChild, ElementRef  } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
-import { ProductService, CampaignService  } from '../../shared/services';
+import { ProductService, CampaignService, SiteService } from '../../shared/services';
 import { ProductDetails } from '../../shared/models';
-import { LocalStorageService } from '../../shared/services/common';
 import { Router } from '@angular/router';
 import { BaseComponent } from '../../shared/components/base.component';
 
@@ -20,22 +19,27 @@ export class ProductComponent extends BaseComponent implements OnInit {
     productDetails: ProductDetails;
     siteId: string =  '';
     productId: string = '';
-    constructor( private route: ActivatedRoute, private location: Location
-                , private productService: ProductService
-                , private campaignService: CampaignService
-                , private router: Router, private localStorageService: LocalStorageService) {
+    constructor( private route: ActivatedRoute,
+        private location: Location,
+        private productService: ProductService,
+        private campaignService: CampaignService,
+        private router: Router,
+        private siteService: SiteService ) {
         super();
-        this.siteId = this.localStorageService.getStringItem('currentSiteId');
+        this.siteId = this.siteService.getCurrentSiteId();
     }
 
     ngOnInit() {
         this.route.params.subscribe( params => {
             this.productId = params.productId;
+            this.showLoader();
             this.productService.findProductDetails(this.siteId, this.productId).subscribe( (res : ProductDetails) => {
                 this.productDetails = res;
                 this.productDetails.landingUrl = decodeURIComponent(this.productDetails.landingUrl);
+                this.hideLoader();
             },
             error => {
+                this.hideLoader();
                 this.navigatePageNotFound();
             });
         });
