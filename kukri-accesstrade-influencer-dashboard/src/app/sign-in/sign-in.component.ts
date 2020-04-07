@@ -89,11 +89,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
             if ( socialUser != null ) {
                 this.authService.signOut().then(() => {
                     this.hideLoader();
-                }).catch(
-                    error => {
-                        console.log( 'Could not log out by facebook API: ' + error );
-                        this.hideLoader();
-                    });
+                });
             } else {
                 this.hideLoader();
             }
