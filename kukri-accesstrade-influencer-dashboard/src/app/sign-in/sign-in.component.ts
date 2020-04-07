@@ -86,9 +86,16 @@ export class SignInComponent extends BaseComponent implements OnInit {
         this.socialUser = new SocialUser;
         this.authService.authState.pipe(take(1)).subscribe((socialUser: SocialUser) => {
             if ( socialUser != null ) {
-                this.authService.signOut();
+                this.authService.signOut().then( () => {
+                    this.hideLoader();
+                }).catch(
+                        error => {
+                            console.log( 'Could not log out by facebook API: ' + error );
+                            this.hideLoader();
+                });
+            } else {
+                this.hideLoader();
             }
-            this.hideLoader();
         });
         this.accessTradeAuthService.signOut();
     }
