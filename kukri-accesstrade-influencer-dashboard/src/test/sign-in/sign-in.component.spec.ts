@@ -200,7 +200,11 @@ describe('SignInComponent Test', () => {
         // given
         mockAuthService.authState = Observable.of( new SocialUser );
         spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( mockAuthService, 'signOut' ).and.stub();
+        spyOn( mockAuthService, 'signOut' ).and.callFake(() => {
+            return {
+                then: callback => callback()
+            };
+        });
         spyOn( mockAccessTradeAuthService, 'signOut' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
 

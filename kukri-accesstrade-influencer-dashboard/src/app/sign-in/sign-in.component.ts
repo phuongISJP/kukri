@@ -87,9 +87,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
         this.socialUser = new SocialUser;
         this.authService.authState.pipe(take(1)).subscribe((socialUser: SocialUser) => {
             if ( socialUser != null ) {
-                this.authService.signOut().then(() => {
-                    this.hideLoader();
-                });
+                this.authService.signOut().then(() => this.hideLoader());
             } else {
                 this.hideLoader();
             }
