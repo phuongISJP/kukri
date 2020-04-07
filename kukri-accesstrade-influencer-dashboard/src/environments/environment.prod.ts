@@ -16,4 +16,5 @@ export module env {
             TH : 'https://gurkha.accesstrade.in.th',
             VN : 'https://gurkha.accesstrade.vn'
     };
+    export const loginFacebookAppId: string = '985006131899879';
 }
