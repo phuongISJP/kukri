@@ -24,6 +24,8 @@ export class UpdateBankAccountComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
 
+    bankIsBlank: boolean = true;
+
     constructor( private router: Router, private bankAccountService: BankAccountService ) { }
 
     ngOnInit() {
@@ -42,6 +44,7 @@ export class UpdateBankAccountComponent {
                     
                     if (this.bankAccount.bankId == bank4Selector.value) {
                         this.selectedBank = bank4Selector;
+                        this.bankIsBlank = false;
                     }
                 }
                 
@@ -60,6 +63,7 @@ export class UpdateBankAccountComponent {
     
     onBankChanged(selectedBank: ItemGroup) {
         this.selectedBank = selectedBank;
+        this.bankIsBlank = false;
     }
     
     onBankAccountTypeChanged(selectedBankAccountType: ItemGroup) {
