@@ -18,7 +18,7 @@
 				<h4 class="font-weight-bold mb-0">{{productDetails.name}}</h4>
 				<h5 class="mb-0">{{productDetails.price | price:productDetails.countryCode}}</h5>
 				<div *ngFor="let reward of productDetails.rewards">
-				    <h5 class="text-danger">{{reward.price | price:productDetails.countryCode:reward.customerType}} Reward ({{reward.rate | percent}})</h5>
+				    <h5 class="text-danger">{{reward.price | price:productDetails.countryCode:reward.customerType}} Reward <span *ngIf="reward.rate">({{reward.rate | percent}})</span></h5>
 				</div>
 				<h6 class="text-secondary text-transform-none mt-15" [innerHtml]="productDetails.description"></h6>
 			</div>

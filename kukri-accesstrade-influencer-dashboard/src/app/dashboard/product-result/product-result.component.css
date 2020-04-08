@@ -44,9 +44,21 @@
   font-weight: 700;
 }
 
+.product-name a {
+  color: black;
+}
+
 .product-price-reward {
   font-size: 14px;
   font-weight: 400;
+}
+
+.product-price-reward a {
+  color: black;
+}
+
+.text-danger a {
+  color: #ff4c3b !important;
 }
 
 div.product-detail:nth-child(odd) {
