@@ -65,7 +65,7 @@ describe( 'ProductResultComponent', () => {
             underTest = new ProductResultComponent( route, location, localStorageService, productService, router );
         }) );
 
-    it( 'Method ngOnInit SHOULD set correct nameKeyword and call getProducts WHEN called', () => {
+    it( 'Method ngOnInit SHOULD set correct nameKeyword and call getProductSummaries WHEN called', () => {
         // given
         spyOn( underTest, 'getProductSummaries' ).and.stub();
 
