@@ -3,8 +3,9 @@ import {
     FacebookLoginProvider,
     LoginOpt
 } from "angularx-social-login";
+import { env } from '../../../environments/environment';
 
-const LOGIN_FACEBOOK_APP_ID = '985006131899879';
+const LOGIN_FACEBOOK_APP_ID = env.loginFacebookAppId;
 let SCOPES = [
     'email',
     'public_profile'

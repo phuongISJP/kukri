@@ -16,4 +16,5 @@ export module env {
             TH : 'http://localhost:8338',
             VN : 'http://localhost:8338'
     };
+    export const loginFacebookAppId: string = '218026405960490';
 }
