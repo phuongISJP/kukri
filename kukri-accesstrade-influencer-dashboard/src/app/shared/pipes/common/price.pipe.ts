@@ -30,7 +30,7 @@ export class PricePipe implements PipeTransform {
         if ( countryCode == 'MY' || countryCode == 'SG' || ( countryCode == 'TH' && this.isDouble( amount ) ) ) {
             return amount.toFixed( 2 );
         } else {
-            return amount + '';
+            return Math.ceil( amount ) + '';
         }
     }
 

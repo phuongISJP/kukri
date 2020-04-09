@@ -59,12 +59,37 @@
 }
 
 .title-header {
-  height: 4rem;
-  z-index: 999
+    height: 4rem;
+    z-index: 999
 }
 
 .single-selector .dropdown-toggle::after {
-  position: absolute;
-  top: 46%;
-  right: 15px;
+    position: absolute;
+    top: 46%;
+    right: 15px;
+}
+
+/**
+    Alert Message styles
+ */
+.alert {
+    padding: 10px 15px;
+    font-size: 12px;
+    margin-bottom: 10px;
+    animation-fill-mode: forwards;
+    visibility: hidden;
+    animation: 5s fadeOut;
+}
+@keyframes fadeOut {
+    0% {
+        visibility: visible;
+    }
+    100% {
+        visibility: hidden;
+    }
+}
+.alert-constant {
+    padding: 10px 15px;
+    font-size: 12px;
+    margin-bottom: 10px;
 }
