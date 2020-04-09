@@ -1,9 +1,14 @@
 {
   "REWARD": "REWARD",
   "PRICE": "PRICE",
+  "BEST MATCH": "BEST MATCH",
   "back to home": "back to home",
   "No payments data available at the moment": "No payments data available at the moment.",
   "Paid Amount" : "Paid Amount",
   "Payments": "Payments",
-  "Payment": "Payment"
+  "Payment": "Payment",
+  "Can't find what you looking for?": "Can't find what you looking for?",
+  "Try using a different search key.": "Try using a different search key.",
+  "No more results at the moment.": "No more results at the moment.",
+  "No results for key at the moment.": "No results for {{keyword}} at the moment."
 }

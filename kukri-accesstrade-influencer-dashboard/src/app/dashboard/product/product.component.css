@@ -41,6 +41,10 @@ h5 {
     background-color: #f5f5f5;
 }
 
+.w-90 {
+  width: 90%;
+}
+
 /*=======Smart phone styles=======*/
 @media screen and (max-width: 575px) {
   .product-header {

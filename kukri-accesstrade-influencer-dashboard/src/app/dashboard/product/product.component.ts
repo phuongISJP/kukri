@@ -10,9 +10,7 @@ import { BaseComponent } from '../../shared/components/base.component';
 @Component( {
     selector: 'app-product',
     templateUrl: './product.component.html',
-    styleUrls: ['./product.component.css'],
-    animations: [slideInOutAnimation],
-    host: { '[@slideInOutAnimation]': '' },
+    styleUrls: ['./product.component.css']
 })
 export class ProductComponent extends BaseComponent implements OnInit {
     @ViewChild("shareFaceBookButton", {static:true}) shareFaceBookButton: ElementRef;
@@ -81,8 +79,8 @@ export class ProductComponent extends BaseComponent implements OnInit {
         window.open(productLandingUrl);
     }
 
-    back() {
-        this.location.back();
+    close() {
+        window.close();
     }
 
     navigatePageNotFound() {
