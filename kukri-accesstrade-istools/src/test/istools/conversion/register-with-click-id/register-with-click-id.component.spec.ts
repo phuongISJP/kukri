@@ -8,7 +8,6 @@ import {
     conversionPopupActionsButtonClass,
     conversionPopupActionsButtonName,
     conversionPopupTitleOptions,
-    conversionStatus,
     conversionUpdateMessages,
     defaultPopupActionsButtonName,
     LocalizationService,
@@ -34,7 +33,7 @@ class MockCountryService {
 };
 
 class MockLocalizationService {
-    localizeWithParameters( localizationString: string, parameters = {} ): Observable<string> {
+    localizeWithParameters( localizationString: string, parameters = {}): Observable<string> {
         return of( "" );
     }
 };
@@ -75,7 +74,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         return <File>blob;
     };
 
-    beforeEach( () => {
+    beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: CampaignService, useValue: mockCampaignService },
@@ -87,8 +86,8 @@ describe( 'RegisterWithClickIdComponent Test', () => {
                 { provide: ConversionService, useValue: mockConversionService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
             ]
-        } );
-    } );
+        });
+    });
 
     beforeEach( inject( [CampaignService, CountryService, MomentService, MonthlyClosureService,
         PermissionService, StaffAccountService, ConversionService, LocalizationService],
@@ -102,7 +101,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
             localizationService: LocalizationService ) => {
             underTest = new RegisterWithClickIdComponent( campaignService, countryService, momentService,
                 monthlyClosureService, permissionService, staffAccountService, conversionService, localizationService );
-        } ) );
+        }) );
 
     it( 'Method ngOnInit SHOULD call methods correctly WHEN isCountrySelectionEnabled is true', () => {
         // given
@@ -122,7 +121,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( underTest.hasMassActionApproveCsvShowPermisson ).toHaveBeenCalled();
         expect( underTest.setLastDayOfClosedMonth ).not.toHaveBeenCalled();
         expect( underTest.loadCampaigns ).not.toHaveBeenCalled();
-    } );
+    });
 
     it( 'Method ngOnInit SHOULD call methods correctly WHEN isCountrySelectionEnabled is false', () => {
         // given
@@ -139,11 +138,12 @@ describe( 'RegisterWithClickIdComponent Test', () => {
 
         // then
         expect( underTest.init ).not.toHaveBeenCalled();
+        expect( underTest.selectedCountryCode ).toBe( 'ID' );
         expect( underTest.setLastDayOfClosedMonth ).toHaveBeenCalled();
         expect( underTest.loadCampaigns ).toHaveBeenCalled();
         expect( underTest.setTodayAsDefault ).toHaveBeenCalled();
         expect( underTest.hasMassActionApproveCsvShowPermisson ).toHaveBeenCalled();
-    } );
+    });
 
     it( 'Method confirmRegisterProcess SHOULD call setRegisterSuccessPopupConfiguration method WHEN variation is true and success register', () => {
         // given
@@ -158,7 +158,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( mockConversionService.registerConversionsWithClickId ).toHaveBeenCalledWith( underTest.conditions );
         expect( underTest.setRegisterSuccessPopupConfiguration ).toHaveBeenCalled();
         expect( underTest.setRegisterFailPopupConfiguration ).not.toHaveBeenCalled();
-    } );
+    });
 
     it( 'Method confirmRegisterProcess SHOULD call setRegisterFailPopupConfiguration method WHEN variation is true and error occurs', () => {
         // given
@@ -173,7 +173,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( mockConversionService.registerConversionsWithClickId ).toHaveBeenCalledWith( underTest.conditions );
         expect( underTest.setRegisterSuccessPopupConfiguration ).not.toHaveBeenCalled();
         expect( underTest.setRegisterFailPopupConfiguration ).toHaveBeenCalled();
-    } );
+    });
 
     it( 'Method confirmRegisterProcess SHOULD not call any methods WHEN variation is false', () => {
         // given
@@ -188,7 +188,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( mockConversionService.registerConversionsWithClickId ).not.toHaveBeenCalled();
         expect( underTest.setRegisterSuccessPopupConfiguration ).not.toHaveBeenCalled();
         expect( underTest.setRegisterFailPopupConfiguration ).not.toHaveBeenCalled();
-    } );
+    });
 
     it( 'Method upload SHOULD call setRegisterConfirmPopupConfiguration and email WHEN email exists', () => {
         // given
@@ -206,9 +206,9 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( underTest.email ).toBe( email );
         expect( mockStaffAccountService.getEmail ).toHaveBeenCalled();
         expect( underTest.setRegisterConfirmPopupConfiguration ).toHaveBeenCalled();
-        expect( underTest.conditions.selectedCountryCode ).toBe(countryCode);
-        expect( underTest.conditions.uploadedFile ).toBe(file);
-    } );
+        expect( underTest.conditions.selectedCountryCode ).toBe( countryCode );
+        expect( underTest.conditions.uploadedFile ).toBe( file );
+    });
 
     it( 'Method upload SHOULD call setEmailCheckPopupConfiguration method WHEN email does not exists', () => {
         // given
@@ -225,9 +225,9 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( underTest.email ).toBe( '' );
         expect( mockStaffAccountService.getEmail ).toHaveBeenCalled();
         expect( underTest.setEmailCheckPopupConfiguration ).toHaveBeenCalled();
-        expect( underTest.conditions.selectedCountryCode ).toBe(countryCode);
-        expect( underTest.conditions.uploadedFile ).toBe(file);
-    } );
+        expect( underTest.conditions.selectedCountryCode ).toBe( countryCode );
+        expect( underTest.conditions.uploadedFile ).toBe( file );
+    });
 
     it( 'Method upload SHOULD not call any methods WHEN error occurs', () => {
         // given
@@ -245,9 +245,9 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( mockStaffAccountService.getEmail ).toHaveBeenCalled();
         expect( underTest.setRegisterConfirmPopupConfiguration ).not.toHaveBeenCalled();
         expect( underTest.setEmailCheckPopupConfiguration ).not.toHaveBeenCalled();
-        expect( underTest.conditions.selectedCountryCode ).toBe(countryCode);
-        expect( underTest.conditions.uploadedFile ).toBe(file);
-    } );
+        expect( underTest.conditions.selectedCountryCode ).toBe( countryCode );
+        expect( underTest.conditions.uploadedFile ).toBe( file );
+    });
 
     it( 'Method setTodayAsDefault SHOULD set selectedConfirmationDate correctly WHEN called', () => {
         // given
@@ -258,7 +258,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
 
         // then
         expect( underTest.conditions.selectedConfirmationDate ).toBe( '2019-02-17' );
-    } );
+    });
 
     it( 'Method setRegisterConfirmPopupConfiguration SHOULD set correct registerConfirmPopupConfiguration WHEN called', () => {
         // given
@@ -285,7 +285,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( underTest.isShowRegisterConfirmPopup ).toBeTruthy();
         expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'registerConfirmMessage', message );
         expect( underTest.registerConfirmPopupConfiguration.message ).toBe( localizedString );
-    } );
+    });
 
     it( 'Method setEmailCheckPopupConfiguration SHOULD set correct emailCheckPopupConfiguration WHEN called', () => {
         // given
@@ -305,7 +305,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( underTest.isShowEmailCheckPopup ).toBeTruthy();
         expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'updateEmailMessage', message );
         expect( underTest.emailCheckPopupConfiguration.message ).toBe( localizedString );
-    } );
+    });
 
     it( 'Method setRegisterSuccessPopupConfiguration SHOULD set correct updateSuccessPopupConfiguration WHEN called', () => {
         // when
@@ -318,7 +318,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( underTest.registerSuccessPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
         expect( underTest.registerSuccessPopupConfiguration.message ).toBe( conversionUpdateMessages.registerSuccessMessage );
         expect( underTest.isShowRegisterSuccessPopup ).toBeTruthy();
-    } );
+    });
 
     it( 'Method setRegisterFailPopupConfiguration SHOULD set correct registerFailPopupConfiguration WHEN called', () => {
         // given
@@ -326,7 +326,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         error.status = 400;
         error.error = new Error();
         error.error.errorMessage = 'error message';
-        const message: { [key: string]: number | string} = {
+        const message: { [key: string]: number | string } = {
             ['errorCode']: 400,
             ['errorMessage']: 'error message'
         };
@@ -344,5 +344,5 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( underTest.isShowRegisterFailPopup ).toBeTruthy();
         expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'updateFailMessage', message );
         expect( underTest.registerFailPopupConfiguration.message ).toBe( localizedString );
-    } );
-} );
+    });
+});

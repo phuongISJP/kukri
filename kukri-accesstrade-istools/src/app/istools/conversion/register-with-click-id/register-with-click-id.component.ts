@@ -34,7 +34,6 @@ import { env } from "../../../../environments/environment";
 
 export class RegisterWithClickIdComponent extends BaseUpdateComponent {
     email: string = "";
-    campaignValidation: any;
     isShowEmailCheckPopup: boolean = false;
     isShowRegisterConfirmPopup: boolean = false;
     isShowRegisterFailPopup: boolean = false;
@@ -64,6 +63,7 @@ export class RegisterWithClickIdComponent extends BaseUpdateComponent {
         } else {
             this.setLastDayOfClosedMonth();
             this.loadCampaigns();
+            this.selectedCountryCode = env.countryCode;
         }
         this.setTodayAsDefault();
         this.hasMassActionApproveCsvShowPermisson();
