@@ -54,8 +54,9 @@ export class RegisterWithClickIdComponent extends BaseUpdateComponent {
         protected permissionService: PermissionService,
         private staffAccountService: StaffAccountService,
         private conversionService: ConversionService,
-        private localizationService: LocalizationService,
-    ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService ); }
+        private localizationService: LocalizationService, ) {
+        super( campaignService, countryService, momentService, monthlyClosureService, permissionService );
+    }
 
     ngOnInit(): void {
         if ( this.isCountrySelectionEnabled ) {
@@ -186,10 +187,10 @@ export class RegisterWithClickIdComponent extends BaseUpdateComponent {
         this.conversionCount = 0;
         this.files = event.target.files;
         if ( this.files.length > 0 ) {
-            let fileReader = new FileReader();
+            let fileReader: FileReader = new FileReader();
             fileReader.onloadend = ( e ) => {
                 const csvContents = fileReader.result.toString().split( '\n' );
-                for ( var i = 1; i < csvContents.length; i++ ) {
+                for ( let i = 1; i < csvContents.length; i++ ) {
                     if ( csvContents[i] ) {
                         this.conversionCount++;
                     }
