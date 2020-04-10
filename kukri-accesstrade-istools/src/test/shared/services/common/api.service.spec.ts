@@ -564,9 +564,7 @@ describe( 'ApiService Test', () => {
         // given
         const path = '/path';
         const formData = new FormData();
-        const headers = new HttpHeaders( { 'Authorization': 'Bearer token' });
         spyOn( mockJwtService, 'generateAuthorizationHeader' ).and.returnValue( of( new HttpHeaders( { 'Authorization': 'Bearer token' }) ) );
-        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         spyOn( http, 'post' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
 

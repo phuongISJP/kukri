@@ -1,14 +1,13 @@
 import { Injectable } from '@angular/core';
 import {
     HttpClient,
-    HttpRequest,
     HttpResponse,
     HttpHeaders
 } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, throwError } from 'rxjs';
 import { mergeMap, map, catchError } from 'rxjs/operators';
-import { localStorageName, apiRequestHeader } from '../../constants';
+import { apiRequestHeader } from '../../constants';
 import { StringService } from './string.service';
 import { JwtService } from './jwt.service';
 import { FileService } from './file.service';
