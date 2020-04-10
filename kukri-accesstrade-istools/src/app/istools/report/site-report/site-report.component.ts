@@ -13,8 +13,7 @@ import {
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    SiteService,
-    EmailService
+    SiteService
 } from "../../../shared/services";
 import {
     apiParamValueSeparator,
@@ -57,12 +56,11 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
         protected checkboxService: CheckboxService,
         protected publisherAgencyService: PublisherAgencyService,
         private itemValuesPipe: ItemValuesPipe,
-        protected countryService: CountryService,
-        protected emailService: EmailService) {
+        protected countryService: CountryService ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
             siteService, reportService, googleChartsService, categoryService, checkboxService,
-            publisherAgencyService, countryService, emailService );
+            publisherAgencyService, countryService );
     }
 
     ngOnInit(): void {
