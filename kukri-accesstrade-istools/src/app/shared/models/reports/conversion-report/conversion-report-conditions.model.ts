@@ -24,8 +24,6 @@ export class ConversionReportConditions {
     public selectedStatuses: Checkbox[];
     public selectedDeviceTypes: Checkbox[];
     public selectedCountryCode: string;
-    public conversionStatuses: string;
-    public countryCode: string;
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;

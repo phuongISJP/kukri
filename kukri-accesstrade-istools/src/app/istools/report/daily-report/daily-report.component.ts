@@ -20,8 +20,7 @@ import {
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    SiteService,
-    EmailService
+    SiteService
 } from '../../../shared/services';
 import {
     DailyReport,
@@ -53,12 +52,11 @@ export class DailyReportComponent extends DateBasedReportComponent<DailyReportIt
         protected googleChartsService: GoogleChartsService,
         protected categoryService: CategoryService,
         protected publisherAgencyService: PublisherAgencyService,
-        protected countryService: CountryService,
-        protected emailService: EmailService) {
+        protected countryService: CountryService ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
             siteService, reportService, googleChartsService, categoryService,
-            checkboxService, publisherAgencyService, countryService, emailService );
+            checkboxService, publisherAgencyService, countryService );
     }
 
     ngOnInit(): void {
