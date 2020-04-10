@@ -1,39 +1,43 @@
-<div class="navbar bg-white product-header">
-  <h2
-    class="text-dark font-weight-bold position-absolute w-100 text-center"
-    href="#">TRIM DRESS</h2>
-  <a
-    class="text-dark position-absolute text-center ti-angle-left font-weight-bold"
-    (click)="back()"> </a>
-</div>
-<div class="side-form">
-  <div class="product-content">
-    <div class="w-100 text-center">
-      <img class="product-detail-img"
-        src="https://contents.mediadecathlon.com/p431620/k$d605f51ea0aec445128f0b620372afd4/ao-thun-ngan-tay-leo-nui-da-ngoai-techfresh-50-cho-nam-xam-sam.jpg?&amp;f=800x800"
-        alt="Card image cap">
-    </div>
-    <div class="container">
-      <h2 class="font-weight-bold">FLARE DRESS</h2>
-      <h3 class="">Rp 2,410,000</h3>
-      <h3 class="text-danger">Rp 2,410,000 Reward (10%)</h3>
-      <h4 class="text-secondary text-transform-none"
-        [innerHtml]="description"></h4>
-    </div>
-  </div>
-</div>
-<div class="bg-white product-footer py-2">
-  <div class="product-button-area">
-    <button type="button"
-      class="product-buttons btn btn-solid text-transform-none product-button-item mr-2">Buy
-      to earn</button>
-    <button type="button"
-      class="product-buttons text-transform-none product-button-item fb-share-button ml-2 btn-primary">Share
-      to earn</button>
-  </div>
-  <div class="w-100 my-2 px-3 text-center">
-    <h4 class="text-danger my-0 text-transform-none">You will earn
-      12+ THB reward per order from you followers. Total reward will be
-      calculated according to the products sold.</h4>
-  </div>
+<div class="w-100 h-100 position-fixed">
+	<div class="navbar bg-white product-header">
+		<h2
+			class="text-dark font-weight-bold position-absolute w-100 text-center"
+			href="#"> {{ productDetails.name | truncatePipe : 10 }} </h2>
+		<a
+			class="text-dark position-absolute text-right ti-close w-90 font-weight-bold"
+			(click)="close()"> </a>
+	</div>
+	<div class="side-form">
+		<div class="product-content">
+			<div class="w-100 text-center">
+				<img class="product-detail-img pd-15" missingImageResolver
+					[src]="productDetails.imageUrl"
+					alt="Card image cap">
+			</div>
+			<div class="container">
+				<h4 class="font-weight-bold mb-0">{{productDetails.name}}</h4>
+				<h5 class="mb-0">{{productDetails.price | price:productDetails.countryCode}}</h5>
+				<div *ngFor="let reward of productDetails.rewards">
+				    <h5 class="text-danger">{{reward.price | price:productDetails.countryCode:reward.customerType}} Reward <span *ngIf="reward.rate">({{reward.rate | percent}})</span></h5>
+				</div>
+				<h6 class="text-secondary text-transform-none mt-15" [innerHtml]="productDetails.description"></h6>
+			</div>
+		</div>
+	</div>
+	<div class="bg-white product-footer pd-15">
+	    <div class="product-button-area">
+	      <button type="button"
+	        class="product-buttons btn btn-solid text-transform-none product-button-item mr-2" (click)="buyToEarn()">
+	        {{ 'Buy to earn' | translate }}
+	      </button>
+	      <button type="button" (click)="shareToEarn()"
+	        class="product-buttons btn btn-solid text-transform-none product-button-item ml-2 product-button-background px-0">
+	        {{ 'Share to earn' | translate }}
+	      </button>
+	      <button #shareFaceBookButton type="button" [shareButton]="'facebook'" [url]="productDetails.landingUrl"
+	        class="d-none">
+	        {{ 'Share to earn' | translate }}
+	      </button>
+	    </div>
+	</div>
 </div>

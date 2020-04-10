@@ -18,6 +18,7 @@ export class MomentService {
     readonly monthFormat: string = 'YYYYMM';
     readonly dateTimeFormat: string = 'YYYYMMDDHHmmss';
     readonly dateRangeSeparator: string = ' ~ ';
+    readonly defaultYearFormat: string = 'YYYY';
 
     /**
      * Generate a number of unix time in seconds.
@@ -65,6 +66,14 @@ export class MomentService {
      */
     getStartDateOfMonth( month: string ): string {
         return month + '-01';
+    }
+
+    /**
+     * Get the date of first day of this month in default format.
+     * @return {string} First day of a month in default date format.
+     */
+    getStartDateOfThisMonth(): string {
+        return this.formatDate(moment().date(1));
     }
 
     /**
@@ -268,6 +277,17 @@ export class MomentService {
     }
 
     /**
+     * Get the incremented date by months with type string.
+     * @param {string} Date in default format.
+     * @param {number} duration of months to add.
+     * @param {string} dateFormat of months to add.
+     * @return the incremented date by months with type string.
+     */
+    addMonths( date: string, duration: number, dateFormat: string = this.defaultDateFormat ): string {
+        return moment( date ).add( duration, 'months' ).format( dateFormat );
+    }
+
+    /**
      * Get the incremented date by months with type 'moment.Moment'.
      * @param {string} Date in default format.
      * @param {string} zoneId of publisher's country.
@@ -335,5 +355,41 @@ export class MomentService {
      */
     getDateTimeWithTimezone( zoneId: string ): moment.Moment {
         return this.getMoment().tz( zoneId );
+    }
+
+    /**
+     * Format the year by default format.
+     * @param {any} Date with type 'moment'.
+     * @return {number} Year of a day in default format.
+     */
+    getYear( momentDate: any, yearFormat: string = this.defaultYearFormat ): number {
+        return +momentDate.format( yearFormat );
+    }
+
+    /**
+     * Format date by given the zoneId.
+     * @param {date} the given date.
+     * @param {zoneId} the given zoneId.
+     * @param {format} the given date format.
+     * @return Date of today with type 'moment.Moment' by given the zone ID
+     */
+    formatDateWithZoneId( date: string, zoneId: string, format: string ): string {
+        return momentTz.tz( date, zoneId ).format( format );
+    }
+
+    /**
+     * Returns the period months of selected year.
+     * @param {selectedYear} the selected year
+     * @return the period months of selected year'
+     */
+    getMonthsOfSelectedYear( selectedYear: number ): string[] {
+        const currentYear = this.getYear( this.getMoment() );
+        const currentMonth = +this.getMoment().format( 'M' );
+        const month = selectedYear === currentYear ? currentMonth : 12;
+        const months = [];
+        for ( let index = month; index > 0; index-- ) {
+            months.push( `${selectedYear}-${( '0' + index ).slice( -2 )}` );
+        }
+        return months;
     }
 }

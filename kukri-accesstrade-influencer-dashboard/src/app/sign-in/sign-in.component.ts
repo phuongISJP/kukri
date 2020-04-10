@@ -1,11 +1,17 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { AuthService, FacebookLoginProvider, SocialUser } from 'angularx-social-login';
 import { Router } from '@angular/router';
-import { Country, Item } from '../shared/models';
-import { CountryService } from '../shared/services';
-import { localStorageName, documentUrl, defaultLanguageByCountryCode } from '../shared/constants';
-import { NgbModal, NgbModalRef, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
-import { env } from '../../environments/environment'
+import { BaseComponent } from '../shared/components/base.component';
+import {
+    countryCodes,
+    documentUrl,
+    localStorageName,
+    socialNetworkType,
+    siteStatus
+} from '../shared/constants';
+import { InfluencerUser, Site } from '../shared/models';
+import { AuthService as AccessTradeAuthService, JwtService, SiteService } from '../shared/services';
+import { take } from 'rxjs/operators';
 
 @Component( {
     selector: 'app-login',
@@ -17,104 +23,116 @@ import { env } from '../../environments/environment'
     ],
     encapsulation: ViewEncapsulation.None,
 })
-export class SignInComponent implements OnInit {
 
+export class SignInComponent extends BaseComponent implements OnInit {
     socialUser: SocialUser;
     isLoggedIn: boolean = false;
-    country: Country = new Country();
-    countries: Country[] = [];
-    modalRef: NgbModalRef | any;
-    language: Item = new Item();
-    availableLanguages: Item[] = [];
-    availableLanguagesByCountry = env.availableLanguagesByCountry;
+    countryCode: string = countryCodes.malaysia;
     photoUrl = 'assets/images/welcome.png';
     readonly owlCarouselOptions = {
         loop: false,
         items: 1,
         dots: false
     };
-
     constructor( private authService: AuthService,
-        private modalService: NgbModal,
-        private countryService: CountryService,
-        private router: Router) {
+        private accessTradeAuthService: AccessTradeAuthService,
+        private jwtService: JwtService,
+        private router: Router,
+        private siteService: SiteService) {
+        super();
     }
 
     ngOnInit() {
-        this.countryService.getCountries().subscribe(( countries: Country[] ) => {
-            this.countries = countries;
-            this.country = countries[0];
-            this.setLanguages();
-        });
-        this.authService.authState.subscribe(( socialUser ) => {
-            this.socialUser = socialUser;
-            this.isLoggedIn = ( this.socialUser != null );
-            if ( this.isLoggedIn ) {
-                this.storeUser();
-                this.photoUrl = this.socialUser.photoUrl;
-            }
-        });
+        this.signOut();
+        this.saveCountryCode();
+    }
+
+    saveCountryCode() {
+        localStorage.setItem( localStorageName.countryCode, countryCodes.malaysia );
+        this.jwtService.setTimestampApiPath( countryCodes.malaysia );
     }
 
     signInWithFacebook() {
+        this.showLoader();
         this.authService.signIn( FacebookLoginProvider.PROVIDER_ID ).then((socialUser: SocialUser) => {
             this.socialUser = socialUser;
             this.isLoggedIn = ( this.socialUser != null );
             if ( this.isLoggedIn ) {
-                this.storeUser();
+                this.accessTradeAuthService.authenticateOauth( this.createFacebookUser() ).subscribe(
+                    success => {
+                        this.photoUrl = socialUser.photoUrl;
+                        this.jwtService.loadAuthInfo();
+                        this.setCurrentSite( this.completeSignInAction );
+                    },
+                    error => {
+                        this.hideLoader();
+                        this.isLoggedIn = false;
+                        this.socialUser = null;
+                    }
+                );
+            } else {
+                this.hideLoader();
             }
-            this.router.navigate( ['/dashboard'] );
-        }).catch(error => {});
-    }
-
-    signOut() {
-        this.isLoggedIn = false;
-        this.socialUser = new SocialUser;
-        this.authService.signOut();
-        this.removeUser();
-    }
-
-    open( modal ) {
-        this.modalRef = this.modalService.open( modal );
-    }
-
-    closeCountry( content ) {
-        this.modalRef.close();
-        this.country = content;
-        this.setLanguages();
-    }
-
-    closeLanguage( content ) {
-        this.modalRef.close();
-        this.language = content;
-    }
-
-    setLanguages() {
-        this.availableLanguages = this.availableLanguagesByCountry[this.country.code];
-        this.language = this.availableLanguages.find(
-            language => language.name == defaultLanguageByCountryCode.find(
-                language => language.name == this.country.code.toLowerCase()
-            ).value
+        }).catch(
+            error => {
+                console.log( 'Could not log in by facebook API: ' + error );
+                this.hideLoader();
+            }
         );
     }
 
+    signOut() {
+        this.showLoader();
+        this.isLoggedIn = false;
+        this.socialUser = new SocialUser;
+        this.authService.authState.pipe(take(1)).subscribe((socialUser: SocialUser) => {
+            if ( socialUser != null ) {
+                this.authService.signOut().then(() => this.hideLoader());
+            } else {
+                this.hideLoader();
+            }
+        });
+        this.accessTradeAuthService.signOut();
+    }
+
+    createFacebookUser(): InfluencerUser {
+        const influencerUser: InfluencerUser = new InfluencerUser();
+        influencerUser.countryCode = this.countryCode;
+        influencerUser.socialNetworkType = socialNetworkType.facebook;
+        influencerUser.socialNetworkId = this.socialUser.id;
+        influencerUser.socialNetworkAuthToken = this.socialUser.authToken;
+        influencerUser.firstName = this.socialUser.firstName;
+        influencerUser.lastName = this.socialUser.lastName;
+        influencerUser.middleName = this.getMiddleNameFromName();
+        influencerUser.email = this.socialUser.email;
+        influencerUser.profilePictureUrl = this.socialUser.photoUrl;
+        return influencerUser;
+    }
+
     get termsOfServiceUrl(): string {
-        return `${documentUrl}tos/ACCESSTRADE_${this.country.code}_TOS_FOR_PUBLISHER.pdf`;
+        return `${documentUrl}tos/ACCESSTRADE_${this.countryCode}_TOS_FOR_PUBLISHER.pdf`;
     }
 
     get privacyPolicyUrl(): string {
-        return `${documentUrl}pp/ACCESSTRADE_${this.country.code}_PRIVACY_POLICY_FOR_PUBLISHER.pdf`;
+        return `${documentUrl}pp/ACCESSTRADE_${this.countryCode}_PRIVACY_POLICY.pdf`;
     }
 
-    private removeUser() {
-        localStorage.setItem( localStorageName.accountId, '' );
-        localStorage.setItem( localStorageName.userUid, '' );
-        localStorage.setItem( localStorageName.secretKey, '' );
+    setCurrentSite( doNext ) {
+        this.siteService.listSites().subscribe(
+            ( sites: Site[] ) => {
+                const approvedSite = sites.find( site => site.status == siteStatus.approved );
+                this.siteService.setCurrentSiteId( approvedSite ? approvedSite.id : null )
+                doNext();
+            }
+        );
     }
 
-    private storeUser() {
-        localStorage.setItem( localStorageName.accountId, this.socialUser.id );
-        localStorage.setItem( localStorageName.userUid, this.socialUser.email );
-        localStorage.setItem( localStorageName.secretKey, this.socialUser.authToken );
+    completeSignInAction = () => {
+        this.hideLoader();
+        this.router.navigate( ['/dashboard'] );
+    }
+ 
+    getMiddleNameFromName(): string {
+        return this.socialUser.name.substring( this.socialUser.firstName.length, this.socialUser.name.length - this.socialUser.lastName.length ).trim();
     }
 }

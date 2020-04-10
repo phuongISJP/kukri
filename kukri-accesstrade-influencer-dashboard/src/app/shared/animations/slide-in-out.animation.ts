@@ -16,6 +16,6 @@ export const slideInOutAnimation =
             animate( '400ms ease-in', style( { transform: 'translateX(0%)' }) )
         ] ),
         transition( ':leave', [
-            animate( '400ms ease-out', style( { transform: 'translateX(100%)' }) )
+            animate( '400ms ease-in', style( { transform: 'translateX(100%)' }) )
         ] )
     ] );

@@ -1,0 +1,77 @@
+<div class="hidden-top-header-container"><app-header [selectedPage]="'Report'"></app-header></div>
+<div class="report-side-form latest-report-pd">
+  <div class="col-md-12">
+    <div class="card o-hidden widget-cards mt-3">
+      <h5 class="text-dark font-weight-bold font-size-18 font-weight-700 title-styles">
+          {{"Rewards" | translate}}
+      </h5>
+      <div class="card-body">
+        <div class="user-status table-responsive latest-order-table">
+          <table class="table table-bordernone mb-0 text-center">
+            <thead>
+              <tr>
+                <th class="date-column text-left">{{"Date" | translate}}</th>
+                <th class="text-left">{{"Transaction ID" |
+                  translate}}</th>
+                <th class="reward-column text-right">{{"Reward" | translate}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let rewardReport of rewardReports">
+                <td class="date-column text-left">{{rewardReport.conversionTime | monthDayFormat : zoneId}}</td>
+                <td class="flex-grow-1 text-left">{{rewardReport.transactionId}}</td>
+                <td class="reward-column text-right" [ngClass]="rewardReport.status | rewardColorPipe">
+                  {{rewardReport.reward | price:countryCode:''}}<br>{{rewardReport.status | lowercase}}
+                </td>
+              </tr>
+            </tbody>
+            <tbody *ngIf="!rewardReports || rewardReports.length == 0">
+              <tr><td>No rewards data available at the moment.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="text-center pb-15 pt-15">
+        <a class="text-secondary see-more-link py-sm-3"
+          [routerLink]="['/dashboard/reports/reward-report']">See more</a> 
+        <a class="ti-angle-right text-secondary font-size-10"
+          [routerLink]="['/dashboard/reports/reward-report']"></a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12">
+    <div class="card o-hidden widget-cards mt-3">
+      <h5 class="text-dark font-weight-bold font-size-18 font-weight-700 title-styles">
+          {{"Payments" | translate}}
+      </h5>
+      <div class="card-body pt-5">
+        <div class="user-status table-responsive latest-order-table">
+          <table class="table mb-0 text-center">
+            <thead>
+              <tr>
+                <th class="text-left">{{"Paid Month" | translate}}</th>
+                <th class="text-right" >{{"Paid Amount" | translate}}</th>
+              </tr>
+            </thead>
+             <tbody *ngIf="payments && payments.length > 0">
+                <tr *ngFor="let payment of payments">
+                  <td class="text-left">{{payment.paidMonth | date: paymentDateFormat}}</td>
+                  <td class="text-right text-success"
+                    [innerHTML]="payment.paidAmount | price:countryCode"></td>
+                </tr>
+              </tbody>
+               <tbody *ngIf="!payments || payments.length == 0" >
+                <tr><td >{{"No payments data available at the moment" | translate}}</td></tr>
+              </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="text-center pb-15 pt-15">
+        <a class="text-secondary see-more-link"
+          [routerLink]="['/dashboard/reports/payment-report']">See more</a> 
+        <a class="ti-angle-right text-secondary font-size-10"
+          [routerLink]="['/dashboard/reports/payment-report']"></a>
+      </div>
+    </div>
+  </div>
+</div>

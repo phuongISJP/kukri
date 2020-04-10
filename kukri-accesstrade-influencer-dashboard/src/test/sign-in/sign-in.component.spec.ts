@@ -1,54 +1,67 @@
 import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
-
 import { SignInComponent } from '../../app/sign-in/sign-in.component';
 import { Router } from '@angular/router';
 import { AuthService, FacebookLoginProvider, SocialUser } from 'angularx-social-login';
-import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
-import { Country, Item } from '../../app/shared/models';
-import { CountryService } from '../../app/shared/services';
+import {
+    socialNetworkType,
+    InfluencerUser,
+    AuthService as AccessTradeAuthService,
+    JwtService,
+    SiteService,
+    Site,
+    countryCodes,
+    localStorageName
+} from '../../app/shared';
 import { Observable, of } from 'rxjs';
 
 export class MockRouter {
     navigate(): void { }
-};
+}
 
 class MockAuthService {
-    authState: Observable<SocialUser>;
-    signIn(providerId: string): Promise<SocialUser> {
+    authState: Observable<SocialUser> = null;
+    signIn( providerId: string ): Promise<SocialUser> {
         return new Promise(() => {});
-    };
+    }
     signOut(): Promise<any> {
-        return null;
-    };
-}
-
-class MockNgbModal {
-    open(content: any): NgbModalRef {
-        return null;
-    };
-}
-
-class MockCountryService {
-    getCountries(): Observable<Country[]> {
         return null;
     }
 }
 
-describe('SignInComponent', () => {
+class MockAccessTradeAuthService {
+    authenticateOauth( influencerUser: InfluencerUser ): Observable<any>{
+        return null;
+    }
+    signOut(): void {
+    }
+}
+
+class MockJwtService {
+    loadAuthInfo() {
+    }
+    setTimestampApiPath() {
+    }
+}
+
+class MockSiteService {
+    listSites(): Observable<Site[]> {
+        return null;
+    }
+    setCurrentSiteId(): void {
+        return;
+    }
+}
+
+describe('SignInComponent Test', () => {
     let underTest: SignInComponent;
     let mockRouter: MockRouter = new MockRouter();
-    const mockModalService: MockNgbModal = new MockNgbModal();
-    const mockCountryService: MockCountryService = new MockCountryService();
     const mockAuthService: MockAuthService = new MockAuthService();
-    const socialUser: SocialUser = new SocialUser();
-    socialUser.id = 'id';
-    socialUser.email = 'email';
-    socialUser.authToken = 'authToken';
-    socialUser.photoUrl = 'photoUrl';
-    mockAuthService.authState = of( socialUser );
+    const mockAccessTradeAuthService: MockAccessTradeAuthService = new MockAccessTradeAuthService();
+    const mockJwtService: MockJwtService = new MockJwtService();
+    const mockSiteService= new MockSiteService();
+    const defaultPhotoUrl = 'assets/images/welcome.png';
 
     beforeEach(() => {
-
         mockRouter = {
             navigate: jasmine.createSpy( 'navigate' ),
         };
@@ -56,179 +69,328 @@ describe('SignInComponent', () => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: AuthService, useValue: mockAuthService },
-                { provide: NgbModal, useValue: mockModalService },
-                { provide: CountryService, useValue: mockCountryService },
-                { provide: Router, useValue: mockRouter }
+                { provide: AccessTradeAuthService, useValue: mockAccessTradeAuthService },
+                { provide: JwtService, useValue: mockJwtService },
+                { provide: Router, useValue: mockRouter },
+                { provide: SiteService, useValue: mockSiteService }
             ]
         });
     });
 
-    beforeEach( inject( [AuthService, NgbModal, CountryService, Router],
-            (authService: AuthService, modalService: NgbModal, countryService: CountryService,
-                    router: Router) => {
-        underTest = new SignInComponent(authService, modalService, countryService, router);
-        localStorage.clear();
-    } ) );
+    beforeEach( inject( [AuthService, AccessTradeAuthService, JwtService, Router, SiteService],
+        ( authService: AuthService, accessTradeAuthService: AccessTradeAuthService,
+            jwtService: JwtService, router: Router, siteService: SiteService ) => {
+            underTest = new SignInComponent( authService, accessTradeAuthService, jwtService, router, siteService );
+        }) );
 
-    it( 'Method ngOnInit SHOULD find countries and facebook user WHEN called', () => {
+    it( 'Method ngOnInit SHOULD call signOut method WHEN called', () => {
         // given
-        let country1: Country = new Country();
-        country1.code = 'ID';
-        country1.name = 'IDName';
-        country1.zoneId = 'IDZoneId';
-        let country2: Country = new Country();
-        country2.code = 'VN';
-        country2.name = 'VNName';
-        country2.zoneId = 'VNZoneId';
-        const countries: Country[] = [ country1, country2 ];
-        spyOn( mockCountryService, 'getCountries' ).and.returnValue( of( countries ) );
-        spyOn( underTest, 'setLanguages' ).and.stub();
+        spyOn( underTest, 'signOut' ).and.stub();
+        spyOn( underTest, 'saveCountryCode' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.countries ).toBe( countries );
-        expect( underTest.country ).toBe( country1 );
-        expect( underTest.setLanguages ).toHaveBeenCalled();
-        expect( underTest.socialUser ).toBe( socialUser );
-        expect( underTest.isLoggedIn ).toBeTruthy();
-        expect( underTest.photoUrl ).toBe( 'photoUrl' );
-        expect( localStorage.getItem('accountId') ).toBe( 'id' );
-        expect( localStorage.getItem('userUid') ).toBe( 'email' );
-        expect( localStorage.getItem('secretKey') ).toBe( 'authToken' );
+        expect( underTest.signOut ).toHaveBeenCalled();
+        expect( underTest.saveCountryCode ).toHaveBeenCalled();
     } );
 
-    it( 'Method signInWithFacebook SHOULD call sign in with provider ID WHEN called', fakeAsync(() => {
+    it( 'Method signInWithFacebook SHOULD call with fb base information and move page WHEN fb and accesstrade singIn success', fakeAsync(() => {
         // given
         const socialUser = new SocialUser();
-        spyOn( mockAuthService, 'signIn' ).and.returnValue(Promise.resolve(socialUser));
+        const photoUrl = 'photoUrl';
+        socialUser.photoUrl = photoUrl;
+        const facebookUser = new InfluencerUser();
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve(socialUser) );
+        spyOn( underTest, 'createFacebookUser' ).and.returnValue( facebookUser );
+        spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.of( '' ) );
+        spyOn( underTest, 'setCurrentSite' ).and.stub();
+        spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
 
         // when
         underTest.signInWithFacebook();
 
         // then
         tick();
+        expect( underTest.showLoader ).toHaveBeenCalled();
         expect( mockAuthService.signIn ).toHaveBeenCalledWith( FacebookLoginProvider.PROVIDER_ID );
         expect( underTest.socialUser ).toEqual( socialUser );
         expect( underTest.isLoggedIn ).toBeTruthy();
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'] );
+        expect( underTest.photoUrl ).toEqual( photoUrl );
+        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( facebookUser );
+        expect( underTest.setCurrentSite ).toHaveBeenCalled();
+        expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
     } ));
 
-    it( 'Method signOut SHOULD remove user WHEN called', () => {
+    it( 'Method signInWithFacebook SHOULD not call sign in WHEN fb singIn failed', fakeAsync(() => {
         // given
+        const socialUser = null;
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve(socialUser) );
+        spyOn( underTest, 'createFacebookUser' ).and.stub();
+        spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
+
+        // when
+        underTest.signInWithFacebook();
+
+        // then
+        tick();
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( mockAuthService.signIn ).toHaveBeenCalledWith( FacebookLoginProvider.PROVIDER_ID );
+        expect( underTest.socialUser ).toEqual( null );
+        expect( underTest.isLoggedIn ).toBeFalsy();
+        expect( mockAccessTradeAuthService.authenticateOauth ).not.toHaveBeenCalled();
+        expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
+    } ));
+
+    it( 'Method signInWithFacebook SHOULD not move page in WHEN accesstrade singIn failed', fakeAsync(() => {
+        // given
+        const socialUser = new SocialUser();
+        const facebookUser = new InfluencerUser();
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve(socialUser) );
+        spyOn( underTest, 'createFacebookUser' ).and.returnValue( facebookUser );
+        spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
+
+        // when
+        underTest.signInWithFacebook();
+
+        // then
+        tick();
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( mockAuthService.signIn ).toHaveBeenCalledWith( FacebookLoginProvider.PROVIDER_ID );
+        expect( underTest.socialUser ).toEqual( null );
+        expect( underTest.isLoggedIn ).toBeFalsy();
+        expect( underTest.photoUrl ).toEqual( defaultPhotoUrl );
+        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( facebookUser );
+        expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
+    } ));
+
+    it( 'Method signOut SHOULD remove user and not call social network sign-out method WHEN social network user is not sign-in', () => {
+        // given
+        mockAuthService.authState = Observable.of( null );
+        spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockAuthService, 'signOut' ).and.stub();
+        spyOn( mockAccessTradeAuthService, 'signOut' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
         underTest.signOut();
 
         // then
         expect( underTest.isLoggedIn ).toBeFalsy();
-        expect( underTest.socialUser ).toEqual(new SocialUser);
+        expect( underTest.socialUser ).toEqual( new SocialUser );
+        expect( mockAuthService.signOut ).not.toHaveBeenCalled();
+        expect( mockAccessTradeAuthService.signOut ).toHaveBeenCalled();
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
+    } );
+
+    it( 'Method signOut SHOULD remove user and call social network sign-out method WHEN social network user is sign-in', () => {
+        // given
+        mockAuthService.authState = Observable.of( new SocialUser );
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( mockAuthService, 'signOut' ).and.callFake(() => {
+            return {
+                then: callback => callback()
+            };
+        });
+        spyOn( mockAccessTradeAuthService, 'signOut' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
+
+        // when
+        underTest.signOut();
+
+        // then
+        expect( underTest.isLoggedIn ).toBeFalsy();
+        expect( underTest.socialUser ).toEqual( new SocialUser );
         expect( mockAuthService.signOut ).toHaveBeenCalled();
-        expect( localStorage.getItem('accountId') ).toBe( '' );
-        expect( localStorage.getItem('userUid') ).toBe( '' );
-        expect( localStorage.getItem('secretKey') ).toBe( '' );
+        expect( mockAccessTradeAuthService.signOut ).toHaveBeenCalled();
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
     } );
 
-    it( 'Method open SHOULD set correct modal object WHEN called', () => {
+    it( 'Method createFacebookUser SHOULD return correct influencer user WHEN called', () => {
         // given
-        const modal = 'modal';
-        let modalRef;
-        spyOn( mockModalService, 'open' ).and.returnValue(modalRef);
+        underTest.socialUser = new SocialUser();
+        underTest.socialUser.id  = "socialNetworkId";
+        underTest.socialUser.authToken = "authToken";
+        underTest.socialUser.firstName = "firstName";
+        underTest.socialUser.lastName = "LastName";
+        underTest.socialUser.email = "test@test.com";
+        underTest.socialUser.photoUrl = "profilePictureUrl";
+        underTest.socialUser.name = "firstName MiddleName LastName";
+        const middleName = "MiddleName";
+        spyOn( underTest, 'getMiddleNameFromName' ).and.returnValue( middleName );
 
         // when
-        underTest.open(modal);
+        const actual = underTest.createFacebookUser();
 
         // then
-        expect( underTest.modalRef ).toBe( modalRef );
-    } );
-
-    it( 'Method closeCountry SHOULD call correct methods and set correct country WHEN called', () => {
-        // given
-        const content = new Country();
-        const modalRef = {
-            close(result?: any): void {}
-        };
-        spyOn( modalRef, 'close' ).and.stub();
-        spyOn( underTest, 'setLanguages' ).and.stub();
-        underTest.modalRef = modalRef;
-
-        // when
-        underTest.closeCountry(content);
-
-        // then
-        expect( underTest.modalRef.close ).toHaveBeenCalled();
-        expect( underTest.setLanguages ).toHaveBeenCalled();
-        expect( underTest.country ).toBe( content );
-    } );
-
-    it( 'Method closeLanguage SHOULD call close and set correct language WHEN called', () => {
-        // given
-        const content = new Item();
-        const modalRef = {
-            close(result?: any): void {}
-        };
-        spyOn( modalRef, 'close' ).and.stub();
-        underTest.modalRef = modalRef;
-
-        // when
-        underTest.closeLanguage(content);
-
-        // then
-        expect( underTest.modalRef.close ).toHaveBeenCalled();
-        expect( underTest.language ).toBe( content );
-    } );
-
-    it( 'Method setLanguages SHOULD set correct languages WHEN called', () => {
-        // given
-        let country = new Country();
-        country.code = 'SG';
-        underTest.country = country;
-        underTest.availableLanguagesByCountry = {
-            'ID': [
-                { 'name': 'id', 'value': 'Indonesia' }
-            ],
-            'SG': [
-                { 'name': 'sg', 'value': 'Singapore' },
-                { 'name': 'en', 'value': 'English' }
-            ]
-        };
-
-        // when
-        underTest.setLanguages();
-
-        // then
-        expect( underTest.availableLanguages ).toEqual( [
-            { 'name': 'sg', 'value': 'Singapore' },
-            { 'name': 'en', 'value': 'English' }
-        ] );
-        expect( underTest.language ).toEqual({ 'name': 'en', 'value': 'English' });
-    } );
+        expect( actual.countryCode ).toEqual( underTest.countryCode );
+        expect( actual.socialNetworkType ).toEqual( socialNetworkType.facebook );
+        expect( actual.socialNetworkId ).toEqual( underTest.socialUser.id  );
+        expect( actual.socialNetworkAuthToken ).toEqual( underTest.socialUser.authToken );
+        expect( actual.firstName ).toEqual( underTest.socialUser.firstName );
+        expect( actual.lastName ).toEqual( underTest.socialUser.lastName );
+        expect( actual.email ).toEqual( underTest.socialUser.email );
+        expect( actual.profilePictureUrl ).toEqual( underTest.socialUser.photoUrl );
+        expect( actual.middleName ).toEqual( middleName );
+    });
 
     it( 'Method termsOfServiceUrl SHOULD return correct URL WHEN called', () => {
-        // given
-        let country = new Country();
-        country.code = 'SG';
-        underTest.country = country;
-
         // when
         const actual = underTest.termsOfServiceUrl;
 
         // then
-        expect( actual ).toBe( 'https://accesstrade.global/tos/ACCESSTRADE_SG_TOS_FOR_PUBLISHER.pdf' );
+        expect( actual ).toBe( 'https://accesstrade.global/tos/ACCESSTRADE_MY_TOS_FOR_PUBLISHER.pdf' );
     } );
 
     it( 'Method privacyPolicyUrl SHOULD return correct URL WHEN called', () => {
-        // given
-        let country = new Country();
-        country.code = 'SG';
-        underTest.country = country;
+        //given 
+        underTest.countryCode = 'MY';
 
         // when
         const actual = underTest.privacyPolicyUrl;
 
         // then
-        expect( actual ).toBe( 'https://accesstrade.global/pp/ACCESSTRADE_SG_PRIVACY_POLICY_FOR_PUBLISHER.pdf' );
+        expect( actual ).toBe( 'https://accesstrade.global/pp/ACCESSTRADE_MY_PRIVACY_POLICY.pdf' );
+    } );
+
+    it( 'Method completeSignInAction SHOULD call complete sign-in methods WHEN called', () => {
+        // given
+        spyOn( underTest, 'hideLoader' ).and.stub();
+
+        // when
+        underTest.completeSignInAction();
+
+        // then
+        expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'] );
+    });
+
+    it( 'Method setCurrentSite SHOULD set correct site number into localStorage WHEN called', () => {
+        //given 
+        const site1: Site = new Site();
+        site1.id = 1;
+        site1.name = 'site 1';
+        site1.status = 'REVIEWING';
+        const site2: Site = new Site();
+        site2.id = 2;
+        site2.name = 'site 2';
+        site2.status = 'APPROVED';
+        const sites: Site[] = [site1, site2];
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+        spyOn( underTest, 'completeSignInAction' ).and.stub();
+
+        // when
+        underTest.setCurrentSite( underTest.completeSignInAction );
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledTimes( 1 );
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( 2 );
+        expect( underTest.completeSignInAction ).toHaveBeenCalled();
+    });
+
+    it( 'Method setCurrentSite SHOULD set CurrentSiteId is null in localStorage WHEN listSite do not have approved site', () => {
+        //given 
+        const site1: Site = new Site();
+        site1.id = 1;
+        site1.name = 'site 1';
+        site1.status = 'REVIEWING';
+        const sites: Site[] = [site1];
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+        spyOn( underTest, 'completeSignInAction' ).and.stub();
+
+        // when
+        underTest.setCurrentSite( underTest.completeSignInAction );
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledTimes( 1 );
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( null );
+        expect( underTest.completeSignInAction ).toHaveBeenCalled();
+    });
+
+    it( 'Method setCurrentSite SHOULD set CurrentSiteId is null in localStorage WHEN get listSites successfully and sites is empty', () => {
+        // given
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( [] ) );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+        spyOn( underTest, 'completeSignInAction' ).and.stub();
+
+        // when
+        underTest.setCurrentSite( underTest.completeSignInAction );
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledTimes( 1 );
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( null );
+        expect( underTest.completeSignInAction ).toHaveBeenCalled();
+    });
+
+    it( 'Method setCurrentSite SHOULD not call setCurrentSiteId WHEN get listSites failed', () => {
+        // given
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.throw( new Error ) );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+        spyOn( underTest, 'completeSignInAction' ).and.stub();
+
+        // when
+        underTest.setCurrentSite( underTest.completeSignInAction );
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).not.toHaveBeenCalled();
+        expect( underTest.completeSignInAction ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method saveCountryCode SHOULD work correctly  WHEN called', () => {
+        // given
+        spyOn( mockJwtService, 'setTimestampApiPath' ).and.stub();
+
+        // when
+        underTest.saveCountryCode();
+
+        // then
+        expect( mockJwtService.setTimestampApiPath ).toHaveBeenCalled();
+        expect( localStorage.getItem( localStorageName.countryCode ) ).toBe( countryCodes.malaysia );
+    });
+
+    it( 'Method getMiddleNameFromName SHOULD return middle name WHEN middle name exist', () => {
+        // given
+        underTest.socialUser = new SocialUser();
+        underTest.socialUser.firstName = "firstName";
+        underTest.socialUser.lastName = "lastName";
+        underTest.socialUser.name = "firstName middle name lastName";
+        const middleName = "middle name";
+
+        // when
+        const actual = underTest.getMiddleNameFromName();
+
+        // then
+        expect( actual ).toBe( middleName );
+    } );
+
+    it( 'Method getMiddleNameFromName SHOULD return empty string WHEN middle name does not exist', () => {
+        // given
+        underTest.socialUser = new SocialUser();
+        underTest.socialUser.firstName = "firstName";
+        underTest.socialUser.lastName = "lastName";
+        underTest.socialUser.name = "firstName lastName";
+        const middleName = "";
+
+        // when
+        const actual = underTest.getMiddleNameFromName();
+
+        // then
+        expect( actual ).toBe( middleName );
     } );
 });

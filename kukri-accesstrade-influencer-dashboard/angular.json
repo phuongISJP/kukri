@@ -26,6 +26,8 @@
             ],
             "styles": [
               "./node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
+              "node_modules/slick-carousel/slick/slick.scss",
+              "node_modules/slick-carousel/slick/slick-theme.scss",
               "src/assets/app.scss",
               "src/app/shared/assets/styles/customized/common.css",
               "src/app/shared/assets/styles/customized/styles.css",
@@ -33,15 +35,17 @@
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.min.js",
+              "node_modules/slick-carousel/slick/slick.min.js",
+              "node_modules/popper.js/dist/umd/popper.min.js",
               "node_modules/bootstrap/dist/js/bootstrap.min.js"
             ]
           },
           "configurations": {
-            "prod.id": {
+            "prod": {
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.prod.id.ts"
+                  "with": "src/environments/environment.prod.ts"
                 }
               ],
               "optimization": true,
@@ -64,11 +68,11 @@
                 }
               ]
             },
-            "prod.th": {
+            "staging": {
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.prod.th.ts"
+                  "with": "src/environments/environment.staging.ts"
                 }
               ],
               "optimization": true,
@@ -91,135 +95,11 @@
                 }
               ]
             },
-            "prod.vn": {
+            "dev": {
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.prod.vn.ts"
-                }
-              ],
-              "optimization": true,
-              "outputHashing": "all",
-              "sourceMap": false,
-              "extractCss": true,
-              "namedChunks": false,
-              "extractLicenses": true,
-              "vendorChunk": false,
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "2mb",
-                  "maximumError": "5mb"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "6kb",
-                  "maximumError": "10kb"
-                }
-              ]
-            },
-            "staging.id": {
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.staging.id.ts"
-                }
-              ],
-              "optimization": true,
-              "outputHashing": "all",
-              "sourceMap": false,
-              "extractCss": true,
-              "namedChunks": false,
-              "extractLicenses": true,
-              "vendorChunk": false,
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "2mb",
-                  "maximumError": "5mb"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "6kb",
-                  "maximumError": "10kb"
-                }
-              ]
-            },
-            "staging.th": {
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.staging.th.ts"
-                }
-              ],
-              "optimization": true,
-              "outputHashing": "all",
-              "sourceMap": false,
-              "extractCss": true,
-              "namedChunks": false,
-              "extractLicenses": true,
-              "vendorChunk": false,
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "2mb",
-                  "maximumError": "5mb"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "6kb",
-                  "maximumError": "10kb"
-                }
-              ]
-            },
-            "staging.vn": {
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.staging.vn.ts"
-                }
-              ],
-              "optimization": true,
-              "outputHashing": "all",
-              "sourceMap": false,
-              "extractCss": true,
-              "namedChunks": false,
-              "extractLicenses": true,
-              "vendorChunk": false,
-              "budgets": [
-                {
-                  "type": "initial",
-                  "maximumWarning": "2mb",
-                  "maximumError": "5mb"
-                },
-                {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "6kb",
-                  "maximumError": "10kb"
-                }
-              ]
-            },
-            "dev.id": {
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.dev.id.ts"
-                }
-              ]
-            },
-            "dev.th": {
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.dev.th.ts"
-                }
-              ]
-            },
-            "dev.vn": {
-              "fileReplacements": [
-                {
-                  "replace": "src/environments/environment.ts",
-                  "with": "src/environments/environment.dev.vn.ts"
+                  "with": "src/environments/environment.dev.ts"
                 }
               ]
             }
@@ -231,32 +111,14 @@
             "browserTarget": "kukri-accesstrade-influencer-dashboard:build"
           },
           "configurations": {
-            "dev.id": {
-              "browserTarget": "kukri-accesstrade-influencer-dashboard:build:dev.id"
+            "dev": {
+              "browserTarget": "kukri-accesstrade-influencer-dashboard:build:dev"
             },
-            "dev.th": {
-              "browserTarget": "kukri-accesstrade-influencer-dashboard:build:dev.th"
+            "staging": {
+              "browserTarget": "kukri-accesstrade-influencer-dashboard:build:staging"
             },
-            "dev.vn": {
-              "browserTarget": "kukri-accesstrade-influencer-dashboard:build:dev.vn"
-            },
-            "staging.id": {
-              "browserTarget": "kukri-accesstrade-influencer-dashboard:build:staging.id"
-            },
-            "staging.th": {
-              "browserTarget": "kukri-accesstrade-influencer-dashboard:build:staging.th"
-            },
-            "staging.vn": {
-              "browserTarget": "kukri-accesstrade-influencer-dashboard:build:staging.vn"
-            },
-            "prod.id": {
-              "browserTarget": "kukri-accesstrade-influencer-dashboard:build:prod.id"
-            },
-            "prod.th": {
-              "browserTarget": "kukri-accesstrade-influencer-dashboard:build:prod.th"
-            },
-            "prod.vn": {
-              "browserTarget": "kukri-accesstrade-influencer-dashboard:build:prod.vn"
+            "prod": {
+              "browserTarget": "kukri-accesstrade-influencer-dashboard:build:prod"
             }
           }
         },

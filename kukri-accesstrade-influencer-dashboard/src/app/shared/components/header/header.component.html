@@ -5,32 +5,19 @@
     <div class="container">
       <div class="row">
         <div
-          class="col-md-2 col-sm-12 text-center text-md-left top-search-sm pt-5">
+          class="col-md-2 col-sm-12 text-center text-md-left top-search-sm p-10">
           <a [routerLink]="['/dashboard']">
             <img src="assets/images/accesstrade_logo.png" class="img-fluid logo" alt="">
           </a>
-          <i class="ti-search d-md-none d-sm-none float-right mt-5" aria-hidden="true" (click)="openSearch()"></i>
         </div>
         <div class="col-md-10 col-sm-12 text-right">
           <ul class="header-dropdown w-100">
-            <li>
-              <a [routerLink]="['/dashboard']">
-                <i class="ti-home selected" aria-hidden="true"></i>{{ 'Home' | translate }}
-              </a>
-            </li>
-            <li>
-              <a [routerLink]="['/dashboard/tbd']">
-                <i class="ti-announcement" aria-hidden="true"></i>{{ 'Announcement' | translate }}
-              </a>
-            </li>
-            <li>
-              <a [routerLink]="['/dashboard/reports']">
-                <i class="ti-bar-chart" aria-hidden="true"></i>{{ 'Chart' | translate }}
-              </a>
-            </li>
-            <li>
-              <a [routerLink]="['/dashboard/tbd']">
-                <i class="ti-user" aria-hidden="true"></i>{{ 'User' | translate }}
+            <li *ngFor="let item of menus">
+              <a [routerLink]="item.value">
+                <i class="{{item.icon}} {{item.name == selectedPage ? 'selected' : 'text-secondary'}}" aria-hidden="true">
+                <span *ngIf="item.badge" class="badge badge-danger badge-pill ml-minus-5">!</span>
+                </i>
+                 <p class="mb-0 pt-5 {{item.name == selectedPage ? 'selected' : 'text-secondary'}}">{{ item.name }}</p>
               </a>
             </li>
             <li (click)="openSearch()">

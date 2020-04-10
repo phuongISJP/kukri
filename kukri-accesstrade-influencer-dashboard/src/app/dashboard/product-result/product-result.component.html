@@ -1,0 +1,79 @@
+<div class="search-header">
+  <div class="flex-center-display col-md-12">
+    <button class="fb-10-percent col-md-1">
+      <a class="text-dark text-center ti-angle-left font-weight-bold" (click)="back()"></a>
+    </button>
+    <div class="pl-0 pr-20">
+      <div class="d-block" id="cover">
+        <div class="overlay-content">
+          <form (ngSubmit)="onSubmit()">
+            <div class="input-group">
+              <input name="query" type="text" class="form-control" [(ngModel)]="keyword" (click)="openSearch()">
+              <div class="input-group-append">
+                <button type="submit" class="btn">
+                  <i class="ti-search"></i>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sorting-area col-md-12 clearfix">
+  <h6>
+    <a class="text-secondary">
+      {{"BEST MATCH" | translate}}
+    </a>
+  </h6>
+</div>
+<div *ngIf="products.length == 0 && !isSearching" class="col-md-12 text-center text-secondary">
+    <h4>{{"No results for key at the moment." | translate: {"keyword": keyword} }}</h4>
+</div>
+<div class="product-area" infiniteScroll
+    [infiniteScrollDistance]="1"
+    [infiniteScrollThrottle]="50"
+    (scrolled)="onScrollDown()"
+    [scrollWindow]="false">
+  <div class="col-md-12 clearfix">
+    <div *ngFor="let productRow of products;" class="row">
+      <div *ngFor="let product of productRow;" class="product-detail">
+        <div class="text-center">
+          <div class="product-image-container">
+            <a [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>
+              <img class="product-detail-img"
+                src="{{ product.imageUrl }}"
+                missingImageResolver
+                alt="Card image cap">
+            </a>
+          </div>
+        </div>
+        <div class="text-left">
+          <div class="product-name">
+            <a [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>{{product.name | truncatePipe : 10}}</a>
+          </div>
+          <div class="product-price-reward">
+            <a [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>{{product.price | price:product.countryCode}}</a>
+          </div>
+          <div *ngFor="let reward of product.rewards" class="text-danger product-price-reward">
+            <a [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>{{reward.price | price:product.countryCode:reward.customerType}} Reward <span *ngIf="reward.rate">({{reward.rate | percent}})</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="isSearching" class="pt-20">
+    <div class="loading">
+      <i _ngcontent-sar-c1="" class="ti-reload"></i>
+    </div>
+  </div>
+  <div *ngIf="isLimitReached && !isSearching" class="col-md-12 text-center text-secondary mt-15">
+      <h4>{{"Can't find what you looking for?" | translate}}</h4>
+      <h4>{{"Try using a different search key." | translate}}</h4>
+  </div>
+  <div *ngIf="products.length > 0 && isNoMoreResult && !isSearching" class="col-md-12 text-center text-secondary mt-15">
+      <h4>{{"No more results at the moment." | translate}}</h4>
+  </div>
+  <div style="height: 300px"></div>
+</div>

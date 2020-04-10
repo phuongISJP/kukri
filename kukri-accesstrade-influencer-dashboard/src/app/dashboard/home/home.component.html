@@ -1,47 +1,95 @@
-<app-header></app-header>
-<div class="pt-20">
-  <div class="mb-10 w-100">
+<app-header [selectedPage]="'Home'"></app-header>
+<div class="home-side-form scroll-page">
+  <div class="w-100 home-background-color pt-5">
+    <div class="search-header flex-center-display col-md-12">
+      <div class="d-block" id="cover">
+        <form (ngSubmit)="onSubmit()">
+          <div class="input-group">
+            <input name="query" type="text" class="form-control"
+              placeholder="Search products & share to earn" (click)="openSearch()">
+            <div class="input-group-append">
+              <button type="submit" class="btn">
+                <i class="ti-search"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>          
+    </div>
     <div class="text-center w-100 font-weight-bold">
-      <span>{{ 'REWARDS' | translate }}</span>
+      <span class="font-size-18 font-weight-700">{{ 'Engagements' | translate }}</span>
+      <div class="under-line bg-light-red"></div>
     </div>
-    <div class="under-line bg-light-red"></div>
-  </div>
-  <div>
-    <div class="ml-20 mr-20 pt-10 row bg-light-grey">
-      <div class="col-md-6 pl-10 pr-10">
-        <div
-          class="reward-container widget-cards bg-light-red mb-10 row">
-          <div class="col-4">
-            <div class="icon-widget">
-              <i
-                class="ti-money bg-light text-light-red font-weight-bold"
-                aria-hidden="true"></i>
+    <div class="row" style="padding-top: 5px;">
+      <div class="col-md-12 pl-20 pr-20">
+        <div class="reward-container home-background-color">
+          <div class="reward-container widget-cards bg-white row font-size-12">
+            <div class="col-4 text-center">
+              <span class="text-danger">{{ 'Views' | translate }}</span>
+                <h3 class="mb-0 text-danger">{{engagementSummaryReport.views}}</h3>
+              <span class="text-danger">{{ 'This month' | translate }}</span>
             </div>
-          </div>
-          <div class="col-8">
-            <span>{{ 'Pending Reward' | translate }}</span>
-            <h3 class="text-light mb-0">$ 9856</h3>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-6 pl-10 pr-10">
-        <div
-          class="reward-container widget-cards bg-light-green mb-10 row">
-          <div class="col-4">
-            <div class="icon-widget">
-              <i
-                class="ti-check bg-light text-light-red font-weight-bold"
-                aria-hidden="true"></i>
+            <div class="col-4 text-center">
+              <span class="text-danger">{{ 'Clicks' | translate }}</span>
+                <h3 class="mb-0 text-danger">{{engagementSummaryReport.clicks}}</h3>
+              <span class="text-danger">{{ 'This month' | translate }}</span>
             </div>
-          </div>
-          <div class="col-8">
-            <span>{{ 'Approved Reward' | translate }}</span>
-            <h3 class="text-light mb-0">$ 893</h3>
+            <div class="col-4 text-center">
+              <span class="text-success">{{ 'Sales' | translate }}</span>
+                <h3 class="mb-0 text-success">{{engagementSummaryReport.sales}}</h3>
+              <span class="text-success">{{ 'This month' | translate }}</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
+    <div class="text-center w-100 font-weight-bold" style="padding-top: 15px;">
+      <span class="font-size-18 font-weight-700">{{ 'Rewards' | translate }}</span>
+      <div class="under-line bg-light-red"></div>
+    </div>
+    <div class="row" style="padding-top: 5px;">
+      <div class="col-md-12 pl-20 pr-20">
+        <div class="reward-container home-background-color">
+          <div class="reward-container widget-cards bg-white row font-size-12">
+            <div class="col-6 text-center">
+              <span class="text-danger">{{ 'Pending' | translate }}</span>
+                <h3 class="mb-0 text-danger">{{rewardSummaryReport.pending| price:countryCode}}</h3>
+              <span class="text-danger">{{ 'Waiting for approval' | translate }}</span>
+            </div>
+            <div class="col-6 text-center">
+              <span class="text-success">{{ 'Approved' | translate }}</span>
+                <h3 class="mb-0 text-success">{{rewardSummaryReport.approved | price:countryCode}}</h3>
+              <span class="text-success">{{ 'To be paid' | translate }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-  <div style="height: 1000px">
+  <div class="w-100" style="padding-top: 15px;">
+    <div class="text-center w-100 font-weight-bold">
+      <span class="font-size-18 font-weight-700">{{ 'Academy' | translate }}</span>
+      <div class="under-line bg-light-red"></div>
+    </div>
+    <div class="text-right pb-1 font-14 font-weight-400">
+      <a class="text-secondary py-sm-3" [href]="academySeeMoreUrl" target="_blank">See more</a>
+      <a class="ti-angle-right text-secondary"></a>
+    </div>
+    <div class="row" style="padding-top: 5px;">
+      <div class="col-md-12">
+        <ngx-slick-carousel class="no-arrow" #slickModal="slick-carousel" [config]="blogSlideConfig">
+          <div ngxSlickItem *ngFor="let academy of academyData">
+            <div class="blog-details pb-50">
+              <a [href]="academy.link" target="_blank">
+                <img [src]="academy.image" class="img-fluid home-img" alt="">
+                <span><p>{{academy.title}}</p></span>
+              </a>
+            </div>
+          </div>
+        </ngx-slick-carousel>
+      </div>
+    </div>
+  </div>
+  <div style="height: 100px">
   </div>
 </div>

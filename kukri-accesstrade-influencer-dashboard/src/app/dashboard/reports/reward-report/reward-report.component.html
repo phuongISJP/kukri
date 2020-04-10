@@ -1,25 +1,27 @@
 <!-- header start -->
 <header>
-  <div class="report-header"></div>
-  <div class="navbar bg-white report-header">
-    <h5
-      class="text-dark font-weight-bold position-absolute w-100 text-center  font-size-25 font-weight-700">{{"Rewards"
-      | translate}}</h5>
-    <a
-      class="text-dark position-absolute text-center ti-angle-left font-weight-bold"
-      (click)="back()"> </a>
-  </div>
+   <page-title [title]="'Reward'"></page-title>
   <div class="report-container report-head-line">
-    <a
-      class="text-secondary text-left font-size-16 font-weight-600 text-decoration-underline w-25"
-      (click)="getChangePreviousTime()">{{previousTime}}</a> <a
-      class="text-secondary text-center font-size-24 font-weight-400 flex-grow-1">{{currentTime}}</a>
-    <a
-      class="text-secondary text-right font-size-16 font-weight-600 text-decoration-underline w-25"
-      (click)="getChangeNextTime()">{{nextTime}}</a>
+    <div class="text-left w-25">
+        <a [class.d-none]="!hasPreviousTime"
+            class="text-secondary text-left font-size-14 font-weight-400 line-height-36 text-decoration-underline"
+            (click)="changePeriodTime(-1)">
+            {{getPreviousTime() | monthYearformat}}
+        </a>
+    </div>
+
+    <a class="text-secondary text-center font-size-24 font-weight-400 flex-grow-1">
+        {{currentTime | monthYearformat}}
+    </a>
+    <div class="text-right w-25">
+        <a [class.d-none]="!hasNextTime"
+            class="text-secondary text-right font-size-14 font-weight-400 line-height-36 text-decoration-underline"
+            (click)="changePeriodTime(1)">
+            {{getNextTime() | monthYearformat}}
+        </a>
+    </div>
   </div>
-  <table class="table table-bordernone mb-0 text-center"
-    *ngIf="currentReport && currentReport.length > 0">
+  <table class="table table-bordernone mb-0 text-center">
     <thead>
       <tr>
         <th class="date-column text-left">{{"Date" |
@@ -32,23 +34,23 @@
     </thead>
   </table>
 </header>
-<div class="report-side-form detail-report-pd" infinite-scroll
-  [infiniteScrollDistance]="scrollDistance"
-  [infiniteScrollThrottle]="throttle" (scrolled)="onScrollDown()"
+<div class="report-side-form detail-report-pd" infinite-scroll (scrolled)="onScrollDown()"
   [scrollWindow]="false">
-  <div class="col-md-12 xl-100">
+  <div class="col-md-12 xl-100 background-white">
     <div class="card o-hidden widget-cards">
       <div class="card-body">
         <div class="user-status table-responsive latest-order-table">
-          <table class="table mb-0 text-center"
-            *ngIf="currentReport && currentReport.length > 0">
+          <table class="table mb-0 text-center">
             <tbody>
-              <tr *ngFor="let product of currentReport">
-                <td class="date-column text-left">{{product.confirmationTime}}</td>
-                <td class="text-left">{{product.transactionId}}</td>
-                <td class="reward-column text-right"
-                  [ngClass]="product.status | rewardColorPipe"
-                  [innerHTML]="product | rewardDisplayPipe"></td>
+              <tr *ngFor="let rewardReport of rewardReports">
+                <td class="date-column text-left">{{rewardReport.conversionTime | monthDayFormat : zoneId}}</td>
+                <td class="text-left">{{rewardReport.transactionId}}</td>
+                <td class="reward-column text-right" [ngClass]="rewardReport.status | rewardColorPipe" >
+                    {{rewardReport.reward | price:countryCode:''}}<br>{{rewardReport.status | lowercase}}
+                </td>
+              </tr>
+              <tr *ngIf="rewardReports.length == 0">
+                <p class="py-1">No rewards data available at the moment.</p>
               </tr>
             </tbody>
           </table>
@@ -56,5 +58,4 @@
       </div>
     </div>
   </div>
-  <div class="pb-4"></div>
 </div>

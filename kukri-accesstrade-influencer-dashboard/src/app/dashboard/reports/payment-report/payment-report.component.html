@@ -1,25 +1,20 @@
 <!-- header start -->
 <header>
-  <div class="report-header"></div>
-  <div class="navbar bg-white report-header">
-    <h5
-      class="text-dark font-weight-bold position-absolute w-100 text-center font-size-25 font-weight-700">{{"Payments"
-      | translate}}</h5>
-    <a
-      class="text-dark position-absolute text-center ti-angle-left font-weight-bold"
-      (click)="back()"> </a>
-  </div>
+  <page-title [title]="'Payment'"></page-title>
   <div class="report-container report-line text-center report-head-line">
-    <a
-      class="text-secondary text-left font-size-16 font-weight-600 text-decoration-underline w-25"
-      (click)="getChangePreviousTime()">{{previousTime}}</a> <a
-      class="text-secondary text-center font-size-24 font-weight-400 flex-grow-1">{{currentTime}}</a>
-    <a
-      class="text-secondary text-right font-size-16 font-weight-600 text-decoration-underline w-25"
-      (click)="getChangeNextTime()">{{nextTime}}</a>
+    <div class="text-left w-25">
+      <a [class.d-none]="!hasPreviousTime()"
+        class="text-secondary font-size-14 font-weight-400 line-height-36 text-decoration-underline"
+        (click)="changeYear(-1)">{{selectedYear - 1}}</a>
+    </div>
+    <a class="text-secondary text-center font-size-24 font-weight-400 flex-grow-1">{{selectedYear}}</a>
+    <div class="text-right w-25">
+      <a [class.d-none]="!hasNextTime()"
+        class="text-secondary font-size-14 font-weight-400 line-height-36 text-decoration-underline"
+        (click)="changeYear(1)">{{selectedYear + 1}}</a>
+    </div>
   </div>
-  <table class="table table-bordernone mb-0 text-center"
-    *ngIf="currentReport && currentReport.length > 0">
+  <table class="table table-bordernone mb-0 text-center">
     <thead>
       <tr>
         <th class="text-left">{{"Paid Month" | translate}}</th>
@@ -29,24 +24,31 @@
   </table>
 </header>
 <div class="report-side-form detail-report-pd">
-  <div class="col-md-12 xl-100">
-    <div class="card o-hidden widget-cards">
-      <div class="card-body">
-        <div class="user-status table-responsive latest-order-table">
-          <table class="table mb-0 text-center"
-            *ngIf="currentReport && currentReport.length > 0">
-            <tbody>
-              <tr *ngFor="let product of currentReport">
-                <td class="text-left">{{product.confirmationTime}}</td>
-                <td class="text-right"
-                  [ngClass]="product.status | rewardColorPipe"
-                  [innerHTML]="product | rewardDisplayPipe"></td>
-              </tr>
-            </tbody>
-          </table>
+  <div *ngIf="payments && payments.length > 0" class="background-white payment-scroll">
+    <div class="col-md-12 xl-100">
+      <div class="card o-hidden widget-cards">
+        <div class="card-body">
+          <div class="user-status table-responsive latest-order-table">
+            <table class="table mb-0 text-center">
+              <tbody>
+                <tr *ngFor="let payment of payments">
+                  <td class="text-left">{{payment.paidMonth  | date: paymentDateFormat}}</td>
+                  <td class="text-right text-success"
+                    [innerHTML]="payment.paidAmount | price:countryCode"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
+    <div class="pb-4"></div>
   </div>
-  <div class="pb-4"></div>
+  <div *ngIf="!payments || payments.length == 0" class="background-white text-center">
+     <tbody>
+      <tr>
+        <td >{{"No payments data available at the moment" | translate}}</td>
+      </tr>
+    </tbody>
+  </div>
 </div>

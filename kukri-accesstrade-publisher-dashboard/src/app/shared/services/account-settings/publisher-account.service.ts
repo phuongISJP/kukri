@@ -4,7 +4,8 @@ import { Observable } from 'rxjs';
  
 import { ApiService } from '../common';
 import { Password, IndividualAccount, CorporateAccount } from '../../models';
- 
+import { localStorageName } from '../../constants';
+
 @Injectable()
 export class PublisherAccountService {
     constructor( private http: Http, private apiService: ApiService) { }
@@ -43,5 +44,12 @@ export class PublisherAccountService {
 
     getOnboardingTaskProgress(): Observable<any> {
         return this.apiService.getData('/v1/publishers/me/account/onboarding-task-progress');
+    }
+
+    generateSingleSignOnKey(): Observable<string> {
+        const accountId = localStorage.getItem( localStorageName.accountId );
+        const userUid = localStorage.getItem( localStorageName.userUid );
+        const secretKey = localStorage.getItem( localStorageName.secretKey );
+        return this.apiService.getPlainText( `/v1/publishers/me/account/sso-key?accountId=${accountId}&userUid=${userUid}&secretKey=${secretKey}` );
     }
 }

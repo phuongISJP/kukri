@@ -5,16 +5,15 @@ import { Pipe, PipeTransform, Injectable } from '@angular/core';
 export class RewardColorPipe implements PipeTransform {
 
     transform( status: string ): string {
-        if ( status == 'pending' || status == 'processing' ) {
-            return 'text-danger';
-        } else if ( status == 'rejected' ) {
-            return 'text-secondary';
-        } else if ( status == 'approved' ) {
-            return 'text-primary';
-        } else if ( status == 'paid' ) {
+        const currentStatus = status.toLowerCase();
+        if ( currentStatus == 'paid' || currentStatus == 'claim' || currentStatus == 'confirmed' ) {
             return 'text-success';
+        } else if ( currentStatus == 'approved' ) {
+            return 'text-primary';
+        } else if ( currentStatus == 'rejected' ) {
+            return 'text-secondary';
         }
-        return 'text-success';
+        return 'text-danger';
     }
 }
 
