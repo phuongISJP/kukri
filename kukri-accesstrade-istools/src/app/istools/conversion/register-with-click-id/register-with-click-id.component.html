@@ -58,7 +58,7 @@
                 <div class="row">
                     <div class="form-group">
                         <div class="col-md-4 control-label">
-                            <button class="btn btn-success" type="button" (click)="register()" [disabled]="files.length < 1 || !conditions.selectedCampaignName">Register</button>
+                            <button class="btn btn-success" type="button" (click)="register()" [disabled]="files.length < 1 || !conditions.selectedCampaignName || conversionCount == 0">Register</button>
                         </div>
                     </div>
                 </div>

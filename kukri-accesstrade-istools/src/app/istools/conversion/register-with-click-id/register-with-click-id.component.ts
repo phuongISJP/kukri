@@ -191,7 +191,7 @@ export class RegisterWithClickIdComponent extends BaseUpdateComponent {
             fileReader.onloadend = ( e ) => {
                 const csvContents = fileReader.result.toString().split( '\n' );
                 for ( let i = 1; i < csvContents.length; i++ ) {
-                    if ( csvContents[i] ) {
+                    if ( csvContents[i] && csvContents[i].trim().length > 0 ) {
                         this.conversionCount++;
                     }
                 }
