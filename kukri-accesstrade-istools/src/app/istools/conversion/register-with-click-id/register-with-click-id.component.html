@@ -51,10 +51,14 @@
                             <input type="file" id="fileUpload" (change)="onFileChange($event)" accept=".csv" />
                         </div>
                         <div class="col-md-1 control-label">
-                            <button class="btn btn-success" type="button" (click)="upload()" [disabled]="files.length < 1 || !conditions.selectedCampaignName">Upload</button>
-                        </div>
-                        <div class="col-md-1 control-label">
                             <a href="assets/docs/RegisterConversionWithClickIDSample.csv">CSV file example</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <div class="col-md-4 control-label">
+                            <button class="btn btn-success" type="button" (click)="register()" [disabled]="files.length < 1 || !conditions.selectedCampaignName">Register</button>
                         </div>
                     </div>
                 </div>

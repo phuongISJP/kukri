@@ -190,7 +190,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( underTest.setRegisterFailPopupConfiguration ).not.toHaveBeenCalled();
     });
 
-    it( 'Method upload SHOULD call setRegisterConfirmPopupConfiguration and email WHEN email exists', () => {
+    it( 'Method register SHOULD call setRegisterConfirmPopupConfiguration and email WHEN email exists', () => {
         // given
         const email = 'staff@email.com';
         underTest.selectedCountryCode = countryCode;
@@ -200,7 +200,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         spyOn( underTest, 'setRegisterConfirmPopupConfiguration' ).and.stub();
 
         // when
-        underTest.upload();
+        underTest.register();
 
         // then
         expect( underTest.email ).toBe( email );
@@ -210,7 +210,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( underTest.conditions.uploadedFile ).toBe( file );
     });
 
-    it( 'Method upload SHOULD call setEmailCheckPopupConfiguration method WHEN email does not exists', () => {
+    it( 'Method register SHOULD call setEmailCheckPopupConfiguration method WHEN email does not exists', () => {
         // given
         underTest.selectedCountryCode = countryCode;
         const file = createMockFile();
@@ -219,7 +219,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         spyOn( underTest, 'setEmailCheckPopupConfiguration' ).and.stub();
 
         // when
-        underTest.upload();
+        underTest.register();
 
         // then
         expect( underTest.email ).toBe( '' );
@@ -229,7 +229,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( underTest.conditions.uploadedFile ).toBe( file );
     });
 
-    it( 'Method upload SHOULD not call any methods WHEN error occurs', () => {
+    it( 'Method register SHOULD not call any methods WHEN error occurs', () => {
         // given
         underTest.selectedCountryCode = countryCode;
         const file = createMockFile();
@@ -239,7 +239,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         spyOn( underTest, 'setEmailCheckPopupConfiguration' ).and.stub();
 
         // when
-        underTest.upload();
+        underTest.register();
 
         // then
         expect( mockStaffAccountService.getEmail ).toHaveBeenCalled();

@@ -102,7 +102,7 @@ export class RegisterWithClickIdComponent extends BaseUpdateComponent {
         return this.momentService.formatDate( moment( date, moment.defaultFormat ), this.momentService.longDateFormat );
     }
 
-    upload(): void {
+    register(): void {
         this.conditions.selectedCountryCode = this.selectedCountryCode;
         this.conditions.uploadedFile = this.files[0];
         this.staffAccountService.getEmail().subscribe(
