@@ -10,6 +10,7 @@ export module conversionLocalizationMessages {
     export const updateEmailMessage: string = "updateEmailMessage";
     export const updateConfirmMessage: string = "updateConfirmMessage";
     export const updateFailMessage: string = "updateFailMessage";
+    export const registerConfirmMessage: string = "registerConfirmMessage";
 }
 
 export module conversionPopupActionsButtonClass {
@@ -32,6 +33,7 @@ export module conversionUpdateConfirmParamNames {
     export const confirmationDate: string = "confirmationDate";
     export const conversionIds: string = "conversionIds";
     export const email: string = "email";
+    export const conversionCount: string = "conversionCount";
 }
 
 export module conversionUpdateEmailParamNames {
@@ -47,4 +49,5 @@ export module conversionUpdateMessages {
     export const updateSuccessMessage: string = "It may take several minutes for the system to update the conversions. Please kindly wait for the email. Thank you.";
     export const updateFailMessage: string = "Sorry!Your request failed";
     export const updateStaffEmailUrl: string = "/s/account-setting";
+    export const registerSuccessMessage: string = "It may take several minutes for the system to register the report. Please kindly wait for the email. Thank you.";
 }

@@ -1,0 +1,67 @@
+import { TestBed, inject } from '@angular/core/testing';
+import {
+    ApiService,
+    RegisterConversionWithClickIdConditions,
+    ConversionService,
+} from '../../../../app';
+import { of, Observable } from 'rxjs';
+import { Assert } from 'src/test/assert';
+
+export class MockApiService {
+    postFormDataAndExtractResult( path: string, data: any ): Observable<any> {
+        return of( path );
+    }
+}
+
+describe( 'ConversionService Test', () => {
+    let underTest: ConversionService;
+    const mockApiService = new MockApiService();
+    const createMockFile = ( fileName: string = 'fileName' ): File => {
+        const blob = new Blob( [''], { type: 'text/html' });
+        blob['lastModifiedDate'] = '';
+        blob['name'] = fileName;
+        return <File>blob;
+    };
+
+    beforeEach( () => {
+        TestBed.configureTestingModule( {
+            providers: [ConversionService,
+                { provide: ApiService, useValue: mockApiService }]
+        } );
+    } );
+
+    beforeEach( inject( [ConversionService], (
+            conversionService: ConversionService ) => {
+        underTest = conversionService;
+    } ) );
+
+    it( 'Method registerConversionsWithClickId SHOULD send correct conditions WHEN called', () => {
+        // given
+        const url: string = '/v1/staff/conversion/with-click-id';
+        const expected: boolean = true;
+        const file = createMockFile();
+        const conditions = new RegisterConversionWithClickIdConditions();
+        conditions.selectedCampaignId = 1;
+        conditions.selectedCampaignName = 'campaign name';
+        conditions.selectedConfirmationDate = '2020-02-17';
+        conditions.selectedCountryCode = 'ID';
+        conditions.uploadedFile = file;
+        const formData = new FormData();
+        formData.append( 'campaignId', conditions.selectedCampaignId.toString() );
+        formData.append( 'campaignName', conditions.selectedCampaignName );
+        formData.append( 'countryCode', conditions.selectedCountryCode );
+        formData.append( 'confirmationDate', conditions.selectedConfirmationDate );
+        formData.append( 'file', conditions.uploadedFile );
+
+        spyOn( mockApiService, 'postFormDataAndExtractResult' ).and.returnValue( of( expected ) );
+
+        // when
+        let actual = underTest.registerConversionsWithClickId( conditions );
+
+        // then
+        expect( mockApiService.postFormDataAndExtractResult ).toHaveBeenCalledWith( url, formData );
+        actual.subscribe( value => {
+            Assert.assertSame( expected, value );
+        } );
+    } );
+} );

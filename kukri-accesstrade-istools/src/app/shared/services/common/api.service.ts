@@ -1,14 +1,13 @@
 import { Injectable } from '@angular/core';
 import {
     HttpClient,
-    HttpRequest,
     HttpResponse,
     HttpHeaders
 } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, throwError } from 'rxjs';
 import { mergeMap, map, catchError } from 'rxjs/operators';
-import { localStorageName, apiRequestHeader } from '../../constants';
+import { apiRequestHeader } from '../../constants';
 import { StringService } from './string.service';
 import { JwtService } from './jwt.service';
 import { FileService } from './file.service';
@@ -151,6 +150,23 @@ export class ApiService {
             mergeMap( requestOptions => {
                 return this.http.post<any>( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
                     map( ( response: HttpResponse<any> ) => response.status ),
+                    catchError( this.handleError )
+                );
+            } )
+        );
+    }
+
+    /**
+     * Send a request with multipart/form-data by POST method and check response status.
+     * @param {string} path - API url path
+     * @param {FormData} formData
+     * @return {Observable<any>}
+     */
+    postFormDataAndExtractResult( path: string, formData: FormData ): Observable<any> {
+        return this.jwtService.generateAuthorizationHeader().pipe(
+            mergeMap( ( headerList: HttpHeaders ) => {
+                return this.http.post<any>( this.getBaseApiUrl() + path, formData, this.generateRequestOptionsByHeaders( headerList ) ).pipe(
+                    map( this.extractResult ),
                     catchError( this.handleError )
                 );
             } )
