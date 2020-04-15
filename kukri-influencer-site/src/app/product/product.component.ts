@@ -13,7 +13,7 @@ import { Meta, Title } from '@angular/platform-browser';
 })
 export class ProductComponent extends BaseComponent implements OnInit {
 
-    product: Product = new Product();
+    product: Product;
     productPrice: number = 0;
     countryCode: string = '';
     decimalFormat: string = '1.0-0';

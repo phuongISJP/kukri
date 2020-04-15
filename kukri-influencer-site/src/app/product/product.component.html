@@ -1,4 +1,4 @@
-<div class="product-form">
+<div class="product-form" *ngIf="product">
   <div class="content">
     <div class="text-center">
       <div *ngIf="isFailed" class="alert alert-danger inline-block">Failed to load product data. Please try again.</div>
