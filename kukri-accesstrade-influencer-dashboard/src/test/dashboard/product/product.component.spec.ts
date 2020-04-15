@@ -149,13 +149,14 @@ describe( 'ProductComponent', () => {
         const productDetails = initProductDetails();
         underTest.productDetails = productDetails;
         const siteId = '2';
+        const shareFaceBookButton = {};
         underTest.siteId = siteId;
         spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'applyCampaign' ).and.stub();
         spyOn( window, 'open' );
 
         // when
-        underTest.shareToEarn();
+        underTest.shareToEarn( shareFaceBookButton );
 
         // then
         expect( underTest.applyCampaign ).toHaveBeenCalled();
