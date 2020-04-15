@@ -1,10 +1,8 @@
-import { slideInOutAnimation } from '../../shared/animations/index';
-import { Component, OnInit, ViewChild, ElementRef  } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
-import { ProductService, CampaignService, SiteService } from '../../shared/services';
+import { CampaignService, ProductService, SiteService } from '../../shared/services';
 import { ProductDetails } from '../../shared/models';
-import { Router } from '@angular/router';
 import { BaseComponent } from '../../shared/components/base.component';
 
 @Component( {
@@ -13,9 +11,8 @@ import { BaseComponent } from '../../shared/components/base.component';
     styleUrls: ['./product.component.css']
 })
 export class ProductComponent extends BaseComponent implements OnInit {
-    @ViewChild("shareFaceBookButton", {static:true}) shareFaceBookButton: ElementRef;
     productDetails: ProductDetails;
-    siteId: string =  '';
+    siteId: string = '';
     productId: string = '';
     constructor( private route: ActivatedRoute,
         private location: Location,
@@ -31,52 +28,52 @@ export class ProductComponent extends BaseComponent implements OnInit {
         this.route.params.subscribe( params => {
             this.productId = params.productId;
             this.showLoader();
-            this.productService.findProductDetails(this.siteId, this.productId).subscribe( (res : ProductDetails) => {
+            this.productService.findProductDetails( this.siteId, this.productId ).subscribe(( res: ProductDetails ) => {
                 this.productDetails = res;
-                this.productDetails.landingUrl = decodeURIComponent(this.productDetails.landingUrl);
+                this.productDetails.landingUrl = decodeURIComponent( this.productDetails.landingUrl );
                 this.hideLoader();
             },
-            error => {
-                this.hideLoader();
-                this.navigatePageNotFound();
-            });
+                error => {
+                    this.hideLoader();
+                    this.navigatePageNotFound();
+                });
         });
-       
+
     }
-    
+
     buyToEarn() {
-        if (this.productDetails.isAffiliated) {
-            this.openProductLandingUrl(this.productDetails.landingUrl);
+        if ( this.productDetails.isAffiliated ) {
+            this.openProductLandingUrl( this.productDetails.landingUrl );
         } else {
-            this.applyCampaign(url => {
+            this.applyCampaign( url => {
                 const newTab = window.open();
                 newTab.location.href = url;
             });
         }
     }
 
-    shareToEarn() {
-        if (this.productDetails.isAffiliated) {
-            this.shareFaceBookButton.nativeElement.click();
+    shareToEarn( shareFaceBookButton ) {
+        if ( this.productDetails.isAffiliated ) {
+            shareFaceBookButton.click();
         } else {
-            this.applyCampaign(url => {
-                this.shareFaceBookButton.nativeElement.click();
+            this.applyCampaign( url => {
+                shareFaceBookButton.click();
             });
         }
     }
 
-    applyCampaign( next: (url: string) => void ) {
+    applyCampaign( next: ( url: string ) => void ) {
         this.showLoader();
         const campaignIds = [this.productDetails.campaignId];
         this.campaignService.applyCampaigns( this.siteId, campaignIds ).subscribe(() => {
             this.hideLoader();
             this.productDetails.isAffiliated = true;
-            next(this.productDetails.landingUrl);
+            next( this.productDetails.landingUrl );
         });
     }
 
-    openProductLandingUrl(productLandingUrl: string) {
-        window.open(productLandingUrl);
+    openProductLandingUrl( productLandingUrl: string ) {
+        window.open( productLandingUrl );
     }
 
     close() {
@@ -84,6 +81,6 @@ export class ProductComponent extends BaseComponent implements OnInit {
     }
 
     navigatePageNotFound() {
-        this.router.navigate( ['/dashboard/404']);
+        this.router.navigate( ['/dashboard/404'] );
     }
 }
