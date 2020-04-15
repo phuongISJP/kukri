@@ -1,4 +1,4 @@
-<div class="w-100 h-100 position-fixed">
+<div class="w-100 h-100 position-fixed" *ngIf="productDetails">
 	<div class="navbar bg-white product-header">
 		<h2
 			class="text-dark font-weight-bold position-absolute w-100 text-center"
@@ -30,7 +30,7 @@
 	        class="product-buttons btn btn-solid text-transform-none product-button-item mr-2" (click)="buyToEarn()">
 	        {{ 'Buy to earn' | translate }}
 	      </button>
-	      <button type="button" (click)="shareToEarn()"
+	      <button type="button" (click)="shareToEarn(shareFaceBookButton)"
 	        class="product-buttons btn btn-solid text-transform-none product-button-item ml-2 product-button-background px-0">
 	        {{ 'Share to earn' | translate }}
 	      </button>

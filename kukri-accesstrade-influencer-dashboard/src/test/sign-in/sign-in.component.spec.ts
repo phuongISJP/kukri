@@ -393,4 +393,8 @@ describe('SignInComponent Test', () => {
         // then
         expect( actual ).toBe( middleName );
     } );
+
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
 });

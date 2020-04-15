@@ -23,7 +23,7 @@
     <div class="row" style="padding-top: 5px;">
       <div class="col-md-12 pl-20 pr-20">
         <div class="reward-container home-background-color">
-          <div class="reward-container widget-cards bg-white row font-size-12">
+          <div class="reward-container widget-cards bg-white row font-size-12" *ngIf="engagementSummaryReport">
             <div class="col-4 text-center">
               <span class="text-danger">{{ 'Views' | translate }}</span>
                 <h3 class="mb-0 text-danger">{{engagementSummaryReport.views}}</h3>
@@ -50,7 +50,7 @@
     <div class="row" style="padding-top: 5px;">
       <div class="col-md-12 pl-20 pr-20">
         <div class="reward-container home-background-color">
-          <div class="reward-container widget-cards bg-white row font-size-12">
+          <div class="reward-container widget-cards bg-white row font-size-12" *ngIf="rewardSummaryReport">
             <div class="col-6 text-center">
               <span class="text-danger">{{ 'Pending' | translate }}</span>
                 <h3 class="mb-0 text-danger">{{rewardSummaryReport.pending| price:countryCode}}</h3>
