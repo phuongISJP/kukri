@@ -61,8 +61,4 @@
   .product-image-container .missing-image {
       width: auto;
   }
-  
-  .product-image-container .image-height {
-      max-height: 145px;
-  }
 }
