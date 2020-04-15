@@ -156,7 +156,7 @@ describe( 'ProductComponent', () => {
         spyOn( window, 'open' );
 
         // when
-        underTest.shareToEarn(shareFaceBookButton);
+        underTest.shareToEarn( shareFaceBookButton );
 
         // then
         expect( underTest.applyCampaign ).toHaveBeenCalled();
