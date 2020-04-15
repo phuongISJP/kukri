@@ -120,7 +120,7 @@ describe( 'ProductComponent Test', () => {
 
         // then
         expect( '1.0-0' ).toBe( underTest.decimalFormat );
-        expect( underTest.product ).toEqual( new Product() );
+        expect( underTest.product ).toBeUndefined();
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/not-found'] );
         expect( underTest.showLoader ).toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
