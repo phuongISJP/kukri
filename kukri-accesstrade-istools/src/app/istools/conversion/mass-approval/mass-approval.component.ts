@@ -96,6 +96,10 @@ export class MassApprovalComponent extends BaseUpdateComponent {
     }
 
     closeSuccessPopup() {
+        this.selectedCampaign = null;
+        this.conditions.selectedCampaignId = null;
+        this.conditions.selectedCampaignName = null;
+        this.conditions.ids = '';
         this.isShowUpdateSuccessPopup = false;
     }
 
