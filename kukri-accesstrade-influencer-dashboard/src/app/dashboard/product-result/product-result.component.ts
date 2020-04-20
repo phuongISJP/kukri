@@ -43,11 +43,11 @@ export class ProductResultComponent implements OnInit {
     }
 
     public back() {
-        this.location.back();
+        this.openSearch();
     }
 
     openSearch() {
-        this.router.navigate( ['/dashboard/product-search'], { queryParams: { query: this.keyword.trim() } });
+        this.router.navigate( ['/dashboard/product-search'], { queryParams: { query: this.keyword.trim() }, replaceUrl: true });
     }
 
     getProductSummaries() {
