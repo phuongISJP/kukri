@@ -41,3 +41,7 @@ input[type="text"] {
 .form-control:focus {
     box-shadow: none;
 }
+
+.ti-angle-left {
+    margin: 0px 10px;
+}

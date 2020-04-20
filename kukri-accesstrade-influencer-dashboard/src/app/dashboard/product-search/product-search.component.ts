@@ -1,6 +1,6 @@
 import { fadeInOutAnimation } from '../../shared/animations/index';
-import { Component, ViewChild, ElementRef} from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, ViewChild, ElementRef, HostListener } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
 @Component( {
     selector: 'app-search',
@@ -11,17 +11,21 @@ import { Location } from '@angular/common';
 })
 
 export class ProductSearchComponent {
-    @ViewChild('productSearchQuery', {static: false}) private productSearchQuery: ElementRef;
+    @ViewChild( 'productSearchQuery', { static: false }) private productSearchQuery: ElementRef;
     query: string;
 
-    public constructor( private location: Location, private router: Router ) { }
+    public constructor( private location: Location, private router: Router, private route: ActivatedRoute ) {
+        this.route.queryParams.subscribe( params => {
+            this.query = params.query;
+        });
+    }
 
     public ngAfterViewInit(): void {
         this.productSearchQuery.nativeElement.focus();
     }
 
     public back() {
-        this.location.back();
+        this.router.navigate( [''], { replaceUrl: true });
     }
 
     onSubmit() {
@@ -32,5 +36,10 @@ export class ProductSearchComponent {
 
     validateQuery(): boolean {
         return this.query ? this.query.trim().length > 0 : false;
+    }
+
+    @HostListener( 'window:popstate', ['$event'] )
+    onPopState( event ) {
+        this.back();
     }
 }
