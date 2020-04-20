@@ -2,7 +2,7 @@ import { TestBed, inject } from '@angular/core/testing';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { Location } from '@angular/common';
 import { ProductSearchComponent } from '../../../app';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 
 export class MockLocation {
     back(): void { }
@@ -108,5 +108,4 @@ describe( 'ProductSearchComponent', () => {
         // then
         expect( actual ).toEqual( false );
     });
-
 });

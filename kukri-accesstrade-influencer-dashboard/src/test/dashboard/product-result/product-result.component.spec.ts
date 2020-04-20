@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { Location } from '@angular/common';
 import { ProductResultComponent } from '../../../app/dashboard/product-result/product-result.component';
@@ -19,14 +19,14 @@ class MockLocation {
 };
 
 class MockLocalStorageService {
-    getStringItem(): string { return null };
-}
+    getStringItem(): string { return null; };
+};
 
 class MockProductService {
     findProductSummaries( siteId: string, pageSize: number, startIndex: number, nameKeyword: string ): Observable<any> {
-        return null
+        return null;
     };
-}
+};
 
 describe( 'ProductResultComponent', () => {
     let underTest: ProductResultComponent;
