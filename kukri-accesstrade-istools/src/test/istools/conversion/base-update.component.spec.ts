@@ -230,7 +230,7 @@ describe( 'BaseUpdateComponent Test', () => {
         underTest.onCampaignChanged( selectedCampaign );
 
         // then
-        expect( underTest.selectedCampaign ).toBeNull( );
+        expect( underTest.selectedCampaign ).toBeNull();
         expect( underTest.conditions.selectedCampaignId ).toBeNull();
         expect( underTest.conditions.selectedCampaignName ).toBeNull();
     } );
