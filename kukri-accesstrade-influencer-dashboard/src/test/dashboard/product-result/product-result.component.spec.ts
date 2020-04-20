@@ -24,7 +24,7 @@ class MockLocalStorageService {
 
 class MockProductService {
     findProductSummaries( siteId: string, pageSize: number, startIndex: number, nameKeyword: string ): Observable<any> {
-        return null 
+        return null
     };
 }
 
@@ -44,7 +44,7 @@ describe( 'ProductResultComponent', () => {
         mockRouter = {
             navigate: jasmine.createSpy( 'navigate' ),
         };
-    
+
         TestBed.configureTestingModule( {
             providers: [
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
@@ -77,15 +77,15 @@ describe( 'ProductResultComponent', () => {
         expect( underTest.keyword ).toEqual( queryParam );
     });
 
-    it( 'Method back SHOULD go back to previous page WHEN called', () => {
+    it( 'Method back SHOULD call openSearch WHEN called', () => {
         // given
-        spyOn( mockLocation, 'back' ).and.stub();
+        spyOn( underTest, 'openSearch' ).and.stub();
 
         // when
         underTest.back();
 
         // then
-        expect( mockLocation.back ).toHaveBeenCalled();
+        expect( underTest.openSearch ).toHaveBeenCalled();
     });
 
     it( 'Method openSearch SHOULD go to search page WHEN called', () => {
@@ -93,7 +93,7 @@ describe( 'ProductResultComponent', () => {
         underTest.openSearch();
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/product-search'] );
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/product-search'], Object( { queryParams: Object( { query: '' }), replaceUrl: true }) );
     });
 
     it( 'Method getProductSummaries SHOULD set correct product summary WHEN API call is successful', () => {
