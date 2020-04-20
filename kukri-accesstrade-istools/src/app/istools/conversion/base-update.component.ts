@@ -30,7 +30,7 @@ export class BaseUpdateComponent {
     closedMonths: ClosureTargetMonth[] = [];
     countries: Country[] = [];
     selectedCountry: Country;
-    selectedCampaign: Item;
+    selectedCampaign: Item = null;
     selectedCampaignNames: Item[] = [];
 
     conditions: any = {};
@@ -108,9 +108,11 @@ export class BaseUpdateComponent {
 
     onCampaignChanged( selectedCampaign: Item ): void {
         if ( selectedCampaign ) {
+            this.selectedCampaign = selectedCampaign;
             this.conditions.selectedCampaignId = Number( selectedCampaign.value );
             this.conditions.selectedCampaignName = selectedCampaign.name;
         } else {
+            this.selectedCampaign = null;
             this.conditions.selectedCampaignId = null;
             this.conditions.selectedCampaignName = null;
         }
