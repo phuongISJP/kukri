@@ -43,7 +43,7 @@ export class CustomErrorHandler implements ErrorHandler {
                     if ( isAppRunning ) {
                         this.localStorageService.setBooleanItem( localStorageName.isAppRunning, false );
                         alert( this.localizationService.localize( appReloadingMessage ) );
-                        this.reloadApp();
+                        //this.reloadApp();
                     }
                 }
             )

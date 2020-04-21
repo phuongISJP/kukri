@@ -8,10 +8,14 @@ import { ItemGroup, Item } from "../../models";
 
 export class SingleAutocompleteComponent {
     itemGroups: ItemGroup[];
-    @Input('itemGroups') set setItemGroups(itemGroups: ItemGroup[]){
+
+    @Input( 'itemGroups' )
+    set setItemGroups( itemGroups: ItemGroup[] ) {
         this.itemGroups = itemGroups;
+        this.setDefaultItem();
     };
     @Input() selectedItem: Item;
+    @Input() defaultItem: Item = null;
     @Input() hasChildren: boolean;
     @Input() required: boolean = false;
     @Input() showId: boolean = false;
@@ -23,7 +27,11 @@ export class SingleAutocompleteComponent {
         this.selectedItem = selectedItem;
         this.onItemChanged.emit(this.selectedItem);
     }
-    
+
+    setDefaultItem() {
+        this.selectedItem = this.defaultItem;
+    }
+
     remove(): void {
         this.keyword = '';
         this.selectedItem = null;
