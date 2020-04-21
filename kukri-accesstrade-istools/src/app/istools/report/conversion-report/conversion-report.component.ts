@@ -6,7 +6,6 @@ import {
     deviceTypeNames,
     fixedExportHeaderLabels,
     fixedExportHeaders,
-    notSelectedItem
 } from '../../../shared/constants';
 import {
     CampaignService,
@@ -26,13 +25,11 @@ import {
 } from '../../../shared/services';
 import {
     Checkbox,
-    ConversionReport,
     ConversionReportConditions,
     ConversionReportItem
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
-import { BaseReport } from '../../../shared/models';
 
 @Component( {
     selector: 'app-conversion-report',
@@ -85,7 +82,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.deviceTypes = this.checkboxService.initCheckboxesAllChecked( this.deviceType );
 
         this.loadPublisherAgency();
-        this.selectedPublisherAgency = notSelectedItem;
+        this.selectedPublisherAgency = this.defaultItem;
     }
 
     initConditions(): void {
@@ -202,7 +199,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     doNext = (isDirectDownload: boolean) => {
         this.totalItems = this.reportItems.length;
         isDirectDownload ? this.exportConversionReportDataToCSV() : this.setPage( 1 );
-    }
+    };
 
     resetReportData(): void{
         this.currentPageData = [];
