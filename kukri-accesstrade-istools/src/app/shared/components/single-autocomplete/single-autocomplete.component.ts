@@ -10,7 +10,6 @@ export class SingleAutocompleteComponent {
     itemGroups: ItemGroup[];
     @Input('itemGroups') set setItemGroups(itemGroups: ItemGroup[]){
         this.itemGroups = itemGroups;
-        this.remove();
     };
     @Input() selectedItem: Item;
     @Input() hasChildren: boolean;
