@@ -426,6 +426,17 @@ describe( "MomentService Test", () => {
         expect( actual ).not.toBeNull();
     });
 
+    it( "Method getMomentOfNextMonth SHOULD return correct moment WHEN called()", () => {
+        // given
+        const numberOfMonthsAfter: number = 2;
+
+        // when
+        const actual = underTest.getMomentOfNextMonth( numberOfMonthsAfter );
+
+        // then
+        expect( actual ).not.toBeNull();
+    });
+
     it( "Method getDateTimeWithTimezone SHOULD return correct moment WHEN called()", () => {
         // given
         const zoneId = "Asia/Kuala_Lumpur";
