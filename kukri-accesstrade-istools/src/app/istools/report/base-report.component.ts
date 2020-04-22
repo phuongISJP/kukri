@@ -46,7 +46,6 @@ import {
     GoogleChartsService,
     LocalizationService,
     MerchantAccountService,
-    PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
@@ -64,6 +63,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     tablePageSizes = tablePageSizes;
     countries: Country[] = [];
     selectedCountry: Country;
+    defaultItem: Item = notSelectedItem;
 
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
     hasMerchantChildren: boolean = hasMerchantChildren;
@@ -96,7 +96,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     selectedSiteTypes: Item[] = [];
     selectedSiteCategories: Item[] = [];
     selectedCampaignCategories: Item[] = [];
-    selectedPublisherAgency: Item;
+    selectedPublisherAgency: Item = null;
 
     merchantNames: Item[] = [];
     publisherNames: Item[] = [];
@@ -260,7 +260,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     }
 
     loadPublisherAgency(): void {
-        this.publisherAgencyForSelector.push( notSelectedItem );
+        this.publisherAgencyForSelector.push( this.defaultItem );
         this.publisherAgencyService.getPublisherAgencies()
             .subscribe(( publisherAgencies: Item[] ) => {
                 this.publisherAgencyForSelector =
@@ -311,7 +311,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
         if ( selectedPublisherAgency != null ) {
             this.conditions.publisherAgencyId = Number( selectedPublisherAgency.value );
         } else {
-            this.conditions.publisherAgencyId = Number( notSelectedItem.value );
+            this.conditions.publisherAgencyId = Number( this.defaultItem.value );
         }
     }
 
