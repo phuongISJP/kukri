@@ -4,7 +4,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { APP_BASE_HREF } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { HttpClientModule, HttpClient } from '@angular/common/http';
-import { routes } from './app.routes';
+import { AppRoutingModule } from './app-routing.module';
 import {
     TranslateLoader,
     TranslateModule,
@@ -25,7 +25,8 @@ import { AppComponent } from './app.component';
         BrowserModule,
         BrowserAnimationsModule,
         ProductModule,
-        RouterModule.forRoot( routes ),
+        BrowserModule.withServerTransition({ appId: 'serverApp' }),
+        AppRoutingModule,
         TranslateModule.forRoot( {
             loader: {
                 provide: TranslateLoader,

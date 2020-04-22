@@ -17,6 +17,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
     productPrice: number = 0;
     countryCode: string = '';
     decimalFormat: string = '1.0-0';
+    isFailed: boolean = false;
 
     public constructor( private route: ActivatedRoute,
         private productService: ProductService,

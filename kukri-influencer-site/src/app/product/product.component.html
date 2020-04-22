@@ -7,7 +7,7 @@
     </div>
     <div class="container">
       <h4 class="font-weight-bold" (click)="onNavigate()">{{product.name}}</h4>
-      <h5 class="text-danger price">{{productPrice | number: decimalFormat | price: countryCode}}</h5>
+      <h5 class="text-danger price">{{productPrice | price: countryCode}}</h5>
       <h6 class="text-secondary text-transform-none" [innerHtml]="product.description"></h6>
     </div>
   </div>
