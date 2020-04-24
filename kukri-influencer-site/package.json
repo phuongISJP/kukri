@@ -15,7 +15,7 @@
     "build:ssr-dev": "npm run build:client-and-server-bundles-dev && npm run compile:server",
     "build:ssr-staging": "npm run build:client-and-server-bundles-staging && npm run compile:server",
     "build:ssr-prod": "npm run build:client-and-server-bundles-prod && npm run compile:server",
-    "build:client-and-server-bundles-dev": "ng build -c dev --extract-css=false && ng run kukri-influencer-site:server",
+    "build:client-and-server-bundles-dev": "ng build -c dev --extract-css=false && ng run kukri-influencer-site:server --bundleDependencies all",
     "build:client-and-server-bundles-staging": "ng build -c staging --extract-css=false && ng run kukri-influencer-site:server",
     "build:client-and-server-bundles-prod": "ng build -c prod --extract-css=false && ng run kukri-influencer-site:server"
   },
