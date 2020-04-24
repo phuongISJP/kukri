@@ -11,6 +11,7 @@ import {
     conversionStatus,
     conversionUpdateMessages,
     defaultPopupActionsButtonName,
+    Item,
     LocalizationService,
     MassApprovalService,
     MonthlyClosureService,
@@ -182,6 +183,24 @@ describe( 'MassApprovalComponent Test', () => {
         expect( mockMassApprovalService.updateConversionStatus ).not.toHaveBeenCalled();
         expect( underTest.setUpdateSuccessPopupConfiguration ).not.toHaveBeenCalled();
         expect( underTest.setUpdateFailPopupConfiguration ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method closeSuccessPopup SHOULD set IDs and selected campaign as null WHEN called', () => {
+        // given
+        underTest.conditions = new ConversionMassApprovalConditions();
+        underTest.conditions.selectedCampaignName = 'selected campaign';
+        underTest.conditions.selectedCampaignId = 1;
+        underTest.selectedCampaign = new Item('selected campaign', 1);
+        underTest.conditions.ids = 'id list';
+
+        // when
+        underTest.closeSuccessPopup();
+
+        // then
+        expect( underTest.selectedCampaign ).toBeNull();
+        expect( underTest.conditions.selectedCampaignId ).toBeNull();
+        expect( underTest.conditions.selectedCampaignName ).toBeNull();
+        expect( underTest.conditions.ids ).toBe('');
     } );
 
     it( 'Method idsFormatter SHOULD set ids correctly WHEN called', () => {
