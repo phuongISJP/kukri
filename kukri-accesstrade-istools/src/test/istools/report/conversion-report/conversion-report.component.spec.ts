@@ -379,6 +379,7 @@ describe( 'ConversionReportComponent Test', () => {
         expect( exportHeaders['Postback Status'] ).toBe( 'postbackStatus' );
         expect( exportHeaders['Postback Error Count'] ).toBe( 'postbackErrorCount' );
         expect( exportHeaders['Postback Time'] ).toBe( 'latestPostbackTime' );
+        expect( exportHeaders['Postback Url'] ).toBe( 'postbackUrl' );
         expect( exportHeaders['Device Type'] ).toBe( 'deviceType' );
         expect( exportHeaders['Publisher Site User ID'] ).toBe( 'pointbackId' );
         expect( exportHeaders['Click Referer'] ).toBe( 'clickReferer' );
@@ -421,15 +422,16 @@ describe( 'ConversionReportComponent Test', () => {
         expect( exportHeaderLabels[29] ).toBe( 'Postback Status' );
         expect( exportHeaderLabels[30] ).toBe( 'Postback Error Count' );
         expect( exportHeaderLabels[31] ).toBe( 'Postback Time' );
-        expect( exportHeaderLabels[32] ).toBe( 'Device Type' );
-        expect( exportHeaderLabels[33] ).toBe( 'Publisher Site User ID' );
-        expect( exportHeaderLabels[34] ).toBe( 'Click Referer' );
-        expect( exportHeaderLabels[35] ).toBe( 'Click URL' );
-        expect( exportHeaderLabels[36] ).toBe( 'Click User Agent' );
-        expect( exportHeaderLabels[37] ).toBe( 'c1' );
-        expect( exportHeaderLabels[38] ).toBe( '2' );
-        expect( exportHeaderLabels[39] ).toBe( 'c3-1' );
-        expect( exportHeaderLabels[40] ).toBe( 'c3-2' );
+        expect( exportHeaderLabels[32] ).toBe( 'Postback Url' );
+        expect( exportHeaderLabels[33] ).toBe( 'Device Type' );
+        expect( exportHeaderLabels[34] ).toBe( 'Publisher Site User ID' );
+        expect( exportHeaderLabels[35] ).toBe( 'Click Referer' );
+        expect( exportHeaderLabels[36] ).toBe( 'Click URL' );
+        expect( exportHeaderLabels[37] ).toBe( 'Click User Agent' );
+        expect( exportHeaderLabels[38] ).toBe( 'c1' );
+        expect( exportHeaderLabels[39] ).toBe( '2' );
+        expect( exportHeaderLabels[40] ).toBe( 'c3-1' );
+        expect( exportHeaderLabels[41] ).toBe( 'c3-2' );
     } );
 
     it( 'Method flattenParametersOf SHOULD return correct data WHEN called', () => {

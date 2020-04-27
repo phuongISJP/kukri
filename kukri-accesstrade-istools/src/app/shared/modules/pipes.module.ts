@@ -9,7 +9,8 @@ import {
     KeyValuePipe,
     SanitizeHtmlPipe,
     SiteStatusIconClassPipe,
-    ThousandsSeparatorPipe
+    ThousandsSeparatorPipe,
+    TruncatePipe
 } from '../pipes';
 
 @NgModule( {
@@ -22,7 +23,8 @@ import {
         CheckboxNamesPipe,
         ThousandsSeparatorPipe,
         KeyValuePipe,
-        SanitizeHtmlPipe
+        SanitizeHtmlPipe,
+        TruncatePipe
     ],
     exports: [
         CurrencyPipe,
@@ -33,7 +35,8 @@ import {
         CheckboxNamesPipe,
         ThousandsSeparatorPipe,
         KeyValuePipe,
-        SanitizeHtmlPipe
+        SanitizeHtmlPipe,
+        TruncatePipe
     ]
 })
 
