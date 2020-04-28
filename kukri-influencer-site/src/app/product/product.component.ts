@@ -20,8 +20,8 @@ export class ProductComponent extends BaseComponent implements OnInit {
     decimalFormat: string = '1.0-0';
     isFailed: boolean = false;
 
-    public constructor(@Inject(DOCUMENT) private document: any,
-            private route: ActivatedRoute,
+    public constructor( @Inject( DOCUMENT ) private document: any,
+        private route: ActivatedRoute,
         private productService: ProductService,
         private router: Router,
         private meta: Meta,
