@@ -139,7 +139,6 @@ describe( 'ProductComponent Test', () => {
         product.description = description;
         underTest.product = product;
         let head: Element = document.createElement('head');
-        spyOn( underTest, 'getHeadElement' ).and.returnValue( head );
         spyOn( mockTitle, 'setTitle' ).and.stub();
         spyOn( mockMeta, 'addTag' ).and.stub();
 

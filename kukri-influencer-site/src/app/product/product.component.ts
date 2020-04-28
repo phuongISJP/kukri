@@ -42,18 +42,17 @@ export class ProductComponent extends BaseComponent implements OnInit {
             const isDecimalCheck = isDecimalCheckByCountryCode.find( item => item.name === this.countryCode.toLowerCase() ).value;
             const decimalFormatItem = isDecimalCheck ? this.countryCode.toLowerCase() + '-' + ( this.productPrice % 1 != 0 ) : this.countryCode.toLowerCase();
             this.decimalFormat = decimalFormatByCountryCode.find( item => item.name === decimalFormatItem ).value.toString();
-
             this.prepareHeadTag();
             this.hideLoader();
         }, error => {
+            if (error.message) {
+                this.router.navigate( ['/not-found'] );
+            }
             this.hideLoader();
-            this.router.navigate( ['/not-found'] );
         });
     }
 
     prepareHeadTag() {
-        let head = this.getHeadElement();
-        head.setAttribute( 'prefix', 'og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#' );
         this.title.setTitle( this.product.name );
         this.meta.addTag( { name: 'robots', content: 'noindex' });
         this.meta.addTag( { property: 'og:title', content: '[ad] ' + this.product.name });
@@ -79,10 +78,6 @@ export class ProductComponent extends BaseComponent implements OnInit {
 
     getPriceFromProduct(): number {
         return this.product.discountedPrice == null ? this.product.price : this.product.discountedPrice;
-    }
-
-    getHeadElement(): Element {
-        return document.getElementsByTagName( 'head' )[0]
     }
 
     onNavigate() {
