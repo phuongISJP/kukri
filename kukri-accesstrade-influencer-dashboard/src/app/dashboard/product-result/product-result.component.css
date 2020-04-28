@@ -108,6 +108,6 @@ div.product-detail:nth-child(even) {
   text-transform: none !important;
 }
 
-.max-height-img-search {
+.product-image-container .product-detail-img {
     max-height: 145px;
 }
