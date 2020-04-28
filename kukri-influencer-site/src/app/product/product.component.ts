@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Inject } from '@angular/core';
 import { ActivatedRoute, Router } from "@angular/router";
 import { decimalFormatByCountryCode, isDecimalCheckByCountryCode, LOGIN_FACEBOOK_APP_ID } from '../shared/constants';
 import { BaseComponent } from '../shared/components';
 import { ProductService } from '../shared/services';
 import { Product } from '../shared/models';
 import { Meta, Title } from '@angular/platform-browser';
+import { DOCUMENT } from '@angular/common';
 
 @Component( {
     selector: 'app-product',
@@ -19,7 +20,8 @@ export class ProductComponent extends BaseComponent implements OnInit {
     decimalFormat: string = '1.0-0';
     isFailed: boolean = false;
 
-    public constructor( private route: ActivatedRoute,
+    public constructor(@Inject(DOCUMENT) private document: any,
+            private route: ActivatedRoute,
         private productService: ProductService,
         private router: Router,
         private meta: Meta,
@@ -73,7 +75,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
     }
 
     getSubdomain(): string {
-        return window.location.hostname.split( '.' )[0];
+        return this.document.location.hostname.split( '.' )[0];
     }
 
     getPriceFromProduct(): number {
