@@ -109,7 +109,7 @@ describe( 'ProductComponent Test', () => {
     it( 'Method prepareProductData SHOULD route not found page WHEN occurred error', fakeAsync(() => {
         // given
         underTest.countryCode = countryCode;
-        spyOn( mockProductService, 'getProduct' ).and.returnValue( throwError( '' ) );
+        spyOn( mockProductService, 'getProduct' ).and.returnValue( throwError( new Error( '404' ) ) );
         spyOn( underTest, 'prepareHeadTag' ).and.stub();
         spyOn( mockRouter, 'navigate' ).and.stub();
         spyOn( underTest, 'showLoader' ).and.stub();
@@ -146,7 +146,6 @@ describe( 'ProductComponent Test', () => {
         underTest.prepareHeadTag();
 
         // then
-        expect( head.getAttribute('prefix') ).toEqual( 'og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#' );
         expect( mockTitle.setTitle ).toHaveBeenCalledWith( productName );
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { name: 'robots', content: 'noindex' });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:title', content: '[ad] productName' });
