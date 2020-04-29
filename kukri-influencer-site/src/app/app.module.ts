@@ -2,19 +2,13 @@ import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { APP_BASE_HREF } from '@angular/common';
-import { RouterModule } from '@angular/router';
-import { HttpClientModule, HttpClient } from '@angular/common/http';
-import { routes } from './app.routes';
-import {
-    TranslateLoader,
-    TranslateModule,
-    TranslateService
-} from '@ngx-translate/core';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { ProductModule } from './product/product.module';
-import { LoaderComponent } from './shared/components';
-import { NotFoundComponent } from './shared/components';
+import { LoaderComponent, NotFoundComponent } from './shared/components';
 import { AppComponent } from './app.component';
+import { AppRoutingModule } from './app.routes';
 
 @NgModule( {
     declarations: [
@@ -25,7 +19,8 @@ import { AppComponent } from './app.component';
         BrowserModule,
         BrowserAnimationsModule,
         ProductModule,
-        RouterModule.forRoot( routes ),
+        BrowserModule.withServerTransition( { appId: 'serverApp' }),
+        AppRoutingModule,
         TranslateModule.forRoot( {
             loader: {
                 provide: TranslateLoader,

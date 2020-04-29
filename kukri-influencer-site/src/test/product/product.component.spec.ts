@@ -8,13 +8,13 @@ import { LOGIN_FACEBOOK_APP_ID } from '../../app/shared/constants';
 import { Product } from '../../app/shared/models';
 
 export class MockMeta {
-    addTag(tag: any): any {
+    addTag( tag: any ): any {
         return null;
     };
 }
 
 export class MockTitle {
-    setTitle(newTitle: string): void {};
+    setTitle( newTitle: string ): void { };
 }
 
 export class MockActivatedRoute {
@@ -79,8 +79,8 @@ describe( 'ProductComponent Test', () => {
         underTest.ngOnInit();
 
         // then
+        expect( underTest.prepareProductData ).toHaveBeenCalledWith( subdomain, productId, countryCode );
         expect( underTest.countryCode ).toBe( countryCode );
-        expect( underTest.prepareProductData ).toHaveBeenCalledWith( subdomain, productId );
     });
 
     it( 'Method prepareProductData SHOULD prepare product data WHEN not occurred error', fakeAsync(() => {
@@ -90,17 +90,15 @@ describe( 'ProductComponent Test', () => {
         spyOn( mockProductService, 'getProduct' ).and.returnValue( of( product ) );
         spyOn( underTest, 'getPriceFromProduct' ).and.returnValue( productPrice );
         spyOn( underTest, 'prepareHeadTag' ).and.stub();
-        underTest.countryCode = countryCode;
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
-        underTest.prepareProductData( subdomain, productId );
+        underTest.prepareProductData( subdomain, productId, countryCode );
 
         // then
         expect( product ).toBe( underTest.product );
         expect( productPrice ).toBe( underTest.productPrice );
-        expect( '1.2-2' ).toBe( underTest.decimalFormat );
         expect( underTest.prepareHeadTag ).toHaveBeenCalled();
         expect( underTest.showLoader ).toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
@@ -108,18 +106,16 @@ describe( 'ProductComponent Test', () => {
 
     it( 'Method prepareProductData SHOULD route not found page WHEN occurred error', fakeAsync(() => {
         // given
-        underTest.countryCode = countryCode;
-        spyOn( mockProductService, 'getProduct' ).and.returnValue( throwError( '' ) );
+        spyOn( mockProductService, 'getProduct' ).and.returnValue( throwError( new Error( '404' ) ) );
         spyOn( underTest, 'prepareHeadTag' ).and.stub();
         spyOn( mockRouter, 'navigate' ).and.stub();
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
-        underTest.prepareProductData( subdomain, productId );
+        underTest.prepareProductData( subdomain, productId, countryCode );
 
         // then
-        expect( '1.0-0' ).toBe( underTest.decimalFormat );
         expect( underTest.product ).toBeUndefined();
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/not-found'] );
         expect( underTest.showLoader ).toHaveBeenCalled();
@@ -132,27 +128,26 @@ describe( 'ProductComponent Test', () => {
         const landingUrl: string = 'landingUrl';
         const imageUrl: string = 'imageUrl';
         const description: string = 'description';
-        let product: Product = new Product();
+        const pageUrl: string = 'pageUrl';
+        const product: Product = new Product();
         product.name = productName;
         product.landingUrl = landingUrl;
         product.imageUrl = imageUrl;
         product.description = description;
         underTest.product = product;
-        let head: Element = document.createElement('head');
-        spyOn( underTest, 'getHeadElement' ).and.returnValue( head );
         spyOn( mockTitle, 'setTitle' ).and.stub();
         spyOn( mockMeta, 'addTag' ).and.stub();
+        spyOn( underTest, 'getPageUrl' ).and.returnValue( pageUrl );
 
         // when
         underTest.prepareHeadTag();
 
         // then
-        expect( head.getAttribute('prefix') ).toEqual( 'og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#' );
         expect( mockTitle.setTitle ).toHaveBeenCalledWith( productName );
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { name: 'robots', content: 'noindex' });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:title', content: '[ad] productName' });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:type', content: 'website' });
-        expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:url', content: landingUrl });
+        expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:url', content: pageUrl });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:image', content: imageUrl });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:site_name', content: 'ACCESSTRADE' });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:description', content: description });
@@ -174,7 +169,7 @@ describe( 'ProductComponent Test', () => {
         // given
         const price: number = 1000;
         const discountedPrice: number = 900;
-        let product: Product = new Product();
+        const product: Product = new Product();
         product.price = price;
         product.discountedPrice = discountedPrice;
         underTest.product = product;
@@ -189,7 +184,7 @@ describe( 'ProductComponent Test', () => {
     it( 'Method getPriceFromProduct SHOULD return price WHEN discounted price is null', () => {
         // given
         const price: number = 1000;
-        let product: Product = new Product();
+        const product: Product = new Product();
         product.price = price;
         underTest.product = product;
 
