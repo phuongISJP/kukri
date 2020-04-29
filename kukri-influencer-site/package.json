@@ -4,12 +4,20 @@
   "scripts": {
     "start dev": "ng serve -c dev --port 5200 --open",
     "start staging": "ng serve -c staging --port 5201 --open",
-    "build.staging": "ng build -c staging",
-    "build.production": "ng build -c prod",
+    "build.staging": "npm run build:ssr-staging",
+    "build.production": "npm run build:ssr-prod",
     "test.once": "ng test --watch=false",
     "test": "ng test",
     "lint": "ng lint",
-    "e2e": "ng e2e"
+    "e2e": "ng e2e",
+    "compile:server": "webpack --config webpack.server.config.js --progress --colors",
+    "serve:ssr": "cd dist && node server",
+    "build:ssr-dev": "npm run build:client-and-server-bundles-dev && npm run compile:server",
+    "build:ssr-staging": "npm run build:client-and-server-bundles-staging && npm run compile:server",
+    "build:ssr-prod": "npm run build:client-and-server-bundles-prod && npm run compile:server",
+    "build:client-and-server-bundles-dev": "ng build -c dev --extract-css=false && ng run kukri-influencer-site:server -c dev --bundleDependencies all",
+    "build:client-and-server-bundles-staging": "ng build -c staging --extract-css=false && ng run kukri-influencer-site:server -c staging --bundleDependencies all",
+    "build:client-and-server-bundles-prod": "ng build -c prod --extract-css=false && ng run kukri-influencer-site:server -c prod --bundleDependencies all"
   },
   "private": true,
   "dependencies": {
@@ -23,8 +31,12 @@
     "@angular/material": "8.2.3",
     "@angular/platform-browser": "8.2.14",
     "@angular/platform-browser-dynamic": "8.2.14",
+    "@angular/platform-server": "8.2.14",
     "@angular/router": "8.2.14",
+    "@babel/compat-data": "7.8.0",
     "@ng-bootstrap/ng-bootstrap": "4.2.2",
+    "@nguniversal/express-engine": "8.2.6",
+    "@nguniversal/module-map-ngfactory-loader": "v8.2.6",
     "@ngx-translate/core": "11.0.1",
     "@ngx-translate/http-loader": "4.0.0",
     "@types/moment-timezone": "0.5.8",
@@ -33,6 +45,7 @@
     "bootstrap-social": "5.1.1",
     "jquery": "3.4.1",
     "jquery-zoom": "1.7.21",
+    "localstorage-polyfill": "1.0.1",
     "moment": "2.17.1",
     "moment-timezone": "0.5.8",
     "node-sass": "4.13.0",
@@ -45,6 +58,8 @@
     "@angular/cli": "8.3.19",
     "@angular/compiler-cli": "8.2.14",
     "@angular/language-service": "8.2.14",
+    "@babel/plugin-proposal-numeric-separator": "7.8.3",
+    "@types/express": "4.17.0",
     "@types/jasmine": "3.3.8",
     "@types/jasminewd2": "2.0.3",
     "@types/node": "12.0.12",
@@ -57,8 +72,10 @@
     "karma-jasmine": "2.0.1",
     "karma-jasmine-html-reporter": "1.4.0",
     "protractor": "5.4.0",
+    "ts-loader": "5.2.0",
     "ts-node": "7.0.0",
     "tslint": "5.15.0",
-    "typescript": "3.5.3"
+    "typescript": "3.5.3",
+    "webpack-cli": "3.1.0"
   }
 }
