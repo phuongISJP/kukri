@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from '@angular/core';
-import { ActivatedRoute, Router } from "@angular/router";
-import { decimalFormatByCountryCode, isDecimalCheckByCountryCode, LOGIN_FACEBOOK_APP_ID } from '../shared/constants';
+import { ActivatedRoute, Router } from '@angular/router';
+import { LOGIN_FACEBOOK_APP_ID } from '../shared/constants';
 import { BaseComponent } from '../shared/components';
 import { ProductService } from '../shared/services';
 import { Product } from '../shared/models';
@@ -16,8 +16,6 @@ export class ProductComponent extends BaseComponent implements OnInit {
 
     product: Product;
     productPrice: number = 0;
-    countryCode: string = '';
-    decimalFormat: string = '1.0-0';
 
     public constructor( @Inject( DOCUMENT ) private document: any,
         private route: ActivatedRoute,
@@ -31,18 +29,15 @@ export class ProductComponent extends BaseComponent implements OnInit {
     ngOnInit() {
         const productId = this.getProductIdFromParameter();
         const subdomain = this.getSubdomain();
-        this.countryCode = this.getCountryCodeFrom( subdomain );
-        this.prepareProductData( subdomain, productId );
+        const countryCode = this.getCountryCodeFrom( subdomain );
+        this.prepareProductData( subdomain, productId, countryCode );
     }
 
-    prepareProductData( subdomain: string, productId: string ) {
+    prepareProductData( subdomain: string, productId: string, countryCode: string ) {
         this.showLoader();
-        this.productService.getProduct( subdomain, productId, this.countryCode ).subscribe(( product: Product ) => {
+        this.productService.getProduct( subdomain, productId, countryCode ).subscribe(( product: Product ) => {
             this.product = product;
             this.productPrice = this.getPriceFromProduct();
-            const isDecimalCheck = isDecimalCheckByCountryCode.find( item => item.name === this.countryCode.toLowerCase() ).value;
-            const decimalFormatItem = isDecimalCheck ? this.countryCode.toLowerCase() + '-' + ( this.productPrice % 1 != 0 ) : this.countryCode.toLowerCase();
-            this.decimalFormat = decimalFormatByCountryCode.find( item => item.name === decimalFormatItem ).value.toString();
             this.prepareHeadTag();
             this.hideLoader();
         }, error => {

@@ -79,8 +79,7 @@ describe( 'ProductComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.countryCode ).toBe( countryCode );
-        expect( underTest.prepareProductData ).toHaveBeenCalledWith( subdomain, productId );
+        expect( underTest.prepareProductData ).toHaveBeenCalledWith( subdomain, productId, countryCode );
     });
 
     it( 'Method prepareProductData SHOULD prepare product data WHEN not occurred error', fakeAsync(() => {
@@ -90,17 +89,15 @@ describe( 'ProductComponent Test', () => {
         spyOn( mockProductService, 'getProduct' ).and.returnValue( of( product ) );
         spyOn( underTest, 'getPriceFromProduct' ).and.returnValue( productPrice );
         spyOn( underTest, 'prepareHeadTag' ).and.stub();
-        underTest.countryCode = countryCode;
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
-        underTest.prepareProductData( subdomain, productId );
+        underTest.prepareProductData( subdomain, productId, countryCode );
 
         // then
         expect( product ).toBe( underTest.product );
         expect( productPrice ).toBe( underTest.productPrice );
-        expect( '1.2-2' ).toBe( underTest.decimalFormat );
         expect( underTest.prepareHeadTag ).toHaveBeenCalled();
         expect( underTest.showLoader ).toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
@@ -108,7 +105,6 @@ describe( 'ProductComponent Test', () => {
 
     it( 'Method prepareProductData SHOULD route not found page WHEN occurred error', fakeAsync(() => {
         // given
-        underTest.countryCode = countryCode;
         spyOn( mockProductService, 'getProduct' ).and.returnValue( throwError( new Error( '404' ) ) );
         spyOn( underTest, 'prepareHeadTag' ).and.stub();
         spyOn( mockRouter, 'navigate' ).and.stub();
@@ -116,10 +112,9 @@ describe( 'ProductComponent Test', () => {
         spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
-        underTest.prepareProductData( subdomain, productId );
+        underTest.prepareProductData( subdomain, productId, countryCode );
 
         // then
-        expect( '1.0-0' ).toBe( underTest.decimalFormat );
         expect( underTest.product ).toBeUndefined();
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/not-found'] );
         expect( underTest.showLoader ).toHaveBeenCalled();
