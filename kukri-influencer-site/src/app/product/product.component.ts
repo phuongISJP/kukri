@@ -16,6 +16,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
 
     product: Product;
     productPrice: number = 0;
+    countryCode: string;
 
     public constructor( @Inject( DOCUMENT ) private document: any,
         private route: ActivatedRoute,
@@ -29,8 +30,8 @@ export class ProductComponent extends BaseComponent implements OnInit {
     ngOnInit() {
         const productId = this.getProductIdFromParameter();
         const subdomain = this.getSubdomain();
-        const countryCode = this.getCountryCodeFrom( subdomain );
-        this.prepareProductData( subdomain, productId, countryCode );
+        this.countryCode = this.getCountryCodeFrom( subdomain );
+        this.prepareProductData( subdomain, productId, this.countryCode );
     }
 
     prepareProductData( subdomain: string, productId: string, countryCode: string ) {

@@ -8,13 +8,13 @@ import { LOGIN_FACEBOOK_APP_ID } from '../../app/shared/constants';
 import { Product } from '../../app/shared/models';
 
 export class MockMeta {
-    addTag(tag: any): any {
+    addTag( tag: any ): any {
         return null;
     };
 }
 
 export class MockTitle {
-    setTitle(newTitle: string): void {};
+    setTitle( newTitle: string ): void { };
 }
 
 export class MockActivatedRoute {
@@ -80,6 +80,7 @@ describe( 'ProductComponent Test', () => {
 
         // then
         expect( underTest.prepareProductData ).toHaveBeenCalledWith( subdomain, productId, countryCode );
+        expect( underTest.countryCode ).toBe( countryCode );
     });
 
     it( 'Method prepareProductData SHOULD prepare product data WHEN not occurred error', fakeAsync(() => {
