@@ -133,13 +133,12 @@ describe( 'ProductComponent Test', () => {
         const imageUrl: string = 'imageUrl';
         const description: string = 'description';
         const pageUrl: string = 'pageUrl';
-        let product: Product = new Product();
+        const product: Product = new Product();
         product.name = productName;
         product.landingUrl = landingUrl;
         product.imageUrl = imageUrl;
         product.description = description;
         underTest.product = product;
-        let head: Element = document.createElement( 'head' );
         spyOn( mockTitle, 'setTitle' ).and.stub();
         spyOn( mockMeta, 'addTag' ).and.stub();
         spyOn( underTest, 'getPageUrl' ).and.returnValue( pageUrl );
@@ -174,7 +173,7 @@ describe( 'ProductComponent Test', () => {
         // given
         const price: number = 1000;
         const discountedPrice: number = 900;
-        let product: Product = new Product();
+        const product: Product = new Product();
         product.price = price;
         product.discountedPrice = discountedPrice;
         underTest.product = product;
@@ -189,7 +188,7 @@ describe( 'ProductComponent Test', () => {
     it( 'Method getPriceFromProduct SHOULD return price WHEN discounted price is null', () => {
         // given
         const price: number = 1000;
-        let product: Product = new Product();
+        const product: Product = new Product();
         product.price = price;
         underTest.product = product;
 
