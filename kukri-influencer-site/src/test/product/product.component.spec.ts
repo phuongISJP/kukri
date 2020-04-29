@@ -150,7 +150,7 @@ describe( 'ProductComponent Test', () => {
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { name: 'robots', content: 'noindex' });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:title', content: '[ad] productName' });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:type', content: 'website' });
-        expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:url', content: landingUrl });
+        expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:url', content: 'localhost' });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:image', content: imageUrl });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:site_name', content: 'ACCESSTRADE' });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:description', content: description });
