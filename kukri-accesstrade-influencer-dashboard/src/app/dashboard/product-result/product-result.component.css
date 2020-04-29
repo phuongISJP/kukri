@@ -106,4 +106,8 @@ div.product-detail:nth-child(even) {
 
 .text-secondary h4 {
   text-transform: none !important;
-} 
+}
+
+.product-image-container .product-detail-img {
+    max-height: 145px;
+}
