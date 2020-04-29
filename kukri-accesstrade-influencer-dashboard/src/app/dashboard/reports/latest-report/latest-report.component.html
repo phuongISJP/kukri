@@ -24,9 +24,7 @@
                   {{rewardReport.reward | price:countryCode:''}}<br>{{rewardReport.status | lowercase}}
                 </td>
               </tr>
-            </tbody>
-            <tbody *ngIf="!rewardReports || rewardReports.length == 0">
-              <tr><td>No rewards data available at the moment.</td></tr>
+              <tr *ngIf="!rewardReports || rewardReports.length == 0"><td>No rewards data available at the moment.</td></tr>
             </tbody>
           </table>
         </div>
