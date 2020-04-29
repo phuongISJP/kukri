@@ -1,7 +1,6 @@
 <div class="product-form" *ngIf="product">
   <div class="content">
     <div class="text-center">
-      <div *ngIf="isFailed" class="alert alert-danger inline-block">Failed to load product data. Please try again.</div>
       <img class="product-img" [src]="product.imageUrl" (click)="onNavigate()" missingImageResolver />
       <img [src]="product.impressionUrl" width="1px" height="1px" />
     </div>
