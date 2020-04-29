@@ -59,11 +59,15 @@ export class ProductComponent extends BaseComponent implements OnInit {
         this.meta.addTag( { name: 'robots', content: 'noindex' });
         this.meta.addTag( { property: 'og:title', content: '[ad] ' + this.product.name });
         this.meta.addTag( { property: 'og:type', content: 'website' });
-        this.meta.addTag( { property: 'og:url', content: this.document.location.hostname });
+        this.meta.addTag( { property: 'og:url', content: this.getPageUrl() });
         this.meta.addTag( { property: 'og:image', content: this.product.imageUrl });
         this.meta.addTag( { property: 'og:site_name', content: 'ACCESSTRADE' });
         this.meta.addTag( { property: 'og:description', content: this.product.description });
         this.meta.addTag( { property: 'fb:app_id', content: LOGIN_FACEBOOK_APP_ID });
+    }
+
+    getPageUrl(): string {
+        return this.document.location.href;
     }
 
     getCountryCodeFrom(subdomain: string): string {

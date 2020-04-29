@@ -132,15 +132,17 @@ describe( 'ProductComponent Test', () => {
         const landingUrl: string = 'landingUrl';
         const imageUrl: string = 'imageUrl';
         const description: string = 'description';
+        const pageUrl: string = 'pageUrl';
         let product: Product = new Product();
         product.name = productName;
         product.landingUrl = landingUrl;
         product.imageUrl = imageUrl;
         product.description = description;
         underTest.product = product;
-        let head: Element = document.createElement('head');
+        let head: Element = document.createElement( 'head' );
         spyOn( mockTitle, 'setTitle' ).and.stub();
         spyOn( mockMeta, 'addTag' ).and.stub();
+        spyOn( underTest, 'getPageUrl' ).and.returnValue( pageUrl );
 
         // when
         underTest.prepareHeadTag();
@@ -150,7 +152,7 @@ describe( 'ProductComponent Test', () => {
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { name: 'robots', content: 'noindex' });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:title', content: '[ad] productName' });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:type', content: 'website' });
-        expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:url', content: 'localhost' });
+        expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:url', content: pageUrl });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:image', content: imageUrl });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:site_name', content: 'ACCESSTRADE' });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:description', content: description });

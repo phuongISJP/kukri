@@ -11,7 +11,7 @@
     "lint": "ng lint",
     "e2e": "ng e2e",
     "compile:server": "webpack --config webpack.server.config.js --progress --colors",
-    "serve:ssr": "node dist/server",
+    "serve:ssr": "cd dist && node server",
     "build:ssr-dev": "npm run build:client-and-server-bundles-dev && npm run compile:server",
     "build:ssr-staging": "npm run build:client-and-server-bundles-staging && npm run compile:server",
     "build:ssr-prod": "npm run build:client-and-server-bundles-prod && npm run compile:server",
