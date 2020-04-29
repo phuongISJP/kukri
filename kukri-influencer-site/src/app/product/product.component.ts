@@ -18,7 +18,6 @@ export class ProductComponent extends BaseComponent implements OnInit {
     productPrice: number = 0;
     countryCode: string = '';
     decimalFormat: string = '1.0-0';
-    isFailed: boolean = false;
 
     public constructor( @Inject( DOCUMENT ) private document: any,
         private route: ActivatedRoute,
@@ -47,9 +46,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
             this.prepareHeadTag();
             this.hideLoader();
         }, error => {
-            if (error.message) {
-                this.router.navigate( ['/not-found'] );
-            }
+            this.router.navigate( ['/not-found'] );
             this.hideLoader();
         });
     }
@@ -70,8 +67,8 @@ export class ProductComponent extends BaseComponent implements OnInit {
         return this.document.location.href;
     }
 
-    getCountryCodeFrom(subdomain: string): string {
-        return subdomain.substr(subdomain.length - 2, 2);
+    getCountryCodeFrom( subdomain: string ): string {
+        return subdomain.substr( subdomain.length - 2, 2 );
     }
 
     getProductIdFromParameter(): string {
