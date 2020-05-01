@@ -8,3 +8,9 @@
 .p-10 {
     padding: 10px;
 }
+
+.badge {
+    font-size: 50%;
+    position: absolute;
+    top: 35%;
+}

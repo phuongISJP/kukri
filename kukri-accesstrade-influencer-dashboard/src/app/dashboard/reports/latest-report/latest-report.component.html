@@ -24,9 +24,7 @@
                   {{rewardReport.reward | price:countryCode:''}}<br>{{rewardReport.status | lowercase}}
                 </td>
               </tr>
-            </tbody>
-            <tbody *ngIf="!rewardReports || rewardReports.length == 0">
-              <tr><td>No rewards data available at the moment.</td></tr>
+              <tr *ngIf="!rewardReports || rewardReports.length == 0"><td>No rewards data available at the moment.</td></tr>
             </tbody>
           </table>
         </div>
@@ -34,7 +32,7 @@
       <div class="text-center pb-15 pt-15">
         <a class="text-secondary see-more-link py-sm-3"
           [routerLink]="['/dashboard/reports/reward-report']">See more</a> 
-        <a class="ti-angle-right text-secondary font-size-10"
+        <a class="ti-angle-right text-secondary"
           [routerLink]="['/dashboard/reports/reward-report']"></a>
       </div>
     </div>
@@ -69,7 +67,7 @@
       <div class="text-center pb-15 pt-15">
         <a class="text-secondary see-more-link"
           [routerLink]="['/dashboard/reports/payment-report']">See more</a> 
-        <a class="ti-angle-right text-secondary font-size-10"
+        <a class="ti-angle-right text-secondary"
           [routerLink]="['/dashboard/reports/payment-report']"></a>
       </div>
     </div>

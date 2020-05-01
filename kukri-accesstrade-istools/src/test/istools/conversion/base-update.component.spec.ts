@@ -235,10 +235,11 @@ describe( 'BaseUpdateComponent Test', () => {
         expect( underTest.conditions.selectedCampaignName ).toBeNull();
     } );
 
-    it( 'Method onCountryChanged SHOULD set correct methods WHEN called', () => {
+    it( 'Method onCountryChanged SHOULD set correct methods and set selectedCampaign to be null WHEN called', () => {
         // given
         spyOn( underTest, 'setLastDayOfClosedMonthBySelectedCountry' ).and.stub();
         spyOn( underTest, 'loadCampaigns' ).and.stub();
+        underTest.selectedCampaign = new Item;
 
         // when
         underTest.onCountryChanged();
@@ -246,5 +247,6 @@ describe( 'BaseUpdateComponent Test', () => {
         // then
         expect( underTest.setLastDayOfClosedMonthBySelectedCountry ).toHaveBeenCalled();
         expect( underTest.loadCampaigns ).toHaveBeenCalled();
+        expect( underTest.selectedCampaign).toBeNull();
     } );
 } );

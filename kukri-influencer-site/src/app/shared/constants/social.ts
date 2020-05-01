@@ -1,1 +1,3 @@
-export const LOGIN_FACEBOOK_APP_ID = '985006131899879';
+import { env } from '../../../environments/environment';
+
+export const LOGIN_FACEBOOK_APP_ID = env.loginFacebookAppId;

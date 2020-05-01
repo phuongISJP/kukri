@@ -16,7 +16,7 @@ describe( 'ProductService Test', () => {
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [ProductService,
-                { provide: ApiService, useValue: new MockApiService() } ]
+                { provide: ApiService, useValue: new MockApiService() }]
         });
     });
 
@@ -43,7 +43,7 @@ describe( 'ProductService Test', () => {
         // then
         actual.subscribe( value => {
             expect( value ).toEqual( product );
-            expect( mockApiService.getData ).toHaveBeenCalledWith('/products/productId?subdomain=subdomain', countryCode);
+            expect( mockApiService.getData ).toHaveBeenCalledWith( '/products/productId?subdomain=subdomain', countryCode );
         });
     });
 });
