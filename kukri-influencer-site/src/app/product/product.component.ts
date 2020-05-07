@@ -60,7 +60,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
     }
 
     getPageUrl(): string {
-        return this.document.location.href;
+        return this.document.location.href.replace( 'http://', 'https://' );
     }
 
     getCountryCodeFrom( subdomain: string ): string {
