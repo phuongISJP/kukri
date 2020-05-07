@@ -1,15 +1,18 @@
 import { NgModule } from '@angular/core';
 
 import {
-    PricePipe
+    PricePipe,
+    UnescapePipe
 } from '../pipes';
 
 @NgModule( {
     declarations: [
-        PricePipe
+        PricePipe,
+        UnescapePipe
     ],
     exports: [
-        PricePipe
+        PricePipe,
+        UnescapePipe
     ]
 })
 
