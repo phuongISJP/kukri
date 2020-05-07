@@ -2,7 +2,7 @@
 	<div class="navbar bg-white product-header">
 		<h2
 			class="text-dark font-weight-bold position-absolute w-100 text-center"
-			href="#"> {{ productDetails.name | truncatePipe : 10 }} </h2>
+			href="#">{{productDetails.name | unescape | truncatePipe : 10}}</h2>
 		<a
 			class="text-dark position-absolute text-right ti-close w-90 font-weight-bold"
 			(click)="close()"> </a>
@@ -15,7 +15,7 @@
 					alt="Card image cap">
 			</div>
 			<div class="container">
-				<h4 class="font-weight-bold mb-0">{{productDetails.name}}</h4>
+				<h4 class="font-weight-bold mb-0">{{productDetails.name | unescape}}</h4>
 				<h5 class="mb-0">{{productDetails.price | price:productDetails.countryCode}}</h5>
 				<div *ngFor="let reward of productDetails.rewards">
 				    <h5 class="text-danger">{{reward.price | price:productDetails.countryCode:reward.customerType}} Reward <span *ngIf="reward.rate">({{reward.rate | percent}})</span></h5>

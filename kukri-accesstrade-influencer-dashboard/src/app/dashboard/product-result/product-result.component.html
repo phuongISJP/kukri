@@ -51,7 +51,7 @@
         </div>
         <div class="text-left">
           <div class="product-name">
-            <a [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>{{product.name | truncatePipe : 10}}</a>
+            <a [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>{{product.name | unescape | truncatePipe : 10}}</a>
           </div>
           <div class="product-price-reward">
             <a [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>{{product.price | price:product.countryCode}}</a>
