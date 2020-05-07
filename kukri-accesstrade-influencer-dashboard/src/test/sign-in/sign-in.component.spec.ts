@@ -338,20 +338,6 @@ describe('SignInComponent Test', () => {
         expect( underTest.completeSignInAction ).toHaveBeenCalled();
     });
 
-    it( 'Method setCurrentSite SHOULD not call setCurrentSiteId WHEN get listSites failed', () => {
-        // given
-        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.throw( new Error ) );
-        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
-        spyOn( underTest, 'completeSignInAction' ).and.stub();
-
-        // when
-        underTest.setCurrentSite( underTest.completeSignInAction );
-
-        // then
-        expect( mockSiteService.setCurrentSiteId ).not.toHaveBeenCalled();
-        expect( underTest.completeSignInAction ).not.toHaveBeenCalled();
-    });
-
     it( 'Method saveCountryCode SHOULD work correctly  WHEN called', () => {
         // given
         spyOn( mockJwtService, 'setTimestampApiPath' ).and.stub();
