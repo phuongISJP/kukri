@@ -32,7 +32,7 @@ describe('DateRangePickerService Test', () => {
       spyOn(momentService, 'getMoment').and.callFake(function() {
           return moment(today);
       });
-      spyOn(momentService, 'getMomentOfNextMonth').and.callFake(function() {
+      spyOn(momentService, 'getMomentOfAfterMonths').and.callFake(function() {
           return moment(maxDate);
       });
 
@@ -85,7 +85,7 @@ describe('DateRangePickerService Test', () => {
       spyOn(momentService, 'getMoment').and.callFake(function() {
           return moment(today);
       });
-      spyOn(momentService, 'getMomentOfNextMonth').and.callFake(function() {
+      spyOn(momentService, 'getMomentOfAfterMonths').and.callFake(function() {
           return moment(maxDate);
       });
 

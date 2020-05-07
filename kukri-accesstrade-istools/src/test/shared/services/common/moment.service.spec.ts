@@ -339,7 +339,7 @@ describe('MomentService Test', () => {
       const expectedDate = moment('2018-10-25T00:00:00');
 
       // when
-      const actual = underTest.getMomentOfNextMonth( numberOfMonthsAfter );
+      const actual = underTest.getMomentOfAfterMonths( numberOfMonthsAfter );
 
       // then
       expect( actual ).not.toBeNull();

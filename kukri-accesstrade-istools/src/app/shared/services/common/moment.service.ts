@@ -249,7 +249,7 @@ export class MomentService {
      * @param {number} duration of month to add
      * @return {any} Date of next month by 'numberOfMonthsAfter' with type 'moment'.
      */
-    getMomentOfNextMonth(numberOfMonthsAfter: number): any {
+    getMomentOfAfterMonths(numberOfMonthsAfter: number): any {
         return this.getMoment().add(numberOfMonthsAfter, this.month);
     }
 
