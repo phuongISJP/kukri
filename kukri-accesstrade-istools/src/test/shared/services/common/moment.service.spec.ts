@@ -332,6 +332,19 @@ describe('MomentService Test', () => {
       // then
       expect(actual).not.toBeNull();
   });
+  
+  it( "Method getMomentOfNextMonth SHOULD return correct moment WHEN called()", () => {
+      // given
+      const numberOfMonthsAfter: number = 2;
+      const expectedDate = moment('2018-10-25T00:00:00');
+
+      // when
+      const actual = underTest.getMomentOfAfterMonths( numberOfMonthsAfter );
+
+      // then
+      expect( actual ).not.toBeNull();
+      Assert.assertSame( expectedDate.format(), actual.format());
+  });
 
   it('Method getMomentDate SHOULD return moment WHEN called()', () => {
       // given

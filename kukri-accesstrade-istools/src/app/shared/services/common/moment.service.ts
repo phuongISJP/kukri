@@ -245,6 +245,15 @@ export class MomentService {
     }
 
     /**
+     * Return the date of after months by 'numberOfMonthsAfter'.
+     * @param {number} number of month to add
+     * @return {any} Date of after month by 'numberOfMonthsAfter' with type 'moment'.
+     */
+    getMomentOfAfterMonths(numberOfMonthsAfter: number): any {
+        return this.getMoment().add(numberOfMonthsAfter, this.month);
+    }
+
+    /**
      * Get the incremented date by days with type 'moment.Moment'.
      * @param {string} Date in default format.
      * @param {string} zone Id of the country

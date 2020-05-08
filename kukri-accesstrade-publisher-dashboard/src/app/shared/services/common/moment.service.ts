@@ -307,6 +307,15 @@ export class MomentService {
     }
 
     /**
+     * Return the date of after months by 'numberOfMonthsAfter'.
+     * @param {number} number of month to add
+     * @return {any} Date of after month by 'numberOfMonthsAfter' with type 'moment'.
+     */
+    getMomentOfAfterMonths(numberOfMonthsAfter: number): any {
+        return this.getMoment().add(numberOfMonthsAfter, this.month);
+    }
+
+    /**
      * Returns the formatted start date of previous month by 'numberOfMonthsBefore'.
      * @param {string} Date in default format
      * @param {number} duration of month to subtract
