@@ -195,7 +195,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
 
     loadCampaigns( inputCondition: string ): void {
         this.isLoading = true;
-        this.campaignService.getCampaigns( inputCondition )
+        this.campaignService.getCampaigns( inputCondition, this.selectedCountryCode )
             .subscribe( campaignNames => {
                 this.campaignNames = campaignNames;
                 this.isLoading = false;

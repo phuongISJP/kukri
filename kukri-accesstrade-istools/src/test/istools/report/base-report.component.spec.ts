@@ -8,6 +8,8 @@ import {
     CountryService,
     FileService,
     GoogleChartsService,
+    Item,
+    ItemGroup,
     LocalizationService,
     MerchantAccountService,
     PublisherAccountService,
@@ -35,7 +37,9 @@ class MockPublisherAccountService {
 };
 
 class MockCampaignService {
-
+    getCampaigns( keyword: string, countryCode: string ): Item[] {
+        return null;
+    }
 };
 
 class MockSiteService {
@@ -187,4 +191,40 @@ describe( 'CampaignReportComponent Test', () => {
         // then
         expect( zoneId ).toEqual( expected );
     });
+
+    it( 'Method loadCampaigns SHOULD set campaigns WHEN API call is successful', () => {
+        // given
+        const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
+        const inputCondition: string = 'inputCondition';
+        const countryCode: string = 'ID';
+        underTest.selectedCountryCode = countryCode;
+        spyOn( mockCampaignService, 'getCampaigns' ).and.returnValue( of( campaigns ) );
+
+        // when
+        underTest.loadCampaigns( inputCondition );
+
+        // then
+        expect( mockCampaignService.getCampaigns ).toHaveBeenCalledWith( inputCondition, countryCode );
+        expect( underTest.campaignNames ).toBe( campaigns );
+        expect( underTest.isFailed ).toBeFalsy();
+        expect( underTest.isLoading ).toBeFalsy();
+    } );
+
+    it( 'Method loadCampaigns SHOULD not set campaigns WHEN error occurred and error instance is error', () => {
+        // given
+        const error: Error = new Error();
+        const inputCondition: string = 'inputCondition';
+        const countryCode: string = 'ID';
+        underTest.selectedCountryCode = countryCode;
+        spyOn( mockCampaignService, 'getCampaigns' ).and.returnValue( throwError( error ) );
+
+        // when
+        underTest.loadCampaigns( inputCondition );
+
+        // then
+        expect( mockCampaignService.getCampaigns ).toHaveBeenCalledWith( inputCondition, countryCode );
+        expect( underTest.campaignNames ).toEqual( [] );
+        expect( underTest.isFailed ).toBeTruthy();
+        expect( underTest.isLoading ).toBeFalsy();
+    } );
 } );

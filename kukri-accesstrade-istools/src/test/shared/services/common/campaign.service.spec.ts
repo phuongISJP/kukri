@@ -29,19 +29,35 @@ describe('CampaignService Test', () => {
       underTest = campaignService;
   }));
 
-  it('Method getCampaigns SHOULD return correct data WHEN called', () => {
-      // given
-      const keyword = 'accesstrade';
-      const expected = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade';
+    it('Method getCampaigns SHOULD return correct data WHEN coutnry code length is Zero', () => {
+        // given
+        const keyword = 'accesstrade';
+        const coutnryCode = '';
+        const expected = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade';
 
-      // when
-      const actual = underTest.getCampaigns(keyword);
+        // when
+        const actual = underTest.getCampaigns(keyword, coutnryCode);
 
-      // then
-      actual.subscribe(value => {
-          expect(value).toBe(expected);
-      });
-  });
+        // then
+        actual.subscribe(value => {
+            expect(value).toBe(expected);
+        });
+    });
+
+    it('Method getCampaigns SHOULD return correct data WHEN coutnry code length is not Zero', () => {
+        // given
+        const keyword = 'accesstrade';
+        const coutnryCode = 'SG';
+        const expected = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade&countryCode=SG';
+
+        // when
+        const actual = underTest.getCampaigns(keyword, coutnryCode);
+
+        // then
+        actual.subscribe(value => {
+            expect(value).toBe(expected);
+        });
+    });
 
     it('Method getCampaignName SHOULD return correct data WHEN given campaign Id is a number', () => {
         // given

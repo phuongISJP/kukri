@@ -19,12 +19,15 @@ export class CampaignService {
     constructor(private apiService: ApiService){}
 
     /**
-     * Get campaigns from Gurkha API
+     * Get campaigns from Gurkha API.
      * @returns {Observable<any>}
      */
-    getCampaigns( inputCondition: string ): Observable<any> {
+    getCampaigns( inputCondition: string, countryCode: string): Observable<any> {
         let parameters: string[] = [
             `searchKeyword=${inputCondition}`];
+        if ( countryCode.length > 0 ) {
+            parameters.push( `countryCode=${countryCode}` );
+        }
         return this.apiService.getData( campaignPath + `?${parameters.join( apiParamSeparator )}` );
     }
 
