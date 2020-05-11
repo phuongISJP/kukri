@@ -22,7 +22,7 @@ export class CampaignService {
      * Get campaigns from Gurkha API.
      * @returns {Observable<any>}
      */
-    getCampaigns( inputCondition: string, countryCode: string): Observable<any> {
+    getCampaigns( inputCondition: string, countryCode: string ): Observable<any> {
         let parameters: string[] = [
             `searchKeyword=${inputCondition}`];
         if ( countryCode.length > 0 ) {
