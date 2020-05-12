@@ -25,7 +25,7 @@ export class CampaignService {
     getCampaigns( inputCondition: string, countryCode: string ): Observable<any> {
         let parameters: string[] = [
             `searchKeyword=${inputCondition}`];
-        if ( countryCode.length > 0 ) {
+        if ( countryCode ) {
             parameters.push( `countryCode=${countryCode}` );
         }
         return this.apiService.getData( campaignPath + `?${parameters.join( apiParamSeparator )}` );

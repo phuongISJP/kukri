@@ -29,11 +29,11 @@ describe('CampaignService Test', () => {
       underTest = campaignService;
   }));
 
-    it('Method getCampaigns SHOULD return correct data WHEN country code length is Zero', () => {
+    it('Method getCampaigns SHOULD return correct data WHEN country code is null', () => {
         // given
-        const keyword = 'accesstrade';
-        const countryCode = '';
-        const expected = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade';
+        const keyword: string = 'accesstrade';
+        const countryCode: string = null;
+        const expected: string = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade';
 
         // when
         const actual = underTest.getCampaigns(keyword, countryCode);
@@ -44,11 +44,41 @@ describe('CampaignService Test', () => {
         });
     });
 
-    it('Method getCampaigns SHOULD return correct data WHEN country code length is not Zero', () => {
+    it('Method getCampaigns SHOULD return correct data WHEN country code is undefined', () => {
         // given
-        const keyword = 'accesstrade';
-        const countryCode = 'SG';
-        const expected = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade&countryCode=SG';
+        const keyword: string = 'accesstrade';
+        const countryCode: string = undefined;
+        const expected: string = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade';
+
+        // when
+        const actual = underTest.getCampaigns(keyword, countryCode);
+
+        // then
+        actual.subscribe(value => {
+            expect(value).toBe(expected);
+        });
+    });
+
+    it('Method getCampaigns SHOULD return correct data WHEN country code is empty', () => {
+        // given
+        const keyword: string = 'accesstrade';
+        const countryCode: string = '';
+        const expected: string = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade';
+
+        // when
+        const actual = underTest.getCampaigns(keyword, countryCode);
+
+        // then
+        actual.subscribe(value => {
+            expect(value).toBe(expected);
+        });
+    });
+
+    it('Method getCampaigns SHOULD return correct data WHEN country code is not empty', () => {
+        // given
+        const keyword: string = 'accesstrade';
+        const countryCode: string = 'SG';
+        const expected: string = '/v1/staff/campaigns/names-ids?searchKeyword=accesstrade&countryCode=SG';
 
         // when
         const actual = underTest.getCampaigns(keyword, countryCode);
