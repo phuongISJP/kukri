@@ -100,6 +100,7 @@ describe( 'SignUpComponent Test', () => {
 
     const accountId: string = "123456";
     const trackingName: string = 'PUBLISHER_REGISTRATION';
+    const referralId: number = 15;
 
     beforeEach(() => {
 
@@ -208,6 +209,7 @@ describe( 'SignUpComponent Test', () => {
               then: callback => callback('token')  
             };
         });
+        spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
         let account: SignUpCorporation = new SignUpCorporation();
         account.corporateName = underTest.corporateName;
         account.siteName = underTest.siteName;
@@ -218,6 +220,7 @@ describe( 'SignUpComponent Test', () => {
         account.countryCode = underTest.selectedCountryCode;
         account.token = 'token';
         account.utmSource = underTest.getUtmSource();
+        account.referralId = referralId;
 
         //when
         underTest.signUpCorporation();
@@ -239,6 +242,7 @@ describe( 'SignUpComponent Test', () => {
               then: callback => callback('token')  
             };
         });
+        spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
         let account: SignUpCorporation = new SignUpCorporation();
         account.corporateName = underTest.corporateName;
         account.siteName = underTest.siteName;
@@ -249,6 +253,7 @@ describe( 'SignUpComponent Test', () => {
         account.countryCode = underTest.selectedCountryCode;
         account.token = 'token';
         account.utmSource = underTest.getUtmSource();
+        account.referralId = referralId;
 
         //when
         underTest.signUpCorporation();
@@ -271,7 +276,7 @@ describe( 'SignUpComponent Test', () => {
               then: callback => callback('token')  
             };
         });
-        
+        spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
         let account: SignUpIndividual = new SignUpIndividual();
         account.siteName = underTest.siteName;
         account.siteUrl = underTest.siteUrlScheme + underTest.siteUrl;
@@ -281,6 +286,7 @@ describe( 'SignUpComponent Test', () => {
         account.countryCode = underTest.selectedCountryCode;
         account.token = 'token';
         account.utmSource = underTest.getUtmSource();
+        account.referralId = referralId;
 
         //when
         underTest.signUpIndividual();
@@ -302,6 +308,7 @@ describe( 'SignUpComponent Test', () => {
               then: callback => callback('token')  
             };
         });
+        spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
         let account: SignUpIndividual = new SignUpIndividual();
         account.siteName = underTest.siteName;
         account.siteUrl = underTest.siteUrlScheme + underTest.siteUrl;
@@ -311,6 +318,7 @@ describe( 'SignUpComponent Test', () => {
         account.countryCode = underTest.selectedCountryCode;
         account.token = 'token';
         account.utmSource = underTest.getUtmSource();
+        account.referralId = referralId;
 
         //when
         underTest.signUpIndividual();

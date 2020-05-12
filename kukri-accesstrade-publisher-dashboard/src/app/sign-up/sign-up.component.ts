@@ -106,6 +106,7 @@ export class SignUpComponent {
             account.countryCode = this.selectedCountryCode;
             account.token = token;
             account.utmSource = this.getUtmSource();
+            account.referralId = this.getReferralId();
 
             this.authService.signUpCorporation( account ).subscribe(
                 ( isSignedUp: boolean ) => {
@@ -133,6 +134,7 @@ export class SignUpComponent {
             account.countryCode = this.selectedCountryCode;
             account.token = token;
             account.utmSource = this.getUtmSource();
+            account.referralId = this.getReferralId();
 
             this.authService.signUpIndividual( account ).subscribe(
                 ( isSignedUp: boolean ) => {
@@ -290,5 +292,13 @@ export class SignUpComponent {
     
     getUtmSource(): string {
         return this.route.snapshot.queryParams[ utmSource ];
+    }
+
+    getReferralId(): number {
+        const referralId: number = Number( this.getParameter( 'referral_id' ) );
+        if ( !isNaN( referralId ) && referralId > 0 ) {
+            return referralId;
+        }
+        return null;
     }
 }

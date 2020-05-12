@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { AuthService, FacebookLoginProvider, SocialUser } from 'angularx-social-login';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { BaseComponent } from '../shared/components/base.component';
 import {
     countryCodes,
@@ -38,7 +38,8 @@ export class SignInComponent extends BaseComponent implements OnInit {
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
         private router: Router,
-        private siteService: SiteService) {
+        private siteService: SiteService,
+        private route: ActivatedRoute) {
         super();
     }
 
@@ -106,6 +107,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
         influencerUser.middleName = this.getMiddleNameFromName();
         influencerUser.email = this.socialUser.email;
         influencerUser.profilePictureUrl = this.socialUser.photoUrl;
+        influencerUser.referralId = this.getReferralId();
         return influencerUser;
     }
 
@@ -134,5 +136,13 @@ export class SignInComponent extends BaseComponent implements OnInit {
  
     getMiddleNameFromName(): string {
         return this.socialUser.name.substring( this.socialUser.firstName.length, this.socialUser.name.length - this.socialUser.lastName.length ).trim();
+    }
+
+    getReferralId(): number {
+        const referralId: number = Number( this.route.snapshot.queryParams['referral_id'] );
+        if ( !isNaN( referralId ) && referralId > 0 ) {
+            return referralId;
+        }
+        return null;
     }
 }
