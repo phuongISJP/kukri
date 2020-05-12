@@ -100,7 +100,7 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
     }
 
     loadReport( doNext ): void {
-        this.isLoading = false;
+        this.isLoading = true;
         this.isFailed = false;
         this.prepareReportConditions();
 
