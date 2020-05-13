@@ -8,8 +8,8 @@ import {
     localStorageName,
     socialNetworkType,
     siteStatus,
-    aes256SuperSignInIV,
-    aes256SuperSignInKey
+    aes256IV,
+    aes256Key
 } from '../shared/constants';
 import { InfluencerUser, Site } from '../shared/models';
 import { AuthService as AccessTradeAuthService, JwtService, SiteService, CryptoService } from '../shared/services';
@@ -144,7 +144,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
     getReferralId(): number {
         try {
             const decryptedReferralId = this.cryptoService.decryptAES256(
-                    this.route.snapshot.queryParams['referral_id'], aes256SuperSignInKey, aes256SuperSignInIV )
+                    this.route.snapshot.queryParams['referral_id'], aes256Key, aes256IV )
                     .match( /\d/g ).join( "" );
             const referralId: number = Number( decryptedReferralId );
             if ( !isNaN( referralId ) && referralId > 0 ) {

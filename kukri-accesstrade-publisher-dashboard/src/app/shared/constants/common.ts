@@ -34,5 +34,5 @@ export const isTutorialActivated = "isTutorialActivated";
 export const tutorialStepName = "tutorialStep";
 export const currentOnboardingStatus = 'currentOnboardingStatus';
 export const reCaptchaScriptId = 'reCaptchaScriptTag';
-export const aes256SuperSignInKey: string = 'JntxFMlKDfoyrlDZN0myMrfziKle7lWv';
-export const aes256SuperSignInIV: string = 'RpyeNk0dcggJrA8f';
+export const aes256Key: string = 'JntxFMlKDfoyrlDZN0myMrfziKle7lWv';
+export const aes256IV: string = 'RpyeNk0dcggJrA8f';

@@ -8,8 +8,8 @@ import {
     termsOfServiceUrl,
     reCaptchaScriptId,
     utmSource,
-    aes256SuperSignInIV,
-    aes256SuperSignInKey
+    aes256IV,
+    aes256Key
 } from '../shared/constants';
 import {
     Country,
@@ -301,7 +301,7 @@ export class SignUpComponent {
     getReferralId(): number {
         try {
             const decryptedReferralId = this.cryptoService.decryptAES256(
-                this.getParameter( 'referral_id' ), aes256SuperSignInKey, aes256SuperSignInIV )
+                this.getParameter( 'referral_id' ), aes256Key, aes256IV )
                     .match( /\d/g ).join( "" );
             const referralId: number = Number( decryptedReferralId );
             if ( !isNaN( referralId ) && referralId > 0 ) {
