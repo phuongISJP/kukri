@@ -21,6 +21,8 @@ export * from './category.service';
 export * from './publisher-agency.service';
 export * from './permission.service';
 export * from './country.service';
+export * from './email.service';
+export * from './external-file-reader.service'
 export * from './external-file-reader.service'
 export * from './monthly-closure.service'
 export * from './staff-account.service'

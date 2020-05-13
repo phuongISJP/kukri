@@ -28,7 +28,8 @@ import {
     SiteReport,
     SiteReportConditions,
     SiteReportItem,
-    SiteService
+    SiteService,
+    EmailService
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 import { SiteReportComponent } from "../../../../app/istools/report/site-report/site-report.component";
@@ -113,6 +114,10 @@ class MockCountryService {
 
 }
 
+class MockEmailService {
+
+};
+
 describe('SiteReportComponent Test', () => {
   let underTest: SiteReportComponent;
   const mockDateRangePickerService = new MockDateRangePickerService();
@@ -131,6 +136,7 @@ describe('SiteReportComponent Test', () => {
   const mockItemValuesPipe = new MockItemValuesPipe();
   const mockPublisherAgencyService = new MockPublisherAgencyService();
   const mockCountryService = new MockCountryService();
+  const mockEmailService = new MockEmailService();
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -151,6 +157,7 @@ describe('SiteReportComponent Test', () => {
             { provide: ItemValuesPipe, useValue: mockItemValuesPipe },
             { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
             { provide: CountryService, useValue: mockCountryService },
+            { provide: EmailService, useValue: mockEmailService },
             ]
     });
   });
@@ -158,16 +165,17 @@ describe('SiteReportComponent Test', () => {
     beforeEach( inject( [ DateRangePickerService, MomentService, LocalizationService,
             FileService, CheckboxFilterPipe,
             MerchantAccountService, PublisherAccountService,
-            CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService, CheckboxService, ItemValuesPipe,  CountryService ],
+            CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService, CheckboxService, ItemValuesPipe, CountryService, EmailService ],
         ( dateRangePickerService: DateRangePickerService, momentService: MomentService, localizationService: LocalizationService,
           fileService: FileService, checkboxFilterPipe: CheckboxFilterPipe,
           merchantAccountService: MerchantAccountService, publisherAccountService: PublisherAccountService,
           campaignService: CampaignService, siteService: SiteService, reportService: ReportService,
           googleChartsService: GoogleChartsService, categoryService: CategoryService, checkboxService: CheckboxService,
           itemValuesPipe: ItemValuesPipe, publisherAgencyService: PublisherAgencyService,
-          countryService: CountryService) => {
+          countryService: CountryService,
+          emailService: EmailService) => {
           underTest = new SiteReportComponent( dateRangePickerService, momentService, localizationService, fileService, checkboxFilterPipe, merchantAccountService, publisherAccountService, campaignService,
-              siteService, reportService, googleChartsService, categoryService, checkboxService, publisherAgencyService, itemValuesPipe, countryService );
+              siteService, reportService, googleChartsService, categoryService, checkboxService, publisherAgencyService, itemValuesPipe, countryService, emailService );
       } ) );
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
