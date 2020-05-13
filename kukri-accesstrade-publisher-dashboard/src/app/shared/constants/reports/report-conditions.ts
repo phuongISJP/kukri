@@ -27,6 +27,7 @@ export const dailyReportMaxDays: number = 180;
 export const monthlyReportMaxDays: number = 365;
 export const monthlyReportDefaultFromMonthsBefore: number = 11;
 export const reportMinDate: string = '2013-01-01';
+export const maximumNumberOfFutureMonths: number = 2;
 
 export const tablePageSizes:number[] = [10, 20, 30, 50, 100];
 export module exportFileLocalizationNames{

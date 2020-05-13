@@ -191,7 +191,7 @@
                             </div>
                         </div>
                         <div class="col-md-1 control-label">
-                            <button class="btn btn-success" type="button" (click)="showReport(isDirectDownload)"
+                            <button class="btn btn-success" type="button" (click)="downloadReport()"
                               [disabled]="ranks.invalid || resultIds.invalid || conversionIds.invalid || merchantIds.invalid
                                 || publisherIds.invalid || campaignIds.invalid || siteIds.invalid || creativeIds.invalid">
                                 {{"Download" | translate}}</button>
@@ -319,6 +319,7 @@
                               <th class="text-left">{{"Postback Status" | translate}}</th>
                               <th class="text-left">{{"Postback Error Count" | translate}}</th>
                               <th class="text-left" style="min-width: 120px;">{{"Postback Time" | translate}}</th>
+                              <th class="text-left">{{"Postback URL" | translate}}</th>
                               <th class="text-left">{{"Device Type" | translate}}</th>
                               <th class="text-left">{{"Publisher Site User ID" | translate}}</th>
                               <th class="text-left">{{"Click Referer" | translate}}</th>
@@ -364,6 +365,7 @@
                                   <td class="text-left">{{conversionReport.postbackStatus}}</td>
                                   <td class="text-right">{{conversionReport.postbackErrorCount}}</td>
                                   <td class="text-left">{{conversionReport.latestPostbackTime}}</td>
+                                  <td class="text-left">{{conversionReport.postbackUrl | truncatePipe : 40}}</td>
                                   <td class="text-left">{{deviceTypeNames[conversionReport.deviceType]}}</td>
                                   <td class="text-left">{{conversionReport.pointbackId}}</td>
                                   <td class="text-left">{{conversionReport.clickReferer}}</td>
@@ -391,4 +393,8 @@
         </div>
     </div>
 </div>
+<popup [popupConfiguration]="downloadConfirmationPopupConfiguration" (confirmPopup)="confirmDownloadProcess($event)" [isVisible]="isShowDownloadConfirmationPopup"></popup>
+<popup [popupConfiguration]="downloadInformationPopupConfiguration" (confirmPopup)="confirmDownloadInformationPopup()" [isVisible]="isShowDownloadInformationPopup"></popup>
+<popup [popupConfiguration]="downloadFailPopupConfiguration" (confirmPopup)="confirmDownloadFailPopup()" [isVisible]="isShowDownloadFailPopup"></popup>
+<popup [popupConfiguration]="emailUpdatePopupConfiguration" (confirmPopup)="confirmEmailUpdatePopup()" [isVisible]="isShowEmailUpdatePopup"></popup>
 <loader [isLoaderVisible]="isLoading"></loader>

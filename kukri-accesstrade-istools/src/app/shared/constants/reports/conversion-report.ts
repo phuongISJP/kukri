@@ -31,6 +31,7 @@ export const fixedExportHeaders: { [key: string]: string } = {
     'Postback Status': 'postbackStatus',
     'Postback Error Count': 'postbackErrorCount',
     'Postback Time': 'latestPostbackTime',
+    'Postback Url': 'postbackUrl',
     'Device Type': 'deviceType',
     'Publisher Site User ID': 'pointbackId',
     'Click Referer': 'clickReferer',

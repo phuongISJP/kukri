@@ -537,4 +537,44 @@ describe( 'ApiService Test', () => {
                 expect( e ).toEqual( error );
             });
     });
+
+    it( 'Method postFormDataAndExtractResult SHOULD return correct data WHEN no error occurs', () => {
+        // given
+        const path = '/path';
+        const formData = new FormData();
+        spyOn( mockJwtService, 'generateAuthorizationHeader' ).and.returnValue( of( new HttpHeaders( { 'Authorization': 'Bearer token' }) ) );
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        spyOn( http, 'post' ).and.returnValue( of( responseMock ) );
+        spyOn( underTest, 'handleError' );
+
+        // when
+        const actual = underTest.postFormDataAndExtractResult( path, formData );
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).not.toBeNull();
+            expect( value ).toBe( true );
+            expect( mockJwtService.generateAuthorizationHeader ).toHaveBeenCalled();
+            expect( http.post ).toHaveBeenCalled();
+            expect( underTest.handleError ).not.toHaveBeenCalled();
+        });
+    });
+
+    it( 'Method postFormDataAndExtractResult SHOULD return correct data WHEN error occurs', () => {
+        // given
+        const path = '/path';
+        const formData = new FormData();
+        spyOn( mockJwtService, 'generateAuthorizationHeader' ).and.returnValue( of( new HttpHeaders( { 'Authorization': 'Bearer token' }) ) );
+        spyOn( http, 'post' ).and.returnValue( throwError( '' ) );
+        spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
+
+        // when
+        underTest.postFormDataAndExtractResult( path, formData ).subscribe(
+            actual => { }, error => { }
+        );
+
+        // then
+        expect( http.post ).toHaveBeenCalled();
+        expect( underTest.handleError ).toHaveBeenCalled();
+    });
 });

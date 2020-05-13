@@ -20,23 +20,26 @@ import {
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    SiteService
+    SiteService,
+    EmailService
 } from '../../../shared/services';
 import {
     CampaignReport,
     CampaignReportConditions,
     CampaignReportItem,
+    Checkbox,
     GoogleTableOptions
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
+import { CheckboxFilterPipe, ItemValuesPipe, ItemNamesPipe } from '../../../shared/pipes';
 
 @Component( {
     selector: 'app-campaign-report',
     templateUrl: './campaign-report.component.html'
 })
+
 export class CampaignReportComponent extends DateBasedReportComponent<CampaignReportItem, CampaignReportConditions> {
-    callExportCampaignReportToCSV = () => this.exportCampaignReportToCSV();
+
     callDrawTable = () => this.drawTable();
 
     constructor(
@@ -55,11 +58,14 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
         protected categoryService: CategoryService,
         protected publisherAgencyService: PublisherAgencyService,
         private itemValuesPipe: ItemValuesPipe,
-        protected countryService: CountryService ) {
+        private itemNamesPipe: ItemNamesPipe,
+        protected countryService: CountryService,
+        protected emailService: EmailService
+        ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
             siteService, reportService, googleChartsService, categoryService,
-            checkboxService, publisherAgencyService, countryService );
+            checkboxService, publisherAgencyService, countryService, emailService );
     }
 
     ngOnInit(): void {
@@ -78,19 +84,41 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
         this.loadCampaignTypes();
         this.loadCampaignStatuses();
     }
-    
+
     downloadReport(): void {
-        this.loadReport( this.callExportCampaignReportToCSV );
+        this.prepareReportConditions();
+        this.conditions.selectedSiteTypes = this.itemNamesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
+        this.showDownloadConfirmationPopup( this.getConditions() );
     }
 
     showReport(): void {
         this.loadReport( this.callDrawTable );
     }
 
-    loadReport( doNext ): void {
-        this.isLoading = true;
-        this.isFailed = false;
+    getConditions(): CampaignReportConditions {
+        return this.conditions;
+    }
 
+    loadReport( doNext ): void {
+        this.isFailed = false;
+        this.prepareReportConditions();
+
+        if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
+            this.tableColumnNames = campaignReportTableColumnNamesByConversionDate;
+        } else {
+            this.tableColumnNames = campaignReportTableColumnNamesByConfirmationDate;
+        }
+
+        this.loadReportItems( this.reportService.getCampaignReport( this.conditions, this.findZoneId() ), doNext);
+     }
+
+    exportCampaignReportToCSV(): void {
+        this.summary.campaignId = this.localizationService.localize( 'TOTAL' ) + ':';
+        this.exportTableToCSV( this.reportItems.concat( this.summary ), this.tableColumnNames,
+            this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.campaignReport );
+    }
+
+    prepareReportConditions() {
         this.conditions.selectedCountryCode = this.selectedCountryCode;
         this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
         this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
@@ -102,18 +130,5 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
         this.conditions.selectedCampaignCategories = this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator );
         this.conditions.selectedCampaignStatuses = this.checkboxFilterPipe.transform( this.campaignStatuses );
         this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
-
-        if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
-            this.tableColumnNames = campaignReportTableColumnNamesByConversionDate;
-        } else {
-            this.tableColumnNames = campaignReportTableColumnNamesByConfirmationDate;
-        }
-        this.loadReportItems( this.reportService.getCampaignReport( this.conditions, this.findZoneId() ), doNext);
-     }
-
-    exportCampaignReportToCSV(): void {
-        this.summary.campaignId = this.localizationService.localize( 'TOTAL' ) + ':';
-        this.exportTableToCSV( this.reportItems.concat( this.summary ), this.tableColumnNames,
-            this.conditions.fromDate, this.conditions.toDate, exportFileLocalizationNames.campaignReport );
     }
 }

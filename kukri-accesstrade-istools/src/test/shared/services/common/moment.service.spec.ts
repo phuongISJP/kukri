@@ -332,6 +332,19 @@ describe('MomentService Test', () => {
       // then
       expect(actual).not.toBeNull();
   });
+  
+  it( "Method getMomentOfNextMonth SHOULD return correct moment WHEN called()", () => {
+      // given
+      const numberOfMonthsAfter: number = 2;
+      const expectedDate = moment('2018-10-25T00:00:00');
+
+      // when
+      const actual = underTest.getMomentOfAfterMonths( numberOfMonthsAfter );
+
+      // then
+      expect( actual ).not.toBeNull();
+      Assert.assertSame( expectedDate.format(), actual.format());
+  });
 
   it('Method getMomentDate SHOULD return moment WHEN called()', () => {
       // given
@@ -359,5 +372,18 @@ describe('MomentService Test', () => {
       // then
       expect(actual).not.toBeNull();
       expect(actual.format()).toBe(expectedDate.format());
+  });
+  
+  it( 'Method changeDateFormatFor SHOULD return correct date WHEN called', () => {
+      // given
+      const date = '2018-03-10';
+      const monthFormat = 'YYYY-MM-DDTHH:mm:ssZZ';
+      const expected = '2018-03-10T00:00:00+0700';
+
+      // when
+      const actual = underTest.changeDateFormatFor( date, zoneId );
+     
+      // then
+      Assert.assertSame( expected, actual );
   });
 });

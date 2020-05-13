@@ -7,3 +7,4 @@ export * from './checkbox-filter.pipe';
 export * from './thousands-separator.pipe';
 export * from './key-value.pipe';
 export * from './sanitize-html.pipe';
+export * from './truncate.pipe';

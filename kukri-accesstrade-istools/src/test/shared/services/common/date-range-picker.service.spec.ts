@@ -28,8 +28,12 @@ describe('DateRangePickerService Test', () => {
       const startDate = '2018-01-01';
       const endDate = '2018-01-31';
       const today = '2018-03-01';
+      const maxDate = '2018-05-01';
       spyOn(momentService, 'getMoment').and.callFake(function() {
           return moment(today);
+      });
+      spyOn(momentService, 'getMomentOfAfterMonths').and.callFake(function() {
+          return moment(maxDate);
       });
 
       // when
@@ -43,7 +47,7 @@ describe('DateRangePickerService Test', () => {
       expect(actualOptions.startDate.format()).toBe(moment(startDate).format());
       expect(actualOptions.endDate.format()).toBe(moment(endDate).format());
       expect(actualOptions.minDate.format()).toBe(moment(reportMinDate).format());
-      expect(actualOptions.maxDate.format()).toBe(moment(today).format());
+      expect(actualOptions.maxDate.format()).toBe(moment(maxDate).format());
       expect(actualOptions.dateLimit.days).toBe(dailyReportMaxDays);
       expect(actualOptions.ranges.Today[0].format()).toBe(moment(today).format());
       expect(actualOptions.ranges.Today[1].format()).toBe(moment(today).format());
@@ -77,8 +81,12 @@ describe('DateRangePickerService Test', () => {
       const startDate = '2018-01-01';
       const endDate = '2018-01-31';
       const today = '2018-03-01';
+      const maxDate = '2018-05-01';
       spyOn(momentService, 'getMoment').and.callFake(function() {
           return moment(today);
+      });
+      spyOn(momentService, 'getMomentOfAfterMonths').and.callFake(function() {
+          return moment(maxDate);
       });
 
       // when
@@ -92,7 +100,7 @@ describe('DateRangePickerService Test', () => {
       expect(actualOptions.startDate.format()).toBe(moment(startDate).format());
       expect(actualOptions.endDate.format()).toBe(moment(endDate).format());
       expect(actualOptions.minDate.format()).toBe(moment(reportMinDate).format());
-      expect(actualOptions.maxDate.format()).toBe(moment(today).format());
+      expect(actualOptions.maxDate.format()).toBe(moment(maxDate).format());
       expect(actualOptions.dateLimit.days).toBe(monthlyReportMaxDays);
       expect(actualOptions.ranges['Last 12 months'][0].format()).toBe(moment('2017-04-01').format());
       expect(actualOptions.ranges['Last 12 months'][1].format()).toBe(moment(today).format());

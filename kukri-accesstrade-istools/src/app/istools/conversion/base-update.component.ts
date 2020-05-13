@@ -96,13 +96,14 @@ export class BaseUpdateComponent {
 
     loadCampaigns(): void {
         this.isCampaignLoading = true;
-        this.campaignService.getCampaigns( '' ).subscribe( campaigns => {
-            this.campaignsForSelector = campaigns;
-            this.isCampaignLoading = false;
-        },
-            error => {
-                this.isFailed = true;
+        this.campaignService.getCampaigns( '', this.selectedCountryCode )
+            .subscribe( campaigns => {
+                this.campaignsForSelector = campaigns;
                 this.isCampaignLoading = false;
+            },
+            error => {
+                    this.isFailed = true;
+                    this.isCampaignLoading = false;
             });
     }
 

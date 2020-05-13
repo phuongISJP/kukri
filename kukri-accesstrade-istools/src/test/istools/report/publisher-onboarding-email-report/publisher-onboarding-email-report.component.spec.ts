@@ -21,6 +21,7 @@ import {
     PublisherAgencyService,
     ReportService,
     SiteService,
+    EmailService,
     notSelectedItem,
     maxOneYearPeriod,
     EmailType,
@@ -82,6 +83,10 @@ class MockPublisherAgencyService {
 class MockCountryService {
 };
 
+class MockEmailService {
+
+};
+
 class MockReportService {
     getPublisherOnboardingEmailReport( conditions: PublisherOnboardingEmailReportConditions, zoneId: string ): Observable<PublisherOnboardingEmailReport[]> {
         return null;
@@ -106,6 +111,7 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
     const mockPublisherAgencyService = new MockPublisherAgencyService();
     const mockCountryService = new MockCountryService();
     const mockReportService = new MockReportService();
+    const mockEmailService = new MockEmailService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -126,6 +132,7 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
                 { provide: CategoryService, useValue: mockCategoryService },
                 { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
                 { provide: CountryService, useValue: mockCountryService },
+                { provide: EmailService, useValue: mockEmailService },
             ]
         });
     });
@@ -150,12 +157,13 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
             googleChartsService: GoogleChartsService,
             categoryService: CategoryService,
             publisherAgencyService: PublisherAgencyService,
-            countryService: CountryService ) => {
+            countryService: CountryService,
+            emailService: EmailService) => {
             underTest = new PublisherOnboardingEmailReportComponent( dateRangePickerService, momentService,
                 localizationService, fileService, checkboxService, checkboxFilterPipe,
                 itemValuesPipe, merchantAccountService, publisherAccountService,
                 campaignService, siteService, reportService, googleChartsService,
-                categoryService, publisherAgencyService, countryService );
+                categoryService, publisherAgencyService, countryService, emailService );
         }) );
 
     it( "Method ngOnInit SHOULD call correct methods WHEN called", () => {
