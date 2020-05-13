@@ -14,7 +14,7 @@ import {
 } from '../../../app';
 
 class MockCampaignService {
-    getCampaigns( keyword: string ): Item[] {
+    getCampaigns( keyword: string, countryCode: string ): Item[] {
         return null;
     }
 };
@@ -178,31 +178,36 @@ describe( 'BaseUpdateComponent Test', () => {
         expect( underTest.lastDayOfClosedTargetMonth ).toBe( lastDayOfClosedTargetMonth );
     } );
 
-    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns WHEN API call is successful', () => {
+    it( 'Method loadCampaigns SHOULD set campaigns to campaignsForSelector WHEN API call is successful', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
+        const countryCode: string = 'ID';
+        underTest.selectedCountryCode = countryCode;
         spyOn( mockCampaignService, 'getCampaigns' ).and.returnValue( of( campaigns ) );
 
         // when
         underTest.loadCampaigns();
 
         // then
-        expect( mockCampaignService.getCampaigns ).toHaveBeenCalled();
+        expect( mockCampaignService.getCampaigns ).toHaveBeenCalledWith( '', countryCode );
         expect( underTest.campaignsForSelector ).toBe( campaigns );
         expect( underTest.isFailed ).toBeFalsy();
         expect( underTest.isCampaignLoading ).toBeFalsy();
     } );
 
-    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns WHEN error occurred and error instance is error', () => {
+    it( 'Method loadCampaigns SHOULD not set campaigns to campaignsForSelector WHEN error occurred and error instance is error', () => {
         // given
-        const error = new Error();
+        const error: Error = new Error();
+        const countryCode: string = 'ID';
+        underTest.selectedCountryCode = countryCode;
         spyOn( mockCampaignService, 'getCampaigns' ).and.returnValue( throwError( error ) );
 
         // when
         underTest.loadCampaigns();
 
         // then
-        expect( mockCampaignService.getCampaigns ).toHaveBeenCalled();
+        expect( mockCampaignService.getCampaigns ).toHaveBeenCalledWith( '', countryCode );
+        expect( underTest.campaignsForSelector ).toEqual( [] );
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.isCampaignLoading ).toBeFalsy();
     } );
