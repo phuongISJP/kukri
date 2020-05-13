@@ -26,13 +26,11 @@ import {
 } from '../../../shared/services';
 import {
     Checkbox,
-    ConversionReport,
     ConversionReportConditions,
     ConversionReportItem
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
-import { BaseReport } from '../../../shared/models';
 
 @Component( {
     selector: 'app-conversion-report',
