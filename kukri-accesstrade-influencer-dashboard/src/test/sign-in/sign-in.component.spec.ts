@@ -10,7 +10,8 @@ import {
     SiteService,
     Site,
     countryCodes,
-    localStorageName
+    localStorageName,
+    CryptoService
 } from '../../app/shared';
 import { Observable, of } from 'rxjs';
 
@@ -54,7 +55,13 @@ class MockSiteService {
 
 class MockActivatedRoute {
     queryParams: {};
-};
+}
+
+class MockCryptoService {
+    decryptAES256(encryptedMessage: string, key: string, iv: string): string {
+        return null;
+    }
+}
 
 describe('SignInComponent Test', () => {
     let underTest: SignInComponent;
@@ -64,6 +71,7 @@ describe('SignInComponent Test', () => {
     const mockAccessTradeAuthService: MockAccessTradeAuthService = new MockAccessTradeAuthService();
     const mockJwtService: MockJwtService = new MockJwtService();
     const mockSiteService= new MockSiteService();
+    const mockCryptoService = new MockCryptoService();
     const defaultPhotoUrl = 'assets/images/welcome.png';
     const referralId = 15;
 
@@ -78,15 +86,16 @@ describe('SignInComponent Test', () => {
                 { provide: JwtService, useValue: mockJwtService },
                 { provide: Router, useValue: mockRouter },
                 { provide: SiteService, useValue: mockSiteService },
-                { provide: ActivatedRoute, useValue: mockActivatedRoute }
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: CryptoService, useValue: mockCryptoService }
             ]
         });
     });
 
-    beforeEach( inject( [AuthService, AccessTradeAuthService, JwtService, Router, SiteService, ActivatedRoute],
+    beforeEach( inject( [AuthService, AccessTradeAuthService, JwtService, Router, SiteService, ActivatedRoute, CryptoService],
         ( authService: AuthService, accessTradeAuthService: AccessTradeAuthService,
-            jwtService: JwtService, router: Router, siteService: SiteService, route: ActivatedRoute ) => {
-            underTest = new SignInComponent( authService, accessTradeAuthService, jwtService, router, siteService, route );
+            jwtService: JwtService, router: Router, siteService: SiteService, route: ActivatedRoute, cryptoService: CryptoService ) => {
+            underTest = new SignInComponent( authService, accessTradeAuthService, jwtService, router, siteService, route, cryptoService );
         }) );
 
     it( 'Method ngOnInit SHOULD call signOut method WHEN called', () => {

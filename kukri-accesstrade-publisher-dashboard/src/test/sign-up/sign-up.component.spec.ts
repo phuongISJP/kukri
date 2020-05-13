@@ -9,7 +9,8 @@ import {
     SignUpIndividual,
     SignUpCorporation,
     TrackingDetails,
-    JwtService
+    JwtService,
+    CryptoService
 } from '../../app';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
@@ -80,6 +81,12 @@ class MockRenderer2 {
     }
  }
 
+class MockCryptoService {
+    decryptAES256(encryptedMessage: string, key: string, iv: string): string {
+        return null;
+    }
+}
+
 describe( 'SignUpComponent Test', () => {
     let underTest: SignUpComponent;
     let mockRouter = new MockRouter();
@@ -92,6 +99,7 @@ describe( 'SignUpComponent Test', () => {
     const mockLocalStorageService = new MockLocalStorageService();
     const mockJwtService = new MockJwtService();
     const mockRenderer2 = new MockRenderer2();
+    const mockCryptoService = new MockCryptoService();
 
     const country1: Country = new Country( "SG", "Singapore" );
     const country2: Country = new Country( "ID", "Indonesia" );
@@ -119,18 +127,19 @@ describe( 'SignUpComponent Test', () => {
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: JwtService, useValue: mockJwtService },
-                { provide: Renderer2, useValue: mockJwtService }
+                { provide: Renderer2, useValue: mockJwtService },
+                { provide: CryptoService, useValue: mockCryptoService }
             ]
         });
     });
 
     beforeEach( inject( [Router, ActivatedRoute, StringService, AuthService, CountryService, CampaignService, LocalStorageService,
-            LocalizationService, JwtService],
+            LocalizationService, JwtService, CryptoService],
         ( router: Router, activatedRoute: ActivatedRoute, stringService: StringService,
           authService: AuthService, countryService: CountryService, campaignService: CampaignService, localStorageService: LocalStorageService,
-          localizationService: LocalizationService, jwtService: JwtService, renderer2: Renderer2 ) => {
+          localizationService: LocalizationService, jwtService: JwtService, renderer2: Renderer2, cryptoService: CryptoService ) => {
             underTest = new SignUpComponent( router, activatedRoute, stringService,
-                authService, countryService, campaignService, localStorageService, localizationService, jwtService, renderer2 );
+                authService, countryService, campaignService, localStorageService, localizationService, jwtService, renderer2, cryptoService );
         } ) );
 
     it( 'Method ngOnInit SHOULD execute getActiveCountries and set correct default country data WHEN country selection is enabled and getActiveCountries success ', () => {

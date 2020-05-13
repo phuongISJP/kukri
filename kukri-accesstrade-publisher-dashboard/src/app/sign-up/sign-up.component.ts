@@ -7,7 +7,9 @@ import {
     SCHEME_HTTPS,
     termsOfServiceUrl,
     reCaptchaScriptId,
-    utmSource
+    utmSource,
+    aes256SuperSignInIV,
+    aes256SuperSignInKey
 } from '../shared/constants';
 import {
     Country,
@@ -22,7 +24,8 @@ import {
     LocalizationService,
     LocalStorageService,
     StringService,
-    JwtService
+    JwtService,
+    CryptoService
 } from '../shared/services';
 import { env } from '../../environments/environment';
 import { localStorageName } from "../shared/constants/local-storage";
@@ -65,7 +68,8 @@ export class SignUpComponent {
                  private localStorageService: LocalStorageService,
                  private localizationService: LocalizationService,
                  private jwtService: JwtService,
-                 private renderer2: Renderer2) {
+                 private renderer2: Renderer2,
+                 private cryptoService: CryptoService) {
     }
 
     ngOnInit() {
@@ -295,9 +299,16 @@ export class SignUpComponent {
     }
 
     getReferralId(): number {
-        const referralId: number = Number( this.getParameter( 'referral_id' ) );
-        if ( !isNaN( referralId ) && referralId > 0 ) {
-            return referralId;
+        try {
+            const decryptedReferralId = this.cryptoService.decryptAES256(
+                this.getParameter( 'referral_id' ), aes256SuperSignInKey, aes256SuperSignInIV )
+                    .match( /\d/g ).join( "" );
+            const referralId: number = Number( decryptedReferralId );
+            if ( !isNaN( referralId ) && referralId > 0 ) {
+                return referralId;
+            }
+        } catch ( error ) {
+            // do nothing.
         }
         return null;
     }

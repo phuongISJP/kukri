@@ -7,10 +7,12 @@ import {
     documentUrl,
     localStorageName,
     socialNetworkType,
-    siteStatus
+    siteStatus,
+    aes256SuperSignInIV,
+    aes256SuperSignInKey
 } from '../shared/constants';
 import { InfluencerUser, Site } from '../shared/models';
-import { AuthService as AccessTradeAuthService, JwtService, SiteService } from '../shared/services';
+import { AuthService as AccessTradeAuthService, JwtService, SiteService, CryptoService } from '../shared/services';
 import { take } from 'rxjs/operators';
 
 @Component( {
@@ -39,7 +41,8 @@ export class SignInComponent extends BaseComponent implements OnInit {
         private jwtService: JwtService,
         private router: Router,
         private siteService: SiteService,
-        private route: ActivatedRoute) {
+        private route: ActivatedRoute,
+        private cryptoService: CryptoService) {
         super();
     }
 
@@ -139,9 +142,16 @@ export class SignInComponent extends BaseComponent implements OnInit {
     }
 
     getReferralId(): number {
-        const referralId: number = Number( this.route.snapshot.queryParams['referral_id'] );
-        if ( !isNaN( referralId ) && referralId > 0 ) {
-            return referralId;
+        try {
+            const decryptedReferralId = this.cryptoService.decryptAES256(
+                    this.route.snapshot.queryParams['referral_id'], aes256SuperSignInKey, aes256SuperSignInIV )
+                    .match( /\d/g ).join( "" );
+            const referralId: number = Number( decryptedReferralId );
+            if ( !isNaN( referralId ) && referralId > 0 ) {
+                return referralId;
+            }
+        } catch ( error ) {
+            // do nothing.
         }
         return null;
     }

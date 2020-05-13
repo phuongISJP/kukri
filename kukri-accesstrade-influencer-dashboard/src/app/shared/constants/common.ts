@@ -34,3 +34,5 @@ export const availableCurrencies: Item<string>[] = [
     { name: "TH", value: "฿" },
     { name: "VN", value: "₫" }
 ];
+export const aes256SuperSignInKey: string = 'JntxFMlKDfoyrlDZN0myMrfziKle7lWv';
+export const aes256SuperSignInIV: string = 'RpyeNk0dcggJrA8f';
