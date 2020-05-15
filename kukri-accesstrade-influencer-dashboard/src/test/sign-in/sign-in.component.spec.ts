@@ -54,7 +54,6 @@ class MockSiteService {
 }
 
 class MockActivatedRoute {
-    queryParams: {};
 }
 
 class MockCryptoService {
@@ -395,6 +394,42 @@ describe('SignInComponent Test', () => {
 
         // then
         expect( actual ).toBe( middleName );
+    } );
+
+    it( 'Method getReferralId SHOULD return correct value when decrypted value is number', () => {
+        // given
+        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( "15" );
+        spyOn( underTest, 'getParameter' ).and.stub();
+
+        // when
+        const actual = underTest.getReferralId();
+
+        // then
+        expect( actual ).toBe( 15 );
+    } );
+
+    it( 'Method getReferralId SHOULD return null when decrypted value is character', () => {
+        // given
+        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( "test" );
+        spyOn( underTest, 'getParameter' ).and.stub();
+
+        // when
+        const actual = underTest.getReferralId();
+
+        // then
+        expect( actual ).toBeNull();
+    } );
+
+    it( 'Method getReferralId SHOULD return null when decrypted value is empty', () => {
+        // given
+        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( "" );
+        spyOn( underTest, 'getParameter' ).and.stub();
+
+        // when
+        const actual = underTest.getReferralId();
+
+        // then
+        expect( actual ).toBeNull();
     } );
 
     afterEach(() => {

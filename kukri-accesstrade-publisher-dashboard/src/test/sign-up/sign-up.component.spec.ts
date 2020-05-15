@@ -127,14 +127,14 @@ describe( 'SignUpComponent Test', () => {
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: JwtService, useValue: mockJwtService },
-                { provide: Renderer2, useValue: mockJwtService },
+                { provide: Renderer2, useValue: mockRenderer2 },
                 { provide: CryptoService, useValue: mockCryptoService }
             ]
         });
     });
 
     beforeEach( inject( [Router, ActivatedRoute, StringService, AuthService, CountryService, CampaignService, LocalStorageService,
-            LocalizationService, JwtService, CryptoService],
+            LocalizationService, JwtService, Renderer2, CryptoService],
         ( router: Router, activatedRoute: ActivatedRoute, stringService: StringService,
           authService: AuthService, countryService: CountryService, campaignService: CampaignService, localStorageService: LocalStorageService,
           localizationService: LocalizationService, jwtService: JwtService, renderer2: Renderer2, cryptoService: CryptoService ) => {
@@ -639,6 +639,42 @@ describe( 'SignUpComponent Test', () => {
         expect( expectedCountries.length ).toEqual( 1 );
         expect( expectedCountries[0].code ).toEqual( 'SG' );
         expect( expectedCountries[0].name ).toEqual( 'Singapore' );
+    } );
+
+    it( 'Method getReferralId SHOULD return correct value when decrypted value is number', () => {
+        // given
+        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( "15" );
+        spyOn( underTest, 'getParameter' ).and.stub();
+
+        // when
+        const actual = underTest.getReferralId();
+
+        // then
+        expect( actual ).toBe( 15 );
+    } );
+
+    it( 'Method getReferralId SHOULD return null when decrypted value is character', () => {
+        // given
+        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( "test" );
+        spyOn( underTest, 'getParameter' ).and.stub();
+
+        // when
+        const actual = underTest.getReferralId();
+
+        // then
+        expect( actual ).toBeNull();
+    } );
+
+    it( 'Method getReferralId SHOULD return null when decrypted value is empty', () => {
+        // given
+        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( "" );
+        spyOn( underTest, 'getParameter' ).and.stub();
+
+        // when
+        const actual = underTest.getReferralId();
+
+        // then
+        expect( actual ).toBeNull();
     } );
 
     function setUpSignUpCorporation() {

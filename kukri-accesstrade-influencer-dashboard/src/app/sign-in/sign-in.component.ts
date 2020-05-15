@@ -144,7 +144,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
     getReferralId(): number {
         try {
             const decryptedReferralId = this.cryptoService.decryptAES256(
-                    this.route.snapshot.queryParams['referral_id'], aes256Key, aes256IV )
+                    this.getParameter('referral_id'), aes256Key, aes256IV )
                     .match( /\d/g ).join( "" );
             const referralId: number = Number( decryptedReferralId );
             if ( !isNaN( referralId ) && referralId > 0 ) {
@@ -154,5 +154,9 @@ export class SignInComponent extends BaseComponent implements OnInit {
             // do nothing.
         }
         return null;
+    }
+
+    getParameter( parameterName: string ): string {
+        return this.route.snapshot.queryParams[parameterName];
     }
 }
