@@ -1,11 +1,11 @@
-import { Routes } from '@angular/router';
+import { Route } from '@angular/router';
 import { ReferralComponent } from './referral.component';
 import { InvitationUrlRoutes } from './invitation-url/invitation-url.routes';
 
-export const ReferralRoutes: Routes = [
+export const ReferralRoutes: Route[] = [
     {
         path: 'referral',
-       component: ReferralComponent,
+        component: ReferralComponent,
         children: [
                    ...InvitationUrlRoutes
         ]

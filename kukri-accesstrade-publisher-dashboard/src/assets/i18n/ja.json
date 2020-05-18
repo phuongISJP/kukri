@@ -500,6 +500,11 @@
   "Rejected Campaigns": "却下済み",
   "Campaigns": "キャンペーン",
 
+  "__REFERRAL__": "referral.component.html",
+  "Referral": "リファラル",
+  "Invitation URL": "招待URL",
+  "Failed to show/copy the invitation URL": "招待URLの参照またはコピーができませんでした。",
+
   "Support": "サポート",
   "Inquiry": "お問い合わせ内容",
   "Message": "メッセージ",

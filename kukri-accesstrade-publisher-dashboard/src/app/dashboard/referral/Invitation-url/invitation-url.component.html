@@ -2,7 +2,7 @@
   <div class="panel mb20 table-responsive">
     <div class="panel-body">
         <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertFailSwitch" messages="{{'Failed to copy the invitation link.' | translate}} {{'Please try again.' | translate}}"></alert>
-        <alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSwitch" messages="{{'show_quick_link_alert_success' | translate:{show_quick_link_url : quickLinkUrl} }}"></alert>
+        <alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSwitch" messages="{{'show_quick_link_alert_success' | translate:{show_quick_link_url : invitaionLinkUrl} }}"></alert>
       <table class="table table-hover">
         <thead>
           <tr>

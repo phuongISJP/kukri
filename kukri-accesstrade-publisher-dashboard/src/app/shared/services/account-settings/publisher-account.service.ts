@@ -52,4 +52,8 @@ export class PublisherAccountService {
         const secretKey = localStorage.getItem( localStorageName.secretKey );
         return this.apiService.getPlainText( `/v1/publishers/me/account/sso-key?accountId=${accountId}&userUid=${userUid}&secretKey=${secretKey}` );
     }
+
+    getHashedPublisherId(): Observable<string> {
+        return this.apiService.getPlainText( '/v1/publishers/me/account/hashed-pulbiser-id' );
+    }
 }

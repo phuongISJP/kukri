@@ -8,7 +8,6 @@ import { InvitationUrlModule } from './invitation-url/invitation-url.module';
         BaseModule,
         InvitationUrlModule
     ],
-    providers: [],
     declarations: [ReferralComponent],
     exports: [ReferralComponent]
 })
