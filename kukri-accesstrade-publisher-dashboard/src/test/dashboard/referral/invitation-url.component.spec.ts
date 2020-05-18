@@ -41,7 +41,7 @@ describe( 'InvitationUrlComponent Test', () => {
     it( 'Method ngOnInit SHOULD set correct invitationLinkUrl WHEN get hashed publisher id successfully', () => {
         // given
         const hashedPublisherId = 'hashedPublisherId';
-        const expecteInvitationLinkUrl = 'localhost/#/sign-in?referral_id=hashedPublisherId';
+        const expecteInvitationLinkUrl = 'localhost/#/sign-up?referral_id=hashedPublisherId';
         spyOn( mockPublisherAccountService, 'getHashedPublisherId' ).and.returnValue( Observable.of( hashedPublisherId ) );
         spyOn( underTest, 'showFailedAlert' );
 
