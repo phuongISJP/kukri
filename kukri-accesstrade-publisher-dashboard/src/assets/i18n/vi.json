@@ -501,6 +501,11 @@
   "Rejected Campaigns": "Campaign bị từ chối",
   "Campaigns": "Chiến dịch",
 
+  "__REFERRAL__": "referral.component.html",
+  "Referral": "Người giới thiệu",
+  "Invitation URL": "Link giới thiệu",
+  "Failed to show/copy the invitation URL": "Không thể sao chép/ hiển thị link giới thiệu.",
+
   "Support": "Hỗ trợ",
   "Inquiry": "Tiêu đề",
   "Message": "Nội dung",

@@ -500,6 +500,11 @@
   "Rejected Campaigns": "Campaign Ditolak",
   "Campaigns": "Campaign",
 
+  "__REFERRAL__": "referral.component.html",
+  "Referral": "Referral",
+  "Invitation URL": "URL Referral",
+  "Failed to show/copy the invitation URL": "URL referfal gagal di copy/di tampilkan.",
+
   "Support": "Support",
   "Inquiry": "Permintaan",
   "Message": "Pesan",
