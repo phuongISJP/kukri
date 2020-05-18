@@ -7,6 +7,6 @@ export class ReferralService {
     constructor( private apiService: ApiService ) { }
 
     upsertReferral( ): Observable<boolean> {
-        return this.apiService.getData( '/v1/publishers/me/referral/upsert' );
+        return this.apiService.getData( '/v1/publishers/me/referral/create-referral-setting' );
     }
 }

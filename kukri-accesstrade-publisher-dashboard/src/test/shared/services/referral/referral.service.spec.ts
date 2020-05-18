@@ -29,7 +29,7 @@ describe( 'ReferralService Test', () => {
 
     it( 'Method upsertReferral SHOULD upsert referral data WHEN called', () => {
         // given
-        const url: string = '/v1/publishers/me/referral/upsert';
+        const url: string = '/v1/publishers/me/referral/create-referral-setting';
         const expected: boolean = true;
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
