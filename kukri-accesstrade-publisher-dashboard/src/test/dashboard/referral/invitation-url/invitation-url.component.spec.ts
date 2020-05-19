@@ -3,7 +3,7 @@ import {
     InvitationUrlComponent,
     PublisherAccountService,
     ReferralService
-} from '../../../app';
+} from '../../../../app';
 import { Observable, throwError } from 'rxjs';
 
 class MockReferralService {
