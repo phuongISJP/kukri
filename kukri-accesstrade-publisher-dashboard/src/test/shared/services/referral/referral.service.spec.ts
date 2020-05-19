@@ -6,8 +6,8 @@ import {
 import { of, Observable } from 'rxjs';
 
 export class MockApiService {
-    getData(): Observable<any> {
-        return of( null );
+    putDataAndExtractResult( path: string, data: any ): Observable<any> {
+        return of( path );
     }
 }
 
@@ -31,13 +31,13 @@ describe( 'ReferralService Test', () => {
         // given
         const url: string = '/v1/publishers/me/referral/create-referral-setting';
         const expected: boolean = true;
-        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+        spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
 
         // when
         const actual = underTest.upsertReferral();
 
         // then
-        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+        expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url, '' );
         actual.subscribe( value => {
             Assert.assertSame( expected, value );
         } );
