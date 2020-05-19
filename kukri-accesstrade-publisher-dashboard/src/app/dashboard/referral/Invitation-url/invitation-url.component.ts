@@ -20,7 +20,7 @@ export class InvitationUrlComponent {
         this.isLoading = true;
         this.publisherAccountService.getHashedPublisherId()
             .subscribe( ( hashedPublisherId: string ) => {
-                this.invitaionLinkUrl = window.location.hostname + "/#/sign-up?referral_id=" + hashedPublisherId;
+                this.invitaionLinkUrl = window.location.hostname + "/#/sign-up?referral_id=" + encodeURI( hashedPublisherId );
                 this.isLoading = false;
             }, error => {
                 this.showFailedAlert();
