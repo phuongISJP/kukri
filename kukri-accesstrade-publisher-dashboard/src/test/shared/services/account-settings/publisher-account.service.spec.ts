@@ -34,7 +34,7 @@ describe( 'PublisherAccountService Test', () => {
 
     it( 'Method getHashedPublisherId SHOULD return correct hashed publisher id WHEN called', () => {
         // given
-        const url: string = '/v1/publishers/me/account/hashed-pulbiser-id';
+        const url: string = '/v1/publishers/me/account/hashed-publisher-id';
         const expected: string = 'hashedId';
         spyOn( mockApiService, 'getPlainText' ).and.returnValue( of( expected ) );
 
