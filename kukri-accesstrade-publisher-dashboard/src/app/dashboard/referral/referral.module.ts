@@ -10,6 +10,6 @@ import { InvitationUrlModule } from './invitation-url/invitation-url.module';
     ],
     declarations: [ReferralComponent],
     exports: [ReferralComponent]
-})
+} )
 
 export class ReferralModule { }

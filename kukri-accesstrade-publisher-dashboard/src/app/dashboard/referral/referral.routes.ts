@@ -7,7 +7,7 @@ export const ReferralRoutes: Route[] = [
         path: 'referral',
         component: ReferralComponent,
         children: [
-                   ...InvitationUrlRoutes
+            ...InvitationUrlRoutes
         ]
     }
 ];
