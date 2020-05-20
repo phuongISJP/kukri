@@ -35,3 +35,20 @@
 .inline-block {
     display: inline-block;
 }
+
+.title {
+    width: 100%;
+    vertical-align: text-top;
+}
+
+.campaign-logo {
+    width: 120px;
+    height: 76px;
+    margin-left: 20px;
+    cursor: pointer;
+}
+
+table tr td {
+  margin:0px;
+  padding:0px;
+}
