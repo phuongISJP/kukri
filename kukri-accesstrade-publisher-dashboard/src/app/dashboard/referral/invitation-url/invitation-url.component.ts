@@ -9,7 +9,7 @@ export class InvitationUrlComponent {
     alertFailSwitch: boolean;
     alertCopiedSwitch: boolean;
     hashedPublisherId: string;
-    invitaionLinkUrl: string;
+    invitationLinkUrl: string;
 
     constructor( private referralService: ReferralService,
         private publisherAccountService: PublisherAccountService
@@ -20,7 +20,7 @@ export class InvitationUrlComponent {
         this.isLoading = true;
         this.publisherAccountService.getHashedPublisherId()
             .subscribe( ( hashedPublisherId: string ) => {
-                this.invitaionLinkUrl = window.location.hostname + "/#/sign-up?referral_id=" + encodeURI( hashedPublisherId );
+                this.invitationLinkUrl = window.location.hostname + "/#/sign-up?referral_id=" + encodeURIComponent( hashedPublisherId );
                 this.isLoading = false;
             }, error => {
                 this.showFailedAlert();
