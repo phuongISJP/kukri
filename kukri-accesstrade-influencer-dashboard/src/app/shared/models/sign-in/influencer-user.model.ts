@@ -9,4 +9,5 @@ export class InfluencerUser {
   public middleName: string = '';
   public email: string = '';
   public profilePictureUrl: string = '';
+  public referralId: number;
 }

@@ -8,6 +8,7 @@ export class SignUpIndividual {
     public countryCode: string;
     public token: string = '';
     public utmSource: string = '';
+    public referralId: number;
 
     constructor(
     ) { }

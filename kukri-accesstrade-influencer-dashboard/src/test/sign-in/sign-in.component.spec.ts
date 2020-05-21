@@ -1,6 +1,6 @@
 import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
 import { SignInComponent } from '../../app/sign-in/sign-in.component';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute, Params } from '@angular/router';
 import { AuthService, FacebookLoginProvider, SocialUser } from 'angularx-social-login';
 import {
     socialNetworkType,
@@ -10,7 +10,8 @@ import {
     SiteService,
     Site,
     countryCodes,
-    localStorageName
+    localStorageName,
+    CryptoService
 } from '../../app/shared';
 import { Observable, of } from 'rxjs';
 
@@ -52,35 +53,48 @@ class MockSiteService {
     }
 }
 
+class MockActivatedRoute {
+}
+
+class MockCryptoService {
+    decryptAES256(encryptedMessage: string, key: string, iv: string): string {
+        return null;
+    }
+}
+
 describe('SignInComponent Test', () => {
     let underTest: SignInComponent;
-    let mockRouter: MockRouter = new MockRouter();
+    let mockRouter: MockRouter;
+    const mockActivatedRoute: MockActivatedRoute = new MockActivatedRoute();
     const mockAuthService: MockAuthService = new MockAuthService();
     const mockAccessTradeAuthService: MockAccessTradeAuthService = new MockAccessTradeAuthService();
     const mockJwtService: MockJwtService = new MockJwtService();
     const mockSiteService= new MockSiteService();
+    const mockCryptoService = new MockCryptoService();
     const defaultPhotoUrl = 'assets/images/welcome.png';
+    const referralId = 15;
 
     beforeEach(() => {
         mockRouter = {
             navigate: jasmine.createSpy( 'navigate' ),
         };
-
         TestBed.configureTestingModule({
             providers: [
                 { provide: AuthService, useValue: mockAuthService },
                 { provide: AccessTradeAuthService, useValue: mockAccessTradeAuthService },
                 { provide: JwtService, useValue: mockJwtService },
                 { provide: Router, useValue: mockRouter },
-                { provide: SiteService, useValue: mockSiteService }
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: CryptoService, useValue: mockCryptoService }
             ]
         });
     });
 
-    beforeEach( inject( [AuthService, AccessTradeAuthService, JwtService, Router, SiteService],
+    beforeEach( inject( [AuthService, AccessTradeAuthService, JwtService, Router, SiteService, ActivatedRoute, CryptoService],
         ( authService: AuthService, accessTradeAuthService: AccessTradeAuthService,
-            jwtService: JwtService, router: Router, siteService: SiteService ) => {
-            underTest = new SignInComponent( authService, accessTradeAuthService, jwtService, router, siteService );
+            jwtService: JwtService, router: Router, siteService: SiteService, route: ActivatedRoute, cryptoService: CryptoService ) => {
+            underTest = new SignInComponent( authService, accessTradeAuthService, jwtService, router, siteService, route, cryptoService );
         }) );
 
     it( 'Method ngOnInit SHOULD call signOut method WHEN called', () => {
@@ -232,6 +246,7 @@ describe('SignInComponent Test', () => {
         underTest.socialUser.name = "firstName MiddleName LastName";
         const middleName = "MiddleName";
         spyOn( underTest, 'getMiddleNameFromName' ).and.returnValue( middleName );
+        spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
 
         // when
         const actual = underTest.createFacebookUser();
@@ -246,6 +261,7 @@ describe('SignInComponent Test', () => {
         expect( actual.email ).toEqual( underTest.socialUser.email );
         expect( actual.profilePictureUrl ).toEqual( underTest.socialUser.photoUrl );
         expect( actual.middleName ).toEqual( middleName );
+        expect( actual.referralId).toEqual( referralId );
     });
 
     it( 'Method termsOfServiceUrl SHOULD return correct URL WHEN called', () => {
@@ -378,6 +394,42 @@ describe('SignInComponent Test', () => {
 
         // then
         expect( actual ).toBe( middleName );
+    } );
+
+    it( 'Method getReferralId SHOULD return correct value when decrypted value is number', () => {
+        // given
+        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( "15" );
+        spyOn( underTest, 'getParameter' ).and.stub();
+
+        // when
+        const actual = underTest.getReferralId();
+
+        // then
+        expect( actual ).toBe( 15 );
+    } );
+
+    it( 'Method getReferralId SHOULD return null when decrypted value is character', () => {
+        // given
+        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( "test" );
+        spyOn( underTest, 'getParameter' ).and.stub();
+
+        // when
+        const actual = underTest.getReferralId();
+
+        // then
+        expect( actual ).toBeNull();
+    } );
+
+    it( 'Method getReferralId SHOULD return null when decrypted value is empty', () => {
+        // given
+        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( "" );
+        spyOn( underTest, 'getParameter' ).and.stub();
+
+        // when
+        const actual = underTest.getReferralId();
+
+        // then
+        expect( actual ).toBeNull();
     } );
 
     afterEach(() => {

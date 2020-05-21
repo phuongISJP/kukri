@@ -1,16 +1,18 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { AuthService, FacebookLoginProvider, SocialUser } from 'angularx-social-login';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { BaseComponent } from '../shared/components/base.component';
 import {
     countryCodes,
     documentUrl,
     localStorageName,
     socialNetworkType,
-    siteStatus
+    siteStatus,
+    aes256IV,
+    aes256Key
 } from '../shared/constants';
 import { InfluencerUser, Site } from '../shared/models';
-import { AuthService as AccessTradeAuthService, JwtService, SiteService } from '../shared/services';
+import { AuthService as AccessTradeAuthService, JwtService, SiteService, CryptoService } from '../shared/services';
 import { take } from 'rxjs/operators';
 
 @Component( {
@@ -38,7 +40,9 @@ export class SignInComponent extends BaseComponent implements OnInit {
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
         private router: Router,
-        private siteService: SiteService) {
+        private siteService: SiteService,
+        private route: ActivatedRoute,
+        private cryptoService: CryptoService) {
         super();
     }
 
@@ -106,6 +110,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
         influencerUser.middleName = this.getMiddleNameFromName();
         influencerUser.email = this.socialUser.email;
         influencerUser.profilePictureUrl = this.socialUser.photoUrl;
+        influencerUser.referralId = this.getReferralId();
         return influencerUser;
     }
 
@@ -134,5 +139,24 @@ export class SignInComponent extends BaseComponent implements OnInit {
  
     getMiddleNameFromName(): string {
         return this.socialUser.name.substring( this.socialUser.firstName.length, this.socialUser.name.length - this.socialUser.lastName.length ).trim();
+    }
+
+    getReferralId(): number {
+        try {
+            const decryptedReferralId = this.cryptoService.decryptAES256(
+                    this.getParameter('referral_id'), aes256Key, aes256IV )
+                    .match( /\d/g ).join( "" );
+            const referralId: number = Number( decryptedReferralId );
+            if ( !isNaN( referralId ) && referralId > 0 ) {
+                return referralId;
+            }
+        } catch ( error ) {
+            // do nothing.
+        }
+        return null;
+    }
+
+    getParameter( parameterName: string ): string {
+        return this.route.snapshot.queryParams[parameterName];
     }
 }
