@@ -42,7 +42,7 @@ export class InvitationUrlComponent {
 
     getCurrentUrl() {
         const port: string = window.location.port;
-        return document.location.protocol + '//' + window.location.hostname + ( port ? ':' + port : port );
+        return document.location.protocol + '//' + window.location.hostname + ( port ? ':' + port : '' );
     }
 
     showFailedAlert() {
