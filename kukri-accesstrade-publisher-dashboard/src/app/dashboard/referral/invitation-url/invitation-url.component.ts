@@ -20,7 +20,7 @@ export class InvitationUrlComponent {
         this.isLoading = true;
         this.publisherAccountService.getHashedPublisherId()
             .subscribe( ( hashedPublisherId: string ) => {
-                this.invitationLinkUrl = window.location.hostname + "/#/sign-up?referral_id=" + encodeURIComponent( hashedPublisherId );
+                this.invitationLinkUrl = this.getCurrentUrl() + "/#/sign-up?referral_id=" + encodeURIComponent( hashedPublisherId );
                 this.isLoading = false;
             }, error => {
                 this.showFailedAlert();
@@ -38,6 +38,11 @@ export class InvitationUrlComponent {
         } else {
             this.showFailedAlert();
         }
+    }
+
+    getCurrentUrl() {
+        const port: string = window.location.port;
+        return document.location.protocol + '//' + window.location.hostname + ( port ? ':' + port : port );
     }
 
     showFailedAlert() {
