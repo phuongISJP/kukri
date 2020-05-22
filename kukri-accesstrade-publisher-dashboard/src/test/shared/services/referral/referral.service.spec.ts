@@ -6,7 +6,7 @@ import {
 import { of, Observable } from 'rxjs';
 
 export class MockApiService {
-    putDataAndExtractResult( path: string, data: any ): Observable<any> {
+    postDataAndExtractResult( path: string, data: any ): Observable<any> {
         return of( path );
     }
 }
@@ -29,15 +29,15 @@ describe( 'ReferralService Test', () => {
 
     it( 'Method upsertReferral SHOULD upsert referral data WHEN called', () => {
         // given
-        const url: string = '/v1/publishers/me/referral/create-referral-setting';
+        const url: string = '/v1/publishers/me/referral/referral-setting';
         const expected: boolean = true;
-        spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
+        spyOn( mockApiService, 'postDataAndExtractResult' ).and.returnValue( of( expected ) );
 
         // when
         const actual = underTest.upsertReferral();
 
         // then
-        expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url, '' );
+        expect( mockApiService.postDataAndExtractResult ).toHaveBeenCalledWith( url, '' );
         actual.subscribe( value => {
             Assert.assertSame( expected, value );
         } );
