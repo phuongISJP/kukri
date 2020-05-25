@@ -1,0 +1,36 @@
+<div class="col-md-12">
+  <div class="panel mb20 table-responsive">
+    <div class="panel-body">
+        <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertFailSwitch" messages="{{'Failed to show/copy the invitation URL' | translate}} {{'Please try again.' | translate}}"></alert>
+        <alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSwitch" messages="{{'show_quick_link_alert_success' | translate:{show_quick_link_url : invitationLinkUrl} }}"></alert>
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th class="col-md-1">{{"Invitation URL" | translate}}</th>
+            <th class="col-md-1 hidden-xs">{{"Actions" | translate}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="border-top-0-xs">
+              <pre class="text-left pre-wrapped word-break-all mb0">{{invitationLinkUrl}}</pre>
+            </td>
+            <td class="hidden-xs">
+              <h3 class="mb0 mt0">
+                <button clip="{{invitationLinkUrl}}" class="btn btn-info fa fa-copy icon" title='{{"Copy" | translate}}' type="button" (onClip)="onCopy($event)"></button>
+              </h3>
+            </td>
+          </tr>
+          <tr class="visible-xs">
+            <td class="border-top-0-xs">
+              <div class="text-center">
+                <button clip="{{invitationLinkUrl}}" class="btn btn-primary w100-xs" type="button" (onClip)="onCopy($event)">{{"Copy" | translate}}</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

@@ -501,6 +501,11 @@
   "Rejected Campaigns": "แคมเปญที่ถูกปฏิเสธ",
   "Campaigns": "แคมเปญ",
 
+  "__REFERRAL__": "referral.component.html",
+  "Referral": "แชร์ให้เพื่อน",
+  "Invitation URL": "ลิงค์ที่ต้องการแชร์ให้เพื่อน",
+  "Failed to show/copy the invitation URL": "ไม่สามารถแสดง/คัดลอกลิงค์ ที่ต้องการแชร์ให้เพื่อนได้.",
+
   "Support": "ติดต่อเรา",
   "Inquiry": "หัวข้อ",
   "Message": "ข้อความ",

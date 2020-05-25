@@ -501,6 +501,11 @@
   "Rejected Campaigns": "Rejected Campaigns",
   "Campaigns": "Campaigns",
 
+  "__REFERRAL__": "referral.component.html",
+  "Referral": "Referral",
+  "Invitation URL": "Invitation URL",
+  "Failed to show/copy the invitation URL": "Failed to show/copy the invitation URL.",
+
   "Support": "Support",
   "Inquiry": "Inquiry",
   "Message": "Message",
