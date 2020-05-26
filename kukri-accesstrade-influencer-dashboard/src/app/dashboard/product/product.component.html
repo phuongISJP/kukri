@@ -3,9 +3,8 @@
 		<h2
 			class="text-dark font-weight-bold position-absolute w-100 text-center"
 			href="#">{{productDetails.name | unescape | truncatePipe : 10}}</h2>
-		<a
-			class="text-dark position-absolute text-right ti-close w-90 font-weight-bold"
-			(click)="close()"> </a>
+		<a class="text-dark position-absolute text-right ti-close w-90 font-weight-bold"
+		   (click)="close()"> </a>
 	</div>
 	<div class="side-form">
 		<div class="product-content">
@@ -15,7 +14,16 @@
 					alt="Card image cap">
 			</div>
 			<div class="container">
-				<h4 class="font-weight-bold mb-0">{{productDetails.name | unescape}}</h4>
+				<table>
+					<tr>
+						<td class="title">
+							<h4 class="font-weight-bold text-break" (click)="onNavigate()">{{productDetails.name | unescape}}</h4>
+						</td>
+						<td *ngIf="productDetails.campaignLogoUrl">
+							<img [src]="productDetails.campaignLogoUrl" class="campaign-logo" />
+						</td>
+					</tr>
+				</table>
 				<h5 class="mb-0">{{productDetails.price | price:productDetails.countryCode}}</h5>
 				<div *ngFor="let reward of productDetails.rewards">
 				    <h5 class="text-danger">{{reward.price | price:productDetails.countryCode:reward.customerType}} Reward <span *ngIf="reward.rate">({{reward.rate | percent}})</span></h5>
