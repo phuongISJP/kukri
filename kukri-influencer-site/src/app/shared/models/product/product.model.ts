@@ -9,4 +9,5 @@ export class Product {
     public description: string;
     public price: number;
     public discountedPrice: number;
+    public campaignLogoUrl: string;
 }
