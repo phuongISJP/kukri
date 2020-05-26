@@ -5,8 +5,7 @@ import {
 } from "angularx-social-login";
 import { env } from '../../../environments/environment';
 
-//const LOGIN_FACEBOOK_APP_ID = env.loginFacebookAppId;
-const LOGIN_FACEBOOK_APP_ID = '167292227835411'; // Gin api key
+const LOGIN_FACEBOOK_APP_ID = env.loginFacebookAppId;
 let SCOPES = [
     'email',
     'public_profile'
