@@ -46,7 +46,7 @@ h5 {
 }
 
 /*=======Smart phone styles=======*/
-@media screen and (max-width: 766px) {
+@media screen and (max-width: 767px) {
   .product-header {
     height: 3rem;
     z-index: 999
