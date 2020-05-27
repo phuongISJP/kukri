@@ -30,7 +30,6 @@ export class ProductComponent extends BaseComponent implements OnInit {
             this.showLoader();
             this.productService.findProductDetails( this.siteId, this.productId ).subscribe( ( response: ProductDetails ) => {
                     this.productDetails = response;
-                    console.log( this.productDetails );
                     this.productDetails.landingUrl = decodeURIComponent( this.productDetails.landingUrl );
                     this.hideLoader();
                 },
