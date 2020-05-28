@@ -18,12 +18,22 @@ export class PricePipe implements PipeTransform {
 
     transform( amount: number, countryCode: string, customerType: string ): string {
         const currency = availableCurrencies.find( item => item.name === countryCode ).value;
-        return `${this.formatCustomerType( customerType )}${currency}${this.formatAmount( amount, countryCode )}`;
+        return `${this.formatCustomerType( customerType )}${this.formatRelatedString( amount, customerType )}${this.formatAmount( amount, countryCode, currency )}`;
     }
 
-    formatAmount( amount: number, countryCode: string ): string {
+    formatAmount( amount: number, countryCode: string, currency: string): string {
+        if (!amount) {
+           return ''; 
+        }
         const roundedAmount: string = this.roundAmount( amount, countryCode );
-        return roundedAmount.replace( /\B(?=(\d{3})+(?!\d))/g, this.numberSeparators[countryCode] );
+        return currency +  roundedAmount.replace( /\B(?=(\d{3})+(?!\d))/g, this.numberSeparators[countryCode] );
+    }
+
+    formatRelatedString( amount: number, customerType: string ): string {
+        if (amount && customerType) {
+           return ' - '; 
+        }
+        return '';
     }
 
     roundAmount( amount: number, countryCode: string ): string {
@@ -35,7 +45,7 @@ export class PricePipe implements PipeTransform {
     }
 
     formatCustomerType( customerType: string ): string {
-        return customerType ? 'Customer Type: ' + customerType + ' - ' : ''
+        return customerType ? 'Customer Type: ' + customerType : ''
     }
 
     isDouble( amount: number ) {
