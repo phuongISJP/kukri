@@ -17,7 +17,7 @@
 				<table>
 					<tr>
 						<td class="title">
-							<h4 class="font-weight-bold text-break" (click)="onNavigate()">{{productDetails.name | unescape}}</h4>
+							<h4 class="font-weight-bold text-break" >{{productDetails.name | unescape}}</h4>
 						</td>
 						<td *ngIf="productDetails.campaignLogoUrl">
 							<img [src]="productDetails.campaignLogoUrl" class="campaign-logo" />
