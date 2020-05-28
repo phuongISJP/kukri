@@ -23,3 +23,37 @@
     </div>
   </div>
 </div>
+<div>
+  <div class="title-spacing">
+    <h5 class="text-dark font-weight-bold font-size-18">
+      {{"Brands" | translate}}
+    </h5>
+  </div>
+</div>
+
+<div class="brand-area" infiniteScroll
+    [infiniteScrollDistance]="1"
+    [infiniteScrollThrottle]="50"
+    (scrolled)="onScrollDown()"
+    [scrollWindow]="false">
+  <div class="col-md-12 clearfix">
+    <div *ngFor="let brandRaw of brands;" class="row">
+      <div *ngFor="let brand of brandRaw" class="brand-detail">
+        <div class="text-center">
+          <div class="brand-logo-container">
+            <a (click)="searchForBrand(brand.name)"> <img
+              class="product-detail-img" src="{{ brand.imageUrl }}"
+              missingImageResolver alt="Card image cap">
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="isSearching" class="pt-20">
+    <div class="loading">
+      <i _ngcontent-sar-c1="" class="ti-reload"></i>
+    </div>
+  </div>
+  <div style="height: 300px"></div>
+</div>
