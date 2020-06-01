@@ -28,7 +28,6 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
     }
 
     ngOnInit() {
-        this.showLoader();
         this.getCampaignsAvailableForInfluencer();
     }
 
@@ -56,6 +55,7 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
     }
 
     getCampaignsAvailableForInfluencer() {
+        this.showLoader();
         this.campaignService.getCampaignsAvailableForInfluencer().subscribe(( brands: Brand[] ) => {
             if ( brands.length > 0 ) {
                 const splitSize = 2;

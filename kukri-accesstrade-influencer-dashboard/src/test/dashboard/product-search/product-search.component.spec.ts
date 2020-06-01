@@ -126,6 +126,7 @@ describe( 'ProductSearchComponent', () => {
         const brand3: Brand = new Brand();
         const brands = [brand1, brand2, brand3];
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue( Observable.of( brands ) );
+        spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
 
         const pairBrand1 = [brand1, brand2];
@@ -144,6 +145,7 @@ describe( 'ProductSearchComponent', () => {
         const brands = [];
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue( Observable.of( brands ) );
         const expected = [];
+        spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
