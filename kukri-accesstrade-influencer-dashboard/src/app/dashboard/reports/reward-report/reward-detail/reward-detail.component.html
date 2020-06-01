@@ -1,0 +1,87 @@
+<header>
+    <page-title [title]="'Reward Detail'"></page-title>
+</header>
+<div class="report-side-form latest-report-pd">
+    <div class="col-md-12 xl-100 background-white">
+        <div class="card o-hidden widget-cards">
+            <div class="card-body">
+                <div class="test">
+                    <table class="table mb-0 text-left">
+                        <tbody>
+                            <tr>
+                                <td> <span class="colunm-name"> {{"Campaign" | translate}}</span> <br>
+                                    {{rewardDetail.campaignName}}</td>
+                            </tr>
+                            <tr>
+                                <td> <span class="colunm-name"> {{"Transaction ID"  | translate}}</span> <br>
+                                    {{rewardDetail.customerType}}</td>
+                            </tr>
+                            <tr>
+                                <td> <span class="colunm-name"> {{"Customer Type" | translate}}</span> <br>
+                                    {{rewardDetail.campaignName}}</td>
+                            </tr>
+                            <tr>
+                                <td> <span class="colunm-name"> {{"Click Time" | translate}}</span> <br>
+                                    {{rewardDetail.clickTime}}</td>
+                            </tr>
+                            <tr>
+                                <td> <span class="colunm-name"> {{"Conversion Time" | translate}}</span> <br>
+                                    {{rewardDetail.conversionTime}}</td>
+                            </tr>
+                            <tr>
+                                <td> <span class="colunm-name"> {{"Confirmation Time" | translate}}</span> <br>
+                                    {{rewardDetail.confirmationTime}}</td>
+                            </tr>
+                            <tr>
+                                <td> <span class="colunm-name"> {{"Reward" | translate}}</span> <br>
+                                    <p [ngClass]="rewardDetail.status | rewardColorPipe">
+                                        {{rewardDetail.reward | price:countryCode:''}}</p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td> <span class="colunm-name"> {{"Status" | translate}}</span> <br>
+                                    <p [ngClass]="rewardDetail.status | rewardColorPipe">
+                                        {{rewardDetail.status | lowercase}} </p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="card o-hidden widget-cards">
+            <div class="card-body">
+                <h5 class="text-dark font-weight-bold font-size-18 font-weight-700 title-styles">
+                    {{"Product List" | translate}}
+                </h5>
+                <div class="table mb-0 table-responsive">
+                    <table class="table table-hover table-single-line">
+                        <thead>
+                            <tr class="top-border-grey">
+                                <th class="colunm-name text-left">{{"Reward" | translate}}</th>
+                                <th class="colunm-name text-left">{{"Unit Price" | translate}}</th>
+                                <th class="colunm-name text-left">{{"Quantity" | translate}}</th>
+                                <th class="colunm-name text-left" style="min-width: 120px;">
+                                    {{"Category ID" | translate}}</th>
+                                <th class="colunm-name text-left" style="min-width: 120px;">{{"Product ID" | translate}}
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody style="overflow-y: auto;">
+                            <ng-container *ngFor="let product of rewardProducts">
+                                <tr>
+                                    <td class="text-left" [ngClass]="product.status | rewardColorPipe">
+                                        {{product.reward | price:countryCode:''}} </td>
+                                    <td class="text-left">{{product.unitPrice | price:countryCode:''}}</td>
+                                    <td class="text-left">{{product.quantity}}</td>
+                                    <td class="text-left">{{product.categoryId}}</td>
+                                    <td class="text-left">{{product.productId}}</td>
+                                </tr>
+                            </ng-container>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

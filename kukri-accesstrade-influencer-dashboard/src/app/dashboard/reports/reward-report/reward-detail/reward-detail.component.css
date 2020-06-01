@@ -1,0 +1,26 @@
+  thead, th {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+  }
+  
+  .background-white {
+      height: 60%;
+      background-color: white;
+      border-left: 0.75rem solid var(--color-light-grey);
+      border-right: 0.75rem solid var(--color-light-grey);
+      padding: 0px;
+      padding-bottom: 2px;
+  }
+  
+  .card-body {
+      padding-bottom: 1rem !important;
+  }
+
+  .colunm-name {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .widget-cards{
+    margin-bottom: 1rem;
+  }
