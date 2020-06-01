@@ -31,11 +31,7 @@
   </div>
 </div>
 
-<div class="brand-area" infiniteScroll
-    [infiniteScrollDistance]="1"
-    [infiniteScrollThrottle]="50"
-    (scrolled)="onScrollDown()"
-    [scrollWindow]="false">
+<div class="brand-area">
   <div class="col-md-12 clearfix">
     <div *ngFor="let brandRaw of brands;" class="row">
       <div *ngFor="let brand of brandRaw" class="brand-detail">
@@ -50,10 +46,4 @@
       </div>
     </div>
   </div>
-  <div *ngIf="isSearching" class="pt-20">
-    <div class="loading">
-      <i _ngcontent-sar-c1="" class="ti-reload"></i>
-    </div>
-  </div>
-  <div style="height: 300px"></div>
 </div>

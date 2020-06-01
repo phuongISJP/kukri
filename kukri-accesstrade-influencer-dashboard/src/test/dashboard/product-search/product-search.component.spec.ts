@@ -119,13 +119,14 @@ describe( 'ProductSearchComponent', () => {
         expect( actual ).toEqual( false );
     });
 
-    it( 'Method getCampaignsAvailableForInfluencer SHOULD set correct brand WHEN API call is successful', () => {
+    it( 'Method getCampaignsAvailableForInfluencer SHOULD set correct brands WHEN API call is successful', () => {
         //given
         const brand1: Brand = new Brand();
         const brand2: Brand = new Brand();
         const brand3: Brand = new Brand();
         const brands = [brand1, brand2, brand3];
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue( Observable.of( brands ) );
+        spyOn( underTest, 'hideLoader' ).and.stub();
 
         const pairBrand1 = [brand1, brand2];
         const pairBrand2 = [brand3];
@@ -135,20 +136,20 @@ describe( 'ProductSearchComponent', () => {
         underTest.getCampaignsAvailableForInfluencer();
 
         // then
-        expect( underTest.allBrands ).toEqual( brands );
         expect( underTest.brands ).toEqual( expected );
     });
 
-    it( 'Method getCampaignsAvailableForInfluencer SHOULD set allBrands is empty WHEN no data found', () => {
+    it( 'Method getCampaignsAvailableForInfluencer SHOULD set brands is empty WHEN no data found', () => {
         // given
         const brands = [];
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue( Observable.of( brands ) );
         const expected = [];
+        spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
         underTest.getCampaignsAvailableForInfluencer();
 
         // then
-        expect( underTest.allBrands ).toEqual( expected );
+        expect( underTest.brands ).toEqual( expected );
     });
 });
