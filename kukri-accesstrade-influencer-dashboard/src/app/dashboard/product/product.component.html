@@ -16,10 +16,10 @@
 			</div>
 			<div class="container">
 				<h4 class="font-weight-bold mb-0">{{productDetails.name | unescape}}</h4>
-				<h5 *ngIf="productDetails.price" class="mb-0">{{'' | price:productDetails.price:productDetails.countryCode}}</h5>
+				<h5 *ngIf="productDetails.price" class="mb-0">{{productDetails.price | price:productDetails.countryCode}}</h5>
 				<div *ngFor="let reward of productDetails.rewards">
-				    <h5 class="text-danger">{{reward.rate | percent | price : reward.price:productDetails.countryCode:reward.customerType}}
-                    </h5>
+				      <h5 *ngIf="reward.rate || reward.price" class="text-danger">{{reward.price | price:productDetails.countryCode:reward.customerType}} 
+                      <span *ngIf="reward.rate"> Reward ({{reward.rate | percent}})</span></h5>
 				</div>
 				<h6 class="text-secondary text-transform-none mt-15" [innerHtml]="productDetails.description"></h6>
 			</div>
