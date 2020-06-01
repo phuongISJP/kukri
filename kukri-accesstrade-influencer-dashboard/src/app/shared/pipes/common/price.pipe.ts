@@ -33,7 +33,7 @@ export class PricePipe implements PipeTransform {
     }
 
     formatRewardRate( rate: string ): string {
-        return rate ? ` Reward (${rate})` : '';
+        return !rate || rate === '0%' ? '' : ` Reward (${rate})`;
     }
 
     roundAmount( amount: number, countryCode: string ): string {
@@ -45,7 +45,7 @@ export class PricePipe implements PipeTransform {
     }
 
     formatCustomerType( customerType: string ): string {
-        return customerType ? 'Customer Type: ' + customerType : ''
+        return customerType ? 'Customer Type: ' + customerType : '';
     }
 
     isDouble( amount: number ) {
