@@ -34,3 +34,7 @@
     -webkit-overflow-scrolling: touch;
     background-attachment: scroll, scroll;
   }
+
+  .min-w1100px {
+    min-width: 1100px;
+  }
