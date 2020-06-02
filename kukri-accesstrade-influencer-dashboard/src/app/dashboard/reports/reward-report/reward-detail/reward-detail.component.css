@@ -3,17 +3,15 @@
     padding-right: 1.5rem !important;
   }
   
-  .background-white {
-      height: 60%;
-      background-color: white;
-      border-left: 0.75rem solid var(--color-light-grey);
-      border-right: 0.75rem solid var(--color-light-grey);
-      padding: 0px;
-      padding-bottom: 2px;
+  .background {
+    border-left: 0.75rem solid var(--color-light-grey);
+    border-right: 0.75rem solid var(--color-light-grey);
+    padding: 0px;
   }
   
   .card-body {
-      padding-bottom: 1rem !important;
+    background-color: white;
+    padding-bottom: 1rem !important;
   }
 
   .colunm-name {
@@ -23,4 +21,16 @@
 
   .widget-cards{
     margin-bottom: 1rem;
+  }
+
+  .rtable{
+    display: inline-block;
+    vertical-align: top;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    border-collapse: collapse;
+    border-spacing: 0;
+    -webkit-overflow-scrolling: touch;
+    background-attachment: scroll, scroll;
   }

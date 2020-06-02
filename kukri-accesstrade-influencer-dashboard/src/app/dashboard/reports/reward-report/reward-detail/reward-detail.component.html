@@ -2,10 +2,10 @@
     <page-title [title]="'Reward Detail'"></page-title>
 </header>
 <div class="report-side-form latest-report-pd">
-    <div class="col-md-12 xl-100 background-white">
+    <div class="col-md-12 xl-100 background">
         <div class="card o-hidden widget-cards">
             <div class="card-body">
-                <div class="test">
+                <div class="table-responsive">
                     <table class="table mb-0 text-left">
                         <tbody>
                             <tr>
@@ -54,17 +54,16 @@
                 <h5 class="text-dark font-weight-bold font-size-18 font-weight-700 title-styles">
                     {{"Product List" | translate}}
                 </h5>
-                <div class="table mb-0 table-responsive">
-                    <table class="table table-hover table-single-line">
+                <div class="table mb-0">
+                    <table class="rtable">
                         <thead>
-                            <tr class="top-border-grey">
+                            <tr>
                                 <th class="colunm-name text-left">{{"Reward" | translate}}</th>
                                 <th class="colunm-name text-left">{{"Unit Price" | translate}}</th>
                                 <th class="colunm-name text-left">{{"Quantity" | translate}}</th>
                                 <th class="colunm-name text-left" style="min-width: 120px;">
                                     {{"Category ID" | translate}}</th>
-                                <th class="colunm-name text-left" style="min-width: 120px;">{{"Product ID" | translate}}
-                                </th>
+                                <th class="colunm-name text-left" style="min-width: 120px;">{{"Product ID" | translate}}</th>
                             </tr>
                         </thead>
                         <tbody style="overflow-y: auto;">
