@@ -138,6 +138,8 @@ describe( 'ProductSearchComponent', () => {
 
         // then
         expect( underTest.brands ).toEqual( expected );
+        expect(underTest.showLoader).toHaveBeenCalled();
+        expect(underTest.hideLoader).toHaveBeenCalled();
     });
 
     it( 'Method getCampaignsAvailableForInfluencer SHOULD set brands is empty WHEN no data found', () => {
@@ -153,5 +155,7 @@ describe( 'ProductSearchComponent', () => {
 
         // then
         expect( underTest.brands ).toEqual( expected );
+        expect(underTest.showLoader).toHaveBeenCalled();
+        expect(underTest.hideLoader).toHaveBeenCalled();
     });
 });

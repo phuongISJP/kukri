@@ -4,7 +4,7 @@ import { Brand } from '../../shared/models/';
 import { Component, ViewChild, ElementRef, HostListener, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
-import { BaseComponent } from '../../shared/components/base.component';
+import { BaseComponent } from '../../shared/components';
 
 @Component( {
     selector: 'app-search',
