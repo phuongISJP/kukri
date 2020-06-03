@@ -1,7 +1,11 @@
 import { fadeInOutAnimation } from '../../shared/animations/index';
-import { Component, ViewChild, ElementRef, HostListener } from '@angular/core';
+import { CampaignService } from '../../shared/services/campaign/index';
+import { Brand } from '../../shared/models/';
+import { Component, ViewChild, ElementRef, HostListener, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
+import { BaseComponent } from '../../shared/components';
+
 @Component( {
     selector: 'app-search',
     templateUrl: './product-search.component.html',
@@ -10,14 +14,21 @@ import { Location } from '@angular/common';
     host: { '[@fadeInOutAnimation]': '' }
 })
 
-export class ProductSearchComponent {
+export class ProductSearchComponent extends BaseComponent implements OnInit {
     @ViewChild( 'productSearchQuery', { static: false }) private productSearchQuery: ElementRef;
     query: string;
+    brands = [];
 
-    public constructor( private location: Location, private router: Router, private route: ActivatedRoute ) {
+    public constructor( private location: Location, private router: Router, private route: ActivatedRoute,
+            private campaignService: CampaignService) {
+        super();
         this.route.queryParams.subscribe( params => {
             this.query = params.query;
         });
+    }
+
+    ngOnInit() {
+        this.getCampaignsAvailableForInfluencer();
     }
 
     public ngAfterViewInit(): void {
@@ -41,5 +52,23 @@ export class ProductSearchComponent {
     @HostListener( 'window:popstate', ['$event'] )
     onPopState( event ) {
         this.back();
+    }
+
+    getCampaignsAvailableForInfluencer() {
+        this.showLoader();
+        this.campaignService.getCampaignsAvailableForInfluencer().subscribe(( brands: Brand[] ) => {
+            if ( brands.length > 0 ) {
+                const splitSize = 2;
+                for ( let counter = 0; counter < brands.length; counter += splitSize ) {
+                    this.brands.push( brands.slice( counter, counter + splitSize ) );
+                }
+            }
+            this.hideLoader();
+        });
+    }
+
+    searchForBrand(name: string) {
+        this.query = name.split(' ')[0];
+        this.onSubmit();
     }
 }

@@ -105,7 +105,7 @@ describe( 'PricePipe', () => {
         const amount = 0;
         const countryCode = 'ID';
         const customerType = '';
-        const expected = 'Rp0';
+        const expected = '';
         // when
         
         const actual = underTest.transform(amount, countryCode, customerType)
