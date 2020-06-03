@@ -42,7 +42,7 @@
         <div class="user-status table-responsive latest-order-table">
           <table class="table mb-0 text-center">
             <tbody>
-              <tr *ngFor="let rewardReport of rewardReports">
+              <tr *ngFor="let rewardReport of rewardReports" [routerLink]="['/dashboard/reports/reward-report/reward-detail']">
                 <td class="date-column text-left">{{rewardReport.conversionTime | monthDayFormat : zoneId}}</td>
                 <td class="text-left">{{rewardReport.transactionId}}</td>
                 <td class="reward-column text-right" [ngClass]="rewardReport.status | rewardColorPipe" >
@@ -51,9 +51,6 @@
               </tr>
               <tr *ngIf="rewardReports.length == 0">
                 <td class="py-1">No rewards data available at the moment.</td>
-              </tr>
-              <tr>
-                <td class="py-1"><a href="#/dashboard/reports/reward-report/reward-detail">Detail Prototype Page</a></td>
               </tr>
             </tbody>
           </table>
