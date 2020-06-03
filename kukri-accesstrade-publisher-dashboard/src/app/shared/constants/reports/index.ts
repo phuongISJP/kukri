@@ -9,3 +9,4 @@ export * from './creative-report';
 export * from './campaign-report';
 export * from './device-report';
 export * from './common-report';
+export * from './referee-report';

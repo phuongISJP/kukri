@@ -20,6 +20,8 @@ import {
     MonthlyDeviceReportConditions,
     MonthlyReportConditions,
     MonthlyReports,
+    RefereeReport,
+    RefereeReportConditions,
     SummaryReportConditions,
     SummaryReports
 } from '../../models';
@@ -237,6 +239,25 @@ export class ReportService {
         }
 
         return this.apiService.getData( `/v1/publishers/me/reports/custom?${parameters.join( apiParamSeparator )}` );
+    }
+
+    getRefereeReport( conditions: RefereeReportConditions, zoneId: string ): Observable<RefereeReport[]> {
+        let parameters: string[] = [
+            `fromDate=` + this.createDateParameterForDays( conditions.fromDate, zoneId ),
+            `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 1 ),
+            `periodBase=${conditions.selectedPeriodBase}`,
+            `refereeRegistrationFromDate=` + this.createDateParameterForDays( conditions.fromDate, zoneId ),
+            `refereeRegistrationToDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 1 )];
+
+        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
+            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        }
+
+        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
+            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
+        }
+console.log( parameters );
+        return this.apiService.getData( `/v1/publishers/me/reports/referee?${parameters.join( apiParamSeparator )}` );
     }
 
      /**
