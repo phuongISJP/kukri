@@ -656,6 +656,11 @@ form.form-horizontal {
     cursor: pointer;
 }
 
+.form-control[name='refereeRegistrationDateRangePicker'][readonly] {
+    background: none;
+    cursor: pointer;
+}
+
 .password-visibility-icon {
   font-size: 20px;
   max-width: 30px;

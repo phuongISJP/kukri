@@ -10,6 +10,7 @@ import {
 
 import {
     RefereeReport,
+    RefereeReportDetails,
     RefereeReportConditions,
     GoogleTableOptions
 } from '../../../shared/models';
@@ -47,13 +48,18 @@ export class RefereeReportComponent extends DateBasedReportComponent {
     exportFileLocalizationNames = exportFileLocalizationNames;
     refereeReportTableColumnNames: string[] = [];
 
+    totalClicksCount: number = 0;
+    totalConversionsCount: number = 0;
+    totalReward: number = 0;
+    currencyCode: string = '';
+
     constructor(
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
         creativeService: CreativeService,
         siteService: SiteService,
         campaignService: CampaignService,
-        private translate: TranslateService,
+        protected translateService: TranslateService,
         protected googleChartsService: GoogleChartsService,
         protected reportService: ReportService,
         protected localizationService: LocalizationService,
@@ -64,18 +70,19 @@ export class RefereeReportComponent extends DateBasedReportComponent {
 
     ngOnInit() {
         this.initConditions();
-        this.loadConditions( localStorageName.refereeReport );
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.initRefereeRegistrationDateRangePicker( this.conditions.refereeRegistrationFromDate, this.conditions.refereeRegistrationToDate );
-        this.loadRunningCampaigns();
+        this.loadConditions( localStorageName.refereeReport );
         this.updateReportTableAndChartOnLanguageChange();
         this.loadZoneId();
+        this.setCurrency();
     }
 
     initConditions() {
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new RefereeReportConditions( fromDate, toDate );
+        this.loadRunningCampaigns();
     }
 
     initRefereeRegistrationDateRangePicker( fromDate: string, toDate: string ) {
@@ -90,32 +97,46 @@ export class RefereeReportComponent extends DateBasedReportComponent {
                 this.isLoading = false;
             },
             error => {
-                this.isFailed = true;
                 this.isLoading = false;
             });
     }
 
-    showReport() {
-        this.isLoading = true;
-        if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
+    setCurrency() {
+        this.countryService.getCurrency().subscribe(
+            ( currency: string ) => {
+                this.currencyCode = currency;
+            }
+        );
+    }
+
+    setReportTableColumnNames() {
+        if ( this.conditions.periodBase == this.periodBase.conversionDate ) {
             this.refereeReportTableColumnNames = refereeReportTableColumnNames;
         } else {
             this.refereeReportTableColumnNames = refereeReportTableColumnNamesByConfirmationDate;
         }
+    }
+
+    showReport() {
+        this.isLoading = true;
+        this.setReportTableColumnNames();
         this.reportService.getRefereeReport( this.conditions, this.zoneId ).subscribe(
-            ( refereeReports: RefereeReport[] ) => {
-                this.report = refereeReports;
-                this.saveConditions( localStorageName.refereeReport );
-                if ( !this.report || this.report.length == 0 ) {
+            (refereeReportDetails: RefereeReportDetails) => {
+                this.report = refereeReportDetails.refereeReportItems;
+                this.totalClicksCount = refereeReportDetails.totalClicksCount;
+                this.totalConversionsCount = refereeReportDetails.totalConversionsCount;
+                this.totalReward = refereeReportDetails.totalReward;
+
+                if ( !refereeReportDetails.refereeReportItems || refereeReportDetails.refereeReportItems.length == 0 ) {
                     this.isLoading = false;
                     return;
                 }
+
+                this.saveConditions( localStorageName.refereeReport );
                 this.drawTable();
                 this.isLoading = false;
             },
             error => {
-console.log( 'report error!' );
-                this.isFailed = true;
                 this.isLoading = false;
             });
     }
@@ -125,13 +146,13 @@ console.log( 'report error!' );
         this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 
-    setTablePageSize(size: number): void {
+    setTablePageSize( size: number ): void {
         this.tableOptions.options.pageSize = size;
         this.drawTable();
     }
 
     updateReportTableAndChartOnLanguageChange(){
-        this.translate.onLangChange.subscribe(() => {
+        this.translateService.onLangChange.subscribe(() => {
             if(this.tableOptions){
                 this.drawTable();
             }
