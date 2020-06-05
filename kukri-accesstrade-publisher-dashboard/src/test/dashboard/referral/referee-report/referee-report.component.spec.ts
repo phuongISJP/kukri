@@ -9,6 +9,8 @@ import {
     defaultPeriodForDailyReport,
     googleChartsTable,
     localStorageName,
+    refereeRegistrationMaxDate,
+    refereeRegistrationMinDate,
     refereeReportTableColumnNames
 } from '../../../../app/shared/constants';
 import {
@@ -176,7 +178,11 @@ describe( 'Test RefereeReportComponent: ', () => {
         // given
         const fromDate = '2020-01-18';
         const toDate = '2020-01-19';
-        let expectedDateRangePickerResult: any = 'range picked value';
+        let expectedDateRangePickerResult: any = {
+            options:{
+                minDate: '',
+                maxDate: ''}
+        };
         spyOn( mockDateRangePickerService, 'generateOptions' ).and.returnValue( expectedDateRangePickerResult );
 
         // when
@@ -184,6 +190,9 @@ describe( 'Test RefereeReportComponent: ', () => {
 
         // then
         expect ( expectedDateRangePickerResult ).toBe( underTest.refereeRegistrationDateRangePicker );
+        expect ( refereeRegistrationMaxDate ).toBe( underTest.refereeRegistrationDateRangePicker.options.maxDate );
+        expect ( refereeRegistrationMinDate ).toBe( underTest.refereeRegistrationDateRangePicker.options.minDate );
+        
         expect( mockDateRangePickerService.generateOptions ).toHaveBeenCalledWith( fromDate, toDate );
     });
 

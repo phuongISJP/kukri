@@ -1,5 +1,9 @@
 import { BaseDailyReportConditions } from '../base-daily-report-conditions.model';
-import { periodBase } from '../../../constants/reports/report-conditions';
+import { 
+    refereeRegistrationMaxDate,
+    refereeRegistrationMinDate,
+    periodBase
+} from '../../../constants/reports';
 
 export class RefereeReportConditions extends BaseDailyReportConditions {
     public periodBase: string;
@@ -9,7 +13,7 @@ export class RefereeReportConditions extends BaseDailyReportConditions {
     constructor( fromDate: string, toDate: string ) {
         super( fromDate, toDate );
         this.periodBase = periodBase.conversionDate;
-        this.refereeRegistrationFromDate = fromDate;
-        this.refereeRegistrationToDate = toDate;
+        this.refereeRegistrationFromDate = refereeRegistrationMaxDate;
+        this.refereeRegistrationToDate = refereeRegistrationMinDate;
     }
 }
