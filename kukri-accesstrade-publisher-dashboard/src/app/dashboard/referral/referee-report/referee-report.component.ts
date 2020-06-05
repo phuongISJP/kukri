@@ -4,8 +4,6 @@ import {
     defaultPeriodForDailyReport,
     localStorageName,
     periodBase,
-    refereeRegistrationMaxDate,
-    refereeRegistrationMinDate,
     refereeReportTableColumnNames,
     refereeReportTableColumnNamesByConfirmationDate
 } from '../../../shared/constants';
@@ -89,8 +87,6 @@ export class RefereeReportComponent extends DateBasedReportComponent {
 
     initRefereeRegistrationDateRangePicker( fromDate: string, toDate: string ) {
         this.refereeRegistrationDateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate );
-        this.refereeRegistrationDateRangePicker.options.minDate = refereeRegistrationMinDate
-        this.refereeRegistrationDateRangePicker.options.maxDate = refereeRegistrationMaxDate;
     }
 
     loadRunningCampaigns() {
