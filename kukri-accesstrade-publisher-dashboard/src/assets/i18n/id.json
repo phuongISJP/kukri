@@ -17,6 +17,7 @@
   "CreativeDailyReport {}": "Laporan Kreativitas {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "Laporan Custom {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "Laporan Konversi {{periodFrom}}-{{periodTo}}",
+  "RefereeReport {}": "Laporan Anggota {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "Ya",
   "no-dialog": "Tidak",
 
@@ -47,6 +48,7 @@
   "creative Id": "Identitas Kreatif",
   "change": "Perubahan",
   "rate of change": "Nilai perubahan",
+  "refereeId": "ID Anggota",
 
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "Mengirim ulang link aktivasi",
@@ -504,6 +506,8 @@
   "Referral": "Referral",
   "Invitation URL": "URL Referral",
   "Failed to show/copy the invitation URL": "URL referfal gagal di copy/di tampilkan.",
+  "Referee Report": "Laporan Anggota",
+  "Referee Registration Date": "Tanggal Registrasi Anggota",
 
   "Support": "Support",
   "Inquiry": "Permintaan",

@@ -252,6 +252,7 @@ describe( 'Test RefereeReportComponent: ', () => {
 
         const reportItems: RefereeReport[] = [];
         const refereeReportDetails: RefereeReportDetails = createRefereeReportDetails( reportItems );
+
         spyOn( mockReportService, 'getRefereeReport' ).and.returnValue( of( refereeReportDetails ) );
 
         // when

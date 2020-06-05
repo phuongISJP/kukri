@@ -9,23 +9,23 @@ import {
 } from '../../../shared/constants';
 
 import {
+    GoogleTableOptions,
     RefereeReport,
     RefereeReportDetails,
-    RefereeReportConditions,
-    GoogleTableOptions
+    RefereeReportConditions
 } from '../../../shared/models';
 
 import {
-    ReportService,
     CampaignService,
+    CountryService,
     CreativeService,
-    SiteService,
-    GoogleChartsService,
     DateRangePickerService,
-    MomentService,
-    LocalizationService,
     FileService,
-    CountryService
+    GoogleChartsService,
+    LocalizationService,
+    MomentService,
+    ReportService,
+    SiteService
 } from '../../../shared/services';
 
 import { DateBasedReportComponent } from '../../sites/reports/date-based-report.component';
@@ -42,11 +42,11 @@ export class RefereeReportComponent extends DateBasedReportComponent {
     refereeRegistrationDateRangePicker: any;
     report: RefereeReport[];
     tableOptions: GoogleTableOptions;
-
-    isLoading: boolean = false;
     currentTablePageSize: number;
     exportFileLocalizationNames = exportFileLocalizationNames;
     refereeReportTableColumnNames: string[] = [];
+
+    isLoading: boolean = false;
 
     totalClicksCount: number = 0;
     totalConversionsCount: number = 0;
@@ -119,20 +119,20 @@ export class RefereeReportComponent extends DateBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
-        this.setReportTableColumnNames();
         this.reportService.getRefereeReport( this.conditions, this.zoneId ).subscribe(
             (refereeReportDetails: RefereeReportDetails) => {
                 this.report = refereeReportDetails.refereeReportItems;
-                this.totalClicksCount = refereeReportDetails.totalClicksCount;
-                this.totalConversionsCount = refereeReportDetails.totalConversionsCount;
-                this.totalReward = refereeReportDetails.totalReward;
-
-                if ( !refereeReportDetails.refereeReportItems || refereeReportDetails.refereeReportItems.length == 0 ) {
+                if ( !refereeReportDetails.refereeReportItems || refereeReportDetails.refereeReportItems.length > 0 ) {
+                    this.totalClicksCount = refereeReportDetails.totalClicksCount;
+                    this.totalConversionsCount = refereeReportDetails.totalConversionsCount;
+                    this.totalReward = refereeReportDetails.totalReward;
+                } else {
                     this.isLoading = false;
                     return;
                 }
 
                 this.saveConditions( localStorageName.refereeReport );
+                this.setReportTableColumnNames();
                 this.drawTable();
                 this.isLoading = false;
             },
