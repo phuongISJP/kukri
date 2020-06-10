@@ -2,10 +2,12 @@ import { Component } from '@angular/core';
 import {
     exportFileLocalizationNames,
     defaultPeriodForDailyReport,
+    dateLimit,
     localStorageName,
     periodBase,
     refereeReportTableColumnNames,
-    refereeReportTableColumnNamesByConfirmationDate
+    refereeReportTableColumnNamesByConfirmationDate,
+    reportMaxDate
 } from '../../../shared/constants';
 
 import {
@@ -87,6 +89,8 @@ export class RefereeReportComponent extends DateBasedReportComponent {
 
     initRefereeRegistrationDateRangePicker( fromDate: string, toDate: string ) {
         this.refereeRegistrationDateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate );
+        this.refereeRegistrationDateRangePicker.options.dateLimit.days = dateLimit;
+        this.refereeRegistrationDateRangePicker.options.maxDate = this.momentService.getMomentDate( reportMaxDate );
     }
 
     loadRunningCampaigns() {

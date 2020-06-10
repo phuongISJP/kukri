@@ -2,14 +2,17 @@ import { inject, TestBed } from "@angular/core/testing";
 import { ActivatedRoute } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, of, throwError } from "rxjs"
+import * as moment from 'moment';
 import { ItemGroup } from '../../../../app/shared/models/common';
 import { RefereeReportComponent } from "../../../../app/dashboard/referral/referee-report/referee-report.component";
 import {
     conversionStatus,
     defaultPeriodForDailyReport,
+    dateLimit,
     googleChartsTable,
     localStorageName,
-    refereeReportTableColumnNames
+    refereeReportTableColumnNames,
+    reportMaxDate
 } from '../../../../app/shared/constants';
 import {
     RefereeReport,
@@ -46,6 +49,9 @@ class MockDateRangePickerService {
 class MockMomentService {
     getDateDaysBefore( numberOfDaysBefore: number ) {}
     getDateToday() {}
+    getMomentDate( date: string ):any {
+        return null;
+    }
     formatDate( momentDate: any ): string {
         return null;
     }
@@ -171,19 +177,32 @@ describe( 'Test RefereeReportComponent: ', () => {
         expect( underTest.loadRunningCampaigns ).toHaveBeenCalled();
     });
 
-    it( 'Method initRefereeRegistrationDateRangePicker SHOULD set range picker by calling generateOptions method WHEN called', () => {
+    it( 'Method initRefereeRegistrationDateRangePicker SHOULD set range picker by calling generateOptions method and set date limit and max date WHEN called', () => {
         // given
         const fromDate = '2020-01-18';
         const toDate = '2020-01-19';
-        let expectedDateRangePickerResult: any = { options:{} };
+        let expectedDateRangePickerResult: any = {
+            options:{
+                maxDate: moment( '2020-01-01' ),
+                dateLimit: {
+                    days: 1
+                }
+            } 
+        };
+        const expectedMaxDate = moment( reportMaxDate );
         spyOn( mockDateRangePickerService, 'generateOptions' ).and.returnValue( expectedDateRangePickerResult );
+        spyOn( mockMomentService, 'getMomentDate' ).and.returnValue( expectedMaxDate );
 
         // when
         underTest.initRefereeRegistrationDateRangePicker( fromDate, toDate );
 
         // then
         expect ( expectedDateRangePickerResult ).toBe( underTest.refereeRegistrationDateRangePicker );
+        expect ( expectedMaxDate ).toBe( underTest.refereeRegistrationDateRangePicker.options.maxDate );
+        expect ( dateLimit ).toBe( underTest.refereeRegistrationDateRangePicker.options.dateLimit.days );
+
         expect( mockDateRangePickerService.generateOptions ).toHaveBeenCalledWith( fromDate, toDate );
+        expect( mockMomentService.getMomentDate ).toHaveBeenCalledWith( reportMaxDate );
     });
 
     it( 'Method loadRunningCampaigns SHOULD set campaigns WHEN API call is successful', () => {
