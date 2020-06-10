@@ -29,7 +29,6 @@ import {
     ReportService,
     SiteService,
 } from "../../../../app/shared/services";
-import { periodBase } from "../../../../app/shared/";
 
 class MockCreativeService {}
 
@@ -269,7 +268,7 @@ describe( 'Test RefereeReportComponent: ', () => {
 
     it( 'Method showReport SHOULD not set report and report count and not call some methods WHEN error occurred and error instance is error', () => {
         // given
-        underTest.conditions = conditions
+        underTest.conditions = conditions;
         underTest.zoneId = zoneId;
 
         const error: Error = new Error();
@@ -357,12 +356,12 @@ describe( 'Test RefereeReportComponent: ', () => {
         expect( conversionStatus.all ).toBe( underTest.conditions.selectedConversionStatus );
     });
 
-    it( 'Method onRefereeRegistrationDateRangeSelected SHOULD set date to referee registration date condision WHEN called', () => {
+    it( 'Method onRefereeRegistrationDateRangeSelected SHOULD set date to referee registration date condition WHEN called', () => {
         // given
         underTest.conditions = new RefereeReportConditions( '', '' );
         const rangeStartDate = '2020-01-18';
         const rangeEndDate = '2020-01-18';
-        let momentRange: any = {}
+        let momentRange: any = {};
         momentRange.start = rangeStartDate;
         momentRange.end = rangeEndDate;
         const refereeRegistrationDate = '2020-01-18';

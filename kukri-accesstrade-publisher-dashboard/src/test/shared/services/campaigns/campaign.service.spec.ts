@@ -1,4 +1,3 @@
-import { Assert } from 'src/test/assert';
 import { TestBed, inject } from '@angular/core/testing';
 import { ItemGroup } from '../../../../app/shared/models';
 import { CheckboxNamesPipe, ItemValuesPipe } from '../../../../app/shared/pipes';

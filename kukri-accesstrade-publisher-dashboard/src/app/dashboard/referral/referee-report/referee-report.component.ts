@@ -113,7 +113,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
         if ( this.conditions.periodBase == this.periodBase.conversionDate ) {
             this.refereeReportTableColumnNames = refereeReportTableColumnNames;
         } else {
-            this.refereeReportTableColumnNames = refereeReportTableColumnNamesByConfirmationDate;
+            this.refereeReportTableColumnNames =    refereeReportTableColumnNamesByConfirmationDate;
         }
     }
 

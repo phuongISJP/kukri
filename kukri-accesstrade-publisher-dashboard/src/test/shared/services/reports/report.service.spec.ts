@@ -1,8 +1,10 @@
-import { Assert } from 'src/test/assert';
-import { TestBed, inject } from '@angular/core/testing';
-import { TranslateService } from "@ngx-translate/core";
+import { inject, TestBed } from '@angular/core/testing';
 import { conversionStatus, periodBase } from '../../../../app/shared/constants';
-import { ItemGroup, RefereeReport } from '../../../../app/shared/models';
+import {
+    RefereeReport,
+    RefereeReportConditions,
+    RefereeReportDetails
+} from '../../../../app/shared/models';
 import {
     ApiService,
     LocalizationService,
@@ -10,12 +12,7 @@ import {
     ReportService
 } from '../../../../app/shared/services';
 
-import {
-    RefereeReportConditions,
-    RefereeReportDetails
-} from '../../../../app/shared/models';
-
-import { of, Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
@@ -30,8 +27,6 @@ export class MockLocalizationService {
 describe( 'ReportService Test', () => {
     let underTest: ReportService;
     const mockApiService = new MockApiService();
-    const mockLocalizationService = new MockLocalizationService();
-    const mockMomentService = new MomentService();
 
     const zoneId: string = "Asia/Kuala_Lumpur";
     const refereeRegistrationFromDate = 'refereeRegistrationFromDate';
