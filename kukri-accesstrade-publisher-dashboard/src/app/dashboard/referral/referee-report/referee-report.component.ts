@@ -72,9 +72,9 @@ export class RefereeReportComponent extends DateBasedReportComponent {
 
     ngOnInit() {
         this.initConditions();
+        this.loadConditions( localStorageName.refereeReport );
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.initRefereeRegistrationDateRangePicker( this.conditions.refereeRegistrationFromDate, this.conditions.refereeRegistrationToDate );
-        this.loadConditions( localStorageName.refereeReport );
         this.updateReportTableAndChartOnLanguageChange();
         this.loadZoneId();
         this.setCurrency();
