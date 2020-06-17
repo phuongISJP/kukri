@@ -17,6 +17,7 @@
   "CreativeDailyReport {}": "Creative Daily Report {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "Custom Report {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}",
+  "RefereeReport {}": "Referee Report {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "yes",
   "no-dialog": "no",
 
@@ -47,6 +48,7 @@
   "creative Id": "Creative id",
   "change": "Change",
   "rate of change": "Rate of change",
+  "refereeId": "Referee ID",
 
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "Resend Activation Link",
@@ -505,6 +507,8 @@
   "Referral": "Referral",
   "Invitation URL": "Invitation URL",
   "Failed to show/copy the invitation URL": "Failed to show/copy the invitation URL.",
+  "Referee Report": "Referee Report",
+  "Referee Registration Date": "Referee Registration Date",
 
   "Support": "Support",
   "Inquiry": "Inquiry",

@@ -17,6 +17,7 @@
   "CreativeDailyReport {}": "クリエイティブレポート {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "カスタムレポート {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "成果レポート {{periodFrom}}-{{periodTo}}",
+  "RefereeReport {}": "Referee Report{{periodFrom}}-{{periodTo}}",
   "yes-dialog": "はい",
   "no-dialog": "いいえ",
 
@@ -47,6 +48,7 @@
   "creative Id": "クリエイティブID",
   "change": "増減",
   "rate of change": "増減率",
+  "refereeId": "Referee ID",
 
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "アクティベーションリンクの再発行",
@@ -504,6 +506,8 @@
   "Referral": "リファラル",
   "Invitation URL": "招待URL",
   "Failed to show/copy the invitation URL": "招待URLの参照またはコピーができませんでした。",
+  "Referee Report": "Referee Report",
+  "Referee Registration Date": "Referee Registration Date",
 
   "Support": "サポート",
   "Inquiry": "お問い合わせ内容",

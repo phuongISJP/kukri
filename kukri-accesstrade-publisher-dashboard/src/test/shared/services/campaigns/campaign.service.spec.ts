@@ -1,0 +1,57 @@
+import { TestBed, inject } from '@angular/core/testing';
+import { ItemGroup } from '../../../../app/shared/models';
+import { CheckboxNamesPipe, ItemValuesPipe } from '../../../../app/shared/pipes';
+import { ApiService, CampaignService } from '../../../../app/shared/services';
+
+import { of, Observable } from 'rxjs';
+
+export class MockApiService {
+    getData( path: string ): Observable<any> {
+        return null;
+    }
+}
+
+describe( 'CampaignService Test', () => {
+    let underTest: CampaignService;
+    const mockApiService = new MockApiService();
+    const mockCheckboxNamesPipe = new CheckboxNamesPipe();
+    const mockItemValuesPipe = new ItemValuesPipe();
+
+    beforeEach( () => {
+        TestBed.configureTestingModule( {
+            providers: [
+                { provide: ApiService, useValue: mockApiService },
+                { provide: CheckboxNamesPipe, useValue: mockCheckboxNamesPipe },
+                { provide: ItemValuesPipe, useValue: mockItemValuesPipe }
+            ]
+        });
+    });
+
+    beforeEach(
+        inject( [ApiService, CheckboxNamesPipe, ItemValuesPipe], (
+            apiService: ApiService,
+            checkboxNamesPipe: CheckboxNamesPipe,
+            itemValuesPipe: ItemValuesPipe) => {
+                underTest = new CampaignService(
+                        apiService,
+                        checkboxNamesPipe,
+                        itemValuesPipe);
+            }
+    ));
+
+    it( 'Method listRunningCampaignsName SHOULD return call correct API request and correct data WHEN called', () => {
+        // given
+        const expected: ItemGroup[] = [new ItemGroup( 'test', 1 )];
+        const url: string = '/v1/campaigns/running/names-ids';
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.listRunningCampaignsName();
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).toBe( expected );
+        });
+        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+    });
+});

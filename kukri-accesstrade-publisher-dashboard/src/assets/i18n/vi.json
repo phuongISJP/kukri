@@ -17,6 +17,7 @@
   "CreativeDailyReport {}": "Báo cáo theo ngày Creatives  {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "Báo cáo tự chọn {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "Báo cáo thành quả {{periodFrom}}-{{periodTo}}",
+  "RefereeReport {}": "Báo cáo của tuyến dưới {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "Đồng ý",
   "no-dialog": "Không",
 
@@ -47,6 +48,7 @@
   "creative Id": "Creative Id",
   "change": "Thay đổi",
   "rate of change": "Tỉ lệ thay đổi",
+  "refereeId": "Mã tuyến dưới",
 
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "Gửi lại link kích hoạt",
@@ -505,6 +507,8 @@
   "Referral": "Người giới thiệu",
   "Invitation URL": "Link giới thiệu",
   "Failed to show/copy the invitation URL": "Không thể sao chép/ hiển thị link giới thiệu.",
+  "Referee Report": "Báo cáo của tuyến dưới",
+  "Referee Registration Date": "Ngày đăng ký của tuyến dưới",
 
   "Support": "Hỗ trợ",
   "Inquiry": "Tiêu đề",

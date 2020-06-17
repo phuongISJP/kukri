@@ -28,6 +28,10 @@ export class CampaignService {
         return this.apiService.getData( `/v1/publishers/me/campaigns/affiliated/names?siteId=${siteId}` );
     }
 
+    listRunningCampaignsName(): Observable<ItemGroup[]> {
+        return this.apiService.getData( `/v1/campaigns/running/names-ids` );
+    }
+
     listRejectedCampaigns( siteId: number ): Observable<Campaign[]> {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/rejected` );
     }
