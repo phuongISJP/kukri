@@ -1,0 +1,21 @@
+export class ReferralActionModel {
+    id: string = '';
+    action: string = '';
+    start: number = 0;
+    goal: number = 0;
+    referrerResultId: number = 0;
+    refereeResultId: number = 0;
+    isActivated: boolean = false;
+}
+
+export enum ReferralActionEnum {
+    CLICKS,
+    APPROVED_CONVERSIONS,
+    APPROVED_PUBLISHER_REWARD,
+}
+
+export module ReferralActionModule {
+    export const CLICKS = ReferralActionEnum[ReferralActionEnum.CLICKS];
+    export const APPROVED_CONVERSIONS = ReferralActionEnum[ReferralActionEnum.APPROVED_CONVERSIONS];
+    export const APPROVED_PUBLISHER_REWARD = ReferralActionEnum[ReferralActionEnum.APPROVED_PUBLISHER_REWARD];
+}
