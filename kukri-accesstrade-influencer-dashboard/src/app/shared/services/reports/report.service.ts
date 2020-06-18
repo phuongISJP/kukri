@@ -10,6 +10,7 @@ import {
     Payment
 } from '../../models';
 import { apiParamSeparator } from '../../constants';
+import { ConversionReport } from '../../models/reports/reward-detail';
 
 @Injectable()
 export class ReportService {
@@ -84,5 +85,10 @@ export class ReportService {
             parameters.push( `fromMonth=${fromMonth}` );
         }
         return this.apiService.getData( `/v1/publishers/me/payment/paid?${parameters.join( apiParamSeparator )}` );
+    }
+
+    getRewardDetail( transactionId: string, siteId: string ): Observable<ConversionReport> {
+        let parameters: string[] = [`transactionId=${transactionId}`, `siteId=${siteId}`];
+        return this.apiService.getData( `/v1/publishers/me/reports/reward/detail?${parameters.join( apiParamSeparator )}` );
     }
 }

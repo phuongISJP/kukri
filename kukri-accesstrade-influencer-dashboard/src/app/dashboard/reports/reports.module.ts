@@ -9,6 +9,7 @@ import {
     ReportService,
     CountryService
 } from '../../shared/services';
+import { RewardDetailModule } from './reward-detail/reward-detail.module';
 
 @NgModule( {
     imports: [
@@ -16,6 +17,7 @@ import {
         FormsModule,
         LatestReportModule,
         RewardReportModule,
+        RewardDetailModule,
         PaymentReportModule
     ],
     declarations: [ReportsComponent],

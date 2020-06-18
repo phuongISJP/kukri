@@ -2,7 +2,8 @@ import { Routes } from '@angular/router';
 import { ReportsComponent } from './reports.component';
 import { LatestReportComponent } from './latest-report/latest-report.component';
 import { PaymentReportComponent } from './payment-report/payment-report.component';
-import { RewardReportsRoutes } from './reward-report/reward-report.routes';
+import { RewardDetailComponent } from './reward-detail/reward-detail.component';
+import { RewardReportComponent } from './reward-report/reward-report.component';
 
 
 export const ReportsRoutes: Routes = [
@@ -10,7 +11,6 @@ export const ReportsRoutes: Routes = [
         path: 'reports',
         component: ReportsComponent,
         children: [
-                        ...RewardReportsRoutes,
                        {
                         path: '',
                         component: LatestReportComponent,
@@ -20,6 +20,16 @@ export const ReportsRoutes: Routes = [
                            path: 'payment-report',
                            component: PaymentReportComponent,
                            pathMatch: 'full'
+                       },
+                       {
+                            path: 'reward-report',
+                            component: RewardReportComponent,
+                            pathMatch: 'full'
+                       },
+                       {
+                            path: 'reward-detail/:transactionId',
+                            component: RewardDetailComponent,
+                            pathMatch: 'full'
                        }
                    ]
     }

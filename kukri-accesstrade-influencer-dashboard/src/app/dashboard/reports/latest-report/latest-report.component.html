@@ -17,7 +17,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let rewardReport of rewardReports"  [routerLink]="['/dashboard/reports/reward-report/reward-detail']">
+              <tr *ngFor="let rewardReport of rewardReports" [routerLink]="['/dashboard/reports/reward-detail', rewardReport.transactionId]">
                 <td class="date-column text-left">{{rewardReport.conversionTime | monthDayFormat : zoneId}}</td>
                 <td class="flex-grow-1 text-left">{{rewardReport.transactionId}}</td>
                 <td class="reward-column text-right" [ngClass]="rewardReport.status | rewardColorPipe">
