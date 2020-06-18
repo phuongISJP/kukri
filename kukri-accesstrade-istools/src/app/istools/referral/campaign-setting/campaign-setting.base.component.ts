@@ -14,15 +14,14 @@ export class CampaignSettingBaseComponent implements OnInit {
     selectedCountryCode: string;
     isDeliveryEnabled: boolean;
     isPermittedToEdit: boolean = false;
-
     campaignId: number;
-
     errorMessage: string = '';
     successMessage: string = '';
 
     isLoading: boolean;
     isFailed: boolean = false;
     isCountrySelectionEnabled: boolean;
+
     campaignIdNotFound: number = 0;
     referralCampaignSetting: ReferralCampaignSettingModel;
     referralActionsClick: ReferralActionModel[] = [];

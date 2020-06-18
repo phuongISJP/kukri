@@ -6,6 +6,10 @@ export class ReferralActionModel {
     referrerResultId: number = 0;
     refereeResultId: number = 0;
     isActivated: boolean = false;
+
+    constructor( actionName: string ) {
+        this.action = actionName;
+    }
 }
 
 export enum ReferralActionEnum {

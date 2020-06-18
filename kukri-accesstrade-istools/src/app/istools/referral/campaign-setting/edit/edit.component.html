@@ -22,198 +22,202 @@
     </div>
 </div>
 <div class="row">
-    <form (ngSubmit)="submitFieldMapping()" #fieldMappingForm="ngForm" class="form-horizontal ng-pristine ng-valid">
-        <div class="col-xs-12 form-group">
-            <div class="col-xs-2 col-lg-2 text-bold">Clicks</div>
-            <div *ngIf="referralActionsClick.length > 0">
-                <div *ngFor="let referralAction of referralActionsClick; let i = index;"
-                     [ngClass]="{ 'col-xs-12 col-xs-offset-2 no-padding': i > 0 }">
-                    <div class="col-xs-2 col-lg-1 text-center">
-                        <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
-                               [(ngModel)]="referralAction.start"
-                               [ngModelOptions]="{standalone: true}"
-                               value="{{referralAction.start}}"
-                               maxlength="3" #separator="ngModel"
-                               [required]=""
-                               [disabled]=""
-                        />
-                        <p *ngIf="!(referralAction.start >= 0)" class="text-danger text-center xsmall">Required or should be equal or greater than 0</p>
-                    </div>
-                    <div class="col-xs-2 col-lg-1 text-center">
-                        <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
-                               [(ngModel)]="referralAction.goal"
-                               [ngModelOptions]="{standalone: true}"
-                               value="{{referralAction.goal}}"
-                               maxlength="3" #separator="ngModel"
-                               [required]=""
-                               [disabled]=""
-                        />
-                        <p *ngIf="!(referralAction.goal >= 0)" class="text-danger text-center xsmall">Required or should be equal or greater than 0</p>
-                    </div>
-                    <div class="col-xs-2 col-lg-1 text-center">
-                        <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
-                               [(ngModel)]="referralAction.referrerResultId"
-                               [ngModelOptions]="{standalone: true}"
-                               value="{{referralAction.referrerResultId}}"
-                               maxlength="3" #separator="ngModel"
-                               [required]=""
-                               [disabled]=""
-                        />
-                        <p *ngIf="!(referralAction.referrerResultId >= 0)" class="text-danger text-center xsmall">Required or should be equal or greater than 0</p>
-                    </div>
-                    <div class="col-xs-2 col-lg-1 text-center">
-                        <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
-                               [(ngModel)]="referralAction.refereeResultId"
-                               [ngModelOptions]="{standalone: true}"
-                               value="{{referralAction.refereeResultId}}"
-                               maxlength="3" #separator="ngModel"
-                               [required]=""
-                               [disabled]=""
-                        />
-                        <p *ngIf="!(referralAction.refereeResultId >= 0)" class="text-danger text-center xsmall">Required or should be equal or greater than 0</p>
-                    </div>
-                    <div class="col-xs-2 col-lg-1 text-center">
-                        <div class="ui-checkbox ui-checkbox-success text-center">
-                            <label class="ui-checkbox cursor-default">
-                                <input type="checkbox"
-                                       [ngModelOptions]="{standalone: true}" name=""
-                                       [(ngModel)]="referralAction.isActivated" >
-                                <span></span>
-                            </label>
+    <div class="col-xs-12">
+        <form (ngSubmit)="submitFieldMapping()" #fieldMappingForm="ngForm" class="form-horizontal ng-pristine ng-valid">
+            <div class="col-xs-12 form-group">
+                <div class="col-xs-2 col-lg-2 text-bold">Clicks</div>
+                <div *ngIf="referralActionsClick.length > 0">
+                    <div *ngFor="let referralAction of referralActionsClick; let i = index;"
+                         [ngClass]="{ 'col-xs-12 col-xs-offset-2 no-padding': i > 0 }">
+                        <div class="col-xs-2 col-lg-1 text-center">
+                            <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
+                                   [(ngModel)]="referralAction.start"
+                                   [ngModelOptions]="{standalone: true}"
+                                   value="{{referralAction.start}}"
+                                   maxlength="3" #separator="ngModel"
+                                   min="0"
+                                   [required]=""
+                                   [disabled]=""
+                            />
+                        </div>
+                        <div class="col-xs-2 col-lg-1 text-center">
+                            <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
+                                   [(ngModel)]="referralAction.goal"
+                                   [ngModelOptions]="{standalone: true}"
+                                   value="{{referralAction.goal}}"
+                                   maxlength="3" #separator="ngModel"
+                                   min="0"
+                                   [required]=""
+                                   [disabled]=""
+                            />
+                        </div>
+                        <div class="col-xs-2 col-lg-1 text-center">
+                            <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
+                                   [(ngModel)]="referralAction.referrerResultId"
+                                   [ngModelOptions]="{standalone: true}"
+                                   value="{{referralAction.referrerResultId}}"
+                                   min="0"
+                                   maxlength="3" #separator="ngModel"
+                                   [required]=""
+                                   [disabled]=""
+                            />
+                        </div>
+                        <div class="col-xs-2 col-lg-1 text-center">
+                            <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
+                                   [(ngModel)]="referralAction.refereeResultId"
+                                   [ngModelOptions]="{standalone: true}"
+                                   value="{{referralAction.refereeResultId}}"
+                                   min="0"
+                                   maxlength="3" #separator="ngModel"
+                                   [required]=""
+                                   [disabled]=""
+                            />
+                            <p  class="text-danger text-center xsmall">Required</p>
+                        </div>
+                        <div class="col-xs-2 col-lg-1 text-center">
+                            <div class="ui-checkbox ui-checkbox-success text-center">
+                                <label class="ui-checkbox cursor-pointer">
+                                    <input type="checkbox"
+                                           [ngModelOptions]="{standalone: true}" name=""
+                                           [(ngModel)]="referralAction.isActivated" >
+                                    <span></span>
+                                </label>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="col-xs-12 form-group">
-            <div class="col-xs-2 col-lg-2 text-bold">Approved conversions</div>
-            <div *ngIf="referralActionsApprovedConversions.length > 0">
-                <div *ngFor="let referralAction of referralActionsApprovedConversions; let i = index;"
-                     [ngClass]="{ 'col-xs-12 col-xs-offset-2 no-padding': i > 0 }">
-                    <div class="col-xs-2 col-lg-1 text-center">
-                        <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
-                               [(ngModel)]="referralAction.start"
-                               [ngModelOptions]="{standalone: true}"
-                               value="{{referralAction.start}}"
-                               maxlength="3" #separator="ngModel"
-                               [required]=""
-                               [disabled]=""
-                        />
-                        <p *ngIf="!(referralAction.start >= 0)" class="text-danger text-center xsmall">Required or should be equal or greater than 0</p>
-                    </div>
-                    <div class="col-xs-2 col-lg-1 text-center">
-                        <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
-                               [(ngModel)]="referralAction.goal"
-                               [ngModelOptions]="{standalone: true}"
-                               value="{{referralAction.goal}}"
-                               maxlength="3" #separator="ngModel"
-                               [required]=""
-                               [disabled]=""
-                        />
-                        <p *ngIf="!(referralAction.goal >= 0)" class="text-danger text-center xsmall">Required or should be equal or greater than 0</p>
-                    </div>
-                    <div class="col-xs-2 col-lg-1 text-center">
-                        <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
-                               [(ngModel)]="referralAction.referrerResultId"
-                               [ngModelOptions]="{standalone: true}"
-                               value="{{referralAction.referrerResultId}}"
-                               maxlength="3" #separator="ngModel"
-                               [required]=""
-                               [disabled]=""
-                        />
-                        <p *ngIf="!(referralAction.referrerResultId >= 0)" class="text-danger text-center xsmall">Required or should be equal or greater than 0</p>
-                    </div>
-                    <div class="col-xs-2 col-lg-1 text-center">
-                        <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
-                               [(ngModel)]="referralAction.refereeResultId"
-                               [ngModelOptions]="{standalone: true}"
-                               value="{{referralAction.refereeResultId}}"
-                               maxlength="3" #separator="ngModel"
-                               [required]=""
-                               [disabled]=""
-                        />
-                        <p *ngIf="!(referralAction.refereeResultId >= 0)" class="text-danger text-center xsmall">Required or should be equal or greater than 0</p>
-                    </div>
-                    <div class="col-xs-2 col-lg-1 text-center">
-                        <div class="ui-checkbox ui-checkbox-success text-center">
-                            <label class="ui-checkbox cursor-default">
-                                <input type="checkbox"
-                                       [ngModelOptions]="{standalone: true}" name=""
-                                       [(ngModel)]="referralAction.isActivated" >
-                                <span></span>
-                            </label>
+            <div class="col-xs-12 form-group">
+                <div class="col-xs-2 col-lg-2 text-bold">Approved conversions</div>
+                <div *ngIf="referralActionsApprovedConversions.length > 0">
+                    <div *ngFor="let referralAction of referralActionsApprovedConversions; let i = index;"
+                         [ngClass]="{ 'col-xs-12 col-xs-offset-2 no-padding': i > 0 }">
+                        <div class="col-xs-2 col-lg-1 text-center">
+                            <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
+                                   [(ngModel)]="referralAction.start"
+                                   [ngModelOptions]="{standalone: true}"
+                                   value="{{referralAction.start}}"
+                                   min="0"
+                                   maxlength="3" #separator="ngModel"
+                                   [required]=""
+                                   [disabled]=""
+                            />
+                        </div>
+                        <div class="col-xs-2 col-lg-1 text-center">
+                            <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
+                                   [(ngModel)]="referralAction.goal"
+                                   [ngModelOptions]="{standalone: true}"
+                                   value="{{referralAction.goal}}"
+                                   min="0"
+                                   maxlength="3" #separator="ngModel"
+                                   [required]=""
+                                   [disabled]=""
+                            />
+                        </div>
+                        <div class="col-xs-2 col-lg-1 text-center">
+                            <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
+                                   [(ngModel)]="referralAction.referrerResultId"
+                                   [ngModelOptions]="{standalone: true}"
+                                   value="{{referralAction.referrerResultId}}"
+                                   min="0"
+                                   maxlength="3" #separator="ngModel"
+                                   [required]=""
+                                   [disabled]=""
+                            />
+                        </div>
+                        <div class="col-xs-2 col-lg-1 text-center">
+                            <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
+                                   [(ngModel)]="referralAction.refereeResultId"
+                                   [ngModelOptions]="{standalone: true}"
+                                   value="{{referralAction.refereeResultId}}"
+                                   maxlength="3" #separator="ngModel"
+                                   min="0"
+                                   [required]=""
+                                   [disabled]=""
+                            />
+                            <p  class="text-danger text-center xsmall">Required</p>
+                        </div>
+                        <div class="col-xs-2 col-lg-1 text-center">
+                            <div class="ui-checkbox ui-checkbox-success text-center">
+                                <label class="ui-checkbox cursor-pointer">
+                                    <input type="checkbox"
+                                           [ngModelOptions]="{standalone: true}" name=""
+                                           [(ngModel)]="referralAction.isActivated" >
+                                    <span></span>
+                                </label>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="col-xs-12 form-group">
-            <div class="col-xs-2 col-lg-2 text-bold">Approved Publisher Reward</div>
-            <div *ngIf="referralActionsApprovedPublisherReward.length > 0">
-                <div *ngFor="let referralAction of referralActionsApprovedPublisherReward; let i = index;"
-                     [ngClass]="{ 'col-xs-12 col-xs-offset-2 no-padding': i > 0 }">
-                    <div class="col-xs-2 col-lg-1 text-center">
-                        <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
-                               [(ngModel)]="referralAction.start"
-                               [ngModelOptions]="{standalone: true}"
-                               value="{{referralAction.start}}"
-                               maxlength="3" #separator="ngModel"
-                               [required]=""
-                               [disabled]=""
-                        />
-                        <p *ngIf="!(referralAction.start >= 0)" class="text-danger text-center xsmall">Required or should be equal or greater than 0</p>
-                    </div>
-                    <div class="col-xs-2 col-lg-1 text-center">
-                        <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
-                               [(ngModel)]="referralAction.goal"
-                               [ngModelOptions]="{standalone: true}"
-                               value="{{referralAction.goal}}"
-                               maxlength="3" #separator="ngModel"
-                               [required]=""
-                               [disabled]=""
-                        />
-                        <p *ngIf="!(referralAction.goal >= 0)" class="text-danger text-center xsmall">Required or should be equal or greater than 0</p>
-                    </div>
-                    <div class="col-xs-2 col-lg-1 text-center">
-                        <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
-                               [(ngModel)]="referralAction.referrerResultId"
-                               [ngModelOptions]="{standalone: true}"
-                               value="{{referralAction.referrerResultId}}"
-                               maxlength="3" #separator="ngModel"
-                               [required]=""
-                               [disabled]=""
-                        />
-                        <p *ngIf="!(referralAction.referrerResultId >= 0)" class="text-danger text-center xsmall">Required or should be equal or greater than 0</p>
-                    </div>
-                    <div class="col-xs-2 col-lg-1 text-center">
-                        <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
-                               [(ngModel)]="referralAction.refereeResultId"
-                               [ngModelOptions]="{standalone: true}"
-                               value="{{referralAction.refereeResultId}}"
-                               maxlength="3" #separator="ngModel"
-                               [required]=""
-                               [disabled]=""
-                        />
-                        <p *ngIf="!(referralAction.refereeResultId >= 0)" class="text-danger text-center xsmall">Required or should be equal or greater than 0</p>
-                    </div>
-                    <div class="col-xs-2 col-lg-1 text-center">
-                        <div class="ui-checkbox ui-checkbox-success text-center">
-                            <label class="ui-checkbox cursor-default">
-                                <input type="checkbox"
-                                       [ngModelOptions]="{standalone: true}" name=""
-                                       [(ngModel)]="referralAction.isActivated" >
-                                <span></span>
-                            </label>
+            <div class="col-xs-12 form-group">
+                <div class="col-xs-2 col-lg-2 text-bold">Approved Publisher Reward</div>
+                <div *ngIf="referralActionsApprovedPublisherReward.length > 0">
+                    <div *ngFor="let referralAction of referralActionsApprovedPublisherReward; let i = index;"
+                         [ngClass]="{ 'col-xs-12 col-xs-offset-2 no-padding': i > 0 }">
+                        <div class="col-xs-2 col-lg-1 text-center">
+                            <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
+                                   [(ngModel)]="referralAction.start"
+                                   [ngModelOptions]="{standalone: true}"
+                                   value="{{referralAction.start}}"
+                                   maxlength="3" #separator="ngModel"
+                                   min="0"
+                                   [required]=""
+                                   [disabled]=""
+                            />
+                        </div>
+                        <div class="col-xs-2 col-lg-1 text-center">
+                            <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
+                                   [(ngModel)]="referralAction.goal"
+                                   [ngModelOptions]="{standalone: true}"
+                                   value="{{referralAction.goal}}"
+                                   maxlength="3" #separator="ngModel"
+                                   min="0"
+                                   [required]=""
+                                   [disabled]=""
+                            />
+                        </div>
+                        <div class="col-xs-2 col-lg-1 text-center">
+                            <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
+                                   [(ngModel)]="referralAction.referrerResultId"
+                                   [ngModelOptions]="{standalone: true}"
+                                   value="{{referralAction.referrerResultId}}"
+                                   maxlength="3" #separator="ngModel"
+                                   [required]=""
+                                   [disabled]=""
+                            />
+                        </div>
+                        <div class="col-xs-2 col-lg-1 text-center">
+                            <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
+                                   [(ngModel)]="referralAction.refereeResultId"
+                                   [ngModelOptions]="{standalone: true}"
+                                   value="{{referralAction.refereeResultId}}"
+                                   maxlength="3" #separator="ngModel"
+                                   min="0"
+                                   [required]=""
+                                   [disabled]=""
+                            />
+                            <p class="text-danger text-center xsmall">Required</p>
+                        </div>
+                        <div class="col-xs-2 col-lg-1 text-center">
+                            <div class="ui-checkbox ui-checkbox-success text-center">
+                                <label class="ui-checkbox cursor-pointer">
+                                    <input type="checkbox"
+                                           [ngModelOptions]="{standalone: true}" name=""
+                                           [(ngModel)]="referralAction.isActivated" >
+                                    <span></span>
+                                </label>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="col-xs-12 form-group">
-            <div class="col-xs-12 col-lg-7 text-right" >
-                <button routerLink="/istools/referral/campaign-setting/detail/{{campaignId}}"  class="btn btn-danger">Cancel</button>
-                <button type="submit" class="btn btn-success margin-left-5">Update</button>
+            <div class="col-xs-12 form-group">
+                <div class="col-xs-12 col-lg-7 text-right" >
+                    <button routerLink="/istools/referral/campaign-setting/detail/{{campaignId}}"  class="btn btn-danger">Cancel</button>
+                    <button type="submit" class="btn btn-success margin-left-5">Update</button>
+                </div>
             </div>
-        </div>
-    </form>
+        </form>
+    </div>
 </div>
