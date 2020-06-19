@@ -29,6 +29,7 @@ export class EditComponent extends CampaignSettingBaseComponent implements OnIni
         console.log( this.referralActionsClick );
         console.log( this.referralActionsApprovedConversions );
         console.log( this.referralActionsApprovedPublisherReward );
+        console.log( this.referralCampaignSetting );
     }
 
     increaseActionElementsToMax( referralActionDetails: ReferralActionModel[], actionName: string ) {

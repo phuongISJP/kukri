@@ -1,13 +1,31 @@
 <alert [alertClassName]="'alert-danger'" [alertSwitch]="getErrorAlertSwitch" [messages]="errorMessage"></alert>
 <alert [alertClassName]="'alert-success'" [alertSwitch]="getErrorAlertSwitch" [messages]="successMessage"></alert>
+<form (ngSubmit)="submitFieldMapping()" #fieldMappingForm="ngForm" class="form-horizontal ng-pristine ng-valid">
 <div class="row">
     <div class="col-xs-12 form-group">
         <div class="col-xs-4 text-bold col-lg-2">Referral Campaign</div>
-        <div class="col-xs-8 ">{{referralCampaignSetting.campaignName}}</div>
+        <div class="col-xs-8 ">
+            <input class="form-control sm-no-padding disabled-input label-inline-block" type="text"
+                   [(ngModel)]="referralCampaignSetting.campaignName"
+                   [ngModelOptions]="{standalone: true}"
+                   value="{{referralCampaignSetting.campaignName}}"
+                   #separator="ngModel"
+                   [required]="true"
+            />
+        </div>
     </div>
     <div class="col-xs-12 form-group">
         <div class="col-xs-4 col-lg-2 text-bold">Period (days from registration)</div>
-        <div class="col-xs-8 ">{{referralCampaignSetting.period}}</div>
+        <div class="col-xs-6 col-sm-2">
+            <input class="form-control sm-no-padding disabled-input label-inline-block" type="number"
+                   [(ngModel)]="referralCampaignSetting.period"
+                   [ngModelOptions]="{standalone: true}"
+                   value="{{referralCampaignSetting.period}}"
+                   #separator="ngModel"
+                   min="0"
+                   [required]="true"
+            />
+        </div>
     </div>
 </div>
 <hr>
@@ -23,7 +41,6 @@
 </div>
 <div class="row">
     <div class="col-xs-12">
-        <form (ngSubmit)="submitFieldMapping()" #fieldMappingForm="ngForm" class="form-horizontal ng-pristine ng-valid">
             <div class="col-xs-12 form-group">
                 <div class="col-xs-2 col-lg-2 text-bold">Clicks</div>
                 <div *ngIf="referralActionsClick.length > 0">
@@ -218,6 +235,6 @@
                     <button type="submit" class="btn btn-success margin-left-5">Update</button>
                 </div>
             </div>
-        </form>
     </div>
 </div>
+</form>
