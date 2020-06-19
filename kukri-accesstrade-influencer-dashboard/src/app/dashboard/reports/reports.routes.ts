@@ -22,13 +22,13 @@ export const ReportsRoutes: Routes = [
                            pathMatch: 'full'
                        },
                        {
-                            path: 'reward-report',
-                            component: RewardReportComponent,
-                            pathMatch: 'full'
+                           path: 'reward-detail/:transactionId',
+                           component: RewardDetailComponent,
+                           pathMatch: 'full'
                        },
                        {
-                            path: 'reward-detail/:transactionId',
-                            component: RewardDetailComponent,
+                            path: 'reward-report',
+                            component: RewardReportComponent,
                             pathMatch: 'full'
                        }
                    ]
