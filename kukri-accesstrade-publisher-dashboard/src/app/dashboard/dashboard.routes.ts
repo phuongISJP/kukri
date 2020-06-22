@@ -11,6 +11,7 @@ import { FaqRoutes } from './faq/faq.routes';
 import { AboutUsRoutes } from './about-us/about-us.routes';
 import { WelcomeMessagesRoutes } from './welcome-messages/welcome-messages.routes';
 import { QuickQuestionsRoutes } from './quick-questions/quick-questions.routes';
+import { ReferralRoutes } from './referral/referral.routes';
 
 export const DashboardRoutes: Route[] = [
     {
@@ -25,7 +26,8 @@ export const DashboardRoutes: Route[] = [
             ...FaqRoutes,
             ...AboutUsRoutes,
             ...WelcomeMessagesRoutes,
-            ...QuickQuestionsRoutes
+            ...QuickQuestionsRoutes,
+            ...ReferralRoutes
         ],
         canActivate: [GuardService]
     }

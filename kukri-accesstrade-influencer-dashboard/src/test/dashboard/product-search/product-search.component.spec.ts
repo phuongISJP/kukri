@@ -1,7 +1,11 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { Location } from '@angular/common';
-import { ProductSearchComponent } from '../../../app';
+import {
+    ProductSearchComponent,
+    CampaignService,
+    Brand
+} from '../../../app';
 import { Observable } from 'rxjs';
 
 export class MockLocation {
@@ -16,11 +20,16 @@ class MockActivatedRoute {
     queryParams: Observable<Params> = null;
 };
 
+class MockCampaignService {
+    getCampaignsAvailableForInfluencer(): Observable<any> { return null; }
+}
+
 describe( 'ProductSearchComponent', () => {
     let underTest: ProductSearchComponent;
     const mockLocation: MockLocation = new MockLocation();
     let mockRouter: MockRouter = new MockRouter();
     let mockActivatedRoute: MockActivatedRoute = new MockActivatedRoute();
+    const mockCampaignService: MockCampaignService = new MockCampaignService();
 
     beforeEach(() => {
         mockActivatedRoute = {
@@ -34,14 +43,15 @@ describe( 'ProductSearchComponent', () => {
             providers: [
                 { provide: Location, useValue: mockLocation },
                 { provide: Router, useValue: mockRouter },
-                { provide: ActivatedRoute, useValue: mockActivatedRoute }
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: CampaignService, useValue: mockCampaignService}
             ]
         });
     });
 
-    beforeEach( inject( [Location, Router, ActivatedRoute],
-        ( location: Location, router: Router, route: ActivatedRoute ) => {
-            underTest = new ProductSearchComponent( location, router, route );
+    beforeEach( inject( [Location, Router, ActivatedRoute, CampaignService],
+        ( location: Location, router: Router, route: ActivatedRoute, campaignService: CampaignService ) => {
+            underTest = new ProductSearchComponent( location, router, route, campaignService );
         }) );
 
     it( 'Method back SHOULD move to home page WHEN called', () => {
@@ -107,5 +117,45 @@ describe( 'ProductSearchComponent', () => {
 
         // then
         expect( actual ).toEqual( false );
+    });
+
+    it( 'Method getCampaignsAvailableForInfluencer SHOULD set correct brands WHEN API call is successful', () => {
+        //given
+        const brand1: Brand = new Brand();
+        const brand2: Brand = new Brand();
+        const brand3: Brand = new Brand();
+        const brands = [brand1, brand2, brand3];
+        spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue( Observable.of( brands ) );
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
+
+        const pairBrand1 = [brand1, brand2];
+        const pairBrand2 = [brand3];
+        const expected = [pairBrand1, pairBrand2];
+
+        // when
+        underTest.getCampaignsAvailableForInfluencer();
+
+        // then
+        expect( underTest.brands ).toEqual( expected );
+        expect(underTest.showLoader).toHaveBeenCalled();
+        expect(underTest.hideLoader).toHaveBeenCalled();
+    });
+
+    it( 'Method getCampaignsAvailableForInfluencer SHOULD set brands is empty WHEN no data found', () => {
+        // given
+        const brands = [];
+        spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue( Observable.of( brands ) );
+        const expected = [];
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
+
+        // when
+        underTest.getCampaignsAvailableForInfluencer();
+
+        // then
+        expect( underTest.brands ).toEqual( expected );
+        expect(underTest.showLoader).toHaveBeenCalled();
+        expect(underTest.hideLoader).toHaveBeenCalled();
     });
 });

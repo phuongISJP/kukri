@@ -7,7 +7,9 @@ import {
     SCHEME_HTTPS,
     termsOfServiceUrl,
     reCaptchaScriptId,
-    utmSource
+    utmSource,
+    aes256IV,
+    aes256Key
 } from '../shared/constants';
 import {
     Country,
@@ -22,7 +24,8 @@ import {
     LocalizationService,
     LocalStorageService,
     StringService,
-    JwtService
+    JwtService,
+    CryptoService
 } from '../shared/services';
 import { env } from '../../environments/environment';
 import { localStorageName } from "../shared/constants/local-storage";
@@ -65,7 +68,8 @@ export class SignUpComponent {
                  private localStorageService: LocalStorageService,
                  private localizationService: LocalizationService,
                  private jwtService: JwtService,
-                 private renderer2: Renderer2) {
+                 private renderer2: Renderer2,
+                 private cryptoService: CryptoService) {
     }
 
     ngOnInit() {
@@ -106,6 +110,7 @@ export class SignUpComponent {
             account.countryCode = this.selectedCountryCode;
             account.token = token;
             account.utmSource = this.getUtmSource();
+            account.referralId = this.getReferralId();
 
             this.authService.signUpCorporation( account ).subscribe(
                 ( isSignedUp: boolean ) => {
@@ -133,6 +138,7 @@ export class SignUpComponent {
             account.countryCode = this.selectedCountryCode;
             account.token = token;
             account.utmSource = this.getUtmSource();
+            account.referralId = this.getReferralId();
 
             this.authService.signUpIndividual( account ).subscribe(
                 ( isSignedUp: boolean ) => {
@@ -290,5 +296,20 @@ export class SignUpComponent {
     
     getUtmSource(): string {
         return this.route.snapshot.queryParams[ utmSource ];
+    }
+
+    getReferralId(): number {
+        try {
+            const decryptedReferralId = this.cryptoService.decryptAES256(
+                this.getParameter( 'referral_id' ), aes256Key, aes256IV )
+                    .match( /\d/g ).join( "" );
+            const referralId: number = Number( decryptedReferralId );
+            if ( !isNaN( referralId ) && referralId > 0 ) {
+                return referralId;
+            }
+        } catch ( error ) {
+            // do nothing.
+        }
+        return null;
     }
 }

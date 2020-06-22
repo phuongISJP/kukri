@@ -17,6 +17,8 @@ export module localStorageName {
     export const dailyDeviceReport: string ='dailyDeviceReport';
     export const summaryReport: string = 'summaryReport';
     export const paymentReport: string = 'paymentReport';
+    export const refereeReport: string = 'refereeReport';
+
     export const canShowNoActiveSitePopup: string = 'canShowNoActiveSitePopup';
     export const isAppRunning: string = 'isAppRunning';
 };

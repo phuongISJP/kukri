@@ -45,3 +45,30 @@ input[type="text"] {
 .search-box-container {
     width: calc(100% - 100px);
 }
+
+.title-spacing {
+    margin: 20px 0;
+    padding-left: 25px;
+}
+
+.brand-area {
+    position: absolute;
+    width: 100%;
+    height: calc(100% - 120px);
+    overflow: auto;
+    background: transparent;
+}
+
+.brand-detail {
+  padding-top: 10px;
+  width: 50%;
+}
+
+.brand-logo-container {
+  width: 145px;
+  height: 83px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

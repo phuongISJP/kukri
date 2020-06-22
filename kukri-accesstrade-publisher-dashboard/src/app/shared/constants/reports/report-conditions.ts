@@ -40,6 +40,7 @@ export module exportFileLocalizationNames{
     export const creativeDailyReport: string = "CreativeDailyReport {}";
     export const customReport: string = "CustomReport {}";
     export const conversionReport: string = "ConversionReport {}";
+    export const refereeReport: string = "RefereeReport {}";
 }
 export module periodExportLocalizationNames{
     export const periodFrom: string = "periodFrom";

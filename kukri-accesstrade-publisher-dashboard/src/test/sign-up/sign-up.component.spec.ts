@@ -9,7 +9,8 @@ import {
     SignUpIndividual,
     SignUpCorporation,
     TrackingDetails,
-    JwtService
+    JwtService,
+    CryptoService
 } from '../../app';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
@@ -80,6 +81,12 @@ class MockRenderer2 {
     }
  }
 
+class MockCryptoService {
+    decryptAES256(encryptedMessage: string, key: string, iv: string): string {
+        return null;
+    }
+}
+
 describe( 'SignUpComponent Test', () => {
     let underTest: SignUpComponent;
     let mockRouter = new MockRouter();
@@ -92,6 +99,7 @@ describe( 'SignUpComponent Test', () => {
     const mockLocalStorageService = new MockLocalStorageService();
     const mockJwtService = new MockJwtService();
     const mockRenderer2 = new MockRenderer2();
+    const mockCryptoService = new MockCryptoService();
 
     const country1: Country = new Country( "SG", "Singapore" );
     const country2: Country = new Country( "ID", "Indonesia" );
@@ -100,6 +108,7 @@ describe( 'SignUpComponent Test', () => {
 
     const accountId: string = "123456";
     const trackingName: string = 'PUBLISHER_REGISTRATION';
+    const referralId: number = 15;
 
     beforeEach(() => {
 
@@ -118,18 +127,19 @@ describe( 'SignUpComponent Test', () => {
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: JwtService, useValue: mockJwtService },
-                { provide: Renderer2, useValue: mockJwtService }
+                { provide: Renderer2, useValue: mockRenderer2 },
+                { provide: CryptoService, useValue: mockCryptoService }
             ]
         });
     });
 
     beforeEach( inject( [Router, ActivatedRoute, StringService, AuthService, CountryService, CampaignService, LocalStorageService,
-            LocalizationService, JwtService],
+            LocalizationService, JwtService, Renderer2, CryptoService],
         ( router: Router, activatedRoute: ActivatedRoute, stringService: StringService,
           authService: AuthService, countryService: CountryService, campaignService: CampaignService, localStorageService: LocalStorageService,
-          localizationService: LocalizationService, jwtService: JwtService, renderer2: Renderer2 ) => {
+          localizationService: LocalizationService, jwtService: JwtService, renderer2: Renderer2, cryptoService: CryptoService ) => {
             underTest = new SignUpComponent( router, activatedRoute, stringService,
-                authService, countryService, campaignService, localStorageService, localizationService, jwtService, renderer2 );
+                authService, countryService, campaignService, localStorageService, localizationService, jwtService, renderer2, cryptoService );
         } ) );
 
     it( 'Method ngOnInit SHOULD execute getActiveCountries and set correct default country data WHEN country selection is enabled and getActiveCountries success ', () => {
@@ -208,6 +218,7 @@ describe( 'SignUpComponent Test', () => {
               then: callback => callback('token')  
             };
         });
+        spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
         let account: SignUpCorporation = new SignUpCorporation();
         account.corporateName = underTest.corporateName;
         account.siteName = underTest.siteName;
@@ -218,6 +229,7 @@ describe( 'SignUpComponent Test', () => {
         account.countryCode = underTest.selectedCountryCode;
         account.token = 'token';
         account.utmSource = underTest.getUtmSource();
+        account.referralId = referralId;
 
         //when
         underTest.signUpCorporation();
@@ -239,6 +251,7 @@ describe( 'SignUpComponent Test', () => {
               then: callback => callback('token')  
             };
         });
+        spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
         let account: SignUpCorporation = new SignUpCorporation();
         account.corporateName = underTest.corporateName;
         account.siteName = underTest.siteName;
@@ -249,6 +262,7 @@ describe( 'SignUpComponent Test', () => {
         account.countryCode = underTest.selectedCountryCode;
         account.token = 'token';
         account.utmSource = underTest.getUtmSource();
+        account.referralId = referralId;
 
         //when
         underTest.signUpCorporation();
@@ -271,7 +285,7 @@ describe( 'SignUpComponent Test', () => {
               then: callback => callback('token')  
             };
         });
-        
+        spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
         let account: SignUpIndividual = new SignUpIndividual();
         account.siteName = underTest.siteName;
         account.siteUrl = underTest.siteUrlScheme + underTest.siteUrl;
@@ -281,6 +295,7 @@ describe( 'SignUpComponent Test', () => {
         account.countryCode = underTest.selectedCountryCode;
         account.token = 'token';
         account.utmSource = underTest.getUtmSource();
+        account.referralId = referralId;
 
         //when
         underTest.signUpIndividual();
@@ -302,6 +317,7 @@ describe( 'SignUpComponent Test', () => {
               then: callback => callback('token')  
             };
         });
+        spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
         let account: SignUpIndividual = new SignUpIndividual();
         account.siteName = underTest.siteName;
         account.siteUrl = underTest.siteUrlScheme + underTest.siteUrl;
@@ -311,6 +327,7 @@ describe( 'SignUpComponent Test', () => {
         account.countryCode = underTest.selectedCountryCode;
         account.token = 'token';
         account.utmSource = underTest.getUtmSource();
+        account.referralId = referralId;
 
         //when
         underTest.signUpIndividual();
@@ -622,6 +639,42 @@ describe( 'SignUpComponent Test', () => {
         expect( expectedCountries.length ).toEqual( 1 );
         expect( expectedCountries[0].code ).toEqual( 'SG' );
         expect( expectedCountries[0].name ).toEqual( 'Singapore' );
+    } );
+
+    it( 'Method getReferralId SHOULD return correct value when decrypted value is number', () => {
+        // given
+        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( "15" );
+        spyOn( underTest, 'getParameter' ).and.stub();
+
+        // when
+        const actual = underTest.getReferralId();
+
+        // then
+        expect( actual ).toBe( 15 );
+    } );
+
+    it( 'Method getReferralId SHOULD return null when decrypted value is character', () => {
+        // given
+        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( "test" );
+        spyOn( underTest, 'getParameter' ).and.stub();
+
+        // when
+        const actual = underTest.getReferralId();
+
+        // then
+        expect( actual ).toBeNull();
+    } );
+
+    it( 'Method getReferralId SHOULD return null when decrypted value is empty', () => {
+        // given
+        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( "" );
+        spyOn( underTest, 'getParameter' ).and.stub();
+
+        // when
+        const actual = underTest.getReferralId();
+
+        // then
+        expect( actual ).toBeNull();
     } );
 
     function setUpSignUpCorporation() {

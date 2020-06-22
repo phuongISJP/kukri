@@ -4,7 +4,7 @@ import { catchError, map, mergeMap } from 'rxjs/operators';
 import { env } from '../../../../environments/environment';
 import { apiRequestHeader, localStorageName } from '../../constants';
 import { ApiService } from '../common/api.service';
-import { ProductDetails } from '../../models';
+import { ProductDetails, Brand } from '../../models';
 
 @Injectable()
 export class CampaignService {
@@ -18,5 +18,9 @@ export class CampaignService {
                 "campaignIds": campaignIds
             }
         );
+    }
+
+    getCampaignsAvailableForInfluencer(): Observable<any> {
+        return this.apiService.getData(`/v1/publishers/me/campaigns/availableForInfluencers`);
     }
 }

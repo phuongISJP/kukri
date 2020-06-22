@@ -17,6 +17,7 @@
   "CreativeDailyReport {}": "Creative Daily Report {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "Custom Report {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}",
+  "RefereeReport {}": "Referee Report {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "yes",
   "no-dialog": "no",
 
@@ -47,6 +48,7 @@
   "creative Id": "Creative id",
   "change": "Change",
   "rate of change": "Rate of change",
+  "refereeId": "Referee ID",
 
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "Resend Activation Link",
@@ -501,6 +503,13 @@
   "Rejected Campaigns": "Rejected Campaigns",
   "Campaigns": "Campaigns",
 
+  "__REFERRAL__": "referral.component.html",
+  "Referral": "Referral",
+  "Invitation URL": "Invitation URL",
+  "Failed to show/copy the invitation URL": "Failed to show/copy the invitation URL.",
+  "Referee Report": "Referee Report",
+  "Referee Registration Date": "Referee Registration Date",
+
   "Support": "Support",
   "Inquiry": "Inquiry",
   "Message": "Message",
@@ -525,7 +534,7 @@
   "faqAnswer6ID": "Yes, but only for publishers selected by the merchant.",
   "faqQuestion7ID": "How do I get my reward?",
   "faqAnswer7ID_ID": "Reward will be transferred to your bank account between 15th and 31st every month.\n     The minimum amount for bank transfer is {{param}} IDR.",
-  "faqAnswer7ID_MY": "Your monthly rewards will be transferred to the registered bank account on the 15th of the month (credit term 45 days).\n     If it happens to be on a weekend or public holiday, the reward will be transferred the next day.\n     The minimum amount of bank transfer is {{param}} MYR for Malaysia publishers and 500 MYR for oversea publishers.\n     Transfer fee is basically free of charge but we will charge 50 MYR per oversea transfer with amount less than 1000 MYR.",
+  "faqAnswer7ID_MY": "Your approved rewards will be transferred to the registered bank account within 15 days after the account closed on the 10th of every month.\n     Min validation and payment terms are 45 days.\n     Once your rewards have reached minimum payout {{param}} MYR for Malaysia publishers and 500 MYR for oversea publishers, the payment will be transferred automatically, and no invoice is required.\n     The transfer fee is free of charge but 50 MYR charges are applied to oversea transfer with an amount less than 1000 MYR.",
   "faqAnswer7ID_SG": "Your monthly rewards will be transferred to the registered bank account on the 15th of the month (credit term 45 days).\n     If it happens to be on a weekend or public holiday, the reward will be transferred the next day.\n     The minimum amount for bank transfer is {{param}} SGD.",
   "faqQuestion8ID": "How do I contact ACCESSTRADE?",
   "faqAnswer8ID_ID": "You can send an email to {{param}}\n     You can also chat with us in our publisher dashboard.\n     Live chat is available on weekdays from 9:00 to 18:00.",

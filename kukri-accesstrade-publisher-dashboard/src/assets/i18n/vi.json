@@ -17,6 +17,7 @@
   "CreativeDailyReport {}": "Báo cáo theo ngày Creatives  {{periodFrom}}-{{periodTo}}",
   "CustomReport {}": "Báo cáo tự chọn {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "Báo cáo thành quả {{periodFrom}}-{{periodTo}}",
+  "RefereeReport {}": "Báo cáo của tuyến dưới {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "Đồng ý",
   "no-dialog": "Không",
 
@@ -47,6 +48,7 @@
   "creative Id": "Creative Id",
   "change": "Thay đổi",
   "rate of change": "Tỉ lệ thay đổi",
+  "refereeId": "Mã tuyến dưới",
 
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "Gửi lại link kích hoạt",
@@ -501,6 +503,13 @@
   "Rejected Campaigns": "Campaign bị từ chối",
   "Campaigns": "Chiến dịch",
 
+  "__REFERRAL__": "referral.component.html",
+  "Referral": "Người giới thiệu",
+  "Invitation URL": "Link giới thiệu",
+  "Failed to show/copy the invitation URL": "Không thể sao chép/ hiển thị link giới thiệu.",
+  "Referee Report": "Báo cáo của tuyến dưới",
+  "Referee Registration Date": "Ngày đăng ký của tuyến dưới",
+
   "Support": "Hỗ trợ",
   "Inquiry": "Tiêu đề",
   "Message": "Nội dung",
@@ -525,7 +534,7 @@
   "faqAnswer6ID": "Có, nhưng chỉ những publisher được chọn bởi merchant mới được cung cấp mã khuyến mại này.",
   "faqQuestion7ID": "Làm thế nào để nhận được thù lao hay tiền thưởng?",
   "faqAnswer7ID_ID": "Tiền thưởng hay thù lao sẽ được chuyển thẳng vào tài khoản ngân hàng của bạn từ giữa 15 - 30 mỗi tháng.\n     Số tiền thấp nhất để để yêu cầu thanh toán là {{param}} IDR.",
-  "faqAnswer7ID_MY": "Hoa hồng sẽ được chuyển thẳng vào tài khoản của bạn vào ngày 15 trong tháng, nếu ngày 15 rơi vào cuối tuần hoặc ngày lễ thì tiền sẽ được chuyển khoản vào ngày kế tiếp.\n     Số tiền hoa hồng sẽ được tính theo số conversion trong phạm vi 45 ngày kể từ ngày conversion được công nhận.\n     Số tiền thấp nhất để có thể chuyển khoản ngân hàng là {{param}} MYR đối với publishers tại Malaysia và 500 MYR đối với những publisher quốc tế.\n     Về cơ bản, phí chuyển khoản được miễn phí nhưng sẽ mất 50 MYR khi chuyển khoản quốc tế với số tiền dưới 1000 MYR.",
+  "faqAnswer7ID_MY": "Hoa hồng sẽ được chuyển thẳng vào tài khoản của bạn trong vòng 15 ngày kể từ ngày 10 hàng tháng khi mà hoa hồng được chốt.\n     Số tiền hoa hồng sẽ được tính theo số conversion trong phạm vi 45 ngày kể từ ngày conversion được công nhận.\n     Sau khi chốt hoa hồng, một khi số tiền hoa hồng của bạn đạt mức tối thiểu để chi trả là {{param}} MYR cho Publisher Malaysia hoặc 500 MYR cho Publisher quốc tế, hoa hồng sẽ được tự động chuyển khoản đến tài khoản của bản mà không yêu cầu hóa đơn.\n     Phí chuyển khoản về cơ bản là miễn phí nhưng sẽ mất 50 MYR khi chuyển khoản cho tài khoản quốc tế với số tiền dưới 1000 MYR.",
   "faqAnswer7ID_SG": "Hoa hồng sẽ được chuyển thẳng vào tài khoản của bạn vào ngày 15 trong tháng, nếu ngày 15 rơi vào cuối tuần hoặc ngày lễ thì tiền sẽ được chuyển khoản vào ngày kế tiếp.\n     Số tiền hoa hồng sẽ được tính theo số conversion trong phạm vi 45 ngày kể từ ngày conversion được công nhận.\n     Số tiền tối thiểu cho việc thanh toán là {{param}} SGD.",
   "faqQuestion8ID": "Làm thế nào để liên hệ với ACCESSTRADE?",
   "faqAnswer8ID_ID": "Bạn có thể gửi mail đến địa chỉ: {{param}}\n     Bạn cũng có thể chat với chúng tôi thông qua trang quản lý dành cho publisher, chúng tôi sẽ phản hồi trực tiếp ngay cho bạn vào thời gian từ 9h00 đến 18h00 các ngày trong tuần.",
