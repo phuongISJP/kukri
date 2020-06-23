@@ -11,7 +11,7 @@ import { DetailsComponent } from "./details/details.component";
 export class CampaignSettingComponent implements OnInit {
 
     countries: Country[] = [];
-    componentRef: CampaignSettingBaseComponent;
+    componentReference: CampaignSettingBaseComponent;
     selectedCountryCode: string = 'ID';
 
     isDetailsPage: boolean = true;
@@ -36,22 +36,22 @@ export class CampaignSettingComponent implements OnInit {
     }
 
     selectCountryTab( countryCode: string ) {
-        this.componentRef.selectedCountryCode = countryCode;
-        this.componentRef.setContents();
+        this.componentReference.selectedCountryCode = countryCode;
+        this.componentReference.setContents();
     }
 
     get getSelectedCountryCode() {
-        if ( this.componentRef && this.componentRef.selectedCountryCode ) {
-            this.selectedCountryCode = this.componentRef.selectedCountryCode;
+        if ( this.componentReference && this.componentReference.selectedCountryCode ) {
+            this.selectedCountryCode = this.componentReference.selectedCountryCode;
         } else {
-            this.componentRef.selectedCountryCode = this.selectedCountryCode;
+            this.componentReference.selectedCountryCode = this.selectedCountryCode;
         }
 
         return this.selectedCountryCode
     }
 
     onActivate( componentRef ) {
-        this.componentRef = componentRef;
-        this.isDetailsPage = this.componentRef instanceof DetailsComponent;
+        this.componentReference = componentRef;
+        this.isDetailsPage = this.componentReference instanceof DetailsComponent;
     }
 }
