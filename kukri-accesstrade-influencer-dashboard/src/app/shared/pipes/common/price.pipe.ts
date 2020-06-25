@@ -16,14 +16,17 @@ export class PricePipe implements PipeTransform {
         VN: '.',
     }
 
-    transform( amount: number, countryCode: string, customerType: string ): string {
+    transform( amount: number, countryCode: string, customerType: string, excludeZeroAmount: boolean = false ): string {
         const currency = availableCurrencies.find( item => item.name === countryCode ).value;
-        return `${this.formatCustomerType( customerType )}${currency}${this.formatAmount( amount, countryCode )}`;
+        return `${this.formatCustomerType( customerType )}${this.formatAmount( amount, countryCode, currency, excludeZeroAmount )}`;
     }
 
-    formatAmount( amount: number, countryCode: string ): string {
+    formatAmount( amount: number, countryCode: string, currency: string, excludeZeroAmount: boolean ): string {
+        if ( !amount && excludeZeroAmount ) {
+            return '';
+        }
         const roundedAmount: string = this.roundAmount( amount, countryCode );
-        return roundedAmount.replace( /\B(?=(\d{3})+(?!\d))/g, this.numberSeparators[countryCode] );
+        return `${currency}${roundedAmount.replace( /\B(?=(\d{3})+(?!\d))/g, this.numberSeparators[countryCode] )}`;
     }
 
     roundAmount( amount: number, countryCode: string ): string {
