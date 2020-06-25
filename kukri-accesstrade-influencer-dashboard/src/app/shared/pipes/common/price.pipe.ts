@@ -18,15 +18,12 @@ export class PricePipe implements PipeTransform {
 
     transform( amount: number, countryCode: string, customerType: string ): string {
         const currency = availableCurrencies.find( item => item.name === countryCode ).value;
-        return `${this.formatCustomerType( customerType )}${this.formatAmount( amount, countryCode, currency )}`;
+        return `${this.formatCustomerType( customerType )}${currency}${this.formatAmount( amount, countryCode )}`;
     }
 
-    formatAmount( amount: number, countryCode: string, currency: string ): string {
-        if ( !amount ) {
-            return '';
-        }
+    formatAmount( amount: number, countryCode: string ): string {
         const roundedAmount: string = this.roundAmount( amount, countryCode );
-        return `${currency}${roundedAmount.replace( /\B(?=(\d{3})+(?!\d))/g, this.numberSeparators[countryCode] )}`;
+        return roundedAmount.replace( /\B(?=(\d{3})+(?!\d))/g, this.numberSeparators[countryCode] );
     }
 
     roundAmount( amount: number, countryCode: string ): string {
