@@ -26,7 +26,7 @@
 				</table>
 				<h5 *ngIf="productDetails.price" class="mb-0">{{productDetails.price | price:productDetails.countryCode}}</h5>
 				<div *ngFor="let reward of productDetails.rewards">
-					<h5 *ngIf="reward.rate || reward.price" class="text-danger">{{reward.price | price:productDetails.countryCode:reward.customerType}}
+					<h5 *ngIf="reward.rate || reward.price" class="text-danger">{{reward.price | price:productDetails.countryCode:reward.customerType:true}}
 						<span *ngIf="reward.rate"> Reward ({{reward.rate | percent}})</span>
 					</h5>
 				</div>
