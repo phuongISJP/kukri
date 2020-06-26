@@ -111,4 +111,6 @@ div.product-detail:nth-child(even) {
 
 .product-image-container .product-detail-img {
     max-height: 145px;
+    width: auto;
+    max-width: 100%;
 }
