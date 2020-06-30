@@ -69,7 +69,18 @@ export class ReportService {
         const dateTime = this.momentService.addMonthsWithTimezone( date, zoneId, numberOfMonths );
         return this.encodeURIComponent( dateTime.format() );
     }
- 
+
+     /**
+     * Returns formatted dateTime parameter.
+     * @param {string} date - the raw utc date.
+     * @param {string} zoneId of publisher's country.
+     * @return encoded formatted dateTime parameter with timezone
+     */
+    createFormattedDateTime( date: string, zoneId: string) {
+        const dateTime = this.momentService.getFormattedUTCDateWithZoneId( date,'YYYY-MM-DDTHH:mm:ss', zoneId );
+        return this.encodeURIComponent( dateTime );
+    }
+
     /**
      * Returns encoded string.
      * @param {string} str - the string to encode
@@ -87,8 +98,12 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/payment/paid?${parameters.join( apiParamSeparator )}` );
     }
 
-    getRewardDetail( transactionId: string, siteId: string ): Observable<ConversionReport> {
-        let parameters: string[] = [`transactionId=${transactionId}`, `siteId=${siteId}`];
+    getRewardDetail( transactionId: string, status: string, conversionTime:string, siteId:string , zoneId: string ): Observable<ConversionReport> {
+        let parameters: string[] = [
+            `transactionId=${transactionId}`,
+            `status=${status}`,
+            `conversionTime=${this.createFormattedDateTime( conversionTime, zoneId )}`,
+            `siteId=${siteId}`];
         return this.apiService.getData( `/v1/publishers/me/reports/reward/detail?${parameters.join( apiParamSeparator )}` );
     }
 }

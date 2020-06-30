@@ -69,7 +69,7 @@
                         <tbody style="overflow-x: auto;">
                             <ng-container *ngFor="let product of conversionReport.products">
                                 <tr>
-                                    <td class="text-left" [ngClass]="product.status | rewardColorPipe">
+                                    <td class="text-left" [ngClass]="conversionReport.status | rewardColorPipe">
                                         {{product.reward | price:countryCode:''}} </td>
                                     <td class="text-left">{{product.unitPrice | price:countryCode:''}}</td>
                                     <td class="text-left">{{product.quantity}}</td>

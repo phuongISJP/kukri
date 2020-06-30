@@ -27,9 +27,9 @@ export const ReportsRoutes: Routes = [
                             pathMatch: 'full'
                        },
                        {
-                            path: 'reward-detail/:transactionId',
+                            path: 'reward-detail',
                             component: RewardDetailComponent,
-                            pathMatch: 'full'
+                            pathMatch: 'prefix'
                        }
                    ]
     }

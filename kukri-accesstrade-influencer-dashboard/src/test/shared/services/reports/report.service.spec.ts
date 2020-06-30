@@ -19,6 +19,9 @@ export class MockLocalizationService {
 }
 
 export class MockMomentService {
+    getFormattedDateWithZoneId( date: string, format: string, zoneId: string ): string {
+        return null;
+    }
 }
 
 describe( 'ReportService Test', () => {
@@ -40,19 +43,43 @@ describe( 'ReportService Test', () => {
         underTest = reportService;
     } ) );
 
+    it( 'Method createFormattedDateTime SHOULD return correct dateTime WHEN called', () => {
+        // given
+        const date = '2019-12-06T12:45:09';
+        const format = 'YYYY-MM-DDTHH:mm:ss';
+        const zoneId = 'Asia/Jakarta';
+        const formattedDate = '2019-12-06 20:45:09';
+        const expected = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
+        spyOn( mockMomentService, 'getFormattedDateWithZoneId' ).and.returnValue( formattedDate );
+        spyOn( underTest, 'encodeURIComponent' ).and.returnValue( expected );
+
+        // when
+        const actual = underTest.createFormattedDateTime( date, zoneId );
+
+        // then
+        Assert.assertSame( expected, actual );
+        expect( mockMomentService.getFormattedDateWithZoneId ).toHaveBeenCalledWith( date, format, zoneId );
+        expect( underTest.encodeURIComponent ).toHaveBeenCalledWith( formattedDate );
+    } );
+
     it( 'Method getRewardDetail SHOULD return correct reward detail report WHEN called', () => {
         // given
-        const url: string = '/v1/publishers/me/reports/reward/detail?transactionId=transactionId123&siteId=456';
+        const expectedUrl: string = '/v1/publishers/me/reports/reward/detail?transactionId=transactionId123&status=PENDING&conversionTime=2019-12-06T20:45:09&siteId=60';
         const transactionId: string = 'transactionId123';
-        const siteId: string = '456';
+        const status: string = 'PENDING';
+        const conversionTime = '2019-12-06T20:45:09';
+        const siteId = '60';
+        const zoneId = 'Asia/Jakarta';
         const expected: ConversionReport = new ConversionReport();
+        spyOn( underTest, 'createFormattedDateTime' ).and.returnValue( conversionTime );
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.getRewardDetail( transactionId, siteId );
+        const actual = underTest.getRewardDetail( transactionId, status, conversionTime, siteId, zoneId );
 
         // then
-        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+        expect( underTest.createFormattedDateTime ).toHaveBeenCalledWith( conversionTime, zoneId );
+        expect( mockApiService.getData ).toHaveBeenCalledWith( expectedUrl );
         actual.subscribe( value => {
             Assert.assertSame( expected, value );
         } );

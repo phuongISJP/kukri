@@ -10,11 +10,11 @@ import {
 } from '../../../../app';
 
 export class MockActivatedRoute {
-    params: Observable<Params> = null;
 };
 
 export class MockCountryService {
     getCountryCode(): string { return null; }
+    getZoneId(): Observable<string> { return null; }
 }
 
 export class MockReportService {
@@ -24,8 +24,8 @@ export class MockReportService {
 }
 
 export class MockSiteService {
-    getCurrentSiteId(): string { return ''; }
-}
+    getCurrentSiteId(): string { return null };
+};
 
 describe( "RewardDetailComponent", () => {
     let underTest: RewardDetailComponent;
@@ -35,10 +35,6 @@ describe( "RewardDetailComponent", () => {
     const mockSiteService: MockSiteService = new MockSiteService();
 
     beforeEach( () => {
-        mockActivatedRoute = {
-            'params': Observable.from( [{ 'transactionId': '123456' }] )
-        };
-
         TestBed.configureTestingModule( {
             providers: [
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
@@ -53,30 +49,53 @@ describe( "RewardDetailComponent", () => {
         ( route: ActivatedRoute,
             countryService: CountryService,
             reportService: ReportService,
-            siteService: SiteService, ) => {
+            siteService: SiteService ) => {
             underTest = new RewardDetailComponent( route, countryService, reportService, siteService );
         } )
     );
 
-    it( 'Method ngOnInit SHOULD set correct reward detail WHEN called', () => {
+    it( 'Method ngOnInit SHOULD set correct data WHEN called', () => {
         // given
-        const expectedTransactionId = '123456';
         const expectedCountryCode = 'ID';
-        const expectedSiteId = '2';
-        const expectedRewardDetail = new ConversionReport();
+        const expectedZonedId: string = 'Asia/Kuala_Lumpur';
 
         spyOn( mockCountryService, 'getCountryCode' ).and.returnValue( expectedCountryCode );
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteId );
-        spyOn( mockReportService, 'getRewardDetail' ).and.returnValue( Observable.of( expectedRewardDetail ) );
+        spyOn( mockCountryService, 'getZoneId' ).and.returnValue( Observable.of( expectedZonedId ) );
+        spyOn( underTest, 'loadRewardDetail' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.countryCode ).toEqual( expectedCountryCode );
+        expect( underTest.zoneId ).toEqual( expectedZonedId );
+        expect( underTest.loadRewardDetail ).toHaveBeenCalled();
+    } );
+
+    it( 'Method loadRewardDetail SHOULD set correct reward detail WHEN called', () => {
+        // given
+        const zonedId: string = 'Asia/Kuala_Lumpur';
+        underTest.zoneId = zonedId;
+        const param = 'param';
+        const siteId = '2';
+        const expectedRewardDetail = new ConversionReport();
+
+        spyOn( underTest, 'getParameter' ).and.returnValue( param );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
+        spyOn( mockReportService, 'getRewardDetail' ).and.returnValue( Observable.of( expectedRewardDetail ) );
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
+
+        // when
+        underTest.loadRewardDetail();
+
+        // then
         expect( underTest.conversionReport ).toEqual( expectedRewardDetail );
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect( underTest.getParameter ).toHaveBeenCalled();
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( mockReportService.getRewardDetail ).toHaveBeenCalledWith( expectedTransactionId, expectedSiteId );
+        expect( mockReportService.getRewardDetail ).toHaveBeenCalledWith( param, param, param, siteId, zonedId );
     } );
 
 } );

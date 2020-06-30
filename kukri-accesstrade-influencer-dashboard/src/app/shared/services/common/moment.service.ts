@@ -392,4 +392,16 @@ export class MomentService {
         }
         return months;
     }
+
+   /**
+    * Returns the formatted date by given the zoneId and given format.
+     * Get for date by given the zone ID and given format.
+     * @param {date} the given utc date.
+     * @param {format} the given utc date format.
+     * @param {zoneId} the given zoneId.
+     * @return The formatted date by given the zoneId and given format
+     */
+    getFormattedUTCDateWithZoneId( date: string, format: string, zoneId: string ): string{
+        return moment( moment.tz( date, format, 'utc' ) ).tz( zoneId ).format();
+    }
 }

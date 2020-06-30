@@ -86,6 +86,18 @@ describe("RewardReportComponent", () => {
         expect ( underTest.hideLoader ).toHaveBeenCalled();
     });
 
+    it( 'Method getRewardDetailUrl SHOULD return correct URL WHEN call', () => {
+        // given
+        const rewardReport = new RewardReport( "2020-03-04T16:10:00", "1974921208", "35.00", "PENDING" );
+        const expectedUrl = '/#/dashboard/reports/reward-detail?transactionId=1974921208&status=PENDING&conversionTime=2020-03-04T16:10:00';
+
+        // when
+        const actual = underTest.getRewardDetailUrl( rewardReport );
+
+        // then
+        expect( actual).toEqual( expectedUrl );
+    } );
+
     function initRewardReport(): RewardReport[] {
         const rewardRaw1 = new RewardReport("2020-03-04T16:10:00+0000", "25342VAI", "35.00", "PENDING");
         const rewardRaw2 = new RewardReport("2020-03-04T16:10:00+0000", "25342VAI1", "40.00", "APPROVED");

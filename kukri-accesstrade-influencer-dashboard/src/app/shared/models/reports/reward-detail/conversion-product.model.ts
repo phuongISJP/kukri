@@ -5,5 +5,4 @@ export class ConversionProduct {
     public unitPrice: number;
     public reward: number;
     public categoryId: string;
-    public status: string;
 }

@@ -11,7 +11,7 @@ import {
     CountryService,
     ReportService
 } from '../../../shared/services';
-import { MINIMUM_VALID_YEAR_AND_MONTH } from '../../../shared/constants';
+import { MINIMUM_VALID_YEAR_AND_MONTH, apiParamSeparator } from '../../../shared/constants';
 
 
 @Component( {
@@ -102,5 +102,17 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
 
     get hasNextTime(): boolean {
         return this.getNextTime() <= this.firstDateOfThisMonth;
+    }
+
+    getRewardDetailUrl( rewardReport: RewardReport ): string {
+        let parameters: string[] = [
+            `transactionId=${rewardReport.transactionId}`,
+            `status=${rewardReport.status}`,
+            `conversionTime=${rewardReport.conversionTime}`];
+        return `/#/dashboard/reports/reward-detail?${parameters.join( apiParamSeparator )}`;
+    }
+
+    moveToDetailPage( rewardReport: RewardReport ) {
+        window.location.href = this.getRewardDetailUrl( rewardReport );
     }
 }
