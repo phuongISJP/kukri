@@ -76,7 +76,7 @@ export class ReportService {
      * @param {string} zoneId of publisher's country.
      * @return encoded formatted dateTime parameter with timezone
      */
-    createFormattedDateTime( date: string, zoneId: string) {
+    createFormattedDateTime( date: string, zoneId: string ) {
         const dateTime = this.momentService.getFormattedUTCDateWithZoneId( date,'YYYY-MM-DDTHH:mm:ss', zoneId );
         return this.encodeURIComponent( dateTime );
     }
