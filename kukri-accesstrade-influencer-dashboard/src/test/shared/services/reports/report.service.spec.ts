@@ -19,7 +19,7 @@ export class MockLocalizationService {
 }
 
 export class MockMomentService {
-    getFormattedDateWithZoneId( date: string, format: string, zoneId: string ): string {
+    getFormattedUtcDateWithZoneId( date: string, format: string, zoneId: string ): string {
         return null;
     }
 }
@@ -50,7 +50,7 @@ describe( 'ReportService Test', () => {
         const zoneId = 'Asia/Jakarta';
         const formattedDate = '2019-12-06 20:45:09';
         const expected = '2018%2d08%2d01T00%3A00%3A00%2B07%3A00';
-        spyOn( mockMomentService, 'getFormattedDateWithZoneId' ).and.returnValue( formattedDate );
+        spyOn( mockMomentService, 'getFormattedUtcDateWithZoneId' ).and.returnValue( formattedDate );
         spyOn( underTest, 'encodeURIComponent' ).and.returnValue( expected );
 
         // when
@@ -58,7 +58,7 @@ describe( 'ReportService Test', () => {
 
         // then
         Assert.assertSame( expected, actual );
-        expect( mockMomentService.getFormattedDateWithZoneId ).toHaveBeenCalledWith( date, format, zoneId );
+        expect( mockMomentService.getFormattedUtcDateWithZoneId ).toHaveBeenCalledWith( date, format, zoneId );
         expect( underTest.encodeURIComponent ).toHaveBeenCalledWith( formattedDate );
     } );
 

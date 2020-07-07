@@ -401,7 +401,7 @@ export class MomentService {
      * @param {zoneId} the given zoneId.
      * @return The formatted date by given the zoneId and given format
      */
-    getFormattedUTCDateWithZoneId( date: string, format: string, zoneId: string ): string{
+    getFormattedUtcDateWithZoneId( date: string, format: string, zoneId: string ): string{
         return moment( moment.tz( date, format, 'utc' ) ).tz( zoneId ).format();
     }
 }
