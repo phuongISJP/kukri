@@ -393,8 +393,8 @@ export class MomentService {
         return months;
     }
 
-   /**
-    * Returns the formatted date by given the zoneId and given format.
+    /**
+     * Returns the formatted date by given the zoneId and given format.
      * Get for date by given the zone ID and given format.
      * @param {date} the given utc date.
      * @param {format} the given utc date format.
