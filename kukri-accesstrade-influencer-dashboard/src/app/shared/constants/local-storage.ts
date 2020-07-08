@@ -8,4 +8,5 @@ export module localStorageName {
     export const currentSiteId: string = 'currentSiteId';
     export const isAppRunning: string = 'isAppRunning';
     export const countryCode: string = 'countryCode';
+    export const pageTime: string = 'pageTime';
 };

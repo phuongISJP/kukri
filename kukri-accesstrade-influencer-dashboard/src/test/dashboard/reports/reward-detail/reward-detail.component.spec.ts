@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { ActivatedRoute, Params } from '@angular/router';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { Observable, of } from 'rxjs';
 import {
     ConversionReport,
@@ -15,13 +15,16 @@ export class MockActivatedRoute {
 export class MockCountryService {
     getCountryCode(): string { return null; }
     getZoneId(): Observable<string> { return null; }
-}
+};
 
 export class MockReportService {
     getRewardDetail(): Observable<ConversionReport> {
         return null;
     }
-}
+};
+
+export class MockRouter{
+};
 
 export class MockSiteService {
     getCurrentSiteId(): string { return null };
@@ -32,6 +35,7 @@ describe( "RewardDetailComponent", () => {
     let mockActivatedRoute: MockActivatedRoute = new MockActivatedRoute();
     const mockCountryService: MockCountryService = new MockCountryService();
     const mockReportService: MockReportService = new MockReportService();
+    const mockRouter: MockRouter = new MockRouter();
     const mockSiteService: MockSiteService = new MockSiteService();
 
     beforeEach( () => {
@@ -40,17 +44,19 @@ describe( "RewardDetailComponent", () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: ReportService, useValue: mockReportService },
+                { provide: Router, useValue: mockRouter },
                 { provide: SiteService, useValue: mockSiteService }
             ]
         } );
     } );
 
-    beforeEach( inject( [ActivatedRoute, CountryService, ReportService, SiteService],
+    beforeEach( inject( [ActivatedRoute, CountryService, ReportService, Router, SiteService],
         ( route: ActivatedRoute,
             countryService: CountryService,
             reportService: ReportService,
+            router: Router,
             siteService: SiteService ) => {
-            underTest = new RewardDetailComponent( route, countryService, reportService, siteService );
+            underTest = new RewardDetailComponent( route, countryService, reportService, router, siteService );
         } )
     );
 
@@ -72,7 +78,33 @@ describe( "RewardDetailComponent", () => {
         expect( underTest.loadRewardDetail ).toHaveBeenCalled();
     } );
 
-    it( 'Method loadRewardDetail SHOULD set correct reward detail WHEN called', () => {
+    it( 'Method loadRewardDetail SHOULD set correct reward detail WHEN not occurred error', () => {
+        // given
+        const zonedId: string = 'Asia/Kuala_Lumpur';
+        underTest.zoneId = zonedId;
+        const param = 'param';
+        const siteId = '2';
+
+        spyOn( underTest, 'getParameter' ).and.returnValue( param );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
+        spyOn( mockReportService, 'getRewardDetail' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( underTest, 'navigatePageNotFound' ).and.stub();
+
+        // when
+        underTest.loadRewardDetail();
+
+        // then
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect( underTest.getParameter ).toHaveBeenCalled();
+        expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
+        expect( mockReportService.getRewardDetail ).toHaveBeenCalledWith( param, param, param, siteId, zonedId );
+        expect( underTest.navigatePageNotFound ).toHaveBeenCalled();
+    } );
+
+    it( 'Method loadRewardDetail SHOULD call navigatePageNotFound WHEN occurred error', () => {
         // given
         const zonedId: string = 'Asia/Kuala_Lumpur';
         underTest.zoneId = zonedId;

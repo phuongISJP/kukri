@@ -3,7 +3,7 @@ import { BaseComponent } from '../../../shared/components';
 import { slideInOutAnimation } from 'src/app/shared/animations';
 import { ConversionReport, RewardReport } from '../../../shared/models';
 import { CountryService, ReportService, SiteService } from '../../../shared/services';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component( {
     selector: 'app-reward-detail',
@@ -22,6 +22,7 @@ export class RewardDetailComponent extends BaseComponent {
         private route: ActivatedRoute,
         private countryService: CountryService,
         private reportService: ReportService,
+        private router: Router,
         private siteService: SiteService ) {
         super();
     }
@@ -44,10 +45,17 @@ export class RewardDetailComponent extends BaseComponent {
             ( conversionReport: ConversionReport ) => {
                 this.conversionReport = conversionReport;
                 this.hideLoader();
-            } );
+            }, error => {
+                this.hideLoader();
+                this.navigatePageNotFound();
+            });
     }
 
     getParameter( parameterName: string ): string {
         return this.route.snapshot.queryParams[parameterName];
+    }
+
+    navigatePageNotFound() {
+        this.router.navigate( ['/dashboard/404'] );
     }
 }
