@@ -1,14 +1,15 @@
 import { 
+    CampaignReportConditions,
     Checkbox,
+    ConversionReportConditions,
     Country,
+    GoogleTableOptions,
     Item,
     ItemGroup,
-    ReportConditions,
-    GoogleTableOptions,
-    Report,
     PopupConfiguration,
-    ConversionReportConditions,
-    CampaignReportConditions
+    Report,
+    ReportConditions,
+    SiteReportConditions
 } from '../../shared/models';
 import {
     campaignElementId,
@@ -455,6 +456,18 @@ export class BaseReportComponent<M, C extends ReportConditions> {
                     this.setDownloadFailPopupConfiguration( error );
                 }
                 );
+        } else if ( isConfirmed && this.conditions instanceof SiteReportConditions ) {
+            this.isShowDownloadConfirmationPopup = false;
+            this.reportService.requestSiteReportForAsyncExport( this.conditions, this.findZoneId() )
+                .subscribe(
+                    success => {
+                        this.isLoading = false;
+                        this.setDownloadProcessInformationPopConfiguration();
+                    },
+                    error =>{
+                        this.isLoading = false;
+                        this.setDownloadFailPopupConfiguration( error );
+                    });
         } else {
             this.isLoading = false;
             this.isShowDownloadConfirmationPopup = false;

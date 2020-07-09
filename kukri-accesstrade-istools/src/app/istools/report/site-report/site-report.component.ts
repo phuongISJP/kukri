@@ -81,25 +81,31 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
     showReport() {
         this.isLoading = true;
         this.isFailed = false;
-        this.conditions = Object.assign( this.conditions, {
-            selectedCountryCode: this.selectedCountryCode,
-            selectedStatuses: this.checkboxFilterPipe.transform( this.conversionStatuses ),
-            selectedPublishers: this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator ),
-            selectedSites: this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator ),
-            selectedSiteTypes: this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator ),
-            selectedSiteCategories: this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator ),
-            selectedMerchants: this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator ),
-            selectedCampaigns: this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator ),
-            selectedCampaignTypes: this.checkboxFilterPipe.transform( this.campaignTypes ),
-            selectedCampaignCategories: this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator ),
-            selectedCampaignStatuses: this.checkboxFilterPipe.transform( this.campaignStatuses )
-        });
+        this.prepareReportConditions();
+        this.setTableColumnNames();
+        this.loadReportItems( this.reportService.getSiteReport( this.conditions, this.findZoneId() ), this.doNext );
+    }
+
+    prepareReportConditions() {
+        this.conditions.selectedCountryCode = this.selectedCountryCode;
+        this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
+        this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
+        this.conditions.selectedSiteTypes = this.itemValuesPipe.transform( this.selectedSiteTypes, apiParamValueSeparator );
+        this.conditions.selectedSiteCategories = this.itemValuesPipe.transform( this.selectedSiteCategories, apiParamValueSeparator );
+        this.conditions.selectedMerchants = this.itemValuesPipe.transform( this.selectedMerchantNames, apiParamValueSeparator );
+        this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
+        this.conditions.selectedCampaignTypes = this.checkboxFilterPipe.transform( this.campaignTypes );
+        this.conditions.selectedCampaignCategories = this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator );
+        this.conditions.selectedCampaignStatuses = this.checkboxFilterPipe.transform( this.campaignStatuses );
+        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
+    }
+
+    setTableColumnNames() {
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.tableColumnNames = reportHeaderByConversionDate;
         } else {
             this.tableColumnNames = reportHeaderByConfirmationDate;
         }
-        this.loadReportItems( this.reportService.getSiteReport( this.conditions, this.findZoneId() ), this.doNext );
     }
 
     exportReportToCSV(): void {
@@ -129,5 +135,10 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
     doNext = () => {
         this.concatenatePublisherName();
         this.drawTable();
+    }
+
+    downloadReport() {
+        this.prepareReportConditions();
+        this.showDownloadConfirmationPopup( this.conditions );
     }
 }

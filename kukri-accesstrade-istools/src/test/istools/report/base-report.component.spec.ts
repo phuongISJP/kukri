@@ -2,25 +2,26 @@ import { inject, TestBed } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs';
 import {
     BaseReportComponent,
+    CampaignReportConditions,
     CampaignService,
     CategoryService,
     CheckboxService,
+    ConversionReportConditions,
     CountryService,
+    EmailService,
     FileService,
     GoogleChartsService,
     Item,
     ItemGroup,
     LocalizationService,
     MerchantAccountService,
+    PopupConfiguration,
     PublisherAccountService,
     PublisherAgencyService,
-    ReportService,
-    SiteService,
-    EmailService,
     ReportConditions,
-    PopupConfiguration,
-    ConversionReportConditions,
-    CampaignReportConditions
+    ReportService,
+    SiteReportConditions,
+    SiteService
 } from '../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 
@@ -56,6 +57,9 @@ class MockReportService {
         staffId: string, zoneId: string ): Observable<any> { return null };
 
     requestCampaignReportForAsyncExport( conditions: CampaignReportConditions, zoneId: string ):
+        Observable<any> { return null };
+
+    requestSiteReportForAsyncExport( conditions: SiteReportConditions, zoneId: string ):
         Observable<any> { return null };
 };
 
@@ -319,7 +323,7 @@ describe( 'CampaignReportComponent Test', () => {
         expect( mockReportService.requestCampaignReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
     });
 
-    it( "Method confirmDownloadProcess SHOULD should show download fail configuration popup WHEN condition is CampaignReportCondition and error occured", () => {
+    it( "Method confirmDownloadProcess SHOULD show download fail configuration popup WHEN condition is CampaignReportCondition and error occured", () => {
         // given
         const conditions = createCampaignReportConditions();
         const isConfirmed = true;
@@ -338,6 +342,48 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
         expect( underTest.findZoneId ).toHaveBeenCalled();
         expect( mockReportService.requestCampaignReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
+    });
+
+    it( "Method confirmDownloadProcess SHOULD set correct site data and correct popup configuration WHEN condition is SiteReportConditions and no error occured", () => {
+        // given
+        const conditions = createSiteReportConditions();
+        const isConfirmed = true;
+        const zoneId = 'Asia/Jakarta';
+        const result = 'OK';
+        spyOn( mockReportService, 'requestSiteReportForAsyncExport' ).and.returnValue( of( result ) );
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
+        spyOn( underTest, 'setDownloadProcessInformationPopConfiguration' ).and.stub();
+
+        // when
+        underTest.confirmDownloadProcess( isConfirmed );
+
+        // then
+        expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.setDownloadProcessInformationPopConfiguration ).toHaveBeenCalled();
+        expect( underTest.findZoneId ).toHaveBeenCalled();
+        expect( mockReportService.requestSiteReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
+    });
+
+    it( "Method confirmDownloadProcess SHOULD show download fail configuration popup WHEN condition is SiteReportCondition and error occured", () => {
+        // given
+        const conditions = createSiteReportConditions();
+        const isConfirmed = true;
+        const zoneId = 'Asia/Jakarta';
+        let error = new Error();
+        spyOn( mockReportService, 'requestSiteReportForAsyncExport' ).and.returnValue( throwError( error ) );
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
+        spyOn( underTest, 'setDownloadFailPopupConfiguration' ).and.stub();
+
+        // when
+        underTest.confirmDownloadProcess( isConfirmed );
+
+        // then
+        expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.setDownloadFailPopupConfiguration ).toHaveBeenCalled();
+        expect( underTest.findZoneId ).toHaveBeenCalled();
+        expect( mockReportService.requestSiteReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
     });
 
     it( "Method showDownloadConfirmationPopup SHOULD set correct download confirmation popup WHEN valid email exists", () => {
@@ -483,6 +529,12 @@ describe( 'CampaignReportComponent Test', () => {
 
     function createCampaignReportConditions(): CampaignReportConditions {
         const conditions = new CampaignReportConditions( '2018-01-01', '2018-01-01' );
+        underTest.conditions = conditions;
+        return conditions;
+    }
+
+    function createSiteReportConditions(): SiteReportConditions {
+        const conditions = new SiteReportConditions( '2018-01-01', '2018-01-01' );
         underTest.conditions = conditions;
         return conditions;
     }

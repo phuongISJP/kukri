@@ -5,17 +5,18 @@ import { DatePipe } from '@angular/common';
 import {
     CampaignReport,
     CampaignReportConditions,
+    CampaignReportConditionsForDownload,
     Checkbox,
     ConversionReport,
     ConversionReportConditions,
-    CampaignReportConditionsForDownload,
     ConversionReportConditionsForDownload,
     DailyReport,
     DailyReportConditions,
+    PublisherOnboardingEmailReport,
+    PublisherOnboardingEmailReportConditions,
     SiteReport,
     SiteReportConditions,
-    PublisherOnboardingEmailReport,
-    PublisherOnboardingEmailReportConditions
+    SiteReportConditionsForDownload
 } from '../../models';
 import { apiParamSeparator, apiParamValueSeparator, EmailType } from '../../constants';
 import { MomentService } from "../common/moment.service";
@@ -852,5 +853,37 @@ export class ReportService {
         campaignReportConditionsForDownload.countryCode = conditions.selectedCountryCode;
 
         return this.apiService.putDataAndExtractResult( '/v1/staff/reports/campaign/async-export', campaignReportConditionsForDownload );
+    }
+
+    /**
+     * Sends site report to Gurkha API for downloading process.
+     * @param {SiteReportConditions} conditions - the report search condition
+     * @param {zoneId} zoneId - zoneId of the country
+     * @return Observable<any>
+     */
+    requestSiteReportForAsyncExport( conditions: SiteReportConditions, zoneId: string ): Observable<any> {
+
+        const siteReportConditionsForDownload: SiteReportConditionsForDownload =
+            new SiteReportConditionsForDownload( this.changeDateFormatFor( conditions.fromDate, zoneId, 0 ), this.changeDateFormatFor( conditions.toDate, zoneId, 1 ) );
+
+        siteReportConditionsForDownload.countryCode = conditions.selectedCountryCode;
+        siteReportConditionsForDownload.periodBase = conditions.selectedPeriodBase;
+
+        siteReportConditionsForDownload.publisherIds = this.createPublisherIds( conditions.publisherIds, conditions.selectedPublishers );
+        siteReportConditionsForDownload.siteIds = this.createSiteIds( conditions.siteIds, conditions.selectedSites );
+        siteReportConditionsForDownload.siteTypes = this.createSiteTypes( conditions.selectedSiteTypes );
+        siteReportConditionsForDownload.siteCategories = this.createSiteCategories( conditions.selectedSiteCategories );
+
+        siteReportConditionsForDownload.merchantIds = this.createMerchantIds( conditions.merchantIds, conditions.selectedMerchants );
+        siteReportConditionsForDownload.campaignIds = this.createCampaignIds( conditions.campaignIds, conditions.selectedCampaigns );
+        siteReportConditionsForDownload.campaignTypes = this.createSelectedCampaignTypes( conditions.selectedCampaignTypes );
+        siteReportConditionsForDownload.campaignCategories = this.createCampaignCategories( conditions.selectedCampaignCategories );
+
+        siteReportConditionsForDownload.campaignStatuses = this.createSelectedCampaignStatuses( conditions.selectedCampaignStatuses );
+        siteReportConditionsForDownload.conversionStatuses = this.createSelectedStatuses( conditions.selectedStatuses );
+
+        siteReportConditionsForDownload.publisherAgencyId = this.createSelectedPublisherAgencyId( conditions.publisherAgencyId );
+
+        return this.apiService.putDataAndExtractResult( '/v1/staff/reports/site/async-export', siteReportConditionsForDownload );
     }
 }
