@@ -37,6 +37,7 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
     firstCampaignAffiliationPopupConfiguration: PopupConfiguration;
     isfirstCampaignAffiliationPopupAllowed: boolean;
     isFirstCampaign: boolean = false;
+    isQuickLinkAvailable: boolean = false;
 
     constructor( private campaignService: CampaignService, private siteService: SiteService,
             protected localStorageService: LocalStorageService, 
@@ -60,7 +61,7 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
                 this.removeCategoryRewardWithoutName();
                 this.setCurrency();
                 this.isLoading = false;
-                if ( campaign.affiliationStatus == affiliationStatus.approved ) {
+                if ( campaign.affiliationStatus == affiliationStatus.approved && this.isQuickLinkAvailable ) {
                     this.isLoading = true;
                     this.creativeService.getQuickLink( this.siteService.getCurrentSiteId(), this.campaignId )
                         .subscribe(( quickLink: QuickLink ) => {
