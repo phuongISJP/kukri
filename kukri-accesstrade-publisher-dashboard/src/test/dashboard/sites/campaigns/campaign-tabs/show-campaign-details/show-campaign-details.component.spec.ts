@@ -133,7 +133,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.applicationConfirmationPopupConfiguration ).not.toBeNull();
     } );
 
-    it( 'Method ngOnInit SHOULD set quick link url WHEN campaign status is approved and quickLine is active', () => {
+    it( 'Method ngOnInit SHOULD set quick link url WHEN campaign status is approved and quickLink is active', () => {
         // given
         const siteId = 101;
         const campaignId = '102';
@@ -179,7 +179,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.quickLinkUrl ).toBeUndefined();
     } );
     
-    it( 'Method ngOnInit SHOULD not set quick link url WHEN campaign status is approved and quickLine is not active', () => {
+    it( 'Method ngOnInit SHOULD not set quick link url WHEN campaign status is approved and quickLink is not active', () => {
         // given
         const siteId = 101;
         const campaignId = '102';
