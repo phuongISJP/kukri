@@ -245,6 +245,7 @@ describe( 'Test RefereeReportComponent: ', () => {
         spyOn( underTest, 'setReportTableColumnNames' ).and.stub();
         spyOn( underTest, 'saveConditions' ).and.stub();
         spyOn( underTest, 'drawTable' ).and.stub();
+        spyOn( underTest, 'initializeData' ).and.stub();
 
         // when
         underTest.showReport();
@@ -261,6 +262,7 @@ describe( 'Test RefereeReportComponent: ', () => {
         expect( underTest.setReportTableColumnNames ).toHaveBeenCalled();
         expect( underTest.saveConditions ).toHaveBeenCalledWith( localStorageName.refereeReport );
         expect( underTest.drawTable ).toHaveBeenCalled();
+        expect( underTest.initializeData ).toHaveBeenCalled();
     });
 
     it( 'Method showReport SHOULD not set report and report count and not call some methods WHEN API call is successful and report size is 0', () => {
@@ -272,6 +274,7 @@ describe( 'Test RefereeReportComponent: ', () => {
         const refereeReportDetails: RefereeReportDetails = createRefereeReportDetails( reportItems );
 
         spyOn( mockReportService, 'getRefereeReport' ).and.returnValue( of( refereeReportDetails ) );
+        spyOn( underTest, 'initializeData' ).and.stub();
 
         // when
         underTest.showReport();
@@ -283,6 +286,7 @@ describe( 'Test RefereeReportComponent: ', () => {
         expect ( 0 ).toBe( underTest.totalReward );
 
         expect( mockReportService.getRefereeReport ).toHaveBeenCalledWith( conditions, zoneId );
+        expect( underTest.initializeData ).toHaveBeenCalled();
     });
 
     it( 'Method showReport SHOULD not set report and report count and not call some methods WHEN error occurred and error instance is error', () => {
@@ -397,6 +401,22 @@ describe( 'Test RefereeReportComponent: ', () => {
         expect( mockMomentService.formatDate ).toHaveBeenCalledWith( rangeStartDate );
         expect( mockMomentService.formatDate ).toHaveBeenCalledWith( rangeEndDate );
     });
+
+    it( 'Method initializeData SHOULD set zero to total count WHEN called', () => {
+        // given
+        underTest.totalClicksCount = 1;
+        underTest.totalConversionsCount = 1;
+        underTest.totalReward = 1;
+
+        // when
+        underTest.initializeData( );
+
+        // then
+        expect ( 0 ).toBe( underTest.totalClicksCount );
+        expect ( 0 ).toBe( underTest.totalConversionsCount );
+        expect ( 0 ).toBe( underTest.totalReward );
+    });
+
 
     function createRefereeReportDetails( reportItems: RefereeReport[] ) {
         return new RefereeReportDetails( reportItems, totalClicksCount, totalConversionsCount, totalReward );

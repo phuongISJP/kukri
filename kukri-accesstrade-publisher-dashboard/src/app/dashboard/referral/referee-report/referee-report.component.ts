@@ -126,6 +126,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
         this.reportService.getRefereeReport( this.conditions, this.zoneId ).subscribe(
             (refereeReportDetails: RefereeReportDetails) => {
                 this.report = refereeReportDetails.refereeReportItems;
+                this.initializeData();
                 if ( !refereeReportDetails.refereeReportItems || refereeReportDetails.refereeReportItems.length > 0 ) {
                     this.totalClicksCount = refereeReportDetails.totalClicksCount;
                     this.totalConversionsCount = refereeReportDetails.totalConversionsCount;
@@ -172,5 +173,11 @@ export class RefereeReportComponent extends DateBasedReportComponent {
     onRefereeRegistrationDateRangeSelected( momentRange: any ) {
         this.conditions.refereeRegistrationFromDate = this.momentService.formatDate( momentRange.start );
         this.conditions.refereeRegistrationToDate = this.momentService.formatDate( momentRange.end );
+    }
+
+    initializeData() {
+        this.totalClicksCount = 0;
+        this.totalConversionsCount = 0;
+        this.totalReward = 0;
     }
 }
