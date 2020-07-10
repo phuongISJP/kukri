@@ -4,20 +4,30 @@ import {
     campaignElementId,
     dateMediumFormat,
     hasCampaignChildren,
-    Permissions
+    Permissions,
+    conversionPopupActionsButtonClass,
+    conversionPopupActionsButtonName,
+    conversionPopupTitleOptions,
+    conversionUpdateEmailParamNames,
+    conversionUpdateFailParamNames,
+    defaultPopupActionsButtonName
 } from '../../shared/constants';
 import {
     CampaignService,
     CountryService,
     MomentService,
     MonthlyClosureService,
-    PermissionService
+    PermissionService,
+    LocalizationService,
+    StaffAccountService
 } from '../../shared/services';
 import {
     ClosureTargetMonth,
     Country,
+    PopupConfiguration,
     Item
 } from '../../shared/models';
+import { Observable } from "rxjs";
 
 export class BaseUpdateComponent {
     campaignElementId: string = campaignElementId;
@@ -40,12 +50,30 @@ export class BaseUpdateComponent {
     lastDayOfClosedTargetMonth: string = "";
     selectedCountryCode: string = "";
     today: string = "";
+    email: string = "";
+
+    isShowEmailCheckPopup: boolean = false;
+    isShowConfirmPopup: boolean = false;
+    isShowFailPopup: boolean = false;
+    isShowSuccessPopup: boolean = false;
+
+    emailCheckPopupConfiguration = new PopupConfiguration();
+    confirmPopupConfiguration = new PopupConfiguration();
+    failPopupConfiguration = new PopupConfiguration();
+    successPopupConfiguration = new PopupConfiguration();   
+    
+    staffEmailUrl: string;
+    localizationUpdateEmailMessage: string;
+    localizationUpdateFailMessage: string;
+    updateFailMessage: string;
 
     constructor( protected campaignService: CampaignService,
         protected countryService: CountryService,
         protected momentService: MomentService,
         protected monthlyClosureService: MonthlyClosureService,
-        protected permissionService: PermissionService) {
+        protected permissionService: PermissionService,
+        protected localizationService: LocalizationService,
+        protected staffAccountService: StaffAccountService) {
     }
 
     init(): void {
@@ -123,5 +151,95 @@ export class BaseUpdateComponent {
         this.selectedCampaign = null;
         this.setLastDayOfClosedMonthBySelectedCountry();
         this.loadCampaigns();
+    }
+
+    setFailPopupConfiguration( error: any ) {
+        this.failPopupConfiguration.title = conversionPopupTitleOptions.requestFailedTitle;
+        this.failPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
+        this.failPopupConfiguration.actionConfirmationButtonClass = conversionPopupActionsButtonClass.xsW30;
+        this.failPopupConfiguration.isActionConfirmationButtonLeft = false;
+        this.failPopupConfiguration.message = this.updateFailMessage;
+        const message: { [key: string]: string } = {};
+        message[conversionUpdateFailParamNames.errorCode] = error.status;
+        message[conversionUpdateFailParamNames.errorMessage] = error.errorMessage;
+        return this.localizationService.localizeWithParameters( this.localizationUpdateFailMessage, message ).subscribe(
+            ( localizedString: string ) => {
+                this.isShowFailPopup = true;
+                this.failPopupConfiguration.message = localizedString;
+            }
+        );
+    }
+
+    setConfirmPopupConfiguration( message: Observable<String> ) {
+        this.confirmPopupConfiguration.title = conversionPopupTitleOptions.updateTitle;
+        this.confirmPopupConfiguration.actionConfirmationButtonName = conversionPopupActionsButtonName.confirmation;
+        this.confirmPopupConfiguration.actionCancellationButtonName = conversionPopupActionsButtonName.cancellation;
+        this.confirmPopupConfiguration.actionConfirmationButtonClass = conversionPopupActionsButtonClass.xsW30;
+        this.confirmPopupConfiguration.isActionConfirmationButtonLeft = false;
+        message.subscribe(
+            ( localizedString: string ) => {
+                this.isShowConfirmPopup = true;
+                this.confirmPopupConfiguration.message = localizedString;
+            }
+        );
+    }
+
+    setEmailCheckPopupConfigurationBase() {
+        this.emailCheckPopupConfiguration.title = conversionPopupTitleOptions.updateTitle;
+        this.emailCheckPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
+        this.emailCheckPopupConfiguration.actionConfirmationButtonClass = conversionPopupActionsButtonClass.xsW30;
+        this.emailCheckPopupConfiguration.isActionConfirmationButtonLeft = false;
+        const message: { [key: string]: string } = {};
+        message[conversionUpdateEmailParamNames.updateStaffEmailUrl] = env.istoolsUrl + this.staffEmailUrl;
+        return this.localizationService.localizeWithParameters( this.localizationUpdateEmailMessage, message ).subscribe(
+            ( localizedString: string ) => {
+                this.isShowEmailCheckPopup = true;
+                this.emailCheckPopupConfiguration.message = localizedString;
+            }
+        );
+    }
+
+    setSuccessPopupConfiguration( updateSuccessMessage: string ) {
+        this.successPopupConfiguration.title = conversionPopupTitleOptions.requestAcceptedTitle;
+        this.successPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
+        this.successPopupConfiguration.actionConfirmationButtonClass = conversionPopupActionsButtonClass.xsW30;
+        this.successPopupConfiguration.isActionConfirmationButtonLeft = false;
+        this.successPopupConfiguration.message = updateSuccessMessage;
+        this.isShowSuccessPopup = true;
+    }
+
+    confirmUpdateProcessBase<T>( isConfirmed: boolean, payment: Observable<T>, failPopupConfigurationDoNext ) {
+        if ( isConfirmed ) {
+            this.isShowConfirmPopup = false;
+            payment.subscribe(
+                success => {
+                    failPopupConfigurationDoNext();
+                },
+                ( error: Response ) => {
+                    this.isFailed = true;
+                    this.setFailPopupConfiguration( error );
+                });
+        } else {
+            this.isShowConfirmPopup = false;
+        }
+    }
+
+    updateBase( setConfirmPopupConfigurationDoNext ) {
+        this.staffAccountService.getEmail().subscribe(
+            ( email: string ) => {
+                if ( email ) {
+                    this.email = email;
+                    setConfirmPopupConfigurationDoNext();
+                } else {
+                    this.setEmailCheckPopupConfigurationBase();
+                }
+            },
+            error => {
+                this.isFailed = true;
+            });
+    }
+
+    idsFormatter(): void {
+        this.conditions.ids = this.conditions.ids.split( "\n" ).map(id => id.trim()).filter(id => id).join("\n");
     }
 }
