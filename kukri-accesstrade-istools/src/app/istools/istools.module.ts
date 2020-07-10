@@ -7,6 +7,7 @@ import { ConversionModule } from './conversion/conversion.module';
 
 import { IstoolsComponent } from './istools.component';
 import { IntegrationModule } from "./integration/integration.module";
+import { ReferralModule } from "./referral/referral.module";
 
 @NgModule({
     imports: [
@@ -15,7 +16,8 @@ import { IntegrationModule } from "./integration/integration.module";
         RouterModule,
         PublisherOnboardingEmailModule,
         IntegrationModule,
-        ConversionModule
+        ConversionModule,
+        ReferralModule
     ],
     providers: [],
     declarations: [IstoolsComponent],

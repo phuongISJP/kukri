@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { BaseComponent } from '../../../shared/components';
 import { ConversionReportConditions, RewardReport, Payment } from '../../../shared/models';
 import { CountryService, ReportService, MomentService } from '../../../shared/services';
-import { PAYMENT_DATE_FORMAT } from '../../../shared/constants';
+import { PAYMENT_DATE_FORMAT, apiParamSeparator } from '../../../shared/constants';
 
 @Component( {
     selector: 'app-latest-report',
@@ -55,12 +55,22 @@ export class LatestReportComponent extends BaseComponent implements OnInit {
     }
 
     loadPayments(): void {
-        this.showLoader();
         const toMonth = this.momentService.getMonthToday();
         this.reportService.getPayments( null, toMonth, this.numberOfLatestPayments ).subscribe(
             ( reports: Payment[] ) => {
                 this.payments = reports;
-                this.hideLoader();
             });
+    }
+
+    getRewardDetailUrl( rewardReport: RewardReport ): string {
+        let parameters: string[] = [
+            `transactionId=${rewardReport.transactionId}`,
+            `status=${rewardReport.status}`,
+            `conversionTime=${rewardReport.conversionTime}`];
+        return `/#/dashboard/reports/reward-detail?${parameters.join( apiParamSeparator )}`;
+    }
+
+    moveToDetailPage( rewardReport: RewardReport ) {
+        window.location.href = this.getRewardDetailUrl( rewardReport );
     }
 }
