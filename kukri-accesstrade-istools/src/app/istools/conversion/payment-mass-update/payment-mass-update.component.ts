@@ -85,11 +85,14 @@ export class PaymentMassUpdateComponent extends BaseUpdateComponent {
         this.updateBase(() => this.setConfirmPopupConfiguration( this.createUpdateConfirmMessage() ) );
     }
 
-    setDateRangePicker(){
+    setDateRangePicker() {
         this.today = this.momentService.getDateToday();
-        this.datePicker = this.dateRangePickerService.generateDateSinglePickerOptions( this.today );
-        this.datePicker.options.minDate = this.momentService.getDateDaysBefore( this.previousPaymentDateAvailable );
-        this.datePicker.options.maxDate = this.momentService.getDateDaysBefore( this.nextPaymentDateAvailable );
+        this.datePicker = this.dateRangePickerService.generateDateSinglePickerOptions(
+            this.today,
+            this.previousPaymentDateAvailable,
+            this.nextPaymentDateAvailable,
+            this.momentService.longDateFormat
+        );
     }      
 
     onDateSelected( momentRange: any ): void {

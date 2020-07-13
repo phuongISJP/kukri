@@ -284,11 +284,11 @@ describe( 'BaseUpdateComponent Test', () => {
 
     it( 'Method setFailPopupConfiguration SHOULD set correct failPopupConfiguration WHEN called', () => {
         // given
-        let error: any = new Response( new ResponseOptions() );
+        const error: any = new Response( new ResponseOptions() );
         error.status = 400;
         error.error = new Error();
         error.errorMessage = 'error message';
-        let message: { [key: string]: number | string} = {
+        const message: { [key: string]: number | string} = {
             ['errorCode']: 400,
             ['errorMessage']: 'error message'
         };
@@ -310,7 +310,7 @@ describe( 'BaseUpdateComponent Test', () => {
 
     it( 'Method setConfirmPopupConfiguration SHOULD set correct confirmPopupConfiguration WHEN called', () => {
         // given
-        let message = of( localizedString );
+        const message = of( localizedString );
 
         // when
         underTest.setConfirmPopupConfiguration(message);
@@ -327,7 +327,7 @@ describe( 'BaseUpdateComponent Test', () => {
 
     it( 'Method setEmailCheckPopupConfigurationBase SHOULD set correct emailCheckPopupConfiguration WHEN called', () => {
         // given
-        let message: { [key: string]: number | string } = {
+        const message: { [key: string]: number | string } = {
             ['updateStaffEmailUrl']: 'http://localhost:8080/istools/s/account-setting'
         };
         underTest.localizationUpdateEmailMessage = 'updateEmailMessage';
@@ -349,7 +349,7 @@ describe( 'BaseUpdateComponent Test', () => {
 
     it( 'Method setSuccessPopupConfiguration SHOULD set correct successPopupConfiguration WHEN called', () => {
         // given
-        let updateSuccessMessage = 'updateSuccessMessage'
+        const updateSuccessMessage = 'updateSuccessMessage'
 
         // when
         underTest.setSuccessPopupConfiguration(updateSuccessMessage);
@@ -365,10 +365,10 @@ describe( 'BaseUpdateComponent Test', () => {
 
     it( 'Method confirmUpdateProcessBase SHOULD call isShowConfirmPopup WHEN variation is true', () => {
         // given
-        let doNext = () => { }
+        const doNext = () => { }
         underTest.isFailed = false;
         underTest.isShowConfirmPopup = true;
-        let isConfirmed = true;
+        const isConfirmed = true;
         spyOn( underTest, 'setFailPopupConfiguration' ).and.stub();
 
         // when
@@ -382,10 +382,10 @@ describe( 'BaseUpdateComponent Test', () => {
 
     it( 'Method confirmUpdateProcessBase SHOULD call setFailPopupConfiguration method WHEN variation is true and success update', () => {
         // given
-        let doNext = () => { }
+        const doNext = () => { }
         underTest.isFailed = false;
         underTest.isShowConfirmPopup = true;
-        let isConfirmed = true;
+        const isConfirmed = true;
         spyOn( underTest, 'setFailPopupConfiguration' ).and.stub();
 
         // when
@@ -399,11 +399,11 @@ describe( 'BaseUpdateComponent Test', () => {
 
     it( 'Method confirmUpdateProcessBase SHOULD call setFailPopupConfiguration WHEN variation is true and error occurs', () => {
         // given
-        let isConfirmed = true;
-        let doNext = () => { }
+        const isConfirmed = true;
+        const doNext = () => { }
         underTest.isFailed = false;
         underTest.isShowConfirmPopup = true;
-        let error: any = new Response( new ResponseOptions() );
+        const error: any = new Response( new ResponseOptions() );
         error.status = 400;
         error.error = new Error();
         error.errorMessage = 'error message';
@@ -420,8 +420,8 @@ describe( 'BaseUpdateComponent Test', () => {
 
     it( 'Method updateBase SHOULD call setEmailCheckPopupConfigurationBase WHEN getEmail successfully', () => {
         // given
-        let doNext = () => { };
-        let email = 'staff@email.com';
+        const doNext = () => { };
+        const email = 'staff@email.com';
         underTest.isFailed = false;
         spyOn( mockStaffAccountService, 'getEmail' ).and.returnValue( of( email ) );
         spyOn( underTest, 'setEmailCheckPopupConfigurationBase' ).and.stub();
@@ -437,8 +437,8 @@ describe( 'BaseUpdateComponent Test', () => {
 
     it( 'Method updateBase SHOULD call setEmailCheckPopupConfigurationBase WHEN getEmail has empty email', () => {
         // given
-        let doNext = () => { };
-        let email = null;
+        const doNext = () => { };
+        const email = null;
         underTest.isFailed = false;
         spyOn( mockStaffAccountService, 'getEmail' ).and.returnValue( of( email ) );
         spyOn( underTest, 'setEmailCheckPopupConfigurationBase' ).and.stub();
@@ -454,8 +454,8 @@ describe( 'BaseUpdateComponent Test', () => {
 
     it( 'Method updateBase SHOULD not call setEmailCheckPopupConfigurationBase WHEN getEmail throw exception', () => {
         // given
-        let doNext = () => { };
-        let email = 'staff@email.com';
+        const doNext = () => { };
+        const email = 'staff@email.com';
         underTest.isFailed = false;
         spyOn( mockStaffAccountService, 'getEmail' ).and.returnValue( throwError( new Error() ) );
         spyOn( underTest, 'setEmailCheckPopupConfigurationBase' ).and.stub();

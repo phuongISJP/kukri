@@ -53,7 +53,7 @@ class MockStaffAccountService {
 };
 
 class MockDateRangePickerService {
-    generateDateSinglePickerOptions(date: string): any{
+    generateDateSinglePickerOptions( date: string, previousPaymentDateAvailable: number, nextPaymentDateAvailable: number, dateFormat: string ): any {
         return null;
     }
 };
@@ -134,11 +134,11 @@ describe( 'PaymentMassUpdateComponent Test', () => {
 
     it( 'Method confirmUpdateProcess SHOULD call confirmUpdateProcessBase WHEN called', () => {
         // given
-        let isConfirmed = true;
-        let updateSuccessMessage = 'updateSuccessMessage';
+        const isConfirmed = true;
+        const updateSuccessMessage = 'updateSuccessMessage';
         spyOn( underTest, 'setSuccessPopupConfiguration' ).and.stub();
-        let doNext = () => underTest.setSuccessPopupConfiguration( updateSuccessMessage );
-        let updatePayment = mockPaymentMassUpdateService.updatePayment( underTest.conditions );
+        const doNext = () => underTest.setSuccessPopupConfiguration( updateSuccessMessage );
+        const updatePayment = mockPaymentMassUpdateService.updatePayment( underTest.conditions );
         spyOn( underTest, 'confirmUpdateProcessBase' ).and.stub();
 
         // when
@@ -199,13 +199,13 @@ describe( 'PaymentMassUpdateComponent Test', () => {
 
     it( 'Method createUpdateConfirmMessage SHOULD create correct message WHEN called', () => {
         // given
-        let confirmMessage = of(localizedString);
+        const confirmMessage = of(localizedString);
         underTest.conditions.selectedPaidDate = '2020-02-17';
         underTest.conditions.ids = '12\n324\n6789';
         underTest.email = 'staff@email.com';
         spyOn( underTest, 'convertToLongDateFormat' ).and.returnValue( 'Feb 17th, 2020' );
         spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( confirmMessage );
-        let message: { [key: string]: number | string } = {
+        const message: { [key: string]: number | string } = {
             ['paidDate']: 'Feb 17th, 2020',
             ['invoiceNumbers']: 3,
             ['email']: 'staff@email.com',
@@ -213,10 +213,23 @@ describe( 'PaymentMassUpdateComponent Test', () => {
         };
 
         // when
-        let actual = underTest.createUpdateConfirmMessage();
+        const actual = underTest.createUpdateConfirmMessage();
 
         // then
         expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'paymentUpdateConfirmMessage', message );
         expect(actual).toEqual(confirmMessage);
     } );
+
+    it( 'Method setDateRangePicker SHOULD call generateDateSinglePickerOptions WHEN called', () => {
+        // given
+        spyOn( mockMomentService, 'getDateToday' ).and.returnValue('2020-07-13')
+        spyOn( mockDateRangePickerService, 'generateDateSinglePickerOptions' ).and.stub();
+
+        // when
+        underTest.setDateRangePicker();
+
+        // then
+        expect( underTest.today ).toBe('2020-07-13');
+        expect( mockDateRangePickerService.generateDateSinglePickerOptions ).toHaveBeenCalled();
+    });
 } );

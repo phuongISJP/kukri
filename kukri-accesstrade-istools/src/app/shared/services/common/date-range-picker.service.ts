@@ -91,16 +91,26 @@ export class DateRangePickerService {
     /**
      * Generate the date picker options.
      * @param {string} date in format 'YYYY-MM-DD'.
+     * @param {number} previousPaymentDateAvailable number of previous date range.
+     * @param {number} nextPaymentDateAvailable number of next date range.
+     * @param {string} dateFormat locale date format, default is 'YYYY-MM-DD'.
      * @return {any} Date picker settings
      */
-    generateDateSinglePickerOptions( date: string ): any {
+    generateDateSinglePickerOptions(
+        date: string,
+        previousPaymentDateAvailable: number,
+        nextPaymentDateAvailable: number,
+        dateFormat: string = this.momentService.defaultDateFormat
+    ): any {
         return {
             options: {
                 singleDatePicker: true,
                 startDate: this.momentService.getMomentDate( date ),
                 endDate: this.momentService.getMomentDate( date ),
+                minDate: this.momentService.getDateDaysBefore( previousPaymentDateAvailable, dateFormat ),
+                maxDate: this.momentService.getDateDaysBefore( nextPaymentDateAvailable, dateFormat ),
                 locale: {
-                    format: this.momentService.defaultDateFormat
+                    format: dateFormat
                 }
             },
             date: date
