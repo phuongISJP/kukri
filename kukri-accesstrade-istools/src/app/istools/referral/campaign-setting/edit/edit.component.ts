@@ -5,6 +5,7 @@ import {
     ReferralActionModel,
     ReferralActionModule
 } from "../../../../shared/models/referral/referral-action.model";
+import { CampaignService, CountryService } from "../../../../shared/services/common";
 
 @Component( {
     selector: 'app-edit',
@@ -12,17 +13,18 @@ import {
 } )
 export class EditComponent extends CampaignSettingBaseComponent implements OnInit {
 
-    numberReferralActionsAllowed: number = 10;
+    isEditPage: boolean = true;
 
-    constructor( protected activatedRoute: ActivatedRoute ) {
-        super( activatedRoute );
+    constructor( protected activatedRoute: ActivatedRoute, protected countryService: CountryService, protected  campaignService: CampaignService ) {
+        super( activatedRoute, countryService, campaignService );
     }
 
     ngOnInit() {
-        super.ngOnInit();
-        this.increaseActionElementsToMax( this.referralActionsClick, ReferralActionModule.CLICKS );
-        this.increaseActionElementsToMax( this.referralActionsApprovedConversions, ReferralActionModule.APPROVED_CONVERSIONS );
-        this.increaseActionElementsToMax( this.referralActionsApprovedPublisherReward, ReferralActionModule.APPROVED_PUBLISHER_REWARD );
+        if ( this.selectedCountryCode ) {
+            this.setCampaignReferralSetting();
+        } else {
+            super.ngOnInit();
+        }
     }
 
     submitFieldMapping() {
@@ -30,13 +32,5 @@ export class EditComponent extends CampaignSettingBaseComponent implements OnIni
         console.log( this.referralActionsApprovedConversions );
         console.log( this.referralActionsApprovedPublisherReward );
         console.log( this.referralCampaignSetting );
-    }
-
-    increaseActionElementsToMax( referralActionDetails: ReferralActionModel[], actionName: string ) {
-
-        let referralActionSize: number = (referralActionDetails && referralActionDetails.length) ? referralActionDetails.length : 0;
-        for ( let index = 0; index < this.numberReferralActionsAllowed - referralActionSize; index++ ) {
-            referralActionDetails.push( new ReferralActionModel( actionName ) )
-        }
     }
 }

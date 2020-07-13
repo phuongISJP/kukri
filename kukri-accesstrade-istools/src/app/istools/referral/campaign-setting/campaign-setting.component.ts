@@ -37,13 +37,14 @@ export class CampaignSettingComponent implements OnInit {
 
     selectCountryTab( countryCode: string ) {
         this.componentReference.selectedCountryCode = countryCode;
-        this.componentReference.setContents();
+        this.componentReference.setCampaignReferralSetting();
+        this.componentReference.extractRefereeActions();
     }
 
     get getSelectedCountryCode() {
         if ( this.componentReference && this.componentReference.selectedCountryCode ) {
             this.selectedCountryCode = this.componentReference.selectedCountryCode;
-        } else {
+        } else if ( this.componentReference ) {
             this.componentReference.selectedCountryCode = this.selectedCountryCode;
         }
 
