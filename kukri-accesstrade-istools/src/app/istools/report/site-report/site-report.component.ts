@@ -141,4 +141,24 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
         this.prepareReportConditions();
         this.showDownloadConfirmationPopup( this.conditions );
     }
+
+    confirmSiteReportDownloadProcess( isConfirmed: boolean ) {
+        this.isLoading = true;
+        if ( isConfirmed ) {
+            this.isShowDownloadConfirmationPopup = false;
+            this.reportService.requestSiteReportForAsyncExport( this.conditions, this.findZoneId() )
+                .subscribe(
+                    success => {
+                        this.isLoading = false;
+                        this.setDownloadProcessInformationPopConfiguration();
+                    },
+                    error =>{
+                        this.isLoading = false;
+                        this.setDownloadFailPopupConfiguration( error );
+                    });
+        } else {
+            this.isLoading = false;
+            this.isShowDownloadConfirmationPopup = false;
+        }
+    }
 }

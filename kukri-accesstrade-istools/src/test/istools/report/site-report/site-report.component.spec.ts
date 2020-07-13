@@ -92,6 +92,9 @@ class MockSiteService {
 class MockReportService {
     getSiteReport( conditions: SiteReportConditions, zoneId: string ):
         Observable<SiteReport[]> { return of( null ); };
+
+    requestSiteReportForAsyncExport( conditions: SiteReportConditions, zoneId: string ):
+        Observable<any> { return null };
 };
 
 class MockGoogleChartsService {
@@ -487,7 +490,65 @@ describe('SiteReportComponent Test', () => {
         expect( underTest.showDownloadConfirmationPopup ).toHaveBeenCalledWith( underTest.conditions );
     });
 
+    it( "Method confirmSiteReportDownloadProcess SHOULD set correct site data and correct popup configuration WHEN isConfirmed is true and no error occured", () => {
+        // given
+        const isConfirmed = true;
+        const conditions = createSiteReportConditions();
+        const result = 'OK';
+
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
+        spyOn( mockReportService, 'requestSiteReportForAsyncExport' ).and.returnValue( of( result ) );
+        spyOn( underTest, 'setDownloadProcessInformationPopConfiguration' ).and.stub();
+
+        // when
+        underTest.confirmSiteReportDownloadProcess( isConfirmed );
+
+        // then
+        expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.setDownloadProcessInformationPopConfiguration ).toHaveBeenCalled();
+        expect( underTest.findZoneId ).toHaveBeenCalled();
+        expect( mockReportService.requestSiteReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
+    });
+
+    it( "Method confirmSiteReportDownloadProcess SHOULD show download fail configuration popup WHEN isConfirmed is true and an error occured", () => {
+        // given
+        const isConfirmed = true;
+        const conditions = createSiteReportConditions();
+        const error = new Error();
+
+        spyOn( underTest, 'findZoneId' ).and.returnValue( zoneId );
+        spyOn( mockReportService, 'requestSiteReportForAsyncExport' ).and.returnValue( throwError( error ) );
+        spyOn( underTest, 'setDownloadFailPopupConfiguration' ).and.stub();
+
+        // when
+        underTest.confirmSiteReportDownloadProcess( isConfirmed );
+
+        // then
+        expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.setDownloadFailPopupConfiguration ).toHaveBeenCalled();
+        expect( underTest.findZoneId ).toHaveBeenCalled();
+        expect( mockReportService.requestSiteReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
+    });
+
+    it( "Method confirmSiteReportDownloadProcess SHOULD not call site report method and set false to isLoading and isShowDownloadConfirmationPopup WHEN isConfirmed is false", () => {
+        // given
+        const isConfirmed = false;
+        spyOn( mockReportService, 'requestSiteReportForAsyncExport' ).and.stub();
+
+        // when
+        underTest.confirmSiteReportDownloadProcess( isConfirmed );
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
+        expect( mockReportService.requestSiteReportForAsyncExport ).not.toHaveBeenCalled();
+    });
+
     function createSiteReportConditions(): SiteReportConditions {
-        return new SiteReportConditions( '2020/01/18', '2020/01/19' );
+        const conditions = new SiteReportConditions( '2020/01/18', '2020/01/19' );
+        underTest.conditions = conditions;
+        return conditions;
     }
 });
