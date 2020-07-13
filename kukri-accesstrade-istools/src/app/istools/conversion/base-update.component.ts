@@ -1,5 +1,6 @@
 import { forkJoin } from "rxjs";
 import { env } from "../../../environments/environment";
+import * as moment from 'moment';
 import {
     campaignElementId,
     dateMediumFormat,
@@ -170,7 +171,7 @@ export class BaseUpdateComponent {
         );
     }
 
-    setConfirmPopupConfiguration( message: Observable<String> ) {
+    setConfirmPopupConfiguration( message: Observable<string> ) {
         this.confirmPopupConfiguration.title = conversionPopupTitleOptions.updateTitle;
         this.confirmPopupConfiguration.actionConfirmationButtonName = conversionPopupActionsButtonName.confirmation;
         this.confirmPopupConfiguration.actionCancellationButtonName = conversionPopupActionsButtonName.cancellation;
@@ -208,10 +209,10 @@ export class BaseUpdateComponent {
         this.isShowSuccessPopup = true;
     }
 
-    confirmUpdateProcessBase<T>( isConfirmed: boolean, payment: Observable<T>, failPopupConfigurationDoNext ) {
+    confirmUpdateProcessBase<T>( isConfirmed: boolean, updateObservable: Observable<T>, failPopupConfigurationDoNext ) {
         if ( isConfirmed ) {
             this.isShowConfirmPopup = false;
-            payment.subscribe(
+            updateObservable.subscribe(
                 success => {
                     failPopupConfigurationDoNext();
                 },
@@ -241,5 +242,9 @@ export class BaseUpdateComponent {
 
     idsFormatter(): void {
         this.conditions.ids = this.conditions.ids.split( "\n" ).map(id => id.trim()).filter(id => id).join("\n");
+    }
+
+    convertToLongDateFormat( date: string ): string {
+        return this.momentService.formatDate( moment( date, moment.defaultFormat ), this.momentService.longDateFormat );
     }
 }

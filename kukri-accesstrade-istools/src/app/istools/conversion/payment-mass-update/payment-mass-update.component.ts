@@ -79,10 +79,6 @@ export class PaymentMassUpdateComponent extends BaseUpdateComponent {
         this.isShowSuccessPopup = false;
     }
 
-    convertToLongDateFormat( date: string ): string {
-        return this.momentService.formatDate( moment( date, moment.defaultFormat ), this.momentService.longDateFormat );
-    }
-
     update() {
         this.conditions.countryCode = this.selectedCountryCode;
         this.conditions.selectedPaidDate = this.today;
@@ -100,7 +96,7 @@ export class PaymentMassUpdateComponent extends BaseUpdateComponent {
         this.today = this.momentService.formatDate( momentRange.end );
     }
     
-    createUpdateConfirmMessage(): Observable<String> {
+    createUpdateConfirmMessage(): Observable<string> {
         const message: { [key: string]: number | string } = {};
         message[paymentMassUpdateConfirmParamNames.paidDate] = this.convertToLongDateFormat( this.conditions.selectedPaidDate );
         message[paymentMassUpdateConfirmParamNames.invoiceNumbers] = this.conditions.ids.split( "\n" ).length;
