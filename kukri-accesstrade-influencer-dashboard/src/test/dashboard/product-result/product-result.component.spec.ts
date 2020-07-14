@@ -23,7 +23,9 @@ class MockLocalStorageService {
 };
 
 class MockProductService {
-    findProductSummaries( siteId: string, pageSize: number, startIndex: number, nameKeyword: string ): Observable<any> {
+    findProductSummaries( siteId: string, pageSize: number, startIndex: number, nameKeyword: string,
+            availableCampaignIds: number[]): Observable<any> {
+        
         return null;
     };
 };
@@ -102,6 +104,7 @@ describe( 'ProductResultComponent', () => {
         const productSummary2: ProductSummary = new ProductSummary();
         const productSummary3: ProductSummary = new ProductSummary();
         const productSummary = [productSummary1, productSummary2, productSummary3];
+        const availableCampaignIds = [1, 2];
         spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( productSummary ) );
 
         const pair1 = [productSummary1, productSummary2];
@@ -109,7 +112,7 @@ describe( 'ProductResultComponent', () => {
         const expected = [pair1, pair2];
 
         // when
-        underTest.getProductSummaries();
+        underTest.getProductSummaries(availableCampaignIds);
 
         // then
         expect( underTest.products ).toEqual( expected );
@@ -119,11 +122,12 @@ describe( 'ProductResultComponent', () => {
     it( 'Method getProductSummaries SHOULD set isNoMoreResult to true WHEN no data found', () => {
         // given
         const productSummary = [];
+        const availableCampaignIds = [1, 2];
         spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( productSummary ) );
         const expected = [];
 
         // when
-        underTest.getProductSummaries();
+        underTest.getProductSummaries(availableCampaignIds);
 
         // then
         expect( underTest.products ).toEqual( expected );

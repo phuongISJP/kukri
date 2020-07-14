@@ -24,6 +24,7 @@ export class ProductResultComponent implements OnInit {
     siteId: string =  '';
     startIndex: number = 0;
     keyword: string = '';
+    availableCampaignIds: number[] = [];
 
     isSearching: boolean = false;
     isLimitReached: boolean = false;
@@ -38,7 +39,8 @@ export class ProductResultComponent implements OnInit {
     ngOnInit() {
         this.route.queryParams.subscribe( params => {
             this.keyword = params.query;
-            this.getProductSummaries();
+            this.availableCampaignIds = params.availableCampaignIds;
+            this.getProductSummaries(this.availableCampaignIds);
         });
     }
 
@@ -50,10 +52,10 @@ export class ProductResultComponent implements OnInit {
         this.router.navigate( ['/dashboard/product-search'], { queryParams: { query: this.keyword.trim() }, replaceUrl: true });
     }
 
-    getProductSummaries() {
+    getProductSummaries(availableCampaignIds: number[]) {
         this.isSearching = true;
         this.isNoMoreResult = false;
-        this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword )
+        this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, availableCampaignIds )
             .subscribe( ( products: ProductSummary[] ) => {
                 if ( products.length > 0 ) {
                     const splitSize = 2;
@@ -73,7 +75,7 @@ export class ProductResultComponent implements OnInit {
         } else {
             if ( !this.isSearching ) {
                 this.startIndex += maxRecordPerPage;
-                this.getProductSummaries();
+                this.getProductSummaries(this.availableCampaignIds);
             }
         }
     }

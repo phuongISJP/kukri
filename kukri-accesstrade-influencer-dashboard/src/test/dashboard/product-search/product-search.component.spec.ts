@@ -65,13 +65,15 @@ describe( 'ProductSearchComponent', () => {
     it( 'Method onSubmit SHOULD navigate to search result page WHEN validation is successful', () => {
         // given
         underTest.query = 'searchkey';
+        const availableCampaignIdsParam = [];
         spyOn( underTest, 'validateQuery' ).and.returnValue( true );
 
         // when
         underTest.onSubmit();
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/product-result'], Object( { queryParams: Object( { query: 'searchkey' }) }) );
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/product-result'], Object( {
+            queryParams: Object( { query: 'searchkey', availableCampaignIds: availableCampaignIdsParam }) }) );
     });
 
     it( 'Method onSubmit SHOULD do nothing WHEN validation is failed', () => {

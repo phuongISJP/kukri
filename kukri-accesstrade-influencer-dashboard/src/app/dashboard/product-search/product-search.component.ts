@@ -18,6 +18,7 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
     @ViewChild( 'productSearchQuery', { static: false }) private productSearchQuery: ElementRef;
     query: string;
     brands = [];
+    availableCampaignIds = [];
 
     public constructor( private location: Location, private router: Router, private route: ActivatedRoute,
             private campaignService: CampaignService) {
@@ -41,7 +42,10 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
 
     onSubmit() {
         if ( this.validateQuery() ) {
-            this.router.navigate( ['/dashboard/product-result'], { queryParams: { query: this.query.trim() } });
+            this.router.navigate( ['/dashboard/product-result'],
+                    { queryParams: { 
+                        query: this.query.trim(),
+                        availableCampaignIds: this.availableCampaignIds} });
         }
     }
 
@@ -61,6 +65,7 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
                 const splitSize = 2;
                 for ( let counter = 0; counter < brands.length; counter += splitSize ) {
                     this.brands.push( brands.slice( counter, counter + splitSize ) );
+                    this.availableCampaignIds.push(brands[counter].id);
                 }
             }
             this.hideLoader();
