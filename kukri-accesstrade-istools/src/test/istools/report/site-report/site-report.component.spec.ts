@@ -490,7 +490,7 @@ describe('SiteReportComponent Test', () => {
         expect( underTest.showDownloadConfirmationPopup ).toHaveBeenCalledWith( underTest.conditions );
     });
 
-    it( "Method confirmSiteReportDownloadProcess SHOULD set correct site data and correct popup configuration WHEN isConfirmed is true and no error occured", () => {
+    it( "Method confirmSiteReportDownloadProcess SHOULD set correct site data and correct popup configuration WHEN isConfirmed is true and no error occurred", () => {
         // given
         const isConfirmed = true;
         const conditions = createSiteReportConditions();
@@ -511,7 +511,7 @@ describe('SiteReportComponent Test', () => {
         expect( mockReportService.requestSiteReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
     });
 
-    it( "Method confirmSiteReportDownloadProcess SHOULD show download fail configuration popup WHEN isConfirmed is true and an error occured", () => {
+    it( "Method confirmSiteReportDownloadProcess SHOULD show download fail configuration popup WHEN isConfirmed is true and an error occurred", () => {
         // given
         const isConfirmed = true;
         const conditions = createSiteReportConditions();

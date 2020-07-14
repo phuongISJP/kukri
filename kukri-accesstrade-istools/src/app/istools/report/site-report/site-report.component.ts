@@ -135,7 +135,7 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
     doNext = () => {
         this.concatenatePublisherName();
         this.drawTable();
-    }
+    };
 
     downloadReport() {
         this.prepareReportConditions();
@@ -152,10 +152,10 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
                         this.isLoading = false;
                         this.setDownloadProcessInformationPopConfiguration();
                     },
-                    error =>{
+                    error => {
                         this.isLoading = false;
                         this.setDownloadFailPopupConfiguration( error );
-                    });
+                    } );
         } else {
             this.isLoading = false;
             this.isShowDownloadConfirmationPopup = false;

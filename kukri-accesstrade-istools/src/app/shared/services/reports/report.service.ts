@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from '../common';
-import { DatePipe } from '@angular/common';
 import {
     CampaignReport,
     CampaignReportConditions,
