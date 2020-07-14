@@ -102,18 +102,19 @@ export class DateRangePickerService {
         nextPaymentDateAvailable: number,
         dateFormat: string = this.momentService.defaultDateFormat
     ): any {
+        const currentDate = this.momentService.getMomentDate( date );
         return {
             options: {
                 singleDatePicker: true,
-                startDate: this.momentService.getMomentDate( date ),
-                endDate: this.momentService.getMomentDate( date ),
+                startDate: currentDate,
+                endDate: currentDate,
                 minDate: this.momentService.getDateDaysBefore( previousPaymentDateAvailable, dateFormat ),
                 maxDate: this.momentService.getDateDaysBefore( nextPaymentDateAvailable, dateFormat ),
                 locale: {
                     format: dateFormat
                 }
             },
-            date: date
+            date: this.momentService.formatDate(currentDate, dateFormat)
         };
     }
 }

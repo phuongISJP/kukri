@@ -28,12 +28,11 @@ import { Observable } from "rxjs";
 
 export class PaymentMassUpdateComponent extends BaseUpdateComponent {
 
-    readonly paymentDateFormat: string = 'MMM dd, yyyy';
     readonly previousPaymentDateAvailable: number = 30;
     readonly nextPaymentDateAvailable: number = -7;
     readonly paymentStatus: string = 'Paid';
     conditions = new PaymentMassUpdateConditions();
-    datePicker: any;
+    dateRangePicker: any;
 
     staffEmailUrl = paymentUpdateMessages.updateStaffEmailUrl;
     localizationUpdateEmailMessage = paymentLocalizationMessages.paymentUpdateEmailMessage;
@@ -87,7 +86,7 @@ export class PaymentMassUpdateComponent extends BaseUpdateComponent {
 
     setDateRangePicker() {
         this.today = this.momentService.getDateToday();
-        this.datePicker = this.dateRangePickerService.generateDateSinglePickerOptions(
+        this.dateRangePicker = this.dateRangePickerService.generateDateSinglePickerOptions(
             this.today,
             this.previousPaymentDateAvailable,
             this.nextPaymentDateAvailable,

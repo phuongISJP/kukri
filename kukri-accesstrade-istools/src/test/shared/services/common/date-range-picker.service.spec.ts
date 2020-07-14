@@ -120,11 +120,13 @@ describe('DateRangePickerService Test', () => {
   it('Method generateDateSinglePickerOptions SHOULD return correct options WHEN called', () => {
       // given
       const date = '2018-03-01';
+      const expectedDate = 'Mar 01, 2018';
       const previousPaymentDateAvailable = 30;
       const nextPaymentDateAvailable = 7;
       spyOn( momentService, 'getDateDaysBefore' )
           .withArgs( previousPaymentDateAvailable, 'YYYY-MM-DD' ).and.returnValue( '2018-02-01' )
           .withArgs( nextPaymentDateAvailable, 'YYYY-MM-DD' ).and.returnValue( '2018-03-08' );
+      spyOn( momentService, 'formatDate' ).and.returnValue(expectedDate)
 
       // when
       const actual = underTest.generateDateSinglePickerOptions(date, previousPaymentDateAvailable, nextPaymentDateAvailable);
@@ -138,6 +140,6 @@ describe('DateRangePickerService Test', () => {
       expect(actualOptions.minDate).toBe('2018-02-01');
       expect(actualOptions.maxDate).toBe('2018-03-08');
       expect(actualOptions.locale.format).toBe('YYYY-MM-DD');
-      expect(actual.date).toBe(date);
+      expect(actual.date).toBe(expectedDate);
   });
 });
