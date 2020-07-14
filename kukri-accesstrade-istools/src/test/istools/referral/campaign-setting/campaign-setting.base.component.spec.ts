@@ -4,21 +4,19 @@ import { Observable, of, throwError } from "rxjs/index";
 import {
     CampaignService,
     CountryService,
-    PermissionService
+    PermissionService,
+    ReferralActionModel,
+    ReferralCampaignSettingModel
 } from "../../../../app/shared/";
 import { CampaignSettingBaseComponent } from "../../../../app/istools/referral/campaign-setting/campaign-setting.base.component";
-import { ReferralActionModel } from "../../../../app/shared/models/referral/referral-action.model";
-import { ReferralCampaignSettingModel } from "../../../../app/shared/models/referral/referral-campaign-setting.model";
 
 class MockCountryService {
     getPermittedCountries() {
     }
 
     getStaffCountryCode() {
-
     }
 }
-
 
 class MockPermissionService {
     hasPermission(): Observable<any> {
@@ -27,22 +25,18 @@ class MockPermissionService {
 }
 
 class MockActivatedRoute {
-
 }
 
 class MockCampaignService {
 
     getCampaignReferralSetting() {
-
     }
 
     getCampaignName() {
-
     }
 }
 
 class MockRouter {
-
 }
 
 describe( 'CampaignSettingComponent test', () => {
@@ -52,6 +46,7 @@ describe( 'CampaignSettingComponent test', () => {
     const mockCampaignService = new MockCampaignService();
     const mockPermissionService = new MockPermissionService();
     const mockRouter = new MockRouter();
+
     const referralActionsClick: ReferralActionModel = new ReferralActionModel( 'CLICKS' );
     const expectedReferralActionsClick: ReferralActionModel[] = [referralActionsClick];
 
@@ -61,10 +56,7 @@ describe( 'CampaignSettingComponent test', () => {
     const referralActionsApprovedPublisherReward: ReferralActionModel = new ReferralActionModel( 'APPROVED_PUBLISHER_REWARD' );
     const expectedReferralActionsApprovedPublisherReward: ReferralActionModel[] = [referralActionsApprovedPublisherReward];
 
-
     const prefixErrorMessage: string = 'Failed to show the referral campaign settings. Please try again.';
-    const countries = [{ code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" },
-        { code: "SG", name: "Singapore", zoneId: "Asia/Singapore" }];
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -353,5 +345,4 @@ describe( 'CampaignSettingComponent test', () => {
         // then
         expect( underTest.referralCampaignSetting.refereeActions.length ).toBe( 10 );
     } );
-
 } );

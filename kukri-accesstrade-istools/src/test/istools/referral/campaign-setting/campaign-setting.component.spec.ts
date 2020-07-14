@@ -14,7 +14,6 @@ class MockCountryService {
     }
 }
 
-
 class MockPermissionService {
     hasPermission(): Observable<any> {
         return of( null );
@@ -22,15 +21,12 @@ class MockPermissionService {
 }
 
 class MockActivatedRoute {
-
 }
 
 class MockCampaignService {
-
 }
 
 class MockRouter {
-
 }
 
 describe( 'CampaignSettingComponent test', () => {
@@ -59,7 +55,7 @@ describe( 'CampaignSettingComponent test', () => {
     beforeEach( inject( [CountryService, ActivatedRoute, PermissionService, CampaignService, Router],
         ( countryService: CountryService, route: ActivatedRoute, permissionService: PermissionService, campaignService: CampaignService, router: Router ) => {
             underTest = new CampaignSettingComponent( countryService, permissionService );
-            detailsComponentRef = new CampaignSettingBaseComponent(countryService, campaignService, permissionService, router, route);
+            detailsComponentRef = new CampaignSettingBaseComponent( countryService, campaignService, permissionService, router, route );
         } ) );
 
     it( 'Method ngOnInit SHOULD call getPermittedCountries method WHEN staff has permission', () => {
