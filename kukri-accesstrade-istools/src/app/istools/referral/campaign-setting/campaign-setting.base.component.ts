@@ -1,4 +1,4 @@
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { OnInit } from "@angular/core";
 import {
     ReferralActionModel,
@@ -7,13 +7,15 @@ import {
 } from "../../../shared/models";
 import { CampaignService, CountryService } from "../../../shared/services/common";
 import { newLineHtml } from "../../../shared/constants";
+import { PermissionService } from "../../../shared/services/common/permission.service";
+import { Permissions } from "../../../shared/constants/permission";
 
 export class CampaignSettingBaseComponent implements OnInit {
 
     prefixErrorMessage: string = 'Failed to show the referral campaign settings. Please try again.';
     errorAlertSwitch: boolean = false;
     successAlertSwitch: boolean = false;
-    isDetailsPage: boolean = false;
+    isDetailPage: boolean = false;
     selectedCountryCode: string;
     isDeliveryEnabled: boolean;
     isPermittedToEdit: boolean = false;
@@ -31,32 +33,50 @@ export class CampaignSettingBaseComponent implements OnInit {
     referralActionsApprovedConversions: ReferralActionModel[] = [];
     referralActionsApprovedPublisherReward: ReferralActionModel[] = [];
 
-    isEditPage: boolean = false;
     numberReferralActionsAllowed: number = 10;
 
-    constructor( protected activatedRoute: ActivatedRoute, protected countryService: CountryService, protected  campaignService: CampaignService) {
-
+    constructor( protected countryService: CountryService,
+                 protected campaignService: CampaignService,
+                 protected permissionService: PermissionService,
+                 protected router: Router,
+                 protected route: ActivatedRoute) {
     }
 
     ngOnInit() {
-        this.setReferralSetting();
-    }
-
-    setReferralSetting() {
-        this.countryService.getStaffCountryCode()
-            .subscribe(
-                countryCode => {
-                    this.selectedCountryCode = countryCode;
-                    this.setCampaignReferralSetting();
+        this.permissionService.hasPermission( Permissions.campaignReferralSettingEdit ).subscribe(
+            hasPermission => {
+                this.isPermittedToEdit = hasPermission;
+                if ( this.isPermittedToEdit || this.isDetailPage ) {
+                    this.setReferralSetting();
+                } else {
+                    this.redirectToDetailPage();
                 }
-            );
+            },
+            error => {
+                this.setErrorLogMessage( this.prefixErrorMessage + newLineHtml + newLineHtml + error.message )
+            }
+        );
     }
 
-    extractRefereeActions() {
+    setReferralSetting(): void {
+        if ( !this.selectedCountryCode ) {
+            this.countryService.getStaffCountryCode()
+                .subscribe(
+                    countryCode => {
+                        this.selectedCountryCode = countryCode;
+                        this.setCampaignReferralSetting();
+                    }
+                );
+        } else {
+            this.setCampaignReferralSetting();
+        }
+    }
+
+    extractRefereeActions(): void {
         this.referralActionsClick = this.getReferralActionBy( ReferralActionModule.CLICKS );
         this.referralActionsApprovedConversions = this.getReferralActionBy( ReferralActionModule.APPROVED_CONVERSIONS );
         this.referralActionsApprovedPublisherReward = this.getReferralActionBy( ReferralActionModule.APPROVED_PUBLISHER_REWARD );
-        if ( this.isEditPage ) {
+        if ( !this.isDetailPage ) {
             this.increaseActionsElements();
         }
     }
@@ -75,25 +95,23 @@ export class CampaignSettingBaseComponent implements OnInit {
         return referralAction;
     }
 
-    setCampaignReferralSetting() {
-        if ( this.selectedCountryCode ) {
-            this.isLoading = true;
-            this.campaignService.getCampaignReferralSetting( this.selectedCountryCode )
-                .subscribe(
-                    response => {
-                        this.referralCampaignSetting = response;
-                        this.extractRefereeActions();
-                        this.setCampaignName( this.referralCampaignSetting.campaignId );
-                        this.errorMessage = '';
-                        this.isLoading = false;
-                    },
-                    error => {
-                        this.referralCampaignSetting = null;
-                        this.setErrorLogMessage( this.prefixErrorMessage + newLineHtml + newLineHtml + error.message );
-                        this.isLoading = false;
-                    }
-                );
-        }
+    setCampaignReferralSetting(): void {
+        this.isLoading = true;
+        this.campaignService.getCampaignReferralSetting( this.selectedCountryCode )
+            .subscribe(
+                response => {
+                    this.referralCampaignSetting = response;
+                    this.extractRefereeActions();
+                    this.setCampaignName( this.referralCampaignSetting.campaignId );
+                    this.errorMessage = '';
+                    this.isLoading = false;
+                },
+                error => {
+                    this.referralCampaignSetting = null;
+                    this.setErrorLogMessage( this.prefixErrorMessage + newLineHtml + newLineHtml + error.message );
+                    this.isLoading = false;
+                }
+            );
     }
 
     setCampaignName( campaignId: number ): void {
@@ -102,34 +120,38 @@ export class CampaignSettingBaseComponent implements OnInit {
                     this.campaignName = campaignName;
                 },
                 error => {
-                    this.setErrorLogMessage('Campaign Name not found')
+                    this.setErrorLogMessage( 'Campaign Name not found' + newLineHtml + newLineHtml + error.message )
                 }
             );
     }
 
-    setErrorLogMessage( message: string ) {
+    setErrorLogMessage( message: string ): void {
         this.alertSwitch = !this.alertSwitch;
         this.errorMessage = message;
         this.successMessage = '';
     }
 
-    setSuccessMessage( message: string ) {
+    setSuccessMessage( message: string ): void {
         this.alertSwitch = !this.alertSwitch;
         this.successMessage = message;
         this.errorMessage = '';
     }
 
-    increaseActionsElements() {
-        this.increaseActionElementsToMax( this.referralActionsClick, ReferralActionModule.CLICKS );
-        this.increaseActionElementsToMax( this.referralActionsApprovedConversions, ReferralActionModule.APPROVED_CONVERSIONS );
-        this.increaseActionElementsToMax( this.referralActionsApprovedPublisherReward, ReferralActionModule.APPROVED_PUBLISHER_REWARD );
+    increaseActionsElements(): void {
+        this.increaseActionElementsToMax( this.referralActionsClick);
+        this.increaseActionElementsToMax( this.referralActionsApprovedConversions);
+        this.increaseActionElementsToMax( this.referralActionsApprovedPublisherReward );
     }
 
-    increaseActionElementsToMax( referralActionDetails: ReferralActionModel[], actionName: string ) {
-
+    increaseActionElementsToMax( referralActionDetails: ReferralActionModel[] ): void {
+        const actionName: string = referralActionDetails[0].action;
         let referralActionSize: number = (referralActionDetails && referralActionDetails.length) ? referralActionDetails.length : 0;
         for ( let index = 0; index < this.numberReferralActionsAllowed - referralActionSize; index++ ) {
             referralActionDetails.push( new ReferralActionModel( actionName ) )
         }
+    }
+
+    redirectToDetailPage(): void {
+        this.router.navigate( [ '../detail' ], { relativeTo: this.route } )
     }
 }

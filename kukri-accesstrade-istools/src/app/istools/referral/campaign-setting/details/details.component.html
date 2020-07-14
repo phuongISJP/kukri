@@ -86,7 +86,7 @@
         </div>
         <div class="col-xs-12 form-group">
             <div class="col-xs-12 col-lg-7 text-right" >
-                <button routerLink="/istools/referral/campaign-setting/edit/{{campaignId}}"class="btn btn-success">Edit</button>
+                <button *ngIf="isPermittedToEdit" routerLink="/istools/referral/campaign-setting/edit/{{campaignId}}"class="btn btn-success">Edit</button>
             </div>
         </div>
     </div>

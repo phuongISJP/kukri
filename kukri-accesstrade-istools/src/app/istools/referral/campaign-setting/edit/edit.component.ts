@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CampaignSettingBaseComponent } from "../campaign-setting.base.component";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import {
-    ReferralActionModel,
-    ReferralActionModule
-} from "../../../../shared/models/referral/referral-action.model";
-import { CampaignService, CountryService } from "../../../../shared/services/common";
+    CampaignService,
+    CountryService,
+    PermissionService
+} from "../../../../shared/services/";
 
 @Component( {
     selector: 'app-edit',
@@ -13,18 +13,16 @@ import { CampaignService, CountryService } from "../../../../shared/services/com
 } )
 export class EditComponent extends CampaignSettingBaseComponent implements OnInit {
 
-    isEditPage: boolean = true;
-
-    constructor( protected activatedRoute: ActivatedRoute, protected countryService: CountryService, protected  campaignService: CampaignService ) {
-        super( activatedRoute, countryService, campaignService );
+    constructor( protected countryService: CountryService,
+                 protected campaignService: CampaignService,
+                 protected permissionService: PermissionService,
+                 protected router: Router,
+                 protected route: ActivatedRoute ) {
+        super(countryService, campaignService, permissionService, router, route);
     }
 
     ngOnInit() {
-        if ( this.selectedCountryCode ) {
-            this.setCampaignReferralSetting();
-        } else {
-            super.ngOnInit();
-        }
+        super.ngOnInit();
     }
 
     submitFieldMapping() {

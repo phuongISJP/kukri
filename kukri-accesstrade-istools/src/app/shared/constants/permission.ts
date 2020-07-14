@@ -4,4 +4,6 @@ export module Permissions {
     export const publisherOnboardingEmailEdit: string = "email:edit_publisher_onboarding_email";
     export const publisherOnboardingEmailShow: string = "email:show_publisher_onboarding_email";
     export const confirmedDateUpdateCsv: string = "action_approval:confirmed_date_update_csv";
+    export const campaignReferralSettingShow: string = "referral:view_campaign_setting";
+    export const campaignReferralSettingEdit: string = "referral:edit_campaign_setting";
 }
