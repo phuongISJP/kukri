@@ -1,19 +1,21 @@
-import { 
+import {
+    CampaignReportConditions,
     Checkbox,
+    ConversionReportConditions,
     Country,
+    GoogleTableOptions,
     Item,
     ItemGroup,
-    ReportConditions,
-    GoogleTableOptions,
-    Report,
     PopupConfiguration,
-    ConversionReportConditions,
-    CampaignReportConditions
+    Report,
+    ReportConditions
 } from '../../shared/models';
 import {
     campaignElementId,
     campaignPlaceHolder,
     conversionStatuses,
+    conversionStatusNames,
+    defaultTableOption,
     deviceTypes,
     fractionalDigitCountInExportedReport,
     hasCampaignChildren,
@@ -30,23 +32,21 @@ import {
     merchantElementId,
     merchantPlaceHolder,
     notSelectedItem,
+    periodBase,
     periodExportLocalizationNames,
     publisherElementId,
     publisherPlaceHolder,
     ResponseStatusCodes,
     siteElementId,
     sitePlaceHolder,
-    tablePageSizes,
-    periodBase,
-    conversionStatusNames,
-    defaultTableOption,
-    localStorageName,
-    staffAccountSettingPage
+    staffAccountSettingPage,
+    tablePageSizes
 } from '../../shared/constants';
 import {
     CampaignService,
     CategoryService,
     CheckboxService,
+    EmailService,
     FileService,
     GoogleChartsService,
     LocalizationService,
@@ -54,8 +54,7 @@ import {
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    SiteService,
-    EmailService
+    SiteService
 } from '../../shared/services';
 import { Response } from "@angular/http";
 import { env } from "../../../environments/environment";
