@@ -10,38 +10,38 @@
                         <tbody>
                             <tr>
                                 <td> <span class="colunm-name"> {{"Campaign" | translate}}</span> <br>
-                                    {{rewardDetail.campaignName}}</td>
+                                    {{conversionReport.campaignName}}</td>
                             </tr>
                             <tr>
                                 <td> <span class="colunm-name"> {{"Transaction ID"  | translate}}</span> <br>
-                                    {{rewardDetail.customerType}}</td>
+                                    {{conversionReport.verificationId}}</td>
                             </tr>
                             <tr>
                                 <td> <span class="colunm-name"> {{"Customer Type" | translate}}</span> <br>
-                                    {{rewardDetail.campaignName}}</td>
+                                    {{conversionReport.customerType}}</td>
                             </tr>
                             <tr>
                                 <td> <span class="colunm-name"> {{"Click Time" | translate}}</span> <br>
-                                    {{rewardDetail.clickTime}}</td>
+                                    {{conversionReport.clickTime}}</td>
                             </tr>
                             <tr>
                                 <td> <span class="colunm-name"> {{"Conversion Time" | translate}}</span> <br>
-                                    {{rewardDetail.conversionTime}}</td>
+                                    {{conversionReport.conversionTime}}</td>
                             </tr>
                             <tr>
                                 <td> <span class="colunm-name"> {{"Confirmation Time" | translate}}</span> <br>
-                                    {{rewardDetail.confirmationTime}}</td>
+                                    {{conversionReport.confirmationTime}}</td>
                             </tr>
                             <tr>
                                 <td> <span class="colunm-name"> {{"Reward" | translate}}</span> <br>
-                                    <p [ngClass]="rewardDetail.status | rewardColorPipe">
-                                        {{rewardDetail.reward | price:countryCode:''}}</p>
+                                    <p [ngClass]="conversionReport.status | rewardColorPipe">
+                                        {{conversionReport.reward | price:countryCode:''}}</p>
                                 </td>
                             </tr>
                             <tr>
                                 <td> <span class="colunm-name"> {{"Status" | translate}}</span> <br>
-                                    <p [ngClass]="rewardDetail.status | rewardColorPipe">
-                                        {{rewardDetail.status | lowercase}} </p>
+                                    <p [ngClass]="conversionReport.status | rewardColorPipe">
+                                        {{conversionReport.status | lowercase}} </p>
                                 </td>
                             </tr>
                         </tbody>
@@ -67,14 +67,14 @@
                             </tr>
                         </thead>
                         <tbody style="overflow-x: auto;">
-                            <ng-container *ngFor="let product of rewardProducts">
+                            <ng-container *ngFor="let product of conversionReport.products">
                                 <tr>
-                                    <td class="text-left" [ngClass]="product.status | rewardColorPipe">
+                                    <td class="text-left" [ngClass]="conversionReport.status | rewardColorPipe">
                                         {{product.reward | price:countryCode:''}} </td>
                                     <td class="text-left">{{product.unitPrice | price:countryCode:''}}</td>
                                     <td class="text-left">{{product.quantity}}</td>
                                     <td class="text-left">{{product.categoryId}}</td>
-                                    <td class="text-left">{{product.productId}}</td>
+                                    <td class="text-left">{{product.id}}</td>
                                 </tr>
                             </ng-container>
                         </tbody>

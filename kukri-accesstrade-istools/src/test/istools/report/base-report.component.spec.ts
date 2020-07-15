@@ -2,25 +2,25 @@ import { inject, TestBed } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs';
 import {
     BaseReportComponent,
+    CampaignReportConditions,
     CampaignService,
     CategoryService,
     CheckboxService,
+    ConversionReportConditions,
     CountryService,
+    EmailService,
     FileService,
     GoogleChartsService,
     Item,
     ItemGroup,
     LocalizationService,
     MerchantAccountService,
+    PopupConfiguration,
     PublisherAccountService,
     PublisherAgencyService,
-    ReportService,
-    SiteService,
-    EmailService,
     ReportConditions,
-    PopupConfiguration,
-    ConversionReportConditions,
-    CampaignReportConditions
+    ReportService,
+    SiteService
 } from '../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 
@@ -319,7 +319,7 @@ describe( 'CampaignReportComponent Test', () => {
         expect( mockReportService.requestCampaignReportForAsyncExport ).toHaveBeenCalledWith( conditions, zoneId );
     });
 
-    it( "Method confirmDownloadProcess SHOULD should show download fail configuration popup WHEN condition is CampaignReportCondition and error occured", () => {
+    it( "Method confirmDownloadProcess SHOULD show download fail configuration popup WHEN condition is CampaignReportCondition and error occured", () => {
         // given
         const conditions = createCampaignReportConditions();
         const isConfirmed = true;
@@ -440,9 +440,6 @@ describe( 'CampaignReportComponent Test', () => {
     });
 
     it( "Method confirmDownloadInformationPopup SHOULD should close download information popup WHEN called ", () => {
-
-        // given
-
         // when
         underTest.confirmDownloadInformationPopup();
 
@@ -452,9 +449,6 @@ describe( 'CampaignReportComponent Test', () => {
     });
 
     it( "Method confirmEmailUpdatePopup SHOULD should close email update popup WHEN called ", () => {
-
-        // given
-
         // when
         underTest.confirmEmailUpdatePopup();
 
@@ -465,9 +459,6 @@ describe( 'CampaignReportComponent Test', () => {
     });
 
     it( "Method confirmDownloadFailPopup SHOULD should close download fail popup WHEN called ", () => {
-
-        // given
-
         // when
         underTest.confirmDownloadFailPopup();
 
