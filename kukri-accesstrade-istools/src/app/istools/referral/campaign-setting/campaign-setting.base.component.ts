@@ -39,7 +39,7 @@ export class CampaignSettingBaseComponent implements OnInit {
                  protected campaignService: CampaignService,
                  protected permissionService: PermissionService,
                  protected router: Router,
-                 protected route: ActivatedRoute) {
+                 protected route: ActivatedRoute ) {
     }
 
     ngOnInit() {
@@ -138,8 +138,8 @@ export class CampaignSettingBaseComponent implements OnInit {
     }
 
     increaseActionsElements(): void {
-        this.increaseActionElementsToMax( this.referralActionsClick);
-        this.increaseActionElementsToMax( this.referralActionsApprovedConversions);
+        this.increaseActionElementsToMax( this.referralActionsClick );
+        this.increaseActionElementsToMax( this.referralActionsApprovedConversions );
         this.increaseActionElementsToMax( this.referralActionsApprovedPublisherReward );
     }
 
@@ -152,6 +152,6 @@ export class CampaignSettingBaseComponent implements OnInit {
     }
 
     redirectToDetailPage(): void {
-        this.router.navigate( [ '../detail' ], { relativeTo: this.route } )
+        this.router.navigate( ['../detail'], { relativeTo: this.route } )
     }
 }
