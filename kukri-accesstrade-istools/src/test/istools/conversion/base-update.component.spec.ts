@@ -284,10 +284,10 @@ describe( 'BaseUpdateComponent Test', () => {
 
     it( 'Method setFailPopupConfiguration SHOULD set correct failPopupConfiguration WHEN called', () => {
         // given
-        const error: any = new Response( new ResponseOptions() );
+        let error: any = new Response( new ResponseOptions() );
         error.status = 400;
         error.error = new Error();
-        error.errorMessage = 'error message';
+        error.error.errorMessage = 'error message';
         const message: { [key: string]: number | string} = {
             ['errorCode']: 400,
             ['errorMessage']: 'error message'
@@ -407,6 +407,10 @@ describe( 'BaseUpdateComponent Test', () => {
         error.status = 400;
         error.error = new Error();
         error.errorMessage = 'error message';
+        const message: { [key: string]: number | string} = {
+            ['errorCode']: 400,
+            ['errorMessage']: 'error message'
+        };
         spyOn( underTest, 'setFailPopupConfiguration' ).and.stub();
 
         // when
@@ -470,12 +474,12 @@ describe( 'BaseUpdateComponent Test', () => {
     });
 
 
-    it( 'Method idsFormatter SHOULD set trim id in list WHEN called', () => {
+    it( 'Method formatIds SHOULD set trim id in list WHEN called', () => {
         // given
         underTest.conditions.ids = ' 1 \n 2'
         
         // when
-        underTest.idsFormatter();
+        underTest.formatIds();
     
         // then
         expect( underTest.conditions.ids ).toBe( '1\n2' );

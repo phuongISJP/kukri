@@ -20,7 +20,7 @@ import {
     PaymentMassUpdateConditions
 } from '../../../shared/models';
 import { BaseUpdateComponent } from '../base-update.component';
-import { Observable } from "rxjs";
+import { Observable, forkJoin } from "rxjs";
 
 @Component( {
     templateUrl: './payment-mass-update.component.html'
@@ -51,10 +51,26 @@ export class PaymentMassUpdateComponent extends BaseUpdateComponent {
     ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService ); }
 
     ngOnInit(): void {
-        if ( this.isCountrySelectionEnabled ) {
-            this.init();
-        }
+        this.initCountryCode();
         this.setDateRangePicker();
+    }
+
+    initCountryCode(): void {
+        this.isLoading = true;
+        const countriesIndex: number = 0;
+        const countryCodeIndex: number = 1;
+        forkJoin( [this.countryService.getCountries(), this.countryService.getStaffCountryCode()] )
+            .subscribe(
+                ( responseData: any[] ) => {
+                    this.countries = responseData[countriesIndex];
+                    this.selectedCountryCode = responseData[countryCodeIndex];
+                    this.isLoading = false;
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
+            )
     }
 
     confirmUpdateProcess( isConfirmed: boolean ) {

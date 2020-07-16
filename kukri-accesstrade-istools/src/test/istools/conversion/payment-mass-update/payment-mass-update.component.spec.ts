@@ -25,6 +25,11 @@ class MockPaymentMassUpdateService {
 };
 
 class MockCountryService {
+    getCountries() {
+    }
+
+    getStaffCountryCode() {
+    }
 };
 
 class MockLocalizationService {
@@ -58,6 +63,7 @@ class MockDateRangePickerService {
     }
 };
 
+const countries = [{ code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" }, { code: "MY", name: "Malaysia", zoneId: "Asia/Kuala_Lumpur" }];
 describe( 'PaymentMassUpdateComponent Test', () => {
     let underTest: PaymentMassUpdateComponent;
     const mockCampaignService = new MockCampaignService();
@@ -107,29 +113,46 @@ describe( 'PaymentMassUpdateComponent Test', () => {
     it( 'Method ngOnInit SHOULD call methods correctly WHEN isCountrySelectionEnabled is true', () => {
         // given
         underTest.isCountrySelectionEnabled = true;
-        spyOn( underTest, 'init' ).and.stub();
+        spyOn( underTest, 'initCountryCode' ).and.stub();
         spyOn( underTest, 'setDateRangePicker' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.init ).toHaveBeenCalled();
+        expect( underTest.initCountryCode ).toHaveBeenCalled();
         expect( underTest.setDateRangePicker ).toHaveBeenCalled();
     } );
 
-    it( 'Method ngOnInit SHOULD not call init WHEN isCountrySelectionEnabled is false', () => {
+    it( 'Method initCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled', () => {
         // given
-        underTest.isCountrySelectionEnabled = false;
-        spyOn( underTest, 'init' ).and.stub();
-        spyOn( underTest, 'setDateRangePicker' ).and.stub();
+        underTest.isCountrySelectionEnabled = true;
+        const countryCode: string = 'countryCode';
+        spyOn( mockCountryService, 'getCountries' ).and.returnValue( of( countries ) );
+        spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( of( countryCode ) );
 
         // when
-        underTest.ngOnInit();
+        underTest.initCountryCode();
 
         // then
-        expect( underTest.init ).not.toHaveBeenCalled();
-        expect( underTest.setDateRangePicker ).toHaveBeenCalled();
+        expect( underTest.selectedCountryCode ).toBe( 'countryCode' );
+        expect( underTest.countries ).toEqual( countries );
+        expect( underTest.isFailed ).toBeFalsy();
+    } );
+
+    it( "Method initCountryCode SHOULD set correct values for some variables WHEN error occurs", () => {
+        // given
+        spyOn( mockCountryService, 'getCountries' ).and.returnValue( of( countries ) );
+        spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( throwError( "error" ) );
+        spyOn( underTest, 'loadCampaigns' ).and.stub();
+
+        // when
+        underTest.initCountryCode();
+
+        // then
+        expect( underTest.isFailed ).toBeTruthy();
+        expect( underTest.countries ).toEqual( [] );
+        expect( underTest.selectedCountryCode ).toBe( "" );
     } );
 
     it( 'Method confirmUpdateProcess SHOULD call confirmUpdateProcessBase WHEN called', () => {

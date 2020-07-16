@@ -162,7 +162,7 @@ export class BaseUpdateComponent {
         this.failPopupConfiguration.message = this.updateFailMessage;
         const message: { [key: string]: string } = {};
         message[conversionUpdateFailParamNames.errorCode] = error.status;
-        message[conversionUpdateFailParamNames.errorMessage] = error.errorMessage;
+        message[conversionUpdateFailParamNames.errorMessage] = error.error.errorMessage;
         return this.localizationService.localizeWithParameters( this.localizationUpdateFailMessage, message ).subscribe(
             ( localizedString: string ) => {
                 this.isShowFailPopup = true;
@@ -240,7 +240,7 @@ export class BaseUpdateComponent {
             });
     }
 
-    idsFormatter(): void {
+    formatIds(): void {
         this.conditions.ids = this.conditions.ids.split( "\n" ).map(id => id.trim()).filter(id => id).join("\n");
     }
 

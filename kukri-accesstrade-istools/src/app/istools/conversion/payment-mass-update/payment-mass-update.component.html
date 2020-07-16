@@ -7,7 +7,7 @@
             <hr>
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                 <div class="row">
-                    <div class="form-group" *ngIf="isCountrySelectionEnabled && countries.length > 1">
+                    <div class="form-group" *ngIf="isCountrySelectionEnabled">
                         <label class="col-sm-1 control-label">{{"Country" | translate}}</label>
                         <div class="col-sm-11 control-label">
                             <div class="col-sm-12 ui-radio ui-radio-success text-left">
@@ -31,7 +31,7 @@
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Invoice Number List" | translate}}</label>
                         <div class="col-md-3 control-label">
-                            <textarea name="ids" class="form-control resize-v overflow-auto" [(ngModel)]="conditions.ids" (change)="idsFormatter()" multilineNumberValidator #idsValidation="ngModel" [required]="true" wrap="hard"></textarea>
+                            <textarea name="ids" class="form-control resize-v overflow-auto" [(ngModel)]="conditions.ids" (change)="formatIds()" multilineNumberValidator #idsValidation="ngModel" [required]="true" wrap="hard"></textarea>
                             <p *ngIf="idsValidation?.errors?.required " class="text-danger text-right xmedium">{{"Required" | translate}}</p> 
                             <div *ngIf="(idsValidation.dirty || idsValidation.touched)">
                             </div>
