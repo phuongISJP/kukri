@@ -1,14 +1,17 @@
 import { ActivatedRoute, Router } from "@angular/router";
+import { HttpErrorResponse } from "@angular/common/http";
 import { OnInit } from "@angular/core";
 import {
     ReferralActionModel,
     ReferralActionModule,
     ReferralCampaignSettingModel
 } from "../../../shared/models";
-import { CampaignService, CountryService } from "../../../shared/services/common";
-import { newLineHtml } from "../../../shared/constants";
-import { PermissionService } from "../../../shared/services/common/permission.service";
-import { Permissions } from "../../../shared/constants/permission";
+import {
+    CampaignService,
+    CountryService,
+    PermissionService
+} from "../../../shared/services/common";
+import { newLineHtml, Permissions } from "../../../shared/constants";
 
 export class CampaignSettingBaseComponent implements OnInit {
 
@@ -52,8 +55,8 @@ export class CampaignSettingBaseComponent implements OnInit {
                     this.redirectToDetailPage();
                 }
             },
-            error => {
-                this.setErrorLogMessage( this.prefixErrorMessage + newLineHtml + newLineHtml + error.message )
+            ( error: HttpErrorResponse ) => {
+                this.setErrorLogMessage( this.prefixErrorMessage + newLineHtml + newLineHtml + JSON.stringify( error.error ) )
             }
         );
     }
@@ -106,9 +109,9 @@ export class CampaignSettingBaseComponent implements OnInit {
                     this.errorMessage = '';
                     this.isLoading = false;
                 },
-                error => {
+                ( error: HttpErrorResponse ) => {
                     this.referralCampaignSetting = null;
-                    this.setErrorLogMessage( this.prefixErrorMessage + newLineHtml + newLineHtml + error.message );
+                    this.setErrorLogMessage( this.prefixErrorMessage + newLineHtml + newLineHtml + JSON.stringify( error.error ) );
                     this.isLoading = false;
                 }
             );
@@ -119,8 +122,8 @@ export class CampaignSettingBaseComponent implements OnInit {
             .subscribe( campaignName => {
                     this.campaignName = campaignName;
                 },
-                error => {
-                    this.setErrorLogMessage( 'Campaign Name not found' + newLineHtml + newLineHtml + error.message )
+                ( error: HttpErrorResponse ) => {
+                    this.setErrorLogMessage( 'Campaign Name not found' + newLineHtml + newLineHtml + JSON.stringify( error.error ) )
                 }
             );
     }

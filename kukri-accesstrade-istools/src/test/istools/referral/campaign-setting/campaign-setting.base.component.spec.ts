@@ -9,6 +9,8 @@ import {
     ReferralCampaignSettingModel
 } from "../../../../app/shared/";
 import { CampaignSettingBaseComponent } from "../../../../app/istools/referral/campaign-setting/campaign-setting.base.component";
+import { Error } from "tslint/lib/error";
+import { HttpErrorResponse } from "@angular/common/http";
 
 class MockCountryService {
     getPermittedCountries() {
@@ -39,7 +41,7 @@ class MockCampaignService {
 class MockRouter {
 }
 
-describe( 'CampaignSettingComponent test', () => {
+describe( 'CampaignSettingBaseComponent test', () => {
     let underTest: CampaignSettingBaseComponent;
     const mockCountryService = new MockCountryService();
     const mockActivatedRoute = new MockActivatedRoute();
@@ -58,6 +60,10 @@ describe( 'CampaignSettingComponent test', () => {
 
     const prefixErrorMessage: string = 'Failed to show the referral campaign settings. Please try again.';
 
+    const expectedErrorMessage: string = '"Error message"';
+    const errorParameter: {} = { error: "Error message" };
+    const errorResponse = new HttpErrorResponse( errorParameter );
+
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
@@ -73,6 +79,12 @@ describe( 'CampaignSettingComponent test', () => {
     beforeEach( inject( [CountryService, ActivatedRoute, PermissionService, CampaignService, Router],
         ( countryService: CountryService, route: ActivatedRoute, permissionService: PermissionService, campaignService: CampaignService, router: Router ) => {
             underTest = new CampaignSettingBaseComponent( countryService, campaignService, permissionService, router, route );
+            underTest.referralCampaignSetting = new ReferralCampaignSettingModel();
+            underTest.referralCampaignSetting.refereeActions = [
+                referralActionsClick,
+                referralActionsApprovedConversions,
+                referralActionsApprovedPublisherReward
+            ];
         } ) );
 
     it( 'Method ngOnInit SHOULD call setReferralSetting method and set isPermittedToEdit true WHEN staff has permission', () => {
@@ -125,8 +137,7 @@ describe( 'CampaignSettingComponent test', () => {
 
     it( 'Method ngOnInit SHOULD call setErrorLogMessage method WHEN hasPermission throws an exception', () => {
         // given
-        const errorMessage: string = "error";
-        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( throwError( new Error( errorMessage ) ) );
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( throwError( errorResponse ) );
         spyOn( underTest, 'setReferralSetting' ).and.stub();
         spyOn( underTest, 'redirectToDetailPage' ).and.stub();
         spyOn( underTest, 'setErrorLogMessage' ).and.stub();
@@ -137,7 +148,7 @@ describe( 'CampaignSettingComponent test', () => {
         // then
         expect( underTest.setReferralSetting ).not.toHaveBeenCalled();
         expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
-        expect( underTest.setErrorLogMessage ).toHaveBeenCalledWith( prefixErrorMessage + '<br><br>' + errorMessage );
+        expect( underTest.setErrorLogMessage ).toHaveBeenCalledWith( prefixErrorMessage + '<br><br>' + expectedErrorMessage );
     } );
 
     it( 'Method setReferralSetting SHOULD call getStaffCountryCode and setCampaignReferralSetting method and set correct selected country code WHEN selectedCountryCode is undefined and staff country code found ', () => {
@@ -183,9 +194,6 @@ describe( 'CampaignSettingComponent test', () => {
         underTest.extractRefereeActions();
 
         // then
-        expect( underTest.referralActionsClick ).toEqual( expectedReferralActionsClick );
-        expect( underTest.referralActionsApprovedConversions ).toEqual( expectedReferralActionsApprovedConversions );
-        expect( underTest.referralActionsApprovedPublisherReward ).toEqual( expectedReferralActionsApprovedPublisherReward );
         expect( underTest.getReferralActionBy ).toHaveBeenCalledTimes( 3 );
         expect( underTest.increaseActionsElements ).not.toHaveBeenCalled();
     } );
@@ -212,12 +220,7 @@ describe( 'CampaignSettingComponent test', () => {
 
     it( 'Method getReferralActionBy SHOULD return correct data WHEN referralCampaignSetting has data', () => {
         // given
-        underTest.referralCampaignSetting = new ReferralCampaignSettingModel();
-        underTest.referralCampaignSetting.refereeActions = [
-            referralActionsClick,
-            referralActionsApprovedConversions,
-            referralActionsApprovedPublisherReward
-        ];
+
 
         // when
         const actual: ReferralActionModel[] = underTest.getReferralActionBy( 'CLICKS' );
@@ -291,8 +294,7 @@ describe( 'CampaignSettingComponent test', () => {
     it( 'Method setCampaignReferralSetting SHOULD set correct data and error message WHEN getCampaignReferralSetting throws an exception', () => {
         // given
         underTest.selectedCountryCode = 'VN';
-        const expectedErrorMessage: string = 'Error';
-        spyOn( mockCampaignService, 'getCampaignReferralSetting' ).and.returnValue( throwError( new Error( expectedErrorMessage ) ) );
+        spyOn( mockCampaignService, 'getCampaignReferralSetting' ).and.returnValue( throwError( errorResponse  ) );
         spyOn( underTest, 'extractRefereeActions' ).and.stub();
         spyOn( underTest, 'setCampaignName' ).and.stub();
 
@@ -322,9 +324,8 @@ describe( 'CampaignSettingComponent test', () => {
 
     it( 'Method setCampaignName SHOULD set correct error message WHEN getCampaignName throws an exception', () => {
         // given
-        const expectedErrorMessage: string = 'Error';
         const campaignId: number = 123;
-        spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( throwError( new Error( expectedErrorMessage ) ) );
+        spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( throwError( errorResponse ) );
 
         // when
         underTest.setCampaignName( campaignId );
