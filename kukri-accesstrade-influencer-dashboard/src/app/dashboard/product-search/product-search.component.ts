@@ -5,6 +5,9 @@ import { Component, ViewChild, ElementRef, HostListener, OnInit } from '@angular
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { BaseComponent } from '../../shared/components';
+import {
+    localStorageName,
+} from '../../shared/constants';
 
 @Component( {
     selector: 'app-search',
@@ -60,7 +63,8 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
 
     getCampaignsAvailableForInfluencer() {
         this.showLoader();
-        this.campaignService.getCampaignsAvailableForInfluencer().subscribe(( brands: Brand[] ) => {
+        const siteId = localStorage.getItem(localStorageName.currentSiteId);
+        this.campaignService.getCampaignsAvailableForInfluencer(siteId).subscribe(( brands: Brand[] ) => {
             if ( brands.length > 0 ) {
                 const splitSize = 2;
                 for ( let counter = 0; counter < brands.length; counter += splitSize ) {
