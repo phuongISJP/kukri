@@ -19,6 +19,7 @@ export module countryCodes {
 };
 
 export const newLineSeparator: string = '\n';
+export const newLineHtml: string = '<br>';
 
 export const httpScheme: string = window.location.protocol == "https:" ? "https://" : "http://";
 

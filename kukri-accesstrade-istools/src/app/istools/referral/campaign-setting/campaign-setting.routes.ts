@@ -9,12 +9,12 @@ export const CampaignSettingRoutes: Routes = [
         component: CampaignSettingComponent,
         children: [
             {
-                path: 'detail/:campaignId',
+                path: 'detail',
                 component: DetailsComponent,
                 pathMatch: 'full'
             },
             {
-                path: 'edit/:campaignId',
+                path: 'edit',
                 component: EditComponent,
                 pathMatch: 'full'
             }

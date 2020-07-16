@@ -1,14 +1,14 @@
-<alert [alertClassName]="'alert-danger'" [alertSwitch]="getErrorAlertSwitch" [messages]="errorMessage"></alert>
-<alert [alertClassName]="'alert-success'" [alertSwitch]="getErrorAlertSwitch" [messages]="successMessage"></alert>
-<form (ngSubmit)="submitFieldMapping()" #fieldMappingForm="ngForm" class="form-horizontal ng-pristine ng-valid">
+<alert [alertClassName]="'alert-danger'" [alertSwitch]="alertSwitch" [messages]="errorMessage"></alert>
+<alert [alertClassName]="'alert-success'" [alertSwitch]="alertSwitch" [messages]="successMessage"></alert>
+<form *ngIf="referralCampaignSetting" (ngSubmit)="submitFieldMapping()" #fieldMappingForm="ngForm" class="form-horizontal ng-pristine ng-valid">
 <div class="row">
     <div class="col-xs-12 form-group">
         <div class="col-xs-4 text-bold col-lg-2">Referral Campaign</div>
         <div class="col-xs-8 ">
             <input class="form-control sm-no-padding disabled-input label-inline-block" type="text"
-                   [(ngModel)]="referralCampaignSetting.campaignName"
+                   [(ngModel)]="campaignName"
                    [ngModelOptions]="{standalone: true}"
-                   value="{{referralCampaignSetting.campaignName}}"
+                   value="{{campaignName}}"
                    #separator="ngModel"
                    [required]="true"
             />

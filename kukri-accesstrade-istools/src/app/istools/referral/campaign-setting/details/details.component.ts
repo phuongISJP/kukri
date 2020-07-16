@@ -1,6 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CampaignSettingBaseComponent } from "../campaign-setting.base.component";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
+import {
+    CampaignService,
+    CountryService,
+    PermissionService
+} from "../../../../shared/services/";
 
 @Component( {
     selector: 'app-details',
@@ -8,9 +13,13 @@ import { ActivatedRoute } from "@angular/router";
 } )
 export class DetailsComponent extends CampaignSettingBaseComponent implements OnInit {
 
-    constructor( protected activatedRoute: ActivatedRoute ) {
-        super( activatedRoute );
-        this.isDetailsPage = true;
+    constructor( protected countryService: CountryService,
+                 protected campaignService: CampaignService,
+                 protected permissionService: PermissionService,
+                 protected router: Router,
+                 protected route: ActivatedRoute ) {
+        super( countryService, campaignService, permissionService, router, route );
+        this.isDetailPage = true;
     }
 
     ngOnInit() {

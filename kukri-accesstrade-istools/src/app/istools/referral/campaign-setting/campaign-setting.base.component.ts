@@ -1,119 +1,92 @@
-import { ActivatedRoute } from "@angular/router";
-import { isNumeric } from "rxjs/internal/util/isNumeric";
+import { ActivatedRoute, Router } from "@angular/router";
+import { HttpErrorResponse } from "@angular/common/http";
 import { OnInit } from "@angular/core";
-import { ReferralCampaignSettingModel } from "../../../shared/models/referral/referral-campaign-setting.model";
 import {
     ReferralActionModel,
-    ReferralActionModule
-} from "../../../shared/models/referral/referral-action.model";
+    ReferralActionModule,
+    ReferralCampaignSettingModel
+} from "../../../shared/models";
+import {
+    CampaignService,
+    CountryService,
+    PermissionService
+} from "../../../shared/services/common";
+import { newLineHtml, Permissions } from "../../../shared/constants";
 
 export class CampaignSettingBaseComponent implements OnInit {
+
+    prefixErrorMessage: string = 'Failed to show the referral campaign settings. Please try again.';
     errorAlertSwitch: boolean = false;
     successAlertSwitch: boolean = false;
-    isDetailsPage: boolean = false;
+    isDetailPage: boolean = false;
     selectedCountryCode: string;
     isDeliveryEnabled: boolean;
     isPermittedToEdit: boolean = false;
-    campaignId: number;
     errorMessage: string = '';
     successMessage: string = '';
+    alertSwitch: boolean = false;
+    campaignName: string = '';
 
     isLoading: boolean;
     isFailed: boolean = false;
     isCountrySelectionEnabled: boolean;
 
-    campaignIdNotFound: number = 0;
     referralCampaignSetting: ReferralCampaignSettingModel;
     referralActionsClick: ReferralActionModel[] = [];
     referralActionsApprovedConversions: ReferralActionModel[] = [];
     referralActionsApprovedPublisherReward: ReferralActionModel[] = [];
 
-    constructor( protected activatedRoute: ActivatedRoute ) {
+    numberReferralActionsAllowed: number = 10;
 
+    constructor( protected countryService: CountryService,
+                 protected campaignService: CampaignService,
+                 protected permissionService: PermissionService,
+                 protected router: Router,
+                 protected route: ActivatedRoute ) {
     }
 
     ngOnInit() {
-        this.setCampaignId();
-        this.setErrorLogMessage( "Error" );
-        this.setSuccessMessage( "OK" );
-        this.setContents();
+        this.permissionService.hasPermission( Permissions.campaignReferralSettingEdit ).subscribe(
+            hasPermission => {
+                this.isPermittedToEdit = hasPermission;
+                if ( this.isPermittedToEdit || this.isDetailPage ) {
+                    this.setReferralSetting();
+                } else {
+                    this.redirectToDetailPage();
+                }
+            },
+            ( error: HttpErrorResponse ) => {
+                this.setErrorLogMessage( this.prefixErrorMessage + newLineHtml + newLineHtml + JSON.stringify( error.error ) )
+            }
+        );
     }
 
-    setReferralSetting() {
-        let jsonData: string = '{' +
-            '    "countryCode" : "ID",' +
-            '    "campaignId" : 15,' +
-            '    "period" : 360,' +
-            '    "refereeActions" : [' +
-            '        {   "id" : "id1",' +
-            '            "action" : "CLICKS",' +
-            '            "start" : 0,' +
-            '            "goal" : 1,' +
-            '            "referrerResultId" : 101,' +
-            '            "refereeResultId" : 201,' +
-            '            "isActivated" : false ' +
-            '},' +
-            '        {' +
-            '            "id" : "id2",' +
-            '            "action" : "APPROVED_CONVERSIONS",' +
-            '            "start" : 0,' +
-            '            "goal" : 1,' +
-            '            "referrerResultId" : 102,' +
-            '            "refereeResultId" : 202,' +
-            '            "isActivated" : true' +
-            '        },' +
-            '        {' +
-            '            "id" : "id3",' +
-            '            "action" : "APPROVED_PUBLISHER_REWARD",' +
-            '            "start" : 0,' +
-            '            "goal" : 50,' +
-            '            "referrerResultId" : 103,' +
-            '            "refereeResultId" : 203,' +
-            '            "isActivated" : false' +
-            '        },' +
-            '        {' +
-            '            "id" : "id4",' +
-            '            "action" : "APPROVED_PUBLISHER_REWARD",' +
-            '            "start" : 150,' +
-            '            "goal" : 0,' +
-            '            "referrerResultId" : 104,' +
-            '            "refereeResultId" : 204,' +
-            '            "isActivated" : true' +
-            '        },' +
-            '        {' +
-            '            "id" : "id4",' +
-            '            "action" : "CLICKS",' +
-            '            "start" : 150,' +
-            '            "goal" : 0,' +
-            '            "referrerResultId" : 104,' +
-            '            "refereeResultId" : 204,' +
-            '            "isActivated" : true' +
-            '        },' +
-            '        {' +
-            '            "id" : "id4",' +
-            '            "action" : "APPROVED_PUBLISHER_REWARD",' +
-            '            "start" : 150,' +
-            '            "goal" : 0,' +
-            '            "referrerResultId" : 104,' +
-            '            "refereeResultId" : 204,' +
-            '            "isActivated" : true' +
-            '        }' +
-            '    ]' +
-            '}';
-        this.referralCampaignSetting = JSON.parse( jsonData );
-        this.referralCampaignSetting.campaignName = 'ACCESSTRADE publisher referral campaign ' + this.selectedCountryCode;
+    setReferralSetting(): void {
+        if ( !this.selectedCountryCode ) {
+            this.countryService.getStaffCountryCode()
+                .subscribe(
+                    countryCode => {
+                        this.selectedCountryCode = countryCode;
+                        this.setCampaignReferralSetting();
+                    }
+                );
+        } else {
+            this.setCampaignReferralSetting();
+        }
     }
 
-    setContents() {
-        this.setReferralSetting();
+    extractRefereeActions(): void {
         this.referralActionsClick = this.getReferralActionBy( ReferralActionModule.CLICKS );
         this.referralActionsApprovedConversions = this.getReferralActionBy( ReferralActionModule.APPROVED_CONVERSIONS );
         this.referralActionsApprovedPublisherReward = this.getReferralActionBy( ReferralActionModule.APPROVED_PUBLISHER_REWARD );
+        if ( !this.isDetailPage ) {
+            this.increaseActionsElements();
+        }
     }
 
     getReferralActionBy( actionName: string ): ReferralActionModel[] {
         let referralAction: ReferralActionModel[] = [];
-        if ( this.referralCampaignSetting.refereeActions.length > 0 ) {
+        if ( this.referralCampaignSetting && this.referralCampaignSetting.refereeActions && this.referralCampaignSetting.refereeActions.length > 0 ) {
             this.referralCampaignSetting.refereeActions
                 .forEach( action => {
                         if ( action.action == actionName ) {
@@ -125,20 +98,63 @@ export class CampaignSettingBaseComponent implements OnInit {
         return referralAction;
     }
 
-    setCampaignId() {
-        let campaignIdRaw: string = this.getParameter( 'campaignId' );
-        this.campaignId = isNumeric( campaignIdRaw ) && Number( campaignIdRaw ) > 0 ? Number( campaignIdRaw ) : this.campaignIdNotFound;
+    setCampaignReferralSetting(): void {
+        this.isLoading = true;
+        this.campaignService.getCampaignReferralSetting( this.selectedCountryCode )
+            .subscribe(
+                response => {
+                    this.referralCampaignSetting = response;
+                    this.extractRefereeActions();
+                    this.setCampaignName( this.referralCampaignSetting.campaignId );
+                    this.errorMessage = '';
+                    this.isLoading = false;
+                },
+                ( error: HttpErrorResponse ) => {
+                    this.referralCampaignSetting = null;
+                    this.setErrorLogMessage( this.prefixErrorMessage + newLineHtml + newLineHtml + JSON.stringify( error.error ) );
+                    this.isLoading = false;
+                }
+            );
     }
 
-    getParameter( paramName: string ): string {
-        return this.activatedRoute.snapshot.params[paramName];
+    setCampaignName( campaignId: number ): void {
+        this.campaignService.getCampaignName( campaignId )
+            .subscribe( campaignName => {
+                    this.campaignName = campaignName;
+                },
+                ( error: HttpErrorResponse ) => {
+                    this.setErrorLogMessage( 'Campaign Name not found' + newLineHtml + newLineHtml + JSON.stringify( error.error ) )
+                }
+            );
     }
 
-    setErrorLogMessage( message: string ) {
+    setErrorLogMessage( message: string ): void {
+        this.alertSwitch = !this.alertSwitch;
         this.errorMessage = message;
+        this.successMessage = '';
     }
 
-    setSuccessMessage( message: string ) {
+    setSuccessMessage( message: string ): void {
+        this.alertSwitch = !this.alertSwitch;
         this.successMessage = message;
+        this.errorMessage = '';
+    }
+
+    increaseActionsElements(): void {
+        this.increaseActionElementsToMax( this.referralActionsClick );
+        this.increaseActionElementsToMax( this.referralActionsApprovedConversions );
+        this.increaseActionElementsToMax( this.referralActionsApprovedPublisherReward );
+    }
+
+    increaseActionElementsToMax( referralActionDetails: ReferralActionModel[] ): void {
+        const actionName: string = referralActionDetails[0].action;
+        let referralActionSize: number = (referralActionDetails && referralActionDetails.length) ? referralActionDetails.length : 0;
+        for ( let index = 0; index < this.numberReferralActionsAllowed - referralActionSize; index++ ) {
+            referralActionDetails.push( new ReferralActionModel( actionName ) )
+        }
+    }
+
+    redirectToDetailPage(): void {
+        this.router.navigate( ['../detail'], { relativeTo: this.route } )
     }
 }

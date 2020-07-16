@@ -96,7 +96,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         expect( underTest.setTypes ).toHaveBeenCalled();
     });
 
-    it( 'Method ngOnInit SHOULD call getPermittedCountries and setTypes method WHEN staff has no permission', () => {
+    it( 'Method ngOnInit SHOULD not call getPermittedCountries and setTypes method WHEN staff has no permission', () => {
         // given
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( false ) );
         spyOn( underTest, 'getPermittedCountries' ).and.stub();

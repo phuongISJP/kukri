@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { Country } from "../../../shared/models/common/country.model";
+import { Country } from "../../../shared/models/common/";
 import { env } from "../../../../environments/environment";
 import { CampaignSettingBaseComponent } from "./campaign-setting.base.component";
 import { DetailsComponent } from "./details/details.component";
+import { CountryService, PermissionService } from "../../../shared/services/";
+import { Permissions } from "../../../shared/constants/";
 
 @Component( {
     selector: 'referral-campaign-setting',
@@ -19,31 +21,44 @@ export class CampaignSettingComponent implements OnInit {
     isFailed: boolean = false;
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
 
-    constructor() {
+    constructor( private countryService: CountryService, private permissionService: PermissionService ) {
     }
 
     ngOnInit() {
-
-        this.getCountries();
+        this.permissionService.hasPermission( Permissions.campaignReferralSettingShow ).subscribe(
+            hasPermission => {
+                if ( hasPermission ) {
+                    this.getPermittedCountries();
+                }
+            }
+        );
     }
 
-    getCountries() {
-        this.countries = [
-            { name: 'Indonesia', code: 'ID', zoneId: '' },
-            { name: 'Malaysia', code: 'MY', zoneId: '' },
-            { name: 'Singapore', code: 'SG', zoneId: '' }
-        ]
+    getPermittedCountries(): void {
+        this.isLoading = true;
+        this.isFailed = false;
+        this.countryService.getPermittedCountries().subscribe(
+            ( countries ) => {
+                this.countries = countries;
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
     }
 
     selectCountryTab( countryCode: string ) {
         this.componentReference.selectedCountryCode = countryCode;
-        this.componentReference.setContents();
+        this.componentReference.setCampaignReferralSetting();
+        this.componentReference.extractRefereeActions();
     }
 
     get getSelectedCountryCode() {
         if ( this.componentReference && this.componentReference.selectedCountryCode ) {
             this.selectedCountryCode = this.componentReference.selectedCountryCode;
-        } else {
+        } else if ( this.componentReference ) {
             this.componentReference.selectedCountryCode = this.selectedCountryCode;
         }
 
