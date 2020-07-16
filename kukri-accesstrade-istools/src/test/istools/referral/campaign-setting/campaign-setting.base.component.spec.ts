@@ -221,7 +221,6 @@ describe( 'CampaignSettingBaseComponent test', () => {
     it( 'Method getReferralActionBy SHOULD return correct data WHEN referralCampaignSetting has data', () => {
         // given
 
-
         // when
         const actual: ReferralActionModel[] = underTest.getReferralActionBy( 'CLICKS' );
 
