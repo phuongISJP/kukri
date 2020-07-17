@@ -77,8 +77,8 @@ export class MomentService {
      * @param {string} Number of the days before.
      * @return {any} Date of a day in default format.
      */
-    getDateDaysBefore( numberOfDaysBefore: number ): string {
-        return this.formatDate( this.getMomentDateDaysBefore( numberOfDaysBefore ) );
+    getDateDaysBefore( numberOfDaysBefore: number, dateFormat: string = this.defaultDateFormat ): string {
+        return this.formatDate( this.getMomentDateDaysBefore( numberOfDaysBefore ), dateFormat );
     }
 
     /**

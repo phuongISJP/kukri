@@ -599,3 +599,8 @@ input.disabled-input[disabled] {
 .margin-left-5 {
   margin-left: 5px;
 }
+
+.form-control[name='dateRangePicker'][readonly] {
+    background: none;
+    cursor: pointer;
+}
