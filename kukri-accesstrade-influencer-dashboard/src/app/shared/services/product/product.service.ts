@@ -8,7 +8,8 @@ import { ProductDetails } from '../../models';
 
 @Injectable()
 export class ProductService {
-
+    availableCampaignIds: string[];
+    
     constructor( private apiService: ApiService ) { }
 
     findProductDetails( siteId: string, productId: string ): Observable<ProductDetails> {

@@ -8,6 +8,7 @@ import { BaseComponent } from '../../shared/components';
 import {
     localStorageName,
 } from '../../shared/constants';
+import { LocalStorageService, ProductService } from '../../shared/services';
 
 @Component( {
     selector: 'app-search',
@@ -24,7 +25,8 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
     availableCampaignIds = [];
 
     public constructor( private location: Location, private router: Router, private route: ActivatedRoute,
-            private campaignService: CampaignService) {
+            private campaignService: CampaignService, private productService: ProductService,
+            private localStorageService: LocalStorageService) {
         super();
         this.route.queryParams.subscribe( params => {
             this.query = params.query;
@@ -46,9 +48,7 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
     onSubmit() {
         if ( this.validateQuery() ) {
             this.router.navigate( ['/dashboard/product-result'],
-                    { queryParams: { 
-                        query: this.query.trim(),
-                        availableCampaignIds: this.availableCampaignIds} });
+                    { queryParams: { query: this.query.trim() } });
         }
     }
 
@@ -63,7 +63,7 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
 
     getCampaignsAvailableForInfluencer() {
         this.showLoader();
-        const siteId = localStorage.getItem(localStorageName.currentSiteId);
+        const siteId = this.localStorageService.getStringItem(localStorageName.currentSiteId);
         this.campaignService.getCampaignsAvailableForInfluencer(siteId).subscribe(( brands: Brand[] ) => {
             if ( brands.length > 0 ) {
                 const splitSize = 2;
@@ -71,12 +71,13 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
                     this.brands.push( brands.slice( counter, counter + splitSize ) );
                 }
                 brands.map(brand => this.availableCampaignIds.push(brand.id));
+                this.productService.availableCampaignIds = this.availableCampaignIds;
             }
             this.hideLoader();
         });
     }
 
-    searchForBrand(campaigndId: string, name: string) {
+    searchForBrand(name: string) {
         this.query = name.split(' ')[0];
         this.onSubmit();
     }
