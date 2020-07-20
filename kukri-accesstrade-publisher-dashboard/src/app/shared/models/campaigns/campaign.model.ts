@@ -30,6 +30,7 @@ export class Campaign {
     textLinksAvailable: boolean;
     isSelected: boolean = false;
     currency: string;
+    quickLinkAvailable: boolean;
 
     constructor( id: number, name: string ) {
         this.id = id;

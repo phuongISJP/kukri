@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { of, throwError } from 'rxjs'
+import { Observable, of, throwError } from 'rxjs'
 import {
     BaseUpdateComponent,
     CampaignService,
@@ -10,8 +10,15 @@ import {
     ItemGroup,
     MonthlyClosureService,
     MomentService,
-    PermissionService
+    PermissionService,
+    LocalizationService,
+    StaffAccountService,
+    conversionPopupActionsButtonClass,
+    conversionPopupActionsButtonName,
+    conversionPopupTitleOptions,
+    defaultPopupActionsButtonName
 } from '../../../app';
+import { Response, ResponseOptions } from "@angular/http";
 
 class MockCampaignService {
     getCampaigns( keyword: string, countryCode: string ): Item[] {
@@ -46,6 +53,18 @@ class MockPermissionService {
     }
 };
 
+class MockLocalizationService {
+    localizeWithParameters( localizationString: string, parameters = {} ): Observable<string> {
+        return of( "" );
+    }
+};
+
+class MockStaffAccountService {
+    getEmail(): Observable<string> {
+        return null;
+    }
+};
+
 const countries = [{ code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" }, { code: "MY", name: "Malaysia", zoneId: "Asia/Kuala_Lumpur" }];
 const closedMonths: ClosureTargetMonth[] = [{ countryCode: "ID", targetMonth: "2019-01" }, { countryCode: "MY", targetMonth: "2019-06" }];
 
@@ -56,6 +75,9 @@ describe( 'BaseUpdateComponent Test', () => {
     const mockMomentService = new MockMomentService();
     const mockMonthlyClosureService = new MockMonthlyClosureService();
     const mockPermissionService = new MockPermissionService();
+    const mockLocalizationService = new MockLocalizationService();
+    const mockStaffAccountService = new MockStaffAccountService();
+    const localizedString = 'localizedString';
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -65,20 +87,25 @@ describe( 'BaseUpdateComponent Test', () => {
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: MonthlyClosureService, useValue: mockMonthlyClosureService },
                 { provide: PermissionService, useValue: mockPermissionService },
+                { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: StaffAccountService, useValue: mockStaffAccountService }
             ]
         } );
     } );
 
     beforeEach( inject( [CampaignService, CountryService, MomentService,
-        MonthlyClosureService, PermissionService],
+        MonthlyClosureService, PermissionService, LocalizationService, StaffAccountService],
         ( campaignService: CampaignService,
             countryService: CountryService,
             momentService: MomentService,
             monthlyClosureService: MonthlyClosureService,
-            permissionService: PermissionService ) => {
+            permissionService: PermissionService,
+            localizationService: LocalizationService,
+            staffAccountService: StaffAccountService ) => {
             underTest = new BaseUpdateComponent( campaignService, countryService, momentService,
-                monthlyClosureService, permissionService );
-        } ) );
+                monthlyClosureService, permissionService, localizationService,
+                staffAccountService );
+        }) );
 
     it( 'Method init SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled', () => {
         // given
@@ -253,5 +280,208 @@ describe( 'BaseUpdateComponent Test', () => {
         expect( underTest.setLastDayOfClosedMonthBySelectedCountry ).toHaveBeenCalled();
         expect( underTest.loadCampaigns ).toHaveBeenCalled();
         expect( underTest.selectedCampaign).toBeNull();
+    } );
+
+    it( 'Method setFailPopupConfiguration SHOULD set correct failPopupConfiguration WHEN called', () => {
+        // given
+        let error: any = new Response( new ResponseOptions() );
+        error.status = 400;
+        error.error = new Error();
+        error.error.errorMessage = 'error message';
+        const message: { [key: string]: number | string} = {
+            ['errorCode']: 400,
+            ['errorMessage']: 'error message'
+        };
+        underTest.localizationUpdateFailMessage = 'localizationUpdateFailMessage';
+        spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( of( localizedString ) );
+
+        // when
+        underTest.setFailPopupConfiguration( error );
+
+        // then
+        expect( underTest.failPopupConfiguration.title ).toBe( conversionPopupTitleOptions.requestFailedTitle );
+        expect( underTest.failPopupConfiguration.actionConfirmationButtonName ).toBe( defaultPopupActionsButtonName.confirmation );
+        expect( underTest.failPopupConfiguration.actionConfirmationButtonClass ).toBe( conversionPopupActionsButtonClass.xsW30 );
+        expect( underTest.failPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
+        expect( underTest.isShowFailPopup ).toBeTruthy();
+        expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'localizationUpdateFailMessage', message );
+        expect( underTest.failPopupConfiguration.message ).toBe( localizedString );
+    } );
+
+    it( 'Method setConfirmPopupConfiguration SHOULD set correct confirmPopupConfiguration WHEN called', () => {
+        // given
+        const message = of( localizedString );
+
+        // when
+        underTest.setConfirmPopupConfiguration(message);
+
+        // then
+        expect( underTest.confirmPopupConfiguration.title ).toBe( conversionPopupTitleOptions.updateTitle );
+        expect( underTest.confirmPopupConfiguration.actionConfirmationButtonName ).toBe( conversionPopupActionsButtonName.confirmation );
+        expect( underTest.confirmPopupConfiguration.actionCancellationButtonName ).toBe( conversionPopupActionsButtonName.cancellation );
+        expect( underTest.confirmPopupConfiguration.actionConfirmationButtonClass ).toBe( conversionPopupActionsButtonClass.xsW30 );
+        expect( underTest.confirmPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
+        expect( underTest.isShowConfirmPopup ).toBeTruthy();
+        expect( underTest.confirmPopupConfiguration.message ).toBe( localizedString );
+    } );
+
+    it( 'Method setEmailCheckPopupConfigurationBase SHOULD set correct emailCheckPopupConfiguration WHEN called', () => {
+        // given
+        const message: { [key: string]: number | string } = {
+            ['updateStaffEmailUrl']: 'http://localhost:8080/istools/s/account-setting'
+        };
+        underTest.localizationUpdateEmailMessage = 'updateEmailMessage';
+        underTest.staffEmailUrl = '/s/account-setting';
+        spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( of( localizedString ) );
+
+        // when
+        underTest.setEmailCheckPopupConfigurationBase();
+
+        // then
+        expect( underTest.emailCheckPopupConfiguration.title ).toBe( conversionPopupTitleOptions.updateTitle );
+        expect( underTest.emailCheckPopupConfiguration.actionConfirmationButtonName ).toBe( defaultPopupActionsButtonName.confirmation );
+        expect( underTest.emailCheckPopupConfiguration.actionConfirmationButtonClass ).toBe( conversionPopupActionsButtonClass.xsW30 );
+        expect( underTest.emailCheckPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
+        expect( underTest.isShowEmailCheckPopup ).toBeTruthy();
+        expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'updateEmailMessage', message );
+        expect( underTest.emailCheckPopupConfiguration.message ).toBe( localizedString );
+    } );
+
+    it( 'Method setSuccessPopupConfiguration SHOULD set correct successPopupConfiguration WHEN called', () => {
+        // given
+        const updateSuccessMessage = 'updateSuccessMessage'
+
+        // when
+        underTest.setSuccessPopupConfiguration(updateSuccessMessage);
+
+        // then
+        expect( underTest.successPopupConfiguration.title ).toBe( conversionPopupTitleOptions.requestAcceptedTitle );
+        expect( underTest.successPopupConfiguration.actionConfirmationButtonName ).toBe( defaultPopupActionsButtonName.confirmation );
+        expect( underTest.successPopupConfiguration.actionConfirmationButtonClass ).toBe( conversionPopupActionsButtonClass.xsW30 );
+        expect( underTest.successPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
+        expect( underTest.successPopupConfiguration.message ).toBe( updateSuccessMessage );
+        expect( underTest.isShowSuccessPopup ).toBeTruthy();
+    } );
+
+    it( 'Method confirmUpdateProcessBase SHOULD call isShowConfirmPopup WHEN variation is true', () => {
+        // given
+        const doNext = () => { }
+        underTest.isFailed = false;
+        underTest.isShowConfirmPopup = true;
+        const isConfirmed = true;
+        spyOn( underTest, 'setFailPopupConfiguration' ).and.stub();
+
+        // when
+        underTest.confirmUpdateProcessBase( isConfirmed, of( '' ), doNext );
+
+        // then
+        expect( underTest.isFailed ).toBeFalsy();
+        expect( underTest.isShowConfirmPopup ).toBeFalsy();
+        expect( underTest.setFailPopupConfiguration ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method confirmUpdateProcessBase SHOULD call setFailPopupConfiguration method WHEN variation is true and success update', () => {
+        // given
+        const doNext = () => { }
+        underTest.isFailed = false;
+        underTest.isShowConfirmPopup = true;
+        const isConfirmed = true;
+        spyOn( underTest, 'setFailPopupConfiguration' ).and.stub();
+
+        // when
+        underTest.confirmUpdateProcessBase( isConfirmed, of( '' ), doNext );
+
+        // then
+        expect( underTest.isFailed ).toBeFalsy();
+        expect( underTest.isShowConfirmPopup ).toBeFalsy();
+        expect( underTest.setFailPopupConfiguration ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method confirmUpdateProcessBase SHOULD call setFailPopupConfiguration WHEN variation is true and error occurs', () => {
+        // given
+        const isConfirmed = true;
+        const doNext = () => { }
+        underTest.isFailed = false;
+        underTest.isShowConfirmPopup = true;
+        const error: any = new Response( new ResponseOptions() );
+        error.status = 400;
+        error.error = new Error();
+        error.errorMessage = 'error message';
+        const message: { [key: string]: number | string} = {
+            ['errorCode']: 400,
+            ['errorMessage']: 'error message'
+        };
+        spyOn( underTest, 'setFailPopupConfiguration' ).and.stub();
+
+        // when
+        underTest.confirmUpdateProcessBase( isConfirmed, throwError( error ), doNext );
+
+        // then
+        expect( underTest.isShowConfirmPopup ).toBeFalsy();
+        expect( underTest.isFailed ).toBeTruthy();
+        expect( underTest.setFailPopupConfiguration ).toHaveBeenCalled();
+    });
+
+    it( 'Method updateBase SHOULD call setEmailCheckPopupConfigurationBase WHEN getEmail successfully', () => {
+        // given
+        const doNext = () => { };
+        const email = 'staff@email.com';
+        underTest.isFailed = false;
+        spyOn( mockStaffAccountService, 'getEmail' ).and.returnValue( of( email ) );
+        spyOn( underTest, 'setEmailCheckPopupConfigurationBase' ).and.stub();
+
+        // when
+        underTest.updateBase( doNext );
+
+        // then
+        expect( underTest.email ).toBe(email);
+        expect( underTest.setEmailCheckPopupConfigurationBase ).not.toHaveBeenCalled();
+        expect( underTest.isFailed ).toBeFalsy();
+    });
+
+    it( 'Method updateBase SHOULD call setEmailCheckPopupConfigurationBase WHEN getEmail has empty email', () => {
+        // given
+        const doNext = () => { };
+        const email = null;
+        underTest.isFailed = false;
+        spyOn( mockStaffAccountService, 'getEmail' ).and.returnValue( of( email ) );
+        spyOn( underTest, 'setEmailCheckPopupConfigurationBase' ).and.stub();
+
+        // when
+        underTest.updateBase( doNext );
+
+        // then
+        expect( underTest.email ).toBe('');
+        expect( underTest.setEmailCheckPopupConfigurationBase ).toHaveBeenCalled();
+        expect( underTest.isFailed ).toBeFalsy();
+    });
+
+    it( 'Method updateBase SHOULD not call setEmailCheckPopupConfigurationBase WHEN getEmail throw exception', () => {
+        // given
+        const doNext = () => { };
+        const email = 'staff@email.com';
+        underTest.isFailed = false;
+        spyOn( mockStaffAccountService, 'getEmail' ).and.returnValue( throwError( new Error() ) );
+        spyOn( underTest, 'setEmailCheckPopupConfigurationBase' ).and.stub();
+
+        // when
+        underTest.updateBase( doNext );
+
+        // then
+        expect( underTest.email ).toBe('');
+        expect( underTest.setEmailCheckPopupConfigurationBase ).not.toHaveBeenCalled();
+        expect( underTest.isFailed ).toBeTruthy();
+    });
+
+
+    it( 'Method formatIds SHOULD set trim id in list WHEN called', () => {
+        // given
+        underTest.conditions.ids = ' 1 \n 2'
+        
+        // when
+        underTest.formatIds();
+    
+        // then
+        expect( underTest.conditions.ids ).toBe( '1\n2' );
     } );
 } );

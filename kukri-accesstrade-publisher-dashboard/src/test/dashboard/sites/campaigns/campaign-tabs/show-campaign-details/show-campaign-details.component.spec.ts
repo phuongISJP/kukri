@@ -133,12 +133,13 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.applicationConfirmationPopupConfiguration ).not.toBeNull();
     } );
 
-    it( 'Method ngOnInit SHOULD set quick link url WHEN campaign status is approved', () => {
+    it( 'Method ngOnInit SHOULD set quick link url WHEN campaign status is approved and quick link is active', () => {
         // given
         const siteId = 101;
         const campaignId = '102';
         const campaign = new Campaign(siteId, campaignId);
         campaign.affiliationStatus = affiliationStatus.approved;
+        underTest.isQuickLinkAvailable = true;
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of(campaign) );
         spyOn( underTest, 'getDisplayDescription' ).and.stub();
@@ -163,6 +164,28 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         const campaignId = '102';
         const campaign = new Campaign(siteId, campaignId);
         campaign.affiliationStatus = affiliationStatus.applying;
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of(campaign) );
+        spyOn( underTest, 'getDisplayDescription' ).and.stub();
+        spyOn( underTest, 'removeCategoryRewardWithoutName').and.stub();
+        spyOn( underTest, 'setCurrency' ).and.stub();
+        spyOn( mockCreativeService, 'getQuickLink' ).and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( mockCreativeService.getQuickLink ).not.toHaveBeenCalled();
+        expect( underTest.quickLinkUrl ).toBeUndefined();
+    } );
+    
+    it( 'Method ngOnInit SHOULD not set quick link url WHEN campaign status is approved and quick link is not active', () => {
+        // given
+        const siteId = 101;
+        const campaignId = '102';
+        const campaign = new Campaign(siteId, campaignId);
+        campaign.affiliationStatus = affiliationStatus.approved;
+        underTest.isQuickLinkAvailable = false;
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of(campaign) );
         spyOn( underTest, 'getDisplayDescription' ).and.stub();

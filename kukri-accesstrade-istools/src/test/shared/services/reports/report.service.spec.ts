@@ -10,9 +10,10 @@ import {
     DailyReportConditions,
     LocalizationService,
     MomentService,
+    PublisherOnboardingEmailReportConditions,
     ReportService,
     SiteReportConditions,
-    PublisherOnboardingEmailReportConditions
+    SiteReportConditionsForDownload
 } from '../../../../app';
 import * as momentTz from 'moment-timezone';
 import { Observable, of } from 'rxjs';
@@ -2089,5 +2090,111 @@ describe('ReportService Test', () => {
         expect( underTest.createCampaignCategories ).toHaveBeenCalledWith( selectedCampaignCategories );
         expect( underTest.createSelectedCampaignStatuses ).toHaveBeenCalledWith( selectedCampaignStatuses );
         expect( underTest.createSelectedStatuses ).toHaveBeenCalledWith( selectedStatuses );
+    });
+
+    it( 'Method requestSiteReportForAsyncExport SHOULD return correct uri WHEN it called', () => {
+        // given
+        const fromDate = '2020-01-18';
+        const toDate = '2020-01-19';
+        const fromDateParameter = '2020-01-18T12:34:56+0000';
+        const toDateParameter = '2020-07-31T23:45:06+1000';
+        const countryCode = 'SG';
+        const publisherIds = '';
+        const selectedPublishers = '';
+        const siteIds = '';
+        const selectedSites = '';
+        const selectedSiteTypes = '';
+        const selectedSiteCategories = '';
+        const merchantIds = '';
+        const selectedMerchants = '';
+        const campaignIds = '';
+        const selectedCampaigns = '';
+        const selectedCampaignTypes = [];
+        const selectedCampaignCategories = '';
+        const selectedCampaignStatuses = [];
+        const selectedStatuses = [];
+        const publisherAgencyId = 1;
+
+        const responseMock: Response = new Response( new ResponseOptions() );
+        const expectedParameters: string[] = [];
+        const expectedPublisherAgencyId: number = 1;
+
+        let conditions: SiteReportConditions = new SiteReportConditions( fromDate, toDate );
+        conditions.selectedCountryCode = countryCode;
+        conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
+        conditions.publisherIds = publisherIds;
+        conditions.selectedPublishers = selectedPublishers;
+        conditions.siteIds = siteIds;
+        conditions.selectedSites = selectedSites;
+        conditions.selectedSiteTypes = selectedSiteTypes;
+        conditions.selectedSiteCategories = selectedSiteCategories;
+        conditions.merchantIds = merchantIds;
+        conditions.selectedMerchants = selectedMerchants;
+        conditions.campaignIds = campaignIds;
+        conditions.selectedCampaigns = selectedCampaigns;
+        conditions.selectedCampaignTypes = selectedCampaignTypes;
+        conditions.selectedCampaignCategories = selectedCampaignCategories;
+        conditions.selectedCampaignStatuses = selectedCampaignStatuses;
+        conditions.selectedStatuses = selectedStatuses;
+        conditions.publisherAgencyId = publisherAgencyId;
+
+        spyOn( underTest, 'changeDateFormatFor' ).and.callFake( function( arg ) {
+            if ( arg === fromDate ) {
+                return fromDateParameter;
+            } else if ( arg === toDate ) {
+                return toDateParameter;
+            }
+        });
+
+        responseMock.status = 200;
+        spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( responseMock ) );
+
+        const zoneId = 'Asia/Singapore';
+
+        const apiUrl = '/v1/staff/reports/site/async-export'; 
+
+        let siteReportConditionsForDownload: SiteReportConditionsForDownload = new SiteReportConditionsForDownload( fromDateParameter, toDateParameter );
+        siteReportConditionsForDownload.countryCode = countryCode;
+        siteReportConditionsForDownload.periodBase = 'CONFIRMATION_DATE';
+        siteReportConditionsForDownload.publisherIds = expectedParameters;
+        siteReportConditionsForDownload.siteIds = expectedParameters;
+        siteReportConditionsForDownload.siteTypes = expectedParameters;
+        siteReportConditionsForDownload.siteCategories = expectedParameters;
+        siteReportConditionsForDownload.merchantIds = expectedParameters;
+        siteReportConditionsForDownload.campaignIds = expectedParameters;
+        siteReportConditionsForDownload.campaignTypes = expectedParameters;
+        siteReportConditionsForDownload.campaignCategories = expectedParameters;
+        siteReportConditionsForDownload.campaignStatuses = expectedParameters;
+        siteReportConditionsForDownload.conversionStatuses = expectedParameters;
+        siteReportConditionsForDownload.publisherAgencyId = publisherAgencyId;
+
+        spyOn( underTest, 'createPublisherIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSiteIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSiteTypes' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSiteCategories' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createMerchantIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createCampaignIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSelectedCampaignTypes' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createCampaignCategories' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSelectedCampaignStatuses' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSelectedStatuses' ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSelectedPublisherAgencyId' ).and.returnValue( expectedPublisherAgencyId );
+
+        // when
+        underTest.requestSiteReportForAsyncExport( conditions, zoneId );
+
+        // then
+        expect( underTest.createPublisherIds ).toHaveBeenCalledWith( selectedPublishers, selectedPublishers );
+        expect( underTest.createSiteIds ).toHaveBeenCalledWith( siteIds, selectedSites );
+        expect( underTest.createSiteTypes ).toHaveBeenCalledWith( selectedSiteTypes );
+        expect( underTest.createSiteCategories ).toHaveBeenCalledWith( selectedSiteCategories );
+        expect( underTest.createMerchantIds ).toHaveBeenCalledWith( merchantIds, selectedMerchants );
+        expect( underTest.createCampaignIds ).toHaveBeenCalledWith( campaignIds, selectedCampaigns );
+        expect( underTest.createSelectedCampaignTypes ).toHaveBeenCalledWith( selectedCampaignTypes );
+        expect( underTest.createCampaignCategories ).toHaveBeenCalledWith( selectedCampaignCategories );
+        expect( underTest.createSelectedCampaignStatuses ).toHaveBeenCalledWith( selectedCampaignStatuses );
+        expect( underTest.createSelectedStatuses ).toHaveBeenCalledWith( selectedStatuses );
+        expect( underTest.createSelectedPublisherAgencyId ).toHaveBeenCalledWith( publisherAgencyId );
+        expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( apiUrl, siteReportConditionsForDownload );
     });
 });

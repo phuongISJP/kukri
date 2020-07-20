@@ -82,7 +82,7 @@
               </h3>
             </td>
             <td class="col-sm-1 hidden-xs">
-              <h3 *ngIf="campaign.affiliationStatus == affiliationStatus.approved">
+              <h3 *ngIf="campaign.quickLinkAvailable">
                 <button type="button" class="btn btn-primary fa fa-link icon" title='{{"Quick Link" | translate}}'  (click)="showCampaign(campaign.id, campaign.name, campaignTab.quickLink, campaign.affiliationStatus == affiliationStatus.approved)"></button>
               </h3>
             </td>

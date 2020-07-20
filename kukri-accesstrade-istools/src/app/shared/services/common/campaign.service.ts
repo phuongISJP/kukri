@@ -10,6 +10,8 @@ import { HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from "rxjs";
 import { ApiService } from "./api.service";
 import { Item } from '../../models';
+import { ReferralCampaignSettingModel } from "../../models/referral/referral-campaign-setting.model";
+import { campaignReferralSettingPath } from "../../constants/campaign";
 
 /**
  * Created by Anthony Ferreras.
@@ -39,6 +41,20 @@ export class CampaignService {
             return throwError( this.createErrorResponse( "Campaign Id is not a number!" ) );
         }
         return this.apiService.getPlainText( `${campaignNamePath}/${campaignId}` );
+    }
+
+    /**
+     * Get campaign referral setting by country code.
+     * @param {string} countryCode
+     *          given country code
+     * @returns {Observable<ReferralCampaignSettingModel>}
+     *          campaign referral setting by country code
+     */
+    getCampaignReferralSetting( countryCode: string ): Observable<ReferralCampaignSettingModel> {
+        if ( !countryCode ) {
+            return throwError( this.createErrorResponse( "Country code is not set" ) );
+        }
+        return this.apiService.getData( `${campaignReferralSettingPath}/${countryCode}` );
     }
 
     /**

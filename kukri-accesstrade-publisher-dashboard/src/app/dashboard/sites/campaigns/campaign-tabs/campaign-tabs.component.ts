@@ -33,6 +33,7 @@ export class CampaignTabsComponent  extends TutorialContainingPageBaseComponent 
     isModalOpened: boolean;
     isImageCreativeGroupAvailable: boolean;
     isTextLinksAvailable: boolean;
+    isQuickLinkAvailable : boolean;
 
     constructor(
         private componentFactoryResolver: ComponentFactoryResolver,
@@ -54,6 +55,7 @@ export class CampaignTabsComponent  extends TutorialContainingPageBaseComponent 
                 this.isProductFeedAvailable = campaign.productFeedAvailable;
                 this.isImageCreativeGroupAvailable = campaign.imageCreativeGroupAvailable;
                 this.isTextLinksAvailable = campaign.textLinksAvailable;
+                this.isQuickLinkAvailable = campaign.quickLinkAvailable;
 
                 this.switchTab();
             });
@@ -100,6 +102,10 @@ export class CampaignTabsComponent  extends TutorialContainingPageBaseComponent 
 
         if ( this.selectedCampaignTab == this.campaignTab.customCreatives ) {
             ( componentRef.instance ).newCustomCreative = this.newCustomCreative;
+        }
+
+        if ( this.selectedCampaignTab == this.campaignTab.details ) {
+            ( componentRef.instance ).isQuickLinkAvailable = this.isQuickLinkAvailable;
         }
     }
 

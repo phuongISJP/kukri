@@ -47,8 +47,8 @@ export class AlertComponent {
 
     updateAlertStatus() {
         clearTimeout( this.timeOutSession );
+        this.isActivated = true;
         if ( this.autoHide ) {
-            this.isActivated = true;
             this.setDelayAlert();
         }
     };

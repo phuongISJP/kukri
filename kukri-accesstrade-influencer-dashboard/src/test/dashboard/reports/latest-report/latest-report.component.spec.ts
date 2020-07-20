@@ -90,10 +90,8 @@ describe( "LatestReportComponent", () => {
         const payment4 = new Payment( '2020-04', 7000 );
         const reports = [payment1, payment2, payment3, payment4];
         const expectedToMonth = '2020-04';
-        spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockMomentService, 'getMonthToday' ).and.returnValue( expectedToMonth );
         spyOn( mockReportService, 'getPayments' ).and.returnValue( Observable.of( reports ) )
-        spyOn( underTest, 'hideLoader' ).and.stub();
 
         // when
         underTest.loadPayments();
@@ -104,4 +102,16 @@ describe( "LatestReportComponent", () => {
         expect( underTest.payments.length ).toEqual( 4 );
         expect( underTest.payments ).toEqual( reports );
     });
+
+    it( 'Method getRewardDetailUrl SHOULD return correct URL WHEN call', () => {
+        // given
+        const rewardReport = new RewardReport( "2020-03-04T16:10:00", "1974921208", "35.00", "PENDING" );
+        const expectedUrl = '/#/dashboard/reports/reward-detail?transactionId=1974921208&status=PENDING&conversionTime=2020-03-04T16:10:00';
+
+        // when
+        const actual = underTest.getRewardDetailUrl( rewardReport );
+
+        // then
+        expect( actual ).toEqual( expectedUrl );
+    } );
 });

@@ -9,9 +9,10 @@ import {
 import {
     MomentService,
     CountryService,
+    LocalStorageService,
     ReportService
 } from '../../../shared/services';
-import { MINIMUM_VALID_YEAR_AND_MONTH } from '../../../shared/constants';
+import { MINIMUM_VALID_YEAR_AND_MONTH, apiParamSeparator, localStorageName } from '../../../shared/constants';
 
 
 @Component( {
@@ -31,12 +32,14 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
     zoneId: string;
     countryCode: string;
     currentTime: string;
+    pageTime: string;
 
     rewardReports: RewardReport[] = [];
 
     public constructor(
         private router: Router,
         private countryService: CountryService,
+        private localStorageService: LocalStorageService,
         private momentService: MomentService,
         private reportService: ReportService ) {
         super();
@@ -49,7 +52,13 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
 
     loadReportData() {
         this.showLoader();
-        this.currentTime = this.firstDateOfThisMonth;
+        this.pageTime = this.localStorageService.getStringItem( localStorageName.pageTime );
+        if ( this.pageTime ) {
+            this.currentTime = this.pageTime;
+            this.localStorageService.removeItem( localStorageName.pageTime );
+        } else {
+            this.currentTime = this.firstDateOfThisMonth;
+        }
         this.countryService.getZoneId().subscribe(
             ( zoneId: string ) => {
                 this.zoneId = zoneId;
@@ -102,5 +111,18 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
 
     get hasNextTime(): boolean {
         return this.getNextTime() <= this.firstDateOfThisMonth;
+    }
+
+    getRewardDetailUrl( rewardReport: RewardReport ): string {
+        let parameters: string[] = [
+            `transactionId=${rewardReport.transactionId}`,
+            `status=${rewardReport.status}`,
+            `conversionTime=${rewardReport.conversionTime}`];
+        return `/#/dashboard/reports/reward-detail?${parameters.join( apiParamSeparator )}`;
+    }
+
+    moveToDetailPage( rewardReport: RewardReport ) {
+        this.localStorageService.setItem( localStorageName.pageTime, this.currentTime );
+        window.location.href = this.getRewardDetailUrl( rewardReport );
     }
 }

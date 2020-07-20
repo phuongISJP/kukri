@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { ConversionComponent } from './conversion.component';
 import { MassApprovalComponent } from './mass-approval/mass-approval.component';
 import { RegisterWithClickIdComponent } from './register-with-click-id/register-with-click-id.component';
+import { PaymentMassUpdateComponent } from './payment-mass-update/payment-mass-update.component';
 
 export const ConversionRoutes: Routes = [
     {
@@ -16,6 +17,11 @@ export const ConversionRoutes: Routes = [
             {
                 path: 'register-with-click-id',
                 component: RegisterWithClickIdComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'payment-mass-update',
+                component: PaymentMassUpdateComponent,
                 pathMatch: 'full'
             }
         ]

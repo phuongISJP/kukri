@@ -40,7 +40,7 @@
             </td>
             <td class="col-sm-2 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, isAffiliated)">{{campaign.name}}</a></td>
             <td class="col-sm-2 hidden-xs">
-              <h3>
+              <h3 *ngIf="campaign.quickLinkAvailable">
                 <button type="button" class="btn btn-primary fa fa-link icon" title='{{"Quick Link" | translate}}'  (click)="showCampaign(campaign.id, campaign.name, campaignTab.quickLink, isAffiliated)"></button>
               </h3>
             </td>

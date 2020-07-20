@@ -55,10 +55,10 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         protected momentService: MomentService,
         protected monthlyClosureService: MonthlyClosureService,
         protected permissionService: PermissionService,
-        private staffAccountService: StaffAccountService,
+        protected staffAccountService: StaffAccountService,
         private massApprovalService: MassApprovalService,
-        private localizationService: LocalizationService,
-    ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService ); }
+        protected localizationService: LocalizationService,
+    ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService ); }
 
     ngOnInit(): void {
         if ( this.isCountrySelectionEnabled ) {
