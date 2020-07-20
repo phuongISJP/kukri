@@ -210,7 +210,6 @@ export class SignUpComponent {
     }
     
     updateSiteUrl() {
-        this.siteUrl = this.siteUrl.toLowerCase();
         if ( this.siteUrl.startsWith( SCHEME_HTTP ) ) {
             this.siteUrl = this.siteUrl.replace( SCHEME_HTTP, '' );
             this.siteUrlScheme = SCHEME_HTTP;
