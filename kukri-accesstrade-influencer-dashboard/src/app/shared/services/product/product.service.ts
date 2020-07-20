@@ -16,7 +16,7 @@ export class ProductService {
     }
 
     findProductSummaries( siteId: string, pageSize: number, startIndex: number, keyword: string, 
-            availableCampaignIds: number[] ): Observable<any> {
+            availableCampaignIds: string[] ): Observable<any> {
         const parameters: string[] = [
                 `pageSize=${pageSize}`,
                 `startIndex=${startIndex}`,

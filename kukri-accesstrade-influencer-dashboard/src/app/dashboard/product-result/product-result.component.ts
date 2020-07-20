@@ -24,7 +24,7 @@ export class ProductResultComponent implements OnInit {
     siteId: string =  '';
     startIndex: number = 0;
     keyword: string = '';
-    availableCampaignIds: number[] = [];
+    availableCampaignIds: string[] = [];
 
     isSearching: boolean = false;
     isLimitReached: boolean = false;
@@ -40,7 +40,7 @@ export class ProductResultComponent implements OnInit {
         this.route.queryParams.subscribe( params => {
             this.keyword = params.query;
             this.availableCampaignIds = params.availableCampaignIds;
-            this.getProductSummaries(this.availableCampaignIds);
+            this.getProductSummaries(params.availableCampaignIds);
         });
     }
 
@@ -52,7 +52,7 @@ export class ProductResultComponent implements OnInit {
         this.router.navigate( ['/dashboard/product-search'], { queryParams: { query: this.keyword.trim() }, replaceUrl: true });
     }
 
-    getProductSummaries(availableCampaignIds: number[]) {
+    getProductSummaries(availableCampaignIds: string[]) {
         this.isSearching = true;
         this.isNoMoreResult = false;
         this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, availableCampaignIds )

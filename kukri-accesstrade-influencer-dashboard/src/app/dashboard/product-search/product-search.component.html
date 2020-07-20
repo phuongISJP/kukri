@@ -37,7 +37,7 @@
       <div *ngFor="let brand of brandRaw" class="brand-detail">
         <div class="text-center">
           <div class="brand-logo-container">
-            <a (click)="searchForBrand(brand.name)"> <img
+            <a (click)="searchForBrand(brand.id, brand.name)"> <img
               class="product-detail-img" src="{{ brand.imageUrl }}"
               missingImageResolver alt="Card image cap">
             </a>

@@ -69,14 +69,14 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
                 const splitSize = 2;
                 for ( let counter = 0; counter < brands.length; counter += splitSize ) {
                     this.brands.push( brands.slice( counter, counter + splitSize ) );
-                    this.availableCampaignIds.push(brands[counter].id);
                 }
+                brands.map(brand => this.availableCampaignIds.push(brand.id));
             }
             this.hideLoader();
         });
     }
 
-    searchForBrand(name: string) {
+    searchForBrand(campaigndId: string, name: string) {
         this.query = name.split(' ')[0];
         this.onSubmit();
     }
