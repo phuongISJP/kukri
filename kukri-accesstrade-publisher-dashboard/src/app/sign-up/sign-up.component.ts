@@ -210,13 +210,12 @@ export class SignUpComponent {
     }
     
     updateSiteUrl() {
-        const indexOfSlash = this.siteUrl.indexOf('/');
-        if (indexOfSlash < 0) {
-            this.siteUrl = this.siteUrl.toLowerCase();
+        const indexOfProtocol = this.siteUrl.indexOf('://');
+        if (indexOfProtocol > 0) {
+            const protocolUrl = this.siteUrl.substring(0, indexOfProtocol);
+            const domain = this.siteUrl.substring(indexOfProtocol);
+            this.siteUrl = protocolUrl.toLowerCase().concat(domain);
         }
-        const domain = this.siteUrl.substring(0, indexOfSlash);
-        const path = this.siteUrl.substring(indexOfSlash);
-        this.siteUrl = domain.toLowerCase().concat(path);
         if ( this.siteUrl.startsWith( SCHEME_HTTP ) ) {
             this.siteUrl = this.siteUrl.replace( SCHEME_HTTP, '' );
             this.siteUrlScheme = SCHEME_HTTP;
