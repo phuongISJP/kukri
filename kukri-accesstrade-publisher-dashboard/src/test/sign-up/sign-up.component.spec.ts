@@ -487,6 +487,50 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
     });
 
+    it( 'Method updateSiteUrl SHOULD set correct values to siteUrl, siteUrlScheme, and fullSiteUrl WHEN domain has case sensitive', () => {
+        //given
+        const siteUrlScheme: string = 'https://';
+        const siteUrl: string = 'example.com.vn';
+        const fullSiteUrl: string = siteUrlScheme + siteUrl;
+        const inputedSiteUrl = 'EXample.com';
+        underTest.siteUrlScheme = siteUrlScheme;
+        underTest.siteUrl = inputedSiteUrl;
+        underTest.fullSiteUrl = fullSiteUrl;
+        const expectedSiteUrlScheme = 'https://';
+        const expectedSiteUrl = 'example.com';
+        const expectedFullSiteUrl = expectedSiteUrlScheme + expectedSiteUrl;
+
+        //when
+        underTest.updateSiteUrl();
+
+        //then
+        expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
+        expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
+        expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
+    });
+
+    it( 'Method updateSiteUrl SHOULD set correct values to siteUrl, siteUrlScheme, and fullSiteUrl WHEN domain has case sensitive and slash', () => {
+        //given
+        const siteUrlScheme: string = 'https://';
+        const siteUrl: string = 'example.com.vn/AAAa';
+        const fullSiteUrl: string = siteUrlScheme + siteUrl;
+        const inputedSiteUrl = 'EXample.com/AAAa';
+        underTest.siteUrlScheme = siteUrlScheme;
+        underTest.siteUrl = inputedSiteUrl;
+        underTest.fullSiteUrl = fullSiteUrl;
+        const expectedSiteUrlScheme = 'https://';
+        const expectedSiteUrl = 'example.com/AAAa';
+        const expectedFullSiteUrl = expectedSiteUrlScheme + expectedSiteUrl;
+
+        //when
+        underTest.updateSiteUrl();
+
+        //then
+        expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
+        expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
+        expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
+    });
+
     it( 'Method updateSiteName SHOULD not set site name WHEN site name is not empty and full site url is valid', () => {
         // given
         const siteName = 'test site name';
