@@ -8,7 +8,6 @@ import { ProductDetails } from '../../models';
 
 @Injectable()
 export class ProductService {
-    availableCampaignIds: string[];
     
     constructor( private apiService: ApiService ) { }
 
@@ -16,13 +15,11 @@ export class ProductService {
         return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products/${productId}`);
     }
 
-    findProductSummaries( siteId: string, pageSize: number, startIndex: number, keyword: string, 
-            availableCampaignIds: string[] ): Observable<any> {
+    findProductSummaries( siteId: string, pageSize: number, startIndex: number, keyword: string ): Observable<any> {
         const parameters: string[] = [
                 `pageSize=${pageSize}`,
                 `startIndex=${startIndex}`,
-                `keyword=${keyword}`,
-                `availableCampaignIds=${availableCampaignIds}`];
+                `keyword=${keyword}`];
         return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products?${parameters.join( apiParamSeparator )}` );
     }
 }

@@ -7,7 +7,7 @@ import {
     Brand
 } from '../../../app';
 import { Observable } from 'rxjs';
-import { LocalStorageService, ProductService } from '../../../app/shared/services';
+import { LocalStorageService } from '../../../app/shared/services';
 
 export class MockLocation {
     back(): void { }
@@ -25,15 +25,6 @@ class MockCampaignService {
     getCampaignsAvailableForInfluencer(): Observable<any> { return null; }
 }
 
-class MockProductService {
-    availableCampaignIds = [1, 2];
-    findProductSummaries( siteId: string, pageSize: number, startIndex: number, nameKeyword: string,
-            availableCampaignIds: number[]): Observable<any> {
-        
-        return null;
-    };
-};
-
 class MockLocalStorageService {
     getStringItem(): string { return null; };
 };
@@ -44,7 +35,6 @@ describe( 'ProductSearchComponent', () => {
     let mockRouter: MockRouter = new MockRouter();
     let mockActivatedRoute: MockActivatedRoute = new MockActivatedRoute();
     const mockCampaignService: MockCampaignService = new MockCampaignService();
-    const mockProductService: MockProductService = new MockProductService();
     const mockLocalStorageService = new MockLocalStorageService();
 
     beforeEach(() => {
@@ -61,17 +51,16 @@ describe( 'ProductSearchComponent', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: CampaignService, useValue: mockCampaignService},
-                { provide: ProductService, useValue: mockProductService},
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
             ]
         });
     });
 
-    beforeEach( inject( [Location, Router, ActivatedRoute, CampaignService, ProductService, LocalStorageService],
+    beforeEach( inject( [Location, Router, ActivatedRoute, CampaignService, LocalStorageService],
         ( location: Location, router: Router, route: ActivatedRoute, campaignService: CampaignService,
-                productService: ProductService, localStorageService: LocalStorageService) => {
+                localStorageService: LocalStorageService) => {
             underTest = new ProductSearchComponent( location, router, route, campaignService,
-                    productService, localStorageService);
+                    localStorageService);
         }) );
 
     it( 'Method back SHOULD move to home page WHEN called', () => {
@@ -85,7 +74,6 @@ describe( 'ProductSearchComponent', () => {
     it( 'Method onSubmit SHOULD navigate to search result page WHEN validation is successful', () => {
         // given
         underTest.query = 'searchkey';
-        const availableCampaignIdsParam = [];
         spyOn( underTest, 'validateQuery' ).and.returnValue( true );
 
         // when

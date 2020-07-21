@@ -8,7 +8,7 @@ import { BaseComponent } from '../../shared/components';
 import {
     localStorageName,
 } from '../../shared/constants';
-import { LocalStorageService, ProductService } from '../../shared/services';
+import { LocalStorageService } from '../../shared/services';
 
 @Component( {
     selector: 'app-search',
@@ -22,11 +22,9 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
     @ViewChild( 'productSearchQuery', { static: false }) private productSearchQuery: ElementRef;
     query: string;
     brands = [];
-    availableCampaignIds = [];
 
     public constructor( private location: Location, private router: Router, private route: ActivatedRoute,
-            private campaignService: CampaignService, private productService: ProductService,
-            private localStorageService: LocalStorageService) {
+            private campaignService: CampaignService, private localStorageService: LocalStorageService) {
         super();
         this.route.queryParams.subscribe( params => {
             this.query = params.query;
@@ -47,8 +45,7 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
 
     onSubmit() {
         if ( this.validateQuery() ) {
-            this.router.navigate( ['/dashboard/product-result'],
-                    { queryParams: { query: this.query.trim() } });
+            this.router.navigate( ['/dashboard/product-result'], { queryParams: { query: this.query.trim() } });
         }
     }
 
@@ -70,8 +67,6 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
                 for ( let counter = 0; counter < brands.length; counter += splitSize ) {
                     this.brands.push( brands.slice( counter, counter + splitSize ) );
                 }
-                brands.map(brand => this.availableCampaignIds.push(brand.id));
-                this.productService.availableCampaignIds = this.availableCampaignIds;
             }
             this.hideLoader();
         });

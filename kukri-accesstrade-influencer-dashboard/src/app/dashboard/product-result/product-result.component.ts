@@ -53,8 +53,7 @@ export class ProductResultComponent implements OnInit {
     getProductSummaries() {
         this.isSearching = true;
         this.isNoMoreResult = false;
-        this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex,
-                this.keyword, this.productService.availableCampaignIds )
+        this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword )
             .subscribe( ( products: ProductSummary[] ) => {
                 if ( products.length > 0 ) {
                     const splitSize = 2;
