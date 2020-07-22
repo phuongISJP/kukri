@@ -487,7 +487,7 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
     });
 
-    it('Method updateSiteUrl SHOULD set correct values to siteUrl, siteUrlScheme, and fullSiteUrl WHEN protocol has case sensitive', () => {
+    it( 'Method updateSiteUrl SHOULD set correct values to siteUrl, siteUrlScheme, and fullSiteUrl WHEN protocol has case sensitive', () => {
         //given
         const siteUrlScheme: string = 'https://';
         const siteUrl: string = 'example.com.vn';
@@ -504,10 +504,10 @@ describe( 'SignUpComponent Test', () => {
         underTest.updateSiteUrl();
 
         //then
-        expect(underTest.siteUrlScheme).toEqual(expectedSiteUrlScheme);
-        expect(underTest.siteUrl).toEqual(expectedSiteUrl);
-        expect(underTest.fullSiteUrl).toEqual(expectedFullSiteUrl);
-    });
+        expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
+        expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
+        expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
+    } );
 
     it( 'Method updateSiteName SHOULD not set site name WHEN site name is not empty and full site url is valid', () => {
         // given
