@@ -23,7 +23,7 @@ class MockLocalStorageService {
 };
 
 class MockProductService {
-    findProductSummaries( siteId: string, pageSize: number, startIndex: number, nameKeyword: string): Observable<any> {
+    findProductSummaries( siteId: string, pageSize: number, startIndex: number, nameKeyword: string ): Observable<any> {
         return null;
     };
 };
