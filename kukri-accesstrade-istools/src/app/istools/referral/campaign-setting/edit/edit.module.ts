@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { EditComponent } from './edit.component';
-import { BaseModule } from "../../../../shared/modules/base.module";
+import { BaseModule, SingleSelectorModule } from "../../../../shared/modules";
 import { FormsModule } from "@angular/forms";
 
 @NgModule( {
@@ -9,7 +9,8 @@ import { FormsModule } from "@angular/forms";
     imports: [
         CommonModule,
         FormsModule,
-        BaseModule
+        BaseModule,
+        SingleSelectorModule
     ],
     exports: [EditComponent]
 } )

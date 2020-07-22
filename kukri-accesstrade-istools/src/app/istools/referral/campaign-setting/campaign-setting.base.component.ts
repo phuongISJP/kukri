@@ -12,6 +12,7 @@ import {
     PermissionService
 } from "../../../shared/services/common";
 import { newLineHtml, Permissions } from "../../../shared/constants";
+import { Item } from "../../../shared/models/common/item.model";
 
 export class CampaignSettingBaseComponent implements OnInit {
 
@@ -35,6 +36,7 @@ export class CampaignSettingBaseComponent implements OnInit {
     referralActionsClick: ReferralActionModel[] = [];
     referralActionsApprovedConversions: ReferralActionModel[] = [];
     referralActionsApprovedPublisherReward: ReferralActionModel[] = [];
+    campaignResultIds: Item[] = [];
 
     numberReferralActionsAllowed: number = 10;
 
@@ -75,12 +77,23 @@ export class CampaignSettingBaseComponent implements OnInit {
         }
     }
 
+    setCampaignResultIds() {
+        this.campaignService.getResultIds( this.referralCampaignSetting.campaignId )
+            .subscribe(
+                resultIds => {
+                    console.log(resultIds);
+                    //this.campaignResultIds = resultIds;
+                }
+            );
+    }
+
     extractRefereeActions(): void {
         this.referralActionsClick = this.getReferralActionBy( ReferralActionModule.CLICKS );
         this.referralActionsApprovedConversions = this.getReferralActionBy( ReferralActionModule.APPROVED_CONVERSIONS );
         this.referralActionsApprovedPublisherReward = this.getReferralActionBy( ReferralActionModule.APPROVED_PUBLISHER_REWARD );
         if ( !this.isDetailPage ) {
             this.increaseActionsElements();
+            this.setCampaignResultIds();
         }
     }
 

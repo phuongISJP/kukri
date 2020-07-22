@@ -3,6 +3,8 @@ import {
     apiParamSeparator,
     campaignNamePath,
     campaignPath,
+    campaignReferralSettingPath,
+    campaignResultIdsPath,
     campaignStatusesPath,
     campaignTypesPath
 } from "../../constants/";
@@ -11,7 +13,6 @@ import { Observable, throwError } from "rxjs";
 import { ApiService } from "./api.service";
 import { Item } from '../../models';
 import { ReferralCampaignSettingModel } from "../../models/referral/referral-campaign-setting.model";
-import { campaignReferralSettingPath } from "../../constants/campaign";
 
 /**
  * Created by Anthony Ferreras.
@@ -41,6 +42,16 @@ export class CampaignService {
             return throwError( this.createErrorResponse( "Campaign Id is not a number!" ) );
         }
         return this.apiService.getPlainText( `${campaignNamePath}/${campaignId}` );
+    }
+
+    /**
+     * Gets campaign result ids from Gurkha API.
+     */
+    getResultIds( campaignId: number ) {
+        if ( !campaignId || isNaN( campaignId ) ) {
+            return throwError( this.createErrorResponse( "Campaign Id is not a number!" ) );
+        }
+        return this.apiService.getData( `${campaignResultIdsPath}/${campaignId}` );
     }
 
     /**

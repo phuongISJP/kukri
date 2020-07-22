@@ -31,4 +31,8 @@ export class EditComponent extends CampaignSettingBaseComponent implements OnIni
         console.log( this.referralActionsApprovedPublisherReward );
         console.log( this.referralCampaignSetting );
     }
+
+    onResultIdChanged(even) {
+        console.log( "changed", even );
+    }
 }
