@@ -490,15 +490,15 @@ describe( 'SignUpComponent Test', () => {
     it( 'Method updateSiteUrl SHOULD set correct values to siteUrl, siteUrlScheme, and fullSiteUrl WHEN protocol has case sensitive', () => {
         //given
         const siteUrlScheme: string = 'https://';
-        const siteUrl: string = 'example.com.vn';
-        const fullSiteUrl: string = siteUrlScheme + siteUrl;
-        const inputedSiteUrl = 'HTTPs://example.com';
+        const siteUrl: string = 'test.com/AAAAA';
+        const fullSiteUrl: string = 'https://test.com/AAAAA';
+        const inputedSiteUrl = 'hTTps://test.com/AAAAA';
         underTest.siteUrlScheme = siteUrlScheme;
         underTest.siteUrl = inputedSiteUrl;
         underTest.fullSiteUrl = fullSiteUrl;
         const expectedSiteUrlScheme = 'https://';
-        const expectedSiteUrl = 'example.com';
-        const expectedFullSiteUrl = expectedSiteUrlScheme + expectedSiteUrl;
+        const expectedSiteUrl = 'test.com/AAAAA';
+        const expectedFullSiteUrl = 'https://test.com/AAAAA';
 
         //when
         underTest.updateSiteUrl();
