@@ -287,7 +287,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
   checkOnboardingStatus() {
       if ( onboardingStatus.affiliateLinkRetrieved == this.currentOnboardingStatus
-          && this.onboardingTaskProgress.isCreativeAccessed ) {
+          || this.onboardingTaskProgress.isCreativeAccessed ) {
           this.updateOnboardingStatus();
       } else {
           this.isShowPublisherOnboardingTaskPanel = true;
