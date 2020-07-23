@@ -1087,6 +1087,42 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isShowPublisherOnboardingTaskPanel ).toBeFalsy();
     });
 
+    it( "Method checkOnboardingStatus SHOULD call updateOnboardingStatus method WHEN onboarding status is not affiliate link retrieved and creative is accessed", () => {
+        // given
+        underTest.currentOnboardingStatus = onboardingStatus.affiliateLinkRetrieved;
+        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        onboardingTaskProgress.isCreativeAccessed = false;
+        underTest.onboardingTaskProgress = onboardingTaskProgress;
+        spyOn( underTest, 'isAccountActivated' ).and.stub();
+        spyOn( underTest, 'updateOnboardingStatus' ).and.stub();
+
+        // when
+        underTest.checkOnboardingStatus();
+
+        // then
+        expect( underTest.updateOnboardingStatus ).toHaveBeenCalled();
+        expect( underTest.isAccountActivated ).not.toHaveBeenCalled();
+        expect( underTest.isShowPublisherOnboardingTaskPanel ).toBeFalsy();
+    });
+
+    it( "Method checkOnboardingStatus SHOULD call updateOnboardingStatus method WHEN onboarding status is not affiliate link retrieved and creative is accessed", () => {
+        // given
+        underTest.currentOnboardingStatus = onboardingStatus.exploreWithUs;
+        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        onboardingTaskProgress.isCreativeAccessed = true;
+        underTest.onboardingTaskProgress = onboardingTaskProgress;
+        spyOn( underTest, 'isAccountActivated' ).and.stub();
+        spyOn( underTest, 'updateOnboardingStatus' ).and.stub();
+
+        // when
+        underTest.checkOnboardingStatus();
+
+        // then
+        expect( underTest.updateOnboardingStatus ).toHaveBeenCalled();
+        expect( underTest.isAccountActivated ).not.toHaveBeenCalled();
+        expect( underTest.isShowPublisherOnboardingTaskPanel ).toBeFalsy();
+    });
+
     it( "Method checkOnboardingStatus SHOULD not call isAccountActivated and updateOnboardingStatus method and set isShowPublisherOnboardingTaskPanel to true WHEN onboarding task is not completed", () => {
         // given
         underTest.currentOnboardingStatus = onboardingStatus.exploreWithUs;
