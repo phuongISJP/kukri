@@ -210,13 +210,18 @@ export class SignUpComponent {
     }
     
     updateSiteUrl() {
-        this.siteUrl = this.siteUrl.toLowerCase();
-        if ( this.siteUrl.startsWith( SCHEME_HTTP ) ) {
-            this.siteUrl = this.siteUrl.replace( SCHEME_HTTP, '' );
-            this.siteUrlScheme = SCHEME_HTTP;
-        } else if ( this.siteUrl.startsWith( SCHEME_HTTPS ) ) {
-            this.siteUrl = this.siteUrl.replace( SCHEME_HTTPS, '' );
-            this.siteUrlScheme = SCHEME_HTTPS;
+        const indexOfProtocol = this.siteUrl.indexOf( '://' );
+        if ( indexOfProtocol > 0 ) {
+            const protocolUrl = this.siteUrl.substring( 0, indexOfProtocol );
+            const domainAndPath = this.siteUrl.substring( indexOfProtocol );
+            this.siteUrl = protocolUrl.toLowerCase().concat( domainAndPath );
+            if ( this.siteUrl.startsWith( SCHEME_HTTP ) ) {
+                this.siteUrl = this.siteUrl.replace( SCHEME_HTTP, '' );
+                this.siteUrlScheme = SCHEME_HTTP;
+            } else if ( this.siteUrl.startsWith( SCHEME_HTTPS ) ) {
+                this.siteUrl = this.siteUrl.replace( SCHEME_HTTPS, '' );
+                this.siteUrlScheme = SCHEME_HTTPS;
+            }
         }
         this.fullSiteUrl = this.siteUrlScheme + this.siteUrl;
     }
