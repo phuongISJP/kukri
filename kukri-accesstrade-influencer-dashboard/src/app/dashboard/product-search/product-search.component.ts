@@ -5,10 +5,7 @@ import { Component, ViewChild, ElementRef, HostListener, OnInit } from '@angular
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { BaseComponent } from '../../shared/components';
-import {
-    localStorageName,
-} from '../../shared/constants';
-import { LocalStorageService } from '../../shared/services';
+import { SiteService } from '../../shared/services';
 
 @Component( {
     selector: 'app-search',
@@ -24,7 +21,7 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
     brands = [];
 
     public constructor( private location: Location, private router: Router, private route: ActivatedRoute,
-            private campaignService: CampaignService, private localStorageService: LocalStorageService) {
+            private campaignService: CampaignService, private siteService: SiteService) {
         super();
         this.route.queryParams.subscribe( params => {
             this.query = params.query;
@@ -60,7 +57,7 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
 
     getCampaignsAvailableForInfluencer() {
         this.showLoader();
-        const siteId = this.localStorageService.getStringItem(localStorageName.currentSiteId);
+        const siteId = this.siteService.getCurrentSiteId();
         this.campaignService.getCampaignsAvailableForInfluencer(siteId).subscribe(( brands: Brand[] ) => {
             if ( brands.length > 0 ) {
                 const splitSize = 2;

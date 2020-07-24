@@ -7,7 +7,7 @@ import {
     Brand
 } from '../../../app';
 import { Observable } from 'rxjs';
-import { LocalStorageService } from '../../../app/shared/services';
+import { SiteService } from '../../../app/shared/services';
 
 export class MockLocation {
     back(): void { }
@@ -25,8 +25,8 @@ class MockCampaignService {
     getCampaignsAvailableForInfluencer(): Observable<any> { return null; }
 }
 
-class MockLocalStorageService {
-    getStringItem(): string { return null; };
+class MockSiteService {
+    getCurrentSiteId(): string { return null; };
 };
 
 describe( 'ProductSearchComponent', () => {
@@ -35,7 +35,7 @@ describe( 'ProductSearchComponent', () => {
     let mockRouter: MockRouter = new MockRouter();
     let mockActivatedRoute: MockActivatedRoute = new MockActivatedRoute();
     const mockCampaignService: MockCampaignService = new MockCampaignService();
-    const mockLocalStorageService = new MockLocalStorageService();
+    const mockSiteService = new MockSiteService();
 
     beforeEach(() => {
         mockActivatedRoute = {
@@ -51,16 +51,16 @@ describe( 'ProductSearchComponent', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: CampaignService, useValue: mockCampaignService},
-                { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: SiteService, useValue: mockSiteService },
             ]
         });
     });
 
-    beforeEach( inject( [Location, Router, ActivatedRoute, CampaignService, LocalStorageService],
+    beforeEach( inject( [Location, Router, ActivatedRoute, CampaignService, SiteService],
         ( location: Location, router: Router, route: ActivatedRoute, campaignService: CampaignService,
-                localStorageService: LocalStorageService) => {
+                siteService: SiteService) => {
             underTest = new ProductSearchComponent( location, router, route, campaignService,
-                    localStorageService);
+                    siteService);
         }) );
 
     it( 'Method back SHOULD move to home page WHEN called', () => {
