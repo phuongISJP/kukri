@@ -7,6 +7,7 @@ import {
     Brand
 } from '../../../app';
 import { Observable } from 'rxjs';
+import { SiteService } from '../../../app/shared/services';
 
 export class MockLocation {
     back(): void { }
@@ -24,12 +25,17 @@ class MockCampaignService {
     getCampaignsAvailableForInfluencer(): Observable<any> { return null; }
 }
 
+class MockSiteService {
+    getCurrentSiteId(): string { return null; };
+};
+
 describe( 'ProductSearchComponent', () => {
     let underTest: ProductSearchComponent;
     const mockLocation: MockLocation = new MockLocation();
     let mockRouter: MockRouter = new MockRouter();
     let mockActivatedRoute: MockActivatedRoute = new MockActivatedRoute();
     const mockCampaignService: MockCampaignService = new MockCampaignService();
+    const mockSiteService = new MockSiteService();
 
     beforeEach(() => {
         mockActivatedRoute = {
@@ -44,14 +50,17 @@ describe( 'ProductSearchComponent', () => {
                 { provide: Location, useValue: mockLocation },
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
-                { provide: CampaignService, useValue: mockCampaignService}
+                { provide: CampaignService, useValue: mockCampaignService},
+                { provide: SiteService, useValue: mockSiteService },
             ]
         });
     });
 
-    beforeEach( inject( [Location, Router, ActivatedRoute, CampaignService],
-        ( location: Location, router: Router, route: ActivatedRoute, campaignService: CampaignService ) => {
-            underTest = new ProductSearchComponent( location, router, route, campaignService );
+    beforeEach( inject( [Location, Router, ActivatedRoute, CampaignService, SiteService],
+        ( location: Location, router: Router, route: ActivatedRoute, campaignService: CampaignService,
+                siteService: SiteService) => {
+            underTest = new ProductSearchComponent( location, router, route, campaignService,
+                    siteService);
         }) );
 
     it( 'Method back SHOULD move to home page WHEN called', () => {
@@ -71,7 +80,8 @@ describe( 'ProductSearchComponent', () => {
         underTest.onSubmit();
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/product-result'], Object( { queryParams: Object( { query: 'searchkey' }) }) );
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/product-result'], Object( {
+            queryParams: Object( { query: 'searchkey' }) }) );
     });
 
     it( 'Method onSubmit SHOULD do nothing WHEN validation is failed', () => {
