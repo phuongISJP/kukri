@@ -23,4 +23,5 @@ export module env {
     };
     export const siteKey: string = '6LeOac0UAAAAANGBrJLSZ9VF4S9sLeE9iY7-Vp3r';
     export const isToolsMenuEnabled: boolean = true;
+    export const isProductionGlobalDashboard: boolean = false;
 }
