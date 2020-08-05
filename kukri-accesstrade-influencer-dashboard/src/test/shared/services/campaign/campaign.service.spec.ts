@@ -25,10 +25,11 @@ describe( 'CampaignService Test', () => {
 
     it( 'Method getCampaignsAvailableForInfluencer SHOULD return correct data WHEN called', () => {
         // given
-        const expected = '/v1/publishers/me/campaigns/availableForInfluencers';
+        const siteId = '20011';
+        const expected = '/v1/publishers/me/campaigns/availableForInfluencers/20011';
 
         // when
-        const actual = underTest.getCampaignsAvailableForInfluencer();
+        const actual = underTest.getCampaignsAvailableForInfluencer(siteId);
 
         // then
         actual.subscribe( value => {

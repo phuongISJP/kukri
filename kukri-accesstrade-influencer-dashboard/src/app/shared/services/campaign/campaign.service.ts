@@ -20,7 +20,7 @@ export class CampaignService {
         );
     }
 
-    getCampaignsAvailableForInfluencer(): Observable<any> {
-        return this.apiService.getData(`/v1/publishers/me/campaigns/availableForInfluencers`);
+    getCampaignsAvailableForInfluencer(siteId: string): Observable<any> {
+        return this.apiService.getData(`/v1/publishers/me/campaigns/availableForInfluencers/${siteId}`);
     }
 }

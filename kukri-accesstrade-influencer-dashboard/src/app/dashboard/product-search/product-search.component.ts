@@ -5,6 +5,7 @@ import { Component, ViewChild, ElementRef, HostListener, OnInit } from '@angular
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { BaseComponent } from '../../shared/components';
+import { SiteService } from '../../shared/services';
 
 @Component( {
     selector: 'app-search',
@@ -20,7 +21,7 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
     brands = [];
 
     public constructor( private location: Location, private router: Router, private route: ActivatedRoute,
-            private campaignService: CampaignService) {
+            private campaignService: CampaignService, private siteService: SiteService) {
         super();
         this.route.queryParams.subscribe( params => {
             this.query = params.query;
@@ -56,7 +57,8 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
 
     getCampaignsAvailableForInfluencer() {
         this.showLoader();
-        this.campaignService.getCampaignsAvailableForInfluencer().subscribe(( brands: Brand[] ) => {
+        const siteId = this.siteService.getCurrentSiteId();
+        this.campaignService.getCampaignsAvailableForInfluencer(siteId).subscribe(( brands: Brand[] ) => {
             if ( brands.length > 0 ) {
                 const splitSize = 2;
                 for ( let counter = 0; counter < brands.length; counter += splitSize ) {
