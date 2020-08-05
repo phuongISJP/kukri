@@ -1,7 +1,7 @@
 import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
 import { SignInComponent } from '../../app/sign-in/sign-in.component';
 import { Router, ActivatedRoute, Params } from '@angular/router';
-import { AuthService, FacebookLoginProvider, SocialUser } from 'angularx-social-login';
+import { AuthService, SocialUser, GoogleLoginProvider } from 'angularx-social-login';
 import {
     socialNetworkType,
     InfluencerUser,
@@ -110,51 +110,51 @@ describe('SignInComponent Test', () => {
         expect( underTest.saveCountryCode ).toHaveBeenCalled();
     } );
 
-    it( 'Method signInWithFacebook SHOULD call with fb base information and move page WHEN fb and accesstrade singIn success', fakeAsync(() => {
+    it( 'Method signInWithGoogle SHOULD call with google base information and move page WHEN google and accesstrade singIn success', fakeAsync(() => {
         // given
         const socialUser = new SocialUser();
         const photoUrl = 'photoUrl';
         socialUser.photoUrl = photoUrl;
-        const facebookUser = new InfluencerUser();
+        const influencerUser = new InfluencerUser();
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve(socialUser) );
-        spyOn( underTest, 'createFacebookUser' ).and.returnValue( facebookUser );
+        spyOn( underTest, 'createGoogleUser' ).and.returnValue( influencerUser );
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.of( '' ) );
         spyOn( underTest, 'setCurrentSite' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
 
         // when
-        underTest.signInWithFacebook();
+        underTest.signInWithGoogle();
 
         // then
         tick();
         expect( underTest.showLoader ).toHaveBeenCalled();
-        expect( mockAuthService.signIn ).toHaveBeenCalledWith( FacebookLoginProvider.PROVIDER_ID );
+        expect( mockAuthService.signIn ).toHaveBeenCalledWith( GoogleLoginProvider.PROVIDER_ID );
         expect( underTest.socialUser ).toEqual( socialUser );
         expect( underTest.isLoggedIn ).toBeTruthy();
         expect( underTest.photoUrl ).toEqual( photoUrl );
-        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( facebookUser );
+        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( influencerUser );
         expect( underTest.setCurrentSite ).toHaveBeenCalled();
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
     } ));
 
-    it( 'Method signInWithFacebook SHOULD not call sign in WHEN fb singIn failed', fakeAsync(() => {
+    it( 'Method signInWithGoogle SHOULD not call sign in WHEN google singIn failed', fakeAsync(() => {
         // given
         const socialUser = null;
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve(socialUser) );
-        spyOn( underTest, 'createFacebookUser' ).and.stub();
+        spyOn( underTest, 'createGoogleUser' ).and.stub();
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
 
         // when
-        underTest.signInWithFacebook();
+        underTest.signInWithGoogle();
 
         // then
         tick();
         expect( underTest.showLoader ).toHaveBeenCalled();
-        expect( mockAuthService.signIn ).toHaveBeenCalledWith( FacebookLoginProvider.PROVIDER_ID );
+        expect( mockAuthService.signIn ).toHaveBeenCalledWith( GoogleLoginProvider.PROVIDER_ID );
         expect( underTest.socialUser ).toEqual( null );
         expect( underTest.isLoggedIn ).toBeFalsy();
         expect( mockAccessTradeAuthService.authenticateOauth ).not.toHaveBeenCalled();
@@ -163,28 +163,28 @@ describe('SignInComponent Test', () => {
         expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
     } ));
 
-    it( 'Method signInWithFacebook SHOULD not move page in WHEN accesstrade singIn failed', fakeAsync(() => {
+    it( 'Method signInWithGoogle SHOULD not move page in WHEN accesstrade singIn failed', fakeAsync(() => {
         // given
         const socialUser = new SocialUser();
-        const facebookUser = new InfluencerUser();
+        const influencerUser = new InfluencerUser();
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve(socialUser) );
-        spyOn( underTest, 'createFacebookUser' ).and.returnValue( facebookUser );
+        spyOn( underTest, 'createGoogleUser' ).and.returnValue( influencerUser );
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
 
         // when
-        underTest.signInWithFacebook();
+        underTest.signInWithGoogle();
 
         // then
         tick();
         expect( underTest.showLoader ).toHaveBeenCalled();
-        expect( mockAuthService.signIn ).toHaveBeenCalledWith( FacebookLoginProvider.PROVIDER_ID );
+        expect( mockAuthService.signIn ).toHaveBeenCalledWith( GoogleLoginProvider.PROVIDER_ID );
         expect( underTest.socialUser ).toEqual( null );
         expect( underTest.isLoggedIn ).toBeFalsy();
         expect( underTest.photoUrl ).toEqual( defaultPhotoUrl );
-        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( facebookUser );
+        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( influencerUser );
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
@@ -234,7 +234,7 @@ describe('SignInComponent Test', () => {
         expect( underTest.hideLoader ).toHaveBeenCalled();
     } );
 
-    it( 'Method createFacebookUser SHOULD return correct influencer user WHEN called', () => {
+    it( 'Method createGoogleUser SHOULD return correct influencer user WHEN called', () => {
         // given
         underTest.socialUser = new SocialUser();
         underTest.socialUser.id  = "socialNetworkId";
@@ -249,11 +249,11 @@ describe('SignInComponent Test', () => {
         spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
 
         // when
-        const actual = underTest.createFacebookUser();
+        const actual = underTest.createGoogleUser();
 
         // then
         expect( actual.countryCode ).toEqual( underTest.countryCode );
-        expect( actual.socialNetworkType ).toEqual( socialNetworkType.facebook );
+        expect( actual.socialNetworkType ).toEqual( socialNetworkType.google );
         expect( actual.socialNetworkId ).toEqual( underTest.socialUser.id  );
         expect( actual.socialNetworkAuthToken ).toEqual( underTest.socialUser.authToken );
         expect( actual.firstName ).toEqual( underTest.socialUser.firstName );
