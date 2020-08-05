@@ -110,7 +110,7 @@ describe('SignInComponent Test', () => {
         expect( underTest.saveCountryCode ).toHaveBeenCalled();
     } );
 
-    it( 'Method signInWithGoogle SHOULD call with google base information and move page WHEN google and accesstrade singIn success', fakeAsync(() => {
+    it( 'Method signIn SHOULD call with google base information and move page WHEN google and accesstrade singIn success', fakeAsync(() => {
         // given
         const socialUser = new SocialUser();
         const photoUrl = 'photoUrl';
@@ -118,13 +118,13 @@ describe('SignInComponent Test', () => {
         const influencerUser = new InfluencerUser();
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve(socialUser) );
-        spyOn( underTest, 'createGoogleUser' ).and.returnValue( influencerUser );
+        spyOn( underTest, 'createUser' ).and.returnValue( influencerUser );
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.of( '' ) );
         spyOn( underTest, 'setCurrentSite' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
 
         // when
-        underTest.signInWithGoogle();
+        underTest.signIn();
 
         // then
         tick();
@@ -138,18 +138,18 @@ describe('SignInComponent Test', () => {
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
     } ));
 
-    it( 'Method signInWithGoogle SHOULD not call sign in WHEN google singIn failed', fakeAsync(() => {
+    it( 'Method signIn SHOULD not call sign in WHEN google singIn failed', fakeAsync(() => {
         // given
         const socialUser = null;
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve(socialUser) );
-        spyOn( underTest, 'createGoogleUser' ).and.stub();
+        spyOn( underTest, 'createUser' ).and.stub();
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
 
         // when
-        underTest.signInWithGoogle();
+        underTest.signIn();
 
         // then
         tick();
@@ -163,19 +163,19 @@ describe('SignInComponent Test', () => {
         expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
     } ));
 
-    it( 'Method signInWithGoogle SHOULD not move page in WHEN accesstrade singIn failed', fakeAsync(() => {
+    it( 'Method signIn SHOULD not move page in WHEN accesstrade singIn failed', fakeAsync(() => {
         // given
         const socialUser = new SocialUser();
         const influencerUser = new InfluencerUser();
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve(socialUser) );
-        spyOn( underTest, 'createGoogleUser' ).and.returnValue( influencerUser );
+        spyOn( underTest, 'createUser' ).and.returnValue( influencerUser );
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
 
         // when
-        underTest.signInWithGoogle();
+        underTest.signIn();
 
         // then
         tick();
@@ -234,7 +234,7 @@ describe('SignInComponent Test', () => {
         expect( underTest.hideLoader ).toHaveBeenCalled();
     } );
 
-    it( 'Method createGoogleUser SHOULD return correct influencer user WHEN called', () => {
+    it( 'Method createUser SHOULD return correct influencer user WHEN called', () => {
         // given
         underTest.socialUser = new SocialUser();
         underTest.socialUser.id  = "socialNetworkId";
@@ -249,7 +249,7 @@ describe('SignInComponent Test', () => {
         spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
 
         // when
-        const actual = underTest.createGoogleUser();
+        const actual = underTest.createUser();
 
         // then
         expect( actual.countryCode ).toEqual( underTest.countryCode );

@@ -56,13 +56,13 @@ export class SignInComponent extends BaseComponent implements OnInit {
         this.jwtService.setTimestampApiPath( countryCodes.malaysia );
     }
 
-    signInWithGoogle(){
+    signIn(){
         this.showLoader();
         this.authService.signIn( GoogleLoginProvider.PROVIDER_ID ).then((socialUser: SocialUser) => {
             this.socialUser = socialUser;
             this.isLoggedIn = ( this.socialUser != null );
             if ( this.isLoggedIn ) {
-                this.accessTradeAuthService.authenticateOauth( this.createGoogleUser() ).subscribe(
+                this.accessTradeAuthService.authenticateOauth( this.createUser() ).subscribe(
                     success => {
                         this.photoUrl = socialUser.photoUrl;
                         this.jwtService.loadAuthInfo();
@@ -79,7 +79,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
             }
         }).catch(
             error => {
-                console.log( 'Could not log in by google API: ' + error );
+                console.log( 'Error occurs while logging in: ' + error );
                 this.hideLoader();
             }
         );
@@ -99,7 +99,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
         this.accessTradeAuthService.signOut();
     }
 
-    createGoogleUser(): InfluencerUser {
+    createUser(): InfluencerUser {
         const influencerUser: InfluencerUser = new InfluencerUser();
         influencerUser.countryCode = this.countryCode;
         influencerUser.socialNetworkType = socialNetworkType.google;
