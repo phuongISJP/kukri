@@ -29,8 +29,7 @@ export class InvitationUrlComponent {
             }, error => {
                 this.showFailedAlert();
                 this.isLoading = false;
-            }
-            );
+            } );
     }
 
     generateInvitationLinkUrl( countryCode: String, encodedHashedPublisherId: string ) {
@@ -38,8 +37,7 @@ export class InvitationUrlComponent {
         if ( this.isProductionGlobalDashboard() ) {
             let countryReferralInvitationURL: Item = referralInvitationURLByCountryCode.find( item => item.name === countryCode );
             referralInvitationURL = countryReferralInvitationURL.value.toString();
-        }
-        else{
+        } else{
             referralInvitationURL = this.getCurrentUrl();
         }
         return referralInvitationURL + "/#/sign-up?" + this.appendParameters( countryCode, encodedHashedPublisherId );

@@ -60,10 +60,10 @@ describe( 'InvitationUrlComponent Test', () => {
         spyOn( underTest, 'generateInvitationLinkUrl' ).and.returnValue( expectedInvitationLinkUrl );
         spyOn( underTest, 'showFailedAlert' );
 
-        //when
+        // when
         underTest.ngOnInit();
 
-        //then
+        // then
         expect( mockPublisherAccountService.getHashedPublisherId ).toHaveBeenCalled();
         expect( mockCountryService.getPublisherCountryCode ).toHaveBeenCalled();
         expect( underTest.invitationLinkUrl ).toBe( expectedInvitationLinkUrl );
@@ -76,10 +76,10 @@ describe( 'InvitationUrlComponent Test', () => {
         spyOn( mockPublisherAccountService, 'getHashedPublisherId' ).and.returnValue( throwError( new Error() ) );
         spyOn( underTest, 'showFailedAlert' );
 
-        //when
+        // when
         underTest.ngOnInit();
 
-        //then
+        // then
         expect( underTest.showFailedAlert ).toHaveBeenCalled();
     } );
 
@@ -94,10 +94,10 @@ describe( 'InvitationUrlComponent Test', () => {
         spyOn( underTest, 'isProductionGlobalDashboard' ).and.returnValue( true );
         spyOn( underTest, 'appendParameters' ).and.returnValue( appendParameterUrl );
 
-        //when
+        // when
         let actual = underTest.generateInvitationLinkUrl( countryCode, hashedPublisherId );
 
-        //then
+        // then
         expect( expected ).toEqual( actual );
         expect( underTest.isProductionGlobalDashboard ).toHaveBeenCalled();
         expect( underTest.appendParameters ).toHaveBeenCalledWith( countryCode, hashedPublisherId );
@@ -114,10 +114,10 @@ describe( 'InvitationUrlComponent Test', () => {
         spyOn( underTest, 'isProductionGlobalDashboard' ).and.returnValue( false );
         spyOn( underTest, 'appendParameters' ).and.returnValue( appendParameterUrl );
 
-        //when
+        // when
         let actual = underTest.generateInvitationLinkUrl( countryCode, hashedPublisherId );
 
-        //then
+        // then
         expect( expected ).toEqual( actual );
         expect( underTest.isProductionGlobalDashboard ).toHaveBeenCalled();
         expect( underTest.appendParameters ).toHaveBeenCalledWith( countryCode, hashedPublisherId );
@@ -130,10 +130,10 @@ describe( 'InvitationUrlComponent Test', () => {
         const expected = 'country=sg&referral_id=hashedPublisherId';
         spyOn( underTest, 'isCountrySelectionEnabled' ).and.returnValue( true );
 
-        //when
+        // when
         let actual = underTest.appendParameters( countryCode, hashedPublisherId );
 
-        //then
+        // then
         expect( expected ).toEqual( actual );
     });
 
@@ -144,10 +144,10 @@ describe( 'InvitationUrlComponent Test', () => {
         const expected = 'referral_id=hashedPublisherId';
         spyOn( underTest, 'isCountrySelectionEnabled' ).and.returnValue( false );
 
-        //when
+        // when
         let actual = underTest.appendParameters( countryCode, hashedPublisherId );
 
-        //then
+        // then
         expect( expected ).toEqual( actual );
     });
 
