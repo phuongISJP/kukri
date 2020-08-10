@@ -6,3 +6,4 @@ export module errorMessageField {
 };
 
 export const appReloadingMessage: string = 'An error has occurred, so the application will be reloaded now. Sorry for the inconvenience.';
+export const errorMessageNotSupportBrowser: string = 'This service/api is not supported in your Browser.';

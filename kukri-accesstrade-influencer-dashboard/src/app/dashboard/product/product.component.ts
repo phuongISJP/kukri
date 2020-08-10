@@ -4,6 +4,9 @@ import { Location } from '@angular/common';
 import { CampaignService, ProductService, SiteService } from '../../shared/services';
 import { ProductDetails } from '../../shared/models';
 import { BaseComponent } from '../../shared/components/base.component';
+import { NgNavigatorShareService } from 'ng-navigator-share';
+import {errorMessageNotSupportBrowser} from '../../shared/constants';
+import {LocalizationService} from '../../shared/services/common';
 
 @Component( {
     selector: 'app-product',
@@ -19,7 +22,9 @@ export class ProductComponent extends BaseComponent implements OnInit {
         private productService: ProductService,
         private campaignService: CampaignService,
         private router: Router,
-        private siteService: SiteService ) {
+        private siteService: SiteService,
+        private ngNavigatorShareService: NgNavigatorShareService,
+        private localizationService: LocalizationService ) {
         super();
         this.siteId = this.siteService.getCurrentSiteId();
     }
@@ -59,6 +64,22 @@ export class ProductComponent extends BaseComponent implements OnInit {
                 shareFaceBookButton.click();
             });
         }
+    }
+
+    shareViaWebShareApi() {
+        if (!this.ngNavigatorShareService.canShare()) {
+            alert( this.localizationService.localize( errorMessageNotSupportBrowser ) );
+            return;
+        }
+
+        this.ngNavigatorShareService.share({
+            title: this.productDetails.name,
+            url: this.productDetails.landingUrl
+        }).then((response) => {
+            console.log(response);
+        }).catch((error) => {
+            console.log(error);
+        });
     }
 
     applyCampaign( next: ( url: string ) => void ) {
