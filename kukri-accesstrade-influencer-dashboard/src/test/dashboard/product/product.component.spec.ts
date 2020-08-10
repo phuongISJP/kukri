@@ -8,8 +8,10 @@ import {
     CampaignService,
     ProductDetails,
     RewardDetails,
-    SiteService
+    SiteService,
+    LocalizationService
 } from '../../../app';
+import { NgNavigatorShareService } from 'ng-navigator-share';
 
 class MockLocation {
     back(): void { }
@@ -40,6 +42,16 @@ class MockResponse {
 class MockSiteService {
     getCurrentSiteId(): string { return null };
 };
+class MockNgNavigatorShareService {
+    canShare(): boolean {return false};
+    share(): boolean {return true};
+};
+
+class MockLocalizationService {
+    localizeWithParameters( localizationString: string, parameters = {} ): Observable<string> {
+        return of( "" );
+    }
+};
 
 describe( 'ProductComponent', () => {
     let underTest: ProductComponent;
@@ -49,6 +61,8 @@ describe( 'ProductComponent', () => {
     const mockProductService = new MockProductService();
     const mockCampaignService = new MockCampaignService();
     const mockSiteService = new MockSiteService();
+    const mockNgNavigatorShareService =  new MockNgNavigatorShareService();
+    const mockLocalizationService = new MockLocalizationService();
     beforeEach(() => {
         mockActivatedRoute = {
             'params': Observable.from( [{ 'productId': '1' }] )
@@ -64,19 +78,23 @@ describe( 'ProductComponent', () => {
                 { provide: ProductService, useValue: mockProductService },
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: Router, useValue: mockRouter },
-                { provide: SiteService, useValue: mockSiteService }
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: NgNavigatorShareService, useValue: mockNgNavigatorShareService },
+                { provide: LocalizationService, useValue: mockLocalizationService }
             ]
         });
     });
 
-    beforeEach( inject( [ActivatedRoute, Location, ProductService, CampaignService, Router, SiteService],
+    beforeEach( inject( [ActivatedRoute, Location, ProductService, CampaignService, Router, SiteService, LocalizationService, NgNavigatorShareService],
         ( route: ActivatedRoute,
             location: Location,
             productService: ProductService,
             campaignService: CampaignService,
             router: Router,
-            siteService: SiteService ) => {
-            underTest = new ProductComponent( route, location, productService, campaignService, router, siteService );
+            siteService: SiteService,
+            ngNavigatorShareService: NgNavigatorShareService,
+            localizationService: LocalizationService ) => {
+            underTest = new ProductComponent( route, location, productService, campaignService, router, siteService, ngNavigatorShareService, localizationService );
         }) );
 
     it( 'Method ngOnInit SHOULD set correct product details WHEN API call is successful', () => {
