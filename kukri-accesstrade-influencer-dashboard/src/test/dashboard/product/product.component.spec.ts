@@ -44,14 +44,11 @@ class MockSiteService {
 };
 class MockNgNavigatorShareService {
     canShare(): boolean {return false};
-    share(): boolean {return true};
-};
-
-class MockLocalizationService {
-    localizeWithParameters( localizationString: string, parameters = {} ): Observable<string> {
-        return of( "" );
+    share(): Promise<ProductDetails> {
+        return new Promise(() => {});
     }
 };
+
 
 describe( 'ProductComponent', () => {
     let underTest: ProductComponent;
@@ -62,7 +59,6 @@ describe( 'ProductComponent', () => {
     const mockCampaignService = new MockCampaignService();
     const mockSiteService = new MockSiteService();
     const mockNgNavigatorShareService =  new MockNgNavigatorShareService();
-    const mockLocalizationService = new MockLocalizationService();
     beforeEach(() => {
         mockActivatedRoute = {
             'params': Observable.from( [{ 'productId': '1' }] )
@@ -79,22 +75,20 @@ describe( 'ProductComponent', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: Router, useValue: mockRouter },
                 { provide: SiteService, useValue: mockSiteService },
-                { provide: NgNavigatorShareService, useValue: mockNgNavigatorShareService },
-                { provide: LocalizationService, useValue: mockLocalizationService }
+                { provide: NgNavigatorShareService, useValue: mockNgNavigatorShareService }
             ]
         });
     });
 
-    beforeEach( inject( [ActivatedRoute, Location, ProductService, CampaignService, Router, SiteService, LocalizationService, NgNavigatorShareService],
+    beforeEach( inject( [ActivatedRoute, Location, ProductService, CampaignService, Router, SiteService, NgNavigatorShareService],
         ( route: ActivatedRoute,
             location: Location,
             productService: ProductService,
             campaignService: CampaignService,
             router: Router,
             siteService: SiteService,
-            ngNavigatorShareService: NgNavigatorShareService,
-            localizationService: LocalizationService ) => {
-            underTest = new ProductComponent( route, location, productService, campaignService, router, siteService, ngNavigatorShareService, localizationService );
+            ngNavigatorShareService: NgNavigatorShareService) => {
+            underTest = new ProductComponent( route, location, productService, campaignService, router, siteService, ngNavigatorShareService );
         }) );
 
     it( 'Method ngOnInit SHOULD set correct product details WHEN API call is successful', () => {
@@ -167,14 +161,13 @@ describe( 'ProductComponent', () => {
         const productDetails = initProductDetails();
         underTest.productDetails = productDetails;
         const siteId = '2';
-        const shareFaceBookButton = {};
         underTest.siteId = siteId;
         spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'applyCampaign' ).and.stub();
         spyOn( window, 'open' );
 
         // when
-        underTest.shareToEarn( shareFaceBookButton );
+        underTest.shareToEarn();
 
         // then
         expect( underTest.applyCampaign ).toHaveBeenCalled();
@@ -222,6 +215,20 @@ describe( 'ProductComponent', () => {
         // then
         expect( window.open ).toHaveBeenCalledWith( productLandingUrl );
     });
+
+    it( 'Method processShareUrl SHOULD share url successfully WHEN called', () => {
+        // given
+        underTest.productDetails = initProductDetails();
+        const unknown: string = 'UNKNOWN';
+        spyOn( mockNgNavigatorShareService, 'share' ).and.returnValue( Promise.resolve(unknown) );
+
+        // when
+        underTest.processShareUrl();
+
+        // then
+        expect(mockNgNavigatorShareService.share).toHaveBeenCalled();
+    });
+
 
     function initProductDetails(): ProductDetails {
         const expectedProductDetails = new ProductDetails();
