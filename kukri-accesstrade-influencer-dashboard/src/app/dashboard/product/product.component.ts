@@ -69,10 +69,6 @@ export class ProductComponent extends BaseComponent implements OnInit {
         this.ngNavigatorShareService.share({
             title: this.productDetails.name,
             url: this.productDetails.landingUrl
-        }).then(() => {
-            return;
-        }).catch((error) => {
-            console.log( 'Error occurs while sharing in: ' + error );
         });
     }
 
