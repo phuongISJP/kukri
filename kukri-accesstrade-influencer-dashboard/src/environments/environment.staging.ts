@@ -16,5 +16,5 @@ export module env {
             TH : 'https://gurkha-staging.accesstrade.in.th',
             VN : 'https://gurkha-staging.accesstrade.vn'
     };
-    export const loginFacebookAppId: string = '808297326327609';
+    export const loginGoogleClientId: string = '1018948370083-t3tr9365mgvs1ac4vt5sgpnmhtg92ri9.apps.googleusercontent.com';
 }
