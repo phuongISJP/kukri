@@ -8,8 +8,7 @@ import {
     CampaignService,
     ProductDetails,
     RewardDetails,
-    SiteService,
-    LocalizationService
+    SiteService
 } from '../../../app';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 

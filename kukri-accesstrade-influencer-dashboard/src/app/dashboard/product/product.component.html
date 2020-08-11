@@ -40,7 +40,7 @@
 	        class="product-buttons btn btn-solid text-transform-none product-button-item mr-2" (click)="buyToEarn()">
 	        {{ 'Buy to earn' | translate }}
 	      </button>
-	      <button type="button" (click)="shareToEarn()" *ngIf="canShare===true"
+	      <button type="button" (click)="shareToEarn()" *ngIf="canShare"
 	        class="product-buttons btn btn-solid text-transform-none product-button-item ml-2 product-button-background px-0">
 	        {{ 'Share to earn' | translate }}
 	      </button>
