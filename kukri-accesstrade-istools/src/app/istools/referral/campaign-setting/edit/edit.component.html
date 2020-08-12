@@ -1,18 +1,22 @@
-<alert [alertClassName]="'alert-danger'" [alertSwitch]="alertSwitch" [messages]="errorMessage"></alert>
+<alert [alertClassName]="'alert-danger'" [autoHide]="false" [alertSwitch]="alertSwitch" [messages]="errorMessage"></alert>
 <alert [alertClassName]="'alert-success'" [alertSwitch]="alertSwitch" [messages]="successMessage"></alert>
-<form *ngIf="referralCampaignSetting" (ngSubmit)="submitFieldMapping()" #fieldMappingForm="ngForm" class="form-horizontal ng-pristine ng-valid">
+<form *ngIf="referralCampaignSetting"
+      (ngSubmit)="fieldForm.form.valid && isFormValid() && submit()" #fieldForm="ngForm"
+      (keydown.enter)="fieldForm.form.valid && isFormValid()  && submitEnter($event)"
+      class="form-horizontal ng-pristine ng-valid">
 <div class="row">
     <div class="col-xs-12 form-group">
         <div class="col-xs-4 text-bold col-lg-2">Referral Campaign</div>
-        <div class="col-xs-8 ">
+        <div class="col-xs-8 col-lg-10">
             <input class="form-control sm-no-padding disabled-input label-inline-block" type="text"
                    [(ngModel)]="campaignName"
                    [ngModelOptions]="{standalone: true}"
                    value="{{campaignName}}"
-                   #separator="ngModel"
                    [required]="true"
+                   #formCampaignName="ngModel"
             />
         </div>
+        <p *ngIf="formCampaignName?.errors?.required " class="text-danger text-center xsmall">Required</p>
     </div>
     <div class="col-xs-12 form-group">
         <div class="col-xs-4 col-lg-2 text-bold">Period (days from registration)</div>
@@ -21,10 +25,13 @@
                    [(ngModel)]="referralCampaignSetting.period"
                    [ngModelOptions]="{standalone: true}"
                    value="{{referralCampaignSetting.period}}"
-                   #separator="ngModel"
-                   min="0"
+                   #formCampaignPeriod="ngModel"
+                   [min]=minValueAllowed
+                   [max]=maxValueForPeriod
                    [required]="true"
             />
+            <p *ngIf="formCampaignPeriod?.errors?.required " class="text-danger text-center xsmall">Required</p>
+            <p *ngIf="!formCampaignPeriod?.errors?.required && !isValidPeriod(referralCampaignSetting.period)" class="text-danger text-center xsmall">Period should be between {{minValueAllowed}} and {{maxValueForPeriod}}</p>
         </div>
     </div>
 </div>
@@ -51,46 +58,49 @@
                                    [(ngModel)]="referralAction.start"
                                    [ngModelOptions]="{standalone: true}"
                                    value="{{referralAction.start}}"
-                                   maxlength="3" #separator="ngModel"
-                                   min="0"
-                                   [required]=""
-                                   [disabled]=""
+                                   [min]=minValueAllowed
+                                   [max]=maxValueForStart
+                                   [required]="true"
+                                   #formActionStart="ngModel"
                             />
+                            <p *ngIf="formActionStart?.errors?.required" class="text-danger text-center xsmall">Required</p>
+                            <p *ngIf="!formActionStart?.errors?.required && !isInt(referralAction.start)" class="text-danger text-center xsmall">Value should be integer</p>
+                            <p *ngIf="isInt(referralAction.start)&&!isValidStart(referralAction.start)" class="text-danger text-center xsmall">{{showErrorMessage(minValueAllowed, maxValueForStart)}}</p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
                             <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
                                    [(ngModel)]="referralAction.goal"
                                    [ngModelOptions]="{standalone: true}"
                                    value="{{referralAction.goal}}"
-                                   maxlength="3" #separator="ngModel"
-                                   min="0"
-                                   [required]=""
-                                   [disabled]=""
+                                   [min]=minValueAllowed
+                                   [max]=maxValueForGoal
+                                   #formActionGoal="ngModel"
+                                   [required]="true"
                             />
+                            <p *ngIf="formActionGoal?.errors?.required" class="text-danger text-center xsmall">Required</p>
+                            <p *ngIf="!formActionGoal?.errors?.required && !isInt(referralAction.goal)" class="text-danger text-center xsmall">Value should be integer</p>
+                            <p *ngIf="isInt(referralAction.goal)&&!isValidGoal(referralAction.goal)" class="text-danger text-center xsmall">{{showErrorMessage(minValueAllowed, maxValueForGoal)}}</p>
+                            <p *ngIf="isInt(referralAction.goal) &&! (referralAction.start == null || referralAction.goal == null) && referralAction.start >= referralAction.goal
+                            && !(referralAction.isActivated == false && referralAction.start == 0 && referralAction.goal == 0)" class="text-danger text-center xsmall">
+                                Goal value should be bigger than start value
+                            </p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
-
-                            <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
-                                   [(ngModel)]="referralAction.referrerResultId"
-                                   [ngModelOptions]="{standalone: true}"
-                                   value="{{referralAction.referrerResultId}}"
-                                   min="0"
-                                   maxlength="3" #separator="ngModel"
-                                   [required]=""
-                                   [disabled]=""
-                            />
+                            <single-selector *ngIf="availableCampaignResultForReferrer"
+                                             [itemGroups]="availableCampaignResultForReferrer"
+                                             [selectedItem]="referralAction.referrerResultId"
+                                             (onItemChanged)="onResultIdChanged($event, referralAction.id, referralActionElementName.referrerResultId)">
+                            </single-selector>
+                            <p *ngIf="referralAction.isActivated && !referralAction.referrerResultId" class="text-danger text-center xsmall">Required</p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
-                            <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
-                                   [(ngModel)]="referralAction.refereeResultId"
-                                   [ngModelOptions]="{standalone: true}"
-                                   value="{{referralAction.refereeResultId}}"
-                                   min="0"
-                                   maxlength="3" #separator="ngModel"
-                                   [required]=""
-                                   [disabled]=""
-                            />
-                            <p  class="text-danger text-center xsmall">Required</p>
+                            <single-selector
+                                    *ngIf="availableCampaignResultForRefereeForClick"
+                                    [itemGroups]="availableCampaignResultForRefereeForClick"
+                                    [selectedItem]="referralAction.refereeResultId"
+                                    (onItemChanged)="onResultIdChanged($event, referralAction.id, referralActionElementName.refereeResultId)">
+                            </single-selector>
+                            <p *ngIf="referralAction.isActivated && !referralAction.refereeResultId" class="text-danger text-center xsmall">Required</p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
                             <div class="ui-checkbox ui-checkbox-success text-center">
@@ -115,45 +125,51 @@
                                    [(ngModel)]="referralAction.start"
                                    [ngModelOptions]="{standalone: true}"
                                    value="{{referralAction.start}}"
-                                   min="0"
-                                   maxlength="3" #separator="ngModel"
-                                   [required]=""
-                                   [disabled]=""
+                                   [min]=minValueAllowed
+                                   [max]=maxValueForStart
+                                   maxlength="3" 
+                                   [required]="true"
+                                   #formActionStart="ngModel"
                             />
+                            <p *ngIf="formActionStart?.errors?.required " class="text-danger text-center xsmall">Required</p>
+                            <p *ngIf="!formActionStart?.errors?.required && !isInt(referralAction.start)" class="text-danger text-center xsmall">Value should be integer</p>
+                            <p *ngIf="isInt(referralAction.start) && !isValidStart(referralAction.start)" class="text-danger text-center xsmall">{{showErrorMessage(minValueAllowed, maxValueForStart)}}</p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
                             <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
                                    [(ngModel)]="referralAction.goal"
                                    [ngModelOptions]="{standalone: true}"
                                    value="{{referralAction.goal}}"
-                                   min="0"
-                                   maxlength="3" #separator="ngModel"
-                                   [required]=""
-                                   [disabled]=""
+                                   [min]=minValueAllowed
+                                   [max]=maxValueForGoal
+                                   maxlength="3" 
+                                   [required]="true"
+                                   #formActionGoal="ngModel"
                             />
+                            <p *ngIf="formActionGoal?.errors?.required " class="text-danger text-center xsmall">Required</p>
+                            <p *ngIf="!isInt(referralAction.goal)" class="text-danger text-center xsmall">Value should be integer</p>
+                            <p *ngIf="isInt(referralAction.goal)&&!isValidGoal(referralAction.goal)" class="text-danger text-center xsmall">{{showErrorMessage(minValueAllowed, maxValueForGoal)}}</p>
+                            <p *ngIf="isInt(referralAction.goal) && !(referralAction.start == null || referralAction.goal == null) && referralAction.start >= referralAction.goal
+                            && !(referralAction.isActivated == false && referralAction.start == 0 && referralAction.goal == 0)" class="text-danger text-center xsmall">
+                                Goal value should be bigger than start value
+                            </p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
-                            <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
-                                   [(ngModel)]="referralAction.referrerResultId"
-                                   [ngModelOptions]="{standalone: true}"
-                                   value="{{referralAction.referrerResultId}}"
-                                   min="0"
-                                   maxlength="3" #separator="ngModel"
-                                   [required]=""
-                                   [disabled]=""
-                            />
+                            <single-selector *ngIf="availableCampaignResultForReferrer"
+                                             [itemGroups]="availableCampaignResultForReferrer"
+                                             [selectedItem]="referralAction.referrerResultId"
+                                             (onItemChanged)="onResultIdChanged($event, referralAction.id, referralActionElementName.referrerResultId)">
+                            </single-selector>
+                            <p *ngIf="referralAction.isActivated && !referralAction.referrerResultId" class="text-danger text-center xsmall">Required</p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
-                            <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
-                                   [(ngModel)]="referralAction.refereeResultId"
-                                   [ngModelOptions]="{standalone: true}"
-                                   value="{{referralAction.refereeResultId}}"
-                                   maxlength="3" #separator="ngModel"
-                                   min="0"
-                                   [required]=""
-                                   [disabled]=""
-                            />
-                            <p  class="text-danger text-center xsmall">Required</p>
+                            <single-selector
+                                    *ngIf="availableCampaignResultForRefereeForApprovedConversion"
+                                    [itemGroups]="availableCampaignResultForRefereeForApprovedConversion"
+                                    [selectedItem]="referralAction.refereeResultId"
+                                    (onItemChanged)="onResultIdChanged($event, referralAction.id, referralActionElementName.refereeResultId)">
+                            </single-selector>
+                            <p *ngIf="referralAction.isActivated && !referralAction.refereeResultId" class="text-danger text-center xsmall">Required</p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
                             <div class="ui-checkbox ui-checkbox-success text-center">
@@ -178,44 +194,45 @@
                                    [(ngModel)]="referralAction.start"
                                    [ngModelOptions]="{standalone: true}"
                                    value="{{referralAction.start}}"
-                                   maxlength="3" #separator="ngModel"
-                                   min="0"
-                                   [required]=""
-                                   [disabled]=""
+                                   maxlength="3" 
+                                   [min]=minValueAllowed
+                                   [max]=maxValueForStart
+                                   #formActionStart="ngModel"
                             />
+                            <p *ngIf="formActionStart?.errors?.required" class="text-danger text-center xsmall">Required</p>
+                            <p *ngIf="!formActionStart?.errors?.required && !isInt(referralAction.start)" class="text-danger text-center xsmall">Value should be integer</p>
+                            <p *ngIf="isInt(referralAction.start) && !isValidStart(referralAction.start)" class="text-danger text-center xsmall">{{showErrorMessage(minValueAllowed, maxValueForStart)}}</p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
                             <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
                                    [(ngModel)]="referralAction.goal"
                                    [ngModelOptions]="{standalone: true}"
                                    value="{{referralAction.goal}}"
-                                   maxlength="3" #separator="ngModel"
-                                   min="0"
-                                   [required]=""
-                                   [disabled]=""
+                                   maxlength="3" 
+                                   [min]=minValueAllowed
+                                   [max]=maxValueForGoal
                             />
+                            <p *ngIf="isInt(referralAction.goal)&&!isValidGoal(referralAction.goal)" class="text-danger text-center xsmall">{{showErrorMessage(minValueAllowed, maxValueForGoal)}}</p>
+                            <p *ngIf="!(referralAction.start == null || referralAction.goal == null) && referralAction.start >= referralAction.goal
+                            && !(referralAction.isActivated == false && referralAction.start == 0 && referralAction.goal == 0)" class="text-danger text-center xsmall">
+                                Goal value should be bigger than start value
+                            </p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
-                            <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
-                                   [(ngModel)]="referralAction.referrerResultId"
-                                   [ngModelOptions]="{standalone: true}"
-                                   value="{{referralAction.referrerResultId}}"
-                                   maxlength="3" #separator="ngModel"
-                                   [required]=""
-                                   [disabled]=""
-                            />
+                            <single-selector *ngIf="availableCampaignResultForReferrer"
+                                             [itemGroups]="availableCampaignResultForReferrer"
+                                             [selectedItem]="referralAction.referrerResultId"
+                                             (onItemChanged)="onResultIdChanged($event, referralAction.id, referralActionElementName.referrerResultId)">
+                            </single-selector>
+                            <p *ngIf="referralAction.isActivated && !referralAction.referrerResultId" class="text-danger text-center xsmall">Required</p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
-                            <input class="form-control sm-no-padding disabled-input w70px label-inline-block" type="number"
-                                   [(ngModel)]="referralAction.refereeResultId"
-                                   [ngModelOptions]="{standalone: true}"
-                                   value="{{referralAction.refereeResultId}}"
-                                   maxlength="3" #separator="ngModel"
-                                   min="0"
-                                   [required]=""
-                                   [disabled]=""
-                            />
-                            <p class="text-danger text-center xsmall">Required</p>
+                            <single-selector *ngIf="availableCampaignResultForRefereeForApprovedPublisherReward"
+                                    [itemGroups]="availableCampaignResultForRefereeForApprovedPublisherReward"
+                                    [selectedItem]="referralAction.refereeResultId"
+                                    (onItemChanged)="onResultIdChanged($event, referralAction.id, referralActionElementName.refereeResultId)">
+                            </single-selector>
+                            <p *ngIf="referralAction.isActivated && !referralAction.refereeResultId" class="text-danger text-center xsmall">Required</p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
                             <div class="ui-checkbox ui-checkbox-success text-center">
@@ -232,10 +249,12 @@
             </div>
             <div class="col-xs-12 form-group">
                 <div class="col-xs-12 col-lg-7 text-right" >
-                    <button routerLink="/istools/referral/campaign-setting/detail/{{campaignId}}"  class="btn btn-danger">Cancel</button>
-                    <button type="submit" class="btn btn-success margin-left-5">Update</button>
+                    <button routerLink="/istools/referral/campaign-setting/detail"  class="btn btn-danger">Cancel</button>
+                    <button type="submit" class="btn btn-success margin-left-5" [disabled]="!fieldForm.form.valid || !isFormValid()">Update
+                    </button>
                 </div>
             </div>
     </div>
 </div>
 </form>
+<loader [isLoaderVisible]="isLoading"></loader>

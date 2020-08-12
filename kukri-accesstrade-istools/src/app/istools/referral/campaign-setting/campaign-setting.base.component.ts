@@ -2,9 +2,12 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { HttpErrorResponse } from "@angular/common/http";
 import { OnInit } from "@angular/core";
 import {
+    CampaignResultDetailModel,
+    ReferralActionElementName,
     ReferralActionModel,
     ReferralActionModule,
-    ReferralCampaignSettingModel
+    ReferralCampaignSettingModel,
+    RewardTypeModule
 } from "../../../shared/models";
 import {
     CampaignService,
@@ -12,7 +15,6 @@ import {
     PermissionService
 } from "../../../shared/services/common";
 import { newLineHtml, Permissions } from "../../../shared/constants";
-import { Item } from "../../../shared/models/common/item.model";
 
 export class CampaignSettingBaseComponent implements OnInit {
 
@@ -36,9 +38,18 @@ export class CampaignSettingBaseComponent implements OnInit {
     referralActionsClick: ReferralActionModel[] = [];
     referralActionsApprovedConversions: ReferralActionModel[] = [];
     referralActionsApprovedPublisherReward: ReferralActionModel[] = [];
-    campaignResultIds: Item[] = [];
+
+    campaignResultDetails: CampaignResultDetailModel[] = [];
+    availableCampaignResultForReferrer: CampaignResultDetailModel[] = [];
+
+    availableCampaignResultForRefereeForClick: CampaignResultDetailModel[] = [];
+    availableCampaignResultForRefereeForApprovedConversion: CampaignResultDetailModel[] = [];
+    availableCampaignResultForRefereeForApprovedPublisherReward: CampaignResultDetailModel[] = [];
+
+    referralActionElementName = ReferralActionElementName;
 
     numberReferralActionsAllowed: number = 10;
+    maxId: number = new Date().getTime();
 
     constructor( protected countryService: CountryService,
                  protected campaignService: CampaignService,
@@ -81,8 +92,9 @@ export class CampaignSettingBaseComponent implements OnInit {
         this.campaignService.getResultIds( this.referralCampaignSetting.campaignId )
             .subscribe(
                 resultIds => {
-                    console.log(resultIds);
-                    //this.campaignResultIds = resultIds;
+                    this.campaignResultDetails = resultIds;
+                    this.setNameAsIdForCampaignDetails();
+                    this.setRefereeAvailableCampaignResult();
                 }
             );
     }
@@ -153,21 +165,53 @@ export class CampaignSettingBaseComponent implements OnInit {
         this.errorMessage = '';
     }
 
-    increaseActionsElements(): void {
-        this.increaseActionElementsToMax( this.referralActionsClick );
-        this.increaseActionElementsToMax( this.referralActionsApprovedConversions );
-        this.increaseActionElementsToMax( this.referralActionsApprovedPublisherReward );
+    increaseActionsElements() {
+        this.increaseActionElementsToMax( this.referralActionsClick, ReferralActionModule.CLICKS );
+        this.increaseActionElementsToMax( this.referralActionsApprovedConversions, ReferralActionModule.APPROVED_CONVERSIONS );
+        this.increaseActionElementsToMax( this.referralActionsApprovedPublisherReward, ReferralActionModule.APPROVED_PUBLISHER_REWARD );
     }
 
-    increaseActionElementsToMax( referralActionDetails: ReferralActionModel[] ): void {
-        const actionName: string = referralActionDetails[0].action;
+    increaseActionElementsToMax( referralActionDetails: ReferralActionModel[], actionName: string ) {
+        let id: number = this.maxId;
         let referralActionSize: number = (referralActionDetails && referralActionDetails.length) ? referralActionDetails.length : 0;
         for ( let index = 0; index < this.numberReferralActionsAllowed - referralActionSize; index++ ) {
-            referralActionDetails.push( new ReferralActionModel( actionName ) )
+            let referralActionModel: ReferralActionModel = new ReferralActionModel( actionName );
+            referralActionModel.id = "" + id++;
+            referralActionDetails.push( referralActionModel );
         }
+        this.maxId = id;
+    }
+
+    getAllSplittedRefereeActions() {
+        return this.referralActionsClick
+            .concat( this.referralActionsApprovedConversions )
+            .concat( this.referralActionsApprovedPublisherReward );
     }
 
     redirectToDetailPage(): void {
         this.router.navigate( ['../detail'], { relativeTo: this.route } )
+    }
+
+    setRefereeAvailableCampaignResult() {
+        this.availableCampaignResultForReferrer = this.campaignResultDetails;
+        this.availableCampaignResultForRefereeForApprovedPublisherReward = this.getCampaignResultDetailsExceptRewardType( this.campaignResultDetails, RewardTypeModule.CPC );
+        this.availableCampaignResultForRefereeForClick = this.getCampaignResultDetailsExceptRewardType( this.availableCampaignResultForRefereeForApprovedPublisherReward, RewardTypeModule.CPA_FIXED );
+        this.availableCampaignResultForRefereeForApprovedConversion = this.availableCampaignResultForRefereeForClick;
+    }
+
+    getCampaignResultDetailsExceptRewardType( campaignResultDetails: CampaignResultDetailModel[], targetRewardType: string ) {
+        let resultDetails: CampaignResultDetailModel[] = [];
+        campaignResultDetails.forEach( ( resultDetail: CampaignResultDetailModel ) => {
+            if ( resultDetail.rewardType != targetRewardType ) {
+                resultDetails.push( resultDetail );
+            }
+        } );
+        return resultDetails;
+    }
+
+    setNameAsIdForCampaignDetails() {
+        this.campaignResultDetails.map( ( resultDetail: CampaignResultDetailModel ) => {
+            resultDetail.name = resultDetail.id.toString();
+        } );
     }
 }
