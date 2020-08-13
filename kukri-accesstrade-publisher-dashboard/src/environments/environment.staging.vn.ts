@@ -16,4 +16,5 @@ export module env {
     export const availableLanguagesByCountry = { VN: availableLanguages };
     export const siteKey: string = '6Ldjbc0UAAAAAKvcMNjXZjLSE1hdWfl4Q_fXokhK';
     export const isToolsMenuEnabled: boolean = false;
+    export const isProductionGlobalDashboard: boolean = false;
 }

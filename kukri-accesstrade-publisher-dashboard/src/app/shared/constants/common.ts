@@ -36,3 +36,9 @@ export const currentOnboardingStatus = 'currentOnboardingStatus';
 export const reCaptchaScriptId = 'reCaptchaScriptTag';
 export const aes256Key: string = 'JntxFMlKDfoyrlDZN0myMrfziKle7lWv';
 export const aes256IV: string = 'RpyeNk0dcggJrA8f';
+export const referralInvitationURLByCountryCode: Item[] = [
+    { name: "id", value: "https://publisher.accesstrade.co.id" },
+    { name: "sg", value: "https://pub.accesstrade.global" },
+    { name: "my", value: "https://pub.accesstrade.global" }
+];
+export const EMPTY: string = '';

@@ -14,4 +14,5 @@ export module env {
     export const availableLanguagesByCountry = {};
     export const siteKey: string = '';
     export const isToolsMenuEnabled: boolean = false;
+    export const isProductionGlobalDashboard: boolean = false;
 }
