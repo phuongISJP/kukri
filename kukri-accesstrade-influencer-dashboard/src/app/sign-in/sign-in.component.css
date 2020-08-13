@@ -97,3 +97,7 @@
       padding: 10px;
   }
 }
+
+.login-button .btn-social>:first-child {
+    border-right: none;
+}
