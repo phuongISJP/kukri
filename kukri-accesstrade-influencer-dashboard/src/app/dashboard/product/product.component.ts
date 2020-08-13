@@ -4,6 +4,7 @@ import { Location } from '@angular/common';
 import { CampaignService, ProductService, SiteService } from '../../shared/services';
 import { ProductDetails } from '../../shared/models';
 import { BaseComponent } from '../../shared/components/base.component';
+import { NgNavigatorShareService } from 'ng-navigator-share';
 
 @Component( {
     selector: 'app-product',
@@ -14,14 +15,17 @@ export class ProductComponent extends BaseComponent implements OnInit {
     productDetails: ProductDetails;
     siteId: string = '';
     productId: string = '';
+    canShare: boolean = false;
     constructor( private route: ActivatedRoute,
         private location: Location,
         private productService: ProductService,
         private campaignService: CampaignService,
         private router: Router,
-        private siteService: SiteService ) {
+        private siteService: SiteService,
+        private ngNavigatorShareService: NgNavigatorShareService ) {
         super();
         this.siteId = this.siteService.getCurrentSiteId();
+        this.canShare = this.ngNavigatorShareService.canShare();
     }
 
     ngOnInit() {
@@ -51,14 +55,25 @@ export class ProductComponent extends BaseComponent implements OnInit {
         }
     }
 
-    shareToEarn( shareFaceBookButton ) {
+    shareToEarn() {
         if ( this.productDetails.isAffiliated ) {
-            shareFaceBookButton.click();
+            this.processShareUrl();
         } else {
             this.applyCampaign( url => {
-                shareFaceBookButton.click();
+                this.processShareUrl();
             });
         }
+    }
+
+    processShareUrl() {
+        this.ngNavigatorShareService.share({
+            title: this.productDetails.name,
+            url: this.productDetails.landingUrl
+        }).then(() => {
+            return;
+        }).catch((error) => {
+            console.log( 'Error occurs while sharing in: ' + error );
+        });
     }
 
     applyCampaign( next: ( url: string ) => void ) {
