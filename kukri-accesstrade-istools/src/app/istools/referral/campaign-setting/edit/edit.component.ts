@@ -36,11 +36,10 @@ export class EditComponent extends CampaignSettingBaseComponent implements OnIni
     }
 
     submit() {
-
         this.isLoading = true;
         this.referralCampaignSetting.refereeActions = this.getChangedRefereeActions();
         this.campaignService.upsertCampaignReferralSetting( this.referralCampaignSetting, this.campaignName ).subscribe(
-            response => {
+            () => {
                 this.isLoading = false;
                 this.redirectToDetailPage();
             },

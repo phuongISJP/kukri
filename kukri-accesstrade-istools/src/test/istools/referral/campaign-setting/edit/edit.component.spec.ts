@@ -69,7 +69,6 @@ describe( 'Edit Component test', () => {
         ( countryService: CountryService, route: ActivatedRoute, permissionService: PermissionService, campaignService: CampaignService, router: Router ) => {
             underTest = new EditComponent( countryService, campaignService, permissionService, router, route );
             underTest.referralCampaignSetting = new ReferralCampaignSettingModel();
-
         } ) );
 
     it( 'Method submit SHOULD call correct method and set correct parameters WHEN upsertCampaignReferralSetting successfully', () => {
