@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { LOGIN_FACEBOOK_APP_ID } from '../shared/constants';
+import { LOGIN_GOOGLE_APP_ID } from '../shared/constants';
 import { BaseComponent } from '../shared/components';
 import { ProductService } from '../shared/services';
 import { Product } from '../shared/models';
@@ -56,7 +56,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
         this.meta.addTag( { property: 'og:image', content: this.product.imageUrl });
         this.meta.addTag( { property: 'og:site_name', content: 'ACCESSTRADE' });
         this.meta.addTag( { property: 'og:description', content: this.product.description });
-        this.meta.addTag( { property: 'fb:app_id', content: LOGIN_FACEBOOK_APP_ID });
+        this.meta.addTag( { property: 'gg:app_id', content: LOGIN_GOOGLE_APP_ID });
     }
 
     getPageUrl(): string {

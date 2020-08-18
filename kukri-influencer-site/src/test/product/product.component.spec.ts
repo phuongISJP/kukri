@@ -4,7 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ProductComponent } from '../../app/product/product.component';
 import { ProductService } from '../../app/shared/services';
-import { LOGIN_FACEBOOK_APP_ID } from '../../app/shared/constants';
+import { LOGIN_GOOGLE_APP_ID } from '../../app/shared/constants';
 import { Product } from '../../app/shared/models';
 
 export class MockMeta {
@@ -151,7 +151,7 @@ describe( 'ProductComponent Test', () => {
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:image', content: imageUrl });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:site_name', content: 'ACCESSTRADE' });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:description', content: description });
-        expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'fb:app_id', content: LOGIN_FACEBOOK_APP_ID });
+        expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'gg:app_id', content: LOGIN_GOOGLE_APP_ID });
     });
 
     it( 'Method getCountryCodeFrom SHOULD return correct country code WHEN called', () => {

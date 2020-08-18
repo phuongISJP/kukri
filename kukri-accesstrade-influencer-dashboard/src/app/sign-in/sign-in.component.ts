@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
-import { AuthService, FacebookLoginProvider, SocialUser } from 'angularx-social-login';
+import { AuthService, SocialUser, GoogleLoginProvider } from 'angularx-social-login';
 import { Router, ActivatedRoute } from '@angular/router';
 import { BaseComponent } from '../shared/components/base.component';
 import {
@@ -56,13 +56,13 @@ export class SignInComponent extends BaseComponent implements OnInit {
         this.jwtService.setTimestampApiPath( countryCodes.malaysia );
     }
 
-    signInWithFacebook() {
+    signIn(){
         this.showLoader();
-        this.authService.signIn( FacebookLoginProvider.PROVIDER_ID ).then((socialUser: SocialUser) => {
+        this.authService.signIn( GoogleLoginProvider.PROVIDER_ID ).then((socialUser: SocialUser) => {
             this.socialUser = socialUser;
             this.isLoggedIn = ( this.socialUser != null );
             if ( this.isLoggedIn ) {
-                this.accessTradeAuthService.authenticateOauth( this.createFacebookUser() ).subscribe(
+                this.accessTradeAuthService.authenticateOauth( this.createUser() ).subscribe(
                     success => {
                         this.photoUrl = socialUser.photoUrl;
                         this.jwtService.loadAuthInfo();
@@ -79,7 +79,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
             }
         }).catch(
             error => {
-                console.log( 'Could not log in by facebook API: ' + error );
+                console.log( 'Error occurs while logging in: ' + error );
                 this.hideLoader();
             }
         );
@@ -99,10 +99,10 @@ export class SignInComponent extends BaseComponent implements OnInit {
         this.accessTradeAuthService.signOut();
     }
 
-    createFacebookUser(): InfluencerUser {
+    createUser(): InfluencerUser {
         const influencerUser: InfluencerUser = new InfluencerUser();
         influencerUser.countryCode = this.countryCode;
-        influencerUser.socialNetworkType = socialNetworkType.facebook;
+        influencerUser.socialNetworkType = socialNetworkType.google;
         influencerUser.socialNetworkId = this.socialUser.id;
         influencerUser.socialNetworkAuthToken = this.socialUser.authToken;
         influencerUser.firstName = this.socialUser.firstName;
