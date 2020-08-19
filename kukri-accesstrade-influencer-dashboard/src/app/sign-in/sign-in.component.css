@@ -76,6 +76,15 @@
   padding: 10px !important;
 }
 
+.authentication-box .container img {
+    margin: 0 auto 20px;
+    border: 2px dashed #fff;
+    border-radius: 100%;
+    height: 130px;
+    width: 130px;
+    padding: 10px;
+}
+
 .btn-sign-in {
     text-align: center !important;
     color:#757575;
@@ -87,8 +96,11 @@
     color:#757575;
 }
 
-.img-logo {
-    margin-top: -3px;
+.authentication-box .container .tab2-card .login-button .img-logo {
+    margin-top: -14px;
+    margin-left: -12px;
+    height: 64px;
+    width: 64px;
 }
 
 @media (max-width: 991px) {
