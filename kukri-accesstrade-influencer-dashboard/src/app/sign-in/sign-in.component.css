@@ -76,6 +76,15 @@
   padding: 10px !important;
 }
 
+.authentication-box .container .card img {
+    margin: 0 auto 20px;
+    border: 2px dashed #fff;
+    border-radius: 100%;
+    height: 130px;
+    width: 130px;
+    padding: 10px;
+}
+
 .btn-sign-in {
     text-align: center !important;
     color:#757575;
