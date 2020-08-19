@@ -76,7 +76,7 @@
   padding: 10px !important;
 }
 
-.authentication-box .container img {
+.authentication-box .container .card img {
     margin: 0 auto 20px;
     border: 2px dashed #fff;
     border-radius: 100%;
@@ -96,11 +96,8 @@
     color:#757575;
 }
 
-.authentication-box .container .tab2-card .login-button .img-logo {
-    margin-top: -14px;
-    margin-left: -12px;
-    height: 64px;
-    width: 64px;
+.img-logo {
+    margin-top: -3px;
 }
 
 @media (max-width: 991px) {
