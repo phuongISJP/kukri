@@ -95,6 +95,9 @@ export class CampaignSettingBaseComponent implements OnInit {
                     this.campaignResultDetails = resultIds;
                     this.setNameAsIdForCampaignDetails();
                     this.setRefereeAvailableCampaignResult();
+                },
+                ( error: HttpErrorResponse ) => {
+                    this.setErrorLogMessage( "Failed to get result Ids" + newLineHtml + newLineHtml + JSON.stringify( error.error ) )
                 }
             );
     }

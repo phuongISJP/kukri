@@ -107,7 +107,7 @@ describe( 'Edit Component test', () => {
         expect( underTest.setErrorLogMessage ).toHaveBeenCalled();
     } );
 
-    it( 'Method onResultIdChanged', () => {
+    it( 'Method onResultIdChanged SHOULD set correct result id when called', () => {
         // given
         let referralActions: ReferralActionModel[] =
             [{
@@ -263,7 +263,7 @@ describe( 'Edit Component test', () => {
         expect( expected ).toEqual( actual );
     } );
 
-    it( 'Method isValidStart SHOULD return true WHEN input is null', () => {
+    it( 'Method isValidStart SHOULD return true WHEN target is null', () => {
         // given
         const target = null;
         spyOn( underTest, 'validateTargetNumber' ).and.returnValue( true );
@@ -276,7 +276,7 @@ describe( 'Edit Component test', () => {
         expect( underTest.validateTargetNumber ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method isValidStart SHOULD return true WHEN input is not null and validateTargetNumber returns true', () => {
+    it( 'Method isValidStart SHOULD return true WHEN target is not null and validateTargetNumber returns true', () => {
         // given
         const target: number = 123;
         spyOn( underTest, 'validateTargetNumber' ).and.returnValue( true );
@@ -289,7 +289,7 @@ describe( 'Edit Component test', () => {
         expect( underTest.validateTargetNumber ).toHaveBeenCalledWith( target, underTest.minValueAllowed, underTest.maxValueForStart );
     } );
 
-    it( 'Method isValidGoal SHOULD return true WHEN input is null', () => {
+    it( 'Method isValidGoal SHOULD return true WHEN target is null', () => {
         // given
         const target = null;
         spyOn( underTest, 'validateTargetNumber' ).and.returnValue( true );
@@ -302,7 +302,7 @@ describe( 'Edit Component test', () => {
         expect( underTest.validateTargetNumber ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method isValidGoal SHOULD return true WHEN input is not null and validateTargetNumber returns true', () => {
+    it( 'Method isValidGoal SHOULD return true WHEN target is not null and validateTargetNumber returns true', () => {
         // given
         const target: number = 123;
         spyOn( underTest, 'validateTargetNumber' ).and.returnValue( true );
