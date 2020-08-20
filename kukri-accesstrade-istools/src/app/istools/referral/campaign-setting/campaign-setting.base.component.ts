@@ -69,7 +69,7 @@ export class CampaignSettingBaseComponent implements OnInit {
                 }
             },
             ( error: HttpErrorResponse ) => {
-                this.setErrorLogMessage( this.prefixErrorMessage + newLineHtml + newLineHtml + JSON.stringify( error.error ) )
+                this.setErrorLogMessage( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` )
             }
         );
     }
@@ -97,7 +97,7 @@ export class CampaignSettingBaseComponent implements OnInit {
                     this.setRefereeAvailableCampaignResult();
                 },
                 ( error: HttpErrorResponse ) => {
-                    this.setErrorLogMessage( "Failed to get result Ids" + newLineHtml + newLineHtml + JSON.stringify( error.error ) )
+                    this.setErrorLogMessage( `Failed to get result Ids ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` )
                 }
             );
     }
@@ -139,7 +139,7 @@ export class CampaignSettingBaseComponent implements OnInit {
                 },
                 ( error: HttpErrorResponse ) => {
                     this.referralCampaignSetting = null;
-                    this.setErrorLogMessage( this.prefixErrorMessage + newLineHtml + newLineHtml + JSON.stringify( error.error ) );
+                    this.setErrorLogMessage( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
                     this.isLoading = false;
                 }
             );
@@ -151,7 +151,7 @@ export class CampaignSettingBaseComponent implements OnInit {
                     this.campaignName = campaignName;
                 },
                 ( error: HttpErrorResponse ) => {
-                    this.setErrorLogMessage( 'Campaign Name not found' + newLineHtml + newLineHtml + JSON.stringify( error.error ) )
+                    this.setErrorLogMessage( `Campaign Name not found ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` )
                 }
             );
     }
@@ -175,14 +175,12 @@ export class CampaignSettingBaseComponent implements OnInit {
     }
 
     increaseActionElementsToMax( referralActionDetails: ReferralActionModel[], actionName: string ) {
-        let id: number = this.maxId;
         let referralActionSize: number = (referralActionDetails && referralActionDetails.length) ? referralActionDetails.length : 0;
         for ( let index = 0; index < this.numberReferralActionsAllowed - referralActionSize; index++ ) {
             let referralActionModel: ReferralActionModel = new ReferralActionModel( actionName );
-            referralActionModel.id = "" + id++;
+            referralActionModel.id = "" + this.maxId++;
             referralActionDetails.push( referralActionModel );
         }
-        this.maxId = id;
     }
 
     getAllSplittedRefereeActions() {
@@ -202,18 +200,14 @@ export class CampaignSettingBaseComponent implements OnInit {
         this.availableCampaignResultForRefereeForApprovedConversion = this.availableCampaignResultForRefereeForClick;
     }
 
-    getCampaignResultDetailsExceptRewardType( campaignResultDetails: CampaignResultDetailModel[], targetRewardType: string ) {
-        let resultDetails: CampaignResultDetailModel[] = [];
-        campaignResultDetails.forEach( ( resultDetail: CampaignResultDetailModel ) => {
-            if ( resultDetail.rewardType != targetRewardType ) {
-                resultDetails.push( resultDetail );
-            }
-        } );
-        return resultDetails;
+    getCampaignResultDetailsExceptRewardType( campaignResultDetails: CampaignResultDetailModel[], targetRewardType: string ): CampaignResultDetailModel[] {
+        return campaignResultDetails.filter( ( resultDetail: CampaignResultDetailModel ) =>
+            resultDetail.rewardType != targetRewardType
+        );
     }
 
     setNameAsIdForCampaignDetails() {
-        this.campaignResultDetails.map( ( resultDetail: CampaignResultDetailModel ) => {
+        this.campaignResultDetails.forEach( ( resultDetail: CampaignResultDetailModel ) => {
             resultDetail.name = resultDetail.id.toString();
         } );
     }

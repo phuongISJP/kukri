@@ -2,7 +2,6 @@
   <button type="button" class="btn btn-default btn-block ui-select-toggle" tabindex="-1" data-toggle="dropdown">
     <span class="ui-select-match-text ng-hide" *ngIf="selectedItem">
       <span *ngIf="selectedItem?.name">{{selectedItem.name | translate }}</span>
-      <span *ngIf="selectedItem && !selectedItem.name">{{selectedItem}}</span>
     </span>
     <i class="caret pull-right" role="button" tabindex="0"></i>
   </button>

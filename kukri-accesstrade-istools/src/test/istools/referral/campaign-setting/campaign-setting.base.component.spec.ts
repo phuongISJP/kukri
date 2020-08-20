@@ -66,9 +66,9 @@ describe( 'CampaignSettingBaseComponent test', () => {
     const referralActionsApprovedPublisherReward: ReferralActionModel = new ReferralActionModel( 'APPROVED_PUBLISHER_REWARD' );
     let expectedReferralActionsApprovedPublisherReward: ReferralActionModel[] = [];
 
-    const prefixErrorMessage: string = 'Failed to show the referral campaign settings. Please try again.';
+    const prefixErrorMessage: string = 'Failed to show the referral campaign settings. Please try again. ';
 
-    const expectedErrorMessage: string = '"Error message"';
+    const expectedErrorMessage: string = ' "Error message"';
     const errorParameter: {} = { error: "Error message" };
     const errorResponse = new HttpErrorResponse( errorParameter );
 
@@ -226,7 +226,7 @@ describe( 'CampaignSettingBaseComponent test', () => {
         expect( underTest.campaignResultDetails ).toBeNull();
         expect( underTest.setRefereeAvailableCampaignResult ).not.toHaveBeenCalled();
         expect( underTest.setNameAsIdForCampaignDetails ).not.toHaveBeenCalled();
-        expect( underTest.setErrorLogMessage ).toHaveBeenCalledWith( "Failed to get result Ids" + '<br><br>' + expectedErrorMessage );
+        expect( underTest.setErrorLogMessage ).toHaveBeenCalledWith( "Failed to get result Ids " + '<br><br>' + expectedErrorMessage );
     } );
 
     it( 'Method extractRefereeActions SHOULD set correct data and not call increaseActionsElements WHEN isDetailPage is true', () => {
@@ -383,7 +383,7 @@ describe( 'CampaignSettingBaseComponent test', () => {
 
         // then
         expect( underTest.campaignName ).toBe( '' );
-        expect( underTest.errorMessage ).toBe( 'Campaign Name not found' + '<br><br>' + expectedErrorMessage );
+        expect( underTest.errorMessage ).toBe( 'Campaign Name not found ' + '<br><br>' + expectedErrorMessage );
     } );
 
     it( 'Method increaseActionElementsToMax SHOULD set correct data size WHEN called', () => {

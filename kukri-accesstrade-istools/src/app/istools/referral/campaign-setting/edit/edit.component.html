@@ -88,7 +88,7 @@
                         <div class="col-xs-2 col-lg-1 text-center">
                             <single-selector *ngIf="availableCampaignResultForReferrer"
                                              [itemGroups]="availableCampaignResultForReferrer"
-                                             [selectedItem]="referralAction.referrerResultId"
+                                             [selectedItem]="getSelectedResultId(referralAction.referrerResultId)"
                                              (onItemChanged)="onResultIdChanged($event, referralAction.id, referralActionElementName.referrerResultId)">
                             </single-selector>
                             <p *ngIf="referralAction.isActivated && !referralAction.referrerResultId" class="text-danger text-center xsmall">Required</p>
@@ -97,7 +97,7 @@
                             <single-selector
                                     *ngIf="availableCampaignResultForRefereeForClick"
                                     [itemGroups]="availableCampaignResultForRefereeForClick"
-                                    [selectedItem]="referralAction.refereeResultId"
+                                    [selectedItem]="getSelectedResultId(referralAction.refereeResultId)"
                                     (onItemChanged)="onResultIdChanged($event, referralAction.id, referralActionElementName.refereeResultId)">
                             </single-selector>
                             <p *ngIf="referralAction.isActivated && !referralAction.refereeResultId" class="text-danger text-center xsmall">Required</p>
@@ -157,7 +157,7 @@
                         <div class="col-xs-2 col-lg-1 text-center">
                             <single-selector *ngIf="availableCampaignResultForReferrer"
                                              [itemGroups]="availableCampaignResultForReferrer"
-                                             [selectedItem]="referralAction.referrerResultId"
+                                             [selectedItem]="getSelectedResultId(referralAction.referrerResultId)"
                                              (onItemChanged)="onResultIdChanged($event, referralAction.id, referralActionElementName.referrerResultId)">
                             </single-selector>
                             <p *ngIf="referralAction.isActivated && !referralAction.referrerResultId" class="text-danger text-center xsmall">Required</p>
@@ -166,7 +166,7 @@
                             <single-selector
                                     *ngIf="availableCampaignResultForRefereeForApprovedConversion"
                                     [itemGroups]="availableCampaignResultForRefereeForApprovedConversion"
-                                    [selectedItem]="referralAction.refereeResultId"
+                                    [selectedItem]="getSelectedResultId(referralAction.refereeResultId)"
                                     (onItemChanged)="onResultIdChanged($event, referralAction.id, referralActionElementName.refereeResultId)">
                             </single-selector>
                             <p *ngIf="referralAction.isActivated && !referralAction.refereeResultId" class="text-danger text-center xsmall">Required</p>
@@ -221,7 +221,7 @@
                         <div class="col-xs-2 col-lg-1 text-center">
                             <single-selector *ngIf="availableCampaignResultForReferrer"
                                              [itemGroups]="availableCampaignResultForReferrer"
-                                             [selectedItem]="referralAction.referrerResultId"
+                                             [selectedItem]="getSelectedResultId(referralAction.referrerResultId)"
                                              (onItemChanged)="onResultIdChanged($event, referralAction.id, referralActionElementName.referrerResultId)">
                             </single-selector>
                             <p *ngIf="referralAction.isActivated && !referralAction.referrerResultId" class="text-danger text-center xsmall">Required</p>
@@ -229,7 +229,7 @@
                         <div class="col-xs-2 col-lg-1 text-center">
                             <single-selector *ngIf="availableCampaignResultForRefereeForApprovedPublisherReward"
                                     [itemGroups]="availableCampaignResultForRefereeForApprovedPublisherReward"
-                                    [selectedItem]="referralAction.refereeResultId"
+                                    [selectedItem]="getSelectedResultId(referralAction.refereeResultId)"
                                     (onItemChanged)="onResultIdChanged($event, referralAction.id, referralActionElementName.refereeResultId)">
                             </single-selector>
                             <p *ngIf="referralAction.isActivated && !referralAction.refereeResultId" class="text-danger text-center xsmall">Required</p>

@@ -173,6 +173,123 @@ describe( 'Edit Component test', () => {
         expect( expectedResultId ).toEqual( referralActions[1][referralActionName] )
     } );
 
+    it( 'Method getSelectedResultId SHOULD return correct result Id WHEN campaignResultDetails contains input Id ', () => {
+        // given
+        underTest.campaignResultDetails = [
+            {
+                "name": "name1",
+                "id": 1,
+                "rewardType": "rewardType"
+            },
+            {
+                "name": "name2",
+                "id": 2,
+                "rewardType": "rewardType"
+            },
+            {
+                "name": "name3",
+                "id": 3,
+                "rewardType": "rewardType"
+            }
+        ];
+        const id: number = 2;
+        const expected: CampaignResultDetailModel = {
+            "name": "name2",
+            "id": 2,
+            "rewardType": "rewardType"
+        };
+
+        // when
+        const actual: CampaignResultDetailModel = underTest.getSelectedResultId( id );
+
+        // then
+        expect( expected ).toEqual( actual );
+    } );
+
+    it( 'Method getSelectedResultId SHOULD return null WHEN campaignResultDetails does not contain input Id', () => {
+        // given
+        underTest.campaignResultDetails = [
+            {
+                "name": "name1",
+                "id": 1,
+                "rewardType": "rewardType"
+            },
+            {
+                "name": "name2",
+                "id": 2,
+                "rewardType": "rewardType"
+            },
+            {
+                "name": "name3",
+                "id": 3,
+                "rewardType": "rewardType"
+            }
+        ];
+        const id: number = 0;
+
+        // when
+        const actual: CampaignResultDetailModel = underTest.getSelectedResultId( id );
+
+        // then
+        expect( actual ).toBeNull();
+    } );
+
+    it( 'Method getSelectedResultId SHOULD return null WHEN input Id is null', () => {
+        // given
+        underTest.campaignResultDetails = [
+            {
+                "name": "name1",
+                "id": 1,
+                "rewardType": "rewardType"
+            },
+            {
+                "name": "name2",
+                "id": 2,
+                "rewardType": "rewardType"
+            },
+            {
+                "name": "name3",
+                "id": 3,
+                "rewardType": "rewardType"
+            }
+        ];
+        const id: any = null;
+
+        // when
+        const actual: CampaignResultDetailModel = underTest.getSelectedResultId( id );
+
+        // then
+        expect( actual ).toBeNull();
+    } );
+
+    it( 'Method getSelectedResultId SHOULD return null WHEN input Id is undefined', () => {
+        // given
+        underTest.campaignResultDetails = [
+            {
+                "name": "name1",
+                "id": 1,
+                "rewardType": "rewardType"
+            },
+            {
+                "name": "name2",
+                "id": 2,
+                "rewardType": "rewardType"
+            },
+            {
+                "name": "name3",
+                "id": 3,
+                "rewardType": "rewardType"
+            }
+        ];
+        const id: any = undefined;
+
+        // when
+        const actual: CampaignResultDetailModel = underTest.getSelectedResultId( id );
+
+        // then
+        expect( actual ).toBeNull();
+    } );
+
     it( 'Method getChangedRefereeActions SHOULD return correct data WHEN called', () => {
         // given
         let expected: ReferralActionModel[] =

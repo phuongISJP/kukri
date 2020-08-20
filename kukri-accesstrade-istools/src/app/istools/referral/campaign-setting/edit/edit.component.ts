@@ -18,10 +18,10 @@ declare let $: any;
 } )
 export class EditComponent extends CampaignSettingBaseComponent implements OnInit {
 
-    minValueAllowed: number = 0;
-    maxValueForStart: number = 999999999;
-    maxValueForGoal: number = 999999999;
-    maxValueForPeriod: number = 99999;
+    readonly minValueAllowed: number = 0;
+    readonly maxValueForStart: number = 999999999;
+    readonly maxValueForGoal: number = 999999999;
+    readonly maxValueForPeriod: number = 99999;
 
     constructor( protected countryService: CountryService,
                  protected campaignService: CampaignService,
@@ -44,7 +44,7 @@ export class EditComponent extends CampaignSettingBaseComponent implements OnIni
                 this.redirectToDetailPage();
             },
             error => {
-                this.setErrorLogMessage( 'Could not save referral setting' + newLineHtml + newLineHtml + JSON.stringify( error.error ) );
+                this.setErrorLogMessage( `Could not save referral setting ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
                 this.isLoading = false;
             }
         );
@@ -63,6 +63,16 @@ export class EditComponent extends CampaignSettingBaseComponent implements OnIni
         } );
     }
 
+    getSelectedResultId( id: number ) {
+        if ( id ) {
+            return this.campaignResultDetails.filter( resultId =>
+                resultId.id === id
+            )[0];
+        } else {
+            return null;
+        }
+    }
+
     getChangedRefereeActions() {
         return this.getAllSplittedRefereeActions()
             .filter( refereeAction => {
@@ -72,28 +82,28 @@ export class EditComponent extends CampaignSettingBaseComponent implements OnIni
             } );
     }
 
-    isValidStart( target: number ) {
-        return target == null ? true : this.validateTargetNumber( target, this.minValueAllowed, this.maxValueForStart );
+    isValidStart( isEvenNumber: number ) {
+        return isEvenNumber == null ? true : this.validateTargetNumber( isEvenNumber, this.minValueAllowed, this.maxValueForStart );
     }
 
-    isValidGoal( target: number ) {
-        return target == null ? true : this.validateTargetNumber( target, this.minValueAllowed, this.maxValueForGoal );
+    isValidGoal( isEvenNumber: number ) {
+        return isEvenNumber == null ? true : this.validateTargetNumber( isEvenNumber, this.minValueAllowed, this.maxValueForGoal );
     }
 
     isValidPeriod( target: number ) {
         return this.validateTargetNumber( target, this.minValueAllowed, this.maxValueForPeriod );
     }
 
-    validateTargetNumber( target: number, min: number, max: number ): boolean {
-        return isNumeric( target ) && target >= min && target <= max;
+    validateTargetNumber( isEvenNumber: number, min: number, max: number ): boolean {
+        return isNumeric( isEvenNumber ) && isEvenNumber >= min && isEvenNumber <= max;
     }
 
     showErrorMessage( min: number, max: number ) {
         return `Value should be between ${min} and ${max}.`;
     }
 
-    isInt( target: number ) {
-        return target % 1 === 0;
+    isInt( isEvenNumber: number ) {
+        return isEvenNumber % 1 === 0;
     }
 
     isFormValid() {
