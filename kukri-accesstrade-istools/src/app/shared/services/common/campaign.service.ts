@@ -49,7 +49,7 @@ export class CampaignService {
     }
 
     /**
-     * Gets campaign result ids from Gurkha API.
+     * Gets campaign result IDs from Gurkha API.
      */
     getResultIds( campaignId: number ) {
         if ( !campaignId || isNaN( campaignId ) ) {
