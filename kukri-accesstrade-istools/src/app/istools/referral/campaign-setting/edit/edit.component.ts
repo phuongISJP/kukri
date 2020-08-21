@@ -78,7 +78,7 @@ export class EditComponent extends CampaignSettingBaseComponent implements OnIni
             .filter( refereeAction =>
                 refereeAction.start != 0
                 || refereeAction.goal != 0
-                || refereeAction.isActivated == true
+                || refereeAction.isActivated
                 || refereeAction.refereeResultId > 0
                 || refereeAction.referrerResultId > 0
             );
