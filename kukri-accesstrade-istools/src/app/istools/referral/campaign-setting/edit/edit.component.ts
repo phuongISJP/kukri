@@ -75,11 +75,13 @@ export class EditComponent extends CampaignSettingBaseComponent implements OnIni
 
     getChangedRefereeActions() {
         return this.getAllSplittedRefereeActions()
-            .filter( refereeAction => {
-                if ( refereeAction.start != 0 || refereeAction.goal != 0 || refereeAction.isActivated == true || refereeAction.refereeResultId > 0 || refereeAction.referrerResultId > 0 ) {
-                    return refereeAction
-                }
-            } );
+            .filter( refereeAction =>
+                refereeAction.start != 0
+                || refereeAction.goal != 0
+                || refereeAction.isActivated == true
+                || refereeAction.refereeResultId > 0
+                || refereeAction.referrerResultId > 0
+            );
     }
 
     isValidStart( target: number ) {
