@@ -64,8 +64,8 @@
                                    #formActionStart="ngModel"
                             />
                             <p *ngIf="formActionStart?.errors?.required" class="text-danger text-center xsmall">Required</p>
-                            <p *ngIf="!formActionStart?.errors?.required && !isInt(referralAction.start)" class="text-danger text-center xsmall">Value should be integer</p>
-                            <p *ngIf="isInt(referralAction.start)&&!isValidStart(referralAction.start)" class="text-danger text-center xsmall">{{showErrorMessage(minValueAllowed, maxValueForStart)}}</p>
+                            <p *ngIf="!formActionStart?.errors?.required && !isInteger(referralAction.start)" class="text-danger text-center xsmall">Value should be integer</p>
+                            <p *ngIf="isInteger(referralAction.start)&&!isValidStart(referralAction.start)" class="text-danger text-center xsmall">{{showErrorMessage(minValueAllowed, maxValueForStart)}}</p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
                             <input class="form-control sm-no-padding disabled-input w100px label-inline-block" type="number"
@@ -78,9 +78,9 @@
                                    [required]="true"
                             />
                             <p *ngIf="formActionGoal?.errors?.required" class="text-danger text-center xsmall">Required</p>
-                            <p *ngIf="!formActionGoal?.errors?.required && !isInt(referralAction.goal)" class="text-danger text-center xsmall">Value should be integer</p>
-                            <p *ngIf="isInt(referralAction.goal)&&!isValidGoal(referralAction.goal)" class="text-danger text-center xsmall">{{showErrorMessage(minValueAllowed, maxValueForGoal)}}</p>
-                            <p *ngIf="isInt(referralAction.goal) &&! (referralAction.start == null || referralAction.goal == null) && referralAction.start >= referralAction.goal
+                            <p *ngIf="!formActionGoal?.errors?.required && !isInteger(referralAction.goal)" class="text-danger text-center xsmall">Value should be integer</p>
+                            <p *ngIf="isInteger(referralAction.goal)&&!isValidGoal(referralAction.goal)" class="text-danger text-center xsmall">{{showErrorMessage(minValueAllowed, maxValueForGoal)}}</p>
+                            <p *ngIf="isInteger(referralAction.goal) &&! (referralAction.start == null || referralAction.goal == null) && referralAction.start >= referralAction.goal
                             && !(referralAction.isActivated == false && referralAction.start == 0 && referralAction.goal == 0)" class="text-danger text-center xsmall">
                                 Goal value should be bigger than start value
                             </p>
@@ -132,8 +132,8 @@
                                    #formActionStart="ngModel"
                             />
                             <p *ngIf="formActionStart?.errors?.required " class="text-danger text-center xsmall">Required</p>
-                            <p *ngIf="!formActionStart?.errors?.required && !isInt(referralAction.start)" class="text-danger text-center xsmall">Value should be integer</p>
-                            <p *ngIf="isInt(referralAction.start) && !isValidStart(referralAction.start)" class="text-danger text-center xsmall">{{showErrorMessage(minValueAllowed, maxValueForStart)}}</p>
+                            <p *ngIf="!formActionStart?.errors?.required && !isInteger(referralAction.start)" class="text-danger text-center xsmall">Value should be integer</p>
+                            <p *ngIf="isInteger(referralAction.start) && !isValidStart(referralAction.start)" class="text-danger text-center xsmall">{{showErrorMessage(minValueAllowed, maxValueForStart)}}</p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
                             <input class="form-control sm-no-padding disabled-input w100px label-inline-block" type="number"
@@ -147,9 +147,9 @@
                                    #formActionGoal="ngModel"
                             />
                             <p *ngIf="formActionGoal?.errors?.required " class="text-danger text-center xsmall">Required</p>
-                            <p *ngIf="!isInt(referralAction.goal)" class="text-danger text-center xsmall">Value should be integer</p>
-                            <p *ngIf="isInt(referralAction.goal)&&!isValidGoal(referralAction.goal)" class="text-danger text-center xsmall">{{showErrorMessage(minValueAllowed, maxValueForGoal)}}</p>
-                            <p *ngIf="isInt(referralAction.goal) && !(referralAction.start == null || referralAction.goal == null) && referralAction.start >= referralAction.goal
+                            <p *ngIf="!isInteger(referralAction.goal)" class="text-danger text-center xsmall">Value should be integer</p>
+                            <p *ngIf="isInteger(referralAction.goal)&&!isValidGoal(referralAction.goal)" class="text-danger text-center xsmall">{{showErrorMessage(minValueAllowed, maxValueForGoal)}}</p>
+                            <p *ngIf="isInteger(referralAction.goal) && !(referralAction.start == null || referralAction.goal == null) && referralAction.start >= referralAction.goal
                             && !(referralAction.isActivated == false && referralAction.start == 0 && referralAction.goal == 0)" class="text-danger text-center xsmall">
                                 Goal value should be bigger than start value
                             </p>
@@ -200,8 +200,8 @@
                                    #formActionStart="ngModel"
                             />
                             <p *ngIf="formActionStart?.errors?.required" class="text-danger text-center xsmall">Required</p>
-                            <p *ngIf="!formActionStart?.errors?.required && !isInt(referralAction.start)" class="text-danger text-center xsmall">Value should be integer</p>
-                            <p *ngIf="isInt(referralAction.start) && !isValidStart(referralAction.start)" class="text-danger text-center xsmall">{{showErrorMessage(minValueAllowed, maxValueForStart)}}</p>
+                            <p *ngIf="!formActionStart?.errors?.required && !isInteger(referralAction.start)" class="text-danger text-center xsmall">Value should be integer</p>
+                            <p *ngIf="isInteger(referralAction.start) && !isValidStart(referralAction.start)" class="text-danger text-center xsmall">{{showErrorMessage(minValueAllowed, maxValueForStart)}}</p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
                             <input class="form-control sm-no-padding disabled-input w100px label-inline-block" type="number"
@@ -212,7 +212,7 @@
                                    [min]=minValueAllowed
                                    [max]=maxValueForGoal
                             />
-                            <p *ngIf="isInt(referralAction.goal)&&!isValidGoal(referralAction.goal)" class="text-danger text-center xsmall">{{showErrorMessage(minValueAllowed, maxValueForGoal)}}</p>
+                            <p *ngIf="isInteger(referralAction.goal)&&!isValidGoal(referralAction.goal)" class="text-danger text-center xsmall">{{showErrorMessage(minValueAllowed, maxValueForGoal)}}</p>
                             <p *ngIf="!(referralAction.start == null || referralAction.goal == null) && referralAction.start >= referralAction.goal
                             && !(referralAction.isActivated == false && referralAction.start == 0 && referralAction.goal == 0)" class="text-danger text-center xsmall">
                                 Goal value should be bigger than start value

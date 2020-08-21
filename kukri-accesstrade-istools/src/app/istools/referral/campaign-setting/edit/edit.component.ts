@@ -56,7 +56,7 @@ export class EditComponent extends CampaignSettingBaseComponent implements OnIni
     }
 
     onResultIdChanged( even: CampaignResultDetailModel, id: string, referralResultName: string ) {
-        this.getAllSplittedRefereeActions().map( refereeAction => {
+        this.getAllSplittedRefereeActions().forEach( refereeAction => {
             if ( refereeAction.id == id ) {
                 refereeAction[referralResultName] = even.id;
             }
@@ -82,28 +82,28 @@ export class EditComponent extends CampaignSettingBaseComponent implements OnIni
             } );
     }
 
-    isValidStart( isEvenNumber: number ) {
-        return isEvenNumber == null || this.validateTargetNumber( isEvenNumber, this.minValueAllowed, this.maxValueForStart );
+    isValidStart( target: number ) {
+        return target == null || this.validateTargetNumber( target, this.minValueAllowed, this.maxValueForStart );
     }
 
-    isValidGoal( isEvenNumber: number ) {
-        return isEvenNumber == null || this.validateTargetNumber( isEvenNumber, this.minValueAllowed, this.maxValueForGoal );
+    isValidGoal( target: number ) {
+        return target == null || this.validateTargetNumber( target, this.minValueAllowed, this.maxValueForGoal );
     }
 
     isValidPeriod( target: number ) {
         return this.validateTargetNumber( target, this.minValueAllowed, this.maxValueForPeriod );
     }
 
-    validateTargetNumber( isEvenNumber: number, min: number, max: number ): boolean {
-        return isNumeric( isEvenNumber ) && isEvenNumber >= min && isEvenNumber <= max;
+    validateTargetNumber( target: number, min: number, max: number ): boolean {
+        return isNumeric( target ) && target >= min && target <= max;
     }
 
     showErrorMessage( min: number, max: number ) {
         return `Value should be between ${min} and ${max}.`;
     }
 
-    isInt( isEvenNumber: number ) {
-        return isEvenNumber % 1 === 0;
+    isInteger( target: number ) {
+        return Number.isInteger( target );
     }
 
     isFormValid() {
