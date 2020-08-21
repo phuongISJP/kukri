@@ -83,11 +83,11 @@ export class EditComponent extends CampaignSettingBaseComponent implements OnIni
     }
 
     isValidStart( isEvenNumber: number ) {
-        return isEvenNumber == null ? true : this.validateTargetNumber( isEvenNumber, this.minValueAllowed, this.maxValueForStart );
+        return isEvenNumber == null || this.validateTargetNumber( isEvenNumber, this.minValueAllowed, this.maxValueForStart );
     }
 
     isValidGoal( isEvenNumber: number ) {
-        return isEvenNumber == null ? true : this.validateTargetNumber( isEvenNumber, this.minValueAllowed, this.maxValueForGoal );
+        return isEvenNumber == null || this.validateTargetNumber( isEvenNumber, this.minValueAllowed, this.maxValueForGoal );
     }
 
     isValidPeriod( target: number ) {
