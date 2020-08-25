@@ -3,15 +3,20 @@ import {
     apiParamSeparator,
     campaignNamePath,
     campaignPath,
+    campaignReferralSettingPath,
+    campaignResultIdsPath,
     campaignStatusesPath,
-    campaignTypesPath
+    campaignTypesPath,
+    upsertCampaignReferralSettingPath
 } from "../../constants/";
 import { HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from "rxjs";
 import { ApiService } from "./api.service";
-import { Item } from '../../models';
-import { ReferralCampaignSettingModel } from "../../models/referral/referral-campaign-setting.model";
-import { campaignReferralSettingPath } from "../../constants/campaign";
+import {
+    CampaignResultDetailModel,
+    Item,
+    ReferralCampaignSettingModel
+} from '../../models';
 
 /**
  * Created by Anthony Ferreras.
@@ -44,6 +49,16 @@ export class CampaignService {
     }
 
     /**
+     * Gets campaign result IDs from Gurkha API.
+     */
+    getResultIds( campaignId: number ) {
+        if ( !campaignId || isNaN( campaignId ) ) {
+            return throwError( this.createErrorResponse( "Campaign Id is not a number!" ) );
+        }
+        return this.apiService.getData( `${campaignResultIdsPath}/${campaignId}` );
+    }
+
+    /**
      * Get campaign referral setting by country code.
      * @param {string} countryCode
      *          given country code
@@ -55,6 +70,17 @@ export class CampaignService {
             return throwError( this.createErrorResponse( "Country code is not set" ) );
         }
         return this.apiService.getData( `${campaignReferralSettingPath}/${countryCode}` );
+    }
+
+    /**
+     * Upsert campaign referral setting.
+     * @param {ReferralCampaignSettingModel} campaignReferralSetting
+     *          campaign referral setting data
+     * @param {string} campaignName
+     *          given campaign name
+     */
+    upsertCampaignReferralSetting( campaignReferralSetting: ReferralCampaignSettingModel, campaignName: string ): Observable<boolean> {
+        return this.apiService.putDataAndExtractResult( upsertCampaignReferralSettingPath, { campaignName : campaignName, referralSetting: campaignReferralSetting } );
     }
 
     /**
