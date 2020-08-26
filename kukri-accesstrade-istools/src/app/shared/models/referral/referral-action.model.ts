@@ -23,3 +23,8 @@ export module ReferralActionModule {
     export const APPROVED_CONVERSIONS = ReferralActionEnum[ReferralActionEnum.APPROVED_CONVERSIONS];
     export const APPROVED_PUBLISHER_REWARD = ReferralActionEnum[ReferralActionEnum.APPROVED_PUBLISHER_REWARD];
 }
+
+export module ReferralActionElementName {
+    export const referrerResultId = 'referrerResultId';
+    export const refereeResultId = 'refereeResultId';
+}

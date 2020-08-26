@@ -11,6 +11,10 @@ import {
 import { CampaignSettingBaseComponent } from "../../../../app/istools/referral/campaign-setting/campaign-setting.base.component";
 import { Error } from "tslint/lib/error";
 import { HttpErrorResponse } from "@angular/common/http";
+import {
+    CampaignResultDetailModel,
+    RewardTypeModule
+} from "../../../../app/shared/models/referral/campaign-result-detail.model";
 
 class MockCountryService {
     getPermittedCountries() {
@@ -36,6 +40,10 @@ class MockCampaignService {
 
     getCampaignName() {
     }
+
+    getResultIds() {
+
+    }
 }
 
 class MockRouter {
@@ -50,17 +58,17 @@ describe( 'CampaignSettingBaseComponent test', () => {
     const mockRouter = new MockRouter();
 
     const referralActionsClick: ReferralActionModel = new ReferralActionModel( 'CLICKS' );
-    const expectedReferralActionsClick: ReferralActionModel[] = [referralActionsClick];
+    let expectedReferralActionsClick: ReferralActionModel[] = [];
 
     const referralActionsApprovedConversions: ReferralActionModel = new ReferralActionModel( 'APPROVED_CONVERSIONS' );
-    const expectedReferralActionsApprovedConversions: ReferralActionModel[] = [referralActionsApprovedConversions];
+    let expectedReferralActionsApprovedConversions: ReferralActionModel[] = [];
 
     const referralActionsApprovedPublisherReward: ReferralActionModel = new ReferralActionModel( 'APPROVED_PUBLISHER_REWARD' );
-    const expectedReferralActionsApprovedPublisherReward: ReferralActionModel[] = [referralActionsApprovedPublisherReward];
+    let expectedReferralActionsApprovedPublisherReward: ReferralActionModel[] = [];
 
-    const prefixErrorMessage: string = 'Failed to show the referral campaign settings. Please try again.';
+    const prefixErrorMessage: string = 'Failed to show the referral campaign settings. Please try again. ';
 
-    const expectedErrorMessage: string = '"Error message"';
+    const expectedErrorMessage: string = ' "Error message"';
     const errorParameter: {} = { error: "Error message" };
     const errorResponse = new HttpErrorResponse( errorParameter );
 
@@ -85,6 +93,10 @@ describe( 'CampaignSettingBaseComponent test', () => {
                 referralActionsApprovedConversions,
                 referralActionsApprovedPublisherReward
             ];
+
+            expectedReferralActionsClick = [referralActionsClick];
+            expectedReferralActionsApprovedConversions = [referralActionsApprovedConversions];
+            expectedReferralActionsApprovedPublisherReward = [referralActionsApprovedPublisherReward];
         } ) );
 
     it( 'Method ngOnInit SHOULD call setReferralSetting method and set isPermittedToEdit true WHEN staff has permission', () => {
@@ -181,6 +193,42 @@ describe( 'CampaignSettingBaseComponent test', () => {
         expect( mockCountryService.getStaffCountryCode ).not.toHaveBeenCalled();
     } );
 
+    it( 'Method setCampaignResultIds SHOULD set correct campaignResultDetails and call correct methods WHEN get result Ids successfully ', () => {
+        // given
+        underTest.campaignResultDetails = [];
+        let campaignResultDetail: CampaignResultDetailModel = new CampaignResultDetailModel( 'name', 1, 'rewardType' );
+        const expectedCampaignResultDetails: CampaignResultDetailModel[] = [campaignResultDetail];
+        spyOn( mockCampaignService, 'getResultIds' ).and.returnValue( of( expectedCampaignResultDetails ) );
+        spyOn( underTest, 'setNameAsIdForCampaignDetails' ).and.stub();
+        spyOn( underTest, 'setRefereeAvailableCampaignResult' ).and.stub();
+
+        // when
+        underTest.setCampaignResultIds();
+
+        // then
+        expect( expectedCampaignResultDetails ).toEqual( underTest.campaignResultDetails );
+        expect( underTest.setRefereeAvailableCampaignResult ).toHaveBeenCalled();
+        expect( underTest.setNameAsIdForCampaignDetails ).toHaveBeenCalled();
+    } );
+
+    it( 'Method setCampaignResultIds SHOULD not set campaignResultDetails and not call methods setRefereeAvailableCampaignResult and setNameAsIdForCampaignDetails WHEN get result Ids failed', () => {
+        // given
+        underTest.campaignResultDetails = null;
+        spyOn( mockCampaignService, 'getResultIds' ).and.returnValue( throwError( errorResponse ) );
+        spyOn( underTest, 'setNameAsIdForCampaignDetails' ).and.stub();
+        spyOn( underTest, 'setRefereeAvailableCampaignResult' ).and.stub();
+        spyOn( underTest, 'setErrorLogMessage' ).and.stub();
+
+        // when
+        underTest.setCampaignResultIds();
+
+        // then
+        expect( underTest.campaignResultDetails ).toBeNull();
+        expect( underTest.setRefereeAvailableCampaignResult ).not.toHaveBeenCalled();
+        expect( underTest.setNameAsIdForCampaignDetails ).not.toHaveBeenCalled();
+        expect( underTest.setErrorLogMessage ).toHaveBeenCalledWith( "Failed to get result Ids " + '<br><br>' + expectedErrorMessage );
+    } );
+
     it( 'Method extractRefereeActions SHOULD set correct data and not call increaseActionsElements WHEN isDetailPage is true', () => {
         // given
         underTest.isDetailPage = true;
@@ -189,6 +237,7 @@ describe( 'CampaignSettingBaseComponent test', () => {
             return [referralAction];
         } );
         spyOn( underTest, 'increaseActionsElements' ).and.stub();
+        spyOn( underTest, 'setCampaignResultIds' ).and.stub();
 
         // when
         underTest.extractRefereeActions();
@@ -196,6 +245,7 @@ describe( 'CampaignSettingBaseComponent test', () => {
         // then
         expect( underTest.getReferralActionBy ).toHaveBeenCalledTimes( 3 );
         expect( underTest.increaseActionsElements ).not.toHaveBeenCalled();
+        expect( underTest.setCampaignResultIds ).not.toHaveBeenCalled();
     } );
 
     it( 'Method extractRefereeActions SHOULD set correct data and call increaseActionsElements WHEN isDetailPage is false', () => {
@@ -206,6 +256,7 @@ describe( 'CampaignSettingBaseComponent test', () => {
             return [referralAction];
         } );
         spyOn( underTest, 'increaseActionsElements' ).and.stub();
+        spyOn( underTest, 'setCampaignResultIds' ).and.stub();
 
         // when
         underTest.extractRefereeActions();
@@ -216,6 +267,7 @@ describe( 'CampaignSettingBaseComponent test', () => {
         expect( underTest.referralActionsApprovedPublisherReward ).toEqual( expectedReferralActionsApprovedPublisherReward );
         expect( underTest.getReferralActionBy ).toHaveBeenCalledTimes( 3 );
         expect( underTest.increaseActionsElements ).toHaveBeenCalled();
+        expect( underTest.setCampaignResultIds ).toHaveBeenCalled();
     } );
 
     it( 'Method getReferralActionBy SHOULD return correct data WHEN referralCampaignSetting has data', () => {
@@ -293,7 +345,7 @@ describe( 'CampaignSettingBaseComponent test', () => {
     it( 'Method setCampaignReferralSetting SHOULD set correct data and error message WHEN getCampaignReferralSetting throws an exception', () => {
         // given
         underTest.selectedCountryCode = 'VN';
-        spyOn( mockCampaignService, 'getCampaignReferralSetting' ).and.returnValue( throwError( errorResponse  ) );
+        spyOn( mockCampaignService, 'getCampaignReferralSetting' ).and.returnValue( throwError( errorResponse ) );
         spyOn( underTest, 'extractRefereeActions' ).and.stub();
         spyOn( underTest, 'setCampaignName' ).and.stub();
 
@@ -331,18 +383,66 @@ describe( 'CampaignSettingBaseComponent test', () => {
 
         // then
         expect( underTest.campaignName ).toBe( '' );
-        expect( underTest.errorMessage ).toBe( 'Campaign Name not found' + '<br><br>' + expectedErrorMessage );
+        expect( underTest.errorMessage ).toBe( 'Campaign Name not found ' + '<br><br>' + expectedErrorMessage );
     } );
 
     it( 'Method increaseActionElementsToMax SHOULD set correct data size WHEN called', () => {
         // given
         underTest.referralCampaignSetting = new ReferralCampaignSettingModel();
         underTest.referralCampaignSetting.refereeActions = expectedReferralActionsApprovedConversions;
+        const actionName: string = 'CLICK';
 
         // when
-        underTest.increaseActionElementsToMax( expectedReferralActionsApprovedConversions );
+        underTest.increaseActionElementsToMax( expectedReferralActionsApprovedConversions, actionName );
 
         // then
         expect( underTest.referralCampaignSetting.refereeActions.length ).toBe( 10 );
+    } );
+
+    it( 'Method setRefereeAvailableCampaignResult SHOULD set correct value for variable WHEN called ', () => {
+        // given
+        underTest.campaignResultDetails = [new CampaignResultDetailModel( 'name', 1, 'rewardType' )];
+        let campaignResultDetailForPublisherReward: CampaignResultDetailModel[] = [new CampaignResultDetailModel( 'name for Publisher Reward', 1, 'rewardType' )];
+        let campaignResultDetailForClick: CampaignResultDetailModel[] = [new CampaignResultDetailModel( 'name for click', 1, 'rewardType' )];
+
+        spyOn( underTest, 'getCampaignResultDetailsExceptRewardType' ).and.callFake( ( campaignResultDetails: CampaignResultDetailModel[], targetRewardType: string ) => {
+            if ( targetRewardType == RewardTypeModule.CPC ) {
+                return campaignResultDetailForPublisherReward;
+            } else if ( targetRewardType == RewardTypeModule.CPA_FIXED ) {
+                return campaignResultDetailForClick;
+            }
+        } );
+
+        // when
+        underTest.setRefereeAvailableCampaignResult();
+
+        // then
+        expect( underTest.availableCampaignResultForReferrer ).toEqual( underTest.campaignResultDetails );
+        expect( campaignResultDetailForPublisherReward ).toEqual( underTest.availableCampaignResultForRefereeForApprovedPublisherReward );
+        expect( campaignResultDetailForClick ).toEqual( underTest.availableCampaignResultForRefereeForClick );
+        expect( campaignResultDetailForClick ).toEqual( underTest.availableCampaignResultForRefereeForApprovedConversion );
+    } );
+
+    it( 'Method getCampaignResultDetailsExceptRewardType SHOULD return correct data WHEN called', () => {
+        // given
+        let campaignResultDetailModel1: CampaignResultDetailModel = new CampaignResultDetailModel( "test1", 123, RewardTypeModule.CPC );
+        let campaignResultDetailModel2: CampaignResultDetailModel = new CampaignResultDetailModel( "test1", 124, RewardTypeModule.CPA_FIXED );
+        let campaignResultDetailModel3: CampaignResultDetailModel = new CampaignResultDetailModel( "test1", 125, RewardTypeModule.CPA_SALES );
+        let campaignResultDetails: CampaignResultDetailModel[] = [
+            campaignResultDetailModel1,
+            campaignResultDetailModel2,
+            campaignResultDetailModel3
+        ];
+
+        let expectedCampaignResultDetails: CampaignResultDetailModel[] = [
+            campaignResultDetailModel2,
+            campaignResultDetailModel3
+        ];
+
+        // when
+        let actual = underTest.getCampaignResultDetailsExceptRewardType( campaignResultDetails, RewardTypeModule.CPC );
+
+        // then
+        expect( expectedCampaignResultDetails ).toEqual( actual );
     } );
 } );

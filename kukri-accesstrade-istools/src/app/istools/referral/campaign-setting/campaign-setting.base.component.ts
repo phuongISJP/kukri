@@ -2,9 +2,12 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { HttpErrorResponse } from "@angular/common/http";
 import { OnInit } from "@angular/core";
 import {
+    CampaignResultDetailModel,
+    ReferralActionElementName,
     ReferralActionModel,
     ReferralActionModule,
-    ReferralCampaignSettingModel
+    ReferralCampaignSettingModel,
+    RewardTypeModule
 } from "../../../shared/models";
 import {
     CampaignService,
@@ -36,7 +39,17 @@ export class CampaignSettingBaseComponent implements OnInit {
     referralActionsApprovedConversions: ReferralActionModel[] = [];
     referralActionsApprovedPublisherReward: ReferralActionModel[] = [];
 
+    campaignResultDetails: CampaignResultDetailModel[] = [];
+    availableCampaignResultForReferrer: CampaignResultDetailModel[] = [];
+
+    availableCampaignResultForRefereeForClick: CampaignResultDetailModel[] = [];
+    availableCampaignResultForRefereeForApprovedConversion: CampaignResultDetailModel[] = [];
+    availableCampaignResultForRefereeForApprovedPublisherReward: CampaignResultDetailModel[] = [];
+
+    referralActionElementName = ReferralActionElementName;
+
     numberReferralActionsAllowed: number = 10;
+    maxId: number = new Date().getTime();
 
     constructor( protected countryService: CountryService,
                  protected campaignService: CampaignService,
@@ -56,7 +69,7 @@ export class CampaignSettingBaseComponent implements OnInit {
                 }
             },
             ( error: HttpErrorResponse ) => {
-                this.setErrorLogMessage( this.prefixErrorMessage + newLineHtml + newLineHtml + JSON.stringify( error.error ) )
+                this.setErrorLogMessage( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` )
             }
         );
     }
@@ -75,12 +88,27 @@ export class CampaignSettingBaseComponent implements OnInit {
         }
     }
 
+    setCampaignResultIds() {
+        this.campaignService.getResultIds( this.referralCampaignSetting.campaignId )
+            .subscribe(
+                resultIds => {
+                    this.campaignResultDetails = resultIds;
+                    this.setNameAsIdForCampaignDetails();
+                    this.setRefereeAvailableCampaignResult();
+                },
+                ( error: HttpErrorResponse ) => {
+                    this.setErrorLogMessage( `Failed to get result Ids ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` )
+                }
+            );
+    }
+
     extractRefereeActions(): void {
         this.referralActionsClick = this.getReferralActionBy( ReferralActionModule.CLICKS );
         this.referralActionsApprovedConversions = this.getReferralActionBy( ReferralActionModule.APPROVED_CONVERSIONS );
         this.referralActionsApprovedPublisherReward = this.getReferralActionBy( ReferralActionModule.APPROVED_PUBLISHER_REWARD );
         if ( !this.isDetailPage ) {
             this.increaseActionsElements();
+            this.setCampaignResultIds();
         }
     }
 
@@ -111,7 +139,7 @@ export class CampaignSettingBaseComponent implements OnInit {
                 },
                 ( error: HttpErrorResponse ) => {
                     this.referralCampaignSetting = null;
-                    this.setErrorLogMessage( this.prefixErrorMessage + newLineHtml + newLineHtml + JSON.stringify( error.error ) );
+                    this.setErrorLogMessage( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
                     this.isLoading = false;
                 }
             );
@@ -123,7 +151,7 @@ export class CampaignSettingBaseComponent implements OnInit {
                     this.campaignName = campaignName;
                 },
                 ( error: HttpErrorResponse ) => {
-                    this.setErrorLogMessage( 'Campaign Name not found' + newLineHtml + newLineHtml + JSON.stringify( error.error ) )
+                    this.setErrorLogMessage( `Campaign Name not found ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` )
                 }
             );
     }
@@ -140,21 +168,47 @@ export class CampaignSettingBaseComponent implements OnInit {
         this.errorMessage = '';
     }
 
-    increaseActionsElements(): void {
-        this.increaseActionElementsToMax( this.referralActionsClick );
-        this.increaseActionElementsToMax( this.referralActionsApprovedConversions );
-        this.increaseActionElementsToMax( this.referralActionsApprovedPublisherReward );
+    increaseActionsElements() {
+        this.increaseActionElementsToMax( this.referralActionsClick, ReferralActionModule.CLICKS );
+        this.increaseActionElementsToMax( this.referralActionsApprovedConversions, ReferralActionModule.APPROVED_CONVERSIONS );
+        this.increaseActionElementsToMax( this.referralActionsApprovedPublisherReward, ReferralActionModule.APPROVED_PUBLISHER_REWARD );
     }
 
-    increaseActionElementsToMax( referralActionDetails: ReferralActionModel[] ): void {
-        const actionName: string = referralActionDetails[0].action;
+    increaseActionElementsToMax( referralActionDetails: ReferralActionModel[], actionName: string ) {
         let referralActionSize: number = (referralActionDetails && referralActionDetails.length) ? referralActionDetails.length : 0;
         for ( let index = 0; index < this.numberReferralActionsAllowed - referralActionSize; index++ ) {
-            referralActionDetails.push( new ReferralActionModel( actionName ) )
+            let referralActionModel: ReferralActionModel = new ReferralActionModel( actionName );
+            referralActionModel.id = "" + this.maxId++;
+            referralActionDetails.push( referralActionModel );
         }
+    }
+
+    getAllSplittedRefereeActions() {
+        return this.referralActionsClick
+            .concat( this.referralActionsApprovedConversions )
+            .concat( this.referralActionsApprovedPublisherReward );
     }
 
     redirectToDetailPage(): void {
         this.router.navigate( ['../detail'], { relativeTo: this.route } )
+    }
+
+    setRefereeAvailableCampaignResult() {
+        this.availableCampaignResultForReferrer = this.campaignResultDetails;
+        this.availableCampaignResultForRefereeForApprovedPublisherReward = this.getCampaignResultDetailsExceptRewardType( this.campaignResultDetails, RewardTypeModule.CPC );
+        this.availableCampaignResultForRefereeForClick = this.getCampaignResultDetailsExceptRewardType( this.availableCampaignResultForRefereeForApprovedPublisherReward, RewardTypeModule.CPA_FIXED );
+        this.availableCampaignResultForRefereeForApprovedConversion = this.availableCampaignResultForRefereeForClick;
+    }
+
+    getCampaignResultDetailsExceptRewardType( campaignResultDetails: CampaignResultDetailModel[], targetRewardType: string ): CampaignResultDetailModel[] {
+        return campaignResultDetails.filter( ( resultDetail: CampaignResultDetailModel ) =>
+            resultDetail.rewardType != targetRewardType
+        );
+    }
+
+    setNameAsIdForCampaignDetails() {
+        this.campaignResultDetails.forEach( ( resultDetail: CampaignResultDetailModel ) => {
+            resultDetail.name = resultDetail.id.toString();
+        } );
     }
 }
