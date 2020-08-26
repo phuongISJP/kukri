@@ -230,6 +230,6 @@ describe( 'Test DashboardComponent: ', () => {
         underTest.setReferralMenuStatus();
 
         // then
-        expect( underTest.isReferralMenuEnable ).toBeTruthy();
+        expect( underTest.isReferralMenuEnabled ).toBeTruthy();
     });
 } );

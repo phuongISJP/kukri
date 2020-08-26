@@ -16,7 +16,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
 
     isLoading: boolean;
     isFailed: boolean;
-    isReferralMenuEnable: boolean = false;
+    isReferralMenuEnabled: boolean = false;
     hasApprovedSite: boolean = false;
     isNavigationExpanded: boolean = false;
     isShowAcademyMenu : boolean = env.isShowAcademyMenu;
@@ -134,7 +134,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     setReferralMenuStatus() {
         this.referralService.isRunningCampaign().subscribe(
                 ( referralMenuStatus ) => {
-                    this.isReferralMenuEnable = referralMenuStatus;
+                    this.isReferralMenuEnabled = referralMenuStatus;
                 }
             );
     }
