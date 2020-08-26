@@ -1,5 +1,5 @@
 import { inject, TestBed } from "@angular/core/testing";
-import { AuthService, ErrorLogService, SiteService, PublisherAccountService, LocalStorageService} from "../../app/shared/services";
+import { AuthService, ErrorLogService, SiteService, PublisherAccountService, LocalStorageService, ReferralService} from "../../app/shared/services";
 import { DashboardComponent } from "../../app/dashboard/dashboard.component";
 import { Site } from "../../app/shared/models/account-settings/site.model";
 import { Observable } from "rxjs/Observable";
@@ -37,6 +37,12 @@ class MockPublisherAccountService {
     }
 }
 
+class MockReferralService {
+    isRunningCampaign(): Observable<boolean> {
+        return null;
+    }
+}
+
 describe( 'Test DashboardComponent: ', () => {
     let underTest: DashboardComponent;
     let mockAuthService: MockAuthService = new MockAuthService();
@@ -45,6 +51,7 @@ describe( 'Test DashboardComponent: ', () => {
     let mockRouter;
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
+    const mockReferralService: MockReferralService = new MockReferralService();
     beforeEach( () => {
         mockRouter = {
             navigate: jasmine.createSpy( 'navigate' ),
@@ -57,15 +64,16 @@ describe( 'Test DashboardComponent: ', () => {
                 { provide: ErrorLogService, useValue: mockErrorLogService },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService},
                 { provide: Router, useValue: mockRouter },
-                { provide: LocalStorageService, useValue: mockLocalStorageService }
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: ReferralService, useValue: mockReferralService }
             ]
         } );
     } );
 
-    beforeEach( inject( [AuthService, SiteService, ErrorLogService, PublisherAccountService, Router],
-        ( authService: AuthService, siteService: SiteService, errorLogService: ErrorLogService, publisherAccountService: PublisherAccountService, router: Router , localStorageService: LocalStorageService) => {
-            underTest = new DashboardComponent( siteService, authService, errorLogService, publisherAccountService, router , localStorageService);
-        } ) );
+    beforeEach( inject( [SiteService, AuthService, ErrorLogService, PublisherAccountService, Router, LocalStorageService, ReferralService],
+        ( siteService: SiteService, authService: AuthService, errorLogService: ErrorLogService, publisherAccountService: PublisherAccountService, router: Router, localStorageService: LocalStorageService, referralService: ReferralService ) => {
+            underTest = new DashboardComponent( siteService, authService, errorLogService, publisherAccountService, router, localStorageService, referralService );
+        }) );
 
     it( 'Method ngOnInit SHOULD call correct methods and not call setCurrentSite WHEN current site id is not empty', () => {
         // given
@@ -76,6 +84,7 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( underTest, 'generateAcademyAndInpageLink' ).and.stub();
+        spyOn( underTest, 'setReferralMenuStatus' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -89,6 +98,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
         expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
         expect( underTest.generateAcademyAndInpageLink ).toHaveBeenCalled();
+        expect( underTest.setReferralMenuStatus ).toHaveBeenCalled();
     } );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
@@ -100,6 +110,7 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( underTest, 'generateAcademyAndInpageLink' ).and.stub();
+        spyOn( underTest, 'setReferralMenuStatus' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -111,6 +122,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
         expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
         expect( underTest.generateAcademyAndInpageLink ).toHaveBeenCalled();
+        expect( underTest.setReferralMenuStatus ).toHaveBeenCalled();
     } );
 
     it( 'Method setCurrentSite SHOULD call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is not empty', () => {
@@ -208,5 +220,16 @@ describe( 'Test DashboardComponent: ', () => {
         // then
         expect( underTest.coursesLink ).toEqual( expectedCoursesLink );
         expect( underTest.inpageLink ).toEqual( expectedinpageLink );
+    });
+
+    it( 'Method setReferralMenuStatus SHOULD set correct data WHEN API call is successful', () => {
+        // given
+        spyOn( mockReferralService, 'isRunningCampaign' ).and.returnValue( Observable.of( true ) );
+
+        // when
+        underTest.setReferralMenuStatus();
+
+        // then
+        expect( underTest.isReferralMenuEnable ).toBeTruthy();
     });
 } );

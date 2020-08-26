@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { env } from '../../environments/environment';
 import { localStorageName, siteStatus, onboardingStatus } from "../shared/constants";
 import { Site } from "../shared/models";
-import { AuthService, ErrorLogService, SiteService, PublisherAccountService , LocalStorageService} from '../shared/services';
+import { AuthService, ErrorLogService, SiteService, PublisherAccountService , LocalStorageService, ReferralService} from '../shared/services';
 import { CustomNavigationExpansion } from '../shared/assets/scripts/customized/custom-navigation-expansion';
 import { Router } from '@angular/router';
 import { TutorialContainingPageBaseComponent } from "./tutorial-containing-page-base/tutorial-containing-page-base.component";
@@ -16,6 +16,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
 
     isLoading: boolean;
     isFailed: boolean;
+    isReferralMenuEnable: boolean = false;
     hasApprovedSite: boolean = false;
     isNavigationExpanded: boolean = false;
     isShowAcademyMenu : boolean = env.isShowAcademyMenu;
@@ -28,7 +29,8 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         private errorLogService: ErrorLogService,
         private publisherAccountService: PublisherAccountService,
         private router: Router,
-        protected localStorageService: LocalStorageService) {
+        protected localStorageService: LocalStorageService,
+        private referralService: ReferralService) {
         super(localStorageService);
     }
 
@@ -45,6 +47,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         }
         this.endApplyCampaignTutorial();
         this.generateAcademyAndInpageLink();
+        this.setReferralMenuStatus();
     }
 
     setCurrentSite() {
@@ -126,5 +129,13 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
             this.coursesLink = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=courses`;
             this.inpageLink = `https://inpage.es/autologin.php?secret=${aes256Secret}`;
         });
+    }
+
+    setReferralMenuStatus() {
+        this.referralService.isRunningCampaign().subscribe(
+                ( referralMenuStatus ) => {
+                    this.isReferralMenuEnable = referralMenuStatus;
+                }
+            );
     }
 }

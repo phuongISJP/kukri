@@ -206,7 +206,7 @@
               </li>
             </ul>
           </li>
-          <li class="dropdown">
+          <li *ngIf="isReferralMenuEnable" class="dropdown">
             <a href="#" data-toggle="dropdown">
               <i class="ion ion-person-stalker"></i>
               <span class="text">{{"Referral" | translate}}</span>
