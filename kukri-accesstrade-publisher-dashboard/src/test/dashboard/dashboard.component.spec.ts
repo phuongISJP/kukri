@@ -1,5 +1,5 @@
 import { inject, TestBed } from "@angular/core/testing";
-import { AuthService, ErrorLogService, SiteService, PublisherAccountService, LocalStorageService, ReferralService} from "../../app/shared/services";
+import { AuthService, ErrorLogService, SiteService, PublisherAccountService, LocalStorageService, ReferralService, CampaignService} from "../../app/shared/services";
 import { DashboardComponent } from "../../app/dashboard/dashboard.component";
 import { Site } from "../../app/shared/models/account-settings/site.model";
 import { Observable } from "rxjs/Observable";
@@ -38,7 +38,13 @@ class MockPublisherAccountService {
 }
 
 class MockReferralService {
-    isRunningCampaign(): Observable<boolean> {
+    findReferralCampaignId(): Observable<boolean> {
+        return null;
+    }
+}
+
+class MockCampaignService {
+    isRunning( campaignId: number ): Observable<boolean> {
         return null;
     }
 }
@@ -52,6 +58,7 @@ describe( 'Test DashboardComponent: ', () => {
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     const mockReferralService: MockReferralService = new MockReferralService();
+    const mockCampaignService: MockCampaignService = new MockCampaignService();
     beforeEach( () => {
         mockRouter = {
             navigate: jasmine.createSpy( 'navigate' ),
@@ -65,14 +72,15 @@ describe( 'Test DashboardComponent: ', () => {
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService},
                 { provide: Router, useValue: mockRouter },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
-                { provide: ReferralService, useValue: mockReferralService }
+                { provide: ReferralService, useValue: mockReferralService },
+                { provide: CampaignService, useValue: mockCampaignService }
             ]
         } );
     } );
 
-    beforeEach( inject( [SiteService, AuthService, ErrorLogService, PublisherAccountService, Router, LocalStorageService, ReferralService],
-        ( siteService: SiteService, authService: AuthService, errorLogService: ErrorLogService, publisherAccountService: PublisherAccountService, router: Router, localStorageService: LocalStorageService, referralService: ReferralService ) => {
-            underTest = new DashboardComponent( siteService, authService, errorLogService, publisherAccountService, router, localStorageService, referralService );
+    beforeEach( inject( [SiteService, AuthService, ErrorLogService, PublisherAccountService, Router, LocalStorageService, ReferralService, CampaignService],
+        ( siteService: SiteService, authService: AuthService, errorLogService: ErrorLogService, publisherAccountService: PublisherAccountService, router: Router, localStorageService: LocalStorageService, referralService: ReferralService, campaignService: CampaignService ) => {
+            underTest = new DashboardComponent( siteService, authService, errorLogService, publisherAccountService, router, localStorageService, referralService, campaignService );
         }) );
 
     it( 'Method ngOnInit SHOULD call correct methods and not call setCurrentSite WHEN current site id is not empty', () => {
@@ -224,12 +232,28 @@ describe( 'Test DashboardComponent: ', () => {
 
     it( 'Method setReferralMenuStatus SHOULD set correct data WHEN API call is successful', () => {
         // given
-        spyOn( mockReferralService, 'isRunningCampaign' ).and.returnValue( Observable.of( true ) );
+        const campaignId = 13;
+        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( Observable.of( campaignId) );
+        spyOn( underTest, 'setReferralInvitationUrlStatus' ).and.stub();
 
         // when
         underTest.setReferralMenuStatus();
 
         // then
         expect( underTest.isReferralMenuEnabled ).toBeTruthy();
+        expect( underTest.setReferralInvitationUrlStatus ).toHaveBeenCalled();
+    });
+
+    it( 'Method setReferralInvitationUrlStatus SHOULD set correct data WHEN API call is successful', () => {
+        // given
+        spyOn( mockCampaignService, 'isRunning' ).and.returnValue( Observable.of( true ) );
+        const campaignId = 12;
+
+        // when
+        underTest.setReferralInvitationUrlStatus( campaignId );
+
+        // then
+        expect( underTest.isReferralCampaignRunning ).toBeTruthy();
+        expect( mockCampaignService.isRunning ).toHaveBeenCalledWith( campaignId );
     });
 } );

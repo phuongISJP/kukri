@@ -54,4 +54,20 @@ describe( 'CampaignService Test', () => {
         });
         expect( mockApiService.getData ).toHaveBeenCalledWith( url );
     });
+
+    it( 'Method isRunning SHOULD return call correct API request and correct data WHEN called', () => {
+        // given
+        const url: string = '/v1/publishers/me/campaigns/is-running?campaignId=13';
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( true ) );
+        const campaignId = 13;
+
+        // when
+        const actual = underTest.isRunning( campaignId );
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).toBeTruthy();
+        });
+        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+    });
 });

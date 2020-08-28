@@ -10,7 +10,7 @@ export class ReferralService {
         return this.apiService.postDataAndExtractResult( '/v1/publishers/me/referral/referral-setting', '' );
     }
 
-    isRunningCampaign(): Observable<boolean> {
-        return this.apiService.getData( '/v1/publishers/me/referral/referral-setting/isRunningCampaign' );
+    findReferralCampaignId(): Observable<any> {
+        return this.apiService.getData( '/v1/publishers/me/referral/referral-setting/campaign-id' );
     }
 }

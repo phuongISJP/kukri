@@ -47,19 +47,19 @@ describe( 'ReferralService Test', () => {
         } );
     } );
 
-    it( 'Method isRunningCampaign SHOULD return referral campaign status WHEN called', () => {
+    it( 'Method findReferralCampaignId SHOULD return referral campaign id WHEN called', () => {
         // given
-        const url: string = '/v1/publishers/me/referral/referral-setting/isRunningCampaign';
-        const expected: boolean = true;
-        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+        const url: string = '/v1/publishers/me/referral/referral-setting/campaign-id';
+        const campaignId = 12;
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( campaignId ) );
 
         // when
-        const actual = underTest.isRunningCampaign();
+        const actual = underTest.findReferralCampaignId();
 
         // then
         expect( mockApiService.getData ).toHaveBeenCalledWith( url );
         actual.subscribe( value => {
-            Assert.assertSame( expected, value );
+            Assert.assertSame( campaignId, value );
         });
     });
 } );

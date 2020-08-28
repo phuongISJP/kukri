@@ -131,4 +131,8 @@ export class CampaignService {
     getEnabledConversionTrackingDetails( countryCode: string, trackingName: string ): Observable<TrackingDetails> {
         return this.apiService.getDataAndExtractDataWithoutJwt( `/campaigns/conversion-tracking-details/enabled?countryCode=${countryCode}&trackingName=${trackingName}` );
     }
+
+    isRunning( campaignId: number ): Observable<boolean> {
+        return this.apiService.getData( `/v1/publishers/me/campaigns/is-running?campaignId=${campaignId}` );
+    }
 }
