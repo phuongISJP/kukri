@@ -230,10 +230,10 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.inpageLink ).toEqual( expectedinpageLink );
     });
 
-    it( 'Method setReferralMenuStatus SHOULD set correct data WHEN API call is successful', () => {
+    it( 'Method setReferralMenuStatus SHOULD set isReferralMenuEnabled to true WHEN findReferralCampaignId return valid campaign ID', () => {
         // given
         const campaignId = 13;
-        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( Observable.of( campaignId) );
+        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( Observable.of( campaignId ) );
         spyOn( underTest, 'setReferralInvitationUrlStatus' ).and.stub();
 
         // when
@@ -244,7 +244,21 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.setReferralInvitationUrlStatus ).toHaveBeenCalled();
     });
 
-    it( 'Method setReferralInvitationUrlStatus SHOULD set correct data WHEN API call is successful', () => {
+    it( 'Method setReferralMenuStatus SHOULD not call setReferralInvitationUrlStatus WHEN findReferralCampaignId return null', () => {
+        // given
+        const campaignId = 13;
+        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( Observable.of( null ) );
+        spyOn( underTest, 'setReferralInvitationUrlStatus' ).and.stub();
+
+        // when
+        underTest.setReferralMenuStatus();
+
+        // then
+        expect( underTest.isReferralMenuEnabled ).toBeFalsy();
+        expect( underTest.setReferralInvitationUrlStatus ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method setReferralInvitationUrlStatus SHOULD set isReferralCampaignRunning to true WHEN camapign is running', () => {
         // given
         spyOn( mockCampaignService, 'isRunning' ).and.returnValue( Observable.of( true ) );
         const campaignId = 12;
@@ -254,6 +268,19 @@ describe( 'Test DashboardComponent: ', () => {
 
         // then
         expect( underTest.isReferralCampaignRunning ).toBeTruthy();
+        expect( mockCampaignService.isRunning ).toHaveBeenCalledWith( campaignId );
+    });
+
+    it( 'Method setReferralInvitationUrlStatus SHOULD not set isReferralCampaignRunning to true WHEN camapign is not running', () => {
+        // given
+        spyOn( mockCampaignService, 'isRunning' ).and.returnValue( Observable.of( false ) );
+        const campaignId = 12;
+
+        // when
+        underTest.setReferralInvitationUrlStatus( campaignId );
+
+        // then
+        expect( underTest.isReferralCampaignRunning ).toBeFalsy();
         expect( mockCampaignService.isRunning ).toHaveBeenCalledWith( campaignId );
     });
 } );
