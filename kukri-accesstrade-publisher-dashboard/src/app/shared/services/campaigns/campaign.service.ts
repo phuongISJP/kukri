@@ -132,7 +132,7 @@ export class CampaignService {
         return this.apiService.getDataAndExtractDataWithoutJwt( `/campaigns/conversion-tracking-details/enabled?countryCode=${countryCode}&trackingName=${trackingName}` );
     }
 
-    isRunning( campaignId: number ): Observable<boolean> {
-        return this.apiService.getData( `/v1/publishers/me/campaigns/is-running?campaignId=${campaignId}` );
+    findCampaignStatus( campaignId: number ): Observable<any> {
+        return this.apiService.getData( `/v1/publishers/me/campaigns/campaign-status?campaignId=${campaignId}` );
     }
 }
