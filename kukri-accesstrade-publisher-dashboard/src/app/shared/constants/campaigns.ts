@@ -87,3 +87,8 @@ export const defaultAcceptedLandingUrlsPattern: string = ".*";
  * publisher registration campaign tracking name
  */
 export const publisherRegistrationCampaign = "PUBLISHER_REGISTRATION";
+
+export module campaignStatus {
+    export const terminated: string = 'TERMINATED';
+    export const running: string = 'RUNNING';
+};

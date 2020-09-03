@@ -9,6 +9,10 @@ export class MockApiService {
     postDataAndExtractResult( path: string, data: any ): Observable<any> {
         return of( path );
     }
+
+    getData( path: string ): Observable<any> {
+        return of( path );
+    }
 }
 
 describe( 'ReferralService Test', () => {
@@ -42,4 +46,20 @@ describe( 'ReferralService Test', () => {
             Assert.assertSame( expected, value );
         } );
     } );
+
+    it( 'Method findReferralCampaignId SHOULD return referral campaign id WHEN called', () => {
+        // given
+        const url: string = '/v1/publishers/me/referral/referral-setting/campaign-id';
+        const campaignId = 12;
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( campaignId ) );
+
+        // when
+        const actual = underTest.findReferralCampaignId();
+
+        // then
+        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+        actual.subscribe( value => {
+            Assert.assertSame( campaignId, value );
+        });
+    });
 } );

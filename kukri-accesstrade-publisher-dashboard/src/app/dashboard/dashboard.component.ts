@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { env } from '../../environments/environment';
-import { localStorageName, siteStatus, onboardingStatus } from "../shared/constants";
+import { localStorageName, siteStatus, onboardingStatus, campaignStatus } from "../shared/constants";
 import { Site } from "../shared/models";
-import { AuthService, ErrorLogService, SiteService, PublisherAccountService , LocalStorageService} from '../shared/services';
+import { AuthService, ErrorLogService, SiteService, PublisherAccountService, LocalStorageService, ReferralService, CampaignService } from '../shared/services';
 import { CustomNavigationExpansion } from '../shared/assets/scripts/customized/custom-navigation-expansion';
 import { Router } from '@angular/router';
 import { TutorialContainingPageBaseComponent } from "./tutorial-containing-page-base/tutorial-containing-page-base.component";
@@ -16,6 +16,8 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
 
     isLoading: boolean;
     isFailed: boolean;
+    isReferralMenuEnabled: boolean = false;
+    isReferralUrlEnabled: boolean = false;
     hasApprovedSite: boolean = false;
     isNavigationExpanded: boolean = false;
     isShowAcademyMenu : boolean = env.isShowAcademyMenu;
@@ -28,7 +30,9 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         private errorLogService: ErrorLogService,
         private publisherAccountService: PublisherAccountService,
         private router: Router,
-        protected localStorageService: LocalStorageService) {
+        protected localStorageService: LocalStorageService,
+        private referralService: ReferralService,
+        private campaignService: CampaignService) {
         super(localStorageService);
     }
 
@@ -45,6 +49,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         }
         this.endApplyCampaignTutorial();
         this.generateAcademyAndInpageLink();
+        this.setReferralMenu();
     }
 
     setCurrentSite() {
@@ -126,5 +131,32 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
             this.coursesLink = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=courses`;
             this.inpageLink = `https://inpage.es/autologin.php?secret=${aes256Secret}`;
         });
+    }
+
+    setReferralMenu() {
+        this.referralService.findReferralCampaignId().subscribe(
+            ( referralCampignId ) => {
+                if ( referralCampignId ) {
+                    this.setReferralMenuAndInvitationUrlStatus( referralCampignId );
+                }
+            }
+        );
+    }
+
+    setReferralMenuAndInvitationUrlStatus( campaignId ) {
+        this.campaignService.findCampaignStatus( campaignId ).subscribe(
+            ( currentCampaignStatus ) => {
+                if ( currentCampaignStatus == campaignStatus.terminated ) {
+                    this.isReferralMenuEnabled = false;
+                    this.isReferralUrlEnabled = false
+                } else if ( currentCampaignStatus == campaignStatus.running ) {
+                    this.isReferralMenuEnabled = true;
+                    this.isReferralUrlEnabled = true
+                } else {
+                    this.isReferralMenuEnabled = true;
+                    this.isReferralUrlEnabled = false
+                }
+            }
+        );
     }
 }
