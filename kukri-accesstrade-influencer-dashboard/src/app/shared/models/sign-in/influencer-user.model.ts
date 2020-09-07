@@ -10,5 +10,5 @@ export class InfluencerUser {
   public email: string = '';
   public profilePictureUrl: string = '';
   public referralId: number;
-  public agencyId: number;
+  public agencyId: string;
 }

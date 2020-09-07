@@ -113,7 +113,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
         influencerUser.email = this.socialUser.email;
         influencerUser.profilePictureUrl = this.socialUser.photoUrl;
         influencerUser.referralId = this.getReferralId();
-        influencerUser.agencyId = this.getAgencyId();
+        influencerUser.agencyId = this.getParameter(agencyIdParam);
         return influencerUser;
     }
 
@@ -161,9 +161,5 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     getParameter( parameterName: string ): string {
         return this.route.snapshot.queryParams[parameterName];
-    }
-
-    getAgencyId() {
-        return isNumeric(this.getParameter(agencyIdParam)) ? Number(this.getParameter(agencyIdParam)) : 0;
     }
 }
