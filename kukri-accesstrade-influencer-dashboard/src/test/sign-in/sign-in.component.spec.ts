@@ -73,6 +73,7 @@ describe('SignInComponent Test', () => {
     const mockCryptoService = new MockCryptoService();
     const defaultPhotoUrl = 'assets/images/welcome.png';
     const referralId = 15;
+    const agencyId = "9";
 
     beforeEach(() => {
         mockRouter = {
@@ -247,7 +248,7 @@ describe('SignInComponent Test', () => {
         const middleName = "MiddleName";
         spyOn( underTest, 'getMiddleNameFromName' ).and.returnValue( middleName );
         spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
-
+        spyOn( underTest, 'getParameter' ).and.returnValue( agencyId );
         // when
         const actual = underTest.createUser();
 
@@ -262,6 +263,7 @@ describe('SignInComponent Test', () => {
         expect( actual.profilePictureUrl ).toEqual( underTest.socialUser.photoUrl );
         expect( actual.middleName ).toEqual( middleName );
         expect( actual.referralId).toEqual( referralId );
+        expect( actual.agencyId).toEqual( agencyId );
     });
 
     it( 'Method termsOfServiceUrl SHOULD return correct URL WHEN called', () => {

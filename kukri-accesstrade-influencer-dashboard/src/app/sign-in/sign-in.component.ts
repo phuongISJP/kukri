@@ -1,3 +1,4 @@
+import { agencyIdParam } from './../../../../kukri-accesstrade-publisher-dashboard/src/app/shared/constants/common';
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { AuthService, SocialUser, GoogleLoginProvider } from 'angularx-social-login';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -14,6 +15,7 @@ import {
 import { InfluencerUser, Site } from '../shared/models';
 import { AuthService as AccessTradeAuthService, JwtService, SiteService, CryptoService } from '../shared/services';
 import { take } from 'rxjs/operators';
+import { isNumeric } from 'rxjs/internal-compatibility';
 
 @Component( {
     selector: 'app-login',
@@ -111,6 +113,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
         influencerUser.email = this.socialUser.email;
         influencerUser.profilePictureUrl = this.socialUser.photoUrl;
         influencerUser.referralId = this.getReferralId();
+        influencerUser.agencyId = this.getParameter(agencyIdParam);
         return influencerUser;
     }
 
@@ -136,7 +139,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
         this.hideLoader();
         this.router.navigate( ['/dashboard'] );
     }
- 
+
     getMiddleNameFromName(): string {
         return this.socialUser.name.substring( this.socialUser.firstName.length, this.socialUser.name.length - this.socialUser.lastName.length ).trim();
     }
