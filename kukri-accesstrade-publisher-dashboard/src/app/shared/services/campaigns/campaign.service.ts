@@ -49,7 +49,8 @@ export class CampaignService {
         keyword: string,
         selectedCategories: ItemGroup[],
         selectedCampaignTypes: Checkbox[],
-        selectedAffiliationStatuses: Checkbox[] ): Observable<any> {
+        selectedAffiliationStatuses: Checkbox[],
+        selectedCountriesCodes: Checkbox[] ): Observable<any> {
         let parameters: string[] = [`siteId=${siteId}`, 'limit=1000&page=1'];
 
         if ( selectedCategories && selectedCategories.length > 0 ) {
@@ -65,6 +66,11 @@ export class CampaignService {
         if ( selectedAffiliationStatuses && selectedAffiliationStatuses.length > 0 ) {
             let affiliationStatuses: string = this.checkboxNamesPipe.transform( selectedAffiliationStatuses, apiParamValueSeparator );
             parameters.push( `affiliationStatuses=${affiliationStatuses}` );
+        }
+
+        if ( selectedCountriesCodes && selectedCountriesCodes.length > 0 ) {
+            let countryCodes: string = this.checkboxNamesPipe.transform( selectedCountriesCodes, apiParamValueSeparator );
+            parameters.push( `countryCodes=${countryCodes}` );
         }
 
         if ( keyword && keyword.length > 0 ) {

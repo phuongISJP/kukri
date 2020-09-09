@@ -1,3 +1,5 @@
+import { countryCodes } from './common';
+
 /**
  *  Reward types
  */
@@ -91,4 +93,14 @@ export const publisherRegistrationCampaign = "PUBLISHER_REGISTRATION";
 export module campaignStatus {
     export const terminated: string = 'TERMINATED';
     export const running: string = 'RUNNING';
+};
+
+export const countryCodeTypes: string[] = [countryCodes.indonesia, countryCodes.malaysia, countryCodes.singapore, countryCodes.vietnam, countryCodes.thailand];
+
+export module countryNames{
+    export const VN: string = 'Vietnam';
+    export const TH: string = 'Thailand';
+    export const ID: string = 'Indonesia';
+    export const MY: string = 'Malaysia';
+    export const SG: string = 'Singapore';
 };

@@ -11,7 +11,8 @@ import {
     CheckboxFilterPipe,
     CategoryService,
     Checkbox,
-    LocalStorageService
+    LocalStorageService,
+    campaignTab
 } from '../../../../../app';
 
 import { Observable } from 'rxjs';
@@ -35,7 +36,9 @@ class MockSiteService {
     getCurrentSiteId(): number { return null };
 };
 
-class MockCheckboxService { };
+class MockCheckboxService {
+    initCheckboxes(): Checkbox[] { return null }
+};
 
 class MockCheckboxFilterPipe {
     transform(): Checkbox[] { return null }
@@ -45,9 +48,12 @@ class MockTranslateService { };
 
 class MockCountryService {
     getCurrency(): Observable<String> { return null };
+    getPublisherCountryCode(): Observable<String> { return null };
 };
 
-class MockCategoryService { };
+class MockCategoryService {
+    getCategories(): Observable<any> { return null };
+ };
 
 class MockResponse {
     content: Campaign[];
@@ -107,7 +113,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
 
     it( 'Method search SHOULD search correct campaigns WHEN API call is successful', () => {
         //given
-        const expectedCampaignTypesAndAffiliationStatuses: Checkbox[] = [];
+        const expectedStatuses: Checkbox[] = [];
         const expectedSiteID = 12;
         underTest.keyword = "keyword";
         underTest.selectedCategories = [];
@@ -115,7 +121,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         const campaignName = "Test campaign";
         const campaigns: Campaign[] = [new Campaign( campaignID, campaignName )];
         const expectedResponse = new MockResponse( campaigns );
-        spyOn( mockCheckboxFilterPipe, 'transform' ).and.returnValue( expectedCampaignTypesAndAffiliationStatuses );
+        spyOn( mockCheckboxFilterPipe, 'transform' ).and.returnValue( expectedStatuses );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'searchCampaigns' ).and.returnValue( Observable.of( expectedResponse ) );
         spyOn( underTest, 'setCurrency' ).and.stub();
@@ -125,7 +131,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
 
         // then
         expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalled();
-        expect( mockCampaignService.searchCampaigns ).toHaveBeenCalledWith( expectedSiteID, underTest.keyword, underTest.selectedCategories, expectedCampaignTypesAndAffiliationStatuses, expectedCampaignTypesAndAffiliationStatuses );
+        expect( mockCampaignService.searchCampaigns ).toHaveBeenCalledWith( expectedSiteID, underTest.keyword, underTest.selectedCategories, expectedStatuses, expectedStatuses, expectedStatuses );
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( underTest.campaigns ).not.toBeNull();
         expect( underTest.campaigns ).toBe( campaigns );
@@ -135,12 +141,12 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
 
     it( 'Method search SHOULD set true on failed WHEN error occurred and error instance is Error', () => {
         //given
-        const expectedCampaignTypesAndAffiliationStatuses: Checkbox[] = [];
+        const expectedStatuses: Checkbox[] = [];
         const expectedSiteID = 13;
         underTest.keyword = "keyword";
         underTest.selectedCategories = [];
         const error = new Error();
-        spyOn( mockCheckboxFilterPipe, 'transform' ).and.returnValue( expectedCampaignTypesAndAffiliationStatuses );
+        spyOn( mockCheckboxFilterPipe, 'transform' ).and.returnValue( expectedStatuses );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'searchCampaigns' ).and.returnValue( Observable.throw( error ) );
         spyOn( underTest, 'setCurrency' ).and.stub();
@@ -150,7 +156,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
 
         // then
         expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalled();
-        expect( mockCampaignService.searchCampaigns ).toHaveBeenCalledWith( expectedSiteID, underTest.keyword, underTest.selectedCategories, expectedCampaignTypesAndAffiliationStatuses, expectedCampaignTypesAndAffiliationStatuses );
+        expect( mockCampaignService.searchCampaigns ).toHaveBeenCalledWith( expectedSiteID, underTest.keyword, underTest.selectedCategories, expectedStatuses, expectedStatuses, expectedStatuses );
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
@@ -159,13 +165,13 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
 
     it( 'Method search SHOULD set true on failed WHEN error occurred and error instance is Response and error status is 404', () => {
         //given
-        const expectedCampaignTypesAndAffiliationStatuses: Checkbox[] = [];
+        const expectedStatuses: Checkbox[] = [];
         const expectedSiteID = 14;
         underTest.keyword = "keyword";
         underTest.selectedCategories = [];
         const expectedResponse = new Response( new ResponseOptions() );
         expectedResponse.status = 404;
-        spyOn( mockCheckboxFilterPipe, 'transform' ).and.returnValue( expectedCampaignTypesAndAffiliationStatuses );
+        spyOn( mockCheckboxFilterPipe, 'transform' ).and.returnValue( expectedStatuses );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'searchCampaigns' ).and.returnValue( Observable.throw( expectedResponse ) );
         spyOn( underTest, 'setCurrency' ).and.stub();
@@ -175,7 +181,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
 
         // then
         expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalled();
-        expect( mockCampaignService.searchCampaigns ).toHaveBeenCalledWith( expectedSiteID, underTest.keyword, underTest.selectedCategories, expectedCampaignTypesAndAffiliationStatuses, expectedCampaignTypesAndAffiliationStatuses );
+        expect( mockCampaignService.searchCampaigns ).toHaveBeenCalledWith( expectedSiteID, underTest.keyword, underTest.selectedCategories, expectedStatuses, expectedStatuses, expectedStatuses );
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
@@ -184,13 +190,13 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
 
     it( 'Method search SHOULD set true on failed WHEN error occurred and error instance is Response and error status is 500', () => {
         //given
-        const expectedCampaignTypesAndAffiliationStatuses: Checkbox[] = [];
+        const expectedStatuses: Checkbox[] = [];
         const expectedSiteID = 15;
         underTest.keyword = "keyword";
         underTest.selectedCategories = [];
         const expectedResponse = new Response( new ResponseOptions() );
         expectedResponse.status = 500;
-        spyOn( mockCheckboxFilterPipe, 'transform' ).and.returnValue( expectedCampaignTypesAndAffiliationStatuses );
+        spyOn( mockCheckboxFilterPipe, 'transform' ).and.returnValue( expectedStatuses );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( expectedSiteID );
         spyOn( mockCampaignService, 'searchCampaigns' ).and.returnValue( Observable.throw( expectedResponse ) );
         spyOn( underTest, 'setCurrency' ).and.stub();
@@ -200,10 +206,57 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
 
         // then
         expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalled();
-        expect( mockCampaignService.searchCampaigns ).toHaveBeenCalledWith( expectedSiteID, underTest.keyword, underTest.selectedCategories, expectedCampaignTypesAndAffiliationStatuses, expectedCampaignTypesAndAffiliationStatuses );
+        expect( mockCampaignService.searchCampaigns ).toHaveBeenCalledWith( expectedSiteID, underTest.keyword, underTest.selectedCategories, expectedStatuses, expectedStatuses, expectedStatuses );
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isFailed ).toBe( true );
+    } );
+
+    it( 'Method ngOnInit SHOULD call correct methods WHEN not occurred error', () => {
+        //given
+        underTest.campaignTab = campaignTab;
+        const category = "category";
+        const campaignID = 15;
+        const campaignName = "Test campaign";
+        const expectedStatuses: Checkbox[] = [];
+        spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( category ) );
+        spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( expectedStatuses );
+        spyOn( underTest, 'setPublisherCountryCode' ).and.stub();
+        spyOn( underTest, 'search' ).and.stub();
+        spyOn( underTest, 'showCampaign' ).and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.setPublisherCountryCode ).toHaveBeenCalled();
+        expect( underTest.search ).toHaveBeenCalled();
+        expect( underTest.showCampaign ).toHaveBeenCalledWith( campaignID, campaignName, campaignTab.details );
+    } );
+
+    it( 'Method setPublisherCountryCode SHOULD set publisherCouturyCode WHEN isCountrySelectionEnabled is true', () => {
+        //given
+        underTest.isCountrySelectionEnabled = true;
+        const expectedCountryCode = "SG";
+        spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( expectedCountryCode ) );
+
+        // when
+        underTest.setPublisherCountryCode();
+
+        // then
+        expect( underTest.publisherCouturyCode ).toBe( expectedCountryCode );
+    } );
+
+    it( 'Method setPublisherCountryCode SHOULD not set publisherCouturyCode WHEN isCountrySelectionEnabled is false', () => {
+        //given
+        underTest.publisherCouturyCode = "";
+        underTest.isCountrySelectionEnabled = false;
+
+        // when
+        underTest.setPublisherCountryCode();
+
+        // then
+        expect( underTest.publisherCouturyCode ).toBe( "" );
     } );
 } );

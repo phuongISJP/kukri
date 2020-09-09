@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ItemGroup, Checkbox } from '../../../../shared/models';
+import { ItemGroup, Checkbox, Item } from '../../../../shared/models';
 import {
     campaignTab,
     hasCategoryChildren,
@@ -9,6 +9,9 @@ import {
     affiliationStatus,
     affiliationStatusLocalization,
     ResponseMessageAfterApplyCampaign,
+    countryNames,
+    countryCodeTypes,
+    countryCodes,
 } from '../../../../shared/constants';
 import {
     CampaignService,
@@ -23,6 +26,7 @@ import { CheckboxFilterPipe } from '../../../../shared/pipes';
 import { TranslateService } from '@ngx-translate/core';
 import { Response } from "@angular/http";
 import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campaign-application.component";
+import { env } from '../../../../../environments/environment';
 
 @Component( {
     templateUrl: 'campaign-advanced-search.component.html',
@@ -38,6 +42,11 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
     selectedCategories: ItemGroup[] = [];
     affiliationStatusLocalization = affiliationStatusLocalization;
     campaignTab: any = campaignTab;
+    isCountrySelectionEnabled = env.isCountrySelectionEnabled;
+    publisherCouturyCode: string = '';
+    countryCodeTypes:Checkbox[] = [];
+    countryNames = countryNames;
+    globalCountryCode:string = countryCodes.singapore;
 
     constructor(
         protected route: ActivatedRoute,
@@ -54,8 +63,10 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
     }
 
     ngOnInit() {
+        this.setPublisherCountryCode();
         this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes );
         this.affiliationStatuses = this.checkboxService.initCheckboxes( affiliationStatuses );
+        this.countryCodeTypes = this.checkboxService.initCheckboxes( countryCodeTypes );
 
         this.categoryService.getCategories().subscribe( categories => {
             this.categoryGroups = categories;
@@ -76,13 +87,15 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         this.isLoading = true;
         let selectedCampaignTypes: Checkbox[] = this.checkboxFilterPipe.transform( this.campaignTypes );
         let selectedAffiliationStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.affiliationStatuses );
+        let selectedCountriesCodes: Checkbox[] = this.checkboxFilterPipe.transform( this.countryCodeTypes );
 
         this.campaignService.searchCampaigns(
             this.siteService.getCurrentSiteId(),
             this.keyword,
             this.selectedCategories,
             selectedCampaignTypes,
-            selectedAffiliationStatuses ).subscribe(
+            selectedAffiliationStatuses,
+            selectedCountriesCodes ).subscribe(
             ( response: any ) => {
                 this.campaigns = response.content;
                 this.setCurrency();
@@ -147,6 +160,13 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         }
     }
 
-
-
+    setPublisherCountryCode(){
+        if ( this.isCountrySelectionEnabled ) {
+            this.countryService.getPublisherCountryCode().subscribe(
+                ( countryCode: string ) => {
+                    this.publisherCouturyCode = countryCode;
+                }
+            );
+        }
+    }
 }
