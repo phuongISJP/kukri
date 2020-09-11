@@ -44,9 +44,9 @@
         </div>
         <div class="row">
           <div class="form-group">
-              <label *ngIf="isCountrySelectionEnabled && publisherCouturyCode == globalCountryCode" class="col-md-1 control-label">{{"Country" | translate}}</label>
+              <label *ngIf="isCountrySelectionEnabled && publisherCountryCode == globalCountryCode" class="col-md-1 control-label">{{"Country" | translate}}</label>
               <div class="col-md-8 control-label">
-                <div *ngIf="isCountrySelectionEnabled && publisherCouturyCode == globalCountryCode" class="ui-checkbox ui-checkbox-success text-left">
+                <div *ngIf="isCountrySelectionEnabled && publisherCountryCode == globalCountryCode" class="ui-checkbox ui-checkbox-success text-left">
                   <label *ngFor="let countryCode of countryCodeTypes" class="ui-checkbox-inline">
                     <input type="checkbox" name="{{countryCode.name}}" [(ngModel)]="countryCode.value">
                     <span>{{countryNames[countryCode.name]}}</span>

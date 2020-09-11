@@ -43,7 +43,7 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
     affiliationStatusLocalization = affiliationStatusLocalization;
     campaignTab: any = campaignTab;
     isCountrySelectionEnabled = env.isCountrySelectionEnabled;
-    publisherCouturyCode: string = '';
+    publisherCountryCode: string = '';
     countryCodeTypes:Checkbox[] = [];
     countryNames = countryNames;
     globalCountryCode:string = countryCodes.singapore;
@@ -164,7 +164,7 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         if ( this.isCountrySelectionEnabled ) {
             this.countryService.getPublisherCountryCode().subscribe(
                 ( countryCode: string ) => {
-                    this.publisherCouturyCode = countryCode;
+                    this.publisherCountryCode = countryCode;
                 }
             );
         }

@@ -68,7 +68,7 @@ export class CampaignService {
             parameters.push( `affiliationStatuses=${affiliationStatuses}` );
         }
 
-        if ( selectedCountriesCodes && selectedCountriesCodes.length > 0 ) {
+        if ( selectedCountriesCodes.length > 0 ) {
             let countryCodes: string = this.checkboxNamesPipe.transform( selectedCountriesCodes, apiParamValueSeparator );
             parameters.push( `countryCodes=${countryCodes}` );
         }

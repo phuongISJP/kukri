@@ -235,7 +235,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         expect( underTest.showCampaign ).toHaveBeenCalledWith( campaignID, campaignName, campaignTab.details );
     } );
 
-    it( 'Method setPublisherCountryCode SHOULD set publisherCouturyCode WHEN isCountrySelectionEnabled is true', () => {
+    it( 'Method setPublisherCountryCode SHOULD set publisherCountryCode WHEN isCountrySelectionEnabled is true', () => {
         //given
         underTest.isCountrySelectionEnabled = true;
         const expectedCountryCode = "SG";
@@ -245,18 +245,18 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         underTest.setPublisherCountryCode();
 
         // then
-        expect( underTest.publisherCouturyCode ).toBe( expectedCountryCode );
+        expect( underTest.publisherCountryCode ).toBe( expectedCountryCode );
     } );
 
-    it( 'Method setPublisherCountryCode SHOULD not set publisherCouturyCode WHEN isCountrySelectionEnabled is false', () => {
+    it( 'Method setPublisherCountryCode SHOULD not set publisherCountryCode WHEN isCountrySelectionEnabled is false', () => {
         //given
-        underTest.publisherCouturyCode = "";
+        underTest.publisherCountryCode = "";
         underTest.isCountrySelectionEnabled = false;
 
         // when
         underTest.setPublisherCountryCode();
 
         // then
-        expect( underTest.publisherCouturyCode ).toBe( "" );
+        expect( underTest.publisherCountryCode ).toBe( "" );
     } );
 } );
