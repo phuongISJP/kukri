@@ -15,6 +15,8 @@ import {
     PermissionService
 } from "../../../shared/services/common";
 import { newLineHtml, Permissions } from "../../../shared/constants";
+import CPA_SALES = RewardTypeModule.CPA_SALES;
+import CPC = RewardTypeModule.CPC;
 
 export class CampaignSettingBaseComponent implements OnInit {
 
@@ -40,7 +42,10 @@ export class CampaignSettingBaseComponent implements OnInit {
     referralActionsApprovedPublisherReward: ReferralActionModel[] = [];
 
     campaignResultDetails: CampaignResultDetailModel[] = [];
-    availableCampaignResultForReferrer: CampaignResultDetailModel[] = [];
+
+    availableCampaignResultForReferrerForClick: CampaignResultDetailModel[] = [];
+    availableCampaignResultForReferrerForApprovedConversion: CampaignResultDetailModel[] = [];
+    availableCampaignResultForReferrerForApprovedPublisherReward: CampaignResultDetailModel[] = [];
 
     availableCampaignResultForRefereeForClick: CampaignResultDetailModel[] = [];
     availableCampaignResultForRefereeForApprovedConversion: CampaignResultDetailModel[] = [];
@@ -194,15 +199,18 @@ export class CampaignSettingBaseComponent implements OnInit {
     }
 
     setRefereeAvailableCampaignResult() {
-        this.availableCampaignResultForReferrer = this.campaignResultDetails;
-        this.availableCampaignResultForRefereeForApprovedPublisherReward = this.getCampaignResultDetailsExceptRewardType( this.campaignResultDetails, RewardTypeModule.CPC );
-        this.availableCampaignResultForRefereeForClick = this.getCampaignResultDetailsExceptRewardType( this.availableCampaignResultForRefereeForApprovedPublisherReward, RewardTypeModule.CPA_FIXED );
-        this.availableCampaignResultForRefereeForApprovedConversion = this.availableCampaignResultForRefereeForClick;
+        this.availableCampaignResultForReferrerForClick = this.getCampaignResultDetailsExceptRewardType( this.campaignResultDetails, CPC, CPA_SALES );
+        this.availableCampaignResultForReferrerForApprovedConversion = this.getCampaignResultDetailsExceptRewardType( this.campaignResultDetails, CPC, CPA_SALES );
+        this.availableCampaignResultForReferrerForApprovedPublisherReward = this.getCampaignResultDetailsExceptRewardType( this.campaignResultDetails, CPC );
+
+        this.availableCampaignResultForRefereeForClick = this.getCampaignResultDetailsExceptRewardType( this.campaignResultDetails, CPC, CPA_SALES );
+        this.availableCampaignResultForRefereeForApprovedConversion = this.getCampaignResultDetailsExceptRewardType( this.campaignResultDetails, CPC, CPA_SALES );
+        this.availableCampaignResultForRefereeForApprovedPublisherReward = this.getCampaignResultDetailsExceptRewardType( this.campaignResultDetails, CPC );
     }
 
-    getCampaignResultDetailsExceptRewardType( campaignResultDetails: CampaignResultDetailModel[], targetRewardType: string ): CampaignResultDetailModel[] {
+    getCampaignResultDetailsExceptRewardType( campaignResultDetails: CampaignResultDetailModel[], ...targetRewardType: string[] ): CampaignResultDetailModel[] {
         return campaignResultDetails.filter( ( resultDetail: CampaignResultDetailModel ) =>
-            resultDetail.rewardType != targetRewardType
+            targetRewardType.indexOf( resultDetail.rewardType ) == -1
         );
     }
 

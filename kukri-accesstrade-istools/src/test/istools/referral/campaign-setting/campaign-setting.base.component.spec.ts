@@ -88,6 +88,7 @@ describe( 'CampaignSettingBaseComponent test', () => {
         ( countryService: CountryService, route: ActivatedRoute, permissionService: PermissionService, campaignService: CampaignService, router: Router ) => {
             underTest = new CampaignSettingBaseComponent( countryService, campaignService, permissionService, router, route );
             underTest.referralCampaignSetting = new ReferralCampaignSettingModel();
+            underTest.campaignResultDetails = [];
             underTest.referralCampaignSetting.refereeActions = [
                 referralActionsClick,
                 referralActionsApprovedConversions,
@@ -97,6 +98,13 @@ describe( 'CampaignSettingBaseComponent test', () => {
             expectedReferralActionsClick = [referralActionsClick];
             expectedReferralActionsApprovedConversions = [referralActionsApprovedConversions];
             expectedReferralActionsApprovedPublisherReward = [referralActionsApprovedPublisherReward];
+
+            underTest.availableCampaignResultForRefereeForClick = [];
+            underTest.availableCampaignResultForRefereeForApprovedConversion  = [];
+            underTest.availableCampaignResultForReferrerForApprovedPublisherReward  = [];
+            underTest.availableCampaignResultForRefereeForClick  = [];
+            underTest.availableCampaignResultForRefereeForApprovedConversion  = [];
+            underTest.availableCampaignResultForRefereeForApprovedPublisherReward  = [];
         } ) );
 
     it( 'Method ngOnInit SHOULD call setReferralSetting method and set isPermittedToEdit true WHEN staff has permission', () => {
@@ -401,23 +409,29 @@ describe( 'CampaignSettingBaseComponent test', () => {
 
     it( 'Method setRefereeAvailableCampaignResult SHOULD set correct value for variable WHEN called ', () => {
         // given
-        underTest.campaignResultDetails = [new CampaignResultDetailModel( 'name', 1, 'rewardType' )];
-        let campaignResultDetailForPublisherReward: CampaignResultDetailModel[] = [new CampaignResultDetailModel( 'name for Publisher Reward', 1, 'rewardType' )];
-        let campaignResultDetailForClick: CampaignResultDetailModel[] = [new CampaignResultDetailModel( 'name for click', 1, 'rewardType' )];
+        underTest.campaignResultDetails = [
+            new CampaignResultDetailModel( 'click', 0, RewardTypeModule.CPC ),
+            new CampaignResultDetailModel( 'cpa_fixed', 1, RewardTypeModule.CPA_FIXED ),
+            new CampaignResultDetailModel( 'cpa_sales', 2, RewardTypeModule.CPA_SALES )
+        ];
+        let campaignResultDetailForPublisherReward: CampaignResultDetailModel[] = [
+            new CampaignResultDetailModel( 'cpa_fixed', 1, RewardTypeModule.CPA_FIXED ),
+            new CampaignResultDetailModel( 'cpa_sales', 2, RewardTypeModule.CPA_SALES ),
+        ];
+        let campaignResultDetailForClick: CampaignResultDetailModel[] = [
+            new CampaignResultDetailModel( 'cpa_fixed', 1, RewardTypeModule.CPA_FIXED )
+        ];
 
-        spyOn( underTest, 'getCampaignResultDetailsExceptRewardType' ).and.callFake( ( campaignResultDetails: CampaignResultDetailModel[], targetRewardType: string ) => {
-            if ( targetRewardType == RewardTypeModule.CPC ) {
-                return campaignResultDetailForPublisherReward;
-            } else if ( targetRewardType == RewardTypeModule.CPA_FIXED ) {
-                return campaignResultDetailForClick;
-            }
-        } );
+        spyOn( underTest, 'getCampaignResultDetailsExceptRewardType' ).and.callThrough();
 
         // when
         underTest.setRefereeAvailableCampaignResult();
 
         // then
-        expect( underTest.availableCampaignResultForReferrer ).toEqual( underTest.campaignResultDetails );
+        expect( campaignResultDetailForClick ).toEqual( underTest.availableCampaignResultForRefereeForClick );
+        expect( campaignResultDetailForClick ).toEqual( underTest.availableCampaignResultForRefereeForApprovedConversion );
+        expect( campaignResultDetailForPublisherReward ).toEqual( underTest.availableCampaignResultForReferrerForApprovedPublisherReward );
+
         expect( campaignResultDetailForPublisherReward ).toEqual( underTest.availableCampaignResultForRefereeForApprovedPublisherReward );
         expect( campaignResultDetailForClick ).toEqual( underTest.availableCampaignResultForRefereeForClick );
         expect( campaignResultDetailForClick ).toEqual( underTest.availableCampaignResultForRefereeForApprovedConversion );
