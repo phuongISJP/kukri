@@ -12,6 +12,10 @@ import { localStorageName } from '../../../shared/constants';
 export class CountryService {
     constructor( private apiService: ApiService ) { }
 
+    getCountries(): Observable<Country[]> {
+        return this.apiService.getDataAndExtractDataWithoutJwt( '/countries' );
+    }
+
     getActiveCountries(): Observable<Country[]> {
         return this.apiService.getDataAndExtractDataWithoutJwt( '/countries/active' );
     }

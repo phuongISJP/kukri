@@ -11,7 +11,9 @@ import {
     CheckboxFilterPipe,
     CategoryService,
     Checkbox,
+    Country,
     LocalStorageService,
+    PublisherAccountService,
     campaignTab
 } from '../../../../../app';
 
@@ -48,7 +50,7 @@ class MockTranslateService { };
 
 class MockCountryService {
     getCurrency(): Observable<String> { return null };
-    getPublisherCountryCode(): Observable<String> { return null };
+    getCountries(): Observable<Country[]> { return null };
 };
 
 class MockCategoryService {
@@ -62,6 +64,10 @@ class MockResponse {
     }
 };
 
+class MockPublisherAccountService {
+    isGlobalPublisher(): Observable<boolean> { return null };
+}
+
 describe( 'CampaignAdvancedSearchComponent Test', () => {
     let underTest: CampaignAdvancedSearchComponent;
     let mockActivatedRoute = new MockActivatedRoute();
@@ -73,6 +79,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
     const mockTranslateService = new MockTranslateService();
     const mockCountryService = new MockCountryService();
     const mockCategoryService = new MockCategoryService();
+    const mockPublisherAccountService = new MockPublisherAccountService();
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
 
     beforeEach(() => {
@@ -92,12 +99,13 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
                 { provide: TranslateService, useValue: mockTranslateService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: CategoryService, useValue: mockCategoryService },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService }
             ]
         } );
     } );
 
-    beforeEach( inject( [ActivatedRoute, CampaignTabService, CampaignService, SiteService, CheckboxService, CheckboxFilterPipe, TranslateService, CountryService, CategoryService],
+    beforeEach( inject( [ActivatedRoute, CampaignTabService, CampaignService, SiteService, CheckboxService, CheckboxFilterPipe, TranslateService, CountryService, CategoryService, PublisherAccountService],
         ( activatedRoute: ActivatedRoute,
             campaignTabService: CampaignTabService,
             campaignService: CampaignService,
@@ -107,8 +115,9 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
             translateService: TranslateService,
             countryService: CountryService,
             categoryService: CategoryService,
+            publisherAccountService: PublisherAccountService,
             localStorageService: LocalStorageService) => {
-            underTest = new CampaignAdvancedSearchComponent( activatedRoute, campaignTabService, campaignService, siteService, checkboxService, checkboxFilterPipe, translateService, countryService, categoryService , localStorageService);
+            underTest = new CampaignAdvancedSearchComponent( activatedRoute, campaignTabService, campaignService, siteService, checkboxService, checkboxFilterPipe, translateService, countryService, categoryService , publisherAccountService, localStorageService);
         } ) );
 
     it( 'Method search SHOULD search correct campaigns WHEN API call is successful', () => {
@@ -213,16 +222,17 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         expect( underTest.isFailed ).toBe( true );
     } );
 
-    it( 'Method ngOnInit SHOULD call correct methods WHEN not occurred error', () => {
+    it( 'Method ngOnInit SHOULD call correct methods WHEN not occurred error and isCountrySelectionEnabled is true', () => {
         //given
         underTest.campaignTab = campaignTab;
+        underTest.isCountrySelectionEnabled = true;
         const category = "category";
         const campaignID = 15;
         const campaignName = "Test campaign";
         const expectedStatuses: Checkbox[] = [];
         spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( category ) );
         spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( expectedStatuses );
-        spyOn( underTest, 'setPublisherCountryCode' ).and.stub();
+        spyOn( underTest, 'checkGlobalPublisher' ).and.stub();
         spyOn( underTest, 'search' ).and.stub();
         spyOn( underTest, 'showCampaign' ).and.stub();
 
@@ -230,33 +240,79 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.setPublisherCountryCode ).toHaveBeenCalled();
+        expect( underTest.checkGlobalPublisher ).toHaveBeenCalled();
         expect( underTest.search ).toHaveBeenCalled();
         expect( underTest.showCampaign ).toHaveBeenCalledWith( campaignID, campaignName, campaignTab.details );
     } );
 
-    it( 'Method setPublisherCountryCode SHOULD set publisherCountryCode WHEN isCountrySelectionEnabled is true', () => {
+    it( 'Method ngOnInit SHOULD call correct methods WHEN not occurred error and isCountrySelectionEnabled is false', () => {
         //given
-        underTest.isCountrySelectionEnabled = true;
-        const expectedCountryCode = "SG";
-        spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( expectedCountryCode ) );
+        underTest.campaignTab = campaignTab;
+        underTest.isCountrySelectionEnabled = false;
+        const category = "category";
+        const campaignID = 15;
+        const campaignName = "Test campaign";
+        const expectedStatuses: Checkbox[] = [];
+        spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( category ) );
+        spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( expectedStatuses );
+        spyOn( underTest, 'checkGlobalPublisher' ).and.stub();
+        spyOn( underTest, 'search' ).and.stub();
+        spyOn( underTest, 'showCampaign' ).and.stub();
 
         // when
-        underTest.setPublisherCountryCode();
+        underTest.ngOnInit();
 
         // then
-        expect( underTest.publisherCountryCode ).toBe( expectedCountryCode );
+        expect( underTest.checkGlobalPublisher ).not.toHaveBeenCalled();
+        expect( underTest.search ).toHaveBeenCalled();
+        expect( underTest.showCampaign ).toHaveBeenCalledWith( campaignID, campaignName, campaignTab.details );
     } );
 
-    it( 'Method setPublisherCountryCode SHOULD not set publisherCountryCode WHEN isCountrySelectionEnabled is false', () => {
+    it( 'Method checkGlobalPublisher SHOULD call setCountries WHEN isGlobalPublisher is true', () => {
         //given
-        underTest.publisherCountryCode = "";
-        underTest.isCountrySelectionEnabled = false;
+        underTest.isGlobalPublisher = false;
+        const expected = true;
+        spyOn( mockPublisherAccountService, 'isGlobalPublisher' ).and.returnValue( Observable.of( expected ) );
+        spyOn( underTest, 'setCountries' ).and.stub();
 
         // when
-        underTest.setPublisherCountryCode();
+        underTest.checkGlobalPublisher();
 
         // then
-        expect( underTest.publisherCountryCode ).toBe( "" );
+        expect( underTest.setCountries ).toHaveBeenCalled();
+        expect( underTest.isGlobalPublisher ).toBeTruthy();
+    } );
+
+    it( 'Method checkGlobalPublisher SHOULD call setCountries WHEN isGlobalPublisher is false', () => {
+        //given
+        underTest.isGlobalPublisher = true;
+        const expected = false;
+        spyOn( mockPublisherAccountService, 'isGlobalPublisher' ).and.returnValue( Observable.of( expected ) );
+        spyOn( underTest, 'setCountries' ).and.stub();
+
+        // when
+        underTest.checkGlobalPublisher();
+
+        // then
+        expect( underTest.setCountries ).not.toHaveBeenCalled();
+        expect( underTest.isGlobalPublisher ).toBeFalsy();
+    } );
+
+    it( 'Method setCountries SHOULD not set countryCodeTypes WHEN called', () => {
+        //given
+        const country1: Country = new Country( "SG", "Singapore" );
+        const country2: Country = new Country( "ID", "Indonesia" );
+        const country3: Country = new Country( "MY", "Malaysia" );
+        const expectedStatuses: Checkbox[] = [];
+        const expectedCountryCodes = ["SG", "ID", "MY"];
+        const expectedCountries: Country[] = [country1, country2, country3];
+        spyOn( mockCountryService, 'getCountries' ).and.returnValue( Observable.of( expectedCountries ) );
+        spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( expectedStatuses );
+
+        // when
+        underTest.setCountries();
+
+        // then
+        expect( mockCheckboxService.initCheckboxes ).toHaveBeenCalledWith( expectedCountryCodes );
     } );
 } );

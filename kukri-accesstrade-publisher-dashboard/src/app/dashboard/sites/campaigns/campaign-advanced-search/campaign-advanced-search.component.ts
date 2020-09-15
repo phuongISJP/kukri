@@ -1,17 +1,15 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ItemGroup, Checkbox, Item } from '../../../../shared/models';
+import { ItemGroup, Checkbox, Country } from '../../../../shared/models';
 import {
     campaignTab,
     hasCategoryChildren,
     campaignTypes,
+    countryNames,
     affiliationStatuses,
     affiliationStatus,
     affiliationStatusLocalization,
-    ResponseMessageAfterApplyCampaign,
-    countryNames,
-    countryCodeTypes,
-    countryCodes,
+    ResponseMessageAfterApplyCampaign
 } from '../../../../shared/constants';
 import {
     CampaignService,
@@ -20,6 +18,7 @@ import {
     CampaignTabService,
     CategoryService,
     CountryService,
+    PublisherAccountService,
     LocalStorageService
 } from '../../../../shared/services';
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
@@ -43,10 +42,9 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
     affiliationStatusLocalization = affiliationStatusLocalization;
     campaignTab: any = campaignTab;
     isCountrySelectionEnabled = env.isCountrySelectionEnabled;
-    publisherCountryCode: string = '';
-    countryCodeTypes:Checkbox[] = [];
+    countryCodes: Checkbox[] = [];
     countryNames = countryNames;
-    globalCountryCode:string = countryCodes.singapore;
+    isGlobalPublisher: boolean = false;
 
     constructor(
         protected route: ActivatedRoute,
@@ -58,15 +56,14 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         protected translate: TranslateService,
         protected countryService: CountryService,
         private categoryService: CategoryService,
+        private publisherAccountService: PublisherAccountService,
         protected localStorageService: LocalStorageService) {
         super( siteService, campaignService, campaignTabService, countryService, localStorageService);
     }
 
     ngOnInit() {
-        this.setPublisherCountryCode();
         this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes );
         this.affiliationStatuses = this.checkboxService.initCheckboxes( affiliationStatuses );
-        this.countryCodeTypes = this.checkboxService.initCheckboxes( countryCodeTypes );
 
         this.categoryService.getCategories().subscribe( categories => {
             this.categoryGroups = categories;
@@ -81,13 +78,17 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
                 this.showCampaign(campaignId, this.keyword, this.campaignTab.details);
             }
         });
+
+        if ( this.isCountrySelectionEnabled ) {
+            this.checkGlobalPublisher();
+        }
     }
 
     search() {
         this.isLoading = true;
         let selectedCampaignTypes: Checkbox[] = this.checkboxFilterPipe.transform( this.campaignTypes );
         let selectedAffiliationStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.affiliationStatuses );
-        let selectedCountriesCodes: Checkbox[] = this.checkboxFilterPipe.transform( this.countryCodeTypes );
+        let selectedCountriesCodes: Checkbox[] = this.checkboxFilterPipe.transform( this.countryCodes );
 
         this.campaignService.searchCampaigns(
             this.siteService.getCurrentSiteId(),
@@ -160,13 +161,23 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         }
     }
 
-    setPublisherCountryCode(){
-        if ( this.isCountrySelectionEnabled ) {
-            this.countryService.getPublisherCountryCode().subscribe(
-                ( countryCode: string ) => {
-                    this.publisherCountryCode = countryCode;
+    checkGlobalPublisher( ): void {
+        this.publisherAccountService.isGlobalPublisher().subscribe(
+            ( isGlobalPublisher: boolean ) => {
+                this.isGlobalPublisher = isGlobalPublisher;
+                if ( isGlobalPublisher ) {
+                    this.setCountries();
                 }
-            );
-        }
+            }
+        );
     }
+
+    setCountries() {
+        this.countryService.getCountries().subscribe(
+            ( countries: Country[] ) => {
+                this.countryCodes = this.checkboxService.initCheckboxes( countries.map( country => country.code ) );
+            }
+        )
+    }
+
 }

@@ -95,8 +95,6 @@ export module campaignStatus {
     export const running: string = 'RUNNING';
 };
 
-export const countryCodeTypes: string[] = [countryCodes.indonesia, countryCodes.malaysia, countryCodes.singapore, countryCodes.vietnam, countryCodes.thailand];
-
 export module countryNames{
     export const VN: string = 'Vietnam';
     export const TH: string = 'Thailand';
