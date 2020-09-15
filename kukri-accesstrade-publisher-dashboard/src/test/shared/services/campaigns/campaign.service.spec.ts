@@ -81,16 +81,24 @@ describe( 'CampaignService Test', () => {
         // given
         const siteId = 13;
         const keyword = "keyword";
-        const selectedCategories: ItemGroup[] = [new ItemGroup( 'test', 1 )];
-        const selectedCampaignTypes: Checkbox[] = [ new Checkbox( 'CPC', true ),
-                                                    new Checkbox( 'CPL', false ),
-                                                    new Checkbox( 'CPA', false ) ];
-        const selectedAffiliationStatuses: Checkbox[] = [ new Checkbox( 'Pending', true ),
-                                                        new Checkbox( 'Approved', true ),
-                                                        new Checkbox( 'Rejected', false ) ];
-        const selectedCountriesCodes: Checkbox[] = [ new Checkbox( 'SG', true ),
-                                                    new Checkbox( 'TH', true ),
-                                                    new Checkbox( 'VN', false ) ];
+        const selectedCategories: ItemGroup[] = [
+            new ItemGroup( 'test', 1 )
+        ];
+        const selectedCampaignTypes: Checkbox[] = [
+            new Checkbox( 'CPC', true ),
+            new Checkbox( 'CPL', false ),
+            new Checkbox( 'CPA', false )
+        ];
+        const selectedAffiliationStatuses: Checkbox[] = [
+            new Checkbox( 'Pending', true ),
+            new Checkbox( 'Approved', true ),
+            new Checkbox( 'Rejected', false )
+        ];
+        const selectedCountriesCodes: Checkbox[] = [
+            new Checkbox( 'SG', true ),
+            new Checkbox( 'TH', true ),
+            new Checkbox( 'VN', false )
+        ];
         const url: string = '/v1/campaigns?siteId=13&limit=1000&page=1&categories=1&campaignTypes=CPC||&affiliationStatuses=Pending|Approved|&countryCodes=SG|TH|&keyword=keyword';
         spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
         spyOn( mockApiService, 'getData' ).and.returnValue( of( true ) );
