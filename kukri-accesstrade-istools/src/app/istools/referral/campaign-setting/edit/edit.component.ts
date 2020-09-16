@@ -63,11 +63,12 @@ export class EditComponent extends CampaignSettingBaseComponent implements OnIni
         } );
     }
 
-    getSelectedResultId( id: number ) {
-        if ( id ) {
-            return this.campaignResultDetails.filter( resultId =>
+    getSelectedResultId( id: number ): CampaignResultDetailModel {
+        if ( isNumeric( id ) ) {
+            const selectedResultId: CampaignResultDetailModel = this.campaignResultDetails.filter( resultId =>
                 resultId.id === id
             )[0];
+            return selectedResultId ? selectedResultId : null;
         } else {
             return null;
         }

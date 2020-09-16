@@ -100,11 +100,11 @@ describe( 'CampaignSettingBaseComponent test', () => {
             expectedReferralActionsApprovedPublisherReward = [referralActionsApprovedPublisherReward];
 
             underTest.availableCampaignResultForRefereeForClick = [];
-            underTest.availableCampaignResultForRefereeForApprovedConversion  = [];
-            underTest.availableCampaignResultForReferrerForApprovedPublisherReward  = [];
-            underTest.availableCampaignResultForRefereeForClick  = [];
-            underTest.availableCampaignResultForRefereeForApprovedConversion  = [];
-            underTest.availableCampaignResultForRefereeForApprovedPublisherReward  = [];
+            underTest.availableCampaignResultForRefereeForApprovedConversion = [];
+            underTest.availableCampaignResultForReferrerForApprovedPublisherReward = [];
+            underTest.availableCampaignResultForRefereeForClick = [];
+            underTest.availableCampaignResultForRefereeForApprovedConversion = [];
+            underTest.availableCampaignResultForRefereeForApprovedPublisherReward = [];
         } ) );
 
     it( 'Method ngOnInit SHOULD call setReferralSetting method and set isPermittedToEdit true WHEN staff has permission', () => {
@@ -207,6 +207,7 @@ describe( 'CampaignSettingBaseComponent test', () => {
         let campaignResultDetail: CampaignResultDetailModel = new CampaignResultDetailModel( 'name', 1, 'rewardType' );
         const expectedCampaignResultDetails: CampaignResultDetailModel[] = [campaignResultDetail];
         spyOn( mockCampaignService, 'getResultIds' ).and.returnValue( of( expectedCampaignResultDetails ) );
+        spyOn( underTest, 'addEmptyOptionToResultIds' ).and.stub();
         spyOn( underTest, 'setNameAsIdForCampaignDetails' ).and.stub();
         spyOn( underTest, 'setRefereeAvailableCampaignResult' ).and.stub();
 
@@ -215,6 +216,7 @@ describe( 'CampaignSettingBaseComponent test', () => {
 
         // then
         expect( expectedCampaignResultDetails ).toEqual( underTest.campaignResultDetails );
+        expect( underTest.addEmptyOptionToResultIds ).toHaveBeenCalled();
         expect( underTest.setRefereeAvailableCampaignResult ).toHaveBeenCalled();
         expect( underTest.setNameAsIdForCampaignDetails ).toHaveBeenCalled();
     } );
@@ -223,6 +225,7 @@ describe( 'CampaignSettingBaseComponent test', () => {
         // given
         underTest.campaignResultDetails = null;
         spyOn( mockCampaignService, 'getResultIds' ).and.returnValue( throwError( errorResponse ) );
+        spyOn( underTest, 'addEmptyOptionToResultIds' ).and.stub();
         spyOn( underTest, 'setNameAsIdForCampaignDetails' ).and.stub();
         spyOn( underTest, 'setRefereeAvailableCampaignResult' ).and.stub();
         spyOn( underTest, 'setErrorLogMessage' ).and.stub();
@@ -232,6 +235,7 @@ describe( 'CampaignSettingBaseComponent test', () => {
 
         // then
         expect( underTest.campaignResultDetails ).toBeNull();
+        expect( underTest.addEmptyOptionToResultIds ).not.toHaveBeenCalled();
         expect( underTest.setRefereeAvailableCampaignResult ).not.toHaveBeenCalled();
         expect( underTest.setNameAsIdForCampaignDetails ).not.toHaveBeenCalled();
         expect( underTest.setErrorLogMessage ).toHaveBeenCalledWith( "Failed to get result Ids " + '<br><br>' + expectedErrorMessage );

@@ -99,6 +99,7 @@ export class CampaignSettingBaseComponent implements OnInit {
                 resultIds => {
                     this.campaignResultDetails = resultIds;
                     this.setNameAsIdForCampaignDetails();
+                    this.addEmptyOptionToResultIds();
                     this.setRefereeAvailableCampaignResult();
                 },
                 ( error: HttpErrorResponse ) => {
@@ -214,7 +215,12 @@ export class CampaignSettingBaseComponent implements OnInit {
         );
     }
 
-    setNameAsIdForCampaignDetails() {
+    addEmptyOptionToResultIds(): void {
+        const emptyOption: CampaignResultDetailModel = new CampaignResultDetailModel( "-", 0, null );
+        this.campaignResultDetails.unshift( emptyOption )
+    }
+
+    setNameAsIdForCampaignDetails(): void {
         this.campaignResultDetails.forEach( ( resultDetail: CampaignResultDetailModel ) => {
             resultDetail.name = resultDetail.id.toString();
         } );
