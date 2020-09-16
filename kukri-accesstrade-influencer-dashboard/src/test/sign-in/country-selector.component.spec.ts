@@ -4,7 +4,6 @@ import { async, ComponentFixture, TestBed, inject } from '@angular/core/testing'
 import { CountrySelectorComponent } from '../../app/sign-in/country-selector/country-selector.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Country } from 'src/app/shared';
-import { Observable } from 'rxjs';
 
 export class MockRouter {
     navigate(): void { }

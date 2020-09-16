@@ -1,5 +1,4 @@
-import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { showCountryNameByCountryCode } from './../shared/constants/common';
+import { MatDialog } from '@angular/material/dialog';
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { AuthService, SocialUser, GoogleLoginProvider } from 'angularx-social-login';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -42,7 +41,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
     countries: Country[] = [];
     selectedCountryCode: string;
     selectedCountry: string;
-    shouldShowCountrySelect = true;
+    shouldShowCountrySelection = false;
     constructor( private authService: AuthService,
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
@@ -63,12 +62,11 @@ export class SignInComponent extends BaseComponent implements OnInit {
                 this.countries = countries;
                 this.setCountryCodeByParameter();
                 this.setShouldShowCountrySelect();
-            },
-            error => { }
+            }
         );
     }
 
-    saveCountryCode(selectedCountryCode: string) {
+    saveCountryCode( selectedCountryCode: string ) {
         localStorage.setItem( localStorageName.countryCode, selectedCountryCode );
         this.jwtService.setTimestampApiPath( selectedCountryCode );
     }
@@ -182,8 +180,8 @@ export class SignInComponent extends BaseComponent implements OnInit {
             if ( param.country ) {
                 const countryCodeParameter = param.country.toUpperCase();
                 this.selectedCountryCode = this.countries
-                    .filter( country => country.code === countryCodeParameter )
-                    .map( country => country.code )[0];
+                    .map( country => country.code)
+                    .find( countryCode => countryCode === countryCodeParameter );
             }
             this.setDefaultCountryCode();
             this.saveCountryCode( this.selectedCountryCode );
@@ -200,7 +198,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
     }
 
     private setCountryNameByCountryCode(selectedCountryCode: string) {
-        this.selectedCountry = showCountryNameByCountryCode.find( item => item.name === selectedCountryCode ).value;
+        this.selectedCountry = this.countries.find(countryCode => countryCode.code === selectedCountryCode).name;
     }
 
     private setDefaultCountryCode() {
@@ -210,8 +208,9 @@ export class SignInComponent extends BaseComponent implements OnInit {
     }
 
     private setShouldShowCountrySelect() {
-        if ( this.countries.length <= 1 ) {
-            this.shouldShowCountrySelect = false;
+        if ( this.countries.length > 1 ) {
+            this.shouldShowCountrySelection = true;
+            console.log(this.shouldShowCountrySelection);
         }
     }
 }

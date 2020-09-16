@@ -17,14 +17,6 @@ export const defaultLanguageByCountryCode: Item<string>[] = [
     { name: "my", value: "en" }
 ];
 
-export const showCountryNameByCountryCode: Item<string>[] = [
-    { name: "VN", value: "VIETNAM" },
-    { name: "TH", value: "THAILAND" },
-    { name: "ID", value: "INDONESIA" },
-    { name: "SG", value: "SINGAPORE" },
-    { name: "MY", value: "MALAYSIA" }
-];
-
 export const languageCodeSeparator: string = '-';
 
 export module countryCodes {
