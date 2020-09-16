@@ -140,7 +140,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
 
         // then
         expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalled();
-        expect( mockCampaignService.searchCampaigns ).toHaveBeenCalledWith( expectedSiteID, underTest.keyword, underTest.selectedCategories, expectedStatuses, expectedStatuses, expectedStatuses );
+        expect( mockCampaignService.searchCampaigns ).toHaveBeenCalledWith( expectedSiteID, underTest.keyword, underTest.isGlobalPublisher, underTest.selectedCategories, expectedStatuses, expectedStatuses, expectedStatuses );
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( underTest.campaigns ).not.toBeNull();
         expect( underTest.campaigns ).toBe( campaigns );
@@ -165,7 +165,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
 
         // then
         expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalled();
-        expect( mockCampaignService.searchCampaigns ).toHaveBeenCalledWith( expectedSiteID, underTest.keyword, underTest.selectedCategories, expectedStatuses, expectedStatuses, expectedStatuses );
+        expect( mockCampaignService.searchCampaigns ).toHaveBeenCalledWith( expectedSiteID, underTest.keyword, underTest.isGlobalPublisher, underTest.selectedCategories, expectedStatuses, expectedStatuses, expectedStatuses );
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
@@ -190,7 +190,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
 
         // then
         expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalled();
-        expect( mockCampaignService.searchCampaigns ).toHaveBeenCalledWith( expectedSiteID, underTest.keyword, underTest.selectedCategories, expectedStatuses, expectedStatuses, expectedStatuses );
+        expect( mockCampaignService.searchCampaigns ).toHaveBeenCalledWith( expectedSiteID, underTest.keyword, underTest.isGlobalPublisher, underTest.selectedCategories, expectedStatuses, expectedStatuses, expectedStatuses );
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
@@ -215,7 +215,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
 
         // then
         expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalled();
-        expect( mockCampaignService.searchCampaigns ).toHaveBeenCalledWith( expectedSiteID, underTest.keyword, underTest.selectedCategories, expectedStatuses, expectedStatuses, expectedStatuses );
+        expect( mockCampaignService.searchCampaigns ).toHaveBeenCalledWith( expectedSiteID, underTest.keyword, underTest.isGlobalPublisher, underTest.selectedCategories, expectedStatuses, expectedStatuses, expectedStatuses );
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
