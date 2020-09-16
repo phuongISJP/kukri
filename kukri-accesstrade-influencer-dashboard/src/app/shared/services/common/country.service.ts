@@ -22,6 +22,10 @@ export class CountryService {
         return this.apiService.getDataAndExtractDataWithoutJwt( '/countries/active' );
     }
 
+    getActiveInfluencerCountries(): Observable<Country[]> {
+        return this.apiService.getDataAndExtractDataWithoutJwt( '/countries/influencer/active' );
+    }
+
     getPermittedCountries(): Observable<Country[]> {
         return this.apiService.getData( '/v1/countries/permitted' );
     }

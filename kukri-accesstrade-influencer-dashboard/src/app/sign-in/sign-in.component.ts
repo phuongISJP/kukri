@@ -1,3 +1,5 @@
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
+import { showCountryNameByCountryCode } from './../shared/constants/common';
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { AuthService, SocialUser, GoogleLoginProvider } from 'angularx-social-login';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -11,9 +13,10 @@ import {
     aes256IV,
     aes256Key
 } from '../shared/constants';
-import { InfluencerUser, Site } from '../shared/models';
-import { AuthService as AccessTradeAuthService, JwtService, SiteService, CryptoService } from '../shared/services';
+import { InfluencerUser, Site, Country } from '../shared/models';
+import { AuthService as AccessTradeAuthService, JwtService, SiteService, CryptoService, CountryService } from '../shared/services';
 import { take } from 'rxjs/operators';
+import { CountrySelectorComponent } from './country-selector/country-selector.component';
 
 @Component( {
     selector: 'app-login',
@@ -36,24 +39,38 @@ export class SignInComponent extends BaseComponent implements OnInit {
         items: 1,
         dots: false
     };
+    countries: Country[] = [];
+    selectedCountryCode: string;
+    selectedCountry: string;
+    shouldShowCountrySelect = true;
     constructor( private authService: AuthService,
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
         private router: Router,
         private siteService: SiteService,
         private route: ActivatedRoute,
-        private cryptoService: CryptoService) {
+        private cryptoService: CryptoService,
+        private countryService: CountryService,
+        private dialog: MatDialog) {
         super();
     }
 
     ngOnInit() {
         this.signOut();
-        this.saveCountryCode();
+
+        this.countryService.getActiveInfluencerCountries().subscribe(
+            ( countries: Country[] ) => {
+                this.countries = countries;
+                this.setCountryCodeByParameter();
+                this.setShouldShowCountrySelect();
+            },
+            error => { }
+        );
     }
 
-    saveCountryCode() {
-        localStorage.setItem( localStorageName.countryCode, countryCodes.malaysia );
-        this.jwtService.setTimestampApiPath( countryCodes.malaysia );
+    saveCountryCode(selectedCountryCode: string) {
+        localStorage.setItem( localStorageName.countryCode, selectedCountryCode );
+        this.jwtService.setTimestampApiPath( selectedCountryCode );
     }
 
     signIn(){
@@ -115,11 +132,11 @@ export class SignInComponent extends BaseComponent implements OnInit {
     }
 
     get termsOfServiceUrl(): string {
-        return `${documentUrl}tos/ACCESSTRADE_${this.countryCode}_TOS_FOR_PUBLISHER.pdf`;
+        return `${documentUrl}tos/ACCESSTRADE_${this.selectedCountryCode}_TOS_FOR_PUBLISHER.pdf`;
     }
 
     get privacyPolicyUrl(): string {
-        return `${documentUrl}pp/ACCESSTRADE_${this.countryCode}_PRIVACY_POLICY.pdf`;
+        return `${documentUrl}pp/ACCESSTRADE_${this.selectedCountryCode}_PRIVACY_POLICY.pdf`;
     }
 
     setCurrentSite( doNext ) {
@@ -158,5 +175,43 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     getParameter( parameterName: string ): string {
         return this.route.snapshot.queryParams[parameterName];
+    }
+
+    setCountryCodeByParameter() {
+        this.route.queryParams.subscribe( param => {
+            if ( param.country ) {
+                const countryCodeParameter = param.country.toUpperCase();
+                this.selectedCountryCode = this.countries
+                    .filter( country => country.code === countryCodeParameter )
+                    .map( country => country.code )[0];
+            }
+            this.setDefaultCountryCode();
+            this.saveCountryCode( this.selectedCountryCode );
+        } );
+        this.setCountryNameByCountryCode( this.selectedCountryCode );
+    }
+
+    openDialog() {
+        this.dialog.open( CountrySelectorComponent, {
+            width: '350px',
+            hasBackdrop: true,
+            data: this.countries
+        } ).afterClosed().subscribe( result => this.setCountryNameByCountryCode( result.data ) );
+    }
+
+    private setCountryNameByCountryCode(selectedCountryCode: string) {
+        this.selectedCountry = showCountryNameByCountryCode.find( item => item.name === selectedCountryCode ).value;
+    }
+
+    private setDefaultCountryCode() {
+        if ( !this.selectedCountryCode ) {
+            this.selectedCountryCode = countryCodes.malaysia;
+        }
+    }
+
+    private setShouldShowCountrySelect() {
+        if ( this.countries.length <= 1 ) {
+            this.shouldShowCountrySelect = false;
+        }
     }
 }

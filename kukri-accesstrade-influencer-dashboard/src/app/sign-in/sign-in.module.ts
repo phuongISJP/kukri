@@ -7,6 +7,8 @@ import { BaseModule } from '../shared/modules';
 import { AuthServiceConfig, SocialLoginModule, } from 'angularx-social-login';
 import { RouterModule } from '@angular/router';
 import { provideConfig } from '../shared/constants/';
+import { CountrySelectorComponent } from './country-selector/country-selector.component';
+import {MatDialogModule, MAT_DIALOG_DEFAULT_OPTIONS} from '@angular/material/dialog';
 
 @NgModule( {
     imports: [
@@ -14,15 +16,23 @@ import { provideConfig } from '../shared/constants/';
         CarouselModule,
         NgbModule,
         RouterModule,
-        SocialLoginModule
+        SocialLoginModule,
+        MatDialogModule
     ],
     providers: [
         {
             provide: AuthServiceConfig,
             useFactory: provideConfig
         },
+        {
+            provide: MAT_DIALOG_DEFAULT_OPTIONS,
+            useValue: { hasBackdrop: false }
+        }
     ],
-    declarations: [SignInComponent],
+    declarations: [SignInComponent, CountrySelectorComponent],
+    entryComponents: [
+        CountrySelectorComponent
+    ],
     exports: [SignInComponent]
 })
 

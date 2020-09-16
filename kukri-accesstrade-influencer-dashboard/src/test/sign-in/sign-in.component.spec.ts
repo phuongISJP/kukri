@@ -1,3 +1,4 @@
+import { MatDialog } from '@angular/material/dialog';
 import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
 import { SignInComponent } from '../../app/sign-in/sign-in.component';
 import { Router, ActivatedRoute, Params } from '@angular/router';
@@ -11,7 +12,9 @@ import {
     Site,
     countryCodes,
     localStorageName,
-    CryptoService
+    CryptoService,
+    CountryService,
+    Country
 } from '../../app/shared';
 import { Observable, of } from 'rxjs';
 
@@ -54,6 +57,8 @@ class MockSiteService {
 }
 
 class MockActivatedRoute {
+    queryParams = {
+    }
 }
 
 class MockCryptoService {
@@ -62,6 +67,11 @@ class MockCryptoService {
     }
 }
 
+class MockCountryService {
+    getActiveInfluencerCountries(): Observable<Country[]> {
+        return null;
+    }
+}
 describe('SignInComponent Test', () => {
     let underTest: SignInComponent;
     let mockRouter: MockRouter;
@@ -69,10 +79,15 @@ describe('SignInComponent Test', () => {
     const mockAuthService: MockAuthService = new MockAuthService();
     const mockAccessTradeAuthService: MockAccessTradeAuthService = new MockAccessTradeAuthService();
     const mockJwtService: MockJwtService = new MockJwtService();
-    const mockSiteService= new MockSiteService();
+    const mockSiteService = new MockSiteService();
     const mockCryptoService = new MockCryptoService();
+    const mockCountryService = new MockCountryService();
     const defaultPhotoUrl = 'assets/images/welcome.png';
     const referralId = 15;
+    const country1: Country = new Country( 'SG', 'Singapore' );
+    const country2: Country = new Country( 'ID', 'Indonesia' );
+    const country3: Country = new Country( 'MY', 'Malaysia' );
+    const activeCountries: Country[] = [country1, country2, country3];
 
     beforeEach(() => {
         mockRouter = {
@@ -86,28 +101,31 @@ describe('SignInComponent Test', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
-                { provide: CryptoService, useValue: mockCryptoService }
+                { provide: CryptoService, useValue: mockCryptoService },
+                { provide: CountryService, useValue: mockCountryService }
             ]
         });
     });
 
-    beforeEach( inject( [AuthService, AccessTradeAuthService, JwtService, Router, SiteService, ActivatedRoute, CryptoService],
+    beforeEach( inject( [AuthService, AccessTradeAuthService, JwtService, Router, SiteService, ActivatedRoute, CryptoService, CountryService],
         ( authService: AuthService, accessTradeAuthService: AccessTradeAuthService,
-            jwtService: JwtService, router: Router, siteService: SiteService, route: ActivatedRoute, cryptoService: CryptoService ) => {
-            underTest = new SignInComponent( authService, accessTradeAuthService, jwtService, router, siteService, route, cryptoService );
+            jwtService: JwtService, router: Router, siteService: SiteService, route: ActivatedRoute, cryptoService: CryptoService, countryService: CountryService, dialog: MatDialog ) => {
+            underTest = new SignInComponent( authService, accessTradeAuthService, jwtService, router, siteService, route, cryptoService, countryService, dialog );
         }) );
 
     it( 'Method ngOnInit SHOULD call signOut method WHEN called', () => {
         // given
+        const activeCountriesObservable: Observable<Country[]> = Observable.of( activeCountries );
         spyOn( underTest, 'signOut' ).and.stub();
-        spyOn( underTest, 'saveCountryCode' ).and.stub();
-
+        spyOn( mockCountryService, 'getActiveInfluencerCountries' ).and.returnValue( activeCountriesObservable );
+        spyOn( underTest, 'setCountryCodeByParameter' ).and.stub();
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.signOut ).toHaveBeenCalled();
-        expect( underTest.saveCountryCode ).toHaveBeenCalled();
+        expect( mockCountryService.getActiveInfluencerCountries ).toHaveBeenCalled();
+        expect( underTest.setCountryCodeByParameter ).toHaveBeenCalled();
     } );
 
     it( 'Method signIn SHOULD call with google base information and move page WHEN google and accesstrade singIn success', fakeAsync(() => {
@@ -265,6 +283,9 @@ describe('SignInComponent Test', () => {
     });
 
     it( 'Method termsOfServiceUrl SHOULD return correct URL WHEN called', () => {
+        //given
+        underTest.selectedCountryCode = 'MY';
+
         // when
         const actual = underTest.termsOfServiceUrl;
 
@@ -274,7 +295,7 @@ describe('SignInComponent Test', () => {
 
     it( 'Method privacyPolicyUrl SHOULD return correct URL WHEN called', () => {
         //given 
-        underTest.countryCode = 'MY';
+        underTest.selectedCountryCode = 'MY';
 
         // when
         const actual = underTest.privacyPolicyUrl;
@@ -359,11 +380,11 @@ describe('SignInComponent Test', () => {
         spyOn( mockJwtService, 'setTimestampApiPath' ).and.stub();
 
         // when
-        underTest.saveCountryCode();
+        underTest.saveCountryCode('ID');
 
         // then
         expect( mockJwtService.setTimestampApiPath ).toHaveBeenCalled();
-        expect( localStorage.getItem( localStorageName.countryCode ) ).toBe( countryCodes.malaysia );
+        expect( localStorage.getItem( localStorageName.countryCode ) ).toBe( 'ID' );
     });
 
     it( 'Method getMiddleNameFromName SHOULD return middle name WHEN middle name exist', () => {
@@ -430,6 +451,21 @@ describe('SignInComponent Test', () => {
 
         // then
         expect( actual ).toBeNull();
+    } );
+
+    it( 'Method setCountryCodeByParameter SHOULD  work correctly  WHEN called', () => {
+        //given
+        const countryCodeParameter = 'SG';
+        underTest.countries = activeCountries;
+        underTest.selectedCountryCode = '';
+        mockActivatedRoute.queryParams = Observable.of( { country: countryCodeParameter } );
+        spyOn( underTest, 'saveCountryCode' ).and.stub();
+
+        //when
+        underTest.setCountryCodeByParameter();
+
+        //then
+        expect( underTest.selectedCountryCode ).toEqual( countryCodeParameter );
     } );
 
     afterEach(() => {
