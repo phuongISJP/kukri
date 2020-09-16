@@ -28,7 +28,7 @@ import { isNumeric } from 'rxjs/internal-compatibility';
         '../../../node_modules/bootstrap-social/assets/css/font-awesome.css'
     ],
     encapsulation: ViewEncapsulation.None,
-})
+} )
 
 export class SignInComponent extends BaseComponent implements OnInit {
     socialUser: SocialUser;
@@ -52,18 +52,18 @@ export class SignInComponent extends BaseComponent implements OnInit {
         private route: ActivatedRoute,
         private cryptoService: CryptoService,
         private countryService: CountryService,
-        private dialog: MatDialog) {
+        private dialog: MatDialog ) {
         super();
     }
 
     ngOnInit() {
         this.signOut();
 
-        this.countryService.getActiveInfluencerCountries().subscribe(
+        this.countryService.getActiveCountriesForInfluencer().subscribe(
             ( countries: Country[] ) => {
                 this.countries = countries;
                 this.setCountryCodeByParameter();
-                this.setShouldShowCountrySelect();
+                this.setShouldShowCountrySelection();
             }
         );
     }
@@ -73,9 +73,9 @@ export class SignInComponent extends BaseComponent implements OnInit {
         this.jwtService.setTimestampApiPath( selectedCountryCode );
     }
 
-    signIn(){
+    signIn() {
         this.showLoader();
-        this.authService.signIn( GoogleLoginProvider.PROVIDER_ID ).then((socialUser: SocialUser) => {
+        this.authService.signIn( GoogleLoginProvider.PROVIDER_ID ).then(( socialUser: SocialUser ) => {
             this.socialUser = socialUser;
             this.isLoggedIn = ( this.socialUser != null );
             if ( this.isLoggedIn ) {
@@ -94,25 +94,25 @@ export class SignInComponent extends BaseComponent implements OnInit {
             } else {
                 this.hideLoader();
             }
-        }).catch(
+        } ).catch(
             error => {
                 console.log( 'Error occurs while logging in: ' + error );
                 this.hideLoader();
             }
-        );
+            );
     }
 
     signOut() {
         this.showLoader();
         this.isLoggedIn = false;
         this.socialUser = new SocialUser;
-        this.authService.authState.pipe(take(1)).subscribe((socialUser: SocialUser) => {
+        this.authService.authState.pipe( take( 1 ) ).subscribe(( socialUser: SocialUser ) => {
             if ( socialUser != null ) {
-                this.authService.signOut().then(() => this.hideLoader());
+                this.authService.signOut().then(() => this.hideLoader() );
             } else {
                 this.hideLoader();
             }
-        });
+        } );
         this.accessTradeAuthService.signOut();
     }
 
@@ -128,7 +128,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
         influencerUser.email = this.socialUser.email;
         influencerUser.profilePictureUrl = this.socialUser.photoUrl;
         influencerUser.referralId = this.getReferralId();
-        influencerUser.agencyId = this.getParameter(agencyIdParam);
+        influencerUser.agencyId = this.getParameter( agencyIdParam );
         return influencerUser;
     }
 
@@ -162,8 +162,8 @@ export class SignInComponent extends BaseComponent implements OnInit {
     getReferralId(): number {
         try {
             const decryptedReferralId = this.cryptoService.decryptAES256(
-                    this.getParameter('referral_id'), aes256Key, aes256IV )
-                    .match( /\d/g ).join( "" );
+                this.getParameter( 'referral_id' ), aes256Key, aes256IV )
+                .match( /\d/g ).join( "" );
             const referralId: number = Number( decryptedReferralId );
             if ( !isNaN( referralId ) && referralId > 0 ) {
                 return referralId;
@@ -183,7 +183,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
             if ( param.country ) {
                 const countryCodeParameter = param.country.toUpperCase();
                 this.selectedCountryCode = this.countries
-                    .map( country => country.code)
+                    .map( country => country.code )
                     .find( countryCode => countryCode === countryCodeParameter );
             }
             this.setDefaultCountryCode();
@@ -204,16 +204,19 @@ export class SignInComponent extends BaseComponent implements OnInit {
         this.selectedCountry = this.countries.find( countryCode => countryCode.code === selectedCountryCode ).name;
     }
 
-    private setDefaultCountryCode() {
+    setDefaultCountryCode() {
         if ( !this.selectedCountryCode ) {
-            this.selectedCountryCode = countryCodes.malaysia;
+            if ( !this.countries.find( country => country.code === countryCodes.malaysia ) ) {
+                this.selectedCountryCode = this.countries[0].code;
+            } else {
+                this.selectedCountryCode = countryCodes.malaysia;
+            }
         }
     }
 
-    private setShouldShowCountrySelect() {
+    private setShouldShowCountrySelection() {
         if ( this.countries.length > 1 ) {
             this.shouldShowCountrySelection = true;
-            console.log(this.shouldShowCountrySelection);
         }
     }
 }

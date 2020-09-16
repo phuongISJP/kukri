@@ -33,8 +33,9 @@
                 </ng-template> </ng-container> </owl-carousel-o>
               </div>
             </div>
-            <div *ngIf="shouldShowCountrySelection === true">
-              <button mat-button (click)="openDialog()" class="btn btn-block text-muted">
+            <div *ngIf="shouldShowCountrySelection">
+              <button mat-button (click)="openDialog()"
+                class="btn btn-block text-muted">
                 <img src="assets/images/map.png" class="img-logo" alt="">
                 {{selectedCountry}}
               </button>
@@ -45,7 +46,7 @@
               <div>
                 <div class="login-button">
                   <button type="button" (click)="signIn()"
-                    *ngIf="isLoggedIn===false"
+                    *ngIf="!isLoggedIn"
                     class="btn btn-block btn-social btn-lg btn-sign-in">
                     <img src="assets/images/g-normal.png"
                       class="img-logo" alt=""> Sign in with Google

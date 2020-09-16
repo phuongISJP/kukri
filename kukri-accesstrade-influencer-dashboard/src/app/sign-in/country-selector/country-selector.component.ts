@@ -8,14 +8,11 @@ import { Country } from 'src/app/shared/models';
     templateUrl: './country-selector.component.html',
     styleUrls: ['./country-selector.component.css']
 } )
-export class CountrySelectorComponent implements OnInit {
+export class CountrySelectorComponent {
 
     selectedCountryCode = 'MY';
     constructor( @Inject( MAT_DIALOG_DATA ) private countries: Country[], private router: Router, private activateRoute: ActivatedRoute,
         private dialogRef: MatDialogRef<CountrySelectorComponent> ) { }
-
-    ngOnInit() {
-    }
 
     chooseCountry( countryCode: string ) {
         this.router.navigate( [], {
