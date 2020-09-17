@@ -286,7 +286,7 @@ describe( 'SignInComponent Test', () => {
 
     it( 'Method termsOfServiceUrl SHOULD return correct URL WHEN called', () => {
         //given
-        underTest.selectedCountryCode = 'MY';
+        underTest.selectedCountry.code = 'MY';
 
         // when
         const actual = underTest.termsOfServiceUrl;
@@ -297,7 +297,7 @@ describe( 'SignInComponent Test', () => {
 
     it( 'Method privacyPolicyUrl SHOULD return correct URL WHEN called', () => {
         //given 
-        underTest.selectedCountryCode = 'MY';
+        underTest.selectedCountry.code = 'MY';
 
         // when
         const actual = underTest.privacyPolicyUrl;
@@ -459,7 +459,7 @@ describe( 'SignInComponent Test', () => {
         //given
         const countryCodeParameter = 'SG';
         underTest.countries = activeCountries;
-        underTest.selectedCountryCode = '';
+        underTest.selectedCountry.code = '';
         mockActivatedRoute.queryParams = Observable.of( { country: countryCodeParameter } );
         spyOn( underTest, 'saveCountryCode' ).and.stub();
 
@@ -467,32 +467,44 @@ describe( 'SignInComponent Test', () => {
         underTest.setCountryCodeByParameter();
 
         //then
-        expect( underTest.selectedCountryCode ).toEqual( countryCodeParameter );
+        expect( underTest.selectedCountry.code ).toEqual( countryCodeParameter );
     } );
 
     it( 'Method setDefaultCountryCode SHOULD  first country code  WHEN MY is not enabled', () => {
         //given
         const activeCountriesNotHaveMY: Country[] = [country1, country2];
         underTest.countries = activeCountriesNotHaveMY;
-        underTest.selectedCountryCode = '';
+        underTest.selectedCountry.code = '';
 
         //when
         underTest.setDefaultCountryCode();
 
         //then
-        expect( underTest.selectedCountryCode ).toEqual( country1.code );
+        expect( underTest.selectedCountry.code ).toEqual( country1.code );
     } );
 
-    it( 'Method setDefaultCountryCode SHOULD  first country code  WHEN MY is enabled', () => {
+    it( 'Method setDefaultCountryCode SHOULD  return return default country  WHEN MY is enabled', () => {
         //given
         underTest.countries = activeCountries;
-        underTest.selectedCountryCode = '';
+        underTest.selectedCountry.code = '';
 
         //when
         underTest.setDefaultCountryCode();
 
         //then
-        expect( underTest.selectedCountryCode ).toEqual( countryCodes.malaysia );
+        expect( underTest.selectedCountry.code ).toEqual( countryCodes.malaysia );
+    } );
+
+    it( 'Method setDefaultCountryCode SHOULD  return default country code  WHEN no countries are enabled', () => {
+        //given
+        underTest.countries = [];
+        underTest.selectedCountry.code = '';
+
+        //when
+        underTest.setDefaultCountryCode();
+
+        //then
+        expect( underTest.selectedCountry.code ).toEqual( countryCodes.malaysia );
     } );
 
     afterEach(() => {

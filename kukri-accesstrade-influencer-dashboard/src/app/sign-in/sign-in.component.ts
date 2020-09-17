@@ -41,8 +41,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
         dots: false
     };
     countries: Country[] = [];
-    selectedCountryCode: string;
-    selectedCountry: string;
+    selectedCountry: Country = new Country('', '');
     shouldShowCountrySelection = false;
     constructor( private authService: AuthService,
         private accessTradeAuthService: AccessTradeAuthService,
@@ -133,11 +132,11 @@ export class SignInComponent extends BaseComponent implements OnInit {
     }
 
     get termsOfServiceUrl(): string {
-        return `${documentUrl}tos/ACCESSTRADE_${this.selectedCountryCode}_TOS_FOR_PUBLISHER.pdf`;
+        return `${documentUrl}tos/ACCESSTRADE_${this.selectedCountry.code}_TOS_FOR_PUBLISHER.pdf`;
     }
 
     get privacyPolicyUrl(): string {
-        return `${documentUrl}pp/ACCESSTRADE_${this.selectedCountryCode}_PRIVACY_POLICY.pdf`;
+        return `${documentUrl}pp/ACCESSTRADE_${this.selectedCountry.code}_PRIVACY_POLICY.pdf`;
     }
 
     setCurrentSite( doNext ) {
@@ -182,14 +181,14 @@ export class SignInComponent extends BaseComponent implements OnInit {
         this.route.queryParams.subscribe( param => {
             if ( param.country ) {
                 const countryCodeParameter = param.country.toUpperCase();
-                this.selectedCountryCode = this.countries
+                this.selectedCountry.code = this.countries
                     .map( country => country.code )
                     .find( countryCode => countryCode === countryCodeParameter );
             }
             this.setDefaultCountryCode();
-            this.saveCountryCode( this.selectedCountryCode );
+            this.saveCountryCode( this.selectedCountry.code );
         } );
-        this.setCountryNameByCountryCode( this.selectedCountryCode );
+        this.setCountryNameByCountryCode( this.selectedCountry.code );
     }
 
     openDialog() {
@@ -201,15 +200,15 @@ export class SignInComponent extends BaseComponent implements OnInit {
     }
 
     private setCountryNameByCountryCode( selectedCountryCode: string ) {
-        this.selectedCountry = this.countries.find( countryCode => countryCode.code === selectedCountryCode ).name;
+        this.selectedCountry.name = this.countries.find( countryCode => countryCode.code === selectedCountryCode ).name;
     }
 
     setDefaultCountryCode() {
-        if ( !this.selectedCountryCode ) {
-            if ( !this.countries.find( country => country.code === countryCodes.malaysia ) ) {
-                this.selectedCountryCode = this.countries[0].code;
+        if ( !this.selectedCountry.code ) {
+            if ( this.countries.length && !this.countries.find( country => country.code === countryCodes.malaysia ) ) {
+                this.selectedCountry.code = this.countries[0].code;
             } else {
-                this.selectedCountryCode = countryCodes.malaysia;
+                this.selectedCountry.code = countryCodes.malaysia;
             }
         }
     }
