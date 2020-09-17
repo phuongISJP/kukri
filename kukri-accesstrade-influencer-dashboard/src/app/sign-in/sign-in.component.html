@@ -3,9 +3,11 @@
     <div class="top-header">
       <div class="container">
         <div class="row">
-          <div class="col-md-2 col-sm-12 text-center text-md-left top-search-sm">
-            <a herf="#">
-              <img src="assets/images/accesstrade_logo.png" class="img-fluid logo" alt="">
+          <div
+            class="col-md-2 col-sm-12 text-center text-md-left top-search-sm">
+            <a herf="#"> <img
+              src="assets/images/accesstrade_logo.png"
+              class="img-fluid logo" alt="">
             </a>
           </div>
         </div>
@@ -14,52 +16,63 @@
   </header>
   <div class="page-wrapper">
     <div class="authentication-box">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-5 p-0 card-left">
-                    <div class="card bg-primary">
-                        <img [src]="photoUrl" />
-                        <div class="single-item">
-                            <owl-carousel-o [options]="owlCarouselOptions">
-                                <ng-container>
-                                    <ng-template carouselSlide class="item">
-                                        <div>
-                                            <h3>Welcome to<br />ACCESSTRADE<br />Influencers</h3>
-                                        </div>
-                                    </ng-template>
-                                </ng-container>
-                            </owl-carousel-o>
-                        </div>
-                    </div>
+      <div class="container">
+        <div class="row">
+          <div class="col-md-5 p-0 card-left">
+            <div class="card bg-primary">
+              <img [src]="photoUrl" />
+              <div class="single-item">
+                <owl-carousel-o [options]="owlCarouselOptions">
+                <ng-container> <ng-template carouselSlide
+                  class="item">
+                <div>
+                  <h3>
+                    Welcome to<br />ACCESSTRADE<br />Influencers
+                  </h3>
                 </div>
-                <div class="col-md-5 p-2">
-                    <div class="tab2-card">
-                        <div>
-                            <div class="login-button">
-                              <button type="button" (click)="signIn()" *ngIf="isLoggedIn===false" class="btn btn-block btn-social btn-lg btn-sign-in">
-                                  <img src="assets/images/g-normal.png" class="img-logo" alt="">
-                                  Sign in with Google
-                              </button>
-                              <button type="button" (click)="signOut()" *ngIf="isLoggedIn" class="btn btn-block btn-social btn-lg btn-sign-in">
-                                <img src="assets/images/g-normal.png" class="img-logo" alt="">
-                                  Sign out from Google
-                              </button>
-                            </div>
-                            <div class="doc-container">
-                              <span>
-                                By continuing, you agree to our
-                                <br />
-                                <a class="doc-downloader" [href]="termsOfServiceUrl" target="blank">Terms of Service</a> and
-                                <a class="doc-downloader" [href]="privacyPolicyUrl" target="blank">Privacy Policy</a>
-                                </span>
-                            </div>
-                            <div class="footer">
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                </ng-template> </ng-container> </owl-carousel-o>
+              </div>
             </div>
+            <div *ngIf="shouldShowCountrySelection">
+              <button mat-button (click)="openDialog()"
+                class="btn btn-block text-muted">
+                <img src="assets/images/map.png" class="img-logo" alt="">
+                {{selectedCountry.name}}
+              </button>
+            </div>
+          </div>
+          <div class="col-md-5 p-2">
+            <div class="tab2-card">
+              <div>
+                <div class="login-button">
+                  <button type="button" (click)="signIn()"
+                    *ngIf="!isLoggedIn"
+                    class="btn btn-block btn-social btn-lg btn-sign-in">
+                    <img src="assets/images/g-normal.png"
+                      class="img-logo" alt=""> Sign in with Google
+                  </button>
+                  <button type="button" (click)="signOut()"
+                    *ngIf="isLoggedIn"
+                    class="btn btn-block btn-social btn-lg btn-sign-in">
+                    <img src="assets/images/g-normal.png"
+                      class="img-logo" alt=""> Sign out from
+                    Google
+                  </button>
+                </div>
+                <div class="doc-container">
+                  <span> By continuing, you agree to our <br />
+                    <a class="doc-downloader" [href]="termsOfServiceUrl"
+                    target="blank">Terms of Service</a> and <a
+                    class="doc-downloader" [href]="privacyPolicyUrl"
+                    target="blank">Privacy Policy</a>
+                  </span>
+                </div>
+                <div class="footer"></div>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </div>
   </div>
 </div>
