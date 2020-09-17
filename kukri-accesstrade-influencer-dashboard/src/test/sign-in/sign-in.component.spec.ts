@@ -271,7 +271,7 @@ describe( 'SignInComponent Test', () => {
         const actual = underTest.createUser();
 
         // then
-        expect( actual.countryCode ).toEqual( underTest.countryCode );
+        expect( actual.countryCode ).toEqual( underTest.selectedCountry.code );
         expect( actual.socialNetworkType ).toEqual( socialNetworkType.google );
         expect( actual.socialNetworkId ).toEqual( underTest.socialUser.id );
         expect( actual.socialNetworkAuthToken ).toEqual( underTest.socialUser.authToken );

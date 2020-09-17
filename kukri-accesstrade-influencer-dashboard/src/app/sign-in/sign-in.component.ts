@@ -57,7 +57,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     ngOnInit() {
         this.signOut();
-
+        this.saveCountryCode(countryCodes.malaysia);
         this.countryService.getActiveCountriesForInfluencer().subscribe(
             ( countries: Country[] ) => {
                 this.countries = countries;
@@ -117,7 +117,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     createUser(): InfluencerUser {
         const influencerUser: InfluencerUser = new InfluencerUser();
-        influencerUser.countryCode = this.countryCode;
+        influencerUser.countryCode = this.selectedCountry.code;
         influencerUser.socialNetworkType = socialNetworkType.google;
         influencerUser.socialNetworkId = this.socialUser.id;
         influencerUser.socialNetworkAuthToken = this.socialUser.authToken;
@@ -200,7 +200,8 @@ export class SignInComponent extends BaseComponent implements OnInit {
     }
 
     private setCountryNameByCountryCode( selectedCountryCode: string ) {
-        this.selectedCountry.name = this.countries.find( countryCode => countryCode.code === selectedCountryCode ).name;
+        this.selectedCountry = this.countries.find( countryCode => countryCode.code === selectedCountryCode );
+        this.saveCountryCode( this.selectedCountry.code );
     }
 
     setDefaultCountryCode() {

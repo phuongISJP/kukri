@@ -2,23 +2,13 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { async, ComponentFixture, TestBed, inject } from '@angular/core/testing';
 
 import { CountrySelectorComponent } from '../../app/sign-in/country-selector/country-selector.component';
-import { ActivatedRoute, Router } from '@angular/router';
 import { Country } from 'src/app/shared';
 
-export class MockRouter {
-    navigate(): void { }
-}
-export class MockActivatedRoute {
-    queryParams = {
-    };
-}
 export class MockMatDialogRef {
     close(): void { }
 }
 describe( 'CountrySelectorComponent Test', () => {
     let underTest: CountrySelectorComponent;
-    let mockRouter = new MockRouter();
-    const mockActivatedRoute: MockActivatedRoute = new MockActivatedRoute();
     const mockMatDialogRef: MockMatDialogRef = new MockMatDialogRef();
     const country1: Country = new Country( 'SG', 'Singapore' );
     const country2: Country = new Country( 'ID', 'Indonesia' );
@@ -29,8 +19,6 @@ describe( 'CountrySelectorComponent Test', () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: MAT_DIALOG_DATA, useValue: activeCountries },
-                { provide: Router, useValue: mockRouter },
-                { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: MatDialogRef, useValue: mockMatDialogRef },
             ],
             declarations: [CountrySelectorComponent]
@@ -39,17 +27,14 @@ describe( 'CountrySelectorComponent Test', () => {
     } ) );
 
     beforeEach(() => {
-        mockRouter = {
-            navigate: jasmine.createSpy( 'navigate' )
-        }
         TestBed.configureTestingModule( {
             providers: [
             ]
         } );
     } );
-    beforeEach( inject( [MAT_DIALOG_DATA, Router, ActivatedRoute, MatDialogRef],
-        ( activeCountries: Country[], router: Router, activatedRoute: ActivatedRoute, matDialogRef: MatDialogRef<CountrySelectorComponent> ) => {
-            underTest = new CountrySelectorComponent( activeCountries, router, activatedRoute, matDialogRef );
+    beforeEach( inject( [MAT_DIALOG_DATA, MatDialogRef],
+        ( activeCountries: Country[], matDialogRef: MatDialogRef<CountrySelectorComponent> ) => {
+            underTest = new CountrySelectorComponent( activeCountries, matDialogRef );
         } ) );
 
     it( 'Method chooseCountry SHOULD work correctly WHEN called', () => {
