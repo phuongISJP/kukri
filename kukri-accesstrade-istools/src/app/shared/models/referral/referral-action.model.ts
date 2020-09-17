@@ -1,10 +1,12 @@
+import { unSelectedValue } from "./campaign-result-detail.model";
+
 export class ReferralActionModel {
     id: string = '';
     action: string = '';
     start: number = 0;
     goal: number = 0;
-    referrerResultId: number = 0;
-    refereeResultId: number = 0;
+    referrerResultId: number = unSelectedValue;
+    refereeResultId: number = unSelectedValue;
     isActivated: boolean = false;
 
     constructor( actionName: string ) {
