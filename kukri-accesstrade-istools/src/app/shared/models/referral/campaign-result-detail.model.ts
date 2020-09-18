@@ -1,3 +1,4 @@
+export const unSelectedValue = -1;
 export class CampaignResultDetailModel {
     name: string;
     id: number;
@@ -21,3 +22,5 @@ export module RewardTypeModule {
     export const CPA_SALES = RewardType[RewardType.CPA_SALES];
     export const CPA_FIXED = RewardType[RewardType.CPA_FIXED];
 }
+
+export const emptyOption: CampaignResultDetailModel = new CampaignResultDetailModel( "-", unSelectedValue, null );

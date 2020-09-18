@@ -3,6 +3,7 @@ import { HttpErrorResponse } from "@angular/common/http";
 import { OnInit } from "@angular/core";
 import {
     CampaignResultDetailModel,
+    emptyOption,
     ReferralActionElementName,
     ReferralActionModel,
     ReferralActionModule,
@@ -216,7 +217,6 @@ export class CampaignSettingBaseComponent implements OnInit {
     }
 
     addEmptyOptionToResultIds(): void {
-        const emptyOption: CampaignResultDetailModel = new CampaignResultDetailModel( "-", 0, null );
         this.campaignResultDetails.unshift( emptyOption )
     }
 
