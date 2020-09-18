@@ -91,7 +91,7 @@
                                              [selectedItem]="getSelectedResultId(referralAction.referrerResultId)"
                                              (onItemChanged)="onResultIdChanged($event, referralAction.id, referralActionElementName.referrerResultId)">
                             </single-selector>
-                            <p *ngIf="referralAction.isActivated && (!(referralAction.referrerResultId > 0) && !(referralAction.refereeResultId > 0))" class="text-danger text-center xsmall">Required</p>
+                            <p *ngIf="referralAction.isActivated && (!(referralAction.referrerResultId && referralAction.referrerResultId >= 0) && !(referralAction.refereeResultId && referralAction.refereeResultId >= 0))" class="text-danger text-center xsmall">Required</p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
                             <single-selector
@@ -100,7 +100,7 @@
                                     [selectedItem]="getSelectedResultId(referralAction.refereeResultId)"
                                     (onItemChanged)="onResultIdChanged($event, referralAction.id, referralActionElementName.refereeResultId)">
                             </single-selector>
-                            <p *ngIf="referralAction.isActivated && (!(referralAction.referrerResultId > 0) && !(referralAction.refereeResultId > 0))" class="text-danger text-center xsmall">Required</p>
+                            <p *ngIf="referralAction.isActivated && (!(referralAction.referrerResultId && referralAction.referrerResultId >= 0) && !(referralAction.refereeResultId && referralAction.refereeResultId >= 0))" class="text-danger text-center xsmall">Required</p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
                             <div class="ui-checkbox ui-checkbox-success text-center">
@@ -127,7 +127,7 @@
                                    value="{{referralAction.start}}"
                                    [min]=minValueAllowed
                                    [max]=maxValueForStart
-                                   maxlength="3" 
+                                   maxlength="3"
                                    [required]="true"
                                    #formActionStart="ngModel"
                             />
@@ -142,7 +142,7 @@
                                    value="{{referralAction.goal}}"
                                    [min]=minValueAllowed
                                    [max]=maxValueForGoal
-                                   maxlength="3" 
+                                   maxlength="3"
                                    [required]="true"
                                    #formActionGoal="ngModel"
                             />
@@ -160,7 +160,7 @@
                                              [selectedItem]="getSelectedResultId(referralAction.referrerResultId)"
                                              (onItemChanged)="onResultIdChanged($event, referralAction.id, referralActionElementName.referrerResultId)">
                             </single-selector>
-                            <p *ngIf="referralAction.isActivated && (!(referralAction.referrerResultId > 0) && !(referralAction.refereeResultId > 0))" class="text-danger text-center xsmall">Required</p>
+                            <p *ngIf="referralAction.isActivated && (!(referralAction.referrerResultId && referralAction.referrerResultId >= 0) && !(referralAction.refereeResultId && referralAction.refereeResultId >= 0))" class="text-danger text-center xsmall">Required</p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
                             <single-selector
@@ -169,7 +169,7 @@
                                     [selectedItem]="getSelectedResultId(referralAction.refereeResultId)"
                                     (onItemChanged)="onResultIdChanged($event, referralAction.id, referralActionElementName.refereeResultId)">
                             </single-selector>
-                            <p *ngIf="referralAction.isActivated && (!(referralAction.referrerResultId > 0) && !(referralAction.refereeResultId > 0))" class="text-danger text-center xsmall">Required</p>
+                            <p *ngIf="referralAction.isActivated && (!(referralAction.referrerResultId && referralAction.referrerResultId >= 0) && !(referralAction.refereeResultId && referralAction.refereeResultId >= 0))" class="text-danger text-center xsmall">Required</p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
                             <div class="ui-checkbox ui-checkbox-success text-center">
@@ -194,7 +194,7 @@
                                    [(ngModel)]="referralAction.start"
                                    [ngModelOptions]="{standalone: true}"
                                    value="{{referralAction.start}}"
-                                   maxlength="3" 
+                                   maxlength="3"
                                    [min]=minValueAllowed
                                    [max]=maxValueForStart
                                    #formActionStart="ngModel"
@@ -208,7 +208,7 @@
                                    [(ngModel)]="referralAction.goal"
                                    [ngModelOptions]="{standalone: true}"
                                    value="{{referralAction.goal}}"
-                                   maxlength="3" 
+                                   maxlength="3"
                                    [min]=minValueAllowed
                                    [max]=maxValueForGoal
                             />
@@ -224,7 +224,7 @@
                                              [selectedItem]="getSelectedResultId(referralAction.referrerResultId)"
                                              (onItemChanged)="onResultIdChanged($event, referralAction.id, referralActionElementName.referrerResultId)">
                             </single-selector>
-                            <p *ngIf="referralAction.isActivated && (!(referralAction.referrerResultId > 0) && !(referralAction.refereeResultId > 0))" class="text-danger text-center xsmall">Required</p>
+                            <p *ngIf="referralAction.isActivated && (!(referralAction.referrerResultId && referralAction.referrerResultId >= 0) && !(referralAction.refereeResultId && referralAction.refereeResultId >= 0))" class="text-danger text-center xsmall">Required</p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
                             <single-selector *ngIf="availableCampaignResultForRefereeForApprovedPublisherReward"
@@ -232,7 +232,7 @@
                                     [selectedItem]="getSelectedResultId(referralAction.refereeResultId)"
                                     (onItemChanged)="onResultIdChanged($event, referralAction.id, referralActionElementName.refereeResultId)">
                             </single-selector>
-                            <p *ngIf="referralAction.isActivated && (!(referralAction.referrerResultId > 0) && !(referralAction.refereeResultId > 0))" class="text-danger text-center xsmall">Required</p>
+                            <p *ngIf="referralAction.isActivated && (!(referralAction.referrerResultId && referralAction.referrerResultId >= 0) && !(referralAction.refereeResultId && referralAction.refereeResultId >= 0))" class="text-danger text-center xsmall">Required</p>
                         </div>
                         <div class="col-xs-2 col-lg-1 text-center">
                             <div class="ui-checkbox ui-checkbox-success text-center">
