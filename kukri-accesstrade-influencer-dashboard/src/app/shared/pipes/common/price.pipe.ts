@@ -4,7 +4,7 @@ import { availableCurrencies } from "../../../shared/constants/common";
 /**
  * price for country.
  */
-@Pipe( { name: 'price' })
+@Pipe( { name: 'price' } )
 @Injectable()
 export class PricePipe implements PipeTransform {
 
@@ -16,9 +16,9 @@ export class PricePipe implements PipeTransform {
         VN: '.',
     }
 
-    transform( amount: number, countryCode: string, customerType: string, excludeZeroAmount: boolean = false ): string {
+    transform( amount: number, countryCode: string, excludeZeroAmount: boolean = false ): string {
         const currency = availableCurrencies.find( item => item.name === countryCode ).value;
-        return `${this.formatCustomerType( customerType )}${this.formatAmount( amount, countryCode, currency, excludeZeroAmount )}`;
+        return `${this.formatAmount( amount, countryCode, currency, excludeZeroAmount )}`;
     }
 
     formatAmount( amount: number, countryCode: string, currency: string, excludeZeroAmount: boolean ): string {
@@ -35,10 +35,6 @@ export class PricePipe implements PipeTransform {
         } else {
             return Math.ceil( amount ) + '';
         }
-    }
-
-    formatCustomerType( customerType: string ): string {
-        return customerType ? 'Customer Type: ' + customerType + ' - ' : '';
     }
 
     isDouble( amount: number ) {
