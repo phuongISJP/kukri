@@ -7,10 +7,14 @@
 	"__SIGNIN__": "sign-in.component.html",
 	"Welcome to": "Selamat Datang di",
 	"Sign in with": "Masuk dengan",
-
+	"By continuing, you agree to our": "By continuing, you agree to our",
+	"Terms of Service": "Terms of Service",
+	"and": "and",
+	"Privacy Policy": "Privacy Policy",
+	
 	"__HOME__": "home.component.html",
 	"Engagements": "Interaksi",
-	"Search product and share": "Cari Produk & Bagikan untuk mendapat bayaran",
+	"Search products & share to earn": "Cari Produk & Bagikan untuk mendapat bayaran",
 	"Views": "Impression",
 	"Clicks": "Klik",
 	"Sales": "Penjualan",

@@ -11,7 +11,8 @@ import {
     socialNetworkType,
     siteStatus,
     aes256IV,
-    aes256Key, defaultLanguageByCountryCode
+    aes256Key,
+    defaultLanguageByCountryCode
 } from '../shared/constants';
 import { InfluencerUser, Site, Country } from '../shared/models';
 import { AuthService as AccessTradeAuthService, JwtService, SiteService, CryptoService, CountryService, LocalizationService } from '../shared/services';
@@ -41,7 +42,6 @@ export class SignInComponent extends BaseComponent implements OnInit {
     };
     countries: Country[] = [];
     selectedCountry: Country = new Country( '', '' );
-    language: string = "en";
     shouldShowCountrySelection = false;
     constructor( private authService: AuthService,
         private accessTradeAuthService: AccessTradeAuthService,
@@ -224,7 +224,6 @@ export class SignInComponent extends BaseComponent implements OnInit {
     }
 
     setLanguageByCountryCode( countryCode: string ) {
-        this.language = defaultLanguageByCountryCode.find( item => item.name === countryCode ).value;
-        this.localizationService.setLanguage( this.language );
+        this.localizationService.setLanguage( defaultLanguageByCountryCode.find( item => item.name === countryCode ).value );
     }
 }

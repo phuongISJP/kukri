@@ -479,7 +479,6 @@ describe( 'SignInComponent Test', () => {
 
         //then
         expect( underTest.selectedCountry.code ).toEqual( countryCodeParameter );
-        expect( underTest.language ).toEqual( 'en' );
     } );
 
     it( 'Method setDefaultCountryCode SHOULD  first country code  WHEN MY is not enabled', () => {

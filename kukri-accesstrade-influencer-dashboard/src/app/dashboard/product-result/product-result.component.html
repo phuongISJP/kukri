@@ -57,10 +57,7 @@
              <a [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>{{product.price | price:product.countryCode}}</a>
           </div>
           <div *ngFor="let reward of product.rewards" class="text-danger product-price-reward">
-            <a *ngIf="(reward.rate || reward.price) && reward.customerType" [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>{{"Customer Type" | translate}}: {{reward.customerType}} - {{reward.price | price:product.countryCode:true}}
-              <span *ngIf="reward.rate"> {{'Reward' | translate}} ({{reward.rate | percent}})</span>
-            </a>
-            <a *ngIf="(reward.rate || reward.price) && !reward.customerType" [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>{{reward.price | price:product.countryCode:true}}
+            <a *ngIf="(reward.rate || reward.price)" [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'><span *ngIf="reward.customerType">{{"Customer Type" | translate}}: {{reward.customerType}} - </span>{{reward.price | price:product.countryCode:true}}
               <span *ngIf="reward.rate"> {{'Reward' | translate}} ({{reward.rate | percent}})</span>
             </a>
           </div>

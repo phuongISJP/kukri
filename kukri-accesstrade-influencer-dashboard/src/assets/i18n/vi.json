@@ -2,15 +2,19 @@
 	"REWARD": "Phần thưởng",
 	"PRICE": "Giá",
 	"back to home": "Trang chủ",
-  "Payment": "Thanh toán",
+  	"Payment": "Thanh toán",
   
 	"__SIGNIN__": "sign-in.component.html",
 	"Welcome to": "Chào mừng đến với",
-  "Sign in with": "Đăng nhập với",
+  	"Sign in with": "Đăng nhập với",
+  	"By continuing, you agree to our": "Bằng cách tiếp tục, bạn đồng ý với các",
+	"Terms of Service": "Điều khoản dịch vụ",
+	"and": "và",
+	"Privacy Policy": "Chính sách quyền riêng tư",
   
 	"__HOME__": "home.component.html",
 	"Engagements": "Tương tác",
-	"Search product and share": "Tìm sản phẩm và chia sẻ",
+	"Search products & share to earn": "Tìm sản phẩm và chia sẻ để kiếm tiền",
 	"Views": "Lượt xem",
 	"Clicks": "Lượt click",
 	"Sales": "Lượt bán",
@@ -25,10 +29,10 @@
 	"Home": "Trang chủ",
 	"Search": "Tìm kiếm",
 	"Report": "Báo cáo",
-  "Account": "Tài khoản",
+  	"Account": "Tài khoản",
   
 	"__SEARCH__": "product-search.component.html",
-  "Brands": "Thương hiệu",
+  	"Brands": "Thương hiệu",
   
 	"__SEARCH RESULT__": "product-result.component.html",
 	"BEST MATCH": "Kết quả tốt nhất",
@@ -36,11 +40,11 @@
 	"Can't find what you looking for?": "Không tìm thấy điều bạn mong muốn?",
 	"Try using a different search key.": "Thử những từ khóa khác.",
 	"No more results at the moment.": "Không tìm thấy nhiều kết quả hơn.",
-  "No results for key at the moment.": "Không tìm thấy từ khóa {{keyword}} .",
+  	"No results for key at the moment.": "Không tìm thấy từ khóa {{keyword}} .",
   
 	"__PRODUCT DETAIL__": "product.component.html",
 	"Buy to earn": "Mua",
-  "Share to earn": "Chia sẻ",
+  	"Share to earn": "Chia sẻ",
   
 	"__REPORT__": "lastest-report.component.html",
 	"Date": "Ngày",
@@ -50,7 +54,7 @@
 	"Paid Month": "Tháng trả",
 	"No payments data available at the moment": "Không có sẵn dữ liệu thanh toán.",
 	"Paid Amount": "Thanh toán",
-  "Payments": "Thanh toán",
+  	"Payments": "Thanh toán",
   
 	"__SHOW ACCOUNT__": "bank-account-info.component.html",
 	"Bank Account": "Ngân hàng",
@@ -60,7 +64,7 @@
 	"Account Type": "Loại tài khoản",
 	"Account Holder Name": "Tên tài khoản",
 	"Account Number": "Số tài khoản",
-  "Edit": "Sửa",
+  	"Edit": "Sửa",
   
 	"__EDIT ACCOUNT__": "bank-account-editor.component.html",
 	"Required": "Bắt buộc",
