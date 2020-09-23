@@ -55,6 +55,7 @@
 	"No payments data available at the moment": "Không có sẵn dữ liệu thanh toán.",
 	"Paid Amount": "Thanh toán",
   	"Payments": "Thanh toán",
+	"Report Rewards": "Phần thưởng",
   
 	"__SHOW ACCOUNT__": "bank-account-info.component.html",
 	"Bank Account": "Ngân hàng",

@@ -7,10 +7,10 @@
 	"__SIGNIN__": "sign-in.component.html",
 	"Welcome to": "ยินดีต้อนรับสู่",
 	"Sign in with": "เข้าสู่ระบบด้วย",
-	"By continuing, you agree to our": "By continuing, you agree to our",
-	"Terms of Service": "Terms of Service",
-	"and": "and",
-	"Privacy Policy": "Privacy Policy",
+	"By continuing, you agree to our": "หากคุณดำเนินการต่อ แสดงว่าคุณตกลงรับ",
+	"Terms of Service": "เงื่อนไขการให้บริการ",
+	"and": "และ",
+	"Privacy Policy": "นโยบายความเป็นส่วนตัว",
 	
 	"__HOME__": "home.component.html",
 	"Engagements": "การมีส่วนร่วม",
@@ -41,6 +41,7 @@
 	"Try using a different search key.": "Try using a different search key.",
 	"No more results at the moment.": "No more results at the moment.",
 	"No results for key at the moment.": "No results for {{keyword}} at the moment.",
+
 	"__PRODUCT DETAIL__": "product.component.html",
 	"Buy to earn": "ซื้อเพื่อรับรายได้",
 	"Share to earn": "แชร์เพื่อรับรายได้",
@@ -54,6 +55,7 @@
 	"No payments data available at the moment": "ไม่มีข้อมูลการชำระเงิน",
 	"Paid Amount": "จำนวนที่จ่าย",
 	"Payments": "การจ่ายเงิน",
+	"Report Rewards": "รายการรายได้",
 
 	"__SHOW ACCOUNT__": "bank-account-info.component.html",
 	"Bank Account": "บัญชีธนาคาร",

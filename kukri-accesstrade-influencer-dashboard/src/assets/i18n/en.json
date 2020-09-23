@@ -55,6 +55,7 @@
 	"No payments data available at the moment": "No payments data available at the moment.",
 	"Paid Amount": "Paid Amount",
 	"Payments": "Payments",
+	"Report Rewards": "Rewards",
 
 	"__SHOW ACCOUNT__": "bank-account-info.component.html",
 	"Bank Account": "Bank Account",

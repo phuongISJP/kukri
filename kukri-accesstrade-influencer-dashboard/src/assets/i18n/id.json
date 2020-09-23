@@ -7,10 +7,10 @@
 	"__SIGNIN__": "sign-in.component.html",
 	"Welcome to": "Selamat Datang di",
 	"Sign in with": "Masuk dengan",
-	"By continuing, you agree to our": "By continuing, you agree to our",
-	"Terms of Service": "Terms of Service",
-	"and": "and",
-	"Privacy Policy": "Privacy Policy",
+	"By continuing, you agree to our": "Dengan melanjutkan, Anda menyetujui",
+	"Terms of Service": "Ketentuan Layanan",
+	"and": "dan",
+	"Privacy Policy": "Kebijakan Privasi",
 	
 	"__HOME__": "home.component.html",
 	"Engagements": "Interaksi",
@@ -45,6 +45,7 @@
 	"__PRODUCT DETAIL__": "product.component.html",
 	"Buy to earn": "Beli untuk menghasilkan",
 	"Share to earn": "Bagi untuk menghasilkan",
+	
 	"__REPORT__": "lastest-report.component.html",
 	"Date": "Tanggal",
 	"Transaction ID": "ID transaksi",
@@ -54,6 +55,7 @@
 	"No payments data available at the moment": "Tidak ada data pembayaran untuk sementara",
 	"Paid Amount": "Jumblah Pembayaran",
 	"Payments": "Pembayaran",
+	"Report Rewards": "Pemasukan",
 
 	"__SHOW ACCOUNT__": "bank-account-info.component.html",
 	"Bank Account": "Akun Bank",
