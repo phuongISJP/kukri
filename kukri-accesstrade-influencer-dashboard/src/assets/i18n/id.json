@@ -70,5 +70,16 @@
 	"__EDIT ACCOUNT__": "bank-account-editor.component.html",
 	"Required": "Diharuskan",
 	"Cancel": "Batal",
-	"Update": "Update"
+	"Update": "Update",
+
+	"__REWARD DETAIL__": "reward-detail.component.html",
+	"Reward Detail": "Reward Detail",
+	"Campaign": "Campaign",
+	"Click Time": "Waktu Klik",
+	"Conversion Time": "Waktu Konversi",
+	"Confirmation Time": "Waktu Konfirmasi",
+	"Status": "Status",
+	"Unit Price": "Harga/unit",
+	"Quantity": "Jumlah",
+	"Product ID": "Product ID"
 }

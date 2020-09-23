@@ -43,8 +43,8 @@
   	"No results for key at the moment.": "Không tìm thấy từ khóa {{keyword}} .",
   
 	"__PRODUCT DETAIL__": "product.component.html",
-	"Buy to earn": "Mua",
-  	"Share to earn": "Chia sẻ",
+	"Buy to earn": "Mua để kiếm tiền",
+  	"Share to earn": "Chia sẻ để kiếm tiền",
   
 	"__REPORT__": "lastest-report.component.html",
 	"Date": "Ngày",
@@ -70,5 +70,16 @@
 	"__EDIT ACCOUNT__": "bank-account-editor.component.html",
 	"Required": "Bắt buộc",
 	"Cancel": "Hủy",
-	"Update": "Cập nhật"
+	"Update": "Cập nhật",
+
+	"__REWARD DETAIL__": "reward-detail.component.html",
+	"Reward Detail": "Chi tiết Phần thưởng",
+	"Campaign": "Chiến dịch",
+	"Click Time": "Số lần Click",
+	"Conversion Time": "Thời gian phát sinh CV",
+	"Confirmation Time": "Thời gian xác nhận",
+	"Status": "Trạng thái",
+	"Unit Price": "Đơn giá",
+	"Quantity": "Số lượng",
+	"Product ID": "Mã sản phẩm"
 }

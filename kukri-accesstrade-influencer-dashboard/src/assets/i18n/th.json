@@ -70,5 +70,16 @@
 	"__EDIT ACCOUNT__": "bank-account-editor.component.html",
 	"Required": "ต้องการ",
 	"Cancel": "ยกเลิก",
-	"Update": "อัพเดท"
+	"Update": "อัพเดท",
+
+	"__REWARD DETAIL__": "reward-detail.component.html",
+	"Reward Detail": "Reward Detail",
+	"Campaign": "แคมเปญ",
+	"Click Time": "เวลาคลิก",
+	"Conversion Time": "เวลาที่เกิดผล",
+	"Confirmation Time": "เวลาการอนุมัติ",
+	"Status": "สถานะ",
+	"Unit Price": "ราคาต่อหน่วย",
+	"Quantity": "ปริมาณ",
+	"Product ID": "ไอดีของผลิตภัณฑ์"
 }

@@ -70,5 +70,16 @@
 	"__EDIT ACCOUNT__": "bank-account-editor.component.html",
 	"Required": "Required",
 	"Cancel": "Cancel",
-	"Update": "Update"
+	"Update": "Update",
+
+	"__REWARD DETAIL__": "reward-detail.component.html",
+	"Reward Detail": "Reward Detail",
+	"Campaign": "Campaign",
+	"Click Time": "Click Time",
+	"Conversion Time": "Conversion Time",
+	"Confirmation Time": "Confirmation Time",
+	"Status": "Status",
+	"Unit Price": "Unit Price",
+	"Quantity": "Quantity",
+	"Product ID": "Product ID"
 }
