@@ -19,7 +19,7 @@
 	"Clicks": "จำนวนคลิก",
 	"Sales": "จำนวนยอดขาย",
 	"This month": "เดือนนี้",
-	"Rewards": "จำนวนรายได้",
+	"Rewards": "รายได้ทั้งหมด",
 	"Pending": "อยู่ระหว่างการพิจารณา",
 	"Approved": "อนุมัติแล้ว",
 	"Waiting for approval": "รอการอนุมัติ",
@@ -37,14 +37,16 @@
 	"__SEARCH RESULT__": "product-result.component.html",
 	"BEST MATCH": "ที่ตรงกันมากที่สุด",
 	"Customer Type": "ประเภทลูกค้า",
-	"Can't find what you looking for?": "Can't find what you looking for?",
-	"Try using a different search key.": "Try using a different search key.",
-	"No more results at the moment.": "No more results at the moment.",
-	"No results for key at the moment.": "No results for {{keyword}} at the moment.",
+	"Sorry! Couldn't find the product you were looking for.": "ขออภัย! ไม่พบสินค้าที่คุณกำลังมองหา",
+	"Please check if you have misspelt something or try searching with other words.": "โปรดตรวจสอบการสะกดคำผิด หรือลองค้นหาด้วยคำค้นอื่น ๆ",
+	"No more results at the moment.": "ไม่พบผลลัพธ์เพิ่มเติมในขณะนี้",
+	"No results for key at the moment.": "ไม่พบผลลัพธ์สำหรับ {{keyword}} ในขณะนี้",
 
 	"__PRODUCT DETAIL__": "product.component.html",
-	"Buy to earn": "ซื้อเพื่อรับรายได้",
-	"Share to earn": "แชร์เพื่อรับรายได้",
+	"Buy to earn button text line 1": "ซื้อเพื่อรับ",
+	"Buy to earn button text line 2": "รายได้",
+	"Share to earn button text line 1": "แชร์เพื่อรับ",
+	"Share to earn button text line 2": "รายได้",
 
 	"__REPORT__": "lastest-report.component.html",
 	"Date": "วันที่",
@@ -55,7 +57,6 @@
 	"No payments data available at the moment": "ไม่มีข้อมูลการชำระเงิน",
 	"Paid Amount": "จำนวนที่จ่าย",
 	"Payments": "การจ่ายเงิน",
-	"Report Rewards": "รายการรายได้",
 
 	"__SHOW ACCOUNT__": "bank-account-info.component.html",
 	"Bank Account": "บัญชีธนาคาร",
@@ -73,7 +74,7 @@
 	"Update": "อัพเดท",
 
 	"__REWARD DETAIL__": "reward-detail.component.html",
-	"Reward Detail": "Reward Detail",
+	"Reward Detail": "รายละเอียดของรายได้",
 	"Campaign": "แคมเปญ",
 	"Click Time": "เวลาคลิก",
 	"Conversion Time": "เวลาที่เกิดผล",
@@ -81,5 +82,6 @@
 	"Status": "สถานะ",
 	"Unit Price": "ราคาต่อหน่วย",
 	"Quantity": "ปริมาณ",
-	"Product ID": "ไอดีของผลิตภัณฑ์"
+	"Product ID": "ไอดีของผลิตภัณฑ์",
+	"Product List": "รายการสินค้า"
 }

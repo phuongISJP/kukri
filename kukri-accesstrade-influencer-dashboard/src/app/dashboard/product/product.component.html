@@ -38,11 +38,15 @@
 	    <div class="product-button-area">
 	      <button type="button"
 	        class="product-buttons btn btn-solid text-transform-none product-button-item mr-2" (click)="buyToEarn()">
-	        {{ 'Buy to earn' | translate }}
+			{{ 'Buy to earn button text line 1' | translate }}
+			<br>
+			{{ 'Buy to earn button text line 2' | translate }}
 	      </button>
 	      <button type="button" (click)="shareToEarn()" *ngIf="canShare"
 	        class="product-buttons btn btn-solid text-transform-none product-button-item ml-2 product-button-background px-0">
-	        {{ 'Share to earn' | translate }}
+			{{ 'Share to earn button text line 1' | translate }}
+			<br>
+			{{ 'Share to earn button text line 2' | translate }}
 	      </button>
 	    </div>
 	</div>

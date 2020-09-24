@@ -37,14 +37,16 @@
 	"__SEARCH RESULT__": "product-result.component.html",
 	"BEST MATCH": "Kết quả tốt nhất",
 	"Customer Type": "Loại khách hàng",
-	"Can't find what you looking for?": "Không tìm thấy điều bạn mong muốn?",
-	"Try using a different search key.": "Thử những từ khóa khác.",
+	"Sorry! Couldn't find the product you were looking for.": "Xin lỗi! Không tìm thấy sản phẩm bạn mong muốn?",
+	"Please check if you have misspelt something or try searching with other words.": "Hãy check lại từ khóa hoặc thử những từ khóa khác.",
 	"No more results at the moment.": "Không tìm thấy nhiều kết quả hơn.",
   	"No results for key at the moment.": "Không tìm thấy từ khóa {{keyword}} .",
   
 	"__PRODUCT DETAIL__": "product.component.html",
-	"Buy to earn": "Mua để kiếm tiền",
-  	"Share to earn": "Chia sẻ để kiếm tiền",
+	"Buy to earn button text line 1": "Mua",
+	"Buy to earn button text line 2": "để kiếm tiền",
+	"Share to earn button text line 1": "Chia sẻ",
+	"Share to earn button text line 2": "để kiếm tiền",
   
 	"__REPORT__": "lastest-report.component.html",
 	"Date": "Ngày",
@@ -55,7 +57,6 @@
 	"No payments data available at the moment": "Không có sẵn dữ liệu thanh toán.",
 	"Paid Amount": "Thanh toán",
   	"Payments": "Thanh toán",
-	"Report Rewards": "Phần thưởng",
   
 	"__SHOW ACCOUNT__": "bank-account-info.component.html",
 	"Bank Account": "Ngân hàng",
@@ -81,5 +82,6 @@
 	"Status": "Trạng thái",
 	"Unit Price": "Đơn giá",
 	"Quantity": "Số lượng",
-	"Product ID": "Mã sản phẩm"
+	"Product ID": "Mã sản phẩm",
+	"Product List": "Danh sách sản phẩm"
 }
