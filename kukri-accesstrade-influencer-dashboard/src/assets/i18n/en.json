@@ -43,10 +43,8 @@
 	"No results for key at the moment.": "No results for {{keyword}} at the moment.",
 	
 	"__PRODUCT DETAIL__": "product.component.html",
-	"Buy to earn button text line 1": "Buy",
-	"Buy to earn button text line 2": "to earn",
-	"Share to earn button text line 1": "Share",
-	"Share to earn button text line 2": "to earn",
+	"Buy to earn": "Buy to earn",
+	"Share to earn": "Share to earn",
 	
 	"__REPORT__": "lastest-report.component.html",
 	"Date": "Date",

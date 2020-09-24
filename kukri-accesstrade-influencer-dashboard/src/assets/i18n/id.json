@@ -14,7 +14,7 @@
 	
 	"__HOME__": "home.component.html",
 	"Engagements": "Interaksi",
-	"Search products & share to earn": "Cari Produk & Bagikan untuk mendapat bayaran",
+	"Search products & share to earn": "Cari Produk & Bagikan untuk menghasilkan",
 	"Views": "Impression",
 	"Clicks": "Klik",
 	"Sales": "Penjualan",
@@ -43,18 +43,16 @@
 	"No results for key at the moment.": "Pencarian untuk {{keyword}} tidak ditemukan saat ini.",
 
 	"__PRODUCT DETAIL__": "product.component.html",
-	"Buy to earn button text line 1": "Beli untuk",
-	"Buy to earn button text line 2": "menghasilkan",
-	"Share to earn button text line 1": "Bagi untuk",
-	"Share to earn button text line 2": "menghasilkan",
+	"Buy to earn": "Beli untuk<br>menghasilkan",
+	"Share to earn": "Bagi untuk<br>menghasilkan",
 	
 	"__REPORT__": "lastest-report.component.html",
 	"Date": "Tanggal",
 	"Transaction ID": "ID transaksi",
 	"Reward": "Komisi",
-	"No rewards data available at the moment.": "Tidak ada data pemasukan untuk sementara.",
+	"No rewards data available at the moment": "Tidak ada data pemasukan untuk sementara.",
 	"Paid Month": "Bulan Penghasilan",
-	"No payments data available at the moment.": "Tidak ada data pembayaran untuk sementara.",
+	"No payments data available at the moment": "Tidak ada data pembayaran untuk sementara.",
 	"Paid Amount": "Jumblah Pembayaran",
 	"Payments": "Pembayaran",
 

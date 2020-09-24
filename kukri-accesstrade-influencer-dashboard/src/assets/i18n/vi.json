@@ -43,11 +43,9 @@
   	"No results for key at the moment.": "Không tìm thấy từ khóa {{keyword}} .",
   
 	"__PRODUCT DETAIL__": "product.component.html",
-	"Buy to earn button text line 1": "Mua",
-	"Buy to earn button text line 2": "để kiếm tiền",
-	"Share to earn button text line 1": "Chia sẻ",
-	"Share to earn button text line 2": "để kiếm tiền",
-  
+	"Buy to earn": "Mua<br>để kiếm tiền",
+	"Share to earn": "Chia sẻ<br>để kiếm tiền",
+
 	"__REPORT__": "lastest-report.component.html",
 	"Date": "Ngày",
 	"Transaction ID": "Mã giao dịch",
