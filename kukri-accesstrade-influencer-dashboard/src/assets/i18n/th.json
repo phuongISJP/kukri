@@ -43,10 +43,6 @@
 	"No results for key at the moment.": "ไม่พบผลลัพธ์สำหรับ {{keyword}} ในขณะนี้",
 
 	"__PRODUCT DETAIL__": "product.component.html",
-	"Buy to earn button text line 1": "ซื้อเพื่อรับ",
-	"Buy to earn button text line 2": "รายได้",
-	"Share to earn button text line 1": "แชร์เพื่อรับ",
-	"Share to earn button text line 2": "รายได้",
 	"Buy to earn": "ซื้อเพื่อรับ<br>รายได้",
 	"Share to earn": "แชร์เพื่อรับ<br>รายได้",
 
