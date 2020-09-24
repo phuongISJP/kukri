@@ -35,7 +35,7 @@
                             <tr>
                                 <td> <span class="colunm-name"> {{"Reward" | translate}}</span> <br>
                                     <p [ngClass]="conversionReport.status | rewardColorPipe">
-                                        {{conversionReport.reward | price:countryCode:''}}</p>
+                                        {{conversionReport.reward | price:countryCode}}</p>
                                 </td>
                             </tr>
                             <tr>
@@ -70,8 +70,8 @@
                             <ng-container *ngFor="let product of conversionReport.products">
                                 <tr>
                                     <td class="text-left" [ngClass]="conversionReport.status | rewardColorPipe">
-                                        {{product.reward | price:countryCode:''}} </td>
-                                    <td class="text-left">{{product.unitPrice | price:countryCode:''}}</td>
+                                        {{product.reward | price:countryCode}} </td>
+                                    <td class="text-left">{{product.unitPrice | price:countryCode}}</td>
                                     <td class="text-left">{{product.quantity}}</td>
                                     <td class="text-left">{{product.categoryId}}</td>
                                     <td class="text-left">{{product.id}}</td>

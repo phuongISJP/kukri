@@ -14,7 +14,7 @@ import {
     localStorageName,
     CryptoService,
     CountryService,
-    Country
+    Country, LocalizationService
 } from '../../app/shared';
 import { Observable, of } from 'rxjs';
 
@@ -72,6 +72,12 @@ class MockCountryService {
         return null;
     }
 }
+
+class MockLocalizationService {
+    setLanguage(): void {
+        return;
+    }
+}
 describe( 'SignInComponent Test', () => {
     let underTest: SignInComponent;
     let mockRouter: MockRouter;
@@ -82,6 +88,7 @@ describe( 'SignInComponent Test', () => {
     const mockSiteService = new MockSiteService();
     const mockCryptoService = new MockCryptoService();
     const mockCountryService = new MockCountryService();
+    const mockLocalizationService = new MockLocalizationService();
     const defaultPhotoUrl = 'assets/images/welcome.png';
     const referralId = 15;
     const country1: Country = new Country( 'SG', 'Singapore' );
@@ -89,6 +96,7 @@ describe( 'SignInComponent Test', () => {
     const country3: Country = new Country( 'MY', 'Malaysia' );
     const activeCountries: Country[] = [country1, country2, country3];
     const agencyId = "9";
+    const language = 'en';
 
     beforeEach(() => {
         mockRouter = {
@@ -103,15 +111,16 @@ describe( 'SignInComponent Test', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: CryptoService, useValue: mockCryptoService },
-                { provide: CountryService, useValue: mockCountryService }
+                { provide: CountryService, useValue: mockCountryService },
+                { provide: LocalizationService, useValue: mockLocalizationService }
             ]
         } );
     } );
 
-    beforeEach( inject( [AuthService, AccessTradeAuthService, JwtService, Router, SiteService, ActivatedRoute, CryptoService, CountryService],
+    beforeEach( inject( [AuthService, AccessTradeAuthService, JwtService, Router, SiteService, ActivatedRoute, CryptoService, CountryService, LocalizationService],
         ( authService: AuthService, accessTradeAuthService: AccessTradeAuthService,
-            jwtService: JwtService, router: Router, siteService: SiteService, route: ActivatedRoute, cryptoService: CryptoService, countryService: CountryService, dialog: MatDialog ) => {
-            underTest = new SignInComponent( authService, accessTradeAuthService, jwtService, router, siteService, route, cryptoService, countryService, dialog );
+            jwtService: JwtService, router: Router, siteService: SiteService, route: ActivatedRoute, cryptoService: CryptoService, countryService: CountryService, dialog: MatDialog, localizationService: LocalizationService ) => {
+            underTest = new SignInComponent( authService, accessTradeAuthService, jwtService, router, siteService, route, cryptoService, countryService, dialog, localizationService );
         } ) );
 
     it( 'Method ngOnInit SHOULD call signOut method WHEN called', () => {
@@ -120,6 +129,7 @@ describe( 'SignInComponent Test', () => {
         spyOn( underTest, 'signOut' ).and.stub();
         spyOn( mockCountryService, 'getActiveCountriesForInfluencer' ).and.returnValue( activeCountriesObservable );
         spyOn( underTest, 'setCountryCodeByParameter' ).and.stub();
+
         // when
         underTest.ngOnInit();
 
@@ -462,6 +472,7 @@ describe( 'SignInComponent Test', () => {
         underTest.selectedCountry.code = '';
         mockActivatedRoute.queryParams = Observable.of( { country: countryCodeParameter } );
         spyOn( underTest, 'saveCountryCode' ).and.stub();
+        spyOn( underTest, 'setLanguageByCountryCode' ).and.stub();
 
         //when
         underTest.setCountryCodeByParameter();

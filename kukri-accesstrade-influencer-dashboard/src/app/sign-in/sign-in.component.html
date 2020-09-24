@@ -27,7 +27,7 @@
                   class="item">
                 <div>
                   <h3>
-                    Welcome to<br />ACCESSTRADE<br />Influencers
+                    {{'Welcome to' | translate}} <br />ACCESSTRADE<br />Influencers
                   </h3>
                 </div>
                 </ng-template> </ng-container> </owl-carousel-o>
@@ -49,7 +49,7 @@
                     *ngIf="!isLoggedIn"
                     class="btn btn-block btn-social btn-lg btn-sign-in">
                     <img src="assets/images/g-normal.png"
-                      class="img-logo" alt=""> Sign in with Google
+                      class="img-logo" alt=""> {{'Sign in with' | translate}} Google
                   </button>
                   <button type="button" (click)="signOut()"
                     *ngIf="isLoggedIn"
@@ -60,11 +60,11 @@
                   </button>
                 </div>
                 <div class="doc-container">
-                  <span> By continuing, you agree to our <br />
+                  <span> {{'By continuing, you agree to our' | translate}} <br />
                     <a class="doc-downloader" [href]="termsOfServiceUrl"
-                    target="blank">Terms of Service</a> and <a
+                    target="blank">{{'Terms of Service' | translate}}</a> {{'and' | translate}} <a
                     class="doc-downloader" [href]="privacyPolicyUrl"
-                    target="blank">Privacy Policy</a>
+                    target="blank">{{'Privacy Policy' | translate}}</a>
                   </span>
                 </div>
                 <div class="footer"></div>

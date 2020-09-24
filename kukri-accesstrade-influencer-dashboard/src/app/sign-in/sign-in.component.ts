@@ -11,13 +11,13 @@ import {
     socialNetworkType,
     siteStatus,
     aes256IV,
-    aes256Key
+    aes256Key,
+    defaultLanguageByCountryCode
 } from '../shared/constants';
 import { InfluencerUser, Site, Country } from '../shared/models';
-import { AuthService as AccessTradeAuthService, JwtService, SiteService, CryptoService, CountryService } from '../shared/services';
+import { AuthService as AccessTradeAuthService, JwtService, SiteService, CryptoService, CountryService, LocalizationService } from '../shared/services';
 import { take } from 'rxjs/operators';
 import { CountrySelectorComponent } from './country-selector/country-selector.component';
-import { isNumeric } from 'rxjs/internal-compatibility';
 
 @Component( {
     selector: 'app-login',
@@ -41,7 +41,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
         dots: false
     };
     countries: Country[] = [];
-    selectedCountry: Country = new Country('', '');
+    selectedCountry: Country = new Country( '', '' );
     shouldShowCountrySelection = false;
     constructor( private authService: AuthService,
         private accessTradeAuthService: AccessTradeAuthService,
@@ -51,13 +51,14 @@ export class SignInComponent extends BaseComponent implements OnInit {
         private route: ActivatedRoute,
         private cryptoService: CryptoService,
         private countryService: CountryService,
-        private dialog: MatDialog ) {
+        private dialog: MatDialog,
+        private localizationService: LocalizationService ) {
         super();
     }
 
     ngOnInit() {
         this.signOut();
-        this.saveCountryCode(countryCodes.malaysia);
+        this.saveCountryCode( countryCodes.malaysia );
         this.countryService.getActiveCountriesForInfluencer().subscribe(
             ( countries: Country[] ) => {
                 this.countries = countries;
@@ -186,6 +187,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
                     .find( countryCode => countryCode === countryCodeParameter );
             }
             this.setDefaultCountryCode();
+            this.setLanguageByCountryCode( this.selectedCountry.code.toLowerCase() );
             this.saveCountryCode( this.selectedCountry.code );
         } );
         this.setCountryNameByCountryCode( this.selectedCountry.code );
@@ -201,6 +203,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     private setCountryNameByCountryCode( selectedCountryCode: string ) {
         this.selectedCountry = this.countries.find( countryCode => countryCode.code === selectedCountryCode );
+        this.setLanguageByCountryCode( this.selectedCountry.code.toLowerCase() );
         this.saveCountryCode( this.selectedCountry.code );
     }
 
@@ -218,5 +221,9 @@ export class SignInComponent extends BaseComponent implements OnInit {
         if ( this.countries.length > 1 ) {
             this.shouldShowCountrySelection = true;
         }
+    }
+
+    setLanguageByCountryCode( countryCode: string ) {
+        this.localizationService.setLanguage( defaultLanguageByCountryCode.find( item => item.name === countryCode ).value );
     }
 }

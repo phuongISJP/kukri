@@ -10,7 +10,7 @@
           <form (ngSubmit)="onSubmit()">
             <div class="input-group">
               <input name="query" type="text" class="form-control"
-                placeholder="Search products & share to earn" [(ngModel)]="query" #productSearchQuery>
+                placeholder="{{'Search products & share to earn' | translate}}" [(ngModel)]="query" #productSearchQuery>
               <div class="input-group-append">
                 <button type="submit" class="btn">
                   <i class="ti-search"></i>
