@@ -5,7 +5,6 @@ import {
     campaignTab,
     hasCategoryChildren,
     campaignTypes,
-    countryNames,
     affiliationStatuses,
     affiliationStatus,
     affiliationStatusLocalization,
@@ -42,8 +41,8 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
     affiliationStatusLocalization = affiliationStatusLocalization;
     campaignTab: any = campaignTab;
     isCountrySelectionEnabled = env.isCountrySelectionEnabled;
-    countryCodes: Checkbox[] = [];
-    countryNames = countryNames;
+    countryCheckBoxes: Checkbox[] = [];
+    countryNames;
     isGlobalPublisher: boolean = false;
 
     constructor(
@@ -88,7 +87,7 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         this.isLoading = true;
         let selectedCampaignTypes: Checkbox[] = this.checkboxFilterPipe.transform( this.campaignTypes );
         let selectedAffiliationStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.affiliationStatuses );
-        let selectedCountriesCodes: Checkbox[] = this.checkboxFilterPipe.transform( this.countryCodes );
+        let selectedCountriesCodes: Checkbox[] = this.checkboxFilterPipe.transform( this.countryCheckBoxes );
 
         this.campaignService.searchCampaigns(
             this.siteService.getCurrentSiteId(),
@@ -176,7 +175,11 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
     setCountries() {
         this.countryService.getCountries().subscribe(
             ( countries: Country[] ) => {
-                this.countryCodes = this.checkboxService.initCheckboxes( countries.map( country => country.code ) );
+                this.countryCheckBoxes = this.checkboxService.initCheckboxes( countries.map( country => country.code ) );
+                this.countryNames = countries.reduce(( result, country ) => {
+                    result[country.code] = country.name;
+                    return result;
+                }, {});
             }
         )
     }

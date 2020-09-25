@@ -94,11 +94,3 @@ export module campaignStatus {
     export const terminated: string = 'TERMINATED';
     export const running: string = 'RUNNING';
 };
-
-export module countryNames{
-    export const VN: string = 'Vietnam';
-    export const TH: string = 'Thailand';
-    export const ID: string = 'Indonesia';
-    export const MY: string = 'Malaysia';
-    export const SG: string = 'Singapore';
-};

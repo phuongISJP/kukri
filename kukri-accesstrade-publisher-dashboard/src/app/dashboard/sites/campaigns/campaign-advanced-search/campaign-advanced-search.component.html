@@ -47,9 +47,9 @@
               <label *ngIf="isGlobalPublisher" class="col-md-1 control-label">{{"Country" | translate}}</label>
               <div class="col-md-8 control-label">
                 <div *ngIf="isGlobalPublisher" class="ui-checkbox ui-checkbox-success text-left">
-                  <label *ngFor="let countryCode of countryCodes" class="ui-checkbox-inline">
-                    <input type="checkbox" name="{{countryCode.name}}" [(ngModel)]="countryCode.value">
-                    <span>{{countryNames[countryCode.name]}}</span>
+                  <label *ngFor="let country of countryCheckBoxes" class="ui-checkbox-inline">
+                    <input type="checkbox" name="{{country.name}}" [(ngModel)]="country.value">
+                    <span>{{countryNames[country.name]}}</span>
                   </label>
                 </div>
             </div>

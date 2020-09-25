@@ -298,8 +298,9 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         expect( underTest.isGlobalPublisher ).toBeFalsy();
     } );
 
-    it( 'Method setCountries SHOULD not set countryCodeTypes WHEN called', () => {
+    it( 'Method setCountries SHOULD set correct data WHEN called', () => {
         //given
+        underTest.countryNames = null;
         const country1: Country = new Country( "SG", "Singapore" );
         const country2: Country = new Country( "ID", "Indonesia" );
         const country3: Country = new Country( "MY", "Malaysia" );
@@ -314,5 +315,8 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
 
         // then
         expect( mockCheckboxService.initCheckboxes ).toHaveBeenCalledWith( expectedCountryCodes );
+        expect( underTest.countryNames["SG"] ).toBe( "Singapore" );
+        expect( underTest.countryNames["ID"] ).toBe( "Indonesia" );
+        expect( underTest.countryNames["MY"] ).toBe( "Malaysia" );
     } );
 } );
