@@ -26,8 +26,8 @@
 				</table>
 				<h5 *ngIf="productDetails.price" class="mb-0">{{productDetails.price | price:productDetails.countryCode}}</h5>
 				<div *ngFor="let reward of productDetails.rewards">
-					<h5 *ngIf="reward.rate || reward.price" class="text-danger">{{reward.price | price:productDetails.countryCode:reward.customerType:true}}
-						<span *ngIf="reward.rate"> Reward ({{reward.rate | percent}})</span>
+					<h5 *ngIf="(reward.rate || reward.price)" class="text-danger"><span *ngIf="reward.customerType">{{"Customer Type" | translate}}: {{reward.customerType}} - </span>{{reward.price | price:productDetails.countryCode:true}}
+						<span *ngIf="reward.rate"> {{'Reward' | translate}} ({{reward.rate | percent}})</span>
 					</h5>
 				</div>
 				<h6 class="text-secondary text-transform-none mt-15" [innerHtml]="productDetails.description"></h6>
@@ -37,12 +37,11 @@
 	<div class="bg-white product-footer pd-15">
 	    <div class="product-button-area">
 	      <button type="button"
-	        class="product-buttons btn btn-solid text-transform-none product-button-item mr-2" (click)="buyToEarn()">
-	        {{ 'Buy to earn' | translate }}
+			class="product-buttons btn btn-solid text-transform-none product-button-item mr-2" (click)="buyToEarn()" 
+			[innerHTML]="'Buy to earn' | translate">
 	      </button>
-	      <button type="button" (click)="shareToEarn()" *ngIf="canShare"
+	      <button type="button" (click)="shareToEarn()" *ngIf="canShare" [innerHTML]="'Share to earn' | translate"
 	        class="product-buttons btn btn-solid text-transform-none product-button-item ml-2 product-button-background px-0">
-	        {{ 'Share to earn' | translate }}
 	      </button>
 	    </div>
 	</div>

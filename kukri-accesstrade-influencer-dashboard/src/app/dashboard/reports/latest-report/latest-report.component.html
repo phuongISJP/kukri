@@ -21,17 +21,17 @@
                 <td class="date-column text-left">{{rewardReport.conversionTime | monthDayFormat : zoneId}}</td>
                 <td class="flex-grow-1 text-left">{{rewardReport.transactionId}}</td>
                 <td class="reward-column text-right" [ngClass]="rewardReport.status | rewardColorPipe">
-                  {{rewardReport.reward | price:countryCode:''}}<br>{{rewardReport.status | lowercase}}
+                  {{rewardReport.reward | price:countryCode}}<br>{{rewardReport.status | lowercase}}
                 </td>
               </tr>
-              <tr *ngIf="!rewardReports || rewardReports.length == 0"><td>No rewards data available at the moment.</td></tr>
+              <tr *ngIf="!rewardReports || rewardReports.length == 0"><td>{{'No rewards data available at the moment' | translate}}</td></tr>
             </tbody>
           </table>
         </div>
       </div>
       <div class="text-center pb-15 pt-15">
         <a class="text-secondary see-more-link py-sm-3"
-          [routerLink]="['/dashboard/reports/reward-report']">See more</a> 
+          [routerLink]="['/dashboard/reports/reward-report']">{{"See more" | translate}}</a> 
         <a class="ti-angle-right text-secondary"
           [routerLink]="['/dashboard/reports/reward-report']"></a>
       </div>
@@ -66,7 +66,7 @@
       </div>
       <div class="text-center pb-15 pt-15">
         <a class="text-secondary see-more-link"
-          [routerLink]="['/dashboard/reports/payment-report']">See more</a> 
+          [routerLink]="['/dashboard/reports/payment-report']">{{"See more" | translate}}</a> 
         <a class="ti-angle-right text-secondary"
           [routerLink]="['/dashboard/reports/payment-report']"></a>
       </div>

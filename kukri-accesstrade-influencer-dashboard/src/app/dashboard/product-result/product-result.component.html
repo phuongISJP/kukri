@@ -57,8 +57,8 @@
              <a [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>{{product.price | price:product.countryCode}}</a>
           </div>
           <div *ngFor="let reward of product.rewards" class="text-danger product-price-reward">
-            <a *ngIf="reward.rate || reward.price" [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>{{reward.price | price:product.countryCode:reward.customerType:true}}
-              <span *ngIf="reward.rate"> Reward ({{reward.rate | percent}})</span>
+            <a *ngIf="(reward.rate || reward.price)" [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'><span *ngIf="reward.customerType">{{"Customer Type" | translate}}: {{reward.customerType}} - </span>{{reward.price | price:product.countryCode:true}}
+              <span *ngIf="reward.rate"> {{'Reward' | translate}} ({{reward.rate | percent}})</span>
             </a>
           </div>
         </div>
@@ -71,8 +71,8 @@
     </div>
   </div>
   <div *ngIf="isLimitReached && !isSearching" class="col-md-12 text-center text-secondary mt-15">
-      <h4>{{"Can't find what you looking for?" | translate}}</h4>
-      <h4>{{"Try using a different search key." | translate}}</h4>
+      <h4>{{"Sorry! Couldn't find the product you were looking for." | translate}}</h4>
+      <h4>{{"Please check if you have misspelt something or try searching with other words." | translate}}</h4>
   </div>
   <div *ngIf="products.length > 0 && isNoMoreResult && !isSearching" class="col-md-12 text-center text-secondary mt-15">
       <h4>{{"No more results at the moment." | translate}}</h4>

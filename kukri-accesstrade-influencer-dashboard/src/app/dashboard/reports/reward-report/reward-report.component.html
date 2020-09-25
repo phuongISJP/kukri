@@ -1,6 +1,6 @@
 <!-- header start -->
 <header>
-   <page-title [title]="'Reward'"></page-title>
+   <page-title [title]="'Rewards'"></page-title>
   <div class="report-container report-head-line">
     <div class="text-left w-25">
         <a [class.d-none]="!hasPreviousTime"
@@ -46,11 +46,11 @@
                 <td class="date-column text-left">{{rewardReport.conversionTime | monthDayFormat : zoneId}}</td>
                 <td class="text-left">{{rewardReport.transactionId}}</td>
                 <td class="reward-column text-right" [ngClass]="rewardReport.status | rewardColorPipe" >
-                    {{rewardReport.reward | price:countryCode:''}}<br>{{rewardReport.status | lowercase}}
+                    {{rewardReport.reward | price:countryCode}}<br>{{rewardReport.status | lowercase}}
                 </td>
               </tr>
               <tr *ngIf="rewardReports.length == 0">
-                <td class="py-1">No rewards data available at the moment.</td>
+                <td class="py-1">{{'No rewards data available at the moment' | translate}}</td>
               </tr>
             </tbody>
           </table>

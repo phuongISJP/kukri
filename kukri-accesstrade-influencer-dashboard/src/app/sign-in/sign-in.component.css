@@ -110,3 +110,7 @@
 .login-button .btn-social>:first-child {
     border-right: none;
 }
+
+.select-country-button {
+    border-color: #757575;
+}
