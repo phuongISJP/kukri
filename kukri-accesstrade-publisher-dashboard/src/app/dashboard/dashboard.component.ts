@@ -24,6 +24,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     isToolsMenuEnabled : boolean = env.isToolsMenuEnabled;
     coursesLink: string = '';
     inpageLink: string = '';
+    superPointPageLink: string = '';
     constructor(
         private siteService: SiteService,
         private authService: AuthService,
@@ -48,7 +49,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
             this.setCurrentSite();
         }
         this.endApplyCampaignTutorial();
-        this.generateAcademyAndInpageLink();
+        this.generateSuperLoginLinks();
         this.setReferralMenu();
     }
 
@@ -125,12 +126,17 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         }
     }
 
-    generateAcademyAndInpageLink() {
+    generateSuperLoginLinks() {
         this.publisherAccountService.generateSingleSignOnKey().subscribe( (res: string) => {
             const aes256Secret = res;
             this.coursesLink = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=courses`;
             this.inpageLink = `https://inpage.es/autologin.php?secret=${aes256Secret}`;
+            this.superPointPageLink = this.getSuperPointPageLink() + aes256Secret;
         });
+    }
+
+    getSuperPointPageLink() {
+        return env.superPointPageLink;
     }
 
     setReferralMenu() {

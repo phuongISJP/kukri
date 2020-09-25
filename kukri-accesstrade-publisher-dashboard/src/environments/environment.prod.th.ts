@@ -17,4 +17,5 @@ export module env {
     export const siteKey: string = '6Letac0UAAAAAFE4LBH_6rszbArXf6-pVKuzJmc6';
     export const isToolsMenuEnabled: boolean = false;
     export const isProductionGlobalDashboard: boolean = false;
+    export const superPointPageLink = "https://superpoint.accesstrade.global/autologin.php?secret=";
 }
