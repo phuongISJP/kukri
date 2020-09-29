@@ -78,6 +78,11 @@ class MockLocalizationService {
         return;
     }
 }
+class MockDialog {
+    open(): void {
+        return;
+    }
+}
 describe( 'SignInComponent Test', () => {
     let underTest: SignInComponent;
     let mockRouter: MockRouter;
@@ -89,6 +94,7 @@ describe( 'SignInComponent Test', () => {
     const mockCryptoService = new MockCryptoService();
     const mockCountryService = new MockCountryService();
     const mockLocalizationService = new MockLocalizationService();
+    const mockDialog: MockDialog = new MockDialog();
     const defaultPhotoUrl = 'assets/images/welcome.png';
     const referralId = 15;
     const country1: Country = new Country( 'SG', 'Singapore' );
@@ -498,6 +504,7 @@ describe( 'SignInComponent Test', () => {
         //given
         underTest.countries = activeCountries;
         underTest.selectedCountry.code = '';
+        spyOn(underTest, 'openDialog').and.stub();
 
         //when
         underTest.setSelectedCountryCode();
@@ -510,6 +517,7 @@ describe( 'SignInComponent Test', () => {
         //given
         underTest.countries = [];
         underTest.selectedCountry.code = '';
+        spyOn(underTest, 'openDialog').and.stub();
 
         //when
         underTest.setSelectedCountryCode();
