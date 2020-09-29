@@ -42,7 +42,7 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
     campaignTab: any = campaignTab;
     isCountrySelectionEnabled = env.isCountrySelectionEnabled;
     countryCheckBoxes: Checkbox[] = [];
-    countryNames;
+    countryNames = {};
     isGlobalPublisher: boolean = false;
 
     constructor(
