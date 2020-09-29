@@ -40,6 +40,19 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group">
+              <label *ngIf="isGlobalPublisher" class="col-md-1 control-label">{{"Country" | translate}}</label>
+              <div class="col-md-8 control-label">
+                <div *ngIf="isGlobalPublisher" class="ui-checkbox ui-checkbox-success text-left">
+                  <label *ngFor="let country of countryCheckBoxes" class="ui-checkbox-inline">
+                    <input type="checkbox" name="{{country.name}}" [(ngModel)]="country.value">
+                    <span>{{countryNames[country.name]}}</span>
+                  </label>
+                </div>
+            </div>
             <div class="col-xs-12 col-sm-2 col-md-1 control-label center">
               <button class="col-xs-12 btn btn-success mt20" type="button" (click)="search()">{{"Search" | translate}}</button>
             </div>

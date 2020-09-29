@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ItemGroup, Checkbox } from '../../../../shared/models';
+import { ItemGroup, Checkbox, Country } from '../../../../shared/models';
 import {
     campaignTab,
     hasCategoryChildren,
@@ -8,7 +8,7 @@ import {
     affiliationStatuses,
     affiliationStatus,
     affiliationStatusLocalization,
-    ResponseMessageAfterApplyCampaign,
+    ResponseMessageAfterApplyCampaign
 } from '../../../../shared/constants';
 import {
     CampaignService,
@@ -17,12 +17,14 @@ import {
     CampaignTabService,
     CategoryService,
     CountryService,
+    PublisherAccountService,
     LocalStorageService
 } from '../../../../shared/services';
 import { CheckboxFilterPipe } from '../../../../shared/pipes';
 import { TranslateService } from '@ngx-translate/core';
 import { Response } from "@angular/http";
 import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campaign-application.component";
+import { env } from '../../../../../environments/environment';
 
 @Component( {
     templateUrl: 'campaign-advanced-search.component.html',
@@ -38,6 +40,10 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
     selectedCategories: ItemGroup[] = [];
     affiliationStatusLocalization = affiliationStatusLocalization;
     campaignTab: any = campaignTab;
+    isCountrySelectionEnabled = env.isCountrySelectionEnabled;
+    countryCheckBoxes: Checkbox[] = [];
+    countryNames = {};
+    isGlobalPublisher: boolean = false;
 
     constructor(
         protected route: ActivatedRoute,
@@ -49,6 +55,7 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         protected translate: TranslateService,
         protected countryService: CountryService,
         private categoryService: CategoryService,
+        private publisherAccountService: PublisherAccountService,
         protected localStorageService: LocalStorageService) {
         super( siteService, campaignService, campaignTabService, countryService, localStorageService);
     }
@@ -70,19 +77,26 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
                 this.showCampaign(campaignId, this.keyword, this.campaignTab.details);
             }
         });
+
+        if ( this.isCountrySelectionEnabled ) {
+            this.checkGlobalPublisher();
+        }
     }
 
     search() {
         this.isLoading = true;
         let selectedCampaignTypes: Checkbox[] = this.checkboxFilterPipe.transform( this.campaignTypes );
         let selectedAffiliationStatuses: Checkbox[] = this.checkboxFilterPipe.transform( this.affiliationStatuses );
+        let selectedCountriesCodes: Checkbox[] = this.checkboxFilterPipe.transform( this.countryCheckBoxes );
 
         this.campaignService.searchCampaigns(
             this.siteService.getCurrentSiteId(),
             this.keyword,
+            this.isGlobalPublisher,
             this.selectedCategories,
             selectedCampaignTypes,
-            selectedAffiliationStatuses ).subscribe(
+            selectedAffiliationStatuses,
+            selectedCountriesCodes ).subscribe(
             ( response: any ) => {
                 this.campaigns = response.content;
                 this.setCurrency();
@@ -147,6 +161,27 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         }
     }
 
+    checkGlobalPublisher( ): void {
+        this.publisherAccountService.isGlobalPublisher().subscribe(
+            ( isGlobalPublisher: boolean ) => {
+                this.isGlobalPublisher = isGlobalPublisher;
+                if ( isGlobalPublisher ) {
+                    this.setCountries();
+                }
+            }
+        );
+    }
 
+    setCountries() {
+        this.countryService.getCountries().subscribe(
+            ( countries: Country[] ) => {
+                this.countryCheckBoxes = this.checkboxService.initCheckboxes( countries.map( country => country.code ) );
+                this.countryNames = countries.reduce(( result, country ) => {
+                    result[country.code] = country.name;
+                    return result;
+                }, {});
+            }
+        )
+    }
 
 }

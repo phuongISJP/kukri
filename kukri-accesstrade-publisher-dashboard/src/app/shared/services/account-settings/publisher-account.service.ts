@@ -56,4 +56,8 @@ export class PublisherAccountService {
     getHashedPublisherId(): Observable<string> {
         return this.apiService.getPlainText( '/v1/publishers/me/account/hashed-publisher-id' );
     }
+
+    isGlobalPublisher(): Observable<boolean> {
+        return this.apiService.getData('/v1/publishers/me/account/is-global-publisher');
+    }
 }
