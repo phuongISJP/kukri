@@ -35,11 +35,6 @@ export class SignInComponent extends BaseComponent implements OnInit {
     isLoggedIn: boolean = false;
     countryCode: string = countryCodes.malaysia;
     photoUrl = 'assets/images/welcome.png';
-    readonly owlCarouselOptions = {
-        loop: false,
-        items: 1,
-        dots: false
-    };
     countries: Country[] = [];
     selectedCountry: Country = new Country( '', '' );
     shouldShowCountrySelection = false;
@@ -118,7 +113,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     createUser(): InfluencerUser {
         const influencerUser: InfluencerUser = new InfluencerUser();
-        influencerUser.countryCode = this.selectedCountry.code;
+        influencerUser.countryCode = this.selectedCountry.code.toUpperCase();
         influencerUser.socialNetworkType = socialNetworkType.google;
         influencerUser.socialNetworkId = this.socialUser.id;
         influencerUser.socialNetworkAuthToken = this.socialUser.authToken;
@@ -186,19 +181,23 @@ export class SignInComponent extends BaseComponent implements OnInit {
                     .map( country => country.code )
                     .find( countryCode => countryCode === countryCodeParameter );
             }
-            this.setDefaultCountryCode();
+            this.setSelectedCountryCode();
             this.setLanguageByCountryCode( this.selectedCountry.code.toLowerCase() );
-            this.saveCountryCode( this.selectedCountry.code );
+            this.setCountryNameByCountryCode( this.selectedCountry.code );
         } );
-        this.setCountryNameByCountryCode( this.selectedCountry.code );
     }
 
     openDialog() {
         this.dialog.open( CountrySelectorComponent, {
             width: '350px',
             hasBackdrop: true,
+            disableClose: true,
             data: this.countries
-        } ).afterClosed().subscribe( result => this.setCountryNameByCountryCode( result.data ) );
+        } ).afterClosed().subscribe( result => {
+            if ( result && result.data ) {
+                this.setCountryNameByCountryCode( result.data );
+            }
+        } );
     }
 
     private setCountryNameByCountryCode( selectedCountryCode: string ) {
@@ -207,13 +206,14 @@ export class SignInComponent extends BaseComponent implements OnInit {
         this.saveCountryCode( this.selectedCountry.code );
     }
 
-    setDefaultCountryCode() {
+    setSelectedCountryCode() {
         if ( !this.selectedCountry.code ) {
             if ( this.countries.length && !this.countries.find( country => country.code === countryCodes.malaysia ) ) {
                 this.selectedCountry.code = this.countries[0].code;
             } else {
                 this.selectedCountry.code = countryCodes.malaysia;
             }
+            this.openDialog();
         }
     }
 
