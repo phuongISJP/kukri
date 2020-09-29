@@ -210,9 +210,9 @@ export class SignInComponent extends BaseComponent implements OnInit {
             if ( this.countries.length && !this.countries.find( country => country.code === countryCodes.malaysia ) ) {
                 this.selectedCountry.code = this.countries[0].code;
             } else {
-                this.openDialog();
                 this.selectedCountry.code = countryCodes.malaysia;
             }
+            this.openDialog();
         }
     }
 

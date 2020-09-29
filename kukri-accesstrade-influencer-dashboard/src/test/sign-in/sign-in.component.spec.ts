@@ -492,6 +492,7 @@ describe( 'SignInComponent Test', () => {
         const activeCountriesNotHaveMY: Country[] = [country1, country2];
         underTest.countries = activeCountriesNotHaveMY;
         underTest.selectedCountry.code = '';
+        spyOn( underTest, 'openDialog' ).and.stub();
 
         //when
         underTest.setSelectedCountryCode();
@@ -504,7 +505,7 @@ describe( 'SignInComponent Test', () => {
         //given
         underTest.countries = activeCountries;
         underTest.selectedCountry.code = '';
-        spyOn(underTest, 'openDialog').and.stub();
+        spyOn( underTest, 'openDialog' ).and.stub();
 
         //when
         underTest.setSelectedCountryCode();
@@ -517,7 +518,7 @@ describe( 'SignInComponent Test', () => {
         //given
         underTest.countries = [];
         underTest.selectedCountry.code = '';
-        spyOn(underTest, 'openDialog').and.stub();
+        spyOn( underTest, 'openDialog' ).and.stub();
 
         //when
         underTest.setSelectedCountryCode();
