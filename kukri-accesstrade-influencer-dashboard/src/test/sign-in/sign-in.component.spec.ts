@@ -488,7 +488,7 @@ describe( 'SignInComponent Test', () => {
         underTest.selectedCountry.code = '';
 
         //when
-        underTest.setDefaultCountryCode();
+        underTest.setSelectedCountryCode();
 
         //then
         expect( underTest.selectedCountry.code ).toEqual( country1.code );
@@ -500,7 +500,7 @@ describe( 'SignInComponent Test', () => {
         underTest.selectedCountry.code = '';
 
         //when
-        underTest.setDefaultCountryCode();
+        underTest.setSelectedCountryCode();
 
         //then
         expect( underTest.selectedCountry.code ).toEqual( countryCodes.malaysia );
@@ -512,7 +512,7 @@ describe( 'SignInComponent Test', () => {
         underTest.selectedCountry.code = '';
 
         //when
-        underTest.setDefaultCountryCode();
+        underTest.setSelectedCountryCode();
 
         //then
         expect( underTest.selectedCountry.code ).toEqual( countryCodes.malaysia );
