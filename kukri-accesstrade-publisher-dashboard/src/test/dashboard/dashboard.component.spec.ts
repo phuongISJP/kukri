@@ -91,7 +91,7 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( underTest, 'setCurrentSite' ).and.stub();
         spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
-        spyOn( underTest, 'generateAcademyAndInpageLink' ).and.stub();
+        spyOn( underTest, 'generateSuperLoginLinks' ).and.stub();
         spyOn( underTest, 'setReferralMenu' ).and.stub();
 
         // when
@@ -105,7 +105,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
         expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
-        expect( underTest.generateAcademyAndInpageLink ).toHaveBeenCalled();
+        expect( underTest.generateSuperLoginLinks ).toHaveBeenCalled();
         expect( underTest.setReferralMenu ).toHaveBeenCalled();
     } );
 
@@ -117,7 +117,7 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( underTest, 'setCurrentSite' ).and.stub();
         spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
-        spyOn( underTest, 'generateAcademyAndInpageLink' ).and.stub();
+        spyOn( underTest, 'generateSuperLoginLinks' ).and.stub();
         spyOn( underTest, 'setReferralMenu' ).and.stub();
 
         // when
@@ -129,7 +129,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.setCurrentSite ).toHaveBeenCalled();
         expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
         expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
-        expect( underTest.generateAcademyAndInpageLink ).toHaveBeenCalled();
+        expect( underTest.generateSuperLoginLinks ).toHaveBeenCalled();
         expect( underTest.setReferralMenu ).toHaveBeenCalled();
     } );
 
@@ -215,19 +215,22 @@ describe( 'Test DashboardComponent: ', () => {
         expect( mockRouter.navigate ).toHaveBeenCalledWith( [nextPage] );
     } );
 
-    it( 'Method generateAcademyAndInpageLink SHOULD set correct data WHEN API call is successful', () => {
+    it( 'Method generateSuperLoginLinks SHOULD set correct data WHEN API call is successful', () => {
         // given
         const expectedAes256Secret = 'elaPvlF8F5UGvsg+xeJXX3WTrOmJ+IZYwwg0rg8fePN8KgkyBSUnG90/dRHat7IckJnD1Uk+uYppgIW/3ZmrTflUT/+W3OpkiMJ5EorK418=';
         const expectedCoursesLink = `https://academy.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&redirect=courses`;
         const expectedinpageLink = `https://inpage.es/autologin.php?secret=${expectedAes256Secret}`;
+        const expectedSuperPointPageLink = `https://superpoint.accesstrade.global/autologin.php?secret=${expectedAes256Secret}`;
         spyOn( mockPublisherAccountService, 'generateSingleSignOnKey' ).and.returnValue( Observable.of( expectedAes256Secret ) );
+        spyOn( underTest, 'getSuperPointPageLink' ).and.returnValue( 'https://superpoint.accesstrade.global/autologin.php?secret=' );
 
         // when
-        underTest.generateAcademyAndInpageLink();
+        underTest.generateSuperLoginLinks();
 
         // then
         expect( underTest.coursesLink ).toEqual( expectedCoursesLink );
         expect( underTest.inpageLink ).toEqual( expectedinpageLink );
+        expect( underTest.superPointPageLink ).toEqual( expectedSuperPointPageLink );
     });
 
     it( 'Method setReferralMenu SHOULD call setReferralMenuAndInvitationUrlStatus WHEN findReferralCampaignId return valid campaign ID', () => {
