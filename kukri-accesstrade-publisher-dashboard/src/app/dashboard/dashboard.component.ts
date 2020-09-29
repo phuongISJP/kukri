@@ -134,9 +134,10 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     }
 
     setReferralMenu() {
+        const defaulReferalCampaignId = 0
         this.referralService.findReferralCampaignId().subscribe(
             ( referralCampignId ) => {
-                if ( referralCampignId ) {
+                if ( referralCampignId != defaulReferalCampaignId ) {
                     this.setReferralMenuAndInvitationUrlStatus( referralCampignId );
                 }
             }
