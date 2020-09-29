@@ -190,7 +190,6 @@ export class SignInComponent extends BaseComponent implements OnInit {
     openDialog() {
         this.dialog.open( CountrySelectorComponent, {
             width: '350px',
-            hasBackdrop: true,
             data: this.countries
         } ).afterClosed().subscribe( result => {
             if ( result && result.data ) {
