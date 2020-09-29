@@ -22,15 +22,11 @@
             <div class="card bg-primary">
               <img [src]="photoUrl" />
               <div class="single-item">
-                <owl-carousel-o [options]="owlCarouselOptions">
-                <ng-container> <ng-template carouselSlide
-                  class="item">
                 <div>
                   <h3>
                     {{'Welcome to' | translate}} <br />ACCESSTRADE<br />Influencers
                   </h3>
                 </div>
-                </ng-template> </ng-container> </owl-carousel-o>
               </div>
             </div>
             <div *ngIf="shouldShowCountrySelection">
