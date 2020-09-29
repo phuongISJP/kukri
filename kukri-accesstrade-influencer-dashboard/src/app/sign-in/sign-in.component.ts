@@ -180,6 +180,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
                 this.selectedCountry.code = this.countries
                     .map( country => country.code )
                     .find( countryCode => countryCode === countryCodeParameter );
+                
             }
             this.setSelectedCountryCode();
             this.setLanguageByCountryCode( this.selectedCountry.code.toLowerCase() );
@@ -190,6 +191,8 @@ export class SignInComponent extends BaseComponent implements OnInit {
     openDialog() {
         this.dialog.open( CountrySelectorComponent, {
             width: '350px',
+            hasBackdrop: true,
+            disableClose: true,
             data: this.countries
         } ).afterClosed().subscribe( result => {
             if ( result && result.data ) {
