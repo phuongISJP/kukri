@@ -200,16 +200,14 @@ export class SignInComponent extends BaseComponent implements OnInit {
     }
 
     private setCountryNameByCountryCode( selectedCountryCode: string ) {
-        this.selectedCountry = this.countries
-            .find( countryCode => countryCode.code === selectedCountryCode );
+        this.selectedCountry = this.countries.find( countryCode => countryCode.code === selectedCountryCode );
         this.setLanguageByCountryCode( this.selectedCountry.code.toLowerCase() );
         this.saveCountryCode( this.selectedCountry.code );
     }
 
     setSelectedCountryCode() {
         if ( !this.selectedCountry.code ) {
-            if ( this.countries.length &&
-                !this.countries.find( country => country.code === countryCodes.malaysia ) ) {
+            if ( !this.countries.find( country => country.code === countryCodes.malaysia ) ) {
                     this.selectedCountry.code = this.countries[0].code;
             } else {
                 this.selectedCountry.code = countryCodes.malaysia;
