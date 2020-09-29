@@ -191,6 +191,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
         this.dialog.open( CountrySelectorComponent, {
             width: '350px',
             hasBackdrop: true,
+            disableClose: true,
             data: this.countries
         } ).afterClosed().subscribe( result => {
             if ( result && result.data ) {
@@ -207,12 +208,12 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     setSelectedCountryCode() {
         if ( !this.selectedCountry.code ) {
-            if ( this.countries.length &&
-                !this.countries.find( country => country.code === countryCodes.malaysia ) ) {
-                    this.selectedCountry.code = this.countries[0].code;
+            if ( this.countries.length && !this.countries.find( country => country.code === countryCodes.malaysia ) ) {
+                this.selectedCountry.code = this.countries[0].code;
             } else {
                 this.selectedCountry.code = countryCodes.malaysia;
             }
+            this.openDialog();
         }
     }
 
