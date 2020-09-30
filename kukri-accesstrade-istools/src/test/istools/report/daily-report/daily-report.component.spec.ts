@@ -221,7 +221,7 @@ describe('DailyReportComponent Test', () => {
       spyOn( underTest, 'loadCategories' ).and.stub();
       spyOn( underTest, 'loadCampaignTypes' ).and.stub();
       spyOn( underTest, 'loadCampaignStatuses' ).and.stub();
-      spyOn( underTest, 'getCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
+      spyOn( underTest, 'getActiveCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
 
       // when
       underTest.ngOnInit();
@@ -235,7 +235,7 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.loadCategories ).toHaveBeenCalled();
       expect( underTest.loadCampaignTypes ).toHaveBeenCalled();
       expect( underTest.loadCampaignStatuses ).toHaveBeenCalled();
-      expect( underTest.getCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
+      expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
   });
 
   it('Method toggleConversion SHOULD set correct data WHEN given different value with selectedConversionIndex', () => {

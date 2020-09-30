@@ -25,7 +25,7 @@ class MockPaymentMassUpdateService {
 };
 
 class MockCountryService {
-    getCountries() {
+    getActiveCountries() {
     }
 
     getStaffCountryCode() {
@@ -128,7 +128,7 @@ describe( 'PaymentMassUpdateComponent Test', () => {
         // given
         underTest.isCountrySelectionEnabled = true;
         const countryCode: string = 'countryCode';
-        spyOn( mockCountryService, 'getCountries' ).and.returnValue( of( countries ) );
+        spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( of( countries ) );
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( of( countryCode ) );
 
         // when
@@ -142,7 +142,7 @@ describe( 'PaymentMassUpdateComponent Test', () => {
 
     it( "Method initCountryCode SHOULD set correct values for some variables WHEN error occurs", () => {
         // given
-        spyOn( mockCountryService, 'getCountries' ).and.returnValue( of( countries ) );
+        spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( of( countries ) );
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( throwError( "error" ) );
         spyOn( underTest, 'loadCampaigns' ).and.stub();
 

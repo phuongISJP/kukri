@@ -82,7 +82,7 @@ class C extends ReportConditions {
 };
 
 class MockCountryService {
-    getCountries() {
+    getActiveCountries() {
     }
 
     getStaffCountryCode() {
@@ -153,43 +153,43 @@ describe( 'CampaignReportComponent Test', () => {
                 categoryService, checkboxService, publisherAgencyService, countryService, emailService );
         } ) );
 
-    it( "Method getCountriesAndSetDefaultSelectedCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled", () => {
+    it( "Method getActiveCountriesAndSetDefaultSelectedCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled", () => {
         // given
         underTest.isCountrySelectionEnabled = true;
         const countryCode: string = "countryCode";
-        spyOn( mockCountryService, "getCountries" ).and.returnValue( of( countries ) );
+        spyOn( mockCountryService, "getActiveCountries" ).and.returnValue( of( countries ) );
         spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( of( countryCode ) );
 
         // when
-        underTest.getCountriesAndSetDefaultSelectedCountryCode();
+        underTest.getActiveCountriesAndSetDefaultSelectedCountryCode();
 
         // then
         expect( underTest.selectedCountryCode ).toBe( "countryCode" );
         expect( underTest.countries ).toEqual( countries );
     } );
 
-    it( "Method getCountriesAndSetDefaultSelectedCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is not enabled", () => {
+    it( "Method getActiveCountriesAndSetDefaultSelectedCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is not enabled", () => {
         // given
         underTest.isCountrySelectionEnabled = false;
         const countryCode: string = "";
-        spyOn( mockCountryService, "getCountries" ).and.returnValue( of( countries ) );
+        spyOn( mockCountryService, "getActiveCountries" ).and.returnValue( of( countries ) );
         spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( of( countryCode ) );
 
         // when
-        underTest.getCountriesAndSetDefaultSelectedCountryCode();
+        underTest.getActiveCountriesAndSetDefaultSelectedCountryCode();
 
         // then
         expect( underTest.selectedCountryCode ).toBe( "" );
         expect( underTest.countries ).toEqual( countries );
     } );
 
-    it( "Method getCountriesAndSetDefaultSelectedCountryCode SHOULD set correct values for some variables WHEN error occurs", () => {
+    it( "Method getActiveCountriesAndSetDefaultSelectedCountryCode SHOULD set correct values for some variables WHEN error occurs", () => {
         // given
-        spyOn( mockCountryService, "getCountries" ).and.returnValue( countries );
+        spyOn( mockCountryService, "getActiveCountries" ).and.returnValue( countries );
         spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( throwError( new Error() ) );
 
         // when
-        underTest.getCountriesAndSetDefaultSelectedCountryCode();
+        underTest.getActiveCountriesAndSetDefaultSelectedCountryCode();
 
         // then
         expect( underTest.isFailed ).toBe( true );

@@ -62,7 +62,7 @@ export class DailyReportComponent extends DateBasedReportComponent<DailyReportIt
     }
 
     ngOnInit(): void {
-        this.getCountriesAndSetDefaultSelectedCountryCode();
+        this.getActiveCountriesAndSetDefaultSelectedCountryCode();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
