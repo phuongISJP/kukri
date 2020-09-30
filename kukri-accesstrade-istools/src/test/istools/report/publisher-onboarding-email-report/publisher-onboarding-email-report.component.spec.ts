@@ -171,7 +171,7 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
         const fromDate = "fromDate";
         const toDate = "toDate";
         underTest.conditions = new PublisherOnboardingEmailReportConditions( fromDate, toDate );
-        spyOn( underTest, "getCountriesAndSetDefaultSelectedCountryCode" ).and.stub();
+        spyOn( underTest, "getActiveCountriesAndSetDefaultSelectedCountryCode" ).and.stub();
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "loadPublisherAgency" ).and.stub();
@@ -180,7 +180,7 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.getCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
+        expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
         expect( underTest.initConditions ).toHaveBeenCalled();
         expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, maxOneYearPeriod );
         expect( underTest.loadPublisherAgency ).toHaveBeenCalled();

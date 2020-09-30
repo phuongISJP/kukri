@@ -162,11 +162,11 @@ export class BaseReportComponent<M, C extends ReportConditions> {
         protected emailService: EmailService) {
     }
 
-    getCountriesAndSetDefaultSelectedCountryCode(): void {
+    getActiveCountriesAndSetDefaultSelectedCountryCode(): void {
         this.isLoading = true;
         const countriesIndex: number = 0;
         const countryCodeIndex: number = 1;
-        forkJoin( [this.countryService.getCountries(), this.countryService.getStaffCountryCode()] )
+        forkJoin( [this.countryService.getActiveCountries(), this.countryService.getStaffCountryCode()] )
             .subscribe(
             ( responseData: any[] ) => {
                 this.countries = responseData[countriesIndex];

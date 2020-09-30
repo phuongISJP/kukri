@@ -248,7 +248,7 @@ describe('CampaignReportComponent Test', () => {
       underTest.conditions = new CampaignReportConditions( fromDate, toDate );
       spyOn( underTest, 'initConditions' ).and.stub();
       spyOn( underTest, 'initDateRangePicker' ).and.stub();
-      spyOn( underTest, 'getCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
+      spyOn( underTest, 'getActiveCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
       spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
 
       // when
@@ -258,7 +258,7 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.initConditions ).toHaveBeenCalled();
       expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, days );
       expect( mockCheckboxService.initCheckboxes ).toHaveBeenCalledTimes( 1 );
-      expect( underTest.getCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalledTimes( 1 );
+      expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalledTimes( 1 );
       expect( underTest.conversionStatuses ).toEqual( checkboxes );
   });
 
