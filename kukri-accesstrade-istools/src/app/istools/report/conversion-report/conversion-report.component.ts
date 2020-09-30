@@ -78,7 +78,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     }
 
     ngOnInit(): void {
-        this.getCountriesAndSetDefaultSelectedCountryCode();
+        this.getActiveCountriesAndSetDefaultSelectedCountryCode();
         this.initConditions();
         this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays );
 

@@ -27,7 +27,7 @@ class MockCampaignService {
 };
 
 class MockCountryService {
-    getCountries() {
+    getActiveCountries() {
     }
 
     getStaffCountryCode() {
@@ -111,7 +111,7 @@ describe( 'BaseUpdateComponent Test', () => {
         // given
         underTest.isCountrySelectionEnabled = true;
         const countryCode: string = 'countryCode';
-        spyOn( mockCountryService, 'getCountries' ).and.returnValue( of( countries ) );
+        spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( of( countries ) );
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( of( countryCode ) );
         spyOn( mockMonthlyClosureService, 'getClosedMonths' ).and.returnValue( of( closedMonths ) );
         spyOn( underTest, 'setLastDayOfClosedMonthBySelectedCountry' ).and.stub();
@@ -131,7 +131,7 @@ describe( 'BaseUpdateComponent Test', () => {
 
     it( "Method init SHOULD set correct values for some variables WHEN error occurs", () => {
         // given
-        spyOn( mockCountryService, 'getCountries' ).and.returnValue( of( countries ) );
+        spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( of( countries ) );
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( throwError( "error" ) );
         spyOn( mockMonthlyClosureService, 'getClosedMonths' ).and.returnValue( of( closedMonths ) );
         spyOn( underTest, 'setLastDayOfClosedMonthBySelectedCountry' ).and.stub();
