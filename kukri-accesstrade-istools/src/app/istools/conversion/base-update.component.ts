@@ -82,7 +82,7 @@ export class BaseUpdateComponent {
         const countriesIndex: number = 0;
         const countryCodeIndex: number = 1;
         const loadClosingMonthIndex: number = 2;
-        forkJoin( [this.countryService.getCountries(), this.countryService.getStaffCountryCode(), this.monthlyClosureService.getClosedMonths()] )
+        forkJoin( [this.countryService.getActiveCountries(), this.countryService.getStaffCountryCode(), this.monthlyClosureService.getClosedMonths()] )
             .subscribe(
                 ( responseData: any[] ) => {
                     this.countries = responseData[countriesIndex];

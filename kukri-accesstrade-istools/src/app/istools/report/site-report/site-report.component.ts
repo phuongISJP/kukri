@@ -66,7 +66,7 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
     }
 
     ngOnInit(): void {
-        this.getCountriesAndSetDefaultSelectedCountryCode();
+        this.getActiveCountriesAndSetDefaultSelectedCountryCode();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.loadNonEmptySiteTypes();
