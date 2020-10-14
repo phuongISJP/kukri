@@ -1,5 +1,5 @@
 import { inject, TestBed } from "@angular/core/testing";
-import { AuthService, ErrorLogService, SiteService, PublisherAccountService, LocalStorageService, ReferralService, CampaignService} from "../../app/shared/services";
+import { AuthService, ErrorLogService, SiteService, PublisherAccountService, LocalStorageService, ReferralService, CampaignService, CountryService} from "../../app/shared/services";
 import { DashboardComponent } from "../../app/dashboard/dashboard.component";
 import { Site } from "../../app/shared/models/account-settings/site.model";
 import { Observable } from "rxjs/Observable";
@@ -49,6 +49,10 @@ class MockCampaignService {
     }
 }
 
+class MockCountryService {
+    isSuperPointEnabled() {}
+}
+
 describe( 'Test DashboardComponent: ', () => {
     let underTest: DashboardComponent;
     let mockAuthService: MockAuthService = new MockAuthService();
@@ -59,6 +63,7 @@ describe( 'Test DashboardComponent: ', () => {
     const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     const mockReferralService: MockReferralService = new MockReferralService();
     const mockCampaignService: MockCampaignService = new MockCampaignService();
+    const mockCountryService: MockCountryService = new MockCountryService();
     beforeEach( () => {
         mockRouter = {
             navigate: jasmine.createSpy( 'navigate' ),
@@ -73,14 +78,15 @@ describe( 'Test DashboardComponent: ', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: ReferralService, useValue: mockReferralService },
-                { provide: CampaignService, useValue: mockCampaignService }
+                { provide: CampaignService, useValue: mockCampaignService },
+                { provide: CountryService, useValue: mockCountryService }
             ]
         } );
     } );
 
-    beforeEach( inject( [SiteService, AuthService, ErrorLogService, PublisherAccountService, Router, LocalStorageService, ReferralService, CampaignService],
-        ( siteService: SiteService, authService: AuthService, errorLogService: ErrorLogService, publisherAccountService: PublisherAccountService, router: Router, localStorageService: LocalStorageService, referralService: ReferralService, campaignService: CampaignService ) => {
-            underTest = new DashboardComponent( siteService, authService, errorLogService, publisherAccountService, router, localStorageService, referralService, campaignService );
+    beforeEach( inject( [SiteService, AuthService, ErrorLogService, PublisherAccountService, Router, LocalStorageService, ReferralService, CampaignService, CountryService],
+        ( siteService: SiteService, authService: AuthService, errorLogService: ErrorLogService, publisherAccountService: PublisherAccountService, router: Router, localStorageService: LocalStorageService, referralService: ReferralService, campaignService: CampaignService, countryService: CountryService ) => {
+            underTest = new DashboardComponent( siteService, authService, errorLogService, publisherAccountService, router, localStorageService, referralService, campaignService, countryService );
         }) );
 
     it( 'Method ngOnInit SHOULD call correct methods and not call setCurrentSite WHEN current site id is not empty', () => {
@@ -93,6 +99,7 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( underTest, 'generateSuperLoginLinks' ).and.stub();
         spyOn( underTest, 'setReferralMenu' ).and.stub();
+        spyOn( underTest, 'setSuperPointEnabled' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -107,6 +114,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
         expect( underTest.generateSuperLoginLinks ).toHaveBeenCalled();
         expect( underTest.setReferralMenu ).toHaveBeenCalled();
+        expect( underTest.setSuperPointEnabled ).toHaveBeenCalled();
     } );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
@@ -119,6 +127,7 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( underTest, 'generateSuperLoginLinks' ).and.stub();
         spyOn( underTest, 'setReferralMenu' ).and.stub();
+        spyOn( underTest, 'setSuperPointEnabled' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -131,6 +140,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
         expect( underTest.generateSuperLoginLinks ).toHaveBeenCalled();
         expect( underTest.setReferralMenu ).toHaveBeenCalled();
+        expect( underTest.setSuperPointEnabled ).toHaveBeenCalled();
     } );
 
     it( 'Method setCurrentSite SHOULD call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is not empty', () => {
@@ -304,5 +314,17 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.isReferralMenuEnabled ).toBeTruthy()
         expect( underTest.isReferralUrlEnabled ).toBeFalsy();
         expect( mockCampaignService.findCampaignStatus ).toHaveBeenCalledWith( campaignId );
+    });
+
+    it( 'Method setSuperPointEnabled SHOULD call set super point enabled WHEN return super point', () => {
+        // given
+        const expected = true;
+        spyOn( mockCountryService, 'isSuperPointEnabled' ).and.returnValue( Observable.of( expected ) );
+
+        // when
+        underTest.setSuperPointEnabled();
+
+        // then
+        expect( underTest.isSuperPointEnabled ).toBeTruthy();
     });
 } );

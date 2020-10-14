@@ -40,6 +40,10 @@ export class CountryService {
         return this.apiService.getData( '/v1/countries/is-legacy-publisher-identification-data-enabled' );
     }
 
+    isSuperPointEnabled(): Observable<boolean> {
+        return this.apiService.getData( '/v1/countries/is-super-point-enabled' );
+    }
+
     getZoneId(): Observable<String> {
         let localStorageZoneId: string = localStorage.getItem( localStorageName.zoneId );
         if ( localStorageZoneId ) {

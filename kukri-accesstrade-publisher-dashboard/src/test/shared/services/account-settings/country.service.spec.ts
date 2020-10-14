@@ -5,8 +5,8 @@ import {
 import { of } from 'rxjs';
 
 export class MockApiService {
-    getDataAndExtractDataWithoutJwt() {
-    }
+    getDataAndExtractDataWithoutJwt() { }
+    getData() { }
 }
 
 describe( 'CountryService Test', () => {
@@ -38,5 +38,21 @@ describe( 'CountryService Test', () => {
                 expect( value.toString() ).toBe( expected );
             }
         )
+    } );
+
+    it( 'Method isSuperPointEnabled SHOULD return correct value WHEN called', () => {
+        // given
+        const expected: boolean = true;
+        spyOn( mockApiService, 'getData' ).and.returnValue( of(expected) );
+
+        // when
+        const actual = underTest.isSuperPointEnabled();
+
+        // then
+        actual.subscribe(
+            value => {
+                expect( value ).toBe( expected );
+            }
+        );
     } );
 } );
