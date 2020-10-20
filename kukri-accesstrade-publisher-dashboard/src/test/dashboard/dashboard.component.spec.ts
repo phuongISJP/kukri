@@ -247,10 +247,10 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.isReferralMenuEnabled ).toBeFalsy();
     });
 
-    it( 'Method setReferralMenu SHOULD not call setReferralMenuAndInvitationUrlStatus WHEN findReferralCampaignId return null', () => {
+    it( 'Method setReferralMenu SHOULD not call setReferralMenuAndInvitationUrlStatus WHEN findReferralCampaignId return default campaign ID', () => {
         // given
-        const campaignId = 13;
-        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( Observable.of( null ) );
+        const campaignId = 0;
+        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( Observable.of( campaignId ) );
         spyOn( underTest, 'setReferralMenuAndInvitationUrlStatus' ).and.stub();
 
         // when
