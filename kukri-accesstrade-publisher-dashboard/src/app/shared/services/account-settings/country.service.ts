@@ -12,6 +12,10 @@ import { localStorageName } from '../../../shared/constants';
 export class CountryService {
     constructor( private apiService: ApiService ) { }
 
+    getCountries(): Observable<Country[]> {
+        return this.apiService.getDataAndExtractDataWithoutJwt( '/countries' );
+    }
+
     getActiveCountries(): Observable<Country[]> {
         return this.apiService.getDataAndExtractDataWithoutJwt( '/countries/active' );
     }
@@ -34,6 +38,10 @@ export class CountryService {
 
     isLegacyPublisherIdentificationDataEnabled(): Observable<boolean> {
         return this.apiService.getData( '/v1/countries/is-legacy-publisher-identification-data-enabled' );
+    }
+
+    isSuperPointEnabled(): Observable<boolean> {
+        return this.apiService.getData( '/v1/countries/is-super-point-enabled' );
     }
 
     getZoneId(): Observable<String> {

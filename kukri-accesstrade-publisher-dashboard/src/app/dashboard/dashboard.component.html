@@ -228,6 +228,13 @@
               </li>
             </ul>
           </li>
+          <li *ngIf="isSuperPointEnabled">
+            <a [href]="superPointPageLink" target="_blank">
+              <i class="ion ion-star"></i>
+              <span class="text">SUPER POINT</span>
+              <span class="badge badge-xs badge-success" style="margin-left:110px">new</span>
+            </a>
+          </li>
           <li class="dropdown" *ngIf="isToolsMenuEnabled">
             <a href="#" data-toggle="dropdown">
               <i class="ion ion-wand"></i>

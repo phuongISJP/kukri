@@ -180,7 +180,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
                 this.selectedCountry.code = this.countries
                     .map( country => country.code )
                     .find( countryCode => countryCode === countryCodeParameter );
-                
+
             }
             this.setSelectedCountryCode();
             this.setLanguageByCountryCode( this.selectedCountry.code.toLowerCase() );

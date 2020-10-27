@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { env } from '../../environments/environment';
 import { localStorageName, siteStatus, onboardingStatus, campaignStatus } from "../shared/constants";
 import { Site } from "../shared/models";
-import { AuthService, ErrorLogService, SiteService, PublisherAccountService, LocalStorageService, ReferralService, CampaignService } from '../shared/services';
+import { AuthService, ErrorLogService, SiteService, PublisherAccountService, LocalStorageService, ReferralService, CampaignService, CountryService } from '../shared/services';
 import { CustomNavigationExpansion } from '../shared/assets/scripts/customized/custom-navigation-expansion';
 import { Router } from '@angular/router';
 import { TutorialContainingPageBaseComponent } from "./tutorial-containing-page-base/tutorial-containing-page-base.component";
@@ -24,6 +24,8 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     isToolsMenuEnabled : boolean = env.isToolsMenuEnabled;
     coursesLink: string = '';
     inpageLink: string = '';
+    superPointPageLink: string = '';
+    isSuperPointEnabled: boolean = false;
     constructor(
         private siteService: SiteService,
         private authService: AuthService,
@@ -32,7 +34,8 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         private router: Router,
         protected localStorageService: LocalStorageService,
         private referralService: ReferralService,
-        private campaignService: CampaignService) {
+        private campaignService: CampaignService,
+        private countryService: CountryService) {
         super(localStorageService);
     }
 
@@ -48,8 +51,9 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
             this.setCurrentSite();
         }
         this.endApplyCampaignTutorial();
-        this.generateAcademyAndInpageLink();
+        this.generateSuperLoginLinks();
         this.setReferralMenu();
+        this.setSuperPointEnabled();
     }
 
     setCurrentSite() {
@@ -125,16 +129,21 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         }
     }
 
-    generateAcademyAndInpageLink() {
+    generateSuperLoginLinks() {
         this.publisherAccountService.generateSingleSignOnKey().subscribe( (res: string) => {
             const aes256Secret = res;
             this.coursesLink = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=courses`;
             this.inpageLink = `https://inpage.es/autologin.php?secret=${aes256Secret}`;
+            this.superPointPageLink = this.getSuperPointPageLink() + aes256Secret;
         });
     }
 
+    getSuperPointPageLink() {
+        return env.superPointPageLink;
+    }
+
     setReferralMenu() {
-        const defaulReferralCampaignId = 0
+        const defaulReferralCampaignId = 0;
         this.referralService.findReferralCampaignId().subscribe(
             ( referralCampaignId ) => {
                 if ( referralCampaignId != defaulReferralCampaignId ) {
@@ -157,6 +166,14 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
                     this.isReferralMenuEnabled = true;
                     this.isReferralUrlEnabled = false
                 }
+            }
+        );
+    }
+
+    setSuperPointEnabled() {
+        this.countryService.isSuperPointEnabled().subscribe(
+            ( isSuperPointEnabled: boolean ) => {
+                this.isSuperPointEnabled = isSuperPointEnabled;
             }
         );
     }

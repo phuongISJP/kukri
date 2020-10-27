@@ -25,6 +25,8 @@ export module countryCodes {
     export const thailand: string = "TH";
     export const indonesia: string = "ID";
     export const vietnam: string = "VN";
+    export const singapore: string = "SG";
+    export const malaysia: string = "MY";
 };
 export const SCHEME_HTTP = 'http://';
 export const SCHEME_HTTPS = 'https://';

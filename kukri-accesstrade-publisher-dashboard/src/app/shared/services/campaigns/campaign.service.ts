@@ -47,10 +47,12 @@ export class CampaignService {
     searchCampaigns(
         siteId: number,
         keyword: string,
+        isGlobalPublisher: boolean,
         selectedCategories: ItemGroup[],
         selectedCampaignTypes: Checkbox[],
-        selectedAffiliationStatuses: Checkbox[] ): Observable<any> {
-        let parameters: string[] = [`siteId=${siteId}`, 'limit=1000&page=1'];
+        selectedAffiliationStatuses: Checkbox[],
+        selectedCountriesCodes: Checkbox[] ): Observable<any> {
+        let parameters: string[] = [`siteId=${siteId}`, 'limit=1000&page=1', `isGlobalPublisher=${isGlobalPublisher}`];
 
         if ( selectedCategories && selectedCategories.length > 0 ) {
             let categories: string = this.itemValuesPipe.transform( selectedCategories, apiParamValueSeparator );
@@ -65,6 +67,11 @@ export class CampaignService {
         if ( selectedAffiliationStatuses && selectedAffiliationStatuses.length > 0 ) {
             let affiliationStatuses: string = this.checkboxNamesPipe.transform( selectedAffiliationStatuses, apiParamValueSeparator );
             parameters.push( `affiliationStatuses=${affiliationStatuses}` );
+        }
+
+        if ( selectedCountriesCodes.length > 0 ) {
+            let countryCodes: string = this.checkboxNamesPipe.transform( selectedCountriesCodes, apiParamValueSeparator );
+            parameters.push( `countryCodes=${countryCodes}` );
         }
 
         if ( keyword && keyword.length > 0 ) {

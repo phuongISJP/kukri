@@ -1,3 +1,5 @@
+import { countryCodes } from './common';
+
 /**
  *  Reward types
  */
