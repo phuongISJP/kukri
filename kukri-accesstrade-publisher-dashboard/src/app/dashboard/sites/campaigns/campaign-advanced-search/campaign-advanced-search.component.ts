@@ -92,7 +92,6 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         this.campaignService.searchCampaigns(
             this.siteService.getCurrentSiteId(),
             this.keyword,
-            this.isGlobalPublisher,
             this.selectedCategories,
             selectedCampaignTypes,
             selectedAffiliationStatuses,
