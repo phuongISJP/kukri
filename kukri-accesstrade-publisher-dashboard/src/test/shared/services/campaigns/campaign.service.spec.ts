@@ -100,12 +100,12 @@ describe( 'CampaignService Test', () => {
             new Checkbox( 'TH', true ),
             new Checkbox( 'VN', false )
         ];
-        const url: string = '/v1/campaigns?siteId=13&limit=1000&page=1&isGlobalPublisher=true&categories=1&campaignTypes=CPC||&affiliationStatuses=Pending|Approved|&countryCodes=SG|TH|&keyword=keyword';
+        const url: string = '/v1/campaigns?siteId=13&limit=1000&page=1&categories=1&campaignTypes=CPC||&affiliationStatuses=Pending|Approved|&countryCodes=SG|TH|&keyword=keyword';
         spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
         spyOn( mockApiService, 'getData' ).and.returnValue( of( true ) );
 
         // when
-        const actual = underTest.searchCampaigns( siteId, keyword, isGlobalPublisher, selectedCategories, selectedCampaignTypes, selectedAffiliationStatuses, selectedCountriesCodes );
+        const actual = underTest.searchCampaigns( siteId, keyword, selectedCategories, selectedCampaignTypes, selectedAffiliationStatuses, selectedCountriesCodes );
 
         // then
         actual.subscribe( value => {
