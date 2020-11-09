@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { forkJoin } from 'rxjs/observable/forkJoin';
 import { env } from '../../environments/environment';
 import { localStorageName, siteStatus, onboardingStatus, campaignStatus } from "../shared/constants";
 import { Site } from "../shared/models";
@@ -130,12 +131,14 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     }
 
     generateSuperLoginLinks() {
-        this.publisherAccountService.generateSingleSignOnKey().subscribe( (res: string) => {
-            const aes256Secret = res;
+        forkJoin( [ this.publisherAccountService.generateSingleSignOnKey(),
+                    this.countryService.getPublisherCountryCode() ] ).subscribe( data => {
+            const aes256Secret = data[0];
+            const publisherCountryCode = data[1].toLowerCase();
             this.coursesLink = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=courses`;
             this.inpageLink = `https://inpage.es/autologin.php?secret=${aes256Secret}`;
-            this.superPointPageLink = this.getSuperPointPageLink() + aes256Secret;
-        });
+            this.superPointPageLink = this.getSuperPointPageLink() + `${aes256Secret}&country=${publisherCountryCode}`;
+        } );
     }
 
     getSuperPointPageLink() {
