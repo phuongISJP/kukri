@@ -48,7 +48,7 @@
   "creative Id": "クリエイティブID",
   "change": "増減",
   "rate of change": "増減率",
-  "refereeId": "Referee ID",
+  "refereeId": "招待された方のID",
 
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "アクティベーションリンクの再発行",
@@ -506,8 +506,8 @@
   "Referral": "リファラル",
   "Invitation URL": "招待URL",
   "Failed to show/copy the invitation URL": "招待URLの参照またはコピーができませんでした。",
-  "Referee Report": "Referee Report",
-  "Referee Registration Date": "Referee Registration Date",
+  "Referee Performance": "招待された方の進捗状況",
+  "Referee Registration Date": "招待された方の登録日",
 
   "Support": "サポート",
   "Inquiry": "お問い合わせ内容",
