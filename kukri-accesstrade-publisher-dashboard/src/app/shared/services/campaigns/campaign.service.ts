@@ -47,12 +47,11 @@ export class CampaignService {
     searchCampaigns(
         siteId: number,
         keyword: string,
-        isGlobalPublisher: boolean,
         selectedCategories: ItemGroup[],
         selectedCampaignTypes: Checkbox[],
         selectedAffiliationStatuses: Checkbox[],
         selectedCountriesCodes: Checkbox[] ): Observable<any> {
-        let parameters: string[] = [`siteId=${siteId}`, 'limit=1000&page=1', `isGlobalPublisher=${isGlobalPublisher}`];
+        let parameters: string[] = [`siteId=${siteId}`, 'limit=1000&page=1'];
 
         if ( selectedCategories && selectedCategories.length > 0 ) {
             let categories: string = this.itemValuesPipe.transform( selectedCategories, apiParamValueSeparator );
