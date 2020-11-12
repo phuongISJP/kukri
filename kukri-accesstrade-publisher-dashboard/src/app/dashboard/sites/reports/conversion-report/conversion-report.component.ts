@@ -21,6 +21,7 @@ import {
     GoogleChartsService,
     LocalizationService,
     MomentService,
+    ReferralService,
     ReportService,
     SiteService
 } from '../../../../shared/services';
@@ -61,6 +62,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
             googleChartsService: GoogleChartsService,
+            protected referralService: ReferralService,
             reportService: ReportService,
             localizationService: LocalizationService,
             fileService: FileService,
@@ -287,9 +289,25 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.campaignService.listAffiliatedCampaignsName( this.siteService.getCurrentSiteId() ).subscribe(
             ( campaigns: ItemGroup[] ) => {
                 this.campaignsForSelector = campaigns;
+                this.setSelectedCampaign();
             },
             error => {
                 this.isFailed = true;
+            }
+        );
+    }
+
+    setSelectedCampaign() {
+        const defaulReferralCampaignId = 0;
+        this.referralService.findReferralCampaignId().subscribe(
+            ( referralCampaignId ) => {
+                if ( referralCampaignId != defaulReferralCampaignId ) {
+                    for ( let i = 0; i < this.campaignsForSelector.length; i++ ) {
+                        if ( this.campaignsForSelector[i].value === referralCampaignId ) {
+                            this.selectedCampaign = this.campaignsForSelector[i];
+                        }
+                    }
+                }
             }
         );
     }
