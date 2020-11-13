@@ -1,6 +1,6 @@
 import { inject, TestBed } from "@angular/core/testing";
 import { ItemGroup } from '../../../../../app/shared/models/common';
-import { ActivatedRoute } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { Observable, of, throwError } from "rxjs";
 import { ConversionReportComponent } from "../../../../../app/dashboard/sites/reports/conversion-report/conversion-report.component";
 import {
@@ -97,6 +97,10 @@ class MockActivatedRoute {
 
 }
 
+class MockRouter {
+
+}
+
 describe( 'Test ConversionReportComponent: ', () => {
     let underTest: ConversionReportComponent;
     let mockCreativeService: MockCreativeService = new MockCreativeService();
@@ -111,6 +115,7 @@ describe( 'Test ConversionReportComponent: ', () => {
     let mockCountryService: MockCountryService = new MockCountryService();
     let mockSiteService: MockSiteService = new MockSiteService();
     let mockActivatedRoute = new MockActivatedRoute();
+
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
@@ -125,12 +130,14 @@ describe( 'Test ConversionReportComponent: ', () => {
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: FileService, useValue: mockFileService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: ActivatedRoute, useValue: mockActivatedRoute }
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: Router, useValue: { url: '/dashboard/sites/reports/conversion/referral'},
+                }
             ]
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, ActivatedRoute],
+    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, ActivatedRoute, Router],
         ( creativeService: CreativeService,
           siteService: SiteService,
           campaignService: CampaignService,
@@ -142,7 +149,9 @@ describe( 'Test ConversionReportComponent: ', () => {
           localizationService: LocalizationService,
           fileService: FileService,
           countryService: CountryService,
-          activatedRoute: ActivatedRoute ) => {
+          activatedRoute: ActivatedRoute,
+          router: Router
+          ) => {
             underTest = new ConversionReportComponent( creativeService,
                 siteService,
                 campaignService,
@@ -154,7 +163,8 @@ describe( 'Test ConversionReportComponent: ', () => {
                 localizationService,
                 fileService,
                 countryService,
-                activatedRoute );
+                activatedRoute,
+                router );
         } ) );
 
     it( 'Method showReport SHOULD set correct conversion reports WHEN get conversions report successfully', () => {
@@ -416,17 +426,36 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.showReport ).toHaveBeenCalled();
     } );
 
-    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns And Set selectedCampaign WHEN API call is successful', () => {
+    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns And Set selectedCampaign WHEN API call is successful And current route is forwarded from referral menu', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
         spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
+        const router = TestBed.get(Router);
+        router.url = '/dashboard/sites/reports/conversion/referral';
         spyOn( underTest, 'setSelectedCampaign' ).and.stub();
 
         // when
         underTest.loadCampaigns();
 
-        //then
+        // then
         expect( underTest.setSelectedCampaign ).toHaveBeenCalled();
+        expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
+        expect( underTest.campaignsForSelector ).toBe( campaigns );
+        expect( underTest.isFailed ).toBeFalsy();
+        expect( underTest.isLoading ).toBeFalsy();
+    } );
+
+    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns And Set selectedCampaign WHEN API call is successful And current route is forwarded from report menu', () => {
+        // given
+        const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
+        spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
+        const router = TestBed.get(Router);
+        router.url = '/dashboard/sites/reports/conversion';
+
+        // when
+        underTest.loadCampaigns();
+
+        // then
         expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
         expect( underTest.campaignsForSelector ).toBe( campaigns );
         expect( underTest.isFailed ).toBeFalsy();
@@ -440,7 +469,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // when
         underTest.loadCampaigns();
 
-        //then
+        // then
         expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
         expect( underTest.isFailed ).toBeTruthy();
     } );
@@ -454,7 +483,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // when
         underTest.setSelectedCampaign();
 
-        //then
+        // then
         expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
         expect( underTest.selectedCampaign ).toBe( underTest.campaignsForSelector[0] );
     });
@@ -469,7 +498,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // when
         underTest.setSelectedCampaign();
 
-        //then
+        // then
         expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
         expect( underTest.selectedCampaign ).toBe( selectedCampaign );
     });
@@ -484,7 +513,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // when
         underTest.setSelectedCampaign();
 
-        //then
+        // then
         expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
         expect( underTest.selectedCampaign ).toBe( selectedCampaign );
     });

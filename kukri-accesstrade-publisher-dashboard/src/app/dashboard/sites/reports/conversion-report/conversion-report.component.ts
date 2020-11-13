@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ItemGroup } from '../../../../shared/models';
-import { ActivatedRoute } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import {
     conversionStatus,
     defaultPeriodForDailyReport,
@@ -67,7 +67,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             localizationService: LocalizationService,
             fileService: FileService,
             countryService: CountryService,
-            private route: ActivatedRoute ) {
+            private route: ActivatedRoute,
+            private router: Router ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
     }
 
@@ -289,7 +290,12 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.campaignService.listAffiliatedCampaignsName( this.siteService.getCurrentSiteId() ).subscribe(
             ( campaigns: ItemGroup[] ) => {
                 this.campaignsForSelector = campaigns;
-                this.setSelectedCampaign();
+                if ( this.router.url.indexOf( '/referral' ) > -1 ) {
+                    this.setSelectedCampaign();
+                    this.isLoading = false;
+                } else {
+                    this.selectedCampaign = undefined;
+                }
             },
             error => {
                 this.isFailed = true;
