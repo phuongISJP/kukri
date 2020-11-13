@@ -426,7 +426,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.showReport ).toHaveBeenCalled();
     } );
 
-    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns And Set selectedCampaign WHEN API call is successful And current route is forwarded from referral menu', () => {
+    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns and set selectedCampaign WHEN API call is successful And current route is forwarded from referral menu', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
         spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
@@ -445,7 +445,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.isLoading ).toBeFalsy();
     } );
 
-    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns And Set selectedCampaign WHEN API call is successful And current route is forwarded from report menu', () => {
+    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns and set selectedCampaign WHEN API call is successful And current route is forwarded from report menu', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
         spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
