@@ -304,10 +304,10 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     }
 
     setSelectedCampaign() {
-        const defaulReferralCampaignId = 0;
+        const defaultReferralCampaignId = 0;
         this.referralService.findReferralCampaignId().subscribe(
             ( referralCampaignId ) => {
-                if ( referralCampaignId != defaulReferralCampaignId ) {
+                if ( referralCampaignId != defaultReferralCampaignId ) {
                     for ( let i = 0; i < this.campaignsForSelector.length; i++ ) {
                         if ( this.campaignsForSelector[i].value === referralCampaignId ) {
                             this.selectedCampaign = this.campaignsForSelector[i];
