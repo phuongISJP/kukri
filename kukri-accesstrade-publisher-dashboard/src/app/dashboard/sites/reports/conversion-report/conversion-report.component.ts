@@ -1,5 +1,10 @@
-import { Component } from '@angular/core';
-import { ItemGroup } from '../../../../shared/models';
+import { Component, OnInit } from '@angular/core';
+import {
+    ConversionReport,
+    ConversionReportConditions,
+    ConversionReportDetails,
+    ItemGroup
+} from '../../../../shared/models';
 import { ActivatedRoute } from '@angular/router';
 import {
     conversionStatus,
@@ -25,18 +30,13 @@ import {
     ReportService,
     SiteService
 } from '../../../../shared/services';
-import {
-    ConversionReport,
-    ConversionReportConditions,
-    ConversionReportDetails
-} from '../../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 
 @Component({
     templateUrl: 'conversion-report.component.html'
 })
 
-export class ConversionReportComponent extends DateBasedReportComponent {
+export class ConversionReportComponent extends DateBasedReportComponent implements OnInit {
     conversionReports: ConversionReport[];
     conditions: ConversionReportConditions;
     periodBase = periodBase;
@@ -291,10 +291,12 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.campaignService.listAffiliatedCampaignsName( this.siteService.getCurrentSiteId() ).subscribe(
             ( campaigns: ItemGroup[] ) => {
                 this.campaignsForSelector = campaigns;
-                this.paramValue = this.route.snapshot.queryParams['referral'];
-                if ( this.paramValue === "true" ) {
-                    this.setSelectedCampaign();
-                }
+                this.route.params.subscribe( params => {
+                    this.paramValue = params['target'];
+                    if ( this.paramValue === "referral" ) {
+                        this.setSelectedCampaign();
+                    }
+                });
             },
             error => {
                 this.isFailed = true;
@@ -316,5 +318,4 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             }
         );
     }
-
 }
