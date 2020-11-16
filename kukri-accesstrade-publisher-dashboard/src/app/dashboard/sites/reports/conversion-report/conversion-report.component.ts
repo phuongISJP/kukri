@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ItemGroup } from '../../../../shared/models';
-import { Router, ActivatedRoute } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import {
     conversionStatus,
     defaultPeriodForDailyReport,
@@ -54,6 +54,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     pickerRangeSwitch: boolean = false;
     refreshPickerRangeCharacter: string = ' ';
     paymentMonth: string = '';
+    paramValue: string = '';
 
     constructor(
             creativeService: CreativeService,
@@ -67,8 +68,8 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             localizationService: LocalizationService,
             fileService: FileService,
             countryService: CountryService,
-            private route: ActivatedRoute,
-            private router: Router ) {
+            private route: ActivatedRoute
+            ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
     }
 
@@ -290,11 +291,9 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.campaignService.listAffiliatedCampaignsName( this.siteService.getCurrentSiteId() ).subscribe(
             ( campaigns: ItemGroup[] ) => {
                 this.campaignsForSelector = campaigns;
-                if ( this.router.url.indexOf( '/referral' ) > -1 ) {
+                this.paramValue = this.route.snapshot.queryParams['referral'];
+                if ( this.paramValue === "true" ) {
                     this.setSelectedCampaign();
-                    this.isLoading = false;
-                } else {
-                    this.selectedCampaign = undefined;
                 }
             },
             error => {
