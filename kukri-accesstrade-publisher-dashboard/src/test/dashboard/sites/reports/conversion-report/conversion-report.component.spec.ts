@@ -110,7 +110,6 @@ describe( 'Test ConversionReportComponent: ', () => {
     let mockFileService: MockFileService = new MockFileService();
     let mockCountryService: MockCountryService = new MockCountryService();
     let mockSiteService: MockSiteService = new MockSiteService();
-    let mockActivatedRoute = new MockActivatedRoute();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -126,7 +125,7 @@ describe( 'Test ConversionReportComponent: ', () => {
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: FileService, useValue: mockFileService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: ActivatedRoute, useValue: {params: Observable.of({target: 'referral'})}}
+                { provide: ActivatedRoute, useValue: { params: Observable.of( { target: 'referral' }) }}
             ]
         } );
     } );
@@ -422,7 +421,6 @@ describe( 'Test ConversionReportComponent: ', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
         spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
-        underTest.paramValue = 'referral';
         spyOn( underTest, 'setSelectedCampaign' ).and.stub();
 
         // when
@@ -439,12 +437,12 @@ describe( 'Test ConversionReportComponent: ', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
         spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
-        spyOn( underTest, 'setSelectedCampaign' ).and.stub();
 
         // when
         underTest.loadCampaigns();
 
         // then
+
         expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
         expect( underTest.campaignsForSelector ).toBe( campaigns );
         expect( underTest.isFailed ).toBeFalsy();
