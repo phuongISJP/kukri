@@ -1,6 +1,6 @@
 import { inject, TestBed } from "@angular/core/testing";
 import { ItemGroup } from '../../../../../app/shared/models/common';
-import { Router, ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Params } from '@angular/router';
 import { Observable, of, throwError } from "rxjs";
 import { ConversionReportComponent } from "../../../../../app/dashboard/sites/reports/conversion-report/conversion-report.component";
 import {
@@ -97,10 +97,6 @@ class MockActivatedRoute {
 
 }
 
-class MockRouter {
-
-}
-
 describe( 'Test ConversionReportComponent: ', () => {
     let underTest: ConversionReportComponent;
     let mockCreativeService: MockCreativeService = new MockCreativeService();
@@ -130,14 +126,12 @@ describe( 'Test ConversionReportComponent: ', () => {
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: FileService, useValue: mockFileService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: ActivatedRoute, useValue: mockActivatedRoute },
-                { provide: Router, useValue: { url: '/dashboard/sites/reports/conversion/referral'},
-                }
+                { provide: ActivatedRoute, useValue: {params: Observable.of({target: 'referral'})}}
             ]
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, ActivatedRoute, Router],
+    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, ActivatedRoute],
         ( creativeService: CreativeService,
           siteService: SiteService,
           campaignService: CampaignService,
@@ -149,8 +143,7 @@ describe( 'Test ConversionReportComponent: ', () => {
           localizationService: LocalizationService,
           fileService: FileService,
           countryService: CountryService,
-          activatedRoute: ActivatedRoute,
-          router: Router
+          activatedRoute: ActivatedRoute
           ) => {
             underTest = new ConversionReportComponent( creativeService,
                 siteService,
@@ -163,8 +156,7 @@ describe( 'Test ConversionReportComponent: ', () => {
                 localizationService,
                 fileService,
                 countryService,
-                activatedRoute,
-                router );
+                activatedRoute );
         } ) );
 
     it( 'Method showReport SHOULD set correct conversion reports WHEN get conversions report successfully', () => {
@@ -430,8 +422,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
         spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
-        const router = TestBed.get(Router);
-        router.url = '/dashboard/sites/reports/conversion/referral';
+        underTest.paramValue = 'referral';
         spyOn( underTest, 'setSelectedCampaign' ).and.stub();
 
         // when
@@ -442,15 +433,13 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
         expect( underTest.campaignsForSelector ).toBe( campaigns );
         expect( underTest.isFailed ).toBeFalsy();
-        expect( underTest.isLoading ).toBeFalsy();
     } );
 
     it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns and set selectedCampaign WHEN API call is successful and current route is forwarded from report menu', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
         spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
-        const router = TestBed.get(Router);
-        router.url = '/dashboard/sites/reports/conversion';
+        spyOn( underTest, 'setSelectedCampaign' ).and.stub();
 
         // when
         underTest.loadCampaigns();
