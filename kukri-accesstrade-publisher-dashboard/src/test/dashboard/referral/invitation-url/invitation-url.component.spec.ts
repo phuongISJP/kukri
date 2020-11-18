@@ -35,6 +35,7 @@ class MockCountryService {
 class MockCampaignService {
     getCampaignDetails() {};
     isAffiliated() {};
+    findCampaignStatus() {};
 }
 
 class MockCampaignTabService {
@@ -102,6 +103,7 @@ describe( 'InvitationUrlComponent Test', () => {
         spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( Observable.of( referralCampaignId ) );
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
         spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockCampaignService, 'findCampaignStatus' ).and.returnValue( Observable.of( 'RUNNING' ) );
         spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
         spyOn( mockPublisherAccountService, 'getHashedPublisherId' ).and.returnValue( Observable.of( hashedPublisherId ) );
         spyOn( underTest, 'generateInvitationLinkUrl' ).and.returnValue( expectedInvitationLinkUrl );
@@ -130,6 +132,7 @@ describe( 'InvitationUrlComponent Test', () => {
         spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( Observable.of( referralCampaignId ) );
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
         spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockCampaignService, 'findCampaignStatus' ).and.returnValue( Observable.of( 'RUNNING' ) );
         spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
         spyOn( mockPublisherAccountService, 'getHashedPublisherId' ).and.returnValue( Observable.throwError("") );
         spyOn( underTest, 'generateInvitationLinkUrl' );
@@ -145,6 +148,30 @@ describe( 'InvitationUrlComponent Test', () => {
         expect( underTest.showFailedAlert ).toHaveBeenCalled();
     });
 
+    it( 'Method ngOnInit SHOULD not generate invitation link url WHEN campaign is not running status', () => {
+        // given
+        const currentSiteId = 10;
+        const referralCampaignId = 100;
+        const campaign: Campaign = new Campaign(1, 'name');
+        spyOn( underTest, 'initSubScription' ).and.stub();
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
+        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( Observable.of( referralCampaignId ) );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
+        spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockCampaignService, 'findCampaignStatus' ).and.returnValue( Observable.of( 'PAUSED' ) );
+        spyOn( underTest, 'generateInvitationLinkUrl' );
+        spyOn( underTest, 'showFailedAlert' );
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.campaign ).toBeUndefined();
+        expect( underTest.isAffiliated ).toBeUndefined();
+        expect( underTest.generateInvitationLinkUrl ).not.toHaveBeenCalled();
+        expect( underTest.showFailedAlert ).not.toHaveBeenCalled();
+    });
+
     it( 'Method ngOnInit SHOULD not generate invitation link url WHEN publisher is not affiliated', () => {
         // given
         const currentSiteId = 10;
@@ -155,6 +182,7 @@ describe( 'InvitationUrlComponent Test', () => {
         spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( Observable.of( referralCampaignId ) );
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
         spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( false ) );
+        spyOn( mockCampaignService, 'findCampaignStatus' ).and.returnValue( Observable.of( 'RUNNING' ) );
         spyOn( underTest, 'generateInvitationLinkUrl' );
         spyOn( underTest, 'showFailedAlert' );
 

@@ -3,7 +3,7 @@ import { Subscription } from 'rxjs/Subscription';
 import { ReferralService, PublisherAccountService, CountryService, SiteService, CampaignService, CampaignTabService } from '../../../shared/services';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { env } from '../../../../environments/environment';
-import { referralInvitationURLByCountryCode, EMPTY } from "../../../shared/constants/common";
+import { referralInvitationURLByCountryCode, EMPTY, campaignStatus } from "../../../shared/constants";
 import { Item, Campaign } from "../../../shared/models";
 import { CampaignTabsComponent } from '../../sites/campaigns/campaign-tabs/campaign-tabs.component';
 @Component( {
@@ -59,24 +59,32 @@ export class InvitationUrlComponent {
         let currentSiteId = this.siteService.getCurrentSiteId();
         this.referralService.findReferralCampaignId().subscribe( referralCampaignId => {
             forkJoin( [this.campaignService.getCampaignDetails( currentSiteId, referralCampaignId ),
-                       this.campaignService.isAffiliated(referralCampaignId, currentSiteId)] ).subscribe( campaignData => {
-                this.campaign = campaignData[0];
-                this.isAffiliated = campaignData[1];
-                if ( this.isAffiliated ) {
-                    forkJoin( [this.countryService.getPublisherCountryCode(), this.publisherAccountService.getHashedPublisherId()] )
-                    .subscribe( data => {
-                        this.invitationLinkUrl = this.generateInvitationLinkUrl( data[0].toLowerCase(), encodeURIComponent( data[1] ) );
-                        this.isLoading = false;
-                    }, error => {
-                        this.showFailedAlert();
-                        this.isLoading = false;
-                        this.isError = true;
-                    } );
+                       this.campaignService.isAffiliated(referralCampaignId, currentSiteId),
+                       this.campaignService.findCampaignStatus( referralCampaignId )] ).subscribe( campaignData => {
+               if ( campaignData[2] == campaignStatus.running ) {
+                   this.campaign = campaignData[0];
+                   this.isAffiliated = campaignData[1];
+                   if ( this.isAffiliated ) {
+                       forkJoin( [this.countryService.getPublisherCountryCode(), this.publisherAccountService.getHashedPublisherId()] )
+                           .subscribe( data => {
+                               this.invitationLinkUrl = this.generateInvitationLinkUrl( data[0].toLowerCase(), encodeURIComponent( data[1] ) );
+                               this.isLoading = false;
+                           }, error => {
+                               this.showFailedAlert();
+                               this.isLoading = false;
+                               this.isError = true;
+                           } );
+                   } else {
+                       this.isLoading = false;
+                   }
                 } else {
                     this.isLoading = false;
                 }
+            }, error => {
+                this.isLoading = false;
+                this.isError = true;
             });
-        }, ( error ) => {
+        }, error => {
             this.isLoading = false;
             this.isError = true;
         } );
