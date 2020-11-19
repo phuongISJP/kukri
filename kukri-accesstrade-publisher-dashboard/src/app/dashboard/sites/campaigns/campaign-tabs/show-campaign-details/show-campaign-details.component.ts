@@ -101,8 +101,19 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
         this.campaignService.applyCampaignsAndGetResponseStatus( siteId, selectedCampaignIds ).subscribe(
             ( responseStatus: number ) => {
                 if ( responseStatus ) {
-                    this.setMessageAfterApplyCampaign(responseStatus);
-                    this.ngOnInit();
+                    if (this.isInvitationUrlPage()) {
+                        this.campaignService.isAffiliated( this.campaignId, siteId ).subscribe(isAffiliated => {
+                            if (isAffiliated) {
+                                this.reloadPage();
+                            } else {
+                                this.setMessageAfterApplyCampaign(responseStatus);
+                                this.ngOnInit();
+                            }
+                        });
+                    } else {
+                        this.setMessageAfterApplyCampaign(responseStatus);
+                        this.ngOnInit();
+                    }
                 } else {
                     this.responseMessage = ResponseMessageAfterApplyCampaign.unknown;
                     this.isFailed = true;
@@ -197,5 +208,13 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
         this.isfirstCampaignAffiliationPopupAllowed = false;
         this.endApplyCampaignTutorial();
         this.router.navigate( ['/dashboard'] );
+    }
+
+    isInvitationUrlPage() {
+        return this.router.url.indexOf('invitation-url') >= 0;
+    }
+
+    reloadPage() {
+        location.reload();
     }
 }
