@@ -65,7 +65,7 @@ export class BaseReportComponent {
         this.conditions = conditions;
         if ( this.conditions.selectedCampaignId && Number( this.conditions.selectedCampaignId ) != 0 ) {
             this.selectedCampaign = new Item( this.conditions.selectedCampaignName, this.conditions.selectedCampaignId );
-            localStorage.setItem('selectedCampaign', JSON.stringify( this.selectedCampaign ) );
+            localStorage.setItem( 'selectedCampaign', JSON.stringify( this.selectedCampaign ) );
         }
         if ( this.conditions.selectedCreativeId && Number( this.conditions.selectedCreativeId ) != 0 ) {
             this.selectedCreative = new Item( this.conditions.selectedCreativeName, this.conditions.selectedCreativeId );

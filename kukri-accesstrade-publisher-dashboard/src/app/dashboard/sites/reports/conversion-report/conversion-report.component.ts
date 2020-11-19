@@ -3,6 +3,7 @@ import {
     ConversionReport,
     ConversionReportConditions,
     ConversionReportDetails,
+    Item,
     ItemGroup
 } from '../../../../shared/models';
 import { ActivatedRoute } from '@angular/router';
@@ -92,6 +93,13 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     showReport() {
         this.isLoading = true;
         this.isFailed = false;
+        if ( this.conditions.selectedCampaignId === undefined || this.conditions.selectedCampaignId === null ) {
+            if ( localStorage.getItem( localStorageName.referralCampaignId ) !== null ) {
+                let referralCampaignId: Item = JSON.parse( localStorage.getItem( localStorageName.referralCampaignId ) );
+                this.conditions.selectedCampaignId = Number( referralCampaignId.value );
+                this.conditions.selectedCampaignName = referralCampaignId.name;
+            }
+        }
         this.reportService.getConversionReport( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
             ( conversionReportDetails: ConversionReportDetails ) => {
                 localStorage.setItem( localStorageName.conversionReport, JSON.stringify( this.conditions ) );
@@ -309,9 +317,16 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.referralService.findReferralCampaignId().subscribe(
             ( referralCampaignId ) => {
                 if ( referralCampaignId != defaultReferralCampaignId ) {
-                    for ( let i = 0; i < this.campaignsForSelector.length; i++ ) {
-                        if ( this.campaignsForSelector[i].value === referralCampaignId ) {
-                            this.selectedCampaign = this.campaignsForSelector[i];
+                    let selectedCampaignInLocalStorage: Item = JSON.parse( localStorage.getItem( localStorageName.selectedCampaign ) );
+                    if ( selectedCampaignInLocalStorage !== null && selectedCampaignInLocalStorage.value !== referralCampaignId ) {
+                        this.selectedCampaign = selectedCampaignInLocalStorage;
+                        localStorage.removeItem( localStorageName.selectedCampaign );
+                    } else {
+                        for ( let i = 0; i < this.campaignsForSelector.length; i++ ) {
+                            if ( this.campaignsForSelector[i].value === referralCampaignId ) {
+                                this.selectedCampaign = this.campaignsForSelector[i];
+                                localStorage.setItem( localStorageName.referralCampaignId, JSON.stringify( this.selectedCampaign ) );
+                            }
                         }
                     }
                 }
