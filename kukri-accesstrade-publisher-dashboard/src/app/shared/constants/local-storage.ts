@@ -5,6 +5,8 @@ export module localStorageName {
     export const secretKey: string = 'secretKey';
     export const locale: string = 'locale';
     export const zoneId: string = 'zoneId';
+    export const selectedCampaign: string = 'selectedCampaign';
+    export const referralCampaignId: string = 'referralCampaignId';
     export const currentSiteId: string = 'currentSiteId';
     export const customReport: string = 'customReport';
     export const dailyReport: string = 'dailyReport';

@@ -1,5 +1,5 @@
 import { inject, TestBed } from "@angular/core/testing";
-import { ItemGroup } from '../../../../../app/shared/models/common';
+import { Item, ItemGroup } from '../../../../../app/shared/models/common';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Observable, of, throwError } from "rxjs";
 import { ConversionReportComponent } from "../../../../../app/dashboard/sites/reports/conversion-report/conversion-report.component";
@@ -21,7 +21,7 @@ import {
     ConversionReportConditions,
     ConversionReportDetails
 } from "../../../../../app/shared/models/reports";
-import { periodBase } from "../../../../../app/shared/";
+import { localStorageName, periodBase } from "../../../../../app/shared/";
 
 class MockCreativeService {
 
@@ -160,6 +160,7 @@ describe( 'Test ConversionReportComponent: ', () => {
 
     it( 'Method showReport SHOULD set correct conversion reports WHEN get conversions report successfully', () => {
         // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
         const conversion1: ConversionReport = createConversion( 123 );
         const conversion2: ConversionReport = createConversion( 412 );
         const conversionReportItems: ConversionReport[] = [conversion1, conversion2];
@@ -503,6 +504,22 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
         expect( underTest.selectedCampaign ).toBe( selectedCampaign );
+    });
+
+    it( 'Method setSelectedCampaign SHOULD set correct value WHEN referral campaign id is not same with selected campaign of local storage', () => {
+        // given
+        const referralCampaignId = 10;
+        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( of( referralCampaignId ) );
+        let selectedCampaignInLocalStorage = {name:'test', value: '11'};
+        localStorage.setItem(localStorageName.selectedCampaign, JSON.stringify(selectedCampaignInLocalStorage));
+        let selectedCampaign: any = undefined;
+
+        // when
+        underTest.setSelectedCampaign();
+
+        // then
+        expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
+        expect( underTest.selectedCampaign ).toEqual( selectedCampaignInLocalStorage );
     });
 
     function createConversion( reward: number ): ConversionReport {
