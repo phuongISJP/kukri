@@ -1,35 +1,93 @@
-import { Component } from '@angular/core';
-import { ReferralService, PublisherAccountService, CountryService } from '../../../shared/services';
+import { Component, ComponentFactoryResolver, ViewChild, ViewContainerRef, ComponentFactory } from '@angular/core';
+import { Subscription } from 'rxjs/Subscription';
+import { ReferralService, PublisherAccountService, CountryService, SiteService, CampaignService, CampaignTabService } from '../../../shared/services';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { env } from '../../../../environments/environment';
-import { referralInvitationURLByCountryCode, EMPTY } from "../../../shared/constants/common";
-import { Item } from "../../../shared/models/common/item.model";
+import { referralInvitationURLByCountryCode, EMPTY, campaignStatus } from "../../../shared/constants";
+import { Item, Campaign } from "../../../shared/models";
+import { CampaignTabsComponent } from '../../sites/campaigns/campaign-tabs/campaign-tabs.component';
 @Component( {
     templateUrl: 'invitation-url.component.html',
 } )
 
 export class InvitationUrlComponent {
     isLoading: boolean = false;
+    isError: boolean = false;
+    isAffiliated: boolean;
     alertFailSwitch: boolean;
     alertCopiedSwitch: boolean;
     hashedPublisherId: string;
     invitationLinkUrl: string;
+    campaign: Campaign;
+    noImagePath = 'assets/images/no-image.png';
+
+    @ViewChild( 'campaignTabs', { static: true, read: ViewContainerRef })
+    viewContainerRef: ViewContainerRef;
+    subscriptionSelectedCampaign: Subscription;
+    subscriptionClosedTabs: Subscription;
 
     constructor( private referralService: ReferralService,
-        private publisherAccountService: PublisherAccountService, private countryService: CountryService
+        private publisherAccountService: PublisherAccountService,
+        private countryService: CountryService,
+        private campaignService: CampaignService,
+        private campaignTabService: CampaignTabService,
+        private siteService: SiteService,
+        private componentFactoryResolver: ComponentFactoryResolver
     ) {
     }
 
+    initSubScription() {
+        if ( !this.subscriptionSelectedCampaign ) {
+            this.subscriptionSelectedCampaign = this.campaignTabService.selectedCampaign.subscribe(
+                ( selectedCampaign: { id: number, name: string, tab: string, isAffiliated: boolean, landingUrl: string, imageUrl: string, anchorText: string } ) => {
+                    this.showCampaignTabs( selectedCampaign.id, selectedCampaign.name, selectedCampaign.tab, selectedCampaign.isAffiliated );
+                } );
+        }
+
+        if ( !this.subscriptionClosedTabs ) {
+            this.subscriptionClosedTabs = this.campaignTabService.closedTabs.subscribe(
+                closed => {
+                    this.closeCampaignTabs();
+                } );
+        }
+    }
+
     ngOnInit() {
+        this.isError = false;
         this.isLoading = true;
-        forkJoin( [this.countryService.getPublisherCountryCode(), this.publisherAccountService.getHashedPublisherId()] )
-            .subscribe( data => {
-                this.invitationLinkUrl = this.generateInvitationLinkUrl( data[0].toLowerCase(), encodeURIComponent( data[1] ) );
-                this.isLoading = false;
+        this.initSubScription();
+        let currentSiteId = this.siteService.getCurrentSiteId();
+        this.referralService.findReferralCampaignId().subscribe( referralCampaignId => {
+            forkJoin( [this.campaignService.getCampaignDetails( currentSiteId, referralCampaignId ),
+                       this.campaignService.isAffiliated(referralCampaignId, currentSiteId),
+                       this.campaignService.findCampaignStatus( referralCampaignId )] ).subscribe( campaignData => {
+               if ( campaignData[2] == campaignStatus.running ) {
+                   this.campaign = campaignData[0];
+                   this.isAffiliated = campaignData[1];
+                   if ( this.isAffiliated ) {
+                       forkJoin( [this.countryService.getPublisherCountryCode(), this.publisherAccountService.getHashedPublisherId()] )
+                           .subscribe( data => {
+                               this.invitationLinkUrl = this.generateInvitationLinkUrl( data[0].toLowerCase(), encodeURIComponent( data[1] ) );
+                               this.isLoading = false;
+                           }, error => {
+                               this.showFailedAlert();
+                               this.isLoading = false;
+                               this.isError = true;
+                           } );
+                   } else {
+                       this.isLoading = false;
+                   }
+                } else {
+                    this.isLoading = false;
+                }
             }, error => {
-                this.showFailedAlert();
                 this.isLoading = false;
-            } );
+                this.isError = true;
+            });
+        }, error => {
+            this.isLoading = false;
+            this.isError = true;
+        } );
     }
 
     generateInvitationLinkUrl( countryCode: String, encodedHashedPublisherId: string ) {
@@ -82,5 +140,27 @@ export class InvitationUrlComponent {
 
     isProductionGlobalDashboard(): boolean {
         return env.isProductionGlobalDashboard;
+    }
+
+    showCampaignTabs( id: number, name: string, tab: string, isAffiliated: boolean ) {
+        let componentFactory: ComponentFactory<any> = this.componentFactoryResolver.resolveComponentFactory( CampaignTabsComponent );
+        let componentRef = this.viewContainerRef.createComponent( componentFactory );
+        ( componentRef.instance ).campaignId = id;
+        ( componentRef.instance ).campaignName = name;
+        ( componentRef.instance ).selectedCampaignTab = tab;
+        ( componentRef.instance ).isAffiliatedCampaign = isAffiliated;
+    }
+
+    closeCampaignTabs() {
+        this.viewContainerRef.clear();
+    }
+
+    ngOnDestroy() {
+        this.subscriptionSelectedCampaign.unsubscribe();
+        this.subscriptionClosedTabs.unsubscribe();
+    }
+
+    showCampaign( id: number, name: string, tab: string, isAffiliated: boolean = false ): void {
+        this.campaignTabService.selectCampaign( id, name, tab, isAffiliated );
     }
 }

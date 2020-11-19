@@ -246,6 +246,7 @@ describe( 'Test RefereeReportComponent: ', () => {
         spyOn( underTest, 'saveConditions' ).and.stub();
         spyOn( underTest, 'drawTable' ).and.stub();
         spyOn( underTest, 'resetSummaryData' ).and.stub();
+        spyOn( underTest, 'setIdToString').and.stub();
 
         // when
         underTest.showReport();

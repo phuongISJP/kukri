@@ -1,15 +1,16 @@
 import { NgModule } from '@angular/core';
-import { BaseModule } from '../../../shared/modules';
+import { BaseModule, PipesModule } from '../../../shared/modules';
 import { ClipModule } from 'ng2-clip';
 import { InvitationUrlComponent } from './invitation-url.component';
-import { PublisherAccountService, ReferralService } from 'src/app/shared';
+import { PublisherAccountService, ReferralService, CampaignService, CampaignTabService } from 'src/app/shared';
 
 @NgModule( {
     imports: [
         BaseModule,
-        ClipModule
+        ClipModule,
+        PipesModule
     ],
-    providers: [PublisherAccountService, ReferralService],
+    providers: [PublisherAccountService, ReferralService, CampaignService],
     declarations: [InvitationUrlComponent],
     exports: [InvitationUrlComponent]
 } )

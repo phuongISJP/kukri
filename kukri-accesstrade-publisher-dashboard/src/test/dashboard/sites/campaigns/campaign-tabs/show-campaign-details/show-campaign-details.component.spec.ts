@@ -28,6 +28,8 @@ class MockCampaignService {
     getCampaignDetails( siteId: number, campaignId: number ): Observable<Campaign> {
         return null;
     }
+    applyCampaignsAndGetResponseStatus() {};
+    isAffiliated() {};
 }
 
 class MockSiteService {
@@ -354,6 +356,83 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
 
         // then
         expect( underTest.alertCopiedSwitch ).toBe(expectedShowCopiedAlert);
+    } );
+
+    it( 'Method apply SHOULD call setMessageAfterApplyCampaign only WHEN occurred error', () => {
+        // given
+        spyOn( underTest, 'setMessageAfterApplyCampaign' ).and.stub();
+        spyOn( mockCampaignService, 'applyCampaignsAndGetResponseStatus' ).and.returnValue( Observable.throwError( "" ) );
+        spyOn( underTest, 'isInvitationUrlPage' ).and.stub();
+
+        // when
+        underTest.apply();
+
+        // then
+        expect( underTest.isInvitationUrlPage ).not.toHaveBeenCalled();
+        expect( underTest.setMessageAfterApplyCampaign ).toHaveBeenCalled();
+    } );
+
+    it( 'Method apply SHOULD set unknown to response message WHEN response status is not existing', () => {
+        // given
+        spyOn( underTest, 'setMessageAfterApplyCampaign' ).and.stub();
+        spyOn( mockCampaignService, 'applyCampaignsAndGetResponseStatus' ).and.returnValue( Observable.of( null ) );
+        spyOn( underTest, 'isInvitationUrlPage' ).and.stub();
+
+        // when
+        underTest.apply();
+
+        // then
+        expect( underTest.responseMessage ).toBe( "Failed to apply for an affiliation with the selected campaigns." );
+        expect( underTest.isInvitationUrlPage ).not.toHaveBeenCalled();
+        expect( underTest.setMessageAfterApplyCampaign ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method apply SHOULD call ngOnInit and setMessageAfterApplyCampaign WHEN page is not invitation url', () => {
+        // given
+        spyOn( underTest, 'setMessageAfterApplyCampaign' ).and.stub();
+        spyOn( mockCampaignService, 'applyCampaignsAndGetResponseStatus' ).and.returnValue( Observable.of( 1 ) );
+        spyOn( underTest, 'isInvitationUrlPage' ).and.returnValue( false );
+        spyOn( underTest, 'ngOnInit' ).and.stub();
+
+        // when
+        underTest.apply();
+
+        // then
+        expect( underTest.setMessageAfterApplyCampaign ).toHaveBeenCalled();
+        expect( underTest.ngOnInit ).toHaveBeenCalled();
+    } );
+
+    it( 'Method apply SHOULD call ngOnInit and setMessageAfterApplyCampaign WHEN campaign is not affiliated', () => {
+        // given
+        spyOn( underTest, 'setMessageAfterApplyCampaign' ).and.stub();
+        spyOn( mockCampaignService, 'applyCampaignsAndGetResponseStatus' ).and.returnValue( Observable.of( 1 ) );
+        spyOn( underTest, 'isInvitationUrlPage' ).and.returnValue( true );
+        spyOn( underTest, 'ngOnInit' ).and.stub();
+        spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( false ) );
+
+        // when
+        underTest.apply();
+
+        // then
+        expect( underTest.setMessageAfterApplyCampaign ).toHaveBeenCalled();
+        expect( underTest.ngOnInit ).toHaveBeenCalled();
+    } );
+
+    it( 'Method apply SHOULD call reloadPage WHEN campaign is affiliated', () => {
+        // given
+        spyOn( underTest, 'setMessageAfterApplyCampaign' ).and.stub();
+        spyOn( mockCampaignService, 'applyCampaignsAndGetResponseStatus' ).and.returnValue( Observable.of( 1 ) );
+        spyOn( underTest, 'isInvitationUrlPage' ).and.returnValue( true );
+        spyOn( underTest, 'ngOnInit' ).and.stub();
+        spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( true ) );
+
+        // when
+        underTest.apply();
+
+        // then
+        expect( underTest.setMessageAfterApplyCampaign ).not.toHaveBeenCalled();
+        expect( underTest.ngOnInit ).not.toHaveBeenCalled();
+        expect( underTest.reloadPage ).toHaveBeenCalled();
     } );
 
     function assertEmptyString( actual: string ) {
