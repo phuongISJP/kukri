@@ -442,7 +442,6 @@ describe( 'Test ConversionReportComponent: ', () => {
         underTest.loadCampaigns();
 
         // then
-
         expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
         expect( underTest.campaignsForSelector ).toBe( campaigns );
         expect( underTest.isFailed ).toBeFalsy();
