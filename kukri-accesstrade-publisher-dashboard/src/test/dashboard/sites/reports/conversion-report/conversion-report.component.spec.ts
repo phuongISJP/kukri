@@ -1,5 +1,5 @@
 import { inject, TestBed } from "@angular/core/testing";
-import { Item, ItemGroup } from '../../../../../app/shared/models/common';
+import { ItemGroup } from '../../../../../app/shared/models/common';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Observable, of, throwError } from "rxjs";
 import { ConversionReportComponent } from "../../../../../app/dashboard/sites/reports/conversion-report/conversion-report.component";
@@ -21,7 +21,7 @@ import {
     ConversionReportConditions,
     ConversionReportDetails
 } from "../../../../../app/shared/models/reports";
-import { localStorageName, periodBase } from "../../../../../app/shared/";
+import { periodBase } from "../../../../../app/shared/";
 
 class MockCreativeService {
 
