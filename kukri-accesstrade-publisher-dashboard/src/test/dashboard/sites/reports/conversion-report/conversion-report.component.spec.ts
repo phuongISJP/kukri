@@ -160,7 +160,6 @@ describe( 'Test ConversionReportComponent: ', () => {
 
     it( 'Method showReport SHOULD set correct conversion reports WHEN get conversions report successfully', () => {
         // given
-        underTest.conditions = new ConversionReportConditions( '', '' );
         const conversion1: ConversionReport = createConversion( 123 );
         const conversion2: ConversionReport = createConversion( 412 );
         const conversionReportItems: ConversionReport[] = [conversion1, conversion2];
@@ -418,23 +417,23 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.showReport ).toHaveBeenCalled();
     } );
 
-    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns and set selectedCampaign WHEN API call is successful and current route is forwarded from referral menu', () => {
+    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns and set selectedReferralCampaign WHEN API call is successful and current route is forwarded from referral menu', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
         spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
-        spyOn( underTest, 'setSelectedCampaign' ).and.stub();
+        spyOn( underTest, 'setSelectedReferralCampaign' ).and.stub();
 
         // when
         underTest.loadCampaigns();
 
         // then
-        expect( underTest.setSelectedCampaign ).toHaveBeenCalled();
+        expect( underTest.setSelectedReferralCampaign ).toHaveBeenCalled();
         expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
         expect( underTest.campaignsForSelector ).toBe( campaigns );
         expect( underTest.isFailed ).toBeFalsy();
     } );
 
-    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns and set selectedCampaign WHEN API call is successful and current route is forwarded from report menu', () => {
+    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns and set selectedReferralCampaign WHEN API call is successful and current route is forwarded from report menu', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
         spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
@@ -462,21 +461,21 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.isFailed ).toBeTruthy();
     } );
 
-    it( 'Method setSelectedCampaign SHOULD set correct value WHEN referral campaign id is found in affiliated campaigns', () => {
+    it( 'Method setSelectedReferralCampaign SHOULD set correct value WHEN referral campaign id is found in affiliated campaigns', () => {
         // given
         const referralCampaignId = 12;
         spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( of( referralCampaignId ) );
         underTest.campaignsForSelector = [new ItemGroup( 'test', 12 )];
 
         // when
-        underTest.setSelectedCampaign();
+        underTest.setSelectedReferralCampaign();
 
         // then
         expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
         expect( underTest.selectedCampaign ).toBe( underTest.campaignsForSelector[0] );
     });
 
-    it( 'Method setSelectedCampaign SHOULD set correct value WHEN referral campaign id is not found in affiliated campaigns', () => {
+    it( 'Method setSelectedReferralCampaign SHOULD set correct value WHEN referral campaign id is not found in affiliated campaigns', () => {
         // given
         const referralCampaignId = 10;
         spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( of( referralCampaignId ) );
@@ -484,14 +483,14 @@ describe( 'Test ConversionReportComponent: ', () => {
         const selectedCampaign: any = undefined;
 
         // when
-        underTest.setSelectedCampaign();
+        underTest.setSelectedReferralCampaign();
 
         // then
         expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
         expect( underTest.selectedCampaign ).toBe( selectedCampaign );
     });
 
-    it( 'Method setSelectedCampaign SHOULD set correct value WHEN referral campaign id is not set in referral campaign setting', () => {
+    it( 'Method setSelectedReferralCampaign SHOULD set correct value WHEN referral campaign id is not set in referral campaign setting', () => {
         // given
         const referralCampaignId = 0;
         spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( of( referralCampaignId ) );
@@ -499,27 +498,11 @@ describe( 'Test ConversionReportComponent: ', () => {
         const selectedCampaign: any = undefined;
 
         // when
-        underTest.setSelectedCampaign();
+        underTest.setSelectedReferralCampaign();
 
         // then
         expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
         expect( underTest.selectedCampaign ).toBe( selectedCampaign );
-    });
-
-    it( 'Method setSelectedCampaign SHOULD set correct value WHEN referral campaign id is not same with selected campaign of local storage', () => {
-        // given
-        const referralCampaignId = 10;
-        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( of( referralCampaignId ) );
-        let selectedCampaignInLocalStorage = {name:'test', value: '11'};
-        localStorage.setItem(localStorageName.selectedCampaign, JSON.stringify(selectedCampaignInLocalStorage));
-        let selectedCampaign: any = undefined;
-
-        // when
-        underTest.setSelectedCampaign();
-
-        // then
-        expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
-        expect( underTest.selectedCampaign ).toEqual( selectedCampaignInLocalStorage );
     });
 
     function createConversion( reward: number ): ConversionReport {
