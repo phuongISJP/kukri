@@ -22,7 +22,7 @@ export class ShowBankAccountComponent {
 
         this.route.params.subscribe( params => {
             this.bankAccountService.getBankAccount().subscribe(
-                (bankAccount: BankAccount) => { 
+                (bankAccount: BankAccount) => {
                     this.bankAccount = bankAccount;
                     this.isLoading = false; 
                 },

@@ -7,3 +7,4 @@ export * from './corporate-account.model';
 export * from './individual-account.model';
 export * from './country.model';
 export * from './onboarding-task-progress.model';
+export * from './currency.model';
