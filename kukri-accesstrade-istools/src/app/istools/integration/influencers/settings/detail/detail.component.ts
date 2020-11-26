@@ -5,11 +5,11 @@ import {
     CampaignService,
     PermissionService
 } from "../../../../../shared/services/";
-import { MappingBaseComponent } from "../base-component/mapping-base.component";
+import { SettingBaseComponent } from "../base-component/setting-base.component";
 @Component( {
     templateUrl: 'detail.component.html'
 } )
-export class DetailComponent extends MappingBaseComponent{
+export class DetailComponent extends SettingBaseComponent{
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router) {
         super( route, campaignService, permissionService, router );

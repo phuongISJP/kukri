@@ -1,10 +1,10 @@
 import { Response } from "@angular/http";
 import { ActivatedRoute, Router } from "@angular/router";
-import { Permissions, states } from "../../../../../shared/constants";
+import { Permissions } from "../../../../../shared/constants";
 import { SettingsDetails } from "../../../../../shared/models/";
 import { CampaignService, PermissionService } from "../../../../../shared/services/";
 
-export class MappingBaseComponent {
+export class SettingBaseComponent {
     campaignId: number;
     campaignName: string;
     errorMessage: string = '';
@@ -13,7 +13,10 @@ export class MappingBaseComponent {
     isNew: boolean = false;
     isCampaignPermissibleToEdit = false;
     settingDetails: SettingsDetails;
-    states: any = states;
+    states = [
+                {"name": "Disable", "value": "0"},
+                {"name": "Enable", "value": "1"}
+             ];
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router ) {
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
             hasPermission => {
@@ -26,7 +29,7 @@ export class MappingBaseComponent {
         this.route.params.subscribe(
             parameter => {
                 this.resetAll();
-                this.campaignId = parameter[ 'campaignId' ];
+                this.campaignId = parameter.campaignId;
 
                 this.campaignService.getCampaignName( this.campaignId )
                     .subscribe( ( campaignName: string ) => {

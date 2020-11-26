@@ -24,7 +24,7 @@
                            [ngModelOptions]="{standalone: true}"
                            type="text" [(ngModel)]="settingDetails.brandName"
                            #brandName="ngModel"
-                           maxlength="32" required/>
+                           maxlength="32" disallow-spaces required/>
                     <p *ngIf="brandName?.errors?.maxlength" class="text-danger text-right xsmall">The maximum length is 32</p>
                     <p *ngIf="brandName?.errors?.required" class="text-danger text-right xsmall">Required</p>
                 </div>

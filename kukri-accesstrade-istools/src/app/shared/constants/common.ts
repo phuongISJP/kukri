@@ -26,8 +26,3 @@ export const httpScheme: string = window.location.protocol == "https:" ? "https:
 export const hostName: string = httpScheme + window.location.host;
 
 export const staffAccountSettingPage = env.istoolsUrl+'/s/account-setting';
-
-export const states = [
-{"name": "Disable", "value": "0"},
-{"name": "Enable", "value": "1"}
-];

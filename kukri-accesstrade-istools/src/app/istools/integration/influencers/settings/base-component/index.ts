@@ -1,1 +1,1 @@
-export * from './mapping-base.component';
+export * from './setting-base.component';

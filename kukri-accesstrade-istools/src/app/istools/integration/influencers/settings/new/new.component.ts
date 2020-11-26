@@ -1,13 +1,13 @@
 import { Component } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { CampaignService, PermissionService } from "../../../../../shared/services/";
-import { MappingBaseComponent } from "../base-component/mapping-base.component";
+import { SettingBaseComponent } from "../base-component/setting-base.component";
 import { SettingsDetails } from "../../../../../shared/models/";
 @Component( {
-    templateUrl: '../base-component/mapping-base.component.html'
+    templateUrl: '../base-component/setting-base.component.html'
 } )
 
-export class NewComponent extends MappingBaseComponent {
+export class NewComponent extends SettingBaseComponent {
     buttonName: string = 'Create';
     isNew: boolean = true;
 

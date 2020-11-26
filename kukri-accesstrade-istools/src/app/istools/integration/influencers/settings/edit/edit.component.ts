@@ -4,13 +4,13 @@ import {
     CampaignService,
     PermissionService
 } from "../../../../../shared/services/";
-import { MappingBaseComponent } from "../base-component/mapping-base.component";
+import { SettingBaseComponent } from "../base-component/setting-base.component";
 
 @Component( {
-    templateUrl: '../base-component/mapping-base.component.html'
+    templateUrl: '../base-component/setting-base.component.html'
 } )
 
-export class EditComponent extends MappingBaseComponent {
+export class EditComponent extends SettingBaseComponent {
     buttonName: string = 'Update';
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router ) {
