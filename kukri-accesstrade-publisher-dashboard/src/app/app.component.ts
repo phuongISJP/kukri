@@ -1,5 +1,7 @@
-import { Component, Renderer, ElementRef } from '@angular/core';
+import { Component, ElementRef, Input, Renderer } from '@angular/core';
 import { Router, NavigationEnd } from "@angular/router";
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+
 import { ScrollService, LocalizationService, LocalStorageService } from "./shared/services";
 import { localStorageName } from "./shared/constants";
 import { Subscription } from 'rxjs/Subscription';
@@ -16,13 +18,18 @@ declare var ga: Function;
 export class AppComponent {
     subscription: Subscription;
 
+    @Input()
+    googleTagManagerUrl: string = 'https://www.googletagmanager.com/ns.html?id=' + env.googleTagManagerId;
+    googleTagManagerUrlSafe: SafeResourceUrl;
+
     constructor(
         private scrollService: ScrollService,
         private renderer: Renderer,
         private elementRef: ElementRef<HTMLElement>,
         private router: Router,
         private localizationService: LocalizationService,
-        private localStorageService: LocalStorageService ) {
+        private localStorageService: LocalStorageService,
+        private sanitizer: DomSanitizer) {
         this.subscription = scrollService.scroll.subscribe(( isScrollAvailable: boolean ) => {
             this.renderer.setElementClass( this.elementRef.nativeElement, 'modal-open', !isScrollAvailable );
         } );
@@ -44,6 +51,7 @@ export class AppComponent {
         if ( env.isChatEnabled ) {
             new PureChat();
         }
+        this.googleTagManagerUrlSafe = this.sanitizer.bypassSecurityTrustResourceUrl( this.googleTagManagerUrl );
     }
 
     ngAfterContentInit() {
