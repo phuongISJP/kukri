@@ -8,5 +8,8 @@ if (env.isProduction) {
   enableProdMode();
 }
 
+document.documentElement.innerHTML = document.documentElement.innerHTML.replace(
+        /<%= googleTagManagerId %>/g, env.googleTagManagerId);
+
 platformBrowserDynamic().bootstrapModule(AppModule)
   .catch(err => console.error(err));
