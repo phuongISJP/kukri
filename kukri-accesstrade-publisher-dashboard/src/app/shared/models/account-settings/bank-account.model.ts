@@ -4,6 +4,7 @@ export class BankAccount {
 
     public bankId: number;
     public bankName: string;
+    public yourBankName: string;
     public branchName: string;
     public accountNumber: string;
     public accountHolderName: string;

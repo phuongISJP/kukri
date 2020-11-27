@@ -44,3 +44,4 @@ export const referralInvitationURLByCountryCode: Item[] = [
     { name: "my", value: "https://pub.accesstrade.global" }
 ];
 export const EMPTY: string = '';
+export const othersBank: Item = new Item("Others", -1);

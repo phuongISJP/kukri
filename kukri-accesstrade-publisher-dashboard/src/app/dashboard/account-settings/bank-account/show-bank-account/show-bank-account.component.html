@@ -13,13 +13,19 @@
                         <p class="text-left">{{bankAccount.bankName}}</p>
                     </div>
                 </div>
+                <div class="form-group display-only" *ngIf="isOthersBank">
+                    <label class="col-md-2 control-label">{{"Your Bank Name" | translate}}</label>
+                    <div class="col-md-4 control-label">
+                        <p class="text-left">{{bankAccount.yourBankName}}</p>
+                    </div>
+                </div>
                 <div class="form-group display-only">
                     <label class="col-md-2 control-label">{{"Branch Name" | translate}}</label>
                     <div class="col-md-4 control-label">
                         <p class="text-left">{{bankAccount.branchName}}</p>
                     </div>
                 </div>
-                <div class="form-group display-only" *ngIf="bankAccount.bankId == -1">
+                <div class="form-group display-only">
                     <label class="col-md-2 control-label">{{"SWIFT/BIC Code" | translate}}</label>
                     <div class="col-md-4 control-label">
                         <p class="text-left">{{bankAccount.swiftBicCode}}</p>
@@ -31,10 +37,10 @@
                         <p class="text-left">{{bankAccount.accountType}}</p>
                     </div>
                 </div>
-                <div class="form-group display-only" *ngIf="bankAccount.bankId == -1">
+                <div class="form-group display-only">
                     <label class="col-md-2 control-label">{{"Currency" | translate}}</label>
                     <div class="col-md-4 control-label">
-                        <p class="text-left">{{bankAccount.currency.code}} - {{bankAccount.currency.name}}</p>
+                        <p class="text-left">{{currency}}</p>
                     </div>
                 </div>
                 <div class="form-group display-only">

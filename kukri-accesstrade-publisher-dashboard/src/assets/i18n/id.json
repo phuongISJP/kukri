@@ -138,6 +138,10 @@
   "Account Name": "Nama Akun",
   "Account Number": "Nomor Rekening",
   "Edit": "Edit",
+  "Others": "Lainnya",
+  "Your Bank Name": "Nama Bank Anda",
+  "SWIFT/BIC Code": "kode SWIFT/BIC",
+  "Currency": "Mata Uang",
 
   "__UPDATE BANK ACCOUNT__": "update-bank-account.component.html",
   "Failed to update the bank account.": "Update akun bank tidak berhasil",

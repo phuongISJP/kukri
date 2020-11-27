@@ -138,6 +138,10 @@
   "Account Name": "Account Name",
   "Account Number": "Account Number",
   "Edit": "Edit",
+  "Others": "Others",
+  "Your Bank Name": "Your Bank Name",
+  "SWIFT/BIC Code": "SWIFT/BIC Code",
+  "Currency": "Currency",
 
   "__UPDATE BANK ACCOUNT__": "update-bank-account.component.html",
   "Failed to update the bank account.": "Failed to update the bank account.",

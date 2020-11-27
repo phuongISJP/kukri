@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { UpdateBankAccountComponent } from '../../../../../app/dashboard/account-settings/bank-account/update-bank-account/update-bank-account.component';
-import { BankAccountService, CurrencyService, Currency, ItemGroup, BankAccount, Item } from '../../../../../app';
+import { BankAccountService, CurrencyService, LocalizationService, Currency, ItemGroup, BankAccount, Item } from '../../../../../app';
 import { Observable } from 'rxjs';
 
 class MockRouter {
@@ -16,10 +16,15 @@ class MockCurrencyService {
     getCurrencies() {};
 }
 
+class MockLocalizationService {
+    localize() {};
+}
+
 describe( 'UpdateBankAccountComponent Test', () => {
     let underTest: UpdateBankAccountComponent;
     const mockBankAccountService = new MockBankAccountService();
     const mockCurrencyService = new MockCurrencyService();
+    const mockLocalizationService = new MockLocalizationService();
     const mockRouter = new MockRouter();
 
     beforeEach(() => {
@@ -27,14 +32,16 @@ describe( 'UpdateBankAccountComponent Test', () => {
             providers: [
                 { provide: Router, useValue: mockRouter },
                 { provide: BankAccountService, useValue: mockBankAccountService },
-                { provide: CurrencyService, useValue: mockCurrencyService }
+                { provide: CurrencyService, useValue: mockCurrencyService },
+                { provide: LocalizationService, useValue: mockLocalizationService }
             ]
         } );
     } );
 
-    beforeEach( inject( [Router, BankAccountService, CurrencyService],
-        ( router: Router, bankAccountService: BankAccountService, currencyService: CurrencyService ) => {
-            underTest = new UpdateBankAccountComponent( router, bankAccountService, currencyService );
+    beforeEach( inject( [Router, BankAccountService, CurrencyService, LocalizationService],
+        ( router: Router, bankAccountService: BankAccountService, currencyService: CurrencyService,
+                localizationService: LocalizationService) => {
+            underTest = new UpdateBankAccountComponent( router, bankAccountService, currencyService, localizationService );
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct data without selected data WHEN bank account had not data', () => {
@@ -46,6 +53,9 @@ describe( 'UpdateBankAccountComponent Test', () => {
         spyOn( mockBankAccountService, 'listBank' ).and.returnValue( Observable.of( banks ) );
         spyOn( mockCurrencyService, 'getCurrencies' ).and.returnValue( Observable.of(currencies) );
         spyOn( underTest, 'checkOthersBank' ).and.stub();
+        spyOn( mockLocalizationService, 'localize' ).and.callFake(data => {
+            return data;
+        });
 
         // when
         underTest.ngOnInit();
@@ -72,6 +82,9 @@ describe( 'UpdateBankAccountComponent Test', () => {
         spyOn( mockBankAccountService, 'listBank' ).and.returnValue( Observable.of( banks ) );
         spyOn( mockCurrencyService, 'getCurrencies' ).and.returnValue( Observable.of(currencies) );
         spyOn( underTest, 'checkOthersBank' ).and.stub();
+        spyOn( mockLocalizationService, 'localize' ).and.callFake(data => {
+            return data;
+        });
 
         // when
         underTest.ngOnInit();

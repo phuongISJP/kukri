@@ -17,8 +17,8 @@
                 <div class="form-group" [hidden]="!isOthersBank">
                     <label class="col-md-2 control-label">{{"Your Bank Name" | translate}}</label>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" maxlength="256" name="bankName" [(ngModel)]="bankAccount.bankName" #bankName="ngModel" required>
-                        <p *ngIf="bankName.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                        <input type="text" class="form-control" maxlength="256" name="bankName" [(ngModel)]="bankAccount.yourBankName" #yourBankName="ngModel" required>
+                        <p *ngIf="yourBankName.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                     </div>
                 </div>
                 <div class="form-group">
@@ -74,7 +74,7 @@
                 <div class="form-group">
                     <div class="col-md-6 control-label">
                         <button class="btn btn-danger" type="button" [routerLink]="['/dashboard/account-settings/bank-account/show']">{{"Cancel" | translate}}</button>
-                        <button class="btn btn-success ml5" type="submit" [disabled]="!selectedBank.value || branchName.errors || accountHolderName.errors || accountNumber.errors || (isOthersBank && (bankName.errors || !selectedCurrency.value))">{{"Update" | translate}}</button>
+                        <button class="btn btn-success ml5" type="submit" [disabled]="!selectedBank.value || branchName.errors || accountHolderName.errors || accountNumber.errors || (isOthersBank && (yourBankName.errors || !selectedCurrency.value))">{{"Update" | translate}}</button>
                     </div>
                 </div>
             </form>
