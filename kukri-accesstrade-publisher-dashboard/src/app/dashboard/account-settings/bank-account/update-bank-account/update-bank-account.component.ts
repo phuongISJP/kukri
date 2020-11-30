@@ -83,8 +83,6 @@ export class UpdateBankAccountComponent {
         if ( !this.isOthersBank ) {
             this.bankAccount.bankName = undefined;
             this.bankAccount.yourBankName = undefined;
-            this.bankAccount.currency = undefined;
-            this.bankAccount.swiftBicCode = undefined;
         }
     }
 
