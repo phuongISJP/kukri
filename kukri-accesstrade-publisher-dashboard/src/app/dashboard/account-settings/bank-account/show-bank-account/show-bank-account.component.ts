@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { BankAccount } from '../../../../shared/models';
-import { BankAccountService, LocalizationService } from '../../../../shared/services';
+import { BankAccountService } from '../../../../shared/services';
 import { othersBank } from '../../../../shared/constants';
 import { env } from '../../../../../environments/environment';
 
@@ -18,8 +18,7 @@ export class ShowBankAccountComponent {
     env = env;
 
     constructor( private route: ActivatedRoute,
-            private bankAccountService: BankAccountService,
-            private localizationService: LocalizationService ) { }
+            private bankAccountService: BankAccountService ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -40,8 +39,5 @@ export class ShowBankAccountComponent {
             this.currency = `${currency.code} - ${currency.name}`;
         }
         this.isOthersBank = this.bankAccount.bankId == othersBank.value;
-        if (this.bankAccount.bankName == othersBank.name) {
-            this.bankAccount.bankName = this.localizationService.localize( othersBank.name );
-        }
     }
 }

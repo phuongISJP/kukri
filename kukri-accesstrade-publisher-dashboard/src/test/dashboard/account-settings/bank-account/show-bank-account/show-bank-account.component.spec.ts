@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { ShowBankAccountComponent } from '../../../../../app/dashboard/account-settings/bank-account/show-bank-account/show-bank-account.component';
-import { BankAccountService, LocalizationService, BankAccount, Currency } from '../../../../../app';
+import { BankAccountService, BankAccount, Currency } from '../../../../../app';
 import { Observable } from 'rxjs';
 
 class MockActivatedRoute {
@@ -11,14 +11,9 @@ class MockBankAccountService {
     getBankAccount() {};
 }
 
-class MockLocalizationService {
-    localize() {};
-}
-
 describe( 'ShowBankAccountComponent Test', () => {
     let underTest: ShowBankAccountComponent;
     const mockBankAccountService = new MockBankAccountService();
-    const mockLocalizationService = new MockLocalizationService();
     const mockActivatedRoute = new MockActivatedRoute();
 
     beforeEach(() => {
@@ -26,15 +21,13 @@ describe( 'ShowBankAccountComponent Test', () => {
             providers: [
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: BankAccountService, useValue: mockBankAccountService },
-                { provide: LocalizationService, useValue: mockLocalizationService }
             ]
         } );
     } );
 
-    beforeEach( inject( [ActivatedRoute, BankAccountService, LocalizationService],
-        ( route: ActivatedRoute, bankAccountService: BankAccountService,
-                localizationService: LocalizationService) => {
-            underTest = new ShowBankAccountComponent( route, bankAccountService, localizationService );
+    beforeEach( inject( [ActivatedRoute, BankAccountService],
+        ( route: ActivatedRoute, bankAccountService: BankAccountService) => {
+            underTest = new ShowBankAccountComponent( route, bankAccountService );
         } ) );
 
     it( 'Method ngOnInit SHOULD call setData method WHEN not occurred error', () => {
@@ -81,10 +74,6 @@ describe( 'ShowBankAccountComponent Test', () => {
         const bankAccount = new BankAccount();
         bankAccount.currency = new Currency("code", "name");
         bankAccount.bankId = -1;
-        bankAccount.bankName = "Others";
-        spyOn( mockLocalizationService, 'localize' ).and.callFake(data => {
-            return `${data}-Test`;
-        });
 
         // when
         underTest.setData(bankAccount);
@@ -93,6 +82,5 @@ describe( 'ShowBankAccountComponent Test', () => {
         expect( underTest.bankAccount ).toBe( bankAccount );
         expect( underTest.currency ).toBe("code - name");
         expect( underTest.isOthersBank ).toBeTruthy();
-        expect( underTest.bankAccount.bankName ).toBe("Others-Test")
     } );
 } );

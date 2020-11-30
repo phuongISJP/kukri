@@ -10,7 +10,7 @@
                 <div class="form-group display-only">
                     <label class="col-md-2 control-label">{{"Bank Name" | translate}}</label>
                     <div class="col-md-4 control-label">
-                        <p class="text-left">{{bankAccount.bankName}}</p>
+                        <p class="text-left" *ngIf="bankAccount.bankName != undefined">{{bankAccount.bankName | translate}}</p>
                     </div>
                 </div>
                 <div class="form-group display-only" *ngIf="isOthersBank">
