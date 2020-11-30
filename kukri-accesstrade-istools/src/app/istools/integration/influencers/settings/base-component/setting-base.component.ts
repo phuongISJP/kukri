@@ -14,8 +14,8 @@ export class SettingBaseComponent {
     isCampaignPermissibleToEdit = false;
     settingDetails: SettingsDetails;
     states = [
-                {"name": "Disable", "value": "0"},
-                {"name": "Enable", "value": "1"}
+                {"name": "Enable", "value": "1"},
+                {"name": "Disable", "value": "0"}
              ];
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router ) {
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(

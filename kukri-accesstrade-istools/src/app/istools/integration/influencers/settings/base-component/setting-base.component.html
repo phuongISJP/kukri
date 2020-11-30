@@ -3,17 +3,15 @@
     <div class="row">
         <form (ngSubmit)="submit()" #fieldMappingForm="ngForm" class="form-horizontal ng-pristine ng-valid">
             <div class="col-xs-12 form-group">
-                <div class="col-xs-3 col-md-2">
-                    <span class="text-bold">Integration</span>
+              <label class="col-xs-3 col-md-2">{{"Integration" | translate}}</label>
+              <div class="col-xs-3 col-md-2">
+                <div class="col-sm-12 ui-radio ui-radio-success text-left">
+                  <label class="ui-radio-inline" *ngFor="let state of states">
+                  <input type="radio" name="selectedState" value="{{state.value}}" [(ngModel)]="settingDetails.state">
+                  <span>{{state.name}}</span>
+                  </label>
                 </div>
-                <div class="col-xs-3 col-md-2">
-                    <div class="col-sm-12 ui-radio ui-radio-success text-left">
-                        <label class="ui-radio-inline" *ngFor="let state of states">
-                            <input type="radio" name="selectedState" value="{{state.value}}" [(ngModel)]="settingDetails.state">
-                            <span>{{state.name}}</span>
-                        </label>
-                    </div>
-                </div>
+              </div>
             </div>
             <div class="col-xs-12 form-group">
                 <div class="col-xs-3 col-md-2">
