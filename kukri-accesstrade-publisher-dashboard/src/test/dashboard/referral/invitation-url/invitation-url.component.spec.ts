@@ -1,16 +1,23 @@
+import { ComponentFactoryResolver, ViewContainerRef } from '@angular/core';
 import { TestBed, inject } from '@angular/core/testing';
 import {
     InvitationUrlComponent,
     PublisherAccountService,
     ReferralService,
-    CountryService
+    CountryService,
+    SiteService,
+    CampaignService,
+    CampaignTabService
 } from '../../../../app';
-import { Observable, throwError } from 'rxjs';
+import { CampaignTabsComponent } from '../../../../app/dashboard/sites/campaigns/campaign-tabs/campaign-tabs.component';
+import { Campaign } from '../../../../app/shared/models';
+import { Observable, throwError, Subject } from 'rxjs';
 
 class MockReferralService {
     upsertReferral(): Observable<boolean> {
         return null;
     }
+    findReferralCampaignId() {};
 };
 
 class MockPublisherAccountService {
@@ -25,38 +32,80 @@ class MockCountryService {
     }
 }
 
+class MockCampaignService {
+    getCampaignDetails() {};
+    isAffiliated() {};
+    findCampaignStatus() {};
+}
+
+class MockCampaignTabService {
+    selectedCampaign: Observable<any> = Observable.of("");;
+    closedTabs: Observable<any> = Observable.of("");
+}
+
+class MockSiteService {
+    getCurrentSiteId() {};
+}
+
+class MockComponentFactoryResolver {
+}
+
+class MockViewContainerRef {
+}
+
 describe( 'InvitationUrlComponent Test', () => {
     let underTest: InvitationUrlComponent;
     const mockReferralService = new MockReferralService();
     const mockPublisherAccountService = new MockPublisherAccountService();
     const mockCountryService = new MockCountryService();
+    const mockCampaignService = new MockCampaignService();
+    const mockCampaignTabService = new MockCampaignTabService();
+    const mockSiteService = new MockSiteService();
+    const mockComponentFactoryResolver = new MockComponentFactoryResolver();
+    const mockViewContainerRef = new MockViewContainerRef();
     
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: ReferralService, useValue: mockReferralService },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
-                { provide: CountryService, useValue: mockCountryService }
+                { provide: CountryService, useValue: mockCountryService },
+                { provide: CampaignService, useValue: mockCampaignService },
+                { provide: CampaignTabService, useValue: mockCampaignTabService },
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: ComponentFactoryResolver, useValue: mockComponentFactoryResolver },
+                { provide: ViewContainerRef, useValue: mockViewContainerRef }
             ]
         } );
     } );
 
-    beforeEach( inject( [ReferralService, PublisherAccountService, CountryService],
+    beforeEach( inject( [ReferralService, PublisherAccountService, CountryService, CampaignService, CampaignTabService, SiteService, ComponentFactoryResolver],
         ( referralService: ReferralService,
             publisherAccountService: PublisherAccountService,
-            countryService: CountryService ) => {
-            underTest = new InvitationUrlComponent( referralService, publisherAccountService, countryService )
+            countryService: CountryService, campaignService: CampaignService,
+            campaignTabService: CampaignTabService, siteService: SiteService,
+            componentFactoryResolver: ComponentFactoryResolver) => {
+            underTest = new InvitationUrlComponent( referralService, publisherAccountService, countryService, campaignService, campaignTabService, siteService, componentFactoryResolver )
         }) );
 
     it( 'Method ngOnInit SHOULD set correct invitationLinkUrl WHEN get hashed publisher id successfully', () => {
         // given
+        const currentSiteId = 10;
+        const referralCampaignId = 100;
+        const campaign: Campaign = new Campaign(1, 'name');
         const hashedPublisherId = 'hashedPublisherId';
         const countryCode = 'MY';
         const currentUrl = 'http://localhost:4200';
         const appendParameterUrl = 'country=my&referral_id=hashedPublisherId';
         const expectedInvitationLinkUrl = 'http://localhost:4200/#/sign-up?country=my&referral_id=hashedPublisherId';
-        spyOn( mockPublisherAccountService, 'getHashedPublisherId' ).and.returnValue( Observable.of( hashedPublisherId ) );
+        spyOn( underTest, 'initSubScription' ).and.stub();
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
+        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( Observable.of( referralCampaignId ) );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
+        spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockCampaignService, 'findCampaignStatus' ).and.returnValue( Observable.of( 'RUNNING' ) );
         spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
+        spyOn( mockPublisherAccountService, 'getHashedPublisherId' ).and.returnValue( Observable.of( hashedPublisherId ) );
         spyOn( underTest, 'generateInvitationLinkUrl' ).and.returnValue( expectedInvitationLinkUrl );
         spyOn( underTest, 'showFailedAlert' );
 
@@ -64,24 +113,88 @@ describe( 'InvitationUrlComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( mockPublisherAccountService.getHashedPublisherId ).toHaveBeenCalled();
-        expect( mockCountryService.getPublisherCountryCode ).toHaveBeenCalled();
+        expect( underTest.campaign ).toEqual( campaign );
+        expect( underTest.isAffiliated ).toBeTruthy();
         expect( underTest.invitationLinkUrl ).toBe( expectedInvitationLinkUrl );
         expect( underTest.generateInvitationLinkUrl ).toHaveBeenCalledWith( 'my', hashedPublisherId );
         expect( underTest.showFailedAlert ).not.toHaveBeenCalled();
-    } );
+    });
 
-    it( 'Method ngOnInit SHOULD call showFailedAlert WHEN fail to get hashed publisher id', () => {
+    it( 'Method ngOnInit SHOULD call showFailedAlert method WHEN occurred error with generation invitation link url', () => {
         // given
-        spyOn( mockPublisherAccountService, 'getHashedPublisherId' ).and.returnValue( throwError( new Error() ) );
+        const currentSiteId = 10;
+        const referralCampaignId = 100;
+        const campaign: Campaign = new Campaign(1, 'name');
+        const hashedPublisherId = 'hashedPublisherId';
+        const countryCode = 'MY';
+        spyOn( underTest, 'initSubScription' ).and.stub();
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
+        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( Observable.of( referralCampaignId ) );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
+        spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockCampaignService, 'findCampaignStatus' ).and.returnValue( Observable.of( 'RUNNING' ) );
+        spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
+        spyOn( mockPublisherAccountService, 'getHashedPublisherId' ).and.returnValue( Observable.throwError("") );
+        spyOn( underTest, 'generateInvitationLinkUrl' );
         spyOn( underTest, 'showFailedAlert' );
 
         // when
         underTest.ngOnInit();
 
         // then
+        expect( underTest.campaign ).toEqual( campaign );
+        expect( underTest.isAffiliated ).toBeTruthy();
+        expect( underTest.generateInvitationLinkUrl ).not.toHaveBeenCalledWith( 'my', hashedPublisherId );
         expect( underTest.showFailedAlert ).toHaveBeenCalled();
-    } );
+    });
+
+    it( 'Method ngOnInit SHOULD not generate invitation link url WHEN campaign is not running status', () => {
+        // given
+        const currentSiteId = 10;
+        const referralCampaignId = 100;
+        const campaign: Campaign = new Campaign(1, 'name');
+        spyOn( underTest, 'initSubScription' ).and.stub();
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
+        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( Observable.of( referralCampaignId ) );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
+        spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockCampaignService, 'findCampaignStatus' ).and.returnValue( Observable.of( 'PAUSED' ) );
+        spyOn( underTest, 'generateInvitationLinkUrl' );
+        spyOn( underTest, 'showFailedAlert' );
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.campaign ).toBeUndefined();
+        expect( underTest.isAffiliated ).toBeUndefined();
+        expect( underTest.generateInvitationLinkUrl ).not.toHaveBeenCalled();
+        expect( underTest.showFailedAlert ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method ngOnInit SHOULD not generate invitation link url WHEN publisher is not affiliated', () => {
+        // given
+        const currentSiteId = 10;
+        const referralCampaignId = 100;
+        const campaign: Campaign = new Campaign(1, 'name');
+        spyOn( underTest, 'initSubScription' ).and.stub();
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
+        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( Observable.of( referralCampaignId ) );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
+        spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( false ) );
+        spyOn( mockCampaignService, 'findCampaignStatus' ).and.returnValue( Observable.of( 'RUNNING' ) );
+        spyOn( underTest, 'generateInvitationLinkUrl' );
+        spyOn( underTest, 'showFailedAlert' );
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.campaign ).toEqual( campaign );
+        expect( underTest.isAffiliated ).toBeFalsy();
+        expect( underTest.generateInvitationLinkUrl ).not.toHaveBeenCalled();
+        expect( underTest.showFailedAlert ).not.toHaveBeenCalled();
+    });
 
     it( 'Method generateInvitationLinkUrl SHOULD return correct url WHEN isProductionGlobalDashboard is true', () => {
         // given

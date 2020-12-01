@@ -126,6 +126,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
         this.reportService.getRefereeReport( this.conditions, this.zoneId ).subscribe(
             (refereeReportDetails: RefereeReportDetails) => {
                 this.report = refereeReportDetails.refereeReportItems;
+                this.setIdToString( this.report );
                 this.resetSummaryData();
                 if ( !refereeReportDetails.refereeReportItems || refereeReportDetails.refereeReportItems.length > 0 ) {
                     this.totalClicksCount = refereeReportDetails.totalClicksCount;
@@ -179,5 +180,11 @@ export class RefereeReportComponent extends DateBasedReportComponent {
         this.totalClicksCount = 0;
         this.totalConversionsCount = 0;
         this.totalReward = 0;
+    }
+
+    setIdToString(refereeReportItems: RefereeReport[]) {
+        for (let refereeReportItem of refereeReportItems) {
+            refereeReportItem.refereeId = refereeReportItem.refereeId.toString();
+        }
     }
 }

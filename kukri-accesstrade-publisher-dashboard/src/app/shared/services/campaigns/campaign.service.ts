@@ -141,4 +141,8 @@ export class CampaignService {
     findCampaignStatus( campaignId: number ): Observable<any> {
         return this.apiService.getData( `/v1/publishers/me/campaigns/campaign-status?campaignId=${campaignId}` );
     }
+
+    isAffiliated( campaignId: number, siteId: number ): Observable<boolean> {
+        return this.apiService.getData( `/v1/publishers/me/campaigns/${campaignId}/sites/${siteId}/is-affiliated` );
+    }
 }

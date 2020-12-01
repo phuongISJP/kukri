@@ -1,5 +1,10 @@
-import { Component } from '@angular/core';
-import { ItemGroup } from '../../../../shared/models';
+import { Component, OnInit } from '@angular/core';
+import {
+    ConversionReport,
+    ConversionReportConditions,
+    ConversionReportDetails,
+    ItemGroup
+} from '../../../../shared/models';
 import { ActivatedRoute } from '@angular/router';
 import {
     conversionStatus,
@@ -21,21 +26,17 @@ import {
     GoogleChartsService,
     LocalizationService,
     MomentService,
+    ReferralService,
     ReportService,
     SiteService
 } from '../../../../shared/services';
-import {
-    ConversionReport,
-    ConversionReportConditions,
-    ConversionReportDetails
-} from '../../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 
 @Component({
     templateUrl: 'conversion-report.component.html'
 })
 
-export class ConversionReportComponent extends DateBasedReportComponent {
+export class ConversionReportComponent extends DateBasedReportComponent implements OnInit {
     conversionReports: ConversionReport[];
     conditions: ConversionReportConditions;
     periodBase = periodBase;
@@ -53,6 +54,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     pickerRangeSwitch: boolean = false;
     refreshPickerRangeCharacter: string = ' ';
     paymentMonth: string = '';
+    paramValue: string = '';
 
     constructor(
             creativeService: CreativeService,
@@ -61,11 +63,13 @@ export class ConversionReportComponent extends DateBasedReportComponent {
             dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
             googleChartsService: GoogleChartsService,
+            protected referralService: ReferralService,
             reportService: ReportService,
             localizationService: LocalizationService,
             fileService: FileService,
             countryService: CountryService,
-            private route: ActivatedRoute ) {
+            private route: ActivatedRoute
+            ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
     }
 
@@ -88,6 +92,7 @@ export class ConversionReportComponent extends DateBasedReportComponent {
     showReport() {
         this.isLoading = true;
         this.isFailed = false;
+
         this.reportService.getConversionReport( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
             ( conversionReportDetails: ConversionReportDetails ) => {
                 localStorage.setItem( localStorageName.conversionReport, JSON.stringify( this.conditions ) );
@@ -287,6 +292,12 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         this.campaignService.listAffiliatedCampaignsName( this.siteService.getCurrentSiteId() ).subscribe(
             ( campaigns: ItemGroup[] ) => {
                 this.campaignsForSelector = campaigns;
+                this.route.params.subscribe( params => {
+                    this.paramValue = params['target'];
+                    if ( this.paramValue === "referral" ) {
+                        this.setSelectedReferralCampaign();
+                    }
+                });
             },
             error => {
                 this.isFailed = true;
@@ -294,4 +305,20 @@ export class ConversionReportComponent extends DateBasedReportComponent {
         );
     }
 
+    setSelectedReferralCampaign() {
+        const defaultReferralCampaignId = 0;
+        this.referralService.findReferralCampaignId().subscribe(
+            ( referralCampaignId ) => {
+                if ( referralCampaignId != defaultReferralCampaignId ) {
+                        for ( let i = 0; i < this.campaignsForSelector.length; i++ ) {
+                            if ( this.campaignsForSelector[i].value === referralCampaignId ) {
+                                this.selectedCampaign = this.campaignsForSelector[i];
+                                this.conditions.selectedCampaignId = Number(this.selectedCampaign.value);
+                                this.conditions.selectedCampaignName = this.selectedCampaign.name;
+                            }
+                        }
+                    }
+                }
+        );
+    }
 }

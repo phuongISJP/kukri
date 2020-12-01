@@ -1,6 +1,6 @@
 import { inject, TestBed } from "@angular/core/testing";
 import { ItemGroup } from '../../../../../app/shared/models/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Params } from '@angular/router';
 import { Observable, of, throwError } from "rxjs";
 import { ConversionReportComponent } from "../../../../../app/dashboard/sites/reports/conversion-report/conversion-report.component";
 import {
@@ -12,6 +12,7 @@ import {
     GoogleChartsService,
     LocalizationService,
     MomentService,
+    ReferralService,
     ReportService,
     SiteService
 } from "../../../../../app/shared/services";
@@ -86,6 +87,12 @@ class MockSiteService {
     }
 }
 
+class MockReferralService {
+    findReferralCampaignId(): Observable<any> {
+        return null;
+    }
+}
+
 class MockActivatedRoute {
 
 }
@@ -97,12 +104,13 @@ describe( 'Test ConversionReportComponent: ', () => {
     let mockDateRangePickerService: MockDateRangePickerService = new MockDateRangePickerService();
     let mockMomentService: MockMomentService = new MockMomentService();
     let mockGoogleChartsService: MockGoogleChartsService = new MockGoogleChartsService();
+    let mockReferralService: MockReferralService = new MockReferralService();
     let mockReportService: MockReportService = new MockReportService();
     let mockLocalizationService: MockLocalizationService = new MockLocalizationService();
     let mockFileService: MockFileService = new MockFileService();
     let mockCountryService: MockCountryService = new MockCountryService();
     let mockSiteService: MockSiteService = new MockSiteService();
-    let mockActivatedRoute = new MockActivatedRoute();
+
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
@@ -112,33 +120,37 @@ describe( 'Test ConversionReportComponent: ', () => {
                 { provide: DateRangePickerService, useValue: mockDateRangePickerService },
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: GoogleChartsService, useValue: mockGoogleChartsService },
+                { provide: ReferralService, useValue: mockReferralService },
                 { provide: ReportService, useValue: mockReportService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: FileService, useValue: mockFileService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: ActivatedRoute, useValue: mockActivatedRoute }
+                { provide: ActivatedRoute, useValue: { params: Observable.of( { target: 'referral' }) }}
             ]
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReportService, LocalizationService, FileService, CountryService, ActivatedRoute],
+    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, ActivatedRoute],
         ( creativeService: CreativeService,
           siteService: SiteService,
           campaignService: CampaignService,
           dateRangePickerService: DateRangePickerService,
           momentService: MomentService,
           googleChartsService: GoogleChartsService,
+          referralService: ReferralService,
           reportService: ReportService,
           localizationService: LocalizationService,
           fileService: FileService,
           countryService: CountryService,
-          activatedRoute: ActivatedRoute ) => {
+          activatedRoute: ActivatedRoute
+          ) => {
             underTest = new ConversionReportComponent( creativeService,
                 siteService,
                 campaignService,
                 dateRangePickerService,
                 momentService,
                 googleChartsService,
+                referralService,
                 reportService,
                 localizationService,
                 fileService,
@@ -405,7 +417,23 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.showReport ).toHaveBeenCalled();
     } );
 
-    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns WHEN API call is successful', () => {
+    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns and set selectedReferralCampaign WHEN API call is successful and current route is forwarded from referral menu', () => {
+        // given
+        const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
+        spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
+        spyOn( underTest, 'setSelectedReferralCampaign' ).and.stub();
+
+        // when
+        underTest.loadCampaigns();
+
+        // then
+        expect( underTest.setSelectedReferralCampaign ).toHaveBeenCalled();
+        expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
+        expect( underTest.campaignsForSelector ).toBe( campaigns );
+        expect( underTest.isFailed ).toBeFalsy();
+    } );
+
+    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns and set selectedReferralCampaign WHEN API call is successful and current route is forwarded from report menu', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
         spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
@@ -413,7 +441,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // when
         underTest.loadCampaigns();
 
-        //then
+        // then
         expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
         expect( underTest.campaignsForSelector ).toBe( campaigns );
         expect( underTest.isFailed ).toBeFalsy();
@@ -427,10 +455,54 @@ describe( 'Test ConversionReportComponent: ', () => {
         // when
         underTest.loadCampaigns();
 
-        //then
+        // then
         expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
         expect( underTest.isFailed ).toBeTruthy();
     } );
+
+    it( 'Method setSelectedReferralCampaign SHOULD set correct value WHEN referral campaign id is found in affiliated campaigns', () => {
+        // given
+        const referralCampaignId = 12;
+        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( of( referralCampaignId ) );
+        underTest.campaignsForSelector = [new ItemGroup( 'test', 12 )];
+
+        // when
+        underTest.setSelectedReferralCampaign();
+
+        // then
+        expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
+        expect( underTest.selectedCampaign ).toBe( underTest.campaignsForSelector[0] );
+    });
+
+    it( 'Method setSelectedReferralCampaign SHOULD set correct value WHEN referral campaign id is not found in affiliated campaigns', () => {
+        // given
+        const referralCampaignId = 10;
+        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( of( referralCampaignId ) );
+        underTest.campaignsForSelector = [new ItemGroup( 'test', 12 )];
+        const selectedCampaign: any = undefined;
+
+        // when
+        underTest.setSelectedReferralCampaign();
+
+        // then
+        expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
+        expect( underTest.selectedCampaign ).toBe( selectedCampaign );
+    });
+
+    it( 'Method setSelectedReferralCampaign SHOULD set correct value WHEN referral campaign id is not set in referral campaign setting', () => {
+        // given
+        const referralCampaignId = 0;
+        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( of( referralCampaignId ) );
+        underTest.campaignsForSelector = [new ItemGroup( 'test', 12 )];
+        const selectedCampaign: any = undefined;
+
+        // when
+        underTest.setSelectedReferralCampaign();
+
+        // then
+        expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
+        expect( underTest.selectedCampaign ).toBe( selectedCampaign );
+    });
 
     function createConversion( reward: number ): ConversionReport {
         let conversion: ConversionReport = new ConversionReport();
