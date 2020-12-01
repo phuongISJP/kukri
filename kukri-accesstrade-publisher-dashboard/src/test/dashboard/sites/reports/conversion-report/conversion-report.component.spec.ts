@@ -437,6 +437,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
         spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
+        spyOn( underTest, 'setSelectedReferralCampaign' ).and.stub();
 
         // when
         underTest.loadCampaigns();
@@ -451,6 +452,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // given
         const error = new Error();
         spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( throwError( error ) );
+        spyOn( underTest, 'setSelectedReferralCampaign' ).and.stub();
 
         // when
         underTest.loadCampaigns();
