@@ -24,12 +24,16 @@
 						</td>
 					</tr>
 				</table>
-				<h5 *ngIf="productDetails.price" class="mb-0">{{productDetails.price | price:productDetails.countryCode}}</h5>
-				<div *ngFor="let reward of productDetails.rewards">
-					<h5 *ngIf="(reward.rate || reward.price)" class="text-danger"><span *ngIf="reward.customerType">{{"Customer Type" | translate}}: {{reward.customerType}} - </span>{{reward.price | price:productDetails.countryCode:true}}
-						<span *ngIf="reward.rate"> {{'Reward' | translate}} ({{reward.rate | percent}})</span>
-					</h5>
-				</div>
+				<h5 class="mb-0">
+					<span *ngIf="productDetails.price && productDetails.discountedPrice && productDetails.price != productDetails.discountedPrice">
+						<s>{{productDetails.price | price:productDetails.countryCode}}</s>
+					</span>
+					<span *ngIf="productDetails.price && !productDetails.discountedPrice">
+						{{productDetails.price | price:productDetails.countryCode:true}}
+					</span>
+					<span *ngIf="productDetails.discountedPrice"> {{productDetails.discountedPrice | price:productDetails.countryCode}}</span>
+				</h5>
+				<h5 class="text-danger">{{productDetails.rewards | rewardBoundary:productDetails.countryCode:"Reward" | translate}}</h5>
 				<h6 class="text-secondary text-transform-none mt-15" [innerHtml]="productDetails.description"></h6>
 			</div>
 		</div>
