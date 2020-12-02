@@ -604,7 +604,3 @@ input.disabled-input[disabled] {
     background: none;
     cursor: pointer;
 }
-
-.margin-top-0 {
-  margin-top: 0 !important;
-}
