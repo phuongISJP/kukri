@@ -29,7 +29,7 @@
 						<s>{{productDetails.price | price:productDetails.countryCode}}</s>
 					</span>
 					<span *ngIf="productDetails.price && !productDetails.discountedPrice">
-						{{productDetails.price | price:productDetails.countryCode:true}}
+						{{productDetails.price | price:productDetails.countryCode}}
 					</span>
 					<span *ngIf="productDetails.discountedPrice"> {{productDetails.discountedPrice | price:productDetails.countryCode}}</span>
 				</h5>
