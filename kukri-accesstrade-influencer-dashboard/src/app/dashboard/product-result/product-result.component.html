@@ -63,7 +63,9 @@
              </a>
           </div>
           <div class="text-danger product-price-reward">  
-            <h5 >{{product.rewards | rewardBoundary:product.countryCode:"Reward" | translate}}</h5>
+            <a [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>
+              <span >{{product.rewards | rewardBoundary:product.countryCode:"Reward" | translate}}</span>
+            </a>
           </div>
         </div>
       </div>
