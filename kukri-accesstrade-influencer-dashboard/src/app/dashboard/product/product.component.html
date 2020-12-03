@@ -25,7 +25,8 @@
 					</tr>
 				</table>
 				<h5 class="mb-0">
-					<span *ngIf="productDetails.price && productDetails.discountedPrice && productDetails.price != productDetails.discountedPrice">
+					<span *ngIf="productDetails.price && productDetails.discountedPrice 
+						 && ((productDetails.price | price:productDetails.countryCode) != (productDetails.discountedPrice | price:productDetails.countryCode))">
 						<s>{{productDetails.price | price:productDetails.countryCode}}</s>
 					</span>
 					<span *ngIf="productDetails.price && !productDetails.discountedPrice">

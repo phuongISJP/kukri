@@ -55,7 +55,7 @@
           </div>
           <div class="product-price-reward">
              <a [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>
-                  <span *ngIf="product.price && product.discountedPrice && product.price != product.discountedPrice">
+                  <span *ngIf="product.price && product.discountedPrice && ((product.price | price:product.countryCode) != (product.discountedPrice | price:product.countryCode))">
                     <s>{{product.price | price:product.countryCode}}</s>
                   </span>
                   <span *ngIf="product.price && !product.discountedPrice">{{product.price | price:product.countryCode}}</span>
