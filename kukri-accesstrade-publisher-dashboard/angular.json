@@ -51,10 +51,6 @@
                 {
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.prod.id.ts"
-                },
-                {
-                  "replace": "src/index.html",
-                  "with": "src/index.id.prod.html"
                 }
               ],
               "optimization": true,
@@ -82,10 +78,6 @@
                 {
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.prod.th.ts"
-                },
-                {
-                  "replace": "src/index.html",
-                  "with": "src/index.th.prod.html"
                 }
               ],
               "optimization": true,
@@ -140,10 +132,6 @@
                 {
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.staging.id.ts"
-                },
-                {
-                  "replace": "src/index.html",
-                  "with": "src/index.id.prod.html"
                 }
               ],
               "optimization": true,
@@ -171,10 +159,6 @@
                 {
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.staging.th.ts"
-                },
-                {
-                  "replace": "src/index.html",
-                  "with": "src/index.th.prod.html"
                 }
               ],
               "optimization": true,
