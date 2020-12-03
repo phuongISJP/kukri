@@ -1,5 +1,7 @@
-import { Component, Renderer, ElementRef } from '@angular/core';
+import { Component, ElementRef, Input, Renderer } from '@angular/core';
 import { Router, NavigationEnd } from "@angular/router";
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+
 import { ScrollService, LocalizationService, LocalStorageService } from "./shared/services";
 import { localStorageName } from "./shared/constants";
 import { Subscription } from 'rxjs/Subscription';
@@ -16,17 +18,23 @@ declare var ga: Function;
 export class AppComponent {
     subscription: Subscription;
 
+    @Input()
+    googleTagManagerUrl: string = 'https://www.googletagmanager.com/ns.html?id=' + env.googleTagManagerId;
+    googleTagManagerUrlSafe: SafeResourceUrl;
+
     constructor(
         private scrollService: ScrollService,
         private renderer: Renderer,
         private elementRef: ElementRef<HTMLElement>,
         private router: Router,
         private localizationService: LocalizationService,
-        private localStorageService: LocalStorageService ) {
+        private localStorageService: LocalStorageService,
+        private sanitizer: DomSanitizer) {
         this.subscription = scrollService.scroll.subscribe(( isScrollAvailable: boolean ) => {
             this.renderer.setElementClass( this.elementRef.nativeElement, 'modal-open', !isScrollAvailable );
         } );
 
+        this.insertScriptForGoogleTagMamager();
         ga( 'create', env.googleAnalyticsTrackingId );
         router.events.distinctUntilChanged(( previous: any, current: any ) => {
             if ( current instanceof NavigationEnd ) {
@@ -44,6 +52,7 @@ export class AppComponent {
         if ( env.isChatEnabled ) {
             new PureChat();
         }
+        this.googleTagManagerUrlSafe = this.sanitizer.bypassSecurityTrustResourceUrl( this.googleTagManagerUrl );
     }
 
     ngAfterContentInit() {
@@ -52,5 +61,24 @@ export class AppComponent {
 
     ngOnDestroy() {
         this.subscription.unsubscribe();
+    }
+
+    insertScriptForGoogleTagMamager() {
+        const dataLayer = 'dataLayer';
+        window[dataLayer] = window[dataLayer] || [];
+        window[dataLayer].push({
+            'gtm.start' : new Date().getTime(),
+            event : 'gtm.js'
+        });
+        const s = document.createElement( 'script' );
+        const scriptId = 'gtm_script';
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=' + env.googleTagManagerId;
+        s.async = true;
+        s.id = scriptId;
+        const oldScript = document.getElementById( scriptId );
+        if ( !oldScript ) {
+            const e = document.getElementsByTagName( 'script' )[0];
+            e.parentNode.insertBefore( s, e );
+        }
     }
 }
