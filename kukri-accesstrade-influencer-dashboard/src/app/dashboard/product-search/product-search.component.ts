@@ -70,7 +70,7 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
     }
 
     searchForBrand(name: string) {
-        this.query = name.split(' ')[0];
+        this.query = name;
         this.onSubmit();
     }
 }
