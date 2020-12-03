@@ -1,5 +1,6 @@
 import { ComponentFactoryResolver, ViewContainerRef } from '@angular/core';
 import { TestBed, inject } from '@angular/core/testing';
+import { ActivatedRoute } from '@angular/router';
 import {
     InvitationUrlComponent,
     PublisherAccountService,
@@ -53,6 +54,9 @@ class MockComponentFactoryResolver {
 class MockViewContainerRef {
 }
 
+class MockActivatedRoute {
+}
+
 describe( 'InvitationUrlComponent Test', () => {
     let underTest: InvitationUrlComponent;
     const mockReferralService = new MockReferralService();
@@ -63,6 +67,7 @@ describe( 'InvitationUrlComponent Test', () => {
     const mockSiteService = new MockSiteService();
     const mockComponentFactoryResolver = new MockComponentFactoryResolver();
     const mockViewContainerRef = new MockViewContainerRef();
+    const mockActivatedRoute = new MockActivatedRoute();
     
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -74,18 +79,20 @@ describe( 'InvitationUrlComponent Test', () => {
                 { provide: CampaignTabService, useValue: mockCampaignTabService },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: ComponentFactoryResolver, useValue: mockComponentFactoryResolver },
-                { provide: ViewContainerRef, useValue: mockViewContainerRef }
+                { provide: ViewContainerRef, useValue: mockViewContainerRef },
+                { provide: ActivatedRoute, useValue: mockActivatedRoute }
             ]
         } );
     } );
 
-    beforeEach( inject( [ReferralService, PublisherAccountService, CountryService, CampaignService, CampaignTabService, SiteService, ComponentFactoryResolver],
+    beforeEach( inject( [ReferralService, PublisherAccountService, CountryService, CampaignService, CampaignTabService, SiteService, ComponentFactoryResolver, ActivatedRoute],
         ( referralService: ReferralService,
             publisherAccountService: PublisherAccountService,
             countryService: CountryService, campaignService: CampaignService,
             campaignTabService: CampaignTabService, siteService: SiteService,
-            componentFactoryResolver: ComponentFactoryResolver) => {
-            underTest = new InvitationUrlComponent( referralService, publisherAccountService, countryService, campaignService, campaignTabService, siteService, componentFactoryResolver )
+            componentFactoryResolver: ComponentFactoryResolver,
+            route: ActivatedRoute) => {
+            underTest = new InvitationUrlComponent( referralService, publisherAccountService, countryService, campaignService, campaignTabService, siteService, componentFactoryResolver, route )
         }) );
 
     it( 'Method ngOnInit SHOULD set correct invitationLinkUrl WHEN get hashed publisher id successfully', () => {
@@ -107,6 +114,7 @@ describe( 'InvitationUrlComponent Test', () => {
         spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
         spyOn( mockPublisherAccountService, 'getHashedPublisherId' ).and.returnValue( Observable.of( hashedPublisherId ) );
         spyOn( underTest, 'generateInvitationLinkUrl' ).and.returnValue( expectedInvitationLinkUrl );
+        spyOn( underTest, 'checkAlertAffiliatedSwitch' );
         spyOn( underTest, 'showFailedAlert' );
 
         // when
@@ -117,6 +125,7 @@ describe( 'InvitationUrlComponent Test', () => {
         expect( underTest.isAffiliated ).toBeTruthy();
         expect( underTest.invitationLinkUrl ).toBe( expectedInvitationLinkUrl );
         expect( underTest.generateInvitationLinkUrl ).toHaveBeenCalledWith( 'my', hashedPublisherId );
+        expect( underTest.checkAlertAffiliatedSwitch ).toHaveBeenCalled();
         expect( underTest.showFailedAlert ).not.toHaveBeenCalled();
     });
 
