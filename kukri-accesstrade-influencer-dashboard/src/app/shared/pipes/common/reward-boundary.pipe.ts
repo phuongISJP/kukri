@@ -31,8 +31,10 @@ export class RewardBoundaryPipe implements PipeTransform {
         if ( !maxReward || maxReward == 0 ) {
             return '';
         }
-        return minReward == maxReward ? `${currency}${this.formatAmount( minReward, countryCode )} ${rewardDisplayKey}`
-            : `${currency}${this.formatAmount( minReward, countryCode )}~${this.formatAmount( maxReward, countryCode )} ${rewardDisplayKey}`;
+        const minRewardAmount: string = this.formatAmount( minReward, countryCode );
+        const maxRewardAmount: string = this.formatAmount( maxReward, countryCode );
+        return minRewardAmount == maxRewardAmount ? `${currency}${minRewardAmount} ${rewardDisplayKey}`
+            : `${currency}${minRewardAmount}~${maxRewardAmount} ${rewardDisplayKey}`;
     }
 
     formatRewardRate( rewards: RewardDetails[] ): string {
