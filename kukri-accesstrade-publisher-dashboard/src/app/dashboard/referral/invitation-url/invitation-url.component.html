@@ -3,6 +3,7 @@
     <div class="panel-body">
         <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertFailSwitch" messages="{{'Failed to show/copy the invitation URL' | translate}} {{'Please try again.' | translate}}"></alert>
         <alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSwitch" messages="{{'show_quick_link_alert_success' | translate:{show_quick_link_url : invitationLinkUrl} }}"></alert>
+        <alert [alertClassName]="'alert-success'" [alertSwitch]="alertAffiliatedSwitch" messages="{{'You have successfully applied for an affiliation with the selected campaigns.' | translate}}"></alert>
       <table class="table table-hover" *ngIf="!isError && invitationLinkUrl">
         <thead>
           <tr>
