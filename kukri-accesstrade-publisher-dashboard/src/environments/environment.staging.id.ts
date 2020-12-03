@@ -25,5 +25,6 @@ export module env {
     export const isToolsMenuEnabled: boolean = true;
     export const isProductionGlobalDashboard: boolean = false;
     export const superPointPageLink = "https://superpoint-staging.accesstrade.global/autologin.php?secret=";
-    export const googleTagManagerId = 'ID-STAGING-GTM-DUMMY';
+    // export const googleTagManagerId = 'ID-STAGING-GTM-DUMMY';
+    export const googleTagManagerId = 'GTM-PQ4VCTV';
 }
