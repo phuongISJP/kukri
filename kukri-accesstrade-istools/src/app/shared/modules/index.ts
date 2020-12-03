@@ -9,3 +9,4 @@ export * from './popup.module';
 export * from './pagination.module';
 export * from './multiline-number-validator.module';
 export * from './quill-editor.module';
+export * from './no-space.module';
