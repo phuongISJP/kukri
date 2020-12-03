@@ -194,6 +194,7 @@ describe( 'InvitationUrlComponent Test', () => {
         spyOn( mockCampaignService, 'findCampaignStatus' ).and.returnValue( Observable.of( 'RUNNING' ) );
         spyOn( underTest, 'generateInvitationLinkUrl' );
         spyOn( underTest, 'showFailedAlert' );
+        spyOn( underTest, 'showCampaign');
 
         // when
         underTest.ngOnInit();
@@ -201,6 +202,7 @@ describe( 'InvitationUrlComponent Test', () => {
         // then
         expect( underTest.campaign ).toEqual( campaign );
         expect( underTest.isAffiliated ).toBeFalsy();
+        expect( underTest.showCampaign ).toHaveBeenCalled();
         expect( underTest.generateInvitationLinkUrl ).not.toHaveBeenCalled();
         expect( underTest.showFailedAlert ).not.toHaveBeenCalled();
     });

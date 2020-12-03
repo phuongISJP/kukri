@@ -80,6 +80,7 @@ export class InvitationUrlComponent {
                            } );
                    } else {
                        this.isLoading = false;
+                       this.showCampaign(this.campaign.id, this.campaign.name);
                    }
                 } else {
                     this.isLoading = false;
@@ -164,7 +165,7 @@ export class InvitationUrlComponent {
         this.subscriptionClosedTabs.unsubscribe();
     }
 
-    showCampaign( id: number, name: string, tab: string, isAffiliated: boolean = false ): void {
+    showCampaign( id: number, name: string, tab: string = 'details', isAffiliated: boolean = false ): void {
         this.campaignTabService.selectCampaign( id, name, tab, isAffiliated );
     }
 
