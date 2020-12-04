@@ -437,6 +437,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // given
         const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
         spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
+        spyOn( underTest, 'setSelectedReferralCampaign' ).and.stub();
 
         // when
         underTest.loadCampaigns();
@@ -451,6 +452,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // given
         const error = new Error();
         spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( throwError( error ) );
+        spyOn( underTest, 'setSelectedReferralCampaign' ).and.stub();
 
         // when
         underTest.loadCampaigns();
@@ -462,9 +464,11 @@ describe( 'Test ConversionReportComponent: ', () => {
 
     it( 'Method setSelectedReferralCampaign SHOULD set correct value WHEN referral campaign id is found in affiliated campaigns', () => {
         // given
-        const referralCampaignId = 12;
-        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( of( referralCampaignId ) );
-        underTest.campaignsForSelector = [new ItemGroup( 'test', 12 )];
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        const campaignId = 12;
+        const campaignName = 'test';
+        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( of( campaignId ) );
+        underTest.campaignsForSelector = [new ItemGroup( campaignName, campaignId )];
 
         // when
         underTest.setSelectedReferralCampaign();
@@ -472,36 +476,38 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
         expect( underTest.selectedCampaign ).toBe( underTest.campaignsForSelector[0] );
+        expect( underTest.conditions.selectedCampaignId ).toBe( campaignId );
+        expect( underTest.conditions.selectedCampaignName ).toBe( campaignName );
     });
 
     it( 'Method setSelectedReferralCampaign SHOULD set correct value WHEN referral campaign id is not found in affiliated campaigns', () => {
         // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
         const referralCampaignId = 10;
         spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( of( referralCampaignId ) );
         underTest.campaignsForSelector = [new ItemGroup( 'test', 12 )];
-        const selectedCampaign: any = undefined;
 
         // when
         underTest.setSelectedReferralCampaign();
 
         // then
         expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
-        expect( underTest.selectedCampaign ).toBe( selectedCampaign );
+        expect( underTest.selectedCampaign ).toBe( undefined );
     });
 
     it( 'Method setSelectedReferralCampaign SHOULD set correct value WHEN referral campaign id is not set in referral campaign setting', () => {
         // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
         const referralCampaignId = 0;
         spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( of( referralCampaignId ) );
         underTest.campaignsForSelector = [new ItemGroup( 'test', 12 )];
-        const selectedCampaign: any = undefined;
 
         // when
         underTest.setSelectedReferralCampaign();
 
         // then
         expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
-        expect( underTest.selectedCampaign ).toBe( selectedCampaign );
+        expect( underTest.selectedCampaign ).toBe( undefined );
     });
 
     function createConversion( reward: number ): ConversionReport {

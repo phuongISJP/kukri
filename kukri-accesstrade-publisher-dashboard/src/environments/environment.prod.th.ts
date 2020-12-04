@@ -18,4 +18,5 @@ export module env {
     export const isToolsMenuEnabled: boolean = false;
     export const isProductionGlobalDashboard: boolean = false;
     export const superPointPageLink = "https://superpoint.accesstrade.global/autologin.php?secret=";
+    export const googleTagManagerId = 'GTM-NBZL8FP';
 }

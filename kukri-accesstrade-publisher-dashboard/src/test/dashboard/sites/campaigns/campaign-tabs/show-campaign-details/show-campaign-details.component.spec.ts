@@ -425,6 +425,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         spyOn( underTest, 'isInvitationUrlPage' ).and.returnValue( true );
         spyOn( underTest, 'ngOnInit' ).and.stub();
         spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( true ) );
+        spyOn( underTest, 'reloadPage' ).and.stub();
 
         // when
         underTest.apply();

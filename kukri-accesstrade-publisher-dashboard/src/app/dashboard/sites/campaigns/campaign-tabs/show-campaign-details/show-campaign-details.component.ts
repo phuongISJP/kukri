@@ -215,6 +215,7 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
     }
 
     reloadPage() {
+        location.href += '?alertAffiliatedSwitch';
         location.reload();
     }
 }

@@ -1,4 +1,5 @@
 import { Component, ComponentFactoryResolver, ViewChild, ViewContainerRef, ComponentFactory } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 import { ReferralService, PublisherAccountService, CountryService, SiteService, CampaignService, CampaignTabService } from '../../../shared/services';
 import { forkJoin } from 'rxjs/observable/forkJoin';
@@ -16,6 +17,7 @@ export class InvitationUrlComponent {
     isAffiliated: boolean;
     alertFailSwitch: boolean;
     alertCopiedSwitch: boolean;
+    alertAffiliatedSwitch: boolean;
     hashedPublisherId: string;
     invitationLinkUrl: string;
     campaign: Campaign;
@@ -32,7 +34,8 @@ export class InvitationUrlComponent {
         private campaignService: CampaignService,
         private campaignTabService: CampaignTabService,
         private siteService: SiteService,
-        private componentFactoryResolver: ComponentFactoryResolver
+        private componentFactoryResolver: ComponentFactoryResolver,
+        private route: ActivatedRoute
     ) {
     }
 
@@ -67,6 +70,7 @@ export class InvitationUrlComponent {
                    if ( this.isAffiliated ) {
                        forkJoin( [this.countryService.getPublisherCountryCode(), this.publisherAccountService.getHashedPublisherId()] )
                            .subscribe( data => {
+                               this.checkAlertAffiliatedSwitch();
                                this.invitationLinkUrl = this.generateInvitationLinkUrl( data[0].toLowerCase(), encodeURIComponent( data[1] ) );
                                this.isLoading = false;
                            }, error => {
@@ -76,6 +80,7 @@ export class InvitationUrlComponent {
                            } );
                    } else {
                        this.isLoading = false;
+                       this.showCampaign(this.campaign.id, this.campaign.name);
                    }
                 } else {
                     this.isLoading = false;
@@ -160,7 +165,15 @@ export class InvitationUrlComponent {
         this.subscriptionClosedTabs.unsubscribe();
     }
 
-    showCampaign( id: number, name: string, tab: string, isAffiliated: boolean = false ): void {
+    showCampaign( id: number, name: string, tab: string = 'details', isAffiliated: boolean = false ): void {
         this.campaignTabService.selectCampaign( id, name, tab, isAffiliated );
+    }
+
+    checkAlertAffiliatedSwitch() {
+        this.route.queryParams.subscribe((params) => {
+            if (params.hasOwnProperty('alertAffiliatedSwitch')) {
+                this.alertAffiliatedSwitch = true;
+            }
+        });
     }
 }
