@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { BankAccount } from '../../../../shared/models';
 import { BankAccountService } from '../../../../shared/services';
-import { othersBank } from '../../../../shared/constants';
+import { otherBank } from '../../../../shared/constants';
 import { env } from '../../../../../environments/environment';
 
 @Component( {
@@ -13,7 +13,7 @@ export class ShowBankAccountComponent {
     bankAccount: BankAccount = new BankAccount();
     isLoading: boolean = false;
     isFailed: boolean = false;
-    isOthersBank: boolean = false;
+    isOtherBank: boolean = false;
     currency: string = "";
     env = env;
 
@@ -35,9 +35,9 @@ export class ShowBankAccountComponent {
     setData(bankAccount) {
         this.bankAccount = bankAccount;
         const currency = this.bankAccount.currency;
-        if (currency != undefined) {
+        if (currency) {
             this.currency = `${currency.code} - ${currency.name}`;
         }
-        this.isOthersBank = this.bankAccount.bankId == othersBank.value;
+        this.isOtherBank = this.bankAccount.bankId == otherBank.value;
     }
 }

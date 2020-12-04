@@ -52,7 +52,7 @@ describe( 'UpdateBankAccountComponent Test', () => {
         spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( bankAccount ) );
         spyOn( mockBankAccountService, 'listBank' ).and.returnValue( Observable.of( banks ) );
         spyOn( mockCurrencyService, 'getCurrencies' ).and.returnValue( Observable.of(currencies) );
-        spyOn( underTest, 'checkOthersBank' ).and.stub();
+        spyOn( underTest, 'checkOtherBank' ).and.stub();
         spyOn( mockLocalizationService, 'localize' ).and.callFake(data => {
             return data;
         });
@@ -61,12 +61,12 @@ describe( 'UpdateBankAccountComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.currencies4Selector.length ).toBe( 2 );
-        expect( underTest.banks4Selector.length ).toBe( 2 );
-        expect( underTest.checkOthersBank ).toHaveBeenCalled();
+        expect( underTest.currencies.length ).toBe( 2 );
+        expect( underTest.banks.length ).toBe( 2 );
+        expect( underTest.checkOtherBank ).toHaveBeenCalled();
         expect( underTest.selectedCurrency ).toEqual( new ItemGroup(" ", undefined) );
         expect( underTest.selectedBank ).toEqual( new ItemGroup(" ", undefined) );
-        expect( underTest.selectedBankAccountType ).toEqual( new ItemGroup() );
+        expect( underTest.selectedBankAccountType ).toEqual( new ItemGroup(" ", undefined) );
     } );
 
     it( 'Method ngOnInit SHOULD set correct data with selected data WHEN bank account had data', () => {
@@ -81,7 +81,7 @@ describe( 'UpdateBankAccountComponent Test', () => {
         spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( bankAccount ) );
         spyOn( mockBankAccountService, 'listBank' ).and.returnValue( Observable.of( banks ) );
         spyOn( mockCurrencyService, 'getCurrencies' ).and.returnValue( Observable.of(currencies) );
-        spyOn( underTest, 'checkOthersBank' ).and.stub();
+        spyOn( underTest, 'checkOtherBank' ).and.stub();
         spyOn( mockLocalizationService, 'localize' ).and.callFake(data => {
             return data;
         });
@@ -90,9 +90,9 @@ describe( 'UpdateBankAccountComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.currencies4Selector.length ).toBe( 2 );
-        expect( underTest.banks4Selector.length ).toBe( 2 );
-        expect( underTest.checkOthersBank ).toHaveBeenCalled();
+        expect( underTest.currencies.length ).toBe( 2 );
+        expect( underTest.banks.length ).toBe( 2 );
+        expect( underTest.checkOtherBank ).toHaveBeenCalled();
         expect( underTest.selectedCurrency ).toEqual( new ItemGroup( "code1 - name1", "code1" ) );
         expect( underTest.selectedBank ).toEqual( new ItemGroup( "name2", 2 ) );
         expect( underTest.selectedBankAccountType ).toEqual( { name: "CURRENT", value: 1, items: [] } );

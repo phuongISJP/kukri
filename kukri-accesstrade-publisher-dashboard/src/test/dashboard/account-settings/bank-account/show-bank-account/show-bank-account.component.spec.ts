@@ -66,7 +66,7 @@ describe( 'ShowBankAccountComponent Test', () => {
         // then
         expect( underTest.bankAccount ).toBe( bankAccount );
         expect( underTest.currency ).toBe('');
-        expect( underTest.isOthersBank ).toBeFalsy();
+        expect( underTest.isOtherBank ).toBeFalsy();
     } );
 
     it( 'Method setData SHOULD set currency and isOtherBank WHEN bank data had values', () => {
@@ -81,6 +81,6 @@ describe( 'ShowBankAccountComponent Test', () => {
         // then
         expect( underTest.bankAccount ).toBe( bankAccount );
         expect( underTest.currency ).toBe("code - name");
-        expect( underTest.isOthersBank ).toBeTruthy();
+        expect( underTest.isOtherBank ).toBeTruthy();
     } );
 } );
