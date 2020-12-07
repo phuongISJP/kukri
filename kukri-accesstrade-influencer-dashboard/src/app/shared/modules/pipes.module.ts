@@ -8,6 +8,7 @@ import {
     DateMonthYearPipe,
     MonthDayFormatPipe,
     UnescapePipe,
+    RewardBoundaryPipe
 } from '../pipes';
 
 @NgModule( {
@@ -18,7 +19,8 @@ import {
         PricePipe,
         DateMonthYearPipe,
         MonthDayFormatPipe,
-        UnescapePipe
+        UnescapePipe,
+        RewardBoundaryPipe
     ],
     exports: [
         ThousandsSeparatorPipe,
@@ -27,7 +29,8 @@ import {
         PricePipe,
         DateMonthYearPipe,
         MonthDayFormatPipe,
-        UnescapePipe
+        UnescapePipe,
+        RewardBoundaryPipe
     ]
 })
 
