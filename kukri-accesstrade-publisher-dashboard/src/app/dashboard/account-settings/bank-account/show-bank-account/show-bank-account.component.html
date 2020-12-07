@@ -10,6 +10,13 @@
                 <div class="form-group display-only">
                     <label class="col-md-2 control-label">{{"Bank Name" | translate}}</label>
                     <div class="col-md-4 control-label">
+                        <p class="text-left" *ngIf="isOtherBank">{{"Others" | translate}}</p>
+                        <p class="text-left" *ngIf="!isOtherBank">{{bankAccount.bankName}}</p>
+                    </div>
+                </div>
+                <div class="form-group display-only" *ngIf="isOtherBank">
+                    <label class="col-md-2 control-label">{{"Your Bank Name" | translate}}</label>
+                    <div class="col-md-4 control-label">
                         <p class="text-left">{{bankAccount.bankName}}</p>
                     </div>
                 </div>
@@ -20,9 +27,21 @@
                     </div>
                 </div>
                 <div class="form-group display-only">
+                    <label class="col-md-2 control-label">{{"SWIFT/BIC Code" | translate}}</label>
+                    <div class="col-md-4 control-label">
+                        <p class="text-left">{{bankAccount.swiftBicCode}}</p>
+                    </div>
+                </div>
+                <div class="form-group display-only">
                     <label class="col-md-2 control-label">{{"Account Type" | translate}}</label>
                     <div class="col-md-4 control-label">
                         <p class="text-left">{{bankAccount.accountType}}</p>
+                    </div>
+                </div>
+                <div class="form-group display-only">
+                    <label class="col-md-2 control-label">{{"Currency" | translate}}</label>
+                    <div class="col-md-4 control-label">
+                        <p class="text-left">{{currency}}</p>
                     </div>
                 </div>
                 <div class="form-group display-only">

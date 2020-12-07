@@ -138,6 +138,10 @@
   "Account Name": "Tên tài khoản",
   "Account Number": "Số tài khoản",
   "Edit": "Chỉnh sửa",
+  "Others": "Khác",
+  "Your Bank Name": "Tên ngân hàng của bạn",
+  "SWIFT/BIC Code": "Mã SWIFT/BIC",
+  "Currency": "Đơn vị tiền tệ",
 
   "__UPDATE BANK ACCOUNT__": "update-bank-account.component.html",
   "Failed to update the bank account.": "Phát sinh lỗi khi cập nhật tài khoản ngân hàng",
