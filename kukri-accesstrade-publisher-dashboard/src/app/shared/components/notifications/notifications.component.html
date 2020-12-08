@@ -1,0 +1,31 @@
+<div class="modal fade in" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: block; padding-right: 16px;">
+    <div class="modal-dialog">
+      <div class="modal-content" style="overflow: hidden;">
+        <div class="modal-header">
+          <button type="button" class="close text-dark" aria-label="Close" (click)="closeNotifications()">
+            <div class="btn-danger text-center pd5"><i class="ion-close"></i></div>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div id="notification" class="carousel slide" data-ride="carousel">
+            <ol class="carousel-indicators">
+              <li *ngFor="let notification of notifications let i = index;" data-target="#notification" [attr.data-slide-to]="i" [class.active]="i == notifications.length - 1"></li>
+            </ol>
+            <div class="carousel-inner" role="listbox">
+              <div *ngFor="let notification of notifications let i = index;" class="item" [class.active]="i == notifications.length - 1">
+                <a routerLink="notification.url" target="_blank"><img src="{{notification.imageUrl}}" ></a>
+              </div>
+            </div>
+            <a class="left carousel-control" href="#notification" role="button" data-slide="next">
+              <span class="glyphicon-chevron-left ion-ios-arrow-back" aria-hidden="true"></span>
+            </a>
+            <a class="right carousel-control" href="#notification" role="button" data-slide="prev">
+              <span class="glyphicon-chevron-right ion-ios-arrow-forward" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+  </div>

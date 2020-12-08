@@ -51,6 +51,7 @@ declare let $: any;
 
 export class TopComponent extends TutorialContainingPageBaseComponent {
   isLoading: boolean;
+  isNotifications: boolean;
   isFailed: boolean;
   summaryReports: SummaryReports;
   summaryReportDecimalFormat: string = summaryReportDecimalFormat;
@@ -99,6 +100,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   ngOnInit() {
     this.isFailed = false;
     this.isLoading = true;
+    this.isNotifications = true;
     this.popupConfiguration = new PopupConfiguration();
     this.emailVerificationPopupConfiguration = new PopupConfiguration();
     this.publisherOnboardingPopupConfiguration = new PopupConfiguration();
@@ -366,5 +368,9 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
               this.isAccountActivated();
           }
       );
+  }
+
+  onCloseNotifications() {
+      this.isNotifications = false;
   }
 }
