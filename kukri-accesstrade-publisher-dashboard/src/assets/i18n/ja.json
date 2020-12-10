@@ -86,6 +86,9 @@
   "Publisher Site URL":"サイトURL",
   "Set Password":"パスワード",
   "Change now":"今すぐ変更",
+  "Do you have a website or blog?": "ウェブサイトまたはブログを持っていますか？",
+  "Yes": "はい",
+  "No": "いいえ",
 
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "アカウント再設定",

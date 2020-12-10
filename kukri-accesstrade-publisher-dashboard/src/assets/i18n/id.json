@@ -86,7 +86,10 @@
   "Publisher Site URL":"URL Site",
   "Set Password":"Password",
   "Change now":"Ubah sekarang",
-  
+  "Do you have a website or blog?": "Apakah kamu memiliki website atau blog?",
+  "Yes": "Ya",
+  "No": "Tidak",
+
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "Recovery Akun",
   "Already have a recovery code?": "Sudah Punya Kode Recovery?",
