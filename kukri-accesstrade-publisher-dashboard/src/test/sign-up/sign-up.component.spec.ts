@@ -110,6 +110,23 @@ describe( 'SignUpComponent Test', () => {
     const trackingName: string = 'PUBLISHER_REGISTRATION';
     const referralId: number = 15;
 
+    const corporateName: string = 'corporateName';
+    const siteName: string = 'siteName';
+    const siteUrl: string = 'siteUrl';
+    const fullSiteUrl: string = 'fullSiteUrl';
+    const email: string = 'email';
+    const password: string = 'password';
+    const hashedPassword: string = 'hashedPassword';
+    const countryCode: string = 'VN';
+    const siteUrlScheme: string = 'siteUrlScheme';
+    const agencyId: string = 'agencyId';
+    const utmSource: string = 'utmSource';
+    const token: string = 'token';
+    const facebookSiteName: string = 'facebookSiteName';
+    const firstName = 'firstName';
+    const lastName = 'lastName';
+    const facebookUserName = 'facebookUserName';
+
     beforeEach(() => {
 
         mockRouter = {
@@ -209,66 +226,64 @@ describe( 'SignUpComponent Test', () => {
     });
 
     it( 'Method signUpCorporation SHOULD execute signUp corporation and redirect correctly WHEN sign up successfully', () => {
-        //given
+        // given
         setUpSignUpCorporation();
         spyOn( mockAuthService, 'signUpCorporation' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'signIn' ).and.stub();
         spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
             return {
-              then: callback => callback('token')  
+              then: callback => callback( 'token' )
             };
         });
-        spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
         let account: SignUpCorporation = new SignUpCorporation();
-        account.corporateName = underTest.corporateName;
-        account.siteName = underTest.siteName;
-        account.siteUrl = underTest.fullSiteUrl;
-        account.email = underTest.email;
-        account.password = underTest.password;
-        account.agencyId = underTest.getAgencyId();
-        account.countryCode = underTest.selectedCountryCode;
-        account.token = 'token';
-        account.utmSource = underTest.getUtmSource();
+        account.corporateName = corporateName;
+        account.siteName = siteName;
+        account.siteUrl = fullSiteUrl;
+        account.email = email;
+        account.password = hashedPassword;
+        account.agencyId = agencyId;
+        account.countryCode = countryCode;
+        account.token = token;
+        account.utmSource = utmSource;
         account.referralId = referralId;
 
-        //when
+        // when
         underTest.signUpCorporation();
 
-        //then
-        expect( underTest.signIn ).toHaveBeenCalledWith( underTest.email, underTest.password );
+        // then
+        expect( underTest.signIn ).toHaveBeenCalledWith( email, password );
         expect( underTest.isFailed ).toBe( false );
         expect( underTest.executeGrecaptcha ).toHaveBeenCalled();
-        expect( mockAuthService.signUpCorporation ).toHaveBeenCalledWith(account);
+        expect( mockAuthService.signUpCorporation ).toHaveBeenCalledWith( account );
     });
 
     it( 'Method signUpCorporation SHOULD not execute signUp corporation and should not redirect WHEN sign up fail', () => {
-        //given
+        // given
         setUpSignUpCorporation();
         spyOn( mockAuthService, 'signUpCorporation' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'signIn' ).and.stub();
         spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
             return {
-              then: callback => callback('token')  
+              then: callback => callback( 'token' )
             };
         });
-        spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
         let account: SignUpCorporation = new SignUpCorporation();
-        account.corporateName = underTest.corporateName;
-        account.siteName = underTest.siteName;
-        account.siteUrl = underTest.fullSiteUrl;
-        account.email = underTest.email;
-        account.password = underTest.password;
-        account.agencyId = underTest.getAgencyId();
-        account.countryCode = underTest.selectedCountryCode;
-        account.token = 'token';
-        account.utmSource = underTest.getUtmSource();
+        account.corporateName = corporateName;
+        account.siteName = siteName;
+        account.siteUrl = fullSiteUrl;
+        account.email = email;
+        account.password = hashedPassword;
+        account.agencyId = agencyId;
+        account.countryCode = countryCode;
+        account.token = token;
+        account.utmSource = utmSource;
         account.referralId = referralId;
 
-        //when
+        // when
         underTest.signUpCorporation();
 
-        //then
-        expect( underTest.signIn ).not.toHaveBeenCalledWith( underTest.email, underTest.password );
+        // then
+        expect( underTest.signIn ).not.toHaveBeenCalledWith( email, password );
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.executeGrecaptcha ).toHaveBeenCalled();
@@ -276,71 +291,55 @@ describe( 'SignUpComponent Test', () => {
     });
 
     it( 'Method signUpIndividual SHOULD execute signUp Individual and redirect correctly WHEN sign up successfully', () => {
-        //given
-        setUpSignUpIndividual();
+        // given
         spyOn( mockAuthService, 'signUpIndividual' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'signIn' ).and.stub();
         spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
             return {
-              then: callback => callback('token')  
+              then: callback => callback( 'token' )  
             };
         });
-        spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
-        let account: SignUpIndividual = new SignUpIndividual();
-        account.siteName = underTest.siteName;
-        account.siteUrl = underTest.siteUrlScheme + underTest.siteUrl;
-        account.email = underTest.email;
-        account.password = underTest.password;
-        account.agencyId = underTest.getAgencyId();
-        account.countryCode = underTest.selectedCountryCode;
-        account.token = 'token';
-        account.utmSource = underTest.getUtmSource();
-        account.referralId = referralId;
+        underTest.password = password;
+        let account: SignUpCorporation = new SignUpCorporation();
+        account.email = email;
+        spyOn( underTest, 'createSignUpIndividual' ).and.returnValue( account );
 
-        //when
+        // when
         underTest.signUpIndividual();
 
-        //then
-        expect( underTest.signIn ).toHaveBeenCalledWith( underTest.email, underTest.password );
+        // then
+        expect( underTest.signIn ).toHaveBeenCalledWith( email, password );
         expect( underTest.isFailed ).toBe( false );
         expect( underTest.executeGrecaptcha ).toHaveBeenCalled();
-        expect( mockAuthService.signUpIndividual ).toHaveBeenCalledWith(account);
+        expect( mockAuthService.signUpIndividual ).toHaveBeenCalledWith( account );
     });
 
     it( 'Method signUpIndividual SHOULD not execute signUp Individual and should not redirect  WHEN sign up fail', () => {
-        //given
-        setUpSignUpIndividual();
+        // given
         spyOn( mockAuthService, 'signUpIndividual' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'signIn' ).and.stub();
         spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
             return {
-              then: callback => callback('token')  
+              then: callback => callback( 'token' )  
             };
         });
-        spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
-        let account: SignUpIndividual = new SignUpIndividual();
-        account.siteName = underTest.siteName;
-        account.siteUrl = underTest.siteUrlScheme + underTest.siteUrl;
-        account.email = underTest.email;
-        account.password = underTest.password;
-        account.agencyId = underTest.getAgencyId();
-        account.countryCode = underTest.selectedCountryCode;
-        account.token = 'token';
-        account.utmSource = underTest.getUtmSource();
-        account.referralId = referralId;
+        underTest.password = password;
+        let account: SignUpCorporation = new SignUpCorporation();
+        account.email = email;
+        spyOn( underTest, 'createSignUpIndividual' ).and.returnValue( account );
 
-        //when
+        // when
         underTest.signUpIndividual();
 
-        //then
-        expect( underTest.signIn ).not.toHaveBeenCalledWith( underTest.email, underTest.password );
+        // then
+        expect( underTest.signIn ).not.toHaveBeenCalledWith( email, password );
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.executeGrecaptcha ).toHaveBeenCalled();
-        expect( mockAuthService.signUpIndividual ).toHaveBeenCalledWith(account);
+        expect( mockAuthService.signUpIndividual ).toHaveBeenCalledWith( account );
     });
 
-    it( 'Method setCountryCodeByParameter SHOULD set parameter country code  in signup page radio button and track publisher registration campaign and set isShowAllCoutries false WHEN country parameter included in url and in active countries', () => {
+    it( 'Method setCountryCodeByParameter SHOULD set parameter country code in signup page radio button and track publisher registration campaign and set isShowAllCoutries false WHEN country parameter included in url and in active countries', () => {
         //given
         const countryCodeParameter = 'SG';
         underTest.countries = activeCountries;
@@ -695,30 +694,80 @@ describe( 'SignUpComponent Test', () => {
         expect( actual ).toBeNull();
     } );
 
+    it( 'Method createSignUpIndividual SHOULD return correct data when select to have a site', () => {
+        // given
+        setUpSignUpIndividual();
+        underTest.selectedSite = '1';
+
+        // when
+        const actual = underTest.createSignUpIndividual( 'token' );
+
+        // then
+        assertSignUpIndividual( actual );
+        expect( actual.firstName ).toBe( '' );
+        expect( actual.lastName ).toBe( '' );
+        expect( actual.siteUrl ).toBe( 'siteUrlSchemesiteUrl' );
+        expect( actual.siteName ).toBe( siteName );
+    } );
+
+    it( 'Method createSignUpIndividual SHOULD return correct data when select not having a site', () => {
+        // given
+        setUpSignUpIndividual();
+        setUpFacebookUrlAndPublisherName();
+
+        // when
+        const actual = underTest.createSignUpIndividual( 'token' );
+
+        // then
+        assertSignUpIndividual( actual );
+        expect( actual.firstName ).toBe( firstName );
+        expect( actual.lastName ).toBe( lastName );
+        expect( actual.siteUrl ).toBe( 'https://facebook.com/facebookUserName' );
+        expect( actual.siteName ).toBe( 'firstName lastName' );
+    } );
+
     function setUpSignUpCorporation() {
-        underTest.corporateName = 'corporateName';
-        underTest.siteName = 'siteName';
-        underTest.siteUrl = 'siteUrl';
-        underTest.email = 'email';
-        underTest.password = 'password';
-        underTest.selectedCountryCode = 'ID';
-        underTest.siteUrlScheme = 'siteUrlScheme';
-        spyOn( mockStringService, 'hashMd5' ).and.returnValue( 'password' );
-        spyOn( underTest, 'getAgencyId' ).and.returnValue( 'agencyId' );
-        spyOn( underTest, 'getUtmSource' ).and.returnValue( 'utmSource' );
+        underTest.corporateName = corporateName;
+        underTest.siteName = siteName;
+        underTest.fullSiteUrl = fullSiteUrl;
+        underTest.email = email;
+        underTest.password = password;
+        underTest.selectedCountryCode = countryCode;
+        underTest.siteUrlScheme = siteUrlScheme;
+        setUpSignUpPublisher();
     }
 
     function setUpSignUpIndividual() {
-        underTest.siteName = 'siteName';
-        underTest.siteUrl = 'siteUrl';
-        underTest.email = 'email';
-        underTest.password = 'password';
-        underTest.selectedCountryCode = 'ID';
-        underTest.siteUrlScheme = 'siteUrlScheme';
-        spyOn( mockStringService, 'hashMd5' ).and.returnValue( 'password' );
-        spyOn( underTest, 'getAgencyId' ).and.returnValue( 'agencyId' );
-        spyOn( underTest, 'getUtmSource' ).and.returnValue( 'utmSource' );
+        underTest.email = email;
+        underTest.password = password;
+        underTest.selectedCountryCode = countryCode;
+        underTest.siteName = siteName;
+        underTest.siteUrlScheme = siteUrlScheme;
+        underTest.siteUrl = siteUrl;
+        setUpSignUpPublisher();
+    }
+
+    function setUpSignUpPublisher() {
+        spyOn( mockStringService, 'hashMd5' ).and.returnValue( hashedPassword );
+        spyOn( underTest, 'getAgencyId' ).and.returnValue( agencyId );
+        spyOn( underTest, 'getUtmSource' ).and.returnValue( utmSource );
+        spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
+    }
+
+    function setUpFacebookUrlAndPublisherName() {
+        underTest.selectedSite = '0';
+        underTest.facebookUserName = facebookUserName;
+        underTest.firstName = firstName;
+        underTest.lastName = lastName;
+    }
+
+    function assertSignUpIndividual( actual: SignUpIndividual ) {
+        expect( actual.email ).toBe( email );
+        expect( actual.password ).toBe( hashedPassword );
+        expect( actual.agencyId ).toBe( agencyId );
+        expect( actual.countryCode ).toBe( countryCode );
+        expect( actual.token ).toBe( token );
+        expect( actual.utmSource ).toBe( utmSource );
+        expect( actual.referralId ).toBe( referralId );
     }
 });
-
-

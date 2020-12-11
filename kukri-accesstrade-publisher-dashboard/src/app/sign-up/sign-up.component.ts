@@ -106,7 +106,18 @@ export class SignUpComponent {
         this.isFailed = false;
 
         this.executeGrecaptcha().then( token => {
-            let account: SignUpCorporation = this.createSignUpCorporation( token );
+            let account: SignUpCorporation = new SignUpCorporation();
+            account.corporateName = this.corporateName;
+            account.email = this.email;
+            account.password = this.stringService.hashMd5( this.password );
+            account.agencyId = this.getAgencyId();
+            account.countryCode = this.selectedCountryCode;
+            account.token = token;
+            account.utmSource = this.getUtmSource();
+            account.referralId = this.getReferralId();
+            account.siteUrl = this.fullSiteUrl;
+            account.siteName = this.siteName;
+
             this.authService.signUpCorporation( account ).subscribe(
                 ( isSignedUp: boolean ) => {
                     this.signIn( account.email, this.password );
@@ -303,36 +314,6 @@ export class SignUpComponent {
         return null;
     }
 
-    getFacebookSiteName() {
-        return this.firstName + ' ' + this.lastName;
-    }
-
-    getFacebookUrl() {
-        return facebookUrl + this.facebookUserName;
-    }
-
-    createSignUpCorporation( token: any ): SignUpCorporation {
-        let account: SignUpCorporation = new SignUpCorporation();
-        account.corporateName = this.corporateName;
-        account.email = this.email;
-        account.password = this.stringService.hashMd5( this.password );
-        account.agencyId = this.getAgencyId();
-        account.countryCode = this.selectedCountryCode;
-        account.token = token;
-        account.utmSource = this.getUtmSource();
-        account.referralId = this.getReferralId();
-        if ( this.selectedSite == '0' ) {
-            account.firstName = this.firstName;
-            account.lastName = this.lastName;
-            account.siteUrl = this.getFacebookUrl();
-            account.siteName = this.getFacebookSiteName();
-        } else {
-            account.siteUrl = this.fullSiteUrl;
-            account.siteName = this.siteName;
-        }
-        return account;
-    }
-
     createSignUpIndividual( token: any ): SignUpIndividual {
         let account: SignUpIndividual = new SignUpIndividual();
         account.email = this.email;
@@ -345,8 +326,8 @@ export class SignUpComponent {
         if ( this.selectedSite == '0' ) {
             account.firstName = this.firstName;
             account.lastName = this.lastName;
-            account.siteUrl = this.getFacebookUrl();
-            account.siteName = this.getFacebookSiteName();
+            account.siteUrl = facebookUrl + this.facebookUserName;
+            account.siteName = this.firstName + ' ' + this.lastName;
         } else {
             account.siteUrl = this.siteUrlScheme + this.siteUrl;
             account.siteName = this.siteName;
