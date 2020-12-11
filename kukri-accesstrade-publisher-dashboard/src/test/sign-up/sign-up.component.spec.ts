@@ -171,7 +171,7 @@ describe( 'SignUpComponent Test', () => {
         // when
         underTest.ngOnInit();
 
-        //then
+        // then
         expect( underTest.countries ).toEqual( activeCountries );
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isFailed ).toBe( false );
@@ -182,7 +182,7 @@ describe( 'SignUpComponent Test', () => {
     });
 
     it( 'Method ngOnInit SHOULD set correct variables WHEN country selection is enabled and getActiveCountries failed ', () => {
-        //given
+        // given
         const defaultCountry: string = 'defaultCountry';
         underTest.countryCodeByLocale = defaultCountry;
         underTest.isCountrySelectionEnabled = true;
@@ -191,10 +191,10 @@ describe( 'SignUpComponent Test', () => {
         spyOn( underTest, 'setLanguageByCountryCode' ).and.stub();
         spyOn( underTest, 'insertGoogleReCaptchaScript' ).and.stub();
 
-        //when
+        // when
         underTest.ngOnInit();
 
-        //then
+        // then
         expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isLoading ).toBe( false );
@@ -205,7 +205,7 @@ describe( 'SignUpComponent Test', () => {
     });
 
     it( 'Method ngOnInit SHOULD not execute getActiveCountries and set correct default selected country and track publisher registartion campaign WHEN country selection is not enabled', () => {
-        //given
+        // given
         const defaultCountry: string = 'defaultCountry';
         underTest.countryCodeByLocale = defaultCountry;
         underTest.isCountrySelectionEnabled = false;
@@ -214,10 +214,10 @@ describe( 'SignUpComponent Test', () => {
         spyOn( underTest, 'setLanguageByCountryCode' ).and.stub();
         spyOn( underTest, 'insertGoogleReCaptchaScript' ).and.stub();
 
-        //when
+        // when
         underTest.ngOnInit();
 
-        //then
+        // then
         expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
         expect( mockCountryService.getActiveCountries ).not.toHaveBeenCalled();
         expect( underTest.trackPublisherRegistrationCampaignLandingPage ).toHaveBeenCalled();
@@ -340,16 +340,16 @@ describe( 'SignUpComponent Test', () => {
     });
 
     it( 'Method setCountryCodeByParameter SHOULD set parameter country code in signup page radio button and track publisher registration campaign and set isShowAllCoutries false WHEN country parameter included in url and in active countries', () => {
-        //given
+        // given
         const countryCodeParameter = 'SG';
         underTest.countries = activeCountries;
         mockActivatedRoute.queryParams = Observable.of( { country: countryCodeParameter });
         spyOn( underTest, 'trackPublisherRegistrationCampaignLandingPage' ).and.stub();
 
-        //when
+        // when
         underTest.setCountryCodeByParameter();
 
-        //then
+        // then
         expect( underTest.selectedCountryCode ).toEqual( countryCodeParameter );
         expect( underTest.trackPublisherRegistrationCampaignLandingPage ).toHaveBeenCalled();
         expect( underTest.isCountryParameterCorrect ).toBeTruthy();
@@ -357,7 +357,7 @@ describe( 'SignUpComponent Test', () => {
     } );
 
     it( 'Method setCountryCodeByParameter SHOULD set default selected country and track publisher registration campaign and set isShowAllCoutries true WHEN country parameter is included in url but not in active countries', () => {
-        //given
+        // given
         const defaultCountry: string = 'defaultCountry';
         underTest.countryCodeByLocale = defaultCountry;
         const countryCodeParameter = 'UK';
@@ -365,10 +365,10 @@ describe( 'SignUpComponent Test', () => {
         mockActivatedRoute.queryParams = Observable.of( { country: countryCodeParameter } );
         spyOn( underTest, 'trackPublisherRegistrationCampaignLandingPage' ).and.stub();
 
-        //when
+        // when
         underTest.setCountryCodeByParameter();
 
-        //then
+        // then
         expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
         expect( underTest.trackPublisherRegistrationCampaignLandingPage ).toHaveBeenCalled();
         expect( underTest.isCountryParameterCorrect ).toBeFalsy();
@@ -376,16 +376,16 @@ describe( 'SignUpComponent Test', () => {
     } );
 
    it( 'Method setCountryCodeByParameter SHOULD set default selected country and track publisher registration campaign WHEN country parameter is not included in url', () => {
-        //given
+        // given
         const defaultCountry: string = 'defaultCountry';
         underTest.countryCodeByLocale = defaultCountry;
         mockActivatedRoute.queryParams = Observable.of( {} );
         spyOn( underTest, 'trackPublisherRegistrationCampaignLandingPage' ).and.stub();
 
-        //when
+        // when
         underTest.setCountryCodeByParameter();
 
-        //then
+        // then
         expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
         expect( underTest.trackPublisherRegistrationCampaignLandingPage ).toHaveBeenCalled();
         expect( underTest.isCountryParameterCorrect ).toBeFalsy();
@@ -423,7 +423,7 @@ describe( 'SignUpComponent Test', () => {
     } );
 
     it( 'Method setSiteUrlScheme SHOULD set correct values to siteUrlScheme and fullSiteUrl WHEN called', () => {
-        //given
+        // given
         const selectedSiteUrlScheme: string = 'http://';
         const siteUrlScheme: string = 'https://';
         const siteUrl: string = 'example.com';
@@ -434,16 +434,16 @@ describe( 'SignUpComponent Test', () => {
         const expectedFullSiteUrl: string = 'http://example.com';
         const expectedSiteUrlScheme = selectedSiteUrlScheme;
 
-        //when
+        // when
         underTest.setSiteUrlScheme( selectedSiteUrlScheme );
 
-        //then
+        // then
         expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
         expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
     });
 
     it( 'Method updateSiteUrl SHOULD set correct values to siteUrl, siteUrlScheme, and fullSiteUrl WHEN site scheme is http', () => {
-        //given
+        // given
         const siteUrlScheme: string = 'https://';
         const siteUrl: string = 'example.com.vn';
         const fullSiteUrl: string = siteUrlScheme + siteUrl;
@@ -455,17 +455,17 @@ describe( 'SignUpComponent Test', () => {
         const expectedSiteUrl = 'example.com';
         const expectedFullSiteUrl = expectedSiteUrlScheme + expectedSiteUrl;
 
-        //when
+        // when
         underTest.updateSiteUrl();
 
-        //then
+        // then
         expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
         expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
         expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
     });
 
     it( 'Method updateSiteUrl SHOULD set correct values to siteUrl, siteUrlScheme, and fullSiteUrl WHEN site scheme is https', () => {
-        //given
+        // given
         const siteUrlScheme: string = 'http://';
         const siteUrl: string = 'example.com.vn';
         const fullSiteUrl: string = siteUrlScheme + siteUrl;
@@ -477,17 +477,17 @@ describe( 'SignUpComponent Test', () => {
         const expectedSiteUrl = 'example.com';
         const expectedFullSiteUrl = expectedSiteUrlScheme + expectedSiteUrl;
 
-        //when
+        // when
         underTest.updateSiteUrl();
 
-        //then
+        // then
         expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
         expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
         expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
     });
 
     it( 'Method updateSiteUrl SHOULD set correct values to siteUrl, siteUrlScheme, and fullSiteUrl WHEN protocol has case sensitive', () => {
-        //given
+        // given
         underTest.siteUrlScheme = 'http://';
         underTest.siteUrl = 'hTTps://test.com/AAAAA';
         underTest.fullSiteUrl = 'hTTps://test.com/AAAAA';
@@ -495,10 +495,10 @@ describe( 'SignUpComponent Test', () => {
         const expectedSiteUrl = 'test.com/AAAAA';
         const expectedFullSiteUrl = 'https://test.com/AAAAA';
 
-        //when
+        // when
         underTest.updateSiteUrl();
 
-        //then
+        // then
         expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
         expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
         expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
@@ -632,27 +632,27 @@ describe( 'SignUpComponent Test', () => {
     });
 
     it( 'Method getCountries SHOULD return all active countries WHEN isShowAllCountries is true', () => {
-        //given
+        // given
         underTest.isShowAllCountries = true;
         underTest.countries = activeCountries;
         
-        //when
+        // when
         const expectedCountries: Country[] = underTest.getCountries();
 
-        //then
+        // then
         Assert.assertSame(expectedCountries, activeCountries)
     } );
 
     it( 'Method getCountries SHOULD return correct active countries WHEN isShowAllCountries is false', () => {
-        //given
+        // given
         underTest.isShowAllCountries = false;
         underTest.countries = activeCountries;
         underTest.selectedCountryCode = 'SG';
 
-        //when
+        // when
         const expectedCountries: Country[] = underTest.getCountries();
 
-        //then
+        // then
         expect( expectedCountries.length ).toEqual( 1 );
         expect( expectedCountries[0].code ).toEqual( 'SG' );
         expect( expectedCountries[0].name ).toEqual( 'Singapore' );
@@ -700,7 +700,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.selectedSite = '1';
 
         // when
-        const actual = underTest.createSignUpIndividual( 'token' );
+        const actual = underTest.createSignUpIndividual( token );
 
         // then
         assertSignUpIndividual( actual );
@@ -716,7 +716,7 @@ describe( 'SignUpComponent Test', () => {
         setUpFacebookUrlAndPublisherName();
 
         // when
-        const actual = underTest.createSignUpIndividual( 'token' );
+        const actual = underTest.createSignUpIndividual( token );
 
         // then
         assertSignUpIndividual( actual );
