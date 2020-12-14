@@ -14,7 +14,7 @@
                     </ol>
                     <div class="carousel-inner" role="listbox">
                       <div *ngFor="let notification of notifications let i = index;" class="item" [class.active]="i == notifications.length - 1">
-                        <a routerLink="notification.url" target="_blank"><img src="{{notification.imageUrl}}" ></a>
+                        <a href="{{notification.url}}" target="_blank"><img src="{{notification.imageUrl}}" ></a>
                       </div>
                     </div>
                     <a class="left carousel-control" href="#notification" role="button" data-slide="next">
