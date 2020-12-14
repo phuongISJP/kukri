@@ -182,26 +182,9 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.isLoading ).toBeFalsy();
     } );
 
-    it( 'Method setRangePicker SHOULD set range picker by calling generateMonthRangePickerOptions method and not call initDateRangePicker method WHEN selected base is paid month', () => {
+    it( 'Method setRangePicker SHOULD set range picker by calling initDateRangePicker method and not call generateMonthRangePickerOptions method WHEN called', () => {
         // given
         underTest.conditions = new ConversionReportConditions( '', '' );
-        let expectedMonthRangePickerResult: any = 'range picked value';
-        spyOn( underTest, 'isPaidMonthSelected' ).and.returnValue( true );
-        spyOn( mockDateRangePickerService, 'generateMonthRangePickerOptions' ).and.returnValue( expectedMonthRangePickerResult );
-        spyOn( underTest, 'initDateRangePicker' ).and.stub();
-
-        // when
-        underTest.setRangePicker();
-
-        // then
-        expect( underTest.dateRangePicker ).toBe( expectedMonthRangePickerResult );
-        expect( underTest.initDateRangePicker ).not.toHaveBeenCalled();
-    } );
-
-    it( 'Method setRangePicker SHOULD set range picker by calling initDateRangePicker method and not call generateMonthRangePickerOptions method WHEN selected base is not paid month', () => {
-        // given
-        underTest.conditions = new ConversionReportConditions( '', '' );
-        spyOn( underTest, 'isPaidMonthSelected' ).and.returnValue( false );
         spyOn( mockDateRangePickerService, 'generateMonthRangePickerOptions' ).and.stub();
         spyOn( underTest, 'initDateRangePicker' ).and.stub();
 
@@ -213,38 +196,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( mockDateRangePickerService.generateMonthRangePickerOptions ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method onDateRangeSelected SHOULD set correct fromDate and toDate by calling formatMonth method WHEN selected base is paid month', () => {
-        // given
-        underTest.conditions = new ConversionReportConditions( '', '' );
-        let momentRange: any = {};
-        momentRange.start = '2019-05-01';
-        momentRange.end = '2019-06-01';
-        let expectedFromDate: string = '2019-05';
-        let expectedToDate: string = '2019-06';
-
-        spyOn( mockMomentService, 'formatDate' ).and.stub();
-        spyOn( mockMomentService, 'formatMonth' ).and.callFake( ( time: string ) => {
-            if ( time == momentRange.start ) {
-                return expectedFromDate;
-            } else if ( time == momentRange.end ) {
-                return expectedToDate;
-            }
-        } );
-        spyOn( underTest, 'isPaidMonthSelected' ).and.returnValue( true );
-        spyOn( underTest, 'setRangePicker' ).and.stub();
-
-        // when
-        underTest.onDateRangeSelected( momentRange );
-
-        // then
-        expect( underTest.conditions.fromDate ).toBe( expectedFromDate );
-        expect( underTest.conditions.toDate ).toBe( expectedToDate );
-        expect( underTest.setRangePicker ).toHaveBeenCalled();
-        expect( mockMomentService.formatMonth ).toHaveBeenCalledTimes( 2 );
-        expect( mockMomentService.formatDate ).not.toHaveBeenCalled();
-    } );
-
-    it( 'Method onDateRangeSelected SHOULD set correct fromDate and toDate by calling formatDate method WHEN selected base is not paid month', () => {
+    it( 'Method onDateRangeSelected SHOULD set correct fromDate and toDate by calling formatDate method WHEN called', () => {
         // given
         underTest.conditions = new ConversionReportConditions( '', '' );
         let momentRange: any = {};
@@ -261,7 +213,6 @@ describe( 'Test ConversionReportComponent: ', () => {
                 return expectedToDate;
             }
         } );
-        spyOn( underTest, 'isPaidMonthSelected' ).and.returnValue( false );
         spyOn( underTest, 'setRangePicker' ).and.stub();
 
         // when
@@ -305,113 +256,87 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.pickerRangeSwitch ).toBeTruthy();
     } );
 
-    it( 'Method isPaidMonthSelected SHOULD return true WHEN selected base is paid month', () => {
+    it( 'Method setRangePickerByPaymentDate SHOULD set correct fromDate and toDate by paymentDate WHEN it called', () => {
         // given
         underTest.conditions = new ConversionReportConditions( '', '' );
-        underTest.conditions.selectedPeriodBase = periodBase.paidMonth;
+        let expectedDate: string = '2019-05-10';
+        underTest.paymentDate = expectedDate;
 
         // when
-        let actual: boolean = underTest.isPaidMonthSelected();
+        underTest.setRangePickerByPaymentDate();
 
         // then
-        expect( actual ).toBeTruthy();
+        expect( underTest.conditions.fromDate ).toBe( expectedDate );
+        expect( underTest.conditions.toDate ).toBe( expectedDate );
     } );
 
-    it( 'Method isPaidMonthSelected SHOULD return false WHEN selected base is not paid month', () => {
-        // given
-        underTest.conditions = new ConversionReportConditions( '', '' );
-        underTest.conditions.selectedPeriodBase = periodBase.confirmationDate;
-
-        // when
-        let actual: boolean = underTest.isPaidMonthSelected();
-
-        // then
-        expect( actual ).toBeFalsy();
-    } );
-
-    it( 'Method setRangePickerByPaymentMonth SHOULD set correct fromDate and toDate by paymentMonth WHEN it called', () => {
-        // given
-        underTest.conditions = new ConversionReportConditions( '', '' );
-        let expectedFromDate: string = '2019-05-01';
-        let expectedToDate: string = '2019-05-31';
-        spyOn( mockMomentService, 'getStartDateOfMonth' ).and.returnValue( '2019-05-01' );
-        spyOn( mockMomentService, 'getEndDateOfMonthByGivenDate' ).and.returnValue( '2019-05-31' );
-
-        // when
-        underTest.setRangePickerByPaymentMonth();
-
-        // then
-        expect( underTest.conditions.fromDate ).toBe( expectedFromDate );
-        expect( underTest.conditions.toDate ).toBe( expectedToDate );
-    } );
-
-    it( 'Method findReportByInvoiceAndPaymentMonth SHOULD not call any methods WHEN invoiceNumber is null', () => {
+    it( 'Method findReportByInvoiceAndPaymentDate SHOULD not call any methods WHEN invoiceNumber is null', () => {
         // given
         underTest.conditions = new ConversionReportConditions( '', '' );
         underTest.conditions.invoiceNumber = null;
-        underTest.paymentMonth = '2019-05';
-        spyOn( underTest, 'getInvoiceNumberAndPaymentMonth' ).and.stub();
-        spyOn( underTest, 'setRangePickerByPaymentMonth' ).and.stub();
-        spyOn( underTest, 'setSelectedPeriodBaseToPaidMonth' ).and.stub();
+        underTest.paymentDate = '2019-05-15';
+        spyOn( underTest, 'getInvoiceNumberAndPaymentDate' ).and.stub();
+        spyOn( underTest, 'setRangePickerByPaymentDate' ).and.stub();
+        spyOn( underTest, 'setSelectedPeriodBaseToPaidDate' ).and.stub();
         spyOn( underTest, 'changeStatusToApproved' ).and.stub();
         spyOn( underTest, 'setRangePicker' ).and.stub();
         spyOn( underTest, 'showReport' ).and.stub();
 
         // when
-        underTest.findReportByInvoiceAndPaymentMonth();
+        underTest.findReportByInvoiceAndPaymentDate();
 
         // then
-        expect( underTest.getInvoiceNumberAndPaymentMonth ).toHaveBeenCalled();
-        expect( underTest.setRangePickerByPaymentMonth ).not.toHaveBeenCalled();
-        expect( underTest.setSelectedPeriodBaseToPaidMonth ).not.toHaveBeenCalled();
+        expect( underTest.getInvoiceNumberAndPaymentDate ).toHaveBeenCalled();
+        expect( underTest.setRangePickerByPaymentDate ).not.toHaveBeenCalled();
+        expect( underTest.setSelectedPeriodBaseToPaidDate ).not.toHaveBeenCalled();
         expect( underTest.changeStatusToApproved ).not.toHaveBeenCalled();
         expect( underTest.setRangePicker ).not.toHaveBeenCalled();
         expect( underTest.showReport ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method findReportByInvoiceAndPaymentMonth SHOULD not call any methods WHEN paymentMonth is null', () => {
+    it( 'Method findReportByInvoiceAndPaymentDate SHOULD not call any methods WHEN paymentMonth is null', () => {
         // given
         underTest.conditions = new ConversionReportConditions( '', '' );
         underTest.conditions.invoiceNumber = 'ATID201604-4';
-        underTest.paymentMonth = null;
-        spyOn( underTest, 'getInvoiceNumberAndPaymentMonth' ).and.stub();
-        spyOn( underTest, 'setRangePickerByPaymentMonth' ).and.stub();
-        spyOn( underTest, 'setSelectedPeriodBaseToPaidMonth' ).and.stub();
+        underTest.paymentDate = null;
+        spyOn( underTest, 'getInvoiceNumberAndPaymentDate' ).and.stub();
+        spyOn( underTest, 'setRangePickerByPaymentDate' ).and.stub();
+        spyOn( underTest, 'setSelectedPeriodBaseToPaidDate' ).and.stub();
         spyOn( underTest, 'changeStatusToApproved' ).and.stub();
         spyOn( underTest, 'setRangePicker' ).and.stub();
         spyOn( underTest, 'showReport' ).and.stub();
 
         // when
-        underTest.findReportByInvoiceAndPaymentMonth();
+        underTest.findReportByInvoiceAndPaymentDate();
 
         // then
-        expect( underTest.getInvoiceNumberAndPaymentMonth ).toHaveBeenCalled();
-        expect( underTest.setRangePickerByPaymentMonth ).not.toHaveBeenCalled();
-        expect( underTest.setSelectedPeriodBaseToPaidMonth ).not.toHaveBeenCalled();
+        expect( underTest.getInvoiceNumberAndPaymentDate ).toHaveBeenCalled();
+        expect( underTest.setRangePickerByPaymentDate ).not.toHaveBeenCalled();
+        expect( underTest.setSelectedPeriodBaseToPaidDate ).not.toHaveBeenCalled();
         expect( underTest.changeStatusToApproved ).not.toHaveBeenCalled();
         expect( underTest.setRangePicker ).not.toHaveBeenCalled();
         expect( underTest.showReport ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method findReportByInvoiceAndPaymentMonth SHOULD call correct methods WHEN invoiceNumber and paymentMonth are not null', () => {
+    it( 'Method findReportByInvoiceAndPaymentDate SHOULD call correct methods WHEN invoiceNumber and paymentMonth are not null', () => {
         // given
         underTest.conditions = new ConversionReportConditions( '', '' );
         underTest.conditions.invoiceNumber = 'ATID201604-4';
-        underTest.paymentMonth = '2019-05';
-        spyOn( underTest, 'getInvoiceNumberAndPaymentMonth' ).and.stub();
-        spyOn( underTest, 'setRangePickerByPaymentMonth' ).and.stub();
-        spyOn( underTest, 'setSelectedPeriodBaseToPaidMonth' ).and.stub();
+        underTest.paymentDate = '2019-05-15';
+        spyOn( underTest, 'getInvoiceNumberAndPaymentDate' ).and.stub();
+        spyOn( underTest, 'setRangePickerByPaymentDate' ).and.stub();
+        spyOn( underTest, 'setSelectedPeriodBaseToPaidDate' ).and.stub();
         spyOn( underTest, 'changeStatusToApproved' ).and.stub();
         spyOn( underTest, 'setRangePicker' ).and.stub();
         spyOn( underTest, 'showReport' ).and.stub();
 
         // when
-        underTest.findReportByInvoiceAndPaymentMonth();
+        underTest.findReportByInvoiceAndPaymentDate();
 
         // then
-        expect( underTest.getInvoiceNumberAndPaymentMonth ).toHaveBeenCalled();
-        expect( underTest.setRangePickerByPaymentMonth ).toHaveBeenCalled();
-        expect( underTest.setSelectedPeriodBaseToPaidMonth ).toHaveBeenCalled();
+        expect( underTest.getInvoiceNumberAndPaymentDate ).toHaveBeenCalled();
+        expect( underTest.setRangePickerByPaymentDate ).toHaveBeenCalled();
+        expect( underTest.setSelectedPeriodBaseToPaidDate ).toHaveBeenCalled();
         expect( underTest.changeStatusToApproved ).toHaveBeenCalled();
         expect( underTest.setRangePicker ).toHaveBeenCalled();
         expect( underTest.showReport ).toHaveBeenCalled();

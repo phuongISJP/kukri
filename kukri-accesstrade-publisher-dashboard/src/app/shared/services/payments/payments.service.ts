@@ -6,7 +6,7 @@ import {
     LocalStorageService,
     MomentService
 } from '../common';
-import { Payment, Month } from '../../models';
+import { Payment, Month, Date } from '../../models';
 import { excelFileMIMEType, zipFileMIMEType } from "../../constants/";
 
 @Injectable()
@@ -24,8 +24,8 @@ export class PaymentsService {
         return this.apiService.putDataAndExtractResult('/v1/publishers/me/payment/request', rewardMonth)
     }
     
-    requestConfirm(paidMonth: Month): Observable<boolean> {
-        return this.apiService.putDataAndExtractResult('/v1/publishers/me/payment/confirm', paidMonth);
+    requestConfirm(paidDate: Date): Observable<boolean> {
+        return this.apiService.putDataAndExtractResult('/v1/publishers/me/payment/confirm', paidDate);
     }
     
     requestReportProblem(rewardMonth: Month): Observable<boolean> {
@@ -34,20 +34,20 @@ export class PaymentsService {
 
     /**
      * Download invoice with chosen month periods
-     * @param {string[]} targetMonths - download target months
+     * @param {string[]} targetDates - download target dates
      * @returns {Observable<any>}
      */
-    downloadInvoice( targetMonths: string[] ): Observable<any> {
+    downloadInvoice( targetDates: string[] ): Observable<any> {
         let fileName: string = '';
         let fileMIMEType: string = '';
-        if ( targetMonths.length > 1 ) {
+        if ( targetDates.length > 1 ) {
             fileName = this.createZipFileName();
             fileMIMEType = zipFileMIMEType;
         } else {
-            fileName = this.createExcelFileName( targetMonths[0] );
+            fileName = this.createExcelFileName( targetDates[0] );
             fileMIMEType = excelFileMIMEType;
         }
-        return this.apiService.getBinaryFileData(`/v1/publishers/me/payment/invoice?targetMonths=${targetMonths.join("|")}`, fileName, fileMIMEType);
+        return this.apiService.getBinaryFileData(`/v1/publishers/me/payment/invoice?targetDates=${targetDates.join("|")}`, fileName, fileMIMEType);
     }
 
     /**

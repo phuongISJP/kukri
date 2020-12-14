@@ -44,7 +44,7 @@
                           <th class="text-right">{{"VAT" | translate}}</th>
                           <th class="text-right">{{"WHT" | translate}}</th>
                           <th class="text-right">{{"Paid Amount" | translate}}</th>
-                          <th class="text-right">{{"Paid Month" | translate}}</th>
+                          <th class="text-right">{{"Paid Date" | translate}}</th>
                           <th class="text-right">{{"Status" | translate}}</th>
                           <th class="text-right">{{"Actions" | translate}}</th>
                         </tr>
@@ -54,20 +54,20 @@
                           <td class="text-center">
                             <div class="ui-checkbox ui-checkbox-success" *ngIf="payment.status != paymentStatus.unpaid && payment.paidAmount > 0">
                               <label class="ui-checkbox-inline">
-                                <input type="checkbox" (change)="toggleCheckItem(payment.paymentMonth, $event)" >
+                                <input type="checkbox" (change)="toggleCheckItem(payment.paymentDate, $event)" >
                                 <span></span>
                               </label>
                             </div>
                           </td>
                           <td align="right">{{payment.rewardApprovedMonth | date: datePipeMonthFormat}}</td>
                           <td align="right">{{payment.amount | thousandsSeparator}}</td>
-                          <td align="left"><a routerLink="/dashboard/sites/reports/conversion/{{payment.invoiceNumber}}/{{payment.paymentMonth}}">{{payment.invoiceNumber}}</a></td>
+                          <td align="left"><a routerLink="/dashboard/sites/reports/conversion/{{payment.invoiceNumber}}/{{payment.paymentDate}}">{{payment.invoiceNumber}}</a></td>
                           <td align="right">{{payment.totalAmount | thousandsSeparator}}</td>
                           <td align="right">{{payment.vat | thousandsSeparator}}</td>
                           <td align="right">{{payment.wht | thousandsSeparator}}</td>
                           <td align="right">{{payment.paidAmount | thousandsSeparator}}</td>
                           <td align="right">
-                            <div *ngIf="payment.status == paymentStatus.paid || payment.status == paymentStatus.confirmed">{{payment.paymentMonth | date: datePipeMonthFormat}}</div>
+                            <div *ngIf="payment.status == paymentStatus.paid || payment.status == paymentStatus.confirmed">{{payment.paymentDate | date: datePipeDateFormat}}</div>
                           </td>
                           <td align="right">
                             <button type="button" *ngIf="payment.status != paymentStatus.unpaid" class="btn ion btn-icon-circle icon {{payment.status | paymentStatusIconClass}}" title="{{payment.status}}"></button>
