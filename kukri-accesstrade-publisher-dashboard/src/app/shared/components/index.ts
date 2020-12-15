@@ -6,3 +6,4 @@ export * from './popup/popup.component';
 export * from './alert/alert.component';
 export * from './language-switch';
 export * from './tutorial';
+export * from './notifications/notifications.component';
