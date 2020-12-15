@@ -658,7 +658,7 @@ describe( 'SignUpComponent Test', () => {
         expect( expectedCountries[0].name ).toEqual( 'Singapore' );
     } );
 
-    it( 'Method getReferralId SHOULD return correct value when decrypted value is number', () => {
+    it( 'Method getReferralId SHOULD return correct value WHEN decrypted value is number', () => {
         // given
         spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( "15" );
         spyOn( underTest, 'getParameter' ).and.stub();
@@ -670,7 +670,7 @@ describe( 'SignUpComponent Test', () => {
         expect( actual ).toBe( 15 );
     } );
 
-    it( 'Method getReferralId SHOULD return null when decrypted value is character', () => {
+    it( 'Method getReferralId SHOULD return null WHEN decrypted value is character', () => {
         // given
         spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( "test" );
         spyOn( underTest, 'getParameter' ).and.stub();
@@ -682,7 +682,7 @@ describe( 'SignUpComponent Test', () => {
         expect( actual ).toBeNull();
     } );
 
-    it( 'Method getReferralId SHOULD return null when decrypted value is empty', () => {
+    it( 'Method getReferralId SHOULD return null WHEN decrypted value is empty', () => {
         // given
         spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( "" );
         spyOn( underTest, 'getParameter' ).and.stub();
@@ -694,7 +694,7 @@ describe( 'SignUpComponent Test', () => {
         expect( actual ).toBeNull();
     } );
 
-    it( 'Method createSignUpIndividual SHOULD return correct data when select to have a site', () => {
+    it( 'Method createSignUpIndividual SHOULD return correct data WHEN select to have a site', () => {
         // given
         setUpSignUpIndividual();
         underTest.selectedSite = '1';
@@ -710,7 +710,7 @@ describe( 'SignUpComponent Test', () => {
         expect( actual.siteName ).toBe( siteName );
     } );
 
-    it( 'Method createSignUpIndividual SHOULD return correct data when select not having a site', () => {
+    it( 'Method createSignUpIndividual SHOULD return correct data WHEN select not having a site', () => {
         // given
         setUpSignUpIndividual();
         setUpFacebookUrlAndPublisherName();
