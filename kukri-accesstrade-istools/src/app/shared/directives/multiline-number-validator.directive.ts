@@ -10,7 +10,8 @@ export class MultilineNumberValidatorDirective implements Validator {
    regex = '(^$|^\\d+$)';
 
    validate(control: AbstractControl): {[key: string]: any} | null {
-    return this.isValid(control.value) ? null : {'numericalInvalid': {value: control.value}};
+    return this.isValid(control.value) ? null : {'numericalInvalid': {value: control.value},
+        'numericalInvalidWithValue': {value: this.findInvalid(control.value)}};
   }
 
    isValid(multilineValue: string): boolean {
@@ -24,6 +25,18 @@ export class MultilineNumberValidatorDirective implements Validator {
               return false;
           };
       }
+      return true;
+  }
+
+   findInvalid(values: string): string[] {
+      return values.split( "\n" ).filter(id => !this.isValid1(id));
+  }
+
+   isValid1(value: string): boolean {
+      var reg = new RegExp(this.regex);
+      if (!reg.test(value)) {
+          return false;
+      };
       return true;
   }
 }

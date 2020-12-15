@@ -1,0 +1,105 @@
+<div class="col-md-12">
+    <div class="panel background mb20 table-responsive">
+        <div class="panel-heading">
+            <h4 class="mb5 left">{{"Affiliation Mass Restriction" | translate}}</h4>
+        </div>
+        <div class="panel-body">
+            <hr>
+            <form role="form" class="form-horizontal ng-pristine ng-valid">
+                <div class="row">
+                    <div class="form-group" *ngIf="isCountrySelectionEnabled">
+                        <label class="col-sm-1 control-label">{{"Country" | translate}}</label>
+                        <div class="col-sm-11 control-label">
+                            <div class="col-sm-12 ui-radio ui-radio-success text-left">
+                                <label class="ui-radio-inline" *ngFor="let country of countries">
+                                    <input type="radio" name="selectedCountry" value="{{country.code}}" [(ngModel)]="selectedCountryCode">
+                                    <span>{{country.name | translate}}</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label class="col-md-1 control-label">{{"Restriction Type" | translate}}</label>
+                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <div class="ui-radio ui-radio-success text-left">
+                                <label class="ui-radio-inline" *ngFor="let type of restrictionTypes">
+                                    <input type="radio" name="restrictionType" value="{{type.value}}" [(ngModel)]="conditions.restrictionType">
+                                    <span>{{type.name}}</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <div *ngIf="conditions.restrictionType == restrictionTypeDefault">
+                          <label class="col-md-1 control-label">{{"Publisher ID List" | translate}}</label>
+                          <div class="col-md-3 control-label">
+                              <textarea name="publisherIds" class="form-control resize-v overflow-auto" [(ngModel)]="conditions.publisherIds" (change)="formatPublisherIds()" multilineNumberValidator #publisherIdsValidation="ngModel" [required]="true" wrap="hard"></textarea>
+                              <p *ngIf="publisherIdsValidation?.errors?.required " class="text-danger text-right xmedium">{{"Required" | translate}}</p> 
+                              <div *ngIf="publisherIdsValidation.invalid && (publisherIdsValidation.dirty || publisherIdsValidation.touched)">
+                              </div>
+                              <p *ngIf="invalidPublisherIds.length > 0" class="text-danger text-right xmedium">{{"Not valid ID: " | translate}}{{invalidPublisherIds[0]}}</p>
+                          </div>
+                        </div>
+                        <div *ngIf="conditions.restrictionType == restrictionTypeSite">
+                          <label class="col-md-1 control-label">{{"Publisher site ID List" | translate}}</label>
+                          <div class="col-md-3 control-label">
+                              <textarea name="siteIds" class="form-control resize-v overflow-auto" [(ngModel)]="conditions.siteIds" (change)="formatSiteIds()" multilineNumberValidator #siteIdsValidation="ngModel" [required]="true" wrap="hard"></textarea>
+                              <p *ngIf="siteIdsValidation?.errors?.required " class="text-danger text-right xmedium">{{"Required" | translate}}</p> 
+                              <div *ngIf="siteIdsValidation.invalid && (siteIdsValidation.dirty || siteIdsValidation.touched)">
+                              </div>
+                              <p *ngIf="invalidSiteIds.length > 0" class="text-danger text-right xmedium">{{"Not valid ID: " | translate}}{{invalidSiteIds[0]}}</p> 
+                          </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label class="col-md-1 control-label">{{"Campaign ID List" | translate}}</label>
+                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <div class="ui-radio ui-radio-success text-left">
+                                <label class="ui-radio-inline" *ngFor="let state of campaignIdsStates">
+                                    <input type="radio" name="includeCampaignIds" [value]="state.value" [(ngModel)]="conditions.includeCampaignIds">
+                                    <span>{{state.name | translate}}</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label class="col-md-1 control-label"></label>
+                        <div class="col-md-3 control-label">
+                            <textarea name="campaignIds" class="form-control resize-v overflow-auto" [(ngModel)]="conditions.campaignIds" (change)="formatCampaignIds()" multilineNumberValidator #campaignIdsValidation="ngModel" [required]="true" wrap="hard"></textarea>
+                            <p *ngIf="campaignIdsValidation?.errors?.required " class="text-danger text-right xmedium">{{"Required" | translate}}</p> 
+                            <div *ngIf="campaignIdsValidation.invalid && (campaignIdsValidation.dirty || campaignIdsValidation.touched)">
+                            </div>
+                            <p *ngIf="invalidCampaignIds.length > 0" class="text-danger text-right xmedium">{{"Not valid ID: " | translate}}{{invalidCampaignIds[0]}}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <div class="col-md-4 control-label">
+                            <button class="btn btn-success" type="button" (click)="update()" 
+                                [disabled]="(!conditions.campaignIds || invalidCampaignIds.length > 0) 
+                                            || (conditions.restrictionType == restrictionTypeDefault && (!conditions.publisherIds || invalidPublisherIds.length > 0))
+                                            || (conditions.restrictionType == restrictionTypeSite && (!conditions.siteIds || invalidSiteIds.length > 0))">
+                                {{"Register" | translate}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                  <alert class="col-md-4 control-label" [alertClassName]="'alert-success'" [alertSwitch]="successAlertSwitch" [messages]="successMessage"></alert>
+                </div>
+                <div class="row">
+                  <alert class="col-md-4 control-label" [alertClassName]="'alert-danger'" [alertSwitch]="errorAlertSwitch" [messages]="errorMessage"></alert>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

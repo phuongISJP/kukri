@@ -19,3 +19,4 @@ export * from './permission';
 export * from './field-mapping';
 export * from './email-template/';
 export * from './conversion/';
+export * from './mass';

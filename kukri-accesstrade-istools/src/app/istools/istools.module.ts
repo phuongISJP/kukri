@@ -8,6 +8,7 @@ import { ConversionModule } from './conversion/conversion.module';
 import { IstoolsComponent } from './istools.component';
 import { IntegrationModule } from "./integration/integration.module";
 import { ReferralModule } from "./referral/referral.module";
+import { MassModule } from './mass/mass.module';
 
 @NgModule({
     imports: [
@@ -17,7 +18,8 @@ import { ReferralModule } from "./referral/referral.module";
         PublisherOnboardingEmailModule,
         IntegrationModule,
         ConversionModule,
-        ReferralModule
+        ReferralModule,
+        MassModule
     ],
     providers: [],
     declarations: [IstoolsComponent],

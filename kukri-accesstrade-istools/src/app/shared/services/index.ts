@@ -3,3 +3,4 @@ export * from './conversion';
 export * from './field-mapping';
 export * from './email-template';
 export * from './reports';
+export * from './mass';
