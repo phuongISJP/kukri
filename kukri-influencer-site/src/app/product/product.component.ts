@@ -15,7 +15,6 @@ import { DOCUMENT } from '@angular/common';
 export class ProductComponent extends BaseComponent implements OnInit {
 
     product: Product;
-    productPrice: number = 0;
     countryCode: string;
 
     public constructor( @Inject( DOCUMENT ) private document: any,
@@ -38,7 +37,6 @@ export class ProductComponent extends BaseComponent implements OnInit {
         this.showLoader();
         this.productService.getProduct( subdomain, productId, countryCode ).subscribe(( product: Product ) => {
             this.product = product;
-            this.productPrice = this.getPriceFromProduct();
             this.prepareHeadTag();
             this.hideLoader();
         }, error => {
@@ -73,10 +71,6 @@ export class ProductComponent extends BaseComponent implements OnInit {
 
     getSubdomain(): string {
         return this.document.location.hostname.split( '.' )[0];
-    }
-
-    getPriceFromProduct(): number {
-        return this.product.discountedPrice == null ? this.product.price : this.product.discountedPrice;
     }
 
     onNavigate() {

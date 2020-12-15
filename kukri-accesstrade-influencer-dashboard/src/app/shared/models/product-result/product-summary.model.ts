@@ -5,6 +5,7 @@ export class ProductSummary {
     name: string;
     imageUrl: string;
     price: number;
+    discountedPrice: number;
     campaignId: number;
     rewards: RewardDetails[];
     countryCode: string;

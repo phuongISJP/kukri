@@ -85,10 +85,8 @@ describe( 'ProductComponent Test', () => {
 
     it( 'Method prepareProductData SHOULD prepare product data WHEN not occurred error', fakeAsync(() => {
         // given
-        const productPrice: number = 10.1;
         const product: Product = new Product();
         spyOn( mockProductService, 'getProduct' ).and.returnValue( of( product ) );
-        spyOn( underTest, 'getPriceFromProduct' ).and.returnValue( productPrice );
         spyOn( underTest, 'prepareHeadTag' ).and.stub();
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
@@ -98,7 +96,6 @@ describe( 'ProductComponent Test', () => {
 
         // then
         expect( product ).toBe( underTest.product );
-        expect( productPrice ).toBe( underTest.productPrice );
         expect( underTest.prepareHeadTag ).toHaveBeenCalled();
         expect( underTest.showLoader ).toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
@@ -163,35 +160,5 @@ describe( 'ProductComponent Test', () => {
 
         // then
         expect( actual ).toBe( 'my' );
-    });
-
-    it( 'Method getPriceFromProduct SHOULD return discounted price WHEN discounted price is not null', () => {
-        // given
-        const price: number = 1000;
-        const discountedPrice: number = 900;
-        const product: Product = new Product();
-        product.price = price;
-        product.discountedPrice = discountedPrice;
-        underTest.product = product;
-
-        // when
-        const actual = underTest.getPriceFromProduct();
-
-        // then
-        expect( actual ).toBe( discountedPrice );
-    });
-
-    it( 'Method getPriceFromProduct SHOULD return price WHEN discounted price is null', () => {
-        // given
-        const price: number = 1000;
-        const product: Product = new Product();
-        product.price = price;
-        underTest.product = product;
-
-        // when
-        const actual = underTest.getPriceFromProduct();
-
-        // then
-        expect( actual ).toBe( price );
     });
 });

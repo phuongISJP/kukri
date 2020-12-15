@@ -141,6 +141,10 @@
   "Account Name": "口座名",
   "Account Number": "口座番号",
   "Edit": "編集",
+  "Others": "その他",
+  "Your Bank Name": "あなたの銀行の名前",
+  "SWIFT/BIC Code": "SWIFT/BICコード",
+  "Currency": "通貨",
 
   "__UPDATE BANK ACCOUNT__": "update-bank-account.component.html",
   "Failed to update the bank account.": "銀行口座の編集に失敗しました。",

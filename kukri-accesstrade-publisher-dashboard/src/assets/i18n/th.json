@@ -141,6 +141,10 @@
   "Account Name": "ชื่อบัญชี",
   "Account Number": "เลขบัญชี",
   "Edit": "แก้ไข",
+  "Others": "อื่นๆ",
+  "Your Bank Name": "ชื่อธนาคาร",
+  "SWIFT/BIC Code": "รหัส SWIFT/BIC",
+  "Currency": "สกุลเงิน",
 
   "__UPDATE BANK ACCOUNT__": "update-bank-account.component.html",
   "Failed to update the bank account.": "การอัพเดทบัญชีธนาคารล้มเหลว",

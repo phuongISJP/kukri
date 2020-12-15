@@ -53,12 +53,18 @@
           <div class="product-name">
             <a [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>{{product.name | unescape | truncatePipe : 10}}</a>
           </div>
-          <div *ngIf="product.price" class="product-price-reward">
-             <a [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>{{product.price | price:product.countryCode}}</a>
+          <div class="product-price-reward">
+             <a [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>
+                  <span *ngIf="product.price && product.discountedPrice && ((product.price | price:product.countryCode) != (product.discountedPrice | price:product.countryCode))">
+                    <s>{{product.price | price:product.countryCode}}</s>
+                  </span>
+                  <span *ngIf="product.price && !product.discountedPrice">{{product.price | price:product.countryCode}}</span>
+                  <span *ngIf="product.discountedPrice"> {{product.discountedPrice | price:product.countryCode}}</span>
+             </a>
           </div>
-          <div *ngFor="let reward of product.rewards" class="text-danger product-price-reward">
-            <a *ngIf="(reward.rate || reward.price)" [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'><span *ngIf="reward.customerType">{{"Customer Type" | translate}}: {{reward.customerType}} - </span>{{reward.price | price:product.countryCode:true}}
-              <span *ngIf="reward.rate"> {{'Reward' | translate}} ({{reward.rate | percent}})</span>
+          <div class="text-danger product-price-reward">
+            <a [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>
+              <span >{{product.rewards | rewardBoundary:product.countryCode:"Reward" | translate}}</span>
             </a>
           </div>
         </div>

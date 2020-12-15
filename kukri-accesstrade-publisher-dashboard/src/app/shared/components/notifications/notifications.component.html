@@ -1,0 +1,31 @@
+<div tabindex="-1" role="dialog" class="notification-modal modal center-block" id="notificationModal">
+    <div class="notification-modal-dialog modal-dialog modal-sm">
+        <div class="notification-modal-content modal-content center-block layout-upper-relative">
+            <div class="modal-style">
+                <div class="notification-modal-header modal-header clearfix">
+                    <div class="right">
+                        <div class="btn-danger text-center pd5 top-right" (click)="closeNotifications()"><i class="ion-close"></i></div>
+                    </div>
+                </div>
+                <div class="notification-modal-body modal-body">
+                  <div id="notification" class="notifications-carousel carousel slide" data-ride="carousel">
+                    <ol class="carousel-indicators">
+                      <li *ngFor="let notification of notifications let i = index;" data-target="#notification" [attr.data-slide-to]="i" [class.active]="i == notifications.length - 1"></li>
+                    </ol>
+                    <div class="carousel-inner" role="listbox">
+                      <div *ngFor="let notification of notifications let i = index;" class="item" [class.active]="i == notifications.length - 1">
+                        <a href="{{notification.url}}" target="_blank"><img src="{{notification.imageUrl}}" ></a>
+                      </div>
+                    </div>
+                    <a class="left carousel-control" href="#notification" role="button" data-slide="next">
+                      <span class="glyphicon-chevron-left ion-ios-arrow-back" aria-hidden="true"></span>
+                    </a>
+                    <a class="right carousel-control" href="#notification" role="button" data-slide="prev">
+                      <span class="glyphicon-chevron-right ion-ios-arrow-forward" aria-hidden="true"></span>
+                    </a>
+                  </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
