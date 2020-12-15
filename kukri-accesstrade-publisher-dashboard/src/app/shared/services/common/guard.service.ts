@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Router, CanActivate } from '@angular/router';
+import { Router, CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import { AuthService } from './auth.service';
 
 @Injectable()
@@ -10,13 +10,12 @@ export class GuardService implements CanActivate {
      * Check user auth and redirect unauthed user to sign in page.
      * @return {boolean} Whether user is authed or not.
      */
-    canActivate() {
+    canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
 
         if ( !this.authService.isSignedIn() ) {
-            this.router.navigate( ['/sign-in'] );
+            this.router.navigate( ['/sign-in'], { queryParams: { redirectUrl: state.url }} );
             return false;
         }
-
         return true;
     }
 }
