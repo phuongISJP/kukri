@@ -15,7 +15,6 @@ export class SignInComponent {
     isAccountAuthFailed: boolean = false;
     isRemembered: boolean = false;
     langAvailable: {};
-    private redirectUrl: string;
 
     constructor( private authService: AuthService,
                  private jwtService: JwtService,
@@ -25,7 +24,6 @@ export class SignInComponent {
     ngOnInit() {
         this.langAvailable = availableLanguages;
         this.authService.signOut();
-        this.redirectUrl = this.activatedRoute.snapshot.queryParams['redirectUrl'];
         let accountName: string = localStorage.getItem( localStorageName.accountName );
         if ( accountName != null ) {
             this.account.name = accountName;
@@ -51,11 +49,8 @@ export class SignInComponent {
         this.authService.signIn( this.account.name, this.account.password ).subscribe(
             success => {
                 this.jwtService.loadAuthInfo();
-                if ( this.redirectUrl === undefined ) {
-                    this.router.navigate( ['/dashboard'] );
-                } else {
-                    this.router.navigate( [this.redirectUrl] );
-                }
+                const redirectUrl = this.activatedRoute.snapshot.queryParams['redirectUrl'];
+                this.router.navigate( [redirectUrl ? redirectUrl : '/dashboard'] );
             },
             error => {
                 this.isAccountAuthFailed = true;
