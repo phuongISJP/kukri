@@ -64,6 +64,7 @@ export class SignUpComponent {
     firstName: string = '';
     lastName: string = ''
     isDisplay: boolean = true;
+    facebookUrl: string = facebookUrl;
 
     constructor( private router: Router,
                  private route: ActivatedRoute,

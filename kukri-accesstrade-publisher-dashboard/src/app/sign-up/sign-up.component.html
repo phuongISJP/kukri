@@ -97,20 +97,18 @@
                 </div>
                 <div *ngIf="selectedSite === '0'">
                   <label class="control-label">{{"Facebook Profile URL" | translate}}</label>
-                  <div class="row">
-                    <div class = "col-xs-6 fb-url">
-                      https://facebook.com/
+                  <div class="d-flex">
+                    <div class = "fb-url">
+                      {{facebookUrl}}
                     </div>
-                    <div class="col-xs-6 pdl0">
+                    <div class="pdl0">
                       <input type="text" class="form-control p0" name="facebookUserName" [(ngModel)]="facebookUserName" #facebookUserNameValidation="ngModel" required>
                       <p *ngIf="facebookUserNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                     </div>
                   </div>
-
                   <label class="control-label">{{"First Name" | translate}}</label>
                   <input type="text" class="form-control" name="firstName" [(ngModel)]="firstName" #firstNameValidation="ngModel" required>
                   <p *ngIf="firstNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-
                   <label class="control-label">{{"Last Name" | translate}}</label>
                   <input type="text" class="form-control" name="lastName" [(ngModel)]="lastName"  #lastNameValidation="ngModel" required>
                   <p *ngIf="lastNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
