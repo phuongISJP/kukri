@@ -19,5 +19,4 @@ export module env {
     export const isProductionGlobalDashboard: boolean = false;
     export const superPointPageLink = "https://superpoint.accesstrade.global/autologin.php?secret=";
     export const googleTagManagerId = 'VN-PRODUCTION-GTM-DUMMY';
-    export const isPopupNotifications = false;
 }

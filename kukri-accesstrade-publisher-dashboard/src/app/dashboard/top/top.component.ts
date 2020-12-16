@@ -37,7 +37,6 @@ import {
 } from '../../shared/constants';
 import * as moment from "moment";
 import { TutorialContainingPageBaseComponent } from "../tutorial-containing-page-base/tutorial-containing-page-base.component";
-import { env } from '../../../environments/environment';
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationResendActivationPageParameterName: string = "resendActivationPage";
@@ -101,7 +100,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   ngOnInit() {
     this.isFailed = false;
     this.isLoading = true;
-    this.isNotifications = env.isPopupNotifications;
+    this.isNotifications = false;
     this.popupConfiguration = new PopupConfiguration();
     this.emailVerificationPopupConfiguration = new PopupConfiguration();
     this.publisherOnboardingPopupConfiguration = new PopupConfiguration();
