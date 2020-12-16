@@ -64,11 +64,10 @@ export class PaymentsService {
     /**
      * Made public for testing.
      */
-    createExcelFileName(targetMonth: string): string {
-        let yearMonth = this.momentService.formatMonth(
-                this.momentService.getMomentDate( this.momentService.getStartDateOfMonth( targetMonth ) ),
-                this.momentService.monthFormat );
-        let accountId = this.localStorageService.getStringItem('accountId');
-        return `Invoice_Receipt_${yearMonth}_publisher_${accountId}.xls`;
+    createExcelFileName(targetDate: string): string {
+        let date = this.momentService.formatDate(
+                this.momentService.getMomentDate( targetDate ), this.momentService.dateFormat );
+        let accountId = this.localStorageService.getStringItem( 'accountId' );
+        return `Invoice_Receipt_${date}_publisher_${accountId}.xls`;
     }
 }
