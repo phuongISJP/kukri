@@ -1,15 +1,16 @@
 import { Component, Renderer2 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
+    aes256IV,
+    aes256Key,
     agencyIdParam,
+    facebookUrl,
     publisherRegistrationCampaign,
+    reCaptchaScriptId,
     SCHEME_HTTP,
     SCHEME_HTTPS,
     termsOfServiceUrl,
-    reCaptchaScriptId,
     utmSource,
-    aes256IV,
-    aes256Key
 } from '../shared/constants';
 import {
     Country,
@@ -21,11 +22,11 @@ import {
     AuthService,
     CampaignService,
     CountryService,
+    CryptoService,
+    JwtService,
     LocalizationService,
     LocalStorageService,
     StringService,
-    JwtService,
-    CryptoService
 } from '../shared/services';
 import { env } from '../../environments/environment';
 import { localStorageName } from "../shared/constants/local-storage";
@@ -58,6 +59,12 @@ export class SignUpComponent {
     showPassword: boolean;
     isShowAllCountries: boolean = true;
     utmSource: string = '';
+    selectedSite: string = '1';
+    facebookUserName: string = '';
+    firstName: string = '';
+    lastName: string = ''
+    isDisplay: boolean = true;
+    facebookUrl: string = facebookUrl;
 
     constructor( private router: Router,
                  private route: ActivatedRoute,
@@ -102,8 +109,6 @@ export class SignUpComponent {
         this.executeGrecaptcha().then( token => {
             let account: SignUpCorporation = new SignUpCorporation();
             account.corporateName = this.corporateName;
-            account.siteName = this.siteName;
-            account.siteUrl = this.fullSiteUrl;
             account.email = this.email;
             account.password = this.stringService.hashMd5( this.password );
             account.agencyId = this.getAgencyId();
@@ -111,6 +116,8 @@ export class SignUpComponent {
             account.token = token;
             account.utmSource = this.getUtmSource();
             account.referralId = this.getReferralId();
+            account.siteUrl = this.fullSiteUrl;
+            account.siteName = this.siteName;
 
             this.authService.signUpCorporation( account ).subscribe(
                 ( isSignedUp: boolean ) => {
@@ -129,17 +136,7 @@ export class SignUpComponent {
         this.isFailed = false;
 
         this.executeGrecaptcha().then(token => {
-            let account: SignUpIndividual = new SignUpIndividual();
-            account.siteName = this.siteName;
-            account.siteUrl = this.siteUrlScheme + this.siteUrl;
-            account.email = this.email;
-            account.password = this.stringService.hashMd5( this.password );
-            account.agencyId = this.getAgencyId();
-            account.countryCode = this.selectedCountryCode;
-            account.token = token;
-            account.utmSource = this.getUtmSource();
-            account.referralId = this.getReferralId();
-
+            let account: SignUpIndividual = this.createSignUpIndividual( token );
             this.authService.signUpIndividual( account ).subscribe(
                 ( isSignedUp: boolean ) => {
                     this.signIn( account.email, this.password );
@@ -203,12 +200,12 @@ export class SignUpComponent {
             e.parentNode.insertBefore( s, e );
         }
     }
-    
+
     setSiteUrlScheme( selectedProtocol: string ) {
         this.siteUrlScheme = selectedProtocol;
         this.fullSiteUrl = this.siteUrlScheme + this.siteUrl
     }
-    
+
     updateSiteUrl() {
         const indexOfProtocol = this.siteUrl.indexOf( '://' );
         if ( indexOfProtocol > 0 ) {
@@ -316,5 +313,26 @@ export class SignUpComponent {
             // do nothing.
         }
         return null;
+    }
+
+    createSignUpIndividual( token: any ): SignUpIndividual {
+        let account: SignUpIndividual = new SignUpIndividual();
+        account.email = this.email;
+        account.password = this.stringService.hashMd5( this.password );
+        account.agencyId = this.getAgencyId();
+        account.countryCode = this.selectedCountryCode;
+        account.token = token;
+        account.utmSource = this.getUtmSource();
+        account.referralId = this.getReferralId();
+        if ( this.selectedSite == '0' ) {
+            account.firstName = this.firstName;
+            account.lastName = this.lastName;
+            account.siteUrl = facebookUrl + this.facebookUserName;
+            account.siteName = this.firstName + ' ' + this.lastName;
+        } else {
+            account.siteUrl = this.siteUrlScheme + this.siteUrl;
+            account.siteName = this.siteName;
+        }
+        return account;
     }
 }

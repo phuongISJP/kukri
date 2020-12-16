@@ -1,6 +1,7 @@
 import { Item } from "../models/common/item.model";
 
 export const termsOfServiceUrl: string = 'http://accesstrade.global/tos/';
+export const facebookUrl: string = 'https://facebook.com/';
 export const datePipeMonthFormat: string = 'MMM y';
 export const availableLanguages: Item[] = [
     { name: "en", value: "English" },

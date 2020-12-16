@@ -86,6 +86,9 @@
   "Publisher Site URL":"Site URL",
   "Set Password":"Password",
   "Change now": "Change now",
+  "Do you have a website or blog?": "Do you have a website or blog?",
+  "Yes": "Yes",
+  "No": "No",
 
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "Account Recovery",

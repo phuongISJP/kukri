@@ -86,6 +86,9 @@
   "Publisher Site URL":"Site URL",
   "Set Password":"Mật khẩu",
   "Change now":"Đổi ngay",
+  "Do you have a website or blog?": "Bạn có website hoặc Blog không?",
+  "Yes": "Có",
+  "No": "Không",
 
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "Khôi phục tài khoản",

@@ -9,6 +9,8 @@ export class SignUpIndividual {
     public token: string = '';
     public utmSource: string = '';
     public referralId: number;
+    public firstName: string = '';
+    public lastName: string = '';
 
     constructor(
     ) { }
