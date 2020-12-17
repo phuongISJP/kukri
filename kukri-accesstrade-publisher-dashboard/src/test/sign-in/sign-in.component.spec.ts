@@ -6,7 +6,7 @@ import {
     JwtService
 } from '../../app';
 import { Router, ActivatedRoute } from '@angular/router';
-import { availableLanguages, localStorageName } from '../../app/shared/constants/';
+import { localStorageName } from '../../app/shared/constants/';
 import { Observable } from 'rxjs/Observable';
 
 export class MockRouter {
@@ -67,7 +67,6 @@ describe( 'SignInComponent Test', () => {
 
     it( "Method ngOnInit SHOULD call correct method WHEN called", () => {
         // given
-        let availableLanguage: string = "English";
         spyOn( mockAuthService, 'signOut' ).and.stub();
         localStorage.setItem( localStorageName.accountName, "Publisher1" );
 
