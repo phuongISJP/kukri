@@ -21,19 +21,15 @@ export class AffiliationMassRestrictionService {
      * @returns {Observable<AffiliationMassRestrictionResponse>}
      */
     insertAffiliationMassRestriction( conditions: AffiliationMassRestrictionConditions): Observable<any> {
-        const affiliationMassRestriction = this.createAffiliationMassRestriction( conditions );
+        const affiliationMassRestriction = new AffiliationMassRestriction(
+            conditions.countryCode, this.convertToNumber( conditions.campaignIds ),
+            this.convertToNumber( conditions.publisherIds ), this.convertToNumber( conditions.siteIds ),
+            conditions.restrictionType, conditions.includeCampaignIdsFlag );
         return this.apiService.postDataAndExtractData( '/v1/staff/affiliations/mass-restriction', affiliationMassRestriction );
     }
 
-    createAffiliationMassRestriction( conditions: AffiliationMassRestrictionConditions ): AffiliationMassRestriction {
-        return new AffiliationMassRestriction(
-            conditions.countryCode, this.convertToNumber( conditions.campaignIds ),
-            this.convertToNumber( conditions.publisherIds ), this.convertToNumber( conditions.siteIds ),
-            conditions.restrictionType, conditions.includeCampaignIds );
-    }
-    
     convertToNumber( ids: string ): number[] {
-        if ( !ids || ids == '' ) {
+        if ( ids == '' ) {
             return [];
         }
         return ids.split( "\n" ).map( id => Number( id ) );

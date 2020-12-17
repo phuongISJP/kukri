@@ -1,20 +1,21 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpResponse } from '@angular/common/http';
-import { env } from "../../../../environments/environment";
+import { env } from "../../../environments/environment";
 import {
     CountryService,
     AffiliationMassRestrictionService
-} from '../../../shared/services';
+} from '../../shared/services';
 import {
     restrictionTypes,
     restrictionTypeDefault,
-    restrictionTypeSite
-} from '../../../shared/constants';
+    restrictionTypeSite,
+    campaignIdsStates
+} from '../../shared/constants';
 import {
     Country,
     AffiliationMassRestrictionConditions,
     AffiliationMassRestrictionResponse
-} from '../../../shared/models';
+} from '../../shared/models';
 import { Observable, forkJoin } from "rxjs";
 
 @Component( {
@@ -29,6 +30,7 @@ export class AffiliationMassRestrictionComponent implements OnInit {
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
 
     conditions = new AffiliationMassRestrictionConditions();
+    campaignIdsStates = campaignIdsStates;
     restrictionTypes = restrictionTypes;
     restrictionTypeDefault = restrictionTypeDefault;
     restrictionTypeSite = restrictionTypeSite;
@@ -43,7 +45,7 @@ export class AffiliationMassRestrictionComponent implements OnInit {
     invalidSiteIds: string[] = [];
 
     constructor(
-        protected countryService: CountryService,
+            private countryService: CountryService,
         private affiliationService: AffiliationMassRestrictionService ) { }
 
     ngOnInit(): void {
@@ -69,7 +71,7 @@ export class AffiliationMassRestrictionComponent implements OnInit {
     }
 
     initDefaultCondition(): void {
-        this.conditions.includeCampaignIds = true;
+        this.conditions.includeCampaignIdsFlag = true;
         this.conditions.restrictionType = this.restrictionTypeDefault;
     }
 
@@ -144,16 +146,12 @@ export class AffiliationMassRestrictionComponent implements OnInit {
     }
 
     findInvalidIds( ids: string ): string[] {
-        return this.getIdsBy( ids ).filter( id => !this.isValid( id ) );
+        return this.getIdsBy( ids ).filter( id => !this.isNumber( id ) );
     }
 
-    isValid( id: string ): boolean {
-        const regex = '(^$|^\\d+$)';
-        const reg = new RegExp( regex );
-        if ( !reg.test( id ) ) {
-            return false;
-        };
-        return true;
+    isNumber( value: string ): boolean {
+        const trimValue = value.trim();
+        return trimValue && Number.isInteger( +trimValue );
     }
 
     setSuccesMessage() {

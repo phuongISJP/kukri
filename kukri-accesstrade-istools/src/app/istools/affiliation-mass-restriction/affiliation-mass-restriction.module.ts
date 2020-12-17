@@ -5,7 +5,7 @@ import {
     MultilineNumberValidatorModule,
     MultiSelectorModule, 
     SingleAutocompleteModule
-} from '../../../shared/modules';
+} from '../../shared/modules';
 import { AffiliationMassRestrictionComponent } from './affiliation-mass-restriction.component';
 @NgModule( {
     imports: [

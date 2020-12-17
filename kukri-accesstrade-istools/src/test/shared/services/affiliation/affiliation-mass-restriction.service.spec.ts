@@ -37,43 +37,23 @@ describe( 'AffiliationMassRestrictionService Test', () => {
         const expected: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
         const conditions = new AffiliationMassRestrictionConditions();
         conditions.countryCode = 'ID'
-        conditions.includeCampaignIds = true;
+        conditions.includeCampaignIdsFlag = true;
         conditions.restrictionType = 'PUBLISHER'
         conditions.campaignIds = '1';
         conditions.publisherIds = '10';
         conditions.siteIds = '';
         const insertDetails = new AffiliationMassRestriction( 'ID', [1], [10], [], 'PUBLISHER', true );
 
-        spyOn( underTest, 'createAffiliationMassRestriction' ).and.returnValue( insertDetails );
         spyOn( mockApiService, 'postDataAndExtractData' ).and.returnValue( of( expected ) );
 
         // when
         let actual = underTest.insertAffiliationMassRestriction(conditions)
 
         // then
-        expect( underTest.createAffiliationMassRestriction ).toHaveBeenCalledWith( conditions );
         expect( mockApiService.postDataAndExtractData ).toHaveBeenCalledWith( url, insertDetails );
         actual.subscribe( value => {
             Assert.assertSame( expected, value );
         } );
-    } );
-
-    it( 'Method createAffiliationMassRestriction SHOULD return correct data WHEN called', () => {
-        // given
-        const conditions = new AffiliationMassRestrictionConditions();
-        conditions.countryCode = 'ID'
-        conditions.includeCampaignIds = true;
-        conditions.restrictionType = 'PUBLISHER'
-        conditions.campaignIds = '1';
-        conditions.publisherIds = '10';
-        conditions.siteIds = '';
-        const insertDetails = new AffiliationMassRestriction( 'ID', [1], [10], [], 'PUBLISHER', true );
-
-        // when
-        let actual = underTest.createAffiliationMassRestriction(conditions);
-
-        // then
-        expect( actual ).toEqual( insertDetails );
     } );
 
     it( 'Method convertToNumber SHOULD return correct data WHEN input ids is valid', () => {

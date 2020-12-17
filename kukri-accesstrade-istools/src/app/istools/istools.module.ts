@@ -8,7 +8,7 @@ import { ConversionModule } from './conversion/conversion.module';
 import { IstoolsComponent } from './istools.component';
 import { IntegrationModule } from "./integration/integration.module";
 import { ReferralModule } from "./referral/referral.module";
-import { MassModule } from './mass/mass.module';
+import { AffiliationMassRestrictionModule } from './affiliation-mass-restriction/affiliation-mass-restriction.module';
 
 @NgModule({
     imports: [
@@ -19,7 +19,7 @@ import { MassModule } from './mass/mass.module';
         IntegrationModule,
         ConversionModule,
         ReferralModule,
-        MassModule
+        AffiliationMassRestrictionModule
     ],
     providers: [],
     declarations: [IstoolsComponent],

@@ -8,7 +8,7 @@ import {
     AffiliationMassRestrictionService
 } from '../../../app';
 import { HttpResponse } from '@angular/common/http';
-import { AffiliationMassRestrictionComponent } from 'src/app/istools/mass/affiliation-mass-restriction/affiliation-mass-restriction.component';
+import { AffiliationMassRestrictionComponent } from 'src/app/istools/affiliation-mass-restriction/affiliation-mass-restriction.component';
 
 class MockCampaignService {
 };
@@ -95,7 +95,7 @@ describe( 'AffiliationMassRestrictionComponent Test', () => {
         underTest.initDefaultCondition();
 
         // then
-        expect( underTest.conditions.includeCampaignIds ).toBeTruthy();
+        expect( underTest.conditions.includeCampaignIdsFlag ).toBeTruthy();
         expect( underTest.conditions.restrictionType ).toBe(restrictionTypeDefault);
     } );
 

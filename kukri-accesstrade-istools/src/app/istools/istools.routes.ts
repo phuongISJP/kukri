@@ -7,7 +7,7 @@ import { PublisherOnboardingEmailRoutes } from './publisher-onboarding-email/pub
 import { IntegrationRoutes } from "./integration/integration.routes";
 import { ConversionRoutes } from './conversion/conversion.routes';
 import { ReferralRoutes } from "./referral/referral.routes";
-import { MassRoutes } from './mass/mass.routes';
+import { AffiliationMassRestrictionRouters } from './affiliation-mass-restriction/affiliation-mass-restriction.routes';
 
 export const IsToolsRoute: Routes = [
     {
@@ -20,7 +20,7 @@ export const IsToolsRoute: Routes = [
             ...IntegrationRoutes,
             ...ConversionRoutes,
             ...ReferralRoutes,
-            ...MassRoutes
+            ...AffiliationMassRestrictionRouters
         ]
     }
 ];
