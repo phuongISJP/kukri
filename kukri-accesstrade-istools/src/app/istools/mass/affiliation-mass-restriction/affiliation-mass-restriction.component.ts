@@ -73,46 +73,28 @@ export class AffiliationMassRestrictionComponent implements OnInit {
         this.conditions.restrictionType = this.restrictionTypeDefault;
     }
 
-    isValid( id: string ): boolean {
-        const regex = '(^$|^\\d+$)';
-        const reg = new RegExp( regex );
-        if ( !reg.test( id ) ) {
-            return false;
-        };
-        return true;
-    }
-
-    update() {
+    register() {
         this.invalidCampaignIds = this.findInvalidIds( this.conditions.campaignIds );
-        if ( this.conditions.restrictionType == this.restrictionTypeDefault ) {
-            this.invalidPublisherIds = this.findInvalidIds( this.conditions.publisherIds );
-            if ( this.invalidCampaignIds.length == 0 && this.invalidPublisherIds.length == 0 ) {
-                this.conditions.countryCode = this.selectedCountryCode;
-                this.insertProcess();
-            }
-        } else {
-            this.invalidPublisherIds = this.findInvalidIds( this.conditions.siteIds );
-            if ( this.invalidCampaignIds.length == 0 && this.invalidSiteIds.length == 0 ) {
-                this.conditions.countryCode = this.selectedCountryCode;
-                this.insertProcess();
-            }
+        this.invalidPublisherIds = this.findInvalidIds( this.conditions.publisherIds );
+        this.invalidSiteIds = this.findInvalidIds( this.conditions.siteIds );
+        if ( this.isInvalidPublisherIds() || this.isInvalidSiteIds() ) {
+            return;
         }
+        this.conditions.countryCode = this.selectedCountryCode;
+        this.processInsertion();
     }
 
-    insertProcess() {
+    processInsertion() {
         this.isLoading = true;
         this.successMessage = '';
         this.errorMessage = '';
         this.affiliationService.insertAffiliationMassRestriction( this.conditions )
             .subscribe(( response: HttpResponse<any> ) => {
                 this.affiliationMass = response.body;
-                this.invalidCampaignIds = this.affiliationMass.campaignIds.map( id => id.toString() );
-                this.invalidPublisherIds = this.affiliationMass.publisherIds.map( id => id.toString() );
-                this.invalidSiteIds = this.affiliationMass.siteIds.map( id => id.toString() );
-                if ( this.invalidCampaignIds.length == 0 && this.invalidPublisherIds.length == 0 && this.invalidSiteIds.length == 0 ) {
-                    this.successMessage = 'Successfully';
-                    this.successAlertSwitch = !this.successAlertSwitch;
-                }
+                this.invalidCampaignIds = this.affiliationMass.campaignIds;
+                this.invalidPublisherIds = this.affiliationMass.publisherIds;
+                this.invalidSiteIds = this.affiliationMass.siteIds;
+                this.setSuccesMessage();
                 this.isLoading = false;
             },
             error => {
@@ -137,6 +119,22 @@ export class AffiliationMassRestrictionComponent implements OnInit {
         this.conditions.campaignIds = this.getTrimIds( this.conditions.campaignIds );
     }
 
+    isInvalidPublisherIds() {
+        return this.conditions.restrictionType == this.restrictionTypeDefault
+            && ( !this.conditions.campaignIds || !this.conditions.publisherIds
+                || this.existInvalidIds( this.invalidCampaignIds, this.invalidPublisherIds ) );
+    }
+
+    isInvalidSiteIds() {
+        return this.conditions.restrictionType == this.restrictionTypeSite
+            && ( !this.conditions.campaignIds || !this.conditions.siteIds
+                || this.existInvalidIds( this.invalidCampaignIds, this.invalidSiteIds ) );
+    }
+    
+    existInvalidIds(...ids: string[][]){
+        return ids[0].length > 0 || ids[1].length > 0;
+    }
+
     getTrimIds( ids: string ): string {
         return this.getIdsBy( ids ).map( id => id.trim() ).filter( id => id ).join( "\n" );
     }
@@ -147,5 +145,21 @@ export class AffiliationMassRestrictionComponent implements OnInit {
 
     findInvalidIds( ids: string ): string[] {
         return this.getIdsBy( ids ).filter( id => !this.isValid( id ) );
+    }
+
+    isValid( id: string ): boolean {
+        const regex = '(^$|^\\d+$)';
+        const reg = new RegExp( regex );
+        if ( !reg.test( id ) ) {
+            return false;
+        };
+        return true;
+    }
+
+    setSuccesMessage() {
+        if ( this.invalidCampaignIds.length == 0 && this.invalidPublisherIds.length == 0 && this.invalidSiteIds.length == 0 ) {
+            this.successMessage = 'Successfully';
+            this.successAlertSwitch = !this.successAlertSwitch;
+        }
     }
 }

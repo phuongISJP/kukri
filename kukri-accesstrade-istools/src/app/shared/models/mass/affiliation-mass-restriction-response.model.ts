@@ -1,7 +1,7 @@
 export class AffiliationMassRestrictionResponse {
-    public readonly campaignIds: string[];
-    public readonly publisherIds: string[];
-    public readonly siteIds: string[];
+    public campaignIds: string[];
+    public publisherIds: string[];
+    public siteIds: string[];
 
     constructor( ) {
     }
