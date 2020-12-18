@@ -83,11 +83,10 @@ export class AffiliationMassRestrictionComponent implements OnInit {
         this.invalidCampaignIds = this.findInvalidIds( this.conditions.campaignIds );
         this.invalidPublisherIds = this.findInvalidIds( this.conditions.publisherIds );
         this.invalidSiteIds = this.findInvalidIds( this.conditions.siteIds );
-        if ( this.idsInvalidForInsertion() ) {
-            return;
+        if ( this.isValidData() ) {
+            this.conditions.countryCode = this.selectedCountryCode;
+            this.processInsertion();
         }
-        this.conditions.countryCode = this.selectedCountryCode;
-        this.processInsertion();
     }
 
     processInsertion() {
@@ -125,14 +124,14 @@ export class AffiliationMassRestrictionComponent implements OnInit {
         this.conditions.campaignIds = this.getTrimIds( this.conditions.campaignIds );
     }
 
-    idsInvalidForInsertion(): boolean {
-        if ( !this.conditions.campaignIds || this.invalidCampaignIds.length > 0 ) {
+    isValidData(): boolean {
+        if ( this.conditions.campaignIds && this.invalidCampaignIds.length == 0 ) {
             return true;
         }
         if ( this.conditions.restrictionType == this.defaultRestrictionType ) {
-            return !this.conditions.publisherIds || this.invalidPublisherIds.length > 0;
+            return this.conditions.publisherIds && this.invalidPublisherIds.length == 0;
         } else {
-            return !this.conditions.siteIds || this.invalidSiteIds.length > 0;
+            return this.conditions.siteIds && this.invalidSiteIds.length == 0;
         }
     }
 

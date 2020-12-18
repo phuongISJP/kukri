@@ -85,7 +85,7 @@
                     <div class="form-group">
                         <div class="col-md-4 control-label">
                             <button class="btn btn-success" type="button" (click)="register()" 
-                                [disabled]="idsInvalidForInsertion()">
+                                [disabled]="!isValidData()">
                                 {{"Register" | translate}}</button>
                         </div>
                     </div>

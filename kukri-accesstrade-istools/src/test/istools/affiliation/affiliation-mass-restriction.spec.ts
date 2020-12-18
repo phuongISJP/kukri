@@ -103,7 +103,7 @@ describe( 'AffiliationMassRestrictionComponent Test', () => {
         // given
         underTest.selectedCountryCode = 'ID';
         spyOn( underTest, 'findInvalidIds' ).and.returnValues( [], [], [] );
-        spyOn( underTest, 'idsInvalidForInsertion' ).and.returnValues( false );
+        spyOn( underTest, 'isValidData' ).and.returnValues( true );
         spyOn( underTest, 'processInsertion' ).and.stub();
 
         // when
@@ -118,7 +118,7 @@ describe( 'AffiliationMassRestrictionComponent Test', () => {
         // given
         underTest.selectedCountryCode = 'ID';
         spyOn( underTest, 'findInvalidIds' ).and.returnValues( ['aaa'], ['aaa'], [] );
-        spyOn( underTest, 'idsInvalidForInsertion' ).and.returnValue( true );
+        spyOn( underTest, 'isValidData' ).and.returnValue( false );
         spyOn( underTest, 'processInsertion' ).and.stub();
 
         // when
